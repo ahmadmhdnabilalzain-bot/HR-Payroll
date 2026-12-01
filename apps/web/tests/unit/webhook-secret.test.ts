@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { demoSecretFor, maskSecret } from "../../src/setup/access/hookSign";
+import { maskSecret, newWebhookSecret }
+  from "../../src/setup/access/hookSign";
+import { digestOf } from "../../src/lib/secrets";
 import { ACCESS_INITIAL, reduceAccess } from "../../src/setup/access/state";
 import { gapAudit } from "../../src/demo/audit-gaps";
 import { examplePayload, EVENT_INFO, wireOf }
@@ -11,7 +13,7 @@ import { examplePayload, EVENT_INFO, wireOf }
  * it: the store keeps only the masked form. Review item 4 (C4).
  */
 const ID = "hook-n3";
-const SECRET = demoSecretFor(ID);
+const SECRET = newWebhookSecret();
 const stamp = { by: "Hana Al Mansouri", role: "hr", on: "2026-12-01" };
 
 /** Every string inside a value, for a leak search. */
@@ -38,7 +40,8 @@ describe("webhook signing secret is never stored", () => {
   it("adding the endpoint keeps only the masked form", () => {
     const hook = { id: ID, name: "Demo endpoint 3",
       url: "https://hooks.zarqan-demo.example/payroll", events: [
-        "employee.created"], secretMasked: maskSecret(SECRET), byId: "p1",
+        "employee.created"], secretMasked: maskSecret(SECRET),
+      secretDigest: digestOf(SECRET), byId: "p1",
       stamp };
     const next = reduceAccess(ACCESS_INITIAL,
       { type: "hook-add", hook });
@@ -55,6 +58,7 @@ describe("webhook signing secret is never stored", () => {
       gapAudit({ type: "hook-secret-shown", id: ID, stamp }, c as never),
       gapAudit({ type: "hook-add", hook: { id: ID, name: "x", url: "https:" +
         "//a.example/x", events: [], secretMasked: maskSecret(SECRET),
+      secretDigest: digestOf(SECRET),
       byId: "p1", stamp } }, c as never),
     ];
     const text = JSON.stringify(lines);
@@ -82,6 +86,7 @@ describe("webhook signing secret is never stored", () => {
     const hook = { id: ID, name: "Demo endpoint 3",
       url: "https://hooks.zarqan-demo.example/payroll",
       events: ["employee.created"], secretMasked: maskSecret(SECRET),
+      secretDigest: digestOf(SECRET),
       byId: "p1", stamp };
     const c = { who: stamp.by, make: (action: string, area: string,
       subject: unknown, summary: string) => ({ action, area, subject,

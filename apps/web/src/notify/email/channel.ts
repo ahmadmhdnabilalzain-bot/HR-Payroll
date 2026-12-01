@@ -23,9 +23,20 @@ export const DEMO_LABEL = "Demo mailbox";
 export const UNREACHABLE_SUFFIX = "@demo-unreachable.example";
 export const ADDRESS_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The link a mail's footer and mailbox row point back to. */
+/** An in-app link: a hash route inside this app, nothing else. */
+export const IN_APP_LINK = /^#\/\S*$/;
+
+/**
+ * The link a mail's footer and mailbox row point back to. Only an in-app
+ * link ("#/...") is used; any other value (a javascript: or an outside
+ * address) falls back to the default link for the kind.
+ */
 export const linkOf = (kind: MailKind, params: Readonly<Record<string,
-  string>>): string => params.link ?? DEFAULT_LINK[kind];
+  string>>): string => {
+  const link = params.link;
+  return link !== undefined && IN_APP_LINK.test(link)
+    ? link : DEFAULT_LINK[kind];
+};
 
 export const referenceOf = (seq: number): string =>
   `EML-${String(seq).padStart(4, "0")}`;

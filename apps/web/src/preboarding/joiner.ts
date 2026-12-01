@@ -1,5 +1,5 @@
 import type { DemoData } from "../demo/data/types";
-import { demoHash } from "./token";
+import { digestOf } from "../lib/secrets";
 import { linkLive, type PackTemplate, type PrePack, templateFor }
   from "./model";
 import type { FeatureOnSlice } from "../feature-switch/mirror";
@@ -21,7 +21,7 @@ export function openJoinerPack(
   today: string,
 ): PrePack | null {
   if (!preEnabled(s) || token.trim() === "") return null;
-  const hash = demoHash(token);
+  const hash = digestOf(token);
   return s.prePacks.find((p) => p.tokenHash === hash
     && linkLive(p, today)) ?? null;
 }

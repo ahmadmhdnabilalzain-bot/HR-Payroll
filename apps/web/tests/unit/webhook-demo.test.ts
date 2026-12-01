@@ -3,7 +3,7 @@ import { WEBHOOK_EVENT_TYPES } from "@payroll/contract";
 import { mayOpen } from "../../src/nav/registry";
 import { EVENT_INFO, eventInfo, examplePayload, serverTypeOf, wireOf }
   from "../../src/setup/access/hookEvents";
-import { epochOf, maskSecret, demoSecretFor, signatureFor,
+import { epochOf, maskSecret, newWebhookSecret, signatureFor,
   signatureMatches, SECRET_PREFIX } from "../../src/setup/access/hookSign";
 import { urlProblem } from "../../src/setup/access/hookUrl";
 import { ACCESS_INITIAL, reduceAccess } from "../../src/setup/access/state";
@@ -118,7 +118,7 @@ describe("endpoint address rule", () => {
 
 describe("signing", () => {
   it("names the demo secret with its prefix and masks it", () => {
-    const secret = demoSecretFor("hook-n3");
+    const secret = newWebhookSecret();
     expect(secret.startsWith(SECRET_PREFIX)).toBe(true);
     expect(maskSecret(secret)).not.toContain("demo");
     expect(maskSecret(secret).startsWith("whsec_…")).toBe(true);
@@ -132,7 +132,7 @@ describe("signing", () => {
 
   it("verifies a signature and rejects a changed body", async () => {
     if (globalThis.crypto?.subtle === undefined) return;
-    const secret = demoSecretFor("hook-001");
+    const secret = newWebhookSecret();
     const body = '{"id":"evt_1"}';
     const sig = await signatureFor(secret, "evt_1", "100", body);
     expect(sig).toMatch(/^v1=[0-9a-f]{64}$/);
@@ -140,7 +140,7 @@ describe("signing", () => {
       .toBe(true);
     expect(await signatureMatches(secret, "evt_1", "100", body + " ",
       sig ?? "")).toBe(false);
-    expect(await signatureMatches(demoSecretFor("hook-002"), "evt_1",
+    expect(await signatureMatches(newWebhookSecret(), "evt_1",
       "100", body, sig ?? "")).toBe(false);
   });
 });
@@ -155,7 +155,8 @@ describe("demo state for endpoints and replays", () => {
     s = reduceAccess(s, { type: "hook-add", hook: { id: "hook-n3",
       name: "Demo", url: "https://h.example.com/x",
       events: ["employee.created"],
-      secretMasked: "whsec_…abcd", byId: "emp-001", stamp } });
+      secretMasked: "whsec_…abcd", secretDigest: "0".repeat(64),
+      byId: "emp-001", stamp } });
     expect(s.hooksAdded).toHaveLength(1);
     expect(JSON.stringify(s.hooksAdded)).not.toContain("whsec_demo");
   });

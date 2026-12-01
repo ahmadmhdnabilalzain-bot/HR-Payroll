@@ -45,6 +45,10 @@ export const webhookDemo = {
     "The secret is never shown here and never sent.",
   signNoSubtle: "This page cannot check signatures. Open it on a secure " +
     "(https) address to check them.",
+  signPaste: "Paste this endpoint's signing secret",
+  signWrong: "That is not this endpoint's secret.",
+  signNoSecret: "This endpoint's secret was not kept in this demo, so its " +
+    "deliveries cannot be checked here. Add an endpoint to check one.",
   replayBtn: "Replay this delivery",
   replayNote: "Replay sends the same event to this endpoint again. " +
     "Nothing leaves this demo.",

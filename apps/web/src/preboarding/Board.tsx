@@ -14,7 +14,8 @@ import {
 import { preEnabled } from "./state";
 import { joinerName } from "./joiner";
 import { kindWord } from "./labels";
-import { demoHash, newToken } from "./token";
+import { newToken } from "./token";
+import { digestOf } from "../lib/secrets";
 import { useW } from "./words";
 import s from "./board.module.css";
 
@@ -105,7 +106,7 @@ function StartForm() {
     const token = newToken();
     dispatch({ type: "pre-start", joinerId: pick.id,
       by: personFor(data, state.role), on: data.people.asOf,
-      startDate: start, expiresOn: start, tokenHash: demoHash(token),
+      startDate: start, expiresOn: start, tokenHash: digestOf(token),
       template: templateFor({ jobFamily: "general", nationality: "any" }) });
     setLink(token);
     toast.show(w("saved"));

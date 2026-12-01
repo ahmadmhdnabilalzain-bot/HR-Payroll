@@ -15,7 +15,7 @@ import { FEATURE_OFF, type FeatureOnSlice }
   from "../../src/feature-switch/mirror";
 import { reduceCand, CAND_INITIAL } from "../../src/candidateportal/state";
 import { CAND_WORDS, candText } from "../../src/candidateportal/words";
-import { demoHash } from "../../src/preboarding/token";
+import { digestOf } from "../../src/lib/secrets";
 import { LINK_TOKEN } from "../../src/b3/links";
 
 const TODAY = "2026-12-01";
@@ -39,7 +39,7 @@ function record(over: Partial<CandidateRecord> = {}): CandidateRecord {
 
 function link(over: Partial<CandLink> = {}): CandLink {
   return { id: "cl-1", candId: "cand-1", name: "Test Candidate",
-    tokenHash: demoHash(TOKEN), expiresOn: "2026-12-20", stopped: false,
+    tokenHash: digestOf(TOKEN), expiresOn: "2026-12-20", stopped: false,
     record: record(), ...over };
 }
 

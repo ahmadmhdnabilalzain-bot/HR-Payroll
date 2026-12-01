@@ -4,25 +4,29 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useMaskText } from "../../ui/mask";
 import b from "../../ui/button.module.css";
 import { KeyValues } from "../../ui/templates";
+import { digestOf } from "../../lib/secrets";
 import { wireOf, type Wire } from "./hookEvents";
-import { demoSecretFor, signatureFor, signatureMatches }
-  from "./hookSign";
+import { signatureFor, signatureMatches } from "./hookSign";
 import type { HookRow } from "./hookList";
 import s from "./access.module.css";
 
 type Delivery = HookRow["deliveries"][number];
-type Verdict = "match" | "no" | "nosub" | null;
+type Verdict = "match" | "no" | "nosub" | "wrong" | "nosecret" | null;
 
-/** The signature header for one stored delivery, or null without crypto. */
-function useSignature(hookId: string, w: Wire | null): string | null {
+/**
+ * The signature header for one stored delivery, or null without crypto.
+ * It needs the secret the user pasted; the secret is never derived.
+ */
+function useSignature(secret: string | null, w: Wire | null): string | null {
   const [sig, setSig] = useState<string | null>(null);
-  const key = w === null ? "" : `${hookId}|${w.id}|${w.ts}|${w.body}`;
+  const key = w === null || secret === null
+    ? "" : `${secret}|${w.id}|${w.ts}|${w.body}`;
   useEffect(() => {
     let live = true;
-    if (w !== null) {
-      void signatureFor(demoSecretFor(hookId), w.id, w.ts, w.body)
+    if (w !== null && secret !== null) {
+      void signatureFor(secret, w.id, w.ts, w.body)
         .then((v) => { if (live) setSig(v); });
-    }
+    } else setSig(null);
     return () => { live = false; };
     // The wire is fully named by key; the effect runs once per key.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -30,26 +34,35 @@ function useSignature(hookId: string, w: Wire | null): string | null {
   return sig;
 }
 
-/** The headers and body as sent, and a check of one delivery's sign. */
+/**
+ * The headers and body as sent, and a check of one delivery's sign. The
+ * signing secret is shown only once, when the endpoint is added, so the
+ * check asks the user to paste it. Its digest must match the stored one.
+ */
 export function SignedDelivery(p: { h: HookRow }) {
   const { t } = useLocale();
   const mask = useMaskText();
   const list = [...p.h.deliveries].reverse();
   const [pick, setPick] = useState("");
   const [tamper, setTamper] = useState(false);
+  const [typed, setTyped] = useState("");
   const [verdict, setVerdict] = useState<Verdict>(null);
   const x: Delivery | undefined = list.find((d) => d.id === pick)
     ?? list[0];
   const w = x === undefined ? null : wireOf(x);
-  const sig = useSignature(p.h.id, w);
+  const secret = typed.trim();
+  const accepted = p.h.secretDigest !== undefined && secret !== ""
+    && digestOf(secret) === p.h.secretDigest ? secret : null;
+  const sig = useSignature(accepted, w);
   if (x === undefined || w === null) {
     return <p className={s.sub}>{t("webhookDemo.receiverEmpty")}</p>;
   }
   const verify = async (): Promise<void> => {
+    if (p.h.secretDigest === undefined) { setVerdict("nosecret"); return; }
+    if (accepted === null) { setVerdict("wrong"); return; }
     if (sig === null) { setVerdict("nosub"); return; }
     const body = tamper ? w.body.replace("cmp-demo", "cmp-dem0") : w.body;
-    const ok = await signatureMatches(demoSecretFor(p.h.id), w.id, w.ts,
-      body, sig);
+    const ok = await signatureMatches(accepted, w.id, w.ts, body, sig);
     setVerdict(ok === null ? "nosub" : ok ? "match" : "no");
   };
   const headers = [...w.headers,
@@ -72,6 +85,16 @@ export function SignedDelivery(p: { h: HookRow }) {
       <p className={s.sub}>{t("webhookDemo.signBody")}</p>
       <pre className={s.mono} dir="ltr">{mask(w.body)}</pre>
       <p className={s.sub}>{t("webhookDemo.signHow")}</p>
+      {p.h.secretDigest === undefined ? (
+        <p className={s.sub}>{t("webhookDemo.signNoSecret")}</p>
+      ) : (
+        <label className={s.item}>
+          <span>{t("webhookDemo.signPaste")}</span>
+          <input type="password" autoComplete="off" dir="ltr" value={typed}
+            onChange={(e) => { setTyped(e.target.value); setVerdict(null); }}
+          />
+        </label>
+      )}
       <label className={s.item}>
         <input type="checkbox" checked={tamper} onChange={(e) => {
           setTamper(e.target.checked); setVerdict(null); }} />
@@ -81,13 +104,17 @@ export function SignedDelivery(p: { h: HookRow }) {
         onClick={() => void verify()}>
         {t("webhookDemo.signVerify")}
       </button>
-      {verdict !== null && <p role="status">{t(verdict === "match"
-        ? "webhookDemo.signMatches" : verdict === "no"
-          ? "webhookDemo.signNoMatch" : "webhookDemo.signNoSubtle")}</p>}
+      {verdict !== null && <p role="status">{t(VERDICT_KEY[verdict])}</p>}
       <p className={s.sub}>{t("webhookDemo.signNote")}</p>
     </div>
   );
 }
+
+const VERDICT_KEY = {
+  match: "webhookDemo.signMatches", no: "webhookDemo.signNoMatch",
+  nosub: "webhookDemo.signNoSubtle", wrong: "webhookDemo.signWrong",
+  nosecret: "webhookDemo.signNoSecret",
+} as const;
 
 /** What the endpoint received in the demo. Nothing is sent. */
 export function ReceiverPanel(p: { h: HookRow }) {

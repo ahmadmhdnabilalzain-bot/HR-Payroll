@@ -1,4 +1,4 @@
-import { demoHash } from "../preboarding/token";
+import { digestOf } from "../lib/secrets";
 import { type CandSlice, type CandLink } from "./state";
 import type { FeatureOnSlice } from "../feature-switch/mirror";
 import { candEnabled } from "./switch";
@@ -14,7 +14,7 @@ export function openCandLink(
   today: string,
 ): CandLink | null {
   if (!candEnabled(s) || token.trim() === "") return null;
-  const hash = demoHash(token);
+  const hash = digestOf(token);
   const link = s.candLinks.find((l) => l.tokenHash === hash);
   if (link === undefined || link.stopped) return null;
   return link.expiresOn < today ? null : link;

@@ -9,7 +9,6 @@ import type { Role } from "../../src/demo/state";
 import { LocaleProvider, useLocale } from "../../src/i18n/LocaleProvider";
 import { datasetsFor } from "../../src/reports/builder/datasets";
 import { FeedPage } from "../../src/reports/builder/Feed";
-import { demoSecret } from "../../src/reports/builder/feed-preview";
 import { WF } from "../../src/reports/builder/words-feed";
 import { ToastProvider } from "../../src/ui/Toast";
 import { As, source } from "../helpers/show";
@@ -118,12 +117,13 @@ describe("link to BI tools page", () => {
     fireEvent.click(add);
     await screen.findByText("Demo token, not a real credential");
     expect(screen.getByText(/Shown once/)).toBeTruthy();
-    const secret = demoSecret("Zarqan BI", 1);
-    expect(screen.getByText(secret)).toBeTruthy();
+    // The secret is random: read the one shown, then check it is gone.
+    const shown = screen.getByText(/^hrk_demo_[0-9a-f]{64}$/);
+    const secret = shown.textContent ?? "";
     fireEvent.click(screen.getByRole("button", { name: "I have copied it" }));
     expect(screen.queryByText(secret)).toBeNull();
-    // The secret is not kept: only the start of it is on the list.
-    expect(screen.getByText(secret.slice(0, 17))).toBeTruthy();
+    // The secret is not kept: only its last four characters are listed.
+    expect(screen.getByText(`…${secret.slice(-4)}`)).toBeTruthy();
     fireEvent.click(screen.getByRole("button",
       { name: "Revoke Zarqan BI" }));
     await waitFor(() => expect(screen.getByRole("status", { name: "log" })
@@ -134,7 +134,8 @@ describe("link to BI tools page", () => {
 
   it("every token action has an audit line, never 'approved'", () => {
     const d = buildDemoData();
-    const tok = { client: "BI", datasets: ["x"], prefix: "p", by: "emp-001",
+    const tok = { client: "BI", datasets: ["x"], hint: "p", digest: "0",
+      by: "emp-001",
       on: "2026-11-30", revoked: false };
     for (const a of [{ type: "rb-token-add", token: tok },
       { type: "rb-token-revoke", id: "rbt-1" }] as const) {

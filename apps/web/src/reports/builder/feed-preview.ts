@@ -1,4 +1,5 @@
 import { fils } from "@payroll/engine";
+import { randomHex } from "../../lib/secrets";
 import { filsDecimal, cellText } from "../../lib/csv";
 import { runReport } from "./engine";
 import type {
@@ -55,14 +56,7 @@ export function feedText(ds: BuilderDataset, ctx: DatasetCtx, v: Viewer,
     masked };
 }
 
-/** Deterministic demo secret: same client and number, same text. */
-export function demoSecret(client: string, n: number): string {
-  let a = 0x811c9dc5;
-  let b = 0x01000193;
-  for (const ch of `${client}|${n}`) {
-    a = Math.imul(a ^ ch.charCodeAt(0), 0x01000193) >>> 0;
-    b = Math.imul(b + ch.charCodeAt(0), 0x85ebca6b) >>> 0;
-  }
-  const hex = (x: number): string => x.toString(16).padStart(8, "0");
-  return `hrk_demo_${hex(a)}${hex(b)}${hex(a ^ b)}${hex(a + b >>> 0)}`;
+/** A new feed secret: 32 random bytes from the CSPRNG. Shown once. */
+export function newFeedSecret(): string {
+  return `hrk_demo_${randomHex(32)}`;
 }
