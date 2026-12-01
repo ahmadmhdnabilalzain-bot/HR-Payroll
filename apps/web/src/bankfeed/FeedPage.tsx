@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -6,6 +6,20 @@ import { Page } from "../ledger/bits";
 import { periodHref } from "../recon/model";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
+import {
+  Card,
+  SectionHeader,
+  StatTile,
+  StatusChip,
+} from "../ui/kit";
+import {
+  CalendarDays,
+  CircleAlert,
+  Inbox,
+  ListChecks,
+  ScrollText,
+  type LucideIcon,
+} from "../ui/kit/icons";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import {
@@ -17,13 +31,15 @@ import {
 } from "./model";
 import { useFeed } from "./useFeed";
 import { useSay, type Say, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
-import s from "./bankfeed.module.css";
+import f from "./feed-page.module.css";
 
 type Fig = "last" | "received" | "matched" | "dups" | "errors";
 const FIGS: readonly Fig[] = ["last", "received", "matched", "dups",
   "errors"];
 const figWord = (f: Fig): WordKey => `f.${f}` as WordKey;
+const ICON: Record<Fig, LucideIcon> = { last: CalendarDays,
+  received: Inbox, matched: ListChecks, dups: ScrollText,
+  errors: CircleAlert };
 
 /** A feed read written as one line, for the explain drawer. */
 function readLine(say: Say, lang: "en" | "ar", p: FeedPull): string {
@@ -60,67 +76,75 @@ function FeedCard(p: { f: FeedFigures; account: string;
   onRead(): void; onExplain(fig: Fig): void }) {
   const say = useSay();
   const { lang } = useLocale();
+  const titleId = useId();
   const demo = p.f.feed === "demo";
   const name = say(demo ? "demo.name" : "live.name");
   return (
-    <section className={l.card} aria-label={name}>
-      <div className={l.cardHead}>
-        <h2 className={l.h2}>{name}</h2>
-        <strong>{say(demo ? "state.demo" : "state.none")}</strong>
-      </div>
-      <p className={s.badge} role="note">{demo
+    <Card as="section" labelledBy={titleId} pad="md" className={f.feed}>
+      <SectionHeader id={titleId} title={name} action={
+        <StatusChip tone={demo ? "info" : "neutral"}>
+          {say(demo ? "state.demo" : "state.none")}</StatusChip>} />
+      <p className={f.badge} role="note">{demo
         ? say("demo.note", { account: p.account }) : say("live.note")}</p>
-      <dl className={s.figs}>
+      <ul className={f.tiles}>
         {FIGS.map((fig) => (
-          <div key={fig} className={s.fig}>
-            <dt>{say(figWord(fig))}</dt>
-            <dd>{value(say, lang, p.f, fig, p.matched)}</dd>
-            <button type="button"
-              className={`${b.btn} ${b.quiet} ${s.why}`}
-              aria-label={`${say("f.explain")}: ${say(figWord(fig))}, ${name}`}
-              onClick={() => p.onExplain(fig)}>{say("f.explain")}</button>
-          </div>))}
-      </dl>
+          <li key={fig}>
+            <StatTile label={say(figWord(fig))} icon={ICON[fig]}
+              value={value(say, lang, p.f, fig, p.matched)}
+              sub={<button type="button" className={f.explain}
+                aria-label={`${say("f.explain")}: ${say(figWord(fig))}, ${name}`}
+                onClick={() => p.onExplain(fig)}>{say("f.explain")}</button>} />
+          </li>))}
+      </ul>
       {p.canRead && (
-        <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
+        <div className={f.foot}>
+          <button type="button"
+            className={`${b.btn} ${b.primary} ${f.act}`}
             onClick={p.onRead}>{say(demo ? "read" : "readLive")}</button>
         </div>)}
-    </section>
+    </Card>
   );
 }
 
-function Log(p: { log: BankFeedState }) {
+function Log(p: { log: BankFeedState; recon: string; link: string;
+  linkText: string }) {
   const { data } = useDemo();
   const say = useSay();
   const { lang } = useLocale();
+  const titleId = useId();
   const rows = [...p.log.pulls].reverse();
   return (
-    <section className={l.card} aria-label={say("log")} data-static="">
-      <h2 className={l.h2}>{say("log")}</h2>
-      {rows.length === 0 ? <Empty compact title={say("log.none")} /> : (
-        <div className={s.scroll} role="region" tabIndex={0}
-          aria-label={say("log")}>
-          <table className={l.table}>
-            <thead><tr>
-              {(["n", "when", "by", "feed", "received", "new", "skipped",
-                "result"] as const).map((k) => (
-                <th key={k} scope="col">{say(`col.${k}` as WordKey)}</th>))}
-            </tr></thead>
-            <tbody>{rows.map((r) => (
-              <tr key={r.seq}>
-                <td>{r.seq}</td>
-                <td>{formatDate(r.on, lang)}</td>
-                <td>{data.employee(r.by).name[lang]}</td>
-                <td>{say(r.feed === "demo" ? "demo.name" : "live.name")}</td>
-                <td>{r.received}</td><td>{r.added}</td>
-                <td>{r.duplicates}</td>
-                <td>{say(r.error === "" ? "res.ok" : "res.fail")}</td>
-              </tr>))}
-            </tbody>
-          </table>
-        </div>)}
-    </section>
+    <div className={f.full} data-static="">
+      <Card as="section" labelledBy={titleId} pad="md">
+        <SectionHeader id={titleId} title={say("log")} />
+        {rows.length === 0 ? <Empty compact title={say("log.none")} /> : (
+          <div className={f.scroll} role="region" tabIndex={0}
+            aria-label={say("log")}>
+            <table className={f.table}>
+              <thead><tr>
+                {(["n", "when", "by", "feed", "received", "new", "skipped",
+                  "result"] as const).map((k) => (
+                  <th key={k} scope="col">{say(`col.${k}` as WordKey)}</th>))}
+              </tr></thead>
+              <tbody>{rows.map((r) => (
+                <tr key={r.seq}>
+                  <td>{r.seq}</td>
+                  <td>{formatDate(r.on, lang)}</td>
+                  <td>{data.employee(r.by).name[lang]}</td>
+                  <td>{say(r.feed === "demo" ? "demo.name" : "live.name")}</td>
+                  <td>{r.received}</td><td>{r.added}</td>
+                  <td>{r.duplicates}</td>
+                  <td>{say(r.error === "" ? "res.ok" : "res.fail")}</td>
+                </tr>))}
+              </tbody>
+            </table>
+          </div>)}
+        <div className={f.foot}>
+          <p className={f.note}>{p.recon}</p>
+          <a className={f.link} href={p.link}>{p.linkText}</a>
+        </div>
+      </Card>
+    </div>
   );
 }
 
@@ -146,20 +170,20 @@ export function FeedPage() {
   return (
     <Page>
       <PageHead title={say("title")} lede={say("lede")} />
-      {!api.canRead && <p className={l.note}>
-        {say(api.locked ? "locked" : "only.hr")}</p>}
-      <FeedCard f={api.demo} account={api.account}
-        matched={api.matched} canRead={api.canRead}
-        onRead={() => read("demo")}
-        onExplain={(fig) => setOpen({ feed: "demo", fig })} />
-      <FeedCard f={api.live} account={api.account} matched={0}
-        canRead={api.canRead}
-        onRead={() => read("live")}
-        onExplain={(fig) => setOpen({ feed: "live", fig })} />
-      <Log log={api.log} />
-      <p className={l.note}>{say("recon.note")}</p>
-      <a className={s.link} href={periodHref(FEED_PERIOD)}>
-        {say("open.recon")}</a>
+      <div className={f.grid}>
+        {!api.canRead && <p className={`${f.note} ${f.full}`}>
+          {say(api.locked ? "locked" : "only.hr")}</p>}
+        <FeedCard f={api.demo} account={api.account}
+          matched={api.matched} canRead={api.canRead}
+          onRead={() => read("demo")}
+          onExplain={(fig) => setOpen({ feed: "demo", fig })} />
+        <FeedCard f={api.live} account={api.account} matched={0}
+          canRead={api.canRead}
+          onRead={() => read("live")}
+          onExplain={(fig) => setOpen({ feed: "live", fig })} />
+        <Log log={api.log} recon={say("recon.note")}
+          link={periodHref(FEED_PERIOD)} linkText={say("open.recon")} />
+      </div>
       <Drawer open={open !== null} onClose={() => setOpen(null)}
         title={open === null ? "" : say("x.title",
           { feed: name, figure: say(figWord(open.fig)) })}>
@@ -169,10 +193,10 @@ export function FeedPage() {
             <p><strong>{say(figWord(open.fig))}:</strong>{" "}
               {value(say, lang, shown, open.fig,
                 open.feed === "demo" ? api.matched : 0)}</p>
-            <h3 className={l.h2}>{say("x.reads")}</h3>
+            <h3 className={f.h3}>{say("x.reads")}</h3>
             {behind(shown, open.fig).length === 0
-              ? <p className={l.note}>{say("x.noReads")}</p>
-              : <ul className={s.reads}>{behind(shown, open.fig).map((p) => (
+              ? <p className={f.note}>{say("x.noReads")}</p>
+              : <ul className={f.reads}>{behind(shown, open.fig).map((p) => (
                 <li key={p.seq}>{readLine(say, lang, p)}</li>))}</ul>}
           </>)}
       </Drawer>
