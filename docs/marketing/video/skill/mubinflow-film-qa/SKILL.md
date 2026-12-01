@@ -78,3 +78,13 @@ prove and what needs his ear or eye.
 
 A small catalogued library used consistently, not a new noise for each cut; every sound edge-faded, levelled,
 previewed as a spectrogram, with its source and licence logged.
+
+## Brand pronunciation (owner decision, 1 Dec 2026)
+
+The name is said **MUE-bin Flow**: first syllable as in "mew", then "bin", then "flow". On screen it is always
+written "MubinFlow". In every voice script give the line a `say` field with the name spelled "Mewbin Flow"
+(`scripts/tts90.py` speaks `say` and times against `text`). Measured with the Kokoro voice: both spellings
+produce the phonemes `mjˈuːbɪn flˈoʊ`, so the `say` field pins the reading rather than changing it. Do not use
+"Myoobin" (read as "my-oo-bin") or "Mew-bin" (stresses both syllables). The speech recogniser writes the name
+as "Mubinflow", "MooBinFlow" or "Move and flow"; that is its spelling, not the voice. The check is the phoneme
+string, printed with `Kokoro(...).tokenizer.phonemize(line, "en-us")`, plus a listen.
