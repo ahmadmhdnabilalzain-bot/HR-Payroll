@@ -41,3 +41,16 @@ test("pos: discounts-waiting says so when none wait, and does not sit dead",
       "No one has asked for a discount above their limit." }).first())
       .toBeVisible();
   });
+
+test("intake: a scan from an unknown sender can be filed", async ({ page }) => {
+  await signIn(page, "hr");
+  await open(page, "#/people/verify/intake");
+  // The unfiled scan has no record page, so its one action opens the
+  // sheet that takes a document in. It used to be a dead row (W1b,
+  // known list item 7; the CARRIED exemption for scan-0412 is gone).
+  const row = page.locator("main li, main tr", { hasText: "scan-0412" })
+    .first();
+  await expect(row).toBeVisible();
+  await row.getByRole("button", { name: "File it" }).click();
+  await expect(page.getByRole("dialog").first()).toBeVisible();
+});

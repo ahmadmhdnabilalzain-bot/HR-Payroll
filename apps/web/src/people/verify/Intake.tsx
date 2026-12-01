@@ -49,7 +49,14 @@ export function Intake() {
             : `, ${r.time}`}` },
           { key: "b", label: V.receivedBy,
             render: (r) => nameOf(r.receivedBy) },
-          { key: "t", label: V.filedTo, render: (r) => r.filedTo },
+          // A scan from an unknown sender has no record yet: its one
+          // action is to file it, which opens the sheet that takes a
+          // document in (W1b, known list item 7).
+          { key: "t", label: V.filedTo, render: (r) => r.employeeId ===
+            null ? (
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setSheet(true)}>{V.fileIt}</button>
+            ) : r.filedTo },
         ]}
         empty={V.intakeEmpty}
         actions={(
