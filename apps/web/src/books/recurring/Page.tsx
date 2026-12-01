@@ -13,7 +13,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Page, useAcct } from "../../ledger/bits";
 import { maySee } from "../../ledger/LedgerView";
 import { useSay as useLedgerSay, whyWord } from "../../ledger/words";
-import { Status } from "../../ui/Status";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
@@ -27,11 +28,18 @@ import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
 import { useSay, whyKey, type Say } from "./words";
 import s from "../../ledger/ledger.module.css";
+import css from "./recurring-page.module.css";
 
-const TONE = { active: "done", paused: "check", ended: "neutral" } as const;
+const TONE: Record<RecurState["status"], KitTone> = {
+  active: "positive", paused: "attention", ended: "neutral",
+};
 
-/** One template: what it is, when it is next due, and what to do. */
-function Card(p: { x: RecurState; books: BooksApi; say: Say;
+/** A button: the ledger's button class, the page's 44 px target. */
+const action = (kind: string | undefined): string =>
+  `${b.btn} ${kind ?? ""} ${css.action}`;
+
+/** One template row: what it is, when it is next due, and what to do. */
+function Template(p: { x: RecurState; books: BooksApi; say: Say;
   mayAct: boolean }) {
   const { x, books, say } = p;
   const t: RecurTemplate = x.template;
@@ -52,36 +60,37 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
     { kind, templateId: t.id, by: books.api.me, on: books.api.today }) ===
     null;
   return (
-    <li className={s.item}>
-      <span className={s.itemMain}>
-        <strong>{t.name}</strong>
-        <span className={s.note}>{say(`freq.${t.frequency}`)}.{" "}
+    <li className={css.row}>
+      <span className={css.main}>
+        <strong className={css.name}>{t.name}</strong>
+        <span className={css.note}>{say(`freq.${t.frequency}`)}.{" "}
           {t.dayRule === "last" ? say("day.last")
             : say("day.n", { n: t.dayRule })}.{" "}
           {t.end === null ? say("from", { start: t.start })
             : say("fromTo", { start: t.start, end: t.end })}</span>
-        <span className={s.note}>{say("next")}: {next === null
+        <span className={css.note}>{say("next")}: {next === null
           ? say("nextNone") : (
             <Explainable explanation={recurExplain(t, next, say, acct,
               dateText)}>
               {say("nextRow", { period: next, date: dateText })}
             </Explainable>)}</span>
-        <span className={s.note}>{say("amount")}:{" "}
+        <span className={css.note}>{say("amount")}:{" "}
           <Money value={fils(recurTotal(t))} size="sm" tween={false} />
           {". "}{say("runs")}: {x.ran.size}</span>
       </span>
-      <Status tone={TONE[x.status]}>{say(`status.${x.status}`)}</Status>
-      <span className={s.acts}>
+      <StatusChip tone={TONE[x.status]}>
+        {say(`status.${x.status}`)}</StatusChip>
+      <span className={css.acts}>
         {may("recurring-pause") && (
-          <button type="button" className={`${b.btn} ${b.secondary}`}
+          <button type="button" className={action(b.secondary)}
             onClick={() => step("recurring-pause", "paused")}>
             {say("pause")}</button>)}
         {may("recurring-resume") && (
-          <button type="button" className={`${b.btn} ${b.secondary}`}
+          <button type="button" className={action(b.secondary)}
             onClick={() => step("recurring-resume", "resumed")}>
             {say("resume")}</button>)}
         {may("recurring-end") && (
-          <button type="button" className={`${b.btn} ${b.quiet}`}
+          <button type="button" className={action(b.quiet)}
             onClick={() => {
               if (window.confirm(say("confirmEnd"))) {
                 step("recurring-end", "ended");
@@ -124,29 +133,38 @@ function List() {
   return (
     <Page>
       <PageHead title={say("title")} lede={say("lede")} />
-      {!mayAct && <p className={s.note}>{say("onlySeat")}</p>}
-      <section className={s.card} aria-label={say("title")}>
-        <div className={s.acts}>
-          {mayAct && (
-            <a className={`${b.btn} ${b.secondary}`}
-              href={hrefOf("books", "recurring", "new")}>{say("new")}</a>)}
-          {mayAct && (
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={due.length === 0} onClick={run}>
-              {say("runDue")}</button>)}
-        </div>
-        {due.length === 0 ? <Empty compact title={say("nothingDue")} />
-          : <p className={s.note} role="status">{say("dueCount",
-            { n: due.length })}</p>}
-        {notes.map((n) => (<p key={n} className={s.alert} role="alert">
-          {n}</p>))}
-        {states.length === 0 ? <Empty compact title={say("none")} /> : (
-          <ul className={s.list}>
-            {states.map((x) => (
-              <Card key={x.template.id} x={x} books={books} say={say}
-                mayAct={mayAct} />))}
-          </ul>)}
-      </section>
+      <div className={css.grid}>
+        <Card as="section" labelledBy="recurring-title" pad="md"
+          ariaLabel={say("title")} className={css.block}>
+          <SectionHeader id="recurring-title" level={2}
+            title={say("title")} />
+          <div className={css.body}>
+            {!mayAct && <p className={css.note}>{say("onlySeat")}</p>}
+            <div className={css.acts}>
+              {mayAct && (
+                <a className={`${b.btn} ${b.secondary} ${css.action}`}
+                  href={hrefOf("books", "recurring", "new")}>
+                  {say("new")}</a>)}
+              {mayAct && (
+                <button type="button"
+                  className={`${b.btn} ${b.primary} ${css.action}`}
+                  disabled={due.length === 0} onClick={run}>
+                  {say("runDue")}</button>)}
+            </div>
+            {due.length === 0 ? <Empty compact title={say("nothingDue")} />
+              : <p className={css.note} role="status">{say("dueCount",
+                { n: due.length })}</p>}
+            {notes.map((n) => (<p key={n} className={s.alert}
+              role="alert">{n}</p>))}
+            {states.length === 0 ? <Empty compact title={say("none")} /> : (
+              <ul className={css.list}>
+                {states.map((x) => (
+                  <Template key={x.template.id} x={x} books={books} say={say}
+                    mayAct={mayAct} />))}
+              </ul>)}
+          </div>
+        </Card>
+      </div>
       <PageFoot />
     </Page>
   );

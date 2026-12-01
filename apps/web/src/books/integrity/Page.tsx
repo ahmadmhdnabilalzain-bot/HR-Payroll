@@ -9,6 +9,7 @@ import b from "../../ui/button.module.css";
 import { RowLink } from "../../ui/RowLink";
 import { Outside } from "../../shell/Outside";
 import { useToast } from "../../ui/Toast";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty, Loading, ReportPage, type Cell } from "../../ui/templates";
 import { useBooks } from "../api";
 import { checkExplain, figureExplain } from "./explain";
@@ -16,6 +17,7 @@ import { countsOf, dueOf, runIntegrity, runsOf } from "./model";
 import { whyNotIntegrity } from "./rules";
 import { checkWord, useSay, whyWord, type Say } from "./words";
 import s from "../../ledger/ledger.module.css";
+import ip from "./integrity-page.module.css";
 
 const FREQ: readonly IntegrityFrequency[] = ["off", "daily", "weekly",
   "monthly"];
@@ -77,7 +79,8 @@ function Body() {
         explanation: figureExplain(r, period, say) }}
       chart={(
         <>
-          <section className={s.card} aria-label={say("run")}>
+          <Card as="section" ariaLabel={say("run")} pad="md"
+            className={ip.body}>
             <p className={s.note}>{say("lede")}</p>
             <p className={s.note}>{say("checked", {
               n: formatNumber(r.checked, lang) })}</p>
@@ -88,10 +91,11 @@ function Body() {
               <button type="button" className={`${b.btn} ${b.primary}`}
                 disabled={!mayAct} onClick={run}>{say("run")}</button>
             </div>
-          </section>
+          </Card>
           <Findings r={r} links={links} say={say} num={num} />
-          <section className={s.card} aria-label={say("schedule.title")}>
-            <h2 className={s.h2}>{say("schedule.title")}</h2>
+          <Card as="section" ariaLabel={say("schedule.title")} pad="md"
+            className={ip.body}>
+            <SectionHeader title={say("schedule.title")} />
             {due.due && <p className={s.alert} role="status">
               {say("schedule.due")}</p>}
             <div className={s.field}>
@@ -107,10 +111,10 @@ function Body() {
             {due.nextDue !== null && <p className={s.note}>
               {say("schedule.next", { date: date(due.nextDue) })}</p>}
             <p className={s.note}>{say("schedule.demo")}</p>
-          </section>
-          <section className={s.card} aria-label={say("history.title")}
-            data-static="">
-            <h2 className={s.h2}>{say("history.title")}</h2>
+          </Card>
+          <Card as="section" ariaLabel={say("history.title")} pad="md"
+            informational className={ip.body}>
+            <SectionHeader title={say("history.title")} />
             {runs.length === 0
               ? <Empty compact title={say("history.none")} /> : (
               <ul className={s.list}>
@@ -122,7 +126,7 @@ function Body() {
                 ))}
               </ul>
             )}
-          </section>
+          </Card>
         </>
       )}
       columns={[{ label: say("col.check") }, { label: say("col.result") },
@@ -148,9 +152,9 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
   links: readonly Link[]; say: Say; num: (id: string) => string }) {
   const { r, links, say, num } = p;
   return (
-    <section className={s.card} aria-label={say("findings.title")}
-      {...(r.findings.length === 0 ? { "data-static": "" } : {})}>
-      <h2 className={s.h2}>{say("findings.title")}</h2>
+    <Card as="section" ariaLabel={say("findings.title")} pad="md"
+      informational={r.findings.length === 0} className={ip.body}>
+      <SectionHeader title={say("findings.title")} />
       {r.findings.length === 0
         ? <Empty compact title={say("findings.none")} /> : (
         <ul className={s.list}>
@@ -173,7 +177,7 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
           })}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
 

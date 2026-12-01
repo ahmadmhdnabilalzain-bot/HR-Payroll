@@ -1,0 +1,7 @@
+/* Integrity: the stack inside each card of the chart slot. */
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}

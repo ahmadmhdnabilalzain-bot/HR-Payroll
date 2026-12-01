@@ -4,17 +4,19 @@ import { XML_LIMITS } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
 import { amountsHidden } from "../../ui/mask";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { usePay } from "../../payables/usePay";
 import s from "../../payables/payables.module.css";
 import { useBooks } from "../api";
 import type { BooksDraftEvent } from "../types";
-import { ReadView, CheckView } from "./Result";
+import { EinBlock, EinPanel, ReadView, CheckView } from "./Result";
 import { planImport, readFile, type ReadResult } from "./read";
 import { whyNotEinvoice } from "./rules";
 import { DEMO_FILE, DEMO_FILE_NEW, DEMO_NAME, DEMO_NAME_NEW }
   from "./samples";
 import { hasWord, useSay, type WordKey } from "./words";
+import c from "./einvoice-page.module.css";
 
 /** `#/books/import`: a structured invoice file read into a draft bill. */
 export function EinvoicePage(_p: { rest: string[] }) {
@@ -81,49 +83,53 @@ export function EinvoicePage(_p: { rest: string[] }) {
       <PageHead title={say("title")} />
       <p className={s.muted}>{say("lede")}</p>
       <p className={s.muted}>{say("limits")}</p>
-      <div className={s.form}>
-        <label className={s.field}>{say("file.label")}
-          <input type="file" accept=".xml,text/xml,application/xml"
-            onChange={(e) => { void pick(e.target.files?.[0]);
-              e.target.value = ""; }} /></label>
-        {hidden ? <p className={s.honest}>{say("hidden.note")}</p> : (
-          <label className={s.field}>{say("paste.label")}
-            <textarea value={text} dir="ltr" rows={6}
-              onChange={(e) => setText(e.target.value)} /></label>)}
-        {text !== "" && <p className={s.muted}>{say("loaded",
-          { name, size: text.length })}</p>}
-        <label className={s.field}>{say("name.label")}
-          <input value={name} dir="ltr"
-            onChange={(e) => setName(e.target.value)} /></label>
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => load(text, name)}>{say("read")}</button>
-          {res !== null && <button type="button"
-            className={`${b.btn} ${b.quiet}`} onClick={reset}>
-            {say("clear")}</button>}
+      <EinPanel>
+        <div className={s.form}>
+          <label className={s.field}>{say("file.label")}
+            <input type="file" accept=".xml,text/xml,application/xml"
+              onChange={(e) => { void pick(e.target.files?.[0]);
+                e.target.value = ""; }} /></label>
+          {hidden ? <p className={s.honest}>{say("hidden.note")}</p> : (
+            <label className={s.field}>{say("paste.label")}
+              <textarea value={text} dir="ltr" rows={6}
+                onChange={(e) => setText(e.target.value)} /></label>)}
+          {text !== "" && <p className={s.muted}>{say("loaded",
+            { name, size: text.length })}</p>}
+          <label className={s.field}>{say("name.label")}
+            <input value={name} dir="ltr"
+              onChange={(e) => setName(e.target.value)} /></label>
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => load(text, name)}>{say("read")}</button>
+            {res !== null && <button type="button"
+              className={`${b.btn} ${b.quiet}`} onClick={reset}>
+              {say("clear")}</button>}
+          </div>
         </div>
-      </div>
-      <h2 className={s.h2}>{say("demo.title")}</h2>
-      <p className={s.muted}>{say("demo.note")}</p>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => load(DEMO_FILE, DEMO_NAME)}>
-          {say("demo.known")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => load(DEMO_FILE_NEW, DEMO_NAME_NEW)}>
-          {say("demo.new")}</button>
-      </div>
+      </EinPanel>
+      <EinBlock title={say("demo.title")}>
+        <p className={s.muted}>{say("demo.note")}</p>
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => load(DEMO_FILE, DEMO_NAME)}>
+            {say("demo.known")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => load(DEMO_FILE_NEW, DEMO_NAME_NEW)}>
+            {say("demo.new")}</button>
+        </div>
+      </EinBlock>
       {refusal !== null && (
-        <section role="alert" className={s.note}>
-          <h2 className={s.h2}>{say("refuse.title")}</h2>
-          <p>{say(`refuse.${refusal.code}` as WordKey, {
-            cur: refusal.detail,
-            field: hasWord(`field.${refusal.detail}`)
-              ? say(`field.${refusal.detail}` as WordKey) : "" })}</p>
-          {refusal.code === "FOREIGN_CURRENCY" && (
-            <p><a href={hrefOf("books", "payables")}>
-              {say("refuse.link")}</a></p>)}
-        </section>)}
+        <div role="alert" className={c.live}>
+          <EinBlock title={say("refuse.title")}>
+            <p>{say(`refuse.${refusal.code}` as WordKey, {
+              cur: refusal.detail,
+              field: hasWord(`field.${refusal.detail}`)
+                ? say(`field.${refusal.detail}` as WordKey) : "" })}</p>
+            {refusal.code === "FOREIGN_CURRENCY" && (
+              <p><a href={hrefOf("books", "payables")}>
+                {say("refuse.link")}</a></p>)}
+          </EinBlock>
+        </div>)}
       {r !== null && plan !== null && (
         <>
           {done === null && <ReadView r={r} pay={pay} say={say}
@@ -131,7 +137,7 @@ export function EinvoicePage(_p: { rest: string[] }) {
           {done === null && <CheckView r={r} plan={plan} pay={pay}
             say={say} apply={apply} setApply={setApply} />}
           {done === null ? (
-            <>
+            <EinPanel>
               {!pay.allowed && <p className={s.error} role="alert">
                 {say("add.noaccess")}</p>}
               {pay.allowed && !plan.ok && <p className={s.error}
@@ -143,13 +149,17 @@ export function EinvoicePage(_p: { rest: string[] }) {
                   disabled={!pay.allowed || !plan.ok}
                   onClick={addDraft}>{say("add")}</button>
               </div>
-            </>
+            </EinPanel>
           ) : (
-            <section role="status" className={s.note}>
-              <p>{say("added")}</p>
-              <p><a href={hrefOf("payables", "bills", done)}>
-                {say("added.open")}</a></p>
-            </section>)}
+            <div role="status" className={c.live}>
+              <Card as="section" pad="md">
+                <div className={c.body}>
+                  <p>{say("added")}</p>
+                  <p><a href={hrefOf("payables", "bills", done)}>
+                    {say("added.open")}</a></p>
+                </div>
+              </Card>
+            </div>)}
         </>)}
     </div>
   );

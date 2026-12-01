@@ -302,9 +302,10 @@ function Summary(q: { person: Person }) {
 
 /** A titled block: a card, its title row, then its list or text. */
 function Section(q: { id: string; title: string; end?: ReactNode;
-  children: ReactNode }) {
+  children: ReactNode; container?: boolean; informational?: boolean }) {
   return (
     <Card as="section" labelledBy={q.id} pad="none" variant="flat"
+      container={q.container} informational={q.informational}
       className={s.sectionCard}>
       <SectionHeader level={2} id={q.id} title={q.title}
         action={q.end} className={s.head} />
@@ -318,7 +319,7 @@ function Contact(q: { person: Person }) {
   const { t } = useLocale();
   const x = q.person;
   return (
-    <Section id="contact-title" title={t("people.contact")}>
+    <Section id="contact-title" title={t("people.contact")} container>
       <dl className={s.group}>
         <Fact label={t("people.email")}>
           <span className={s.email}>{x.email}</span>
@@ -360,7 +361,7 @@ function DocsStatus(q: { person: Person }) {
   const { data } = useDemo();
   const docs = data.people.documentsOf(q.person.id);
   return (
-    <Section id="docs-card-title"
+    <Section id="docs-card-title" informational
       title={t("swPeopleRest.profileViewDocuments")}>
       {docs.length === 0 ? (
         <p className={p.empty}>{t("people.noDocuments")}</p>
@@ -397,7 +398,7 @@ function Employment(q: { person: Person }) {
   const approver = data.people.person(x.approverId);
   const seeApprover = approver !== null && canSee(data, state, approver.id);
   return (
-    <Section id="emp-title" title={t("people.employment")}>
+    <Section id="emp-title" title={t("people.employment")} container>
       <dl className={s.group}>
         <Fact label={t("people.staffNumber")}>
           <span className="tabular">{x.number}</span>

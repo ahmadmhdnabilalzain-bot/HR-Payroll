@@ -1,0 +1,6 @@
+/* Recruiting reports: each headline figure sits on a kit card. The
+   figure and its label stack in the order the page always had. */
+.figure {
+  display: grid;
+  gap: 2px;
+}

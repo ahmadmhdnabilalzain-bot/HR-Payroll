@@ -6,6 +6,7 @@ import type { Explanation } from "../../components/explain/types";
 import { useDemo } from "../../demo/state";
 import { useToast } from "../../ui/Toast";
 import { Money } from "../../ui/Money";
+import { Card } from "../../ui/kit";
 import { amountsHidden } from "../../ui/mask";
 import { useBooks } from "../api";
 import type { BooksStep } from "../types";
@@ -69,43 +70,46 @@ export function Working(p: { conv: PayxConversion; cur: string;
   vat: bigint; names: readonly string[]; say: Say; rate: string }) {
   const { conv, say } = p;
   return (
-    <div role="region" tabIndex={0} aria-label={say("work.title")}>
-      <table className={s.table}>
-        <thead>
-          <tr>
-            <th scope="col">{say("work.line")}</th>
-            <th scope="col">{say("work.foreign")}</th>
-            <th scope="col">{say("work.rate")}</th>
-            <th scope="col">{say("work.aed")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {conv.lines.map((l, i) => (
-            <tr key={l.id}>
-              <th scope="row">{p.names[i] ?? i + 1}</th>
-              <td><Foreign minor={l.foreign} cur={p.cur} /></td>
-              <td dir="ltr" className="tabular">{p.rate}</td>
-              <td><Money value={fils(l.aed)} size="sm" tween={false} /></td>
-            </tr>))}
-          <tr>
-            <th scope="row">{say("work.vat")}</th>
-            <td />
-            <td />
-            <td><Money value={fils(p.vat)} size="sm" tween={false} /></td>
-          </tr>
-          <tr>
-            <th scope="row">{say("work.total")}</th>
-            <td><Foreign minor={conv.foreignTotal} cur={p.cur} /></td>
-            <td />
-            <td><Money value={fils(conv.aedTotal + p.vat)} size="sm"
-              tween={false} /></td>
-          </tr>
-        </tbody>
-      </table>
-      <p className={s.note}>{conv.difference === 0n ? say("work.exact")
-        : say("work.tie", { line: p.names[conv.lines.findIndex((l) =>
-          l.id === conv.adjustedId)] ?? "" })}</p>
-    </div>
+    <Card as="section" variant="flat" pad="md"
+      ariaLabel={say("work.title")}>
+      <div role="region" tabIndex={0} aria-label={say("work.title")}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">{say("work.line")}</th>
+              <th scope="col">{say("work.foreign")}</th>
+              <th scope="col">{say("work.rate")}</th>
+              <th scope="col">{say("work.aed")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {conv.lines.map((l, i) => (
+              <tr key={l.id}>
+                <th scope="row">{p.names[i] ?? i + 1}</th>
+                <td><Foreign minor={l.foreign} cur={p.cur} /></td>
+                <td dir="ltr" className="tabular">{p.rate}</td>
+                <td><Money value={fils(l.aed)} size="sm" tween={false} /></td>
+              </tr>))}
+            <tr>
+              <th scope="row">{say("work.vat")}</th>
+              <td />
+              <td />
+              <td><Money value={fils(p.vat)} size="sm" tween={false} /></td>
+            </tr>
+            <tr>
+              <th scope="row">{say("work.total")}</th>
+              <td><Foreign minor={conv.foreignTotal} cur={p.cur} /></td>
+              <td />
+              <td><Money value={fils(conv.aedTotal + p.vat)} size="sm"
+                tween={false} /></td>
+            </tr>
+          </tbody>
+        </table>
+        <p className={s.note}>{conv.difference === 0n ? say("work.exact")
+          : say("work.tie", { line: p.names[conv.lines.findIndex((l) =>
+            l.id === conv.adjustedId)] ?? "" })}</p>
+      </div>
+    </Card>
   );
 }
 

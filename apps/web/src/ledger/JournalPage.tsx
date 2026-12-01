@@ -1,13 +1,14 @@
 import { fils } from "@payroll/engine";
 import { useState } from "react";
-import { hrefOf } from "../demo/route";
+import { hrefOf, navigate } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
-import { useToast } from "../ui/Toast";
 import { KeyValues, PageFoot, PageHead, ReportPage }
   from "../ui/templates";
+import { useToast } from "../ui/Toast";
 import { cell, Page, sourceWord, stateWord, useAcct, WhyLine }
   from "./bits";
 import { DraftActions } from "./Decide";
@@ -16,6 +17,7 @@ import { useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
 import type { Journal } from "./derive";
+import jp from "./journal-pages.module.css";
 import s from "./ledger.module.css";
 
 const LIST = hrefOf("ledger", "journals");
@@ -43,23 +45,25 @@ function Reverse(p: { j: Journal; api: LedgerApi; say: Say }) {
     );
   }
   return (
-    <div className={s.field}>
-      <label htmlFor="reverse-why">{say("j.reverseWhy")}</label>
-      <textarea id="reverse-why" className={s.area} value={reason}
-        onChange={(e) => setReason(e.target.value)} />
-      <p className={s.note}>{say("j.reverseNote")}</p>
-      <div className={s.acts}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          disabled={why !== null} onClick={() => {
-            api.log({ kind: "reverse", of: j.id, reason });
-            toast.show(say("j.reversed"));
-            setOpen(false);
-          }}>{say("j.reverseGo")}</button>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => setOpen(false)}>{say("draft.cancel")}</button>
+    <Card as="div" variant="flat" pad="md">
+      <div className={s.field}>
+        <label htmlFor="reverse-why">{say("j.reverseWhy")}</label>
+        <textarea id="reverse-why" className={s.area} value={reason}
+          onChange={(e) => setReason(e.target.value)} />
+        <p className={s.note}>{say("j.reverseNote")}</p>
+        <div className={s.acts}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            disabled={why !== null} onClick={() => {
+              api.log({ kind: "reverse", of: j.id, reason });
+              toast.show(say("j.reversed"));
+              setOpen(false);
+            }}>{say("j.reverseGo")}</button>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => setOpen(false)}>{say("draft.cancel")}</button>
+        </div>
+        <WhyLine why={reason === "" ? null : why} say={say} />
       </div>
-      <WhyLine why={reason === "" ? null : why} say={say} />
-    </div>
+    </Card>
   );
 }
 
@@ -110,10 +114,12 @@ function Posted(p: { j: Journal; api: LedgerApi; before?: boolean }) {
       figure={{ label: say("col.amount"),
         value: <Money value={fils(j.total)} size="lg" tween={false} /> }}
       chart={(
-        <section className={s.card} aria-label={say("j.status")}>
-          <KeyValues items={facts} />
-          {!before && <Reverse j={j} api={api} say={say} />}
-        </section>)}
+        <Card as="section" ariaLabel={say("j.status")} pad="md">
+          <div className={jp.stack}>
+            <KeyValues items={facts} />
+            {!before && <Reverse j={j} api={api} say={say} />}
+          </div>
+        </Card>)}
       columns={[{ label: say("col.account") },
         { label: say("col.department") },
         { label: say("col.debit"), end: true, money: true },
@@ -155,12 +161,14 @@ function Draft(p: { seq: number; api: LedgerApi }) {
           ? say("draft.declinedBy", { note: decided.note })
           : say("draft.signed") }}
       chart={(
-        <section className={s.card} aria-label={say("draft.reason")}>
-          <KeyValues items={[{ label: say("j.reason"), value: j.reason },
-            { label: say("j.entry"), value: formatDate(j.date, lang) }]} />
-          {decided === undefined && <DraftActions seq={j.seq}
-            ledger={api} />}
-        </section>)}
+        <Card as="section" ariaLabel={say("draft.reason")} pad="md">
+          <div className={jp.stack}>
+            <KeyValues items={[{ label: say("j.reason"), value: j.reason },
+              { label: say("j.entry"), value: formatDate(j.date, lang) }]} />
+            {decided === undefined && <DraftActions seq={j.seq}
+              ledger={api} />}
+          </div>
+        </Card>)}
       columns={[{ label: say("col.account") }, { label: say("j.memo") },
         { label: say("col.debit"), end: true, money: true },
         { label: say("col.credit"), end: true, money: true }]}

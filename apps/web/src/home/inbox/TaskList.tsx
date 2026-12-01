@@ -6,14 +6,19 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Icon } from "../../ui/Icon";
 import { useToSign } from "../../people/esign/ToSignCard";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import { titleIn } from "./lang";
 import { inboxTasks, type InboxTask, type TaskTone } from "./model";
-import tl from "../TextLink.module.css";
-import s from "./inbox.module.css";
+import s from "./inbox-pages.module.css";
 
 export const TONE_KEY: Record<TaskTone, MessageKey> = {
   overdue: "inbox.toneOverdue", soon: "inbox.toneSoon",
   later: "inbox.toneLater", done: "inbox.toneDone" };
+
+/** The kit tone of each status word: overdue asks for attention. */
+export const TASK_KIT: Record<TaskTone, KitTone> = {
+  overdue: "attention", soon: "info", later: "neutral", done: "positive" };
 
 /** Mark done (with undo in the toast), or undo one marked here. */
 export function TaskAction(p: { task: InboxTask }) {
@@ -50,11 +55,12 @@ export function TaskStatus(p: { tone: TaskTone }) {
   const { t } = useLocale();
   const word = t(TONE_KEY[p.tone]);
   if (p.tone === "done") {
-    return <span className={s.status} data-tone={p.tone}>{word}</span>;
+    return <StatusChip tone={TASK_KIT[p.tone]} quiet>{word}</StatusChip>;
   }
   return (
-    <a className={`${s.status} ${tl.link}`} data-tone={p.tone}
-      href={hrefOf("home", "tasks", p.tone)}>{word}</a>
+    <a className={s.statusLink} href={hrefOf("home", "tasks", p.tone)}>
+      <StatusChip tone={TASK_KIT[p.tone]} quiet>{word}</StatusChip>
+    </a>
   );
 }
 
@@ -73,8 +79,7 @@ function TaskRow(p: { task: InboxTask }) {
   const x = p.task;
   const { lang } = useLocale();
   return (
-    <li className={`${s.row} ${s.linkRow} ${s.stretch}`}
-      data-done={x.done}>
+    <li className={`${s.row} ${s.rowLink}`} data-done={x.done}>
       <div className={s.main}>
         <a className={`${s.what} ${s.stretched}`}
           href={x.href}>{titleIn(x, lang)}</a>
@@ -103,35 +108,33 @@ export function TaskList(p: { limit: number }) {
   const shown = open.slice(0, p.limit);
   const sign = useToSign();
   return (
-    <section className={`${s.panel} ${s.todo}`}
-      aria-labelledby="todo-title">
-      <header className={s.head}>
-        <h2 id="todo-title" className={s.title}>{t("inbox.todo")}</h2>
-        {all.length > shown.length && (
+    <Card as="section" labelledBy="todo-title" pad="md">
+      <SectionHeader id="todo-title" title={t("inbox.todo")}
+        action={all.length > shown.length ? (
           <a className={s.more} href={hrefOf("home", "tasks")}>
             {t("inbox.allTasks")}
           </a>
-        )}
-      </header>
+        ) : undefined} />
       {shown.length === 0 && sign.n === 0
         ? <p className={s.empty}>{t("inbox.tasksEmpty")}</p>
         : (
           <ul className={s.list}>
             {sign.n > 0 && (
-              <li className={s.row}>
-                <a className={s.signRow} href={sign.href}>
-                  <span className={s.main}>
-                    <span className={s.what}>
-                      {t("inbox.signDocs", { count: sign.n })}</span>
-                    <span className={s.meta}>{t("inbox.signWait")}</span>
-                  </span>
+              <li className={`${s.row} ${s.rowLink}`}>
+                <div className={s.main}>
+                  <a className={`${s.what} ${s.stretched}`} href={sign.href}>
+                    {t("inbox.signDocs", { count: sign.n })}
+                  </a>
+                  <span className={s.meta}>{t("inbox.signWait")}</span>
+                </div>
+                <span className={s.over}>
                   <Icon name="chevronEnd" size={18} />
-                </a>
+                </span>
               </li>
             )}
             {shown.map((x) => <TaskRow key={x.id} task={x} />)}
           </ul>
         )}
-    </section>
+    </Card>
   );
 }

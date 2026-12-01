@@ -2,12 +2,14 @@ import { hrefOf } from "../demo/route";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../ui/Status";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { matrixOf, type MatrixRow } from "./matrix";
 import { useLedger } from "./sources";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "./ledger.module.css";
+import m from "./matrix-pages.module.css";
 
 /** The word for where a row's event stands now. */
 function Standing(p: { row: MatrixRow; say: Say; standing:
@@ -41,7 +43,8 @@ export function MatrixPage() {
         state={{ word: say("m.state", { n: rows.length }) }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
-      <section className={s.card} aria-label={say("m.title")}>
+      <Card as="section" pad="md" className={m.body}
+        ariaLabel={say("m.title")}>
         <table className={s.table}>
           <thead>
             <tr>
@@ -87,7 +90,7 @@ export function MatrixPage() {
           : "m.modeB")}</p>
         <p className={s.note}>{say("m.claimNote")}</p>
         <p className={s.note}>{say("m.manual")}</p>
-      </section>
+      </Card>
       <PageFoot />
     </Page>
   );
