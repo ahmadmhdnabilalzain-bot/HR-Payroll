@@ -115,6 +115,23 @@ describe("the VAT return", () => {
     expect(r.boxes["2"]).toEqual({ amount: 0n, vat: 0n, adjustment: null });
   });
 
+  it("box 12 is the ledger's output VAT, and the documents agree (s3)", () => {
+    const v = vat(settled());
+    const say = sayIn("en");
+    const c: Ctx = { say, lang: "en", who: (id) => id, day: (x) => x,
+      period: "Q3" };
+    const box12 = vatLines(v).find((l) => l.box === "12")!;
+    const ex = lineExplain(v, box12, c);
+    const ledgerInput = ex.inputs.find((x) => x.label ===
+      say("in.output2310"));
+    expect(ledgerInput).toBeDefined();
+    expect(ledgerInput!.value).toMatchObject({ kind: "money",
+      fils: 27_722_000n });
+    expect(v.output).toEqual({ ledger: 27_722_000n, documents: 27_722_000n,
+      agrees: true });
+    expect(v.result.box12).toBe(v.output.ledger);
+  });
+
   it("explains every row with its rules, sources and statuses", () => {
     const say = sayIn("en");
     const c: Ctx = { say, lang: "en", who: (id) => id, day: (x) => x,

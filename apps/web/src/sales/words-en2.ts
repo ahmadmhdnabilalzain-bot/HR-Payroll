@@ -117,6 +117,7 @@ export const EN2 = {
   "ag.d30": "1 to 30 days", "ag.d60": "31 to 60 days",
   "ag.d90": "61 to 90 days", "ag.over90": "Over 90 days",
   "ag.total": "Total", "ag.all": "All customers",
+  "ag.register": "Sales register (fee income, no customer)",
   "ag.none": "No customer owes anything.",
   "ag.note": "Days past each invoice's due date. Open invoices from " +
     "before the ledger's window are listed as opening history.",

@@ -1,3 +1,4 @@
+import { SALES } from "../taxreturns/sales-register";
 import { keyOf, type Budget, type Row } from "./model";
 
 /**
@@ -59,9 +60,27 @@ const rowOf = (aed: number, month?: number): Row =>
   Array.from({ length: 12 }, (_, i) =>
     month === undefined || i === month - 1 ? aed * 100 : 0);
 
+/** The sales register's fee income in a 2026 month, net, in fils (the
+ * credit note subtracted). The company's budget for fee income covers it
+ * (the register is the company's fee income), so the variance against
+ * the register is inside the tolerance and no reason is asked (s3). */
+const registerNet = (month: number): number => {
+  const key = `2026-${String(month).padStart(2, "0")}`;
+  return SALES.filter((x) => x.date.slice(0, 7) === key).reduce((n, x) =>
+    n + (x.kind === "credit-note" ? -x.net : x.net), 0);
+};
+
+/** Company, 4010: the register's month plus the 17,000.00 a month the
+ * budget already held for other fee income. */
+const FEES_ROW: Row = Array.from({ length: 12 }, (_, i) =>
+  registerNet(i + 1) + 17_000 * 100);
+
 export const SEED_BUDGETS: readonly Budget[] = [{
   id: "bud-s1", year: 2026, version: 1, state: "signed-off",
-  cells: Object.fromEntries(SEED_MONTHLY.map(([cc, a, aed, month]) =>
-    [keyOf(cc, a), rowOf(aed, month)])),
+  cells: {
+    ...Object.fromEntries(SEED_MONTHLY.map(([cc, a, aed, month]) =>
+      [keyOf(cc, a), rowOf(aed, month)])),
+    [keyOf("Company", "4010")]: FEES_ROW,
+  },
   by: MAKER, on: "2026-01-05", submittedBy: MAKER, decidedBy: CHECKER,
   decidedOn: "2026-01-12", decideReason: "" }];

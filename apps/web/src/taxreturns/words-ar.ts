@@ -134,6 +134,7 @@ export const AR: Readonly<Record<string, string>> = {
   "ex.sum15": "يُطلب فقط حين تكون الخانة 14 دون الصفر. لا يُطلب في هذه " +
     "الفترة.",
   "in.docs": "المستندات",
+  "in.output2310": "ضريبة المخرجات في الحساب 2310 للفترة (دفتر الأستاذ)",
   "in.docsN": "{n} مستندات",
   "in.journals": "القيود",
   "in.journalsN": "{n} قيود",

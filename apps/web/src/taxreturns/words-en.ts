@@ -143,6 +143,7 @@ export const EN: Readonly<Record<string, string>> = {
   "ex.sum15": "Asked only when Box 14 is below zero. This period it is " +
     "not asked.",
   "in.docs": "Documents",
+  "in.output2310": "Output VAT in account 2310 for the period (the ledger)",
   "in.docsN": "{n} documents",
   "in.journals": "Journals",
   "in.journalsN": "{n} journals",

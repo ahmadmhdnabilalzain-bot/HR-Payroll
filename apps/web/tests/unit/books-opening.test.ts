@@ -96,7 +96,7 @@ describe("the books before the pay run is signed off", () => {
       open.map((_, i) => `OB-${String(i + 1).padStart(4, "0")}`));
     const reg = before.journals.filter((j) => isRegisterJournal(j.id));
     expect(reg.length).toBe(17);
-    expect(reg.every((j) => j.series === "SI" && j.source === "sales"))
+    expect(reg.every((j) => j.series === "SR" && j.source === "register"))
       .toBe(true);
     expect(before.journals.some((j) => j.source === "pay-run")).toBe(false);
     expect(before.exceptions).toEqual([]);
@@ -126,15 +126,14 @@ describe("the books before the pay run is signed off", () => {
 describe("each sub-ledger equals its control account, to the fil", () => {
   const js = before.journals;
 
-  it("aged receivables equal 1310 (AED 32,375.00)", () => {
+  it("aged receivables equal 1310 (AED 10,687,935.00, with the register)",
+    () => {
     const w = salesWorld(INITIAL.sales);
     const t = agedTotals(agedRows(w, AS_OF)).total;
-    expect(t).toBe(3_237_500);
-    // The register's 10,655,560.00 (gross, credit note off) is unpaid
-    // and has no customer ledger, so it sits in 1310 beside the aged
-    // invoices: 1310 is 10,687,935.00 (s3, decision D3).
-    expect(bal(js, "1310")).toBe(BigInt(t) + 1_065_556_000n);
-    expect(bal(js, "1310")).toBe(1_068_793_500n);
+    // The invoices (32,375.00) and the register's line (10,655,560.00,
+    // the credit note off) are both in the aged list (s3).
+    expect(t).toBe(1_068_793_500);
+    expect(bal(js, "1310")).toBe(BigInt(t));
   });
 
   it("the bills booked and not paid equal 2010 (AED 17,325.00)", () => {
@@ -353,12 +352,11 @@ describe("budget against actual reads plausibly (G5)", () => {
 
   it("before sign-off: mixed favourable and adverse company lines", () => {
     const ls = lines(before);
-    // The register's July to October fee income is now in 4010, so the
-    // YTD window runs from July: budget 68,000.00 (four months), actual
-    // 10,340,200.00 (was 53,000.00 and a 51,000.00 budget, s3 doc).
-    expect(fig(ls, "Company|4010")).toMatchObject({ budgetYtd: 6_800_000,
-      actualYtd: 1_034_020_000, varYtd: 1_027_220_000,
-      reading: "favourable" });
+    // The 4010 budget is the register's month plus 17,000.00: July to
+    // October budget 10,355,200.00 against 10,340,200.00 actual.
+    expect(fig(ls, "Company|4010")).toMatchObject({
+      budgetYtd: 1_035_520_000, actualYtd: 1_034_020_000,
+      varYtd: -1_500_000, reading: "adverse" });
     // Sep's bill and Oct's goods received not billed (PO-0002).
     expect(fig(ls, "Company|6110")).toMatchObject({ budgetYtd: 560_000,
       actualYtd: 524_000, varYtd: 36_000, reading: "favourable" });
@@ -409,8 +407,7 @@ describe("opening Budget against actual moves no Home count", () => {
     areas: ALL_AREAS.map((a) => a.count?.({ data: d, state: s }) ?? null) };
   };
 
-  it("only the register's fee income asks for a reason; no other line",
-    () => {
+  it("the seeded history asks for no reason, so no To-do appears", () => {
     const before0 = Object.fromEntries(ROLES.map((r) => [r, counts(r)]));
     expect(before0["gm"]!.tasks).toBe(9);
     expect(before0["hr"]!.waiting).toBe(4);
@@ -418,18 +415,19 @@ describe("opening Budget against actual moves no Home count", () => {
       // What the page works out when it is opened (useReport).
       const needing = neededKeys(askedLines(v.cells, before.journals, 2026,
         centres, payOk), 9, INITIAL.budgets.settings);
-      // 4010 is 1,027,220,000 over its budget: over the threshold, so
-      // the budget asks one reason for it. The seeded lines ask none.
-      expect(needing).toEqual(["Company|4010"]);
+      // The budget for 4010 covers the register's fee income (s3), so no
+      // line is outside its tolerance and no reason is asked.
+      expect(needing).toEqual([]);
       noteMissing(INITIAL.budgets, "2026-10", payOk, needing);
-      expect(missingCount(INITIAL.budgets, "2026-10", payOk)).toBe(1);
+      expect(missingCount(INITIAL.budgets, "2026-10", payOk)).toBe(0);
     }
     for (const r of ROLES) expect(counts(r), r).toEqual(before0[r]);
-    // The variances still show: the seeded lines are over the threshold.
+    // The variances still show on the lines, every one inside its
+    // tolerance (s3: 4010 covers the register), so none asks a reason.
     const shown = linesOf(v.cells, actualsOf(before.journals, 2026,
       centres), true);
-    expect(neededKeys(shown, 9, INITIAL.budgets.settings).length)
-      .toBeGreaterThan(0);
+    expect(shown.length).toBeGreaterThan(0);
+    expect(neededKeys(shown, 9, INITIAL.budgets.settings)).toEqual([]);
   });
 });
 

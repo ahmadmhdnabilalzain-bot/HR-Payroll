@@ -47,7 +47,7 @@ export function registerLines(r: Pick<Sale, "kind" | "net" | "vat">)
 export function registerPostings(rows: readonly Sale[] = SALES)
   : BooksPosting[] {
   return rows.map((r) => ({ id: `${REGISTER_PREFIX}${r.id}`,
-    date: r.date, by: "system", source: "sales", ruleId: "sales-register",
+    date: r.date, by: "system", source: "register", ruleId: "sales-register",
     history: true,
     detail: `${r.kind === "credit-note" ? "Credit note" : "Fee income"} ${
       r.id}`, lines: registerLines(r) }));

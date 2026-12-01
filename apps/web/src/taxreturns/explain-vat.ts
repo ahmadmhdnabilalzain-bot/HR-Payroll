@@ -134,9 +134,14 @@ export function lineExplain(v: VatView, l: VatLine, c: Ctx)
     result: { label: c.say(l.vat !== null ? "col.vat" : "col.amount"),
       value: head === null ? text(c.say(`st.${l.status}`))
         : money(head) },
-    inputs: l.portal ? [] : [{ label: c.say("in.docs"),
+    inputs: [...(l.portal ? [] : [{ label: c.say("in.docs"),
       value: count(docs.length, c.say("in.docsN", { n: docs.length })),
-      from: c.say(Number(l.box) >= 9 ? "from.bills" : "from.invoices") }],
+      from: c.say(Number(l.box) >= 9 ? "from.bills" : "from.invoices") }]),
+    // Box 12 is the output VAT the ledger holds in 2310 for the period;
+    // the return is ready only when the documents agree with it (s3).
+    ...(l.box === "12" ? [{ label: c.say("in.output2310"),
+      value: money(fils(v.output.ledger)), from: c.say("from.ledger") }]
+      : [])],
     rules: t === undefined ? [] : rulesOf(t.rules, VAT_PACKS,
       v.period.end, c.say, c.lang),
     steps: stepsOf(v, l, c),

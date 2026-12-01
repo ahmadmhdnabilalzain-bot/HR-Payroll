@@ -115,6 +115,15 @@ describe("actuals come from the ledger and match its books", () => {
   const ledger = ledgerOf(s);
   const centres = new Set(costCentres(d).map((c) => c.key));
   const act = actualsOf(ledger.journals, 2026, centres);
+/** The actuals with 3,000.00 more posted to Company 6120 in October. */
+function overspent(a: Map<string, number[]>): Map<string, number[]> {
+  const out = new Map(a);
+  const k = keyOf("Company", "6120");
+  const row = [...(a.get(k) ?? Array.from({ length: 12 }, () => 0))];
+  row[9] = (row[9] ?? 0) + 300_000;
+  out.set(k, row);
+  return out;
+}
 
   it("the ledger has posted journals to read", () => {
     expect(ledger.journals.length).toBeGreaterThan(0);
@@ -156,9 +165,16 @@ describe("actuals come from the ledger and match its books", () => {
     const none = linesOf(b.cells, new Map(), true);
     const set = INITIAL.budgets.settings;
     expect(none.some((l) => needsReason(l, 9, set))).toBe(false);
-    expect(hrLines.some((l) => needsReason(l, 9, set))).toBe(true);
-    const miss = missingOf(hrLines, 2026, 9, set, []);
-    expect(miss.length).toBeGreaterThan(0);
+    // The default story: every posted line is inside its tolerance (s3:
+    // the register's fee income is in the 4010 budget), so none asks.
+    expect(hrLines.some((l) => needsReason(l, 9, set))).toBe(false);
+    expect(missingOf(hrLines, 2026, 9, set, [])).toEqual([]);
+    // Posted over budget in October (Company 6120, 3,000.00 over the
+    // 11,500.00 line: 26 per cent, above the 10 per cent tolerance).
+    const over = overspent(act);
+    const flagged = linesOf(b.cells, over, true);
+    expect(flagged.some((l) => needsReason(l, 9, set))).toBe(true);
+    expect(missingOf(flagged, 2026, 9, set, []).length).toBeGreaterThan(0);
   });
 
   it("a finance seat sees no pay line and no pay figure in any line", () => {
@@ -178,9 +194,10 @@ describe("actuals come from the ledger and match its books", () => {
   it("the own count falls when a reason is given, and needs the page",
     () => {
       const b = world(INITIAL.budgets)[0]!;
-      const lines = linesOf(b.cells, act, true);
+      const lines = linesOf(b.cells, overspent(act), true);
       const needing = lines.filter((l) => needsReason(l, 9,
         INITIAL.budgets.settings)).map(lineKey);
+      expect(needing.length).toBeGreaterThan(0);
       expect(missingCount(INITIAL.budgets, "2026-10", true)).toBe(0);
       noteMissing(INITIAL.budgets, "2026-10", true, needing);
       expect(missingCount(INITIAL.budgets, "2026-10", true))

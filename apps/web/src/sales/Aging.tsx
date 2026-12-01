@@ -3,7 +3,13 @@ import { hrefOf } from "../demo/route";
 import type { Cell } from "../lib/csv";
 import { Money } from "../ui/Money";
 import { ReportPage } from "../ui/templates";
-import { agedRows, agedTotals, BUCKETS, type Bucket } from "./aging";
+import {
+  agedRows,
+  agedTotals,
+  BUCKETS,
+  REGISTER_CUSTOMER,
+  type Bucket,
+} from "./aging";
 import { agedExplain } from "./explain";
 import type { Sales } from "./useSales";
 import type { WordKey } from "./words";
@@ -27,6 +33,7 @@ export function Aging(p: { sal: Sales }) {
   const rows = agedRows(w, today);
   const tot = agedTotals(rows);
   const name = (id: string): string => {
+    if (id === REGISTER_CUSTOMER) return say("ag.register");
     const c = customerOf(w, id);
     return c === undefined ? "" : sal.lang === "ar" && c.nameAr !== ""
       ? c.nameAr : c.name;
@@ -61,8 +68,9 @@ export function Aging(p: { sal: Sales }) {
       crumbs={[{ label: say("ov.title"), href: hrefOf("sales") }]}
       rowHref={(k) => {
         const r = rows[k];
-        return r === undefined ? undefined
-          : hrefOf("sales", "customers", r.customerId, "statement");
+        return r === undefined || r.customerId === REGISTER_CUSTOMER
+          ? undefined : hrefOf("sales", "customers", r.customerId,
+            "statement");
       }} />
   );
 }

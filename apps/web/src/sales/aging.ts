@@ -1,4 +1,5 @@
 import { daysBetween, isValidIsoDate } from "@payroll/engine";
+import { SALES } from "../taxreturns/sales-register";
 import type { Fils, InvoiceView, World } from "./model";
 
 /**
@@ -58,8 +59,34 @@ export interface AgedRow {
 const zero = (): Record<Bucket, Fils> =>
   ({ current: 0, d30: 0, d60: 0, d90: 0, over90: 0 });
 
-/** One row per customer with something owed, in the customers' order. */
-export function agedRows(w: World, asOf: string): AgedRow[] {
+/** The register's own counterparty in the aged list (s3): the sales
+ * register is fee income with no customer, so its rows are one line. */
+export const REGISTER_CUSTOMER = "register";
+
+/** Days from a register row's date to its due date (no terms are on the
+ * register, so 30 days is assumed; a convention, said on the page). */
+export const REGISTER_TERMS_DAYS = 30;
+
+/** The register's rows dated on or before `asOf`, as one aged row: an
+ * invoice owed in full from its own date, a credit note negative and
+ * current. Its total is the ledger's register receivables (1310). */
+export function registerAged(asOf: string): AgedRow | null {
+  const rows = SALES.filter((x) => x.date <= asOf);
+  if (rows.length === 0) return null;
+  const by = zero();
+  for (const x of rows) {
+    const gross = x.net + x.vat;
+    if (x.kind === "credit-note") by.current -= gross;
+    else by[bucketOf(daysBetween(x.date, asOf) - REGISTER_TERMS_DAYS)] +=
+      gross;
+  }
+  const total = BUCKETS.reduce((n, k) => n + by[k], 0);
+  return { customerId: REGISTER_CUSTOMER, by, total, items: [] };
+}
+
+/** One row per customer with something owed, in the customers' order
+ * (the sales module's invoices only). */
+export function customerRows(w: World, asOf: string): AgedRow[] {
   const items = agedItems(w, asOf);
   return w.customers.flatMap((c) => {
     const mine = items.filter((x) => x.invoice.customerId === c.id);
@@ -69,6 +96,14 @@ export function agedRows(w: World, asOf: string): AgedRow[] {
     return [{ customerId: c.id, by, total: mine.reduce((a, x) =>
       a + x.owed, 0), items: mine }];
   });
+}
+
+/** Every row of the aged list: the customers, then the sales register's
+ * line (s3), so the total agrees with 1310 for what is posted. */
+export function agedRows(w: World, asOf: string): AgedRow[] {
+  const rows = customerRows(w, asOf);
+  const reg = registerAged(asOf);
+  return reg === null ? rows : [...rows, reg];
 }
 
 export function agedTotals(rows: readonly AgedRow[])

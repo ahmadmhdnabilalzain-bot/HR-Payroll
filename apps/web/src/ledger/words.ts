@@ -63,6 +63,7 @@ export const WORDS = {
   "source.gratuity-accrual": ["Gratuity accrual of the signed-off run",
     "استحقاق مكافأة نهاية الخدمة لكشف الرواتب الموقَّع"],
   "source.sales": ["Sales invoice or receipt", "فاتورة مبيعات أو إيصال"],
+  "source.register": ["Sales register fee income", "إيرادات الرسوم من سجل المبيعات"],
   "source.stock": ["Stock movement", "حركة مخزون"],
   "source.assets": ["Fixed asset, depreciation or disposal",
     "أصل ثابت أو إهلاك أو استبعاد"],

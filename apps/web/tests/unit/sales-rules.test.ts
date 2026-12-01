@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
-import { agedRows, agedTotals, bucketOf } from "../../src/sales/aging";
+import {
+  agedRows,
+  agedTotals,
+  bucketOf,
+  customerRows,
+} from "../../src/sales/aging";
 import { docNo, SALES_INITIAL, type SalesState }
   from "../../src/sales/model";
 import { whyNotAllocs, whyNotCustomer, whyNotDoc }
@@ -278,7 +283,7 @@ describe("aged receivables", () => {
   it("the seed: the open and the part-paid owe; the paid and void not",
     () => {
       const w = world(SALES_INITIAL);
-      const rows = agedRows(w, DAY);
+      const rows = customerRows(w, DAY);
       const t = agedTotals(rows);
       expect(rows.flatMap((r) => r.items.map((x) => x.invoice.id)).sort())
         .toEqual(["inv-s2", "inv-s3"]);
@@ -291,7 +296,9 @@ describe("aged receivables", () => {
   it("a receipt dated later is not yet in; an invoice later not owed",
     () => {
       const w = world(SALES_INITIAL);
-      expect(agedRows(w, "2026-08-01")).toEqual([]);
+      expect(customerRows(w, "2026-08-01")).toEqual([]);
+      // The register's first row is dated 25 July; before that, no line.
+      expect(agedRows(w, "2026-07-01")).toEqual([]);
       expect(dueOf({ date: "2026-08-10", terms: 30 })).toBe("2026-09-09");
     });
 });
