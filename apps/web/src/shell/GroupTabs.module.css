@@ -6,8 +6,12 @@
   padding: var(--space-2) var(--page-pad) 0;
 }
 
+/* The row wraps onto more lines rather than scrolling sideways. A
+ * scrolling row in Arabic (RTL) overflows past the window's left edge,
+ * and its tabs are then cut off with no visible scrollbar. */
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   margin: 0 calc(var(--space-3) * -1);
   padding: 0;
@@ -67,7 +71,7 @@
   min-inline-size: 0;
   /* No bleed here: beside "More" the negative margin pushed the row 12 px
    * past the line and the page scrolled sideways (WebKit, phones). The
-   * row still scrolls inside its own box. */
+   * row wraps inside its own box. */
   margin: 0;
 }
 
