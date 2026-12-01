@@ -7,6 +7,10 @@ import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { RecognitionSection } from "../engage/ProfileRecognition";
 import { AppraisalHistory } from "./appraisal/TrendChart";
+import { PipPanel } from "../perf/pip/PipPanel";
+import { viewerOf } from "../perf/feedback/common";
+import { feedFor, lineManagerOf } from "../perf/feedback/selectors";
+import { competencyOptions, gapFor } from "../perf/competency/selectors";
 import { HistoryList } from "./PeopleHistory";
 import { docLinkOf } from "../docs/catalogue";
 import { itemHref } from "../item/href";
@@ -42,6 +46,7 @@ import {
   dayText,
   daysText,
   expiryWord,
+  PERF_W,
   statusLong,
   statusTone,
 } from "./words";
@@ -170,6 +175,8 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("kpis") && <Kpis person={x} />}
           {on("kpis") && <AppraisalHistory personId={x.id} />}
           {on("job") && <Employment person={x} />}
+          {on("job") && <PipPanel employeeId={x.id} />}
+          {on("job") && <PerfBlock person={x} />}
           {on("job") && <EmiratiProfile personId={x.id} />}
           {on("documents") && <Documents person={x} />}
           {on("job") && <RecognitionSection personId={x.id} />}
@@ -349,6 +356,46 @@ function Employment(q: { person: Person }) {
           </Fact>
         )}
       </dl>
+    </Section>
+  );
+}
+
+/**
+ * The performance extras, as counts: feedback received (a link to the
+ * person's feed) and competencies below the expected level. Each line
+ * shows only while its switch is on; with both off nothing renders.
+ */
+function PerfBlock(q: { person: Person }) {
+  const { lang } = useLocale();
+  const { data, state } = useDemo();
+  const x = q.person;
+  const feedOn = state.perfOn.feedback;
+  const compOn = state.perfOn.competency;
+  if (!feedOn && !compOn) return null;
+  const received = feedOn ? feedFor(state, x.id, viewerOf(state, data),
+    lineManagerOf(data)).received.length : 0;
+  const grades = { ...state, grades: data.grades };
+  const gaps = compOn ? competencyOptions(state).filter((c) => {
+    const g = gapFor(grades, x.id, c.id);
+    return g !== null && g > 0;
+  }).length : 0;
+  return (
+    <Section id="perf-title" title={PERF_W.title[lang]}>
+      <ul className={s.group}>
+        {feedOn && (
+          <Go className={s.line} href={hrefOf("perf-feedback", "person",
+            x.id)}>
+            <span>{PERF_W.feedback[lang]}</span>
+            <span className="tabular">{received}</span>
+          </Go>
+        )}
+        {compOn && (
+          <li className={s.line}>
+            <span>{PERF_W.gaps[lang]}</span>
+            <span className="tabular">{gaps}</span>
+          </li>
+        )}
+      </ul>
     </Section>
   );
 }

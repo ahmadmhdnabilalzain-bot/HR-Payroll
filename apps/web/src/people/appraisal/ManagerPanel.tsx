@@ -11,8 +11,13 @@ import {
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { feedbackEvidence } from "../../perf/feedback/selectors";
+import { competencyOptions, gapFor } from "../../perf/competency/selectors";
+import { valueOptions } from "../../perf/values/selectors";
+import { dayText } from "../words";
 import { today, type ReviewView } from "./model";
 import { RatingPicker, ratingWords } from "./pieces";
+import { PERF_EVIDENCE } from "./words";
 import s from "./appraisal.module.css";
 
 /** The suggested rating and where it comes from, as a small card. */
@@ -45,7 +50,7 @@ export function SuggestCard(p: { basis: readonly string[];
  */
 export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
   const { t } = useLocale();
-  const { data, dispatch } = useDemo();
+  const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const { r } = p;
   const day = today(data);
@@ -102,6 +107,7 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
         <p style={{ whiteSpace: "pre-line" }}>
           {r.selfForm.achievements || t("swPeopleRest.mgrNothingYet")}</p>
       </div>
+      <PerfEvidence r={r} />
       <div className={s.field}>
         <span className="label">{t("swPeopleRest.mgrOverall")}</span>
         {editable
@@ -156,5 +162,70 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
         </div>)}
       {!may.ok && p.canEdit && <p className={s.muted}>{may.why}</p>}
     </div>
+  );
+}
+
+/**
+ * The performance extras as evidence for the review, read only: the
+ * feedback the person received in the cycle's period, each competency
+ * with its gap, and the core values. Each part shows only while its
+ * switch is on; with all three off nothing renders.
+ */
+function PerfEvidence(p: { r: ReviewView }) {
+  const { lang } = useLocale();
+  const { data, state } = useDemo();
+  const { r } = p;
+  const id = r.employeeId;
+  const { periodStart, periodEnd } = r.cycle.spec;
+  const grades = { ...state, grades: data.grades };
+  const feedOn = state.perfOn.feedback;
+  const compOn = state.perfOn.competency;
+  const valuesOn = state.perfOn.values;
+  if (!feedOn && !compOn && !valuesOn) return null;
+  const feed = feedOn
+    ? feedbackEvidence(state, id, periodStart, periodEnd) : [];
+  return (
+    <>
+      {feedOn && (
+        <div className={s.field}>
+          <span className="label">{PERF_EVIDENCE.feedback[lang]}</span>
+          {feed.length === 0 ? (
+            <p className={s.muted}>{PERF_EVIDENCE.feedNone[lang]}</p>
+          ) : (
+            <ul className={s.basis}>
+              {feed.map((e) => (
+                <li key={e.id}>{dayText(e.on, lang)}: {e.text}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      {compOn && (
+        <div className={s.field}>
+          <span className="label">{PERF_EVIDENCE.competencies[lang]}</span>
+          <ul className={s.basis}>
+            {competencyOptions(state).map((c) => {
+              const g = gapFor(grades, id, c.id);
+              const text = g === null ? PERF_EVIDENCE.notAssessed[lang]
+                : g > 0 ? PERF_EVIDENCE.gap[lang].replace("{n}",
+                  String(g))
+                  : PERF_EVIDENCE.met[lang];
+              return <li key={c.id}>{c.name[lang]}: {text}</li>;
+            })}
+          </ul>
+        </div>
+      )}
+      {valuesOn && (
+        <div className={s.field}>
+          <span className="label">{PERF_EVIDENCE.values[lang]}</span>
+          <ul className={s.basis}>
+            {valueOptions(state).map((v) => (
+              <li key={v.id}>{v.name[lang]}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className={s.muted}>{PERF_EVIDENCE.readOnly[lang]}</p>
+    </>
   );
 }

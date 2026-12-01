@@ -95,3 +95,19 @@ export const W = {
   toDo: "Reviews to do",
 };
 export type Words = typeof W;
+
+// NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+/** The performance evidence beside a review. Read only. */
+export const PERF_EVIDENCE = {
+  feedback: { en: "Feedback in this period",
+    ar: "التغذية الراجعة في هذه الفترة" },
+  feedNone: { en: "No feedback was received in this period.",
+    ar: "لم تُستلم تغذية راجعة في هذه الفترة." },
+  competencies: { en: "Competencies", ar: "الكفاءات" },
+  notAssessed: { en: "Not assessed", ar: "لم يُقيَّم" },
+  gap: { en: "Gap of {n}", ar: "فجوة بمقدار {n}" },
+  met: { en: "Met", ar: "مستوفاة" },
+  values: { en: "Core values", ar: "القيم الأساسية" },
+  readOnly: { en: "Evidence only: nothing is entered here.",
+    ar: "للاطلاع فقط: لا يُدخل شيء هنا." },
+} as const;
