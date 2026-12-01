@@ -4,7 +4,9 @@ import { expect, test, type Page } from "@playwright/test";
  * The three finance features behind their Setup switches (LEDGER b7),
  * desktop and phone. Off by default: each Setup row exists, each route
  * shows the not-on page, and the feature is absent from Setup and from
- * search. HR switches each one on and off again, with undo in the log.
+ * search. Connectors are the exception: with the switch off the base
+ * "Named connectors" page renders (no demo connectors on it). HR
+ * switches each one on and off again, with undo in the log.
  * The other seats see the switches read only.
  */
 const FEATURES = [
@@ -37,8 +39,10 @@ test("off by default: rows exist, pages are not on, nothing is found",
       await expect(page.getByText(`${f.title}, off until switched on`,
         { exact: true })).toBeVisible();
     }
+    // The base connectors page is what Setup shows while it is off.
     await expect(page.getByText("Named connectors", { exact: true }))
-      .toHaveCount(0);
+      .toHaveCount(1);
+    await expect(page.getByText("Demo connector")).toHaveCount(0);
     await expect(page.getByText("Destinations", { exact: true }))
       .toHaveCount(0);
     await expect(page.getByText("Outgoing invoices", { exact: true }))
@@ -46,6 +50,12 @@ test("off by default: rows exist, pages are not on, nothing is found",
 
     for (const f of FEATURES) {
       await go(page, f.route);
+      if (f.id === "connectors") {
+        await expect(page.getByRole("heading", { level: 1 }))
+          .toContainText("Named connectors");
+        await expect(page.getByText("Demo connector")).toHaveCount(0);
+        continue;
+      }
       await expect(page.getByRole("heading", { level: 1 })).toContainText(
         `${f.title} is not on for your company`);
     }
@@ -53,8 +63,10 @@ test("off by default: rows exist, pages are not on, nothing is found",
     for (const f of FEATURES) {
       await page.keyboard.press("Control+k");
       await page.getByRole("combobox").fill(f.query);
+      // The base connectors page is searchable while it is off.
       await expect(page.getByRole("option", {
-        name: new RegExp(`^${f.hidden}`) })).toHaveCount(0);
+        name: new RegExp(`^${f.hidden}`) }))
+        .toHaveCount(f.id === "connectors" ? 1 : 0);
       await page.keyboard.press("Escape");
     }
   });
@@ -81,7 +93,8 @@ test("HR switches all three on, then off, then takes one back",
     await expect(connectors.getByText("Off", { exact: true })).toBeVisible();
     await go(page, "#/setup/connectors");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Accounting connectors is not on for your company");
+      "Named connectors");
+    await expect(page.getByText("Demo connector")).toHaveCount(0);
 
     await go(page, "#/fin-switch/connectors");
     await page.getByRole("button", { name: "Undo" }).first().click();
