@@ -250,7 +250,9 @@ export function Records() {
         lede={e.say("rec.lede")} />
       <Nav current="emirati-records" />
       <Company />
-      <div className={s.card} aria-labelledby="pend-h">
+      <div className={s.card} aria-labelledby="pend-h"
+        {...(waiting.length === 0 && done.length === 0
+          ? { "data-static": "" } : {})}>
         <h2 id="pend-h" className={s.h2}>{e.say("pend.title")}</h2>
         {waiting.length === 0
           ? <p className={s.muted}>{e.say("pend.none")}</p>

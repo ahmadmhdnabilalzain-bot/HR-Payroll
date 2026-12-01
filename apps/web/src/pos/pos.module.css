@@ -297,6 +297,9 @@
 .tileCard a {
   color: var(--color-text);
 }
+.tileCard button {
+  justify-self: start;
+}
 .big {
   font-size: var(--text-xl);
   font-weight: 600;

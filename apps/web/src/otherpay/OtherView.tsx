@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { itemHref } from "../item/href";
 import type { ViewProps } from "../kernel/ui";
+import { enabled } from "../tenant/modules";
 import { useToast } from "../ui/Toast";
 import { EARLIER } from "./earlier";
 import { bonusRunRows, type BonusRunRow } from "./runs";
@@ -27,7 +28,10 @@ function Elsewhere(p: { o: Other }) {
   const rows: [string, string, string][] = [
     [say("type.bonus"), hrefOf("pay-run", "bonus"),
       say("els.count", { n: state.bonusRuns.length })],
-    [say("type.commission"), hrefOf("pay-run", "commission"), ""],
+    // A company without the module is not shown a link to its wall.
+    ...(enabled("sales-commission") ? [[say("type.commission"),
+      hrefOf("pay-run", "commission"), ""] as [string, string, string]]
+      : []),
     [say("type.settlement"), hrefOf("pay-run", "settlements"), ""],
     [say("type.leaveAdvance"), hrefOf("leaveadv"),
       say("els.leaveAdv", { n: state.leaveAdv.items.length })],
