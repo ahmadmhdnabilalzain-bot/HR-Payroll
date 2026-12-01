@@ -4,6 +4,7 @@ import { mirrorTalent } from "../talentx/switch/mirror";
 import { mirrorHireplus } from "../hireplus/mirror";
 import { mirrorXtra } from "../engage/xtra/mirror";
 import { mirrorPerf } from "../perf/switches/mirror";
+import { mirrorFin } from "../finswitch/mirror";
 import {
   createContext,
   useContext,
@@ -260,6 +261,7 @@ export function DemoProvider(p: { source: DemoSource;
   mirrorPerf(state.perfOn);
   mirrorFeatures(state.featureOn);
   mirrorXtra(state.xtraOn);
+  mirrorFin(state.finOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(

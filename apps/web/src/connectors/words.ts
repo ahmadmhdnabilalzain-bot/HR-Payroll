@@ -2,7 +2,7 @@
 // yet confirmed by a native speaker (the advisor method convention).
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
-import type { Why } from "./model";
+import type { Direction, Why } from "./model";
 
 /**
  * The connectors' words, English and Arabic together. A product's name
@@ -224,6 +224,81 @@ export const WORDS = {
   "why.no-change": ["That is the row already.", "هذا هو الصف الحالي."],
   "why.bad-run": ["That run cannot be written down.",
     "لا يمكن تسجيل هذا التشغيل."],
+  // ---- The new parts: shown only while the connectors switch is on. ----
+  "c.lede.on": ["Write the journals in the file layout of an accounting " +
+    "or business system, and check a supplier or customer file in that " +
+    "layout. Each connector makes and reads files; a file goes to the " +
+    "demo outbox on this page only, and the books are not changed.",
+  "اكتب القيود بصيغة ملف نظام محاسبة أو أعمال، وافحص ملف الموردين أو " +
+    "العملاء بتلك الصيغة. كل موصّل يُنشئ الملفات ويقرؤها؛ لا يذهب الملف " +
+    "إلا إلى صندوق الصادر التجريبي في هذه الصفحة، ولا تتغير الدفاتر."],
+  "c.notice.on": ["Demo adapter: the file layout is a generic stand-in, " +
+    "not any vendor's own format. A file goes to the demo outbox on this " +
+    "page only; no real system receives it.",
+  "محوّل تجريبي: صيغة الملف نموذج عام وليست صيغة أي مورّد. لا يذهب الملف " +
+    "إلا إلى صندوق الصادر التجريبي في هذه الصفحة؛ لا يستلمه أي نظام حقيقي."],
+  "c.demoConnector": ["Demo connector", "موصّل تجريبي"],
+  // NEEDS NATIVE REVIEW: the direction wording below is authored here.
+  "c.dir.on.export": ["Journals out", "القيود إلى الخارج"],
+  "c.dir.on.import": ["Suppliers and customers in",
+    "الموردون والعملاء إلى الداخل"],
+  "c.dir.on.both": ["Journals out to the demo outbox; suppliers and " +
+    "customers in",
+  "القيود إلى صندوق الصادر التجريبي؛ الموردون والعملاء إلى الداخل"],
+  "d.run.on": ["Journal export for a period", "تصدير القيود لفترة"],
+  "d.runLede.on": ["Preview makes the journal file for the dates, reads it " +
+    "back as the target would, and shows its lines and totals. Preview " +
+    "logs nothing. Send puts the previewed file in the demo outbox.",
+  "المعاينة تنشئ ملف القيود للتواريخ، وتقرؤه كما سيفعل النظام الهدف، " +
+    "وتعرض بنوده وإجماليه. المعاينة لا تسجّل شيئًا. الإرسال يضع الملف " +
+    "المُعاين في صندوق الصادر التجريبي."],
+  "d.runBtn.on": ["Preview", "معاينة"],
+  "d.done.on": ["Previewed {file}: {records} records. It reads back with " +
+    "debits equal to credits. Nothing has been sent or logged.",
+  "تمت معاينة {file}: {records} سجلات. يُقرأ بتساوي المدين والدائن. لم يُرسل " +
+    "شيء ولم يُسجَّل شيء."],
+  "d.sendBtn": ["Send to the demo outbox", "أرسل إلى صندوق الصادر التجريبي"],
+  "d.sendNote": ["Sending writes the file to the demo outbox on this page " +
+    "and adds a line to the run log. No real system receives it. A file " +
+    "is sent once.",
+  "الإرسال يكتب الملف في صندوق الصادر التجريبي في هذه الصفحة ويضيف سطرًا " +
+    "إلى سجل التشغيل. لا يستلمه أي نظام حقيقي. يُرسل الملف مرة واحدة."],
+  "d.sent": ["Sent {file} to the demo outbox: {records} records. No real " +
+    "system receives it.",
+  "أُرسل {file} إلى صندوق الصادر التجريبي: {records} سجلات. لا يستلمه أي " +
+    "نظام حقيقي."],
+  "d.lines": ["Journal lines", "بنود القيود"],
+  "d.lines.journal": ["Journal", "القيد"],
+  "d.lines.account": ["Account", "الحساب"],
+  "d.lines.name": ["Account name", "اسم الحساب"],
+  "d.lines.debits": ["Debits", "المدين"],
+  "d.lines.credits": ["Credits", "الدائن"],
+  "d.booksTie": ["The totals equal the books' journal lines to the fils.",
+    "الإجماليات تساوي بنود قيود الدفاتر بالفلس."],
+  // The demo outbox, on the connectors page.
+  "o.title": ["Demo outbox", "صندوق الصادر التجريبي"],
+  "o.lede": ["Each journal file sent from a connector page is listed " +
+    "here. The demo outbox is on this page only: the file goes to the demo " +
+    "outbox only, and no real system receives it.",
+  "كل ملف قيود يُرسل من صفحة موصّل يُدرج هنا. صندوق الصادر التجريبي في " +
+    "هذه الصفحة فقط: الملف يذهب إلى صندوق الصادر التجريبي وحده، ولا يستلمه " +
+    "أي نظام حقيقي."],
+  "o.none": ["Nothing has been sent to the demo outbox yet.",
+    "لم يُرسل شيء إلى صندوق الصادر التجريبي بعد."],
+  "o.col.package": ["Package", "الحزمة"],
+  "o.col.period": ["Period", "الفترة"],
+  "o.col.count": ["Records", "السجلات"],
+  "o.col.total": ["Total", "الإجمالي"],
+  "o.col.time": ["Sent on", "أُرسل في"],
+  "o.col.who": ["By", "بواسطة"],
+  "o.period": ["{from} to {to}", "من {from} إلى {to}"],
+  // NEEDS NATIVE REVIEW: the sent-guard wording below is authored here.
+  "why.already-sent": ["This file is already recorded as sent, so it is " +
+    "not recorded again.",
+  "هذا الملف مسجَّل كمُرسل من قبل، فلا يُسجَّل مرة أخرى."],
+  "f.already-sent": ["This file is already recorded as sent, so it is " +
+    "not recorded again.",
+  "هذا الملف مسجَّل كمُرسل من قبل، فلا يُسجَّل مرة أخرى."],
 } as const satisfies Record<string, Pair>;
 
 export type WordKey = keyof typeof WORDS;
@@ -251,3 +326,15 @@ export function useSay(): Say {
 }
 
 export const whyWord = (w: Why): WordKey => `why.${w}` as WordKey;
+
+/**
+ * The base key while the connectors switch is off, the new key when it is
+ * on. Every choice between the base wording and the new parts goes
+ * through this one function.
+ */
+export const onOff = (on: boolean, base: WordKey, next: WordKey): WordKey =>
+  on ? next : base;
+
+/** The direction cell: the base wording when off, the new one when on. */
+export const directionWord = (on: boolean, d: Direction): WordKey =>
+  on ? `c.dir.on.${d}` as WordKey : "c.dir.both";

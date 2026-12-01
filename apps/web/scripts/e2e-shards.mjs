@@ -67,6 +67,9 @@ const quick = [
   q("scenarios", 20), q("pay-extras", 15),
   q("perf", 25),
   q("projects", 10), q("forecast", 10), q("demo-connectors", 10),
+  // LEDGER b7: the three finance features behind their Setup switches.
+  shard("b7-finance", "quick", 25, spec("b7-finance-switch",
+    "b7-finance-connectors", "b7-finance-filedrop", "b7-finance-einvx")),
 ];
 
 const walks = [

@@ -9,6 +9,7 @@ import { talentAreaOn } from "../talentx/switch/mirror";
 import { hireplusAreaOn } from "../hireplus/mirror";
 import { xtraAreaOn } from "../engage/xtra/mirror";
 import { perfAreaOn } from "../perf/switches/mirror";
+import { finAreaOn } from "../finswitch/mirror";
 import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
@@ -204,6 +205,7 @@ export function isReachable(a: Area, role: Viewer): boolean {
   if (!perfAreaOn(a.id)) return false;
   if (!featureAreaOn(a.id)) return false;
   if (!xtraAreaOn(a.id)) return false;
+  if (!finAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

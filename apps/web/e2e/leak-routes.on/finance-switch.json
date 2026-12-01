@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/einvx/outbox",
+  "#/einvx/log",
+  "#/filedrop/destinations",
+  "#/filedrop/schedules",
+  "#/filedrop/log"
+ ],
+ "gm": [
+  "#/einvx/outbox",
+  "#/einvx/log",
+  "#/filedrop/destinations",
+  "#/filedrop/schedules",
+  "#/filedrop/log"
+ ]
+}

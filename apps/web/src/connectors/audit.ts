@@ -24,6 +24,13 @@ export function connAudit(a: ConnAction, c: AuditCtx): AuditAddition | null {
       : `${who} mapped account ${e.ours} for ${label} to ` +
         `${e.client.code}.`);
   }
+  if (a.type === "conn-send") {
+    return make("setup.connector-send", "setup", subject(e.hash.slice(0, 12)),
+      `${who} sent the ${label} journal file to the demo outbox: ` +
+      `${e.file}, ${e.records} records, hash ${e.hash.slice(0, 16)}. ` +
+      "The demo outbox is on the connectors page only; no real system " +
+      "received it and the books were not changed.");
+  }
   const what = e.what === "journal" ? "journal file"
     : `${e.what} file check`;
   return make("setup.connector-run", "setup", subject(e.hash.slice(0, 12)),

@@ -17,28 +17,34 @@ import { OUR_CODES } from "../gexport/model";
  * The log is only ever added to. Money is whole fils kept as text, so
  * the log can be saved as JSON and read back exactly.
  */
+/** Which way a connector's data moves: journals out, parties in, or both. */
+export type Direction = "export" | "import" | "both";
+
 export interface ConnectorInfo {
   id: ConnectorId;
   /** A generic category label (a demo adapter, not a vendor). */
   name: string;
   /** The layout of the journal file, in one short phrase. */
   layout: string;
+  direction: Direction;
 }
 
 export const CONNECTORS: readonly ConnectorInfo[] = [
-  { id: "xero", name: "Accounting package A",
+  { id: "xero", name: "Accounting package A", direction: "both",
     layout: "Manual journal, signed amount" },
-  { id: "quickbooks", name: "Accounting package B",
+  { id: "quickbooks", name: "Accounting package B", direction: "both",
     layout: "Journal entries, debit and credit" },
-  { id: "zoho", name: "Accounting package C",
+  { id: "zoho", name: "Accounting package C", direction: "both",
     layout: "Manual journal lines" },
-  { id: "tally", name: "Accounting package D",
+  { id: "tally", name: "Accounting package D", direction: "both",
     layout: "Journal voucher, Dr or Cr" },
-  { id: "sap", name: "ERP system A", layout: "Journal entry upload" },
-  { id: "oracle", name: "ERP system B",
+  { id: "sap", name: "ERP system A", direction: "both",
+    layout: "Journal entry upload" },
+  { id: "oracle", name: "ERP system B", direction: "both",
     layout: "General ledger journal import" },
-  { id: "odoo", name: "ERP system C", layout: "Journal entry with items" },
-  { id: "dynamics", name: "ERP system D",
+  { id: "odoo", name: "ERP system C", direction: "both",
+    layout: "Journal entry with items" },
+  { id: "dynamics", name: "ERP system D", direction: "both",
     layout: "General journal lines" },
 ];
 
@@ -66,13 +72,22 @@ export interface RunRecord {
   /** SHA-256 of the exact bytes made or checked. */
   hash: string;
   records: number;
+  /** The journal numbers in the file; none for a party file. */
+  journalIds: string[];
   /** Whole fils, as text; "0" for a party file. */
   debit: string;
   credit: string;
   /** True when the file came from the fictional sample journals. */
   sample: boolean;
+  /** The period of a journal file (ISO dates); none for a party file. */
+  from?: string;
+  to?: string;
   ok: boolean;
   problems: LoggedProblem[];
+  /** The seq of the failed run this run retries, when it is a retry. */
+  retryOf?: number;
+  /** Set only by Send: the file went to the demo outbox. */
+  sent?: true;
 }
 
 export type ConnEvent = Base & (
@@ -157,7 +172,7 @@ export const ownCount = (log: readonly ConnEvent[], id: ConnectorId)
 // ---- the rules ---------------------------------------------------------
 
 export type Why = "unknown-connector" | "unknown-account" | "empty-client" |
-  "unsafe-text" | "too-long" | "no-change" | "bad-run";
+  "unsafe-text" | "too-long" | "no-change" | "bad-run" | "already-sent";
 
 const HEX = /^[0-9a-f]{64}$/;
 const FILS = /^\d{1,19}$/;
@@ -193,6 +208,29 @@ export function whyNotRun(r: RunRecord): Why | null {
     ? r.debit === r.credit && r.records >= 1 && r.ok
     : r.debit === "0" && r.credit === "0";
   const faults = r.ok ? r.problems.length === 0 : r.problems.length >= 1;
-  return HEX.test(r.hash) && money && tie && faults && r.file !== "" &&
-    r.records >= 0 ? null : "bad-run";
+  const ids = r.what === "journal" ? r.journalIds.length >= 1
+    : r.journalIds.length === 0;
+  const once = new Set(r.journalIds).size === r.journalIds.length;
+  return HEX.test(r.hash) && money && tie && faults && ids && once &&
+    r.file !== "" && r.records >= 0 ? null : "bad-run";
+}
+
+// ---- the sent guard ----------------------------------------------------
+
+/** A journal file recorded as sent: a passing journal run that was sent. */
+export const isSent = (r: Run): boolean => r.what === "journal" && r.ok &&
+  r.sent === true;
+
+/** The demo outbox: every journal file sent, newest first. */
+export const outboxOf = (log: readonly ConnEvent[]): Run[] =>
+  runsOf(log).filter(isSent).reverse();
+
+/** The key a sent journal file is kept under: its connector and hash. */
+export const sentKey = (connectorId: ConnectorId, fileSha256: string)
+  : string => `${connectorId}:${fileSha256}`;
+
+/** The keys of every journal file recorded as sent in the log. */
+export function sentKeys(log: readonly ConnEvent[]): Set<string> {
+  return new Set(runsOf(log).filter(isSent)
+    .map((r) => sentKey(r.connector, r.hash)));
 }

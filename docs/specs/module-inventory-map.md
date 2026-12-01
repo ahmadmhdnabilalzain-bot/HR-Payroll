@@ -219,6 +219,9 @@ owns a state slice.
 | `perf-feedback` | perf/feedback | - | all | - | - | - |
 | `perf-competency` | perf/competency | - | all | - | - | - |
 | `perf-values` | perf/values | - | all | - | - | - |
+| `finance-switch` | finswitch | - | all | fin-switch | - | yes |
+| `filedrop` | filedrop | - | all | filedrop | - | yes |
+| `einvx` | einvx | - | all | einvx | - | yes |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
 | `hireplus` | hireplus | - | all | hire-extras | - | - |
 | `hirestages` | hirestages | - | all | hire-stages | - | - |

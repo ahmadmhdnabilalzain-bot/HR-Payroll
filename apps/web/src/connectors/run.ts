@@ -1,5 +1,6 @@
 import {
   faultyParties,
+  type ConnectorFailure,
   parseDelimited,
   partyTable,
   readParties,
@@ -7,7 +8,6 @@ import {
   sampleParties,
   targetOf,
   writeCsv,
-  type ConnectorFailure,
   type ClientMap,
   type ConnectorId,
   type ExportJournal,
@@ -41,6 +41,15 @@ export const SAMPLE_JOURNALS: readonly ExportJournal[] = [
         credit: 87500n }] },
 ];
 
+/** One line of the export, with the account as the file names it. */
+export interface JournalLine {
+  number: string;
+  account: string;
+  name: string;
+  debit: bigint;
+  credit: bigint;
+}
+
 export interface JournalRun {
   ok: true;
   file: string;
@@ -52,6 +61,8 @@ export interface JournalRun {
   debit: bigint;
   credit: bigint;
   sample: boolean;
+  /** The journal lines of the file, in the books' order. */
+  lines: JournalLine[];
   /** Debits of each journal, for the working. */
   perJournal: { number: string; debit: bigint }[];
   step: Extract<ConnStep, { kind: "run" }>;
@@ -64,11 +75,17 @@ export const journalFileName = (id: ConnectorId, from: string, to: string)
 const debitOf = (j: ExportJournal): bigint =>
   j.lines.reduce((a, l) => a + l.debit, 0n);
 
+/** The sum of one side of some journal lines, in whole fils. */
+const sideOf = (lines: readonly JournalLine[], side: "debit" | "credit")
+  : bigint => lines.reduce((n, x) => n + x[side], 0n);
+
 /**
- * The demo run of one connector's journal file. The books' journals of
- * the dates, or the fictional sample when there are none. The text is
- * written, read back, and must tie; a refusal carries the code and
- * nothing is made.
+ * The preview of one connector's journal file for the period: the books'
+ * journals of the dates, or the fictional sample when there are none. The
+ * file is written, read back, and its totals must equal the ledger's
+ * journal lines to the fils; a refusal carries the code and nothing is
+ * made. Pure: nothing is logged and nothing is sent. Sending is a
+ * separate step.
  */
 export function runJournals(id: ConnectorId,
   books: readonly ExportJournal[], from: string, to: string,
@@ -76,19 +93,30 @@ export function runJournals(id: ConnectorId,
   : JournalRun | ConnectorFailure {
   const sample = books.length === 0;
   const journals = sample ? SAMPLE_JOURNALS : books;
-  const r = runJournalFile(id, journals, { currency: "AED",
-    accountOf: (ours) => resolveAccount(log, id, client, ours)?.account },
-  true);
+  const accountOf = (ours: string) =>
+    resolveAccount(log, id, client, ours)?.account;
+  const r = runJournalFile(id, journals, { currency: "AED", accountOf },
+    true);
   if (!r.ok) return r;
+  const lines: JournalLine[] = journals.flatMap((j) => j.lines.map((x) => {
+    const acct = accountOf(x.account);
+    return { number: j.number, account: acct?.code ?? x.account,
+      name: acct?.name ?? x.name, debit: x.debit, credit: x.credit };
+  }));
+  // The ledger's own lines, summed again: the file must equal them.
+  if (sideOf(lines, "debit") !== r.debit ||
+    sideOf(lines, "credit") !== r.credit) return { ok: false,
+    code: "CONN_NOT_TIED" };
   const file = journalFileName(id, from, to);
   const hash = sha256(r.text);
   return { ok: true, file, text: r.text, hash, journals: r.journals,
-    records: r.records, debit: r.debit, credit: r.credit, sample,
+    records: r.records, debit: r.debit, credit: r.credit, sample, lines,
     perJournal: journals.map((j) => ({ number: j.number,
       debit: debitOf(j) })),
     step: { kind: "run", connector: id, what: "journal", file, hash,
-      records: r.records, debit: r.debit.toString(),
-      credit: r.credit.toString(), sample, ok: true, problems: [] } };
+      records: r.records, journalIds: journals.map((j) => j.number),
+      debit: r.debit.toString(), credit: r.credit.toString(), sample,
+      from, to, ok: true, problems: [] } };
 }
 
 export interface PartyRun {
@@ -117,7 +145,7 @@ export function checkParties(id: ConnectorId, kind: PartyKind, text: string)
   const problems = r.problems.length;
   return { rows, problems, step: { kind: "run", connector: id, what: kind,
     file: `${id}-${kind}s.csv`, hash: sha256(text), records: rows,
-    debit: "0", credit: "0", sample: false, ok: r.ok,
+    journalIds: [], debit: "0", credit: "0", sample: false, ok: r.ok,
     problems: keep(r.problems) } };
 }
 

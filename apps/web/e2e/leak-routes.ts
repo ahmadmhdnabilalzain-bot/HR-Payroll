@@ -31,6 +31,10 @@ const TENANT_DIR = join(import.meta.dirname, "leak-routes.t");
  * tests/unit/leak-routes.test.ts keeps the file honest.
  */
 const XTRA_FILE = join(import.meta.dirname, "leak-routes.x", "xtra.json");
+/** The routes that open only with a finance switch on (`leak-routes.on`,
+ * written by the unit test). Kept apart from the default list, so the
+ * switched-off scan and the golden text never move. */
+const FIN_ON_DIR = join(import.meta.dirname, "leak-routes.on");
 
 export type LeakRoutes = Record<string, string[]>;
 
@@ -66,6 +70,12 @@ function readRoutes(dir: string): LeakRoutes {
     }
   }
   return out;
+}
+
+/** The finance routes that open once the three finance switches are on
+ * (HR and the General manager switch them on in the page first). */
+export function finLeakRoutesOn(): LeakRoutes {
+  return readRoutes(FIN_ON_DIR);
 }
 
 /** The switch-on walk's routes per seat (see XTRA_FILE above). */

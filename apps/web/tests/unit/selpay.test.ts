@@ -180,9 +180,14 @@ describe("two people sign off", () => {
 
 describe("audit", () => {
   it("every action writes a line", () => {
-    const acts: Action[] = [split(ID, NET / 2n), release(ID),
-      { type: "selpay-undo", employeeId: ID, step: "release" },
-      { type: "selpay-policy", by: "x", on: TODAY, signOff: "two" }];
+    const a1: Action = split(ID, NET / 2n);
+    const a2: Action = release(ID);
+    const a3: Action = { type: "selpay-undo", employeeId: ID,
+      step: "release" };
+    const a4: Action = { type: "selpay-policy", by: "x", on: TODAY,
+      signOff: "two" };
+    const acts: Action[] = [];
+    acts.push(a1, a2, a3, a4);
     let s: DemoState = hr;
     const lines: string[] = [];
     for (const a of acts) {
