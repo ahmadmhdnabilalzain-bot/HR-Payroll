@@ -33,7 +33,8 @@ test("off by default: no mileage claim on My expenses", async ({ page },
   await expect(h1(page)).toHaveText("Mileage claims from distance");
   await expect(page.getByLabel("Mileage claims from distance"))
     .not.toBeChecked();
-  await expect(page.getByText(/rate per kilometre is still unset/)).toBeVisible();
+  await expect(page.getByText(/rate per kilometre is still unset/))
+    .toBeVisible();
   await roleAs(page, /^Employee/);
   await go(page, "#/me/expenses");
   await expect(page.getByRole("button", { name: "New claim" }).first())
