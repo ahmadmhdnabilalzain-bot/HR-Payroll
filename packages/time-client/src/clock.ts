@@ -1,7 +1,7 @@
 /**
  * Employee attendance-logging rules, pure: the order of clock events, the
- * consent and policy gates for a one-off location reading,
- * late and early flags, the offline queue, the two-minute undo and the
+ * consent and policy gates for a one-off location reading, late and
+ * early flags, the offline queue, the two-minute undo and the
  * tracking indicator. No clock, storage or network is read here: the app
  * passes times in and supplies the one location reading itself.
  */

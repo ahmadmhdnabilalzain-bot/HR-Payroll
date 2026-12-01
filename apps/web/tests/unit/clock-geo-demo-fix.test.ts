@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { clockPlaces } from "@payroll/demo-data";
-import { insideFence, metresBetween, nearestSite } from "../../src/api/contract";
+import {
+  insideFence,
+  metresBetween,
+  nearestSite,
+} from "../../src/api/contract";
 import { demoFixToFix } from "../../src/clock/demo-fix";
 
 const sites = clockPlaces();
