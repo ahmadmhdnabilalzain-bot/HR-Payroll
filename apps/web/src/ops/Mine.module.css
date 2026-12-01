@@ -2,3 +2,7 @@
 .day[data-today="true"] {
   background: var(--color-accent-soft);
 }
+
+.item {
+  min-block-size: 44px;
+}

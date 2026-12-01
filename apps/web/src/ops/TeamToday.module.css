@@ -67,3 +67,7 @@
   gap: 2px;
   min-inline-size: 0;
 }
+
+.deptLine {
+  display: block;
+}

@@ -55,7 +55,7 @@ export function Phone() {
       </Card>
       <Card as="section" labelledBy="phone-sites" className={mo.card}>
         <SectionHeader level={2} id="phone-sites" title={W.sites} />
-        <ul className={mo.list}>
+        <ul className={mo.list} aria-label={W.sites}>
           {sites.map((s) => (
             <li key={s.id} className={mo.row}>
               <span className={mo.rowMain}>

@@ -50,7 +50,8 @@ export function Cover() {
       <div className={mo.grid}>
         <Card as="section" labelledBy="cover-check" className={mo.half}>
           <SectionHeader level={2} id="cover-check" title={W.check} />
-          <form className={`${t.form} ${f.panel}`} onSubmit={(e) => {
+          <form aria-label={W.check}
+            className={`${t.form} ${f.panel}`} onSubmit={(e) => {
             e.preventDefault();
             if (from === "" || to === "") return setError(W.needDates);
             if (to < from) return setError(W.order);

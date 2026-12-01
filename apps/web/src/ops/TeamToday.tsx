@@ -189,8 +189,8 @@ export function TeamToday(p: { rest: string[] }) {
                     aria-pressed={d.dept === x.id}
                     onClick={() => d.setDept(d.dept === x.id ? "all"
                       : x.id)}>
-                    <span><span>{x.name}</span>
-                      <span className={k.muted}>
+                    <span><span className={a.deptLine}>{x.name}</span>
+                      <span className={`${k.muted} ${a.deptLine}`}>
                         {tr("swOkrOps.opsTeamInOf",
                           { in: x.inNow, total: x.people })}</span></span>
                     <span className={k.muted}>

@@ -125,7 +125,8 @@ export function AttendanceToday() {
                   const name = x.employeeId === null
                     ? tr("swOkrOps.opsAttNoOwner") : who.name(x.employeeId);
                   return (
-                    <LinkItem key={x.id} className={k.row} href={to}
+                    <LinkItem key={x.id}
+                      className={`${k.row} ${s.item}`} href={to}
                       {...(to === undefined ? { "data-static": "" } : {})}>
                       <span className={k.rowMain}>
                         {x.employeeId !== null && (
@@ -167,7 +168,7 @@ export function AttendanceToday() {
                   count={people.length} />
                 <ul className={k.rows}>
                   {people.map((r) => (
-                    <LinkItem key={r.id} className={k.row}
+                    <LinkItem key={r.id} className={`${k.row} ${s.person}`}
                       href={hrefOf("people", r.id)}>
                       <span className={k.rowMain}>
                         <Avatar id={r.id} name={who.name(r.id)} size={32} />

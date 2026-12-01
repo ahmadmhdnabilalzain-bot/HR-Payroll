@@ -39,3 +39,11 @@
   display: grid;
   gap: var(--space-5);
 }
+
+.item {
+  min-block-size: 44px;
+}
+
+.person {
+  min-block-size: 44px;
+}

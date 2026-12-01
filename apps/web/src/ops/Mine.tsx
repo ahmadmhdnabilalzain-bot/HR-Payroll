@@ -168,7 +168,7 @@ export function MySchedule() {
                     );
                     // A day that cannot be swapped opens My calendar.
                     return can ? (
-                      <li key={c.date} className={`${k.row} ${m.day}`}
+                      <li key={c.date} className={`${k.row} ${m.day} ${m.item}`}
                         data-today={c.date === t.asOf}>
                         <button type="button" data-row="day"
                           className={k.rowBtn}
@@ -178,7 +178,8 @@ export function MySchedule() {
                           onClick={() => setAsk(c)}>{body}</button>
                       </li>
                     ) : (
-                      <LinkItem key={c.date} className={`${k.row} ${m.day}`}
+                      <LinkItem key={c.date}
+                        className={`${k.row} ${m.day} ${m.item}`}
                         href={cal} data-today={c.date === t.asOf}>{body}
                       </LinkItem>
                     );
