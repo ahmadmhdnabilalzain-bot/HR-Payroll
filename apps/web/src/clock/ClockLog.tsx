@@ -94,7 +94,7 @@ export function ClockLog() {
   const [noting, setNoting] = useState<ClockEvent | null>(null);
   const [note, setNote] = useState("");
   const hr = state.role === "hr";
-  const geoOn = state.clockGeo.on;
+  const geoOn = state.featureOn.geofence;
   const may = mayOpenPhoto(state.role, state.clockSetting.access);
   const me = personFor(data, state.role);
   const date = todayOf(data);
@@ -118,13 +118,13 @@ export function ClockLog() {
   const flag = (e: ClockEvent): string => [
     e.away ? t("swMisc.clockFlagAway") : "",
     e.gaps.length > 0 ? t("swMisc.clockFlagGaps") : "",
-    hr && e.geoFlagged ? t("geofence.flagHr") : "",
+    hr && geoOn && e.geoFlagged ? t("geofence.flagHr") : "",
     e.queued ? t("swMisc.clockWaitingToSend") : ""].filter((x) => x !==
       "").join(", ");
   // Managers see a site's name for an entry inside it, and nothing about
   // an entry outside it (no distance, no site).
   const where = (e: ClockEvent): string => {
-    if (e.geoOutcome === "outside") return hr && e.placeName !== null
+    if (e.geoOutcome === "outside") return hr && geoOn && e.placeName !== null
       ? `, ${t("geofence.outsideWord", { site: e.placeName })}` : "";
     return e.placeName !== null
       ? t("geofence.whereAt", { site: e.placeName }) : "";
@@ -167,7 +167,7 @@ export function ClockLog() {
                 <span>{who.name(e.employeeId)}: {t(KIND[e.kind])}{" "}
                   {hhmmOf(e.minute)}{where(e)}
                 {hr && flag(e) !== "" ? ` (${flag(e)})` : ""}
-                {hr && e.override !== null && (
+                {hr && geoOn && e.override !== null && (
                   <><br />{t("geofence.overrideShown", {
                     by: who.name(e.override.by), note: e.override.note })}
                   </>)}</span>

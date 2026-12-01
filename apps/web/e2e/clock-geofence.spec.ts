@@ -41,13 +41,14 @@ async function clockIn(page: Page): Promise<void> {
 const takePhoto = (sheet: Locator) => sheet
   .getByRole("button", { name: /Take photo and log arrival/i });
 
-/** HR turns the geofence on from the Setup page. */
+/** HR turns the geofence on from the Feature switches page. */
 async function geofenceOn(page: Page): Promise<void> {
   await go(page, "#/");
   await roleAs(page, /HR/);
-  await hop(page, "#/setup/structure/devices");
-  await page.getByTestId("geo-switch").click();
-  await expect(page.getByText("Geofence rules are on.")).toBeVisible();
+  await hop(page, "#/feature-switches");
+  const row = page.locator('[data-feature="geofence"]');
+  await row.getByRole("button", { name: /: Off$/ }).click();
+  await expect(row.getByRole("button", { name: /: On$/ })).toBeVisible();
 }
 
 test("switch-off-keeps-the-default-clock-in-story", async ({ page }) => {
@@ -77,7 +78,8 @@ test("geofence-180m-outside-is-refused-when-company-refusal-is-on",
     const sheet = page.getByRole("dialog");
     await sheet.getByLabel("Demo location").selectOption({
       label: "Head office, 180 m outside" });
-    await expect(sheet.getByText("You are 180 m outside Head office."))
+    await expect(sheet.getByText(
+      "You are outside Head office, 50 to 200 m away."))
       .toBeVisible();
     await expect(sheet.getByText(/Logging here is refused/)).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Request a correction" }))

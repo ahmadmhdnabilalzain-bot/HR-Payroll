@@ -9,7 +9,11 @@ export const geofence: ArOf<typeof en> = {
   placeAway: "خارج الموقع: أضف سببًا",
   placeNone: "لم تُقرأ الصلاحية بعد",
   whereAt: "، في {site}",
-  youAreOutside: "أنت على بُعد {metres} م خارج {site}.",
+  youAreOutside: "أنت خارج {site}، على بُعد {band}.",
+  bandUnder50: "أقل من 50 م",
+  band50to200: "من 50 إلى 200 م",
+  band200to500: "من 200 إلى 500 م",
+  bandOver500: "أكثر من 500 م",
   unreliable: "موقعك غير دقيق بما يكفي لتحديد مكانك في {site}.",
   noRead: "لم يُقرأ أي موقع، لذا لا يمكن التحقق من {site}.",
   refused: "تسجيل الحضور هنا غير مسموح: أنت لست في {site}. اطلب تصحيح " +

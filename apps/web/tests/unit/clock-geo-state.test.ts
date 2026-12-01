@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ClockKind } from "@payroll/time-client/clock";
+import { FEATURE_SWITCH_INITIAL, reduceFeatureSwitch }
+  from "../../src/feature-switch/state";
 import {
   CLOCK_INITIAL,
   reduceClock,
@@ -17,7 +19,7 @@ const run = (s: ClockSlice, ...a: ClockAction[]): ClockSlice =>
 const draft = (kind: ClockKind, minute: number): ClockDraft => ({
   employeeId: who, date, kind, minute, madeMs: 1000, via: "phone",
   placeId: null, placeName: null, away: false, awayReason: null,
-  distanceM: null, accuracyM: null, photoRef: null, gaps: [],
+  distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
   gapReason: null, geoRule: null, geoOutcome: null, geoFlagged: false });
 
 const consent: ClockAction = { type: "clock-consent", employeeId: who,
@@ -28,7 +30,7 @@ const started = (): ClockSlice => run(CLOCK_INITIAL, consent);
 describe("clock geofence state", () => {
   it("starts off with the three default rules", () => {
     const g = CLOCK_INITIAL.clockGeo;
-    expect(g.on).toBe(false);
+    expect(g.rules.length).toBe(3);
     expect(g.demoFix).toBe("hq-inside");
     expect(g.rules).toEqual([
       { placeId: "hq-abu-dhabi", rule: "block", people: "all",
@@ -40,13 +42,14 @@ describe("clock geofence state", () => {
     ]);
   });
 
-  it("geo-switch turns the setting on and back off", () => {
-    const on = run(CLOCK_INITIAL, { type: "geo-switch", on: true,
-      by: "HR", when: date });
-    expect(on.clockGeo.on).toBe(true);
-    const off = run(on, { type: "geo-switch", on: false, by: "HR",
-      when: date });
-    expect(off.clockGeo.on).toBe(false);
+  it("the geofence switch is a feature switch: on and back off", () => {
+    const set = (on: boolean) => reduceFeatureSwitch(FEATURE_SWITCH_INITIAL,
+      { type: "feature-switch", feature: "geofence", on, by: "HR",
+        role: "hr", at: date });
+    expect(set(true).featureOn.geofence).toBe(true);
+    const off = reduceFeatureSwitch(set(true), { type: "feature-switch",
+      feature: "geofence", on: false, by: "HR", role: "hr", at: date });
+    expect(off.featureOn.geofence).toBe(false);
   });
 
   it("geo-rule replaces the rule for that placeId only", () => {
@@ -99,7 +102,7 @@ describe("clock geofence state", () => {
     const s = run(started(), { type: "clock-event",
       draft: draft("in", 480) });
     const e = s.clockEvents[0]!;
-    expect(s.clockGeo.on).toBe(false);
+    expect(s.clockGeo.refuseOutside).toBe(false);
     expect(e.geoRule).toBeNull();
     expect(e.geoOutcome).toBeNull();
     expect(e.geoFlagged).toBe(false);

@@ -1,3 +1,4 @@
+import type { DistanceBand } from "@payroll/contract";
 import type { ClockPlace } from "../demo/data/clock-types";
 import {
   placeAtSites,
@@ -122,7 +123,8 @@ export interface GeoFields {
   placeName: string | null;
   away: boolean;
   awayReason: string | null;
-  distanceM: number | null;
+  /** The distance band of an outside reading (never metres). */
+  distanceBand: DistanceBand | null;
   accuracyM: number | null;
   geoRule: GeoRule | null;
   geoOutcome: GeoOutcome | null;

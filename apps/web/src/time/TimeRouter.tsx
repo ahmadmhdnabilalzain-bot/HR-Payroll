@@ -6,6 +6,7 @@ import type { ViewProps } from "../views";
 import { Against } from "./Against";
 import { Balances } from "./Balances";
 import { Outside } from "./Outside";
+import { GRANTS } from "../nav/seats";
 import { More } from "./more/More";
 import { Crew, CrewRecord, Overtime, OvertimeRecord } from "./Overtime";
 import { Punches } from "./Punches";
@@ -64,7 +65,13 @@ export function TimeRouter(p: ViewProps) {
   if (slug === undefined) return <TimeOff rest={p.rest} />;
   if (slug === "more") return <More rest={p.rest} />;
   const roles = SLUG_ROLES[slug];
-  if (roles === undefined || !(roles.includes(state.role) || granted)) {
+  // A read-only seat (the chairman) reaches only what its grants list,
+  // as the registry's roleAllows does: its base role does not count.
+  const readOnly = state.seatGrants.some((g) =>
+    GRANTS.find((x) => x.id === g)?.readOnly === true);
+  const byRole = !readOnly && roles !== undefined &&
+    roles.includes(state.role);
+  if (roles === undefined || !(byRole || granted)) {
     return <Outside />;
   }
   return (

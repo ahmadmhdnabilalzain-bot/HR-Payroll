@@ -11,6 +11,6 @@ import { NotOn } from "../tenant/NotOn";
 export function GeoGate({ children }: { children: ReactNode }) {
   const { state } = useDemo();
   const { t } = useLocale();
-  return state.clockGeo.on ? <>{children}</>
+  return state.featureOn.geofence ? <>{children}</>
     : <NotOn title={t("geo.title")} />;
 }

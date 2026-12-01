@@ -130,6 +130,20 @@ async function switchOnFeatures(page: Page): Promise<void> {
   await expect(row).toContainText("On");
 }
 
+/**
+ * Turns the geofence on from the Feature switches page (as HR). The
+ * switch is in the demo state, so it holds for every seat after it, and
+ * the switched-on routes (e2e/leak-routes.s/geofence.json) are walked.
+ */
+async function switchOnGeofence(page: Page): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/feature-switches"; });
+  const row = page.locator('[data-feature="geofence"]');
+  await expect(row).toBeVisible();
+  const off = row.getByRole("button", { name: /: Off$/ });
+  if (await off.count()) await off.click();
+  await expect(row.getByRole("button", { name: /: On$/ })).toBeVisible();
+}
+
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
   const who = ROLE_NAME[role] ?? seatMenuName(role);
@@ -169,6 +183,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnGeofence(page);
     await pickRole(page, role);
   }
   const bad: string[] = [];
@@ -241,6 +256,7 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnGeofence(page);
     await pickRole(page, role);
   }
   for (const hash of walkFor(role, tenant)) {

@@ -1,4 +1,4 @@
-import type { ClockBody } from "@payroll/contract";
+import type { ClockBody, DistanceBand } from "@payroll/contract";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import { evaluateGeofence } from "./geofence";
@@ -13,7 +13,7 @@ export interface ClockFacts {
   geofenceMode: "off" | "record" | "require";
   result: "inside" | "outside" | "no-location" | "not-applied";
   siteId: string | null;
-  distanceM: number | null;
+  distanceBand: DistanceBand | null;
   exception: "outside-geofence" | "no-location" | null;
 }
 
@@ -41,7 +41,7 @@ export async function clockFacts(tx: Db, companyId: string,
   if (where === "remote") {
     if (profile.workMode === "site") throw new ApiError("REMOTE_NOT_ALLOWED");
     return { ...base, result: "not-applied", siteId: null,
-      distanceM: null, exception: null };
+      distanceBand: null, exception: null };
   }
   const sites = await activeSites(tx, companyId, profile.workSiteIds);
   const settings = await getTimeSettings(tx, companyId);
@@ -59,6 +59,6 @@ export async function clockFacts(tx: Db, companyId: string,
     throw new ApiError("OUTSIDE_SITE_REFUSED");
   }
   return { ...base, result: g.result, siteId: g.siteId,
-    distanceM: g.distanceM,
+    distanceBand: g.distanceBand,
     exception: exceptionOf(profile.geofenceMode, g.result) };
 }

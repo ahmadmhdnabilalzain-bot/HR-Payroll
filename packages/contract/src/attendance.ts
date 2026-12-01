@@ -1,3 +1,4 @@
+import { DistanceBand } from "./time-clock";
 import { z } from "zod";
 import { Id, IsoDate, Timestamp } from "./primitives";
 
@@ -21,7 +22,7 @@ export const AttendanceRecord = z.object({
     mode: z.enum(["off", "record", "require"]),
     result: z.enum(["inside", "outside", "no-location", "not-applied"]),
     siteId: Id.nullable(),
-    distanceM: z.number().int().nullable(),
+    distanceBand: DistanceBand.nullable(),
   }).optional(),
   exception: z.enum(["outside-geofence", "no-location"]).nullable()
     .optional(),

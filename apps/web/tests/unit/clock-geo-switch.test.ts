@@ -1,41 +1,47 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
-  GEO_AREA_IDS,
-  geoAreaOn,
-  mirrorGeo,
-  resetGeo,
-} from "../../src/clock/geo-mirror";
+  FEATURE_IDS,
+  FEATURE_OFF,
+  featureAreaOn,
+  featureOfArea,
+  mirrorFeatures,
+} from "../../src/feature-switch/mirror";
 import {
-  CLOCK_INITIAL,
-  reduceClock,
-  type ClockAction,
-} from "../../src/demo/clock-state";
+  FEATURE_SWITCH_INITIAL,
+  reduceFeatureSwitch,
+  type FeatureSwitchAction,
+} from "../../src/feature-switch/state";
 
-afterEach(() => resetGeo());
+/** The geofence is one feature switch; the mirror is reset after each. */
+afterEach(() => mirrorFeatures({ ...FEATURE_OFF }));
 
-describe("geofence switch gates the work-sites area", () => {
-  it("is off by default: the work-sites area is not on", () => {
-    expect(CLOCK_INITIAL.clockGeo.on).toBe(false);
-    expect(geoAreaOn("time.work-sites")).toBe(false);
+const turn = (on: boolean): FeatureSwitchAction => ({
+  type: "feature-switch", feature: "geofence", on, by: "HR", role: "hr",
+  at: "2026-12-01",
+});
+
+describe("the geofence switch is a feature switch", () => {
+  it("is off by default and gates the work-sites area", () => {
+    expect(FEATURE_SWITCH_INITIAL.featureOn.geofence).toBe(false);
+    expect(featureAreaOn("time.work-sites")).toBe(false);
   });
 
-  it("follows the switch through the clock reducer", () => {
-    const on: ClockAction = { type: "geo-switch", on: true, by: "x",
-      when: "2026-12-01" };
-    const s = reduceClock(CLOCK_INITIAL, on);
-    expect(s.clockGeo.on).toBe(true);
-    expect(geoAreaOn("time.work-sites")).toBe(true);
-    reduceClock(s, { ...on, on: false });
-    expect(geoAreaOn("time.work-sites")).toBe(false);
+  it("follows the switch, and the mirror, both ways", () => {
+    const s = reduceFeatureSwitch(FEATURE_SWITCH_INITIAL, turn(true));
+    expect(s.featureOn.geofence).toBe(true);
+    expect(featureAreaOn("time.work-sites")).toBe(true);
+    const off = reduceFeatureSwitch(s, turn(false));
+    expect(off.featureOn.geofence).toBe(false);
+    expect(featureAreaOn("time.work-sites")).toBe(false);
   });
 
-  it("never gates areas that are not geofence areas", () => {
-    mirrorGeo(false);
-    expect(geoAreaOn("time.clock-log")).toBe(true);
-    expect(geoAreaOn("me.clock")).toBe(true);
+  it("never gates the clock log or a person's own clock", () => {
+    expect(featureAreaOn("time.clock-log")).toBe(true);
+    expect(featureAreaOn("me.clock")).toBe(true);
   });
 
-  it("lists exactly the geofence area ids", () => {
-    expect(GEO_AREA_IDS).toEqual(["time.work-sites"]);
+  it("is listed on the switches page and owns the work-sites area", () => {
+    expect(FEATURE_IDS).toContain("geofence");
+    expect(featureOfArea("time.work-sites")).toBe("geofence");
   });
 });

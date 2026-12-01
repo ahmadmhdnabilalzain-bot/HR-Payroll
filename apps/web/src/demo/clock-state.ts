@@ -1,4 +1,4 @@
-import { mirrorGeo } from "../clock/geo-mirror";
+import type { DistanceBand } from "@payroll/contract";
 import {
   drain,
   mayDo,
@@ -46,7 +46,6 @@ export interface GeoSiteRule {
 }
 
 export interface GeoSetting {
-  on: boolean;
   rules: GeoSiteRule[];
   demoFix: DemoFix;
   /** Ruling 12: refuse every outside or unplaced clock-in (off = record
@@ -80,7 +79,8 @@ export interface ClockEvent {
   /** A reading was taken and no site was within range. */
   away: boolean;
   awayReason: string | null;
-  distanceM: number | null;
+  /** The distance band of an outside clock-in: never exact metres. */
+  distanceBand: DistanceBand | null;
   accuracyM: number | null;
   photoRef: string | null;
   /** A wanted photo or place is missing, and why. */
@@ -138,7 +138,6 @@ export type ClockAction =
   | { type: "clock-now"; time: string }
   | { type: "clock-setting"; setting: ClockSetting }
   | { type: "clock-photo-view"; eventId: string; by: string; on: string }
-  | { type: "geo-switch"; on: boolean; by: string; when: string }
   | { type: "geo-refuse"; on: boolean; by: string; when: string }
   | { type: "geo-rule"; rule: GeoSiteRule; by: string; when: string }
   | { type: "geo-demo-fix"; demoFix: DemoFix }
@@ -155,7 +154,7 @@ export const CLOCK_INITIAL: ClockSlice = {
   clockSetting: { mode: "photo+location", retentionDays: 90,
     access: "hr" },
   clockViews: [], clockSeq: 1,
-  clockGeo: { on: false, demoFix: "hq-inside", refuseOutside: false,
+  clockGeo: { demoFix: "hq-inside", refuseOutside: false,
     rules: [
     { placeId: "hq-abu-dhabi", rule: "block", people: "all",
       shifts: "all" },
@@ -243,9 +242,6 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
     case "clock-photo-view":
       return { ...s, clockViews: [{ id: `cv-${s.clockViews.length + 1}`,
         eventId: a.eventId, by: a.by, on: a.on }, ...s.clockViews] };
-    case "geo-switch":
-      mirrorGeo(a.on);
-      return { ...s, clockGeo: { ...s.clockGeo, on: a.on } };
     case "geo-refuse":
       return { ...s, clockGeo: { ...s.clockGeo, refuseOutside: a.on } };
     case "geo-rule": {

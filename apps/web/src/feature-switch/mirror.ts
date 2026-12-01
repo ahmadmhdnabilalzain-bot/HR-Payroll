@@ -1,21 +1,23 @@
 /**
- * The three optional features that the Setup switches turn on: the
- * project management module, the revenue forecast and the demo
- * connectors. The navigation registry and the section views have no
- * state in hand (they take only a role or a section name), so the switch
- * slice writes the current switches here whenever they change, and
- * `featureAreaOn` and `featureSectionOn` read them. Writing the same
- * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
+ * The optional features that the Setup switches turn on: the project
+ * management module, the revenue forecast, the demo connectors and the
+ * geofence rules for clock-in. The navigation registry and the section
+ * views have no state in hand (they take only a role or a section
+ * name), so the switch slice writes the current switches here whenever
+ * they change, and `featureAreaOn` and `featureSectionOn` read them.
+ * Writing the same value twice is harmless (as talentx/switch/mirror.ts).
+ * OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors" |
+  "geofence";
 
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "geofence"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, geofence: false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -29,6 +31,7 @@ const AREA_OF = new Map<string, FeatureId>([
   ["time.project-resources", "projects"],
   ["pay.forecast", "forecast"],
   ["setup.demo-connectors", "demo-connectors"],
+  ["time.work-sites", "geofence"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */

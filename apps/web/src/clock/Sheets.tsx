@@ -11,6 +11,7 @@ import { browserCamera, browserPlace, DeviceError, VAULT,
   type CameraSession } from "./ports";
 import { hhmmOf, minuteOf, type DemoFix } from "../demo/clock-state";
 import { decideClockIn } from "@payroll/time-client/clock";
+import { distanceBand as bandOf } from "@payroll/contract";
 import { demoFixToFix } from "./demo-fix";
 import { checkAgainst, effectiveRule, sitePlan, whoFor, type GeoCheck,
   type GeoFields } from "./geo-rules";
@@ -102,7 +103,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   const time = hhmmOf(minuteOf(state.clockNow));
   const online = state.clockOnline;
   // Geofence (spec C5): only arrivals and departures are checked.
-  const geoOn = state.clockGeo.on && (p.kind === "in" || p.kind === "out");
+  const geoOn = state.featureOn.geofence &&
+    (p.kind === "in" || p.kind === "out");
   const fix = geoOn ? demoFixToFix(state.clockGeo.demoFix,
     data.clock.places) : null;
   const check: GeoCheck | null = geoOn ? checkAgainst(fix, sitePlan(
@@ -121,8 +123,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
       placeId: check.placeId, placeName: check.placeName,
       away: check.outcome === "outside",
       awayReason: geoReason && away !== "" ? away : null,
-      distanceM: check.placement.kind === "outside"
-        ? check.placement.distanceM : null,
+      distanceBand: check.placement.kind === "outside"
+        ? bandOf(check.placement.distanceM) : null,
       accuracyM: check.accuracyM, geoRule: ruleNow,
       geoOutcome: check.outcome,
       geoFlagged: decision.action === "allow" && decision.flagged,
@@ -176,8 +178,14 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
     const site = c.placeName;
     const pl = c.placement;
     if (pl.kind === "inside") return t("geofence.youAreAt", { site });
-    if (pl.kind === "outside") return t("geofence.youAreOutside",
-      { metres: pl.distanceM, site });
+    if (pl.kind === "outside") {
+      const band = bandOf(pl.distanceM);
+      const word = band === "under-50" ? t("geofence.bandUnder50")
+        : band === "50-200" ? t("geofence.band50to200")
+        : band === "200-500" ? t("geofence.band200to500")
+        : t("geofence.bandOver500");
+      return t("geofence.youAreOutside", { band: word, site });
+    }
     if (pl.kind === "unreliable") return t("geofence.unreliable", { site });
     return t("geofence.noRead", { site });
   };

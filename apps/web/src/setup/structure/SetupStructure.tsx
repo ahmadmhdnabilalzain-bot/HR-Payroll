@@ -1,7 +1,6 @@
 import { hrefOf, navigate } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { ViewProps } from "../../views";
-import { GeoSwitch } from "../geo/GeoSwitch";
 import { ChecklistRecord, ChecklistsList } from "./Checklists";
 import { Devices } from "./Devices";
 import { Documents } from "./Documents";
@@ -40,7 +39,7 @@ export function SetupStructure(p: ViewProps) {
     case "sign-off": return <SignOff d={d} />;
     case "kpis": return <Kpis d={d} />;
     case "exemptions": return <Exclusions d={d} />;
-    case "devices": return <><GeoSwitch /><Devices d={d} /></>;
+    case "devices": return <Devices d={d} />;
     case "holidays": return <Holidays d={d} />;
     default: return <NotFound label={tr("swSetup.shSetup")}
       back={hrefOf("s", "setup")} />;

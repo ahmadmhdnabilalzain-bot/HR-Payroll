@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { distanceBand as bandOf } from "@payroll/contract";
 import {
   nextKinds,
   undoOpen,
@@ -65,7 +66,7 @@ export function useClockActions(): ClockActions {
       minute: minuteOf(state.clockNow), madeMs: performance.now(),
       via: matchMedia("(max-width: 767px)").matches ? "phone" : "laptop",
       placeId: null, placeName: null, away: false, awayReason: null,
-      distanceM: null, accuracyM: null, photoRef: null, gaps: [],
+      distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
       gapReason: null, geoRule: null, geoOutcome: null, geoFlagged: false,
       ...x } });
     toast.show(`${PAST[kind]}, ${state.clockNow}.`);
@@ -105,7 +106,8 @@ export function useClockActions(): ClockActions {
                 placeId: g.kind === "at" ? g.place.id : null,
                 placeName: g.kind === "at" ? g.place.name : null,
                 away: g.kind === "away", awayReason: t.awayReason,
-                distanceM: g.kind === "unknown" ? null : g.distanceM,
+                distanceBand: g.kind === "unknown" ? null
+                  : bandOf(g.distanceM),
                 accuracyM: t.captured.accuracyM,
                 gaps: t.captured.gaps, gapReason: t.gapReason });
             setCapture(null);

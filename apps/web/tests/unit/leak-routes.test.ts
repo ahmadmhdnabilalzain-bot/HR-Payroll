@@ -3,7 +3,8 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync }
 import { resolve } from "node:path";
 import { PACKS, resolvePack } from "@payroll/tenant";
 import { describe, expect, it } from "vitest";
-import { GEO_AREA_IDS, mirrorGeo } from "../../src/clock/geo-mirror";
+import { FEATURE_OFF, mirrorFeatures }
+  from "../../src/feature-switch/mirror";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
@@ -60,16 +61,16 @@ function routesFor(tenant: (typeof TENANTS)[number]):
 }
 
 /** Every route a role may open, with each switch as given: `talent` turns
- * on the talent set, `geo` the geofence pages (both off by default). */
+ * on the talent set, `geo` the geofence feature (both off by default). */
 function routesOf(role: Seat, talent = false, geo = false):
   [string, string | null][] {
   if (talent) mirrorTalent(ALL_ON);
-  mirrorGeo(geo);
+  mirrorFeatures({ ...FEATURE_OFF, geofence: geo });
   try {
     return routesOfNow(role, talent);
   } finally {
     resetTalent();
-    mirrorGeo(false);
+    mirrorFeatures({ ...FEATURE_OFF });
   }
 }
 
@@ -142,15 +143,10 @@ function ownerOfAreas(): Map<string, string> {
 }
 
 describe("the route list the leak scan walks", () => {
-  // The geofence pages are walked with their switch on (the `geo` file);
-  // the default walk, with the switch off, leaves them out.
-  const pairs = Object.fromEntries(SEATS.map((x) => {
-    const on = routesOf(x.seat, false, true).filter(([, a]) =>
-      a !== null && GEO_AREA_IDS.includes(a));
-    const base = routesOf(x.seat);
-    const seen = new Set(base.map(([h]) => h));
-    return [x.name, [...base, ...on.filter(([h]) => !seen.has(h))]];
-  }));
+  // The default walk, with the geofence switch off: its pages are not in
+  // it. They are walked with the switch on in the switched-on files.
+  const pairs = Object.fromEntries(SEATS.map((x) => [x.name,
+    routesOf(x.seat)]));
   const now = Object.fromEntries(Object.entries(pairs).map(([k, v]) =>
     [k, v.map(([h]) => h)]));
   const owner = ownerOfAreas();
@@ -236,14 +232,15 @@ describe("the route list the leak scan walks", () => {
     () => {
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
         const base = new Set(now[x.name] ?? []);
-        return [x.name, routesOf(x.seat, true).map(([h]) => h)
+        return [x.name, routesOf(x.seat, true, true).map(([h]) => h)
           .filter((h) => !base.has(h))];
       }));
       const parts: Record<string, Record<string, string[]>> = {};
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
-          const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+          const m = h.startsWith("#/talent-devplan") ? "talentx-devplan"
+            : h.startsWith("#/time-off/work-sites") ? "geofence"
+            : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }

@@ -8,7 +8,11 @@ export const geofence = {
   placeAway: "Away from site: add a reason",
   placeNone: "Site not read",
   whereAt: ", at {site}",
-  youAreOutside: "You are {metres} m outside {site}.",
+  youAreOutside: "You are outside {site}, {band} away.",
+  bandUnder50: "less than 50 m",
+  band50to200: "50 to 200 m",
+  band200to500: "200 to 500 m",
+  bandOver500: "more than 500 m",
   unreliable: "Your location is not accurate enough to place you at {site}.",
   noRead: "No location was read, so {site} cannot be checked.",
   refused: "Logging here is refused: you are not at {site}. Ask for a " +

@@ -51,7 +51,7 @@ const draft = (kind: ClockKind, minute: number): ClockDraft => ({
   employeeId: jose, date: TODAY, kind, minute, madeMs: 1000, via: "phone",
   placeId: null, placeName: null, away: false, awayReason: null,
   geoRule: null, geoOutcome: null, geoFlagged: false,
-  distanceM: null, accuracyM: null, photoRef: null, gaps: [],
+  distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
   gapReason: null });
 const consent: Action = { type: "clock-consent", employeeId: jose,
   agreed: true, on: TODAY, noticeVersion: 1 };

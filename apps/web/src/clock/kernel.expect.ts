@@ -5,7 +5,7 @@
  */
 export default {
   areas: ["time.work-sites"],
-  reducers: ["geo-switch", "geo-refuse", "geo-rule", "geo-demo-fix",
+  reducers: ["geo-refuse", "geo-rule", "geo-demo-fix",
     "geo-override"],
   stateKeys: ["clockGeo"],
 };

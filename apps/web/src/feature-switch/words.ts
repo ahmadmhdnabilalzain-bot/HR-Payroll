@@ -35,12 +35,23 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
     ar: "موصّلان تجريبيان موسومان ببيانات وهمية: نظام مبيعات ومتتبّع " +
       "مسائل، ولكل منهما سجل تشغيل. لا يخرج شيء من التطبيق." },
   },
+  geofence: {
+    title: { en: "Geofence rules for clock-in",
+      ar: "قواعد السياج الجغرافي لتسجيل الحضور" },
+    what: { en: "Clock-in is placed against the work sites. A clock-in "
+      + "outside a site is recorded and flagged for HR review, not "
+      + "refused, unless HR turns refusal on. No coordinates are kept "
+      + "in the audit.",
+    ar: "يُقارن تسجيل الحضور بمواقع العمل. التسجيل خارج الموقع يُسجَّل "
+      + "ويُعلَّم لمراجعة الموارد البشرية ولا يُرفض، إلا إذا فعّلت "
+      + "الموارد البشرية الرفض. لا تُحفظ الإحداثيات في سجل التدقيق." },
+  },
 };
 
 export const W = {
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
-    "connectors setup",
+    "connectors geofence clock-in setup",
   ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات" },
   lede: { en: "Each feature is off until HR or the General manager " +
     "switches it on. Switching one off hides its pages and keeps " +

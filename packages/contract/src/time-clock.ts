@@ -26,11 +26,27 @@ export const CLOCK_LOCATION_NOTICE = "Your location is checked once " +
   "against your work site and then discarded. Only inside or outside " +
   "and the distance are kept.";
 
+/**
+ * How far a clock-in was from its work site, as a band: never exact
+ * metres (a person's exact distance from a site is not kept or shown).
+ */
+export const DistanceBand = z.enum(["under-50", "50-200", "200-500",
+  "over-500"]);
+export type DistanceBand = z.infer<typeof DistanceBand>;
+
+/** The band of a distance in metres. Pure. */
+export function distanceBand(metres: number): DistanceBand {
+  if (metres < 50) return "under-50";
+  if (metres < 200) return "50-200";
+  if (metres < 500) return "200-500";
+  return "over-500";
+}
+
 export const GeofenceView = z.object({
   mode: z.enum(["off", "record", "require"]),
   result: z.enum(["inside", "outside", "no-location", "not-applied"]),
   siteId: Id.nullable(),
-  distanceM: z.number().int().nullable(),
+  distanceBand: DistanceBand.nullable(),
 });
 export type GeofenceView = z.infer<typeof GeofenceView>;
 

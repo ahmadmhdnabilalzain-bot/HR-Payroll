@@ -34,13 +34,14 @@ export function WorkSites() {
   const me = meOf(data, state);
   const date = todayOf(data);
   const geo = state.clockGeo;
+  const on = state.featureOn.geofence;
   return (
     <div className={s.page}>
       <PageHead title={t("geofence.sitesTitle")}
         lede={t("geofence.sitesLede")} />
       <section className={s.card} aria-labelledby="geo-state">
         <h2 id="geo-state" className={s.title}>{t("geofence.stateTitle")}</h2>
-        <p className={s.note} role="status">{geo.on
+        <p className={s.note} role="status">{on
           ? t("geofence.sitesOn") : t("geofence.sitesOff")}</p>
         <p className={s.muted}>{t("geofence.privacy")}</p>
         <label className={s.field}>{t("geofence.demoLocation")}
