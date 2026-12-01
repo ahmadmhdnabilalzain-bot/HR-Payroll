@@ -273,6 +273,11 @@ the sales pipeline only through `kernel/opp-port.ts` (the port that
 | `forecast` | forecast | - | switch | same | - | - |
 | `demo-connectors` | demo-connectors | `tasks` | switch | same | - | yes |
 | `feature-switch` | feature-switch | - | always on | `setup` | - | yes |
+| `setup-security-ip` | setup/security | - | switch | - | - | yes |
+
+`setup-security-ip` (setup/security) wires four Setup security pages: the
+IP allow-list, mobile-code sign-in, support access and UAE Pass sign-in.
+Each has a Feature switch, off by default, so its pages stay hidden.
 
 ## 2. Cross-module links that exist today
 

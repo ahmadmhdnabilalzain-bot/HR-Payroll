@@ -55,8 +55,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       ar: "شبكات الشبكة تسجيل الدخول عنوان ip قائمة السماح نطاق أمان" },
   },
   "sign-in-code": {
-    title: { en: "Sign-in with a mobile code",
-      ar: "تسجيل الدخول برمز الهاتف" },
+    title: { en: "Mobile code sign-in",
+      ar: "الدخول برمز الجوال" },
     what: { en: "Adds a one-time code step after a person is chosen at " +
       "sign-in. Uses the demo SMS connector: no text message is sent.",
     ar: "يضيف خطوة رمز لمرة واحدة بعد اختيار الشخص عند تسجيل الدخول. " +

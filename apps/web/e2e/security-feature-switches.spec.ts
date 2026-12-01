@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = [
   { title: "Sign-in networks", hash: "#/setup/security/ip" },
-  { title: "Sign-in with a mobile code",
+  { title: "Mobile code sign-in",
     hash: "#/setup/security/sign-in-code" },
   { title: "Support access", hash: "#/setup/security/support" },
   { title: "UAE Pass sign-in", hash: "#/setup/security/uae-pass" },

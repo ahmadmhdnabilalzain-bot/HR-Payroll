@@ -16,8 +16,8 @@ export const AREAS: readonly Area[] = [
     keywords: "S23 sign-in network ip address allow list range cidr " +
       "office head office only from these networks security" },
   { id: "setup.security-sign-in-code", section: "setup", group: "access",
-    label: { en: "Sign-in with a mobile code",
-      ar: "تسجيل الدخول برمز الهاتف" },
+    label: { en: "Mobile code sign-in",
+      ar: "الدخول برمز الجوال" },
     status: "live", archetype: "ST", roles: ["hr", "gm", "it"],
     route: { section: "setup", rest: ["security", "sign-in-code"] },
     keywords: "S23 sign-in mobile code sms text message one-time second " +

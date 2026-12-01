@@ -14,7 +14,7 @@ export default {
   ],
   stateKeys: [
     "signInSaved", "signInDraft", "signInNext", "signInCode", "uaePass",
-    "supportSeats", "supportReasons", "supportLog",
+    "supportId", "supportSeats", "supportReasons", "supportLog",
   ],
   slices: 5,
 };
