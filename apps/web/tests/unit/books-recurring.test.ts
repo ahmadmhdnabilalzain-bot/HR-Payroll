@@ -74,8 +74,8 @@ describe("what Run due journals plans", () => {
       period: "2026-10", key: recurKey("rt-1", "2026-10"), ledgerSeq: 1 });
     expect(planRuns(ran, [], hr, "2026-10-31").make).toEqual([]);
     const dup = whyNotRecurring(ran, { kind: "recurring-run",
-      templateId: "rt-1", period: "2026-10", key: "rt-1:2026-10", by: hr,
-      on: "2026-10-31" });
+      templateId: "rt-1", period: "2026-10", key: "rt-1:2026-10",
+      ledgerSeq: 1, by: hr, on: "2026-10-31" });
     expect(dup).toBe("rec-already-run");
     expect(planRuns(ran, [], hr, "2026-12-31").make
       .map((r) => r.period)).toEqual(["2026-11", "2026-12"]);
@@ -195,7 +195,7 @@ describe("the audit line", () => {
       { kind: "recurring-resume", templateId: "rt-1" },
       { kind: "recurring-end", templateId: "rt-1" },
       { kind: "recurring-run", templateId: "rt-1", period: "2026-10",
-        key: "rt-1:2026-10" }] as const;
+        key: "rt-1:2026-10", ledgerSeq: 1 }] as const;
     for (const e of evs) {
       const a = recurringAudit(e, make as never, "HR");
       expect(a).not.toBeNull();
