@@ -1,5 +1,7 @@
 # B4 hiring extras: closer report (branch claude/b4-hiring)
 
+Status: NOT READY: (1) Arabic for audit-trail lines not done, needs a decision on the tamper-evident audit model; (2) golden gate fails on the 22 accepted added lines per seat until the golden files are regenerated; (3) recruiter referrals blank: passes on stage1-candidate and here, not pre-existing-proven, cause unexplained.
+
 Status: NOT ready to merge. The six features are built and gated by switches
 that default OFF, and most gates pass. Open items are listed at the end.
 
@@ -222,3 +224,18 @@ section.
    - The other SETUP_LINES entries stay English (pre-existing table; the
      change is the locale parameter, which other entries can adopt).
 6. **Candidate portal: not touched** (owned by the joining branch).
+
+## 10. Merge of claude/integration-s2 (head 02963b38)
+
+- Merged `origin/claude/integration-s2` into this branch, keeping both sides
+  in the seven conflicted files. The hiring switches now share the
+  integration branch's `leakRoutesOn()` and `switchOnFeatures()` pattern:
+  `switchOnHiring` is added to both the hidden and action walks, and the
+  generator maps hiring routes to their owning module's file in
+  `leak-routes.s`.
+- `pnpm -r typecheck`: 0 errors (after `pnpm install --frozen-lockfile`).
+- `pnpm lines`: ok (max 80).
+- Full web unit suite: 647 files passed, 8122 tests passed, 1 skipped, 0
+  failed (exit 0).
+- Not re-run on the merge: the long e2e shards (the controller runs them on
+  the combined branch).
