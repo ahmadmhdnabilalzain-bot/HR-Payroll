@@ -47,7 +47,8 @@ test("export the posted journals, the summary layout ties too, Hide " +
   // PR-0001 is in the file with its posted total (the headline figure).
   const csv = readFileSync(await first.path(), "utf8");
   expect(csv).toMatch(/PR-0001/);
-  expect(csv).toMatch(/938,?680\.94/);
+  // The CSV writes plain decimals: 938680.94 is the same figure.
+  expect(csv).toMatch(/938680\.94/);
   await expect(page.getByText(/Exported .*The books were not changed/))
     .toBeVisible();
   await expect(page.getByText("Nothing has been exported yet."))
