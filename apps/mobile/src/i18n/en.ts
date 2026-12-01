@@ -1,6 +1,10 @@
 import type { Msg } from "./types";
 import { enA } from "./en-a";
 import { enB } from "./en-b";
+import { enHome } from "./en-home";
+import { enClock } from "./en-clock";
+import { enJobs } from "./en-jobs";
+import { enPay } from "./en-pay";
 
 export const en = {
   "app.name": "MubinFlow",
@@ -184,6 +188,10 @@ export const en = {
   "settings.about": "Demo build: fictional data",
   ...enA,
   ...enB,
+  ...enHome,
+  ...enClock,
+  ...enJobs,
+  ...enPay,
 } as const satisfies Record<string, Msg>;
 
 export type MessageKey = keyof typeof en;

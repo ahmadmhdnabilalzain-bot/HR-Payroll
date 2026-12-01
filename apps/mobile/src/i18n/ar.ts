@@ -3,6 +3,10 @@
 import type { en } from "./en";
 import type { Msg } from "./types";
 import { arA } from "./ar-a";
+import { arHome } from "./ar-home";
+import { arClock } from "./ar-clock";
+import { arJobs } from "./ar-jobs";
+import { arPay } from "./ar-pay";
 import { arB } from "./ar-b";
 
 export const ar: Record<keyof typeof en, Msg> = {
@@ -197,4 +201,8 @@ export const ar: Record<keyof typeof en, Msg> = {
   "settings.about": "نسخة تجريبية: بيانات وهمية",
   ...arA,
   ...arB,
+  ...arHome,
+  ...arClock,
+  ...arJobs,
+  ...arPay,
 };

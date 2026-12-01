@@ -12,6 +12,6 @@ export { JobTile } from "./JobTile";
 export { JobGrid } from "./JobGrid";
 export { Wordmark } from "./Wordmark";
 export { Pressy, type PressyProps } from "./Pressy";
-export { Glyph, JOB_GLYPH, type GlyphName } from "./Glyph";
+export { Icon, JOB_ICON, type IconName } from "./Icon";
 export { ToggleRow } from "./ToggleRow";
 export { Segmented, type Choice } from "./Segmented";

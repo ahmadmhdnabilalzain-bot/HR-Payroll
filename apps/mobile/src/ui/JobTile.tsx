@@ -5,7 +5,7 @@ import { jobKey } from "../i18n/keys";
 import { MIN_TARGET, radius, space } from "../theme/tokens";
 import { useTheme } from "../theme/useTheme";
 import { Badge } from "./Badge";
-import { Glyph, JOB_GLYPH } from "./Glyph";
+import { Icon, JOB_ICON } from "./Icon";
 import { Pressy } from "./Pressy";
 import { Text } from "./Text";
 
@@ -28,7 +28,7 @@ export function JobTile(p: { job: JobId; badge: number | null;
       <View style={{ flex: 1, justifyContent: "space-between" }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start",
           justifyContent: "space-between" }}>
-          <Glyph name={JOB_GLYPH[p.job]} size={26} />
+          <Icon name={JOB_ICON[p.job]} size={26} />
           {count === null ? null
             : <Badge text={count > 99 ? "99+" : String(count)}
               tone="ink" label={t("common.badge", { count })} />}
