@@ -50,3 +50,13 @@ No golden file was edited.
 - Unused CSS classes (`.switchRow`, `.switch`, `.track`, `.knob`) remain.
 - Arabic strings are marked NEEDS NATIVE REVIEW.
 - No `@parent` message has been sent.
+
+## E2E run in this session (desktop, 4 specs, one worker)
+
+- \`b8-switches.spec.ts\`: 4 of 4 passed on desktop.
+- \`directory-sync.spec.ts:43\` ("off: the run and log routes show the not-on
+  page"): FAILED on desktop. The cause is not yet read.
+- The run then stalled on the next test and was stopped. Notice-channels and
+  esign-provider specs, and all phone runs, have not finished.
+- The \`switched\` shard runner stalled after its build with no Playwright
+  process, so the specs were run directly with E2E_BASE_URL on port 4190.
