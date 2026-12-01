@@ -97,6 +97,7 @@ test("peopleterms: policy, a change signed off, categories, seats",
     // The IT manager reads none of it.
     await asRole(page, /^IT manager/);
     await go(page, `#/pterms/person/${EMP}`);
-    await expect(page.getByText("This page is not open to your role."))
-      .toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText("This page is for HR");
+    await expect(page.getByTestId("pt-in-force")).toHaveCount(0);
   });

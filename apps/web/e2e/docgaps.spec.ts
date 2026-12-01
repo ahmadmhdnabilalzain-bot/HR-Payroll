@@ -59,6 +59,7 @@ test("docgaps: rules, list, reminder, waiver, seats",
 
     await asRole(page, /IT manager/i);
     await go(page, "#/docgaps");
-    await expect(page.getByText("This page is not open to your role."))
-      .toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText("This page is for HR");
+    await expect(page.getByTestId("dg-summary")).toHaveCount(0);
   });

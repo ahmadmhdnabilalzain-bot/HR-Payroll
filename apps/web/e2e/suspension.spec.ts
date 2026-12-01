@@ -66,6 +66,7 @@ test("suspension: open, sign off, pay effect, lift", async ({ page },
 
   await asRole(page, /it manager/i);
   await go(page, "#/suspension");
-  await expect(page.getByText("This page is not open to your role."))
-    .toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 }))
+    .toHaveText("This page is for HR");
+  await expect(page.getByTestId("susp-effect")).toHaveCount(0);
 });
