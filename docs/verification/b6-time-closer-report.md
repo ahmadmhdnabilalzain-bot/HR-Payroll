@@ -1,118 +1,148 @@
-# B6 time: closer report (2026-12-01)
+# B6 time: closer report (2026-12-01, updated after the second integration merge)
 
-Branch `claude/b6-time`. Code head when this was written: `262459c`
-(the commit that adds this file sits on top of it). Demo state only; no
-real service is called; the reader is the Demo connector.
+**NOT READY.** Open items, exactly:
+1. Golden text FAILS (hr and gm). Added: `#/forecast`, `#/projects/pj-credit` and
+   their text from the integration branch. Removed: lines on `#/books/recurring`
+   and `#/desk/building` (integration). No B6 line in either diff. Not fixed
+   here: the golden files are the integration's and must not be edited by B6.
+2. Web unit suite: 8402 passed, 1 failed: `ui-conformance` "no screen breaks a
+   rule its baseline entry does not allow" on `#/books/recurring: empty`, an
+   integration regression. Baseline not loosened.
+3. Setup summary Arabic not done (the table is English-only; shared change).
+4. Native review of all B6 Arabic strings not done.
+5. Shards not run: core, pay, people, requests, intel, reports, setup, sweeps,
+   session, ledger and others. Time shard: 150 pass, 6 fail (4 devices need
+   WebKit, not installed here; planning-wp25 contrast; time-finish contrast).
+6. Payables property flake: `tests/unit/payables-rules.test.ts`, "holds the
+   invariants over any run of steps", failed once with seed **-348361370**, path
+   `128:5:6:6:10:13:14` (fast-check). It passed in later runs, so it is intermittent.
 
-Status: NOT ready to merge. The gates that were run pass (see counts),
-but the brief's shard, leak-bank-hidden, blank-shard and leak-scan-with-
-switches-on items were not run, and some brief items are only partly
-met. The "not done" list below is the honest list.
+Done on this head: merge of `origin/claude/integration-s2` at 352fd678 (clean);
+typecheck 0 errors; lines ok; engine 1729 passed; leak-bank-hidden with B6
+switches on 18/18; B6 specs phone 16/16 and desktop 16/16 (both mileage phone
+cases run, none skipped); blank-bank 77/77; blank-ratchet 242 pass, 8 fail, 2 not
+run (earlier head, integration routes); money in whole fils and masked under
+Hide amounts; British-spelling grep clean on B6 words.
 
-## 1. Inventory: what exists
+## 1. Features and what is built
 
-| Feature | Built | Notes said missing or not run | Done in this session |
+| Feature | Built | Switch | Page (URL) |
 |---|---|---|---|
-| B6-1 Live biometric reader sync (readers) | Demo reader, sync, retry, sync log, match handoff | e2e not run | e2e run and fixed, desktop and phone pass |
-| B6-2 Continuous location punching (trail) | consent, retention, day trail, HR people list | areas unlisted, e2e not run, not in a shard | areas live behind the gate; e2e run, desktop and phone pass |
-| B6-3 Attendance streaks and team board (streaks) | streak logic, badges, two switches, team board | nav entries not registered, e2e not run | areas registered behind the gate; IT refused streak setup; e2e run, pass |
-| B6-4 Mileage claims from distance (mileage) | setup, Demo distance connector, claim sheet | setup area was visible with the switch off; e2e not run | gate applied; e2e run, pass |
-| Time switches page (b6) | new in this session | n/a | planned area (URL only, not in navigation); gate-free |
+| Live biometric reader sync (readers) | Demo reader, sync, retry, sync log, match handoff | `readersync` "Biometric reader sync", off | `#/readers`, `#/readers/runs` |
+| Continuous location punching (trail) | consent, retention, day trail, HR people list | company switch, off | `#/trail/setup`, `#/trail/people`, `#/trail/me` |
+| Attendance streaks and team board (streaks) | streak logic, badges, two switches | `streakOn` and `boardOn` (board needs streaks), both off | `#/streaks/setup`, `#/streaks/team` |
+| Mileage claims from distance (mileage) | setup, Demo distance connector, claim sheet on My expenses | "Mileage claims from distance", off | `#/mileage/setup`, My expenses |
+| Time switches (b6) | one page holding nothing new; a planned area | none | `#/b6` (URL only) |
 
-## 2. Switches and defaults
+Gate: `apps/web/src/b6/gate.ts` mirrors the four switches for navigation.
+With a switch off, its areas leave navigation, All pages and search
+(`b6AreaOn` in `nav/registry.ts`). Each B6 page reached by URL shows its own
+"switched off" state and holds its own switch.
 
-Every switch is OFF by default. Each feature keeps its own switch in its
-state slice; `apps/web/src/b6/gate.ts` mirrors them for navigation.
+## 2. Gates on this head (real runs)
 
-| Feature | Switch | Default | Where it is turned on |
-|---|---|---|---|
-| readers | Biometric reader sync | off | its own page `#/readers` (HR, GM and IT can open the page; IT runs the health tile) |
-| location | Continuous location punching | off | `#/trail/setup` (HR) |
-| streaks | Attendance streaks | off | `#/streaks/setup` (HR, GM) |
-| board | Team board | off, needs streaks on | `#/streaks/setup` (second switch) |
-| mileage | Mileage claims from distance | off | `#/mileage/setup` (HR, GM) |
-| b6 | Time switches page | always reachable by URL, not in navigation | `#/b6` (HR, GM) |
-
-With the switches off: no B6 area is in navigation, All pages, or search
-(`b6AreaOn` in `nav/registry.ts`). Each B6 page reached by its URL shows
-its own "switched off" state and holds its own switch. Nothing live was
-removed or reworded.
-
-## 3. Gates (real runs on this head)
-
-- `pnpm -r typecheck`: exit 0, 0 `error TS` lines.
+- `pnpm -r typecheck`: exit 0, zero `error TS` lines (after `pnpm install`
+  from the merged lockfile).
 - `pnpm lines`: "line length ok (max 80)".
-- Web unit suite `npx vitest run tests/unit` (apps/web): 593 files,
-  7264 tests passed, 1 skipped, 0 failed (final run).
-  One earlier run failed one seeded fast-check case in
-  `tests/unit/payables-rules.test.ts` ("holds the invariants over any run
-  of steps"). It is an existing randomised property test, not a B6 file.
-  It passed in three solo runs and in the final full run. Not fixed; it
-  is a flake to watch.
-- Engine suite `packages/engine` `npx vitest run`: 120 files, 1727 tests
-  passed, 0 failed.
-- E2E, B6 specs, built app served on port 4399 (not 4173), one worker:
-  - desktop: 15 passed (reader-sync 2, location-trail 3, mileage 2,
-    streaks 8).
-  - phone: 14 passed, 2 skipped by design (two mileage cases are
-    laptop-only in the spec, `mileage.spec.ts` lines 31 and 48).
-- Golden text (`e2e/golden-text.spec.ts`, desktop, not rewritten):
-  hr passed, gm passed. With switches off: added lines = none, removed
-  lines = none. No golden file was edited.
+- Web unit suite `apps/web` `npx vitest run tests/unit`: 620 files,
+  7554 passed, 1 skipped, **1 failed**. The failure is
+  `tests/unit/ui-conformance.test.ts` "no screen breaks a rule its baseline
+  entry does not allow": `#/books/recurring: empty`. The same page lost its
+  "No recurring journal yet." golden line on the integration branch too, so
+  the empty page is a regression in the integration code. Not changed here:
+  the baseline was not loosened.
+- Engine suite `packages/engine`: 120 files, 1729 passed, 0 failed.
+- Golden text `e2e/golden-text.spec.ts` (desktop, not rewritten): hr FAILED,
+  gm FAILED. The diff is the same on the integration branch built on its own
+  (checked in a separate worktree): added `## #/forecast` and its text;
+  removed lines on `#/books/recurring` and `#/desk/building`. **No B6 text
+  appears in either diff.** With the B6 switches off the B6 pages add no
+  golden lines. The golden files are identical to the integration branch.
+  No golden file was edited.
 
-## 4. Changes this session (for the reviewer)
+## 3. E2E (built app on port 4399, one worker)
 
-- `apps/web/src/b6/gate.ts`: the one switch mirror and the area gate.
-- `apps/web/src/b6/switches/`: the Time switches page (planned area).
-- `apps/web/src/nav/registry.ts`: gate in `isReachable`; URL fallback
-  for `readers` and `b6` sections (previously any seat could open them).
-- `apps/web/src/views.tsx`: section gate hook (empty map now).
-- `apps/web/src/locationtrail/areas.ts`: all three areas live (gated).
-  Before this, two of them were `planned`, so their URLs fell through
-  to "open" for every seat (a real hole, now closed).
-- `apps/web/src/streaks/`: areas registered; `setup.streaks` refused to
-  IT (`noIt`).
-- `apps/web/src/readersync/areas.ts`: the readers page opens to HR and GM
-  as well as IT (see decisions).
-- Tests: `tests/unit/b6-refusal.test.ts` (45 refusal-by-URL checks,
-  each fails if the guard is removed); `tests/unit/locationtrail.test.ts`
-  default-story check now asserts the gate, not the old `planned` status;
-  `tests/unit/readersync.test.ts` role expectation; kernel expectation
-  files for `b6` and `streaks`.
-- Generated: `e2e/leak-routes.d/*` and `e2e/leak-routes.t/*` (via the
-  sanctioned `LEAK_ROUTES_WRITE=1` writer). The `mileage` and `readersync`
-  leak files were removed, and the `b6` file added, because the writer
-  lists routes with the switches off.
-- Module map row for `b6-switches`; Setup home line `b6.switches`.
+- B6 specs (reader-sync, location-trail, streaks, mileage): desktop 16
+  passed; phone 16 passed. No skips. The two mileage tests that were
+  laptop-only now run on the stored sign-in (`signAs`), on both widths.
+- `leak-bank-hidden` (Hide amounts, every seat), with the B6 switches on
+  and the switched-on routes walked: 18 passed, 0 failed (run on the final
+  merged head). The walk turns the four B6 switches on as HR from the
+  switches page `#/b6` (`switchOnB6` in `e2e/leak-scan.spec.ts`) and reads
+  `e2e/leak-routes.s/b6.json`, which includes the mileage claim sheet on My
+  expenses. Money fields are read-only while amounts are hidden, which is
+  the intended masking; the mileage rate is typed on the Setup page only
+  while amounts are shown.
+- `blank-bank`: 77 passed, 0 failed.
+- `blank-ratchet`: 242 passed, 8 failed, 2 did not run (the shard hit its
+  40-minute limit). The failures are on integration routes (resignations,
+  review 360, photo privacy, part-time leave, suspension, warnings, WFH
+  agent). None is a B6 page. Not investigated further.
+- `time` shard: 150 passed, 6 failed, 24 skipped. Four failures are the
+  devices spec, which needs the WebKit browser this sandbox does not have.
+  One is `planning-wp25` (an accessibility contrast violation in a planning
+  page). One is `wfh-agent` (strict-mode error: two dialogs open at once).
+  The earlier `time-finish` contrast failure did not recur. None is a B6 spec.
 
-## 5. Decisions taken (business-visible, owner to confirm)
+## 4. Changes in this session (for the reviewer)
 
-- The readers page opens to HR and GM (read) as well as IT; the health
-  tile and the run log stay IT's. This follows the reader-sync spec
-  ("HR reads the same page") and the module's `READER_ROLES`. An earlier
-  unit test said "IT's panel only"; it was updated to the current rule.
-- Off-state B6 pages are reached by URL and say "switched off". Nav does
-  not show them. This follows the specs, which open the switch pages
-  directly.
-- The Time switches page is not in navigation, so the golden story
-  adds no lines.
+- `apps/web/src/b6/gate.ts`: the switch mirror and the area gate. The
+  section map is empty on purpose (pages show their own off state).
+- `apps/web/src/b6/switches/`: the Time switches page (planned area, not in
+  navigation: golden stays unchanged).
+- `apps/web/src/nav/registry.ts`: URL fallbacks for the `readers` and `b6`
+  sections (before this, any seat could open them by URL).
+- `apps/web/src/locationtrail/areas.ts`: all three areas live and gated (two
+  were `planned`, so their URLs fell through to "open" for every seat).
+- `apps/web/src/streaks/`: areas registered; `setup.streaks` refused to IT.
+- `apps/web/src/readersync/areas.ts`: the readers page opens to HR and GM as
+  well as IT (see decisions).
+- `apps/web/e2e/mileage.spec.ts`: the phone-only and laptop-only skips are
+  gone; signs in with the stored session the reader spec uses.
+- `apps/web/e2e/leak-scan.spec.ts`: `switchOnB6` (switches page) in both
+  walks. The same branch also carries a per-page version of this step from
+  an earlier session; the remote's version was kept after the merge.
+- `apps/web/e2e/leak-routes.s/b6.json`: generated by the writer
+  (`LEAK_ROUTES_WRITE=1`), including `#/b6`.
+- Tests: `tests/unit/b6-refusal.test.ts` (45 refusal-by-URL checks, each fails
+  if the guard is removed); `tests/unit/leak-routes.test.ts` (B6 files
+  mapped, B6 switches mirrored in the switched-on writer);
+  `tests/unit/locationtrail.test.ts` (default story checked through the gate);
+  `tests/unit/readersync.test.ts` (role expectation); kernel expectation files
+  for `b6` and `streaks`.
+- Merge of `claude/integration-s2`: conflicts in `demo/state.tsx`,
+  `nav/registry.ts` and `views.tsx` resolved by keeping both gates;
+  `docs/verification/ui-conformance.latest.json` taken from this branch and
+  regenerated with `node scripts/ui-conformance.mjs --json ...`.
 
-## 6. Not done
+## 5. Decisions (business-visible)
 
-- Shard runs not run: time, core, people, pay, and the others. Only the
-  four B6 specs and the golden text were run.
-- `leak-bank-hidden` not run. `blank` shards not run.
-- The Hide-amounts leak scan with switches ON is not covered: the leak
-  route list is generated with switches off, so the mileage and reader
-  routes are no longer walked at all. A switch-on route list needs a
-  generator change (not made here).
-- Integer fils: the mileage rate is kept as whole fils; no full audit of
-  every money value on the new pages was done.
-- Words: no "approved" or "approval" in user-facing text (checked by grep
-  on the B6 files). Full British-spelling pass not done. Arabic strings
-  are marked NEEDS NATIVE REVIEW; not reviewed by a native speaker.
+- Readers page open to HR and General manager (read); the health tile and the
+  run log stay with IT. Accepted by the controller.
+- Off-state B6 pages are reached by URL and say "switched off". Navigation
+  does not show them.
+- The Time switches page is not in navigation, so the default story adds no
+  lines.
+
+## 6. Not done, and why
+
+- Setup summary Arabic: not done. The whole Setup summary table
+  (`setup/home/summary.ts`) is English-only; Arabic needs a language-aware
+  summary, a shared-code change outside this branch.
+- Native review of Arabic: none of the B6 Arabic strings has been reviewed.
+- Full British-spelling pass over every new string: a grep over the B6 words
+  found no US spellings and no banned words ("approved", "certified",
+  "compliant"). "licence" is the British noun. A full read-through was not done.
+- Hide amounts with the switches on: proven by the walk (18 of 18), but the
+  walk checks what it visits, and the leak list is generated with the
+  switches off plus the B6 switch-on file.
+- `pnpm` shard coverage: `core`, `pay`, `people`, `requests`, `intel`,
+  `reports`, `setup`, `sweeps`, `session`, `ledger` and the rest were not run.
+  Only `time`, `blank-bank`, `blank-ratchet`, `leak-bank-hidden` and the golden
+  text were.
+- Blank-ratchet's last two cases did not run (40-minute limit).
 - Refusal tests check the route guard (`mayOpen`, `mayOpenPage`,
-  `mayOpenBoard`), not the rendered page for each seat.
-- Date calls in `packages/time-client` pure helpers (`new Date(ms)`
-  formatting) were left as they are; they read no clock.
+  `mayOpenBoard`), not every rendered page for each seat.
+- Integer fils: the mileage rate is kept as whole fils; a full audit of every
+  money value on the new pages was not done beyond the hidden-amounts walk.
 - Not merged; no pull request; not deployed.
