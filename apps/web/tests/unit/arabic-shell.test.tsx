@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within }
   from "@testing-library/react";
-import { type ComponentType, useEffect, useState } from "react";
+import { Suspense, type ComponentType, useEffect, useState } from "react";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it,
   vi } from "vitest";
 import { App } from "../../src/App";
@@ -16,6 +16,7 @@ import { RouteBoundary } from "../../src/shell/RouteBoundary";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
 import { ToastProvider } from "../../src/ui/Toast";
 import { VIEWS, type ViewProps } from "../../src/views";
+import { loadViews } from "../helpers/views";
 
 /**
  * LEDGER 24ca. Arabic is an option in the top bar, always (it used to
@@ -61,6 +62,7 @@ beforeAll(() => {
     removeEventListener: () => undefined, dispatchEvent: () => false }));
 });
 afterAll(() => vi.unstubAllGlobals());
+beforeAll(loadViews, 300_000);
 beforeEach(() => {
   // Each test starts from a clean browser: no saved language, no tab
   // story from an earlier test (the demo keeps its state in the tab).
@@ -244,7 +246,9 @@ describe("ten screens in Arabic", () => {
       <LocaleProvider><DemoProvider source={source}>
         <ToastProvider><SignedIn>
           <RouteBoundary resetKey={hash}>
-            <View rest={route.rest} />
+            <Suspense fallback={null}>
+              <View rest={route.rest} />
+            </Suspense>
           </RouteBoundary>
         </SignedIn></ToastProvider></DemoProvider></LocaleProvider>);
     await waitFor(() => {

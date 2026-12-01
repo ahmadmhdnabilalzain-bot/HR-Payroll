@@ -14,8 +14,9 @@ import {
 } from "@payroll/tenant";
 import { cleanup, render, screen } from "@testing-library/react";
 import { useEffect, type ComponentType, type ReactElement } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { waitingCount } from "../../src/demo/approvals";
+import { loadViews } from "../helpers/views";
 import {
   buildDemoData,
   buildDemoSource,
@@ -75,6 +76,10 @@ const config = (id: string): TenantConfig => {
 const TENANTS = ["zarqan", "najma", "mirsal", "elnilein"] as const;
 const INSURER_ONLY = ["commissions", "regulated-roles"] as const;
 const use = (id: string): void => setTenantConfig(config(id));
+
+// The views load on first use; their code is loaded before the tests
+// draw them, so a `findBy` wait measures the page, not the import.
+beforeAll(loadViews, 300_000);
 
 afterEach(() => {
   cleanup();

@@ -10,6 +10,7 @@ import { DemoProvider } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
 import { safeAnimate, safeGetAnimations } from "../../src/ui/safeAnimate";
+import { loadViews } from "../helpers/views";
 import { ToastProvider } from "../../src/ui/Toast";
 import { useFreshStory } from "../helpers/story";
 
@@ -75,6 +76,7 @@ describe("the stand-in when the API is missing", () => {
 });
 
 describe("Home and Reports draw with Element.animate removed", () => {
+  beforeAll(loadViews, 300_000);
   const proto = Element.prototype as unknown as Record<string, unknown>;
   const saved = { animate: proto["animate"],
     getAnimations: proto["getAnimations"] };

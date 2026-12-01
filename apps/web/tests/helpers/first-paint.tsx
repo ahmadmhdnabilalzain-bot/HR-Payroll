@@ -1,6 +1,6 @@
 import { PACKS, resolvePack } from "@payroll/tenant";
-import { cleanup, render, waitFor } from "@testing-library/react";
-import { useEffect, useState, type ComponentType } from "react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { Suspense, useEffect, useState, type ComponentType } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi }
   from "vitest";
 import { leakRoutes } from "../../e2e/leak-routes";
@@ -10,6 +10,7 @@ import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { GRANTS } from "../../src/nav/seats";
 import { useFreshStory } from "./story";
+import { loadViews } from "./views";
 import { RouteBoundary } from "../../src/shell/RouteBoundary";
 import { setTenantConfig } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
@@ -111,6 +112,7 @@ export function firstPaintOf(tenant: string): void {
         removeListener: () => undefined, addEventListener: () => undefined,
         removeEventListener: () => undefined, dispatchEvent: () => false }));
     });
+    beforeAll(loadViews, 300_000);
     afterAll(() => vi.unstubAllGlobals());
     afterEach(() => {
       cleanup();
@@ -140,13 +142,22 @@ export function firstPaintOf(tenant: string): void {
         const route = parseHash(hash);
         const View = (VIEWS[route.section] ?? VIEWS.home) as
           ComponentType<ViewProps>;
-        const { container, unmount } = render(
-          <LocaleProvider><DemoProvider source={source}>
-            <ToastProvider><SignedIn seat={seatOf(seat)}>
-              <RouteBoundary resetKey={hash}>
-                <View rest={route.rest} />
-              </RouteBoundary>
-            </SignedIn></ToastProvider></DemoProvider></LocaleProvider>);
+        // Rendered inside an async act: a page whose code is still
+        // arriving suspends, and React resumes it only once the act
+        // scope has been awaited (a sync act would never resume it).
+        let rendered: ReturnType<typeof render> | undefined;
+        await act(async () => {
+          rendered = render(
+            <LocaleProvider><DemoProvider source={source}>
+              <ToastProvider><SignedIn seat={seatOf(seat)}>
+                <RouteBoundary resetKey={hash}>
+                  <Suspense fallback={null}>
+                    <View rest={route.rest} />
+                  </Suspense>
+                </RouteBoundary>
+              </SignedIn></ToastProvider></DemoProvider></LocaleProvider>);
+        });
+        const { container, unmount } = rendered!;
         try {
           await waitFor(() => {
             const crashed = container.querySelector("[data-crash]");
