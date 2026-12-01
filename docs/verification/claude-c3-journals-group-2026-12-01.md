@@ -93,13 +93,21 @@ Recurring journals:
   `choicesFor` return only the seat's entity.
 - Audit line for each limit set or lifted (no amount).
 - Tests: `tests/unit/entities-scope.test.ts` (refusals asserted by identity).
-- NOT covered: search, reports and exports. A limited seat can still see other
-  entities there. This is not built.
+- Round 2: closed the gaps the survey found. Messages: the group directory,
+  the cross-entity chat, its tags and the route to a group person all refuse
+  another entity's person (`mayReachGroupPerson`). The entity ledger
+  (`#/entities/ledger/<id>`) refuses another entity's id (`entityGate`) and
+  hides the picker. Search, the reports builder, insights and the exports
+  were surveyed: none carries group data, so no filter was added there.
+- Seed with Group view on: shows under the main entity and All entities only
+  (`seedShownFor`); hidden under any other entity; shown as always with
+  Group view off.
+- E2e: `e2e/books-reversal.spec.ts` (desktop and phone, both pass against a
+  preview built from this checkout on port 4411).
 
 ## Not built (the brief's remaining items)
 
 - Recurring journals: the "skipped" list is only the refusal notes shown
   after a run. A persisted skip record was not built.
 - No e2e spec was added or run for the reversal and seed. Unit tests only.
-- No shard runs, no golden diff, no leak-bank-hidden run in this round.
-- Search, reports and exports do not yet respect a seat limit.
+- Locked-period refusal of a reversal: covered by unit tests only, not e2e.

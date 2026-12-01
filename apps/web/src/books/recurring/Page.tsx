@@ -23,6 +23,7 @@ import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { NewRecurring } from "./NewRecurring";
 import { planReversal, planRuns, runJournal } from "./run";
+import { isSeedId, seedShownFor } from "./seedView";
 import { recurExplain, recurTotal } from "./explain";
 import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
@@ -151,7 +152,8 @@ function List() {
   const { state } = useDemo();
   const { api, log } = books;
   const [notes, setNotes] = useState<string[]>([]);
-  const states = recurStates(log);
+  const states = recurStates(log).filter((x) => seedShownFor(state) ||
+    !isSeedId(x.template.id));
   const due = states.flatMap((x) => recurDue(x, api.today).map((period) =>
     ({ x, period })));
   const mayAct = api.canAct && !state.readOnly;
