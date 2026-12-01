@@ -414,8 +414,9 @@ async function main() {
     }
     return undefined;
   }
-  const { flags } = parseArgs(rest);
-  const names = expand(cmd);
+  const { flags, names: more } = parseArgs(rest);
+  // Every name given runs, in order: a second shard is never dropped.
+  const names = [cmd, ...more].flatMap(expand);
   const { stop: stopServer, built } = await ensureServer(
     flags.rebuild === true);
   const skip = flags.resume ? passedShards(built) : new Set();
