@@ -11,7 +11,7 @@ import { runView } from "../payrun/flow/view";
 import { canMove, moveWithin } from "../ui/routeMotion";
 import { mayOpen } from "../nav/registry";
 import { hrefOf, parseHash } from "./route";
-import { writeSignedIn, type SignedIn } from "./sign-in";
+import { supportNowMs, writeSignedIn, type SignedIn } from "./sign-in";
 import { useDemo, type Role, type Verdict } from "./state";
 
 export interface RunApproval {
@@ -98,11 +98,14 @@ export function quiet(vt: Transition | undefined): void {
 /** Signs in as a person (the sign-in screen): role and identity, kept
  * for the next load. The page stays where the link pointed. */
 export function useSignIn(): (who: SignedIn) => void {
-  const { dispatch } = useDemo();
+  const { data, dispatch } = useDemo();
   return (who) => {
     writeSignedIn(who);
     dispatch({ type: "sign-in", role: who.role, meId: who.meId,
-      readOnly: who.readOnly === true, grants: who.grants ?? [] });
+      readOnly: who.readOnly === true, grants: who.grants ?? [],
+      supportId: who.supportId ?? null,
+      ...(who.supportId === undefined ? {}
+        : { supportNow: supportNowMs(data) }) });
     scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 }
