@@ -1,6 +1,6 @@
 /**
- * The demo bank's own sign-in sample values (the fictional Zarqan Demo
- * Bank). Kept in demo data, which the tenant-words scan leaves out.
+ * Sample sign-in values for the fictional demo company (the demo
+ * data, read by the sso module only).
  */
 export const SSO_DEMO_ISSUER = "https://login.zarqan-demo.example";
 export const SSO_DEMO_DOMAIN = "zarqan-demo.test";

@@ -2,34 +2,15 @@
  "hr": [
   "#/setup/access/sso",
   "#/setup/connections/events",
-  "#/setup/connections/hooks/new",
-  "#/notify-email/settings",
-  "#/notify-email/mine",
-  "#/notify-email/mailbox",
-  "#/notify-cards"
+  "#/setup/connections/hooks/new"
  ],
  "gm": [
   "#/setup/access/sso",
   "#/setup/connections/events",
-  "#/setup/connections/hooks/new",
-  "#/notify-email/settings",
-  "#/notify-email/mine",
-  "#/notify-email/mailbox",
-  "#/notify-cards"
- ],
- "manager": [
-  "#/notify-email/mine",
-  "#/notify-email/mailbox"
- ],
- "employee": [
-  "#/notify-email/mine",
-  "#/notify-email/mailbox"
+  "#/setup/connections/hooks/new"
  ],
  "it": [
   "#/setup/connections/events",
-  "#/notify-email/settings",
-  "#/notify-email/mine",
-  "#/notify-email/mailbox",
-  "#/notify-cards"
+  "#/setup/connections/hooks/new"
  ]
 }

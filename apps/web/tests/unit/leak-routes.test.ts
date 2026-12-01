@@ -8,6 +8,8 @@ import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -32,6 +34,9 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  * changes). The leak scan switches them on before it walks them.
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
+/** Routes of the C4 switches (sso, webhooks, notices): c4.json. */
+const C4_ON = ["#/setup/access/sso", "#/setup/connections/events",
+  "#/setup/connections/hooks/new", "#/notify-email/", "#/notify-cards"];
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
   payprop: true, succext: true, devplan: true };
 /**
@@ -62,11 +67,17 @@ function routesFor(tenant: (typeof TENANTS)[number]):
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
 function routesOf(role: Seat, on = false): [string, string | null][] {
-  if (on) mirrorTalent(ALL_ON);
+  if (on) {
+    mirrorTalent(ALL_ON);
+    // The C4 switches (sso, webhooks, notices), all on.
+    mirrorFeatures({ ...FEATURE_OFF, sso: true, webhooks: true,
+      notices: true });
+  }
   try {
     return routesOfNow(role, on);
   } finally {
     resetTalent();
+    resetFeatures();
   }
 }
 
@@ -230,7 +241,8 @@ describe("the route list the leak scan walks", () => {
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
           const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+            ? "talentx-devplan" : C4_ON.some((p) => h.startsWith(p))
+              ? "c4" : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
