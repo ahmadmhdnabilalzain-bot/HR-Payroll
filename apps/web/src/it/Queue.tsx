@@ -12,6 +12,7 @@ import {
   TONE,
   type ItRow,
 } from "./model";
+import { Card } from "../ui/kit";
 
 const todo = (r: ItRow): boolean => r.atIt && r.view !== "delivered" &&
   r.view !== "declined";
@@ -40,6 +41,7 @@ export function Queue() {
       r.choices.needed === undefined ? "" : longDate(
         r.choices.needed)]) } }] });
   return (
+    <Card pad="none">
     <FilterList title={tr("swFleetIt.iqTitle")}
       lede={tr("swFleetIt.iqLede")}
       meta={<span>{low.length === 0 ? tr("swFleetIt.iqMeta", {
@@ -78,5 +80,6 @@ export function Queue() {
           r.choices.needed === undefined ? "" : longDate(
             r.choices.needed) }]}
       empty={tr("swFleetIt.iqEmpty")} />
+    </Card>
   );
 }

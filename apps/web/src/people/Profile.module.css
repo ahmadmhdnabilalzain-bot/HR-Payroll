@@ -3,10 +3,54 @@ div.page {
   padding-block-start: 40px;
 }
 
-/* The large face hangs around the title's line, so the title itself
- * sits at the same y as every other page's. */
+/* The cover band (Visual v2): a 120 px accent tint with thin concentric
+ * arcs. The monogram sits inside the band, so it overlaps nothing below.
+ * The breadcrumb sits above the band (PageHead's band slot). */
+.cover {
+  position: relative;
+  block-size: 120px;
+  margin-block-end: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-accent-tint);
+}
+
+.arcA,
+.arcB,
+.arcC {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 8%;
+  border: 1px solid var(--color-accent-line);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.arcA {
+  inline-size: 240px;
+  block-size: 240px;
+}
+
+.arcB {
+  inline-size: 360px;
+  block-size: 360px;
+}
+
+.arcC {
+  inline-size: 480px;
+  block-size: 480px;
+}
+
 .face {
-  margin-block: calc((var(--text-title-lh) - 64px) / 2);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-5);
+  transform: translateY(-50%);
+  margin: 0;
+  box-sizing: border-box;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
 }
 
 @media (max-width: 760px) {
@@ -17,7 +61,7 @@ div.page {
   /* On a phone the face takes its own height, so the actions row
    * under the name never runs into it. */
   .face {
-    margin-block: 0;
+    inset-inline-start: var(--space-4);
   }
 }
 
@@ -88,31 +132,53 @@ div.page {
   font-weight: inherit;
 }
 
+/* Desktop: the left card column (4) and the main tabs (8). On a phone
+ * the cards come first, one column, then the tabs (which scroll). */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  gap: var(--space-7) var(--gutter);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-6) var(--gutter);
   align-items: start;
 }
 
-.main,
-.side {
+.cols,
+.main {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   min-inline-size: 0;
 }
 
+.sectionCard {
+  padding-block-end: var(--space-2);
+}
+
 .head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-2);
   padding-inline: var(--space-4);
 }
 
-.title {
-  font-size: var(--text-lg);
-  font-weight: 600;
+.docRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-4);
+  position: relative;
+}
+
+.docRow + .docRow::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--space-4) 0;
+  block-size: 1px;
+  background: var(--color-divider);
+}
+
+.docKind {
+  min-inline-size: 0;
+  font-size: var(--text-md);
 }
 
 /* Inset grouped list: radius 12, separators inset 16 px. */
@@ -120,10 +186,7 @@ div.page {
   display: grid;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider);
+  background: transparent;
   list-style: none;
 }
 
@@ -340,25 +403,20 @@ div.page {
   }
 }
 
-/* The right 4 columns: the next action, then the history. */
-.side {
-  position: sticky;
-  inset-block-start: 96px;
-}
-
+/* The side cards (Visual v2): the same card surface as the hero. */
 .next,
 .history {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
   padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
 }
 
 .history {
-  background: transparent;
-  padding-block-start: 0;
+  padding-block-start: var(--space-5);
 }
 
 .nextLabel {
@@ -383,55 +441,6 @@ div.page {
   margin-block-start: var(--space-2);
   padding-inline: var(--space-4);
   text-decoration: none;
-}
-
-.timeline {
-  display: grid;
-  inline-size: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.event {
-  position: relative;
-  display: grid;
-  grid-template-columns: 8px minmax(0, 1fr);
-  gap: 0 var(--space-3);
-  padding-block: var(--space-2);
-}
-
-.event:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  inset-block: calc(var(--space-2) + 14px) calc(var(--space-2) * -1 + 6px);
-  inset-inline-start: 3.5px;
-  inline-size: 1px;
-  background: var(--color-hairline);
-}
-
-.eventDot {
-  grid-row: span 2;
-  inline-size: 8px;
-  block-size: 8px;
-  margin-block-start: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--color-grey-500, var(--color-text-muted));
-}
-
-.eventText {
-  font-size: var(--text-md);
-}
-
-.eventDate {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-@media (max-width: 1000px) {
-  .side {
-    position: static;
-  }
 }
 
 @media (max-width: 760px) {
@@ -491,10 +500,24 @@ div.page {
   }
 }
 
+/* The current tab: the accent underline, the word in the text colour. */
+.views a {
+  position: relative;
+}
+
+/* The current tab: a 2 px accent rule under it (a rule, not a shadow). */
 .views a[aria-current="page"] {
-  background: var(--color-surface-2);
   color: var(--color-text);
   font-weight: 600;
+}
+
+.views a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-3);
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--color-accent);
 }
 
 .views a:focus-visible {

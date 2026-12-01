@@ -59,7 +59,7 @@ export function CostBudgetScreen(p: ViewProps) {
             { label: t("swReports.shActualOrEst"), end: true },
             { label: t("swReports.shOverUnder"), end: true }]}
           rows={rows} note={note}
-          csvName={`cost-budget-${one.departmentId}-2026.csv`} />
+          csvName={`cost-budget-${one.departmentId}-2026.csv`} framed />
     );
   }
   const rows = [...b.rows, b.total].map((r) => {
@@ -84,6 +84,6 @@ export function CostBudgetScreen(p: ViewProps) {
           { label: t("swReports.shOverUnder"), end: true },
           { label: t("swReports.cbuColYearEnd"), end: true },
           { label: t("swReports.cbuColYearEndVs"), end: true }]}
-        rows={rows} note={note} csvName="cost-budget-2026.csv" />
+        rows={rows} note={note} csvName="cost-budget-2026.csv" framed />
   );
 }

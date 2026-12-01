@@ -1,0 +1,26 @@
+/* Roster and planning (Visual v2): the grid in a card, and the shifts
+ * as cards on a 12-column grid with 24 px gutters. */
+
+.gridCard {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.shifts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .shifts {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .shifts > li {
+    grid-column: span 4;
+  }
+}

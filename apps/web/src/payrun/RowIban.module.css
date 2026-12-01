@@ -1,0 +1,60 @@
+/* The Fix row's IBAN field (Visual v2): typed inline, with 44 px
+ * targets. Its validity line keeps one line's height, so the row
+ * never moves while the words change. Tokens only. */
+.iban {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1 1 240px;
+  max-inline-size: 360px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-text);
+}
+
+.act {
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.live {
+  min-block-size: 18px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+
+.live[data-error="true"] {
+  color: var(--color-text);
+  font-weight: 500;
+}

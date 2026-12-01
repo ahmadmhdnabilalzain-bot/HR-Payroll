@@ -67,6 +67,9 @@ const quick = [
   q("scenarios", 20), q("pay-extras", 15),
   q("perf", 25),
   q("projects", 10), q("forecast", 10), q("demo-connectors", 10),
+  // Phone width: no sideways scroll on the main screens (one browser).
+  shard("phone-sideways", "quick", 15, spec("phone-no-sideways"),
+    { project: "desktop" }),
 ];
 
 const walks = [

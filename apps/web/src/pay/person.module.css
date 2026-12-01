@@ -1,0 +1,9 @@
+/* A person in a table cell: the monogram beside the name (Visual v2). */
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: inherit;
+  text-decoration: none;
+}

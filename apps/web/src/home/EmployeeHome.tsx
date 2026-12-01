@@ -10,7 +10,6 @@ import {
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { PageHead } from "../ui/templates";
 import { AskField } from "../shell/AskField";
 import { EverydayTiles } from "../ui/EverydayTiles";
 import { ClockCard } from "../clock/ClockCard";
@@ -39,13 +38,16 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
   const mine = requestRows(data, state).filter((r) => r.employeeId === me);
   return (
     <div className={s.page}>
-      <PageHead title={slip?.held != null ? t("home.selfHeld", { month })
-        : t("home.selfPay", { month })}
-        crumbs={[{ label: t("home.crumbHome"), href: "#/home" }]}
-        meta={<p className={s.date}>
+      <header className={s.lead}>
+        <p className={s.date}>
           {t("home.dateLine", { date: formatLongDay(cal.asOf, lang),
             company: data.companyName[lang] })}
-        </p>} />
+        </p>
+        <h1 className={s.sentence}>
+          {slip?.held != null ? t("home.selfHeld", { month })
+            : t("home.selfPay", { month })}
+        </h1>
+      </header>
       {p.above}
       <HoursBelow />
       <div className={s.cards}>

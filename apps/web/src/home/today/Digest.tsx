@@ -25,9 +25,9 @@ export function Digest(p: { id: string; title: string;
       <header className={s.head}>
         <h2 id={p.id} className={s.title}>{p.title}</h2>
       </header>
-      <ul className={s.rows}>
+      <ul className={`${s.rows} ${s.railList}`}>
         {lines.map((r) => (
-          <li key={r.key} className={s.row}>
+          <li key={r.key} className={`${s.row} ${s.railRow}`}>
             <a className={`${s.rowLink} ${s.timeline}`} href={r.href}>
               <span className={s.when}>
                 <span>{r.when}</span>

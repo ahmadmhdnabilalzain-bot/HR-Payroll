@@ -1,0 +1,39 @@
+/* A change against last month (Visual v2): the arrow from the kit's
+ * Delta and the words. Tokens only; no hover, no motion. */
+.change {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.change[data-dir="up"],
+.change[data-dir="down"] {
+  color: var(--color-text);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.signed {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.signed :global(*) {
+  color: inherit;
+}
+
+.change * {
+  white-space: normal;
+  min-inline-size: 0;
+}

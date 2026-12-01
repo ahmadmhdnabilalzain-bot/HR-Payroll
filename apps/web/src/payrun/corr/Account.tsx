@@ -1,4 +1,6 @@
 import { hrefOf } from "../../demo/route";
+import { Card, SectionHeader } from "../../ui/kit";
+import f from "../flow/flow.module.css";
 import { useCorr } from "./useCorr";
 import s from "../PayRun.module.css";
 
@@ -11,9 +13,10 @@ import s from "../PayRun.module.css";
 export function Account() {
   const { say, fileOut, refusal } = useCorr();
   return (
-    <section className={s.block} aria-labelledby="acct-title"
-      data-testid="account-correction">
-      <h2 id="acct-title" className={s.blockTitle}>{say("acct.title")}</h2>
+    <div data-testid="account-correction">
+    <Card variant="flat" as="section" labelledBy="acct-title"
+      className={f.card}>
+      <SectionHeader id="acct-title" title={say("acct.title")} />
       {fileOut ? (
         <p className={s.why} role="status">
           {refusal("CORRECTION_FILE_ISSUED")}</p>
@@ -24,6 +27,7 @@ export function Account() {
             {say("acct.open")}</a>
         </>
       )}
-    </section>
+    </Card>
+    </div>
   );
 }

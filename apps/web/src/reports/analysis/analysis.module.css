@@ -1,0 +1,27 @@
+/*
+ * Visual v2 (Reports): the builder's controls sit in a card, grouped
+ * by what they do. The dataset tabs scroll sideways on a phone.
+ */
+.controls {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+@media (min-width: 720px) {
+  .controls {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.tabs {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+}
+
+.tabs > button {
+  flex: 0 0 auto;
+}

@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Avatar } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { filsOfInput, whoIs } from "../derive";
 import { Status, useMakerChecker } from "../parts";
+import pc from "../person.module.css";
 import { usePayMore } from "./load";
 import { priorOf, type PriorRecord } from "./state";
 
@@ -43,8 +46,12 @@ export function PriorEmployment() {
             priorOf(state.priorRecords, x.employeeId) !== undefined },
         ]}
         columns={[
-          { key: "who", label: t("swPay.shPerson"), render: (x) =>
-            t("swPay.priorJoinedOn", { name: x.name, joined: x.joined }) },
+          { key: "who", label: t("swPay.shPerson"), render: (x) => (
+            <a className={pc.person}
+              href={hrefOf("people", x.employeeId)}>
+              <Avatar id={x.employeeId} name={x.name} size={32} />
+              {t("swPay.priorJoinedOn", { name: x.name, joined: x.joined })}
+            </a>) },
           { key: "rec", label: t("swPay.priorEarlier"), render: (x) => {
             const r = priorOf(state.priorRecords, x.employeeId);
             return r === undefined ? <span>{t("swPay.priorNone")}</span> : (

@@ -1,3 +1,9 @@
+import { IconChip } from "../../ui/kit/IconChip";
+import {
+  Info, ListChecks, MessageCircleQuestion, Users, Wallet, FileText,
+  type LucideIcon,
+} from "../../ui/kit/icons";
+import type { KitTone } from "../../ui/kit/tone";
 import type { ReactNode } from "react";
 import { Explainable } from "../../components/explain";
 import type { Explanation } from "../../components/explain/types";
@@ -18,8 +24,9 @@ export interface Fact {
 }
 
 /**
- * The strip of facts under the hero (design D): ruled, not carded; a
- * 2 px ink rule above, hairlines between. The label is the tile's link
+ * The strip of facts under the hero: one card with four tiles as cells,
+ * hairlines between, and the source line as the card's footer.
+ * The label is the tile's link
  * (stretched over the tile, so the whole tile opens it); the figure
  * sits above that link as its own button and opens how it is worked
  * out. Without a working yet (its chunk still loading) the figure is
@@ -28,21 +35,33 @@ export interface Fact {
 export function Facts(p: { label: string; facts: readonly Fact[];
   foot?: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <div className={s.wrap} data-facts="">
       <ul className={s.strip} aria-label={p.label}
         data-n={p.facts.length}>
         {p.facts.map((f) => <Tile key={f.id} f={f} />)}
       </ul>
-      {p.foot}
+      {p.foot !== undefined && <div className={s.foot}>{p.foot}</div>}
     </div>
   );
 }
 
+/** The icon and tone of each fact (a meaning, with a word beside it). */
+const MARK: Record<string, { icon: LucideIcon; tone: KitTone }> = {
+  staff: { icon: Users, tone: "accent" },
+  held: { icon: Wallet, tone: "attention" },
+  docs: { icon: FileText, tone: "info" },
+  asks: { icon: MessageCircleQuestion, tone: "accent" },
+  handling: { icon: ListChecks, tone: "accent" },
+};
+
 function Tile(p: { f: Fact }) {
   const { f } = p;
+  const mark = MARK[f.id] ?? { icon: Info, tone: "neutral" as KitTone };
   return (
     <li className={s.tile}>
       <div className={s.box}>
+        <IconChip icon={mark.icon} tone={mark.tone} size={36}
+          className={s.chip} />
         {f.href === null
           ? <span className={s.label}>{f.label}</span>
           : <a className={`${s.label} ${s.link}`} href={f.href}>

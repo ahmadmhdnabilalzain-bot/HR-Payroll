@@ -7,6 +7,7 @@ import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
 import { useItActions } from "./actions";
 import { stockRows, type StockRow } from "./model";
+import { Card } from "../ui/kit";
 
 /**
  * `#/it/stock`: the fictional equipment stock (item, in stock,
@@ -22,6 +23,7 @@ export function Stock() {
   const rows = stockRows(data, state);
   const office = state.role === "hr" || state.role === "gm";
   return (
+    <Card pad="none">
     <FilterList title={tr("swFleetIt.isTitle")}
       lede={tr("swFleetIt.isLede")}
       back={{ label: tr("swFleetIt.itBack"), href: hrefOf("it") }}
@@ -61,5 +63,6 @@ export function Stock() {
           {tr("swFleetIt.isReceive")}</button>
       )}
       empty={tr("swFleetIt.isEmpty")} />
+    </Card>
   );
 }

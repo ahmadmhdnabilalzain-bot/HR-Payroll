@@ -1,13 +1,16 @@
+import { hrefOf } from "../../demo/route";
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Status } from "../../people/team/common";
+import { Card, IconChip, SectionHeader, StatusChip } from "../../ui/kit";
+import { MapPin } from "../../ui/kit/icons";
 import { Field, SheetForm, useActor, useNames }
   from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
+import mo from "./MoreV2.module.css";
 import { M } from "./words";
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -31,32 +34,42 @@ export function Phone() {
   ];
   return (
     <>
-      <FilterList title={W.title} lede={`${W.lede} ${
-        data.files.clock.geofenceNote}`} rows={lines} rowKey={(l) => l.id}
-      searchText={(l) => names.name(l.employeeId)}
-      segments={[
-        { id: "all", label: W.all, match: () => true },
-        { id: "out", label: W.outside, match: (l) => !l.inside },
-      ]}
-      columns={[
-        { key: "p", label: W.person, render: (l) =>
-          names.name(l.employeeId) },
-        { key: "s", label: W.site, render: (l) => l.site },
-        { key: "w", label: W.when, render: (l) => l.when },
-        { key: "t", label: W.status, render: (l) => (
-          <Status tone={l.inside ? "ok" : "warn"}>
-            {l.inside ? W.inside : W.outsideWord}</Status>) },
-      ]}
-      empty={W.empty} actions={<Try via="phone" />} />
-      <section className={f.after} aria-label={W.sites}>
-        <h2 className={f.title}>{W.sites}</h2>
-        <ul className={f.group}>
+      <Card pad="none" className={mo.scroll}>
+        <FilterList title={W.title} lede={`${W.lede} ${
+          data.files.clock.geofenceNote}`} rows={lines} rowKey={(l) => l.id}
+        rowHref={() => hrefOf("time-off", "clock-log")}
+        searchText={(l) => names.name(l.employeeId)}
+        avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}
+        segments={[
+          { id: "all", label: W.all, match: () => true },
+          { id: "out", label: W.outside, match: (l) => !l.inside },
+        ]}
+        columns={[
+          { key: "p", label: W.person, render: (l) =>
+            names.name(l.employeeId) },
+          { key: "s", label: W.site, render: (l) => l.site },
+          { key: "w", label: W.when, render: (l) => l.when },
+          { key: "t", label: W.status, render: (l) => (
+            <StatusChip tone={l.inside ? "positive" : "attention"}>
+              {l.inside ? W.inside : W.outsideWord}</StatusChip>) },
+        ]}
+        empty={W.empty} actions={<Try via="phone" />} />
+      </Card>
+      <Card as="section" labelledBy="phone-sites" className={mo.card}>
+        <SectionHeader level={2} id="phone-sites" title={W.sites} />
+        <ul className={mo.list} aria-label={W.sites}>
           {sites.map((s) => (
-            <li key={s.id}><span className={f.stack}><span>{s.name}</span>
-              <small>{W.radius}: {s.radius} m</small></span>
-            <span className={f.value}>{W.staff}: {s.staff}</span></li>))}
+            <li key={s.id} className={mo.row}>
+              <span className={mo.rowMain}>
+                <IconChip icon={MapPin} tone="accent" size={36} />
+                <span className={mo.rowText}><span>{s.name}</span>
+                  <small className={mo.muted}>
+                    {W.radius}: {s.radius} m</small></span>
+              </span>
+              <span className={mo.figure}>{W.staff}: {s.staff}</span>
+            </li>))}
         </ul>
-      </section>
+      </Card>
     </>
   );
 }
@@ -146,26 +159,37 @@ export function Kiosk() {
   const lines = state.clocks.filter((c) => c.via === "kiosk");
   return (
     <>
-      <FilterList title={W.title} lede={W.lede} rows={lines}
-        rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
-        segments={[{ id: "all", label: t("swShifts.tmAll"),
-          match: () => true }]}
-        columns={[
-          { key: "p", label: W.person, render: (l) =>
-            names.name(l.employeeId) },
-          { key: "s", label: W.site, render: (l) => l.site },
-          { key: "w", label: W.when, render: (l) =>
-            `${names.day(l.on)}, ${l.time}` },
-          { key: "t", label: W.status, render: () => (
-            <Status tone="ok">{W.checked}</Status>) },
-        ]}
-        empty={W.empty} actions={<Try via="kiosk" />} />
-      <section className={f.after} aria-label={W.site}>
-        <ul className={f.group}>
-          {data.files.clock.sites().map((s) => (
-            <li key={s.id}><span className={f.stack}><span>{s.name}</span>
-              <small>{W.code}</small></span><Code seed={s.id} /></li>))}
-        </ul>
+      <Card pad="none" className={mo.scroll}>
+        <FilterList title={W.title} lede={W.lede} rows={lines}
+          rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
+          avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}
+          segments={[{ id: "all", label: t("swShifts.tmAll"),
+            match: () => true }]}
+          columns={[
+            { key: "p", label: W.person, render: (l) =>
+              names.name(l.employeeId) },
+            { key: "s", label: W.site, render: (l) => l.site },
+            { key: "w", label: W.when, render: (l) =>
+              `${names.day(l.on)}, ${l.time}` },
+            { key: "t", label: W.status, render: () => (
+              <StatusChip tone="positive">{W.checked}</StatusChip>) },
+          ]}
+          empty={W.empty} actions={<Try via="kiosk" />} />
+      </Card>
+      <section aria-label={W.site}>
+        <Card className={mo.card}>
+          <ul className={mo.list}>
+            {data.files.clock.sites().map((s) => (
+              <li key={s.id} className={mo.row}>
+                <span className={mo.rowMain}>
+                  <IconChip icon={MapPin} tone="accent" size={36} />
+                  <span className={mo.rowText}><span>{s.name}</span>
+                    <small className={mo.muted}>{W.code}</small></span>
+                </span>
+                <Code seed={s.id} />
+              </li>))}
+          </ul>
+        </Card>
       </section>
     </>
   );

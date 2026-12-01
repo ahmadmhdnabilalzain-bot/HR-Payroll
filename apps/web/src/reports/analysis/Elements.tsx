@@ -35,6 +35,7 @@ export function Elements() {
       rows={rows}
       bars={r.rows.map((x) => most === 0n ? 0
         : Number(x.october * 1000n / most))}
-      csvName="pay-elements-2026-10.csv" note={r.note} />
+      csvName="pay-elements-2026-10.csv" note={r.note}
+      framed />
   );
 }

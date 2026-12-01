@@ -1,0 +1,257 @@
+/* OKR pages (Visual v2): the 12-column grid, the stat tiles, the
+   objective and key-result rows, the progress bars and the tables. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-pad) var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* The 12-column grid: tiles two to a row on a phone, four on a desk. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  grid-column: span 6;
+}
+
+.half,
+.main,
+.side,
+.full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .tile {
+    grid-column: span 3;
+  }
+
+  .half {
+    grid-column: span 6;
+  }
+
+  .main {
+    grid-column: span 7;
+  }
+
+  .side {
+    grid-column: span 5;
+  }
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowBody {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.rowTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rowTitle a {
+  color: inherit;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.objHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .objHead {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .objHead > :last-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* A key result: 44 px minimum, a hairline above it. */
+.krRow {
+  display: grid;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+@media (min-width: 900px) {
+  .krRow {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(160px, 1fr);
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+}
+
+.krSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-inline-size: 0;
+}
+
+.barWrap {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.bar {
+  position: relative;
+  block-size: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.tick {
+  position: absolute;
+  inset-block: -3px;
+  inline-size: 2px;
+  background: var(--color-text-muted);
+}
+
+.barText {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.tableWrap {
+  max-block-size: 60vh;
+  overflow: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.table td {
+  min-block-size: 44px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.input {
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.area {
+  min-block-size: 96px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

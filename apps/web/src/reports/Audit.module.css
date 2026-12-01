@@ -1,3 +1,19 @@
+/* Visual v2: the changes block is a kit card; its own wrap sheds its
+ * page gutters inside the card. An empty card (no permission) is hidden. */
+.diff {
+  margin-block-start: var(--space-5);
+}
+
+.diff:empty {
+  display: none;
+}
+
+.diff > section {
+  max-inline-size: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
 /* The chain's state and its two actions, one line under the lede. */
 .chain {
   display: flex;

@@ -1,0 +1,207 @@
+[
+ {
+  "slug": "catalogue",
+  "role": "hr",
+  "hash": "#/reports"
+ },
+ {
+  "slug": "ask",
+  "role": "hr",
+  "hash": "#/reports/ask"
+ },
+ {
+  "slug": "summary",
+  "role": "hr",
+  "hash": "#/reports/summary"
+ },
+ {
+  "slug": "departments",
+  "role": "hr",
+  "hash": "#/reports/departments"
+ },
+ {
+  "slug": "nationality",
+  "role": "hr",
+  "hash": "#/reports/nationality"
+ },
+ {
+  "slug": "documents",
+  "role": "hr",
+  "hash": "#/reports/documents"
+ },
+ {
+  "slug": "files",
+  "role": "hr",
+  "hash": "#/reports/files"
+ },
+ {
+  "slug": "trend",
+  "role": "hr",
+  "hash": "#/reports/trend"
+ },
+ {
+  "slug": "variance",
+  "role": "hr",
+  "hash": "#/reports/variance"
+ },
+ {
+  "slug": "overtime",
+  "role": "hr",
+  "hash": "#/reports/overtime"
+ },
+ {
+  "slug": "headcount",
+  "role": "hr",
+  "hash": "#/reports/headcount"
+ },
+ {
+  "slug": "leave",
+  "role": "hr",
+  "hash": "#/reports/leave"
+ },
+ {
+  "slug": "audit",
+  "role": "hr",
+  "hash": "#/reports/audit"
+ },
+ {
+  "slug": "dashboard-hr",
+  "role": "hr",
+  "hash": "#/reports/dashboard-hr"
+ },
+ {
+  "slug": "dashboard-exec",
+  "role": "gm",
+  "hash": "#/reports/dashboard-exec"
+ },
+ {
+  "slug": "gratuity-provision",
+  "role": "hr",
+  "hash": "#/reports/gratuity-provision"
+ },
+ {
+  "slug": "gratuity-liability",
+  "role": "hr",
+  "hash": "#/reports/gratuity-liability"
+ },
+ {
+  "slug": "employer-cost",
+  "role": "hr",
+  "hash": "#/reports/employer-cost"
+ },
+ {
+  "slug": "comp-plan",
+  "role": "hr",
+  "hash": "#/reports/comp-plan"
+ },
+ {
+  "slug": "workforce-plan",
+  "role": "hr",
+  "hash": "#/reports/workforce-plan"
+ },
+ {
+  "slug": "cost-budget",
+  "role": "hr",
+  "hash": "#/reports/cost-budget"
+ },
+ {
+  "slug": "forecast",
+  "role": "hr",
+  "hash": "#/reports/forecast"
+ },
+ {
+  "slug": "anomalies",
+  "role": "hr",
+  "hash": "#/reports/anomalies"
+ },
+ {
+  "slug": "templates",
+  "role": "hr",
+  "hash": "#/reports/templates"
+ },
+ {
+  "slug": "owner-brief",
+  "role": "hr",
+  "hash": "#/reports/owner-brief"
+ },
+ {
+  "slug": "board-pack",
+  "role": "gm",
+  "hash": "#/reports/board-pack"
+ },
+ {
+  "slug": "loans",
+  "role": "hr",
+  "hash": "#/reports/loans"
+ },
+ {
+  "slug": "it-dashboard",
+  "role": "it",
+  "hash": "#/reports/it-dashboard"
+ },
+ {
+  "slug": "pension-contributions",
+  "role": "hr",
+  "hash": "#/reports/pension-contributions"
+ },
+ {
+  "slug": "dews-statement",
+  "role": "hr",
+  "hash": "#/reports/dews-statement"
+ },
+ {
+  "slug": "inspection",
+  "role": "hr",
+  "hash": "#/reports/inspection"
+ },
+ {
+  "slug": "error-remedies",
+  "role": "hr",
+  "hash": "#/reports/error-remedies"
+ },
+ {
+  "slug": "elements",
+  "role": "hr",
+  "hash": "#/reports/elements"
+ },
+ {
+  "slug": "journal",
+  "role": "hr",
+  "hash": "#/reports/journal"
+ },
+ {
+  "slug": "analysis",
+  "role": "hr",
+  "hash": "#/reports/analysis"
+ },
+ {
+  "slug": "sign-offs",
+  "role": "hr",
+  "hash": "#/reports/sign-offs"
+ },
+ {
+  "slug": "builder",
+  "role": "hr",
+  "hash": "#/reports/builder"
+ },
+ {
+  "slug": "feed",
+  "role": "hr",
+  "hash": "#/reports/feed"
+ },
+ {
+  "slug": "statutory",
+  "role": "hr",
+  "hash": "#/reports/statutory"
+ },
+ {
+  "slug": "safety-incidents",
+  "role": "hr",
+  "hash": "#/reports/safety-incidents"
+ },
+ {
+  "slug": "all",
+  "role": "hr",
+  "hash": "#/reports/all"
+ }
+]

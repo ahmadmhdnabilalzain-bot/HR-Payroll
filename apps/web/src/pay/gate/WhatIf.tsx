@@ -9,10 +9,10 @@ import { formatMoney } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Card, StatTile } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { filsOfInput } from "../derive";
 import s from "./gate.module.css";
-import tpl from "../../ui/templates/templates.module.css";
 import { Footnote } from "../../components/explain";
 
 const aedOf = (f: Fils): string => {
@@ -119,6 +119,7 @@ export function WhatIf() {
     <div className={s.page}>
       <PageHead title={t("swPay.wifTitle")} lede={t("swPay.wifLede")} />
       <NoManualEdits />
+      <Card variant="flat" pad="md">
       <form className={s.tryCard} onSubmit={submit} noValidate
         aria-label={t("swPay.wifTry")}>
         <div className={s.fields}>
@@ -154,23 +155,24 @@ export function WhatIf() {
             {t("swPay.wifBack")}</button>
         </div>
       </form>
+      </Card>
+      <div className={s.panel}>
       <section className={s.result} aria-live="polite"
         aria-label={t("swPay.wifChanges")}>
         <p className={s.lead}>{changed ? r.asked.join(". ") + "."
           : t("swPay.wifNoChange", { name: r.name })}
         </p>
         <div className={s.pair}>
-          <div className={tpl.figure}>
-            <span>{t("swPay.wifNetAsRun", { name: r.name })}</span>
-            <strong><Money value={r.before.net} tween={false} /></strong>
-          </div>
+          <StatTile flat label={t("swPay.wifNetAsRun", { name: r.name })}
+            value={<Money value={r.before.net} tween={false} />} />
           <span className={s.arrow} aria-hidden="true">→</span>
-          <div className={tpl.figure} data-after={changed}>
-            <span>{t("swPay.wifWith")}</span>
-            <strong><Money value={r.after.net} /></strong>
+          <div data-after={changed} className={s.afterFig}>
+            <StatTile flat label={t("swPay.wifWith")} tone="accent"
+              value={<Money value={r.after.net} />} />
           </div>
         </div>
         <p className={s.diffLine}>{netLine}</p>
+        <Card variant="flat" pad="none" className={s.tableCard}>
         <Compare title={r.name} rows={[
           { label: t("swPay.shGrossPay"), before: r.before.gross,
             after: r.after.gross },
@@ -179,6 +181,8 @@ export function WhatIf() {
           { label: t("swPay.shNetPay"), before: r.before.net,
             after: r.after.net },
         ]} />
+        </Card>
+        <Card variant="flat" pad="none" className={s.tableCard}>
         <Compare title={t("swPay.wifOctRun")} rows={[
           { label: t("swPay.shGrossPay"), before: r.run.before.gross,
             after: r.run.after.gross },
@@ -187,8 +191,10 @@ export function WhatIf() {
           { label: t("swPay.wifFileRow"), before: r.run.before.inFile,
             after: r.run.after.inFile },
         ]} />
+        </Card>
         <p className={s.muted}>{t("swPay.wifNote")}</p>
       </section>
+      </div>
       <Footnote />
     </div>
   );

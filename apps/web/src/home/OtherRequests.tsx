@@ -2,7 +2,6 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { myRequestItems } from "../me/requests-model";
 import { personFor } from "../demo/time-off";
-import { Empty } from "../ui/templates";
 import { LinkItem } from "../ui/RowLink";
 import s from "./Self.module.css";
 
@@ -24,8 +23,8 @@ export function OtherRequests() {
         {open > 0 && <span className={s.meta} data-count={open}>
           {" · "}{t("home.otherRequestsOpen", { count: open })}</span>}
       </h2>
-      {rows.length === 0 ? <Empty compact
-        title={t("home.otherRequestsEmpty")} /> : (
+      {rows.length === 0 ? <p className={s.empty}>
+        {t("home.otherRequestsEmpty")}</p> : (
         <ul className={s.rows}>
           {rows.map((r) => <Row key={r.id} href={r.href}
             title={r.title} kind={r.kind} word={r.word} />)}

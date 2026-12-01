@@ -62,7 +62,7 @@ export function Variance(props: { rest: string[] }) {
         ? undefined : area) ?? personHref(d.people[0]);
   };
   return (
-    <ReportPage crumbs={crumbs} title={t("swReports.vrTitle")}
+    <ReportPage framed crumbs={crumbs} title={t("swReports.vrTitle")}
       period=""
       meta={<Stepper label={t("swReports.vrStepper",
         { month: v.monthLabel, against: v.againstLabel })}

@@ -53,6 +53,7 @@ export function ItDashboardScreen() {
       rows={rows.map((r) => [`${r.area}: ${r.measure}`,
         t("swReports.itdOpensIn", { text: r.text,
           where: where(r.openId, lang) }), r.stateText])}
-      csvName="it-dashboard-2026-10-27.csv" note={it.note} />
+      csvName="it-dashboard-2026-10-27.csv" note={it.note}
+      framed />
   );
 }

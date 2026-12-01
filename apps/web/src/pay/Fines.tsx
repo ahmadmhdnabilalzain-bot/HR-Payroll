@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import {
@@ -18,6 +19,7 @@ import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
 import { NotFound, Status } from "./parts";
 import type { FineChoice, FineDecision } from "./pay-state";
+import g from "./v2Group.module.css";
 import s from "./pay.module.css";
 import type { FineView } from "./types";
 
@@ -141,7 +143,8 @@ function FinePage(p: { f: FineView }) {
           value: <Money value={f.amount} size="lg" /> },
       ]}
       tabs={[{ id: "details", label: t("swPay.shDetails"), render: () => (
-        <div className={s.stack}>
+        <Card variant="flat" pad="md">
+        <div className={g.stack}>
           <KeyValues items={[
             { label: t("swPay.shStatus"), value: <FineStatus d={d} /> },
             { label: t("swPay.finNumber"), value: f.number },
@@ -151,9 +154,10 @@ function FinePage(p: { f: FineView }) {
               value: t("swPay.finDecidedValue", { choice: t(CHOICE[d.choice]),
                 who: whoIs(data, d.by), date: dayMonth(d.on, lang) }) }]),
           ]} />
-          <p className={s.note}>{f.recoveryNote}</p>
-          <p className={s.note}>{f.numberNote}.</p>
+          <p className={g.note}>{f.recoveryNote}</p>
+          <p className={g.note}>{f.numberNote}.</p>
         </div>
+        </Card>
       ) }]} />
   );
 }

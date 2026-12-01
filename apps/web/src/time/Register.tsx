@@ -8,6 +8,8 @@ import { useReaderPunchTabs } from "../readersync/RegisterTab";
 import type { DayRow, SheetRow } from "../demo/data/time-types";
 import { dayText, type Tone } from "../people/words";
 import { FilterList, RecordTabs } from "../ui/templates";
+import { Card } from "../ui/kit";
+import css from "./TimeList.module.css";
 import { Outside } from "./Outside";
 import { Status, useTimeData, useWho } from "./shared";
 import s from "./time.module.css";
@@ -23,6 +25,7 @@ export function Register() {
   const who = useWho();
   const rows = t.sheets.filter((r) => who.visible.has(r.employeeId));
   return (
+    <Card pad="none" className={css.card}>
     <FilterList title={tr("swShifts.rgTitle")}
       lede={tr("swShifts.rgLede", { month: W.october })}
       rows={rows} rowKey={(r) => r.employeeId}
@@ -55,6 +58,7 @@ export function Register() {
             : tr("swShifts.rgDays", { count: r.unpaidDays }) },
       ]}
       empty={tr("swShifts.rgEmpty")} />
+    </Card>
   );
 }
 
@@ -78,6 +82,7 @@ export function RegisterRecord(q: { id: string }) {
   const days = t.days.filter((d) => d.employeeId === q.id)
     .sort((a, b) => b.date.localeCompare(a.date));
   return (
+    <Card pad="none" className={css.card}>
     <RecordTabs title={who.name(q.id)}
       lede={tr("swShifts.rgRecLede", { job: who.jobOf(q.id),
         month: W.october })}
@@ -173,5 +178,6 @@ export function RegisterRecord(q: { id: string }) {
             )}
           </div>) },
       ]} />
+    </Card>
   );
 }

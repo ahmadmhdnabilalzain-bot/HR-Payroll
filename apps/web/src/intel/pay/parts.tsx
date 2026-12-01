@@ -5,6 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
+import { SectionHeader, StatTile } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canOpen, type IpPage } from "./access";
 import { useIp } from "./store";
@@ -42,15 +43,15 @@ export function Guard(p: { page: IpPage; children: ReactNode }) {
   return canOpen(viewer, p.page) ? <>{p.children}</> : <NotAvailable />;
 }
 
-/** A row of figures: a label under each number. */
+/** A row of figures: one StatTile per number, label first. */
 export function Strip(p: { items: readonly { label: string;
   value: ReactNode }[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map((i) => (
         <li key={i.label} className={s.stat}>
-          <span className={`${s.statValue} tabular`}>{i.value}</span>
-          <span className={s.statLabel}>{i.label}</span>
+          <StatTile label={i.label}
+            value={<span className="tabular">{i.value}</span>} />
         </li>
       ))}
     </ul>
@@ -73,11 +74,13 @@ export function useDay(): (iso: string) => string {
   return (iso) => formatDate(iso, lang);
 }
 
+/** A titled card on the page (Visual v2): the title row, the lede, then
+ * the body. */
 export function Section(p: { id: string; title: string; lede?: string;
   children: ReactNode }) {
   return (
-    <section className={s.section} aria-labelledby={p.id}>
-      <h2 className={s.h2} id={p.id}>{p.title}</h2>
+    <section className={s.panel} aria-labelledby={p.id}>
+      <SectionHeader level={2} id={p.id} title={p.title} />
       {p.lede === undefined ? null : <p className={s.muted}>{p.lede}</p>}
       {p.children}
     </section>

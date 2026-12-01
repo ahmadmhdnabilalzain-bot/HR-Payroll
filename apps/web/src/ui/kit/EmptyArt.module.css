@@ -1,0 +1,42 @@
+/*
+ * EmptyArt: original line drawings for empty states. Grey 1.5 px
+ * lines, one accent detail, a soft accent shape behind. Colours come
+ * only from tokens, so every theme redraws them.
+ */
+.art {
+  display: block;
+  flex: none;
+  inline-size: 120px;
+  block-size: 96px;
+  overflow: visible;
+}
+
+.art path,
+.art rect,
+.art circle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.art .soft {
+  fill: var(--color-accent-soft);
+  stroke: none;
+}
+
+.art .line {
+  stroke: var(--color-grey-500);
+}
+
+.art .faint {
+  stroke: var(--color-divider-strong);
+}
+
+.art .accent {
+  stroke: var(--color-accent);
+}
+
+.art rect.accent {
+  fill: var(--color-accent-soft);
+}

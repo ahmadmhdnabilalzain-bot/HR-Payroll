@@ -3,10 +3,11 @@ import { hrefOf } from "../../demo/route";
 import { askRows, waitingFor, type AskRow, type AskNow }
   from "../../demo/files-state";
 import { useDemo } from "../../demo/state";
-import { Outside, Status } from "../../people/team/common";
+import { Outside } from "../../people/team/common";
 import { useActor, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
+import { Card, StatusChip } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import {
@@ -15,6 +16,8 @@ import {
   KeyValues,
   RecordTabs,
 } from "../../ui/templates";
+import { kitTone } from "./kitTone";
+import mo from "./MoreV2.module.css";
 import { M } from "./words";
 import { signTab } from "../../people/esign/Sign";
 
@@ -47,9 +50,11 @@ export function Encash(p: { rest: string[] }) {
     Number(r.values["halves"]));
   return (
     <>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
         rowHref={(r) => hrefOf("time-off", "more", "encash", r.id)}
+        avatar={(r) => ({ id: r.employeeId, name: names.name(r.employeeId) })}
         segments={[
           { id: "all", label: W.all, match: () => true },
           { id: "todo", label: W.toDo, match: (r) =>
@@ -65,13 +70,14 @@ export function Encash(p: { rest: string[] }) {
             <Money value={quote(r).amount} size="sm" />) },
           { key: "s", label: W.status, render: (r) => {
             const [word, tone] = WORD[r.now];
-            return <Status tone={tone}>{word}</Status>;
+            return <StatusChip tone={kitTone(tone)}>{word}</StatusChip>;
           } },
         ]}
         empty={W.empty}
         actions={state.role === "gm" ? undefined : (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.button}</button>)} />
+      </Card>
       <Ask key={state.nextFile} open={open} onClose={() => setOpen(false)} />
     </>
   );
@@ -147,6 +153,7 @@ function EncashRecord(p: { row: AskRow }) {
   const mayUndo = last !== undefined && last.role !== null &&
     last.by === me.id;
   return (
+    <Card pad="none" className={mo.scroll}>
     <RecordTabs title={names.name(row.employeeId)}
       lede={names.title(row.employeeId)}
       back={{ label: W.back, href: LIST }}
@@ -178,7 +185,8 @@ function EncashRecord(p: { row: AskRow }) {
                 row.raisedOn)}` },
               { label: W.hrStep, value: line(hr) },
               { label: W.gmStep, value: line(gm) },
-              { label: W.status, value: <Status tone={tone}>{word}</Status> },
+              { label: W.status, value: <StatusChip tone={kitTone(tone)}>
+                {word}</StatusChip> },
             ]} />);
         } },
         { id: "working", label: W.workings, render: () => (
@@ -193,5 +201,6 @@ function EncashRecord(p: { row: AskRow }) {
           </div>) },
         signTab(`encash:${row.id}`),
       ]} />
+    </Card>
   );
 }

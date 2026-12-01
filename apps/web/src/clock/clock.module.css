@@ -183,17 +183,22 @@
   inset-block-end: calc(65px + env(safe-area-inset-bottom));
   z-index: 19;
   display: none;
+  padding: var(--space-2) var(--space-4);
   background: var(--color-surface);
   border-block-start: 1px solid var(--color-hairline);
+  box-shadow: var(--elev-1);
 }
 
+/* The phone's one clock action: an accent button in a surface strip,
+ * not a full-width ink bar. */
 .phoneBtn {
   inline-size: 100%;
   min-block-size: 44px;
   padding-inline: var(--space-4);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border: 0;
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 600;
 }

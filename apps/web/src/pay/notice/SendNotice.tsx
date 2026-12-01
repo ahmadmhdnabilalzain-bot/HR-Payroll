@@ -6,6 +6,7 @@ import { noteOk, recipientsFor } from "../../payfx/notices";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Sheet } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import s from "../gate/gate.module.css";
 import type { NoticeKind } from "../pay-state";
 
@@ -50,6 +51,7 @@ export function SendNotice(p: { kind: NoticeKind; subject: string;
         onClose={() => setOpen(false)}>
         <form className={s.form} onSubmit={submit} noValidate>
           <p className={s.muted}>{p.subject}</p>
+          <Card variant="flat" pad="md">
           <label className={s.field}>
             <span>{t("payfx.noticeTo")}</span>
             <select value={to} onChange={(e) => {
@@ -70,6 +72,7 @@ export function SendNotice(p: { kind: NoticeKind; subject: string;
             }} />
             <small>{t("payfx.noticeNoteHelp")}</small>
           </label>
+          </Card>
           {error !== null && <p className={s.error} role="alert">{error}</p>}
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.primary}`}>

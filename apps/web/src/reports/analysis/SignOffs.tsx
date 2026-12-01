@@ -44,6 +44,6 @@ export function SignOffs() {
           ? t("swReports.soWaitingFor", { decider: r.decider })
           : r.decider, r.decidedOn, r.outcomeText, r.tookText])}
       csvName="sign-off-report-2026.csv"
-      note={t("swReports.soNote")} />
+      note={t("swReports.soNote")} framed />
   );
 }

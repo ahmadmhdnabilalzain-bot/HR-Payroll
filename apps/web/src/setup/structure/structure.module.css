@@ -164,3 +164,33 @@
     text-align: start;
   }
 }
+
+/* Visual v2 cards: a 12-column grid with 24 px gutters. Each card spans
+   the full row, so cards stack to one column on a phone. */
+.twelve {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.yearCard {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+/* A list inside a card: no second surface, hairlines between rows. */
+.yearCard .list {
+  border-radius: 0;
+  background: transparent;
+}
+
+.yearCard .row {
+  border-block-end: 1px solid var(--card-line);
+}
+
+.yearCard .row:last-child {
+  border-block-end: 0;
+}
+
+.yearCard .row + .row::before {
+  content: none;
+}

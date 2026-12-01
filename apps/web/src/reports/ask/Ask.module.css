@@ -1,14 +1,10 @@
+/* The ask box (Visual v2): a kit card across the whole grid, the field
+ * and its examples inside it. */
 .box {
+  grid-column: 1 / -1;
   display: grid;
   gap: var(--space-3);
-  max-inline-size: 720px;
-  margin-block-end: var(--space-6);
-}
-
-.title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
+  min-inline-size: 0;
 }
 
 .form {
@@ -60,11 +56,17 @@
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
-  transition: background-color var(--dur-base, 200ms) var(--ease-out);
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) {
   .example:hover {
     background: var(--color-surface-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example {
+    transition: none;
   }
 }

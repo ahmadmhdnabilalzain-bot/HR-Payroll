@@ -1,14 +1,19 @@
-/* The Today board's ruled columns: a 2 px ink rule on top, hairline
- * rows, no cards. */
+/* The Today board's columns: each one a card (the hero's surface, line
+ * and shadow), hairline rows inside. */
 .col {
   display: grid;
   align-content: start;
   min-inline-size: 0;
-  border-block-start: var(--rule-w) solid var(--color-text);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
 }
 
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
@@ -53,6 +58,7 @@
 }
 
 .row {
+  min-block-size: 44px;
   border-block-start: var(--hw) solid var(--color-divider);
 }
 
@@ -205,8 +211,8 @@
 .cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-6);
-  align-items: start;
+  gap: var(--space-5);
+  align-items: stretch;
 }
 
 .cols[data-n="2"] {
@@ -218,4 +224,81 @@
   .cols[data-n="2"] {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The row's monogram and its status pill (Visual v2). The pill is the
+ * word on a tint: the colour never stands alone. */
+.avatar {
+  flex: none;
+}
+
+.rowLink > .main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.verb[data-tone] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.verb[data-tone="attention"] {
+  background: var(--color-attention-tint);
+  color: var(--color-attention);
+}
+
+.verb[data-tone="info"] {
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+.verb[data-tone="accent"] {
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}
+
+/* The digest as a timeline: a rail line down the start edge and a dot
+ * on each dated line (logical properties, so it mirrors in Arabic). */
+.railList {
+  position: relative;
+}
+
+.railList::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-3);
+  inset-inline-start: 7px;
+  inline-size: 2px;
+  background: var(--color-divider-strong);
+}
+
+.railRow {
+  position: relative;
+  padding-inline-start: var(--space-6);
+}
+
+.railRow::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: 3px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-surface);
+}
+
+/* The event mode under a card title: a full row of its own, so a long
+ * title or "All" link never squeezes it. */
+.lead {
+  flex: 0 0 100%;
+  order: 3;
 }

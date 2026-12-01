@@ -8,6 +8,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useToast } from "../ui/Toast";
@@ -28,6 +29,7 @@ import {
   useMakerChecker,
 } from "./parts";
 import type { OtherDues, PayRequest } from "./pay-state";
+import g from "./v2Group.module.css";
 import s from "./pay.module.css";
 import type { SettlementView } from "./types";
 import { signTab } from "../people/esign/Sign";
@@ -208,31 +210,32 @@ function Statement(p: { x: SettlementView }) {
         tabs={[
           { id: "statement", label: t("swPay.setStatement"), render: () => (
             <div className={s.stack}>
-              <ul className={s.list} aria-label={t("swPay.setStatement")}>
+              <Card variant="flat" pad="md">
+              <ul className={g.list} aria-label={t("swPay.setStatement")}>
                 <GratuityRows d={dz}>
-                <li className={s.row}>
-                  <span className={s.rowText}>{t("swPay.setGratuity")}
+                <li className={g.row}>
+                  <span className={g.rowText}>{t("swPay.setGratuity")}
                     <small>{t("swPay.setGratuityHow")}</small>
                   </span>
-                  <span className={s.rowEnd}>
+                  <span className={g.rowEnd}>
                     <Money value={x.gratuity} size="sm" /></span>
                 </li>
                 </GratuityRows>
-                <li className={s.row}>
-                  <span className={s.rowText}>{t("swPay.setUnusedAnnual")}
+                <li className={g.row}>
+                  <span className={g.rowText}>{t("swPay.setUnusedAnnual")}
                     <small>{t("swPay.setAtBasic", { leave: x.unusedLeave })}
                     </small>
                   </span>
-                  <span className={s.rowEnd}>
+                  <span className={g.rowEnd}>
                     <Money value={x.leavePay} size="sm" /></span>
                 </li>
                 {dues !== undefined && (
-                  <li className={s.row}>
-                    <span className={s.rowText}>{t("swPay.setOtherDues")}
+                  <li className={g.row}>
+                    <span className={g.rowText}>{t("swPay.setOtherDues")}
                       <small>{t("swPay.setAddedBy", { reason: dues.reason,
                         name: data.employee(dues.by).name.en })}</small>
                     </span>
-                    <span className={s.rowEnd}>
+                    <span className={g.rowEnd}>
                       <Money value={dues.amount} size="sm" />
                       {isHr && sent === undefined && (
                         <button type="button" className={`${b.btn} ` +
@@ -244,23 +247,24 @@ function Statement(p: { x: SettlementView }) {
                 )}
                 {x.notComputed.filter((n) => dues === undefined ||
                   !/other dues/i.test(n)).map((n) => (
-                  <li key={n} className={s.row}>
-                    <span className={s.rowText}>
+                  <li key={n} className={g.row}>
+                    <span className={g.rowText}>
                       {n.charAt(0).toUpperCase() + n.slice(1)}
                       <small>{t(isHr ? "swPay.setByHandHr"
                         : "swPay.setByHandOther")}</small>
                     </span>
-                    <span className={`${s.rowEnd} ${s.muted}`}>
+                    <span className={`${g.rowEnd} ${s.muted}`}>
                       {t("swPay.setNotWorked")}</span>
                   </li>
                 ))}
-                <li className={s.row}>
-                  <span className={s.rowText}><strong>{settlementLabel(state,
+                <li className={g.row}>
+                  <span className={g.rowText}><strong>{settlementLabel(state,
                     x.employeeId)}</strong></span>
-                  <span className={s.rowEnd}>
+                  <span className={g.rowEnd}>
                     <Money value={total} size="md" /></span>
                 </li>
               </ul>
+              </Card>
               <SettlementFx employeeId={x.employeeId} total={total} />
               <p className={s.note}>{t("swPay.setPayByLead")}{" "}
                 <Explainable explanation={x.dueExplanation}>{x.due}

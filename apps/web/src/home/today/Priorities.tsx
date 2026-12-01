@@ -1,6 +1,8 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Avatar } from "../../ui/Avatar";
+import type { KitTone } from "../../ui/kit/tone";
 import s from "./List.module.css";
 
 /** Rows a priority list shows before its "All N" link. */
@@ -16,6 +18,10 @@ export interface PriorityRow {
   verb: string;
   /** The key that opens the focused row ("D", "F"); none for Open. */
   hint?: string | undefined;
+  /** The person the row is about: a tinted monogram beside it. */
+  person?: { id: string; name: string } | undefined;
+  /** The status colour of the verb's pill (attention, info, ...). */
+  tone?: KitTone | undefined;
 }
 
 /** "All N": a link that opens the rest of Home (or another list). */
@@ -33,7 +39,9 @@ export interface AllLink {
  */
 export function Priorities(p: { id: string; title: string; count: number;
   rows: readonly PriorityRow[]; all?: AllLink | undefined; empty: string;
-  note?: ReactNode; foot?: ReactNode }) {
+  note?: ReactNode; foot?: ReactNode;
+  /** A line under the title (the event mode), inside the card header. */
+  lead?: ReactNode }) {
   const { lang } = useLocale();
   return (
     <section className={s.col} aria-labelledby={p.id}>
@@ -43,6 +51,7 @@ export function Priorities(p: { id: string; title: string; count: number;
           <span className={s.count}>{formatNumber(p.count, lang)}</span>
         </h2>
         {p.all !== undefined && <All all={p.all} />}
+        {p.lead}
       </header>
       {p.rows.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
         <ul className={s.rows}>
@@ -79,12 +88,18 @@ function Row(p: { r: PriorityRow }) {
     <li className={s.row}>
       <a className={s.rowLink} href={r.href} onKeyDown={onKey}
         aria-keyshortcuts={r.hint}>
+        {r.person !== undefined && (
+          <Avatar id={r.person.id} name={r.person.name} size={32}
+            className={s.avatar} />
+        )}
         <span className={s.main}>
           <span className={s.what}>{r.what}</span>
           <span className={s.who}>{r.who}</span>
         </span>
         <span className={s.act}>
-          <span className={s.verb}>{r.verb}</span>
+          <span className={s.verb} data-tone={r.tone ?? "neutral"}>
+            {r.verb}
+          </span>
           {r.hint !== undefined && (
             <span className={s.kbd} aria-hidden="true">{r.hint}</span>
           )}

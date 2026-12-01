@@ -7,6 +7,7 @@ import type { MessageKey, T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { IssuedNote, useFileIssued } from "../../payrun/flow/IssuedNote";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { FilterList, Sheet } from "../../ui/templates";
 import { dayMonth, whoIs } from "../derive";
@@ -58,6 +59,7 @@ export function Holds() {
   return (
     <>
       {issued && <IssuedNote />}
+      <Card variant="flat" pad="none" className={s.tableCard}>
       <FilterList title={t("swPay.holdTitle")} lede={t("swPay.holdLede")}
         rows={d.people} rowKey={(p) => p.id}
         searchText={(p) => `${p.name} ${p.department}`}
@@ -89,10 +91,11 @@ export function Holds() {
           } },
         ]}
         empty={t("swPay.holdEmpty")} />
+      </Card>
       {state.salaryHolds.length > 0 && (
-        <section className={s.page} aria-labelledby="held-now">
-          <h2 id="held-now" className={s.blockTitle}>
-            {t("swPay.holdNow")}</h2>
+        <Card variant="flat" as="section" labelledBy="held-now">
+          <SectionHeader level={2} id="held-now"
+            title={t("swPay.holdNow")} />
           <ul className={s.list}>
             {state.salaryHolds.map((h) => {
               const name = data.employee(h.employeeId).name.en;
@@ -118,7 +121,7 @@ export function Holds() {
               );
             })}
           </ul>
-        </section>
+        </Card>
       )}
       <HoldSheet open={open} onClose={() => setOpen(false)}
         people={d.people.filter((p) => !held.has(p.id))

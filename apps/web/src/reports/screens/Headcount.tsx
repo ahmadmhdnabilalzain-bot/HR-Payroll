@@ -29,7 +29,7 @@ export function Headcount() {
     d.departed, d.now, turnover(d)];
   const rows = heads.rows.map(line);
   return (
-    <ReportPage crumbs={crumbs} title={t("swReports.hcTitle")}
+    <ReportPage framed crumbs={crumbs} title={t("swReports.hcTitle")}
       period={t("swReports.hcPeriod")}
       figure={{ label: t("swReports.hcFigure"), value: src.turnover,
         explanation: src.explain["turnover:total"] }}

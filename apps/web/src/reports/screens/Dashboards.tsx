@@ -91,7 +91,7 @@ export function DashboardHr() {
           note={phrase(beforeApproval(data, state))}>
           <BeforeSignOffItems />
         </Panel>
-        <Panel id="dash-nat" wide title={t("swReports.dbNat")}
+        <Panel id="dash-nat" title={t("swReports.dbNat")}
           href="#/reports/nationality"
           note={t("swReports.dbNatNote", { total: nat.total,
             date: formatDate(nat.asOf, lang) })}>
@@ -101,7 +101,7 @@ export function DashboardHr() {
             slices={topSlices(nat.rows.map((r) => ({ name: r.name,
               count: r.count })), 4)} />
         </Panel>
-        <Panel id="dash-dept" wide title={t("swReports.dbDept")}
+        <Panel id="dash-dept" title={t("swReports.dbDept")}
           href="#/reports/headcount" note={t("swReports.dbEmployed")}>
           <HBars label={t("swReports.dbDept")} rows={[...src.departments]
             .sort((a, b) => b.now - a.now).map((d) => ({ key: d.name,
@@ -113,7 +113,7 @@ export function DashboardHr() {
     </div>
   );
   return (
-    <ReportPage crumbs={crumbs}
+    <ReportPage framed crumbs={crumbs}
       title={t("swReports.dbHrTitle")}
       period={t("swReports.dbHrPeriod", { month: last.label })}
       chart={board}
@@ -202,7 +202,7 @@ export function DashboardExec() {
     </div>
   );
   return (
-    <ReportPage crumbs={crumbs}
+    <ReportPage framed crumbs={crumbs}
       title={t("swReports.dbExecTitle")}
       period={t("swReports.dbExecPeriod", { now: now.label,
         before: before.label })}

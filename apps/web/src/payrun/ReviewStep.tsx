@@ -6,6 +6,7 @@ import {
   type Explanation,
 } from "../components/explain";
 import type { PersonRow } from "../demo/data/run-types";
+import { Card, SectionHeader } from "../ui/kit";
 import { Count } from "../ui/Count";
 import { joinersOf } from "../demo/people-overlay";
 import { useDemo } from "../demo/state";
@@ -68,7 +69,8 @@ export function ReviewStep() {
       </div>
       <FlagPanel kinds={["no-account", "invalid-account"]}
         title={t("flags.accountPanel")} />
-      <dl className={s.totals}>
+      <Card variant="flat" className={s.totalsCard}>
+        <dl className={s.totals}>
         <div className={`${s.total} ${s.totalLead}`}>
           <dt>{t("payrun.net")}</dt>
           <dd className={s.leadFigure}>
@@ -102,15 +104,17 @@ export function ReviewStep() {
           {t("payrun.pensionWhy")}
         </ExplainLink>
       </p>
+      </Card>
 
-      <section aria-labelledby="changed-title" className={s.block}>
-        <h3 id="changed-title" className={s.blockTitle}>
-          {t("payrun.changedTitle", { month })}
-        </h3>
+      <Card variant="flat" as="section" labelledBy="changed-title"
+        className={s.blockCard}>
+        <SectionHeader level={3} id="changed-title"
+          title={t("payrun.changedTitle", { month })}
+          action={<SheetToggle on={sheet} onChange={setSheet} />} />
         <p className={s.blockSub}>{t("payrun.changedSub")}</p>
-        <SheetToggle on={sheet} onChange={setSheet} />
         {sheet ? <RunSheet />
-          : <ul className={`${s.group} ${s.changes}`} id={listId}>
+          : <ul className={`${s.group} ${s.changes} ${s.inCard}`}
+            id={listId}>
           <li className={s.changesHead} aria-hidden="true">
             <span />
             <span>{t("payrun.colPerson")}</span>
@@ -138,11 +142,12 @@ export function ReviewStep() {
           </li>
         </ul>}
         {joiners.length > 0 && (
-          <section aria-labelledby="joiners-title" className={s.block}>
-            <h3 id="joiners-title" className={s.blockTitle}>
-              {t("payrun.joinersTitle")}</h3>
+          <Card as="section" labelledBy="joiners-title"
+            variant="flat" className={s.nested}>
+            <SectionHeader level={3} id="joiners-title"
+              title={t("payrun.joinersTitle")} />
             <p className={s.blockSub}>{t("payrun.joinersSub")}</p>
-            <ul className={s.group}>
+            <ul className={`${s.group} ${s.inCard}`}>
               {joiners.map((j) => (
                 <li key={j.id} className={`${s.row} ${s.faceRow}`}>
                   <Avatar id={j.id} name={j.name} />
@@ -156,7 +161,7 @@ export function ReviewStep() {
                       { date: formatDate(j.startOn, lang) })}</span>
                 </li>))}
             </ul>
-          </section>)}
+          </Card>)}
         {d.settlements.map((x) => (
           <p key={x.personId} className={s.settlement}>
             {t("payrun.settlement", { name: x.name })}{" "}
@@ -165,7 +170,7 @@ export function ReviewStep() {
             </ExplainLink>{" "}<DifcReviewNote employeeId={x.personId} />
           </p>
         ))}
-      </section>
+      </Card>
       <NotPaidInFull />
       <NextRunPanel />
       <ServerCheck />
