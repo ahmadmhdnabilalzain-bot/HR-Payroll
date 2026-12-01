@@ -63,9 +63,52 @@ Each example below is the usage as written in the component files.
 <Delta delta={{ text: "-AED 19,669.06", dir: "down", tone: "positive" }} />
 ```
 
-Still to build (see HANDOFF section 6): `Timeline`, `EmptyArt` (export
-them from `kit/index.ts`), and the chart kit `Donut`, `Area`, `Bars`,
-`Spark`, `ProgressRing`, `Legend`.
+```tsx
+// Timeline: a dated rail; each item has an icon and a tinted card.
+<Timeline label="History" items={[
+  { id: "h1", date: "27 Oct", title: "Payslip ready", icon: FileText,
+    tone: "info", meta: <StatusChip tone="positive">Done</StatusChip> },
+]} dense />
+```
+
+Still to build (see HANDOFF section 6): `EmptyArt` (export it from
+`kit/index.ts`), and the chart kit `Donut`, `Area`, `Bars`, `Spark`,
+`ProgressRing`, `Legend`.
+
+## Patterns (apply these to any page)
+
+- SHELL: the rail (`shell/Rail.tsx`) has group labels (Work, Money,
+  Company), count pills and a company card. The top bar holds the
+  docked help button (`shell/TopBar.tsx`). A page changes nothing here.
+- CARD: `Card` with `pad="md"`; a title row is `SectionHeader` (title,
+  count, action on the right); body; an optional footer line in the
+  12 px token for the source ("From ..., as of ...").
+- STAT TILE: `StatTile` with `icon` (an `IconChip`), `label`, `value`
+  (`<Money/>` for money), `delta` and `sub`. Four in a row on desktop, a
+  2 by 2 grid on phone.
+- LIST CARD: a `Card` with a `SectionHeader` and rows of 44 px minimum
+  height. Each row: `Avatar` (32) for the person, the words, and a
+  `StatusChip` or a pill (the verb in a tint: attention for Fix, info
+  for Open, accent for Decide). Hairline between rows.
+- AVATAR: `Avatar id name size` (tinted initials). Never a photo of a
+  person. `AvatarStack` for a group.
+- TIMELINE: `Timeline` for a dated history (year or date column, rail,
+  tinted card with icon and label/value pairs).
+
+## Roll-out checklist (any page)
+
+1. Keep every string and figure. Note any new visible string in
+   `text-changes.md` (English and Arabic; mark Arabic for native review).
+2. Wrap each block in a `Card`; give it a `SectionHeader`.
+3. Replace each headline figure with a `StatTile`; money through `Money`.
+4. Replace person names with `Avatar`; replace status words with a pill.
+5. Use `ui/kit/icons.ts` for icons (never import from lucide directly).
+6. Grid: 12 columns, 24 px gutters (`--space-5`), equal card heights.
+7. Phone: one card per block, the primary action last and full width,
+   no breadcrumb, 44 px targets.
+8. Gates: `pnpm lines`, `pnpm -r typecheck`, the unit suite (the
+   ui-conformance ratchet may need a line-number update only where the
+   same site moved), the CSP check, and the after shots.
 
 ## Roll-out guide (converting a screen)
 

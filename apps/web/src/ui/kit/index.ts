@@ -14,3 +14,5 @@ export { Delta, StatTile } from "./StatTile";
 export type { StatDelta } from "./StatTile";
 export { StatusChip } from "./StatusChip";
 export type { KitHue, KitTone } from "./tone";
+export { Timeline } from "./Timeline";
+export type { TimelineItem } from "./Timeline";
