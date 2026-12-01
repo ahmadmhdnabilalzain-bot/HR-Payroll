@@ -72,3 +72,22 @@ pension page's statutory AED 20,000 threshold). Negative tests keep
 - Pre-existing wave-8 red, not from this work: crm-removal (1),
   ui-conformance (3), contracts-ports "finds orders by number" (1).
 - Headline figures untouched.
+
+## Wave 9 leak follow-up (scanner unchanged)
+
+- `#/intel/emirati-records` and `#/intel/nafis` are in the leak routes
+  for every seat; both scan clean.
+- Wave 9 pages that show counts (insights social, website and analysis;
+  device match; the helpdesk SLA editor) tripped the `thousands` and
+  `bare-1000` rules. The scanner was not loosened. Instead the screens
+  changed: audience counts read compactly (1.2K, `formatCount`), device
+  badges read as short tags (#29, #73-12), and SLA targets are typed as
+  a length of time (4h, 90m). Exports keep exact figures.
+- `tests/unit/count-display.test.tsx` fails if those pages show a
+  separated number or a four-digit run. Spend there stays behind
+  `<Money/>`.
+- SignOffs uses `useMaskText`; sign-off change rows link to the person.
+- Needs native Arabic review: the SLA field labels and error line in
+  `src/helpdesk/words-kb.ts`.
+- Final shards on 5c88e114: bank-hidden 14/14, bank-action 14/14,
+  najma 10/10, mirsal 10/10, elnilein 10/10.
