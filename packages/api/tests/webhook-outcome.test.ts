@@ -16,9 +16,11 @@ describe("pay run webhook outcome", () => {
 
   it("the contract accepts the signed-off outcome on a pay run event",
     () => {
-      const ok = WebhookEvent.safeParse({ id: "evt_" +
-        "00000000-0000-4000-8000-00000000000a", type: "pay-run.signed-off",
-      createdAt: "2026-12-01T09:00:00Z", companyId: "00000000-0000-4000-8000-0000000000c1",
+      const ok = WebhookEvent.safeParse({
+        id: "evt_00000000-0000-4000-8000-00000000000a",
+        type: "pay-run.signed-off",
+        createdAt: "2026-12-01T09:00:00Z",
+        companyId: "00000000-0000-4000-8000-0000000000c1",
       data: { entityType: "pay-run",
         entityId: "00000000-0000-4000-8000-0000000000b1",
         outcome: "signed-off" } });

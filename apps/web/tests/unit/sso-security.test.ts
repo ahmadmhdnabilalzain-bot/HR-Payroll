@@ -1,5 +1,5 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { createElement } from "react";
+import { createElement, useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { As, source } from "../helpers/show";
 import { ALL_AREAS } from "../../src/nav/areas";
@@ -7,6 +7,8 @@ import { mayOpen, roleAllows } from "../../src/nav/registry";
 import { DemoProvider, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { SsoSetup } from "../../src/sso/SsoSetup";
+import { SignIn } from "../../src/shell/SignIn";
+import { useDemo } from "../../src/demo/state";
 import { ToastProvider } from "../../src/ui/Toast";
 
 /** The Setup switch's value, read by the gate. The real switch state is
@@ -90,4 +92,42 @@ describe("single sign-on page: refused by the page itself", () => {
     expect(heading("Sign-in log")).toBeNull();
     expect(heading("Test sign-in")).toBeNull();
   });
+});
+
+/** Turns the company's own setting on once the page mounts. */
+function SettingOn() {
+  const { dispatch } = useDemo();
+  useEffect(() => {
+    dispatch({ type: "sso-setting", change: { on: true } });
+  }, [dispatch]);
+  return null;
+}
+
+const SIGN_IN_OPTION = "Sign in with your company account " +
+  "(Demo identity provider)";
+
+describe("sign-in screen: the sign-in option honours the switch", () => {
+  function signIn() {
+    return render(createElement(LocaleProvider, null,
+      createElement(DemoProvider, { source },
+        createElement(ToastProvider, null,
+          createElement(SettingOn), createElement(SignIn,
+            { onSignedIn: () => undefined })))));
+  }
+
+  it("shows the option when the switch is on and the company setting is on",
+    () => {
+      sw.on = true;
+      signIn();
+      expect(screen.queryByRole("button", { name: SIGN_IN_OPTION }))
+        .not.toBeNull();
+    });
+
+  it("hides the option when the switch is off, even with the setting on",
+    () => {
+      sw.on = false;
+      signIn();
+      expect(screen.queryByRole("button", { name: SIGN_IN_OPTION }))
+        .toBeNull();
+    });
 });

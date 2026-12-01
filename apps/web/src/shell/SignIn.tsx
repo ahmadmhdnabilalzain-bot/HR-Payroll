@@ -7,6 +7,7 @@ import { CHAIRMAN, leaversToSignIn, otherStaff, personaOf, type SignedIn }
 import { seatWords } from "../nav/seats";
 import { useDemo, type Role } from "../demo/state";
 import { DemoIdp } from "../sso/DemoIdp";
+import { ssoSignInShown } from "../sso/gate";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
@@ -30,7 +31,8 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const signIn = useSignIn();
   const sso = state.sso.setting;
   /** Required sign-in: only the break-glass account is offered. */
-  const locked = (id: string): boolean => sso.on && sso.require &&
+  const shown = ssoSignInShown(sso);
+  const locked = (id: string): boolean => shown && sso.require &&
     id !== sso.breakGlassId;
   const link = useRef(!atHome(location.hash));
   const pick = (who: SignedIn) => (): void => {
@@ -84,7 +86,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           <Icon name="info" size={16} />{t("shell.signInNote")}
           {link.current && <> {t("shell.signInLink")}</>}
         </p>
-        {sso.on && (<>
+        {shown && (<>
           <h2 className={s.head}>{t("sso.signInHead")}</h2>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "sso-start",
