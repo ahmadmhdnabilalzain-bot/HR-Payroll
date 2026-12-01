@@ -74,8 +74,7 @@ P5='<h2>Insights, books and access</h2>'+tbl([
 ])+'''<h2>Also available, for upselling</h2>
 <table><tr><th style="width:24%">Module</th><th style="width:56%">What the demonstration shows</th><th>Label</th></tr>
 <tr><td class="f">CRM and sales</td><td>Open pipeline AED 579,000.00, weighted forecast AED 380,550.00; a quotation is signed off by a second person.</td><td>Shown in the demo</td></tr>
-<tr><td class="f">Purchase and inventory</td><td>For the bank's own procurement: requisition, quotes, order, goods received, a bill matched against both; stock valued at AED 12,120.00.</td><td>Shown in the demo</td></tr>
-<tr><td class="f">Marketing</td><td>For the bank's own campaigns; not part of the demonstration.</td><td>Available at handover</td></tr></table>
+<tr><td class="f">Purchase and inventory</td><td>For the bank's own procurement: requisition, quotes, order, goods received, a bill matched against both; stock valued at AED 12,120.00.</td><td>Shown in the demo</td></tr></table>
 <h2>The proposal: a pilot on your own structure</h2>
 <div class="box"><b>What we propose.</b> We set MubinFlow up on your structure and run one of your past months beside your current system. You receive the list of every difference and its likely cause, so the decision rests on your own numbers. You choose one more area to try, such as finance or hiring, and at the end you decide whether to go further.
 <ul style="margin-top:1.2mm"><li><b>You provide:</b> a named sponsor, one HR or payroll contact, your staff structure and sign-off routes, one past month of payroll output at a masking level you are comfortable with.</li>
