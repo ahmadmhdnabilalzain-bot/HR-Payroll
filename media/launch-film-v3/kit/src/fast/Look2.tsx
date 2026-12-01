@@ -52,11 +52,11 @@ const Quad: React.FC<{ t0: number; list: [string, string, Rg, number][] }> = ({ 
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 66% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)", transform: `scale(${1 + (t - t0) * 0.02})` }} />
       <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: "68% 50%" }}>
         {list.map(([label, src, r, a], i) => {
-          const b = i + 1 < list.length ? list[i + 1][3] : 1e9, e = ease(a, a + 0.45), x = ease(b - 0.05, b + 0.32);
+          const b = i + 1 < list.length ? list[i + 1][3] : 1e9, e = ease(a, a + 0.42), x = ease(b, b + 0.42);
           if (e <= 0 || x >= 1) return null;
           const pw = Math.min(1120, (640 * r[2]) / r[3]), ph = (pw * r[3]) / r[2], life = Math.max(0, t - a);
           return (
-            <div key={i} style={{ position: "absolute", left: 1920 - 150 - pw, top: 550 - ph / 2, width: pw, height: ph, transform: `translateX(${(1 - e) * 300 - x * 560 - life * 14}px) translateZ(${(1 - e) * -460 + x * 220 + life * 20}px) rotateY(${-(15 - 5 * e + x * 12)}deg) rotateX(${3.5 - life * 0.4}deg)`, opacity: Math.min(1, e * 1.6) * (1 - x) }}>
+            <div key={i} style={{ position: "absolute", left: 1920 - 150 - pw, top: 550 - ph / 2, width: pw, height: ph, transform: `translateX(${-life * 14}px) translateY(${(1 - e) * 1000 - x * 1000}px) translateZ(${life * 20}px) rotateY(${-(10 + (1 - e) * 4 + x * 4)}deg) rotateX(${3.5 - life * 0.4}deg)` }}>   {/* opaque conveyor: one card leaves upward as the next rises, no cross-fade */}
               <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
                 <div style={{ position: "absolute", inset: 0, ...cropStyle(src, r, pw) }} />
               </div>
@@ -65,7 +65,7 @@ const Quad: React.FC<{ t0: number; list: [string, string, Rg, number][] }> = ({ 
         })}
       </div>
       {list.map(([label, , , a], i) => {
-        const b = i + 1 < list.length ? list[i + 1][3] : 1e9, e = ease(a + 0.08, a + 0.4), x = ease(b - 0.22, b + 0.02);
+        const b = i + 1 < list.length ? list[i + 1][3] : 1e9, e = ease(a + 0.14, a + 0.42), x = ease(b - 0.12, b + 0.14);
         if (e <= 0 || x >= 1) return null;
         return (
           <div key={label} style={{ position: "absolute", left: 110, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: '"IBM Plex Sans", system-ui, sans-serif', color: C.paper, opacity: e * (1 - x) * cap, transform: `translateY(${(1 - e) * 46 - x * 46}px)` }}>
@@ -91,7 +91,7 @@ const SHOTS: Sh[] = [
   [s(W("k6") - 0.4), "focus", () => <Wordmark len={2.4} />],
   [s(W("k7") - 0.5), "right", () => <Quad t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765], W("k7") - 0.35], ["Payroll", "x-variance", [250, 300, 1155, 560], W("k7", "payroll") - 0.45], ["Finance", "L10-journal-pr", [216, 395, 1224, 505], W("k7", "finance") - 0.45], ["Controls", "payrun-approve", [140, 365, 1160, 475], W("k7", "controls") - 0.45]]} />],
   [s(W("k9") - 0.5), "up", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
-  [s(W("k10") - 0.5), "left", (len) => <PlaneShot src="expiring" region={[250, 190, 1155, 700]} kicker="Documents and visas" mark={[262, 505, 1130, 62]} head={["In one place.", "Flagged early."]} side={-1} len={len} />],
+  [s(W("k10") - 0.5), "left", (len) => <PlaneShot src="expiring" region={[250, 190, 1155, 700]} kicker="Documents and visas" mark={[262, 505, 776, 62]} head={["In one place.", "Flagged early."]} side={-1} len={len} later={{ src: "expiring", at: W("k10", "flagged") - W("k10") + 0.3, region: [250, 400, 800, 485] }} />],
   [s(W("k11") - 0.5), "right", (len) => <PlaneShot src="w8-recruit-board" region={[255, 300, 760, 440]} kicker="Hiring" head={["Stage by stage.", "Against", "a budget."]} bg="F10a_take1" bgFrom={20} side={1} len={len} later={{ src: "x-hiring-budget", at: W("k11", "against") - W("k11") + 0.5, region: [250, 228, 1160, 672] }} />],
 ];
 export const Look2: React.FC<{ audio?: boolean }> = ({ audio = true }) => (

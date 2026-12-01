@@ -212,7 +212,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
             <div style={{ position: "absolute", inset: 0, backgroundColor: "#fff", ...cropStyle(s2, r, w2), transform: swap ? `translateY(${(1 - sp) * 100}%)` : undefined, boxShadow: swap ? "0 -30px 60px rgba(0,0,0,0.25)" : undefined, zIndex: 1 }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2) }} /> : null}
-            {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}` }} /> : null}
+            {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}`, zIndex: 2 }} /> : null}
             <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", opacity: 0.35 }} />
           </div>
         </div>
