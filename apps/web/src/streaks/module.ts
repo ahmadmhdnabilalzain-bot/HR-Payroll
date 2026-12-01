@@ -1,4 +1,5 @@
 import { defineModule, slice } from "../kernel/define";
+import { AREAS } from "./areas";
 import { streakAudit } from "./audit";
 import {
   reduceStreaks,
@@ -28,5 +29,6 @@ export default defineModule({
       types: { "streak-view": true, "streak-board": true },
       reduce: reduceStreaks }),
   ],
+  areas: () => [{ group: "streaks", areas: AREAS }],
   audit: () => [streakAudit()],
 });

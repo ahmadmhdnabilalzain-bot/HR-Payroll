@@ -19,7 +19,7 @@ const at = (...rest: string[]): AreaRoute => ({ section: "trail", rest });
 export const AREAS: readonly Area[] = [
   { id: "time.location-trail", section: "time", group: "attendance",
     label: { en: "Location trails", ar: "مسارات الموقع" },
-    status: "planned", archetype: "custom", roles: ["hr", "gm"],
+    status: "live", archetype: "custom", roles: ["hr", "gm"],
     route: at("people"),
     keywords: "location punching field staff trail geofence consent" },
   { id: "time.location-trail-setup", section: "time",

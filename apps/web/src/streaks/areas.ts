@@ -11,7 +11,7 @@ import type { Area } from "../nav/types";
 export const AREAS: readonly Area[] = [
   { id: "setup.streaks", section: "setup", group: "time",
     label: { en: "Attendance streaks", ar: "سلاسل الحضور" },
-    status: "live", archetype: "custom", roles: ["hr", "gm"],
+    status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "streaks", rest: ["setup"] },
     keywords: "streak badge on time leaderboard gamified attendance" },
   { id: "time.streak-team", section: "time", group: "attendance",
