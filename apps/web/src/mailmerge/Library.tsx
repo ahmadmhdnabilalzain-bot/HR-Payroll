@@ -60,7 +60,7 @@ export function Library() {
               : CATEGORY_LABEL[c][lang]}</button>))}
       </div>
       <KitCard as="section" labelledBy="mm-mine" pad="md">
-        <SectionHeader id="mm-mine" level={3}
+        <SectionHeader id="mm-mine" level={2}
           title={t("mailmerge.mine")} />
         {mine.length === 0 ? (state.mmTemplates.length === 0
           ? <Empty compact title={t("mailmerge.mineNone")} /> : none)
@@ -80,7 +80,7 @@ export function Library() {
             </ul>)}
       </KitCard>
       <KitCard as="section" labelledBy="mm-samples" pad="md">
-        <SectionHeader id="mm-samples" level={3}
+        <SectionHeader id="mm-samples" level={2}
           title={t("mailmerge.samples")} />
         {samples.length === 0 ? none : (
           <ul className={s.cards}>
@@ -95,7 +95,7 @@ export function Library() {
           </ul>)}
       </KitCard>
       <KitCard as="section" labelledBy="mm-req" pad="md">
-        <SectionHeader id="mm-req" level={3}
+        <SectionHeader id="mm-req" level={2}
           title={t("mailmerge.fromRequests")} />
         <p className={s.muted}>{t("mailmerge.fromRequestsLede")}</p>
         {requests.length === 0 ? none : (
