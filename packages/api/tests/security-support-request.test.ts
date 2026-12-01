@@ -193,3 +193,24 @@ describe("pay under a support seat", () => {
     expect(Object.keys(SUPPORT_ROUTE_MAP)).not.toContain("ledgerGeneralLedger");
   });
 });
+
+describe("ledger reports under reports-read", () => {
+  // The ledger reports show pay-account totals. None is mapped, so a live
+  // reports-read seat opens none of them (follow-up: pay-redacted view).
+  const LEDGER = ["ledgerProfitAndLoss", "ledgerBalanceSheet",
+    "ledgerByDimension", "ledgerTrialBalance", "ledgerGeneralLedger"];
+
+  it.each(LEDGER)("refuses %s to a live reports-read seat", async (id) => {
+    const w = await company(`ledger-${id.toLowerCase()}`);
+    const now = w.clock.now.getTime();
+    const seat = await req(w.app, w.hr, w.c, "grantSupportSeat", {}, {
+      scopes: ["reports-read"],
+      fromIso: new Date(now - DAY).toISOString(),
+      toIso: new Date(now + DAY).toISOString(),
+      reason: "Ledger check", supportName: "Demo Support",
+      supportEmail: HOLDER });
+    const r = await req(w.app, w.owner, w.c, id, {}, undefined,
+      { "x-support-seat": seat.body.id });
+    expect(r.body.error.detail).toEqual({ reason: "ROUTE_NOT_OPEN" });
+  });
+});

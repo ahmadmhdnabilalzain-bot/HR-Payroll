@@ -60,3 +60,21 @@ describe("one support route map", () => {
       .toBe(true);
   });
 });
+
+describe("ledger reports under reports-read (web)", () => {
+  it("refuses every ledger path to a live reports-read seat", () => {
+    const reportsSeat = { ...seat, scopes: ["reports-read" as const] };
+    const paths = [
+      { section: "ledger", rest: ["profit-and-loss"] },
+      { section: "ledger", rest: ["balance-sheet"] },
+      { section: "ledger", rest: ["by-dimension"] },
+      { section: "ledger", rest: ["trial-balance"] },
+      { section: "ledger", rest: ["general-ledger"] },
+    ];
+    for (const path of paths) {
+      const d = supportPathDecision({ seatId: "sup-1",
+        seats: [reportsSeat], path: path as never, now: NOW });
+      expect(d.allowed).toBe(false);
+    }
+  });
+});

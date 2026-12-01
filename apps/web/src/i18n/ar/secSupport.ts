@@ -17,7 +17,8 @@ export const secSupport: ArOf<typeof en> = {
   grantButton: "منح مقعد",
   grantTitle: "منح وصول للدعم",
   scopesLabel: "ما يحق للدعم قراءته",
-  scopeReportsRead: "التقارير (قراءة فقط)",
+  scopeReportsRead: "التقارير (قراءة فقط): لا يُفتح أي تقرير دفتر بعد، " +
+    "حتى يتوفر عرض بلا بيانات الرواتب",
   scopeHelpdeskRead: "تذاكر مكتب المساعدة (قراءة فقط)",
   scopeSetupRead: "شاشات الإعداد (قراءة فقط)",
   fromLabel: "يبدأ",

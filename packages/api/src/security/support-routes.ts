@@ -14,14 +14,13 @@ const HELPDESK: SupportScope = "helpdesk-read";
 const SETUP: SupportScope = "setup-read";
 
 /**
- * Not listed: ledgerTrialBalance and ledgerGeneralLedger. Both show pay
- * postings (pay account totals and individual pay journal lines) to any
- * reader who holds view-pay-cost, and a seat is never such a reader.
+ * No ledger report is listed. Each one shows pay-account totals or pay
+ * postings to a reader who holds view-pay-cost, and pay is never open to
+ * a support seat. reports-read therefore opens nothing on the server
+ * until a pay-redacted report view exists (follow-up: "pay-redacted
+ * report view for support").
  */
 const MAP: Record<string, SupportScope> = {
-  ledgerByDimension: REPORTS,
-  ledgerProfitAndLoss: REPORTS,
-  ledgerBalanceSheet: REPORTS,
   listHelpdeskTickets: HELPDESK,
   getHelpdeskTicket: HELPDESK,
   getHelpdeskTicketSla: HELPDESK,

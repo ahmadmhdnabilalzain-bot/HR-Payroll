@@ -13,7 +13,8 @@ export const secSupport = {
   grantButton: "Grant a seat",
   grantTitle: "Grant support access",
   scopesLabel: "What support may read",
-  scopeReportsRead: "Reports (read only)",
+  scopeReportsRead: "Reports (read only): no ledger report opens yet, " +
+    "until a pay-redacted view exists",
   scopeHelpdeskRead: "Helpdesk tickets (read only)",
   scopeSetupRead: "Setup screens (read only)",
   fromLabel: "Starts",
