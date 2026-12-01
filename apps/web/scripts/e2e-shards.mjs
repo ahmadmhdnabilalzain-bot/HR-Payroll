@@ -62,6 +62,9 @@ const quick = [
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
   q("devices", 10, { project: "desktop" }),
   q("scenarios", 20),
+  // Phone width: no sideways scroll on the main screens (one browser).
+  shard("phone-sideways", "quick", 15, spec("phone-no-sideways"),
+    { project: "desktop" }),
 ];
 
 const walks = [

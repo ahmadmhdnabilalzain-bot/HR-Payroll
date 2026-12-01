@@ -5,8 +5,9 @@ import type { KitTone } from "./tone";
 type Pad = "none" | "sm" | "md" | "lg";
 
 /**
- * A card (Visual v2): a white surface lifted off the tinted canvas by
- * a soft shadow (a hairline ring in the dark themes).
+ * A card (Visual v2): a white surface on the tinted canvas, edged by a
+ * hairline (flat: no shadow, no gradient; the dark themes use the same
+ * hairline).
  * - `variant` "elevated" (the default), "flat" (a hairline only, for a
  *   card inside a card) or "tinted" (a tone's tint and line: a notice,
  *   a record entry).
@@ -14,6 +15,8 @@ type Pad = "none" | "sm" | "md" | "lg";
  * - `href` makes the whole card one link; it lifts on hover.
  * - `as` picks the element ("section" with `labelledBy` for a titled
  *   block, "li" inside a list).
+ * - `ariaLabel` and `labelledBy` name the card for assistive technology.
+ *   They land on the card's root element (the link when `href` is set).
  */
 export function Card(p: {
   children: ReactNode;
@@ -22,6 +25,7 @@ export function Card(p: {
   pad?: Pad | undefined;
   as?: "div" | "section" | "article" | "li" | undefined;
   href?: string | undefined;
+  ariaLabel?: string | undefined;
   labelledBy?: string | undefined;
   className?: string | undefined;
   /** The place in a row of cards, for the staggered entrance. */
@@ -35,7 +39,8 @@ export function Card(p: {
   if (p.href !== undefined) {
     return (
       <a className={cls} href={p.href} data-link="" {...data}
-        style={style} aria-labelledby={p.labelledBy}>
+        style={style} aria-label={p.ariaLabel}
+        aria-labelledby={p.labelledBy}>
         {p.children}
       </a>
     );
@@ -43,7 +48,7 @@ export function Card(p: {
   const Tag = p.as ?? "div";
   return (
     <Tag className={cls} {...data} style={style}
-      aria-labelledby={p.labelledBy}>
+      aria-label={p.ariaLabel} aria-labelledby={p.labelledBy}>
       {p.children}
     </Tag>
   );
