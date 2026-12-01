@@ -69,6 +69,9 @@ const walks = [
   shard("nodead-clicks", "walks", 75, spec("no-dead-clicks")),
   shard("nodead-dashboards", "walks", 20, spec("no-dead-dashboards")),
   shard("nodead-home", "walks", 25, spec("no-dead-home")),
+  // The overlap detector's fixture self-tests (they run before the walks).
+  shard("overlap-detector", "walks", 10, spec("overlap-detector"),
+    { project: "desktop" }),
   // Control overlaps and cut-off controls, one shard per seat (the
   // spec's titles end "<seat> <size>", so the grep picks one seat).
   ...["hr", "gm"].map((seat) => shard(`overlap-${seat}`, "walks", 240,
