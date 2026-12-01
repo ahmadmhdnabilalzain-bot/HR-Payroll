@@ -14366,5 +14366,28 @@
   },
   "detail": {},
   "threw": null
+ },
+ {
+  "key": "#/perf-extras",
+  "hash": "#/perf-extras",
+  "seat": "hr",
+  "rank": 0,
+  "module": "perf-switches",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
  }
 ]

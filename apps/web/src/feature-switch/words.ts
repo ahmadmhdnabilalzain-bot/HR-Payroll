@@ -168,6 +168,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       "Demo data only.",
     ar: "يطلب الموظف تقسيم صافي الراتب بين حسابات؛ وتعتمد الموارد البشرية " +
       "التقسيم ويعتمد شخص ثانٍ تغييرات البنك. بيانات تجريبية فقط." },
+    keywords: { en: "pay split accounts two bank iban sign off setup",
+      ar: "راتب تقسيم حسابات بنك آيبان اعتماد إعداد" },
   },
   "bank-direct": {
     title: { en: "Direct bank payment status",
@@ -176,6 +178,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       "is sent to a real bank.",
     ar: "تبويب حالة الدفع في قناة الدفع البنكية، مع موصّل تجريبي. لا يُرسل " +
       "شيء إلى بنك حقيقي." },
+    keywords: { en: "direct bank payment status channel demo connector setup",
+      ar: "دفع بنكي مباشر حالة قناة موصل تجريبي إعداد" },
   },
   dews: {
     title: { en: "DIFC savings scheme (DEWS)", ar: "نظام الادخار (DEWS)" },
@@ -183,6 +187,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       "run. Off, the pay run is unchanged.",
     ar: "إعداد صاحب العمل في مركز دبي المالي العالمي لنظام الادخار في " +
       "مسير الرواتب. متوقف، يبقى مسير الرواتب كما هو." },
+    keywords: { en: "difc dews savings scheme employer pay run setup",
+      ar: "مركز دبي المالي ادخار صاحب العمل مسير الرواتب إعداد" },
   },
   "bonus-pool": {
     title: { en: "Bonus pool drafts", ar: "مسودات مجمع المكافآت" },
@@ -190,6 +196,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       "trail. Nothing is paid from a draft.",
     ar: "مسودات مجمع المكافآت في صفحة المكافآت، لسجل الاعتماد. لا يُدفع " +
       "شيء من المسودة." },
+    keywords: { en: "bonus pool draft sign off trail setup",
+      ar: "مجمع مكافآت مسودة اعتماد سجل إعداد" },
   },
 };
 

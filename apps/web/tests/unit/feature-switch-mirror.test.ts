@@ -57,7 +57,8 @@ describe("feature switches: the mirror", () => {
   it("matches the state after each flip, and writing twice is harmless",
     () => {
       let s = FEATURE_SWITCH_INITIAL;
-      const flipTo = (feature: FeatureId, on: boolean) => {
+      const flipTo = (feature: "projects" | "forecast" | "demo-connectors",
+        on: boolean) => {
         s = reduceFeatureSwitch(s, { type: "feature-switch", feature, on,
           by: "emp-001", role: "hr", at: "2026-12-01" });
         expect(featureAreaOn(areaOf[feature])).toBe(s.featureOn[feature]);

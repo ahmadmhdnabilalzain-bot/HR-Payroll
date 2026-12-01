@@ -214,6 +214,11 @@ owns a state slice.
 | `talentx-devplan` | talentx/devplan | - | all | - | - | - |
 | `talentx-succession` | talentx/succession | - | all | - | - | - |
 | `talentx-switch` | talentx/switch | - | all | - | - | - |
+| `perf-switches` | perf/switches | - | all | - | - | - |
+| `perf-pip` | perf/pip | - | all | - | - | - |
+| `perf-feedback` | perf/feedback | - | all | - | - | - |
+| `perf-competency` | perf/competency | - | all | - | - | - |
+| `perf-values` | perf/values | - | all | - | - | - |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
 | `desk-access` | desk/access | desk | all | - | - | - |
 | `desk-agency` | desk/agency | desk | all | - | - | - |

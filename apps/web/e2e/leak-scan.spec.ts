@@ -128,10 +128,11 @@ const MODULE_SWITCHES = ["acct-split", "bank-status"];
 /**
  * Turns the features on as HR, before the walk: the module switches
  * (by the address), the development plans (a switch in the demo state,
- * so it holds for every seat after it), and the bank's Direct bank
- * payment setting with one supplier batch sent over the Demo channel,
- * so the status page shows its amounts. Idempotent: a switch that is
- * already on is left alone.
+ * so it holds for every seat after it), the bank's Direct bank payment
+ * setting with one supplier batch sent over the Demo channel, so the
+ * status page shows its amounts, and the four performance extras (also
+ * switches in the demo state). Idempotent: a switch that is already on
+ * is left alone.
  */
 async function switchOnFeatures(page: Page): Promise<void> {
   await page.goto(`/?on=${MODULE_SWITCHES.join(",")}`);
@@ -161,6 +162,16 @@ async function switchOnFeatures(page: Page): Promise<void> {
   // The pension extras (the rate table and the journal), on the same
   // Feature switches page. Idempotent, as the row above is.
   await switchPensionExtrasOn(page);
+  // The four performance extras, on `#/perf-extras` (perf/switches).
+  await page.evaluate(() => { location.hash = "#/perf-extras"; });
+  for (const id of ["pip", "feedback", "competency", "values"]) {
+    const perf = page.locator(`[data-feature="${id}"]`);
+    await expect(perf).toBeVisible();
+    if (await perf.getByRole("button", { name: "Switch on" }).count()) {
+      await perf.getByRole("button", { name: "Switch on" }).click();
+    }
+    await expect(perf).toContainText("On");
+  }
 }
 
 /**

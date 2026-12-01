@@ -96,6 +96,8 @@ export * from "./partleave";
 export * from "./calsync";
 export * from "./exppolicy";
 export * from "./mileage";
+// Explicit: bonus-pool also exports AdjustResult; mileage keeps the name.
+export type { AdjustResult } from "./mileage";
 export * from "./airticket";
 export * from "./bulk";
 export * from "./messaging";

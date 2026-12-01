@@ -64,6 +64,7 @@ const quick = [
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
   q("devices", 10, { project: "desktop" }),
   q("scenarios", 20), q("pay-extras", 15),
+  q("perf", 25),
   q("projects", 10), q("forecast", 10), q("demo-connectors", 10),
 ];
 

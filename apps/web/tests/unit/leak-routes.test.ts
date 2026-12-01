@@ -12,6 +12,8 @@ import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
   from "../../src/feature-switch/mirror";
+import { mirrorPerf, PERF_IDS, type PerfOn, resetPerf }
+  from "../../src/perf/switches/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -48,6 +50,10 @@ const B6_ALL_ON: B6On = { readers: true, location: true, streaks: true,
 const B6_SECTIONS = ["b6", "readers", "trail", "streaks", "mileage"];
 const isB6Route = (h: string): boolean => B6_SECTIONS.some((x) =>
   h === `#/${x}` || h.startsWith(`#/${x}/`));
+/** The four performance extras (improvement plans, feedback, competency,
+ * values), all on: the leak scan switches them on before it walks them. */
+const PERF_ALL: PerfOn = Object.fromEntries(
+  PERF_IDS.map((id) => [id, true])) as PerfOn;
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -101,6 +107,7 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
     mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
       B8_FEATURE_IDS.map((f) => [f, true])), sso: true, webhooks: true,
       notices: true });
+    mirrorPerf(PERF_ALL);
   }
   try {
     return routesOfNow(role, on);
@@ -108,6 +115,7 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
     resetTalent();
     mirrorB6(B6_OFF);
     resetFeatures();
+    resetPerf();
   }
 }
 
@@ -157,6 +165,15 @@ function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
     // The B6 switches page (HR and the General manager); its areas are
     // found through the registry when their switches are on.
     extra.push(hash("b6"));
+    // Performance extras: the pages of each feature and their sub-pages.
+    // A seat that may not open one drops it (mayOpen, below).
+    extra.push(hash("perf-pip"),
+      hash("perf-feedback"), hash("perf-feedback", ["give"]),
+      hash("perf-feedback", ["ask"]), hash("perf-feedback", ["concerns"]),
+      hash("perf-competency"), hash("perf-competency", ["gaps"]),
+      hash("perf-competency", ["assess"]), hash("perf-competency", ["new"]),
+      hash("perf-values"), hash("perf-values", ["manage"]),
+      hash("perf-values", ["report"]));
   }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
@@ -281,7 +298,8 @@ describe("the route list the leak scan walks", () => {
             : C4_ON.some((p) => h.startsWith(p)) ? "c4"
             : h.startsWith("#/talent-devplan") ? "talentx-devplan"
             : h.startsWith("#/acct-split") || h.startsWith("#/bankchan/status")
-              ? "pay-extras" : "talentx-succession";
+              ? "pay-extras"
+            : h.startsWith("#/perf-") ? "perf" : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
@@ -316,6 +334,7 @@ describe("the route list the leak scan walks", () => {
       expect(Object.keys(parts)).toContain("b6");
       // Each B8 feature's pages are walked with its switch on.
       for (const [, m] of B8_FILE) expect(Object.keys(parts)).toContain(m);
+      expect(Object.keys(parts)).toContain("perf");
     });
 
   it("each file is a module of the registry, or core", () => {
