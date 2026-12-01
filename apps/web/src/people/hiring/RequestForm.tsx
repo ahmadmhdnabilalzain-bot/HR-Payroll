@@ -10,6 +10,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../../ui/Icon";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
@@ -248,7 +249,7 @@ export function RequestForm(p: { budgetId: string | null }) {
             e.preventDefault();
             submit();
           }}>
-          <section className={h.group} aria-labelledby="hf-g1">
+          <Card as="section" className={h.group} labelledBy="hf-g1">
             <h2 id="hf-g1" className={h.section}>
               {t("swHiring.gRole")}</h2>
             <div className={`${h.field} ${h.wide}`}>
@@ -312,12 +313,12 @@ export function RequestForm(p: { budgetId: string | null }) {
                   onChange={(e) => setReplaces(e.target.value)} />
               </label>
             )}
-          </section>
+          </Card>
 
           <ExtrasFields f={ex} lib={offered()} onChange={setEx}
             onTemplate={pickEntry} />
 
-          <section className={h.group} aria-labelledby="hf-g2">
+          <Card as="section" className={h.group} labelledBy="hf-g2">
             <h2 id="hf-g2" className={h.section}>
               {t("swHiring.rfSecTiming")}</h2>
             <div className={h.field}>
@@ -344,9 +345,9 @@ export function RequestForm(p: { budgetId: string | null }) {
                 options={(["normal", "high", "urgent"] as const).map((u) =>
                   ({ value: u, label: data.hiring.urgencyText[u] }))} />
             </div>
-          </section>
+          </Card>
 
-          <section className={h.group} aria-labelledby="hf-g3">
+          <Card as="section" className={h.group} labelledBy="hf-g3">
             <h2 id="hf-g3" className={h.section}>
               {t("swHiring.gJobDescription")}</h2>
             <div className={`${h.field} ${h.wide}`}>
@@ -369,9 +370,9 @@ export function RequestForm(p: { budgetId: string | null }) {
                 <Icon name="undo" size={16} />
                 {t("swHiring.rfUseTemplate")}</button>
             </div>
-          </section>
+          </Card>
 
-          <section className={h.group} aria-labelledby="hf-g4">
+          <Card as="section" className={h.group} labelledBy="hf-g4">
             <h2 id="hf-g4" className={h.section}>
               {t("swHiring.gCriteria")}</h2>
             <label className={h.field}>
@@ -386,9 +387,9 @@ export function RequestForm(p: { budgetId: string | null }) {
                 onChange={(e) => setNice(e.target.value)} />
               <small>{t("swHiring.rfOnePerLine")}</small>
             </label>
-          </section>
+          </Card>
 
-          <section className={h.group} aria-labelledby="hf-g5">
+          <Card as="section" className={h.group} labelledBy="hf-g5">
             <h2 id="hf-g5" className={h.section}>
               {t("swHiring.gStages")}</h2>
             <ol className={`${h.stages} ${h.wide}`}>
@@ -422,7 +423,7 @@ export function RequestForm(p: { budgetId: string | null }) {
                   panel: data.hiring.stages(boss)[1]!.panel }])}>
                 {t("swHiring.rfAddStage")}</button>
             </div>
-          </section>
+          </Card>
 
           {problems.length > 0 && (
             <p className={h.problems} role="alert">{problems.join(" ")}</p>
@@ -485,6 +486,7 @@ function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
         : around(t("swHiring.rfVerdictLess"));
   return (
     <aside className={h.summary} aria-labelledby="hf-sum">
+      <Card pad="md" className={h.summaryCard}>
       <h2 id="hf-sum" className={h.summaryTitle}>
         {t("swHiring.rfSumTitle")}</h2>
       <p className={h.summaryLede}>{t("swHiring.rfSumLede", {
@@ -534,6 +536,7 @@ function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
       <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
         : t("swHiring.rfCostedFree")}
       </p>
+      </Card>
     </aside>
   );
 }

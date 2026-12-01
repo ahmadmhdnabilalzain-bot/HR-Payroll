@@ -9,6 +9,7 @@ import {
 } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canDecisions, canRecordDecision } from "./access";
 import { decisionsDoc } from "./docs";
@@ -60,8 +61,9 @@ export function DecisionsPage() {
         [t("swIntelPeople.decisionsStatReviewed"),
           ds.filter((d) => d.result !== null).length],
         [t("swIntelPeople.decisionsOverdue"), overdue]]} />
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.decisionsLearnHead")}</h2>
+      <Card as="section" labelledBy="dc-learn">
+        <SectionHeader level={2} id="dc-learn"
+          title={t("swIntelPeople.decisionsLearnHead")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -86,13 +88,14 @@ export function DecisionsPage() {
         </div>
         <Notice title={t("swIntelPeople.decisionsNoRankTitle")}>
           {t("swIntelPeople.decisionsNoRankBody")}</Notice>
-      </div>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.decisionsStatDecisions")}</h2>
+      </Card>
+      <Card as="section" labelledBy="dc-list">
+        <SectionHeader level={2} id="dc-list"
+          title={t("swIntelPeople.decisionsStatDecisions")} />
         <ul className={s.list}>
           {ds.map((d) => <Row key={d.id} i={i} d={d} write={write} />)}
         </ul>
-      </div>
+      </Card>
       {write && <Add i={i} />}
     </section>
   );
@@ -105,7 +108,7 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
   const [learned, setLearned] = useState("");
   const late = d.result === null && i.today > d.reviewOn;
   return (
-    <li className={s.item}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{d.title}</h3>
         <Mark state={d.result !== null ? "done" : late ? "warn" : "open"}>
@@ -144,7 +147,7 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
       {d.result === null && i.today < d.reviewOn && p.write && (
         <p className={s.muted}>{t("swIntelPeople.decisionsReviewFrom",
           { date: dayText(d.reviewOn) })}</p>)}
-    </li>
+    </Card>
   );
 }
 
@@ -159,44 +162,47 @@ function Add(p: { i: Intel }) {
   const ok = title.trim() !== "" && expected.trim() !== "" &&
     measure.trim() !== "" && review !== "";
   return (
-    <form className={s.card} onSubmit={(e) => {
-      e.preventDefault();
-      if (!ok) return;
-      i.do({ type: "decision-add", decision: { id: `dc-${String(
-        i.is.decisions.length + 1).padStart(3, "0")}`, type,
-      title: title.trim(), expected: expected.trim(),
-      measure: measure.trim(), reviewOn: review, recordedOn: i.today,
-      recordedByRole: ROLE_OF(i), result: null, learned: "",
-      reviewedOn: null } });
-      i.audit("people.decision-recorded", "Decision log",
-        "A decision was recorded with its expected outcome.");
-      setTitle(""); setExpected(""); setMeasure(""); setReview("");
-    }}>
-      <h2 className={s.cardTitle}>{t("swIntelPeople.decisionsRecord")}</h2>
-      <div className={s.form}>
-        <label className={s.field}>{t("swIntelPeople.decisionsColType")}
-          <select className={s.input} value={type}
-            onChange={(e) => setType(e.target.value as DecisionType)}>
-            {(Object.keys(TYPE) as DecisionType[]).map((k) => (
-              <option key={k} value={k}>{t(TYPE[k])}</option>))}
-          </select></label>
-        <label className={s.field}>{t("swIntelPeople.decisionsFieldTitle")}
-          <input className={s.input} value={title}
-            onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className={s.field}>{t("swIntelPeople.decisionsFieldExpected")}
-          <input className={s.input} value={expected}
-            onChange={(e) => setExpected(e.target.value)} /></label>
-        <label className={s.field}>{t("swIntelPeople.decisionsFieldMeasure")}
-          <input className={s.input} value={measure}
-            onChange={(e) => setMeasure(e.target.value)} /></label>
-        <label className={s.field}>{t("swIntelPeople.decisionsFieldReview")}
-          <input className={s.input} type="date" value={review}
-            onChange={(e) => setReview(e.target.value)} /></label>
-        <div className={s.row}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={!ok}>{t("swIntelPeople.decisionsRecordIt")}</button>
+    <Card as="section" labelledBy="dc-add">
+    <form onSubmit={(e) => {
+        e.preventDefault();
+        if (!ok) return;
+        i.do({ type: "decision-add", decision: { id: `dc-${String(
+          i.is.decisions.length + 1).padStart(3, "0")}`, type,
+        title: title.trim(), expected: expected.trim(),
+        measure: measure.trim(), reviewOn: review, recordedOn: i.today,
+        recordedByRole: ROLE_OF(i), result: null, learned: "",
+        reviewedOn: null } });
+        i.audit("people.decision-recorded", "Decision log",
+          "A decision was recorded with its expected outcome.");
+        setTitle(""); setExpected(""); setMeasure(""); setReview("");
+      }}>
+        <SectionHeader level={2} id="dc-add"
+          title={t("swIntelPeople.decisionsRecord")} />
+        <div className={s.form}>
+          <label className={s.field}>{t("swIntelPeople.decisionsColType")}
+            <select className={s.input} value={type}
+              onChange={(e) => setType(e.target.value as DecisionType)}>
+              {(Object.keys(TYPE) as DecisionType[]).map((k) => (
+                <option key={k} value={k}>{t(TYPE[k])}</option>))}
+            </select></label>
+          <label className={s.field}>{t("swIntelPeople.decisionsFieldTitle")}
+            <input className={s.input} value={title}
+              onChange={(e) => setTitle(e.target.value)} /></label>
+          <label className={s.field}>{t("swIntelPeople.decisionsFieldExpected")}
+            <input className={s.input} value={expected}
+              onChange={(e) => setExpected(e.target.value)} /></label>
+          <label className={s.field}>{t("swIntelPeople.decisionsFieldMeasure")}
+            <input className={s.input} value={measure}
+              onChange={(e) => setMeasure(e.target.value)} /></label>
+          <label className={s.field}>{t("swIntelPeople.decisionsFieldReview")}
+            <input className={s.input} type="date" value={review}
+              onChange={(e) => setReview(e.target.value)} /></label>
+          <div className={s.row}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={!ok}>{t("swIntelPeople.decisionsRecordIt")}</button>
+          </div>
         </div>
-      </div>
     </form>
+    </Card>
   );
 }

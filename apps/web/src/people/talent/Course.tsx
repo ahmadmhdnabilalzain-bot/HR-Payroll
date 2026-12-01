@@ -1,9 +1,10 @@
 import { useDemo } from "../../demo/state";
 import { canSee } from "../../demo/time-off";
 import type { TrainingRecord } from "../../demo/data/talent-types";
+import { Avatar, Card } from "../../ui/kit";
 import { KeyValues, RecordTabs } from "../../ui/templates";
-import { Outside, profileHref, Status } from "../team/common";
-import { talentHref } from "./common";
+import { Outside, profileHref } from "../team/common";
+import { Chip, talentHref } from "./common";
 import type { CourseLine } from "./Training";
 import { fill, T } from "./words";
 import s from "./talent.module.css";
@@ -30,6 +31,7 @@ export function Course(p: { line: CourseLine | null;
       tabs={[
         { id: "people", label: W.people, render: () => (
           people.length === 0 ? <p className={s.note}>{W.noOne}</p> : (
+            <Card pad="none">
             <ul className={s.plain} aria-label={W.people}>
               {people.map((r) => {
                 const late = r.status === "to-do" && r.dueOn !== null &&
@@ -39,12 +41,15 @@ export function Course(p: { line: CourseLine | null;
                     : late ? "warn" : "plain";
                 const inner = (
                   <>
-                    <span className={s.main}>
-                      <span>{r.name}</span>
-                      <span className={s.sub}>{r.display.when}</span>
+                    <span className={s.who}>
+                      <Avatar id={r.employeeId} name={r.name} size={32} />
+                      <span className={s.main}>
+                        <span>{r.name}</span>
+                        <span className={s.sub}>{r.display.when}</span>
+                      </span>
                     </span>
                     <span className={s.end}>
-                      <Status tone={tone}>{r.display.status}</Status>
+                      <Chip tone={tone}>{r.display.status}</Chip>
                       {r.nextDueOn !== null && (
                         <span className={s.sub}>{W.nextDue}{" "}
                           {r.nextDueOn.display}</span>)}
@@ -58,7 +63,8 @@ export function Course(p: { line: CourseLine | null;
                       : <div className={s.line}>{inner}</div>}
                   </li>);
               })}
-            </ul>)) },
+            </ul>
+            </Card>)) },
         { id: "about", label: W.about, render: () => (
           <KeyValues items={[
             { label: W.kind, value: c.mandatory ? W.reqWord : W.optWord },

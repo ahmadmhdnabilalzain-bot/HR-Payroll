@@ -5,6 +5,7 @@ import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { bookedDone, risksOf, visibleRisks, type CapKind, type Risk }
   from "./busfactor";
+import { Card } from "../../ui/kit";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -79,7 +80,7 @@ function Row(p: { r: Risk; can: boolean; done: boolean;
   const r = p.r;
   const { t } = useLocale();
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{r.label}</h2>
         <Pill strong={r.level !== "thin"}>{t(LEVEL[r.level])}</Pill>
@@ -108,6 +109,6 @@ function Row(p: { r: Risk; can: boolean; done: boolean;
         </>)}
       {r.state === "open" && r.proposal === null && (
         <p className={s.meta}>{t("swIntelOps.bfNoPlan")}</p>)}
-    </li>
+    </Card>
   );
 }

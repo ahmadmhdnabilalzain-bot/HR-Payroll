@@ -3,10 +3,14 @@ import { useState } from "react";
 import type { ApprLate } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { Avatar } from "../../ui/Avatar";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit/Card";
+import { StatusChip } from "../../ui/kit/StatusChip";
+import type { KitTone } from "../../ui/kit/tone";
 import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
-import { Status, useMe, type Tone } from "../team/common";
+import { useMe } from "../team/common";
 import t from "../team/team.module.css";
 import { STATUS_WORD, type CycleView, type ReviewStatus,
   type ReviewView } from "./model";
@@ -15,10 +19,10 @@ import { ownerOf, reminderFor } from "./record";
 import { W } from "./words";
 import s from "./appraisal.module.css";
 
-const TONE: Record<ReviewStatus, Tone> = { "not-started": "plain",
-  "self-draft": "plain", "self-in": "open", "manager-draft": "open",
-  "manager-in": "warn", locked: "warn", shared: "ok",
-  acknowledged: "ok" };
+const TONE: Record<ReviewStatus, KitTone> = { "not-started": "neutral",
+  "self-draft": "neutral", "self-in": "info", "manager-draft": "info",
+  "manager-in": "attention", locked: "attention", shared: "positive",
+  acknowledged: "positive" };
 
 type Seg = "all" | "todo" | "mgr" | "cal" | "late";
 
@@ -73,32 +77,36 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
         <input id="rq" type="search" value={q}
           onChange={(e) => setQ(e.target.value)} />
       </div>
-      <ul className={s.rows}>
-        {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
-        {shown.map((r) => (
-          <LinkItem key={r.id} className={s.row}
-            href={hrefOf("people", "appraisal", r.id)}>
-            <a className={s.rowMain}
+      <Card as="div" variant="flat" pad="none">
+        <ul className={s.rows}>
+          {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
+          {shown.map((r) => (
+            <LinkItem key={r.id} className={s.row}
               href={hrefOf("people", "appraisal", r.id)}>
-              {r.name}
-              <small>{tr("swPeopleRest.rvLine", { title: r.title,
-                grade: r.gradeCode, manager: r.managerName })}</small>
-            </a>
-            <span className={s.rowActions}>
-              <Status tone={TONE[r.status]}>{STATUS_WORD[r.status]}</Status>
-              <span className={t.sub}>{r.finalRating === null
-                ? tr(r.selfSent ? "swPeopleRest.rvSelfIn"
-                  : "swPeopleRest.rvNotRated")
-                : ratingWords(r.finalRating)}</span>
-              {canNudge(r) && (
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  aria-label={tr("swPeopleRest.rvRemindAbout",
-                    { name: r.name })}
-                  onClick={() => remind(r)}>{tr(
-                    "swPeopleRest.rvRemind")}</button>)}
-            </span>
-          </LinkItem>))}
-      </ul>
+              <Avatar id={r.employeeId} name={r.name} size={32} />
+              <a className={s.rowMain}
+                href={hrefOf("people", "appraisal", r.id)}>
+                {r.name}
+                <small>{tr("swPeopleRest.rvLine", { title: r.title,
+                  grade: r.gradeCode, manager: r.managerName })}</small>
+              </a>
+              <span className={s.rowActions}>
+                <StatusChip tone={TONE[r.status]}>{
+                  STATUS_WORD[r.status]}</StatusChip>
+                <span className={t.sub}>{r.finalRating === null
+                  ? tr(r.selfSent ? "swPeopleRest.rvSelfIn"
+                    : "swPeopleRest.rvNotRated")
+                  : ratingWords(r.finalRating)}</span>
+                {canNudge(r) && (
+                  <button type="button" className={`${b.btn} ${b.quiet}`}
+                    aria-label={tr("swPeopleRest.rvRemindAbout",
+                      { name: r.name })}
+                    onClick={() => remind(r)}>{tr(
+                      "swPeopleRest.rvRemind")}</button>)}
+              </span>
+            </LinkItem>))}
+        </ul>
+      </Card>
     </div>
   );
 }

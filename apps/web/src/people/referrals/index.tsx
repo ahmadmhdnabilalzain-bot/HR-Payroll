@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import s from "./referrals.module.css";
 
 /**
  * `#/people/moves/referrals`: the referral and agency ledger (P22).
@@ -9,8 +10,7 @@ const Screen = lazy(() => import("./Referrals")
 
 export function ReferralsPage() {
   return (
-    <Suspense fallback={<p style={{ padding: "var(--space-7) var(--page-pad)",
-      color: "var(--color-text-muted)" }}>Loading…</p>}>
+    <Suspense fallback={<p className={s.loading}>Loading…</p>}>
       <Screen />
     </Suspense>
   );

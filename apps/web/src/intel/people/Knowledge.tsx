@@ -6,6 +6,7 @@ import {
   KNOWLEDGE_QUESTIONS,
 } from "./data";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canBrowseWiki, canReadWiki } from "./access";
 import { css as s, dayText, ihref, NotAvailable, Notice } from "./parts";
@@ -48,7 +49,7 @@ export function KnowledgePage() {
             { n: rows.length, query: q.trim() })}</p>
       <ul className={s.list}>
         {rows.map((w) => (
-          <li key={w.id} className={s.card}>
+          <Card as="li" variant="flat" pad="sm" key={w.id}>
             <div className={s.cardHead}>
               <h2 className={s.cardTitle}>{w.title}</h2>
               <span className={s.muted}>{dayText(w.writtenOn)}</span>
@@ -62,7 +63,7 @@ export function KnowledgePage() {
               {t("swIntelPeople.knowVoiceNote", { file: w.voiceNote })}</p>}
             <p className={s.muted}>{t("swIntelPeople.knowKeptUntil",
               { date: dayText(w.expiresOn) })}</p>
-          </li>))}
+          </Card>))}
       </ul>
       {rows.length === 0 && (word === ""
         ? <Empty compact title={t("swW2A.knowEmptyTitle")}

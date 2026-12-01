@@ -4,6 +4,7 @@ import { createT, type MessageKey } from "../../i18n/t";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canSeeCase, speakerOf } from "./access";
 import { concernDoc } from "./docs";
@@ -76,6 +77,7 @@ export function ConcernsPage(p: { id?: string | undefined }) {
         [t("swIntelPeople.concernsStatusOpen"), nOpen],
         [t("swIntelPeople.concernsStatusClosed"),
           mine.filter((c) => c.status === "closed").length]]} />
+      <Card pad="none">
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
@@ -103,6 +105,7 @@ export function ConcernsPage(p: { id?: string | undefined }) {
           </tbody>
         </table>
       </div>
+      </Card>
       {mine.length === 0 && <Empty compact
         title={t("swW2A.concernsEmptyTitle")}
         why={t("swW2A.concernsEmptyWhy")} />}
@@ -142,14 +145,15 @@ function CasePage(p: { i: Intel; c: Case }) {
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
       <ul className={s.thread} aria-label={t("swIntelPeople.concernsThread")}>
         {c.thread.map((m, n) => (
-          <li key={n} className={`${s.msg} ${m.from === "reporter"
-            ? s.msgYou : ""}`}>
+          <Card as="li" key={n} variant={m.from === "reporter"
+            ? "tinted" : "flat"} pad="sm">
             <span className={s.who}>{t("swIntelPeople.concernsWho", {
               who: t(WORD[m.from]), date: dayText(m.on) })}</span>
             <span>{m.text}</span>
-          </li>))}
+          </Card>))}
       </ul>
       {as !== null && c.status !== "closed" && (
+        <Card as="section" labelledBy="cs-reply">
         <form className={s.form} onSubmit={(e) => {
           e.preventDefault();
           if (text.trim() === "") return;
@@ -177,7 +181,8 @@ function CasePage(p: { i: Intel; c: Case }) {
               {t("swIntelPeople.concernsClose")}</button>
           </div>
           <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
-        </form>)}
+        </form>
+        </Card>)}
     </section>
   );
 }

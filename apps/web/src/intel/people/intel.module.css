@@ -65,25 +65,6 @@
   list-style: none;
 }
 
-.stat {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.statValue {
-  font-size: var(--text-3xl);
-  font-weight: 600;
-}
-
-.statLabel {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
 .card {
   display: grid;
   gap: var(--space-3);
@@ -130,30 +111,6 @@
   font-weight: 600;
 }
 
-.mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-
-.markDot {
-  inline-size: 10px;
-  block-size: 10px;
-  border: 2px solid var(--color-text);
-  border-radius: 50%;
-}
-
-.markDone {
-  background: var(--color-text);
-}
-
-.markWarn {
-  border-radius: 2px;
-  transform: rotate(45deg);
-}
-
 .table {
   inline-size: 100%;
   border-collapse: collapse;
@@ -169,6 +126,9 @@
 }
 
 .table th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-weight: 500;
 }
@@ -235,12 +195,22 @@
 }
 
 .item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.group {
   display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .thread {
@@ -249,19 +219,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.msg {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-
-.msgYou {
-  background: var(--color-surface-secondary);
 }
 
 .who {
@@ -287,24 +244,12 @@
   font-size: var(--text-sm);
 }
 
-.barTrack {
-  block-size: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 2px;
-  background: var(--color-surface);
-}
-
-.barFill {
-  block-size: 100%;
-  background: var(--color-text);
-}
-
 @media (max-width: 560px) {
   .bar {
     grid-template-columns: 1fr auto;
   }
 
-  .barTrack {
+  .bar > span:nth-child(2) {
     grid-column: 1 / -1;
   }
 }

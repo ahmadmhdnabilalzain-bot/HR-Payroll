@@ -7,6 +7,7 @@ import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DensitySwitch } from "../prefs/DensitySwitch";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { attentionIds } from "./attention";
@@ -107,7 +108,8 @@ export function PeopleWorkspace() {
     </div>
     <div className={s.page} data-drawer={hist && cur !== null ? "open"
       : undefined}>
-      <section className={s.listPane} aria-labelledby="ws-title">
+      <Card as="section" labelledBy="ws-title" pad="none"
+        className={s.listPane}>
         <header className={s.listHead}>
           {/* The count sits outside the heading: the tab and the
             * window title read the heading alone ("People"). */}
@@ -147,7 +149,7 @@ export function PeopleWorkspace() {
           </a>
           <DensitySwitch className={s.density ?? ""} />
         </footer>
-      </section>
+      </Card>
       <section className={s.record} aria-live="polite">
         {cur !== null && (
           <PeopleRecord id={cur.id} tab={tab} onTab={setTab}

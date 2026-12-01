@@ -2,8 +2,7 @@ import { useDemo } from "../../demo/state";
 import type { TrainingCourseView, TrainingRecord }
   from "../../demo/data/talent-types";
 import { FilterList } from "../../ui/templates";
-import { Status } from "../team/common";
-import { talentHref, useScope } from "./common";
+import { Chip, talentHref, useScope } from "./common";
 import { Course } from "./Course";
 import { fill, T } from "./words";
 
@@ -67,9 +66,9 @@ export function Training(p: { rest: string[] }) {
         { key: "s", label: W.session, render: (l) =>
           l.session ?? W.noSession },
         { key: "o", label: W.status, render: (l) => (
-          <Status tone={l.overdue > 0 ? "warn" : "ok"}>
+          <Chip tone={l.overdue > 0 ? "warn" : "ok"}>
             {l.overdue > 0 ? fill(W.overdue, { n: l.overdue })
-              : W.noneOverdue}</Status>) },
+              : W.noneOverdue}</Chip>) },
       ]}
       empty={W.empty} />
   );

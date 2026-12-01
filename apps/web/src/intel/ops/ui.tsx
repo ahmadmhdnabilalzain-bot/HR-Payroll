@@ -8,6 +8,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
+import { StatTile } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import type { ClashWarning } from "./clash";
 import { ctxOf, type Ctx } from "./source";
@@ -142,9 +143,8 @@ export function Strip(p: { items: readonly (readonly [string, ReactNode])[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
-          <span className={s.statValue}>{value}</span>
-          <span className={s.statLabel}>{label}</span>
+        <li key={label}>
+          <StatTile label={label} value={value} />
         </li>))}
     </ul>
   );

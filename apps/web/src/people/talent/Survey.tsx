@@ -1,7 +1,8 @@
 import type { SurveyView } from "../../demo/data/talent-types";
 import { KeyValues, RecordTabs } from "../../ui/templates";
-import { Outside, Progress, Status } from "../team/common";
-import { talentHref } from "./common";
+import { Card } from "../../ui/kit";
+import { Outside, Progress } from "../team/common";
+import { Chip, talentHref } from "./common";
 import { fill, T } from "./words";
 import s from "./talent.module.css";
 
@@ -42,28 +43,32 @@ export function Survey(p: { view: SurveyView | null; minGroup: number }) {
         { id: "results", label: W.results, render: () => (
           <>
             <p className={s.note}>{W.scoreNote}</p>
-            <ul className={s.plain} aria-label={W.results}>
-              {v.themes.map((x) => (
-                <li key={x.id} className={s.line}>
-                  <span>{x.question}</span>
-                  <Progress pct={x.favourablePct}
-                    label={`${x.favourablePct}%`} />
-                </li>))}
-            </ul>
+            <Card pad="none">
+              <ul className={s.plain} aria-label={W.results}>
+                {v.themes.map((x) => (
+                  <li key={x.id} className={s.line}>
+                    <span>{x.question}</span>
+                    <Progress pct={x.favourablePct}
+                      label={`${x.favourablePct}%`} />
+                  </li>))}
+              </ul>
+            </Card>
           </>) },
         { id: "groups", label: W.groups, render: () => (
           <>
             <p className={s.note}>
               {hidden === 0 ? W.anon : hidden === 1 ? W.hiddenOne
                 : fill(W.hiddenNote, { n: hidden })}</p>
-            <ul className={s.plain} aria-label={W.groups}>
-              {v.groups.map((g) => (
-                <li key={g.departmentId} className={s.line}>
-                  <span>{g.departmentText}</span>
-                  <Status tone={g.shown ? "ok" : "plain"}>
-                    {g.display.answers}</Status>
-                </li>))}
-            </ul>
+            <Card pad="none">
+              <ul className={s.plain} aria-label={W.groups}>
+                {v.groups.map((g) => (
+                  <li key={g.departmentId} className={s.line}>
+                    <span>{g.departmentText}</span>
+                    <Chip tone={g.shown ? "ok" : "plain"}>
+                      {g.display.answers}</Chip>
+                  </li>))}
+              </ul>
+            </Card>
           </>) },
       ]} />
   );

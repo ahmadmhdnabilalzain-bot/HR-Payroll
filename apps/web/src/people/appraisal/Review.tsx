@@ -6,6 +6,7 @@ import { useDemo } from "../../demo/state";
 import { MessageButton } from "../../messages/MessageButton";
 import { DownloadPdf } from "../../pdf";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit/Card";
 import { useToast } from "../../ui/Toast";
 import { RecordTabs, Sheet } from "../../ui/templates";
 import { Outside, growthHref, shortDay } from "../team/common";
@@ -125,9 +126,9 @@ export function Review(p: { id: string }) {
   const tabs = [
     { id: "review", label: mine && r.cycle.stage !== "shared"
       ? t("swPeopleRest.revTabMySelf") : t("swPeopleRest.revTabReview"),
-      render: body },
+      render: () => <Card as="div" pad="md">{body()}</Card> },
     { id: "goals", label: t("swPeopleRest.revTabGoals"), render: () => (
-      <ul className={s.rows}>
+      <Card as="div" pad="md"><ul className={s.rows}>
         {r.goals.length === 0 && <li className={s.row}>{t(
           "swPeopleRest.revNoGoals")}</li>}
         {r.goals.map((g) => (
@@ -139,12 +140,12 @@ export function Review(p: { id: string }) {
                     : "swPeopleRest.revGoalAtRisk") })}</small></span>
             <span>{t("swPeopleRest.revWeight", { weight: g.weight })}</span>
           </li>))}
-      </ul>) },
+      </ul></Card>) },
     { id: "history", label: t("swPeopleRest.revTabHistory"), render: () => (
-      <TrendChart personId={r.employeeId} />) },
+      <Card as="div" pad="md"><TrendChart personId={r.employeeId} /></Card>) },
     ...(vis.internal ? [{ id: "notes", label: t("swPeopleRest.revTabNotes"),
       render: () => (
-      <div className={s.block}>
+      <Card as="div" pad="md"><div className={s.block}>
         <p className={s.muted}>{t("swPeopleRest.revNotesLede")}</p>
         <ul className={s.rows}>
           {notes.length === 0 && <li className={s.row}>{t(
@@ -159,7 +160,7 @@ export function Review(p: { id: string }) {
                   id: n.id })}>{t("swPeopleRest.revRemove")}</button>
             </li>))}
         </ul>
-      </div>) }] : []),
+      </div></Card>) }] : []),
   ];
   return (
     <>

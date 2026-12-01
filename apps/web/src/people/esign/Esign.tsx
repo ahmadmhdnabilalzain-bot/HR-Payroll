@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { useFlip } from "../../demo/motion";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { Card } from "../../ui/kit";
 import { Empty, FilterList, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Outside } from "../team/common";
@@ -147,14 +148,14 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
   const list = (id: string, title: string, flip: string,
     papers: EsignRow[], kind: PaperKind, key = (r: EsignRow) => r.doc.id) =>
     papers.length === 0 ? null : (
-      <section className={s.section} aria-labelledby={id}>
+      <Card as="section" pad="md" labelledBy={id}>
         <h2 id={id} className={s.sectionTitle} data-flip={flip}>{title}</h2>
         <ul className={s.papers}>
           {papers.map((r) => (
             <PaperRow key={r.doc.id} row={r} as={p.signer} kind={kind}
               flip={key(r)} />))}
         </ul>
-      </section>);
+      </Card>);
   return (
     <div className={`${t.page} ${s.signPage}`} ref={page}>
       <PageHead title={p.title} lede={p.lede}
@@ -162,11 +163,11 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
           ? { word: ui("st.toSign", { n: waiting.length }), tone: "warning" }
           : { word: ui("st.upToDate"), tone: "success" }} />
       {waiting.length === 0 ? (
-        <section className={s.section} aria-labelledby="ts-wait">
+        <Card as="section" pad="md" labelledBy="ts-wait">
           <h2 id="ts-wait" className={s.sectionTitle} data-flip="h-wait">
             {E.waitingYou(0)}</h2>
           <Empty compact title={E.nothing} />
-        </section>
+        </Card>
       ) : list("ts-wait", E.waitingYou(waiting.length), "h-wait", waiting,
         "mine")}
       {list("ts-others", E.others, "h-others", others, "others")}

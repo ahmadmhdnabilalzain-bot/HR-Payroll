@@ -3,6 +3,7 @@ import type { EmploymentEndView } from "../../demo/data/moves-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList, KeyValues } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -22,16 +23,19 @@ export function EndingDetails(p: { end: EmploymentEndView }) {
   const e = p.end;
   const by = data.people.person(e.acceptedBy.employeeId);
   return (
-    <>
-    <KeyValues items={[
-      { label: t("swHiring.endResReceived"), value: e.submittedOn.display },
-      { label: t("swHiring.gLastDay"), value: e.lastWorkingDay.display },
-      { label: t("swHiring.endNotice"), value: e.noticeText },
-      { label: t("swHiring.endAcceptedBy"), value: `${e.acceptedBy.name}, ` +
-        `${by?.role.en ?? ""}, ${e.acceptedBy.on.display}` },
-      { label: t("swHiring.endReasonGiven"), value: e.reason }]} />
-    <SignBlock docId={`resign:${e.employeeId}`} level={2} />
-    </>
+    <div className={s.stack}>
+      <Card variant="flat" pad="md">
+        <KeyValues items={[
+          { label: t("swHiring.endResReceived"),
+            value: e.submittedOn.display },
+          { label: t("swHiring.gLastDay"), value: e.lastWorkingDay.display },
+          { label: t("swHiring.endNotice"), value: e.noticeText },
+          { label: t("swHiring.endAcceptedBy"), value: `${e.acceptedBy.name}, ` +
+            `${by?.role.en ?? ""}, ${e.acceptedBy.on.display}` },
+          { label: t("swHiring.endReasonGiven"), value: e.reason }]} />
+      </Card>
+      <SignBlock docId={`resign:${e.employeeId}`} level={2} />
+    </div>
   );
 }
 

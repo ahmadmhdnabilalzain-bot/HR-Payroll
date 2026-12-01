@@ -15,6 +15,7 @@ import { personFor } from "../../demo/time-off";
 import { Outside } from "../../shell/Outside";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useListFlip } from "../../ui/templates/listEnter";
 import m from "../../ui/templates/motion.module.css";
 import { useToast } from "../../ui/Toast";
@@ -196,7 +197,7 @@ export function RequestRecord(p: { id: string }) {
             <Terms r={r} />) },
           { id: "thread", label: t("swHiring.rrTabMessages",
             { n: messages }), render: () => (
-            <div className={h.stack}>
+            <Card pad="md"><div className={h.stack}>
               <Flip keys={r.events.map((e) => e.id)}>
               <ol className={h.rows} aria-label={t("swHiring.rrMsgsAria")}>
                 {r.events.map((e) => (
@@ -235,12 +236,13 @@ export function RequestRecord(p: { id: string }) {
                     {t("swHiring.gSend")}</button>
                 </div>
               </form>
-            </div>
+            </div></Card>
           ) },
           { id: "jd", label: t("swHiring.gJobDescription"), render: () => (
-            <p className={h.plain}>{r.jobDescription}</p>) },
+            <Card pad="md"><p className={h.plain}>{r.jobDescription}</p>
+            </Card>) },
           { id: "criteria", label: t("swHiring.gCriteria"), render: () => (
-            <div className={h.stack}>
+            <Card pad="md"><div className={h.stack}>
               <h3>{t("swHiring.gMust")}</h3>
               <ul className={h.list}>{r.mustHave.map((x) =>
                 <li key={x}>{x}</li>)}</ul>
@@ -254,9 +256,10 @@ export function RequestRecord(p: { id: string }) {
                 <li key={x.name}>{`${x.name}: ` +
                   x.panel.map((q) => q.name).join(", ")}</li>))}</ol>
             </div>
+            </Card>
           ) },
           { id: "timeline", label: t("swHiring.gTimeline"), render: () => (
-            <div className={h.stack}>
+            <Card pad="md"><div className={h.stack}>
               <Track r={r} />
               <ol className={h.rows} aria-label={t("swHiring.gTimeline")}>
                 {timeline.map((m, i) => (
@@ -274,7 +277,7 @@ export function RequestRecord(p: { id: string }) {
                 ))}
               </ol>
               <p className={h.quiet}>{data.hiring.requestBasis}</p>
-            </div>
+            </div></Card>
           ) },
           ...(req === undefined ? [] : [{ id: "candidates",
             label: t("swHiring.gCandidates"), render: () => (
@@ -430,6 +433,7 @@ function Summary(p: { r: RequestNow; band: { min: Fils; max: Fils };
   const { t } = useLocale();
   const r = p.r;
   return (
+    <Card pad="md">
     <KeyValues items={[
       { label: t("swHiring.gHiringManager"), value: r.hiringManagerName },
       { label: t("swHiring.gReason"), value: r.reason === "replacement"
@@ -452,6 +456,7 @@ function Summary(p: { r: RequestNow; band: { min: Fils; max: Fils };
           "budget", r.budgetId)}>{t("swHiring.rrBudgetedPos")}</a>
           : t("swHiring.rrABudgetedPos") },
     ]} />
+    </Card>
   );
 }
 
@@ -461,10 +466,13 @@ function Candidates(p: { r: RequestNow }) {
   const xs = candidatesOf(data, state, p.r);
   const staff = state.role === "hr" || state.role === "gm";
   if (xs.length === 0) {
-    return <p className={h.quiet}>{t("swHiring.rrNobody")}</p>;
+    return (
+      <Card pad="md"><p className={h.quiet}>{t("swHiring.rrNobody")}</p>
+      </Card>
+    );
   }
   return (
-    <div className={h.stack}>
+    <Card pad="md"><div className={h.stack}>
       <ul className={h.rows} aria-label={t("swHiring.gCandidates")}>
         {xs.map((c) => (
           <li key={c.id} className={h.row}>
@@ -480,7 +488,7 @@ function Candidates(p: { r: RequestNow }) {
         <a className={h.link} href={hrefOf("people", "moves", "board")}>
           {t("swHiring.rrOpenBoard")}</a>
       )}
-    </div>
+    </div></Card>
   );
 }
 

@@ -11,6 +11,7 @@ import { fill } from "../team/words";
 import { type CycleView, type ReviewView } from "./model";
 import { candidates, type Candidate } from "./progress";
 import { W } from "./words";
+import { Panel } from "./pieces";
 import s from "./appraisal.module.css";
 
 const KINDS = ["grade", "pay", "development", "probation"] as const;
@@ -72,8 +73,7 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
         const mine = list.filter((x) => x.proposal.kind === k);
         if (mine.length === 0) return null;
         return (
-          <section key={k} className={s.block} aria-label={W.kind[k]}>
-            <h2 className={s.blockTitle}>{W.kind[k]}, {mine.length}</h2>
+          <Panel key={k} title={`${W.kind[k]}, ${mine.length}`}>
             <ul className={s.rows}>
               {mine.map((x) => {
                 const rec = state.apprProposals[x.key];
@@ -112,7 +112,7 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
                   </li>);
               })}
             </ul>
-          </section>);
+          </Panel>);
       })}
     </div>
   );

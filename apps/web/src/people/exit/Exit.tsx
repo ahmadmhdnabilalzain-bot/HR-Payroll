@@ -6,10 +6,12 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import { Outside, Status } from "../team/common";
+import { Outside } from "../team/common";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { Field, SheetForm, useActor, useNames } from "../files/common";
 import f from "../files/files.module.css";
 import { X } from "./words";
+import s from "./exit.module.css";
 
 const LIST = hrefOf("people", "exit");
 
@@ -68,21 +70,21 @@ export function Exit(p: { rest: string[] }) {
           { key: "r", label: X.reason, render: (r) =>
             reasonOf(r.reasonId) || X.notYet },
           { key: "s", label: X.status, render: (r) => (
-            <Status tone={r.held ? "ok" : "open"}>
-              {r.held ? X.held : X.planned}</Status>) },
+            <StatusChip tone={r.held ? "positive" : "neutral"}>
+              {r.held ? X.held : X.planned}</StatusChip>) },
         ]}
         empty={X.empty}
         actions={state.role === "hr" ? <Schedule /> : undefined} />
-      <section className={f.after} aria-label={X.summary}>
-        <h2 className={f.title}>{X.summary}</h2>
+      <Card as="section" labelledBy="exit-summary" pad="md">
+        <SectionHeader level={2} id="exit-summary" title={X.summary} />
         {counts.length === 0 ? <p className={f.hint}>{X.noSummary}</p> : (
-          <ul className={f.group}>
+          <ul className={s.list}>
             {counts.map((x) => (
               <li key={x.r.id}><span>{x.r.label}</span>
                 <span className={f.value}>{x.n}</span></li>))}
           </ul>)}
         <p className={f.hint}>{X.basis(held.length)}</p>
-      </section>
+      </Card>
     </>
   );
 }

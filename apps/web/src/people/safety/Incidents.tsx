@@ -5,9 +5,11 @@ import { logRows } from "../../time/finish/views";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
-import { incidentStatus, safetyHref, useSafety, type Safety } from "./common";
+import {
+  Chip, incidentStatus, safetyHref, useSafety, type Safety,
+} from "./common";
 import { fill, T } from "./words";
 
 const W = T.incidents;
@@ -43,11 +45,11 @@ export function Incidents(p: { rest: string[] }) {
         { key: "t", label: W.incident, render: (x) => (
           <Stack main={x.title} sub={x.display.when} />) },
         { key: "v", label: W.severity, render: (x) => (
-          <Status word={x.severityWord} tone={SEVERITY_TONE[x.severity]} />) },
+          <Chip tone={SEVERITY_TONE[x.severity]}>{x.severityWord}</Chip>) },
         { key: "w", label: t("swPeopleRest.safetyInvolved"),
           render: (x) => x.involvedName },
         { key: "s", label: W.status, render: (x) => (
-          <Status word={STATUS_WORD[st(x)]} tone={STATUS_TONE[st(x)]} />) },
+          <Chip tone={STATUS_TONE[st(x)]}>{STATUS_WORD[st(x)]}</Chip>) },
       ]}
       empty={W.empty} />
   );

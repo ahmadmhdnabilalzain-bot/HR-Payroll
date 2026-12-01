@@ -45,6 +45,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The feed's counts: a row of stat tiles, two to a row on a phone. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .field {
   display: grid;
   gap: var(--space-2);

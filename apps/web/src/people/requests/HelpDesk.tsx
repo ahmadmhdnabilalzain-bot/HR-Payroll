@@ -2,6 +2,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { MessageButton } from "../../messages/MessageButton";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
@@ -24,6 +25,7 @@ export function HelpDesk() {
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.subject} ${p.nameOf(r.employeeId)} ` +
         r.category}
+      avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
       rowHref={(r) => hrefOf("people", "requests", "helpdesk", r.id)}
       segments={[
         { id: "todo", label: t("swRequests.hdSegNeedsReply"),
@@ -83,23 +85,31 @@ export function TicketRecord(props: { id: string }) {
     tabs={[
       { id: "messages", label: tr("swRequests.wordMessages"),
         render: () => (
-        <Thread t={t} r={p} as="hr" />) },
+        <Card as="section" labelledBy="hd-messages" pad="md">
+          <SectionHeader id="hd-messages" level={3}
+            title={tr("swRequests.wordMessages")} />
+          <Thread t={t} r={p} as="hr" />
+        </Card>) },
       { id: "details", label: tr("swRequests.tabDetails"), render: () => (
         <div className={s.block}>
-          <KeyValues items={[
-            { label: tr("swRequests.colRequest"), value: t.id },
-            { label: tr("swRequests.hdKvFrom"), value: <a className={s.link}
-              href={hrefOf("people", t.employeeId)}>
-              {p.nameOf(t.employeeId)}</a> },
-            { label: tr("swRequests.hdColPriority"), value: t.priority },
-            { label: tr("swRequests.colAssignedTo"),
-              value: p.nameOf(t.assignedTo) },
-            ...(t.step === null ? [] : [{
-              label: tr("swRequests.hdKvLastChange"),
-              value: p.byLine(t.step.status === "solved"
-                ? tr("swRequests.hdSolved")
-                : tr("swRequests.hdReopened"), t.step) }]),
-          ]} />
+          <Card as="section" labelledBy="hd-details" pad="md">
+            <SectionHeader id="hd-details" level={3}
+              title={tr("swRequests.tabDetails")} />
+            <KeyValues items={[
+              { label: tr("swRequests.colRequest"), value: t.id },
+              { label: tr("swRequests.hdKvFrom"), value: <a className={s.link}
+                href={hrefOf("people", t.employeeId)}>
+                {p.nameOf(t.employeeId)}</a> },
+              { label: tr("swRequests.hdColPriority"), value: t.priority },
+              { label: tr("swRequests.colAssignedTo"),
+                value: p.nameOf(t.assignedTo) },
+              ...(t.step === null ? [] : [{
+                label: tr("swRequests.hdKvLastChange"),
+                value: p.byLine(t.step.status === "solved"
+                  ? tr("swRequests.hdSolved")
+                  : tr("swRequests.hdReopened"), t.step) }]),
+            ]} />
+          </Card>
         </div>) },
     ]} />
   );

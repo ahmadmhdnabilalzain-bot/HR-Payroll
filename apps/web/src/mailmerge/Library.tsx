@@ -4,6 +4,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card as KitCard, SectionHeader } from "../ui/kit";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Card } from "./Card";
@@ -58,8 +59,9 @@ export function Library() {
             {c === "all" ? t("mailmerge.allCategories")
               : CATEGORY_LABEL[c][lang]}</button>))}
       </div>
-      <section className={s.group} aria-labelledby="mm-mine">
-        <h2 id="mm-mine" className={s.groupTitle}>{t("mailmerge.mine")}</h2>
+      <KitCard as="section" labelledBy="mm-mine" pad="md">
+        <SectionHeader id="mm-mine" level={3}
+          title={t("mailmerge.mine")} />
         {mine.length === 0 ? (state.mmTemplates.length === 0
           ? <Empty compact title={t("mailmerge.mineNone")} /> : none)
           : (
@@ -76,10 +78,10 @@ export function Library() {
                     {t("mailmerge.make")}</a>
                 </Card>))}
             </ul>)}
-      </section>
-      <section className={s.group} aria-labelledby="mm-samples">
-        <h2 id="mm-samples" className={s.groupTitle}>
-          {t("mailmerge.samples")}</h2>
+      </KitCard>
+      <KitCard as="section" labelledBy="mm-samples" pad="md">
+        <SectionHeader id="mm-samples" level={3}
+          title={t("mailmerge.samples")} />
         {samples.length === 0 ? none : (
           <ul className={s.cards}>
             {samples.map((x) => (
@@ -91,10 +93,10 @@ export function Library() {
                   {t("mailmerge.use")}</button>
               </Card>))}
           </ul>)}
-      </section>
-      <section className={s.group} aria-labelledby="mm-req">
-        <h2 id="mm-req" className={s.groupTitle}>
-          {t("mailmerge.fromRequests")}</h2>
+      </KitCard>
+      <KitCard as="section" labelledBy="mm-req" pad="md">
+        <SectionHeader id="mm-req" level={3}
+          title={t("mailmerge.fromRequests")} />
         <p className={s.muted}>{t("mailmerge.fromRequestsLede")}</p>
         {requests.length === 0 ? none : (
           <ul className={s.cards}>
@@ -106,7 +108,7 @@ export function Library() {
                   {t("mailmerge.copy")}</button>
               </Card>))}
           </ul>)}
-      </section>
+      </KitCard>
       <PageFoot />
     </div>
   );

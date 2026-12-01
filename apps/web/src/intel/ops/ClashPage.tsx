@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import { checkClash, type ClashKind } from "./clash";
 import { clashRulesOf } from "./source";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Basis, ClashNotes, Page, Strip, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -47,8 +48,8 @@ export function ClashPage() {
         rules.prayer.start !== "" ? t("swIntelOps.cmnRange",
           { from: rules.prayer.start, to: rules.prayer.end })
         : t("swIntelOps.clashNotSet")]]} />
-      <section className={s.section} aria-labelledby="clash-try">
-        <h2 className={s.h2} id="clash-try">{t("swIntelOps.clashTry")}</h2>
+      <Card as="section" labelledBy="clash-try">
+        <SectionHeader level={2} id="clash-try" title={t("swIntelOps.clashTry")} />
         <div className={s.row}>
           <label className={s.field}><span>{t("swIntelOps.clashWhat")}</span>
             <select className={s.input} value={kind}
@@ -85,7 +86,7 @@ export function ClashPage() {
           : warnings.length === 0 ? (
             <p role="status">{t("swIntelOps.clashNothing")}</p>)
             : <ClashNotes warnings={warnings} name={c.name} />}
-      </section>
+      </Card>
       <Basis>{c.viewer.role === "hr" ? (
         <>{basisA}<a href={hrefOf("intel", "ops-settings")}>{setupWord}</a>
           {basisB}</>)

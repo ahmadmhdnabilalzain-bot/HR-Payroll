@@ -3,6 +3,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
+import { ProgressBar, StatTile, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import s from "./intel.module.css";
 
 export const ihref = (...rest: string[]): string => hrefOf("intel", ...rest);
@@ -25,28 +27,25 @@ export function NotAvailable(p: { why?: string }) {
   );
 }
 
+/** Summary figures, one StatTile each. */
 export function Strip(p: { items: readonly [string, string | number][] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, v]) => (
-        <li key={label} className={s.stat}>
-          <span className={s.statValue}>{v}</span>
-          <span className={s.statLabel}>{label}</span>
+        <li key={label}>
+          <StatTile label={label} value={v} />
         </li>))}
     </ul>
   );
 }
 
+const TONE: Record<"done" | "open" | "warn" | "off", KitTone> = {
+  done: "positive", open: "info", warn: "attention", off: "neutral" };
+
 /** A state in words, with a mark (never colour alone). */
 export function Mark(p: { state: "done" | "open" | "warn" | "off";
   children: ReactNode }) {
-  const dot = p.state === "done" ? `${s.markDot} ${s.markDone}`
-    : p.state === "warn" ? `${s.markDot} ${s.markWarn}` : s.markDot;
-  return (
-    <span className={s.mark}>
-      <span className={dot} aria-hidden="true" />{p.children}
-    </span>
-  );
+  return <StatusChip tone={TONE[p.state]} quiet>{p.children}</StatusChip>;
 }
 
 export function Notice(p: { title?: string; strong?: boolean;
@@ -62,13 +61,11 @@ export function Notice(p: { title?: string; strong?: boolean;
 
 export function Bar(p: { label: string; value: number; of: number;
   text: string }) {
-  const pct = p.of <= 0 ? 0 : Math.round(100 * p.value / p.of);
   return (
     <div className={s.bar}>
       <span>{p.label}</span>
-      <span className={s.barTrack} aria-hidden="true">
-        <span className={s.barFill} style={{ display: "block",
-          inlineSize: `${pct}%` }} />
+      <span aria-hidden="true">
+        <ProgressBar label={p.text} max={p.of} value={p.value} />
       </span>
       <span>{p.text}</span>
     </div>
