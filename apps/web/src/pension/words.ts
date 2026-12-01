@@ -23,6 +23,27 @@ export const EN = {
     "21st of the next month. UAE and GCC nationals stay Not computed.",
   "set.save": "Save pension settings",
   "set.saved": "Pension settings saved.",
+  "jr.title": "Pension journal",
+  "jr.lede": "A manual journal for this run's pension, as we read it: " +
+    "the employer share goes to employer social security, and the " +
+    "employee and employer shares go to social security payable. It " +
+    "waits for a second person to sign off in Journals. The pay run and " +
+    "its file do not change.",
+  "jr.button": "Prepare pension journal",
+  "jr.done": "Pension journal prepared for {period}. It waits for a " +
+    "second person to sign off in Journals.",
+  "jr.waiting": "Waiting for a second person to sign off in Journals.",
+  "jr.signed": "Signed off and posted in the ledger.",
+  "jr.declined": "Declined: nothing was posted.",
+  "jr.already": "Already prepared for {period}: one pension journal a " +
+    "month.",
+  "jr.nothing": "Nothing to book: no pension is computed for this run.",
+  "jr.off": "Compute pension is off, so there is no pension journal.",
+  "jr.onlyHr": "Only HR can prepare the pension journal.",
+  "jr.refused": "Not prepared: {why}.",
+  "jr.col.account": "Account",
+  "jr.col.debit": "Debit",
+  "jr.col.credit": "Credit",
   "set.version": "Version {n}, saved on {on}.",
   "set.none": "No version saved yet: both are off.",
   "rec.title": "Pension record of each UAE national",
@@ -231,6 +252,26 @@ export const AR: Record<WordKey, string> = {
     "من الشهر التالي. يبقى المواطنون الإماراتيون والخليجيون «غير محسوب».",
   "set.save": "حفظ إعدادات المعاش",
   "set.saved": "حُفظت إعدادات المعاش.",
+  // NEEDS NATIVE REVIEW
+  "jr.title": "قيد المعاش",
+  "jr.lede": "قيد يدوي لمعاش هذه الدورة، كما نقرؤه: تذهب حصة صاحب " +
+    "العمل إلى اشتراكات التأمينات الاجتماعية لصاحب العمل، وتذهب حصتا " +
+    "الموظف وصاحب العمل إلى اشتراكات التأمينات المستحقة. ينتظر موافقة " +
+    "شخص ثانٍ في اليوميات. لا تتغير دورة الرواتب وملفها.",
+  "jr.button": "إعداد قيد المعاش",
+  "jr.done": "أُعدّ قيد المعاش لشهر {period}. ينتظر توقيع شخص ثانٍ في " +
+    "اليوميات.",
+  "jr.waiting": "ينتظر توقيع شخص ثانٍ في اليوميات.",
+  "jr.signed": "وُقّع ورُحّل في الدفاتر.",
+  "jr.declined": "رُفض: لم يُرحَّل شيء.",
+  "jr.already": "أُعدّ قيد لشهر {period} من قبل: قيد معاش واحد في الشهر.",
+  "jr.nothing": "لا شيء لتسجيله: لا يُحسب معاش لهذه الدورة.",
+  "jr.off": "حساب المعاش متوقف، فلا يوجد قيد معاش.",
+  "jr.onlyHr": "الموارد البشرية وحدها تعدّ قيد المعاش.",
+  "jr.refused": "لم يُعدّ: {why}.",
+  "jr.col.account": "الحساب",
+  "jr.col.debit": "مدين",
+  "jr.col.credit": "دائن",
   "set.version": "النسخة {n}، حُفظت في {on}.",
   "set.none": "لم تُحفظ نسخة بعد: الإعدادان مغلقان.",
   "rec.title": "سجل معاش كل مواطن إماراتي",

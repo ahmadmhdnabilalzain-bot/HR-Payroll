@@ -19,6 +19,10 @@ export function pensionAudit(): AuditDef {
         "people", { kind: "pension-record", id: "pension-record",
           label: "A pension record" }, `${c.who} changed a pension ` +
         "record.");
+      case "journal": return c.make("pay.pension-journal-prepared",
+        "pay", { kind: "pension-journal", id: "pension-journal",
+          label: "The pension journal" }, `${c.who} prepared the ` +
+        "pension journal; it waits for a second person to sign off.");
       case "homeCountry": return c.make(
         "people.pension-home-country-recorded", "people", {
           kind: "pension-record", id: "pension-record",

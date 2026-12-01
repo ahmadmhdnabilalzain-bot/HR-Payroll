@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { PdfSection } from "../../pdf/types";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { PensionJournal } from "../../pension/PensionJournal";
 import { usePension } from "../../pension/use";
 import { runOfTenant } from "../../pension/source";
 import { Money } from "../../ui/Money";
@@ -53,7 +54,8 @@ export function PensionContributionsScreen() {
     csv={`pension-contributions-${stamp}.csv`}
     pdf={gcc.off ? undefined : { sections: gccPdfSections(gcc, lang) }} />
   {!gcc.off && <GccSection t={gcc} title={say("g.title")}
-    csv={`pension-contributions-gcc-${stamp}.csv`} />}</>;
+    csv={`pension-contributions-gcc-${stamp}.csv`} />}
+  <PensionJournal /></>;
 }
 
 /** GCC nationals: a section of its own, with its own totals line. */
