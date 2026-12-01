@@ -79,6 +79,14 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   // answers "not on for your company" itself (spec 2.7 rule 4).
   const seat = { ...asSeat(role), hidden: [] as readonly string[] };
   if (best.length > 0) return best.some((a) => roleAllows(a, seat));
+  // A section root whose one area has a one-segment route (for example
+  // #/forecast): the area's role rule decides, so a seat it excludes is
+  // refused by URL and not only by the view.
+  const root = ALL_AREAS.filter((a) => a.status === "live" &&
+    typeof a.route !== "function" && keyOf(a.route).length >= 1 &&
+    keyOf(a.route).length <= path.length &&
+    keyOf(a.route).every((x, i) => path[i] === x));
+  if (root.length > 0) return root.some((a) => roleAllows(a, seat));
   const front = UNLISTED[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);

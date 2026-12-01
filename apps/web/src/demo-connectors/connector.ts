@@ -90,7 +90,7 @@ export type ProblemCode =
   | "id-missing" | "duplicate" | "name-missing" | "value-bad"
   | "date-bad" | "stage-unknown" | "owner-unknown" | "title-missing"
   | "status-unknown" | "project-missing" | "gone" | "refused"
-  | "stage-refused";
+  | "stage-refused" | "pipeline-unavailable";
 
 export interface Problem {
   readonly ext: string;

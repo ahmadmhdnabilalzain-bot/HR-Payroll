@@ -4,9 +4,8 @@ import { hoursOf } from "../billing/calc";
 import { PROJECTS } from "../billing/seed";
 import { entriesOf } from "../billing/select";
 import { Explainable, ExplainLink } from "../components/explain";
-import { resolveTemplate } from "../crm/templates";
-import { world } from "../crm/world";
 import { useDemo } from "../demo/state";
+import { pipelineOf } from "../kernel/opp-port";
 import { formatMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
@@ -46,14 +45,16 @@ export function ForecastView(_p: ViewProps) {
   const { data, state } = useDemo();
   const [view, setView] = useState<Scenario>("expected");
   const allowed = state.role === "hr" || state.role === "gm";
-  const tpl = useMemo(() => resolveTemplate(state.crm), [state.crm]);
-  const opps = useMemo(() => world(state.crm).opps, [state.crm]);
+  const pipe = useMemo(() => pipelineOf(state), [state]);
+  const opps = useMemo(() => pipe.rows.map((o) => ({ id: o.id,
+    name: o.name, stage: o.stage, value: o.amountFils, closeBy: o.closeBy })),
+  [pipe]);
   const entries = useMemo(() => entriesOf(state), [state.billLogs]);
   const asOf = data.payCalendar().asOf;
   const forecast = useMemo(() => buildForecast({ asOf, opps,
-    stages: tpl.stages, projects: PROJECTS, entries,
+    stages: pipe.stages, projects: PROJECTS, entries,
     person: (id) => ({ id, jobKey: data.grades.roleOf(id)?.jobKey ?? "" }),
-  }, view), [asOf, opps, tpl, entries, data, view]);
+  }, view), [asOf, opps, pipe, entries, data, view]);
   if (!allowed) return <p className={s.quiet}>{say("fc.outside")}</p>;
 
   const first = forecast.months[0]?.month ?? "";
@@ -63,7 +64,7 @@ export function ForecastView(_p: ViewProps) {
   const ctx: ExCtx = { say, scenario: view, first,
     lastActual: forecast.lastActual, beyond: forecast.beyond, lastShown,
     monthName,
-    stageName: (id) => tpl.stages.find((x) => x.id === id)?.label[lang]
+    stageName: (id) => pipe.stages.find((x) => x.id === id)?.label[lang]
       ?? id,
     personName: (id) => data.employee(id).name[lang],
     projectName: (id) => PROJECTS.find((p) => p.id === id)?.name[lang]

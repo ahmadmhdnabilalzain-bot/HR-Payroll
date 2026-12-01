@@ -1,9 +1,4 @@
-import { isoValid } from "@payroll/engine/crm";
-import type { OppInput } from "../crm/actions";
-import { reduceCrm, type CrmHost } from "../crm/state";
-import { peek } from "../crm/state-util";
-import { resolveTemplate } from "../crm/templates";
-import { world } from "../crm/world";
+import { oppPort, pipelineOf, withOppState } from "../kernel/opp-port";
 import {
   nextTaskId,
   reduceTasks,
@@ -20,6 +15,8 @@ import type {
   Plan,
   ProblemCode,
 } from "./connector";
+import { isoValid } from "./dates";
+import { EMPTY_PLAN } from "./connector";
 import { connectorOf } from "./registry";
 
 /**
@@ -79,9 +76,11 @@ export const DEMO_CONN_TYPES = { "dcn-run": true, "dcn-map": true } as const;
 export const DEMO_CONN_INITIAL: DemoConnSlice = { demoConnLinks: {},
   demoConnRemote: {}, demoConnOff: {}, demoConnRuns: [], demoConnSeq: 1 };
 
-/** What the reducers here read and write. */
-export type DcHost = DemoConnSlice & CrmHost & TasksSlice &
-  { tasksDone: string[] };
+/** What the reducers here read and write: this module's slice, the tasks
+ * and the seat. The pipeline is reached through its port, with this
+ * state in scope (kernel/opp-port.ts). */
+export type DcHost = DemoConnSlice & TasksSlice &
+  { tasksDone: string[]; role: string; readOnly: boolean };
 
 const MAX_PROBLEMS = 50;
 const key = (c: string, id: string): string => `${c}|${id}`;

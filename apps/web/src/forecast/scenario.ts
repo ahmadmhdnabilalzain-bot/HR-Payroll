@@ -1,4 +1,3 @@
-import { forecastRows } from "@payroll/engine/crm";
 import { type Basis, billable, rateFor, roundDiv } from "../billing/calc";
 import { monthOf, shiftMonth } from "../billing/dates";
 import type { RoundingMode } from "../billing/handoff";
@@ -97,6 +96,11 @@ export interface Pipeline {
   beyond: number;
 }
 
+/** Value times the chance in percent, rounded half up, in fils. The
+ * same rounding the CRM's own weighting uses (value * chance / 100). */
+export const weightOf = (value: number, pct: number): number =>
+  Math.floor((2 * value * pct + 100) / 200);
+
 /**
  * The open pipeline for a view. Only an opportunity whose stage is a
  * known open stage counts: a won or a lost one never does. It is
@@ -112,18 +116,17 @@ export function pipeline(opps: readonly Opp[], stages: readonly Stage[],
   const last = months[months.length - 1] ?? "";
   const open = new Set(stages.filter((x) => x.kind === "open")
     .map((x) => x.id));
-  const mine = opps.filter((o) => open.has(o.stage));
-  const rows = forecastRows(mine.map((o) => ({ id: o.id, stage: o.stage,
-    value: o.value })), scenarioStages(stages, s));
+  const chance = new Map(scenarioStages(stages, s).map((x) =>
+    [x.id, x.probability] as const));
   const lines: PipeLine[] = [];
   let beyond = 0;
-  for (const o of mine) {
-    const r = rows.find((x) => x.id === o.id);
-    if (r === undefined) continue;
+  for (const o of opps) {
+    if (!open.has(o.stage)) continue;
+    const pct = chance.get(o.stage) ?? 0;
     const own = monthOf(o.closeBy);
     if (own > last) { beyond += 1; continue; }
     lines.push({ id: o.id, name: o.name, stage: o.stage, value: o.value,
-      chance: r.probability, weighted: r.weighted,
+      chance: pct, weighted: weightOf(o.value, pct),
       month: own < first ? first : own, overdue: own < first });
   }
   lines.sort((a, b) => a.month.localeCompare(b.month) ||
