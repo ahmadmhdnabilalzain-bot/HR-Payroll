@@ -45,7 +45,7 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/me/profile [E-signature]", seats: OWN_PAGE,
     why: "No paper waits for this person's signature: all clear." },
   { key: "#/warnings/person/emp-016",
-    seats: ["manager", "branch_manager"],
+    seats: ["manager"],
     why: "A line manager's own file, with no warning on it: all clear " +
       "(24ce). A manager reads nothing about their team." },
   { key: "#/fleet/mine", seats: NO_CAR,
