@@ -24,9 +24,11 @@ const PAGES: [string, string][] = [
 /**
  * Text in `main` that sits past the window edge. The only exemption is a
  * deliberate horizontal scroller: an ancestor that scrolls sideways
- * (overflow-x auto or scroll) AND is marked as a tab list (role
- * "tablist", or data-scroll "tabs" on the shell's group tabs). A clipped
- * parent (overflow hidden) is never exempt: clipped text is the fault.
+ * (overflow-x auto or scroll) AND is marked as a scroller: a tab list
+ * (role "tablist"), the shell's group tabs (data-scroll "tabs"), or a
+ * focusable scrollable region (role "region", tabindex 0, as the talent
+ * tables are). A clipped parent (overflow hidden) is never exempt: clipped
+ * text is the fault.
  * Runs in the page, so it is passed to page.evaluate as a function.
  */
 const PAST_EDGE = (): string[] => {
@@ -38,7 +40,9 @@ const PAST_EDGE = (): string[] => {
       const o = getComputedStyle(a).overflowX;
       if ((o === "auto" || o === "scroll") &&
         (a.getAttribute("role") === "tablist" ||
-          a.getAttribute("data-scroll") === "tabs")) return true;
+          a.getAttribute("data-scroll") === "tabs" ||
+          (a.getAttribute("role") === "region" &&
+            a.getAttribute("tabindex") === "0"))) return true;
     }
     return false;
   };
