@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { PartleaveView } from "./PartleaveView";
+import { lazyNamed } from "../kernel/lazy";
+
+const PartleaveView = lazyNamed(
+  () => import("./PartleaveView"), "PartleaveView");
 
 export default defineUi({
   id: "partleave",

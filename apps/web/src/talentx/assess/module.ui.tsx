@@ -1,5 +1,8 @@
 import { defineUi } from "../../kernel/ui";
-import { AssessView } from "./AssessView";
+import { lazyNamed } from "../../kernel/lazy";
+
+const AssessView = lazyNamed(
+  () => import("./AssessView"), "AssessView");
 
 export default defineUi({
   id: "talentx-assess",

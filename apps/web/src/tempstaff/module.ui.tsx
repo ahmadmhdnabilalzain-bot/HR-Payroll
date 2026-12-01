@@ -1,7 +1,10 @@
 import { defineUi } from "../kernel/ui";
 import { SheetActions } from "./Sheets";
 import { useTemp } from "./ctx";
-import { TempView } from "./TempView";
+import { lazyNamed } from "../kernel/lazy";
+
+const TempView = lazyNamed(
+  () => import("./TempView"), "TempView");
 
 function SheetFix(p: { id: string }) {
   const { state } = useTemp();

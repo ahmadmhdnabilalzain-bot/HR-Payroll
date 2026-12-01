@@ -1,3 +1,6 @@
+import { lazy, type ComponentType } from "react";
+import type { ViewProps } from "./ui";
+
 /**
  * A value built on first use. The registry reads every `module.ts`, and
  * a module file imports files that import the lists below, so a list
@@ -31,4 +34,18 @@ export function lazyArray<T>(f: () => readonly T[]): readonly T[] {
 /** A read-only record, built from `f` on first use. */
 export function lazyRecord<T extends object>(f: () => T): Readonly<T> {
   return new Proxy({} as T, trapsOf<T>(memo(f)));
+}
+
+/**
+ * A component loaded on first render, from a named export. A view
+ * file registers its page this way so the page's code (and what only
+ * it imports) stays out of the first load; the shell draws it inside
+ * a Suspense boundary.
+ */
+export function lazyNamed<K extends string>(
+  load: () => Promise<Record<K, ComponentType<never>>>, name: K,
+): ComponentType<ViewProps> {
+  const pick = async (): Promise<{ default: ComponentType<ViewProps> }> =>
+    ({ default: (await load())[name] as ComponentType<ViewProps> });
+  return lazy(pick);
 }

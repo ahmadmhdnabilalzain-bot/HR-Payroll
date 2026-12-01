@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { TimeRouter } from "./TimeRouter";
+import { lazyNamed } from "../kernel/lazy";
+
+const TimeRouter = lazyNamed(
+  () => import("./TimeRouter"), "TimeRouter");
 
 export default defineUi({
   id: "time",

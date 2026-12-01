@@ -6,8 +6,11 @@ import { CaseActions } from "./CaseActions";
 import { SickActions } from "./SickCase";
 import { parseSuggestionId, suggestionsFor } from "./suggest";
 import { SuggestActions } from "./Suggest";
-import { WarningsView } from "./WarningsView";
 import { Skeleton } from "../ui/Skeleton";
+import { lazyNamed } from "../kernel/lazy";
+
+const WarningsView = lazyNamed(
+  () => import("./WarningsView"), "WarningsView");
 
 /** The actions, in place, on the item page: a suggestion's book and
  * decline, or a case's statement, sign-off, grievance and take-back. */

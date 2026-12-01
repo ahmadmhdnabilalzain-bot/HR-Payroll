@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { BenchmarksView } from "./BenchmarksView";
+import { lazyNamed } from "../kernel/lazy";
+
+const BenchmarksView = lazyNamed(
+  () => import("./BenchmarksView"), "BenchmarksView");
 
 export default defineUi({
   id: "benchmarks",

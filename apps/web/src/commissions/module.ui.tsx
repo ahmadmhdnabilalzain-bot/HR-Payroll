@@ -1,6 +1,9 @@
 import { defineUi } from "../kernel/ui";
-import { CommissionsView } from "./CommissionsView";
 import { StatementFix } from "./StatementFix";
+import { lazyNamed } from "../kernel/lazy";
+
+const CommissionsView = lazyNamed(
+  () => import("./CommissionsView"), "CommissionsView");
 
 export default defineUi({
   id: "commissions",

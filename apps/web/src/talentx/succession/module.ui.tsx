@@ -1,5 +1,8 @@
 import { defineUi } from "../../kernel/ui";
-import { SuccessionView } from "./SuccessionView";
+import { lazyNamed } from "../../kernel/lazy";
+
+const SuccessionView = lazyNamed(
+  () => import("./SuccessionView"), "SuccessionView");
 
 export default defineUi({
   id: "talentx-succession",

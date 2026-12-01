@@ -1,8 +1,11 @@
 import { useDemo } from "../demo/state";
 import { defineUi } from "../kernel/ui";
-import { Absences } from "./Absences";
 import { Resolve } from "./Resolve";
 import s from "./absence.module.css";
+import { lazyNamed } from "../kernel/lazy";
+
+const Absences = lazyNamed(
+  () => import("./Absences"), "Absences");
 
 function AbsenceFix(p: { employeeId: string; date: string }) {
   const { state } = useDemo();

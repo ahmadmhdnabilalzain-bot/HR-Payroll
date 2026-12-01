@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { PtermsView } from "./PtermsView";
+import { lazyNamed } from "../kernel/lazy";
+
+const PtermsView = lazyNamed(
+  () => import("./PtermsView"), "PtermsView");
 
 export default defineUi({
   id: "peopleterms",

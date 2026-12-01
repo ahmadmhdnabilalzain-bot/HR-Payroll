@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { TaxView } from "./TaxView";
+import { lazyNamed } from "../kernel/lazy";
+
+const TaxView = lazyNamed(
+  () => import("./TaxView"), "TaxView");
 
 export default defineUi({
   id: "taxreturns",

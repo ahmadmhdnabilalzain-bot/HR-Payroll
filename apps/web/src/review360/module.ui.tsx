@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { Review360View } from "./Review360View";
+import { lazyNamed } from "../kernel/lazy";
+
+const Review360View = lazyNamed(
+  () => import("./Review360View"), "Review360View");
 
 export default defineUi({
   id: "review360",

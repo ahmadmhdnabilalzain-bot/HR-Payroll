@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { CalsyncView } from "./CalsyncView";
+import { lazyNamed } from "../kernel/lazy";
+
+const CalsyncView = lazyNamed(
+  () => import("./CalsyncView"), "CalsyncView");
 
 export default defineUi({
   id: "calsync",
