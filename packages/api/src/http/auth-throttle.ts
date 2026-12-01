@@ -30,6 +30,12 @@ export interface AuthLimits {
   perIpFailures: number;
   /** Signups per address per hour. */
   signupPerIpPerHour: number;
+  /** Sign-in code sends per address per hour (any account). */
+  codeSendPerIpPerHour: number;
+  /** Sign-in code sends per account text per hour (any address). */
+  codeSendPerAccountPerHour: number;
+  /** Sign-in code checks per address per hour (right or wrong). */
+  codeCheckPerIpPerHour: number;
   /** Attempts per (account, address) before a delay starts. */
   freeAttempts: number;
   /** First delay; doubles with each further attempt, up to the cap. */
@@ -46,6 +52,9 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
   perIpPerMinute: 30,
   perIpFailures: 40,
   signupPerIpPerHour: 10,
+  codeSendPerIpPerHour: 10,
+  codeSendPerAccountPerHour: 5,
+  codeCheckPerIpPerHour: 30,
   freeAttempts: 5,
   baseDelayMs: 60_000,
   maxDelayMs: 15 * 60_000,
@@ -249,6 +258,44 @@ export async function gateIp(enter: Enter, deps: HandlerDeps, ip: string,
       `reset:${ip}`, now, HOUR, l.signupPerIpPerHour) : null));
   if (over !== null) {
     deps.log({ event: "auth.ip-throttled", gate, ip });
+    refuse(over);
+  }
+}
+
+/**
+ * A sign-in code send, counted per address and per account text. The
+ * account text is counted as the caller typed it, whether or not an
+ * account has that text, so the limited answer is the same for a known
+ * and an unknown account. Over a limit, 429 RATE_LIMITED.
+ */
+export async function gateCodeSend(enter: Enter, deps: HandlerDeps,
+  ip: string, account: string): Promise<void> {
+  const now = deps.now().getTime();
+  const l = limitsOf(deps);
+  const over = await own(enter, async (tx) =>
+    await windowHit(tx, deps, "code-send-ip", ip, ip, now, HOUR,
+      l.codeSendPerIpPerHour)
+    ?? await windowHit(tx, deps, "code-send-acct", ip, digest(account),
+      now, HOUR, l.codeSendPerAccountPerHour));
+  if (over !== null) {
+    deps.log({ event: "auth.code-throttled", kind: "send", ip });
+    refuse(over);
+  }
+}
+
+/**
+ * A sign-in code check, counted per address on every check, right or
+ * wrong, so one address cannot try codes across many challenges. The
+ * per-code limit (five wrong, then locked) is in security/otp.ts.
+ */
+export async function gateCodeCheck(enter: Enter, deps: HandlerDeps,
+  ip: string): Promise<void> {
+  const now = deps.now().getTime();
+  const over = await own(enter, (tx) => windowHit(tx, deps,
+    "code-check-ip", ip, ip, now, HOUR,
+    limitsOf(deps).codeCheckPerIpPerHour));
+  if (over !== null) {
+    deps.log({ event: "auth.code-throttled", kind: "check", ip });
     refuse(over);
   }
 }
