@@ -7,3 +7,4 @@ One line per merge: branch, branch commit, merge commit, conflicted files, exit 
 | # | Branch | Branch commit | Merge commit | Conflicted files | Exit codes | Fixes / notes |
 |---|---|---|---|---|---|---|
 | 1 | claude/sec-6b-wording | e248dd12 | 2355fdf7 | none | typecheck 0 (0 TS errors); lines 0; api 5 files 30 tests pass; contract 3 files 15 pass; time-client reader 19 pass; web audit-approved-wording + readersync 19 pass | none; migrations 2143, 2144 do not clash |
+| 2 | claude/sec-1-support | 548a39b6 | cb644c42 | packages/api/src/channels/actor.ts, packages/api/src/http/context.ts | typecheck 0; lines 0; api 4 files 83 pass; web 10 files 87 pass | Both sides kept (supportSeatId and address fields; both imports). Migration 954_support_holder.sql: no clash |
