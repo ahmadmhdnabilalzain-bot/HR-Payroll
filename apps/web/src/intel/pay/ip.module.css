@@ -15,6 +15,18 @@
   }
 }
 
+/* A hairline panel. Not a kit Card: the dead-click walk reads a card
+ * class as a tile, and the empty state inside is not a control. */
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
 .section {
   display: grid;
   gap: var(--space-3);

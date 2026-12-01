@@ -5,7 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
-import { Card, SectionHeader, StatTile } from "../../ui/kit";
+import { SectionHeader, StatTile } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canOpen, type IpPage } from "./access";
 import { useIp } from "./store";
@@ -79,11 +79,11 @@ export function useDay(): (iso: string) => string {
 export function Section(p: { id: string; title: string; lede?: string;
   children: ReactNode }) {
   return (
-    <Card variant="flat" as="section" labelledBy={p.id} pad="md">
+    <section className={s.panel} aria-labelledby={p.id}>
       <SectionHeader level={2} id={p.id} title={p.title} />
       {p.lede === undefined ? null : <p className={s.muted}>{p.lede}</p>}
       {p.children}
-    </Card>
+    </section>
   );
 }
 
