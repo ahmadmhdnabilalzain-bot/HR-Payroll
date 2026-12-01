@@ -29,7 +29,7 @@ const MAP_ACCOUNTS = ["5330", "6250", "6260", "6520", "6530", "6540",
  * intercompany and disposal asset accounts. A new code in the JSON
  * fails here until it is added to the demo or named on purpose.
  */
-const NOT_IN_DEMO = ["1150", "1160", "3010", "3020", "4020", "8010"];
+const NOT_IN_DEMO = ["1150", "1160", "3010", "3020", "4020"];
 
 /**
  * Demo-only accounts, not on the API chart: the equity line that holds

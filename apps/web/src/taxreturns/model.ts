@@ -35,9 +35,13 @@ export type PortalEntry =
 
 export type Effect = "add" | "deduct";
 
+/** An adjustment to accounting profit, held as its own register line:
+ * what it is (label), why (note), where the figure comes from (source). */
 export interface CtAdj {
   id: string;
   label: string;
+  note: string;
+  source: string;
   amount: number;
   effect: Effect;
   by: string;

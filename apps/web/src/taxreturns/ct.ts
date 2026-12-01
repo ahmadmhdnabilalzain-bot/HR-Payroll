@@ -15,15 +15,17 @@ import {
   type Sbr,
   type TaxState,
 } from "./model";
-import { netSales } from "./sales";
 
 /**
- * The corporate tax workings, worked out: accounting profit so far in
- * the open tax period (fee income from the sales register, and every
- * income and expense account the demo ledger has posted), the
- * adjustments a person added, the small business relief answers, then
- * the engine's computeCorporateTax. The year is open, so every figure
- * is "to date"; nothing is estimated for the months to come.
+ * The corporate tax workings, worked out from the posted ledger: the
+ * accounting profit to date is the income and expense accounts of the
+ * journals posted in the open tax period (the trial balance's profit
+ * and loss lines), the adjustments a person added, the small business
+ * relief answers, then the engine's computeCorporateTax. The year is
+ * open, so every figure is "to date"; nothing is estimated for the
+ * months to come. The reducer has no ledger, so its readiness gate
+ * reads the relief answers alone (`ctReadyFor`), the same test the
+ * screen uses.
  */
 export interface AcctSum {
   code: string;
@@ -37,7 +39,6 @@ export interface CtView {
   key: string;
   period: VatPeriod;
   asOf: string;
-  sales: bigint;
   income: AcctSum[];
   expenses: AcctSum[];
   incomeTotal: bigint;
@@ -103,16 +104,15 @@ export function ctView(journals: readonly Journal[], t: TaxState,
   asOf: string): CtView {
   const period = ctPeriodOf(asOf);
   const key = keyOf("ct", period.start);
-  const sales = BigInt(netSales(period.start, asOf));
   const { income, expenses } = sumsOf(journals, period.start, asOf);
   const incomeTotal = total(income);
   const expenseTotal = total(expenses);
-  const profit = sales + incomeTotal - expenseTotal;
-  const revenue = sales + incomeTotal;
+  const profit = incomeTotal - expenseTotal;
+  const revenue = incomeTotal;
   const adjs = adjsOf(t, key);
   const sbr = sbrOf(t, key);
   const r = compute(period, profit, revenue, adjs, sbr);
-  return { key, period, asOf, sales, income, expenses, incomeTotal,
+  return { key, period, asOf, income, expenses, incomeTotal,
     expenseTotal, profit, revenue, adjs, sbr,
     payRunPosted: journals.some((j) => j.source === "pay-run"),
     result: r.value, trace: r.trace };
@@ -121,20 +121,16 @@ export function ctView(journals: readonly Journal[], t: TaxState,
 /**
  * Whether the return can be sent for review: the relief must not be
  * "not assessed" (a missing answer or the relief's unsourced last
- * period). The reducer has no ledger, so it reads revenue from the
- * sales register alone; the relief's revenue test reads revenue, not
- * profit, and the register is the company's fee income.
+ * period). Only the relief answers decide it: the revenue test can turn
+ * an unassessed relief into a number, but never the reverse, so the
+ * reducer's gate and the screen's gate read the same thing.
  */
 export function ctReadyFor(t: TaxState, asOf: string): boolean {
   const period = ctPeriodOf(asOf);
   const key = keyOf("ct", period.start);
-  const revenue = BigInt(netSales(period.start, asOf));
-  const r = compute(period, 0n, revenue, adjsOf(t, key), sbrOf(t, key));
+  const r = compute(period, 0n, 0n, adjsOf(t, key), sbrOf(t, key));
   return r.value.taxAfterRelief !== null;
 }
-
-export const ctReady = (v: CtView): boolean =>
-  v.result.taxAfterRelief !== null;
 
 export const traceOf = (v: CtView, id: string): TraceLine | undefined =>
   v.trace.find((x) => x.id === id);

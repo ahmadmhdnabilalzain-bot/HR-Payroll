@@ -1,13 +1,16 @@
 import { useMemo } from "react";
-import { useLedger } from "../ledger/sources";
+import { whyNotPlace } from "../ledger/state";
+import { useLedger, type LedgerApi } from "../ledger/sources";
 import s from "../otherpay/otherpay.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
-import { ctReady, ctView, type CtView } from "./ct";
+import { ctReadyFor, ctView, type CtView } from "./ct";
 import { AdjForm, SbrForm } from "./CtParts";
 import { ctLines, type CtLine } from "./explain-ct";
 import { ncWords } from "./explain-vat";
 import { locked, signOf, stageOf } from "./model";
+import { provisionDraft, provisionOf, type Provision } from "./provision";
 import { ctDoc } from "./pdf";
+import b from "../ui/button.module.css";
 import { SignOff } from "./SignOff";
 import type { Tax } from "./useTax";
 
@@ -75,6 +78,36 @@ function Notes(p: { t: Tax; v: CtView }) {
   );
 }
 
+/**
+ * The provision: proposed from the register, signed by a second person in
+ * the ledger's own journal engine, posted once. Shown as the state the
+ * ledger holds, never as a figure the screen keeps.
+ */
+function Provisioning(p: { t: Tax; v: CtView; prov: Provision;
+  api: LedgerApi; period: string; edit: boolean }) {
+  const { t, v, prov, api } = p;
+  const { say } = t;
+  const propose = p.edit && api.canAct && prov.kind === "open";
+  return (
+    <section aria-labelledby="ct-prov" className={s.form}>
+      <h2 id="ct-prov" className={s.h2}>{say("ct.prov.title")}</h2>
+      <p className={s.muted}>{say("ct.prov.lede")}</p>
+      <p>{say(`ct.prov.${prov.kind}`)}</p>
+      {propose && (
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => {
+              if (prov.kind !== "open") return;
+              api.log({ kind: "j-prepare", ...provisionDraft(v, t.asOf,
+                prov.amount, { memo: say("ct.prov.memo", { period: p.period }),
+                  reason: say("ct.prov.reason"),
+                  debit: say("ct.prov.dr"), credit: say("ct.prov.cr") }) });
+            }}>{say("ct.prov.propose")}</button>
+        </div>)}
+    </section>
+  );
+}
+
 export function CtPage(p: { t: Tax }) {
   const { t } = p;
   const { say, state } = t;
@@ -83,16 +116,21 @@ export function CtPage(p: { t: Tax }) {
     t.asOf), [api.ledger.journals, state.taxReturns, t.asOf]);
   const period = say("period", { from: t.day(v.period.start),
     to: t.day(v.period.end) });
-  const lines = ctLines(v, t.ctx(period));
+  const prov = provisionOf(v, api.s.ledgerLog, api.ledger.journals,
+    api.mode);
+  const lines = ctLines(v, t.ctx(period), prov);
   const sign = signOf(state.taxReturns, v.key);
   const stage = stageOf(sign);
-  const edit = t.work && !locked(sign);
+  // A closed ledger month takes no workings: the register is read only.
+  const closed = whyNotPlace(api.s.ledgerLog, t.asOf) !== null;
+  const edit = t.work && !locked(sign) && !closed;
   const after = lines.find((l) => l.id === "after")!;
   const taxable = lines.find((l) => l.id === "taxable")!;
   return (
     <Page say={say} on="ct" title={say("ct.title", { period })}
       state={say(`stage.${stage}`)}>
       <p className={s.honest}>{say("ct.lede", { date: t.day(v.asOf) })}</p>
+      {closed && <p className={s.note}>{say("ct.closed")}</p>}
       <dl className={s.where}>
         <dt>{say("f.period")}</dt><dd>{period}</dd>
         <dt>{say("f.due")}</dt><dd>{t.day(v.result.dueDate)}</dd>
@@ -105,10 +143,13 @@ export function CtPage(p: { t: Tax }) {
         <dd><Fig value={v.result.taxableIncome} ex={taxable.ex} /></dd>
       </dl>
       <Lines t={t} lines={lines} />
+      <Provisioning t={t} v={v} prov={prov} api={api} period={period}
+        edit={edit} />
       <AdjForm t={t} v={v} edit={edit} />
       <SbrForm t={t} v={v} edit={edit} />
       <Notes t={t} v={v} />
-      <SignOff t={t} ret="ct" sign={sign} ready={ctReady(v)} />
+      <SignOff t={t} ret="ct" sign={sign}
+        ready={ctReadyFor(state.taxReturns, t.asOf)} />
       <p className={s.honest}>{say("filing.note")}</p>
       <div className={s.actions}>
         <TaxPdf t={t} ret="ct" name={`corporate-tax-${v.period.start}`}

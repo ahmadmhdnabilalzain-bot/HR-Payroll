@@ -3,6 +3,7 @@ import type { SalesHost } from "./vat";
 import { seatOfSession } from "../payrun/flow/model";
 import { whyNotDecline, whyNotStep, whyNotUndo, lastStep } from "./chain";
 import { ctReadyFor } from "./ct";
+import { whyNotPlace, type LedgerEvent } from "../ledger/state";
 import {
   blankSign,
   cleanText,
@@ -43,8 +44,8 @@ interface At { asOf: string; by: string; on: string }
 export type TaxAction =
   | ({ type: "tax-claim"; docId: string; claim: Claim | null } & At)
   | ({ type: "tax-portal"; box: PortalBox; entry: PortalIn } & At)
-  | ({ type: "tax-adj-add"; label: string; amount: number;
-    effect: Effect } & At)
+  | ({ type: "tax-adj-add"; label: string; note: string; source: string;
+    amount: number; effect: Effect } & At)
   | ({ type: "tax-adj-remove"; id: string } & At)
   | ({ type: "tax-sbr"; sbr: Sbr } & At)
   | ({ type: "tax-step"; ret: RetKind } & At)
@@ -58,7 +59,10 @@ export const TAX_ACTIONS = ["tax-claim", "tax-portal", "tax-adj-add",
 
 type Host = TaxSlice & PayablesSlice & SalesHost & { role: string;
   readOnly: boolean;
-  seatGrants: readonly string[] };
+  seatGrants: readonly string[];
+  /** The ledger's log: a month that is closed takes no workings. */
+  ledgerLog?: readonly LedgerEvent[];
+};
 
 const put = <S extends Host>(s: S, t: Partial<TaxState>): S =>
   ({ ...s, taxReturns: { ...s.taxReturns, ...t } });
@@ -109,11 +113,14 @@ function portal<S extends Host>(s: S, a: Extract<TaxAction,
 function adjAdd<S extends Host>(s: S, a: Extract<TaxAction,
   { type: "tax-adj-add" }>, key: string): S {
   const label = cleanText(a.label, MAX_LABEL);
-  if (label.length < 3 || !isFils(a.amount) || a.amount === 0 ||
+  const note = cleanText(a.note, MAX_REASON);
+  const source = cleanText(a.source, MAX_LABEL);
+  if (label.length < 3 || note.length < 3 || source.length < 3 ||
+    !isFils(a.amount) || a.amount === 0 ||
     (a.effect !== "add" && a.effect !== "deduct")) return s;
   const t = s.taxReturns;
-  const adj = { id: `ADJ-${String(t.seq).padStart(3, "0")}`, label,
-    amount: a.amount, effect: a.effect, by: a.by, on: a.on };
+  const adj = { id: `ADJ-${String(t.seq).padStart(3, "0")}`, label, note,
+    source, amount: a.amount, effect: a.effect, by: a.by, on: a.on };
   return put(s, { adjs: { ...t.adjs, [key]: [...t.adjs[key] ?? [], adj] },
     seq: t.seq + 1 });
 }
@@ -123,6 +130,8 @@ function workings<S extends Host>(s: S, a: TaxAction): S {
     ? "vat" : "ct";
   const key = retKey(ret, a.asOf);
   if (!mayWork(s) || locked(signOf(s.taxReturns, key))) return s;
+  if (s.ledgerLog !== undefined && whyNotPlace(s.ledgerLog, a.asOf) !==
+    null) return s;
   const t = s.taxReturns;
   switch (a.type) {
     case "tax-claim": return claim(s, a);

@@ -90,7 +90,7 @@ export type Why = "closed-final" | "bad-move" | "already-waiting" |
   "no-account" | "closed-month" | "soft-closed-month" | "no-open-month" |
   "bad-date" | "no-journal" | "already-reversed" | "is-reversal" |
   "not-waiting" | "bad-amount" | "no-run" | "already-paid" |
-  "map-invalid" | "map-nothing" | "map-waiting";
+  "map-invalid" | "map-nothing" | "map-waiting" | "already-proposed";
 
 /** Why a move may not be asked for, or null when it may. */
 export function whyNotAsk(log: AnyLog, period: string,

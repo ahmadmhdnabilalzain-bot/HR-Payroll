@@ -200,6 +200,9 @@ export const WORDS = {
     "لهذا الشهر طلب بانتظار القرار."],
   "why.need-reason": ["Give a reason.", "اذكر السبب."],
   "why.no-request": ["That request is not there.", "الطلب غير موجود."],
+  "why.already-proposed": ["This journal is already proposed or " +
+    "posted: it posts once.",
+  "هذا القيد مقترح أو مرحَّل بالفعل: يُرحَّل مرة واحدة."],
   "why.already-decided": ["That is already decided.",
     "تم اتخاذ القرار بشأنه."],
   "why.same-person": ["You prepared this, so someone else signs it off.",

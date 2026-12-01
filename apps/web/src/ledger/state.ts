@@ -47,6 +47,30 @@ export interface Draft {
   /** Why a person is booking this by hand (required). */
   reason: string;
   lines: DraftLine[];
+  /** A journal that may post once (a provision): its key. While it is
+   * waiting or signed, the same key is refused; a declined one may be
+   * proposed again. */
+  key?: string;
+}
+
+/** Where a keyed journal stands: none, waiting, signed or declined. */
+export type KeyState =
+  | { state: "none" }
+  | { state: "waiting"; seq: number }
+  | { state: "signed"; seq: number }
+  | { state: "declined"; seq: number };
+
+export function keyState(log: readonly LedgerEvent[], key: string)
+  : KeyState {
+  const p = log.filter((e): e is Extract<LedgerEvent,
+    { kind: "j-prepare" }> => e.kind === "j-prepare" &&
+    e.key === key).at(-1);
+  if (p === undefined) return { state: "none" };
+  const d = log.find((e) => e.kind === "j-decide" && e.of === p.seq);
+  if (d === undefined) return { state: "waiting", seq: p.seq };
+  return d.kind === "j-decide" && d.verdict === "sign"
+    ? { state: "signed", seq: p.seq }
+    : { state: "declined", seq: p.seq };
 }
 
 /** One line of the payroll journal report (its own words and figures). */
@@ -184,7 +208,14 @@ export function whyNot(log: readonly LedgerEvent[],
     case "paid":
       return log.some((x) => x.kind === "paid" && x.run === e.run)
         ? "already-paid" : null;
-    case "j-prepare": return whyNotPrepare(log, e);
+    case "j-prepare": {
+      const k = e.key === undefined ? { state: "none" as const }
+        : keyState(log, e.key);
+      if (k.state === "waiting" || k.state === "signed") {
+        return "already-proposed";
+      }
+      return whyNotPrepare(log, e);
+    }
     case "j-decide": {
       const p = prepared(log, e.of);
       if (p === undefined) return "no-journal";

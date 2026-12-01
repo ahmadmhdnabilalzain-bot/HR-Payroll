@@ -137,8 +137,6 @@ export const AR: Readonly<Record<string, string>> = {
   "in.docsN": "{n} مستندات",
   "in.journals": "القيود",
   "in.journalsN": "{n} قيود",
-  "in.register": "سجل المبيعات",
-  "from.register": "سجل المبيعات",
   "from.bills": "فواتير الموردين (الذمم الدائنة)",
   "from.invoices": "فواتير المبيعات وإشعارات الدائن (المبيعات)",
   "from.ledger": "دفتر الأستاذ التجريبي",

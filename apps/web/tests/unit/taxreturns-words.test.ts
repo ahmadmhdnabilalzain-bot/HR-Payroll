@@ -4,6 +4,7 @@ import { INITIAL } from "../../src/demo/state";
 import { ctView } from "../../src/taxreturns/ct";
 import { ctLines } from "../../src/taxreturns/explain-ct";
 import { ctDoc, vatDoc } from "../../src/taxreturns/pdf";
+import { provisionOf } from "../../src/taxreturns/provision";
 import type { Tax } from "../../src/taxreturns/useTax";
 import { vatView } from "../../src/taxreturns/vat";
 import { sayIn, WORDS_AR, WORDS_EN } from "../../src/taxreturns/words";
@@ -76,8 +77,9 @@ describe("the prepared return as a PDF", () => {
     const v = ctView([], INITIAL.taxReturns, AS_OF);
     const mk = (lang: "en" | "ar") => {
       const t = fake(lang);
-      return ctDoc(v, ctLines(v, { say: t.say, lang, who: t.who,
-        day: t.day, period: "Y1" }), t, "Y1");
+      const c = { say: t.say, lang, who: t.who, day: t.day, period: "Y1" };
+      const prov = provisionOf(v, [], [], "B");
+      return ctDoc(v, ctLines(v, c, prov), t, "Y1");
     };
     const en = mk("en");
     const ar = mk("ar");

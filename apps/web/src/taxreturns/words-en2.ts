@@ -29,7 +29,6 @@ export const EN2: Readonly<Record<string, string>> = {
   "nc.ctLater": "Months after today: the year is open and nothing is " +
     "estimated.",
   "ct.lines": "From accounting profit to tax",
-  "ct.sales": "Fee income, sales register (net of VAT)",
   "ct.profit": "Accounting profit to date",
   "ct.taxable": "Taxable income",
   "ct.loss": "Loss for the period (shown, not carried)",
@@ -47,7 +46,6 @@ export const EN2: Readonly<Record<string, string>> = {
   "ct.beforeStep": "The zero band's tax plus the main band's tax, each " +
     "rounded by the pack's rounding.",
   "ct.dueStep": "Period end ({date}) plus the pack's months.",
-  "ct.step.sales": "Net fee income in the sales register, {from} to {to}",
   "ct.step.acct": "Posted in the ledger, {from} to {to}",
   "ct.adj.add": "Added back by {name} on {date}",
   "ct.adj.deduct": "Deducted by {name} on {date}",
@@ -87,6 +85,31 @@ export const EN2: Readonly<Record<string, string>> = {
   "adj.deduct": "Deduct",
   "act.adj.add": "Add the adjustment",
   "act.adj.remove": "Remove",
+  "adj.note": "Why",
+  "adj.source": "Source of the figure",
+  "ct.prov.title": "Corporate tax provision",
+  "ct.prov.lede": "The tax after relief to date, proposed as one journal. A " +
+    "second person signs it off; it posts once, and the ledger's " +
+    "period lock and balance check apply.",
+  "ct.prov.open": "Ready to propose. Nothing is posted yet.",
+  "ct.prov.waiting":
+    "Proposed and waiting for a second person to sign it off in " +
+    "the ledger.",
+  "ct.prov.signed": "Signed off and posted in the ledger.",
+  "ct.prov.declined": "Declined in the ledger. It can be proposed again.",
+  "ct.prov.nothing": "No tax to provide for to date.",
+  "ct.prov.not-available":
+    "This company's books have no corporate tax expense account, " +
+    "so no provision is proposed here.",
+  "ct.prov.propose": "Propose the provision",
+  "ct.prov.memo": "Corporate tax provision, {period}",
+  "ct.prov.reason": "Corporate tax provided for the tax period to date",
+  "ct.prov.dr": "Corporate tax expense",
+  "ct.prov.cr": "Accrued expenses (corporate tax)",
+  "ct.prov.journal": "Journal",
+  "ct.sum.prov": "The provision is the tax after relief, proposed to the " +
+    "ledger as one manual journal.",
+  "ct.closed": "This ledger month is closed: the register is read only.",
   "toast.adj": "The adjustment is added.",
   "sbr.title": "Small business relief",
   "sbr.lede": "An election, with two answers it needs. The relief's last " +

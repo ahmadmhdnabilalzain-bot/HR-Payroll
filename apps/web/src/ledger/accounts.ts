@@ -286,6 +286,10 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
   a("6990", "Exchange differences", "فروقات أسعار الصرف", "expense", "debit",
     "normal",
     "Currency gains and losses."),
+  a("8010", "Corporate tax expense", "مصروف ضريبة الشركات", "expense",
+    "debit", "normal",
+    "Corporate tax provided for the tax period (books mode only).",
+    { only: "B" }),
 ];
 
 const BY_CODE: ReadonlyMap<string, LedgerAccount> = new Map(

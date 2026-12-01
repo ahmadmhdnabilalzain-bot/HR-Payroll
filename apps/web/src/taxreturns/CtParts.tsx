@@ -10,19 +10,23 @@ import type { Tax } from "./useTax";
 
 /**
  * What a person adds to the corporate tax workings: adjustments that
- * add back or deduct (a label, an amount, which way), and the small
- * business relief election with the two answers it needs. Both lock
- * once the preparer sends the return for review.
+ * add back or deduct (a label, a note on why, the source of the figure,
+ * an amount, which way), and the small business relief election with the
+ * two answers it needs. Both lock once the preparer sends the return for
+ * review, and when the ledger month is closed.
  */
 export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
   const { t, v } = p;
   const { say } = t;
   const toast = useToast();
   const [label, setLabel] = useState("");
+  const [note, setNote] = useState("");
+  const [source, setSource] = useState("");
   const [amount, setAmount] = useState("");
   const [effect, setEffect] = useState<Effect>("add");
   const n = tryAmt(amount);
-  const ok = label.trim().length >= 3 && n !== null && n > 0;
+  const ok = label.trim().length >= 3 && note.trim().length >= 3 &&
+    source.trim().length >= 3 && n !== null && n > 0;
   return (
     <section aria-labelledby="ct-adj" className={s.form}>
       <h2 id="ct-adj" className={s.h2}>{say("adj.title")}</h2>
@@ -31,7 +35,9 @@ export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
         : <ul className={s.rows}>{v.adjs.map((a) => (
           <li key={a.id} className={s.row}>
             <div className={s.rowMain}><strong>{a.label}</strong>
-              <span className={s.muted}>{say(`adj.${a.effect}`)}</span></div>
+              <span className={s.muted}>{say(`adj.${a.effect}`)}</span>
+              <span className={s.muted}>{a.note}</span>
+              <span className={s.muted}>{a.source}</span></div>
             {p.edit && <div className={s.rowSide}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => t.act({ type: "tax-adj-remove", id: a.id })}>
@@ -42,6 +48,12 @@ export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
           <label className={s.field}>{say("adj.label")}
             <input value={label} maxLength={120}
               onChange={(e) => setLabel(e.target.value)} /></label>
+          <label className={s.field}>{say("adj.note")}
+            <input value={note} maxLength={300}
+              onChange={(e) => setNote(e.target.value)} /></label>
+          <label className={s.field}>{say("adj.source")}
+            <input value={source} maxLength={120}
+              onChange={(e) => setSource(e.target.value)} /></label>
           <AmountInput label={say("adj.amount")} value={amount}
             onChange={setAmount} />
           <label className={s.field}>{say("adj.effect")}
@@ -53,8 +65,11 @@ export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!ok} onClick={() => {
               if (n === null) return;
-              t.act({ type: "tax-adj-add", label, amount: n, effect });
+              t.act({ type: "tax-adj-add", label, note, source, amount: n,
+                effect });
               setLabel("");
+              setNote("");
+              setSource("");
               setAmount("");
               toast.show(say("toast.adj"));
             }}>{say("act.adj.add")}</button>

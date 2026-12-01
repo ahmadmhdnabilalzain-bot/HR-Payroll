@@ -7,16 +7,18 @@ import {
   type Explanation,
 } from "../components/explain/types";
 import { traceOf, type AcctSum, type CtView } from "./ct";
+import { CT_EXPENSE, CT_PAYABLE, type Provision } from "./provision";
 import type { Ctx } from "./explain-vat";
 import { ncWords } from "./explain-vat";
 import { rulesOf } from "./rules";
 
 /**
  * The rows of the corporate tax workings and the explain drawer of
- * each: accounting profit to date (sales register and ledger), the
- * adjustments, taxable income, the two bands, small business relief,
- * tax after relief and the due date. Rules and their sources come from
- * the engine's trace and the corporate tax rule pack.
+ * each: the income and expense accounts of the posted ledger (accounting
+ * profit to date), the adjustments with their notes and sources, taxable
+ * income, the two bands, small business relief, tax after relief, the
+ * provision and the due date. Rules and their sources come from the
+ * engine's trace and the corporate tax rule pack.
  */
 export type CtStatus = "computed" | "entered" | "not-assessed" | "total";
 
@@ -62,7 +64,6 @@ function acctLine(v: CtView, a: AcctSum, kind: "income" | "expense",
 
 function profitSteps(v: CtView, c: Ctx): ExplainStep[] {
   return [
-    { text: c.say("ct.sales"), value: money(B(v.sales)), op: "add" },
     ...v.income.map((a): ExplainStep => ({ text: a.code,
       value: money(B(a.amount)), op: "add" })),
     ...v.expenses.map((a): ExplainStep => ({ text: a.code,
@@ -85,6 +86,33 @@ function taxableSteps(v: CtView, c: Ctx): ExplainStep[] {
       value: money(v.result.taxableIncome), op: "total" });
   } else out.push({ text: c.say("ct.lossShown") });
   return out;
+}
+
+/** The provision row: its two accounts and, once signed, its journal. */
+function provisionLine(v: CtView, c: Ctx, p: Provision): CtLine {
+  const amount = p.kind === "open" || p.kind === "waiting" ||
+    p.kind === "signed" ? p.amount : null;
+  const state = c.say(`ct.prov.${p.kind}`);
+  const journal = p.kind === "signed" && p.number !== null ? p.number
+    : state;
+  const ex = base(v, "prov", c.say("ct.prov.title"), c, null);
+  return {
+    id: "prov", label: c.say("ct.prov.title"),
+    value: amount === null ? null : B(amount), words: state,
+    status: "total", sign: null,
+    ex: { ...ex, summary: c.say("ct.sum.prov"),
+      result: { label: c.say("ct.prov.title"), value: amount === null
+        ? text(state) : money(B(amount)) },
+      inputs: [
+        { label: c.say("ct.prov.dr"), value: text(CT_EXPENSE),
+          from: c.say("from.ledger") },
+        { label: c.say("ct.prov.cr"), value: text(CT_PAYABLE),
+          from: c.say("from.ledger") },
+        { label: c.say("ct.prov.journal"), value: text(journal),
+          from: c.say("from.ledger") },
+      ],
+      steps: [{ text: state }] },
+  };
 }
 
 function line(v: CtView, c: Ctx, id: string, label: string,
@@ -114,24 +142,20 @@ function reliefLines(v: CtView, c: Ctx): CtLine[] {
 }
 
 /** Every row of the corporate tax workings, in order. */
-export function ctLines(v: CtView, c: Ctx): CtLine[] {
+export function ctLines(v: CtView, c: Ctx, prov: Provision):
+  CtLine[] {
   const r = v.result;
-  const sales = line(v, c, "sales", c.say("ct.sales"), B(v.sales),
-    [{ text: c.say("ct.step.sales", { from: c.day(v.period.start),
-      to: c.day(v.asOf) }), value: money(B(v.sales)) }], null,
-    { sign: "add" });
-  sales.ex.inputs = [{ label: c.say("in.register"),
-    value: text(c.say("from.register")), from: c.say("from.register") }];
   return [
-    sales,
     ...v.income.map((a) => acctLine(v, a, "income", c)),
     ...v.expenses.map((a) => acctLine(v, a, "expense", c)),
     line(v, c, "profit", c.say("ct.profit"), B(v.profit),
       profitSteps(v, c), null, { status: "total" }),
     ...v.adjs.map((a) => line(v, c, `adj:${a.id}`, a.label,
       B(BigInt(a.amount)), [{ text: c.say(`ct.adj.${a.effect}`, {
-        name: c.who(a.by), date: c.day(a.on) }) }], null,
-      { status: "entered", sign: a.effect === "add" ? "add" : "less" })),
+        name: c.who(a.by), date: c.day(a.on) }) }, { text: a.note },
+        { text: a.source }],
+      null, { status: "entered", sign: a.effect === "add" ? "add"
+        : "less" })),
     line(v, c, "taxable", c.say("ct.taxable"), r.taxableIncome,
       taxableSteps(v, c), "ct.taxable-income", { status: "total" }),
     ...(r.periodLoss > 0n ? [line(v, c, "loss", c.say("ct.loss"),
@@ -145,6 +169,7 @@ export function ctLines(v: CtView, c: Ctx): CtLine[] {
       [{ text: c.say("ct.beforeStep") }], "ct.main-band",
       { status: "total" }),
     ...reliefLines(v, c),
+    provisionLine(v, c, prov),
     line(v, c, "due", c.say("ct.due"), null,
       [{ text: c.say("ct.dueStep", { date: c.day(v.period.end) }) }],
       "ct.due-date", { words: c.day(r.dueDate) }),
