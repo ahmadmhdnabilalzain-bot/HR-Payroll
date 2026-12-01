@@ -33,14 +33,12 @@ const AREA_FEATURE: Readonly<Record<string, B6Id>> = {
 
 /**
  * Route sections whose view answers "not on" while the switch is off.
- * Readers is not here: its own page shows "switched off" and holds the
- * switch (IT reaches it by URL only; navigation hides it).
+ * Empty on purpose: each B6 page shows its own "switched off" state and
+ * holds its own switch, so it is reached by URL only (navigation, All
+ * pages and search hide it through `b6AreaOn`). Add a section here only
+ * for a page that must not render at all while off.
  */
-const SECTION_FEATURE: Readonly<Record<string, B6Id>> = {
-  trail: "location",
-  streaks: "streaks",
-  mileage: "mileage",
-};
+const SECTION_FEATURE: Readonly<Record<string, B6Id>> = {};
 
 let current: B6On = { ...B6_OFF };
 
