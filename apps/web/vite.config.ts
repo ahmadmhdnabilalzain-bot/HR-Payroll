@@ -1,4 +1,4 @@
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -30,8 +30,36 @@ const fromWeb = {
   },
 };
 
+/**
+ * Writes dist/build-stamp.json at every build: the commit and checkout
+ * the build came from (scripts/build-stamp.mjs), so the e2e runner can
+ * tell which build a preview server serves. It never fails the build:
+ * without git the stamp says commit "unknown".
+ */
+const STAMP_MODULE = fileURLToPath(new URL(
+  "./scripts/build-stamp.mjs", import.meta.url));
+const buildStamp = {
+  name: "payroll-build-stamp",
+  apply: "build" as const,
+  async generateBundle(this: {
+    emitFile: (f: { type: "asset"; fileName: string; source: string }) =>
+      void;
+    warn: (message: string) => void;
+  }) {
+    try {
+      /* A file URL from a variable, not an import: the .mjs is not
+       * typed for tsc (no allowJs), and this runs in Node only. */
+      const stamp = await import(pathToFileURL(STAMP_MODULE).href);
+      this.emitFile({ type: "asset", fileName: stamp.STAMP_FILE,
+        source: `${JSON.stringify(stamp.currentStamp(), null, 2)}\n` });
+    } catch (e) {
+      this.warn(`build stamp not written: ${String(e)}`);
+    }
+  },
+};
+
 export default defineConfig({
-  plugins: [fromWeb, react()],
+  plugins: [fromWeb, buildStamp, react()],
   resolve: {
     /* The Arabic PDF fonts (src/pdf/engine/arabic/fontData.ts). */
     alias: [

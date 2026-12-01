@@ -32,6 +32,10 @@ import { appendFileSync, createWriteStream, existsSync, mkdirSync,
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkShards, GROUPS, SHARDS } from "./e2e-shards.mjs";
+import { compareStamps, foreignServerMessage, parseStamp, sourceId,
+  STAMP_FILE } from "./build-stamp.mjs";
+
+export { sourceId };
 
 const WEB = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(WEB, "e2e-progress");
@@ -93,25 +97,7 @@ const answers = async () => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const STAMP = join(OUT, "dist-stamp.json");
-const vcs = (args) => spawnSync("git", args, { cwd: WEB,
-  encoding: "utf8" });
-
-/**
- * What the code is: the commit, plus a hash of any uncommitted change
- * (tracked diff and untracked file names), so an edit after the commit
- * is a different source too.
- */
-export function sourceId(run = vcs) {
-  const head = run(["rev-parse", "HEAD"]);
-  if (head.status !== 0) return "unknown";
-  const sha = head.stdout.trim();
-  const diff = run(["diff", "HEAD", "--", "."]).stdout ?? "";
-  const loose = run(["ls-files", "--others", "--exclude-standard", "."])
-    .stdout ?? "";
-  if (diff === "" && loose === "") return sha;
-  return `${sha}+${createHash("sha256").update(diff).update(loose)
-    .digest("hex").slice(0, 12)}`;
-}
+const LOCAL_STAMP = join(WEB, "dist", STAMP_FILE);
 
 /** A hash of every file name and byte under a folder; null if absent. */
 export function hashDir(dir) {
@@ -148,16 +134,27 @@ function readStamp() {
   }
 }
 
+/** The build stamp the last build wrote into dist/, or null. */
+function readLocalStamp() {
+  try {
+    return parseStamp(readFileSync(LOCAL_STAMP, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Builds the app (dist/) when asked, when there is none, or when it was
- * not built from the code as it is now. Returns what the run tests: the
- * source id and the hash of the dist/ that serves it.
+ * Builds the app (dist/) when asked, when there is none, when it has no
+ * build stamp, or when it was not built from the code as it is now.
+ * Returns what the run tests: the source id and the hash of the dist/
+ * that serves it.
  */
 function build(rebuild) {
   const source = sourceId();
   const dir = join(WEB, "dist");
-  const why = rebuild ? "--rebuild" : staleReason({ stamp: readStamp(),
-    source, dist: hashDir(dir) });
+  const why = rebuild ? "--rebuild" : readLocalStamp() === null
+    ? "dist/ has no build stamp" : staleReason({ stamp: readStamp(),
+      source, dist: hashDir(dir) });
   if (why !== null) {
     console.log(`server: building the app (vite build): ${why}`);
     const b = spawnSync("pnpm", ["exec", "vite", "build"],
@@ -168,16 +165,43 @@ function build(rebuild) {
   return { source, dist: hashDir(dir) };
 }
 
+/** The build stamp the server on BASE serves, or null if it has none. */
+async function servedStamp() {
+  try {
+    const r = await fetch(`${BASE}/${STAMP_FILE}`,
+      { signal: AbortSignal.timeout(2000) });
+    return r.ok ? parseStamp(await r.text()) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Why the server on BASE does not serve this build, or null if it does. */
+async function servedProblem() {
+  const local = readLocalStamp();
+  if (local === null) return `${LOCAL_STAMP} is missing or unreadable`;
+  const remote = await servedStamp();
+  if (remote === null) {
+    return `${BASE}/${STAMP_FILE} gives no build stamp (an older build, ` +
+      "or another app)";
+  }
+  return compareStamps(local, remote);
+}
+
 /**
  * Makes sure the app answers on BASE; returns a stop function. A server
- * that already answers is reused as it is: it serves dist/ from disk, so
- * only `--rebuild` (which builds first) changes what it serves. Another
- * agent's server on the same port would be reused too: give each run
- * its own port with E2E_PORT.
+ * that already answers is reused only when it serves this same build
+ * (its build stamp matches dist/'s); otherwise this throws and leaves
+ * the other process alone. Set E2E_PORT to run on a free port instead.
  */
 async function ensureServer(rebuild) {
   if (await answers()) {
     const built = build(rebuild);
+    const problem = await servedProblem();
+    if (problem !== null) {
+      throw new Error(foreignServerMessage({ port: PORT,
+        problems: [problem] }));
+    }
     console.log(`server: reusing ${BASE}`);
     return { stop: () => undefined, built };
   }
