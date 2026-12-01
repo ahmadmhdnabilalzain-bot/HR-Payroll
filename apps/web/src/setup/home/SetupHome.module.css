@@ -1,0 +1,106 @@
+/* Setup home (Visual v2): one kit card per group on a 12-column grid
+   with 24 px gutters; each row is a 44 px link with a hairline between
+   rows. Colours and radii come from tokens only. */
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.card {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.head {
+  padding-block: var(--space-4) var(--space-2);
+  padding-inline: var(--space-5);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--card-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: 15px;
+}
+
+.text small {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent-text);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-inline: 16px;
+  }
+
+  .card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}
