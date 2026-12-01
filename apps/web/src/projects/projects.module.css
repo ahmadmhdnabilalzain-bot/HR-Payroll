@@ -1,0 +1,225 @@
+/* Projects: ink, paper, grey. Type tokens only. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.quiet {
+  margin: 0;
+  max-inline-size: 72ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.tileLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.tileValue {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr)
+    minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.rowHead {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.rowPlain {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr)
+    auto;
+}
+
+.list > li + li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 400;
+}
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 420px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  font-size: var(--text-btn, 15px);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+/* The week grid: a plain table that scrolls inside its box. */
+.gridBox {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.grid {
+  display: grid;
+  min-inline-size: 640px;
+  font-size: var(--text-sm);
+}
+
+.gridRow {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.4fr) repeat(var(--weeks), minmax(
+    96px, 1fr));
+  align-items: stretch;
+}
+
+.gridRow + .gridRow {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.gridHead {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.gridName,
+.gridWeek {
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.gridName {
+  font-weight: 600;
+}
+
+.gridName a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+}
+
+.cell {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-block-size: 44px;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+.cellFit {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.cell[data-fit="over"] .cellFit {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.taskDone {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+@media (max-width: 640px) {
+  .row,
+  .rowPlain {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

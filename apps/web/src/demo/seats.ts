@@ -1,4 +1,5 @@
 import { grantOf, type GrantId } from "../nav/seats";
+import { registry } from "../kernel/registry";
 import type { DemoData } from "./data/types";
 import type { Role } from "./state";
 
@@ -36,10 +37,17 @@ export const SEAT_HOLDERS: readonly SeatHolder[] = [
   { id: "emp-025", job: "aml-analyst", grants: ["auditor_readonly"] },
 ];
 
+/** Every seat holder: the base list, then each module's (its seats go
+ * with its folder). Read at call time: the registry builds on first use. */
+export function allSeatHolders(): readonly SeatHolder[] {
+  return [...SEAT_HOLDERS,
+    ...registry().modules.flatMap((m) => m.seats?.() ?? [])];
+}
+
 /** The seat holders who are on this company's roster, by id. */
 export function seatHolders(d: DemoData): Record<string, GrantId[]> {
   const out: Record<string, GrantId[]> = {};
-  for (const h of SEAT_HOLDERS) {
+  for (const h of allSeatHolders()) {
     if (d.people.person(h.id) !== null) out[h.id] = [...h.grants];
   }
   return out;

@@ -205,6 +205,7 @@ owns a state slice.
 | `setup-wps-route` | setup/wps-route | - | all | - | - | - |
 | `talentx-assess` | talentx/assess | - | all | - | - | - |
 | `talentx-payprop` | talentx/payprop | - | all | - | - | - |
+| `talentx-devplan` | talentx/devplan | - | all | - | - | - |
 | `talentx-succession` | talentx/succession | - | all | - | - | - |
 | `talentx-switch` | talentx/switch | - | all | - | - | - |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
@@ -264,6 +265,19 @@ and finance never imports them.
 Careful: the registered id `sales-commission` (`pay/commission`) is the
 bank's sales-staff commission pay screen. It is not the commercial `sales`
 module and does not satisfy it.
+
+### Pipeline, projects and connector modules
+Not commercial ids. `switch` means the Setup switch (feature-switch)
+decides whether the module is on. `forecast` and `demo-connectors` reach
+the sales pipeline only through `kernel/opp-port.ts` (the port that
+`crm/module.ts` wires in `install()`), never by importing its folder.
+
+| Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
+|---|---|---|---|---|---|---|
+| `projects` | projects | - | switch | same | - | yes |
+| `forecast` | forecast | - | switch | same | - | - |
+| `demo-connectors` | demo-connectors | `tasks` | switch | same | - | yes |
+| `feature-switch` | feature-switch | - | always on | `setup` | - | yes |
 
 ## 2. Cross-module links that exist today
 

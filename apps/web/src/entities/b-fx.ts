@@ -82,6 +82,19 @@ export const GROUP_ONLY = ENTITIES.filter((e) => e.id !== MAIN_ENTITY);
 
 /** The entity the picker starts on: the active one, or the first
  * group entity for "all" (and for the bank when `bank` is false). */
+/**
+ * The entity a ledger page opens on, or null when the seat may not see
+ * it. A limited seat sees its own entity only: a request for any other
+ * entity is refused (null), not quietly moved to its own.
+ */
+export function entityGate(requested: string | undefined, active: string,
+  scope: string | null): string | null {
+  if (scope !== null) {
+    return requested === undefined || requested === scope ? scope : null;
+  }
+  return startEntity(requested ?? active, true);
+}
+
 export function startEntity(active: string, bank: boolean): string {
   const ok = ENTITIES.some((e) => e.id === active) &&
     (bank || active !== MAIN_ENTITY);
