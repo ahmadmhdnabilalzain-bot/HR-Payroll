@@ -1,3 +1,4 @@
+import { mirrorGeo } from "../clock/geo-mirror";
 import { mirrorTalent } from "../talentx/switch/mirror";
 import {
   createContext,
@@ -222,6 +223,7 @@ export function DemoProvider(p: { source: DemoSource;
     });
   usePersistStory(state);
   mirrorTalent(state.talentOn);
+  mirrorGeo(state.clockGeo.on);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(

@@ -21,6 +21,7 @@ import { loadTimeSource } from "../demo/data/time-load";
 import { W } from "./words";
 import { Loading } from "../ui/templates";
 import { ClockLog } from "../clock/ClockLog";
+import { GeoGate } from "../clock/GeoGate";
 import { WorkSites } from "../clock/WorkSites";
 
 // Start loading the Time data at app start; it is its own chunk.
@@ -46,7 +47,7 @@ function Page(p: { rest: string[] }) {
     case "schedules": return <Schedules />;
     case "shifts": return <Shifts rest={p.rest} />;
     case "clock-log": return <ClockLog />;
-    case "work-sites": return <WorkSites />;
+    case "work-sites": return <GeoGate><WorkSites /></GeoGate>;
     case "tasks": return <Tasks rest={p.rest} />;
     default: return <Outside />;
   }

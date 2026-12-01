@@ -3,6 +3,7 @@ import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
 import { moduleOn } from "../intel/modules";
 import { moduleOnById } from "../intel/people/flag";
+import { geoAreaOn } from "../clock/geo-mirror";
 import { talentAreaOn } from "../talentx/switch/mirror";
 import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
@@ -130,6 +131,7 @@ export function isReachable(a: Area, role: Viewer): boolean {
   // tenant leaves no panel entry, search hit or bar word.
   if (!areaOn(a.id)) return false;
   if (!talentAreaOn(a.id)) return false;
+  if (!geoAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

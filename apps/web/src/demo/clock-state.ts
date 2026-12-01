@@ -1,3 +1,4 @@
+import { mirrorGeo } from "../clock/geo-mirror";
 import {
   drain,
   mayDo,
@@ -243,6 +244,7 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
       return { ...s, clockViews: [{ id: `cv-${s.clockViews.length + 1}`,
         eventId: a.eventId, by: a.by, on: a.on }, ...s.clockViews] };
     case "geo-switch":
+      mirrorGeo(a.on);
       return { ...s, clockGeo: { ...s.clockGeo, on: a.on } };
     case "geo-refuse":
       return { ...s, clockGeo: { ...s.clockGeo, refuseOutside: a.on } };
