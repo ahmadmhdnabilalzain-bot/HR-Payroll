@@ -1,12 +1,28 @@
-# B6 time: closer report (2026-12-01, updated after the integration merge)
+# B6 time: closer report (2026-12-01, updated after the second integration merge)
 
-Branch `claude/b6-time`. This report covers the B6 features and the merge of
-`origin/claude/integration-s2` (the controller's instruction, 53fa6de1).
-Demo state only; no real service is called; the reader is the Demo connector.
+**NOT READY.** Open items, exactly:
+1. Golden text FAILS (hr and gm). Added: `#/forecast`, `#/projects/pj-credit` and
+   their text from the integration branch. Removed: lines on `#/books/recurring`
+   and `#/desk/building` (integration). No B6 line in either diff. Not fixed
+   here: the golden files are the integration's and must not be edited by B6.
+2. Web unit suite: 8402 passed, 1 failed: `ui-conformance` "no screen breaks a
+   rule its baseline entry does not allow" on `#/books/recurring: empty`, an
+   integration regression. Baseline not loosened.
+3. Setup summary Arabic not done (the table is English-only; shared change).
+4. Native review of all B6 Arabic strings not done.
+5. Shards not run: core, pay, people, requests, intel, reports, setup, sweeps,
+   session, ledger and others. Time shard: 150 pass, 6 fail (4 devices need
+   WebKit, not installed here; planning-wp25 contrast; time-finish contrast).
+6. Payables property flake: `tests/unit/payables-rules.test.ts`, "holds the
+   invariants over any run of steps", failed once with seed **-348361370**, path
+   `128:5:6:6:10:13:14` (fast-check). It passed in later runs, so it is intermittent.
 
-Status: NOT ready to merge. Two gates are red for reasons outside B6 (the
-golden text and one unit test, both caused by the integration code), and
-several items are partly met. The lists below are the honest state.
+Done on this head: merge of `origin/claude/integration-s2` at 352fd678 (clean);
+typecheck 0 errors; lines ok; engine 1729 passed; leak-bank-hidden with B6
+switches on 18/18; B6 specs phone 16/16 and desktop 16/16 (both mileage phone
+cases run, none skipped); blank-bank 77/77; blank-ratchet 242 pass, 8 fail, 2 not
+run (earlier head, integration routes); money in whole fils and masked under
+Hide amounts; British-spelling grep clean on B6 words.
 
 ## 1. Features and what is built
 
