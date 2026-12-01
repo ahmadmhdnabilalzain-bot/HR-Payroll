@@ -82,7 +82,9 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
                 <td>
                   <span>{r.reference}</span>
                   <span className={s.note}>
-                    {env.d.employee(r.employeeId).name[lang]}: {r.label}
+                    <a className={s.link} href={hrefOf("people",
+                      r.employeeId)}>{env.d.employee(r.employeeId)
+                      .name[lang]}</a>: {r.label}
                   </span>
                 </td>
                 <td>{categoryName(r.category, lang) ?? r.label}</td>

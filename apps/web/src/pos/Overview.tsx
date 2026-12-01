@@ -49,12 +49,18 @@ export function Overview(p: { pos: Pos }) {
             : "q.waiting", { n: queued })}</span>
         </li>
         <li className={s.tileCard}>
-          <span>{say("ov.signoffs")}</span>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => {
+              const h = document.getElementById("pos-signoffs");
+              h?.scrollIntoView({ block: "start" });
+              h?.focus();
+            }}>{say("ov.signoffs")}</button>
           <span className={s.big}>{pos.num(waiting.length)}</span>
           <span className={s.muted}>{say("ov.signoffsNote")}</span>
         </li>
       </ul>
-      <h2 className={s.h2}>{say("ov.signTitle")}</h2>
+      <h2 className={s.h2} id="pos-signoffs" tabIndex={-1}>
+        {say("ov.signTitle")}</h2>
       {w.signoffs.length === 0 && <Empty compact
         title={say("ov.signNone")} />}
       <ul className={s.rows}>

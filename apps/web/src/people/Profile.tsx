@@ -9,6 +9,7 @@ import { RecognitionSection } from "../engage/ProfileRecognition";
 import { AppraisalHistory } from "./appraisal/TrendChart";
 import { HistoryList } from "./PeopleHistory";
 import { docLinkOf } from "../docs/catalogue";
+import { itemHref } from "../item/href";
 import type { ReactNode } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf, navigate } from "../demo/route";
@@ -413,9 +414,18 @@ function Documents(q: { person: Person }) {
             const when = d.daysLeft >= 0
               ? t("people.inDays", { count: d.daysLeft })
               : t("people.agoDays", { count: -d.daysLeft });
+            // A listed role's record opens its item page, for the seats
+            // that may open it; for the others it is information only.
+            const role = d.id.startsWith("reg-") && data.expiry.feed()
+              .some((x) => x.id === d.id && x.kind === "regulated-role");
+            const roleHref = !role ? undefined
+              : state.role === "hr" || state.role === "gm" || own
+                ? itemHref("regulated-role", d.id.slice(4)) : undefined;
             return (
-              <Go key={d.id} className={s.item}
-                href={docLinkOf(data, d.id) ?? docHref}>
+              <Go key={d.id} className={s.item} info={role &&
+                roleHref === undefined}
+                href={roleHref ?? docLinkOf(data, d.id) ?? (role ? undefined
+                  : docHref)}>
                 <span className={s.dot} data-tone={tone} aria-hidden="true" />
                 <span className={s.itemMain}>
                   <span className={s.itemTitle}>{d.kind[lang]}</span>
