@@ -37,7 +37,10 @@
   font-size: var(--text-sm); color: var(--color-text);
   background: transparent; border: 0; text-decoration: underline;
   cursor: pointer; }
-.scroll { overflow-x: auto; }
+.scroll { overflow: auto; max-block-size: 60vh; }
+.table thead th { position: sticky; inset-block-start: 0;
+  background: var(--color-surface); }
+.side { align-self: start; }
 .table { inline-size: 100%; border-collapse: collapse;
   font-size: var(--text-sm); }
 .cap { text-align: start; padding-block: var(--space-2);
@@ -55,3 +58,8 @@
   border: 1px solid var(--color-border); font-size: var(--text-sm);
   color: var(--color-text-muted); }
 .note { margin: 0; font-size: var(--text-sm); color: var(--color-text); }
+
+.foot {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}

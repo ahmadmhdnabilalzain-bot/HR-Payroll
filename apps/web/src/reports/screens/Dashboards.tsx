@@ -113,7 +113,7 @@ export function DashboardHr() {
     </div>
   );
   return (
-    <ReportPage crumbs={crumbs}
+    <ReportPage framed crumbs={crumbs}
       title={t("swReports.dbHrTitle")}
       period={t("swReports.dbHrPeriod", { month: last.label })}
       chart={board}
@@ -202,7 +202,7 @@ export function DashboardExec() {
     </div>
   );
   return (
-    <ReportPage crumbs={crumbs}
+    <ReportPage framed crumbs={crumbs}
       title={t("swReports.dbExecTitle")}
       period={t("swReports.dbExecPeriod", { now: now.label,
         before: before.label })}

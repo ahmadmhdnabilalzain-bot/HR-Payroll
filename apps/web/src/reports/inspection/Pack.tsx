@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import type { PdfDoc } from "../../pdf";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
@@ -10,6 +10,7 @@ import { useLivePack } from "./live";
 import { useMaskText } from "../../ui/mask";
 import s from "./audit.module.css";
 import { SalaryFile, salaryFile } from "../../tenant/say";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /**
  * One month of evidence, all on one page so it prints as one PDF. It
@@ -17,11 +18,12 @@ import { SalaryFile, salaryFile } from "../../tenant/say";
  * filing. Read only: nothing here can be changed.
  */
 function Section(p: { title: string; children: ReactNode }) {
+  const id = useId();
   return (
-    <section className={s.section} aria-label={p.title}>
-      <h2 className={s.sectionTitle}>{p.title}</h2>
-      {p.children}
-    </section>
+    <Card as="section" pad="md" labelledBy={id} className={s.card}>
+      <SectionHeader level={2} id={id} title={p.title} />
+      <div className={s.cardBody}>{p.children}</div>
+    </Card>
   );
 }
 

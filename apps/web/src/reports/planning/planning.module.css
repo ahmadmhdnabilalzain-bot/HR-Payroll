@@ -1,4 +1,15 @@
 /* Planning screens: the quiet blocks around a template's own page. */
+/* A block card on the page grid, as wide as the report above it. */
+.block {
+  inline-size: min(var(--container), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -102,7 +113,8 @@
 
 /* Phones: the last line clears the fixed bottom bar. */
 @media (max-width: 760px) {
-  .wrap {
+  .wrap,
+  .block {
     padding-block-end: calc(var(--space-8) + 56px +
       env(safe-area-inset-bottom));
   }

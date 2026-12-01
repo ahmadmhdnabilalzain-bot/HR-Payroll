@@ -4,6 +4,7 @@ import { ReportPage, type Cell } from "../../ui/templates";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { usePlanningSource } from "./load";
+import { Card } from "../../ui/kit";
 import s from "./planning.module.css";
 
 /** P68: seats, vacancies and leavers against the 2027 budget. */
@@ -45,8 +46,10 @@ export function WorkforceScreen() {
           { label: t("swReports.wfToFill"), end: true },
           { label: t("swReports.wfBudget", { year: w.year }), end: true },
           { label: t("swReports.wfIncreases"), end: true }]}
-        rows={rows} csvName="workforce-plan-2027.csv" note={w.basis} />
-      <div className={s.wrap}>
+        rows={rows} csvName="workforce-plan-2027.csv" note={w.basis}
+        framed />
+      <Card as="section" pad="md" className={s.block}>
+        <div className={s.notes}>
         {w.leavers.map((l) => (
           <p key={l.name} className={s.basis}>
             {t("swReports.wfLeaver", { name: l.name,
@@ -61,7 +64,8 @@ export function WorkforceScreen() {
         <p className={s.basis}>
           {t("swReports.wfUnpriced", { count: tot.unpriced })}
         </p>
-      </div>
+        </div>
+      </Card>
     </>
   );
 }

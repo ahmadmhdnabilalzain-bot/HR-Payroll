@@ -84,6 +84,22 @@ button.month {
   gap: var(--space-2);
 }
 
+/* A section of the pack as a card: its title, then the body. */
+.card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.card .panel {
+  background: transparent;
+}
+
 .sectionTitle {
   margin: 0;
   color: var(--color-text-muted);

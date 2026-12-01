@@ -38,6 +38,7 @@ export function EmployerCostScreen() {
         { label: t("swReports.shGross"), end: true },
         { label: t("swReports.ecTitle"), end: true },
         { label: t("swReports.shTotal"), end: true }]}
-      rows={rows} csvName="employer-cost-2026-10.csv" note={k.caveat} />
+      rows={rows} csvName="employer-cost-2026-10.csv" note={k.caveat}
+      framed />
   );
 }

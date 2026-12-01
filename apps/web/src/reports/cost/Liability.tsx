@@ -41,6 +41,6 @@ export function GratuityLiabilityScreen() {
         { label: t("swReports.lbColNotCounted") },
         { label: t("swReports.gpColProvision"), end: true }]}
       rows={rows} bars={bars} csvName="gratuity-liability-2026-10-27.csv"
-      note={[g.basis, ...left].join(" ")} />
+      note={[g.basis, ...left].join(" ")} framed />
   );
 }

@@ -1,32 +1,36 @@
 import type { ReactNode } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { rowClick } from "../../ui/rowClick";
+import { Card } from "../../ui/kit";
 import type { IssueWords } from "./model";
 import s from "./dash.module.css";
 
 /**
- * A white panel with a 17 px title and an optional quiet note. With an
- * `href` the title is the link (the keyboard path) and a press
- * anywhere else on the panel (the note, a chart, the space between
- * its rows) opens the same page; rows and bars inside keep their own.
+ * A panel (Visual v2): a flat kit Card with a 17 px title and an
+ * optional quiet note. With an `href` the title is the link (the
+ * keyboard path) and a press anywhere else on the panel (the note, a
+ * chart, the space between its rows) opens the same page; rows and
+ * bars inside keep their own.
  */
 export function Panel(p: { id: string; title: string; note?: string;
   children: ReactNode; wide?: boolean;
   /** The page behind the panel: the title opens it. */
   href?: string }) {
   return (
-    <section className={s.panel} aria-labelledby={p.id} data-reveal-part=""
-      onClick={rowClick(p.href)} data-href={p.href}
-      style={p.wide === true ? { gridColumn: "1 / -1" } : undefined}>
-      <div className={s.panelHead}>
-        <h2 id={p.id} className={s.panelTitle}>
-          {p.href === undefined ? p.title
-            : <a className={s.panelLink} href={p.href}>{p.title}</a>}
-        </h2>
-        {p.note !== undefined && <p className={s.panelNote}>{p.note}</p>}
+    <Card as="section" variant="flat" pad="md" labelledBy={p.id}
+      className={p.wide === true ? s.wide : undefined}>
+      <div className={s.panelBody} data-reveal-part=""
+        onClick={rowClick(p.href)} data-href={p.href}>
+        <div className={s.panelHead}>
+          <h2 id={p.id} className={s.panelTitle}>
+            {p.href === undefined ? p.title
+              : <a className={s.panelLink} href={p.href}>{p.title}</a>}
+          </h2>
+          {p.note !== undefined && <p className={s.panelNote}>{p.note}</p>}
+        </div>
+        {p.children}
       </div>
-      {p.children}
-    </section>
+    </Card>
   );
 }
 

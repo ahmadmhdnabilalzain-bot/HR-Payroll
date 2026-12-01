@@ -16,6 +16,8 @@ import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit";
 import { useMaskText } from "../../ui/mask";
 import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
@@ -57,6 +59,9 @@ export function CompensationScreen() {
   const codeOf = (r: Row): "signed" | "proposed" | "none" | "can" =>
     r.signed !== null ? "signed" : r.proposal !== null ? "proposed"
       : r.noneReason !== null ? "none" : "can";
+  const toneOf = (c: ReturnType<typeof codeOf>): KitTone =>
+    c === "signed" ? "positive" : c === "proposed" ? "info"
+      : c === "can" ? "accent" : "neutral";
   const statusOf = (r: Row): string => {
     const c = codeOf(r);
     return c === "signed" ? t("swReports.cpStSigned")
@@ -119,6 +124,8 @@ export function CompensationScreen() {
       {live.length === 0 ? t("swReports.cpNothing")
         : t("swReports.cpSignOffN", { count: live.length })}</button>
   ) : null;
+  const hasNotes = m.left.length > 0 || state.planBatches.length > 0 ||
+    (isHr && live.length > 0);
   const options = [0, 1, 2, 3].filter((n) => n === 0 ||
     canPropose.some((r) => r.allowedSteps >= n));
   if (sheet) {
@@ -163,8 +170,8 @@ export function CompensationScreen() {
                 : <Money value={stepFils(m.step, n)} size="sm" />;
             } },
           { key: "st", label: t("swReports.shStatus"), render: (r) => (
-            <span><span className={s.dot} aria-hidden="true" />
-              {statusOf(r)}</span>) },
+            <StatusChip tone={toneOf(codeOf(r))} quiet>
+              {statusOf(r)}</StatusChip>) },
         ]}
         empty={t("swReports.cpEmpty")}
         pdf={(shown): PdfDoc => ({ kind: "report", landscape: true,
@@ -188,12 +195,12 @@ export function CompensationScreen() {
                 { fils: x.pool }]) } }] })}
         actions={<>{primary}<SheetToggle on={false}
           onChange={setSheet} /></>} />
-      <div className={s.wrap}>
+      <Card as="section" pad="md" className={s.block}>
+        <SectionHeader level={3} title={t("swReports.cpPoolsCaption",
+          { step: money(m.step) })} />
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.cpPools")}>
         <table className={s.pools}>
-          <caption className={s.basis}>{t("swReports.cpPoolsCaption",
-            { step: money(m.step) })}</caption>
           <thead>
             <tr>
               <th scope="col">{t("swReports.shDepartment")}</th>
@@ -228,6 +235,10 @@ export function CompensationScreen() {
         </table>
         </div>
         <p className={s.basis}>{maskText(m.basis)}</p>
+      </Card>
+      {hasNotes && (
+      <Card as="section" pad="md" className={s.block}>
+        <div className={s.notes}>
         {m.left.map((l) => (
           <p key={l.name} className={s.basis}>
             {t("swReports.cpNotInPlan", { name: l.name,
@@ -248,7 +259,9 @@ export function CompensationScreen() {
               total: plusOf(live, m.step, plus) })}
           </p>
         )}
-      </div>
+        </div>
+      </Card>
+      )}
       {open && (
         <ApprovalForm key={Object.keys(state.planProposals).length} open
           title={t("swReports.cpPropose")} maker={mc.maker}

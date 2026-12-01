@@ -23,7 +23,7 @@ export function Overtime() {
     t("swReports.otWho", { name: l.name, hours: hours(l.minutes),
       amount: m(l.amount) }));
   return (
-    <ReportPage crumbs={crumbs}
+    <ReportPage framed crumbs={crumbs}
       title={t("swReports.otTitle")}
       period={t("swReports.otPeriod", { from: src.months[0]!.label,
         to: src.months.at(-1)!.label })}

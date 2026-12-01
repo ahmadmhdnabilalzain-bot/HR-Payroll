@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useMakerChecker } from "../../demo/makerChecker";
 import b from "../../ui/button.module.css";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { Empty } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { cleanShare } from "./state";
@@ -34,6 +35,9 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
   const list = visibleViews(state.rbuilder.views, viewer, mc.makerId);
   const [typed, setTyped] = useState<string | null>(null);
   const name = typed ?? viewName(p.def, p.dataset, lang);
+  const owner = (v: SavedReport): boolean => {
+    try { data.employee(v.by); return true; } catch { return false; }
+  };
   const ownerOf = (v: SavedReport): string => {
     try { return data.employee(v.by).name[lang]; }
     catch { return seatWord(v.role); }
@@ -73,8 +77,8 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
   };
 
   return (
-    <section className={s.panel} aria-label={w("title")}>
-      <h2 className={s.head}>{w("title")}</h2>
+    <Card as="section" labelledBy="rb-views-title">
+      <SectionHeader id="rb-views-title" level={2} title={w("title")} />
       <div className={s.saveRow}>
         <label className={s.field}>
           <span className={s.label}>{w("nameLabel")}</span>
@@ -91,6 +95,7 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
           return (
             <li key={v.id} className={s.item}>
               <div className={s.top}>
+                {owner(v) && <Avatar id={v.by} name={ownerOf(v)} size={32} />}
                 <strong>{v.name}</strong>
                 <span className={s.muted}>
                   {mine ? w("mine") : w("sharedBy", { who: ownerOf(v) })}
@@ -126,6 +131,6 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
           );
         })}
       </ul>
-    </section>
+    </Card>
   );
 }

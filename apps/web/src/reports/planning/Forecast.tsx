@@ -40,6 +40,6 @@ export function ForecastScreen() {
         { label: t("swReports.shOverUnder"), end: true },
         { label: t("swReports.fcColChanges") }]}
       rows={rows} csvName="payroll-forecast-2026.csv"
-      note={b.forecastNote + " " + b.basis} />
+      note={b.forecastNote + " " + b.basis} framed />
   );
 }

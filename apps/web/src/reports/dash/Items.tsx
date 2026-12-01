@@ -1,6 +1,7 @@
 import { isBlocking, openIssues } from "../../demo/derive";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Avatar, StatusChip } from "../../ui/kit";
 import { useMaskText } from "../../ui/mask";
 import { itemHref } from "./itemSeam";
 import s from "./dash.module.css";
@@ -8,8 +9,8 @@ import s from "./dash.module.css";
 /**
  * Before sign-off, item by item: every open problem as a link to the
  * page where it is dealt with (the item page once it lands; the pay
- * run's Fix step until then), with what it is and a state word: stops
- * pay first, then the checks.
+ * run's Fix step until then), with what it is and a status chip:
+ * stops pay first, then the checks. A person's item has their avatar.
  */
 export function BeforeSignOffItems() {
   const { lang, t } = useLocale();
@@ -23,9 +24,15 @@ export function BeforeSignOffItems() {
     <ul className={s.items} aria-label={t("swReports.itAria")}>
       {list.map((i) => {
         const stops = isBlocking(i);
+        const person = i.employeeId === null ? undefined
+          : data.employee(i.employeeId);
         return (
           <li key={i.id}>
-            <a className={s.item} href={itemHref("issue", i.id)}>
+            <a className={s.item} href={itemHref("issue", i.id)}
+              data-person={person === undefined ? undefined : ""}>
+              {person !== undefined && (
+                <Avatar id={person.id} name={person.name[lang]} size={32} />
+              )}
               <span className={s.itemText}>
                 <span className={s.itemTitle}>
                   {i.employeeId === null ? i.title[lang]
@@ -33,9 +40,9 @@ export function BeforeSignOffItems() {
                       i.title[lang]}</span>
                 <span className={s.itemMeta}>{mask(i.reason[lang])}</span>
               </span>
-              <span className={s.state} data-tone={stops ? "bad" : "warn"}>
+              <StatusChip tone={stops ? "critical" : "attention"}>
                 {stops ? t("swReports.itStopsPay")
-                  : t("swReports.acStatusToCheck")}</span>
+                  : t("swReports.acStatusToCheck")}</StatusChip>
             </a>
           </li>
         );
