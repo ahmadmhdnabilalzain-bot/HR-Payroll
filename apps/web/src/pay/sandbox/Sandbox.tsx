@@ -20,6 +20,7 @@ import { actorOf } from "../../setup/rules/actor";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead, ReportPage, type Cell } from "../../ui/templates";
 import { useListFlip } from "../../ui/templates/listEnter";
 import m from "../../ui/templates/motion.module.css";
@@ -79,8 +80,9 @@ export function Sandbox() {
   const plansHost = useRef<HTMLDivElement>(null);
   useListFlip(plansHost, state.sandboxPlans.map((p) => p.id));
   const plans = (
-    <section className={s.plans} aria-labelledby="sb-plans">
-      <h2 id="sb-plans">{t("swPay.sbxPlans")}</h2>
+    <Card as="section" labelledBy="sb-plans" className={s.plans}>
+      <SectionHeader level={2} id="sb-plans"
+        title={t("swPay.sbxPlans")} />
       <div className={m.host} ref={plansHost}>
       {state.sandboxPlans.length === 0 ? (
         <p className={s.muted}>{t("swPay.sbxNoneSaved")}</p>
@@ -107,10 +109,11 @@ export function Sandbox() {
         </ul>
       )}
       </div>
-    </section>
+    </Card>
   );
 
   const picker = (
+    <Card pad="md">
     <form className={s.picker} aria-label={t("swPay.sbxDraftChange")}
       onSubmit={(e) => e.preventDefault()}>
       {draft === null ? (
@@ -185,6 +188,7 @@ export function Sandbox() {
       )}
       {problem !== null && <p className={s.error} role="alert">{problem}</p>}
     </form>
+    </Card>
   );
 
   if (draft === null || result === null) {

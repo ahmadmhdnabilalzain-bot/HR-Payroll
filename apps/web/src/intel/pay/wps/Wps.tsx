@@ -6,6 +6,7 @@ import { useLocale } from "../../../i18n/LocaleProvider";
 import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
+import { Card, SectionHeader } from "../../../ui/kit";
 import { useMaskText } from "../../../ui/mask";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
@@ -111,9 +112,9 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
   const { t } = useLocale();
   const [text, setText] = useState("");
   return (
-    <section className={s.card} aria-labelledby="ip-wps-src">
-      <h2 className={s.cardTitle} id="ip-wps-src">
-        {t("swIntelPay.wpsChecking")}</h2>
+    <Card as="section" labelledBy="ip-wps-src" pad="md">
+      <SectionHeader level={2} id="ip-wps-src"
+        title={t("swIntelPay.wpsChecking")} />
       <p className={s.muted}>{p.pasted !== null
         ? t("swIntelPay.wpsPasted") : p.v.sample
           ? t("swIntelPay.wpsSampleNote") : t("swIntelPay.wpsMonthNote")}</p>
@@ -139,7 +140,7 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
         {p.pasted === null ? null : <Btn label={t("swIntelPay.wpsClear")}
           onClick={() => { p.setPasted(null); setText(""); }} />}
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -156,7 +157,7 @@ function Fix(p: { p: FixProposal; who: string; act: boolean }) {
       : /^\d+(\.\d+)?$/.test(x.current) ? mask(`AED ${x.current}`)
         : x.current;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{x.plain}</h3>
         <Chip>{t("swIntelPay.wpsWhoLine", { who: p.who, line: x.line })}</Chip>
@@ -178,7 +179,7 @@ function Fix(p: { p: FixProposal; who: string; act: boolean }) {
                   choice: c.value }, "Fix applied to the copy")} />
             </li>))}
         </ul>)}
-    </li>
+    </Card>
   );
 }
 
@@ -198,7 +199,7 @@ function Notes(p: { v: WpsView; act: boolean }) {
       lede={t("swIntelPay.wpsNotesLede", { bank: payrollBank() })}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
-          <li key={b.id} className={s.card}>
+          <Card key={b.id} as="li" variant="flat" pad="md">
             <h3 className={s.cardTitle}>{b.bank}</h3>
             <ul className={s.list}>
               {b.notes.map((n) => (
@@ -215,7 +216,7 @@ function Notes(p: { v: WpsView; act: boolean }) {
                         value: n.check.value })}</span></span>
                 </li>))}
             </ul>
-          </li>))}
+          </Card>))}
       </ul>
       {p.act ? (
         <div className={s.form}>

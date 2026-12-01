@@ -3,6 +3,7 @@ import { Suspense, useState } from "react";
 import { dueMonths, fils } from "@payroll/engine";
 import { ExplainLink } from "../../components/explain/Explain";
 import { hrefOf } from "../../demo/route";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { elementExplanation, monthOf, scheduleOf } from "./calc";
 import { Amt, Page } from "./bits";
@@ -75,6 +76,7 @@ export function ElementPage(p: { o: El; id: string }) {
   return (
     <Page title={`${r.id}: ${r.label}`}>
       <p><a href={hrefOf("payelements")}>{o.say("act.back")}</a></p>
+      <Card pad="md">
       <dl className={s.dl}>
         <dt>{o.say("page.person")}</dt><dd>{o.name(r.employeeId)}</dd>
         <dt>{o.say("page.kind")}</dt><dd>{o.say(`kind.${r.kind}`)}</dd>
@@ -89,6 +91,7 @@ export function ElementPage(p: { o: El; id: string }) {
         <dd>{r.ended === null ? o.say("st.active")
           : o.say("st.ended", { month: o.month(r.ended.month) })}</dd>
       </dl>
+      </Card>
       <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
         <NextOf o={o} r={r} />
       </Suspense>
@@ -101,7 +104,7 @@ export function ElementPage(p: { o: El; id: string }) {
         </>)}
       {r.ended !== null && <p className={s.muted}>
         {o.say("form.endedNote")}</p>}
-      <h2 className={s.h2}>{o.say("page.history")}</h2>
+      <SectionHeader level={2} title={o.say("page.history")} />
       <ul className={s.rows}>
         <li className={s.muted}>{o.say("page.created", {
           name: o.who(r.created.by), date: o.day(r.created.on) })}</li>

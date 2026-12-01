@@ -5,9 +5,11 @@ import { payApprovals, payApprovalHref } from "../payfx/decisions";
 import { KIND_WORD } from "../payfx/notices";
 import { Money } from "../ui/Money";
 import { Empty, Guide, PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { RowLink } from "../ui/RowLink";
 import { hrefOf } from "../demo/route";
 import { dayMonth, whoIs } from "./derive";
+import g from "./v2Group.module.css";
 import s from "./pay.module.css";
 
 /**
@@ -36,52 +38,67 @@ export function GmList() {
             way={{ label: t("payfx.gmGuideWay"),
               href: hrefOf("pay-run") }} />
         </div>
-      ) : (<>
-      <section aria-labelledby="gm-req">
-        <h2 id="gm-req" className={s.sectionTitle}>
-          {t("payfx.gmRequests")}</h2>
-        {waiting.length === 0 ? (
-          <div data-testid="gm-requests-none">
-            <Empty compact title={t("payfx.gmRequestsNone")} /></div>
-        ) : (
-          <ul className={s.list} data-testid="gm-requests">
-            {waiting.map((a) => (
-              <li key={a.id}>
-                <RowLink href={payApprovalHref(a.subjectId)}>
-                  <span>{lang === "ar" ? a.title.ar : a.title.en}</span>
-                  <span className={s.note}>{whoIs(data, a.makerId)}, {
-                    dayMonth(a.requestedOn, lang)}</span>
-                  {a.amountFils !== null && (
-                    <Money value={a.amountFils} size="sm" />)}
-                </RowLink>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <section aria-labelledby="gm-notes">
-        <h2 id="gm-notes" className={s.sectionTitle}>
-          {t("payfx.gmNotices")}</h2>
-        {notes.length === 0 ? (
-          <div data-testid="gm-notes-none">
-            <Empty compact title={t("payfx.gmNoticesNone")} /></div>
-        ) : (
-          <ul className={s.list} data-testid="gm-notes">
-            {notes.map((n) => (
-              <li key={n.id}>
-                <RowLink href={n.href} onActivate={() => dispatch({
-                  type: "pay-notice-read", id: n.id })}>
-                  <span>{t(KIND_WORD[n.kind])}: {n.subject}</span>
-                  <span className={s.note}>{t("payfx.noticeFrom", {
-                    name: whoIs(data, n.by),
-                    date: dayMonth(n.on, lang) })}: {n.note}</span>
-                </RowLink>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      </>)}
+      ) : (
+        <div className={g.grid}>
+          <Card as="section" labelledBy="gm-req" className={g.half}>
+            <SectionHeader level={2} id="gm-req"
+              title={t("payfx.gmRequests")} />
+            {waiting.length === 0 ? (
+              <div data-testid="gm-requests-none">
+                <Empty compact title={t("payfx.gmRequestsNone")} /></div>
+            ) : (
+              <ul className={g.list} data-testid="gm-requests">
+                {waiting.map((a) => (
+                  <li key={a.id}>
+                    <RowLink href={payApprovalHref(a.subjectId)}>
+                      <span className={g.rowBody}>
+                        <Avatar id={a.makerId} size={32}
+                          name={data.employee(a.makerId).name.en} />
+                        <span className={g.rowText}>
+                          <span>{lang === "ar" ? a.title.ar : a.title.en}
+                          </span>
+                          <span className={g.note}>{whoIs(data, a.makerId)},
+                            {" "}{dayMonth(a.requestedOn, lang)}</span>
+                        </span>
+                        {a.amountFils !== null && (
+                          <Money value={a.amountFils} size="sm" />)}
+                      </span>
+                    </RowLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+          <Card as="section" labelledBy="gm-notes" className={g.half}>
+            <SectionHeader level={2} id="gm-notes"
+              title={t("payfx.gmNotices")} />
+            {notes.length === 0 ? (
+              <div data-testid="gm-notes-none">
+                <Empty compact title={t("payfx.gmNoticesNone")} /></div>
+            ) : (
+              <ul className={g.list} data-testid="gm-notes">
+                {notes.map((n) => (
+                  <li key={n.id}>
+                    <RowLink href={n.href} onActivate={() => dispatch({
+                      type: "pay-notice-read", id: n.id })}>
+                      <span className={g.rowBody}>
+                        <Avatar id={n.by} size={32}
+                          name={data.employee(n.by).name.en} />
+                        <span className={g.rowText}>
+                          <span>{t(KIND_WORD[n.kind])}: {n.subject}</span>
+                          <span className={g.note}>{t("payfx.noticeFrom", {
+                            name: whoIs(data, n.by),
+                            date: dayMonth(n.on, lang) })}: {n.note}</span>
+                        </span>
+                      </span>
+                    </RowLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      )}
       <PageFoot />
     </div>
   );

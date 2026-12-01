@@ -72,7 +72,7 @@
 .step {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1);
+  gap: var(--space-5);
 }
 
 /* The step's title on the page title token (PageHead's 28/34, 22/28
@@ -1497,4 +1497,53 @@
   font-weight: 500;
   line-height: 28px;
   letter-spacing: -0.2px;
+}
+
+/*
+ * Visual v2 (ReviewStep): the totals sit in one card on a 12-column
+ * grid; each total is an inset tile; each list is a card of its own.
+ */
+.totalsCard {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.totals .total {
+  grid-column: span 2;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
+}
+
+.totals .totalLead {
+  grid-column: span 6;
+}
+
+.blockCard {
+  margin-block-start: 0;
+}
+
+.nested {
+  margin-block-start: var(--space-4);
+}
+
+.inCard {
+  border-block-start: 0;
+}
+
+@media (max-width: 760px) {
+  .totals .total {
+    grid-column: auto;
+  }
+
+  .totals .totalLead {
+    grid-column: 1 / -1;
+  }
 }

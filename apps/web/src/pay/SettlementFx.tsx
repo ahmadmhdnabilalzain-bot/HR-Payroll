@@ -7,8 +7,10 @@ import { leaverFx, settledNet, unrecovered, type LeaverFx } from
   "../payfx/leaver";
 import { loadPayFx, payfxIfLoaded } from "../payfx/load";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader } from "../ui/kit";
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
+import g from "./v2Group.module.css";
 import s from "./pay.module.css";
 
 /**
@@ -53,36 +55,40 @@ export function SettlementFx(p: { employeeId: string; total: Fils }) {
   return (
     <>
       {hold !== undefined && (
-        <p className={s.note} role="status" data-testid="settlement-hold">
-          <strong>{t("payfx.settleHold")}. </strong>
-          {t("payfx.settleHoldNote", { reason: hold.reason,
-            who: whoIs(data, hold.by), date: dayMonth(hold.on, lang) })}
-        </p>
+        <Card tone="attention" variant="tinted" pad="md">
+          <p className={g.note} role="status" data-testid="settlement-hold">
+            <strong>{t("payfx.settleHold")}. </strong>
+            {t("payfx.settleHoldNote", { reason: hold.reason,
+              who: whoIs(data, hold.by), date: dayMonth(hold.on, lang) })}
+          </p>
+        </Card>
       )}
       {fx.lines.length > 0 && (
         <section aria-labelledby="settle-fx" data-testid="leaver-fx">
-          <h3 id="settle-fx" className={s.sectionTitle}>
-            {t("payfx.settleFxHead")}</h3>
-          <ul className={s.list}>
-            {fx.lines.map((l) => (
-              <li key={l.id} className={s.row}>
-                <span className={s.rowText}>{l.label}</span>
-                <span className={s.rowEnd}>
-                  <Money value={l.amount} size="sm" /></span>
+          <Card as="div" pad="md">
+            <SectionHeader level={3} id="settle-fx"
+              title={t("payfx.settleFxHead")} />
+            <ul className={g.list}>
+              {fx.lines.map((l) => (
+                <li key={l.id} className={g.row}>
+                  <span className={g.rowText}>{l.label}</span>
+                  <span className={g.rowEnd}>
+                    <Money value={l.amount} size="sm" /></span>
+                </li>
+              ))}
+              <li className={g.row}>
+                <span className={g.rowText}>
+                  <strong>{t("payfx.settleFxNet")}</strong></span>
+                <span className={g.rowEnd} data-testid="leaver-net">
+                  <Money value={settledNet(p.total, fx)} size="md" /></span>
               </li>
-            ))}
-            <li className={s.row}>
-              <span className={s.rowText}>
-                <strong>{t("payfx.settleFxNet")}</strong></span>
-              <span className={s.rowEnd} data-testid="leaver-net">
-                <Money value={settledNet(p.total, fx)} size="md" /></span>
-            </li>
-          </ul>
-          {unrecovered(p.total, fx) > 0n && (
-            <p className={s.note} data-testid="leaver-owed">
-              {t("payfx.settleFxOwed")}{" "}
-              <Money value={unrecovered(p.total, fx)} size="sm" /></p>
-          )}
+            </ul>
+            {unrecovered(p.total, fx) > 0n && (
+              <p className={g.note} data-testid="leaver-owed">
+                {t("payfx.settleFxOwed")}{" "}
+                <Money value={unrecovered(p.total, fx)} size="sm" /></p>
+            )}
+          </Card>
         </section>
       )}
     </>

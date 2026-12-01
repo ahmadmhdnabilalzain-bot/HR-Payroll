@@ -58,8 +58,10 @@ function Overview(p: { period: ReconPeriod }) {
         actions={r.loaded === null ? undefined
           : <ReconDownloads period={p.period} />} />
       <Periods period={p.period} />
-      <Summary period={p.period} />
-      <Tie period={p.period} />
+      <div className={s.halves}>
+        <Summary period={p.period} />
+        <Tie period={p.period} />
+      </div>
       {p.period === CURRENT && <ReconLedger />}
       <LoadStep period={p.period} />
       <Exceptions period={p.period} />

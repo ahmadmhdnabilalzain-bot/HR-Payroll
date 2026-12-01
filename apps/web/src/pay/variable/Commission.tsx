@@ -11,11 +11,11 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { StatusChip, type KitTone } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import {
   FilterList,
   RecordTabs,
-  StatusPill,
   type StatusTone,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
@@ -36,6 +36,10 @@ export const COMMISSION_WORD: Record<CommissionStatus, MessageKey> = {
 };
 const TONE: Record<CommissionStatus, StatusTone> = {
   open: "neutral", waiting: "warn", signed: "done", declined: "neutral",
+};
+const KIT_TONE: Record<CommissionStatus, KitTone> = {
+  open: "neutral", waiting: "attention", signed: "positive",
+  declined: "neutral",
 };
 
 /** P66: this month's statements; HR prepares, the GM signs off. */
@@ -100,8 +104,8 @@ export function CommissionStatements() {
     <FilterList title={t("swPay.comTitle")}
       lede={t("swPay.comLede", { month: plan.monthText,
         paidWith: plan.paidWith })}
-      meta={<span><StatusPill tone={TONE[st]}>{t(COMMISSION_WORD[st])}
-      </StatusPill> <span className={s.muted}>{line}</span></span>}
+      meta={<span><StatusChip tone={KIT_TONE[st]}>{t(COMMISSION_WORD[st])}
+      </StatusChip> <span className={s.muted}>{line}</span></span>}
       rows={plan.statements} rowKey={(x) => x.employeeId}
       searchText={(x) => `${x.name} ${x.jobText}`} summary={[]}
       rowHref={(x) => hrefOf("pay-run", "commission", x.employeeId)}

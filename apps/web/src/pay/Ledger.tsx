@@ -5,9 +5,11 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Avatar } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { FilterList } from "../ui/templates";
 import { usePay } from "./load";
+import p from "./person.module.css";
 import s from "./pay.module.css";
 import type { DeductionLine } from "./types";
 
@@ -28,7 +30,11 @@ export function Deductions() {
         { id: "now", label: latest, match: (d) => d.month === latest },
       ]}
       columns={[
-        { key: "who", label: t("swPay.shPerson"), render: (d) => d.name },
+        { key: "who", label: t("swPay.shPerson"), render: (d) => (
+          <span className={p.person}>
+            <Avatar id={d.employeeId} name={d.name} size={32} />
+            {d.name}
+          </span>) },
         { key: "what", label: t("swPay.ledColDeduction"),
           render: (d) => d.label },
         { key: "m", label: t("swPay.shMonth"), render: (d) => d.month },

@@ -6,8 +6,10 @@ import { useRunDetail } from "../../demo/useRunDetail";
 import { DecideFirst, usePayImpact } from "../../absence/PayImpact";
 import { formatList } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card } from "../../ui/kit";
 import b from "../../ui/button.module.css";
 import { FilterList } from "../../ui/templates";
+import s from "./gate.module.css";
 import { waitingOf } from "../derive";
 import { usePay } from "../load";
 import { Status } from "../parts";
@@ -55,6 +57,7 @@ export function Checks() {
         <RedFlag big>{t("flags.checkStop", { n: blocked.length })}</RedFlag>
         <p className={fl.note}>{blocked.join(", ")}. {policy}</p>
       </div>)}
+    <Card pad="none" className={s.tableCard}>
     <FilterList title={t("swPay.chkTitle")}
       lede={stops === 0 ? t("swPay.chkLedeOk")
         : t("swPay.chkLedeStop", { stops, total: checks.length })}
@@ -79,6 +82,7 @@ export function Checks() {
         { key: "detail", label: t("swPay.chkFound"), render: (c) => c.detail },
       ]}
       empty={t("swPay.chkEmpty")} />
+    </Card>
     </>
   );
 }

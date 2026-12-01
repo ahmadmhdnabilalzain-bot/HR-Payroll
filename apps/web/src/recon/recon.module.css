@@ -40,8 +40,25 @@
   display: grid;
   gap: var(--space-4);
   padding: var(--space-5);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--elev-1);
+  min-inline-size: 0;
+}
+
+/* Summary and Tie side by side on a desktop, one card under the other
+ * on a phone (a 12-column grid with 24 px gutters). */
+.halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cardHead {
@@ -126,10 +143,15 @@
 .list {
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   list-style: none;
   overflow: hidden;
+}
+
+/* A list inside a card sits on the card, not on a second surface. */
+.stack > .list {
+  background: transparent;
 }
 
 .item {
@@ -137,6 +159,7 @@
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: var(--space-4);
   align-items: center;
+  min-block-size: 44px;
   padding: var(--space-3) var(--space-4);
 }
 
@@ -207,14 +230,28 @@
 }
 
 .scroll {
-  overflow-x: auto;
-  border-radius: var(--radius-panel);
+  overflow: auto;
+  max-block-size: 60vh;
+  border-radius: var(--radius-control);
   background: var(--color-surface);
+}
+
+/* The table's header stays in view while its rows scroll. */
+.scroll thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface-2);
 }
 
 .stack {
   display: grid;
   gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
+  min-inline-size: 0;
 }
 
 .draft {

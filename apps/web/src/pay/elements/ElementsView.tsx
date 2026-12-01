@@ -4,6 +4,7 @@ import { fils, type Fils } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
 import type { ViewProps } from "../../kernel/ui";
 import { Money } from "../../ui/Money";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { addOf, dueIn, elementExplanation, restructureOf, scheduleOf }
   from "./calc";
 import { ContribPage } from "./ContribPage";
@@ -44,7 +45,9 @@ function NextRun(p: { o: El }) {
           return (
             <li key={id} className={s.row}>
               <span className={s.rowMain}>
-                <span>{o.name(id)}</span>
+                <span className={s.person}>
+                  <Avatar id={id} name={o.name(id)} size={32} />
+                  {o.name(id)}</span>
                 {mine.map((d) => (
                   <span key={d.rec.id} className={s.total}>
                     <a href={hrefOf("payelements", d.rec.id)}>
@@ -97,7 +100,9 @@ function Row(p: { o: El; r: PayElementRec }) {
     <li className={s.row}>
       <span className={s.rowMain}>
         <a href={hrefOf("payelements", r.id)}>{r.id}: {r.label}</a>
-        <span className={s.muted}>{o.name(r.employeeId)}</span>
+        <span className={`${s.person} ${s.muted}`}>
+          <Avatar id={r.employeeId} name={o.name(r.employeeId)} size={32} />
+          {o.name(r.employeeId)}</span>
         <span className={s.muted}>{o.say(`kind.${r.kind}`)}. {
           scheduleOf(o.say, r, o.month)}</span>
       </span>
@@ -137,12 +142,15 @@ function List(p: { o: El }) {
           <ul className={s.rows}>
             {items.map((r) => <Row key={r.id} o={o} r={r} />)}
           </ul>)}
-      <h2 className={s.h2}>{o.say("set.title")}</h2>
-      {on ? (
-        <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
-          <NextRun o={o} />
-        </Suspense>
-      ) : <p className={s.muted}>{o.say("next.off")}</p>}
+      <Card as="section" labelledBy="el-next-title">
+        <SectionHeader level={2} id="el-next-title"
+          title={o.say("set.title")} />
+        {on ? (
+          <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
+            <NextRun o={o} />
+          </Suspense>
+        ) : <p className={s.muted}>{o.say("next.off")}</p>}
+      </Card>
     </Page>
   );
 }
