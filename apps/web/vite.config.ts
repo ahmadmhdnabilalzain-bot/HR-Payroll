@@ -9,6 +9,8 @@ import { defineConfig } from "vite";
  * whole gratuity code) stay out of chunks that do not import it.
  */
 const PURE_PACKAGES = /[\\/]packages[\\/](engine|wps|contract)[\\/]/;
+const REACT_PACKAGES =
+  /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/;
 
 /**
  * src/payrun/serverResult.ts reads the server's pay-run maths straight
@@ -58,6 +60,12 @@ export default defineConfig({
     rollupOptions: {
       treeshake: {
         moduleSideEffects: (id: string) => !PURE_PACKAGES.test(id),
+      },
+      output: {
+        /* React changes rarely: its own hashed file, so a redeploy of
+         * the app code does not make the browser fetch it again. */
+        manualChunks: (id: string) =>
+          REACT_PACKAGES.test(id) ? "react-vendor" : undefined,
       },
     },
   },

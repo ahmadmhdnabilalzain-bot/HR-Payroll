@@ -1,9 +1,12 @@
 import { loadReportsSource } from "../reports/load";
 import { loadRunSource } from "./data/run-load";
+import { loadTimeSource } from "./data/time-load";
 import { loadLiveExplain } from "./live-explain-load";
-// The pay run's screen is a lazy chunk too: fetched with the data on
-// intent, so the page is drawn in the frame the link is pressed.
-const loadPayRunView = (): unknown => import("../payrun/PayRun");
+import { VIEWS } from "../views";
+import type { Preloadable } from "../kernel/lazy";
+/** A section's lazy screen, loaded ahead (no-op for other screens). */
+const preloadView = (section: "pay-run"): Promise<void> | undefined =>
+  (VIEWS[section] as Partial<Preloadable> | undefined)?.preload?.();
 
 /**
  * Chunks a first click would otherwise wait for. A report or the pay
@@ -19,13 +22,18 @@ const loadPayRunView = (): unknown => import("../payrun/PayRun");
  *   or the pay run loads what it needs at once.
  * Each loader runs once (the loaders cache their promise).
  */
+// The Time data feeds the bell and the navigation counts from the first
+// screen, so it loads with the idle chain (it is a lazy chunk).
 const IDLE: (() => unknown)[] = [loadLiveExplain, loadReportsSource,
+  loadTimeSource,
+  () => preloadView("pay-run"),
   // The run as first opened (no IBANs entered yet), worked out once.
   () => loadRunSource().then((x) => x.at({}))];
 
 const LINKS: { prefix: string; load: (() => unknown)[] }[] = [
   { prefix: "#/reports", load: [loadReportsSource, loadLiveExplain] },
-  { prefix: "#/pay-run", load: [loadLiveExplain, loadPayRunView] },
+  { prefix: "#/pay-run", load: [loadLiveExplain,
+    () => preloadView("pay-run")] },
 ];
 
 type Idle = (cb: () => void, o?: { timeout: number }) => number;

@@ -94,6 +94,9 @@ for (const [role, name] of ROLES) {
     const rows = page.locator("main a[data-row]");
     await expect(page.locator("main li[data-key]:not(:has(a[href]))"))
       .toHaveCount(0);
+    // The page's code may still be arriving (a lazy screen): wait for
+    // its first row before counting them.
+    await expect(rows.first()).toBeVisible();
     const m = await rows.count();
     expect(m).toBeGreaterThan(0);
     for (let i = 0; i < m; i += 1) {

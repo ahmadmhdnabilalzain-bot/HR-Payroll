@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, screen }
+import { act, cleanup, fireEvent, render, screen }
   from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { loadTimeSource } from "../../src/demo/data/time-load";
 import { DemoProvider, useDemo } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ToastProvider } from "../../src/ui/Toast";
@@ -96,6 +97,7 @@ describe("who is shut out", () => {
     expect(screen.queryByTestId("warn-person-none")).toBeNull();
   });
   it("HR sees the rules-off line on a fresh list", async () => {
+    await act(async () => { await loadTimeSource(); });
     page("hr", []);
     expect((await screen.findByTestId("warn-none")).textContent)
       .toContain("All rules are off");

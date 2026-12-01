@@ -1,7 +1,9 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor }
+  from "@testing-library/react";
 import { useEffect, useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
+import { loadTimeSource } from "../../src/demo/data/time-load";
 import type { OpsSector } from "../../src/demo/intel-ops-state";
 import { DemoProvider, INITIAL, useDemo } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
@@ -102,6 +104,11 @@ describe("a module that is off leaves no entry and no page", () => {
 
 describe("three tenants render cleanly", () => {
   afterEach(cleanup);
+  // The ops page reads the time data with use(); let that chunk arrive
+  // before the first render so the heading is not waiting on a load.
+  beforeAll(async () => {
+    await act(async () => { await loadTimeSource(); });
+  });
   it("a bank shows its modules and no kit or housing link", async () => {
     show("bank");
     await screen.findByRole("heading", { name: "Insight and operations",

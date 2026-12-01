@@ -4,8 +4,7 @@ import { documentTitle } from "./brand";
 import { navigate, useRoute } from "./demo/route";
 import { useDemo, type Role } from "./demo/state";
 import { useLocale } from "./i18n/LocaleProvider";
-import { CommandPalette, usePaletteHotkeys, usePaletteRequests }
-  from "./shell/CommandPalette";
+import { usePaletteHotkeys, usePaletteRequests } from "./shell/paletteHooks";
 import type { CommandMode } from "./shell/commandBus";
 import { GroupTabs } from "./shell/GroupTabs";
 import { Rail } from "./shell/Rail";
@@ -64,10 +63,13 @@ const Welcome = lazy<ComponentType<OpeningProps>>(() =>
 export const OPENING_CAP_MS = 14000;
 /** The chairman's read-only board loads only for him. */
 const CompanyStatus = lazy(() => import("./shell/CompanyStatus"));
+const CommandPalette = lazy(() => import("./shell/CommandPalette")
+  .then((m) => ({ default: m.CommandPalette })));
 
 /** The demo shell: ribbon, slim top bar, one section, the palette. */
 export function App() {
   const { lang, t } = useLocale();
+  const paletteSeen = useRef(false);
   // A lazy page draws its own layout's skeleton while its code arrives;
   // the bars and the rail stay outside this boundary, so they work.
   const loading = <Loading label={t("kit.loading")} />;
@@ -132,9 +134,14 @@ export function App() {
   /* The one-tap phone clock: not where the clock itself is on screen. */
   const phoneClock = !(route.section === "me" && route.rest[0] === "clock")
     && !(route.section === "home" && state.role === "employee");
-  const paletteEl = (
-    <CommandPalette open={palette !== null} mode={palette ?? "go"}
-      onClose={() => setPalette(null)} />
+  // The palette's code loads on its first open; once opened it stays
+  // mounted, so its closing motion still runs.
+  if (palette !== null) paletteSeen.current = true;
+  const paletteEl = !paletteSeen.current ? null : (
+    <Suspense fallback={null}>
+      <CommandPalette open={palette !== null} mode={palette ?? "go"}
+        onClose={() => setPalette(null)} />
+    </Suspense>
   );
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
