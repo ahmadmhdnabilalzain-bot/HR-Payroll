@@ -17,15 +17,17 @@ export default defineModule({
   slices: () => [
     slice<SignInNetAction>({ id: "signInNet", initial: SIGNIN_NET_INITIAL,
       types: {
-        "signin-net-toggle": true, "signin-net-add": true, "signin-net-remove": true,
-        "signin-net-save": true, "signin-net-discard": true,
+        "signin-net-toggle": true, "signin-net-add": true,
+        "signin-net-remove": true, "signin-net-save": true,
+        "signin-net-discard": true,
       },
       reduce: reduceSignInNet }),
   ],
   audit: () => [
     audit<SignInNetAction>({
-      "signin-net-toggle": true, "signin-net-add": true, "signin-net-remove": true,
-      "signin-net-save": true, "signin-net-discard": true,
+      "signin-net-toggle": true, "signin-net-add": true,
+      "signin-net-remove": true, "signin-net-save": true,
+      "signin-net-discard": true,
     }, (a, c) => signInAudit(a, c)),
   ],
 });

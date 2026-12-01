@@ -18,6 +18,7 @@ import { SetupMigration } from "./migration/SetupMigration";
 import { SetupStructure } from "./structure/SetupStructure";
 import { SetupHome } from "./home/SetupHome";
 import { SmsCodeSetup } from "./security/SmsCodeSetup";
+import { SupportAccess } from "./security/SupportAccess";
 import { Templates } from "./signing/Templates";
 import { WhoSigns } from "./signing/WhoSigns";
 import { seatOf } from "../nav/seats";
@@ -64,6 +65,9 @@ function SetupArea(p: ViewProps) {
   if (p.rest[0] === "auditor") return <AuditorAccess />;
   if (p.rest[0] === "security" && p.rest[1] === "ip") {
     return <IpAllowList />;
+  }
+  if (p.rest[0] === "security" && p.rest[1] === "support") {
+    return <SupportAccess />;
   }
   if (p.rest[0] === "security") return <SmsCodeSetup />;
   if (p.rest[0] === "pro") return <SetupPro />;

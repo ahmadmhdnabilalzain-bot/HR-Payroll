@@ -88,5 +88,5 @@ const ar: Record<keyof typeof en, string> = {
     "موجود في القائمة التي حددتها تقنية المعلومات.",
 };
 
-export const IP_STRINGS = { en, ar } as const;
-export type IpStringKey = keyof typeof en;
+export const SIGNIN_STRINGS = { en, ar } as const;
+export type SignInStringKey = keyof typeof en;

@@ -19,7 +19,6 @@ const en = {
   errAlready: "This demo person is already linked to a different Emirates ID.",
   errInUse: "This Emirates ID is already linked to another demo person.",
   errUnavailable: "This browser cannot check the ID here. Try a secure page.",
-  linkedAs: "Linked as {masked}.",
   setupTitle: "UAE Pass sign-in",
   setupLede: "Adds a Sign in with UAE Pass button to the sign-in screen. " +
     "Off by default.",
@@ -45,7 +44,6 @@ const ar: Record<keyof typeof en, string> = {
   errAlready: "هذا الشخص التجريبي مرتبط برقم هوية إماراتية مختلف.",
   errInUse: "رقم الهوية الإماراتية هذا مرتبط بشخص تجريبي آخر.",
   errUnavailable: "لا يستطيع هذا المتصفح التحقق من الرقم هنا. جرّب صفحة آمنة.",
-  linkedAs: "تم الربط باسم {masked}.",
   setupTitle: "تسجيل الدخول بواسطة UAE Pass",
   setupLede: "يضيف زر تسجيل الدخول بواسطة UAE Pass إلى شاشة الدخول. " +
     "متوقف افتراضيًا.",

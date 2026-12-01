@@ -196,7 +196,8 @@ export function IpAllowList() {
             </button>
           </div>
           {demo && (
-            <div className={access.panel} aria-labelledby="signin-net-out-title">
+            <div className={access.panel}
+              aria-labelledby="signin-net-out-title">
               <div className={s.form}>
                 <h3 id="signin-net-out-title" className={access.blockTitle}>
                   {S.outsideTitle}

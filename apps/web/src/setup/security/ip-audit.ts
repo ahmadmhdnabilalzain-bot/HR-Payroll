@@ -7,7 +7,8 @@ import type { SignInNetAction } from "./ip-state";
  * did it and the network's name; never the range itself, and never
  * the words a person typed beyond that name.
  */
-export function signInAudit(a: SignInNetAction, c: AuditCtx): AuditAddition | null {
+export function signInAudit(a: SignInNetAction, c: AuditCtx)
+  : AuditAddition | null {
   const subject = { kind: "sign-in-networks", id: "company",
     label: "Sign-in networks" };
   switch (a.type) {

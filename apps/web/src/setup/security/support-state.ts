@@ -5,7 +5,7 @@ import type {
 } from "@payroll/contract";
 // The pure seat rules are the server's own (packages/api), so the demo
 // and the server give the same answer for the same seat and time.
-import { supportMayOpen }
+import { supportMayOpen, type SupportRouteMap }
   from "../../../../../packages/api/src/security/support-guard";
 import { grantSeat, revokeSeat, type SeatRequest }
   from "../../../../../packages/api/src/security/support-seat";
@@ -50,6 +50,16 @@ export type SupportAction =
   | { type: "support-visit"; seatId: string; scope: SupportScope;
     route: string; now: number; stamp: Stamp };
 
+/**
+ * The routes support may open in the demo, each with the one scope that
+ * opens it. Any other route stays shut (deny by default).
+ */
+export const SUPPORT_ROUTES: SupportRouteMap = {
+  "reports.audit": "reports-read",
+  "helpdesk.tickets": "helpdesk-read",
+  "setup.company": "setup-read",
+};
+
 /** Default: no seats, so the support vendor sees nothing. */
 export const SUPPORT_INITIAL: SupportSlice = { seats: [], visits: [],
   audit: [], nextId: 1 };
@@ -81,7 +91,8 @@ export function reduceSupport<S extends SupportSlice>(s: S,
       nextId: s.nextId + 1 };
     }
     case "support-visit": {
-      const d = supportMayOpen(s.seats, a.seatId, a.scope, a.route, a.now);
+      const d = supportMayOpen(s.seats, a.seatId, a.scope, a.route, a.now,
+        SUPPORT_ROUTES);
       return { ...s, visits: [...s.visits, d.entry],
         audit: [...s.audit, { id: `sup-aud-${s.nextId}`,
           kind: d.allowed ? "opened" : "refused", seatId: a.seatId,

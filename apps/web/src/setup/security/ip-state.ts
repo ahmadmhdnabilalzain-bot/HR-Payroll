@@ -59,7 +59,8 @@ export function canSaveSignIn(draft: SignInConfig): boolean {
   return !wouldLockOut(draft, SIGNIN_DEMO_INSIDE);
 }
 
-export function reduceSignInNet<S extends SignInNetSlice>(s: S, a: SignInNetAction): S {
+export function reduceSignInNet<S extends SignInNetSlice>(s: S,
+  a: SignInNetAction): S {
   switch (a.type) {
     case "signin-net-toggle":
       return { ...s, signInDraft: { ...s.signInDraft, enabled: a.enabled } };
@@ -67,14 +68,16 @@ export function reduceSignInNet<S extends SignInNetSlice>(s: S, a: SignInNetActi
       if (s.signInDraft.entries.length >= SIGNIN_MAX_ENTRIES) return s;
       const row: SignInRow = { id: `ip-${s.signInNext}`, cidr: a.cidr,
         label: a.label };
-      return { ...s, signInNext: s.signInNext + 1, signInDraft: { ...s.signInDraft,
+      return { ...s, signInNext: s.signInNext + 1,
+        signInDraft: { ...s.signInDraft,
         entries: [...s.signInDraft.entries, row] } };
     }
     case "signin-net-remove":
       return { ...s, signInDraft: { ...s.signInDraft, entries:
         s.signInDraft.entries.filter((r) => r.id !== a.id) } };
     case "signin-net-save":
-      return canSaveSignIn(s.signInDraft) ? { ...s, signInSaved: s.signInDraft } : s;
+      return canSaveSignIn(s.signInDraft)
+        ? { ...s, signInSaved: s.signInDraft } : s;
     case "signin-net-discard":
       return { ...s, signInDraft: s.signInSaved };
   }
