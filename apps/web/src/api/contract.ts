@@ -64,6 +64,11 @@ export {
   SIF_STATEMENT_UNCONFIRMED,
 } from "@payroll/contract";
 export type {
+  SupportAccessLogEntry,
+  SupportDecisionCode,
+  SupportScope,
+  SupportSeat,
+  SupportSeatStatus,
   AttendanceQuery,
   AttendanceRecord,
   AuditEvent,

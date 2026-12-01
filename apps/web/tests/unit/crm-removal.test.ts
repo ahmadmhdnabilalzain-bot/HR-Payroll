@@ -97,10 +97,11 @@ const ownedPath = (rel: string): boolean =>
 const REGISTRATION = new RegExp("(/crm\\b|\\bcrm[-._]|[-._\"']crm\\b|" +
   "\\bCrm[A-Z]|\\bCRM_|\\bcrm[A-Z]|registerCrm|\"crm\"|sales_(manager|rep))");
 
-/** Files the test suite writes itself (leak-route lists, golden text):
+/** Files the test suite writes itself (leak-route lists .d, .t and .x,
+ * golden text):
  * the removal kit regenerates them (LEAK_ROUTES_WRITE=1, the golden
  * spec), so they are one registration, not one per file. */
-const GENERATED = /^apps\/web\/e2e\/(leak-routes\.[dst]\/|golden\/)/;
+const GENERATED = /^apps\/web\/e2e\/(leak-routes\.[dstx]\/|golden\/)/;
 
 function mentions(): string[] {
   const roots = ["apps/web/src", "apps/web/tests", "apps/web/e2e",

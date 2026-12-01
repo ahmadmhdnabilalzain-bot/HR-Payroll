@@ -1,4 +1,5 @@
 import type { GrantId } from "../nav/seats";
+import { stampNow } from "../signoff/helpers";
 import type { DemoData } from "./data/types";
 import { seatRole } from "./seats";
 import type { Role } from "./state";
@@ -18,6 +19,9 @@ import type { Role } from "./state";
  */
 export const SIGNED_IN_KEY = "signedIn";
 
+/** The stored prefix of a support sign-in: "support:<seatId>". */
+export const SUPPORT_WORD = "support:";
+
 export const PERSONA_ROLES: readonly Role[] =
   ["hr", "gm", "it", "manager", "employee"];
 
@@ -31,6 +35,9 @@ export interface SignedIn {
   readOnly?: boolean;
   /** Seat grants held on top of the role (nav/seats.ts). */
   grants?: readonly GrantId[];
+  /** A support seat's id (security review, B1): the role is HR, and
+   * the route guard judges every path by that seat alone. */
+  supportId?: string;
 }
 
 /** A fictional chairman, not on the payroll (matches no seeded name). */
@@ -72,6 +79,13 @@ export function parseSignedIn(v: string | null,
   seats: Readonly<Record<string, readonly GrantId[]>> = {})
   : SignedIn | null {
   if (v === null || v === "") return null;
+  if (v.startsWith(SUPPORT_WORD)) {
+    // The seat id is not checked here: an unknown seat is refused by the
+    // route guard (nav/support-route-guard.ts), never by this reader.
+    const supportId = v.slice(SUPPORT_WORD.length);
+    return supportId === "" ? null
+      : { role: "hr", meId: null, supportId };
+  }
   if (v === CHAIRMAN.word) {
     return { role: "gm", meId: null, readOnly: true,
       grants: ["chairman_readonly"] };
@@ -85,8 +99,17 @@ export function parseSignedIn(v: string | null,
 }
 
 export function storedWord(s: SignedIn): string {
+  if (s.supportId !== undefined) return SUPPORT_WORD + s.supportId;
   return s.readOnly === true ? CHAIRMAN.word : s.meId ?? s.role;
 }
+
+/**
+ * The demo clock as epoch ms, for the support route guard (the same
+ * clock the Support access page reads, signoff/helpers.ts stampNow).
+ * Date.parse of that ISO stamp; this is the only conversion, demo side.
+ */
+export const supportNowMs = (d: DemoData): number =>
+  Date.parse(stampNow(d));
 
 export function readSignedIn(staff: readonly string[],
   seats: Readonly<Record<string, readonly GrantId[]>> = {})

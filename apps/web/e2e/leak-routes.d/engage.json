@@ -4,13 +4,15 @@
   "#/engage/builder",
   "#/engage/wall",
   "#/engage/mine",
-  "#/engage/give"
+  "#/engage/give",
+  "#/engage-extras"
  ],
  "gm": [
   "#/engage/surveys",
   "#/engage/wall",
   "#/engage/mine",
-  "#/engage/give"
+  "#/engage/give",
+  "#/engage-extras"
  ],
  "manager": [
   "#/engage/wall",

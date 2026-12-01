@@ -1,0 +1,10 @@
+{
+ "hr": [
+  "#/esign-provider/send",
+  "#/esign-provider/status"
+ ],
+ "gm": [
+  "#/esign-provider/send",
+  "#/esign-provider/status"
+ ]
+}

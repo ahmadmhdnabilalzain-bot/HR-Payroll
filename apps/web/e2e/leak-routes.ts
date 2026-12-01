@@ -21,6 +21,15 @@ const ON_DIR = join(import.meta.dirname, "leak-routes.s");
 /** The other tenants' full lists, one file each (the unit test writes
  * them). */
 const TENANT_DIR = join(import.meta.dirname, "leak-routes.t");
+/**
+ * The routes of the two Engagement extras (polls; recognition points and
+ * rewards). They are walked only with their Setup switches on, by the
+ * `with extras on` tests of leak-scan.spec.ts. Kept out of leak-routes.d:
+ * with the switches off those routes answer "Not available", and the
+ * golden text and the blank walks read leak-routes.d.
+ * tests/unit/leak-routes.test.ts keeps the file honest.
+ */
+const XTRA_FILE = join(import.meta.dirname, "leak-routes.x", "xtra.json");
 
 export type LeakRoutes = Record<string, string[]>;
 
@@ -56,4 +65,9 @@ function readRoutes(dir: string): LeakRoutes {
     }
   }
   return out;
+}
+
+/** The switch-on walk's routes per seat (see XTRA_FILE above). */
+export function xtraLeakRoutes(): LeakRoutes {
+  return JSON.parse(readFileSync(XTRA_FILE, "utf8")) as LeakRoutes;
 }

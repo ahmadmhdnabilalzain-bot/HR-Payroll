@@ -1,0 +1,13 @@
+{
+ "hr": [
+  "#/acct-split",
+  "#/bankchan/status"
+ ],
+ "gm": [
+  "#/acct-split",
+  "#/bankchan/status"
+ ],
+ "employee": [
+  "#/acct-split-me"
+ ]
+}

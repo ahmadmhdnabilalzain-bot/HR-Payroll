@@ -5,7 +5,8 @@ import s from "../people/Payslip.module.css";
 import { dayText } from "../people/words";
 import { Money } from "../ui/Money";
 import type { Fils } from "@payroll/engine";
-import { DEWS_NATIONAL_REASON } from "@payroll/engine";
+import { DEWS_NATIONAL_REASON, DEWS_UNCONFIRMED_REASON }
+  from "@payroll/engine";
 import { dewsExplain, gccExplain, pensionExplain, type PensionLine }
   from "./explain";
 import type { PensionRow } from "./model";
@@ -34,8 +35,10 @@ function NotComputed(p: { label: string; reason: string }) {
     </div>);
 }
 
-const dewsReason = (r: string, say: Say): string =>
-  r === DEWS_NATIONAL_REASON ? say("dews.national") : r;
+/** An engine reason, in words: the two known DEWS reasons are translated. */
+export const dewsReason = (r: string, say: Say): string =>
+  r === DEWS_NATIONAL_REASON ? say("dews.national")
+    : r === DEWS_UNCONFIRMED_REASON ? say("dews.unconfirmed") : r;
 
 /** The footer sentence about pension when a setting is on, else null. */
 export function pensionFoot(row: PensionRow | null, say: Say,

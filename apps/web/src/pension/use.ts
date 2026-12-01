@@ -99,6 +99,10 @@ export function usePensionSteps() {
         by, on });
       toast.show(say("rec.saved"));
     },
+    /** Records the month's pension journal (the ledger holds the draft). */
+    recordJournal: (period: string): void => {
+      dispatch({ type: "pension", op: "journal", period, by, on });
+    },
     setCohort: (personId: string, cohort: GpssaRegime | null): void => {
       dispatch({ type: "pension", op: "cohort", personId, cohort, by,
         on });

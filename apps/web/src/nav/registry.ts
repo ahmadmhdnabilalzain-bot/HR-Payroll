@@ -1,16 +1,19 @@
 import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
-import { featureAreaOn } from "../feature-switch/mirror";
+import { featureAreaOn, featureOn } from "../feature-switch/mirror";
 import { moduleOn } from "../intel/modules";
 import { moduleOnById } from "../intel/people/flag";
 import { b6AreaOn } from "../b6/gate";
 import { talentAreaOn } from "../talentx/switch/mirror";
+import { xtraAreaOn } from "../engage/xtra/mirror";
+import { perfAreaOn } from "../perf/switches/mirror";
 import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
 import { asSeat, grantsOpen, type GrantId, type Viewer } from "./seats";
+import { supportPathOpen } from "./support-route-guard";
 import type { Area, AreaRoute, Group, NavCtx, SectionId } from "./types";
 
 /** The bar per role (navigation map, section 1): fixed for a session. */
@@ -30,6 +33,11 @@ const BAR: Record<Role, readonly SectionId[]> = {
  */
 export function roleAllows(a: Area, who: Viewer): boolean {
   const seat = asSeat(who);
+  // A support seat opens only what its route map lists (deny by default).
+  if (seat.support !== undefined) {
+    return featureOn("support-access") && typeof a.route !== "function" &&
+      supportPathOpen(seat.support, a.route);
+  }
   // A module the company has switched off leaves no area (24q rule 3).
   if (seat.hidden?.includes(a.id) === true) return false;
   // A read-only seat (the chairman) reaches only what its grants list.
@@ -45,6 +53,19 @@ export function roleAllows(a: Area, who: Viewer): boolean {
 const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
 
 /**
+ * The security pages a Feature switches setting gates. A switched-off
+ * page is refused by URL as well as hidden from the navigation.
+ */
+const SWITCHED_PAGES: ReadonlySet<string> = new Set([
+  "setup.security-ip", "setup.security-sign-in-code",
+  "setup.security-support", "setup.security-uae-pass",
+]);
+
+/** False only for a gated page whose Feature switches setting is off. */
+const pageSwitchOn = (a: Area): boolean =>
+  !SWITCHED_PAGES.has(a.id) || featureAreaOn(a.id);
+
+/**
  * Route sections whose views open whatever path they are handed: a
  * path no area names is judged by the area named here (the section's
  * front page). Other sections (People, Time, Home) check the person
@@ -57,12 +78,16 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  * existing rules, so no other page's access moves.
  */
 const NEW_FEATURE_SECTIONS: readonly string[] = ["projects", "forecast",
-  "demo-connectors"];
+  "feature-switches", "demo-connectors"];
 
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
   me: "me.profile", intel: "intel.whatif", readers: "time.readers",
   b6: "b6.switches",
+  // Pay to several accounts: a bare route is judged by its area, so a
+  // URL the seat may not open is refused by the guard, not the page.
+  "acct-split": "pay.acct-split", "acct-split-me": "me.acct-split",
+  bankchan: "bankchan.page",
 };
 
 /**
@@ -74,6 +99,11 @@ const UNLISTED: Partial<Record<Section, string>> = {
  * ("my payslip") are left to the view, which checks the person.
  */
 export function mayOpen(role: Viewer, r: AreaRoute): boolean {
+  // A support seat is judged by the support route map alone.
+  const support = asSeat(role).support;
+  if (support !== undefined) {
+    return featureOn("support-access") && supportPathOpen(support, r);
+  }
   const path = keyOf(r);
   let best: Area[] = [];
   let len = 0;
@@ -89,7 +119,9 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   // A module switched off hides its areas but not its route: the page
   // answers "not on for your company" itself (spec 2.7 rule 4).
   const seat = { ...asSeat(role), hidden: [] as readonly string[] };
-  if (best.length > 0) return best.some((a) => roleAllows(a, seat));
+  if (best.length > 0) {
+    return best.some((a) => pageSwitchOn(a) && roleAllows(a, seat));
+  }
   // A section root whose one area has a one-segment route (for example
   // #/forecast): the area's role rule decides, so a seat it excludes is
   // refused by URL and not only by the view.
@@ -153,7 +185,9 @@ export function isReachable(a: Area, role: Viewer): boolean {
   if (!areaOn(a.id)) return false;
   if (!talentAreaOn(a.id)) return false;
   if (!b6AreaOn(a.id)) return false;
+  if (!perfAreaOn(a.id)) return false;
   if (!featureAreaOn(a.id)) return false;
+  if (!xtraAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

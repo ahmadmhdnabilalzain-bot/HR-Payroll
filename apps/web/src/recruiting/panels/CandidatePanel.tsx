@@ -15,6 +15,7 @@ import { useRec } from "../useRec";
 import { CandRetention } from "../../hirecost/CandRetention";
 import { CandidateDecision } from "./CandidateDecision";
 import { CandidateOffer } from "./CandidateOffer";
+import { PortalLink } from "./PortalLink";
 import { SOURCE_KEY } from "./AddCandidate";
 import { Scheduler } from "./Scheduler";
 import { Tabs } from "./Tabs";
@@ -153,6 +154,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
           </form>
         )}
       </div>
+      <PortalLink c={c} />
       {rights.edit && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
           if (doc.trim() === "") return;

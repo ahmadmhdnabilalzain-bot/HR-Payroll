@@ -25,6 +25,7 @@ import { TENANT_EXAMPLES } from "./examples-tenant";
 import { DEVICE_EXAMPLES } from "./examples-time-devices";
 import { READER_EXAMPLES } from "./examples-time-reader";
 import { TIME_EXAMPLES } from "./examples-time";
+import { SECURITY_EXAMPLES } from "./examples-security";
 
 export {
   IBAN_SENTINEL,
@@ -60,5 +61,6 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...PRO_EXAMPLES,
   ...CRM_EXAMPLES,
   ...HELPDESK_EXAMPLES,
+  ...SECURITY_EXAMPLES,
   ...PURCHASE_EXAMPLES,
 };

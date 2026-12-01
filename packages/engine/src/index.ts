@@ -34,6 +34,8 @@ export * from "./payroll/validate";
 export * from "./payroll/days";
 export * from "./payroll/earnings";
 export * from "./payroll/variable";
+export * from "./payroll/bonus-pool";
+export * from "./payroll/account-split";
 export * from "./payroll/gpssa";
 export * from "./payroll/deductions";
 export * from "./payroll/not-computed";
@@ -94,9 +96,14 @@ export * from "./partleave";
 export * from "./calsync";
 export * from "./exppolicy";
 export * from "./mileage";
+// Explicit: bonus-pool also exports AdjustResult; mileage keeps the name.
+export type { AdjustResult } from "./mileage";
 export * from "./airticket";
 export * from "./bulk";
 export * from "./messaging";
+export * from "./directory/index";
+export * from "./esign-provider";
+export * from "./notices";
 export * from "./privacy/anonymise";
 
 export * from "./warnings";

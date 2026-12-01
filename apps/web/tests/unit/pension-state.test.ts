@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { auditFor } from "../../src/demo/audit-actions";
 import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
 import { pensionSettingsOf } from "../../src/pension/state";
 import { AR, EN } from "../../src/pension/words";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 
 /**
  * The pension settings and cohort record (LEDGER 24cx): versions, never
@@ -22,6 +24,8 @@ const cohort: Action = { type: "pension", op: "cohort",
   personId: "emp-006", cohort: "dl57-2023", by: "emp-002", on: ON };
 
 describe("pension state", () => {
+  beforeEach(() => mirrorFeatures({ ...FEATURE_OFF, dews: true }));
+  afterEach(() => resetFeatures());
   it("starts with both settings off", () => {
     expect(pensionSettingsOf(INITIAL)).toEqual({ computePension: false,
       difcEmployer: false });

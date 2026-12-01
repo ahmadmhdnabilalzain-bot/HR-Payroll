@@ -1,0 +1,102 @@
+/* Single sign-on: the Setup page and the demo identity provider. Only
+   the templates' tokens; no new look. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.blockTitle {
+  margin-block-end: var(--space-2);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.tap {
+  min-block-size: 44px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.status {
+  font-weight: 600;
+}
+
+.idp {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.idpTitle {
+  margin: 0;
+}
+
+.accounts {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.account {
+  display: grid;
+  gap: var(--space-1);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-3);
+  text-align: start;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  color: inherit;
+  cursor: pointer;
+}
+
+.account[aria-pressed="true"] {
+  border-color: var(--color-text);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  text-align: start;
+  vertical-align: top;
+}

@@ -17,8 +17,9 @@ declare module "../demo/state" {
 const TYPES = { "feature-switch": true, "feature-switch-undo": true } as const;
 
 /**
- * The Setup switches of the three optional features (projects, the
- * revenue forecast, the demo connectors). Each is OFF by default; HR and
+ * The Setup switches of the six optional features (projects, the
+ * revenue forecast, the demo connectors, pre-boarding, the candidate
+ * portal, benefits and perks). Each is OFF by default; HR and
  * the General manager turn it on, and the switch decides the navigation
  * and the section views through mirror.ts. Every flip writes one line.
  */

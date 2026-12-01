@@ -39,6 +39,7 @@ import * as records from "./payroll-records";
 import * as policy from "./payroll-policy";
 import { Health, NoContent } from "./primitives";
 import { HR_SCHEMAS } from "./registry-hr";
+import { SECURITY_SCHEMAS } from "./registry-security";
 import * as sif from "./sif";
 import * as trace from "./trace";
 import * as user from "./user";
@@ -84,6 +85,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(lists, Object.keys(lists)),
   ...TIME_SCHEMAS,
   ...HR_SCHEMAS,
+  ...SECURITY_SCHEMAS,
   ...EXPENSE_SCHEMAS,
   ...CHANNEL_SCHEMAS,
   ...DOCUMENT_SCHEMAS,

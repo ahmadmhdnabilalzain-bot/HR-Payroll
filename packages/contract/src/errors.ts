@@ -17,6 +17,8 @@ import { FILE_LIFE_ERROR_STATUS } from "./errors-file-life";
 import { PAYMENT_ERROR_STATUS } from "./errors-payment";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
+import { SECURITY_IP_ERROR_STATUS } from "./errors-security-ip";
+import { SMS_CODE_ERROR_STATUS } from "./errors-sms-code";
 
 /**
  * Plan 6 (approvals, receipts, expenses). Claim problem codes
@@ -162,6 +164,8 @@ export const ERROR_STATUS = {
   ...CRM_ERROR_STATUS,
   ...HELPDESK_ERROR_STATUS,
   ...MESSAGING_PRIVACY_ERROR_STATUS,
+  ...SECURITY_IP_ERROR_STATUS,
+  ...SMS_CODE_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

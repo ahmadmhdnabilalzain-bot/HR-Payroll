@@ -4,6 +4,7 @@ import { emirateName } from "../emirati/data";
 import { sitesOf } from "../emirati/model";
 import { useEmirati } from "../emirati/useEmirati";
 import s from "../intel/workforce/intel.module.css";
+import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { pensionExplain } from "./explain";
 import type { PensionRow } from "./model";
@@ -27,12 +28,13 @@ function fundWord(code: string | null): WordKey {
 
 function Status(p: { row: PensionRow; say: Say; lang: "en" | "ar" }) {
   const o = p.row.pension;
+  const mask = useMaskText();
   if (o.status === "computed") return <>{p.say("st.computed")}</>;
   return (
     <span data-not-computed="">
       <strong>{p.say("st.notComputed")}</strong>
       {o.status === "not-computed" && <span className={s.muted}>
-        {" "}{o.reason[p.lang]}</span>}
+        {" "}{mask(o.reason[p.lang])}</span>}
     </span>);
 }
 

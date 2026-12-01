@@ -77,6 +77,10 @@ owns a state slice.
 | `messaging-channel` | messaging-channel | - | all | messaging | - | yes |
 | `notify-cards` | notify/cards | - | all | same | - | yes |
 | `notify-email` | notify/email | - | all | same | - | yes |
+| `sso` | sso | - | all | same | - | yes |
+| `directory-sync` | directory-sync | - | all | directory-sync | - | yes |
+| `notice-channels` | notice-channels | - | all | notice-channels | - | yes |
+| `esign-provider` | esign-provider | - | all | esign-provider | - | yes |
 | `workflow` | workflow | - | all | same | - | yes |
 | `reports-builder` | reports/builder | - | all | - | - | yes |
 | `benchmarks` | benchmarks | - | all | same | - | yes |
@@ -99,6 +103,8 @@ owns a state slice.
 | `books` | books | - | all | same | - | yes |
 | `bankfeed` | bankfeed | - | all | - | - | yes |
 | `bankchan` | bankchan | - | all | same | - | yes |
+| `acct-split` | acct-split | - | all | - | - | - |
+| `bank-status` | bankchan/status | - | none (off by default) | - | - | - |
 | `einvoice` | einvoice | - | all | same | - | yes |
 | `entities` | entities | - | all | same | - | yes |
 | `accountant` | accountant | - | all | same | - | yes |
@@ -208,6 +214,11 @@ owns a state slice.
 | `talentx-devplan` | talentx/devplan | - | all | - | - | - |
 | `talentx-succession` | talentx/succession | - | all | - | - | - |
 | `talentx-switch` | talentx/switch | - | all | - | - | - |
+| `perf-switches` | perf/switches | - | all | - | - | - |
+| `perf-pip` | perf/pip | - | all | - | - | - |
+| `perf-feedback` | perf/feedback | - | all | - | - | - |
+| `perf-competency` | perf/competency | - | all | - | - | - |
+| `perf-values` | perf/values | - | all | - | - | - |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
 | `desk-access` | desk/access | desk | all | - | - | - |
 | `desk-agency` | desk/agency | desk | all | - | - | - |
@@ -268,7 +279,8 @@ module and does not satisfy it.
 
 ### Pipeline, projects and connector modules
 Not commercial ids. `switch` means the Setup switch (feature-switch)
-decides whether the module is on. `forecast` and `demo-connectors` reach
+decides whether the module is on; `preboarding`, `candidateportal` and
+`benefits` use that same switch. `forecast` and `demo-connectors` reach
 the sales pipeline only through `kernel/opp-port.ts` (the port that
 `crm/module.ts` wires in `install()`), never by importing its folder.
 
@@ -277,7 +289,15 @@ the sales pipeline only through `kernel/opp-port.ts` (the port that
 | `projects` | projects | - | switch | same | - | yes |
 | `forecast` | forecast | - | switch | same | - | - |
 | `demo-connectors` | demo-connectors | `tasks` | switch | same | - | yes |
+| `preboarding` | preboarding | - | switch | same | - | yes |
+| `candidateportal` | candidateportal | - | switch | `candidate` | - | yes |
+| `benefits` | benefits | - | switch | same | - | yes |
 | `feature-switch` | feature-switch | - | always on | `setup` | - | yes |
+| `setup-security-ip` | setup/security | - | switch | - | - | yes |
+
+`setup-security-ip` (setup/security) wires four Setup security pages: the
+IP allow-list, mobile-code sign-in, support access and UAE Pass sign-in.
+Each has a Feature switch, off by default, so its pages stay hidden.
 
 ## 2. Cross-module links that exist today
 

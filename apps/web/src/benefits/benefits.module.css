@@ -1,0 +1,74 @@
+/* Benefits pages: plain layout on the shared templates. Type sizes are
+ * 12, 13, 15, 17, 22, 28 or 56 px; every control is at least 44 px. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 15px;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.input {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error {
+  font-size: 15px;
+  color: var(--color-danger);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  text-align: start;
+  border-bottom: 1px solid var(--color-divider);
+  vertical-align: top;
+}
+
+.heading {
+  font-size: 17px;
+  margin: 24px 0 8px;
+}

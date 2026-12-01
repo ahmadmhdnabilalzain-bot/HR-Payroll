@@ -109,3 +109,8 @@ export * from "./crm-templates";
 export * from "./crm-api";
 export * from "./helpdesk";
 export * from "./helpdesk-api";
+export * from "./security-ip";
+export * from "./security-sms";
+export * from "./security-support";
+export * from "./security-uaepass";
+export * from "./security-views";

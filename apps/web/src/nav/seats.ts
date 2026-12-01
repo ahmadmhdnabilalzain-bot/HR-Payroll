@@ -5,6 +5,8 @@ import { GROUP_AREA_IDS } from "../entities/areaIds";
 import { hiddenAreaIds } from "../intel/ops/ops-modules";
 import { builderHiddenIds } from "../reports/builder/gate-on";
 import type { BuilderSlice } from "../reports/builder/types";
+import { supportViewerOf, type SupportState, type SupportViewer }
+  from "./support-route-guard";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -316,6 +318,8 @@ export interface Seat {
   readOnly?: boolean;
   /** Area ids the company's module switches hide (intel/ops/module). */
   hidden?: readonly string[];
+  /** A support seat (security review, B1): judged by its route map only. */
+  support?: SupportViewer;
 }
 
 /** A role word (a bare base role) or a full seat. */
@@ -328,15 +332,17 @@ export const asSeat = (v: Viewer): Seat =>
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
   readOnly: boolean; ops?: OpsSlice["ops"];
   entities?: { groupView: boolean };
-  rbuilder?: BuilderSlice["rbuilder"] }): Seat {
+  rbuilder?: BuilderSlice["rbuilder"] } & SupportState): Seat {
   const hidden = [
     ...(s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings)),
     ...builderHiddenIds(s),
     // The group's areas exist only while Group view is on.
     ...(s.entities?.groupView === true ? [] : GROUP_AREA_IDS)];
+  const support = supportViewerOf(s);
   return { role: s.role, grants: s.seatGrants,
     ...(s.readOnly ? { readOnly: true } : {}),
-    ...(hidden.length > 0 ? { hidden } : {}) };
+    ...(hidden.length > 0 ? { hidden } : {}),
+    ...(support === undefined ? {} : { support }) };
 }
 
 /** True when one of the grants lists the area. */

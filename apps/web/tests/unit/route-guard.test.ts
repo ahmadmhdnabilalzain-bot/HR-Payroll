@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { FEATURE_OFF } from "../../src/feature-switch/mirror";
+import { afterEach, describe, expect, it } from "vitest";
 import type { Role } from "../../src/demo/state";
+import { mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen, roleAllows } from "../../src/nav/registry";
 import type { AreaRoute } from "../../src/nav/types";
@@ -10,8 +13,15 @@ const at = (hash: string): AreaRoute => {
   return { section: section as AreaRoute["section"], rest };
 };
 
+afterEach(() => resetFeatures());
+
 describe("the shell's route guard", () => {
   it("every-static-area-opens-for-exactly-its-roles", () => {
+    // This checks the role rule, so every Feature switches setting is on
+    // here. Each switch's own hide-and-refuse is tested apart, in
+    // feature-switch-security.test.ts.
+    mirrorFeatures(Object.fromEntries(Object.keys(FEATURE_OFF)
+      .map((k) => [k, true])) as typeof FEATURE_OFF);
     const key = (x: AreaRoute): string =>
       [x.section, ...(x.rest ?? [])].join("/");
     for (const a of ALL_AREAS) {

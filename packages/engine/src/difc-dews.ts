@@ -46,6 +46,31 @@ export const DEWS_NATIONAL_REASON = "UAE and GCC nationals are covered " +
   "threshold and its start date was not found on an official page " +
   "(DIFC Employment Law Art 65(3), 66(7)(c)). Not computed.";
 
+export const DEWS_UNCONFIRMED_REASON = "A DEWS rule value this figure " +
+  "uses is not confirmed on an official DIFC page, so it is not " +
+  "computed. Not computed.";
+
+/** The pack values a DEWS contribution reads. */
+export const DEWS_USED_KEYS: readonly string[] = [
+  "dewsFirstTierBps", "dewsLaterTierBps", "dewsFirstTierYears",
+  "dewsBasicFloorBps", "dewsDailyDivisor", "dewsDueDay",
+  "dewsCommencement", "dewsRoundingMode",
+];
+
+/**
+ * The first of these keys the pack holds unsourced (or with no value),
+ * or null when all are confirmed. An unconfirmed value is never used.
+ */
+export function unconfirmedUse(pack: RulePack,
+  keys: readonly string[]): string | null {
+  for (const k of keys) {
+    const r = pack.params[k];
+    if (r === undefined || r.status === "unsourced"
+      || r.value === null) return k;
+  }
+  return null;
+}
+
 const num = (p: { value: unknown }): number => Number(p.value);
 
 const load = (pack: RulePack, key: string) => requireParam(pack, key);
@@ -71,6 +96,17 @@ export function computeDews(input: DewsInput, pack?: RulePack):
   const first = formatIsoDate({ y: input.year, m: input.month, d: 1 });
   const p = pick(first, pack);
   const t = new TraceBuilder();
+  const open = input.worker === "expat" ? unconfirmedUse(p,
+    DEWS_USED_KEYS) : null;
+  if (open !== null) {
+    t.add({ id: "dews.not-computed", label: "DEWS: not computed",
+      formula: "not computed", inputs: { value: open,
+      reason: DEWS_UNCONFIRMED_REASON }, result: "not computed",
+      rules: [] });
+    return { value: { status: "not-computed", amount: fils(0n),
+      rateBps: null, base: fils(0n), dueBy: "",
+      reason: DEWS_UNCONFIRMED_REASON }, trace: t.lines() };
+  }
   const dim = daysInMonth(input.year, input.month);
   const last = formatIsoDate({ y: input.year, m: input.month, d: dim });
   const due = dueByOf(input.year, input.month, num(load(p, "dewsDueDay")));
@@ -180,7 +216,7 @@ export function computeDifcGratuity(input: DifcGratuityInput,
   const firstDays = BigInt(num(load(p, "gratuityFirstDays")));
   const laterDays = BigInt(num(load(p, "gratuityLaterDays")));
   const basis = dewsBasis(input.monthlyBasic, input.monthlyWage,
-    BigInt(num(load(p, "dewsBasicFloorBps"))), mode);
+    BigInt(num(load(p, "gratuityBasicFloorBps"))), mode);
   const annualBasic = fils(basis * 12n);
   const prior = BigInt(priorDays);
   const inFirst = prior < firstYears * divisor ? prior
@@ -195,7 +231,8 @@ export function computeDifcGratuity(input: DifcGratuityInput,
   const amount = capped ? cap : raw;
   const rules = ["dewsDailyDivisor", "gratuityFirstDays",
     "gratuityLaterDays", "gratuityFirstYears", "gratuityCapAnnualWages",
-    "gratuityMinYears", "dewsCommencement"].map((k) =>
+    "gratuityMinYears", "gratuityBasicFloorBps",
+    "dewsCommencement"].map((k) =>
     traceRule(load(p, k)));
   t.add({ id: "difc.gratuity", label: "DIFC gratuity before 1 Feb 2020",
     formula: "annual basic x (21 x days in the first 5 years + 30 x " +

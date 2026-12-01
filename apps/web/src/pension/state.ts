@@ -3,6 +3,7 @@ import {
   PENSION_OFF,
   type PensionSettings,
 } from "@payroll/demo-data/pension-lines";
+import { featureOn } from "../feature-switch/mirror";
 
 /**
  * Pension and DEWS settings and records (LEDGER 24cx). Two company
@@ -31,8 +32,17 @@ export const isHomeCountry = (c: string | null): c is HomeCountry =>
 
 export interface HomeEntry { country: HomeCountry; by: string; on: string }
 
+/** A month's pension journal prepared in the ledger (one a month). */
+export interface PensionJournalRecord { period: string; by: string;
+  on: string }
+
 export interface PensionState {
   settings: PensionSettingVersion[];
+  /**
+   * The pension journals prepared, one per run month at most. Optional:
+   * a story kept before this field existed has none.
+   */
+  journals?: PensionJournalRecord[];
   /** Person id to the cohort HR recorded. */
   cohort: Record<string, CohortEntry>;
   /**
@@ -53,7 +63,8 @@ export type PensionOp =
   | { op: "cohort"; personId: string; cohort: GpssaRegime | null;
     by: string; on: string }
   | { op: "homeCountry"; personId: string; country: HomeCountry | null;
-    by: string; on: string };
+    by: string; on: string }
+  | { op: "journal"; period: string; by: string; on: string };
 
 export type PensionAction = { type: "pension" } & PensionOp;
 
@@ -65,14 +76,26 @@ export const homeCountriesOf = (s: PensionSlice):
 /** The settings in force (both off until HR turns one on). */
 export const pensionSettingsOf = (s: PensionSlice): PensionSettings => {
   const v = s.pension.settings.at(-1);
+  // DIFC employer also needs the "dews" Setup switch (off by default).
   return v === undefined ? PENSION_OFF : { computePension:
-    v.computePension, difcEmployer: v.difcEmployer };
+    v.computePension, difcEmployer: v.difcEmployer && featureOn("dews") };
 };
+
+/** The pension journals prepared (empty for an older kept story). */
+const NO_JOURNALS: PensionJournalRecord[] = [];
+export const journalsOf = (s: PensionSlice): PensionJournalRecord[] =>
+  s.pension.journals ?? NO_JOURNALS;
 
 export function reducePension<S extends PensionSlice>(s: S,
   a: PensionAction): S {
   const p = s.pension;
   switch (a.op) {
+    case "journal": {
+      const old = journalsOf(s);
+      if (old.some((j) => j.period === a.period)) return s;
+      return { ...s, pension: { ...p, journals: [...old,
+        { period: a.period, by: a.by, on: a.on }] } };
+    }
     case "setting": return { ...s, pension: { ...p, settings: [
       ...p.settings, { version: p.settings.length + 1, by: a.by, on: a.on,
         computePension: a.computePension,

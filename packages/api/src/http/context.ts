@@ -20,6 +20,7 @@ import { routeBodyLimit } from "./body-limit";
 import { rateLimit } from "./rate-limit";
 import { limitClassOf, requestLimitsOf } from "./request-limits";
 import { clientIpOf } from "./client-ip";
+import { ipRefusalFor } from "../security/ip-store";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
 
@@ -311,6 +312,10 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
     const { db: _db, ...handlerDeps } = deps;
     const who = { companyId, userId: auth.user.id };
+    // Sign-in network list (off by default): one read, then a refusal.
+    const notOnList = await ipRefusalFor(tx, handlerDeps, who,
+      clientIpOf(c, deps.trustProxyHops ?? 0));
+    if (notOnList !== null) return notOnList;
     const cls = limitClassOf(def, c.req.query("format") === "csv");
     const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
       requestLimitsOf(handlerDeps)[cls]);
@@ -362,6 +367,13 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
   c.set("userId", k.user.id);
   c.set("companyId", k.companyId);
   await readBodyFirst(c, def);
+  // The sign-in network list applies to keys too. Its own transaction
+  // commits the refusal's audit row before the error is thrown.
+  const notOnList = await withTenant(deps.db,
+    { companyId: k.companyId, userId: k.user.id }, (tx) =>
+      ipRefusalFor(tx, hd, { companyId: k.companyId, userId: k.user.id },
+        clientIpOf(c, deps.trustProxyHops ?? 0)));
+  if (notOnList !== null) throw notOnList;
   return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },
     async (tx) => {
       const tenant: Tenant = { companyId: k.companyId, role: "hr",

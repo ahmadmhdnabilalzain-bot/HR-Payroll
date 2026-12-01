@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  type FeatureId,
   featureAreaOn,
   featureSectionOn,
   mirrorFeatures,
@@ -38,8 +39,7 @@ describe("feature switches: the mirror", () => {
 
   it("leaves every unrelated area always on", () => {
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
-    mirrorFeatures({ projects: false, forecast: false,
-      "demo-connectors": false });
+    mirrorFeatures({ ...FEATURE_OFF });
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
   });
 
@@ -73,7 +73,7 @@ describe("feature switches: the mirror", () => {
       expect(featureAreaOn("time.projects")).toBe(true);
       expect(featureAreaOn("pay.forecast")).toBe(false);
       flipTo("demo-connectors", true);
-      expect(s.featureOn).toEqual({ projects: true, forecast: false,
+      expect(s.featureOn).toEqual({ ...FEATURE_OFF, projects: true,
         "demo-connectors": true });
     });
 

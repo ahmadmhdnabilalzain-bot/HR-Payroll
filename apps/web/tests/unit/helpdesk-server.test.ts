@@ -112,15 +112,25 @@ describe("helpdesk server side: one-way dependency", () => {
  * copy without the helpdesk removes (a stray one fails loudly). */
 const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/api/src/app.ts": "mounts registerHelpdeskRoutes",
+  "packages/api/src/security/support-routes.ts": "maps the helpdesk " +
+    "read routes to the helpdesk-read support scope (names only)",
   "packages/api/tests/helpers/api-flow.ts": "helpdesk in the flow helper",
+  "packages/api/tests/helpers/security-support-seats-flow.ts":
+    "grants helpdesk-read in the support seat flow",
   "packages/api/tests/helpers/seed-rows.ts": "helpdesk seed rows",
   "packages/api/tests/leak.test.ts": "helpdesk routes have their own " +
     "tests, so the leak test skips them",
+  "packages/api/tests/security-support-routes.test.ts":
+    "helpdesk-read route cases for a support seat",
+  "packages/api/tests/security-support.test.ts":
+    "helpdesk-read scope cases",
   "packages/contract/src/errors.ts": "re-exports the helpdesk errors",
   "packages/contract/src/examples.ts": "re-exports the examples",
   "packages/contract/src/index.ts": "re-exports helpdesk, helpdesk-api",
   "packages/contract/src/registry.ts": "adds the helpdesk schemas",
   "packages/contract/src/routes.ts": "adds the helpdesk routes",
+  "packages/contract/src/security-support.ts":
+    "the helpdesk-read support scope",
   "packages/engine/package.json": "the ./helpdesk export",
   "packages/engine/tests/purity.test.ts": "lists the helpdesk entry",
 };

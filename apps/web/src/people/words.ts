@@ -145,3 +145,11 @@ export function dayCountVars(days: number, lang: Lang)
   return { count: days, n: new Intl.NumberFormat(LOCALE[lang], {
     maximumFractionDigits: 2 }).format(days) };
 }
+
+// NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+/** The Performance block on a profile. */
+export const PERF_W = {
+  title: { en: "Performance", ar: "الأداء" },
+  feedback: { en: "Feedback received", ar: "التغذية الراجعة المستلمة" },
+  gaps: { en: "Competencies with a gap", ar: "كفاءات بها فجوة" },
+} as const;

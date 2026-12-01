@@ -1,6 +1,8 @@
 import { b6FromState, mirrorB6 } from "../b6/gate";
 import { mirrorFeatures } from "../feature-switch/mirror";
 import { mirrorTalent } from "../talentx/switch/mirror";
+import { mirrorXtra } from "../engage/xtra/mirror";
+import { mirrorPerf } from "../perf/switches/mirror";
 import {
   createContext,
   useContext,
@@ -12,7 +14,12 @@ import {
 } from "react";
 import type { DemoData, DemoSource } from "./data/types";
 import { seatHolders } from "./seats";
-import { readSignedIn, signInStaff, withMe } from "./sign-in";
+import {
+  readSignedIn,
+  signInStaff,
+  supportNowMs,
+  withMe,
+} from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
 import { withSessionPeople } from "./people-overlay";
@@ -55,6 +62,12 @@ export interface DemoState {
   meId: string | null;
   /** Grants held on the seat (nav/seats.ts); none for the personas. */
   seatGrants: readonly GrantId[];
+  /** The support seat signed in as (sign-in.ts "support:<id>"), else
+   * null. The guard reads it with supportSeats and supportNow. */
+  supportId: string | null;
+  /** The demo clock (sign-in.ts supportNowMs), epoch ms, set with a
+   * support sign-in; the guard judges the seat at this moment. */
+  supportNow?: number;
   /** The chairman's read-only board (demo/sign-in.ts CHAIRMAN). */
   readOnly: boolean;
   hideAmounts: boolean;
@@ -76,7 +89,8 @@ export interface DemoState {
 export type BaseAction =
   | { type: "role"; role: Role }
   | { type: "sign-in"; role: Role; meId: string | null;
-    readOnly?: boolean; grants?: readonly GrantId[] }
+    readOnly?: boolean; grants?: readonly GrantId[];
+    supportId?: string | null; supportNow?: number }
   | { type: "sign-out" }
   | { type: "toggle-amounts" }
   | { type: "iban"; employeeId: string; value: string }
@@ -102,6 +116,7 @@ export type Action = BaseAction | ActionMap[keyof ActionMap];
 
 const BASE_INITIAL = {
   role: "hr", signedIn: false, meId: null, seatGrants: [], readOnly: false,
+  supportId: null,
   hideAmounts: false, ibans: {},
   resolved: {}, decided: {},
   focusIssue: null, sourcesOpen: false, tasksDone: [], notesRead: [],
@@ -110,6 +125,15 @@ const BASE_INITIAL = {
 /** The base state plus every module's slice (kernel/registry.ts). */
 export const INITIAL: DemoState = lazyRecord(() => ({ ...BASE_INITIAL,
   ...registry().slices().initial }) as unknown as DemoState);
+
+/** The state with its support sign-in set (or cleared, with no seat
+ * and no clock): the seat id, and the demo clock the guard reads. */
+function withSupport(s: DemoState, supportId: string | null,
+  supportNow?: number): DemoState {
+  const { supportNow: _old, ...rest } = s;
+  return supportNow === undefined ? { ...rest, supportId }
+    : { ...rest, supportId, supportNow };
+}
 
 function without<T>(r: Record<string, T>, key: string): Record<string, T> {
   const { [key]: _gone, ...rest } = r;
@@ -142,13 +166,15 @@ export function reduce(s: DemoState, a: Action): DemoState {
   if (EDITS_THE_RUN.has(a.type) && s.runFlow.file !== null) return s;
   switch (a.type) {
     case "role":
-      return { ...s, role: a.role, meId: null, seatGrants: [],
-        readOnly: false, eidShown: null };
-    case "sign-in": return { ...s, role: a.role, meId: a.meId,
+      return { ...withSupport(s, null), role: a.role, meId: null,
+        seatGrants: [], readOnly: false, eidShown: null };
+    case "sign-in": return { ...withSupport(s, a.supportId ?? null,
+      a.supportNow), role: a.role, meId: a.meId,
       seatGrants: a.grants ?? [], readOnly: a.readOnly === true,
       signedIn: true, eidShown: null };
     case "sign-out":
-      return { ...s, signedIn: false, readOnly: false, eidShown: null };
+      return { ...withSupport(s, null), signedIn: false, readOnly: false,
+        eidShown: null };
     case "toggle-amounts": return { ...s, hideAmounts: !s.hideAmounts };
     case "iban":
       return { ...s, ibans: { ...s.ibans, [a.employeeId]: a.value } };
@@ -203,7 +229,10 @@ export interface Demo {
 function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
   const d = src.at({});
   const who = readSignedIn(signInStaff(d), seatHolders(d));
-  return who === null ? s : { ...s, role: who.role, meId: who.meId,
+  if (who === null) return s;
+  const support = who.supportId ?? null;
+  return { ...withSupport(s, support, support === null ? undefined
+    : supportNowMs(d)), role: who.role, meId: who.meId,
     seatGrants: who.grants ?? [], readOnly: who.readOnly === true,
     signedIn: true };
 }
@@ -225,7 +254,9 @@ export function DemoProvider(p: { source: DemoSource;
   usePersistStory(state);
   mirrorTalent(state.talentOn);
   mirrorB6(b6FromState(state));
+  mirrorPerf(state.perfOn);
   mirrorFeatures(state.featureOn);
+  mirrorXtra(state.xtraOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(
