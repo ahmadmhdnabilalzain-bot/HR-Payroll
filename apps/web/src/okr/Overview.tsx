@@ -171,15 +171,19 @@ export function Overview(p: { cycleId?: string | undefined }) {
       <ul className={s.grid}>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrObjectives")}
+            href={okrHref("report", id)}
             value={t.objectives} icon={Target} /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrKeyResults")}
+            href={okrHref("report", id)}
             value={t.krs} icon={ListChecks} /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrAtRisk")}
+            href={okrHref("checkins")}
             value={t.atRisk} icon={TriangleAlert} tone="attention" /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrCheckInsDue")}
+            href={okrHref("checkins")}
             value={t.due} icon={CalendarCheck} /></li>
       </ul>
       {(["company", "department", "personal"] as const).map((level) => {

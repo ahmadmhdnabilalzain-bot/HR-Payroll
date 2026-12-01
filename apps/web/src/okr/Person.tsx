@@ -44,16 +44,20 @@ export function Person(p: { id: string | "me" }) {
       <ul className={s.grid}>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrObjectives")}
+            href={okrHref("report")}
             value={t.objectives} icon={Target} /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrKeyResults")}
+            href={okrHref("report")}
             value={t.krs} icon={ListChecks} /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrAtRisk")}
+            href={okrHref("checkins")}
             value={atRisk(krs).length} icon={TriangleAlert}
             tone="attention" /></li>
         <li className={s.tile}>
           <StatTile label={tr("swOkrOps.okrCheckInsDue")}
+            href={okrHref("checkins")}
             value={t.due} icon={CalendarCheck} /></li>
       </ul>
       {objs.length === 0 ? (

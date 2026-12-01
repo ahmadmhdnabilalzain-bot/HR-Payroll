@@ -35,9 +35,11 @@ export function CheckIns() {
       <ul className={s.grid}>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrCisMineToDo")}
+            href={okrHref("me")}
             value={due.length} icon={ListChecks} /></li>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrCisTeamRisk")}
+            href={okrHref("report")}
             value={team.length} icon={Users} tone="attention" /></li>
       </ul>
       <Card as="section" labelledBy="ci-mine" pad="md">

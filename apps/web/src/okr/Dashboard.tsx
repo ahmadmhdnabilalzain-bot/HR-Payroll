@@ -46,16 +46,20 @@ export function Dashboard() {
       <ul className={s.grid}>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrCompanyObjectives")}
+            href={okrHref("tree")}
             value={company.length} icon={Target} /></li>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrDashKrsOpen")}
+            href={okrHref("report")}
             value={open.length} icon={ListChecks} /></li>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrAtRisk")}
+            href={okrHref("checkins")}
             value={risky.length} icon={TriangleAlert} tone="attention" />
         </li>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrDashFresh")}
+            href={okrHref("report")}
             value={open.length === 0 ? t("swOkrOps.okrDashNone")
               : pctText(fresh / open.length)} icon={TrendingUp} /></li>
       </ul>

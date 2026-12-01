@@ -1,3 +1,4 @@
+import { hrefOf } from "../../demo/route";
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
@@ -83,11 +84,18 @@ export function Grants() {
     go: () => void) => (
     <button type="button" className={`${b.btn} ${b[kind]} ${s.tall}`}
       aria-label={`${label}: ${who}`} onClick={go}>{label}</button>);
+  // A row whose last column holds a button stays unlinked: a link would
+  // wrap the button. Every other row opens the leave balances.
+  const buttonIn = (r: (typeof rows)[number]): boolean =>
+    r.approvalId !== null && (r.now === "waiting"
+      ? r.checkerId === me || r.makerId === me : r.checkerId === me);
+  const balances = hrefOf("time-off", "balances");
   return (
     <>
       <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => `${r.name} ${r.reason}`}
+        rowHref={(r) => buttonIn(r) ? undefined : balances}
         avatar={(r) => ({ id: r.name, name: r.name })}
         segments={[
           { id: "all", label: W.all, match: () => true },
