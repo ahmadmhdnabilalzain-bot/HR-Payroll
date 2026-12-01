@@ -9,6 +9,7 @@ import { emirateOf, sitesOf } from "./model";
 import { useEmirati } from "./useEmirati";
 import { GccRecords } from "../pension/GccRecords";
 import { PensionRecords } from "../pension/PensionRecords";
+import { RateTable } from "../pension/RateTable";
 import { pensionSettingsOf } from "../pension/state";
 import { useWords as usePensionWords } from "../pension/words";
 import type { WordKey } from "./words";
@@ -152,6 +153,11 @@ export function PensionPage() {
   const e = useEmirati();
   if (!e.state.intel.flags["intel.emiratisation"]) return <Closed off />;
   if (!e.office) return <Closed off={false} />;
+  // The dated GPSSA rate table: HR and the General manager only (as the
+  // pension settings are), while Compute pension and its own switch are on.
+  const rates = (e.state.role === "hr" || e.state.role === "gm") &&
+    pensionSettingsOf(e.state).computePension &&
+    e.state.featureOn["pension-extras"];
   return (
     <section className={s.page} aria-labelledby="pn-h">
       <PageHead id="pn-h" title={e.say("pn.title")}
@@ -159,6 +165,7 @@ export function PensionPage() {
       <Nav current="pension" />
       <Gcc />
       <National />
+      {rates && <RateTable />}
     </section>
   );
 }

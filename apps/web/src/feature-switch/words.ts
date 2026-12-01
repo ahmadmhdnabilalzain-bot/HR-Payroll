@@ -261,4 +261,7 @@ export const W = {
     ar: "آخر تغيير: {by}، {date}." },
   never: { en: "Not changed yet.", ar: "لم تتغير بعد." },
   undo: { en: "Undo last change", ar: "التراجع عن آخر تغيير" },
+  // The refusal a seat that may not open the page sees (Refused.tsx).
+  outside: { en: "You cannot open this page.",
+    ar: "لا يمكنك فتح هذه الصفحة." },
 } as const satisfies Record<string, Pair>;

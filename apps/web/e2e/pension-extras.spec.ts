@@ -49,8 +49,11 @@ test("HR turns the rate table on; statute rows need confirmation",
     const table = page.locator(RATE);
     await expect(table.getByRole("heading", { name: RATE_TITLE }))
       .toBeVisible();
-    await expect(table.getByText("Decree-Law 57/2023")).toBeVisible();
-    await expect(table.getByText("Federal Law 7/1999")).toBeVisible();
+    // Each row cites its article, so the Act appears in several rows.
+    await expect(table.getByText("Decree-Law 57/2023").first())
+      .toBeVisible();
+    await expect(table.getByText("Federal Law 7/1999").first())
+      .toBeVisible();
 
     const rows = table.locator("tr[data-rate-row]");
     let statute = 0;
