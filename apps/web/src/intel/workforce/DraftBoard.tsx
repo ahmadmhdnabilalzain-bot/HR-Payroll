@@ -11,6 +11,7 @@ import { Strip } from "./parts";
 import { analyse, type MergeOut } from "./merge";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 export type BoardMode = "edit" | "read" | "totals";
 
@@ -52,7 +53,7 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           signed />]]} />
       {!isNeeds(em) && (
         <Card as="section" labelledBy="db-1">
-<SectionHeader level={2} id="db-1" title={t("swIntelGov.dbEffect")} />
+          <SectionHeader level={2} id="db-1" title={t("swIntelGov.dbEffect")} />
           <p>{t("swIntelGov.dbEffectLine", {
             before: bpsText(em.before.shareBps),
             after: bpsText(em.after.shareBps), gapBefore: em.before.gap,
@@ -194,7 +195,8 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
         </div>)}
       {out.duplicates.length > 0 && (
         <Card as="section" labelledBy="db-2">
-<SectionHeader level={2} id="db-2" title={t("swIntelGov.dbDuplicates")} />
+          <SectionHeader level={2} id="db-2"
+            title={t("swIntelGov.dbDuplicates")} />
           <ul className={s.list}>
             {out.duplicates.map((x) => (
               <li key={`${x.jobKey}${String(x.grade)}`} className={s.item}>
@@ -211,7 +213,8 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
         </Card>)}
       {out.conflicts.length > 0 && p.mode !== "totals" && (
         <Card as="section" labelledBy="db-3">
-<SectionHeader level={2} id="db-3" title={t("swIntelGov.dbConflictsHead")} />
+          <SectionHeader level={2} id="db-3"
+            title={t("swIntelGov.dbConflictsHead")} />
           <ul className={s.list}>
             {out.conflicts.map((c) => (
               <li key={`${c.personId}${c.kind}`} className={s.item}>
@@ -224,7 +227,8 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
         </Card>)}
       {p.mode !== "totals" && out.costs.length > 0 && (
         <Card as="section" labelledBy="db-4">
-<SectionHeader level={2} id="db-4" title={t("swIntelGov.dbCostHead")} />
+          <SectionHeader level={2} id="db-4"
+            title={t("swIntelGov.dbCostHead")} />
           <p className={s.muted}>{t("swIntelGov.dbCostNote")}
             {out.authorised > 0 && ` ${t("swIntelGov.dbCostAuth",
               { n: String(out.authorised) })}`}</p>

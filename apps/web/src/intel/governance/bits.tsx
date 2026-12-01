@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
 import s from "./gov.module.css";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 
 export const govHref = (...rest: string[]): string =>
   hrefOf("intel", ...rest);
@@ -31,9 +32,8 @@ export function Strip(p: { items: readonly (readonly [string,
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
-          <span className={s.statN}>{value}</span>
-          <span className={s.statL}>{label}</span>
+        <li key={label}>
+          <StatTile label={label} value={value} />
         </li>
       ))}
     </ul>
@@ -43,10 +43,10 @@ export function Strip(p: { items: readonly (readonly [string,
 export function Block(p: { id: string; title: string;
   children: ReactNode }) {
   return (
-    <section className={s.section} aria-labelledby={p.id}>
-      <h2 id={p.id} className={s.h2}>{p.title}</h2>
+    <Card as="section" labelledBy={p.id}>
+      <SectionHeader level={2} id={p.id} title={p.title} />
       {p.children}
-    </section>
+    </Card>
   );
 }
 

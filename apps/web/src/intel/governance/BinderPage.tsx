@@ -22,6 +22,7 @@ import { Block, GovPage, NotOpen, SceneNote, govHref } from "./bits";
 import { binderLog, openCase } from "./model";
 import { tenantUsesWps, tenantWpsUnconfirmed } from "./modules";
 import s from "./gov.module.css";
+import { Card } from "../../ui/kit";
 
 /**
  * `#/intel/binder[/<person>]`: the labour-dispute evidence binder
@@ -235,12 +236,12 @@ function Dossier(p: { person: string; caseSeq: number }) {
       <Block id="dossier-log" title={t("swIntelGov.binderAccessLog")}>
         <ul className={s.list}>
           {log.map((e) => (
-            <li key={e.seq} className={s.card}>
+            <Card as="li" variant="flat" pad="md" key={e.seq}>
               <span>{t("swIntelGov.binderLogLine", { what: stepWord(e.kind),
                 who: nameOf(e.by), date: formatDate(e.on, lang) })}</span>
               {e.kind === "binder-open" && <span className={s.muted}>
                 {e.note}</span>}
-            </li>))}
+            </Card>))}
         </ul>
       </Block>
     </>

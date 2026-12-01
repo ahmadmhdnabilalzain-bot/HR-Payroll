@@ -196,7 +196,8 @@ export function WhatIf() {
                   value={newBasic} onChange={(e) => setNewBasic(e.target.value)}
                 /></label>
               <div className={s.row}>
-                <label className={s.field}><span>{t("swIntelGov.wiHours")}</span>
+                <label className={s.field}>
+                  <span>{t("swIntelGov.wiHours")}</span>
                   <input className={s.input} inputMode="decimal" value={hours}
                     onChange={(e) => setHours(e.target.value)} /></label>
                 <label className={s.field}><span>{t("swIntelGov.wiDays")}</span>
@@ -210,7 +211,8 @@ export function WhatIf() {
                 k === "agreementWritten").map(([k, w]) => (
                 <label key={k} className={s.check}><input type="checkbox"
                   checked={ev[k] as boolean}
-                  onChange={(e) => flip(k, e.target.checked)} />{t(w)}</label>))}
+                  onChange={(e) => flip(k, e.target.checked)} />
+                {t(w)}</label>))}
               {regulated && mode === "end" && (
                 <label className={s.field}><span>
                   {t("swIntelGov.wiRef")}</span>

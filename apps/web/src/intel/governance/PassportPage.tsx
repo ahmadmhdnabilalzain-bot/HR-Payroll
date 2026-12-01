@@ -18,6 +18,7 @@ import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { storedSettings } from "./model";
 import s from "./gov.module.css";
+import { Card } from "../../ui/kit";
 
 const TONE: Record<SiteClearance, "ok" | "warn" | "stop"> = { cleared: "ok",
   warn: "warn", blocked: "stop" };
@@ -66,7 +67,7 @@ function SiteCard(p: { site: Site }) {
   const n = (c: SiteClearance): number => board.filter((w) => w.state === c)
     .length;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>
           <a href={govHref("passport", p.site.id)}>{p.site.name}</a></h3>
@@ -75,7 +76,7 @@ function SiteCard(p: { site: Site }) {
       <p className={s.muted}>{t("swIntelGov.passCounts", {
         total: board.length, cleared: n("cleared"), warn: n("warn"),
         blocked: n("blocked") })}</p>
-    </li>
+    </Card>
   );
 }
 
@@ -123,7 +124,7 @@ function Worker(p: { w: WorkerClearance; site: Site; may: boolean }) {
     e.employeeId === w.employeeId);
   const name = data.employee(w.employeeId).name.en;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{name}</h3>
         <StatusPill tone={TONE[w.state]}>{CLEARANCE_WORD[w.state]}
@@ -161,6 +162,6 @@ function Worker(p: { w: WorkerClearance; site: Site; may: boolean }) {
             {t("swIntelGov.passDispatchBtn")}</button>
         </div>
       )}
-    </li>
+    </Card>
   );
 }

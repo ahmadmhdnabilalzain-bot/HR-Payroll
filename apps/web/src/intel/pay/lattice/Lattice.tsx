@@ -9,8 +9,9 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
+import { Card, SectionHeader, StatTile } from "../../../ui/kit";
 import { Empty, PageHead } from "../../../ui/templates";
-import { Basis, Chip, Guard, Section, useDay } from "../parts";
+import { Basis, Chip, Guard, useDay } from "../parts";
 import { useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -74,18 +75,18 @@ function View(p: { l: LatticeData; money: boolean }) {
   return (
     <>
       <ul className={s.strip}>
-        <li className={s.stat}><span className={s.statValue}>{
-          l.current.code}</span><span className={s.statLabel}>
-          {t("swIntelPay.latNow", { level: l.current.levelName })}</span></li>
+        <li>
+          <StatTile label={t("swIntelPay.latNow", { level:
+            l.current.levelName })} value={l.current.code} />
+        </li>
         {l.next.map((n, i) => (
-          <li key={n.step.code} className={s.stat}>
-            <span className={s.statValue}>{n.step.code}</span>
-            <span className={s.statLabel}>{t(i === 0
+          <li key={n.step.code}>
+            <StatTile value={n.step.code} label={t(i === 0
               ? n.step.newLevel ? "swIntelPay.latNextNew"
                 : "swIntelPay.latNextSame"
               : n.step.newLevel ? "swIntelPay.latAfterNew"
                 : "swIntelPay.latAfterSame",
-            { level: n.step.levelName })}</span>
+            { level: n.step.levelName })} />
           </li>))}
       </ul>
       {l.next.length === 0 ? <p className={s.note}>
@@ -93,7 +94,7 @@ function View(p: { l: LatticeData; money: boolean }) {
       <ul className={s.cards}>
         {l.next.map((n) => (
           // Information only: a map of roles, not a plan.
-          <li key={n.step.code} className={s.card} data-static="">
+          <Card as="li" variant="flat" pad="md" key={n.step.code}>
             <div className={s.cardHead}>
               <h2 className={s.cardTitle}>
                 {t("swIntelPay.latGrade", { code: n.step.code })}</h2>
@@ -124,11 +125,13 @@ function View(p: { l: LatticeData; money: boolean }) {
                       <span className={s.muted}>{k.asks}</span></li>))}
                 </ul>
               </>)}
-          </li>))}
+          </Card>))}
       </ul>
       {!p.money ? null : (
-        <Section id="ip-lat-g" title={t("swIntelPay.latEosTitle")}
-          lede={t("swIntelPay.latEosLede")}>
+        <Card as="section" labelledBy="ip-lat-g">
+          <SectionHeader level={2} id="ip-lat-g"
+            title={t("swIntelPay.latEosTitle")} />
+<p className={s.muted}>{t("swIntelPay.latEosLede")}</p>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
@@ -165,7 +168,7 @@ function View(p: { l: LatticeData; money: boolean }) {
             {l.assumptions.map((a) => <li key={a} className={s.muted}>{a}
             </li>)}
           </ul>
-        </Section>)}
+        </Card>)}
     </>
   );
 }

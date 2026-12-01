@@ -45,6 +45,11 @@
   overflow-x: auto;
 }
 
+/* The title row of a card that holds a table (the table is below it). */
+.cardHead {
+  padding: var(--space-4) var(--space-5) 0;
+}
+
 .table {
   inline-size: 100%;
   border-collapse: collapse;

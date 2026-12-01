@@ -1,5 +1,6 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { hubHref } from "../recruiting/nav";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { maySee, mayAct } from "./access";
 import { BOARDS } from "./boards";
@@ -25,8 +26,9 @@ export function Postings() {
         lede={t("postings.lede")}
         back={{ label: t("postings.back"), href: hubHref() }} />
       {!mayAct(state) && <p className={s.note}>{t("postings.readOnly")}</p>}
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("postings.boardsHead")}</h2>
+      <Card as="section" labelledBy="pst-boards" pad="md">
+        <SectionHeader level={2} id="pst-boards"
+          title={t("postings.boardsHead")} />
         <ul className={s.explain}>
           {BOARDS.map((bd) => <li key={bd.id}><strong>{bd.name[lang]}
           </strong>. {t("postings.kindDemo")}</li>)}
@@ -35,7 +37,7 @@ export function Postings() {
         <p className={s.quiet}>{t("postings.careerNote")}{" "}
           <a className={s.link} href={careersHref()}>
             {t("postings.careerLink")}</a></p>
-      </div>
+      </Card>
       {reqs.length === 0 ? <p className={s.quiet}>{t("postings.empty")}</p>
         : <PostingRows reqs={reqs} />}
     </section>

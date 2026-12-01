@@ -16,9 +16,10 @@ import { nextTaskId } from "../../../demo/tasks-state";
 import { useLocale } from "../../../i18n/LocaleProvider";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
+import { Card, SectionHeader } from "../../../ui/kit";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
-import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
+import { Basis, Btn, Chip, Guard, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -114,7 +115,9 @@ function Body() {
         </div>) : null}
       {mine.length === 0 ? <Empty compact title={t("swW2E.depNoneTitle")}
         why={t("swW2E.depNoneWhy")} /> : (
-        <Section id="ip-dep-reg" title={t("swIntelPay.depRegister")}>
+        <Card as="section" labelledBy="ip-dep-reg">
+          <SectionHeader level={2} id="ip-dep-reg"
+            title={t("swIntelPay.depRegister")} />
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
@@ -165,7 +168,7 @@ function Body() {
           <p className={s.muted}>{t("swIntelPay.depDatesAlso")}
             {" "}<a href="#/people/papers/expiring">
               {t("swIntelPay.depOpenIt")}</a>.</p>
-        </Section>)}
+        </Card>)}
       {bal === null ? <Empty compact title={t("swW2E.depNoTermsTitle")}
         why={t("swW2E.depNoTermsWhy")} />
         : <Allowances sponsor={sponsor} claims={claims} own={own} />}
@@ -193,12 +196,14 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
   const canClaim = canAct(ip.viewer) && (p.own || ip.viewer.role === "hr");
   const mine = ofKind(ip.log, "dep-claim");
   return (
-    <Section id="ip-dep-al" title={t("swIntelPay.depAllowances")}
-      lede={t("swIntelPay.depAllowancesLede")}>
+    <Card as="section" labelledBy="ip-dep-al">
+      <SectionHeader level={2} id="ip-dep-al"
+        title={t("swIntelPay.depAllowances")} />
+<p className={s.muted}>{t("swIntelPay.depAllowancesLede")}</p>
       <ul className={s.cards}>
         {b.school.map((x) => (
           // Information only: the balance left; claims are below.
-          <li key={x.depId} className={s.card} data-static="">
+          <Card as="li" variant="flat" pad="md" key={x.depId}>
             <div className={s.cardHead}>
               <h3 className={s.cardTitle}>
                 {t("swIntelPay.depSchoolNamed", { name: x.name })}</h3>
@@ -207,8 +212,8 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
                 "swIntelPay.depColLeft")} <Money value={x.left}
                 size="sm" /></Chip></span>
             </div>
-          </li>))}
-        <li className={s.card} data-static="">
+          </Card>))}
+        <Card as="li" variant="flat" pad="md">
           <div className={s.cardHead}>
             <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
             <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
@@ -217,7 +222,7 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
               value={b.tickets.ticketMax} size="sm" /> {t(
               "swIntelPay.depEach")}</Chip></span>
           </div>
-        </li>
+        </Card>
       </ul>
       {canClaim ? (
         <div className={s.form}>
@@ -273,6 +278,6 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
                   : null}</span></li>);
         })}
       </ul>
-    </Section>
+    </Card>
   );
 }
