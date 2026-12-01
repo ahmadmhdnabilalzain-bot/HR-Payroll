@@ -65,6 +65,10 @@
 
 .line > .tabs {
   min-inline-size: 0;
+  /* No bleed here: beside "More" the negative margin pushed the row 12 px
+   * past the line and the page scrolled sideways (WebKit, phones). The
+   * row still scrolls inside its own box. */
+  margin: 0;
 }
 
 .more {
