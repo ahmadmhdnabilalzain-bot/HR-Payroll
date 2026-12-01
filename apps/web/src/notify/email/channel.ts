@@ -16,6 +16,7 @@ import {
   MONEY_NAME,
   TEMPLATES,
   type EmailKind,
+  type MailKind,
 } from "./templates";
 
 export const DEMO_LABEL = "Demo mailbox";
@@ -23,7 +24,7 @@ export const UNREACHABLE_SUFFIX = "@demo-unreachable.example";
 export const ADDRESS_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** The link a mail's footer and mailbox row point back to. */
-export const linkOf = (kind: EmailKind, params: Readonly<Record<string,
+export const linkOf = (kind: MailKind, params: Readonly<Record<string,
   string>>): string => params.link ?? DEFAULT_LINK[kind];
 
 export const referenceOf = (seq: number): string =>

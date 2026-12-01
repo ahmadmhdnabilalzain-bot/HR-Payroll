@@ -5,7 +5,7 @@ import { Banner, useEmailView } from "./common";
 import { demoMailbox, linkOf } from "./channel";
 import { COPY } from "./copy";
 import { prefOf } from "./state";
-import { DIGEST_KIND, isEssential } from "./templates";
+import { DIGEST_KIND, isEssential, type EmailKind } from "./templates";
 import s from "./email.module.css";
 
 const channel = demoMailbox();
@@ -38,8 +38,11 @@ export function Mailbox() {
             if (!r.ok) return null;
             const L = e.language;
             const own = e.employeeId === me;
-            const req = isEssential(e.kind);
-            const off = own && pref.optIn[e.kind] === false;
+            // The digest has no company switch or opt-in: the guards
+            // below (DIGEST_KIND) keep it out of the per-kind controls.
+            const kind = e.kind as EmailKind;
+            const req = isEssential(kind);
+            const off = own && pref.optIn[kind] === false;
             return (
               <li key={e.seq} className={s.mail} lang={L}
                 dir={L === "ar" ? "rtl" : "ltr"}>
@@ -63,7 +66,7 @@ export function Mailbox() {
                         className={`${b.btn} ${b.secondary}`}
                         onClick={() => dispatch({ type:
                           "notify-email-pref", by, employeeId: me,
-                          change: { t: "unsubscribe", kind: e.kind } })}>
+                          change: { t: "unsubscribe", kind } })}>
                         {tl("noticesDemo.unsubscribe")}</button></>
                     ))}
                   </p>

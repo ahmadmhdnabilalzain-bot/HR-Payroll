@@ -12,8 +12,10 @@ export type EmailKind =
   | "leave-declined"
   | "decision-request"
   | "expiring-papers"
-  | "test-notice"
-  | "daily-digest";
+  | "test-notice";
+
+/** Every mail template: the company kinds plus the digest mail. */
+export type MailKind = EmailKind | "daily-digest";
 
 export interface Copy {
   subject: string;
@@ -21,7 +23,7 @@ export interface Copy {
 }
 
 export interface EmailTemplate {
-  kind: EmailKind;
+  kind: MailKind;
   /** The only parameters the template takes, in order. */
   params: readonly string[];
   en: Copy;
@@ -51,7 +53,7 @@ export const isEssential = (k: EmailKind): boolean =>
   ESSENTIAL_KINDS.includes(k);
 
 /** The hash route each mail links back to, when it has no `link`. */
-export const DEFAULT_LINK: Readonly<Record<EmailKind, string>> = {
+export const DEFAULT_LINK: Readonly<Record<MailKind, string>> = {
   "payslip-ready": "#/me/payslips",
   "leave-booked": "#/time-off",
   "leave-declined": "#/time-off",
@@ -61,7 +63,7 @@ export const DEFAULT_LINK: Readonly<Record<EmailKind, string>> = {
   "daily-digest": "#/notify-email/mailbox",
 };
 
-export const TEMPLATES: Readonly<Record<EmailKind, EmailTemplate>> = {
+export const TEMPLATES: Readonly<Record<MailKind, EmailTemplate>> = {
   "payslip-ready": {
     kind: "payslip-ready", params: ["name", "month", "link"],
     en: { subject: "Your {month} payslip is ready",

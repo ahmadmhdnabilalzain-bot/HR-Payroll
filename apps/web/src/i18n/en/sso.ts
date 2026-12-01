@@ -72,3 +72,7 @@ export const sso = {
   stateDemo: "Configured, demo",
   stateRequired: "Required",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { sso: typeof sso }
+}

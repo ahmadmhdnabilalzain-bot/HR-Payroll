@@ -50,7 +50,8 @@ export interface Wire {
 
 /** The body is thin: ids and a type, no names and no amounts. */
 export function thinBody(p: { eventId: string; type: string; at: string;
-  entityType: string; entityId: string; outcome?: string }): string {
+  entityType: string; entityId: string;
+  outcome?: string | undefined }): string {
   const data: Record<string, string> = { entityType: p.entityType,
     entityId: p.entityId };
   if (p.outcome !== undefined) data.outcome = p.outcome;

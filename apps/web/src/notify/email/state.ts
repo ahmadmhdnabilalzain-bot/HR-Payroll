@@ -1,7 +1,7 @@
 import { demoMailbox, referenceOf } from "./channel";
 import { DEFAULT_QUIET, HHMM, digestRelease, quietRelease, stamp,
   type Quiet } from "./quiet";
-import { DIGEST_KIND, EMAIL_KINDS, isEssential, type EmailKind }
+import { DIGEST_KIND, EMAIL_KINDS, isEssential, type EmailKind, type MailKind }
   from "./templates";
 
 /**
@@ -38,7 +38,7 @@ export type DeliveryOutcome = "queued" | "delivered" | "failed" | "skipped";
 export interface LogEntry {
   seq: number;
   reference: string;
-  kind: EmailKind;
+  kind: MailKind;
   employeeId: string;
   to: string;
   state: DeliveryOutcome;

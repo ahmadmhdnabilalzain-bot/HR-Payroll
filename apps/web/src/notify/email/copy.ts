@@ -1,5 +1,5 @@
 // NEEDS NATIVE REVIEW: the Arabic copy is authored by Claude.
-import type { EmailKind } from "./templates";
+import type { MailKind } from "./templates";
 
 type Pair = { en: string; ar: string };
 
@@ -120,7 +120,7 @@ export const COPY = {
 
 export type CopyKey = keyof typeof COPY;
 
-export const KIND_NAME: Record<EmailKind, Pair> = {
+export const KIND_NAME: Record<MailKind, Pair> = {
   "payslip-ready": { en: "Payslip ready", ar: "قسيمة الراتب جاهزة" },
   "leave-booked": { en: "Leave booked", ar: "تم حجز الإجازة" },
   "leave-declined": { en: "Leave declined", ar: "تم رفض الإجازة" },
@@ -128,6 +128,7 @@ export const KIND_NAME: Record<EmailKind, Pair> = {
     ar: "قرار بانتظارك" },
   "expiring-papers": { en: "Paper expiring", ar: "مستند يقترب من الانتهاء" },
   "test-notice": { en: "Test message", ar: "رسالة تجريبية" },
+  "daily-digest": { en: "Daily digest", ar: "الملخص اليومي" },
 };
 
 export const STATE_NAME: Record<string, Pair> = {

@@ -73,7 +73,7 @@ const EVENT_ID = "evt_00000000-0000-4000-8000-00000000000a";
 export function examplePayload(info: EventInfo, at: string): string {
   return thinBody({ eventId: EVENT_ID, type: info.type, at,
     entityType: info.entity, entityId: ENTITY_ID[info.entity],
-    outcome: info.decision ? "approved" : undefined });
+    outcome: undefined });
 }
 
 /** One stored delivery as it went out: headers and body, in order. */
@@ -94,7 +94,7 @@ export function wireOf(x: { eventId: string; eventAction: string;
   const ts = String(epochOf(x.at));
   const body = thinBody({ eventId: x.eventId, type, at: x.at,
     entityType: entity, entityId,
-    outcome: info?.decision === true ? "approved" : undefined });
+    outcome: undefined });
   return { id: x.eventId, ts, body, type, headers: [
     { name: "x-webhook-id", value: x.eventId },
     { name: "x-webhook-timestamp", value: ts }] };
