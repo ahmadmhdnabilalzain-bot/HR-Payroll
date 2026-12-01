@@ -33,6 +33,7 @@ export const noticesDemo = {
   chEmailOnly: "E-mail",
   chChatOnly: "Chat",
   chatEmpty: "Chat is not connected, so no chat notices are logged.",
+  mailOff: "The Demo mailbox is not on for your company.",
   chatTrafficLeave: "{name}'s leave request is waiting for a decision.",
   chatTrafficOpen: "Open the app to sign off or decline it.",
   chatTrafficPapers: "{name}'s {paper} expires on {date}. Please send HR " +

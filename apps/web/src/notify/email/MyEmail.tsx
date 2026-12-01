@@ -3,6 +3,7 @@ import { PageHead } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
+import { noticesOn } from "../gate";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, useEmailView } from "./common";
 import { KIND_NAME } from "./copy";
@@ -25,6 +26,7 @@ export function MyEmail() {
   const set = (change: PrefChange) => dispatch({ type:
     "notify-email-pref", by, employeeId: me, change });
   const kinds = EMAIL_KINDS.filter((k) => k !== "test-notice");
+  const notices = noticesOn();
   return (
     <div className={s.page}>
       <PageHead title={t("mineTitle")} lede={t("mineLede")} />
@@ -55,6 +57,7 @@ export function MyEmail() {
                 day: v.day, at: "10:00" } })}>{t("sendMine")}</button>
         </div>
       </Block>
+      {notices && (
       <Block title={tl("noticesDemo.matrixTitle")}>
         <p className={s.muted}>{tl("noticesDemo.matrixLede")}</p>
         <div className={s.tableWrap} tabIndex={0} role="region"
@@ -100,6 +103,8 @@ export function MyEmail() {
         </div>
         <p className={s.muted}>{tl("noticesDemo.chChat")}</p>
       </Block>
+      )}
+      {notices && (
       <Block title={tl("noticesDemo.digestTitle")}>
         <p className={s.muted}>{tl("noticesDemo.digestLede", {
           time: DIGEST_AT })}</p>
@@ -111,6 +116,7 @@ export function MyEmail() {
             <option value="daily">{tl("noticesDemo.digestDaily")}</option>
           </select></label>
       </Block>
+      )}
       <Block title={t("language")}>
         <label className={s.field}>{t("language")}
           <select value={pref.language} onChange={(e) => set({ t: "lang",

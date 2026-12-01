@@ -38,6 +38,8 @@ afterEach(() => {
   history.replaceState(null, "", location.pathname);
 });
 
+const heading = (name: string) => screen.queryByRole("heading", { name });
+
 function page(role: Role) {
   return render(createElement(LocaleProvider, null,
     createElement(DemoProvider, { source },
@@ -71,21 +73,21 @@ describe("single sign-on page: refused by URL (shell guard)", () => {
 describe("single sign-on page: refused by the page itself", () => {
   it.each(OPEN_SEATS)("the %s seat sees the settings and the log", (r) => {
     page(r);
-    expect(screen.queryByRole("heading", { name: "Sign-in log" })).not.toBeNull();
-    expect(screen.queryByRole("heading", { name: "Test sign-in" })).not.toBeNull();
+    expect(heading("Sign-in log")).not.toBeNull();
+    expect(heading("Test sign-in")).not.toBeNull();
   });
 
   it.each(REFUSED_SEATS)("the %s seat sees no settings and no log", (r) => {
     page(r);
-    expect(screen.queryByRole("heading", { name: "Sign-in log" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Test sign-in" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Identity provider" })).toBeNull();
+    expect(heading("Sign-in log")).toBeNull();
+    expect(heading("Test sign-in")).toBeNull();
+    expect(heading("Identity provider")).toBeNull();
   });
 
   it("with the Setup switch off, even HR is refused the page", () => {
     sw.on = false;
     page("hr");
-    expect(screen.queryByRole("heading", { name: "Sign-in log" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Test sign-in" })).toBeNull();
+    expect(heading("Sign-in log")).toBeNull();
+    expect(heading("Test sign-in")).toBeNull();
   });
 });

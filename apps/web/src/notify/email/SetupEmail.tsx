@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
 import { chatStatus } from "../chat-hook";
+import { noticesOn } from "../gate";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, StateWord, useEmailView } from "./common";
 import { COPY, KIND_NAME, reasonText } from "./copy";
@@ -25,6 +26,7 @@ export function SetupEmail() {
   const [err, setErr] = useState<string | null>(null);
   const [ch, setCh] = useState<"all" | "email" | "chat">("all");
   const chat = chatStatus();
+  const notices = noticesOn();
   const address = to.trim() === "" ? v.myAddress : to.trim();
   const name = v.person?.name[pl] ?? "";
   const test = () => {
@@ -79,6 +81,7 @@ export function SetupEmail() {
         <p className={s.muted}>{ne.enabled ? t("switchOn")
           : t("switchOff")}</p>
       </Block>
+      {notices && (
       <Block title={tl("noticesDemo.channelsTitle")}>
         <ul className={s.mails}>
           <li className={s.muted}>{tl("noticesDemo.chInApp")}</li>
@@ -90,6 +93,7 @@ export function SetupEmail() {
             time: DIGEST_AT })}</li>
         </ul>
       </Block>
+      )}
       <Block title={t("kinds")}>
         {EMAIL_KINDS.map((k) => (
           <label key={k} className={s.check}>
