@@ -148,3 +148,34 @@ None so far. See `text-changes.md`.
    - Shots: after-* set re-taken from the latest build (Paper, Ink, Arabic
      desktop, phone, profile). Every after shot is under 400 KB.
    - Build size: route JS about 9.70 MB (was 9.69 MB before the work).
+
+## Round 5 (controller: three items, one push each)
+1. Employee profile (`people/Profile.tsx`, `Profile.module.css`): DONE,
+   composition only, no figure moved.
+   - Cover band (120 px, accent tint, arcs) with the tinted monogram
+     (96) inside it; nothing below the band is overlapped. The band is
+     a new optional `band` slot on `ui/templates/PageHead.tsx`, so the
+     breadcrumb sits above it and the title row below.
+   - Left card column (kit `Card` and `SectionHeader`): Contact (work
+     email, Emirates ID), Job and grade (department, grade, joined),
+     Documents and expiries (each paper with its status pill).
+   - Main area: the nine existing views as tabs (kept, the e2e suite
+     pins all nine by name): Overview, Job and grade, Pay, Leave (the
+     Time tab), Documents and expiries, Equipment, Leave requests,
+     KPIs, Timeline (the History tab).
+   - History is the kit `Timeline` (icon per entry, tinted card).
+   - Phone: one column, cover, cards, then the tabs (they scroll).
+   - Decisions: the manager line stays under the name (an existing
+     e2e test pins `data-reports-to` inside `data-record-head`); the
+     Employment list no longer repeats Joined, Grade, Work email or
+     Emirates ID (they sit in the left cards).
+   - One new label: "Contact" (EN; AR "جهة الاتصال", NEEDS NATIVE
+     REVIEW), logged in text-changes.md.
+   - Shots: after-profile-light-en.jpg, after-profile-dark-en.jpg,
+     after-profile-light-ar.jpg, after-profile-phone-light-en.jpg
+     (each under 400 KB).
+2. Home stat row: DONE. `home/today/Facts.tsx` and `Facts.module.css`:
+   the four facts are one card with cells, and the source line
+   ("From staff records and the October pay run, as of 27 Oct") is its
+   footer. Wording unchanged.
+3. Gates: see the counts in the report message.
