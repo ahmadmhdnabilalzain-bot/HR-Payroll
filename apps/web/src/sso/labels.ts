@@ -9,6 +9,9 @@ export const ACCOUNT_KEY: Record<IdpAccountId, MessageKey> = {
 
 export const REASON_KEY: Record<SsoReason, MessageKey> = {
   "state-mismatch": "sso.reasonState",
+  "issuer-mismatch": "sso.reasonIssuer",
+  "audience-mismatch": "sso.reasonAudience",
+  "claim-mismatch": "sso.reasonClaim",
   "domain-not-allowed": "sso.reasonDomain",
   "not-mapped": "sso.reasonNotMapped",
   disabled: "sso.reasonDisabled",

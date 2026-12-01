@@ -6,6 +6,18 @@ export interface AppConfig {
   apiBase: string;
 }
 
+/**
+ * The demo build: the offline mock that the demo, the tests and the
+ * goldens run on (VITE_API_MODE unset or "mock"). Demo connectors show
+ * their on-screen panels only here.
+ */
+export function isDemoBuild(
+  env: Record<string, string | undefined> =
+    import.meta.env as Record<string, string | undefined>,
+): boolean {
+  return readConfig(env).apiMode === "mock";
+}
+
 /** Reads the Vite env once; an unknown mode fails loudly. */
 export function readConfig(
   env: Record<string, string | undefined>,

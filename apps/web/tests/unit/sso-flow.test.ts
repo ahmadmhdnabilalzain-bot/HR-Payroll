@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
-  decide, idpAccounts, nonceFor, parseDomains, type Directory,
+  decide, demoToken, freshNonce, idpAccounts, newSsoNonce, parseDomains,
+  type Directory, type SsoAttempt,
 } from "../../src/sso/flow";
 import { reduceSso, SSO_INITIAL, type SsoAction } from "../../src/sso/state";
+
+/** Fixed state values for the tests (16 bytes, hex). */
+const NONCE = freshNonce(new Uint8Array(16).fill(0xab));
+const OTHER = freshNonce(new Uint8Array(16).fill(0x01));
+const ISSUER = "https://login.zarqan-demo.example";
+const APP = "mubinflow-demo-web";
 
 const STAFF = [
   { id: "emp-1", email: "amal.one@zarqan-demo.test" },
@@ -11,9 +18,10 @@ const STAFF = [
 const DOMAINS = ["zarqan-demo.test"];
 const { accounts, directory } = idpAccounts(STAFF);
 const acc = (id: string) => accounts.find((a) => a.id === id)!;
-const attempt = (id: string, returned = nonceFor(1),
-  dir: Directory = directory) => ({ account: acc(id), returned,
-  expected: nonceFor(1), domains: DOMAINS, directory: dir });
+const attempt = (id: string, returned = NONCE,
+  dir: Directory = directory): SsoAttempt => ({ account: acc(id), returned,
+  expected: NONCE, token: demoToken(acc(id), ISSUER, APP), issuer: ISSUER,
+  claim: "email", audience: APP, domains: DOMAINS, directory: dir });
 
 describe("demo single sign-on: the decision on the return step", () => {
   it("a mapped and active person is allowed, and only then", () => {
@@ -41,7 +49,7 @@ describe("demo single sign-on: the decision on the return step", () => {
   });
 
   it("a wrong or missing state is refused, even for a mapped person", () => {
-    expect(decide(attempt("mapped", "state-99"))).toEqual({ ok: false,
+    expect(decide(attempt("mapped", OTHER))).toEqual({ ok: false,
       reason: "state-mismatch" });
     expect(decide({ ...attempt("mapped"), expected: "" })).toEqual({
       ok: false, reason: "state-mismatch" });
@@ -83,7 +91,7 @@ describe("demo single sign-on: state and the sign-in log", () => {
   });
 
   it("every attempt is logged, and a refusal names no person", () => {
-    const s = run({ type: "sso-start", origin: "sign-in" },
+    const s = run({ type: "sso-start", origin: "sign-in", nonce: NONCE },
       { type: "sso-pick", account: "joiner" },
       { type: "sso-result", account: "joiner", origin: "sign-in",
         decision: { ok: false, reason: "not-mapped" }, on: "2026-12-01" });
@@ -95,7 +103,7 @@ describe("demo single sign-on: state and the sign-in log", () => {
   });
 
   it("an allowed attempt is logged with the person", () => {
-    const s = run({ type: "sso-start", origin: "setup" },
+    const s = run({ type: "sso-start", origin: "setup", nonce: NONCE },
       { type: "sso-result", account: "mapped", origin: "setup",
         decision: { ok: true, personId: "emp-1" }, on: "2026-12-01" });
     expect(s.sso.log[0]).toMatchObject({ outcome: "allowed",
@@ -103,7 +111,7 @@ describe("demo single sign-on: state and the sign-in log", () => {
   });
 
   it("a second result for the same attempt is ignored", () => {
-    const s = run({ type: "sso-start", origin: "setup" },
+    const s = run({ type: "sso-start", origin: "setup", nonce: NONCE },
       { type: "sso-result", account: "mapped", origin: "setup",
         decision: { ok: true, personId: "emp-1" }, on: "d" },
       { type: "sso-result", account: "joiner", origin: "setup",
@@ -111,11 +119,102 @@ describe("demo single sign-on: state and the sign-in log", () => {
     expect(s.sso.log).toHaveLength(1);
   });
 
-  it("the test is a new state value each time it starts", () => {
-    const a = run({ type: "sso-start", origin: "setup" });
+  it("the test stores the state value it is given when it starts", () => {
+    const a = run({ type: "sso-start", origin: "setup", nonce: NONCE });
+    expect(a.sso.flow?.nonce).toBe(NONCE);
     const b = reduceSso(a, { type: "sso-cancel" });
-    const c = reduceSso(b, { type: "sso-start", origin: "sign-in" });
-    expect(c.sso.flow?.nonce).not.toBe(a.sso.flow?.nonce);
+    const c = reduceSso(b, { type: "sso-start", origin: "sign-in",
+      nonce: OTHER });
+    expect(c.sso.flow?.nonce).toBe(OTHER);
     expect(c.sso.flow?.origin).toBe("sign-in");
+  });
+
+  it("the stored state value is cleared once the result is recorded", () => {
+    const s = run({ type: "sso-start", origin: "sign-in", nonce: NONCE },
+      { type: "sso-pick", account: "mapped" },
+      { type: "sso-result", account: "mapped", origin: "sign-in",
+        decision: { ok: true, personId: "emp-1" }, on: "d" });
+    expect(s.sso.flow?.nonce).toBe("");
+  });
+});
+
+describe("single sign-on: the issuer, the audience and the claim", () => {
+  const ISSUER_OK = "https://login.zarqan-demo.example";
+
+  it("refuses a token from an issuer other than the configured one", () => {
+    const a = attempt("mapped");
+    expect(decide({ ...a, issuer: "https://login.other.example" }))
+      .toEqual({ ok: false, reason: "issuer-mismatch" });
+    expect(decide({ ...a, token: { ...a.token,
+      issuer: "https://evil.example" } }))
+      .toEqual({ ok: false, reason: "issuer-mismatch" });
+  });
+
+  it("refuses a token meant for another app (the audience)", () => {
+    const a = attempt("mapped");
+    expect(decide({ ...a, token: { ...a.token, audience: "other-app" } }))
+      .toEqual({ ok: false, reason: "audience-mismatch" });
+  });
+
+  it("refuses when the configured claim names someone else", () => {
+    const a = attempt("mapped");
+    expect(decide({ ...a, token: { ...a.token,
+      claims: { email: "omar.two@zarqan-demo.test",
+        upn: a.token.claims.upn } } }))
+      .toEqual({ ok: false, reason: "claim-mismatch" });
+  });
+
+  it("refuses when the configured claim is missing", () => {
+    const a = attempt("mapped");
+    expect(decide({ ...a, token: { ...a.token,
+      claims: { email: "", upn: a.token.claims.upn } } }))
+      .toEqual({ ok: false, reason: "claim-mismatch" });
+  });
+
+  it("reads the configured claim, not the other one", () => {
+    const a = attempt("mapped");
+    const upnOnly = { ...a, claim: "upn" as const, token: { ...a.token,
+      claims: { email: "omar.two@zarqan-demo.test",
+        upn: "amal.one@zarqan-demo.test" } } };
+    expect(decide(upnOnly)).toEqual({ ok: true, personId: "emp-1" });
+  });
+
+  it("the issuer the company set is the one checked", () => {
+    expect(decide({ ...attempt("mapped"), issuer: ISSUER_OK }))
+      .toEqual({ ok: true, personId: "emp-1" });
+  });
+});
+
+describe("single sign-on: the state value is random and used once", () => {
+  it("a different returned value is refused, even for a mapped person", () => {
+    expect(decide(attempt("mapped", freshNonce(new Uint8Array(16)))))
+      .toEqual({ ok: false, reason: "state-mismatch" });
+  });
+
+  it("a replayed value is refused once the stored one has been used", () => {
+    const s = [{ type: "sso-start", origin: "sign-in", nonce: NONCE },
+      { type: "sso-pick", account: "mapped" },
+      { type: "sso-result", account: "mapped", origin: "sign-in",
+        decision: { ok: true, personId: "emp-1" }, on: "d" }]
+      .reduce((st, a) => reduceSso(st, a as SsoAction), SSO_INITIAL);
+    const used = s.sso.flow?.nonce ?? "";
+    expect(decide(attempt("mapped", NONCE, directory)))
+      .toMatchObject({ ok: true });
+    expect(decide({ ...attempt("mapped"), expected: used }))
+      .toEqual({ ok: false, reason: "state-mismatch" });
+  });
+
+  it("a new test gets a new random value from the secure source", () => {
+    const a = newSsoNonce();
+    const b = newSsoNonce();
+    expect(a).toMatch(/^[0-9a-f]{32}$/);
+    expect(b).toMatch(/^[0-9a-f]{32}$/);
+    expect(a).not.toBe(b);
+  });
+
+  it("freshNonce turns 16 bytes into 32 hex characters, and no others", () => {
+    expect(freshNonce(new Uint8Array(16).fill(0x0f)))
+      .toBe("0f".repeat(16));
+    expect(() => freshNonce(new Uint8Array(8))).toThrow("SSO_NONCE_LENGTH");
   });
 });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSignIn, useSignOut, useSwitchRole } from "../demo/actions";
+import { useSignOut, useSwitchRole } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { accessChains } from "../demo/access-chain";
 import { personaOf } from "../demo/sign-in";
@@ -19,6 +19,7 @@ import { usePresence } from "../ui/presence";
 import { DensityMenuItem } from "../prefs/useDensity";
 import { UndoMenuItem } from "../ux/shell/UndoMenuItem";
 import pm from "./PersonMenu.module.css";
+import { useSignInGate } from "./sign-in-gate";
 import s from "./TopBar.module.css";
 
 export const ROLES: Role[] = ["hr", "gm", "it", "manager", "employee"];
@@ -53,7 +54,7 @@ export function RoleMenu() {
   const { data, state, dispatch } = useDemo();
   const switchRole = useSwitchRole();
   const signOut = useSignOut();
-  const signIn = useSignIn();
+  const gate = useSignInGate();
   const held = seatHolders(data);
   const { resolved, setPref } = useTheme();
   const bell = useUnread();
@@ -184,6 +185,9 @@ export function RoleMenu() {
               <span className={s.menuText}>{t("shell.signOut")}</span>
             </button>
           </div>
+          {/* A switch of person is a sign-in: shown only when the sign-in
+              gate allows it (the lock and the code step). */}
+          {gate.switchAllowed && (
           <div role="group" aria-labelledby="switch-person-head">
             <p className={s.menuHead} id="switch-person-head">
               {t("shell.switchPerson")}</p>
@@ -210,8 +214,8 @@ export function RoleMenu() {
                 </button>
               );
             })}
-          </div>
-          {Object.keys(held).length > 0 && (
+          </div>)}
+          {gate.switchAllowed && Object.keys(held).length > 0 && (
             <div role="group" aria-labelledby="switch-seat-head">
               <p className={s.menuHead} id="switch-seat-head">
                 {t("shell.switchSeat")}</p>
@@ -223,7 +227,8 @@ export function RoleMenu() {
                     onClick={() => {
                       setOpen(false);
                       location.hash = hrefOf("home");
-                      signIn({ role: seatRole(grants), meId: id, grants });
+                      gate.enter("switch", { role: seatRole(grants),
+                        meId: id, grants });
                     }}>
                     <Avatar id={who.id} name={who.name.en} size="sm" />
                     <span className={s.menuText}>

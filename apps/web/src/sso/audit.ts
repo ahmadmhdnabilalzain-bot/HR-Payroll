@@ -7,6 +7,9 @@ type Make = (action: string, area: AuditAddition["area"],
 
 const REASON: Record<SsoReason, string> = {
   "state-mismatch": "state mismatch",
+  "issuer-mismatch": "issuer not the configured one",
+  "audience-mismatch": "sign-in made for another app",
+  "claim-mismatch": "account does not match the claim",
   "domain-not-allowed": "domain not allowed",
   "not-mapped": "not mapped",
   disabled: "disabled",

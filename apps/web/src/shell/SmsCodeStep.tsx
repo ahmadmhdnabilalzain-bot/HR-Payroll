@@ -3,6 +3,7 @@ import { useEffect, useRef, type ChangeEvent, type ClipboardEvent,
 import type { EnCatalog } from "../i18n/en";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
+import { isDemoBuild } from "../config";
 import { buttonClass } from "../ui/Button";
 import {
   DEMO_PHONE,
@@ -114,6 +115,9 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
         : st.error === "resend-soon" ? say("resendSoon")
           : say("sendFailed");
   const code = st.sentTo === null ? null : demoLastCode(sc.code);
+  // The demo connector's panel: the demo build only. A live build sends
+  // a code by text message and shows none here.
+  const demo = isDemoBuild();
   const live = st.phase === "sent" && !st.spent;
 
   return (
@@ -146,7 +150,7 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
         <button type="button" className={buttonClass("quiet")}
           onClick={p.onBack}>{say("back")}</button>
       </div>
-      {st.sentTo !== null && (
+      {st.sentTo !== null && demo && (
         <aside aria-labelledby="sms-demo-head" className={s.demo}
           data-demo="">
           <h3 id="sms-demo-head" className={s.demoHead}>

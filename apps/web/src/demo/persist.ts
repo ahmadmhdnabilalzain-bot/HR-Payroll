@@ -35,11 +35,27 @@ const DEBOUNCE_MS = 300;
  * trail's "edit one entry" switch and its last check are left out on
  * purpose: the entries themselves are kept, so after a reload the
  * chain checks clean, and a presenter turns the switch on again to
- * show it failing (recorded in LEDGER 24ar).
+ * show it failing (recorded in LEDGER 24ar). The mobile sign-in code
+ * (`signInCode`) is a one-time secret and is never kept. The single
+ * sign-on test's state value is a secret too: see `withoutSecrets`.
  */
 export const OMIT: readonly string[] = ["role", "signedIn", "meId",
   "seatGrants", "readOnly", "focusIssue", "sourcesOpen", "eidShown",
-  "auditTampered", "auditCheck"];
+  "auditTampered", "auditCheck", "signInCode"];
+
+/**
+ * Nested one-time values that are never kept: the single sign-on test's
+ * state value (sso.flow.nonce). A test in flight does not survive a
+ * reload; the log of tests does.
+ */
+function withoutSecrets(kept: Record<string, unknown>)
+  : Record<string, unknown> {
+  const sso = kept["sso"];
+  if (typeof sso !== "object" || sso === null || Array.isArray(sso)) {
+    return kept;
+  }
+  return { ...kept, sso: { ...sso, flow: null } };
+}
 
 /* ---------------------------- encoding ------------------------------- */
 
@@ -107,7 +123,7 @@ export function encodeStory(s: DemoState): string {
   for (const [k, v] of Object.entries(s)) {
     if (!OMIT.includes(k)) kept[k] = v;
   }
-  return JSON.stringify(kept, replacer);
+  return JSON.stringify(withoutSecrets(kept), replacer);
 }
 
 /** Same kind of value as the start state's (null starts accept any). */
@@ -141,7 +157,7 @@ export function decodeStory(text: string, initial: DemoState):
   if (typeof kept !== "object" || kept === null || Array.isArray(kept)) {
     return null;
   }
-  const have = kept as Record<string, unknown>;
+  const have = withoutSecrets(kept as Record<string, unknown>);
   const start = initial as unknown as Record<string, unknown>;
   const want = Object.keys(start).filter((k) => !OMIT.includes(k));
   if (Object.keys(have).some((k) => !want.includes(k))) return null;

@@ -8,7 +8,7 @@ import { Outside } from "../shell/Outside";
 import { useToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
-import { parseDomains } from "./flow";
+import { newSsoNonce, parseDomains } from "./flow";
 import { ssoPageOpen } from "./gate";
 import { DemoIdp } from "./DemoIdp";
 import { SsoLog } from "./SsoLog";
@@ -111,7 +111,8 @@ function SsoPage() {
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
             disabled={!canEdit || !set.on}
-            onClick={() => dispatch({ type: "sso-start", origin: "setup" })}>
+            onClick={() => dispatch({ type: "sso-start", origin: "setup",
+              nonce: newSsoNonce() })}>
             {t("sso.test")}</button>
         </div>
         <DemoIdp origin="setup" />

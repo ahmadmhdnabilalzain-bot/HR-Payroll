@@ -1,18 +1,20 @@
 import { useRef, useState } from "react";
 import { PRODUCT_NAME } from "../brand";
-import { useSignIn } from "../demo/actions";
 import { seatHolders, seatRole } from "../demo/seats";
 import { CHAIRMAN, leaversToSignIn, otherStaff, personaOf, type SignedIn }
   from "../demo/sign-in";
 import { seatWords } from "../nav/seats";
 import { useDemo, type Role } from "../demo/state";
 import { DemoIdp } from "../sso/DemoIdp";
+import { newSsoNonce } from "../sso/flow";
 import { ssoSignInShown } from "../sso/gate";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { ROLE_KEY, ROLES } from "./RoleMenu";
 import { SmsCodeStep } from "./SmsCodeStep";
+import { useSignInGate } from "./sign-in-gate";
+import type { GateOutcome, SignInMethod } from "./sign-in-policy";
 import { UaePassSignIn } from "./UaePassSignIn";
 import { Wordmark } from "./Wordmark";
 import b from "../ui/button.module.css";
@@ -30,27 +32,32 @@ const atHome = (hash: string): boolean => /^(#\/?(home\/?)?)?$/.test(hash);
 export function SignIn(p: { onSignedIn(role: Role): void }) {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
-  const signIn = useSignIn();
+  const gate = useSignInGate();
   const sso = state.sso.setting;
-  /** Required sign-in: only the break-glass account is offered. */
   const shown = ssoSignInShown(sso);
-  const locked = (id: string): boolean => shown && sso.require &&
-    id !== sso.breakGlassId;
+  /** Required sign-in: only the break-glass account is offered. */
+  const locked = (id: string): boolean => gate.rules.lock &&
+    id !== gate.rules.breakGlassId;
   const link = useRef(!atHome(location.hash));
-  // The mobile-code step: only when its Feature switches setting is on.
-  const smsOn = state.featureOn["sign-in-code"];
-  const [pending, setPending] = useState<SignedIn | null>(null);
-  const finish = (who: SignedIn): void => {
-    signIn(who);
-    if (who.readOnly !== true) p.onSignedIn(who.role);
+  // The one sign-in step for every method: the gate (sign-in-policy.ts)
+  // applies the lock, then the mobile-code step, then records the sign-in.
+  const [pending, setPending] = useState<{ method: SignInMethod;
+    who: SignedIn } | null>(null);
+  const enter = (method: SignInMethod, who: SignedIn,
+    verified = false): GateOutcome => {
+    const out = gate.enter(method, who, verified);
+    if (out.kind === "code-step") {
+      setPending({ method, who });
+    } else {
+      setPending(null);
+      if (out.kind === "signed-in" && who.readOnly !== true) {
+        p.onSignedIn(who.role);
+      }
+    }
+    return out;
   };
   const pick = (who: SignedIn) => (): void => {
-    if (smsOn) {
-      dispatch({ type: "signin-code-reset" });
-      setPending(who);
-      return;
-    }
-    finish(who);
+    enter("face", who);
   };
   const card = (id: string, role: Role, who: SignedIn, i: number,
     word?: string) => {
@@ -87,11 +94,11 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const leaving = leaversToSignIn(data);
   const seats = Object.entries(seatHolders(data));
   if (pending !== null) {
-    const who = pending;
+    const { method, who } = pending;
     return (
       <main className={s.page}>
         <div className={s.inner}>
-          <SmsCodeStep onVerified={() => finish(who)}
+          <SmsCodeStep onVerified={() => enter(method, who, true)}
             onBack={() => setPending(null)} />
         </div>
       </main>
@@ -110,13 +117,16 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           <Icon name="info" size={16} />{t("shell.signInNote")}
           {link.current && <> {t("shell.signInLink")}</>}
         </p>
-        <UaePassSignIn data={data} onSignedIn={p.onSignedIn} />
+        <UaePassSignIn data={data} locked={gate.rules.lock}
+          enter={(who) => enter("uae-pass", who)} />
         {shown && (<>
           <h2 className={s.head}>{t("sso.signInHead")}</h2>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "sso-start",
-              origin: "sign-in" })}>{t("sso.signInButton")}</button>
-          <DemoIdp origin="sign-in" />
+              origin: "sign-in", nonce: newSsoNonce() })}>
+            {t("sso.signInButton")}</button>
+          <DemoIdp origin="sign-in"
+            onAccept={(who) => { enter("sso", who); }} />
         </>)}
         <h2 className={s.head}>{t("shell.signInMain")}</h2>
         <ul className={s.list}>

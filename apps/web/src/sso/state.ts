@@ -1,6 +1,6 @@
 import { SSO_DEMO_DOMAIN, SSO_DEMO_ISSUER } from "../demo/data/sso-demo";
 import type { IdpAccountId, SsoReason, SsoDecision } from "./flow";
-import { nonceFor, parseDomains } from "./flow";
+import { parseDomains } from "./flow";
 
 /** Where a sign-in test came from: the Setup page or the sign-in screen. */
 export type SsoOrigin = "setup" | "sign-in";
@@ -30,7 +30,8 @@ export interface SsoLogEntry {
 }
 
 export interface SsoFlow {
-  /** The state value the sign-in started with. */
+  /** The random state value stored when the test started. Cleared once
+   * the return step has used it (a replay finds "" and is refused). */
   nonce: string;
   origin: SsoOrigin;
   account: IdpAccountId | null;
@@ -42,7 +43,6 @@ export interface SsoState {
   flow: SsoFlow | null;
   /** Append only, oldest first. */
   log: SsoLogEntry[];
-  nextSeq: number;
 }
 
 export interface SsoSlice {
@@ -53,11 +53,11 @@ export const SSO_INITIAL: SsoSlice = { sso: {
   setting: { on: false, issuer: SSO_DEMO_ISSUER,
     clientRef: "sso/client-id", claim: "email",
     domains: [SSO_DEMO_DOMAIN], require: false, breakGlassId: null },
-  flow: null, log: [], nextSeq: 1 } };
+  flow: null, log: [] } };
 
 export type SsoAction =
   | { type: "sso-setting"; change: Partial<SsoSetting> }
-  | { type: "sso-start"; origin: SsoOrigin }
+  | { type: "sso-start"; origin: SsoOrigin; nonce: string }
   | { type: "sso-pick"; account: IdpAccountId }
   | { type: "sso-result"; account: IdpAccountId; origin: SsoOrigin;
     decision: SsoDecision; on: string }
@@ -76,9 +76,8 @@ export function reduceSso<S extends SsoSlice>(s: S, a: SsoAction): S {
       return { ...s, sso: { ...st, setting } };
     }
     case "sso-start":
-      return { ...s, sso: { ...st, nextSeq: st.nextSeq + 1,
-        flow: { nonce: nonceFor(st.nextSeq), origin: a.origin,
-          account: null, result: null } } };
+      return { ...s, sso: { ...st, flow: { nonce: a.nonce,
+        origin: a.origin, account: null, result: null } } };
     case "sso-pick":
       if (st.flow === null || st.flow.result !== null) return s;
       return { ...s, sso: { ...st, flow: { ...st.flow,
@@ -92,7 +91,7 @@ export function reduceSso<S extends SsoSlice>(s: S, a: SsoAction): S {
         reason: d.ok ? null : d.reason,
         personId: d.ok ? d.personId : null };
       return { ...s, sso: { ...st, log: [...st.log, entry],
-        flow: { ...st.flow, account: a.account,
+        flow: { ...st.flow, account: a.account, nonce: "",
           result: { ok: d.ok, reason: d.ok ? null : d.reason } } } };
     }
     case "sso-cancel":
