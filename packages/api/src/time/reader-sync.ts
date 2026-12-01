@@ -34,6 +34,12 @@ export const dubaiLocal = (at: string): string =>
 const utcOf = (local: string): string =>
   new Date(Date.parse(`${local}Z`) - OFFSET_MS).toISOString();
 
+/**
+ * A demo reader whose code holds OFFLINE fails every first try (the
+ * retry answers), so the sync log's retry can be shown at any hour.
+ */
+export const flaky = (code: string): boolean => code.includes("OFFLINE");
+
 /** How many staff codes the Demo reader sends (the first by number). */
 export const DEMO_READER_STAFF = 3;
 
@@ -83,7 +89,8 @@ export async function runOnce(tx: Db, c: RunCtx, s: RunSpec)
   const untilLocal = dubaiLocal(s.until);
   const r = syncRun({
     connector: demoReader({ personCodes: who.codes,
-      failFirstTry: DEMO_FAIL_FIRST_TRY(untilLocal.slice(0, 10)) }),
+      failFirstTry: [...DEMO_FAIL_FIRST_TRY(untilLocal.slice(0, 10)),
+        ...(flaky(s.reader.code) ? [untilLocal] : [])] }),
     deviceCode: s.reader.code, attempt: s.attempt,
     cursor: s.cursor === null ? null : dubaiLocal(s.cursor),
     until: untilLocal, kept: await keptKeys(tx, c.companyId, s.reader.code),

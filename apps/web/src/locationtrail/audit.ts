@@ -1,9 +1,14 @@
-import { consentActive, dayCutoff, retentionOk, samplingAllowed }
+import { consentActive, dayCutoff, retentionOk }
   from "@payroll/time-client/location-trail";
 import type { AuditAddition } from "../demo/audit-state";
 import type { AuditCtx } from "../kernel/define";
-import { eventsOf, purgePreview, type LtAction, type LtState }
-  from "./state";
+import {
+  eventsOf,
+  nextBatch,
+  purgePreview,
+  type LtAction,
+  type LtState,
+} from "./state";
 
 /**
  * One audit line per change to continuous location punching. A line
@@ -47,9 +52,7 @@ export function locTrailAudit(a: LtAction, c: AuditCtx)
             "punching; sampling stopped and their points were archived.");
     }
     case "lt-sample": {
-      if (!samplingAllowed(w.companyOn, eventsOf(w, a.employeeId))) {
-        return null;
-      }
+      if (nextBatch(w, a.employeeId, a.date).length === 0) return null;
       const name = c.d.employee(a.employeeId).name.en;
       return c.make("time.location-trail-sampled", "time",
         { kind: "employee", id: a.employeeId, label: name,
