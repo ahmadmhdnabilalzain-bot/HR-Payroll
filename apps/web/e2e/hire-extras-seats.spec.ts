@@ -37,22 +37,30 @@ async function setSeat(page: Page, seat: Seat): Promise<void> {
 const notOn = (title: string) => `${title} is not on for your company`;
 const FOR_HR = "This page is for HR";
 const MISSING = "This page does not exist";
-const ALL = (text: string): Record<Seat, string> => ({ hr: text, gm: text,
-  manager: text, employee: text, it: text });
 
 /* Expected page title (h1) per URL and seat, with every switch off. Each
- * value follows from the route guard (nav/registry.ts mayOpen) and the
- * screen's own gate: a one-part route is open to all and the screen
- * decides; the tags route is only for HR, the General manager and a
- * manager, and its screen answers "does not exist" while its switch is
- * off (recruiting/Recruiting.tsx). */
+ * value follows from the route guard (nav/registry.ts mayOpen, which
+ * checks a section's bare front against its own area's roles, see
+ * HIRE_FRONTS) and then the screen's own gate. A seat the area's roles
+ * leave out gets the refusal page, titled for the page's owner ("This
+ * page is for HR"); a seat the roles allow gets its own "not on" page
+ * while the switch is off. The tags route is only for HR, the General
+ * manager and a manager; its screen answers "does not exist" while its
+ * switch is off (recruiting/Recruiting.tsx). */
 const OFF: [string, Record<Seat, string>][] = [
   ["#/hire-extras", { hr: "Hiring extras", gm: "Hiring extras",
     manager: FOR_HR, employee: FOR_HR, it: FOR_HR }],
-  ["#/hire-stages", ALL(notOn("Custom hiring stages"))],
-  ["#/internal-jobs", ALL(notOn("Internal job board"))],
-  ["#/job-boards", ALL(notOn("Job boards (Demo connectors)"))],
-  ["#/verify-orders", ALL(notOn("Background check provider link"))],
+  ["#/hire-stages", { hr: notOn("Custom hiring stages"),
+    gm: notOn("Custom hiring stages"), manager: FOR_HR,
+    employee: FOR_HR, it: FOR_HR }],
+  ["#/internal-jobs", { hr: notOn("Internal job board"),
+    gm: notOn("Internal job board"), manager: notOn("Internal job board"),
+    employee: notOn("Internal job board"), it: FOR_HR }],
+  ["#/job-boards", { hr: notOn("Job boards (Demo connectors)"),
+    gm: notOn("Job boards (Demo connectors)"), manager: FOR_HR,
+    employee: FOR_HR, it: FOR_HR }],
+  ["#/verify-orders", { hr: notOn("Background check provider link"),
+    gm: FOR_HR, manager: FOR_HR, employee: FOR_HR, it: FOR_HR }],
   ["#/people/recruiting/tags", { hr: MISSING, gm: MISSING,
     manager: MISSING, employee: FOR_HR, it: FOR_HR }],
 ];
