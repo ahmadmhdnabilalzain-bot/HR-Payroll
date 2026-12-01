@@ -8,7 +8,6 @@ import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
-import { Card as KitCard, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useTimeData } from "../shared";
@@ -117,9 +116,8 @@ function Card() {
                 {pending(d) ? C.pendingShort : C.fixShort}</button>) },
         ]}
         empty={C.none} />
-      <KitCard as="section" labelledBy="fix-mine" pad="md"
-        className={s.after}>
-        <SectionHeader level={2} id="fix-mine" title={C.mineTitle} />
+      <section className={s.after} aria-labelledby="fix-mine">
+        <h2 id="fix-mine" className={s.sectionTitle}>{C.mineTitle}</h2>
         <ul className={s.group}>
           {mine.length === 0 && (
             <li><span className={s.line}><span className={s.lineMain}>
@@ -139,11 +137,10 @@ function Card() {
                   onClick={() => takeBack(f)}>{C.takeBack}</button>)}
             </span></li>))}
         </ul>
-      </KitCard>
+      </section>
       {forMe.length > 0 && (
-        <KitCard as="section" labelledBy="fix-team" pad="md"
-          className={s.after}>
-          <SectionHeader level={2} id="fix-team" title={C.teamTitle} />
+        <section className={s.after} aria-labelledby="fix-team">
+          <h2 id="fix-team" className={s.sectionTitle}>{C.teamTitle}</h2>
           <ul className={s.group}>
             {forMe.map((f) => (
               <li key={f.id}><span className={s.line}>
@@ -176,7 +173,7 @@ function Card() {
                       id: f.approvalId })}>{C.undo}</button>)}
               </span></li>))}
           </ul>
-        </KitCard>)}
+        </section>)}
       <p className={s.after}><span className={s.note}>{C.teamNote}</span></p>
       {day !== null && (
         <ApprovalForm open title={fill(C.form, { date: dayText(day.date,

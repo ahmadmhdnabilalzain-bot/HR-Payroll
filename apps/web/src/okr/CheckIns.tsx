@@ -4,7 +4,7 @@ import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { ListChecks, Users } from "../ui/kit/icons";
 import { canNudge } from "./access";
 import { okrHref } from "./parts";
-import { KrItem } from "./Overview";
+import { KrRowKit } from "./Overview";
 import { atRisk, needing } from "./select";
 import { useOkr } from "./store";
 import s from "./Overview.module.css";
@@ -48,7 +48,7 @@ export function CheckIns() {
         {due.length === 0 ? <p className={s.muted}>
           {t("swOkrOps.okrCisNone")}</p> : (
           <ul className={s.rows}>
-            {due.map((k) => <KrItem key={k.id} k={k}
+            {due.map((k) => <KrRowKit key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>)}
       </Card>
@@ -57,7 +57,7 @@ export function CheckIns() {
           <SectionHeader level={2} id="ci-team"
             title={t("swOkrOps.okrCisSlipping")} />
           <ul className={s.rows}>
-            {team.map((k) => <KrItem key={k.id} k={k}
+            {team.map((k) => <KrRowKit key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>
         </Card>)}

@@ -1,0 +1,83 @@
+/* The OKR dashboard (Visual v2): the 12-column grid of stat tiles,
+   the cards of tables and lists. A table scrolls inside its own card
+   and keeps its header in view. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-pad) var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* Tiles two to a row on a phone, four on a desk. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  grid-column: span 6;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .tile {
+    grid-column: span 3;
+  }
+}
+
+.tableWrap {
+  max-block-size: 60vh;
+  overflow: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.table td {
+  min-block-size: 44px;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}

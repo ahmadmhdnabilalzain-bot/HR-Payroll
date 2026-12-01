@@ -1,6 +1,7 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { ReportPage } from "../ui/templates";
+import { Card } from "../ui/kit";
 import { useTimeData, useWho } from "./shared";
 import { hm, W } from "./words";
 
@@ -20,16 +21,18 @@ export function Against() {
     r.unpaidDays === 0 ? tr("swShifts.agNone")
       : tr("swShifts.agDays", { count: r.unpaidDays })]);
   return (
-    <ReportPage title={tr("swShifts.agTitle")} period={W.october}
-      figure={{ label: tr("swShifts.agLateFig"), value: String(lates) }}
-      columns={[{ label: tr("swShifts.agColPerson") },
-        { label: tr("swShifts.agColDays"), end: true },
-        { label: tr("swShifts.agColOt"), end: true },
-        { label: tr("swShifts.agColNight"), end: true },
-        { label: tr("swShifts.agColLate") },
-        { label: tr("swShifts.agColUnpaid"), end: true }]}
-      rows={rows}
-      note={tr("swShifts.agNote", { n: t.lateGraceMinutes })}
-      csvName="attendance-against-shifts-2026-10.csv" />
+    <Card pad="none">
+      <ReportPage title={tr("swShifts.agTitle")} period={W.october}
+        figure={{ label: tr("swShifts.agLateFig"), value: String(lates) }}
+        columns={[{ label: tr("swShifts.agColPerson") },
+          { label: tr("swShifts.agColDays"), end: true },
+          { label: tr("swShifts.agColOt"), end: true },
+          { label: tr("swShifts.agColNight"), end: true },
+          { label: tr("swShifts.agColLate") },
+          { label: tr("swShifts.agColUnpaid"), end: true }]}
+        rows={rows}
+        note={tr("swShifts.agNote", { n: t.lateGraceMinutes })}
+        csvName="attendance-against-shifts-2026-10.csv" />
+    </Card>
   );
 }

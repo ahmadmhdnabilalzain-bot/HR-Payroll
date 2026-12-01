@@ -1,4 +1,87 @@
-/* My schedule (Visual v2): today's day row is tinted. */
+/* My schedule (Visual v2): the weeks as cards on a 12-column grid with
+ * 24 px gutters; rows are 44 px or taller with a hairline between them;
+ * today's day row is tinted. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.half,
+.full {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .half {
+    grid-column: span 6;
+  }
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--card-line);
+  font-size: 15px;
+}
+
+.rows > li:first-child {
+  border-block-start: 0;
+}
+
+.rowBtn {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  inline-size: 100%;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rowText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.rowEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .day[data-today="true"] {
   background: var(--color-accent-soft);
 }
