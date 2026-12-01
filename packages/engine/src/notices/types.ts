@@ -52,9 +52,9 @@ export interface NcQuiet {
   to: string;
 }
 
-/** The company's setting. Off by default: nothing goes out. */
+/** The company's routing and quiet hours. The company switch is the
+ * feature switch (apps/web feature-switch), never a field here. */
 export interface NcSetting {
-  on: boolean;
   routes: NcRoutes;
   quiet: NcQuiet;
 }

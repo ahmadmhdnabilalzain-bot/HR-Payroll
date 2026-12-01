@@ -147,7 +147,7 @@ interface DirBase {
 
 /** The append-only run log. `run` is the seq of the prepare line. */
 export type DirEvent = DirBase & (
-  | { kind: "setting"; on: boolean; connector: DirConnectorId }
+  | { kind: "setting"; connector: DirConnectorId }
   | { kind: "mapping"; attrs: DirAttrMap; groupSeats: GroupSeatMap;
     winners: WinnerMap }
   | { kind: "prepare"; connector: DirConnectorId; dryRun: boolean;

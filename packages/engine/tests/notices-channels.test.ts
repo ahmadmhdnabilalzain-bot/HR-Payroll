@@ -57,7 +57,7 @@ describe("the four Demo connectors", () => {
   });
 
   it("starts with the switch OFF", () => {
-    expect(NC_DEFAULT_SETTING.on).toBe(false);
+    expect("on" in NC_DEFAULT_SETTING).toBe(false);
   });
 
   it("sends the payslip link only to the messaging app", () => {

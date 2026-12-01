@@ -37,7 +37,7 @@ export const routeRows = (routes: NcRoutes): readonly
   { kind: NcKind; channel: NcChannelId }[] =>
   NC_KINDS.map((kind) => ({ kind, channel: routes[kind] }));
 
-/** The company's starting setting: the switch is OFF, so nothing goes
- * out until HR turns it on in Setup. Quiet hours run 21:00 to 07:00. */
-export const NC_DEFAULT_SETTING: NcSetting = { on: false,
+/** The company's starting routing and quiet hours. Quiet hours run
+ * 21:00 to 07:00. The company switch is the feature switch (off). */
+export const NC_DEFAULT_SETTING: NcSetting = {
   routes: NC_DEFAULT_ROUTES, quiet: { from: "21:00", to: "07:00" } };

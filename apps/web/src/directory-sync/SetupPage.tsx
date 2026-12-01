@@ -78,7 +78,7 @@ export function SetupPage() {
           <label key={id} className={l.note}>
             <input type="radio" name="dir-connector"
               checked={setting.connector === id} disabled={!edit}
-              onChange={() => run({ kind: "setting", on: setting.on,
+              onChange={() => run({ kind: "setting",
                 connector: id })} />{" "}
             {DIR_CONNECTOR_LABELS[id]}{" "}
             <span className={l.note}>{tk("directorySync.demoTag")}</span>
