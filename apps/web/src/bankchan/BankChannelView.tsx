@@ -29,6 +29,7 @@ import {
   type NamedLine,
 } from "./match";
 import { mayUse, sendOf } from "./state";
+import { BankChannelRefused } from "./Refused";
 import { StatusPage } from "./status/StatusPage";
 import { enabled, moduleTitle } from "../tenant/modules";
 import { NotOn } from "../tenant/NotOn";
@@ -298,10 +299,7 @@ export function BankChannelView(p: ViewProps) {
   const say = useWords();
   const { state } = useDemo();
   const [a, id] = p.rest;
-  if (!mayUse(state)) {
-    return <div className={s.wrap}><PageHead title={say("na.title")} />
-    <p className={s.muted}>{say("na.body")}</p></div>;
-  }
+  if (!mayUse(state)) return <BankChannelRefused />;
   if (a === "status" && !statusOn()) {
     return <NotOn title={moduleTitle(STATUS_MODULE)} />;
   }

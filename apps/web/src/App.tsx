@@ -25,7 +25,7 @@ import { mayOpen } from "./nav/registry";
 import { startPrefetch } from "./demo/prefetch";
 import { isOutside } from "./intel/people/parts";
 import { isPrivateLink } from "./b3/links";
-import { VIEWS } from "./views";
+import { refusalOf, VIEWS } from "./views";
 import { markOpeningSeen, opensAtFirstLoad, useWelcome }
   from "./welcome/route";
 import s from "./App.module.css";
@@ -108,6 +108,8 @@ export function App() {
   usePaletteRequests(setPalette);
   useRecent(route, state.signedIn && allowed && !welcome);
   const View = VIEWS[shown] ?? VIEWS.home ?? (() => null);
+  /* A refused deep link: the module's own refusal page, if it has one. */
+  const Refused = allowed ? undefined : refusalOf(shown);
   /* The tab names the page: Home, else the page's own heading. */
   const main = useRef<HTMLElement>(null);
   const atHome = route.section === "home" && route.unknown !== true;
@@ -199,7 +201,9 @@ export function App() {
                 {route.unknown === true ? <Outside key="missing" missing /> : <>
                   {allowed && <GroupTabs route={route} />}
                   {allowed ? <View key={shown} rest={route.rest} />
-                  : <Outside key={`outside-${shown}`} />}
+                  : Refused !== undefined
+                    ? <Refused key={`refused-${shown}`} rest={route.rest} />
+                    : <Outside key={`outside-${shown}`} />}
                 </>}
               </RouteBoundary>
             </main>
