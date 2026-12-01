@@ -11,6 +11,7 @@ import { PipPanel } from "../perf/pip/PipPanel";
 import { viewerOf } from "../perf/feedback/common";
 import { feedFor, lineManagerOf } from "../perf/feedback/selectors";
 import { competencyOptions, gapFor } from "../perf/competency/selectors";
+import { canSeeGaps } from "../perf/competency/access";
 import { HistoryList } from "./PeopleHistory";
 import { docLinkOf } from "../docs/catalogue";
 import { itemHref } from "../item/href";
@@ -372,10 +373,13 @@ function PerfBlock(q: { person: Person }) {
   const feedOn = state.perfOn.feedback;
   const compOn = state.perfOn.competency;
   if (!feedOn && !compOn) return null;
-  const received = feedOn ? feedFor(state, x.id, viewerOf(state, data),
-    lineManagerOf(data)).received.length : 0;
+  const viewer = viewerOf(state, data);
+  const managerOf = lineManagerOf(data);
+  const received = feedOn ? feedFor(state, x.id, viewer,
+    managerOf).received.length : 0;
+  const showGaps = compOn && canSeeGaps(viewer, x.id, managerOf);
   const grades = { ...state, grades: data.grades };
-  const gaps = compOn ? competencyOptions(state).filter((c) => {
+  const gaps = showGaps ? competencyOptions(state).filter((c) => {
     const g = gapFor(grades, x.id, c.id);
     return g !== null && g > 0;
   }).length : 0;
@@ -389,7 +393,7 @@ function PerfBlock(q: { person: Person }) {
             <span className="tabular">{received}</span>
           </Go>
         )}
-        {compOn && (
+        {showGaps && (
           <li className={s.line}>
             <span>{PERF_W.gaps[lang]}</span>
             <span className="tabular">{gaps}</span>

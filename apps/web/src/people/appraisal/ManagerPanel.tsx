@@ -11,7 +11,13 @@ import {
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
-import { feedbackEvidence } from "../../perf/feedback/selectors";
+import {
+  canSeeEntry,
+  feedbackEvidence,
+  lineManagerOf,
+} from "../../perf/feedback/selectors";
+import { viewerOf } from "../../perf/feedback/common";
+import { canSeeGaps } from "../../perf/competency/access";
 import { competencyOptions, gapFor } from "../../perf/competency/selectors";
 import { valueOptions } from "../../perf/values/selectors";
 import { dayText } from "../words";
@@ -178,12 +184,17 @@ function PerfEvidence(p: { r: ReviewView }) {
   const id = r.employeeId;
   const { periodStart, periodEnd } = r.cycle.spec;
   const grades = { ...state, grades: data.grades };
+  const viewer = viewerOf(state, data);
+  const managerOf = lineManagerOf(data);
   const feedOn = state.perfOn.feedback;
-  const compOn = state.perfOn.competency;
+  const compOn = state.perfOn.competency &&
+    canSeeGaps(viewer, id, managerOf);
   const valuesOn = state.perfOn.values;
   if (!feedOn && !compOn && !valuesOn) return null;
+  // Evidence the viewer may read; a private entry is never evidence.
   const feed = feedOn
-    ? feedbackEvidence(state, id, periodStart, periodEnd) : [];
+    ? feedbackEvidence(state, id, periodStart, periodEnd)
+      .filter((e) => canSeeEntry(e, viewer, managerOf)) : [];
   return (
     <>
       {feedOn && (
