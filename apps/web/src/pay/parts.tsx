@@ -1,4 +1,5 @@
 import { switchLabel } from "../demo/sign-in";
+import { canSwitchSeatInPage } from "../shell/sign-in-policy";
 import { GoesIntoLine } from "../hrflags/GoesInto";
 import type { ReactNode } from "react";
 import { useSwitchRole } from "../demo/actions";
@@ -130,10 +131,11 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
         <div className={s.decide}>
           <p>{t("swPay.partsOnlyDecides",
             { name: data.employee(p.r.checkerId).name.en })}</p>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => switchRole(gmDecides ? "gm" : "hr")}>
-            {switchLabel(data, gmDecides ? "gm" : "hr")}
-          </button>
+          {canSwitchSeatInPage(state) && (
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => switchRole(gmDecides ? "gm" : "hr")}>
+              {switchLabel(data, gmDecides ? "gm" : "hr")}
+            </button>)}
           {me === p.r.makerId && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {

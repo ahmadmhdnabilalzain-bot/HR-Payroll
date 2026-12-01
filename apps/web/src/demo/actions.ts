@@ -13,7 +13,7 @@ import { mayOpen } from "../nav/registry";
 import { hrefOf, parseHash } from "./route";
 import { supportNowMs, writeSignedIn, type SignedIn } from "./sign-in";
 import { useDemo, type Role, type Verdict } from "./state";
-import { sessionSwitchAllowed, signInRules } from "../shell/sign-in-policy";
+import { canSwitchSeatInPage } from "../shell/sign-in-policy";
 
 export interface RunApproval {
   phase: RunPhase;
@@ -60,8 +60,7 @@ export function useSwitchRole(): (role: Role) => void {
   return (role) => {
     // A switch of person is a sign-in: refused while the single sign-on
     // lock or the mobile-code step is on (shell/sign-in-policy.ts).
-    if (!sessionSwitchAllowed(signInRules(state.sso.setting,
-      state.featureOn))) return;
+    if (!canSwitchSeatInPage(state)) return;
     // The new role's Home opens at its top, status sentence in view.
     // A page the new role may not open gives way to its Home, so a
     // switch never lands on "outside your view". Decided at the click:

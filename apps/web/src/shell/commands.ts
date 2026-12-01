@@ -14,6 +14,7 @@ import type { Lang } from "../i18n/types";
 import type { IconName } from "../ui/Icon";
 import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
+import { canSwitchSeatInPage } from "./sign-in-policy";
 import { uxShellCommands } from "../ux/shell/commands";
 
 export type Group = "go" | "actions" | "people" | "answer" | "recent";
@@ -130,13 +131,15 @@ function actions(e: Env): Command[] {
     { id: "amounts", group: "actions", label: e.t("shell.actHide"),
       hint: "", icon: "eyeOff", keywords: "salary mask privacy amounts",
       run: () => e.dispatch({ type: "toggle-amounts" }) },
-    ...ROLES.filter((r) => r !== e.state.role).map((r): Command => ({
-      id: `role:${r}`, group: "actions",
-      label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]),
-        name: e.data.employee(personaOf(e.data, r)).name[e.lang] }),
-      hint: "", icon: "user",
-      keywords: "demo switch person role sign in view as",
-      run: () => e.switchRole(r) })));
+    // Left out while a switch of person is not allowed (sign-in policy).
+    ...(canSwitchSeatInPage(e.state) ? ROLES.filter((r) => r !== e.state.role)
+      .map((r): Command => ({
+        id: `role:${r}`, group: "actions",
+        label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]),
+          name: e.data.employee(personaOf(e.data, r)).name[e.lang] }),
+        hint: "", icon: "user",
+        keywords: "demo switch person role sign in view as",
+        run: () => e.switchRole(r) })) : []));
   if (e.timeOffShown && !company) {
     list.push({ id: "request-leave", group: "actions",
       label: e.t("shell.actRequestLeave"), hint: "", icon: "calendar",

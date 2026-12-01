@@ -64,3 +64,15 @@ Reverts (each made in turn, then restored byte-for-byte):
 - e2e: security-ip-list.spec.ts expectations updated to the new wording.
   Not run here (no e2e shards in this session). security-uae-pass.spec.ts reads
   the unchanged button and note text.
+
+## Review follow-up: in-page switch shortcuts
+
+The pay-screen shortcuts ("Demo: switch to ...") and the command palette's
+person switches are not shown while the single sign-on lock or the code
+step is on. One rule decides: `canSwitchSeatInPage` (shell/sign-in-policy.ts),
+used by ApproveStep.tsx, Expenses.tsx, parts.tsx, shell/commands.ts and
+demo/actions.ts (`useSwitchRole`). With the switches off they render as before.
+Tests: seat-switch-in-page.test.ts (rule, palette list with the lock and the
+code step on and off, source guard on the four sites). The four sites are
+guarded by a source check, not a rendered-DOM test: rendering them needs a
+specific pay-approval state.

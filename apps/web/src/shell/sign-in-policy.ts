@@ -58,3 +58,14 @@ export function gateSignIn(r: SignInRules, method: SignInMethod,
  */
 export const sessionSwitchAllowed = (r: SignInRules): boolean =>
   !r.lock && !r.codeStep;
+
+/**
+ * May the in-page "Demo: switch to ..." shortcuts show, and act? One
+ * rule for every page: not while the lock or the code step is on, since
+ * a switch of person is a sign-in. The shortcut is left out then, not
+ * shown dead. With the switches off, they behave exactly as before.
+ */
+export function canSwitchSeatInPage(s: { sso: { setting: SsoSetting };
+  featureOn?: FeatureOn }): boolean {
+  return sessionSwitchAllowed(signInRules(s.sso.setting, s.featureOn));
+}
