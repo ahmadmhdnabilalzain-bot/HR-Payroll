@@ -45,10 +45,10 @@ describe("valueOptions", () => {
 describe("valueReport", () => {
   it("counts entries in the period, both ends included", () => {
     const rows = valueReport(state([
-      entry({ id: "a", on: "2026-01-01", valueIds: ["val-1"] }),
-      entry({ id: "b", on: "2026-06-30", valueIds: ["val-1"] }),
-      entry({ id: "c", on: "2026-07-01", valueIds: ["val-1"] }),
-      entry({ id: "d", on: "2025-12-31", valueIds: ["val-1"] }),
+      entry({ id: 1, on: "2026-01-01", valueIds: ["val-1"] }),
+      entry({ id: 2, on: "2026-06-30", valueIds: ["val-1"] }),
+      entry({ id: 3, on: "2026-07-01", valueIds: ["val-1"] }),
+      entry({ id: 4, on: "2025-12-31", valueIds: ["val-1"] }),
     ]), "2026-01-01", "2026-06-30", managerOf);
     expect(rows.find((r) => r.valueId === "val-1")?.count).toBe(2);
   });
@@ -71,9 +71,9 @@ describe("valueReport", () => {
 
   it("groups by the recipient's line manager, largest first", () => {
     const rows = valueReport(state([
-      entry({ id: "a", toId: "emp-020", valueIds: ["val-1"] }),
-      entry({ id: "b", toId: "emp-010", valueIds: ["val-1"] }),
-      entry({ id: "c", toId: "emp-011", valueIds: ["val-1"] }),
+      entry({ id: 1, toId: "emp-020", valueIds: ["val-1"] }),
+      entry({ id: 2, toId: "emp-010", valueIds: ["val-1"] }),
+      entry({ id: 3, toId: "emp-011", valueIds: ["val-1"] }),
     ]), "2026-01-01", "2026-12-31", managerOf);
     const r = rows.find((x) => x.valueId === "val-1");
     expect(r?.count).toBe(3);
@@ -99,8 +99,8 @@ describe("valueReport", () => {
 
   it("limits the entries to a team when asked", () => {
     const rows = valueReport(state([
-      entry({ id: "a", toId: "emp-020", valueIds: ["val-1"] }),
-      entry({ id: "b", toId: "emp-010", valueIds: ["val-1"] }),
+      entry({ id: 1, toId: "emp-020", valueIds: ["val-1"] }),
+      entry({ id: 2, toId: "emp-010", valueIds: ["val-1"] }),
     ]), "2026-01-01", "2026-12-31", managerOf,
     (id) => managerOf(id) === "mgr-1");
     const r = rows.find((x) => x.valueId === "val-1");

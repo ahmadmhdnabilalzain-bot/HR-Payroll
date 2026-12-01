@@ -179,7 +179,7 @@ describe("outcome and the sign-off chain", () => {
 
   it("refuses an outcome that is not one of the three", () => {
     const s = opened();
-    const bad = { type: "pip-close", planId: 1, note: "x", ...HR,
+    const bad = { type: "pip-close" as const, planId: 1, note: "x", ...HR,
       at: TODAY, outcome: "maybe" as unknown as "met" };
     expect(reducePip(s, bad)).toBe(s);
   });

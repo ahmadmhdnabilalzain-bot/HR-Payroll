@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { FeedbackEntry } from "../../src/perf/feedback/state";
 import { valuesAudit } from "../../src/perf/values/audit";
 import {
   nameBlank,
@@ -75,9 +76,10 @@ describe("core values reducer", () => {
   });
 
   it("removes a value and leaves the feedback that names it alone", () => {
-    const feedback = [{ id: "f-1", fromId: "emp-002", toId: "emp-003",
-      kind: "praise", text: "Thanks", valueIds: ["val-2"], goalId: null,
-      visibility: "private", on: "2026-11-02", requestId: null }];
+    const feedback: FeedbackEntry[] = [{ id: 1, fromId: "emp-002",
+      toId: "emp-003", kind: "praise", text: "Thanks", valueIds: ["val-2"],
+      goalId: null, visibility: "manager", on: "2026-11-02",
+      requestId: null }];
     const state: ValuesSlice & { perfFeedback: typeof feedback } =
       { ...VALUES_INITIAL, perfFeedback: feedback };
     const s = reduceValues(state, { type: "val-remove", id: "val-2",

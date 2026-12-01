@@ -8,8 +8,8 @@ import { App } from "../../src/App";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { loadDemoSource } from "../../src/demo/data/load";
 import { loadRunSource } from "../../src/demo/data/run-load";
-import { type DemoSource, DemoProvider, useDemo, type Role }
-  from "../../src/demo/state";
+import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
+import type { DemoSource } from "../../src/demo/data/types";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
 import { PERF_IDS } from "../../src/perf/switches/mirror";
@@ -99,7 +99,7 @@ function Staged(p: { role: Role; prep: Prep; children: ReactNode }) {
   useEffect(() => {
     if (once.current) return;
     once.current = true;
-    const d = dispatch as unknown as (a: never) => void;
+    const d = dispatch as unknown as (a: unknown) => void;
     d({ type: "sign-in", role: "hr", meId: null, grants: [] } as never);
     for (const feature of PERF_IDS) {
       d({ type: "perf-switch", feature, on: true, by: "hr", role: "hr",
@@ -115,10 +115,9 @@ function Staged(p: { role: Role; prep: Prep; children: ReactNode }) {
 /** Opens `hash` as `role` in the whole app and returns the page text. */
 async function open(role: Role, hash: string, prep: Prep = () => {}) {
   location.hash = hash;
-  render(h(LocaleProvider, null, h(ThemeProvider, null,
-    h(DemoProvider, { source },
-      h(ToastProvider, null,
-        h(Staged, { role, prep }, h(App, null)))))));
+  render(h(LocaleProvider, { children: h(ThemeProvider, { children:
+    h(DemoProvider, { source, children: h(ToastProvider, { children:
+      h(Staged, { role, prep, children: h(App, null) }) }) }) }) }));
   await waitFor(() => {
     const text = document.querySelector("main")?.textContent ?? "";
     if (text.trim() === "") throw new Error("the page is not drawn yet");
