@@ -15,6 +15,7 @@ import { splitProblems, type BankAccount, type Share,
   type SplitInput } from "./rules";
 import s from "./acct-split.module.css";
 import { problemOf, wordOf } from "./words";
+import { Empty } from "../ui/templates/Empty";
 
 /**
  * Pay to several accounts (ROW 3). Two routes. `#/acct-split` is the HR
@@ -99,7 +100,7 @@ function Employee() {
     return (
       <div className={s.frame}>
         <PageHead title={wordOf("title", lang)} lede={wordOf("lede", lang)} />
-        <p className={s.muted}>{wordOf("off", lang)}</p>
+        <Empty title={wordOf("off", lang)} compact />
       </div>
     );
   }
@@ -239,7 +240,7 @@ function Hr() {
       </form>
       <h2 className={s.h2}>{wordOf("queueTitle", lang)}</h2>
       {state.acctSplit.requests.length === 0 ? (
-        <p className={s.muted}>{wordOf("empty", lang)}</p>) : (
+        <Empty title={wordOf("empty", lang)} compact />) : (
         <ul className={s.list}>
           {state.acctSplit.requests.map((r) => {
             const canHr = r.status === "waiting-hr" && by !== r.requestedBy;
