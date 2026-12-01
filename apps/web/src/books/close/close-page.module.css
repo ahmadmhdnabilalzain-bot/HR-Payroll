@@ -1,0 +1,85 @@
+/*
+ * The close page's layout (Visual v2): a 12-column grid with 24 px
+ * gutters for the cards, one column on phone. Rows are at least 44 px
+ * tall with a hairline between them. Colours come from tokens only.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row > * {
+  min-inline-size: 0;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.tiles > .tile {
+  background: var(--color-surface-2);
+  border-color: var(--color-divider);
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}

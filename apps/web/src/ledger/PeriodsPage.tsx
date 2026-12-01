@@ -4,7 +4,7 @@ import { hrefOf } from "../demo/route";
 import { exportedLine } from "../gexport/periodLine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../ui/Status";
+import { Card, SectionHeader, StatusChip } from "../ui/kit/index";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
@@ -20,6 +20,7 @@ import { RUN, useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "./ledger.module.css";
+import ps from "./periods.module.css";
 
 const NEXT: Record<PeriodStatus, readonly PeriodStatus[]> = {
   open: ["soft-closed"], "soft-closed": ["closed", "open"], closed: [] };
@@ -85,17 +86,17 @@ function Month(p: { period: string; api: LedgerApi; say: Say }) {
   const ask = waitingAsks(log).find((x) => x.period === period);
   const gm = api.d.employee(api.d.people.personas().gmId).name.en;
   const mayAsk = api.s.role === "hr" && api.canAct && ask === undefined;
-  const tone = status === "closed" ? "done" : "check";
+  const tone = status === "closed" ? "positive" : "info";
   const draft = to === null ? null : whyNot(log, { kind: "period-ask",
     period, to, reason, posted: [], by: api.me, on: api.today });
   const block = to === null ? null
     : closeBlocker(api.ledger, period, to, RUN);
   return (
-    <li className={s.item}>
+    <li className={ps.row}>
       <span className={s.itemMain}>
         <span className={s.link}>{monthName(period, lang)}</span>
-        <span><Status tone={tone}>{say(`status.${status}` as WordKey)}
-        </Status></span>
+        <StatusChip tone={tone}>{say(`status.${status}` as WordKey)}
+        </StatusChip>
         {exportedLine(api.s.gexLog, period, lang) !== null && (
           <span className={s.note}>
             {exportedLine(api.s.gexLog, period, lang)}</span>)}
@@ -160,42 +161,53 @@ export function PeriodsPage() {
           : { word: say("state.upToDate"), tone: "success" }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
-      <section className={s.card} aria-label={say("p.period")}
-        data-static="">
-        <h2 className={s.h2}>{say("p.period")}</h2>
-        <ul className={s.list}>
-          {LISTED_PERIODS.map((p) => (
-            <Month key={p} period={p} api={api} say={say} />))}
-        </ul>
-        {!api.canAct && <p className={s.note}>{say("p.readOnly")}</p>}
-      </section>
-      <section className={s.card} aria-label={say("p.history")}
-        data-static="">
-        <h2 className={s.h2}>{say("p.history")}</h2>
-        {done.length === 0 ? <Empty compact title={say("p.noHistory")} />
-          : (
-            <ul className={s.list}>
-              {done.map((e) => {
-                const a = log.find((x) => x.kind === "period-ask" &&
-                  x.seq === e.of);
-                return a === undefined || a.kind !== "period-ask" ? null : (
-                  <li key={e.seq} className={s.item}>
-                    <span className={s.itemMain}>
-                      <span className={s.link}>{monthName(a.period, lang)}:{" "}
-                        {say(`status.${a.to}` as WordKey)}</span>
-                      <span className={s.note}>{say("p.asked", {
-                        name: api.d.employee(a.by).name.en,
-                        reason: a.reason })}</span>
-                    </span>
-                    <Status tone={e.verdict === "sign" ? "done"
-                      : "neutral"}>{e.verdict === "sign"
-                      ? say("p.signed") : say("draft.declinedBy",
-                        { note: e.note })} {formatDate(e.on, lang)}
-                    </Status>
-                  </li>);
-              })}
-            </ul>)}
-      </section>
+      <div className={ps.grid}>
+        <Card as="section" labelledBy="periods-title" pad="md"
+          className={ps.wide}>
+          <SectionHeader id="periods-title" title={say("p.period")} />
+          <div className={ps.body}>
+            <ul className={ps.list}>
+              {LISTED_PERIODS.map((p) => (
+                <Month key={p} period={p} api={api} say={say} />))}
+            </ul>
+          </div>
+          {!api.canAct && (
+            <div className={ps.foot}>
+              <p className={s.note}>{say("p.readOnly")}</p>
+            </div>)}
+        </Card>
+        <Card as="section" labelledBy="history-title" pad="md"
+          className={ps.side}>
+          <SectionHeader id="history-title" title={say("p.history")} />
+          <div className={ps.body}>
+            {done.length === 0 ? <Empty compact title={say("p.noHistory")} />
+              : (
+                <ul className={ps.list}>
+                  {done.map((e) => {
+                    const a = log.find((x) => x.kind === "period-ask" &&
+                      x.seq === e.of);
+                    return a === undefined || a.kind !== "period-ask"
+                      ? null : (
+                        <li key={e.seq} className={`${ps.row} ${ps.rowStack}`}>
+                          <span className={s.itemMain}>
+                            <span className={s.link}>
+                              {monthName(a.period, lang)}:{" "}
+                              {say(`status.${a.to}` as WordKey)}</span>
+                            <span className={s.note}>{say("p.asked", {
+                              name: api.d.employee(a.by).name.en,
+                              reason: a.reason })}</span>
+                          </span>
+                          <StatusChip tone={e.verdict === "sign"
+                            ? "positive" : "neutral"}>{e.verdict === "sign"
+                            ? say("p.signed") : say("draft.declinedBy",
+                              { note: e.note })} {formatDate(e.on, lang)}
+                          </StatusChip>
+                        </li>);
+                  })}
+                </ul>)}
+          </div>
+        </Card>
+      </div>
       <PageFoot />
     </Page>
   );
