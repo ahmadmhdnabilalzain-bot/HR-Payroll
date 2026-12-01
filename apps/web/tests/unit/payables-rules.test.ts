@@ -247,6 +247,39 @@ describe("batches", () => {
       return true;
     }), { numRuns: 200 });
   });
+
+  it("a declined batch stays closed while a bill in it is taken back", () => {
+    // The counterexample the property found, with fixed fils: bill-1 is
+    // 100 000 + 5 000 VAT and bill-2 is 70 000 + 3 500 VAT.
+    let p = booked(booked(withSupplier(), "T-1", 100_000), "T-2", 70_000);
+    p = run(p, { type: "pay-batch-create", billIds: ["bill-1", "bill-2"],
+      by: A, on: DAY },
+    { type: "pay-batch-decide", id: "batch-1", verdict: "decline", by: B,
+      on: DAY, reason: "not right" },
+    { type: "pay-bill-undo", id: "bill-1", by: B });
+    const closed = seat("hr", p);
+    expect(reducePayables(closed, { type: "pay-batch-undo", id: "batch-1",
+      by: B })).toBe(closed);
+    expect(world(p).batches.find((x) => x.id === "batch-1")!.state)
+      .toBe("declined");
+    expect(world(p).bills.find((x) => x.id === "bill-1")!.state)
+      .toBe("waiting");
+    expect(ledgerEvents(p).filter((e) => e.kind === "batch-paid")
+      .length).toBe(1);
+    // Signed off again, the bill is booked and the batch reopens.
+    p = run(p, { type: "pay-bill-decide", id: "bill-1", verdict: "sign-off",
+      by: B, on: DAY, reason: "" },
+    { type: "pay-batch-undo", id: "batch-1", by: B });
+    expect(world(p).batches.find((x) => x.id === "batch-1")!.state)
+      .toBe("waiting");
+    p = run(p, { type: "pay-batch-decide", id: "batch-1",
+      verdict: "sign-off", by: B, on: DAY, reason: "" },
+    { type: "pay-batch-paid", id: "batch-1", by: A, on: DAY });
+    const paid = world(p).batches.find((x) => x.id === "batch-1")!;
+    expect(batchTotal(world(p), paid)).toBe(178_500);
+    expect(ledgerEvents(p).filter((e) => e.kind === "batch-paid")
+      .length).toBe(1 + 1);
+  });
 });
 
 describe("the second person", () => {
