@@ -10,8 +10,10 @@ import {
   RecordTabs, type RecordTab,
 } from "../../src/ui/templates/RecordTabs";
 import { readWeb } from "../helpers/files";
+import { useFreshStory } from "../helpers/story";
 
 afterEach(cleanup);
+useFreshStory();
 
 const tabs: RecordTab[] = [
   { id: "info", label: "Details", render: () => <p>Details body</p> },
