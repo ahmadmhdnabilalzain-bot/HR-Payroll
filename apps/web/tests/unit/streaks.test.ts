@@ -76,13 +76,20 @@ describe("the streak block and the team list", () => {
     }, [dispatch, p.on]);
     return null;
   };
-  const tree = (on: boolean) => createElement(LocaleProvider, null,
-    createElement(DemoProvider, { source },
-      createElement(ToastProvider, null,
-        createElement(As, { role: "hr" },
-          createElement(Turn, { on }),
-          createElement(StreakBlock, { days: [day("2026-12-01", "present")],
-            today: "2026-12-01", me })))));
+  const block = createElement(StreakBlock, {
+    days: [day("2026-12-01", "present")], today: "2026-12-01", me,
+  });
+  const tree = (on: boolean) => createElement(LocaleProvider, {
+    children: createElement(DemoProvider, {
+      source,
+      children: createElement(ToastProvider, {
+        children: createElement(As, {
+          role: "hr",
+          children: [createElement(Turn, { on, key: "turn" }), block],
+        }),
+      }),
+    }),
+  });
 
   it("the block is not rendered while the streaks switch is off", async () => {
     const { container } = render(tree(false));

@@ -13,6 +13,8 @@ export const FLAG_MESSAGES: Record<ClaimFlagCode, string> = {
   DUPLICATE_RECEIPT: "The same receipt file is used on another expense",
   VAT_WITHOUT_TRN: "VAT is entered without a supplier TRN",
   FOREIGN_CURRENCY: "Paid in another currency; the AED amount is as entered",
+  "distance-adjusted":
+    "Distance changed by the claimant; sent to the approver to sign off",
 };
 
 /** The stored item as pricing input (only the priced fields matter). */

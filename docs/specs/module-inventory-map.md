@@ -64,6 +64,7 @@ owns a state slice.
 | `monitor` | monitor | - | all | same | - | yes |
 | `intranet` | intranet | - | all | same | - | yes |
 | `devices` | devices | - | all | same | - | yes |
+| `readersync` | readersync | - | all | readers | - | yes |
 | `dataimport` | dataimport | - | all | dimport | - | yes |
 | `calsync` | calsync | - | all | same | - | yes |
 | `docgaps` | docgaps | - | all | same | - | yes |
