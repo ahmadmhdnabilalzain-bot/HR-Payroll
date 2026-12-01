@@ -1,8 +1,23 @@
 # Geofence closer report (claude/c5-geofence)
 
-Status: NOT READY TO MERGE. Several gates were not run or failed to run in
-this environment, and several open items below are real product gaps. This
-report says exactly which.
+Status: NOT READY: open items below (rulings 1, 2 and 5 not implemented; e2e desktop and phone, time shard, leak scan with the switch on, leak-bank-hidden, blank shards, golden hr and gm not run; API DB-backed tests not run, no PostgreSQL)
+
+## Controller rulings: status (commit list)
+
+| Ruling | Status | Commit |
+|---|---|---|
+| 3 Ruling 12 rewritten (plan doc and HANDOVER.md) | done | 7ee9b8ee |
+| 4 Polygon removed (a site is a point and a radius) | done | 11f40c30 |
+| 1 One in-fence rule in a shared package; delete the two others; boundary tests | NOT DONE. Server (`packages/api/src/time/geofence.ts`), client (`packages/time-client/src/site-area.ts`, `clock.ts`) and the demo reducer still run their own rules. | - |
+| 2 One refusal setting; client reads it and shows the server outcome; no separate client toggle | NOT DONE. The demo WorkSites refusal toggle still exists; the server setting is not read by the client. | - |
+| 5 Per-decision audit row and the manager review list ("Looks right", "Query") | NOT DONE. No audit row per fence decision; no review list. | - |
+
+API tests run on the committed tree (after band change): `packages/api`
+geofence.test.ts and clock.test.ts: 15 passed, 0 failed (2 files). The two
+failures seen in an earlier full API run came from an in-progress tree and do
+not reproduce on this commit. The full API suite needs PostgreSQL on 5432,
+which is not up here; it was not run to completion.
+
 
 Commit: see the last commit on `claude/c5-geofence` (this report is in the
 commit that adds it). Checkpoint with the feature code: `b9f06a88`.
