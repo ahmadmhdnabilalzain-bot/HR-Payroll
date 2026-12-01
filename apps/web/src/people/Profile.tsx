@@ -128,6 +128,13 @@ export function Profile(q: { id: string; view?: string | undefined }) {
   return (
     <div className={`${p.page} ${s.page}`}>
       <header className={s.header}>
+        {/* The cover band: an original composition of accent tints and
+          * thin arcs (no photo, no gradient). The face overlaps it. */}
+        <div className={s.cover} aria-hidden="true">
+          <span className={s.arcA} />
+          <span className={s.arcB} />
+          <span className={s.arcC} />
+        </div>
         <div data-record-head="">
           <PageHead title={x.name[lang]}
             crumbs={state.role === "employee" ? undefined

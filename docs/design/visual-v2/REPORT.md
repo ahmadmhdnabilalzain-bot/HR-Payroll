@@ -91,4 +91,10 @@ None so far. See `text-changes.md`.
 - Item 6 (status colour): PARTLY. The held segment of the progress bar is
   the attention colour (amber). Status pills in the Fix and Decisions rows
   are still plain text.
-- Item 7 (profile): NOT STARTED.
+- Item 7 (profile): PARTLY. Cover band (120 px, accent tint, thin arcs,
+  CSS only) added in `people/Profile.tsx` and `Profile.module.css`; after
+  shots `after-profile-light-en*.jpg` and dark taken. Not done: the face
+  overlaps the band (the breadcrumb sits between them, so PageHead must
+  move the crumbs above the band); the left column of identity, reports-to
+  and reportees cards; the tabbed main area restyle; the dated timeline
+  (kit `Timeline` is still not exported from `kit/index.ts`).
