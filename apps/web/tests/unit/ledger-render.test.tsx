@@ -48,11 +48,16 @@ describe("the ledger pages", () => {
         .toBeGreaterThan(0);
     });
 
-  it("says nothing is posted, and what waits, before anyone acts",
+  it("shows the demo opening only, and what waits, before anyone acts",
     async () => {
       await show(["journals"]);
-      expect(await screen.findByText(/Nothing is posted yet/, {}, LONG))
-        .toBeTruthy();
+      // The demo opening journals (G2), labelled plainly; no payroll yet.
+      expect((await screen.findAllByText("Demo opening journals", {}, LONG))
+        .length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Demo opening").length)
+        .toBeGreaterThan(0);
+      expect(screen.getAllByText("OB-0001").length).toBeGreaterThan(0);
+      expect(screen.queryByText(/Nothing is posted yet/)).toBeNull();
       expect(screen.getAllByText(/Waits for the General manager/).length)
         .toBeGreaterThan(0);
       expect(screen.queryByText("PR-0001")).toBeNull();

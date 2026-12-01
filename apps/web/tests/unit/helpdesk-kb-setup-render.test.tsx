@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within }
   from "@testing-library/react";
 import { useState, type ReactNode } from "react";
+import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deskAccess, mayManage, mayOpen, mayView, mayWork, seatOfState }
   from "../../src/helpdesk/access";
@@ -18,6 +19,12 @@ import { queueOf, world } from "../../src/helpdesk/world";
 
 const h = vi.hoisted(() => ({ desk: null as unknown }));
 vi.mock("../../src/helpdesk/useDesk", () => ({ useDesk: () => h.desk }));
+// The shared head reads the demo's route and seat; this harness has
+// neither, so it stands in with the same title and actions.
+vi.mock("../../src/ui/templates/PageHead", () => ({
+  PageHead: (p: { title: string; actions?: ReactNode }) => (
+    <header data-d="head"><h1>{p.title}</h1>{p.actions}</header>),
+}));
 
 afterEach(cleanup);
 
@@ -74,9 +81,9 @@ function Harness(p: { seat: Seat; lang: "en" | "ar"; init?: DeskState;
 const show = (seat: Seat, ui: (d: never) => ReactNode,
   lang: "en" | "ar" = "en", init?: DeskState) => {
   acts.length = 0;
-  return render(<Harness seat={seat} lang={lang}
+  return render(<LocaleProvider><Harness seat={seat} lang={lang}
     {...(init === undefined ? {} : { init })}>
-    {(d) => ui(d as never)}</Harness>);
+    {(d) => ui(d as never)}</Harness></LocaleProvider>);
 };
 
 const withDrafts: DeskState = { ...DESK_INITIAL,

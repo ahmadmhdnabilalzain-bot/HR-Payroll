@@ -20,12 +20,16 @@ test("the status page says what is on and what is not", async ({ page }) => {
   const demo = card(page, "Demo feed");
   await expect(demo.getByText(/Nothing real is contacted/)).toBeVisible();
   await expect(demo).toContainText("Zarqan Demo Bank");
-  await expect(demo).toContainText("Not read yet");
-  await expect(demo).toContainText(/Lines received\s*0/);
+  // September's read is there from the start (G10 seed): 31 lines.
+  await expect(demo).not.toContainText("Not read yet");
+  await expect(demo).toContainText(/Last read\s*30 Sep/);
+  await expect(demo).toContainText(/Lines received\s*31(?!\d)/);
   const live = card(page, "Live bank feed");
   await expect(live.getByText("Not connected", { exact: true }))
     .toBeVisible();
-  await expect(page.getByText("Nothing has been read yet.")).toBeVisible();
+  await expect(page.getByText("Nothing has been read yet.")).toHaveCount(0);
+  await expect(page.getByRole("cell", { name: "Read", exact: true }))
+    .toHaveCount(1);
 });
 
 test("reading the feed fills the reconciliation, once", async ({ page }) => {
@@ -39,17 +43,18 @@ test("reading the feed fills the reconciliation, once", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1,
     name: "Bank feeds" })).toBeVisible();
   const demo = card(page, "Demo feed");
-  await expect(demo).toContainText(/Lines received\s*37/);
+  // September's 31 lines, then October's 37.
+  await expect(demo).toContainText(/Lines received\s*68(?!\d)/);
   await expect(demo).toContainText(/Duplicates skipped\s*1(?!\d)/);
   await expect(demo).toContainText(/Errors\s*0/);
   await expect(page.getByRole("cell", { name: "Read", exact: true }))
-    .toHaveCount(1);
+    .toHaveCount(2);
 
   // A second read adds nothing: every line it brings is skipped.
   await demo.getByRole("button", { name: "Read the feed" }).click();
   await expect(page.getByRole("cell", { name: "Read", exact: true }))
-    .toHaveCount(2);
-  await expect(demo).not.toContainText(/Lines received\s*37(?!\d)/);
+    .toHaveCount(3);
+  await expect(demo).not.toContainText(/Lines received\s*68(?!\d)/);
   await expect(demo).not.toContainText(/Duplicates skipped\s*1(?!\d)/);
   await page.goto(RECON);
   await expect(page.getByText("6 exceptions").first()).toBeVisible();
@@ -60,7 +65,7 @@ test("a figure explains itself, and the live feed refuses", async ({
   await page.goto(FEED);
   const demo = card(page, "Demo feed");
   await demo.getByRole("button", { name: "Read the feed" }).click();
-  await expect(demo).toContainText(/Lines received\s*37/);
+  await expect(demo).toContainText(/Lines received\s*68(?!\d)/);
   await demo.getByRole("button", { name:
     /Explain: Duplicates skipped, Demo feed/ }).click();
   const drawer = page.getByRole("dialog", { name: /Duplicates skipped/ });

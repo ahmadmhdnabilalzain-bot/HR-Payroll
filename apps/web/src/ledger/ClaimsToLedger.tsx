@@ -1,4 +1,5 @@
 import { fils } from "@payroll/engine";
+import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -8,27 +9,29 @@ import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { useAcct } from "./bits";
 import { categoryName } from "./claims";
-import { claimRows, type ClaimRow } from "./claims-ledger";
+import { claimLedger, claimRows, type ClaimRow } from "./claims-ledger";
 import type { MapEnv } from "./mapEnv";
+import { modeOf } from "./sources";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "../ui/panel.module.css";
 
-const TONE = { before: "done", posted: "done", waiting: "check",
-  declined: "neutral" } as const;
+const TONE = { before: "done", posted: "done", unposted: "check",
+  waiting: "check", declined: "neutral" } as const;
 
 /** Where one claim stands, with its journal or its reason. */
 function StateCell(p: { r: ClaimRow; env: MapEnv; say: Say }) {
   const { r, env, say } = p;
   const { lang } = useLocale();
   const word = r.state === "declined"
-    ? say("ctl.state.declined", { reason: r.reason })
+    ? say("ctl.state.declined", { reason: lang === "ar" &&
+      r.reasonAr !== "" ? r.reasonAr : r.reason })
     : say(`ctl.state.${r.state}` as WordKey);
   return (
     <>
       <Status tone={TONE[r.state]}>{word}</Status>
       {r.decidedOn !== null && r.decidedBy !== null && (
         <span className={s.note}>{say("ctl.decided", {
-          name: env.d.employee(r.decidedBy).name.en,
+          name: env.d.employee(r.decidedBy).name[lang],
           date: formatDate(r.decidedOn, lang) })}</span>)}
       {r.journalId !== null && (
         <a className={s.link} href={hrefOf("ledger", "journals",
@@ -50,7 +53,9 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
   const acct = useAcct();
   const toast = useToast();
   const { lang } = useLocale();
-  const rows = claimRows(env.d, env.s, env.today);
+  const ledger = useMemo(() => claimLedger(env.d, env.s, env.today,
+    modeOf()), [env.d, env.s, env.today]);
+  const rows = claimRows(env.d, env.s, env.today, ledger);
   const cats = new Set(rows.map((r) => r.category)).size;
   const accts = new Set(rows.map((r) => r.account)).size;
   return (
@@ -75,7 +80,9 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
               <tr key={r.id} data-claim={r.reference}>
                 <td>
                   <span>{r.reference}</span>
-                  <span className={s.note}>{r.name}: {r.label}</span>
+                  <span className={s.note}>
+                    {env.d.employee(r.employeeId).name[lang]}: {r.label}
+                  </span>
                 </td>
                 <td>{categoryName(r.category, lang) ?? r.label}</td>
                 <td>{acct(r.account)}</td>

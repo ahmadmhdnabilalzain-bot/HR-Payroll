@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
 import { hrefOf } from "../demo/route";
@@ -29,7 +29,7 @@ export function WebsitePage(p: { params?: Params }) {
     ? say("r.src.demo") : say("r.src.csv", { label: web.label });
   const why = (id: string) => web === null ? undefined
     : explainWebsite(id, rows, { source: sourceText, lang });
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const name = (kind: string, k: string): string => kind === "source"
     ? say(`s.${k}` as WordKey) : k;
   const table = (title: WordKey, head: WordKey, kind: string,

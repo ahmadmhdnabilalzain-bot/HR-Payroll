@@ -55,7 +55,7 @@ export const EN = {
   "asset.addedBy": "Added by", "asset.opening": "Opening balance",
   "asset.openingNote": "Accumulated depreciation brought forward as at " +
     "30 September 2026, from before the ledger started. The ledger holds " +
-    "none of it.",
+    "it as a demo opening journal.",
   "asset.acc": "Accumulated depreciation", "asset.nbv": "Net book value",
   "asset.disposed": "Disposal",
   "asset.schedule": "Depreciation schedule",
@@ -63,7 +63,9 @@ export const EN = {
     "book value at its end.",
   "asset.journals": "Where it shows in the ledger",
   "asset.noAcq": "This asset is from before the ledger started, so its " +
-    "purchase posted nothing. Its depreciation posts from October 2026.",
+    "purchase posted nothing: its cost and depreciation to date are in " +
+    "the books as a demo opening journal. Its depreciation posts from " +
+    "October 2026.",
   "asset.acqJournal": "Acquisition journal",
   "asset.dispJournal": "Disposal journal",
   "asset.matchNote": "The cost is capitalised against Accrued expenses. " +
@@ -182,10 +184,11 @@ export const EN = {
   "rep.unrun": "{n} month(s) of depreciation are worked out but not yet " +
     "run:",
   "rep.agree": "Agreement with the ledger",
-  "rep.agreeNote": "Brought-forward assets are from before the ledger " +
-    "started: their cost and opening depreciation are shown apart. The " +
-    "rest of the register equals the trial balance for the cost and " +
-    "accumulated depreciation accounts.",
+  "rep.agreeNote": "Brought-forward assets are from before the ledger's " +
+    "window: they are in the books as demo opening journals, and their " +
+    "cost and opening depreciation are shown apart. The whole register " +
+    "equals the trial balance for the cost and accumulated depreciation " +
+    "accounts.",
   "explain.convention": "The register's own method, stated on the page",
   "explain.scope": "Straight line, monthly, in whole fils",
   "explain.notTax": "No tax rule is applied; this is the accounting " +

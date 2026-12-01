@@ -118,7 +118,7 @@ export const devices = {
   dirNone: "Not given",
   rUnknown: "The device is not registered.",
   rDisabled: "The device is disabled.",
-  rNoHolder: "No one holds this badge.",
+  rNoHolder: "This badge is held by no one.",
   rSeveral: "{n} people hold this badge.",
   pick: "Match",
   decline: "Decline",

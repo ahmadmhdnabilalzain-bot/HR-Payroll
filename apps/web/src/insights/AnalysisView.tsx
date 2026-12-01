@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import type { Fils } from "@payroll/engine";
 import { hrefOf, navigate } from "../demo/route";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
@@ -17,6 +17,7 @@ import { Cell, Kpi, NoData, ReportButtons, SourceLine } from "./parts";
 import { encodeParams, type Params } from "./params";
 import { SaveViewBar } from "./SaveViewBar";
 import { useInsights, type InsightsApi } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import a from "./analysis.module.css";
 import s from "./insights.module.css";
@@ -104,7 +105,7 @@ function Acquisition(p: Panel) {
   const pd = presetOf(p.params["pd"], ["all", "4w", "lw"], "all");
   const c = acquisitionOf(p.web, pd);
   const why = (id: string) => explainAcquisition(id, p.web, pd, p.where);
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const none: WordKey = c.enough ? "a.notComputed" : "a.noEarlier";
   return (
     <>
@@ -128,12 +129,12 @@ function Acquisition(p: Panel) {
             <Kpi label={say("f.unique")} value={num(c.unique)}
               why={why("total:unique")} />
             <Kpi label={say("a.apps")}
-              value={countText(c.applications, lang)}
+              value={countText(c.applications, lang, true)}
               why={why("total:apps")} />
             <Kpi label={say("a.convRate")}
               value={pctText(c.convRate, lang)} why={why("total:rate")} />
             <Kpi label={say("a.change")}
-              value={changeText(c.change, lang, none)}
+              value={changeText(c.change, lang, none, true)}
               why={why("total:change")} />
             <Kpi label={say("a.changePct")}
               value={pctText(c.changePct, lang, none)}
@@ -155,12 +156,12 @@ function Acquisition(p: Panel) {
                 {N(why(`visits:${x.key}`), num(x.visits))}
                 {N(why(`unique:${x.key}`), num(x.unique))}
                 {N(why(`share:${x.key}`), pct(x.share, lang))}
-                {N(why(`apps:${x.key}`), countText(x.applications, lang))}
+                {N(why(`apps:${x.key}`), countText(x.applications, lang, true))}
                 {N(why(`rate:${x.key}`), pctText(x.convRate, lang))}
                 <td className={s["num"]}>{x.prevVisits === null
                   ? say(none) : num(x.prevVisits)}</td>
                 {N(why(`change:${x.key}`),
-                  changeText(x.change, lang, none))}
+                  changeText(x.change, lang, none, true))}
                 {N(why(`pct:${x.key}`), pctText(x.changePct, lang, none))}
               </tr>))}
           </Tbl>
@@ -176,7 +177,7 @@ function Campaigns(p: Panel) {
   const c = campaignsOf(p.web, p.soc);
   const spend = p.hasSoc && p.api.can("spend");
   const why = (id: string) => explainCampaigns(id, p.web, p.soc, p.where);
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const head = [say("a.campaign"),
     ...(p.hasWeb ? [say("f.visits"), say("f.unique"), say("a.apps"),
       say("a.convRate")] : []),
@@ -189,7 +190,7 @@ function Campaigns(p: Panel) {
       {p.hasWeb && <>
         {N(why(`visits:${key}`), num(x.visits))}
         {N(why(`unique:${key}`), num(x.unique))}
-        {N(why(`apps:${key}`), countText(x.applications, lang))}
+        {N(why(`apps:${key}`), countText(x.applications, lang, true))}
         {N(why(`rate:${key}`), pctText(x.convRate, lang))}</>}
       {p.hasSoc && <>
         {N(why(`posts:${key}`), num(x.posts))}
@@ -233,11 +234,11 @@ function Funnel(p: Panel) {
           {f.web.map((x) => (
             <tr key={x.id}>
               <td>{nm(x.id)}</td>
-              {N(why(`step:${x.id}`), countText(x.count, lang))}
+              {N(why(`step:${x.id}`), countText(x.count, lang, true))}
               {x.id === "visits" ? <td className={s["num"]} /> : (
                 N(why(`rate:${x.id}`), pctText(x.stepRate, lang)))}
               {x.id === "visits" ? <td className={s["num"]} /> : (
-                N(why(`drop:${x.id}`), countText(x.dropOff, lang)))}
+                N(why(`drop:${x.id}`), countText(x.dropOff, lang, true)))}
             </tr>))}
         </Tbl>)}
       {apps !== undefined && apps.count === null && (
@@ -250,12 +251,13 @@ function Funnel(p: Panel) {
               <td>{nm(x.id)}</td>
               {N(why(`ss:${x.id}`), x.count === null
                 ? say("a.notComputed") : x.id === "gain"
-                  ? changeText(x.count, lang) : countText(x.count, lang))}
+                  ? changeText(x.count, lang, undefined, true)
+                  : countText(x.count, lang, true))}
               {x.id === "reach" ? <td className={s["num"]} /> : (
                 N(why(`sr:${x.id}`), pctText(x.stepRate, lang)))}
               {x.id === "reach" ? <td className={s["num"]} /> : (
                 <td className={s["num"]}>
-                  {countText(x.dropOff, lang)}</td>)}
+                  {countText(x.dropOff, lang, true)}</td>)}
             </tr>))}
         </Tbl>)}
       {gain !== undefined && gain.count === null && (
@@ -274,7 +276,7 @@ function Content(p: Panel) {
   const c = contentOf(p.web, p.soc, pf, sort);
   const why = (id: string) => explainContent(id, p.web, p.soc, pf, sort,
     p.where);
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const word = (k: string): string => say(`p.${k}` as WordKey);
   return (
     <>
@@ -305,7 +307,7 @@ function Content(p: Panel) {
               <td>{x.page}</td>
               {N(why(`visits:${x.page}`), num(x.visits))}
               {N(why(`share:${x.page}`), pct(x.share, lang))}
-              {N(why(`apps:${x.page}`), countText(x.applications, lang))}
+              {N(why(`apps:${x.page}`), countText(x.applications, lang, true))}
               {N(why(`rate:${x.page}`), pctText(x.convRate, lang))}
             </tr>))}
         </Tbl>)}
@@ -316,7 +318,7 @@ function Content(p: Panel) {
             say("f.engagements"), say("f.rate")]}>
             {c.posts.map((x, i) => (
               <tr key={`${x.date}-${x.platform}-${x.post}-${i}`}>
-                <td>{x.post}</td><td>{word(x.platform)}</td>
+                <td>{postNameOf(x.post, say)}</td><td>{word(x.platform)}</td>
                 <td>{x.date}</td>
                 {N(why(`preach:${i}`), num(x.reach))}
                 {N(why(`peng:${i}`), num(x.engagements))}
@@ -341,7 +343,7 @@ function Compare(p: Panel) {
       say("a.cmp.a"), say("a.cmp.b"), say("a.change"),
       say("a.changePct")]}>
       {sd.metrics.map((m) => {
-        const x = metricCells(m, sd.enough, p.api.lang);
+        const x = metricCells(m, sd.enough, p.api.lang, true);
         return (
           <tr key={m.key}>
             <td>{say(`a.m.${m.key}` as WordKey)}</td>

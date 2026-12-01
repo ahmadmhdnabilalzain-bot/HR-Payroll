@@ -10,9 +10,10 @@ import { INITIAL, reduce, type Action, type DemoState, type Role }
 import { personFor } from "../../src/demo/time-off";
 import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { categoryOfLabel, claimsOf } from "../../src/ledger/claims";
-import { beforeJournals, claimRows, BEFORE_SERIES }
+import { beforeJournals, claimLedger, claimRows, BEFORE_SERIES }
   from "../../src/ledger/claims-ledger";
 import { SEED_CLAIMS, SEED_WAITING } from "../../src/ledger/claims-seed";
+import { onlyOpening, withoutOpening } from "./ledger-only";
 import { buildLedger, sumsOf, trialOf, type Ledger }
   from "../../src/ledger/derive";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
@@ -54,13 +55,29 @@ const headline = () => {
   return [h.netTotalFils, h.grossTotalFils, h.sifTotalFils,
     h.heldNetFils].map(String);
 };
+const rowsOf = (s: DemoState) => claimRows(d, s, AS_OF,
+  claimLedger(d, s, AS_OF, "S"));
+/** The figures built from the state: the pay journal's lines, the
+ * settlements, every journal but the claims' and its trial balance. */
+const figures = (s: DemoState) => {
+  const so = sourcesOf(src.at(s.ibans), s, x, pay);
+  const js = buildLedger(so).journals.filter((j) =>
+    j.source !== "expense-claim");
+  return { pay: so.payLines, settle: so.settlements,
+    journals: js.map((j) => [j.id, j.number, String(j.total)]),
+    trial: trialOf(js, "S", true).rows };
+};
+const step = (by: string, e: Record<string, unknown>): Action =>
+  ({ type: "ledger-log", event: { ...e, by, on: AS_OF } as
+    LedgerDraftEvent });
+const gm = personFor(d, "gm");
 
 describe("the seeded claims", () => {
   it("are three, one per state, each on its own category and account",
     () => {
       expect(SEED_CLAIMS.map((c) => c.state)).toEqual(["posted",
         "waiting", "declined"]);
-      const rows = claimRows(d, INITIAL, AS_OF);
+      const rows = rowsOf(INITIAL);
       expect(rows.map((r) => [r.reference, r.category, r.account,
         r.state])).toEqual([
         ["CLM-S1", "client-entertainment", "6510", "before"],
@@ -119,10 +136,13 @@ describe("the seeded claims", () => {
 });
 
 describe("the untouched story does not move", () => {
-  it("keeps the headline figures, the ledger empty and its trial", () => {
+  it("keeps the headline figures; no claim journal in the ledger", () => {
     expect(headline()).toEqual(["93373094", "93868094", "90843094",
       "2530000"]);
-    const l = ledgerOf(as("hr"));
+    // The books hold the demo opening journals only (G2, ledger-only).
+    const full = ledgerOf(as("hr"));
+    expect(onlyOpening(full)).toBe(true);
+    const l = withoutOpening(full);
     expect(l.journals).toEqual([]);
     expect(l.exceptions).toEqual([]);
     expect(INITIAL.ledgerLog).toEqual([]);
@@ -173,12 +193,78 @@ describe("booking the waiting claim", () => {
     expect(j.lines.map((y) => [y.account, String(y.debit),
       String(y.credit)])).toEqual([["6630", "18500", "0"],
       ["2130", "0", "18500"]]);
-    const row = claimRows(d, s, AS_OF).find((r) => r.id === "clm-s2")!;
+    const row = rowsOf(s).find((r) => r.id === "clm-s2")!;
     expect([row.state, row.journalId, row.bookable]).toEqual(["posted",
       "auto:claim:seed:clm-s2", null]);
     expect(counts(s)).toEqual(counts(INITIAL));
-    expect(headline()).toEqual(["93373094", "93868094", "90843094",
-      "2530000"]);
+    // Built from the state: the pay figures, every other journal and
+    // the trial balance without the claim, with a signed-off run too.
+    expect(figures(s)).toEqual(figures(as("hr")));
+    const signed = run(as("gm"), sign);
+    expect(figures(run(signed, book("clm-s2")))).toEqual(figures(signed));
+    expect(figures(signed).journals.length).toBeGreaterThan(0);
+  });
+
+  it("says it could not post when no month is open", () => {
+    // October closed: the claim journal moves on to November, posted.
+    const close = (period: string, to: string, seq: number): Action[] => [
+      step(hr, { kind: "period-ask", period, to, reason: "Month end",
+        posted: [] }),
+      step(gm, { kind: "period-decide", of: seq, verdict: "sign",
+        note: "" })];
+    const shut = run(as("hr"), ...close("2026-10", "soft-closed", 1),
+      ...close("2026-10", "closed", 3));
+    const moved = ledgerOf(run(shut, book("clm-s2")))
+      .byId.get("auto:claim:seed:clm-s2")!;
+    expect([moved.period, moved.originalPeriod]).toEqual(["2026-11",
+      "2026-10"]);
+    // No month open within the engine's reach: the ledger makes no
+    // journal, and the row says so, with no link.
+    const months = Array.from({ length: 37 }, (_, i) => {
+      const m = 9 + i;
+      return `${2026 + Math.floor(m / 12)}-${String(m % 12 + 1)
+        .padStart(2, "0")}`;
+    });
+    expect(months[0]).toBe("2026-10");
+    const none = run(as("hr"), ...months.flatMap((m, i) =>
+      close(m, "soft-closed", 2 * i + 1)));
+    expect(none.ledgerLog).toHaveLength(74);
+    const s = run(none, book("clm-s2"));
+    expect(s.ledgerLog).toHaveLength(75);
+    const l = ledgerOf(s);
+    expect(l.byId.has("auto:claim:seed:clm-s2")).toBe(false);
+    expect(l.exceptions.map((e) => [e.id, e.why])).toContainEqual([
+      "auto:claim:seed:clm-s2", "no-open-month"]);
+    for (const row of [claimRows(d, s, AS_OF, l), rowsOf(s)].map((rs) =>
+      rs.find((r) => r.id === "clm-s2")!)) {
+      expect([row.state, row.journalId, row.bookable]).toEqual([
+        "unposted", null, null]);
+    }
+  });
+
+  it("keeps its number when a claim is signed off later", () => {
+    const s = run(as("hr"), book("clm-s2"));
+    expect(ledgerOf(s).byId.get("auto:claim:seed:clm-s2")!.number)
+      .toBe("EX-0001");
+    const claim = d.approvalsInbox().find((a) => a.kind === "expense")!;
+    const later = run(as("gm", s), { type: "decide", id: claim.id,
+      verdict: "approve" });
+    const l = ledgerOf(later);
+    expect(l.byId.get("auto:claim:seed:clm-s2")!.number).toBe("EX-0001");
+    expect(l.byId.get(`auto:claim:claim:${claim.id}`)!.number)
+      .toBe("EX-0002");
+  });
+
+  it("is booked from a seat of the ledger only", () => {
+    for (const role of ["employee", "it", "manager"] as Role[]) {
+      expect(run(as(role), book("clm-s2")).ledgerLog).toEqual([]);
+    }
+    expect(run({ ...as("gm"), readOnly: true }, book("clm-s2")).ledgerLog)
+      .toEqual([]);
+    for (const s of [as("hr"), as("gm"), { ...as("employee"),
+      seatGrants: ["finance_officer"] } as DemoState]) {
+      expect(run(s, book("clm-s2")).ledgerLog).toHaveLength(1);
+    }
   });
 
   it("keeps the rows a signed-off run put in the trial balance", () => {

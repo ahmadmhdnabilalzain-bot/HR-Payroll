@@ -1,6 +1,6 @@
 import type { DemoState } from "../demo/state";
-import { cashAccount, type Mode } from "../ledger/accounts";
-import type { BooksPosting } from "../ledger/derive";
+import { cashAccount, OPENING_EQUITY, type Mode } from "../ledger/accounts";
+import type { BooksPosting, OpeningPosting } from "../ledger/derive";
 import { ACCRUED, catOf, GAIN, LOSS, type Asset, type AssetsState }
   from "./model";
 import { runJournal, type JLineIn } from "./run";
@@ -41,7 +41,8 @@ export function disposalLines(a: Asset, mode: Mode): JLineIn[] {
 
 /** The journals of the register, derived from its state (so taking a
  * step back removes the journal). Brought-forward assets post no
- * acquisition: they are from before the ledger's window. */
+ * acquisition here: they are from before the ledger's window, and come
+ * in as the DEMO OPENING (`assetsOpening`, G2). */
 export function postingsOf(p: AssetsState, mode: Mode): BooksPosting[] {
   const w = world(p);
   const out: BooksPosting[] = [];
@@ -62,7 +63,35 @@ export function postingsOf(p: AssetsState, mode: Mode): BooksPosting[] {
 }
 
 /** The journals this module asks for (ledger/books.ts). Nothing posts
- * until a person acts: the seeded register posts nothing. */
+ * until a person acts: the seeded register is the demo opening. */
 export function assetPostings(s: DemoState, mode: Mode): BooksPosting[] {
   return postingsOf(s.assets, mode);
+}
+
+/** The day the brought-forward figures are as at (the seed's opening
+ * accumulated depreciation runs to it). */
+export const OPENING_ASOF = "2026-09-30";
+
+/**
+ * The DEMO OPENING journals of the brought-forward register
+ * (ledger/books.ts, G2), one per asset as at 30 September 2026: Dr
+ * the category's cost, Cr its accumulated depreciation (the seed's
+ * opening figure), Cr 3090 Opening balances for the net book value. A
+ * disposal or a monthly run made in the demo posts on top as usual, so
+ * the cost and accumulated accounts hold the register, to the fil.
+ */
+export function assetsOpening(s: DemoState, _mode: Mode)
+  : OpeningPosting[] {
+  return world(s.assets).assets.filter((a) => a.seeded).map((a) => {
+    const c = catOf(a.category);
+    const cost = BigInt(a.cost);
+    const acc = BigInt(a.opening);
+    return { id: `open:assets:${a.id}`, date: OPENING_ASOF, by: a.by,
+      detail: `${a.tag} ${a.description}, brought forward`,
+      part: "assets" as const, ruleId: RULE, lines: [
+        { account: c.cost, debit: cost, credit: 0n },
+        ...(acc > 0n ? [{ account: c.acc, debit: 0n, credit: acc }] : []),
+        ...(cost - acc > 0n ? [{ account: OPENING_EQUITY, debit: 0n,
+          credit: cost - acc }] : [])] };
+  });
 }

@@ -5,6 +5,7 @@ import {
   type LedgerFils,
 } from "@payroll/engine";
 import { accountOf } from "./accounts";
+import { seatOfSession } from "../signoff/helpers";
 import { SEED_WAITING } from "./claims-seed";
 import {
   whyNotMapAsk,
@@ -227,9 +228,20 @@ export function waitingJournals(log: readonly LedgerEvent[])
 
 export { waitingAsks };
 
+/** Who may add to the ledger: a seat of its chain (HR, the General
+ * manager or the finance seat), not read only. The one rule the screens
+ * (useLedger, useMapEnv) and the reducer read. */
+export const mayActInLedger = (s: { role: string; readOnly: boolean;
+  seatGrants: readonly string[] }): boolean => seatOfSession(s) !== null;
+
 export function reduceLedger<S extends LedgerSlice>(s: S,
   a: LedgerAction): S {
   if (whyNot(s.ledgerLog, a.event) !== null) return s;
+  // Booking a claim is the ledger's own step: refused from other seats.
+  const who = s as unknown as Partial<Parameters<typeof mayActInLedger>[0]>;
+  if (a.event.kind === "claim-book" && (who.role === undefined ||
+    !mayActInLedger({ role: who.role, readOnly: who.readOnly === true,
+      seatGrants: who.seatGrants ?? [] }))) return s;
   return { ...s, ledgerLog: [...s.ledgerLog,
     { ...a.event, seq: s.nextLedger } as LedgerEvent],
   nextLedger: s.nextLedger + 1 };

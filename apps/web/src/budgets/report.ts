@@ -10,7 +10,7 @@ import {
   ZERO_ROW,
   type Reading,
 } from "./calc";
-import type { Actuals } from "./actuals";
+import { actualsOf, type Actuals } from "./actuals";
 import { isIncome, isPayAccount } from "./chart";
 import { currentReason } from "./world";
 
@@ -33,22 +33,85 @@ export interface Fig {
   /** Variance over budget, basis points; null: no budget. */
   bpsYtd: number | null; bpsMtd: number | null;
   reading: Reading;
+  /** The first month (0 to 11) the books hold an actual for: budget to
+   * date counts from it. Null: no actual yet ("none"). */
+  from: number | null;
+  /** The budget each month counts in budget to date (zero before
+   * `from`, and everywhere when there is no actual). */
+  budgetIn: Row;
 }
 
-/** Figures from twelve-month rows, to the as-at month (0 to 11). */
+/** The first month, up to the as-at month, with an actual; else null. */
+export function firstActual(actual: readonly number[], month: number)
+  : number | null {
+  for (let i = 0; i <= month; i += 1) if ((actual[i] ?? 0) !== 0) return i;
+  return null;
+}
+
+/**
+ * Figures from twelve-month rows, to the as-at month (0 to 11). Budget
+ * to date counts from the first month the books hold an actual for the
+ * line (the books start mid-year: before that month there is nothing
+ * to compare). With no actual yet the line reads "none": no variance,
+ * no percentage, and its forecast is its budget. The forecast is the
+ * budget before the books, the actual since, and the budget to come.
+ */
 export function figOf(income: boolean, budget: Row,
   actual: readonly number[], month: number): Fig {
+  const from = firstActual(actual, month);
+  const budgetYear = sumRow(budget);
+  if (from === null) {
+    return { budgetMtd: budget[month] ?? 0, actualMtd: 0, varMtd: 0,
+      budgetYtd: sumRow(budget, 0, month), actualYtd: 0, varYtd: 0,
+      budgetYear, forecast: budgetYear, bpsYtd: null, bpsMtd: null,
+      reading: "none", from: null, budgetIn: ZERO_ROW };
+  }
+  const budgetIn = budget.map((n, i) => i >= from ? n : 0);
   const budgetMtd = budget[month] ?? 0;
   const actualMtd = actual[month] ?? 0;
-  const budgetYtd = sumRow(budget, 0, month);
+  const budgetYtd = sumRow(budget, from, month);
   const actualYtd = actual.slice(0, month + 1).reduce((a, n) => a + n, 0);
   const varMtd = varianceKind(income, budgetMtd, actualMtd);
   const varYtd = varianceKind(income, budgetYtd, actualYtd);
   return { budgetMtd, actualMtd, varMtd, budgetYtd, actualYtd, varYtd,
-    budgetYear: sumRow(budget),
-    forecast: forecastOf(budget, actual as Row, month),
+    budgetYear,
+    forecast: (from > 0 ? sumRow(budget, 0, from - 1) : 0) +
+      forecastOf(budget, actual as Row, month),
     bpsYtd: bpsOf(varYtd, budgetYtd), bpsMtd: bpsOf(varMtd, budgetMtd),
-    reading: readingOf(varYtd) };
+    reading: readingOf(varYtd), from, budgetIn };
+}
+
+/**
+ * The figures of several lines of one kind, each with its own window:
+ * only the lines with an actual count in the budget, actual and variance
+ * to date (and this month); every line counts in the year's budget and
+ * the forecast. None with an actual: the sum reads "none".
+ */
+export function figOfMany(ls: readonly Pick<Line, "budget" | "actual">[],
+  income: boolean, month: number): Fig {
+  const figs = ls.map((l) => figOf(income, l.budget, l.actual, month));
+  const sum = (k: "budgetMtd" | "actualMtd" | "varMtd" | "budgetYtd" |
+    "actualYtd" | "varYtd" | "budgetYear" | "forecast", fs = figs) =>
+    fs.reduce((a, f) => a + f[k], 0);
+  const live = figs.filter((f) => f.from !== null);
+  const budgetIn = Array.from({ length: MONTH_COUNT }, (_, i) =>
+    live.reduce((a, f) => a + (f.budgetIn[i] ?? 0), 0));
+  if (live.length === 0) {
+    return { budgetMtd: sum("budgetMtd"), actualMtd: 0, varMtd: 0,
+      budgetYtd: sum("budgetYtd"), actualYtd: 0, varYtd: 0,
+      budgetYear: sum("budgetYear"), forecast: sum("forecast"),
+      bpsYtd: null, bpsMtd: null, reading: "none", from: null, budgetIn };
+  }
+  const varYtd = sum("varYtd", live);
+  const varMtd = sum("varMtd", live);
+  const budgetYtd = sum("budgetYtd", live);
+  const budgetMtd = sum("budgetMtd", live);
+  return { budgetMtd, actualMtd: sum("actualMtd", live), varMtd,
+    budgetYtd, actualYtd: sum("actualYtd", live), varYtd,
+    budgetYear: sum("budgetYear"), forecast: sum("forecast"),
+    bpsYtd: bpsOf(varYtd, budgetYtd), bpsMtd: bpsOf(varMtd, budgetMtd),
+    reading: readingOf(varYtd),
+    from: Math.min(...live.map((f) => f.from ?? MONTH_COUNT)), budgetIn };
 }
 
 /** Lines of a budget and its actuals; pay accounts are carried empty
@@ -81,10 +144,7 @@ export function sumLines(ls: readonly Line[]): { budget: Row;
 }
 
 export const figOfLines = (ls: readonly Line[], income: boolean,
-  month: number): Fig => {
-  const r = sumLines(ls);
-  return figOf(income, r.budget, r.actual, month);
-};
+  month: number): Fig => figOfMany(ls, income, month);
 
 /**
  * A line needs a reason when something was posted to it this year to
@@ -117,3 +177,22 @@ export const pctText = (bps: number | null): string => {
   const t = `${Math.trunc(a / 100)}.${String(Math.trunc((a % 100) / 10))}%`;
   return `${bps < 0 ? "−" : ""}${t}`;
 };
+
+/**
+ * The lines a reason is asked for, as "cost centre|account": over the
+ * threshold on what was posted in the demo. The sample company's seeded
+ * history (the demo opening journals, G2) is shown in the variance but
+ * asks for no reason, so opening the page adds no To-do to the untouched
+ * story. Pure: the page and the tests read the same rule.
+ */
+export function askedLines(cells: Record<string, Row>,
+  journals: readonly (Parameters<typeof actualsOf>[0][number] &
+    { source: string })[], year: number, centres: ReadonlySet<string>,
+  payOk: boolean): Line[] {
+  return linesOf(cells, actualsOf(journals.filter((j) =>
+    j.source !== "opening"), year, centres), payOk);
+}
+
+export const neededKeys = (asked: readonly Line[], month: number,
+  s: Settings): string[] => asked.filter((l) => needsReason(l, month, s))
+  .map(lineKey);

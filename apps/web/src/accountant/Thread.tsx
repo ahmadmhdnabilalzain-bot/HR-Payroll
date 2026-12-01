@@ -53,9 +53,9 @@ export function Thread(p: { shareId: string; side: Side }) {
         <ul className={s.thread}>
           {all.map((c) => (
             <li key={c.id} className={s.comment} data-side={c.side}>
-              <span className={s.who}>{say("c.line", { by: c.by,
+              <span className={s.who}>{say("c.line", { by: w.who(c.by),
                 side: say(c.side === "accountant" ? "c.accountant"
-                  : "c.finance"), on: c.on })}</span>
+                  : "c.finance"), on: w.day(c.on) })}</span>
               <p className={s.text}>{c.text}</p>
             </li>
           ))}

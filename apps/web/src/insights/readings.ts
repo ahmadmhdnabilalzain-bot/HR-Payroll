@@ -1,4 +1,4 @@
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { BREAKDOWN_KINDS, platformOf, type BreakdownKind, type Hub,
   type PlatformHub } from "./calc-hub";
@@ -17,7 +17,7 @@ export interface Reading {
 }
 
 const whole = (r: number): number => Math.round(Math.abs(r) * 100);
-const num = (n: number, lang: Lang): string => formatNumber(n, lang);
+const num = (n: number, lang: Lang): string => formatCount(n, lang);
 const name = (p: string, lang: Lang): string => say(lang,
   `p.${p}` as WordKey);
 const hourText = (h: number): string => `${String(h).padStart(2, "0")}:00`;

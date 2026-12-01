@@ -40,6 +40,9 @@ export interface LedgerAccount {
   profile?: "insurer";
   /** One line: what the account holds. */
   note: string;
+  /** A demo-only account (the opening balances' equity line): not on
+   * the API's starting chart (ledger-chart-drift names it). */
+  demo?: true;
 }
 
 const a = (code: string, name: string, nameAr: string,
@@ -152,6 +155,11 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
     "normal",
     "Commissions owed to brokers (insurer profile only).",
     { only: "S", profile: "insurer" }),
+  a("3090", "Opening balances, demo", "أرصدة افتتاحية، عرض تجريبي",
+    "equity", "credit", "normal",
+    "The sample company's balances from before the ledger's window, " +
+      "brought in by the demo opening journals. Demo only: not on the " +
+      "client's starting chart.", { demo: true }),
   a("4010", "Sales", "المبيعات", "income", "credit", "normal",
     "Sales invoiced, before VAT."),
   a("4910", "Gain on disposal of assets", "أرباح استبعاد الأصول", "income",
@@ -301,6 +309,9 @@ export function factsOf(mode: Mode): AccountFact[] {
     normalSide: x.normal, contra: x.contra === true,
     wrongSide: x.code === "1090" ? "block-close" : "show" }));
 }
+
+/** The equity line of the demo opening journals (ledger/books.ts). */
+export const OPENING_EQUITY = "3090";
 
 /** The cash side of the clearing: account 1010 in B, 1095 in S. */
 export const cashAccount = (mode: Mode): string =>

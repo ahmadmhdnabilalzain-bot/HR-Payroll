@@ -87,7 +87,7 @@ test("stock: an item in, out, low, journalled, valued and taken back",
     await expect(heading(page, "Stock valuation")).toBeVisible();
     await expect(page.getByRole("cell", { name: /E2E-1/ }).first())
       .toBeVisible();
-    await expect(page.getByText(/opening balance, not in the books yet/)
+    await expect(page.getByText(/opening count, a demo opening journal/)
       .first()).toBeVisible();
     await expect(page.getByText("The two agree.")).toBeVisible();
 

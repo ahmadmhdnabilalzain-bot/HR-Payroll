@@ -7,6 +7,7 @@ import { evaluateAll, isCurrent, valueText, watchText, addDays,
 import { loadSocial, loadWebsite } from "./data";
 import { rulesOf, SEATS, type Rule } from "./rules";
 import { can } from "./seats";
+import { seedNameIn as ruleNameIn } from "./seed-names";
 import { say } from "./words";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
@@ -46,12 +47,14 @@ export function alertRow(rule: Rule, f: Fired, me: string, asOf: string)
   const at = end > asOf ? asOf : end;
   return { id: `insights:${f.ruleSeq}:${f.weekStart}`, assigneeId: me,
     read: false, level: "info",
-    title: en("al.n.title", { name: rule.name }), body: body("en"),
+    title: en("al.n.title", { name: ruleNameIn(rule.name, "en") }),
+    body: body("en"),
     createdOn: { iso: at, display: dayText(at) },
     agoText: agoText(at, asOf),
     source: { kind: "insights", id: `${f.ruleSeq}:${f.weekStart}` },
     target: "#/insights/alerts", href: "#/insights/alerts",
-    ar: { title: ar("al.n.title", { name: rule.name }), text: body("ar") } };
+    ar: { title: ar("al.n.title", { name: ruleNameIn(rule.name, "ar") }),
+      text: body("ar") } };
 }
 
 /**

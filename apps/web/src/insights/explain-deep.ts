@@ -2,13 +2,14 @@ import type { Fils } from "@payroll/engine";
 import { count, money, text, type ExplainStep, type ExplainValue,
   type Explanation, type ExplainRule } from "../components/explain/types";
 import { PRODUCT_NAME } from "../brand";
-import { formatNumber } from "../i18n/format";
+import { formatCount, formatNumber } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { calcSocial, rate, weekStart } from "./calc";
 import { acquisitionOf, campaignsOf, compareOf, contentOf, funnelOf,
   inRange, type Preset, type SortKey, CAREERS, JOB } from "./calc-deep";
 import { pct, type Where } from "./explain";
 import type { SocRow, WebRow } from "./model";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -17,13 +18,15 @@ import { say, type WordKey } from "./words";
  * from the same calc-deep functions as the screens. A figure that is not
  * computed still opens a drawer, which says why. Ids are `kind:key`.
  */
-const num = (n: number, lang: Lang): string => formatNumber(n, lang);
+const num = (n: number, lang: Lang): string => formatCount(n, lang);
 const cnt = (n: number, lang: Lang): ExplainValue =>
   count(n, signed(n, lang));
 
 /** A change with a real minus sign (U+2212), as the website page. */
-export function signed(n: number, lang: Lang): string {
-  return `${n > 0 ? "+" : n < 0 ? "−" : ""}${num(Math.abs(n), lang)}`;
+export function signed(n: number, lang: Lang, exact = false): string {
+  const v = Math.abs(n);
+  return `${n > 0 ? "+" : n < 0 ? "−" : ""}${exact ? formatNumber(v, lang)
+    : num(v, lang)}`;
 }
 
 const rule = (lang: Lang, key: WordKey): ExplainRule => ({
@@ -336,7 +339,7 @@ export function explainContent(id: string, web: readonly WebRow[],
   if (kind.startsWith("p") && kind !== "page") {
     const p = c.posts[Number(key)];
     if (p === undefined) return undefined;
-    const b: Base = { id: `ins-con-${id}`, title: p.post,
+    const b: Base = { id: `ins-con-${id}`, title: postNameIn(p.post, lang),
       subject: say(lang, "t.social"), rules: ["a.x.post"], w };
     const one = say(lang, "a.x.onePost", { source: w.source });
     if (kind === "preach" || kind === "peng") {

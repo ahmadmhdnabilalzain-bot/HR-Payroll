@@ -1,13 +1,51 @@
 import { useMemo } from "react";
 import { FeedError, dedupe, liveFeed } from "@payroll/engine";
 import { useDemo } from "../demo/state";
-import { mayPrepare, useRecon, useWho } from "../recon/model";
+import {
+  mayPrepare,
+  resolutionsOf,
+  useRecon,
+  useWho,
+} from "../recon/model";
 import { demoFeedOf, feedLinesOf } from "./feed";
-import { FEED_PERIOD, figuresOf, refsOf, type FeedFigures } from "./model";
+import {
+  FEED_PERIOD,
+  figuresOf,
+  refsOf,
+  seedView,
+  type BankFeedState,
+  type FeedFigures,
+} from "./model";
+import type { DemoData } from "../demo/data/types";
+import type { DemoState } from "../demo/state";
+
+/** The feed log as shown: the closed month's read first (seedView). */
+export function feedLog(d: DemoData, s: DemoState): BankFeedState {
+  const p = s.bankFeed.seed?.period;
+  return p === undefined ? s.bankFeed
+    : seedView(s.bankFeed, d.recon.statement(p).lines);
+}
+
+/** Lines a period's feed delivered that its reconciliation matched. */
+export function feedMatched(d: DemoData, s: DemoState,
+  log: BankFeedState): number {
+  let n = 0;
+  for (const p of d.recon.periods) {
+    const held = refsOf(log, p);
+    if (held.size === 0 || s.recon.loaded[p] === undefined) continue;
+    const r = d.recon.reconcile(p, { resolutions: resolutionsOf(s, p),
+      manual: s.recon.manual, rules: s.recon.rules });
+    n += r.rows.filter((x) => x.line !== null && !x.control &&
+      x.klass === "matched" && held.has(x.line.reference)).length;
+  }
+  return n;
+}
 import { useSay } from "./words";
 
 export interface FeedApi {
   demo: FeedFigures;
+  /** The log as shown, the closed month's read first. */
+  log: BankFeedState;
   live: FeedFigures;
   /** Lines the feed delivered that the reconciliation has matched. */
   matched: number;
@@ -24,20 +62,19 @@ export interface FeedApi {
 
 /** The feed log, the reconciliation it delivers into, and the reads. */
 export function useFeed(): FeedApi {
-  const { state, dispatch } = useDemo();
+  const { data, state, dispatch } = useDemo();
   const r = useRecon(FEED_PERIOD);
   const who = useWho();
   const say = useSay();
-  const log = state.bankFeed;
+  const log = useMemo(() => feedLog(data, state), [data, state]);
   const demo = useMemo(() => figuresOf(log, "demo"), [log]);
   const live = useMemo(() => figuresOf(log, "live"), [log]);
   const held = refsOf(log, FEED_PERIOD);
-  const matched = r.loaded === null ? 0 : r.result.rows.filter((x) =>
-    x.line !== null && !x.control && x.klass === "matched" &&
-    held.has(x.line.reference)).length;
+  const matched = useMemo(() => feedMatched(data, state, log),
+    [data, state, log]);
   const locked = r.locked;
   const stamp = { by: who.by, on: who.on, period: FEED_PERIOD };
-  return { demo, live, matched, locked, account: r.statement.account,
+  return { demo, live, log, matched, locked, account: r.statement.account,
     canRead: mayPrepare(state) && !locked,
     async readDemo() {
       const feed = demoFeedOf(r.statement);

@@ -9,6 +9,7 @@ import { DEFAULT_LOC, type Place, type Reservation } from "./model";
 import { freeAt, planRes, type ResAction } from "./reserve";
 import { freeExplanation, heldExplanation } from "./explainRes";
 import { tryQty } from "./util";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import { isLive, itemOf, placeOf, positionOf, reservedQty }
   from "./world";
@@ -41,7 +42,7 @@ function Facts(p: { st: Stock; r: Reservation }) {
       <span>{say("res.line", { n: st.num(r.qty), place:
         placeText(st, placeOf(w, r.locId)), unit: item === undefined ? ""
           : st.unitOf(item.unit) })}</span>
-      <span>{say("res.for", { ref: r.ref })}</span>
+      <span>{say("res.for", { ref: dataText(st.lang, r.ref) })}</span>
       <span className={s.muted}>{r.until === "" ? say("res.noExpiry")
         : say("res.until", { day: st.day(r.until) })}</span>
       <span className={s.status} data-state={state}>

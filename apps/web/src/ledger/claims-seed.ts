@@ -41,6 +41,8 @@ export interface SeedClaim {
   decidedOn: string;
   /** Why it was declined; empty otherwise. */
   reason: string;
+  /** The same reason in Arabic (the seed's own text, both languages). */
+  reasonAr: string;
   /** The day it was repaid with a salary file, or null. */
   paidOn: string | null;
 }
@@ -53,20 +55,21 @@ export const SEED_CLAIMS: readonly SeedClaim[] = [
       amount: fils(48_600n), vat: fils(2_314n),
       note: "Lunch with a supplier's account team after the site visit." },
     state: "posted", submittedOn: "2026-09-15", decidedBy: HEAD,
-    decidedOn: "2026-09-16", reason: "", paidOn: "2026-09-28" },
+    decidedOn: "2026-09-16", reason: "", reasonAr: "", paidOn: "2026-09-28" },
   { id: "clm-s2", reference: "CLM-S2", employeeId: "emp-019",
     claim: { kind: "Taxi and parking, Blue Falcon Cabs",
       date: "2026-10-19", amount: fils(18_500n),
       note: "Taxi to the branch audit visit and back." },
     state: "waiting", submittedOn: "2026-10-20", decidedBy: HEAD,
-    decidedOn: "2026-10-22", reason: "", paidOn: null },
+    decidedOn: "2026-10-22", reason: "", reasonAr: "", paidOn: null },
   { id: "clm-s3", reference: "CLM-S3", employeeId: "emp-020",
     claim: { kind: "Office supplies, Paper Dune Stationers",
       date: "2026-10-06", amount: fils(23_900n), vat: fils(1_138n),
       note: "Desk organisers for the operations floor." },
     state: "declined", submittedOn: "2026-10-06", decidedBy: HEAD,
     decidedOn: "2026-10-08",
-    reason: "Ordered through a purchase request instead.", paidOn: null },
+    reason: "Ordered through a purchase request instead.",
+    reasonAr: "طُلبت عبر طلب شراء بدلًا من ذلك.", paidOn: null },
 ];
 
 /** The id the ledger knows a seeded claim by once it is booked. */

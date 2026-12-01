@@ -28,9 +28,9 @@ export interface Ctx {
 
 const B = (x: bigint): Fils => fils(x);
 
-/** The label of a document: a sale kind or a supplier and bill. */
-export const docLabel = (d: VatDoc, say: Say): string =>
-  d.direction === "sale" ? `${say(`sale.${d.what}`)} (${d.id})` : d.what;
+/** The label of a document: a customer and invoice or credit note, or
+ * a supplier and bill. */
+export const docLabel = (d: VatDoc, _say: Say): string => d.what;
 
 /** The engine's not-computed lines in the reader's words. */
 const NC: Readonly<Record<string, string>> = {
@@ -136,7 +136,7 @@ export function lineExplain(v: VatView, l: VatLine, c: Ctx)
         : money(head) },
     inputs: l.portal ? [] : [{ label: c.say("in.docs"),
       value: count(docs.length, c.say("in.docsN", { n: docs.length })),
-      from: c.say(Number(l.box) >= 9 ? "from.bills" : "from.register") }],
+      from: c.say(Number(l.box) >= 9 ? "from.bills" : "from.invoices") }],
     rules: t === undefined ? [] : rulesOf(t.rules, VAT_PACKS,
       v.period.end, c.say, c.lang),
     steps: stepsOf(v, l, c),

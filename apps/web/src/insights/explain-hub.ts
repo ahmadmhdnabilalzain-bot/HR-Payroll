@@ -2,7 +2,7 @@ import type { Fils } from "@payroll/engine";
 import { count, money, text, type ExplainValue, type Explanation,
   type ExplainRule, type ExplainStep } from "../components/explain/types";
 import { PRODUCT_NAME } from "../brand";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { rate, weekStart } from "./calc";
 import { BREAKDOWN_KINDS, bestPostOf, followerSpan, hourStats, hubOf,
@@ -11,6 +11,7 @@ import { signed } from "./explain-deep";
 import type { Where } from "./explain";
 import { PLATFORMS, type Platform, type SocRow } from "./model";
 import { platformReading, readingEntries, topKind } from "./readings";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -25,7 +26,7 @@ import { say, type WordKey } from "./words";
  * steps. A figure that is not computed still opens a drawer that says
  * why; a figure with no rows at all gives undefined.
  */
-const num = (n: number, lang: Lang): string => formatNumber(n, lang);
+const num = (n: number, lang: Lang): string => formatCount(n, lang);
 const cnt = (n: number, lang: Lang): ExplainValue =>
   count(n, signed(n, lang));
 const pct = (r: number | null, lang: Lang): string => r === null
@@ -187,7 +188,8 @@ function bestPost(c: Ctx): Explanation {
   }
   return frame(c, { title: t, summary: "h.x.rule.bestPost",
     rules: ["h.x.rule.bestPost"], result: cnt(b.engagements, lang),
-    inputs, steps: [{ text: say(lang, "h.x.step.post", { post: b.post,
+    inputs, steps: [{ text: say(lang, "h.x.step.post", {
+      post: postNameIn(b.post, lang),
       platform: name(b.platform, lang), date: b.date, n: num(
         titled.length, lang) }), value: cnt(b.engagements, lang) }] });
 }

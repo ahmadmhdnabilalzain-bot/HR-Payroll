@@ -68,8 +68,14 @@ export const RULES_INITIAL: RulesSlice = {
     { kind: "add", name: "Social engagement rate below 1 percent",
       data: "social", metric: "rate", compare: "below", threshold: 100,
       window: "week", notify: ["hr", "gm"], seq: 2, by: SEED_BY,
-      on: SEED_ON }],
-  insRulesNext: 3 };
+      on: SEED_ON },
+    /** Crossed once, in the week of 28 September; not in the last
+     * complete week, so the inbox gains no row. */
+    { kind: "add", name: "Applications fall by 25 percent on the week",
+      data: "website", metric: "applications", compare: "fallsByPct",
+      threshold: 25, window: "week", notify: ["hr", "gm"], seq: 3,
+      by: SEED_BY, on: SEED_ON }],
+  insRulesNext: 4 };
 
 /** Who is acting: the signed-in seat, as seats.ts reads it. */
 export type Actor = Parameters<typeof can>[0];

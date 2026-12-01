@@ -83,8 +83,8 @@ export function Finance() {
                       <a className={s.link} href={hrefOf("accountant",
                         "item", x.id)}>{label(x)}</a>
                       <span className={s.note}>{say(`k.${x.kind}`)}.{" "}
-                        {say("sh.by", { name: x.stamp.by,
-                          date: x.stamp.on })}{x.note === "" ? ""
+                        {say("sh.by", { name: w.who(x.stamp.by),
+                          date: w.day(x.stamp.on) })}{x.note === "" ? ""
                           : `. ${x.note}`}</span>
                     </span>
                     <span className={s.acts}>
@@ -112,15 +112,16 @@ export function Finance() {
               { label: say("f.email"), value: g.email },
               { label: say("tb.window"), value: say("tb.windowText",
                 { from: w.date(g.fromIso), to: w.date(g.toIso) }) },
-              { label: say("tb.givenBy"), value: `${g.stamp.by}, ${
-                g.stamp.role}, ${g.stamp.on}` }]} />
+              { label: say("tb.givenBy"), value: `${w.who(g.stamp.by)}, ${
+                w.roleWord(g.stamp.role)}, ${w.day(g.stamp.on)}` }]} />
               <h2 className={s.h2}>{say("tb.changes")}</h2>
               <ul className={s.list}>
                 {state.acctChanges.map((c) => (
                   <li key={c.id} className={s.item}>
                     {say("ch.line", { what: say(`ch.${c.what}`, { date:
                       c.toIso === null ? "" : w.date(c.toIso) }),
-                    by: c.stamp.by, role: c.stamp.role, on: c.stamp.on })}
+                    by: w.who(c.stamp.by), role: w.roleWord(c.stamp.role),
+                    on: w.day(c.stamp.on) })}
                   </li>))}
               </ul>
             </div>) },
@@ -138,10 +139,10 @@ export function Finance() {
                         h.id === x.shareId) ?? { kind: "report",
                         ref: "" })}</span>
                       <span className={s.note}>{say("lg.by",
-                        { by: x.by })}</span>
+                        { by: w.who(x.by) })}</span>
                     </span>
                     <span className={s.count}>{say("lg.line",
-                      { n: x.n, on: x.on })}</span>
+                      { n: x.n, on: w.day(x.on) })}</span>
                   </li>))}
               </ul>)) }]} />
       {(sheet === "give" || sheet === "extend") && (

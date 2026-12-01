@@ -1,5 +1,5 @@
 import type { Fils } from "@payroll/engine";
-import { formatNumber } from "../i18n/format";
+import { formatCount, formatNumber } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import type { PdfCell, PdfDoc, PdfSection } from "../pdf/types";
 import type { Facts } from "./docs";
@@ -7,6 +7,7 @@ import type { Hub, PlatformHub } from "./calc-hub";
 import { pct } from "./explain";
 import type { Platform } from "./model";
 import { platformReading, readingsOf } from "./readings";
+import { postNameIn, seedNameIn } from "./seed-names";
 import { say } from "./words";
 import type { WordKey } from "./words";
 
@@ -35,9 +36,10 @@ export const hourText = (h: number | null, lang: Lang): string =>
 /** A split figure: the number, or "Not given" (never 0) when the
  * platform has no split. */
 export const splitCell = (f: Figs, k: (typeof KINDS)[number],
-  lang: Lang): string =>
+  lang: Lang, compact = false): string =>
   f.breakdown === null ? t(lang, "sh.notGiven")
-    : num(f.breakdown[k], lang);
+    : compact ? formatCount(f.breakdown[k], lang)
+      : num(f.breakdown[k], lang);
 
 export function socialHubDoc(hub: Hub, f: Facts, platform?: Platform)
   : PdfDoc {
@@ -74,7 +76,8 @@ export function socialHubDoc(hub: Hub, f: Facts, platform?: Platform)
       rows: lines.map((x) => [x.label,
         ...KINDS.map((k) => splitCell(x.f, k, lang))]) } },
     { heading: t(lang, "sh.bestPost"), paragraphs: [best === null
-      ? t(lang, "sh.none") : t(lang, "sh.bestPostLine", { post: best.post,
+      ? t(lang, "sh.none") : t(lang, "sh.bestPostLine", {
+        post: postNameIn(best.post, lang),
         date: best.date, n: num(best.engagements, lang) }),
     `${t(lang, "sh.bestHour")}: ${hourText(
       one !== null ? one.bestHour : hub.total.bestHour, lang)}`] },
@@ -86,7 +89,8 @@ export function socialHubDoc(hub: Hub, f: Facts, platform?: Platform)
       : t(lang, "sh.pdfPlatform", { platform: name(one.platform) }),
     subtitle: t(lang, "d.rule"),
     meta: [[t(lang, "d.source"), f.demo ? t(lang, "d.demo") +
-      ` (${f.source})` : f.source], [t(lang, "d.owner"), f.owner],
+      ` (${f.source})` : f.source], [t(lang, "d.owner"),
+    seedNameIn(f.owner, lang)],
     [t(lang, "d.period"), `${hub.from} / ${hub.to}`]],
     sections };
 }

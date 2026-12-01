@@ -13,9 +13,9 @@ import { EMPTY, apply, outValue } from "./rules";
  * store with 31 items in four categories, three warehouses with bins,
  * and a month of history (opening counts, deliveries, issues, a damaged
  * item, one finished transfer and one still in transit). They are
- * history from before the ledger's window, so they post NOTHING (the
- * valuation shows their value, labelled "opening balance, not in the
- * books yet"). The whole stock, in transit included, is AED 12,120.00,
+ * history from before the ledger's window: they post once as the demo
+ * opening journal (postings.ts, `stockOpening`, G2). The whole stock, in
+ * transit included, is AED 12,120.00,
  * as it has always been. Three items are low: one on hand, one on hand
  * and one because a hold keeps units back (seedState.ts). All
  * fictional.
@@ -157,7 +157,7 @@ export const SEED_PLACES: readonly Place[] = [
   place(7, "SITE-B1", "Bin B-1", "الحاوية B-1", "bin", "loc-s2"),
 ];
 
-type Kind = "in" | "out" | "dmg" | "xout" | "xin";
+type Kind = "in" | "out" | "dmg" | "xout" | "xin" | "up" | "down" | "back";
 /** item number, place, kind, units, unit cost (in only), day, reason,
  * reference, note, transfer. */
 type Row = [no: number, loc: string, kind: Kind, qty: number, cost: number,
@@ -204,6 +204,17 @@ const ROWS: readonly Row[] = [
   OUT(21, "loc-s5", 3, "2026-10-21", "used", "Washrooms"),
   OUT(5, "loc-s7", 6, "2026-10-22", "used", "Visitor issue"),
   [26, "loc-s7", "xout", 6, 0, "2026-10-24", "", "XFER-2", "", "xfer-2"],
+  // The closed count-2 (seedState.ts): eight rolls of tape short, one
+  // USB stick over, the same value each way, so the stock is unchanged.
+  [11, "loc-s1", "down", 8, 0, "2026-10-25", "count-down", "count-2",
+    "Count count-2: TAP-CL", ""],
+  [14, "loc-s1", "up", 1, 0, "2026-10-25", "count-up", "count-2",
+    "Count count-2: USB-32", ""],
+  // A delivery keyed in twice and taken back at once (a void keeps the
+  // first line; the transfer column holds the id it takes back).
+  IN(13, "loc-s1", 20, 250, "2026-10-26", "Al Noor Stationers"),
+  [13, "loc-s1", "back", 20, 0, "2026-10-26", "", "", "Entered twice",
+    "mov-s55"],
 ];
 
 /** Positions as the rows are laid down, so every value is exact. */
@@ -216,15 +227,22 @@ function build(): { moves: Movement[]; transit: number } {
     const itemId = `item-s${no}`;
     const key = `${itemId}|${loc}`;
     const p = pos.get(key) ?? EMPTY;
-    const into = kind === "in" || kind === "xin";
+    const was = kind === "back" ? moves.find((x) => x.id === xfer)
+      : undefined;
+    const into = kind === "in" || kind === "xin" || kind === "up";
     const value = kind === "in" ? qty * cost
-      : kind === "xin" ? held.get(xfer)! : outValue(p, qty)!;
+      : kind === "up" ? qty * COST[itemId]!
+      : kind === "xin" ? held.get(xfer)!
+      : was !== undefined ? was.value : outValue(p, qty)!;
     if (kind === "xout") held.set(xfer, value);
     const m: Movement = { id: `mov-s${i + 1}`, itemId, locId: loc,
-      xfer: xfer === "" ? null : xfer, po: null, res: null,
-      kind: kind === "dmg" ? "adjust" : kind, date: day, qty,
+      xfer: kind === "xout" || kind === "xin" ? xfer : null, po: null,
+      res: null,
+      kind: kind === "dmg" || kind === "up" || kind === "down"
+        ? "adjust" : kind === "back" ? "void" : kind, date: day, qty,
       dir: into ? 1 : -1, value, unitCost: kind === "in" ? cost : null,
-      reason, ref, note, voids: null, by: MAKER, on: day };
+      reason, ref, note,
+      voids: was === undefined ? null : was.id, by: MAKER, on: day };
     moves.push(m);
     pos.set(key, apply(p, m));
   });

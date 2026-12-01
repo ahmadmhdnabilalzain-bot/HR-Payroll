@@ -6,6 +6,7 @@ import { buildPayView } from "../../src/demo/data/pay";
 import { INITIAL, type DemoState } from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
 import { buildLedger, trialOf } from "../../src/ledger/derive";
+import { onlyOpening, withoutOpening } from "./ledger-only";
 import { sourcesOf } from "../../src/ledger/sources";
 import {
   LEDGER_INITIAL,
@@ -47,8 +48,11 @@ const asLedger = (steps: LedgerDraftEvent[]): LedgerSlice =>
 const prep = (by: string, date: string, draft = T): LedgerDraftEvent =>
   ({ kind: "j-prepare", by, on: date, date, memo: "Training fund (x)",
     reason: "Recurring", lines: draft.lines.map((l) => ({ ...l })) });
-const ledgerOf = (log: LedgerSlice["ledgerLog"]) => buildLedger(sourcesOf(
+const fullOf = (log: LedgerSlice["ledgerLog"]) => buildLedger(sourcesOf(
   src.at({}), { ...INITIAL, ledgerLog: log } as DemoState, x, pay));
+/** The manual journals: the demo opening (G2) left out (ledger-only). */
+const ledgerOf = (log: LedgerSlice["ledgerLog"]) =>
+  withoutOpening(fullOf(log));
 
 describe("what Run due journals plans", () => {
   const log = books(save);
@@ -148,6 +152,7 @@ describe("a recurring journal in the ledger", () => {
       expect(s1.ledgerLog).toHaveLength(1);
       expect(waitingJournals(s1.ledgerLog)).toHaveLength(1);
       expect(ledgerOf(s1.ledgerLog).journals).toEqual([]);
+      expect(onlyOpening(fullOf(s1.ledgerLog))).toBe(true);
       const same = reduceLedger(s1, { type: "ledger-log", event: {
         kind: "j-decide", by: hr, on: "2026-10-31", of: 1, verdict: "sign",
         note: "" } });
@@ -162,6 +167,9 @@ describe("a recurring journal in the ledger", () => {
       expect(tb.balanced).toBe(true);
       expect(tb.totals.debit).toBe(tb.totals.credit);
       expect(tb.totals.debit).toBe(5000n);
+      // With the demo opening the whole trial balance still balances.
+      expect(trialOf(fullOf(s2.ledgerLog).journals, "S", true).balanced)
+        .toBe(true);
     });
 
   it("after the run, the same period is not made again", () => {

@@ -1,7 +1,7 @@
 import { fils } from "@payroll/engine";
 import { useEffect, useMemo, useState } from "react";
 import { hrefOf } from "../demo/route";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
@@ -13,6 +13,7 @@ import type { Params } from "./params";
 import { PeriodSelect, SaveViewBar } from "./SaveViewBar";
 import { useInsights } from "./useInsights";
 import { inPeriod, periodOf } from "./views";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import l from "../ui/panel.module.css";
@@ -31,7 +32,7 @@ export function SocialPage(p: { params?: Params }) {
     ? say("r.src.demo") : say("r.src.csv", { label: soc.label });
   const why = (id: string) => soc === null ? undefined
     : explainSocial(id, rows, { source: sourceText, lang });
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const plat = (k: string): string => say(`p.${k}` as WordKey);
   const signed = (n: number): string =>
     `${n > 0 ? "+" : n < 0 ? "−" : ""}${num(Math.abs(n))}`;
@@ -115,7 +116,8 @@ export function SocialPage(p: { params?: Params }) {
                         {say("f.rate")}</th></tr></thead>
                     <tbody>{c.topPosts.map((p, i) => (
                       <tr key={`${p.date}-${p.platform}-${p.post}`}>
-                        <td>{p.post}</td><td>{plat(p.platform)}</td>
+                        <td>{postNameOf(p.post, say)}</td>
+                        <td>{plat(p.platform)}</td>
                         <td>{p.date}</td>
                         <td className={s["num"]}>{num(p.engagements)}</td>
                         <td className={s["num"]}>

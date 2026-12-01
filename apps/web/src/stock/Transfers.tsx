@@ -12,6 +12,7 @@ import { DEFAULT_LOC, type Item, type Transfer } from "./model";
 import { placeLabel } from "./places";
 import { planXferCancel, planXferReceive, planXferSend } from "./xfer";
 import { tryQty } from "./util";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import { freeQty, inTransit, itemOf, placeOf, positionOf, xferOf }
   from "./world";
@@ -310,7 +311,7 @@ function XferPage(p: { st: Stock; id: string }) {
         <li><span className={s.flag}>{say(`xf.s.${x.status}` as
           WordKey)}</span></li>
         {x.note !== "" && <li><strong>{say("xf.f.note")}</strong>{" "}
-          {x.note}</li>}
+          {dataText(st.lang, x.note)}</li>}
       </ul>
       <ul className={s.tiles}>
         <li className={s.tile}>

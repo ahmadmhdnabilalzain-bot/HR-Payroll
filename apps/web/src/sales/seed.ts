@@ -15,8 +15,9 @@ import type {
  * two receipts and one statement line. All names and references are
  * fictional. Everything is settled, so no one has a sign-off waiting
  * and the untouched demo's Home, bell and counts are unchanged; they
- * are opening history and post no journal (postings.ts). The open ones
- * still show in the aged receivables.
+ * are opening history, in the books only as the demo opening journals
+ * (postings.ts, `salesOpening`). The open ones show in the aged
+ * receivables, whose total is the 1310 balance.
  *
  * The seed is code, not state, so the start state stays plain data.
  */
@@ -107,6 +108,7 @@ export const SEED_STATEMENT: readonly StatementLine[] = [
 export const SEED_INV_NUMBERS = SEED_INVOICES.length;
 export const SEED_CN_NUMBERS = Object.keys(SEED_VOIDS).length;
 
-/** Every id the seed holds: opening history, which posts nothing. */
+/** Every id the seed holds: opening history, posted only as the demo
+ * opening (postings.ts, `salesOpening`). */
 export const SEEDED_IDS: ReadonlySet<string> = new Set([
   ...SEED_INVOICES.map((x) => x.id), ...SEED_RECEIPTS.map((x) => x.id)]);

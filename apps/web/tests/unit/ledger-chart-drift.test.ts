@@ -31,20 +31,28 @@ const MAP_ACCOUNTS = ["5330", "6250", "6260", "6520", "6530", "6540",
  */
 const NOT_IN_DEMO = ["1150", "1160", "3010", "3020", "4020", "8010"];
 
+/**
+ * Demo-only accounts, not on the API chart: the equity line that holds
+ * the sample company's opening balances (ledger/books.ts, G2). Named
+ * here on purpose, and marked `demo` on the account itself.
+ */
+const DEMO_ONLY = ["3090"];
+const onChart = ACCOUNTS.filter((a) => !DEMO_ONLY.includes(a.code));
+
 describe("the demo chart agrees with the API starting chart", () => {
   it("holds every code the JSON holds, except the named few", () => {
     const demo = new Set(ACCOUNTS.map((a) => a.code));
     const missing = JSON_ACCOUNTS.map((a) => a.code)
       .filter((c) => !demo.has(c));
     expect(missing).toEqual(NOT_IN_DEMO);
-    for (const a of ACCOUNTS) {
+    for (const a of onChart) {
       expect(JSON_ACCOUNTS.some((j) => j.code === a.code), a.code)
         .toBe(true);
     }
   });
 
   it("has the same English and Arabic name, type, side and class", () => {
-    for (const a of ACCOUNTS) {
+    for (const a of onChart) {
       const j = JSON_ACCOUNTS.find((x) => x.code === a.code)!;
       expect({ code: a.code, name: a.name, nameAr: a.nameAr,
         type: a.type, normal: a.normal, cls: a.cls }).toEqual({
@@ -54,7 +62,7 @@ describe("the demo chart agrees with the API starting chart", () => {
   });
 
   it("opens each account in the same mode and profile", () => {
-    for (const a of ACCOUNTS) {
+    for (const a of onChart) {
       const j = JSON_ACCOUNTS.find((x) => x.code === a.code)!;
       const modes = a.only === undefined ? ["books", "sub-ledger"]
         : a.only === "B" ? ["books"] : ["sub-ledger"];
@@ -77,6 +85,15 @@ describe("the demo chart agrees with the API starting chart", () => {
         undefined]);
       expect(JSON_ACCOUNTS.find((x) => x.code === c)!.ctTag, c)
         .not.toBeNull();
+    }
+  });
+
+  it("marks exactly the named demo-only accounts as demo", () => {
+    expect(ACCOUNTS.filter((a) => a.demo === true).map((a) => a.code))
+      .toEqual(DEMO_ONLY);
+    for (const c of DEMO_ONLY) {
+      expect(accountsFor("S").map((a) => a.code)).toContain(c);
+      expect(accountsFor("B").map((a) => a.code)).toContain(c);
     }
   });
 

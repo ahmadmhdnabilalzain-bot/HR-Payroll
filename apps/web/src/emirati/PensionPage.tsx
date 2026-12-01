@@ -2,7 +2,7 @@ import { gccShare } from "@payroll/engine";
 import { Closed } from "../intel/workforce/parts";
 import { Nav } from "../intel/workforce/Nav";
 import s from "../intel/workforce/intel.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { emirateName, EMIRATE_CODES, gccName } from "./data";
 import { Fig, RuleFlag } from "./Fig";
 import { emirateOf, sitesOf } from "./model";
@@ -36,7 +36,7 @@ function Gcc() {
         <RuleFlag keys={["emirati.gcc.employerShareCapBps"]}
           say={e.say} /></p>
       {people.length === 0
-        ? <p className={s.muted}>{e.say("pn.none")}</p>
+        ? <Empty compact title={e.say("pn.none")} />
         : <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">{e.say("pn.gcc")}

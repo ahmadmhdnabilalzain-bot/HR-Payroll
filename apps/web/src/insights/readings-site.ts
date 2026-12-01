@@ -1,4 +1,4 @@
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import type { SiteCalc } from "./calc-site";
 import { say, type WordKey } from "./words";
@@ -22,7 +22,7 @@ export function pageName(path: string, lang: Lang): string {
 }
 
 const pctOf = (r: number, lang: Lang): string =>
-  `${formatNumber(Math.round(Math.abs(r) * 100), lang)}%`;
+  `${formatCount(Math.round(Math.abs(r) * 100), lang)}%`;
 
 export function readingsOf(site: SiteCalc, lang: Lang): Reading[] {
   if (site.empty || site.visits <= 0) return [];
@@ -37,7 +37,7 @@ export function readingsOf(site: SiteCalc, lang: Lang): Reading[] {
   if (pg !== undefined) {
     out.push({ id: "page", text: say(lang, "ws.read.page", {
       page: pageName(pg.key, lang),
-      n: formatNumber(pg.count, lang) }) });
+      n: formatCount(pg.count, lang) }) });
   }
   const [what, r] = site.trend.applications !== null
     ? ["apps", site.trend.applications] as const

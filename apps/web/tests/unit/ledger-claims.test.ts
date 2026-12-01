@@ -14,6 +14,7 @@ import { ACCOUNTS } from "../../src/ledger/accounts";
 import { categoryOfLabel, claimCategories, claimsOf, type ClaimIn }
   from "../../src/ledger/claims";
 import { buildLedger, trialOf, type Ledger } from "../../src/ledger/derive";
+import { onlyOpening, withoutOpening } from "./ledger-only";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { overridesFor } from "../../src/ledger/mapLog";
 import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
@@ -39,8 +40,11 @@ function run(s: DemoState, ...acts: Action[]): DemoState {
       entry: e });
   }, s);
 }
-const ledgerOf = (s: DemoState): Ledger =>
+/** The claim and pay journals: the demo opening (G2) left out
+ * (ledger-only.ts); the first test holds that the opening is there. */
+const fullOf = (s: DemoState): Ledger =>
   buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
+const ledgerOf = (s: DemoState): Ledger => withoutOpening(fullOf(s));
 const step = (by: string, e: Record<string, unknown>): Action =>
   ({ type: "ledger-log", event: { ...e, by, on: "2026-10-27" } as
     LedgerDraftEvent });
@@ -63,6 +67,8 @@ describe("the untouched story has no claim journal", () => {
     const s = as("hr");
     expect(waitingCount(d0, s)).toBe(4);
     expect(claimsOf(d0, s, pay.expenses)).toEqual([]);
+    // Only the demo opening journals (G2): no claim journal.
+    expect(onlyOpening(fullOf(s))).toBe(true);
     const l = ledgerOf(s);
     expect(l.journals).toEqual([]);
     expect(l.standing.find((r) => r.event === "expense-claim"))
@@ -314,7 +320,7 @@ describe("any claims balance, to the fil", () => {
             label: r.category, category: r.category, gross,
             vat: gross * BigInt(r.vatShare) / 1000n, href: "#" };
         });
-        const l = buildLedger({ ...base, claims });
+        const l = withoutOpening(buildLedger({ ...base, claims }));
         const total = claims.reduce((n, c) => n + c.gross, 0n);
         return l.exceptions.length === 0 && l.journals.length ===
           claims.length && trialOf(l.journals, "S", true).balanced &&

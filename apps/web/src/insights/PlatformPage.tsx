@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { hubOf, platformOf } from "./calc-hub";
@@ -13,6 +13,7 @@ import { Cell, ReportButtons, SourceLine } from "./parts";
 import { platformReading } from "./readings";
 import { Dashboard, DisconnectButton, factsOf } from "./SocialHub";
 import { useInsights } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
@@ -65,7 +66,7 @@ export function PlatformPage(p: { platform: Platform }) {
         <PageFoot />
       </div>);
   }
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const why = (id: string) => explainHub(`${id}:${platform}`, rows,
     { source: factsOf(api).source, lang });
   const posts = topPostsOf(mine, platform);
@@ -87,7 +88,8 @@ export function PlatformPage(p: { platform: Platform }) {
                 <th scope="col" className={s["num"]}>
                   {say("f.rate")}</th></tr></thead>
               <tbody>{posts.map((r) => (
-                <tr key={`${r.date}-${r.post}`}><td>{r.post}</td>
+                <tr key={`${r.date}-${r.post}`}>
+                <td>{postNameOf(r.post, say)}</td>
                   <td>{r.date}</td>
                   <td className={s["num"]}>{num(r.reach)}</td>
                   <td className={s["num"]}>{num(r.engagements)}</td>

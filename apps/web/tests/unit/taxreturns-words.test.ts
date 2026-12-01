@@ -58,7 +58,8 @@ const text = (x: unknown): string => JSON.stringify(x, (_k, v) =>
 
 describe("the prepared return as a PDF", () => {
   it("VAT: prepared for filing, the note, the boxes, both languages", () => {
-    const v = vatView(INITIAL.payables, INITIAL.taxReturns, AS_OF);
+    const v = vatView(INITIAL.payables, INITIAL.taxReturns, AS_OF,
+      INITIAL);
     const en = vatDoc(v, fake("en"), "Q3");
     expect(en.title).toBe("VAT return, prepared for filing");
     expect(text(en)).toMatch(/types these figures into the authority/);

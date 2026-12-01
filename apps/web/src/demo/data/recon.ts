@@ -15,6 +15,7 @@ import {
   TOLERANCE_RULES,
   type DemoCompany,
 } from "@payroll/demo-data";
+import { expectedTie } from "@payroll/demo-data/recon-tie";
 import type { ReconData } from "./recon-types";
 
 /** The bank reconciliation view over the demo company. */
@@ -35,7 +36,7 @@ export function adaptRecon(c: DemoCompany): ReconData {
     periods: RECON_PERIODS,
     label: (p) => PERIOD_LABEL[p],
     files: () => statementFiles(c),
-    statement, expected,
+    statement, expected, tie: (p) => expectedTie(c, p),
     returned: (p) => sampleReturnedLines(c, p),
     reconcile: (p, run) => reconcile({ ...run, expected: expected(p),
       statement: statement(p) }),

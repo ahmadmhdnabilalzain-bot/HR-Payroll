@@ -146,8 +146,8 @@ export function SchedPage() {
                       : (
                         <Cell why={explainThrough(k, log, through, lang)}>
                           {formatDate(through ?? "", lang)}</Cell>)}</td>
-                  <td>{i.nextDue === null ? "-"
-                    : formatDate(i.nextDue, lang)}</td>
+                  <td>{i.nextDue === null ? "-" : say(i.nextDue <= today
+                    ? "sc.st.due" : "sc.st.ok")}</td>
                   <td><span className={`${c["status"]} ${i.due
                     ? c["due"] : ""}`}>{say(i.cadence === "off"
                     ? "sc.st.off" : i.due ? "sc.st.due"

@@ -5,10 +5,11 @@ import { DownloadPdf } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
-import { Guide, PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useViews, type ViewsApi } from "./SaveViewBar";
 import { listDoc, pageTitle, restOf, settingsText, viewDoc,
   type SavedView, type ViewWhy } from "./views";
+import { seedNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import v from "./saved-views.module.css";
@@ -43,6 +44,7 @@ export function SavedPage() {
   const views = useViews();
   const { api, me } = views;
   const { say, lang } = api;
+  const nm = (n: string): string => seedNameOf(n, say);
   const toast = useOptionalToast();
   const [editing, setEditing] = useState<number | null>(null);
   const [text, setText] = useState("");
@@ -60,11 +62,11 @@ export function SavedPage() {
   };
   const share = (x: SavedView): void => {
     done(views.act({ kind: "share", ref: x.seq }),
-      x.shared ? "v.did.unshared" : "v.did.shared", x.name);
+      x.shared ? "v.did.unshared" : "v.did.shared", nm(x.name));
   };
   const remove = (x: SavedView): void => {
     done(views.act({ kind: "delete", ref: x.seq }), "v.did.deleted",
-      x.name);
+      nm(x.name));
   };
   const row = (x: SavedView, owner: boolean) => (
     <tr key={x.seq}>
@@ -82,7 +84,7 @@ export function SavedPage() {
                 {say("v.cancel")}</button>
             </span>
           </div>) : (
-          <>{x.name}{x.shared && <span className={v["badge"]}>
+          <>{nm(x.name)}{x.shared && <span className={v["badge"]}>
             {say("v.badge")}</span>}</>)}
       </td>
       <td>{pageTitle(lang, x.page)}</td>
@@ -110,15 +112,16 @@ export function SavedPage() {
       </td>
     </tr>);
   const table = (title: WordKey, items: SavedView[], owner: boolean,
-    empty: WordKey) => (
+    empty: WordKey, why?: WordKey) => (
     <section className={l["card"]} aria-label={say(title)}
       {...(items.length === 0 ? { "data-static": "" } : {})}>
       <h2 className={l["h2"]}>{say(title)}</h2>
       {items.length === 0 ? (
-        <Guide title={say(empty)} why={say(empty === "v.none"
-          ? "v.noneWhy" : "v.noneSharedWhy")}
-          {...(empty === "v.none" ? { steps: [say("v.noneS1"),
-            say("v.noneS2"), say("v.noneS3")] } : {})} />) : (
+        <Empty compact title={say(empty)}
+          {...(why === undefined ? {} : { why: say(why), action: (
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("insights", "website")}>{say("v.noneGo")}</a>) })}
+        />) : (
         <div className={s["scroll"]} role="region" tabIndex={0}
           aria-label={say(title)}>
           <table className={l["table"]}>
@@ -147,7 +150,7 @@ export function SavedPage() {
             }} />)} />
       {refused !== null && (
         <p className={l["alert"]} role="alert">{say(`why.${refused}`)}</p>)}
-      {table("v.mine", mine, true, "v.none")}
+      {table("v.mine", mine, true, "v.none", "v.noneWhy")}
       {table("v.sharedH", others, false, "v.noneShared")}
       <PageFoot />
     </div>

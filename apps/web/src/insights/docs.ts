@@ -4,6 +4,7 @@ import type { Lang } from "../i18n/types";
 import type { PdfDoc } from "../pdf/types";
 import type { SocCalc, WebCalc } from "./calc";
 import { pct } from "./explain";
+import { postNameIn, seedNameIn } from "./seed-names";
 import type { WordKey } from "./words";
 import { say } from "./words";
 
@@ -29,7 +30,8 @@ const t = (lang: Lang, k: WordKey): string => say(lang, k);
 function meta(f: Facts, from: string, to: string, rows: number)
   : [string, string][] {
   return [[t(f.lang, "d.source"), f.demo ? t(f.lang, "d.demo") +
-    ` (${f.source})` : f.source], [t(f.lang, "d.owner"), f.owner],
+    ` (${f.source})` : f.source], [t(f.lang, "d.owner"),
+    seedNameIn(f.owner, f.lang)],
   [t(f.lang, "d.period"), `${from} / ${to}`],
   [t(f.lang, "d.rows"), n(rows, f.lang)]];
 }
@@ -103,7 +105,8 @@ function socialDocFull(c: SocCalc, f: Facts,
       { heading: t(lang, "f.topPosts"), table: { columns: [
         t(lang, "f.post"), t(lang, "f.platform"), t(lang, "f.date"),
         t(lang, "f.reach"), t(lang, "f.engagements"), t(lang, "f.rate")],
-      rows: c.topPosts.map((p) => [p.post, plat(p.platform), p.date,
+      rows: c.topPosts.map((p) => [postNameIn(p.post, lang),
+        plat(p.platform), p.date,
         n(p.reach, lang), n(p.engagements, lang), pct(p.rate, lang)]) } },
       { heading: t(lang, "f.reachTrend"), table: { columns: [
         t(lang, "f.date"), t(lang, "f.reach"), t(lang, "f.engagements")],

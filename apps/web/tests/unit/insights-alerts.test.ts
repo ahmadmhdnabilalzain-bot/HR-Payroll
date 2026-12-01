@@ -375,12 +375,13 @@ describe("the seeded default rules", () => {
   const seeded = (role: Role): DemoState =>
     ({ ...INITIAL, role, readOnly: false, ...INS_INITIAL,
       ...RULES_INITIAL });
-  it("are two rules for the HR and GM seats", () => {
+  it("are three rules for the HR and GM seats", () => {
     const rs = rulesOf(RULES_INITIAL.insRules);
-    expect(rs).toHaveLength(2);
-    expect(RULES_INITIAL.insRulesNext).toBe(3);
+    expect(rs).toHaveLength(3);
+    expect(RULES_INITIAL.insRulesNext).toBe(4);
     expect(rs.every((r) => r.enabled && r.by === "demo-setup")).toBe(true);
-    expect(rs.map((r) => r.notify)).toEqual([["hr", "gm"], ["hr", "gm"]]);
+    expect(rs.map((r) => r.notify)).toEqual([["hr", "gm"], ["hr", "gm"],
+      ["hr", "gm"]]);
   });
   it("cross nothing on the demo day, so the inbox gains no row", () => {
     expect(AS_OF).toBe("2026-10-27");

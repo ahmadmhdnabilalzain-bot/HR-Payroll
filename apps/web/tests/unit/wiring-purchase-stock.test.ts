@@ -83,7 +83,8 @@ describe("purchase to stock, stock on", () => {
     const s2 = run(s1, { type: "pur-gr-undo", id: "grn-1", by: "emp-028" });
     expect(s2.purchase.receipts).toHaveLength(0);
     const w = world(s2.stock);
-    expect(w.moves.filter((m) => m.kind === "void")).toHaveLength(1);
+    expect(w.moves.filter((m) => m.kind === "void" &&
+      !m.id.startsWith("mov-s"))).toHaveLength(1);
     const row = valuation(w, "2026-12-31")
       .find((r) => r.item.id === "item-s12")!;
     expect(row).toMatchObject({ qty: SEED_QTY, value: SEED_VALUE });
@@ -111,8 +112,8 @@ describe("purchase to stock, stock on", () => {
     const s2 = run(s1, out(20));
     const s3 = run(s2, { type: "pur-gr-undo", id: "grn-1", by: "emp-028" });
     expect(s3.purchase.receipts).toHaveLength(1);
-    expect(world(s3.stock).moves.filter((m) => m.kind === "void"))
-      .toHaveLength(0);
+    expect(world(s3.stock).moves.filter((m) => m.kind === "void" &&
+      !m.id.startsWith("mov-s"))).toHaveLength(0);
   });
 
   it("a low item raises one requisition, once, with the marker", () => {

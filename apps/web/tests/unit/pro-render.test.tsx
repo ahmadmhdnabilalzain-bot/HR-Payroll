@@ -124,7 +124,8 @@ describe("what each person sees of the quotation", () => {
       const text = document.body.textContent ?? "";
       expect(text).not.toMatch(/salary|basic pay|allowance|IBAN|AE\d{12}/i);
       expect(text).not.toMatch(/784-\d{4}/);
-      expect(screen.queryByRole("navigation")).toBeNull();
+      expect(screen.queryAllByRole("navigation").filter((n) =>
+        n.getAttribute("aria-label") !== "Location")).toEqual([]);
       expect(screen.getByText(/Back to the bank \(demo\)/)).toBeTruthy();
     });
 

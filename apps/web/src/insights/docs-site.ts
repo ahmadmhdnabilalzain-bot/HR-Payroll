@@ -5,6 +5,7 @@ import type { SiteCalc } from "./calc-site";
 import type { Facts } from "./docs";
 import { pct } from "./explain";
 import { siteReadings } from "./readings-site";
+import { seedNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -27,7 +28,7 @@ export function siteDoc(c: SiteCalc, f: Facts): PdfDoc {
   return { kind: "report", lang, title: t("d.titleWeb"),
     subtitle: t("d.rule"),
     meta: [[t("d.source"), f.demo ? `${t("d.demo")} (${f.source})`
-      : f.source], [t("d.owner"), f.owner],
+      : f.source], [t("d.owner"), seedNameIn(f.owner, lang)],
     [t("d.period"), `${c.from} / ${c.to}`], [t("d.rows"), n(c.rows, lang)],
     [t("f.visits"), n(c.visits, lang)],
     [t("f.unique"), n(c.unique, lang)],

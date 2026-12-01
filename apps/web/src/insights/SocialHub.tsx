@@ -1,7 +1,7 @@
 import { fils } from "@payroll/engine";
 import { useMemo, useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
@@ -15,6 +15,7 @@ import type { Platform } from "./model";
 import { Cell, Kpi, ReportButtons, SourceLine } from "./parts";
 import { platformReading, readingEntries } from "./readings";
 import { useInsights, type InsightsApi } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
@@ -82,7 +83,7 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
   extra?: ReactNode }) {
   const { api, hub, figs, platform } = p;
   const { say, lang, soc } = api;
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const sourceText = soc === null ? "" : soc.origin === "demo"
     ? say("r.src.demo") : say("r.src.csv", { label: soc.label });
   const rows = soc?.rows ?? [];
@@ -90,6 +91,8 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
     : explainHub(platform === undefined ? id : `${id}:${platform}`, rows,
       { source: sourceText, lang });
   const split = ["likes", "comments", "shares", "saves", "clicks"] as const;
+  const cell = (f: Figs, k: (typeof split)[number]): string =>
+    splitCell(f, k, lang, true);
   const lines: { key: string; label: string; f: Figs }[] =
     platform !== undefined ? [{ key: platform,
       label: say(`p.${platform}` as WordKey), f: figs }]
@@ -137,8 +140,8 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
               <tr key={x.key}><td>{x.label}</td>
                 {split.map((k) => (
                   <td key={k} className={s["num"]}>
-                    {x.f.breakdown === null ? splitCell(x.f, k, lang) : (
-                      <Cell why={why(k)}>{splitCell(x.f, k, lang)}</Cell>)}
+                    {x.f.breakdown === null ? cell(x.f, k) : (
+                      <Cell why={why(k)}>{cell(x.f, k)}</Cell>)}
                   </td>))}</tr>))}</tbody>
           </table>
         </div>
@@ -146,7 +149,8 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
       <div className={s["kpis"]}>
         <Kpi label={say("sh.bestPost")} why={why("best-post")}
           value={figs.bestPost === null ? say("sh.none")
-            : say("sh.bestPostLine", { post: figs.bestPost.post,
+            : say("sh.bestPostLine", {
+              post: postNameOf(figs.bestPost.post, say),
               date: figs.bestPost.date,
               n: num(figs.bestPost.engagements) })} />
         <Kpi label={say("sh.bestHour")} why={why("best-hour")}
@@ -187,7 +191,7 @@ export function SocialHub() {
   const { say, lang, soc, canAct, log } = api;
   const hub = useMemo(() => hubOf(soc?.rows ?? []), [soc]);
   const on = liveConnections(log, "social");
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const any = !hub.empty && soc !== null;
   const why = (id: string) => soc === null ? undefined
     : explainHub(id, soc.rows, { source: factsOf(api).source, lang });

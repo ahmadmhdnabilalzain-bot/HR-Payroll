@@ -65,7 +65,7 @@ export function ImportPage() {
   const good = kept !== null && kept.parsed.rows.length > 0 &&
     (kept.skip ? !kept.parsed.refusedFile : bad.length === 0);
   const reportOf = (r: Result): Kept => ({ name: `insights-${r.kind}-` +
-    "rejections.csv", csv: rejectionCsv(r.parsed.problems, r.src) });
+    "rejections.csv", csv: rejectionCsv(r.parsed.problems, r.src, lang) });
   const download = (k: Kept): void => downloadText(k.name, k.csv,
     "text/csv;charset=utf-8");
   const doImport = (): void => {

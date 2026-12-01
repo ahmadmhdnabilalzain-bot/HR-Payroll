@@ -2,10 +2,11 @@ import type { Fils } from "@payroll/engine";
 import { count, money, text, type ExplainValue, type Explanation,
   type ExplainRule } from "../components/explain/types";
 import { PRODUCT_NAME } from "../brand";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { calcSocial, calcWebsite, rate, weekStart } from "./calc";
 import type { SocRow, WebRow } from "./model";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -17,7 +18,7 @@ import { say, type WordKey } from "./words";
  */
 export interface Where { source: string; lang: Lang }
 
-const num = (n: number, lang: Lang): string => formatNumber(n, lang);
+const num = (n: number, lang: Lang): string => formatCount(n, lang);
 const cnt = (n: number, lang: Lang): ExplainValue =>
   count(n, num(n, lang));
 export const pct = (r: number | null, lang: Lang): string =>
@@ -200,7 +201,8 @@ export function explainSocial(id: string, rows: readonly SocRow[],
   if (kind === "post") {
     const t = c.topPosts[Number(key)];
     if (t === undefined) return undefined;
-    return ratioOf({ id: `ins-soc-post-${key}`, title: t.post, subject,
+    return ratioOf({ id: `ins-soc-post-${key}`, title: postNameIn(t.post, lang),
+      subject,
       summary: say(lang, "x.rule.top"), num: t.engagements, den: t.reach,
       numLabel: say(lang, "f.engagements"), denLabel: say(lang, "f.reach"),
       rows: 1, what: t.post, rule: "x.rule.rate", w });

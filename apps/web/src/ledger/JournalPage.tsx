@@ -26,7 +26,10 @@ function Reverse(p: { j: Journal; api: LedgerApi; say: Say }) {
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
-  if (j.reversedBy !== null || j.origin === "reversal" || !api.canAct) {
+  // A demo opening journal is the seeded history its list shows: it is
+  // not reversed here (its list's own steps change it).
+  if (j.reversedBy !== null || j.origin === "reversal" ||
+    j.source === "opening" || !api.canAct) {
     return null;
   }
   const why = whyNot(api.s.ledgerLog, { kind: "reverse", of: j.id, reason,

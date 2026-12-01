@@ -111,6 +111,12 @@ export const WORDS_RULES = {
   "al.now.h": ["Crossing now", "متجاوزة الآن"],
   "al.now.none": ["No rule is crossing in the last complete week.",
     "لا قاعدة متجاوزة في آخر أسبوع كامل."],
+  "al.now.why": ["The latest complete week stayed inside every rule, " +
+    "so nothing is in the inbox. A crossing shows here and in the " +
+    "inbox; earlier ones are listed below.",
+    "بقي آخر أسبوع كامل ضمن كل القواعد، فلا شيء في صندوق الوارد. " +
+    "يظهر التجاوز هنا وفي صندوق الوارد؛ والسابقة مدرجة أدناه."],
+  "al.now.go": ["Open the website figures", "افتح أرقام الموقع"],
   "al.hist.h": ["Crossed in earlier weeks", "تجاوزت في أسابيع سابقة"],
   "al.hist.none": ["No rule crossed in an earlier week.",
     "لم تتجاوز أي قاعدة في أسبوع سابق."],

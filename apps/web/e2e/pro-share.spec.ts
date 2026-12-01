@@ -145,7 +145,9 @@ test.describe("the link without a sign-in", () => {
         { name: "Back to the bank (demo)" })).toBeVisible();
       await expect(page.getByRole("button", { name: /Search/ }))
         .toHaveCount(0);
-      await expect(page.getByRole("navigation")).toHaveCount(0);
+      // Only the head's own location trail, never the company menu.
+      await expect(page.getByRole("navigation").and(page.locator(
+        ":not([aria-label=Location])"))).toHaveCount(0);
       await expect(page.getByText(/Sign in/i)).toHaveCount(0);
     });
 });

@@ -23,6 +23,8 @@ export const CLAIM_WORDS = {
   "ctl.state.before": ["Posted and repaid before the demo",
     "رُحِّلت وسُدِّدت قبل العرض"],
   "ctl.state.posted": ["Posted to the ledger", "رُحِّلت إلى الدفتر"],
+  "ctl.state.unposted": ["No open month: the claim could not be posted",
+    "لا يوجد شهر مفتوح: تعذّر ترحيل المطالبة"],
   "ctl.state.waiting": ["Signed off, waiting to be booked",
     "موقَّعة، بانتظار القيد"],
   "ctl.state.declined": ["Declined: {reason}", "مرفوضة: {reason}"],

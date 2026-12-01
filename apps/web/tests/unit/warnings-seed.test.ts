@@ -2,8 +2,13 @@ import { describe, expect, it } from "vitest";
 import { buildAbsenceFx } from "../../src/absence/engine";
 import { payImpact } from "../../src/absence/impact";
 import { waitingCount, waitingList } from "../../src/demo/approvals";
-import { buildDemoData } from "../../src/demo/data/adapter";
-import { buildRunSource } from "../../src/demo/data/run-detail";
+import { buildDemoData, buildDemoSource }
+  from "../../src/demo/data/adapter";
+import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
+import { buildPayView } from "../../src/demo/data/pay";
+import { runApprovalId } from "../../src/demo/derive";
+import { buildLedger, trialOf } from "../../src/ledger/derive";
+import { sourcesOf } from "../../src/ledger/sources";
 import { INITIAL, reduce, type Action, type DemoState, type Role }
   from "../../src/demo/state";
 import { inboxNotes, inboxTasks, unreadCount }
@@ -148,15 +153,26 @@ describe("the warnings seed", () => {
 });
 
 describe("the seed reaches no pay figure", () => {
-  it("the headline numbers are the demo's own", () => {
-    const h = d.headline();
-    expect(h.netTotalFils).toBe(93373094n);
-    expect(h.grossTotalFils).toBe(93868094n);
-    expect(h.sifTotalFils).toBe(90843094n);
-    expect(h.heldNetFils).toBe(2530000n);
-    const run = buildRunSource().at({});
-    expect(run.totals.net - run.prev.net).toBe(-1966906n);
-  });
+  it("the pay figures and the ledger built from the state are the same",
+    () => {
+      // Built from each state (the run signed off in both): the pay
+      // journal's lines, the settlements, every journal and the trial.
+      const src = buildDemoSource();
+      const x = buildExtrasSource();
+      const pv = buildPayView();
+      const sign: Action = { type: "decide",
+        id: runApprovalId(src.at({}))!, verdict: "approve" };
+      const figures = (s: DemoState) => {
+        const st = reduce(as(s, "gm"), sign);
+        const so = sourcesOf(src.at(st.ibans), st, x, pv);
+        const l = buildLedger(so);
+        return { pay: so.payLines, settle: so.settlements,
+          journals: l.journals, trial: trialOf(l.journals, "S", true).rows };
+      };
+      const seeded = figures(INITIAL);
+      expect(seeded.journals.length).toBeGreaterThan(0);
+      expect(seeded).toEqual(figures(EMPTY));
+    });
 
   it("no day turns unpaid, in any month the seed touches", () => {
     for (const p of d.people.people()) {

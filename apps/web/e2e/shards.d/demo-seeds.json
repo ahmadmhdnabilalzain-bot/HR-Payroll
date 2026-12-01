@@ -1,4 +1,5 @@
 {
   "warnings": ["demo-warnings", "demo-settlement", "demo-entities"],
-  "ledger": ["demo-claims"]
+  "ledger": ["demo-claims", "demo-books"],
+  "pay": ["demo-filled"]
 }

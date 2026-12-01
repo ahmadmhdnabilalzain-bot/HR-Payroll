@@ -6,7 +6,8 @@ import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { explainFor, rowOf } from "./actualData";
 import { mayWork } from "./access";
-import { needsReason, pctText } from "./report";
+import { keyOf } from "./model";
+import { pctText } from "./report";
 import type { Bud } from "./useBud";
 import { useReport } from "./useReport";
 import { currentReason, reasonsOf } from "./world";
@@ -38,7 +39,9 @@ export function ReasonPage(p: { bud: Bud; cc: string; account: string }) {
     account);
   const now = currentReason(bud.state.budgets.reasons, bud.year, cc,
     account, r.period);
-  const need = needsReason(line, bud.month, set);
+  // Asked only for what was posted in the demo (useReport: the demo
+  // opening's seeded history asks for no reason).
+  const need = r.needing.includes(keyOf(cc, account));
   const add = (): void => {
     bud.act({ type: "bud-reason", year: bud.year, cc, account,
       period: r.period, text, by: bud.me, on: bud.today });

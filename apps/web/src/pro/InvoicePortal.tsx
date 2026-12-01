@@ -11,6 +11,7 @@ import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { portalHash, type CaseView } from "./model";
 import s from "./pro.module.css";
+import { PageHeader } from "../ui/templates/PageHeader";
 import { useProWords } from "./words";
 
 const zero = (): Record<ProFeeKind, string> => ({ government: "",
@@ -74,7 +75,10 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
     <>
       <div className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
-        <h1>{say("p.inv.title")}</h1>
+        <PageHeader crumbs={[{ label: say("pp.desk") }]}
+          title={say("p.inv.title")}
+          state={{ word: say(c.closed ? "pp.st.closed" : "pp.st.open"),
+            tone: c.closed ? "success" : "neutral" }} />
         <p className={s.line}>{say("p.onlyCase")}</p>
         <a className={`${b.btn} ${b.secondary}`}
           href={portalHash(p.token)}>{say("p.inv.back")}</a>

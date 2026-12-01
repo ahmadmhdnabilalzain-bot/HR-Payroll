@@ -106,7 +106,7 @@ describe("the readings", () => {
     expect(en).toHaveLength(4);
     expect(ar).toHaveLength(4);
     expect(en[0]).toMatch(/^Search is your biggest source: \d+% of visits\.$/);
-    expect(en[1]).toMatch(/was read the most: [\d,]+ visits\.$/);
+    expect(en[1]).toMatch(/was read the most: [\d.]+[kKM]? visits\.$/);
     expect(en[2]).toMatch(/^Applications are (up|down) \d+% on the month/);
     expect(en[3]).toBe("Most visits come on mobile.");
     for (const t of ar) expect(t).toMatch(/[؀-ۿ]/);
