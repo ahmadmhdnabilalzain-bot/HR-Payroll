@@ -8,6 +8,12 @@
   padding: var(--space-4) var(--space-6) var(--space-8);
 }
 
+/* The page title sits one gutter above the first card (the page's own
+ * row gap is the gutter; the header adds no second one here). */
+.page > header[data-d="head"] {
+  margin-block-end: 0;
+}
+
 .spine {
   display: grid;
   gap: var(--space-4);

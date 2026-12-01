@@ -85,7 +85,7 @@
 .barHeld {
   position: absolute;
   inset: 0;
-  background: var(--color-text-muted);
+  background: var(--color-attention);
   transform: scaleX(var(--h, 0));
   transform-origin: 100% 50%;
   transition: transform var(--dur-slow, 320ms)

@@ -80,4 +80,15 @@ None so far. See `text-changes.md`.
   cards with equal heights and 24 px gutters; rows are 44 px. Still open:
   avatars and status pills in rows, the dated rail with dots in the
   digest, and the sources moved into card footers.
-- Items 4 to 7: NOT STARTED.
+- Item 4 (rail): PARTLY. Active entry is an accent tint; counts are soft
+  pills (`shell/Rail.module.css`). Not done: group labels (Work, Money,
+  Company): new visible text, needs English and Arabic strings and a log
+  line in text-changes.md; the company card at the bottom.
+- Item 5 (grid): PARTLY. Title sits one gutter above the cards on the
+  home (`home/HomeHr.module.css`). Columns align on a 12-column grid with
+  24 px gutters and stretch to equal heights. Sources still sit between
+  the blocks, not in card footers.
+- Item 6 (status colour): PARTLY. The held segment of the progress bar is
+  the attention colour (amber). Status pills in the Fix and Decisions rows
+  are still plain text.
+- Item 7 (profile): NOT STARTED.
