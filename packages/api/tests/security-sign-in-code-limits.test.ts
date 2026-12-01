@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { seedSignInChallenge } from "./helpers/security-sign-in-code-flow";
-import { seedCompany } from "./helpers/seed";
+import { withTenant } from "../src/db/tenant";
+import { signInDemoOutbox } from "../src/routes/security-sign-in-code";
+import { member, seedCompany } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
 
 /**
@@ -10,6 +12,8 @@ import { call, makeApp } from "./helpers/test-app";
  */
 const SEND = "/v1/auth/sign-in-code";
 const VERIFY = "/v1/auth/sign-in-code/verify";
+const SETTINGS = "/v1/security/sign-in-code";
+const ANSWER = ["challengeId", "expiresInSeconds", "resendAfterSeconds"];
 const PERSON = "00000000-0000-4000-8000-0000000000d1";
 
 /** The address a request is read from (behind one trusted proxy). */
@@ -36,39 +40,92 @@ describe("sending a code: per address", () => {
   });
 });
 
-describe("sending a code: per account text", () => {
-  it("the third send for one account text is 429 from any address",
-    async () => {
+describe("sending a code: per address and account text", () => {
+  it("the third send for one account text, from one address, is 429 " +
+    "for that address only", async () => {
     const ctx = await makeApp({ trustProxyHops: 1,
-      authLimits: { codeSendPerAccountPerHour: 2 } });
+      authLimits: { codeSendPerPairPerHour: 2 } });
     const email = "same-person@example.com";
     expect((await ask(ctx, "192.0.2.21", { email })).status).toBe(200);
-    expect((await ask(ctx, "192.0.2.22", { email })).status).toBe(200);
-    const third = await ask(ctx, "192.0.2.23", { email });
+    expect((await ask(ctx, "192.0.2.21", { email })).status).toBe(200);
+    const third = await ask(ctx, "192.0.2.21", { email });
     expect(third.status, third.text).toBe(429);
     expect(third.body.error.code).toBe("RATE_LIMITED");
+    // Another address is not held by that caller's count.
+    const elsewhere = await ask(ctx, "192.0.2.22", { email });
+    expect(elsewhere.status).toBe(200);
   });
 });
 
-describe("sending a code: the limited answer does not reveal accounts", () => {
-  it("a known and an unknown account get the same 429 once limited",
-    async () => {
+describe("sending a code: a held account is never a 429", () => {
+  it("past the account cap no text leaves, from any address, and the " +
+    "answer is the decoy 200 shape", async () => {
+    const ctx = await makeApp({ trustProxyHops: 1,
+      authLimits: { codeSendPerAccountPerHour: 2 } });
+    const s = await seedCompany(ctx, "held-co");
+    const it = await member(ctx, s.owner, s.companyId,
+      "it.held@example.com", "manager");
+    await withTenant(ctx.deps.db, { companyId: s.companyId, userId: null },
+      (tx) => tx.query("UPDATE memberships SET role = 'it' WHERE " +
+        "company_id = $1 AND user_id = $2", [s.companyId, it.userId]));
+    const phone = "+971501000801";
+    await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
+      { enabled: true });
+    await call(ctx.app, it.token, s.companyId, "PUT",
+      `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    const known = { userId: s.owner.userId };
+    await ask(ctx, "192.0.2.51", known);
+    // Past the 30-second resend wait, so only the cap can hold a text.
+    ctx.clock.advance(31_000);
+    await ask(ctx, "192.0.2.52", known);
+    ctx.clock.advance(31_000);
+    const held = await ask(ctx, "192.0.2.53", known);
+    expect(held.status, held.text).toBe(200);
+    expect(Object.keys(held.body).sort()).toEqual(ANSWER);
+    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
+      .toHaveLength(2);
+  });
+
+  it("a known and an unknown account get the same answer shape once " +
+    "held", async () => {
       const ctx = await makeApp({ trustProxyHops: 1,
         authLimits: { codeSendPerAccountPerHour: 1 } });
       const s = await seedCompany(ctx, "limit-shape-co");
       const known = { userId: s.owner.userId };
       const unknown = { email: "nobody-limit@example.com" };
-      // Each text is used up once, then asked for again from a new address.
       await ask(ctx, "192.0.2.31", known);
       await ask(ctx, "192.0.2.31", unknown);
-      const knownLimited = await ask(ctx, "192.0.2.32", known);
-      const unknownLimited = await ask(ctx, "192.0.2.32", unknown);
-      expect(knownLimited.status).toBe(429);
-      expect(unknownLimited.status).toBe(429);
-      const shape = (r: { body: { error: Record<string, unknown> } }) =>
-        ({ ...r.body.error, requestId: "" });
-      expect(shape(unknownLimited)).toEqual(shape(knownLimited));
+      const knownHeld = await ask(ctx, "192.0.2.32", known);
+      const unknownHeld = await ask(ctx, "192.0.2.32", unknown);
+      for (const r of [knownHeld, unknownHeld]) {
+        expect(r.status, r.text).toBe(200);
+        expect(Object.keys(r.body).sort()).toEqual(ANSWER);
+        expect(r.body.resendAfterSeconds).toBe(30);
+        expect(r.body.expiresInSeconds).toBe(300);
+      }
     });
+
+  it("one person's id and email share one count, so typing both does " +
+    "not double the cap", async () => {
+    const ctx = await makeApp({ trustProxyHops: 1,
+      authLimits: { codeSendPerAccountPerHour: 1 } });
+    const s = await seedCompany(ctx, "both-forms-co");
+    const it = await member(ctx, s.owner, s.companyId,
+      "it.forms@example.com", "manager");
+    await withTenant(ctx.deps.db, { companyId: s.companyId, userId: null },
+      (tx) => tx.query("UPDATE memberships SET role = 'it' WHERE " +
+        "company_id = $1 AND user_id = $2", [s.companyId, it.userId]));
+    const phone = "+971501000802";
+    await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
+      { enabled: true });
+    await call(ctx.app, it.token, s.companyId, "PUT",
+      `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    await ask(ctx, "192.0.2.61", { userId: s.owner.userId });
+    const byEmail = await ask(ctx, "192.0.2.62", { email: s.owner.email });
+    expect(byEmail.status).toBe(200);
+    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
+      .toHaveLength(1);
+  });
 });
 
 describe("checking a code: per address", () => {

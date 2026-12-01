@@ -32,7 +32,12 @@ export interface AuthLimits {
   signupPerIpPerHour: number;
   /** Sign-in code sends per address per hour (any account). */
   codeSendPerIpPerHour: number;
-  /** Sign-in code sends per account text per hour (any address). */
+  /** Sign-in code sends per (account text, address) per hour. */
+  codeSendPerPairPerHour: number;
+  /**
+   * Sign-in code texts per account per hour, from any address. Past it
+   * no text is sent and the answer is the decoy, never a 429.
+   */
   codeSendPerAccountPerHour: number;
   /** Sign-in code checks per address per hour (right or wrong). */
   codeCheckPerIpPerHour: number;
@@ -53,6 +58,7 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
   perIpFailures: 40,
   signupPerIpPerHour: 10,
   codeSendPerIpPerHour: 10,
+  codeSendPerPairPerHour: 3,
   codeSendPerAccountPerHour: 5,
   codeCheckPerIpPerHour: 30,
   freeAttempts: 5,
@@ -263,10 +269,12 @@ export async function gateIp(enter: Enter, deps: HandlerDeps, ip: string,
 }
 
 /**
- * A sign-in code send, counted per address and per account text. The
- * account text is counted as the caller typed it, whether or not an
- * account has that text, so the limited answer is the same for a known
- * and an unknown account. Over a limit, 429 RATE_LIMITED.
+ * A sign-in code send, counted before any lookup, so the answer never
+ * depends on whether the account exists. Two 429 counts, each refusing
+ * only the caller who went over:
+ * - per address (any account);
+ * - per (account text, address): one caller cannot spam one account.
+ * A stranger from another address is not held by either count.
  */
 export async function gateCodeSend(enter: Enter, deps: HandlerDeps,
   ip: string, account: string): Promise<void> {
@@ -275,12 +283,30 @@ export async function gateCodeSend(enter: Enter, deps: HandlerDeps,
   const over = await own(enter, async (tx) =>
     await windowHit(tx, deps, "code-send-ip", ip, ip, now, HOUR,
       l.codeSendPerIpPerHour)
-    ?? await windowHit(tx, deps, "code-send-acct", ip, digest(account),
-      now, HOUR, l.codeSendPerAccountPerHour));
+    ?? await windowHit(tx, deps, "code-send-pair", ip,
+      `${digest(account)}|${ip}`, now, HOUR, l.codeSendPerPairPerHour));
   if (over !== null) {
     deps.log({ event: "auth.code-throttled", kind: "send", ip });
     refuse(over);
   }
+}
+
+/**
+ * A sign-in code send for one account, once it is known, counted under
+ * the person's id (so id and email share one count) and from any address.
+ * Over it, no text is sent and the caller gets the refusal answer, which
+ * is the decoy an unknown account gets too. Nothing is refused with a
+ * 429, so a stranger cannot make a real user's sends fail.
+ * Returns true when no text may be sent.
+ */
+export async function holdUserSend(enter: Enter, deps: HandlerDeps,
+  userId: string): Promise<boolean> {
+  const now = deps.now().getTime();
+  const over = await own(enter, (tx) => windowHit(tx, deps,
+    "code-send-user", "user", userId, now, HOUR,
+    limitsOf(deps).codeSendPerAccountPerHour));
+  if (over !== null) deps.log({ event: "auth.code-held", scope: "user" });
+  return over !== null;
 }
 
 /**

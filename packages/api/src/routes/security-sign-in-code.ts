@@ -22,7 +22,11 @@ import {
   parseSignInHandle,
   signInHandle,
 } from "../security/sign-in-code-store";
-import { gateCodeCheck, gateCodeSend } from "../http/auth-throttle";
+import {
+  gateCodeCheck,
+  gateCodeSend,
+  holdUserSend,
+} from "../http/auth-throttle";
 import { DemoSmsConnector, type SmsConnector } from "../security/sms-connector";
 import {
   maskPhone,
@@ -159,13 +163,18 @@ async function sendIn(tx: Db, deps: HandlerDeps, companyId: string,
  */
 async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
   const { deps, body } = ctx;
-  // Counted before any lookup, per address and per the text the caller
-  // sent, so a limited answer never shows whether the account exists.
+  // Counted before any lookup, per address: over it, 429 for everyone
+  // alike, so the answer never shows whether the account exists.
   await gateCodeSend(ctx.enter, deps, ctx.clientIp,
     "userId" in body ? body.userId : body.email);
   const user = await ctx.enter({ companyId: null, userId: null },
     (tx) => findUser(tx, body));
   if (user === null) return decoyAnswer(deps, deps.newId());
+  // Counted under the person's id, after the lookup. Held sends get the
+  // refusal answer, the same as an unknown account.
+  if (await holdUserSend(ctx.enter, deps, user.id)) {
+    return decoyAnswer(deps, deps.newId());
+  }
   const memberships = await ctx.enter({ companyId: null,
     userId: user.id }, (tx) => membershipsOf(tx, user.id));
   if (memberships.length !== 1) return decoyAnswer(deps, deps.newId());
