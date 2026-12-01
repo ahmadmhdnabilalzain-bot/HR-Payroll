@@ -34,17 +34,17 @@ export function reduceStages<S extends StagesSlice>(s: S,
   const live = s.stageLog.filter((x) => !x.undone);
   const sets = setsOf(live);
   const seq = s.nextStage;
-  if (a.op.k === "place") {
+  const op = a.op;
+  if (op.k === "place") {
     const stages = sets[a.key];
-    if (stages === undefined || !stages.some((x) => x.id === a.op.to)) {
+    if (stages === undefined || !stages.some((x) => x.id === op.to)) {
       return s;
     }
-    const cur = placesOf(live).get(a.op.candId);
-    if (cur === a.op.to) return s;
-  } else if (applyOp(sets[a.key], a.op, seq) === null) {
+    if (placesOf(live).get(op.candId) === op.to) return s;
+  } else if (applyOp(sets[a.key], op, seq) === null) {
     return s;
   }
-  const entry: StageEntry = { id: seq, key: a.key, op: a.op, by: a.by,
+  const entry: StageEntry = { id: seq, key: a.key, op, by: a.by,
     role: a.role, on: a.on, undone: false };
   return { ...s, stageLog: [...s.stageLog, entry], nextStage: seq + 1 };
 }

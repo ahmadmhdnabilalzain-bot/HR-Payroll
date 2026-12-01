@@ -10,7 +10,7 @@ import { tagProblem, cleanTag, SEARCHES_PER_VIEWER } from
   "../../src/candtags/rules";
 import { tagCounts, filterCands, seenCandidates } from
   "../../src/candtags/view";
-import { HIREPLUS_OFF, mirrorHireplus, resetHireplus }
+import { hireplusAreaOn, HIREPLUS_OFF, mirrorHireplus, resetHireplus }
   from "../../src/hireplus/mirror";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { candViews } from "../../src/recruiting/log";
@@ -245,7 +245,9 @@ describe("who sees what", () => {
     const area = ALL_AREAS.find((a) => a.id === "hireplus.tags.list");
     expect(area).toBeDefined();
     expect(area!.roles).toEqual(["hr", "gm", "manager"]);
+    expect(hireplusAreaOn("hireplus.tags.list")).toBe(true);
     resetHireplus();
+    expect(hireplusAreaOn("hireplus.tags.list")).toBe(false);
     expect(tagsOn(live())).toBe(false);
   });
 });

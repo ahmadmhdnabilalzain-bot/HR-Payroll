@@ -4,7 +4,7 @@ import type { Lang } from "../i18n/types";
 /**
  * Every word of the candidate tags screen and the tag section, English
  * then Arabic, one pair per key. Decisions read "sign off", "decline"
- * or "book", never "approved". Nothing here claims a rule of a
+ * or "book", never the banned approval word. Nothing here claims a rule of a
  * regulator or that an authority accepted anything.
  */
 type Pair = readonly [string, string];

@@ -21,14 +21,12 @@ import {
 
 const KEY = "hr-officer";
 const DEFAULTS = ["applied", "screening", "interview", "offer", "hired"];
-const seed: Stage[] = DEFAULTS.map((id, i) => ({ id,
-  label: { en: `Stage ${i}`, ar: `مرحلة ${i}` }, owner: "Recruiter (HR)",
+const seed: Stage[] = [
+  { en: "Applied", ar: "متقدّم" }, { en: "Screening", ar: "فرز" },
+  { en: "Interview", ar: "مقابلة" }, { en: "Offer", ar: "عرض" },
+  { en: "Hired", ar: "تعيين" },
+].map((label, i) => ({ id: DEFAULTS[i]!, label, owner: "Recruiter (HR)",
   decider: "hr", scorecard: [] }));
-seed[0]!.label = { en: "Applied", ar: "متقدّم" };
-seed[1]!.label = { en: "Screening", ar: "فرز" };
-seed[2]!.label = { en: "Interview", ar: "مقابلة" };
-seed[3]!.label = { en: "Offer", ar: "عرض" };
-seed[4]!.label = { en: "Hired", ar: "تعيين" };
 
 const edit = (s: StagesSlice, op: StageOp, role: Role = "hr",
   key: string = KEY): StagesSlice => reduceStages(s, { type:

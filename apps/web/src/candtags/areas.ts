@@ -8,7 +8,7 @@ import type { Area } from "../nav/types";
  * candidates they may open. Employees and IT have no route to it.
  */
 export const AREAS: readonly Area[] = [
-  { id: "hireplus.tags.list", section: "people", group: "people",
+  { id: "hireplus.tags.list", section: "people", group: "hiring",
     label: { en: "Candidate tags", ar: "وسوم المرشحين" }, status: "live",
     archetype: "LF", roles: ["hr", "gm", "manager"],
     route: { section: "people", rest: ["recruiting", "tags"] },

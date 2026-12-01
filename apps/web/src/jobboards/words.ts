@@ -1,0 +1,135 @@
+// NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+import type { Lang } from "../i18n/types";
+import type { JbFail } from "./connectors";
+
+export interface Pair { en: string; ar: string }
+
+export const pick = (p: Pair, lang: Lang): string => p[lang];
+
+/** Every line on the job-board screens. Placeholders in {braces} are the
+ * same in both languages. Nothing here says "approved". */
+export const W = {
+  title: { en: "Job boards (Demo connectors)",
+    ar: "لوحات الوظائف (موصلات تجريبية)" },
+  lede: { en: "One posting for four labelled Demo connectors. Each board " +
+    "is simulated: nothing is sent outside the demo.",
+  ar: "إعلان واحد لأربعة موصلات تجريبية معرّفة. كل لوحة محاكاة: لا يُرسل " +
+    "شيء خارج العرض التجريبي." },
+  demo: { en: "Demo connector", ar: "موصل تجريبي" },
+  readOnly: { en: "Only HR posts to these boards. The General manager " +
+    "reads the report.",
+  ar: "الموارد البشرية وحدها تنشر إلى هذه اللوحات. المدير العام يقرأ " +
+    "التقرير." },
+  connectorsHead: { en: "The Demo connectors", ar: "الموصلات التجريبية" },
+  positionsHead: { en: "Open positions", ar: "الوظائف المفتوحة" },
+  noPositions: { en: "No open positions to post.",
+    ar: "لا توجد وظائف مفتوحة للنشر." },
+  boardsOf: { en: "On {n} of {total} boards", ar: "على {n} من {total} لوحات" },
+  open: { en: "Open", ar: "فتح" },
+  reportLink: { en: "Report by board", ar: "تقرير حسب اللوحة" },
+  backBoards: { en: "Job boards", ar: "لوحات الوظائف" },
+  notFound: { en: "No open position has that reference.",
+    ar: "لا توجد وظيفة مفتوحة بهذا المرجع." },
+  fixPost: { en: "Edit the job post", ar: "تعديل الإعلان الوظيفي" },
+  chooseHead: { en: "Choose boards", ar: "اختيار اللوحات" },
+  choose: { en: "Publish to {board}", ar: "النشر إلى {board}" },
+  publishChosen: { en: "Publish to the chosen boards",
+    ar: "النشر إلى اللوحات المختارة" },
+  statusHead: { en: "Status on each board", ar: "الحالة على كل لوحة" },
+  publish: { en: "Publish", ar: "نشر" },
+  update: { en: "Update", ar: "تحديث" },
+  close: { en: "Close", ar: "إغلاق" },
+  receive: { en: "Receive demo applications",
+    ar: "استقبال طلبات تجريبية" },
+  undo: { en: "Undo the latest step", ar: "التراجع عن آخر خطوة" },
+  costLabel: { en: "Cost of this posting (demo figure, AED)",
+    ar: "تكلفة هذا الإعلان (رقم تجريبي، درهم)" },
+  costNote: { en: "A figure you type in for the demo. It is not a price " +
+    "list and not a quote from any board.",
+  ar: "رقم تكتبه للعرض التجريبي. ليس قائمة أسعار ولا عرض سعر من أي لوحة." },
+  saveCost: { en: "Save the cost", ar: "حفظ التكلفة" },
+  costBad: { en: "Type an amount in dirhams, up to two decimals.",
+    ar: "اكتب مبلغاً بالدرهم، بخانتين عشريتين كحد أقصى." },
+  notPublished: { en: "Not published", ar: "غير منشور" },
+  published: { en: "Published", ar: "منشور" },
+  closed: { en: "Closed", ar: "مغلق" },
+  refused: { en: "Refused", ar: "مرفوض" },
+  detailPublished: { en: "Since {date}, reference {ref}",
+    ar: "منذ {date}، المرجع {ref}" },
+  detailClosed: { en: "Closed on {date}", ar: "أُغلق في {date}" },
+  detailRefused: { en: "On {date}: {reason}", ar: "في {date}: {reason}" },
+  detailNone: { en: "Not on this board yet", ar: "ليس على هذه اللوحة بعد" },
+  received: { en: "Applications received: {n}",
+    ar: "الطلبات المستلمة: {n}" },
+  onPipeline: { en: "On the pipeline from this board: {n}",
+    ar: "على خط التوظيف من هذه اللوحة: {n}" },
+  didPublish: { en: "{role} published to {board}. Nothing was sent outside " +
+    "the demo.", ar: "تم نشر {role} على {board}. لم يُرسل شيء خارج العرض." },
+  didRefuse: { en: "{board} refused {role}: {reason}.",
+    ar: "رفضت {board} {role}: {reason}." },
+  didUpdate: { en: "Posting updated on {board}.",
+    ar: "تم تحديث الإعلان على {board}." },
+  didClose: { en: "Posting closed on {board}.", ar: "أُغلق الإعلان على {board}." },
+  didReceive: { en: "{n} demo applications arrived from {board}.",
+    ar: "وصل {n} طلب تجريبي من {board}." },
+  didCost: { en: "Cost saved for {board}.", ar: "تم حفظ التكلفة لـ {board}." },
+  didUndo: { en: "The latest step on {board} was taken back.",
+    ar: "تم التراجع عن آخر خطوة على {board}." },
+  undoBlocked: { en: "Nothing to take back on {board}.",
+    ar: "لا شيء للتراجع عنه على {board}." },
+  moved: { en: "An applicant has moved on the pipeline, so this cannot be " +
+    "taken back.",
+  ar: "تقدم أحد المتقدمين في خط التوظيف، لذلك لا يمكن التراجع عن هذا." },
+  reportTitle: { en: "Report by board", ar: "تقرير حسب اللوحة" },
+  reportLede: { en: "Demo figures for each Demo connector. Cost is what HR " +
+    "typed in.",
+  ar: "أرقام تجريبية لكل موصل تجريبي. التكلفة هي ما كتبته الموارد البشرية." },
+  colBoard: { en: "Board", ar: "اللوحة" },
+  colPostings: { en: "Postings", ar: "الإعلانات" },
+  colApps: { en: "Applications", ar: "الطلبات" },
+  colPipeline: { en: "On the pipeline", ar: "على خط التوظيف" },
+  colCost: { en: "Cost", ar: "التكلفة" },
+  colPerApp: { en: "Cost per application", ar: "التكلفة لكل طلب" },
+  notEntered: { en: "Not entered", ar: "لم تُدخل" },
+  none: { en: "None yet", ar: "لا شيء بعد" },
+  why: { en: "Why this figure", ar: "لماذا هذا الرقم" },
+  whyFor: { en: "Why this figure: {fig}", ar: "لماذا هذا الرقم: {fig}" },
+  whyLede: { en: "The rule behind the figure, in plain words.",
+    ar: "القاعدة وراء الرقم، بكلمات بسيطة." },
+  whyPostings: { en: "A posting counts once the board has taken it, for " +
+    "each open position.",
+  ar: "يُحسب الإعلان بمجرد أن تقبله اللوحة، لكل وظيفة مفتوحة." },
+  whyApps: { en: "Demo applications received through this board. Each " +
+    "press adds one to four, from the demo's date.",
+  ar: "طلبات تجريبية وصلت عبر هذه اللوحة. كل ضغطة تضيف من واحد إلى أربعة." },
+  whyPipeline: { en: "Candidates from this board who are not yet hired, " +
+    "rejected or withdrawn.",
+  ar: "مرشحون من هذه اللوحة لم يُعيَّنوا أو يُرفضوا أو يُسحبوا بعد." },
+  whyCost: { en: "The costs HR typed for each posting on this board, added " +
+    "together in whole fils. A demo figure, not a price.",
+  ar: "التكاليف التي كتبتها الموارد البشرية لكل إعلان على هذه اللوحة، " +
+    "بالفلس الكامل. رقم تجريبي لا سعر." },
+  whyPerApp: { en: "Cost divided by applications, in whole fils, for the " +
+    "positions with a cost recorded. Rounded down.",
+  ar: "التكلفة مقسومة على الطلبات، بالفلس الكامل، للوظائف التي سُجّلت " +
+    "لها تكلفة. مع التقريب إلى الأدنى." },
+  closeIt: { en: "Close", ar: "إغلاق" },
+} as const satisfies Record<string, Pair>;
+
+/** A refusal's words, keyed by the reason code. */
+export const FAIL: Record<JbFail, Pair> = {
+  "no-title": { en: "the title is blank", ar: "المسمى فارغ" },
+  "no-summary": { en: "the summary is too short",
+    ar: "الملخص قصير جداً" },
+  "no-duties": { en: "there are no duties", ar: "لا توجد مهام" },
+  "no-closing": { en: "there is no closing date",
+    ar: "لا يوجد تاريخ إغلاق" },
+  "past-closing": { en: "the closing date has passed",
+    ar: "تاريخ الإغلاق مضى" },
+  "closing-soon": { en: "the closing date is less than 7 days away",
+    ar: "تاريخ الإغلاق أقل من 7 أيام" },
+};
+
+/** The status word for a board's state. */
+export const STATUS_KEY = { "not-published": "notPublished",
+  published: "published", closed: "closed", refused: "refused" } as const;

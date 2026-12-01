@@ -7,9 +7,9 @@ import type { JbAction } from "./state";
 
 /**
  * One trail line per step. It names the position and the Demo connector,
- * never an applicant's name or contact detail. Written only when the
- * step changed something (the store's rule), so a refused step leaves
- * no line.
+ * never an applicant's name or contact detail. A step the rules turn
+ * away changes nothing and leaves no line; a board refusing a posting is
+ * a recorded step and does.
  */
 export function jobBoardAudit(a: JbAction, c: AuditCtx)
   : AuditAddition | null {
@@ -32,7 +32,7 @@ export function jobBoardAudit(a: JbAction, c: AuditCtx)
   if (op.kind === "publish" || op.kind === "update") {
     if (!op.outcome.ok) {
       return line(c, op.reqKey, op.connectorId, "refused",
-        `could not post to, and it was refused by,`, op.outcome.reason);
+        "tried to post to", `refused: ${op.outcome.reason}`);
     }
   }
   return line(c, op.reqKey, op.connectorId, op.kind, verb);
