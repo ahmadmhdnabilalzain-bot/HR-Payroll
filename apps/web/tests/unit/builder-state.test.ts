@@ -8,8 +8,8 @@ const DEF = { dataset: "x", columns: ["a"], filters: [], groupBy: null,
   aggs: {}, sort: null, totals: false } as const;
 const view = { name: "V", def: DEF, by: "emp-001", role: "hr" as const,
   on: "2026-11-30", sharedWith: [] };
-const token = { client: "BI", datasets: ["x"], prefix: "mf_ab12",
-  by: "emp-001", on: "2026-11-30", revoked: false };
+const token = { client: "BI", datasets: ["x"], hint: "ab12",
+  digest: "0".repeat(64), by: "emp-001", on: "2026-11-30", revoked: false };
 const run = (s: DemoState, ...a: BuilderAction[]): DemoState =>
   a.reduce((x, y) => reduce(x, y), s);
 

@@ -82,7 +82,7 @@ export const WF = {
     ar: "رمز تجريبي، وليس بيانات اعتماد حقيقية" },
   secretClose: { en: "I have copied it", ar: "نسختُه" },
   tokClient: { en: "Client", ar: "العميل" },
-  tokStart: { en: "Starts with", ar: "يبدأ بـ" },
+  tokEnd: { en: "Ends with", ar: "ينتهي بـ" },
   tokData: { en: "Datasets", ar: "مجموعات البيانات" },
   tokBy: { en: "Made by", ar: "أنشأه" },
   tokOn: { en: "On", ar: "بتاريخ" },

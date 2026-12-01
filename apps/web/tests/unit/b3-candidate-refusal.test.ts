@@ -8,7 +8,7 @@ import { CAND_INITIAL, reduceCand, type CandLink, type CandSlice }
 import { FEATURE_OFF, type FeatureOnSlice }
   from "../../src/feature-switch/mirror";
 import { isPrivateLink } from "../../src/b3/links";
-import { demoHash } from "../../src/preboarding/token";
+import { digestOf } from "../../src/lib/secrets";
 import { rightsFor } from "../../src/recruiting/access";
 
 const TODAY = "2026-12-01";
@@ -23,14 +23,14 @@ function record(over: Partial<CandidateRecord> = {}): CandidateRecord {
 
 function link(over: Partial<CandLink> = {}): CandLink {
   return { id: "cl-1", candId: "cand-1", name: "Amal Test",
-    tokenHash: demoHash(TOKEN_A), expiresOn: "2026-12-20", stopped: false,
+    tokenHash: digestOf(TOKEN_A), expiresOn: "2026-12-20", stopped: false,
     record: record({ messages: [{ id: "m-a", on: TODAY, from: "Demo",
       text: "Only for Amal" }] }), ...over };
 }
 
 function other(over: Partial<CandLink> = {}): CandLink {
   return link({ id: "cl-2", candId: "cand-2", name: "Zara Other",
-    tokenHash: demoHash(TOKEN_B), record: record({ id: "cl-2",
+    tokenHash: digestOf(TOKEN_B), record: record({ id: "cl-2",
       messages: [{ id: "m-b", on: TODAY, from: "Demo",
         text: "Only for Zara" }] }), ...over });
 }

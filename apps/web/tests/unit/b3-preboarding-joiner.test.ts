@@ -15,7 +15,7 @@ import {
   type PersonalDetails,
   type PrePack,
 } from "../../src/preboarding/model";
-import { demoHash } from "../../src/preboarding/token";
+import { digestOf } from "../../src/lib/secrets";
 import { PRE_INITIAL, reducePre } from "../../src/preboarding/state";
 import { FEATURE_OFF, type FeatureOn }
   from "../../src/feature-switch/mirror";
@@ -44,7 +44,7 @@ const ON: FeatureOn = { ...FEATURE_OFF, preboarding: true };
 
 function packFor(token: string, over: Partial<PrePack> = {}): PrePack {
   return { ...newPack({ id: "pp-1", joinerId: "join-001", startDate: START,
-    expiresOn: START, tokenHash: demoHash(token), template: tpl }), ...over };
+    expiresOn: START, tokenHash: digestOf(token), template: tpl }), ...over };
 }
 
 function complete(): PrePack {
@@ -121,7 +121,7 @@ describe("joiner view: allow-list only", () => {
     expect(text).not.toContain("basic");
     expect(text).not.toContain("pay");
     expect(text).not.toContain("tokenhash");
-    expect(text).not.toContain(demoHash(TOKEN));
+    expect(text).not.toContain(digestOf(TOKEN));
     expect(text).not.toContain("join-001");
     expect(text).not.toContain("join-002");
   });

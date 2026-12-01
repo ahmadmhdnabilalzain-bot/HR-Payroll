@@ -8,7 +8,7 @@ import { rightsFor } from "../access";
 import { newCandToken } from "../../candidateportal/token";
 import type { CandStatus, CandInterview } from "../../candidateportal/model";
 import { CAND_STATUS_KEY, useCandWords } from "../../candidateportal/words";
-import { demoHash } from "../../preboarding/token";
+import { digestOf } from "../../lib/secrets";
 import b from "../../ui/button.module.css";
 import { intViews, type CandView } from "../log";
 import s from "../recruiting.module.css";
@@ -54,7 +54,7 @@ export function PortalLink({ c }: { c: CandView }) {
     setErr(null);
     const token = newCandToken();
     dispatch({ type: "cand-link", candId: c.id, name: c.name, by, on: asOf,
-      expiresOn: expiry, tokenHash: demoHash(token), status,
+      expiresOn: expiry, tokenHash: digestOf(token), status,
       interviews: interviews(), messages: demoConnector.seedMessages(
         asOf, lang) });
     setShown(token);

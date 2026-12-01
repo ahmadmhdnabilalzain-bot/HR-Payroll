@@ -1,10 +1,16 @@
+import { randomHex } from "../../lib/secrets";
+
 /**
  * Signing for the demo webhooks. The header is the server's own form:
  * `v1=<hex HMAC-SHA256 of id.timestamp.body>`, with the id, timestamp
  * and body sent as x-webhook-id, x-webhook-timestamp and
- * x-webhook-signature. The demo secret is derived from the endpoint id
- * and is used only inside this browser; it is never shown or sent,
- * except once, in the add-endpoint panel.
+ * x-webhook-signature.
+ *
+ * The signing secret is random (32 bytes from the CSPRNG), made once when
+ * the endpoint is created and shown once in the add panel. The store keeps
+ * only its SHA-256 digest and its last four characters. Nothing can
+ * re-derive it, so a signature is checked only with a secret the user
+ * pastes in.
  */
 
 /** A receiver rejects a timestamp older than this many seconds. */
@@ -12,8 +18,9 @@ export const MAX_AGE_SECONDS = 300;
 
 export const SECRET_PREFIX = "whsec_demo_";
 
-export function demoSecretFor(endpointId: string): string {
-  return `${SECRET_PREFIX}${endpointId}`;
+/** A new signing secret: 32 random bytes, hex encoded. Shown once. */
+export function newWebhookSecret(): string {
+  return `${SECRET_PREFIX}${randomHex(32)}`;
 }
 
 /** The masked form shown everywhere after the once-only panel. */

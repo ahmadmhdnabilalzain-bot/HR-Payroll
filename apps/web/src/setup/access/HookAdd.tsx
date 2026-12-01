@@ -9,7 +9,8 @@ import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import type { AccessData } from "./data";
 import { EVENT_INFO } from "./hookEvents";
-import { demoSecretFor, maskSecret } from "./hookSign";
+import { maskSecret, newWebhookSecret } from "./hookSign";
+import { digestOf } from "../../lib/secrets";
 import { canAddHook } from "./hookList";
 import { urlProblem, type UrlProblem } from "./hookUrl";
 import { useActor } from "./ui";
@@ -28,9 +29,10 @@ interface Pending { id: string; name: string; url: string;
   events: string[]; secret: string }
 
 /**
- * The add-endpoint flow. The secret appears once, in the panel below
- * the form; confirming it adds the endpoint, and from then on only the
- * masked form exists. Nothing is sent to the address.
+ * The add-endpoint flow. A random secret is made here, once, and shown
+ * in the panel below the form. Confirming it adds the endpoint; the store
+ * then holds only the digest and the masked form. The secret lives in this
+ * component's state until confirmed, and nothing is sent to the address.
  */
 export function HookAdd(p: { d: AccessData }) {
   const { t } = useLocale();
@@ -55,7 +57,7 @@ export function HookAdd(p: { d: AccessData }) {
       setError("webhookDemo.errEventsMax"); return;
     }
     const id = `hook-n${p.d.hooks.length + 1}`;
-    const secret = demoSecretFor(id);
+    const secret = newWebhookSecret();
     setError(null);
     dispatch({ type: "hook-secret-shown", id, stamp: actor.stamp() });
     setPending({ id, name: name.trim(), url: url.trim(), events, secret });
@@ -64,7 +66,7 @@ export function HookAdd(p: { d: AccessData }) {
   const confirm = (pd: Pending): void => {
     dispatch({ type: "hook-add", hook: { id: pd.id, name: pd.name,
       url: pd.url, events: pd.events, secretMasked: maskSecret(pd.secret),
-      byId: personFor(data, state.role),
+      secretDigest: digestOf(pd.secret), byId: personFor(data, state.role),
       stamp: { ...actor.stamp(), on: data.payCalendar().asOf } } });
     toast.show(t("webhookDemo.addAdded"));
     setPending(null);

@@ -35,6 +35,8 @@ export interface AddedHook {
   url: string;
   events: string[];
   secretMasked: string;
+  /** SHA-256 of the signing secret: the only form of it kept. */
+  secretDigest: string;
   /** The employee id of who added it, and when (the demo date). */
   byId: string;
   stamp: Stamp;

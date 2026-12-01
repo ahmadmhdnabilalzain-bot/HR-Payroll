@@ -56,7 +56,9 @@ export interface AccessData {
   reviewerName: string;
   settings: { mfaText: string; ssoText: string };
   keys: AccessApiKey[];
-  hooks: (AccessWebhook & { createdText: string })[];
+  hooks: (AccessWebhook & { createdText: string;
+    /** Endpoints added in this demo only: SHA-256 of the secret. */
+    secretDigest?: string })[];
   names: Record<string, string>;
   sample: ImportSample;
   location: typeof DATA_LOCATION;

@@ -11,7 +11,8 @@ export const canAddHook = (count: number): boolean => count < HOOK_LIMIT;
 
 function rowOf(h: AddedHook): HookRow {
   return { id: h.id, name: h.name, url: h.url,
-    secretMasked: h.secretMasked, events: h.events,
+    secretMasked: h.secretMasked, secretDigest: h.secretDigest,
+    events: h.events,
     createdOn: h.stamp.on, createdById: h.byId,
     status: "working", statusText: "No events yet", deliveries: [],
     createdText: dateText(h.stamp.on) };

@@ -16,7 +16,7 @@ import { linkLive, newPack, type PrePack }
 import { PreboardingView } from "../../src/preboarding/View";
 import { PRE_INITIAL, reducePre, seesPreboarding }
   from "../../src/preboarding/state";
-import { demoHash } from "../../src/preboarding/token";
+import { digestOf } from "../../src/lib/secrets";
 import { WORDS } from "../../src/preboarding/words";
 import { source } from "../helpers/show";
 import { useFreshStory } from "../helpers/story";
@@ -62,7 +62,7 @@ function Stage(p: Setup & { children: ReactNode }) {
     }
     dispatch({ type: "pre-start", joinerId: JOINER, by: "hr-1", on,
       startDate: START, expiresOn: p.expiresOn ?? LIVE,
-      tokenHash: demoHash(TOKEN), template: standardTemplate() } as never);
+      tokenHash: digestOf(TOKEN), template: standardTemplate() } as never);
     if (p.stopped === true) {
       dispatch({ type: "pre-revoke", id: "pp-1", by: "hr-1", on } as never);
     }
@@ -83,7 +83,7 @@ function show(rest: string[], setup: Setup = {}) {
 
 function pack(over: Partial<PrePack> = {}): PrePack {
   return { ...newPack({ id: "pp-1", joinerId: JOINER, startDate: START,
-    expiresOn: START, tokenHash: demoHash(TOKEN),
+    expiresOn: START, tokenHash: digestOf(TOKEN),
     template: standardTemplate() }), ...over };
 }
 
@@ -173,7 +173,7 @@ describe("joiner link: the pure check (openJoinerPack)", () => {
 describe("joiner actions are refused on a dead link (reducer)", () => {
   const started = reducePre(PRE_INITIAL, { type: "pre-start",
     joinerId: JOINER, by: "hr-1", on: TODAY, startDate: START,
-    expiresOn: START, tokenHash: demoHash(TOKEN),
+    expiresOn: START, tokenHash: digestOf(TOKEN),
     template: standardTemplate() });
   const id = "pp-1";
 

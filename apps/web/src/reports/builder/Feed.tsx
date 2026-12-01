@@ -10,8 +10,9 @@ import t from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
 import { datasetsFor } from "./datasets";
 import { viewerOf } from "./engine";
-import { demoSecret, feedText, FEED_PAGE_MAX, PREVIEW_ROWS }
+import { feedText, FEED_PAGE_MAX, newFeedSecret, PREVIEW_ROWS }
   from "./feed-preview";
+import { digestOf, lastFour } from "../../lib/secrets";
 import { BuilderGate } from "./gate";
 import type { BuilderDataset, FeedToken } from "./types";
 import s from "./feed.module.css";
@@ -105,10 +106,10 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   const add = (): void => {
     if (!ok) return;
     const nm = client.trim();
-    const secret = demoSecret(nm, state.rbuilder.next);
+    const secret = newFeedSecret();
     dispatch({ type: "rb-token-add", token: { client: nm,
-      datasets: picked, prefix: secret.slice(0, 17), by: mc.makerId,
-      on: mc.today, revoked: false } });
+      datasets: picked, hint: lastFour(secret), digest: digestOf(secret),
+      by: mc.makerId, on: mc.today, revoked: false } });
     setFresh({ client: nm, secret });
     setClient("");
     setPicked([]);
@@ -164,7 +165,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
           <table className={s.table}>
             <thead><tr>
               <th scope="col">{w("tokClient")}</th>
-              <th scope="col">{w("tokStart")}</th>
+              <th scope="col">{w("tokEnd")}</th>
               <th scope="col">{w("tokData")}</th>
               <th scope="col">{w("tokBy")}</th>
               <th scope="col">{w("tokOn")}</th>
@@ -174,7 +175,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
               {tokens.map((k) => (
                 <tr key={k.id}>
                   <th scope="row">{k.client}</th>
-                  <td><span className={s.ltr}>{k.prefix}</span></td>
+                  <td><span className={s.ltr}>…{k.hint}</span></td>
                   <td>{k.datasets.map(name).join(", ")}</td>
                   <td>{who(k.by)}</td>
                   <td><span className={s.ltr}>{k.on}</span></td>

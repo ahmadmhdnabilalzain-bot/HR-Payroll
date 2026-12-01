@@ -124,8 +124,10 @@ export interface FeedToken {
   client: string;
   /** Dataset ids the token may read. */
   datasets: readonly string[];
-  /** Demo only: the visible part. The secret is never stored. */
-  prefix: string;
+  /** The last four characters of the secret: the only visible part. */
+  hint: string;
+  /** SHA-256 of the secret. The secret itself is never stored. */
+  digest: string;
   by: string;
   on: string;
   revoked: boolean;
