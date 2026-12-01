@@ -567,6 +567,25 @@
   text-decoration: none;
 }
 
+/* The row's one link covers the row (::after); other links in the
+ * cells sit above it, so no link is ever inside another link. */
+.rowOpen {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row[data-linked] .cell a,
+.row[data-linked] .cellMain a:not(.rowOpen) {
+  position: relative;
+  z-index: 1;
+}
+
 /* The hairline between rows sits inset and widens to full bleed on
  * hover (D); the tone arrives with it. */
 li + li > .row::before {
@@ -586,34 +605,35 @@ li + li > .row::before {
 }
 
 @media (hover: hover) {
-  a.row:hover {
+  .row[data-linked]:hover {
     background: var(--color-surface-secondary);
   }
 
-  a.row:hover::before,
-  li:hover > a.row::before,
-  li:hover + li > a.row::before {
+  .row[data-linked]:hover::before,
+  li:hover > .row[data-linked]::before,
+  li:hover + li > .row[data-linked]::before {
     inset-inline: 0;
     background: var(--color-border);
   }
 }
 
-a.row:focus-visible::before {
+.row[data-linked]:focus-within::before {
   inset-inline: 0;
 }
 
-a.row:active {
+.row[data-linked]:active {
   background: var(--color-surface-secondary);
 }
 
 /* The row whose record was open last: marked when you come back, by a
  * tint and a full hairline round the row (no side stripe). */
-a.row[aria-current="true"] {
+.row[data-current="true"] {
   background: var(--color-surface-secondary);
   border: var(--hw, 1px) solid var(--color-border);
 }
 
-a.row:focus-visible {
+/* The focus ring sits on the row when its link has the focus. */
+.row[data-linked]:focus-within {
   outline: 2px solid var(--color-focus, var(--color-text));
   outline-offset: -2px;
 }
@@ -655,12 +675,12 @@ a.row:focus-visible {
 }
 
 @media (hover: hover) {
-  .actRow:has(> a.row:hover) {
+  .actRow:has(> .row[data-linked]:hover) {
     background: var(--color-surface-secondary);
   }
 }
 
-.actRow:has(> a.row:active) {
+.actRow:has(> .row[data-linked]:active) {
   background: var(--color-surface-secondary);
 }
 
