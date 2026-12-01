@@ -47,8 +47,8 @@ gross 938,680.94, '2 stop pay' and '6 to check' are identical.
 ## Removed and added lines
 
 Every removed (-) and added (+) line, per page and per file, against
-wave 8: `golden-regeneration-wave9.lines.txt` (hr: 544 pages touched, 1,474
-removed, 5,659 added; gm: 511 pages, 406 removed, 4,579 added).
+wave 8: `golden-regeneration-wave9.lines.txt` (hr: 546 pages touched, 1,474
+removed, 5,992 added; gm: 513 pages, 406 removed, 4,853 added).
 Why (by cause, pages named in the listing):
 
 - NEW pages in the walk: `#/helpdesk` and its seven sub-pages
