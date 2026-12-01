@@ -50,6 +50,7 @@ export const people: ArOf<typeof en> = {
   backTeam: "فريقك",
   you: "أنت",
   employment: "التوظيف",
+  contact: "جهة الاتصال",
   staffNumber: "الرقم الوظيفي",
   joined: "تاريخ الانضمام",
   service: { ...all("{count} سنة"), one: "سنة واحدة", two: "سنتان",

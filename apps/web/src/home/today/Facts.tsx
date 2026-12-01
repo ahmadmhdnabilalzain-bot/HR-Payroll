@@ -24,8 +24,9 @@ export interface Fact {
 }
 
 /**
- * The strip of facts under the hero (design D): ruled, not carded; a
- * 2 px ink rule above, hairlines between. The label is the tile's link
+ * The strip of facts under the hero: one card with four tiles as cells,
+ * hairlines between, and the source line as the card's footer.
+ * The label is the tile's link
  * (stretched over the tile, so the whole tile opens it); the figure
  * sits above that link as its own button and opens how it is worked
  * out. Without a working yet (its chunk still loading) the figure is
@@ -34,12 +35,12 @@ export interface Fact {
 export function Facts(p: { label: string; facts: readonly Fact[];
   foot?: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <div className={s.wrap} data-facts="">
       <ul className={s.strip} aria-label={p.label}
         data-n={p.facts.length}>
         {p.facts.map((f) => <Tile key={f.id} f={f} />)}
       </ul>
-      {p.foot}
+      {p.foot !== undefined && <div className={s.foot}>{p.foot}</div>}
     </div>
   );
 }
