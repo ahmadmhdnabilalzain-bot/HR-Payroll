@@ -28,7 +28,7 @@ test("the records, Nafis and pension pages open from the tabs",
   async ({ page }) => {
     await page.goto("/#/intel/emirati-records");
     await h1(page, "Emirati records");
-    await expect(page.getByText("Nothing is waiting.")).toBeVisible();
+    await expect(page.getByText("The waiting list is empty.")).toBeVisible();
     await go(page, "#/intel/nafis");
     await h1(page, "Nafis");
     await go(page, "#/intel/pension");
