@@ -78,6 +78,9 @@ function routesOf(role: Seat): [string, string | null][] {
       tab]));
   }
   extra.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
+  // The revenue forecast (money by month) and a project's budget page
+  // (hours and cost by person): both show figures, so the scan walks them.
+  extra.push(hash("forecast"), hash("projects", ["pj-credit"]));
   // The PRO's shared page: a link, no seat. Its figures must honour
   // Hide amounts too (src/pro/ProPortal.tsx), so the scan walks it.
   extra.push(hash("pro", [data.pro.token("pro-sample-row", 1)]));
