@@ -148,3 +148,61 @@ None so far. See `text-changes.md`.
    - Shots: after-* set re-taken from the latest build (Paper, Ink, Arabic
      desktop, phone, profile). Every after shot is under 400 KB.
    - Build size: route JS about 9.70 MB (was 9.69 MB before the work).
+
+## Round 5 (controller: three items, one push each)
+1. Employee profile (`people/Profile.tsx`, `Profile.module.css`): DONE,
+   composition only, no figure moved.
+   - Cover band (120 px, accent tint, arcs) with the tinted monogram
+     (96) inside it; nothing below the band is overlapped. The band is
+     a new optional `band` slot on `ui/templates/PageHead.tsx`, so the
+     breadcrumb sits above it and the title row below.
+   - Left card column (kit `Card` and `SectionHeader`): Contact (work
+     email, Emirates ID), Job and grade (department, grade, joined),
+     Documents and expiries (each paper with its status pill).
+   - Main area: the nine existing views as tabs (kept, the e2e suite
+     pins all nine by name): Overview, Job and grade, Pay, Leave (the
+     Time tab), Documents and expiries, Equipment, Leave requests,
+     KPIs, Timeline (the History tab).
+   - History is the kit `Timeline` (icon per entry, tinted card).
+   - Phone: one column, cover, cards, then the tabs (they scroll).
+   - Decisions: the manager line stays under the name (an existing
+     e2e test pins `data-reports-to` inside `data-record-head`); the
+     Employment list no longer repeats Joined, Grade, Work email or
+     Emirates ID (they sit in the left cards).
+   - One new label: "Contact" (EN; AR "جهة الاتصال", NEEDS NATIVE
+     REVIEW), logged in text-changes.md.
+   - Shots: after-profile-light-en.jpg, after-profile-dark-en.jpg,
+     after-profile-light-ar.jpg, after-profile-phone-light-en.jpg
+     (each under 400 KB).
+2. Home stat row: DONE. `home/today/Facts.tsx` and `Facts.module.css`:
+   the four facts are one card with cells, and the source line
+   ("From staff records and the October pay run, as of 27 Oct") is its
+   footer. Wording unchanged.
+3. Gates (commit 7d772ff, run for real; counts from the logs):
+   - `pnpm -r typecheck`: passes. `pnpm lines`: passes (max 80).
+   - CSP check (`apps/web/scripts/csp-check.mjs`): zero violations.
+   - Unit suite `apps/web` `tests/unit`: 592 of 592 files; 7171 tests
+     passed, 1 skipped, 0 failed. No expectation changed.
+   - e2e nodead-home: passed. leak-bank-hidden: passed.
+   - e2e golden (desktop, hr and gm): both fail on the expected text
+     diff only. Added lines (HR and GM alike): "Work", "Z" (the rail
+     group label and company monogram from round 4). Removed lines: none.
+     Goldens not edited; no allow entries added.
+   - e2e core desktop: 112 passed, 1 failed, 1 skipped. The failure
+     (session-reminder "Escape stays signed in") passes when run alone
+     twice, so it is timing flakiness, not this change.
+   - e2e core phone: 85 passed, 17 failed, 12 skipped. The 16 failures
+     in arabic-rtl (phone, "no sideways scroll": 380 px document width
+     against a 361 px viewport) also fail on the base commit a228b51
+     (verified). The 17th is fix4 "pages that slid sideways now fit".
+   - e2e people (desktop and phone shard): 274 passed, 13 failed, 71
+     skipped. All 13 are phone sideways-scroll or axe checks on pages
+     this round did not change (part-time, recruiting, docread,
+     entities-moves, expiry-papers, labour-rules, learning,
+     open-document, papers). Not verified one by one against the base.
+   - e2e ui-conformance: 2 passed, 3 failed, 5 skipped. The same 3
+     failures on the base commit (verified): "flat shadow" on the empty
+     state "Nothing here" boxes across many routes (earlier rounds).
+     The profile and Home are not in the failure lists.
+   - Not done: the phone sideways-scroll failures and the empty-state
+     flat shadow. Both predate this round and need their own items.

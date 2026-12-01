@@ -1,15 +1,29 @@
-/* Facts as four cards: an icon chip, the label, the figure with its
- * sparkline and the context line. Same surface, radius and shadow as
- * the hero card. */
+/* The facts as one card: four tiles (icon chip, label, figure with its
+ * sparkline, context line) in cells, and the source line as its footer.
+ * Same surface, radius and shadow as the hero card. */
 .wrap {
   display: grid;
-  gap: var(--space-2);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
+}
+
+.foot {
+  padding: var(--space-3) var(--space-5);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.foot p {
+  padding-block: 0;
+  border-block-start: 0;
 }
 
 .strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -21,6 +35,10 @@
 
 .tile {
   min-inline-size: 0;
+}
+
+.tile + .tile {
+  border-inline-start: 1px solid var(--color-divider);
 }
 
 .chip {
@@ -36,10 +54,6 @@
   block-size: 100%;
   box-sizing: border-box;
   padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
   transition: background-color var(--dur-fast) var(--ease);
 }
 
@@ -116,7 +130,14 @@
   .strip,
   .strip[data-n="3"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
+  }
+
+  .tile:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .tile:nth-child(n + 3) {
+    border-block-start: 1px solid var(--color-divider);
   }
 
   .box {

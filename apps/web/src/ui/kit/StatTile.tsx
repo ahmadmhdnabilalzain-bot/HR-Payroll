@@ -53,6 +53,9 @@ export function StatTile(p: {
   href?: string | undefined;
   rise?: number | undefined;
   className?: string | undefined;
+  /** Names the tile's container for assistive technology. */
+  ariaLabel?: string | undefined;
+  labelledBy?: string | undefined;
 }) {
   const body = (
     <div className={s.stat}>
@@ -77,7 +80,9 @@ export function StatTile(p: {
   return (
     <Card pad="md" {...(p.href !== undefined ? { href: p.href } : {})}
       {...(p.rise !== undefined ? { rise: p.rise } : {})}
-      {...(p.className !== undefined ? { className: p.className } : {})}>
+      {...(p.className !== undefined ? { className: p.className } : {})}
+      {...(p.ariaLabel !== undefined ? { ariaLabel: p.ariaLabel } : {})}
+      {...(p.labelledBy !== undefined ? { labelledBy: p.labelledBy } : {})}>
       {body}
     </Card>
   );

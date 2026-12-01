@@ -34,6 +34,8 @@ const SHOTS = [
   ["home-hr", "hr", "#/home", "desk", "light", "ar"],
   ["profile", "hr", "#/people/emp-001", "desk", "light", "en"],
   ["profile", "hr", "#/people/emp-001", "desk", "dark", "en"],
+  ["profile", "hr", "#/people/emp-001", "desk", "light", "ar"],
+  ["profile-phone", "hr", "#/people/emp-001", "phone", "light", "en"],
   ["phone-home", "employee", "#/home", "phone", "light", "en"],
   ["phone-home", "employee", "#/home", "phone", "dark", "en"],
   ["phone-home", "employee", "#/home", "phone", "light", "ar"],

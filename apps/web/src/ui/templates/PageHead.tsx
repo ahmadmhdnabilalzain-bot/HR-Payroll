@@ -31,6 +31,8 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   /** Before the title: the person's face (a record about someone). */
   face?: ReactNode;
   meta?: ReactNode;
+  /** Under the crumbs, above the title row: a cover band (a record). */
+  band?: ReactNode;
   id?: string }) {
   const { t } = useLocale();
   const route = useRoute();
@@ -57,6 +59,8 @@ export function PageHead(p: { title: string; lede?: string | undefined;
             </ol>
           </nav>
         )}
+      {p.band !== undefined && p.band !== null && p.band !== false
+        ? p.band : null}
       <div className={s.headRow}>
         <div className={s.titleWrap}>
           {p.face}
