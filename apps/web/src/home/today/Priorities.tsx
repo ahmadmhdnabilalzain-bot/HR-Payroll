@@ -1,6 +1,8 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Avatar } from "../../ui/Avatar";
+import type { KitTone } from "../../ui/kit/tone";
 import s from "./List.module.css";
 
 /** Rows a priority list shows before its "All N" link. */
@@ -16,6 +18,10 @@ export interface PriorityRow {
   verb: string;
   /** The key that opens the focused row ("D", "F"); none for Open. */
   hint?: string | undefined;
+  /** The person the row is about: a tinted monogram beside it. */
+  person?: { id: string; name: string } | undefined;
+  /** The status colour of the verb's pill (attention, info, ...). */
+  tone?: KitTone | undefined;
 }
 
 /** "All N": a link that opens the rest of Home (or another list). */
@@ -79,12 +85,18 @@ function Row(p: { r: PriorityRow }) {
     <li className={s.row}>
       <a className={s.rowLink} href={r.href} onKeyDown={onKey}
         aria-keyshortcuts={r.hint}>
+        {r.person !== undefined && (
+          <Avatar id={r.person.id} name={r.person.name} size={32}
+            className={s.avatar} />
+        )}
         <span className={s.main}>
           <span className={s.what}>{r.what}</span>
           <span className={s.who}>{r.who}</span>
         </span>
         <span className={s.act}>
-          <span className={s.verb}>{r.verb}</span>
+          <span className={s.verb} data-tone={r.tone ?? "neutral"}>
+            {r.verb}
+          </span>
           {r.hint !== undefined && (
             <span className={s.kbd} aria-hidden="true">{r.hint}</span>
           )}

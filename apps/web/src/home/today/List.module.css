@@ -224,3 +224,41 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The row's monogram and its status pill (Visual v2). The pill is the
+ * word on a tint: the colour never stands alone. */
+.avatar {
+  flex: none;
+}
+
+.rowLink > .main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.verb[data-tone] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.verb[data-tone="attention"] {
+  background: var(--color-attention-tint);
+  color: var(--color-attention);
+}
+
+.verb[data-tone="info"] {
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+.verb[data-tone="accent"] {
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}

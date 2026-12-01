@@ -43,7 +43,10 @@ export function Decisions(p: { onAll(): void; mode: HomeMode }) {
           formatDayMonth(a.requestedOn, lang),
         href: itemHref("decision", a.id),
         verb: mine ? decide : t("home.decOpen"),
-        hint: mine ? "D" : undefined };
+        hint: mine ? "D" : undefined,
+        person: { id: a.employeeId ?? a.makerId,
+          name: data.employee(a.employeeId ?? a.makerId).name[lang] },
+        tone: mine ? "accent" : "info" };
     }),
     ...waiting.tasks.map((x): PriorityRow => ({ key: x.id,
       what: titleIn(x, lang), who: x.detail, href: x.href, verb: decide,
@@ -82,7 +85,10 @@ export function Fixes(p: { onAll(): void }) {
       : data.employee(i.employeeId).name[lang],
     who: i.title[lang], href: itemHref("pay-issue", i.id),
     verb: hr ? t("home.fixAct") : t("home.decOpen"),
-    hint: hr ? "F" : undefined }));
+    hint: hr ? "F" : undefined,
+    ...(i.employeeId === null ? {} : { person: { id: i.employeeId,
+      name: data.employee(i.employeeId).name[lang] } }),
+    tone: hr ? "attention" : "info" }));
   return (
     <Priorities id="fix-title" title={t("home.fixTitle")}
       count={list.length} rows={rows} empty={t("home.fixNone")}
