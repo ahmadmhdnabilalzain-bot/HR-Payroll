@@ -16,7 +16,7 @@ export type DomainEvent =
     start: string; end: string }
   | { type: "leave.decided"; leaveRequestId: string; employeeId: string;
     start: string; end: string; outcome: "approved" | "rejected" }
-  | { type: "pay-run.approved"; payRunId: string; period: Period }
+  | { type: "pay-run.signed-off"; payRunId: string; period: Period }
   | { type: "pay-run.attention"; payRunId: string; period: Period;
     heldPayees: number }
   | { type: "inbound.received"; itemId: string }

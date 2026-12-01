@@ -26,12 +26,29 @@ export const AREAS: readonly Area[] = [
   area("setup.signin", "access", "Sign-in", "ST",
     ["access", "sign-in"], "S23 sign-in second step sso mfa two factor " +
       "password"),
+  // HR and the General manager only: the IT seat is refused by URL.
+  { ...area("setup.sso", "access", "Single sign-on", "ST",
+    ["access", "sso"], "S23 sso single sign on company account identity " +
+      "provider demo"), roles: ["hr", "gm"], noIt: true },
   area("setup.review", "access", "Access review", "LF",
     ["access", "review"], "S24 recertify audit sign off"),
   area("setup.keys", "connections", "API keys", "LF",
     ["connections", "keys"], "S30 api token integration"),
   area("setup.hooks", "connections", "Webhooks", "LF",
     ["connections", "hooks"], "S31 events delivery"),
+  // NEEDS NATIVE REVIEW: the Arabic labels of the C4 webhook pages are new.
+  // Both sit behind the Webhooks switch (feature-switch/mirror.ts).
+  { id: "setup.hook-events", section: "setup", group: "connections",
+    label: { en: "Event types", ar: "أنواع الأحداث" }, status: "live",
+    archetype: "LF", roles: ["hr", "gm"],
+    route: { section: "setup", rest: ["connections", "events"] },
+    keywords: "S31 webhook events types signed delivery demo pay run " +
+      "signed off" },
+  { id: "setup.hook-add", section: "setup", group: "connections",
+    label: { en: "Add endpoint", ar: "إضافة نقطة استقبال" }, status: "live",
+    archetype: "ST", roles: ["hr", "gm"],
+    route: { section: "setup", rest: ["connections", "hooks", "new"] },
+    keywords: "S31 webhook endpoint add url events secret demo" },
   area("setup.import", "data", "Data import", "SF", ["data", "import"],
     "S37 current system cut-over migrate csv upload"),
   area("setup.location", "data", "Data location", "LF",

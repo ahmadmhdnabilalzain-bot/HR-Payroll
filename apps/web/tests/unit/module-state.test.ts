@@ -21,7 +21,14 @@ const CENTRAL: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/kernel/registry.ts": "the module registry, built once",
+  "src/feature-switch/mirror.ts": "switch mirror, written by the switch " +
+    "reducer (as talentx mirror.ts)",
+  // The Engagement extras' switch mirror: written by the switch reducer
+  // from the story (as talentx/switch/mirror.ts does), read by the nav.
+  "src/engage/xtra/mirror.ts": "the extras' switches, mirrored from state",
   "src/kernel/ui.ts": "the module screens, built once",
+  "src/kernel/opp-port.ts": "the pipeline port: wired once by the crm " +
+    "module, and a scope that lasts only inside one call",
   "src/demo/prefetch.ts": "a started flag for chunk prefetch",
   // The tenant is read from the address when the page loads; changing
   // `?tenant=` is a new page load, so these start again.

@@ -29,6 +29,9 @@ import { demoCompany } from "../../tenant/company";
  * once from the demo company. This file imports the data package, so it
  * is only reached through the lazy chunk (useAccess.ts).
  */
+/** The report date text the access pages use for a stamp day. */
+export const dateText = reportDate;
+
 export interface PermissionView {
   id: string;
   label: string;

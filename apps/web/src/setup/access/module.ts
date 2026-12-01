@@ -19,6 +19,7 @@ export default defineModule({
       types: {
         "access-keep": true, "access-signoff": true, "access-unkeep": true,
         "access-unsign": true, "hook-resend": true, "hook-unresend": true,
+        "hook-replay": true, "hook-add": true, "hook-secret-shown": true,
         "key-restore": true, "key-revoke": true,
       },
       reduce: reduceAccess }),

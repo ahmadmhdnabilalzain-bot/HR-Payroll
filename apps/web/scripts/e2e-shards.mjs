@@ -50,6 +50,7 @@ const quick = [
   q("core", 20), q("pay", 20), q("people", 25), q("requests", 25),
   q("time", 20), q("intel", 25), q("reports", 20),
   q("ui-conformance", 20), q("setup", 15), q("sweeps", 20),
+  q("switched", 30),
   // Runs with the walks' settings (the later definition won before).
   shard("blank-ratchet", "walks", 40, spec("blank-pages"),
     { project: "desktop" }),
@@ -63,6 +64,7 @@ const quick = [
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
   q("devices", 10, { project: "desktop" }),
   q("scenarios", 20),
+  q("projects", 10), q("forecast", 10), q("demo-connectors", 10),
 ];
 
 const walks = [
@@ -75,6 +77,9 @@ const walks = [
       project: "desktop" }),
   shard("leak-bank-action", "walks", 60, spec("leak-scan"),
     { grep: "no amount shows after an action while hidden: [a-z_]+$",
+      project: "desktop" }),
+  shard("leak-bank-xtra", "walks", 60, spec("leak-scan"),
+    { grep: "no amount shows while hidden with extras on: [a-z_]+$",
       project: "desktop" }),
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`leak-${t}`, "walks",
     45, spec("leak-scan"), { grep: `while hidden: ${t},`,

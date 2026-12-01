@@ -9,6 +9,8 @@ import { Pill, Problems } from "./parts";
 import { useEngage } from "./useEngage";
 import { hiddenOf } from "./wall";
 import { REASON_MIN } from "./validate";
+import { ReportPost } from "./points/ReportPost";
+import { xtraOn } from "./xtra/mirror";
 import type { Kudo } from "./types";
 import s from "./engage.module.css";
 
@@ -48,6 +50,7 @@ export function KudoCard(p: { k: Kudo }) {
       </div>
       <p className={s.kudoMsg}>{p.k.message}</p>
       <p className={s.meta}>{formatDate(p.k.on, lang)}</p>
+      {xtraOn("points") && <ReportPost kudoId={p.k.id} />}
       {hid !== undefined && <p className={s.meta} role="status">
         {say("kd.hidden", { reason: hid.reason })}</p>}
       {canModerate(viewer) && (hid !== undefined ? (

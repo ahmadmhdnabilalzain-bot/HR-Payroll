@@ -66,4 +66,24 @@ describe("moneyScan", () => {
       .toBeGreaterThan(0);
     expect(findMoney("Bonus 250000 paid").length).toBeGreaterThan(0);
   });
+
+  it("does not read an energy figure with its kWh unit as money", () => {
+    // The unit follows the figure directly: kWh, or the Arabic unit.
+    expect(findMoney("1234 kWh")).toEqual([]);
+    expect(findMoney("Energy 1234 kWh")).toEqual([]);
+    expect(findMoney("1,234 kWh")).toEqual([]);
+    expect(findMoney("1,234.5 kWh")).toEqual([]);
+    expect(findMoney("1234 KWH")).toEqual([]);
+    expect(findMoney("Energy 1234 \u0643.\u0648.\u0633")).toEqual([]);
+    expect(findMoney("1234 \u0643.\u0648.\u0633")).toEqual([]);
+    // The same digits without the unit are still found.
+    expect(findMoney("1234").length).toBeGreaterThan(0);
+    expect(findMoney("Energy 1234").length).toBeGreaterThan(0);
+    expect(findMoney("1,234").length).toBeGreaterThan(0);
+    // The unit must be a whole word, so "kWhx" is not a unit.
+    expect(findMoney("Energy 1234 kWhx").length).toBeGreaterThan(0);
+    expect(findMoney("Energy 1,234 kWhx").length).toBeGreaterThan(0);
+    expect(findMoney("Energy 1234 \u0643.\u0648.\u0633\u0629").length)
+      .toBeGreaterThan(0);
+  });
 });

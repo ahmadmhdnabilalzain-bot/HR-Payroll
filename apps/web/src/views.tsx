@@ -1,9 +1,11 @@
 import type { ComponentType } from "react";
 import type { Section } from "./demo/state";
+import { featureSectionOn } from "./feature-switch/mirror";
 import { lazyRecord } from "./kernel/lazy";
 import { registry } from "./kernel/registry";
 import { ui, type ViewProps } from "./kernel/ui";
 import { useLocale } from "./i18n/LocaleProvider";
+import { b6SectionOn } from "./b6/gate";
 import { NotOn } from "./tenant/NotOn";
 import { moduleTitle, sectionOn } from "./tenant/modules";
 
@@ -24,7 +26,13 @@ function guarded(section: string, View: ComponentType<ViewProps>)
   : ComponentType<ViewProps> {
   function Guarded(p: ViewProps) {
     const { lang } = useLocale();
-    if (sectionOn(section)) return <View {...p} />;
+    if (
+      sectionOn(section) &&
+      b6SectionOn(section) &&
+      featureSectionOn(section, p.rest)
+    ) {
+      return <View {...p} />;
+    }
     const m = registry().ownerOf("section", section) ?? section;
     return <NotOn title={moduleTitle(m, lang)} />;
   }

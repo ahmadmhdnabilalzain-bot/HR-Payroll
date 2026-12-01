@@ -3,12 +3,16 @@ import { Empty, PageHead } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
+import { chatStatus } from "../chat-hook";
+import { noticesOn } from "../gate";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, StateWord, useEmailView } from "./common";
 import { COPY, KIND_NAME, reasonText } from "./copy";
 import { HHMM, nextDay } from "./quiet";
 import type { SendItem } from "./state";
 import { EMAIL_KINDS, fill, TEMPLATES, type EmailKind } from "./templates";
+import { isEssential } from "./templates";
+import { DIGEST_AT } from "./quiet";
 import s from "./email.module.css";
 
 /** `#/notify-email/settings`: the company switch, kinds, log. */
@@ -21,6 +25,8 @@ export function SetupEmail() {
   const [to, setTo] = useState("");
   const [at, setAt] = useState("10:00");
   const [err, setErr] = useState<string | null>(null);
+  const chat = chatStatus();
+  const notices = noticesOn();
   const address = to.trim() === "" ? v.myAddress : to.trim();
   const name = v.person?.name[pl] ?? "";
   const test = () => {
@@ -74,6 +80,19 @@ export function SetupEmail() {
         <p className={s.muted}>{ne.enabled ? t("switchOn")
           : t("switchOff")}</p>
       </Block>
+      {notices && (
+      <Block title={tl("noticesDemo.channelsTitle")}>
+        <ul className={s.mails}>
+          <li className={s.muted}>{tl("noticesDemo.chInApp")}</li>
+          <li className={s.muted}>{tl("noticesDemo.chEmail")}</li>
+          {chat.state === "not-connected" && (
+            <li className={s.muted}>{tl("noticesDemo.chChat")}{" "}
+              ({tl("noticesDemo.demoTag")})</li>)}
+          <li className={s.muted}>{tl("noticesDemo.chDigest", {
+            time: DIGEST_AT })}</li>
+        </ul>
+      </Block>
+      )}
       <Block title={t("kinds")}>
         {EMAIL_KINDS.map((k) => (
           <label key={k} className={s.check}>

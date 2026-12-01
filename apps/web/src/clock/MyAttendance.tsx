@@ -11,6 +11,7 @@ import { ApprovalForm, Loading, PageHead, Sheet } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { meOf, todayOf } from "./model";
 import { MARK, monthOf, sheetFor, type MonthDay } from "./month";
+import { StreakBlock } from "../streaks/StreakBlock";
 import s from "./clock.module.css";
 
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
@@ -80,6 +81,7 @@ function Month() {
           {tr("swMisc.clockHowWorkedOut")}</button>
         </div>
       </div>
+      <StreakBlock days={days} today={todayOf(data)} me={me} />
       <ul className={s.legend} aria-label={tr("swMisc.clockKey")}>
         {(["present", "late", "leave", "holiday", "rest", "absent"] as
           const).map((k) => <li key={k}>{MARK[k][0]} {MARK[k][1]}</li>)}

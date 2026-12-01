@@ -58,3 +58,13 @@ export function quietRelease(day: string, at: string, q: Quiet)
   const crossesToTomorrow = s > e && now >= s;
   return { day: crossesToTomorrow ? nextDay(day) : day, at: q.end };
 }
+
+/** The company's digest time, UAE local. */
+export const DIGEST_AT = "17:00";
+
+/**
+ * The stamp a held digest notice waits for: today's digest time when the
+ * notice is made at or before it, else tomorrow's. Pure (no clock).
+ */
+export const digestRelease = (day: string, at: string): string =>
+  at <= DIGEST_AT ? stamp(day, DIGEST_AT) : stamp(nextDay(day), DIGEST_AT);

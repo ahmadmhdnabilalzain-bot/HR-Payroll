@@ -26,6 +26,13 @@ export const EN_A: Record<string, string> = {
   "a.sw.moves": "Moves between entities",
   "a.sw.recharges": "Intercompany recharges",
   "a.sw.all": "All entities",
+  "a.sw.scopeTitle": "Seat limits",
+  "a.sw.scopeNote": "A limited seat sees one entity only: its pages, its " +
+    "switcher and its figures. HR and the General manager set the limit.",
+  "a.sw.scopeSeat": "{seat} sees",
+  "a.sw.scopeNone": "The whole group",
+  "a.sw.seat.finance_officer": "Finance officer",
+  "a.sw.seat.accountant": "Accountant",
   // Top bar switcher
   "a.sx.lead": "Entity", "a.sx.menu": "Choose an entity",
   "a.sx.button": "Entity: {name}. Change entity",
@@ -117,6 +124,13 @@ export const AR_A: Record<string, string> = {
   "a.sw.moves": "الانتقال بين الكيانات",
   "a.sw.recharges": "إعادة التحميل بين الشركات",
   "a.sw.all": "كل الكيانات",
+  "a.sw.scopeTitle": "حدود المقاعد",
+  "a.sw.scopeNote": "المقعد المحدود يرى كياناً واحداً فقط: صفحاته ومحوّله " +
+    "وأرقامه. يضبط الحد الموارد البشرية والمدير العام.",
+  "a.sw.scopeSeat": "{seat} يرى",
+  "a.sw.scopeNone": "المجموعة كلها",
+  "a.sw.seat.finance_officer": "مسؤول المالية",
+  "a.sw.seat.accountant": "المحاسب",
   "a.sx.lead": "الكيان", "a.sx.menu": "اختر كياناً",
   "a.sx.button": "الكيان: {name}. تغيير الكيان",
   "a.sx.allNote": "يجمعها بالدرهم",

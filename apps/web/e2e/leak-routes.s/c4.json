@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/setup/access/sso",
+  "#/setup/connections/events",
+  "#/setup/connections/hooks/new"
+ ],
+ "gm": [
+  "#/setup/access/sso",
+  "#/setup/connections/events",
+  "#/setup/connections/hooks/new"
+ ],
+ "it": [
+  "#/setup/connections/events",
+  "#/setup/connections/hooks/new"
+ ]
+}

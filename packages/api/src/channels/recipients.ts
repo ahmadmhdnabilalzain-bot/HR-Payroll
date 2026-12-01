@@ -122,7 +122,7 @@ export async function recipientsFor(tx: Db, c: string, e: DomainEvent)
     case "approval.closed": return approvalRecipients(tx, c, e);
     case "leave.requested":
     case "leave.decided": return leaveRecipients(tx, c, e);
-    case "pay-run.approved": return to(await payRunUsers(tx, c, e.payRunId),
+    case "pay-run.signed-off": return to(await payRunUsers(tx, c, e.payRunId),
       { kind: "payslip-available", vars: { period: period(e.period) },
         link: { routeId: "listMyPayslips", id: null } });
     case "pay-run.attention": return to(await ofRoles(tx, c,

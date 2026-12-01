@@ -1,0 +1,118 @@
+/**
+ * The optional features that the Setup switches turn on: the project
+ * management module, the revenue forecast, the demo connectors, the three
+ * C4 features (single sign-on, webhooks, notices by e-mail and chat) and
+ * the three B8 features (directory sync, chat and messaging notices,
+ * signature providers). The navigation registry and the section views
+ * have no state in hand (they take only a role, an area id or a section
+ * name), so the switch slice writes the current switches here whenever
+ * they change, and `featureAreaOn`, `featureSectionOn` read them.
+ * Writing the same value twice is harmless (as talentx/switch/mirror.ts).
+ * OFF by default.
+ */
+export type FeatureId = "projects" | "forecast" | "demo-connectors" |
+  "sso" | "webhooks" | "notices" | "directory-sync" | "notice-channels" |
+  "esign-provider";
+
+/** The three features the switch screen lists (`Switches.tsx`). */
+export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
+  "demo-connectors", "sso", "webhooks", "notices"];
+
+/** The three B8 features: each has its own Setup switch (see `Switch.tsx`). */
+export const B8_FEATURE_IDS: readonly FeatureId[] = ["directory-sync",
+  "notice-channels", "esign-provider"];
+
+export type FeatureOn = Record<FeatureId, boolean>;
+
+export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
+  "demo-connectors": false, sso: false, webhooks: false, notices: false,
+  "directory-sync": false, "notice-channels": false,
+  "esign-provider": false };
+
+let current: FeatureOn = { ...FEATURE_OFF };
+
+export function mirrorFeatures(on: FeatureOn): void {
+  current = { ...on };
+}
+
+/**
+ * The areas each feature owns (their areas.ts), by area id. A B8 feature's
+ * own Setup entry (`setup.<feature>`) is not listed here: it is where the
+ * switch is, so it stays listed while the feature is off.
+ */
+const AREA_OF = new Map<string, FeatureId>([
+  ["time.projects", "projects"],
+  ["time.project-resources", "projects"],
+  ["pay.forecast", "forecast"],
+  ["setup.demo-connectors", "demo-connectors"],
+  ["setup.sso", "sso"],
+  ["setup.hook-events", "webhooks"],
+  ["setup.hook-add", "webhooks"],
+  ["setup.directory-sync-run", "directory-sync"],
+  ["setup.directory-sync-log", "directory-sync"],
+  ["setup.notice-channels-log", "notice-channels"],
+  ["me.notice-channels", "notice-channels"],
+  ["people.esign-send", "esign-provider"],
+  ["people.esign-status", "esign-provider"],
+]);
+
+/** Area ids that start with a feature's name, for areas added later. */
+const PREFIX: readonly [string, FeatureId][] = [
+  ["projects", "projects"],
+  ["pay.forecast", "forecast"],
+  ["demo-connectors", "demo-connectors"],
+  ["sso", "sso"],
+  ["webhooks", "webhooks"],
+  ["notices", "notices"],
+];
+
+/**
+ * The sections each feature owns (their module.ts). A section's views are
+ * gated by `featureSectionOn`, except the feature's Setup route (below).
+ */
+const SECTION_OF = new Map<string, FeatureId>([
+  ["projects", "projects"],
+  ["forecast", "forecast"],
+  ["demo-connectors", "demo-connectors"],
+  ["directory-sync", "directory-sync"],
+  ["notice-channels", "notice-channels"],
+  ["esign-provider", "esign-provider"],
+]);
+
+/** The route rest that stays open while a feature is off: its switch. */
+const SETUP_REST = "setup";
+
+/** The feature an area belongs to, or null when no feature owns it. */
+export function featureOfArea(areaId: string): FeatureId | null {
+  const hit = AREA_OF.get(areaId);
+  if (hit !== undefined) return hit;
+  for (const [p, f] of PREFIX) {
+    if (areaId === p || areaId.startsWith(`${p}.`)) return f;
+  }
+  return null;
+}
+
+/** Areas that no feature owns are always on. */
+export function featureAreaOn(areaId: string): boolean {
+  const f = featureOfArea(areaId);
+  return f === null || current[f];
+}
+
+/**
+ * Sections that no feature owns are always on. A feature's section is off
+ * while its switch is off, for every route in it except its Setup route
+ * (`rest` starting with "setup"), so the switch can always be reached.
+ */
+export function featureSectionOn(section: string,
+  rest: readonly string[] = []): boolean {
+  const f = SECTION_OF.get(section);
+  if (f === undefined || current[f]) return true;
+  return rest[0] === SETUP_REST;
+}
+
+export const featureOn = (id: FeatureId): boolean => current[id];
+
+/** Tests: back to everything off. */
+export function resetFeatures(): void {
+  current = { ...FEATURE_OFF };
+}

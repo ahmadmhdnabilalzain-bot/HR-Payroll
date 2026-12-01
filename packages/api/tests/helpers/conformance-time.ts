@@ -1,5 +1,6 @@
 import type { Res } from "./test-app";
 import { deviceFlow } from "./conformance-devices";
+import { readerFlow } from "./conformance-reader";
 
 /** The conformance recorder: calls one route by id. */
 export type Hitter = (id: string, token: string | null,
@@ -222,4 +223,5 @@ export async function timeFlow(f: TimeFlowCtx): Promise<void> {
   await wfhData(f, await wfhOn(f));
   await wfhOff(f);
   await deviceFlow(f);
+  await readerFlow(f);
 }

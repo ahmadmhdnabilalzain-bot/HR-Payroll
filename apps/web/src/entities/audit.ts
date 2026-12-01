@@ -23,6 +23,11 @@ export function entitiesAudit(a: EntitiesAction, c: AuditCtx)
       setting("group-view", "Group view"),
       `${who} switched Group view ${a.on ? "on" : "off"}.`);
     case "ent-active": return null;
+    case "ent-scope": return make("setup.entity-scope", "setup",
+      setting(a.seat, `Seat ${a.seat}`),
+      a.entityId === null
+        ? `${who} lifted the entity limit on the ${a.seat} seat.`
+        : `${who} limited the ${a.seat} seat to ${nameOf(a.entityId)}.`);
     case "ent-rate-add": return make("pay.rate-added", "pay",
       { kind: "rate", id: pad("RT"), label: `Exchange rate ${pad("RT")}` },
       `${who} added a ${a.ccy} exchange rate dated ${a.date}.`);

@@ -84,7 +84,8 @@ export const ClaimStatus = z.enum(["draft", "submitted", "returned",
 export type ClaimStatus = z.infer<typeof ClaimStatus>;
 
 export const ClaimFlagCode = z.enum(["OVER_LIMIT", "POSSIBLE_DUPLICATE",
-  "DUPLICATE_RECEIPT", "VAT_WITHOUT_TRN", "FOREIGN_CURRENCY"]);
+  "DUPLICATE_RECEIPT", "VAT_WITHOUT_TRN", "FOREIGN_CURRENCY",
+  "distance-adjusted"]);
 export type ClaimFlagCode = z.infer<typeof ClaimFlagCode>;
 
 export const ClaimFlag = z.object({

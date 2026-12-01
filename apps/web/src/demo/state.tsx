@@ -1,5 +1,8 @@
+import { b6FromState, mirrorB6 } from "../b6/gate";
+import { mirrorFeatures } from "../feature-switch/mirror";
 import { mirrorTalent } from "../talentx/switch/mirror";
 import { mirrorHireplus } from "../hireplus/mirror";
+import { mirrorXtra } from "../engage/xtra/mirror";
 import {
   createContext,
   useContext,
@@ -224,6 +227,9 @@ export function DemoProvider(p: { source: DemoSource;
   usePersistStory(state);
   mirrorTalent(state.talentOn);
   mirrorHireplus(state.hireOn);
+  mirrorB6(b6FromState(state));
+  mirrorFeatures(state.featureOn);
+  mirrorXtra(state.xtraOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(

@@ -2,6 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { canSee, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
+import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { Exit } from "./exit/Exit";
 import { Files } from "./files/Files";
@@ -72,15 +73,10 @@ function Outside(p: { text: "notFound" | "notVisible" }) {
   const { t } = useLocale();
   return (
     <div className={s.page}>
-      <header className={s.header}>
-        <nav aria-label={t("shell.breadcrumb")} className={s.crumbs}>
-          <a href={hrefOf("people")}>{t("people.back")}</a>
-        </nav>
-        <h1 className={s.title}>{t(`people.${p.text}`)}</h1>
-        {p.text === "notVisible" && (
-          <p className={s.lead}>{t("people.notVisibleHint")}</p>
-        )}
-      </header>
+      <PageHead title={t(`people.${p.text}`)}
+        crumbs={[{ label: t("people.back"), href: hrefOf("people") }]}
+        lede={p.text === "notVisible" ? t("people.notVisibleHint")
+          : undefined} />
     </div>
   );
 }

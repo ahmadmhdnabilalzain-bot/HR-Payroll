@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { maySign, stateOf, type CoRequest } from "./state";
 import { daysWord, useWords } from "./words";
@@ -28,8 +29,7 @@ export function RequestList(p: { items: readonly CoRequest[];
   const nameOf = (id: string): string => data.people.person(id)?.name.en
     ?? id;
   const on = data.people.asOf;
-  if (p.items.length === 0) return <p className={s.quiet}>
-    {say("rq.none")}</p>;
+  if (p.items.length === 0) return <Empty title={say("rq.none")} />;
   return (
     <ul className={s.list} aria-label={say("rq.title")}>
       {p.items.map((r) => {
