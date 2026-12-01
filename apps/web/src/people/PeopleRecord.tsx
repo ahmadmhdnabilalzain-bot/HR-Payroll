@@ -6,6 +6,9 @@ import {
   personFor,
   requestRows,
 } from "../demo/time-off";
+import { benEnabled } from "../benefits/switch";
+import { PersonBenefits } from "../benefits/PersonBenefits";
+import { useBenWords } from "../benefits/words";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { AskField } from "../shell/AskField";
@@ -19,8 +22,10 @@ import { attentionIds } from "./attention";
 import { dayCountText } from "./words";
 import s from "./PeopleWorkspace.module.css";
 
-export type RecordTab = "overview" | "pay" | "time" | "documents";
-const TABS: RecordTab[] = ["overview", "pay", "time", "documents"];
+export type RecordTab = "overview" | "pay" | "time" | "documents" |
+  "benefits";
+const TABS: RecordTab[] = ["overview", "pay", "time", "documents",
+  "benefits"];
 
 /**
  * The chosen person's record beside the list: name and state, the
@@ -30,16 +35,23 @@ const TABS: RecordTab[] = ["overview", "pay", "time", "documents"];
 export function PeopleRecord(p: { id: string; tab: RecordTab;
   onTab(t: RecordTab): void; onHistory(): void }) {
   const { lang, t } = useLocale();
+  const w = useBenWords();
   const { data, state } = useDemo();
   const x = data.people.person(p.id);
   if (x === null) return null;
   const pay = canSeePay(data, state, x.id);
+  // Benefits show money, so the tab needs the switch and the right to
+  // see pay; only HR and the General manager may change them.
+  const benTab = benEnabled(state) && pay;
+  const canEdit = (state.role === "hr" || state.role === "gm") &&
+    !state.readOnly;
   const slip = pay ? data.people.payslip(x.id) : null;
   const balance = annualNow(data, state, x.id);
   const mine = requestRows(data, state).filter((r) => r.employeeId === x.id);
   const docs = data.documents().filter((d) => d.employeeId === x.id);
   const me = personFor(data, state.role) === x.id;
-  const tabs = TABS.filter((v) => v !== "pay" || pay);
+  const tabs = TABS.filter((v) => (v !== "pay" || pay) &&
+    (v !== "benefits" || benTab));
   const needs = attentionIds(data, state).has(x.id);
   return (
     <>
@@ -76,12 +88,15 @@ export function PeopleRecord(p: { id: string; tab: RecordTab;
         {tabs.map((v) => (
           <button key={v} type="button" role="tab" aria-selected={p.tab === v}
             className={s.tab} onClick={() => p.onTab(v)}>
-            {t(`people.wsTab_${v}`)}
+            {v === "benefits" ? w("tabBenefits") : t(`people.wsTab_${v}`)}
           </button>
         ))}
       </div>
       <div role="tabpanel" className={s.panel}>
         <Panel tab={p.tab} id={x.id} />
+        {p.tab === "benefits" && benTab && (
+          <PersonBenefits id={x.id} canEdit={canEdit} />
+        )}
         {p.tab === "time" && <Plain items={mine.map((r) => ({ id: r.id,
           text: `${formatDayMonth(r.startDate, lang)} – ` +
             `${formatDayMonth(r.endDate, lang)}, ${r.state}` }))}
