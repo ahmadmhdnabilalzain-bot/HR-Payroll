@@ -18,13 +18,14 @@ export function useDir() {
   const me = meOf(data, state);
   const role = state.role;
   const readOnly = state.readOnly;
-  const now = dirNow(data, state.dirLog);
+  const on = state.featureOn["directory-sync"];
+  const now = dirNow(data, state.dirLog, on);
   /** A step as a screen makes it: refused steps return the reason and
    * write nothing; an allowed step is logged with who and when. */
   const step = (s: DirStep): DirWhy | null => {
     const draft = { ...s, by: me, role, at: stampNow(data) } as DirDraft;
-    const why = whyNot(state.dirLog, draft);
-    if (why === null) dispatch({ type: "dir-log", event: draft });
+    const why = whyNot(state.dirLog, draft, on);
+    if (why === null) dispatch({ type: "dir-log", event: draft, on });
     return why;
   };
   return {

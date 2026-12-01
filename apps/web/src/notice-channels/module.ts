@@ -16,7 +16,8 @@ const TYPES = Object.fromEntries(NC_ACTIONS.map((t) => [t, true])) as
 /**
  * Chat and messaging notices (the notice channels): a company's notices
  * and sign-off requests go to two chat tools, a messaging app and SMS, all
- * Demo connectors. The company switch is OFF by default. Each person turns
+ * Demo connectors. The company switch is the shared feature switch (OFF by
+ * default, set on the Setup page). Each person turns
  * a connector on for their own address with a confirmation (HR cannot),
  * and turns it off at any time. A sign-off request can be answered from
  * the message (1 or 2), through the same chain rules as the on-screen step.

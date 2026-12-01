@@ -3,13 +3,14 @@ import { envelopeIdFor, demoProvider, type FallbackReason } from
 import type { AuditAddition } from "../demo/audit-state";
 import type { AuditCtx } from "../kernel/define";
 import { envelopeOf, stateOf, readsOf } from "./model";
-import { planSend, type EpAction } from "./state";
+import { planSend, SWITCH, type EpAction } from "./state";
 
 /**
  * The audit line for a step of the signature providers. Who did what,
  * for which document, with the route and the envelope. Never the text
  * of a document, a signer's details beyond the name, or a signed file's
- * content. Called with the state from before the action.
+ * content. Called with the state from before the action. The on or off
+ * line is the feature switch's own audit line, not this one.
  */
 const REASON: Record<FallbackReason, string> = {
   chosen: "the built-in way was chosen",
@@ -21,15 +22,8 @@ const REASON: Record<FallbackReason, string> = {
 export function epAudit(a: EpAction, c: AuditCtx): AuditAddition | null {
   const { make, who, s } = c;
   const e = a.event;
-  if (e.kind === "setting") {
-    return make("setup.esign-provider-setting", "setup",
-      { kind: "setting", id: "esign-provider",
-        label: "Signature providers" },
-      `${who} switched signature providers ${e.enabled ? "on" : "off"}. ` +
-      "Built-in signing stays the default and the fallback.");
-  }
   if (e.kind === "send") {
-    const p = planSend(s.epLog, s.nextEp, e);
+    const p = planSend(s.featureOn[SWITCH], s.nextEp, e);
     const subject = { kind: "document", id: e.docId, label: e.title };
     if (p.route === "provider") {
       const id = p.envelope?.envelopeId ?? envelopeIdFor(s.nextEp);

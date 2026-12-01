@@ -3,17 +3,11 @@ import type { EpEvent } from "./state";
 
 /**
  * Read-only views of the signature provider log. Nothing here writes.
- * The switch is off until a setting entry turns it on.
+ * The on or off switch is the feature switch, not part of this log.
  */
 export type SendEvent = Extract<EpEvent, { kind: "send" }>;
 export type ReadEvent = Extract<EpEvent, { kind: "read" }>;
 export type SignedEvent = Extract<EpEvent, { kind: "signed" }>;
-
-export function settingOf(log: readonly EpEvent[]): { enabled: boolean } {
-  let enabled = false;
-  for (const e of log) if (e.kind === "setting") enabled = e.enabled;
-  return { enabled };
-}
 
 /** Every send for one document, oldest first (none is removed). */
 export const sendsOf = (log: readonly EpEvent[], docId: string)

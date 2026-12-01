@@ -1,6 +1,6 @@
 /** Digital signature providers: the registry, sending and status. */
 export const esignProvider = {
-  // ---- registry and switch (Setup) ----
+  // ---- registry (Setup) ----
   setupTitle: "Signature providers",
   setupLede: "Documents can be signed through an outside signature " +
     "service. Built-in signing stays the default and the fallback.",
@@ -10,15 +10,8 @@ export const esignProvider = {
   connectorName: "Demo connector",
   providerNote: "The Demo connector reaches no signature service. " +
     "Envelopes, status and signed files are fictional.",
-  switchLabel: "Use signature providers",
-  switchOn: "On",
-  switchOff: "Off",
-  switchHelp: "Off is the default. With the switch off, every document " +
-    "is signed in the built-in way.",
   offLine: "Signature providers are off. Documents are signed in the " +
     "built-in way.",
-  toastOn: "Signature providers are on.",
-  toastOff: "Signature providers are off.",
   // ---- sending ----
   sendTitle: "Send for signature",
   sendLede: "Choose the route for each document and send it. A send that " +

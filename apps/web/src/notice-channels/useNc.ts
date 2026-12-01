@@ -16,7 +16,13 @@ import { CHAINS, nextStep, type Seat } from "../signoff/chain";
 import { meOf, stampNow } from "../signoff/helpers";
 import { stateOf } from "../leaveadv/model";
 import { mayOptIn, mayWork } from "./access";
-import { consentOf, settingOf, type NcDraft, type NcStep } from "./model";
+import {
+  companyOn,
+  consentOf,
+  settingOf,
+  type NcDraft,
+  type NcStep,
+} from "./model";
 import { replyOutcome, whyNot } from "./rules";
 
 /** The person who holds a seat, for a request. */
@@ -78,7 +84,7 @@ export function useNc() {
     data, state, lang, t, me, log, setting, who,
     work: mayWork(state),
     own: mayOptIn(state),
-    on: setting.on,
+    on: companyOn(state),
     add,
     why,
     reply,

@@ -8,6 +8,8 @@ import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -61,6 +63,24 @@ function routesFor(tenant: (typeof TENANTS)[number]):
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
+/** The routes of the B8 features, with every B8 switch on. */
+function routesOfB8(role: Seat): [string, string | null][] {
+  mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
+    B8_FEATURE_IDS.map((f) => [f, true])) } as typeof FEATURE_OFF);
+  try {
+    return routesOfNow(role, true);
+  } finally {
+    resetFeatures();
+  }
+}
+
+/** The B8 page prefix, and the file its routes are walked from. */
+const B8_FILE: [string, string][] = [
+  ["#/directory-sync", "b8-directory-sync"],
+  ["#/notice-channels", "b8-notice-channels"],
+  ["#/esign-provider", "b8-esign-provider"],
+];
+
 function routesOf(role: Seat, on = false): [string, string | null][] {
   if (on) mirrorTalent(ALL_ON);
   try {
@@ -223,14 +243,18 @@ describe("the route list the leak scan walks", () => {
     () => {
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
         const base = new Set(now[x.name] ?? []);
-        return [x.name, routesOf(x.seat, true).map(([h]) => h)
-          .filter((h) => !base.has(h))];
+        const talent = routesOf(x.seat, true).map(([h]) => h);
+        const b8 = routesOfB8(x.seat).map(([h]) => h);
+        return [x.name, [...talent, ...b8]
+          .filter((h, i, all) => all.indexOf(h) === i && !base.has(h))];
       }));
       const parts: Record<string, Record<string, string[]>> = {};
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
-          const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+          const b8 = B8_FILE.find(([p]) => h.startsWith(p));
+          const m = b8 !== undefined ? b8[1]
+            : h.startsWith("#/talent-devplan")
+              ? "talentx-devplan" : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
@@ -250,6 +274,8 @@ describe("the route list the leak scan walks", () => {
       }
       // The development plans must be walked with their switch on.
       expect(Object.keys(parts)).toContain("talentx-devplan");
+      // Each B8 feature's pages are walked with its switch on.
+      for (const [, m] of B8_FILE) expect(Object.keys(parts)).toContain(m);
     });
 
   it("each file is a module of the registry, or core", () => {

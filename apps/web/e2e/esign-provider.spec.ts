@@ -1,22 +1,26 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /* Signature providers (switched, off by default). Setup always opens;
- * HR turns the switch on, sends a document through the Demo signature
- * provider, and the status page shows the envelope and its certificate
- * record. Built-in signing stays the default and the fallback. */
+ * HR turns the switch on in its feature row, sends a document through the
+ * Demo signature provider, and the status page shows the envelope and its
+ * certificate record. Built-in signing stays the default and the fallback. */
 
 const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
-const SWITCH = /Use signature providers/;
+/** The feature row's On or Off button on the Setup page. */
+const row = (page: Page) =>
+  page.locator('[data-feature="esign-provider"]');
+const OFF_BUTTON = /: Off$/;
 
 async function switchOnAsHr(page: Page): Promise<void> {
   await page.goto("/");
   await go(page, "#/esign-provider/setup");
-  const sw = page.getByRole("switch", { name: SWITCH });
+  const sw = row(page).getByRole("button", { name: OFF_BUTTON });
   await sw.click();
-  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await expect(row(page).getByRole("button", { name: /: On$/ }))
+    .toHaveAttribute("aria-pressed", "true");
 }
 
 test("off: send and status show the not-on page, setup still opens",
@@ -29,8 +33,8 @@ test("off: send and status show the not-on page, setup still opens",
     }
     await go(page, "#/esign-provider/setup");
     await expect(h1(page)).toHaveText("Signature providers");
-    await expect(page.getByRole("switch", { name: SWITCH }))
-      .toHaveAttribute("aria-checked", "false");
+    await expect(row(page).getByRole("button", { name: OFF_BUTTON }))
+      .toHaveAttribute("aria-pressed", "false");
   });
 
 test("HR turns the switch on", async ({ page }) => {

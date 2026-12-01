@@ -4,7 +4,7 @@ import type { esignProvider as en } from "../en/esignProvider";
 import type { ArOf } from "../types";
 
 export const esignProvider: ArOf<typeof en> = {
-  // ---- registry and switch (Setup) ----
+  // ---- registry (Setup) ----
   setupTitle: "مزودو التوقيع",
   setupLede: "يمكن توقيع المستندات عبر خدمة توقيع خارجية. يبقى التوقيع " +
     "المدمج هو الخيار الافتراضي والبديل.",
@@ -14,14 +14,7 @@ export const esignProvider: ArOf<typeof en> = {
   connectorName: "موصل تجريبي",
   providerNote: "لا يتصل الموصل التجريبي بأي خدمة توقيع. الأظرف والحالات " +
     "والملفات الموقعة خيالية.",
-  switchLabel: "استخدام مزودي التوقيع",
-  switchOn: "مفعّل",
-  switchOff: "متوقف",
-  switchHelp: "الوضع المتوقف هو الافتراضي. عند الإيقاف يُوقَّع كل مستند " +
-    "بالطريقة المدمجة.",
   offLine: "مزودو التوقيع متوقفون. تُوقَّع المستندات بالطريقة المدمجة.",
-  toastOn: "مزودو التوقيع مفعّلون.",
-  toastOff: "مزودو التوقيع متوقفون.",
   // ---- sending ----
   sendTitle: "إرسال للتوقيع",
   sendLede: "اختر المسار لكل مستند ثم أرسله. الإرسال الذي لا يمكن إتمامه " +

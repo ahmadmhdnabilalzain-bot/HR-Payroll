@@ -3,15 +3,16 @@ import {
   type DirDraft,
   type DirEvent,
 } from "@payroll/engine";
-import { openRunOf, runOf, settingOf } from "./model";
+import { openRunOf, runOf } from "./model";
 
 /**
  * The rules of directory sync, as plain functions. A step that breaks
  * one is refused and leaves the log as it was, so no line is written
  * for it. Codes are stable; the words live in the i18n file.
  *
- * - HR and the General manager turn the switch on, set the mapping and
- *   prepare a preview. IT alone signs off, declines and applies.
+ * - The switch is the feature switch, passed in as `on`. HR and the
+ *   General manager set the connector and the mapping and prepare a
+ *   preview. IT alone signs off, declines and applies.
  * - Nothing applies without a sign-off, a dry run is never signed off
  *   or applied, and only one preview may wait at a time.
  */
@@ -25,10 +26,10 @@ export const canEdit = (role: string): boolean =>
 
 export const canSignOff = (role: string): boolean => role === "it";
 
-/** The reason a step may not be added, or null when it may. */
-export function whyNot(log: readonly DirEvent[], e: DirDraft)
+/** The reason a step may not be added, or null when it may. `on` is the
+ * feature switch: a step that needs the switch on is refused while off. */
+export function whyNot(log: readonly DirEvent[], e: DirDraft, on: boolean)
   : DirWhy | null {
-  const on = settingOf(log).on;
   switch (e.kind) {
     case "setting":
     case "mapping":

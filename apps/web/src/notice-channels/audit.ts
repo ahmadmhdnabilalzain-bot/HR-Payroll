@@ -7,7 +7,7 @@ import type { AuditAddition } from "../demo/audit-state";
 import type { AuditCtx } from "../kernel/define";
 import { leaveAdvAudit } from "../leaveadv/audit";
 import type { LeaveAdvAction } from "../leaveadv/state";
-import { settingOf, deliveries } from "./model";
+import { deliveries } from "./model";
 import { replyOutcome } from "./rules";
 import type { NcAction } from "./state";
 
@@ -26,16 +26,11 @@ export function ncAudit(a: NcAction, c: AuditCtx): AuditAddition | null {
     ({ kind: "employee", id, label: name(id), personId: id });
   const chan = (id: NcChannelId): string => NC_CHANNELS[id].name;
   switch (e.kind) {
-    case "setting": {
-      const was = settingOf(s.noticeChannels.log);
-      return make("setup.notice-channels-setting", "setup",
-        { kind: "setting", id: "notice-channels",
-          label: "Chat and messaging notices" },
-        `${who} saved the chat and messaging notices: switch ` +
-        `${e.setting.on ? "on" : "off"}` +
-        `${was.on === e.setting.on ? "" : " (changed)"}, ${NC_KINDS.length}` +
-        " kinds routed. Nothing is sent to anyone.");
-    }
+    case "setting": return make("setup.notice-channels-setting", "setup",
+      { kind: "setting", id: "notice-channels",
+        label: "Chat and messaging notices" },
+      `${who} saved the chat and messaging notice routing and quiet ` +
+      `hours: ${NC_KINDS.length} kinds routed. Nothing is sent to anyone.`);
     case "optin": return make("people.notice-opt-in-started", "people",
       person(e.employee), `${who} asked to receive notices on ` +
       `${chan(e.channel)} at their own address. It waits for their ` +

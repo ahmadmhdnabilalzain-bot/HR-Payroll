@@ -25,6 +25,7 @@ import {
   type Seat,
 } from "../signoff/chain";
 import {
+  companyOn,
   consentOf,
   dueOf,
   latestRequest,
@@ -74,6 +75,7 @@ export function whyNotRequest(s: NcHost, id: string, employee: string,
 export function whyNot(s: NcHost, e: NcDraft, seq: number): NcCode | null {
   const log = s.noticeChannels.log;
   const setting = settingOf(log);
+  const on = companyOn(s);
   const staff = !s.readOnly && (s.role === "hr" || s.role === "gm");
   switch (e.kind) {
     case "setting":
@@ -87,7 +89,7 @@ export function whyNot(s: NcHost, e: NcDraft, seq: number): NcCode | null {
     case "optin": {
       const c = consentOf(log, e.employee, e.channel);
       return whyNotOptin({ by: e.by, employee: e.employee,
-        channel: e.channel, address: e.address, companyOn: setting.on,
+        channel: e.channel, address: e.address, companyOn: on,
         state: c.state });
     }
     case "confirm": {
@@ -101,12 +103,12 @@ export function whyNot(s: NcHost, e: NcDraft, seq: number): NcCode | null {
         consentOf(log, e.employee, e.channel).state);
     case "quiet":
       if (e.by !== e.employee) return "NC_NOT_YOURS";
-      if (!setting.on) return "NC_OFF";
+      if (!on) return "NC_OFF";
       return e.window === null || validQuiet(e.window) ? null
         : "NC_QUIET_FORMAT";
     case "send": {
       if (!staff) return "NC_ROLE";
-      if (!setting.on) return "NC_OFF";
+      if (!on) return "NC_OFF";
       const c = consentOf(log, e.employee, e.channel);
       if (c.state !== "on") return "NC_NOT_OPTED_IN";
       const route = whyNotRoute(setting.routes, e.mkind, e.channel);
@@ -153,7 +155,7 @@ export function replyOutcome(s: NcHost, employee: string,
   const none = { code: null as NcCode | null, step: null, subject: null,
     ref: "", leave: null };
   const log = s.noticeChannels.log;
-  if (!settingOf(log).on) return { ...none, code: "NC_OFF" };
+  if (!companyOn(s)) return { ...none, code: "NC_OFF" };
   const parsed = parseReply(text);
   if (!parsed.ok) return { ...none, code: parsed.code };
   const req = latestRequest(log, employee, channel);

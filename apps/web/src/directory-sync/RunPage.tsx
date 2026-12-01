@@ -10,7 +10,6 @@ import { Page } from "../ledger/bits";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import l from "../ledger/ledger.module.css";
-import { DirSwitch } from "./DirSwitch";
 import { type DirStep, runRef, type RunView } from "./model";
 import { useDir, type DirUse } from "./useDir";
 import type { DirWhy } from "./rules";
@@ -116,7 +115,6 @@ export function RunPage() {
     <Page>
       <PageHead title={tk("directorySync.runTitle")}
         lede={tk("directorySync.runLede")} />
-      <DirSwitch />
       {!on ? (
         <section className={l.card}>
           <p className={l.note}>{tk("directorySync.offLine")}</p>

@@ -15,9 +15,9 @@ import { ar } from "../../src/i18n/ar";
 import { en } from "../../src/i18n/en";
 import { AREAS } from "../../src/notice-channels/areas";
 import {
+  companyOn,
   consentOf,
   deliveries,
-  settingOf,
   type NcDraft,
 } from "../../src/notice-channels/model";
 import { whyNot } from "../../src/notice-channels/rules";
@@ -43,8 +43,10 @@ const act = (s: DemoState, e: NcDraft) => {
 const run = (s: DemoState, es: NcDraft[]): DemoState =>
   es.reduce((x, e) => act(x, e).next, s);
 
-const switchOn = (by = hr): NcDraft => ({ kind: "setting", by, on: NOW,
-  setting: { ...NC_DEFAULT_SETTING, on: true } });
+/** HR (or the General manager) flips the shared company switch on. */
+const switchOn = (s: DemoState, by = hr,
+  role: DemoState["role"] = "hr"): DemoState => reduce(s, { type:
+  "feature-switch", feature: "notice-channels", on: true, by, role, at: NOW });
 const optin = (who: string, channel: NcChannelId, address: string,
   by = who): NcDraft => ({ kind: "optin", by, on: NOW, employee: who,
   channel, address });
@@ -74,21 +76,31 @@ const HR_DONE = [{ by: hr, on: "2026-11-21T09:00" }, null, null];
 
 describe("the switch is off by default", () => {
   it("starts off, with nothing sent", () => {
-    expect(settingOf(INITIAL.noticeChannels.log).on).toBe(false);
+    expect(companyOn(INITIAL)).toBe(false);
     expect(whyNot(INITIAL, send(emp, "sms-demo", "test-notice"), 1))
       .toBe("NC_OFF");
   });
 
-  it("HR turns it on; an employee cannot", () => {
-    expect(act(INITIAL, switchOn(hr)).next.noticeChannels.log.length).toBe(1);
-    const staff = { ...INITIAL,
-      role: "employee" as DemoState["role"] };
-    expect(act(staff, switchOn(emp)).line).toBeNull();
+  it("HR turns it on on the shared switch; an employee cannot", () => {
+    expect(switchOn(INITIAL).featureOn["notice-channels"]).toBe(true);
+    expect(switchOn(INITIAL, emp, "employee").featureOn["notice-channels"])
+      .toBe(false);
+  });
+
+  it("reads the company on-state from featureOn, not from the log", () => {
+    expect(companyOn(switchOn(INITIAL))).toBe(true);
+    // Saving routing and quiet hours writes no switch of its own.
+    const saved = act(INITIAL, { kind: "setting", by: hr, on: NOW,
+      setting: { routes: NC_DEFAULT_SETTING.routes,
+        quiet: NC_DEFAULT_SETTING.quiet } }).next;
+    expect(companyOn(saved)).toBe(false);
+    expect(whyNot(saved, send(emp, "sms-demo", "test-notice"), 2))
+      .toBe("NC_OFF");
   });
 });
 
 describe("each person turns on their own connector", () => {
-  const s0 = run(INITIAL, [switchOn()]);
+  const s0 = switchOn(INITIAL);
 
   it("HR cannot turn a connector on for someone else", () => {
     expect(whyNot(s0, optin(emp, "chat-tool-a", CHAT, hr), 2))
@@ -115,7 +127,7 @@ describe("each person turns on their own connector", () => {
 });
 
 describe("sending is refused unless the rules allow it", () => {
-  const s0 = run(INITIAL, [switchOn()]);
+  const s0 = switchOn(INITIAL);
 
   it("refuses a person who has not turned the connector on", () => {
     expect(whyNot(s0, send(emp, "sms-demo", "test-notice"), 2))
@@ -142,7 +154,7 @@ describe("sending is refused unless the rules allow it", () => {
 });
 
 describe("quiet hours hold a notice and release it when due", () => {
-  const s0 = run(INITIAL, [switchOn(),
+  const s0 = run(switchOn(INITIAL), [
     optin(emp, "messaging-app-demo", PHONE),
     confirm(emp, "messaging-app-demo", "0042")]);
 
@@ -167,7 +179,7 @@ describe("quiet hours hold a notice and release it when due", () => {
 
 describe("a sign-off request is answered from the message", () => {
   const base = withItem(HR_DONE);
-  const s0 = run(base, [switchOn(),
+  const s0 = run(switchOn(base), [
     optin(fin, "chat-tool-a", CHAT.replace("0010", "0026")),
     confirm(fin, "chat-tool-a", "0026"),
     optin(gm, "chat-tool-a", "CH-0001"), confirm(gm, "chat-tool-a", "0001")]);

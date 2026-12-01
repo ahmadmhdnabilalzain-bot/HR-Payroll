@@ -130,6 +130,30 @@ async function switchOnFeatures(page: Page): Promise<void> {
   await expect(row).toContainText("On");
 }
 
+/**
+ * Turns the three B8 features on, each from its own Setup page (the
+ * shared feature row; its button reads "<name>: Off" until switched on).
+ * The walk of `leak-routes.s` then reaches their pages.
+ */
+const B8_SETUP: readonly [string, string][] = [
+  ["directory-sync", "#/directory-sync/setup"],
+  ["notice-channels", "#/notice-channels/setup"],
+  ["esign-provider", "#/esign-provider/setup"],
+];
+
+async function switchOnB8(page: Page): Promise<void> {
+  for (const [feature, hash] of B8_SETUP) {
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    const row = page.locator(`[data-feature="${feature}"]`);
+    await expect(row).toBeVisible();
+    const pressed = row.locator("button[aria-pressed]");
+    if ((await pressed.getAttribute("aria-pressed")) !== "true") {
+      await pressed.click();
+    }
+    await expect(pressed).toHaveAttribute("aria-pressed", "true");
+  }
+}
+
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
   const who = ROLE_NAME[role] ?? seatMenuName(role);
@@ -169,6 +193,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnB8(page);
     await pickRole(page, role);
   }
   const bad: string[] = [];
@@ -241,6 +266,7 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnB8(page);
     await pickRole(page, role);
   }
   for (const hash of walkFor(role, tenant)) {

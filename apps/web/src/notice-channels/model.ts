@@ -15,14 +15,17 @@ import {
   type NcSetting,
 } from "@payroll/engine";
 import type { LeaveAdvSlice } from "../leaveadv/model";
+import type { FeatureSwitchSlice } from "../feature-switch/state";
 import type { Seat } from "../signoff/chain";
 
 /**
  * The notice channels' own log (append only). It holds the company's
- * setting, each person's consent per connector, quiet hours, every
- * notice with where it stands, and each reply. Nothing here is an
- * amount, a payslip, a password or a full phone number: a notice is its
- * kind, its reference, who it was for (last four digits) and its state.
+ * routes and quiet hours, each person's consent per connector, their own
+ * quiet hours, every notice with where it stands, and each reply. The
+ * company switch is NOT here: it is the shared feature switch. Nothing
+ * here is an amount, a payslip, a password or a full phone number: a
+ * notice is its kind, its reference, who it was for (last four digits)
+ * and its state.
  */
 
 interface Base {
@@ -33,8 +36,11 @@ interface Base {
   on: string;
 }
 
+/** The company's routes and quiet hours (its switch is the feature's). */
+export type NcRouting = Omit<NcSetting, "on">;
+
 export type NcEvent = Base & (
-  | { kind: "setting"; setting: NcSetting }
+  | { kind: "setting"; setting: NcRouting }
   | { kind: "optin"; employee: string; channel: NcChannelId;
     address: string }
   | { kind: "confirm"; employee: string; channel: NcChannelId;
@@ -84,13 +90,20 @@ export interface NcSlice {
 export type NcSend = Extract<NcEvent, { kind: "send" }>;
 
 /** The session fields the rules read (the store carries them). */
-export type NcHost = NcSlice & LeaveAdvSlice & { role: string;
+export type NcHost = NcSlice & LeaveAdvSlice &
+  Pick<FeatureSwitchSlice, "featureOn"> & { role: string;
   readOnly: boolean };
 
 // ---- what the log says ----------------------------------------------
 
-export const settingOf = (log: readonly NcEvent[]): NcSetting => {
-  let s = NC_DEFAULT_SETTING;
+/** The company's switch: the shared feature switch, read from the store. */
+export const companyOn = (s: Pick<NcHost, "featureOn">): boolean =>
+  s.featureOn["notice-channels"];
+
+/** The company's routes and quiet hours from the log, or the defaults. */
+export const settingOf = (log: readonly NcEvent[]): NcRouting => {
+  let s: NcRouting = { routes: NC_DEFAULT_SETTING.routes,
+    quiet: NC_DEFAULT_SETTING.quiet };
   for (const e of log) if (e.kind === "setting") s = e.setting;
   return s;
 };

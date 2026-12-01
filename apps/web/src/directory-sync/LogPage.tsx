@@ -1,11 +1,10 @@
-import type { DirEvent } from "@payroll/engine";
+import { DIR_CONNECTOR_LABELS, type DirEvent } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import { Page } from "../ledger/bits";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import l from "../ledger/ledger.module.css";
-import { DirSwitch } from "./DirSwitch";
 import { runRef } from "./model";
 import { useDir, type DirUse } from "./useDir";
 
@@ -14,7 +13,7 @@ function describe(o: DirUse, e: DirEvent): { what: string; detail: string } {
   const { tk } = o;
   switch (e.kind) {
     case "setting": return { what: tk("directorySync.what.setting"),
-      detail: tk(e.on ? "directorySync.onWord" : "directorySync.offWord") };
+      detail: DIR_CONNECTOR_LABELS[e.connector] };
     case "mapping": return { what: tk("directorySync.what.mapping"),
       detail: "" };
     case "prepare": return { what: tk("directorySync.what.prepare"),
@@ -48,7 +47,6 @@ export function LogPage() {
     <Page>
       <PageHead title={tk("directorySync.logTitle")}
         lede={tk("directorySync.logLede")} />
-      <DirSwitch />
       {!o.now.setting.on ? (
         <section className={l.card}>
           <p className={l.note}>{tk("directorySync.offLine")}</p>

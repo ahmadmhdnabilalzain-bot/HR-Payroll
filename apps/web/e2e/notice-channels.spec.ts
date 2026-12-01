@@ -15,12 +15,16 @@ const asRole = async (page: Page, role: RegExp): Promise<void> => {
 };
 const CHAT = /Chat tool A/;
 
+/** The company switch is the shared Setup row (FeatureRow). */
+const ncRow = (page: Page) =>
+  page.locator('[data-feature="notice-channels"]');
+
 async function switchOnAsHr(page: Page): Promise<void> {
   await page.goto("/");
   await go(page, "#/notice-channels/setup");
-  const sw = page.getByTestId("nc-switch");
-  await sw.click();
-  await expect(sw).toBeChecked();
+  await ncRow(page).getByRole("button", { name: /: Off$/ }).click();
+  await expect(ncRow(page).getByRole("button", { name: /: On$/ }))
+    .toBeVisible();
 }
 
 /** The employee opts in to a connector on their own page, and confirms. */
@@ -53,7 +57,8 @@ test("off: the log and mine routes show the not-on page", async ({ page }) => {
 
 test("HR turns the company switch on", async ({ page }) => {
   await switchOnAsHr(page);
-  await expect(page.getByTestId("nc-switch")).toBeChecked();
+  await expect(ncRow(page).getByRole("button", { name: /: On$/ }))
+    .toBeVisible();
   await go(page, "#/notice-channels/log");
   await expect(h1(page)).not.toContainText("is not on for your company");
 });

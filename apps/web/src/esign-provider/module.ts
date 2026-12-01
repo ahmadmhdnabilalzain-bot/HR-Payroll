@@ -21,7 +21,8 @@ const TYPES = Object.fromEntries(EP_ACTIONS.map((t) => [t, true])) as
 /**
  * Digital signature providers (the outside signature service): one
  * port with a Demo signature provider, switched off until HR turns it
- * on. Built-in signing stays the default and the fallback. Pages:
+ * on in the feature switch (`featureOn["esign-provider"]`). Built-in
+ * signing stays the default and the fallback. Pages:
  * `#/esign-provider/setup` (the registry and the switch),
  * `/send` (send a document) and `/status` (each document's envelope).
  */

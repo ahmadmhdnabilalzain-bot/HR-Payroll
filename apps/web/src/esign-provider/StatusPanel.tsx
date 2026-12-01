@@ -63,7 +63,7 @@ export function StatusPanel({ docId }: { docId: string }) {
       text: data.esign.text(doc), choice: "provider" as const,
       signers: doc.signers.map((x) => ({ order: x.order, name: x.name,
         role: x.role })) };
-    const p = planSend(log, state.nextEp, step);
+    const p = planSend(enabled, state.nextEp, step);
     add(step);
     toast.show(p.envelope !== null
       ? t("esignProvider.sentToast", { id: p.envelope.envelopeId })

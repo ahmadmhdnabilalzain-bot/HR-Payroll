@@ -1,3 +1,8 @@
 {
-  "switched": ["directory-sync", "notice-channels", "esign-provider"]
+  "switched": [
+    "b8-switches",
+    "directory-sync",
+    "esign-provider",
+    "notice-channels"
+  ]
 }

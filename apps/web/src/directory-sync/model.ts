@@ -43,19 +43,26 @@ export type DirStep = DistOmit<DirDraft, "by" | "role" | "at">;
 type Ev<K extends DirEvent["kind"]> = Extract<DirEvent, { kind: K }>;
 
 export interface DirSetting {
+  /** The Setup switch: the feature switch's state, never a log line. */
   on: boolean;
   connector: DirConnectorId;
 }
 
-/** Off until someone in HR turns it on. */
-export function settingOf(log: readonly DirEvent[]): DirSetting {
-  let out: DirSetting = { on: false, connector: "directory-a" };
+/** The connector HR chose last, from the log. The default until then. */
+export function chosenConnectorOf(log: readonly DirEvent[])
+  : DirConnectorId {
+  let out: DirConnectorId = "directory-a";
   for (const e of log) {
-    if (e.kind === "setting") {
-      out = { on: e.on, connector: e.connector };
-    }
+    if (e.kind === "setting") out = e.connector;
   }
   return out;
+}
+
+/** The switch (`on`, read from the feature switch by the caller) and the
+ * connector. Pure: nothing about `on` is read from the log. */
+export function settingOf(log: readonly DirEvent[], on: boolean)
+  : DirSetting {
+  return { on, connector: chosenConnectorOf(log) };
 }
 
 export interface DirMapping {
@@ -153,9 +160,11 @@ export interface DirNow {
 }
 
 /** The directory and HR after every applied line, and the preview of
- * what is still left to do. Pure: the same log gives the same answer. */
-export function dirNow(d: DemoData, log: readonly DirEvent[]): DirNow {
-  const setting = settingOf(log);
+ * what is still left to do. Pure: the same log and switch give the same
+ * answer. `on` is the feature switch (`featureOn["directory-sync"]`). */
+export function dirNow(d: DemoData, log: readonly DirEvent[],
+  on: boolean): DirNow {
+  const setting = settingOf(log, on);
   const mapping = mappingOf(log);
   const base = hrBase(d);
   const dir = connectorOf(setting.connector).list(base);

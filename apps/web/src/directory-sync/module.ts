@@ -17,9 +17,9 @@ const TYPES = Object.fromEntries(DIR_ACTIONS.map((t) => [t, true])) as
 /**
  * Directory sync (P1): keeps people and groups in step with the bank's
  * directory, through one connector interface with two Demo connectors.
- * Off by default. A preview is prepared by HR, signed off by IT, and
- * only then applied. Nothing is ever deleted; a leaver's account is
- * proposed for disable, never disabled on its own.
+ * Off by default (the feature switch). A preview is prepared by HR,
+ * signed off by IT, and only then applied. Nothing is ever deleted; a
+ * leaver's account is proposed for disable, never disabled on its own.
  * Pages: `#/directory-sync/setup`, `/run` and `/log`.
  */
 export default defineModule({

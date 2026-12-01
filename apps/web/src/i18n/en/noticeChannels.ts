@@ -9,11 +9,6 @@ export const noticeChannels = {
     "app or SMS. Every connector here is a Demo connector: nothing reaches " +
     "anyone.",
   switchTitle: "Switch",
-  switchOn: "Chat and messaging notices are on",
-  switchOff: "Chat and messaging notices are off",
-  switchHelp: "Off by default. While it is off, nothing goes out, whatever " +
-    "each person has turned on.",
-  switchSaved: "Switch saved. Nothing is sent to anyone.",
   demoLine: "Demo connectors only: nothing is sent to anyone.",
   hrCannot: "HR cannot turn a connector on for anyone. Each person turns it " +
     "on for their own address, after a confirmation, and can turn it off at " +

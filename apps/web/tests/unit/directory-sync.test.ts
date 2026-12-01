@@ -36,9 +36,10 @@ const HR: HrRecord[] = [
 ];
 
 const at = "2026-12-01T09:30:00";
-const stepOf = (e: DirStep, role: string): DirAction => ({
+/** A step as the screen sends it: `on` is the feature switch. */
+const stepOf = (e: DirStep, role: string, on = true): DirAction => ({
   type: "dir-log",
-  event: { ...e, by: "emp-1", role, at } as DirDraft });
+  event: { ...e, by: "emp-1", role, at } as DirDraft, on });
 
 const base = (): DirSlice => ({ ...DIR_INITIAL });
 
@@ -49,11 +50,14 @@ function previewOf() {
 }
 
 describe("the Setup switch", () => {
-  it("is off until HR turns it on", () => {
-    expect(settingOf([]).on).toBe(false);
+  it("is the feature switch: read from its state, not from the log", () => {
+    expect(settingOf([], false).on).toBe(false);
+    expect(settingOf([], true).on).toBe(true);
+    // a line that says "on" does not turn the switch on
     const s = reduceDir(base(), stepOf({ kind: "setting", on: true,
-      connector: "directory-a" }, "hr"));
-    expect(settingOf(s.dirLog).on).toBe(true);
+      connector: "directory-b" }, "hr", false));
+    expect(settingOf(s.dirLog, false).on).toBe(false);
+    expect(settingOf(s.dirLog, false).connector).toBe("directory-b");
   });
 
   it("refuses a preview while it is off, and logs nothing", () => {
@@ -61,14 +65,14 @@ describe("the Setup switch", () => {
     const plan = previewOf();
     const e = { kind: "prepare" as const, connector: "directory-a" as const,
       dryRun: false, plan, by: "emp-1", role: "hr", at };
-    expect(whyNot(s.dirLog, e)).toBe("DIR_OFF");
-    expect(reduceDir(s, { type: "dir-log", event: e })).toBe(s);
+    expect(whyNot(s.dirLog, e, false)).toBe("DIR_OFF");
+    expect(whyNot(s.dirLog, e, true)).toBe(null);
+    expect(reduceDir(s, { type: "dir-log", event: e, on: false })).toBe(s);
   });
 });
 
 describe("the two-step sign-off", () => {
-  const on = (): DirSlice => reduceDir(base(), stepOf({ kind:
-    "setting", on: true, connector: "directory-a" }, "hr"));
+  const on = (): DirSlice => base();
 
   it("prepares, then IT signs off, then IT applies the same writes", () => {
     let s = on();
@@ -76,14 +80,14 @@ describe("the two-step sign-off", () => {
     s = reduceDir(s, stepOf({ kind: "prepare", connector: "directory-a",
       dryRun: false, plan }, "hr"));
     expect(runsOf(s.dirLog)[0]?.status).toBe("prepared");
-    s = reduceDir(s, stepOf({ kind: "signoff", run: 2 }, "it"));
+    s = reduceDir(s, stepOf({ kind: "signoff", run: 1 }, "it"));
     expect(runsOf(s.dirLog)[0]?.status).toBe("signed-off");
     const writes = writesOfPlan(plan);
     const result = connectorOf("directory-a").write(writes);
-    s = reduceDir(s, stepOf({ kind: "apply", run: 2, writes, result },
+    s = reduceDir(s, stepOf({ kind: "apply", run: 1, writes, result },
       "it"));
     expect(runsOf(s.dirLog)[0]?.status).toBe("applied");
-    expect(s.dirLog.map((e) => e.seq)).toEqual([1, 2, 3, 4]);
+    expect(s.dirLog.map((e) => e.seq)).toEqual([1, 2, 3]);
   });
 
   it("refuses an apply with no sign-off", () => {
@@ -93,28 +97,28 @@ describe("the two-step sign-off", () => {
       dryRun: false, plan }, "hr"));
     const writes = writesOfPlan(plan);
     const result = connectorOf("directory-a").write(writes);
-    const e = { kind: "apply" as const, run: 2, writes, result, by: "x",
+    const e = { kind: "apply" as const, run: 1, writes, result, by: "x",
       role: "it", at };
-    expect(whyNot(s.dirLog, e)).toBe("DIR_NOT_SIGNED");
+    expect(whyNot(s.dirLog, e, true)).toBe("DIR_NOT_SIGNED");
   });
 
   it("refuses a sign-off from HR (IT alone signs off)", () => {
     let s = on();
     s = reduceDir(s, stepOf({ kind: "prepare", connector: "directory-a",
       dryRun: false, plan: previewOf() }, "hr"));
-    const e = { kind: "signoff" as const, run: 2, by: "x", role: "hr",
+    const e = { kind: "signoff" as const, run: 1, by: "x", role: "hr",
       at };
-    expect(whyNot(s.dirLog, e)).toBe("DIR_ROLE");
+    expect(whyNot(s.dirLog, e, true)).toBe("DIR_ROLE");
   });
 
   it("refuses an apply whose writes differ from the signed plan", () => {
     let s = on();
     s = reduceDir(s, stepOf({ kind: "prepare", connector: "directory-a",
       dryRun: false, plan: previewOf() }, "hr"));
-    s = reduceDir(s, stepOf({ kind: "signoff", run: 2 }, "it"));
-    const e = { kind: "apply" as const, run: 2, writes: [], result:
+    s = reduceDir(s, stepOf({ kind: "signoff", run: 1 }, "it"));
+    const e = { kind: "apply" as const, run: 1, writes: [], result:
       connectorOf("directory-a").write([]), by: "x", role: "it", at };
-    expect(whyNot(s.dirLog, e)).toBe("DIR_WRITES_MISMATCH");
+    expect(whyNot(s.dirLog, e, true)).toBe("DIR_WRITES_MISMATCH");
   });
 
   it("keeps a dry run as a preview only: never signed off or applied",
@@ -122,9 +126,9 @@ describe("the two-step sign-off", () => {
       const s = reduceDir(on(), stepOf({ kind: "prepare", connector:
         "directory-a", dryRun: true, plan: previewOf() }, "hr"));
       expect(runsOf(s.dirLog)[0]?.status).toBe("dry-run");
-      const e = { kind: "signoff" as const, run: 2, by: "x", role: "it",
+      const e = { kind: "signoff" as const, run: 1, by: "x", role: "it",
         at };
-      expect(whyNot(s.dirLog, e)).toBe("DIR_DRY_RUN");
+      expect(whyNot(s.dirLog, e, true)).toBe("DIR_DRY_RUN");
     });
 
   it("lets only one preview wait at a time", () => {
@@ -132,7 +136,7 @@ describe("the two-step sign-off", () => {
       "directory-a", dryRun: false, plan: previewOf() }, "hr"));
     const e = { kind: "prepare" as const, connector: "directory-a" as
       const, dryRun: false, plan: previewOf(), by: "x", role: "hr", at };
-    expect(whyNot(s.dirLog, e)).toBe("DIR_RUN_OPEN");
+    expect(whyNot(s.dirLog, e, true)).toBe("DIR_RUN_OPEN");
   });
 });
 

@@ -20,7 +20,8 @@ import l from "../ledger/ledger.module.css";
 import { hrefOf } from "../demo/route";
 import { type DirMapping, mappingOf } from "./model";
 import { useDir } from "./useDir";
-import { DirSwitch } from "./DirSwitch";
+import { FeatureRow } from "../feature-switch/FeatureRow";
+import fs from "../feature-switch/switch.module.css";
 import type { DirWhy } from "./rules";
 import { WHY_KEY } from "./why";
 
@@ -30,7 +31,8 @@ const GROUP_IDS = [...Object.keys(DIR_DEFAULT_GROUP_SEATS),
   "zarqan-grp-pilot"];
 
 /**
- * `#/directory-sync/setup`: the Setup switch (off by default), the two
+ * `#/directory-sync/setup`: the Setup switch (the feature switch, off by
+ * default), the two
  * Demo connectors, the attribute mapping, the group-to-seat map and the
  * conflict rules. Nothing here reads a directory or changes a record:
  * the switch and the choices are logged, and a run does the rest.
@@ -61,7 +63,14 @@ export function SetupPage() {
     <Page>
       <PageHead title={tk("directorySync.title")}
         lede={tk("directorySync.lede")} />
-      <DirSwitch />
+      <section className={l.card} aria-label={tk("directorySync.switch")}>
+        <ul className={fs.list}>
+          <FeatureRow feature="directory-sync" />
+        </ul>
+        <p className={l.note}>{tk("directorySync.switchHelp")}</p>
+        <p className={l.note}>{tk("directorySync.demoNote")}</p>
+        {!edit && <p className={l.note}>{tk("directorySync.readOnly")}</p>}
+      </section>
       <section className={l.card} aria-label={tk("directorySync.connectors")}>
         <h2 className={l.h2}>{tk("directorySync.connectors")}</h2>
         <p className={l.note}>{tk("directorySync.connectorsHelp")}</p>

@@ -9,7 +9,7 @@ import type { Area } from "../nav/types";
 export const AREAS: readonly Area[] = [
   { id: "setup.esign-provider", section: "setup", group: "data",
     label: { en: "Signature providers", ar: "مزودو التوقيع" },
-    status: "live", archetype: "custom", roles: ["hr", "gm"],
+    status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "esign-provider", rest: ["setup"] },
     keywords: "e-signature signature provider demo connector outside " +
       "service switch fallback built-in signing registry" },

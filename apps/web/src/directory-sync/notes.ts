@@ -5,7 +5,7 @@ import { personFor } from "../demo/time-off";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { createT } from "../i18n/t";
-import { dirNow, settingOf } from "./model";
+import { dirNow } from "./model";
 
 /**
  * HR's flags from directory sync: a directory account that is off while
@@ -16,8 +16,9 @@ const en = createT("en");
 const ar = createT("ar");
 
 function flagged(d: DemoData, s: DemoState) {
-  if (s.role !== "hr" || !settingOf(s.dirLog).on) return [];
-  return dirNow(d, s.dirLog).plan.flags.filter((f) =>
+  const on = s.featureOn["directory-sync"];
+  if (s.role !== "hr" || !on) return [];
+  return dirNow(d, s.dirLog, on).plan.flags.filter((f) =>
     f.kind === "disabled-but-active");
 }
 

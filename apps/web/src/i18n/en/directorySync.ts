@@ -9,7 +9,6 @@ export const directorySync = {
   lede: "Keep people and groups in step with the company directory. " +
     "Nothing changes until IT signs off the preview.",
   switch: "Directory sync setup switch",
-  switchLabel: "Directory sync is on",
   switchHelp: "Off by default. While it is off, nothing is read, " +
     "previewed or changed.",
   demoNote: "Demo connectors only: fictional directory traffic. Nothing " +
@@ -115,14 +114,12 @@ export const directorySync = {
   logLede: "Every switch, mapping, preview, sign-off and apply is a line " +
     "here. Lines are never changed or removed.",
   logNone: "Nothing has been logged yet.",
-  "what.setting": "Switch",
+  "what.setting": "Connector",
   "what.mapping": "Mapping and rules saved",
   "what.prepare": "Preview prepared",
   "what.signoff": "Signed off",
   "what.decline": "Declined",
   "what.apply": "Applied",
-  onWord: "on",
-  offWord: "off",
   "msg.prepared": "Preview prepared. Nothing is applied from it without " +
     "IT sign-off.",
   "msg.signedOff": "Signed off by IT. Apply is now open to IT.",

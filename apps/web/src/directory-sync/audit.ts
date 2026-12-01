@@ -22,8 +22,7 @@ export function dirAudit(a: DirAction, c: AuditCtx): AuditAddition | null {
     `disable, ${p.conflicts} conflicts, ${p.flags} flags`;
   switch (e.kind) {
     case "setting": return make("setup.directory-sync-setting", "setup",
-      subject, `${who} turned directory sync ${e.on ? "on" : "off"} ` +
-        `(${e.connector}). The switch alone changes no record.`);
+      subject, `${who} chose the ${e.connector} connector.`);
     case "mapping": return make("setup.directory-sync-mapping", "setup",
       subject, `${who} saved the attribute mapping, the group to seat ` +
         "map and the conflict rules.");

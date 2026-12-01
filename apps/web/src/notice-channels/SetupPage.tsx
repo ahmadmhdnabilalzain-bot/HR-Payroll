@@ -8,9 +8,9 @@ import {
   type NcKind,
   type NcQuiet,
   type NcRoutes,
-  type NcSetting,
 } from "@payroll/engine";
 import { useState } from "react";
+import { FeatureRow } from "../feature-switch/FeatureRow";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
@@ -18,7 +18,7 @@ import { useToast } from "../ui/Toast";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
 import l from "../ledger/ledger.module.css";
-import { onOn, type NcStep } from "./model";
+import { onOn, type NcRouting, type NcStep } from "./model";
 import { chKey, helpKey, kindKey, seatKey, whyKey } from "./keys";
 import { holderOf, nextSeatOf, paramsFor, useNc } from "./useNc";
 import x from "./notice.module.css";
@@ -28,11 +28,12 @@ const TIMES: readonly string[] = Array.from({ length: 48 }, (_, i) =>
   `${i % 2 === 0 ? "00" : "30"}`);
 
 /**
- * `#/notice-channels/setup`: the company's switch (OFF by default), the
- * routing table and the company's quiet hours; then two demo sends, a
- * notice to someone who turned on the connector it goes to, and a
- * sign-off request to the person whose turn a waiting leave advance is.
- * Nothing is sent to anyone: every connector here is a Demo connector.
+ * `#/notice-channels/setup`: the company's switch (the shared Setup
+ * switch, OFF by default), the routing table and the company's quiet
+ * hours; then two demo sends, a notice to someone who turned on the
+ * connector it goes to, and a sign-off request to the person whose turn a
+ * waiting leave advance is. Nothing is sent to anyone: every connector
+ * here is a Demo connector.
  */
 export function SetupPage() {
   const o = useNc();
@@ -46,20 +47,15 @@ export function SetupPage() {
   const [itemId, setItemId] = useState("");
   if (!o.work) return <Outside />;
 
-  const saveSetting = (next: NcSetting): boolean => {
+  const saveSetting = (next: NcRouting): boolean => {
     const why = o.why({ kind: "setting", setting: next });
     setError(why);
     if (why !== null) return false;
     o.add({ kind: "setting", setting: next });
     return true;
   };
-  const toggle = (): void => {
-    if (saveSetting({ ...setting, on: !setting.on })) {
-      toast.show(t("noticeChannels.switchSaved"));
-    }
-  };
   const saveRouting = (): void => {
-    if (saveSetting({ on: setting.on, routes, quiet })) {
+    if (saveSetting({ routes, quiet })) {
       toast.show(t("noticeChannels.saved"));
     }
   };
@@ -109,19 +105,15 @@ export function SetupPage() {
         lede={t("noticeChannels.lede")} />
       <section className={l.card} aria-label={t("noticeChannels.switchTitle")}>
         <h2 className={l.h2}>{t("noticeChannels.switchTitle")}</h2>
-        <label className={x.switchRow}>
-          <input type="checkbox" role="switch" checked={setting.on}
-            onChange={toggle} data-testid="nc-switch" />
-          <span>{setting.on ? t("noticeChannels.switchOn")
-            : t("noticeChannels.switchOff")}</span>
-        </label>
-        <p className={l.note}>{t("noticeChannels.switchHelp")}</p>
+        <ul className={l.list}>
+          <FeatureRow feature="notice-channels" />
+        </ul>
         <p className={l.note}>{t("noticeChannels.demoLine")}</p>
         <p className={l.note}>{t("noticeChannels.hrCannot")}</p>
         {error !== null && <p className={l.alert} role="alert">
           {t(whyKey(error))}</p>}
       </section>
-      {!setting.on ? <p className={l.note}>{t("noticeChannels.off")}</p> : (
+      {!o.on ? <p className={l.note}>{t("noticeChannels.off")}</p> : (
         <>
           <section className={l.card}
             aria-label={t("noticeChannels.connectors")}>

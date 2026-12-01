@@ -1,12 +1,14 @@
+import { FeatureRow } from "../feature-switch/FeatureRow";
 import { Outside } from "../shell/Outside";
 import { PageFoot, PageHead } from "../ui/templates";
-import { canSee, SwitchRow, useEp } from "./Parts";
+import { canSee, useEp } from "./Parts";
 import css from "./esignProvider.module.css";
 
 /**
  * `#/esign-provider/setup`: the provider registry and the switch. The
  * Demo signature provider is listed as a Demo connector: it reaches no
- * service. The switch is off until HR or the General manager turns it on.
+ * service. The switch is the shared feature row, off until HR or the
+ * General manager turns it on.
  */
 export function SetupPage() {
   const { t, state } = useEp();
@@ -30,7 +32,9 @@ export function SetupPage() {
           </li>
         </ul>
       </section>
-      <SwitchRow />
+      <ul className={css.list}>
+        <FeatureRow feature="esign-provider" />
+      </ul>
       <PageFoot />
     </div>
   );
