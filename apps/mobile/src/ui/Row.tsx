@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { View } from "react-native";
 import { MIN_TARGET, space } from "../theme/tokens";
 import { useTheme } from "../theme/useTheme";
-import { Glyph } from "./Glyph";
+import { Icon } from "./Icon";
 import { Pressy } from "./Pressy";
 import { Text } from "./Text";
 
@@ -33,7 +33,7 @@ export function Row(p: RowProps) {
       </View>
       {p.trailing}
       {p.onPress === undefined ? null
-        : <Glyph name="chevron" size={16} color={colors.textFaint} />}
+        : <Icon name="chevron" size={16} color={colors.textFaint} />}
     </View>
   );
   if (p.onPress === undefined) {

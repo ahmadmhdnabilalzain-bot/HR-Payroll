@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useT } from "../i18n/LocaleContext";
 import { GUTTER, MIN_TARGET, space } from "../theme/tokens";
 import { useTheme } from "../theme/useTheme";
-import { Glyph } from "./Glyph";
+import { Icon } from "./Icon";
 import { Pressy } from "./Pressy";
 import { Text } from "./Text";
 
@@ -16,6 +16,8 @@ export interface ScreenProps {
   headerEnd?: ReactNode;
   /** False for screens that scroll their own list. */
   scroll?: boolean;
+  /** Content below the scroll area, inside the safe area (a tab bar). */
+  bottom?: ReactNode;
   children: ReactNode;
 }
 
@@ -33,7 +35,7 @@ export function Screen(p: ScreenProps) {
           <Pressy label={t("common.back")} onPress={p.onBack}
             style={{ justifyContent: "center", alignItems: "center" }}>
             <View style={{ transform: [{ scaleX: -1 }] }}>
-              <Glyph name="chevron" size={20} />
+              <Icon name="chevron" size={20} />
             </View>
           </Pressy>
         )}
@@ -47,6 +49,7 @@ export function Screen(p: ScreenProps) {
       ) : (
         <ScrollView contentContainerStyle={inner}>{p.children}</ScrollView>
       )}
+      {p.bottom}
     </SafeAreaView>
   );
 }

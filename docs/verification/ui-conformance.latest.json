@@ -662,12 +662,17 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No run yet.\"",
+    "\"No run yet.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -2572,6 +2577,29 @@
   "threw": null
  },
  {
+  "key": "#/feature-switches",
+  "hash": "#/feature-switches",
+  "seat": "hr",
+  "rank": 0,
+  "module": "feature-switch",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/fleet/fines",
   "hash": "#/fleet/fines",
   "seat": "hr",
@@ -2647,6 +2675,29 @@
   "rank": 0,
   "module": "fleet",
   "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/forecast",
+  "hash": "#/forecast",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -5483,29 +5534,6 @@
    "rows": true,
    "flat": true,
    "empty": true,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/mileage/setup",
-  "hash": "#/mileage/setup",
-  "seat": "hr",
-  "rank": 0,
-  "module": "mileage",
-  "area": "Other",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -8833,6 +8861,29 @@
  {
   "key": "#/pro/:id",
   "hash": "#/pro/c1-92d3ku",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/projects/pj-credit",
+  "hash": "#/projects/pj-credit",
   "seat": "hr",
   "rank": 0,
   "module": "core",
@@ -13863,52 +13914,6 @@
   "seat": "it",
   "rank": 12,
   "module": "monitor",
-  "area": "Other",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/readers",
-  "hash": "#/readers",
-  "seat": "it",
-  "rank": 12,
-  "module": "readersync",
-  "area": "Other",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/readers/runs",
-  "hash": "#/readers/runs",
-  "seat": "it",
-  "rank": 12,
-  "module": "readersync",
   "area": "Other",
   "checks": {
    "head": true,

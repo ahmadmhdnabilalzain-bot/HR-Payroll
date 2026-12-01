@@ -1,5 +1,6 @@
 import { GROUP_EMPLOYEES, entityOf } from "./data";
 import { placeOf } from "./pay";
+import { scopeOf } from "./state";
 import {
   MAIN_ENTITY,
   type Bi,
@@ -30,8 +31,25 @@ export interface DirEntry {
 export interface Seat {
   role: string;
   readOnly: boolean;
-  entities: Pick<EntitiesState, "groupView" | "moves">;
+  /** The seat's grants: a limited seat is found by these. */
+  seatGrants?: readonly string[];
+  entities: Pick<EntitiesState, "groupView" | "moves"> &
+    Partial<Pick<EntitiesState, "scopes">>;
 }
+
+/** The one entity a seat is limited to, or null for the whole group. */
+export const scopedTo = (s: Seat): string | null => scopeOf({
+  role: s.role, seatGrants: s.seatGrants ?? [],
+  entities: { scopes: s.entities.scopes ?? {} } });
+
+/** May this seat see a group person's name, chats and figures: the
+ * whole group for an unlimited seat, only its own entity when limited. */
+export const mayReachGroupPerson = (s: Seat, id: string, date: string)
+  : boolean => {
+  const scope = scopedTo(s);
+  if (scope === null || groupPerson(id) === undefined) return true;
+  return entityOfPerson(s.entities, id, date)?.id === scope;
+};
 
 export const isGroupId = (id: string): boolean => id.startsWith("grp-");
 
@@ -62,8 +80,11 @@ export const mayStartAcross = (s: Seat): boolean =>
   s.entities.groupView && !s.readOnly && s.role !== "it";
 
 /** The people the viewer may start a chat with across entities. */
-export const directoryFor = (s: Seat, date: string): DirEntry[] =>
-  mayStartAcross(s) ? groupDirectory(s.entities, date) : [];
+export const directoryFor = (s: Seat, date: string): DirEntry[] => {
+  if (!mayStartAcross(s)) return [];
+  return groupDirectory(s.entities, date).filter((e) =>
+    mayReachGroupPerson(s, e.id, date));
+};
 
 export type Scope = "all" | "mine" | "other";
 

@@ -1,9 +1,17 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
-import { leakRoutes } from "./leak-routes";
+import { leakRoutes, leakRoutesOn } from "./leak-routes";
+import { settleRoute } from "./leak-settle";
+import { grantSeatKeys, seatMenuName } from "./seat-menu";
 
 const routes = leakRoutes();
+const routesOn = leakRoutesOn();
+/** The walk for the bank: the default routes, then the switched-on ones. */
+const walkFor = (role: Role, tenant: Tenant | null): string[] => [
+  ...(tenantRoutes(tenant)[role] ?? []),
+  ...(tenant === null ? routesOn[role] ?? [] : []),
+];
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
   tenant === null ? routes : leakRoutes(tenant);
 
@@ -19,14 +27,17 @@ const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
  * `?tenant=elnilein`): their own people and pay, and the
  * routes of modules they do not have (which must answer "not on for
  * your company", never a figure). The tenant passes use the five core
- * seats; the bank's pass keeps all fourteen.
+ * seats; the bank's pass keeps all eighteen (the fourteen seats and the
+ * four sales and service desk seats).
  */
-const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
+const NAMED = ["hr", "gm", "manager", "employee", "it", "finance_officer",
   "accountant", "pro_coordinator", "office_admin", "compliance_officer",
-  "fleet_manager", "recruiter", "branch_manager",
-  "auditor_readonly"] as const;
-type Role = (typeof ROLES)[number];
-const ROLE_NAME: Record<Role, RegExp> = {
+  "fleet_manager", "recruiter", "branch_manager", "auditor_readonly"];
+/** Every seat the route lists name beyond those: a seat a module brings
+ * is walked with no edit here (e2e/seat-menu.ts). */
+const ROLES: readonly string[] = [...NAMED, ...grantSeatKeys()];
+type Role = string;
+const ROLE_NAME: Record<string, RegExp> = {
   hr: /^HR manager/, gm: /^General manager/, manager: /^Team manager/,
   employee: /^Employee/, it: /^IT manager/,
   finance_officer: /^Finance officer/, accountant: /^Accountant/,
@@ -103,9 +114,67 @@ async function openExplains(page: Page): Promise<string[]> {
   return out;
 }
 
+/**
+ * Turns the development plans switch on as HR (the switch is in the
+ * demo state, so it holds for every seat after it). Idempotent: a switch
+ * that is already on is left alone.
+ */
+async function switchOnFeatures(page: Page): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/talent-extras"; });
+  const row = page.locator('[data-feature="devplan"]');
+  await expect(row).toBeVisible();
+  if (!(await row.getByRole("button", { name: "Switch on" }).count())) {
+    return;
+  }
+  await row.getByRole("button", { name: "Switch on" }).click();
+  await expect(row).toContainText("On");
+}
+
+/**
+ * Turns the four B6 time switches on as HR, each on its own page (they
+ * are off by default; the walk then reads the switched-on routes in
+ * e2e/leak-routes.s/b6.json). Idempotent: a switch already on is left.
+ */
+async function switchOnB6(page: Page): Promise<void> {
+  // Sign in as HR here: the switches are HR's, whatever seat the walk is on.
+  await pickRole(page, "hr");
+  const go = async (hash: string): Promise<void> => {
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.getByRole("heading", { level: 1 }).first().waitFor();
+  };
+  await go("#/readers");
+  const rs = page.getByRole("button", {
+    name: "Switch on biometric reader sync", exact: true });
+  if (await rs.count()) await rs.click();
+  await go("#/trail/setup");
+  const lt = page.getByRole("button", { name: "Switch on", exact: true });
+  if (await lt.count()) await lt.first().click();
+  await go("#/streaks/setup");
+  for (const name of ["Attendance streaks and badges", "Team leaderboard"]) {
+    const sw = page.getByRole("button", { name, exact: true });
+    if ((await sw.getAttribute("aria-pressed")) !== "true") await sw.click();
+  }
+  await go("#/mileage/setup");
+  const mc = page.getByLabel("Mileage claims from distance");
+  if (!(await mc.isChecked())) {
+    // A money field is read-only while amounts are hidden: show them to
+    // type the rate. The walk's next sign-in hides them again.
+    const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })
+      .first();
+    if ((await hide.getAttribute("aria-pressed")) === "true") {
+      await hide.click();
+    }
+    await page.getByLabel("Rate per kilometre (AED)").fill("0.50");
+    await mc.check();
+    await page.getByRole("button", { name: "Save as a new version" }).click();
+    await expect(page.getByText(/Version \d+, saved/)).toBeVisible();
+  }
+}
+
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
-  await page.getByRole("menuitemradio", { name: ROLE_NAME[role] }).first()
+  const who = ROLE_NAME[role] ?? seatMenuName(role);
+  await page.getByRole("menuitemradio", { name: who }).first()
     .click({ timeout: 5000 });
   const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })
     .first();
@@ -138,14 +207,20 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
   await pickRole(page, role);
+  if (tenant === null) {
+    await pickRole(page, "hr");
+    await switchOnFeatures(page);
+    await switchOnB6(page);
+    await pickRole(page, role);
+  }
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  for (const hash of walkFor(role, tenant)) {
     if (process.env["LEAK_OUT"]) appendFileSync(
       `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
     await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.waitForTimeout(120);
+    await settleRoute(page, hash);
     bad.push(...await leaks(page, `${at} ${hash}`));
     await hoverCharts(page);
     bad.push(...await leaks(page, `${at} ${hash} (hover)`));
@@ -205,9 +280,15 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  if (tenant === null) {
+    await pickRole(page, "hr");
+    await switchOnFeatures(page);
+    await switchOnB6(page);
+    await pickRole(page, role);
+  }
+  for (const hash of walkFor(role, tenant)) {
     await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.waitForTimeout(120);
+    await settleRoute(page, hash);
     if (process.env["LEAK_OUT"]) appendFileSync(
       `${process.env["LEAK_OUT"]}${tag(tenant)}.actprog`,
       `${Date.now()} ${hash}\n`);

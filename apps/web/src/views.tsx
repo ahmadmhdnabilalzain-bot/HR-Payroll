@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Section } from "./demo/state";
+import { featureSectionOn } from "./feature-switch/mirror";
 import { lazyRecord } from "./kernel/lazy";
 import { registry } from "./kernel/registry";
 import { ui, type ViewProps } from "./kernel/ui";
@@ -23,7 +24,8 @@ export type { ViewProps };
 function guarded(section: string, View: ComponentType<ViewProps>)
   : ComponentType<ViewProps> {
   function Guarded(p: ViewProps) {
-    if (sectionOn(section) && b6SectionOn(section)) {
+    if (sectionOn(section) && b6SectionOn(section) &&
+      featureSectionOn(section)) {
       return <View {...p} />;
     }
     const m = registry().ownerOf("section", section) ?? section;
