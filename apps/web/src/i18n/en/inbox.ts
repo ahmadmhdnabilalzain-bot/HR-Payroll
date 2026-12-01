@@ -69,10 +69,6 @@ export const inbox = {
   myTasks: "My tasks",
   todayAtWork: "Today at work",
   teamTodayEmpty: "No one reports to you.",
-  teamAtWork: "At work",
-  teamOnLeave: "On leave",
-  teamAway: "Away",
-  teamNoRecord: "No record",
 };
 
 declare module "../types" {

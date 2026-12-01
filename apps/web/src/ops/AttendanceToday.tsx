@@ -19,6 +19,7 @@ import {
 import {
   exceptionsToday,
   presenceRows,
+  rosterIds,
   type ExceptionKind,
   type Presence,
 } from "./model";
@@ -62,7 +63,7 @@ export function AttendanceToday() {
   const deptOf = (id: string) => data.people.person(id)?.department[who
     .lang] ?? "";
   const clock = useClockOverlay();
-  const all = presenceRows(t, who.visible, clock.live);
+  const all = presenceRows(data, state, rosterIds(data, state, who.visible));
   const rows = all.filter((r) => dept === "all" ||
     data.people.person(r.id)?.departmentId === dept);
   const shown = rows.filter((r) => only === null || r.presence === only);

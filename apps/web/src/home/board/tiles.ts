@@ -30,7 +30,8 @@ import { payStage } from "../payStage";
 import { signOffTasks } from "../waiting";
 import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
-import { teamTodayRows } from "../inbox/team-today";
+import { teamTodayRows, teamWordEn } from "../inbox/team-today";
+import { isInOffice } from "../../clock/team-status";
 import { quietMoments } from "../../ux/people/support";
 import { B, fill, plural } from "./words";
 
@@ -533,15 +534,15 @@ export function budgetTile(c: Ctx): Tile {
 
 export function myTeamTile(c: Ctx): Tile {
   const rows = teamTodayRows(c.d, c.s);
-  const out = rows.filter((r) => r.status !== "present");
+  const out = rows.filter((r) => !isInOffice(r.status));
   const first = out[0];
   return { id: "my-team", title: B.myTeam,
     count: rows.length - out.length,
-    unit: fill(B.ofAtWork, { n: rows.length }),
-    status: out.some((r) => r.status !== "leave") ? "action"
+    unit: fill(B.ofIn, { n: rows.length }),
+    status: out.some((r) => r.status !== "on-leave") ? "action"
       : out.length > 0 ? "watch" : "ok",
     worst: first === undefined ? B.everyoneIn
-      : `${first.name}: ${first.statusText}`, facts: [],
+      : `${first.name}: ${teamWordEn(first)}`, facts: [],
     worstHref: first === undefined ? null : personHref(first.employeeId),
     href: link(c, "time.today"), link: B.openToday, due: null };
 }

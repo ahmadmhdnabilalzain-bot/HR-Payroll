@@ -33,6 +33,13 @@ export function adaptClock(c: DemoCompany): ClockData {
     noticeReview: NOTICE_REVIEW, questions: NOTICE_QUESTIONS,
     notice: (days, mode) => clockNotice(c.company.name, days, mode),
     shift: (id, date) => clockShift(c, id, date),
+    attendance: (id, date) => {
+      const day = c.attendance.find((a) => a.employeeId === id &&
+        a.date === date);
+      if (day === undefined) return null;
+      return { state: day.status, clockIn: day.clockIn === null ? null
+        : day.clockIn.slice(11, 16) };
+    },
     startsNotIn: (id) => {
       const e = emp(id);
       return e !== undefined && startsNotIn(e);

@@ -1,14 +1,10 @@
 import { useDemo } from "../demo/state";
-import type { LiveOf } from "../ops/model";
-import { alertsToday, liveRow, type ClockAlert } from "./model";
+import { alertsToday, type ClockAlert } from "./model";
 
-/** What the Time boards read: today's rows as the clock has them, and
- * the clock's alerts. Both are empty for a role that may not read them. */
-export function useClockOverlay(): { live: LiveOf;
+/** The Time boards' clock alerts. Empty for a role that may not read
+ * them. Statuses on the screens come from clock/team-status.ts. */
+export function useClockOverlay(): {
   alerts(people: readonly string[]): ClockAlert[] } {
   const { data, state } = useDemo();
-  return {
-    live: (id) => liveRow(data, state, id),
-    alerts: (people) => alertsToday(data, state, people),
-  };
+  return { alerts: (people) => alertsToday(data, state, people) };
 }

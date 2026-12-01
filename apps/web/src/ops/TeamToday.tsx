@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useClockOverlay } from "../clock/overlay";
 import { waitingList } from "../demo/approvals";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -9,7 +8,12 @@ import b from "../ui/button.module.css";
 import { FilterList } from "../ui/templates";
 import { useTimeData, useWho } from "../time/shared";
 import { daysFrom } from "../tasks/model";
-import { tasksOf, teamToday, type PersonToday } from "./model";
+import {
+  rosterIds,
+  tasksOf,
+  teamToday,
+  type PersonToday,
+} from "./model";
 import { deadlineText, dueOf, ItemLink, shiftWords } from "./parts";
 import {
   AssignSheet,
@@ -69,8 +73,8 @@ export function TeamToday(p: { rest: string[] }) {
   const who = useWho();
   const { data, state } = useDemo();
   const [assign, setAssign] = useState<{ to?: string } | null>(null);
-  const clock = useClockOverlay();
-  const all = teamToday(t, state, who.visible, clock.live);
+  const all = teamToday(t, data, state, rosterIds(data, state,
+    who.visible));
   const d = useDepts(all.map((r) => r.id));
   const rows = all.filter((r) => d.keep(r.id));
   const back = hrefOf("time-off", "team-today");
@@ -88,6 +92,8 @@ export function TeamToday(p: { rest: string[] }) {
     r.presence === "late").length;
   const late = rows.filter((r) => r.presence === "late");
   const absent = rows.filter((r) => r.presence === "absent");
+  const notRecorded = rows.filter((r) => r.presence === "not-yet");
+  const onLeave = rows.filter((r) => r.presence === "leave");
   const tomorrow = rows.filter((r) => {
     const row = t.schedule.rows.find((x) => x.employeeId === r.id);
     const c = row?.cells.find((x) => daysFrom(t.asOf, x.date) === 1);
@@ -124,6 +130,7 @@ export function TeamToday(p: { rest: string[] }) {
               <StatTile label={tr("swOkrOps.opsTeamHeadcount")}
                 value={rows.length} icon={Users} href={attendanceLink} />
               <StatTile label={tr("swOkrOps.opsTeamAttendance")}
+                sub={tr("swOkrOps.opsTeamShareOf", { n: rows.length })}
                 value={rows.length === 0 ? "0%"
                   : `${Math.round(inNow * 100 / rows.length)}%`}
                 icon={UserRound} href={attendanceLink} />
@@ -145,9 +152,12 @@ export function TeamToday(p: { rest: string[] }) {
                   title={tr("swOkrOps.opsTeamNow")} />
                 <div className={k.cardBody}>
                   <p>{tr("swOkrOps.opsTeamNowCounts", { in: inNow,
-                    late: late.length, absent: absent.length })}</p>
+                    late: late.length, leave: onLeave.length,
+                    notRecorded: notRecorded.length,
+                    absent: absent.length })}</p>
                   <p className={k.muted}>{tr("swOkrOps.opsTeamLateAbsent",
-                    { late: names(late), absent: names(absent) })}</p>
+                    { late: names(late), notRecorded: names(notRecorded),
+                      absent: names(absent) })}</p>
                 </div>
               </Card>
               <Card pad="md" className={k.half} href={attendanceLink}>

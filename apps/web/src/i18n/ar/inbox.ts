@@ -79,10 +79,6 @@ export const inbox: ArOf<typeof en> = {
   myTasks: "مهامي",
   todayAtWork: "اليوم في العمل",
   teamTodayEmpty: "لا أحد يتبعك.",
-  teamAtWork: "في العمل",
-  teamOnLeave: "في إجازة",
-  teamAway: "غائب",
-  teamNoRecord: "لا سجل",
 };
 
 declare module "../types" {

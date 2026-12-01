@@ -5,8 +5,15 @@ import type {
   TimeData,
   WorkTaskRow,
 } from "../demo/data/time-types";
+import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import type { SwapAsk } from "../demo/tasks-state";
+import {
+  directReportIds,
+  teamStatuses,
+  type TeamStatus,
+} from "../clock/team-status";
+import { personFor } from "../demo/time-off";
 import {
   isDone,
   PHASE_ORDER,
@@ -91,12 +98,6 @@ export const swappable = (c: ScheduleCellRow, asOf: string): boolean =>
 export type Presence = "present" | "late" | "absent" | "leave" |
   "remote" | "not-yet";
 
-/** The attendance-log overlay (clock/model.ts): a person's live row, or null
- * when the seeded record stands. */
-export type LiveOf = (id: string) => { presence: "present" | "late" |
-  "absent" | "not-yet"; clockIn: string | null; lateMinutes: number } |
-  null;
-
 export interface PresenceRow {
   id: string;
   presence: Presence;
@@ -104,31 +105,21 @@ export interface PresenceRow {
   lateMinutes: number;
 }
 
-const minutes = (hm: string): number => Number(hm.slice(0, 2)) * 60 +
-  Number(hm.slice(3, 5));
+const PRESENCE_OF: Record<TeamStatus, Presence> = { in: "present",
+  late: "late", "on-leave": "leave", "not-recorded": "not-yet",
+  absent: "absent" };
 
 /**
- * Everyone on the payroll today, as the clocks have it. Late is past
- * the sample grace after 08:00. No record and no leave is absent.
- * Remote is from the work-from-home rule (Fridays only), so none today.
+ * The rows the Attendance and Team screens show, for the given people.
+ * Each status comes from the one team definition (clock/team-status.ts),
+ * so these rows and the Home card cannot disagree. Remote is from the
+ * work-from-home rule (Fridays only), so none today.
  */
-export function presenceRows(t: TimeData, visible: Set<string>,
-  live?: LiveOf): PresenceRow[] {
-  return t.activeToday.filter((id) => visible.has(id)).map((id) => {
-    const l = live?.(id) ?? null;
-    if (l !== null) return { id, presence: l.presence, clockIn: l.clockIn,
-      lateMinutes: l.lateMinutes };
-    const day = t.days.find((d) => d.employeeId === id &&
-      d.date === t.asOf);
-    const late = day?.clockIn == null ? 0
-      : Math.max(0, minutes(day.clockIn) - 480);
-    const presence: Presence = day === undefined ? "absent"
-      : day.state === "leave" ? "leave"
-        : day.state === "absent-unpaid" ? "absent"
-          : late > t.lateGraceMinutes ? "late" : "present";
-    return { id, presence, clockIn: day?.clockIn ?? null,
-      lateMinutes: late };
-  });
+export function presenceRows(d: DemoData, s: DemoState,
+  ids: readonly string[]): PresenceRow[] {
+  return teamStatuses(d, s, ids).map((m) => ({ id: m.id,
+    presence: PRESENCE_OF[m.status], clockIn: m.clockIn,
+    lateMinutes: m.lateMinutes }));
 }
 
 export type ExceptionKind = "late" | "absent" | "missing" | "overtime" |
@@ -239,13 +230,21 @@ export interface PersonToday {
   next: TaskView | null;
 }
 
+/** The people an operations screen lists. A manager sees their direct
+ * reports (the manager is not one of them); HR and the GM see everyone
+ * they may see in Time. */
+export function rosterIds(d: DemoData, s: DemoState,
+  visible: ReadonlySet<string>): string[] {
+  return s.role === "manager" ? directReportIds(d, personFor(d, "manager"))
+    : [...visible];
+}
+
 /** Per person today: status, shift, tasks and the next deadline. */
-export function teamToday(t: TimeData, s: Pick<DemoState, "tasksMade" |
-  "tasksDone" | "swapsMade" | "swapDecided">, visible: Set<string>,
-  live?: LiveOf): PersonToday[] {
+export function teamToday(t: TimeData, d: DemoData, s: DemoState,
+  ids: readonly string[]): PersonToday[] {
   const rows = scheduleRows(t, s);
-  const tasks = tasksOf(t, s, visible);
-  return presenceRows(t, visible, live).map((p) => {
+  const tasks = tasksOf(t, s, new Set(ids));
+  return presenceRows(d, s, ids).map((p) => {
     const mine = tasks.filter((x) => x.assigneeId === p.id);
     const open = mine.filter((x) => x.phase !== "done");
     return { id: p.id, presence: p.presence, clockIn: p.clockIn,

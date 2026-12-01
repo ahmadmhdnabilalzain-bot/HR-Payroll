@@ -1,17 +1,19 @@
-import type { TeamTodayRow } from "../../demo/data/home-types";
+import type { MessageKey } from "../../i18n/t";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { teamTodayRows } from "./team-today";
-import type { MessageKey } from "../../i18n/t";
+import type { TeamStatus } from "../../clock/team-status";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { LinkItem } from "../../ui/RowLink";
+import { teamTodayRows, type HomeTeamRow } from "./team-today";
 import s from "./inbox.module.css";
 
-const WORD: Record<TeamTodayRow["status"], [MessageKey, string]> = {
-  present: ["inbox.teamAtWork", "good"],
-  leave: ["inbox.teamOnLeave", "neutral"],
-  "absent-unpaid": ["inbox.teamAway", "warn"],
-  "no-record": ["inbox.teamNoRecord", "neutral"],
+/** The same status words as Attendance today and Team today. */
+const WORD: Record<TeamStatus, [MessageKey, string]> = {
+  in: ["swOkrOps.opsPresIn", "good"],
+  late: ["swOkrOps.opsPresLate", "warn"],
+  "on-leave": ["swOkrOps.opsPresLeave", "neutral"],
+  "not-recorded": ["swOkrOps.opsPresNotYet", "neutral"],
+  absent: ["swOkrOps.opsPresAbsent", "warn"],
 };
 
 /** E10: the manager's own people today, from the attendance record. */
@@ -30,26 +32,30 @@ export function TeamToday() {
         <p className={s.empty}>{t("inbox.teamTodayEmpty")}</p>
       ) : (
         <ul className={s.list}>
-          {rows.map((r) => {
-            const [key, tone] = WORD[r.status];
-            return (
-              <LinkItem key={r.employeeId} className={s.row}
-                href={hrefOf("people", r.employeeId)}>
-                <div className={s.main}>
-                  <a className={s.what} href={hrefOf("people", r.employeeId)}>
-                    {r.name}
-                  </a>
-                  <span className={s.meta}>{r.title}</span>
-                </div>
-                <span className={s.status} data-tone={tone}
-                  title={r.statusText}>
-                  {r.status === "present" ? r.statusText : t(key)}
-                </span>
-              </LinkItem>
-            );
-          })}
+          {rows.map((r) => (
+            <TeamRow key={r.employeeId} r={r} />
+          ))}
         </ul>
       )}
     </section>
+  );
+}
+
+function TeamRow({ r }: { r: HomeTeamRow }) {
+  const { t } = useLocale();
+  const [key, tone] = WORD[r.status];
+  const text = r.status === "in" ? t("swOkrOps.opsTeamInAt",
+    { time: r.clockIn ?? "" }) : r.status === "late"
+    ? t("swOkrOps.opsTeamLateAt", { time: r.clockIn ?? "" }) : t(key);
+  return (
+    <LinkItem className={s.row} href={hrefOf("people", r.employeeId)}>
+      <div className={s.main}>
+        <a className={s.what} href={hrefOf("people", r.employeeId)}>
+          {r.name}
+        </a>
+        <span className={s.meta}>{r.title}</span>
+      </div>
+      <span className={s.status} data-tone={tone}>{text}</span>
+    </LinkItem>
   );
 }
