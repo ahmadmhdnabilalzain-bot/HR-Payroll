@@ -80,7 +80,8 @@ export function Requests(q: { fresh: string | null }) {
       lang) });
   };
   return (
-    <Card as="section" labelledBy="req-title" className={v.card}>
+    <Card as="section" labelledBy="req-title" className={v.card}
+      informational={ordered.length === 0}>
       <SectionHeader level={2} id="req-title"
         title={onlyOwn ? t("timeoff.requestsMine") : t("timeoff.requests")}
         sub={forMe > 0 ? (

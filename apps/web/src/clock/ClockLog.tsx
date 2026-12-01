@@ -118,7 +118,7 @@ export function ClockLog() {
       <div className={v.cols}>
       {hr && <Settings />}
       <Card as="section" labelledBy="clk-rows" pad="md"
-        className={v.events}>
+        className={v.events} informational={rows.length === 0}>
         <SectionHeader level={2} id="clk-rows" title={t("swMisc.clockToday")} />
         {rows.length === 0 ? <p className={s.muted}>
           {t("swMisc.clockNoEvents")}</p> : (
