@@ -36,7 +36,6 @@ async function setSeat(page: Page, seat: Seat): Promise<void> {
 
 const notOn = (title: string) => `${title} is not on for your company`;
 const FOR_HR = "This page is for HR";
-const MISSING = "This page does not exist";
 
 /* Expected page title (h1) per URL and seat, with every switch off. Each
  * value follows from the route guard (nav/registry.ts mayOpen, which
@@ -61,8 +60,10 @@ const OFF: [string, Record<Seat, string>][] = [
     employee: FOR_HR, it: FOR_HR }],
   ["#/verify-orders", { hr: notOn("Background check provider link"),
     gm: FOR_HR, manager: FOR_HR, employee: FOR_HR, it: FOR_HR }],
-  ["#/people/recruiting/tags", { hr: MISSING, gm: MISSING,
-    manager: MISSING, employee: FOR_HR, it: FOR_HR }],
+  ["#/people/recruiting/tags", { hr: notOn("Candidate tags and saved searches"),
+    gm: notOn("Candidate tags and saved searches"),
+    manager: notOn("Candidate tags and saved searches"),
+    employee: FOR_HR, it: FOR_HR }],
 ];
 
 for (const seat of SEATS) {

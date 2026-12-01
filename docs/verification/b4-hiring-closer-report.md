@@ -152,3 +152,17 @@ among the added lines.
 - `33ec0a2` URL refusal by section front, reducer switch guards, nav group, Arabic labels
 - `63e9b09` seat spec expectations and the hire-extras conformance row
 - this report commit
+
+## 8. Addendum (controller note, same branch)
+
+- `#/hire-extras` now refuses any seat other than HR and GM (component guard
+  and route guard).
+- The tags route, with its switch off, shows the standard "not on for your
+  company" page (`HirePlusGate`), not "This page does not exist".
+- Re-run on head with these changes: typecheck exit 0; `pnpm lines` ok;
+  hire-extras shard 13/13 desktop and 13/13 phone; hiring unit files
+  (refusal, nav, candtags, switch) 141 passed, 0 failed.
+- The earlier controller note reported 20 passed and 6 failed on the old tree.
+  Those six were the #/hire-extras and tags refusals, now fixed.
+- Still open, as section 6: the leak scan with switches on, the blank-ratchet
+  failure to verify, and the golden added lines.
