@@ -5,9 +5,11 @@
  * sign-in step, support access and UAE Pass sign-in), the three C4
  * features (single sign-on, webhooks, notices by e-mail and chat), the
  * three B8 features (directory sync, chat and messaging notices,
- * signature providers) and the pension extras (the GPSSA rate table and
- * the pension journal, shown inline on the pension pages; it owns no
- * area). The navigation registry and the section views have no state in
+ * signature providers), the pension extras (the GPSSA rate table and the
+ * pension journal, shown inline on the pension pages; it owns no area),
+ * the four pay extras (acct-split, bank-direct, dews, bonus-pool) and the
+ * three B3 features (pre-boarding, the candidate portal, benefits and
+ * perks). The navigation registry and the section views have no state in
  * hand (they take only a role, an area id or a section name), so the
  * switch slice writes the current switches here whenever they change,
  * and `featureAreaOn`, `featureSectionOn` read them. Writing the same
@@ -17,7 +19,7 @@ export type FeatureId = "projects" | "forecast" | "demo-connectors" |
   "ip-allow-list" | "sign-in-code" | "support-access" | "uae-pass" |
   "sso" | "webhooks" | "notices" | "directory-sync" | "notice-channels" |
   "esign-provider" | "pension-extras" | "acct-split" | "bank-direct" |
-  "dews" | "bonus-pool";
+  "dews" | "bonus-pool" | "preboarding" | "candidate" | "benefits";
 
 /** The features the switch screen lists (`Switches.tsx`). The pay extras
  * (acct-split, bank-direct, dews, bonus-pool) come after the rest; each is
@@ -25,7 +27,7 @@ export type FeatureId = "projects" | "forecast" | "demo-connectors" |
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
   "demo-connectors", "ip-allow-list", "sign-in-code", "support-access",
   "uae-pass", "sso", "webhooks", "notices", "pension-extras", "acct-split",
-  "bank-direct", "dews", "bonus-pool"];
+  "bank-direct", "dews", "bonus-pool", "preboarding", "candidate", "benefits"];
 
 /** The three B8 features: each has its own Setup switch (see `Switch.tsx`). */
 export const B8_FEATURE_IDS: readonly FeatureId[] = ["directory-sync",
@@ -33,12 +35,18 @@ export const B8_FEATURE_IDS: readonly FeatureId[] = ["directory-sync",
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
+/** Any state that carries the feature switches. */
+export interface FeatureOnSlice {
+  featureOn: FeatureOn;
+}
+
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
   "demo-connectors": false, "ip-allow-list": false, "sign-in-code": false,
   "support-access": false, "uae-pass": false, sso: false, webhooks: false,
   notices: false, "directory-sync": false, "notice-channels": false,
   "esign-provider": false, "pension-extras": false, "acct-split": false,
-  "bank-direct": false, dews: false, "bonus-pool": false };
+  "bank-direct": false, dews: false, "bonus-pool": false,
+  preboarding: false, candidate: false, benefits: false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -81,6 +89,9 @@ const PREFIX: readonly [string, FeatureId][] = [
   ["sso", "sso"],
   ["webhooks", "webhooks"],
   ["notices", "notices"],
+  ["preboarding", "preboarding"],
+  ["candidate", "candidate"],
+  ["benefits", "benefits"],
 ];
 
 /**
@@ -96,6 +107,9 @@ const SECTION_OF = new Map<string, FeatureId>([
   ["esign-provider", "esign-provider"],
   ["acct-split", "acct-split"],
   ["acct-split-me", "acct-split"],
+  ["preboarding", "preboarding"],
+  ["candidate", "candidate"],
+  ["benefits", "benefits"],
 ]);
 
 /** The route rest that stays open while a feature is off: its switch. */

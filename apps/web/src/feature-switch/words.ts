@@ -45,6 +45,29 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
     keywords: { en: "pension gpssa rate table journal sign off setup",
       ar: "تقاعد معدلات جدول يومية توقيع الإعداد" },
   },
+  preboarding: {
+    title: { en: "Pre-boarding", ar: "ما قبل الالتحاق" },
+    what: { en: "Joiners upload papers and fill in details before day one.",
+      ar: "ينشر المنضمون الأوراق ويملؤون البيانات قبل اليوم الأول." },
+    keywords: { en: "pre-boarding onboarding new hire documents setup",
+      ar: "ما قبل التوظيف التعيين الجدد مستندات إعداد" },
+  },
+  candidate: {
+    title: { en: "Candidate portal", ar: "بوابة المرشح" },
+    what: { en: "Candidates see their status, interview times and offers " +
+      "through a private link.",
+    ar: "يرى المرشحون حالتهم ومواعيد المقابلات والعروض عبر رابط خاص." },
+    keywords: { en: "candidate portal status interview offer applicant setup",
+      ar: "بوابة المرشح حالة مقابلة عرض المتقدم إعداد" },
+  },
+  benefits: {
+    title: { en: "Benefits and perks", ar: "المزايا والمنافع" },
+    what: { en: "A catalogue of benefits, who is eligible, and a company " +
+      "report.",
+    ar: "كتالوج المزايا والمؤهلين لها وتقرير الشركة." },
+    keywords: { en: "benefits perks catalogue eligible allowance setup",
+      ar: "المزايا المنافع كتالوج مؤهل بدل إعداد" },
+  },
   "demo-connectors": {
     title: { en: "Demo connectors", ar: "الموصّلات التجريبية" },
     what: { en: "Two labelled demo connectors with fictional data: a sales " +
@@ -204,7 +227,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
 export const W = {
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
-    "connectors setup single sign-on webhooks notices digest",
+    "connectors setup single sign-on webhooks notices digest " +
+    "pre-boarding candidate portal benefits perks",
   ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات " +
     "تسجيل الدخول الموحّد الخطافات الإشعارات" },
   lede: { en: "Each feature is off until HR or the General manager " +

@@ -24,6 +24,7 @@ import { PhoneTabs, TopBar } from "./shell/TopBar";
 import { mayOpen } from "./nav/registry";
 import { startPrefetch } from "./demo/prefetch";
 import { isOutside } from "./intel/people/parts";
+import { isPrivateLink } from "./b3/links";
 import { VIEWS } from "./views";
 import { markOpeningSeen, opensAtFirstLoad, useWelcome }
   from "./welcome/route";
@@ -135,6 +136,14 @@ export function App() {
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
     return Portal === undefined ? null : <Portal rest={route.rest} />;
+  }
+  // B3 private links (src/preboarding/Joiner, src/candidateportal):
+  // the link is the access, so these open without a sign-in or a bar.
+  // Each view refuses a missing, expired or stopped link itself.
+  if (route.unknown !== true && isPrivateLink(route.section,
+    route.rest)) {
+    const Link = VIEWS[route.section];
+    return Link === undefined ? null : <Link rest={route.rest} />;
   }
   // The career page opens to anyone, signed in or not (src/postings).
   if (route.section === "careers" && route.unknown !== true) {

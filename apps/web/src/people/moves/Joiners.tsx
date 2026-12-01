@@ -9,6 +9,7 @@ import { Dot } from "./Dot";
 import { Missing } from "./Missing";
 import { itemsNow, progressOf } from "./view";
 import { packTab } from "../esign/Sign";
+import { PreDayOne } from "../../preboarding/DayOne";
 
 const hrefJoiner = (id: string): string =>
   hrefOf("people", "moves", "joiners", id);
@@ -84,7 +85,11 @@ function JoinerRecord(p: { id: string }) {
         { label: t("swHiring.gOverdue"), value: late }]}
       tabs={[
         { id: "checklist", label: t("swHiring.gChecklist"), render: () => (
-          <Checklist listId={j.id} items={j.items} subject={j.personName} />
+          <>
+            <Checklist listId={j.id} items={j.items}
+              subject={j.personName} />
+            <PreDayOne joinerId={j.id} />
+          </>
         ) },
         { id: "hire", label: t("swHiring.jnTabHire"), render: () => (
           <KeyValues items={[

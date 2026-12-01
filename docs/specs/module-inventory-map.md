@@ -279,7 +279,8 @@ module and does not satisfy it.
 
 ### Pipeline, projects and connector modules
 Not commercial ids. `switch` means the Setup switch (feature-switch)
-decides whether the module is on. `forecast` and `demo-connectors` reach
+decides whether the module is on; `preboarding`, `candidateportal` and
+`benefits` use that same switch. `forecast` and `demo-connectors` reach
 the sales pipeline only through `kernel/opp-port.ts` (the port that
 `crm/module.ts` wires in `install()`), never by importing its folder.
 
@@ -288,6 +289,9 @@ the sales pipeline only through `kernel/opp-port.ts` (the port that
 | `projects` | projects | - | switch | same | - | yes |
 | `forecast` | forecast | - | switch | same | - | - |
 | `demo-connectors` | demo-connectors | `tasks` | switch | same | - | yes |
+| `preboarding` | preboarding | - | switch | same | - | yes |
+| `candidateportal` | candidateportal | - | switch | `candidate` | - | yes |
+| `benefits` | benefits | - | switch | same | - | yes |
 | `feature-switch` | feature-switch | - | always on | `setup` | - | yes |
 | `setup-security-ip` | setup/security | - | switch | - | - | yes |
 

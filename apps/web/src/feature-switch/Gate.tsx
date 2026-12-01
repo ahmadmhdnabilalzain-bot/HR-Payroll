@@ -6,14 +6,19 @@ import type { FeatureId } from "./mirror";
 import { FEATURE, pick } from "./words";
 
 /**
- * Wraps the screen of a C4 feature: while its switch is off (the
+ * Wraps the screen of an optional feature: while its switch is off (the
  * default), a typed or bookmarked route shows the standard "not on for
- * your company" page, never a blank page. Nothing entered while the
- * switch was on is removed; it is simply not shown.
+ * your company" page, never a blank page or the data. Nothing entered
+ * while the switch was on is removed; it is simply not shown. The feature
+ * is given as `id` (the C4 and B8 screens) or as `feature` (the B3 screens).
  */
-export function FeatureGate(p: { id: FeatureId; children: ReactNode }) {
+type GateProps = { children: ReactNode } &
+  ({ id: FeatureId } | { feature: FeatureId });
+
+export function FeatureGate(p: GateProps) {
   const { state } = useDemo();
   const { lang } = useLocale();
-  return state.featureOn[p.id] ? <>{p.children}</>
-    : <NotOn title={pick(FEATURE[p.id].title, lang)} />;
+  const id = "feature" in p ? p.feature : p.id;
+  return state.featureOn[id] ? <>{p.children}</>
+    : <NotOn title={pick(FEATURE[id].title, lang)} />;
 }

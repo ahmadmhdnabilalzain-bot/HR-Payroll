@@ -9,7 +9,8 @@ import s from "./switch.module.css";
 
 /**
  * `#/feature-switches`: one switch per optional feature (projects, the
- * revenue forecast, the demo connectors) with its last change. HR and
+ * revenue forecast, the demo connectors, pre-boarding, the candidate
+ * portal, benefits and perks) with its last change. HR and
  * the General manager flip them; anyone else who opens Setup only reads.
  * Off by default, so nothing of the three shows until a person turns it
  * on. The B8 features switch on their own Setup pages (`FeatureRow`).

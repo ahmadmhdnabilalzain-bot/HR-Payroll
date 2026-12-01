@@ -3,7 +3,7 @@ import { FEATURE_OFF, mirrorFeatures, type FeatureId, type FeatureOn }
   from "./mirror";
 
 /**
- * The Setup switches of the three optional features. One slice; every
+ * The Setup switches of the six optional features. One slice; every
  * change names who, their role and the demo's date. Off by default, so
  * the sample company's pages, goldens and headline figures never move.
  * Only HR and the General manager flip them. The log is only added to:
