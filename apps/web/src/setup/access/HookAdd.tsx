@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { navigate } from "../../demo/route";
+import { hrefOf, navigate } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { PageHead } from "../../ui/templates";
 import type { AccessData } from "./data";
 import { EVENT_INFO } from "./hookEvents";
 import { demoSecretFor, maskSecret } from "./hookSign";
@@ -81,6 +82,10 @@ export function HookAdd(p: { d: AccessData }) {
 
   if (pending !== null) {
     return (
+      <>
+      <PageHead title={t("webhookDemo.addTitle")}
+        back={{ label: t("swSetup.hooksTitle"),
+          href: hrefOf("setup", "connections", "hooks") }} />
       <section className={s.panel}>
         <h2 className={s.blockTitle}>{t("webhookDemo.secretTitle")}</h2>
         <p className={s.sub}>{t("webhookDemo.secretOnce")}</p>
@@ -100,15 +105,19 @@ export function HookAdd(p: { d: AccessData }) {
           {t("webhookDemo.secretDone")}
         </button>
       </section>
+      </>
     );
   }
 
   if (full) return <p className={s.sub}>{t("webhookDemo.addFull")}</p>;
 
   return (
+    <>
+    <PageHead title={t("webhookDemo.addTitle")}
+      back={{ label: t("swSetup.hooksTitle"),
+        href: hrefOf("setup", "connections", "hooks") }} />
     <form className={s.panel} onSubmit={(e) => { e.preventDefault();
       submit(); }}>
-      <h2 className={s.blockTitle}>{t("webhookDemo.addTitle")}</h2>
       <p className={s.sub}>{t("webhookDemo.addLede")}</p>
       <label className={s.item}>
         <span>{t("webhookDemo.addName")}</span>
@@ -143,5 +152,6 @@ export function HookAdd(p: { d: AccessData }) {
         {t("webhookDemo.addSubmit")}
       </button>
     </form>
+    </>
   );
 }

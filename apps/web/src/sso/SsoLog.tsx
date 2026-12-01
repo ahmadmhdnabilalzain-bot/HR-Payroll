@@ -13,8 +13,7 @@ export function SsoLog() {
     return <Empty compact title={t("sso.logEmpty")} />;
   }
   return (
-    <div className={s.tableWrap} tabIndex={0} role="region"
-      aria-label={t("sso.log")}>
+    <div className={s.tableWrap} tabIndex={0}>
       <table className={s.table}>
         <caption className={s.muted}>{t("sso.log")}</caption>
         <thead><tr>
