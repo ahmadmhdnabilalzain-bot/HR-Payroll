@@ -57,6 +57,12 @@ export const SupportSeat = z.object({
 });
 export type SupportSeat = z.infer<typeof SupportSeat>;
 
+/** Why a route was opened or refused. The screen words it, per locale. */
+export const SupportDecisionCode = z.enum(["OPENED", "PAY_NEVER",
+  "NO_SEAT", "REVOKED", "EXPIRED", "NOT_STARTED", "SCOPE_NOT_GRANTED",
+  "ROUTE_NOT_OPEN"]);
+export type SupportDecisionCode = z.infer<typeof SupportDecisionCode>;
+
 /** One attempt by support to open a route: kept whether it opened or not. */
 export const SupportAccessLogEntry = z.object({
   at: z.number().int(),
@@ -64,6 +70,6 @@ export const SupportAccessLogEntry = z.object({
   scope: SupportScope,
   route: z.string().min(1),
   outcome: z.enum(["opened", "refused"]),
-  reason: z.string().min(1),
+  reason: SupportDecisionCode,
 });
 export type SupportAccessLogEntry = z.infer<typeof SupportAccessLogEntry>;

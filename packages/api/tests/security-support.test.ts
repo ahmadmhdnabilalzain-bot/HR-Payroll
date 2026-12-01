@@ -193,7 +193,7 @@ describe("mayOpen", () => {
 describe("access log", () => {
   const entry = (outcome: "opened" | "refused"): SupportAccessLogEntry => ({
     at: FROM, seatId: "sup-1", scope: "reports-read", route: "reports.x",
-    outcome, reason: "why" });
+    outcome, reason: "OPENED" });
 
   it("appends opened and refused entries without editing earlier ones", () => {
     const first = [entry("opened")];
@@ -206,49 +206,60 @@ describe("access log", () => {
 
   it("writes an opened entry when support opens a granted route", () => {
     const d = supportMayOpen([seatAt({ status: "active" })], "sup-1",
-      "reports-read", "reports.audit", FROM + DAY);
+      "reports-read", "reports.audit", FROM + DAY, ROUTES);
     expect(d.allowed).toBe(true);
     expect(d.entry.outcome).toBe("opened");
     expect(d.entry.at).toBe(FROM + DAY);
+    expect(d.reason).toBe("OPENED");
   });
 
   it("writes a refused entry with the reason for each refusal", () => {
     const d = supportMayOpen([seatAt()], "sup-1", "helpdesk-read",
-      "helpdesk.tickets", FROM + DAY);
+      "helpdesk.tickets", FROM + DAY, ROUTES);
     expect(d.allowed).toBe(false);
     expect(d.entry.outcome).toBe("refused");
-    expect(d.reason).toBe("This support seat does not include this scope.");
+    expect(d.reason).toBe("SCOPE_NOT_GRANTED");
   });
 });
+
+const ROUTES = {
+  "reports.audit": "reports-read",
+  "helpdesk.tickets": "helpdesk-read",
+} as const;
 
 describe("support guard", () => {
   const live = seatAt({ status: "active" });
 
   it("refuses an unknown seat id", () => {
     const d = supportMayOpen([live], "nope", "reports-read",
-      "reports.audit", FROM + DAY);
+      "reports.audit", FROM + DAY, ROUTES);
     expect(d.allowed).toBe(false);
-    expect(d.reason).toBe("No support seat has this id.");
+    expect(d.reason).toBe("NO_SEAT");
   });
 
   it("refuses a scheduled seat and says it has not started", () => {
     const d = supportMayOpen([live], "sup-1", "reports-read",
-      "reports.audit", FROM - DAY);
+      "reports.audit", FROM - DAY, ROUTES);
     expect(d.allowed).toBe(false);
-    expect(d.reason).toBe("This support seat has not started yet.");
+    expect(d.reason).toBe("NOT_STARTED");
   });
 
   it("refuses an expired seat with a clear message", () => {
     const d = supportMayOpen([live], "sup-1", "reports-read",
-      "reports.audit", TO);
+      "reports.audit", TO, ROUTES);
     expect(d.allowed).toBe(false);
-    expect(d.reason).toBe("This support seat has expired.");
+    expect(d.reason).toBe("EXPIRED");
   });
 
   it("refuses a revoked seat with a clear message", () => {
     const d = supportMayOpen([revokeSeat(live, FROM + DAY)], "sup-1",
-      "reports-read", "reports.audit", FROM + DAY);
-    expect(d.reason).toBe("This support seat was revoked.");
+      "reports-read", "reports.audit", FROM + DAY, ROUTES);
+    expect(d.reason).toBe("REVOKED");
+  });
+
+  it("has no pay code path: a pay route is refused as PAY_NEVER", () => {
+    expect(supportMayOpen([live], "sup-1", "reports-read", "pay",
+      FROM + DAY, ROUTES).reason).toBe("PAY_NEVER");
   });
 
   it("refuses a pay route when the seat holds every other scope", () => {
@@ -257,11 +268,42 @@ describe("support guard", () => {
     for (const route of ["pay", "pay.run", "payslip.view", "reports.pay",
       "Pay.Run", "setup.pay-rules", "entities.payments"]) {
       const d = supportMayOpen([everything], "sup-1", "reports-read",
-        route, FROM + DAY);
+        route, FROM + DAY, ROUTES);
       expect(d.allowed).toBe(false);
-      expect(d.reason).toBe("Pay is never open to support access.");
+      expect(d.reason).toBe("PAY_NEVER");
+      expect(d.entry.outcome).toBe("refused");
     }
     expect(isPayRoute("reports.audit")).toBe(false);
     expect(isPayRoute("pay.run")).toBe(true);
+  });
+
+  it("treats pay as whole words, so display is not pay", () => {
+    expect(isPayRoute("display.summary")).toBe(false);
+    expect(isPayRoute("setup-pay-rules")).toBe(true);
+    expect(isPayRoute("Reports.PAY")).toBe(true);
+  });
+
+  it("refuses a route that is not on the map, with the scope held", () => {
+    const d = supportMayOpen([live], "sup-1", "reports-read",
+      "reports.unlisted", FROM + DAY, ROUTES);
+    expect(d.allowed).toBe(false);
+    expect(d.reason).toBe("ROUTE_NOT_OPEN");
+    expect(d.entry.outcome).toBe("refused");
+  });
+
+  it("refuses when the route needs a different scope from the one asked", () => {
+    const both = seatAt({ status: "active", scopes: ["reports-read",
+      "helpdesk-read"] });
+    const d = supportMayOpen([both], "sup-1", "helpdesk-read",
+      "reports.audit", FROM + DAY, ROUTES);
+    expect(d.allowed).toBe(false);
+    expect(d.reason).toBe("SCOPE_NOT_GRANTED");
+  });
+
+  it("never opens a route inherited from the object prototype", () => {
+    const d = supportMayOpen([live], "sup-1", "reports-read",
+      "constructor", FROM + DAY, ROUTES);
+    expect(d.allowed).toBe(false);
+    expect(d.reason).toBe("ROUTE_NOT_OPEN");
   });
 });

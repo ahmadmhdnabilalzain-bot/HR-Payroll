@@ -1,62 +1,70 @@
-import type {
-  SupportAccessLogEntry,
-  SupportScope,
-  SupportSeat,
+import {
+  type SupportAccessLogEntry,
+  type SupportDecisionCode,
+  type SupportScope,
+  type SupportSeat,
 } from "@payroll/contract";
 import { statusOf } from "./support-seat";
 
 /**
  * The support route guard. Every attempt by support to open a route
  * comes through here and leaves a log entry, opened or refused. Pure:
- * the caller appends the returned entry with `recordAccess`.
+ * the caller appends the returned entry with `recordAccess`. The
+ * reason is a code, so the screen words it in each locale.
+ *
+ * Deny by default: a route opens only when it is listed in the route
+ * map with the one scope it needs, the seat is active, and the seat
+ * holds that scope. Pay is refused before anything else.
  */
 
 export interface SupportDecision {
   allowed: boolean;
-  reason: string;
+  reason: SupportDecisionCode;
   entry: SupportAccessLogEntry;
 }
 
+/** Route id -> the one scope that opens it. Unlisted routes stay shut. */
+export type SupportRouteMap = Readonly<Record<string, SupportScope>>;
+
 /**
- * True for a route that is, or sits under, the pay area. Pay is never
- * open to a support seat, so this is checked before the seat itself.
+ * Words that mark a route as pay. A route id is split on dots, dashes
+ * and underscores and each part is compared exactly, so "reports.pay",
+ * "Pay.Run" and "setup-pay-rules" are all caught, while "display" is not.
  */
+const PAY_WORDS: ReadonlySet<string> = new Set([
+  "pay", "pays", "payroll", "payslip", "payslips", "payment", "payments",
+  "salary", "salaries", "wps", "sif", "settlement", "settlements",
+]);
+
 export function isPayRoute(routeId: string): boolean {
-  return routeId.toLowerCase().includes("pay");
+  return routeId.toLowerCase().split(/[./_-]+/)
+    .some((part) => PAY_WORDS.has(part));
 }
 
 /**
  * May this support seat open this route for this scope at `now`?
- * A pay route is refused first, whatever the seat holds. Then the
- * seat must exist, be active (not scheduled, expired or revoked), and
- * hold the scope.
+ * Order: pay refused; route not in the map refused; seat missing,
+ * revoked, expired or not started refused; the route's scope must be
+ * the scope asked for and held by the seat.
  */
 export function supportMayOpen(seats: readonly SupportSeat[],
-  seatId: string, scope: SupportScope, routeId: string, now: number)
-  : SupportDecision {
-  const refuse = (reason: string): SupportDecision => ({ allowed: false,
-    reason, entry: entryOf(seatId, scope, routeId, now, "refused", reason) });
-  if (isPayRoute(routeId)) {
-    return refuse("Pay is never open to support access.");
-  }
+  seatId: string, scope: SupportScope, routeId: string, now: number,
+  routes: SupportRouteMap): SupportDecision {
+  const decide = (reason: SupportDecisionCode): SupportDecision => ({
+    allowed: reason === "OPENED", reason,
+    entry: { at: now, seatId, scope, route: routeId,
+      outcome: reason === "OPENED" ? "opened" : "refused", reason } });
+  if (isPayRoute(routeId)) return decide("PAY_NEVER");
+  const needed = Object.hasOwn(routes, routeId) ? routes[routeId] : undefined;
+  if (needed === undefined) return decide("ROUTE_NOT_OPEN");
   const seat = seats.find((s) => s.id === seatId);
-  if (seat === undefined) return refuse("No support seat has this id.");
+  if (seat === undefined) return decide("NO_SEAT");
   const status = statusOf(seat, now);
-  if (status === "revoked") return refuse("This support seat was revoked.");
-  if (status === "expired") return refuse("This support seat has expired.");
-  if (status === "scheduled") {
-    return refuse("This support seat has not started yet.");
+  if (status === "revoked") return decide("REVOKED");
+  if (status === "expired") return decide("EXPIRED");
+  if (status === "scheduled") return decide("NOT_STARTED");
+  if (needed !== scope || !seat.scopes.includes(scope)) {
+    return decide("SCOPE_NOT_GRANTED");
   }
-  if (!seat.scopes.includes(scope)) {
-    return refuse("This support seat does not include this scope.");
-  }
-  const reason = "Opened inside the support seat's window.";
-  return { allowed: true, reason, entry: entryOf(seatId, scope, routeId,
-    now, "opened", reason) };
-}
-
-function entryOf(seatId: string, scope: SupportScope, route: string,
-  at: number, outcome: "opened" | "refused", reason: string)
-  : SupportAccessLogEntry {
-  return { at, seatId, scope, route, outcome, reason };
+  return decide("OPENED");
 }
