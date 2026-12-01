@@ -5,7 +5,6 @@ import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Avatar } from "../ui/Avatar";
 import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { LinkItem } from "../ui/RowLink";
@@ -163,10 +162,7 @@ export function SignChanges() {
             {moved.slice(0, ROWS).map((p) => (
               <tr key={p.id}>
                 <td>
-                  <span className={s.person}>
-                    <Avatar id={p.id} name={p.name} size={32} />
-                    <a href={hrefOf("people", p.id)}>{p.name}</a>
-                  </span>
+                  <a href={hrefOf("people", p.id)}>{p.name}</a>
                 </td>
                 <td className={s.note}>{p.reasons.join("; ")}</td>
                 <td className={s.end}><SignedMoney value={p.change} /></td>

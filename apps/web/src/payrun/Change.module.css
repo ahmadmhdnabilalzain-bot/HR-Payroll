@@ -32,3 +32,8 @@
 .signed :global(*) {
   color: inherit;
 }
+
+.change * {
+  white-space: normal;
+  min-inline-size: 0;
+}

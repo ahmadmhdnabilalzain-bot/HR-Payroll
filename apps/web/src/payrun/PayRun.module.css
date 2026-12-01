@@ -1515,14 +1515,19 @@
 }
 
 .totals .total {
-  grid-column: span 2;
+  grid-column: span 3;
+  min-inline-size: 0;
   padding: var(--space-4);
   border-radius: var(--radius-card);
   background: var(--color-surface-2);
 }
 
 .totals .totalLead {
-  grid-column: span 6;
+  grid-column: span 4;
+}
+
+.totals .total:last-child {
+  grid-column: span 2;
 }
 
 .blockCard {
@@ -1537,8 +1542,28 @@
   border-block-start: 0;
 }
 
+@media (max-width: 1100px) {
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .totals .total,
+  .totals .total:last-child {
+    grid-column: auto;
+  }
+
+  .totals .totalLead {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 760px) {
-  .totals .total {
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .totals .total,
+  .totals .total:last-child {
     grid-column: auto;
   }
 
