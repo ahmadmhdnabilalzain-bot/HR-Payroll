@@ -6,7 +6,9 @@ import type { T } from "../i18n/t";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import b from "../ui/button.module.css";
 import { Card, SectionHeader, StatTile } from "../ui/kit";
-import { BarChart3, Briefcase, CircleDashed, HandCoins } from "../ui/kit/icons";
+import {
+  BarChart3, Briefcase, CircleDashed, HandCoins,
+} from "../ui/kit/icons";
 import { PageHead } from "../ui/templates";
 import { HireCostLinks } from "../hirecost/Links";
 import { analyticsOf, percent, type Analytics } from "./analytics";
@@ -89,7 +91,8 @@ export function Reports() {
           "swRecruiting.repOffersWaiting")} value={a.offers.waiting} />
       </Card>
       <Card as="section" labelledBy="rep-conv" pad="md">
-        <SectionHeader level={2} id="rep-conv" title={t("swRecruiting.repConvTitle")} />
+        <SectionHeader level={2} id="rep-conv"
+          title={t("swRecruiting.repConvTitle")} />
         <Scroll label={t("swRecruiting.repConvTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -114,7 +117,8 @@ export function Reports() {
         </table></Scroll>
       </Card>
       <Card as="section" labelledBy="rep-src" pad="md">
-        <SectionHeader level={2} id="rep-src" title={t("swRecruiting.repSrcTitle")} />
+        <SectionHeader level={2} id="rep-src"
+          title={t("swRecruiting.repSrcTitle")} />
         <Scroll label={t("swRecruiting.repSrcTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -138,7 +142,8 @@ export function Reports() {
         </table></Scroll>
       </Card>
       <Card as="section" labelledBy="rep-time" pad="md">
-        <SectionHeader level={2} id="rep-time" title={t("swRecruiting.repTimeHeading")} />
+        <SectionHeader level={2} id="rep-time"
+          title={t("swRecruiting.repTimeHeading")} />
         <Scroll label={t("swRecruiting.repTimeTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -159,7 +164,8 @@ export function Reports() {
         </table></Scroll>
       </Card>
       <Card as="section" labelledBy="rep-em" pad="md">
-        <SectionHeader level={2} id="rep-em" title={t("swRecruiting.repEmTitle")} />
+        <SectionHeader level={2} id="rep-em"
+          title={t("swRecruiting.repEmTitle")} />
         <dl className={s.facts}>
           <dt>{t("swRecruiting.repUaeNationals")}</dt><dd>{t(
             "swRecruiting.repEmUae", { uae: em.uae,

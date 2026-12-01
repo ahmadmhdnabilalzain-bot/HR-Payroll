@@ -111,83 +111,83 @@ export function List(p: { bundle?: string }) {
           </Card>
         </>)}
       <Card pad="md">
-      <SectionHeader level={2} title={t("swRecon.listDrafts",
-        { n: drafts.length })} />
-      {drafts.length === 0 && <Empty compact
-        title={t("swW2D.listNoDraftsTitle")}
-        why={t("swW2D.listNoDraftsWhy")} />}
-      <ul className={s.rows}>
-        {drafts.map((d) => {
-          const mine = d.by === me;
-          const may = canSignOff(seat, d.target) && !mine;
-          const matched = d.ref !== null || (d.target !== "fine" &&
-            d.target !== "employee-doc");
-          return (
-            <li key={d.id} className={s.row}>
-              <div className={s.rowMain}>
-                <strong>{TARGET_WORD[d.target]}</strong>
-                <span>{summary(d, canSee)}</span>
-                <span className={s.muted}>{t("swRecon.listAttachedBy",
-                  { who: name(d.by), on: dayText(d.on) })}{" "}
-                  <a href={`#/docread/r/${d.readingId}`}>
-                    {t("swRecon.listOpenReading")}</a></span>
-                {d.target === "fine" && d.state === "draft" && (
-                  <span className={s.muted}>{fineNote(d,
-                    data.fleet.fines, canSee, t)}</span>)}
-                {d.target === "employee-doc" && d.state === "draft" && (
-                  <span className={s.muted}>{d.ref !== null
-                    ? t("swRecon.listProposesDate",
-                      { date: d.values.idExpires ?? "" })
-                    : t("swRecon.listNoPaper")}</span>)}
-                {d.target === "payable" && d.state === "signed-off" && (
-                  <span className={s.muted}>
-                    {t("swRecon.listReadyBooking")}{" "}
-                    <a href="#/payables/bills">{t("swRecon.listOpenBills")}
-                    </a></span>)}
-                {d.reason !== "" && <span>{d.reason}</span>}
-              </div>
-              <StatusChip tone={STATE_TONE[d.state]}>
-                {t(STATE_KEY[d.state])}</StatusChip>
-              <div className={s.rowActions}>
-                {d.state === "draft" && may && (
-                  <>
-                    {matched && <button type="button"
-                      className={`${b.btn} ${b.primary}`}
-                      onClick={() => decide(d, "sign-off")}>
-                      {t("swRecon.listSignOff")}</button>}
+        <SectionHeader level={2} title={t("swRecon.listDrafts",
+          { n: drafts.length })} />
+        {drafts.length === 0 && <Empty compact
+          title={t("swW2D.listNoDraftsTitle")}
+          why={t("swW2D.listNoDraftsWhy")} />}
+        <ul className={s.rows}>
+          {drafts.map((d) => {
+            const mine = d.by === me;
+            const may = canSignOff(seat, d.target) && !mine;
+            const matched = d.ref !== null || (d.target !== "fine" &&
+              d.target !== "employee-doc");
+            return (
+              <li key={d.id} className={s.row}>
+                <div className={s.rowMain}>
+                  <strong>{TARGET_WORD[d.target]}</strong>
+                  <span>{summary(d, canSee)}</span>
+                  <span className={s.muted}>{t("swRecon.listAttachedBy",
+                    { who: name(d.by), on: dayText(d.on) })}{" "}
+                    <a href={`#/docread/r/${d.readingId}`}>
+                      {t("swRecon.listOpenReading")}</a></span>
+                  {d.target === "fine" && d.state === "draft" && (
+                    <span className={s.muted}>{fineNote(d,
+                      data.fleet.fines, canSee, t)}</span>)}
+                  {d.target === "employee-doc" && d.state === "draft" && (
+                    <span className={s.muted}>{d.ref !== null
+                      ? t("swRecon.listProposesDate",
+                        { date: d.values.idExpires ?? "" })
+                      : t("swRecon.listNoPaper")}</span>)}
+                  {d.target === "payable" && d.state === "signed-off" && (
+                    <span className={s.muted}>
+                      {t("swRecon.listReadyBooking")}{" "}
+                      <a href="#/payables/bills">{t("swRecon.listOpenBills")}
+                      </a></span>)}
+                  {d.reason !== "" && <span>{d.reason}</span>}
+                </div>
+                <StatusChip tone={STATE_TONE[d.state]}>
+                  {t(STATE_KEY[d.state])}</StatusChip>
+                <div className={s.rowActions}>
+                  {d.state === "draft" && may && (
+                    <>
+                      {matched && <button type="button"
+                        className={`${b.btn} ${b.primary}`}
+                        onClick={() => decide(d, "sign-off")}>
+                        {t("swRecon.listSignOff")}</button>}
+                      <button type="button" className={`${b.btn} ${b.quiet}`}
+                        onClick={() => decide(d, "decline")}>
+                        {t("swRecon.listDecline")}</button>
+                    </>)}
+                  {d.state === "draft" && !may && (
+                    <span className={s.muted}>{mine
+                      ? d.target === "expense" ? t("swRecon.listSendExpenses")
+                        : t("swRecon.listWaitingOther")
+                      : t("swRecon.listNotYours")}</span>)}
+                  {d.state === "draft" && mine && (
                     <button type="button" className={`${b.btn} ${b.quiet}`}
-                      onClick={() => decide(d, "decline")}>
-                      {t("swRecon.listDecline")}</button>
-                  </>)}
-                {d.state === "draft" && !may && (
-                  <span className={s.muted}>{mine
-                    ? d.target === "expense" ? t("swRecon.listSendExpenses")
-                      : t("swRecon.listWaitingOther")
-                    : t("swRecon.listNotYours")}</span>)}
-                {d.state === "draft" && mine && (
-                  <button type="button" className={`${b.btn} ${b.quiet}`}
-                    onClick={() => dispatch({ type: "docread-unprepare",
-                      draftId: d.id })}>
-                    {t("swRecon.listTakeBack")}</button>)}
-                {(d.state === "signed-off" || d.state === "declined") &&
-                  d.decidedBy === me && (
-                  <button type="button" className={`${b.btn} ${b.quiet}`}
-                    onClick={() => {
-                      if (d.state === "signed-off" && d.ref !== null &&
-                        d.target === "employee-doc") {
-                        dispatch({ type: "expiry-unupload", rowId: d.ref });
-                      }
-                      dispatch({ type: "docread-undecide",
-                        draftId: d.id });
-                    }}>{t("swRecon.listTakeBackDecision")}</button>)}
-                {d.state === "handed-over" && d.target === "expense" && (
-                  <a href="#/me/expenses">
-                    {t("swRecon.listOpenExpenses")}</a>)}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                      onClick={() => dispatch({ type: "docread-unprepare",
+                        draftId: d.id })}>
+                      {t("swRecon.listTakeBack")}</button>)}
+                  {(d.state === "signed-off" || d.state === "declined") &&
+                    d.decidedBy === me && (
+                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                      onClick={() => {
+                        if (d.state === "signed-off" && d.ref !== null &&
+                          d.target === "employee-doc") {
+                          dispatch({ type: "expiry-unupload", rowId: d.ref });
+                        }
+                        dispatch({ type: "docread-undecide",
+                          draftId: d.id });
+                      }}>{t("swRecon.listTakeBackDecision")}</button>)}
+                  {d.state === "handed-over" && d.target === "expense" && (
+                    <a href="#/me/expenses">
+                      {t("swRecon.listOpenExpenses")}</a>)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </Card>
     </div>
   );
