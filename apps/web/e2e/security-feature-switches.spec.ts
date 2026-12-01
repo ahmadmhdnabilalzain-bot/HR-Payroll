@@ -8,20 +8,23 @@ import { expect, test } from "@playwright/test";
  * company" screen the module pages use. Runs on desktop and phone.
  */
 
-const PAGES = [
+/* `row` is the name the page's switch carries on Feature switches, where
+ * it differs from the page's own name (the navigation and the index). */
+const PAGES: readonly { title: string; row?: string; hash: string }[] = [
   { title: "Sign-in networks", hash: "#/setup/security/ip" },
-  { title: "Mobile code sign-in",
+  { title: "Mobile code sign-in", row: "Sign-in with a mobile code",
     hash: "#/setup/security/sign-in-code" },
   { title: "Support access", hash: "#/setup/security/support" },
   { title: "UAE Pass sign-in", hash: "#/setup/security/uae-pass" },
-] as const;
+];
 
 test("security pages are hidden and refused while their switches are off",
   async ({ page }) => {
     /* Defaults: every security switch reads Off in Feature switches. */
     await page.goto("/#/feature-switches");
     for (const p of PAGES) {
-      await expect(page.getByRole("button", { name: `${p.title}: Off` }))
+      await expect(page.getByRole("button",
+        { name: `${p.row ?? p.title}: Off` }))
         .toHaveAttribute("aria-pressed", "false");
     }
 

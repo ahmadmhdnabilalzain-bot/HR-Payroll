@@ -280,6 +280,9 @@ describe("the route list the leak scan walks", () => {
         SEATS.map((x) => [x.name, now[x.name]])));
     });
 
+  // The work is proportional to the routes of every seat (the registry is
+  // built and each seat's routes walked, file by file). Under a full
+  // unit-suite run it took over 5 s, so this one test gets 20 s.
   it("the switched-on files hold exactly the routes that need a switch",
     () => {
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
@@ -335,7 +338,7 @@ describe("the route list the leak scan walks", () => {
       // Each B8 feature's pages are walked with its switch on.
       for (const [, m] of B8_FILE) expect(Object.keys(parts)).toContain(m);
       expect(Object.keys(parts)).toContain("perf");
-    });
+    }, 20_000);
 
   it("each file is a module of the registry, or core", () => {
     const ids = new Set(["core", ...registry().modules.map((m) => m.id)]);
