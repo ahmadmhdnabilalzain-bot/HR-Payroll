@@ -1,4 +1,5 @@
 import { RUN_CHAIN_SEED } from "@payroll/demo-data/run-seed";
+import { ACCESS_ROLES, accessUserRows } from "@payroll/demo-data";
 import {
   applyIbanFix,
   approvalsInbox,
@@ -225,4 +226,20 @@ export function buildDemoSource(): DemoSource {
 /** One state for tests and tools: the company as built. */
 export function buildDemoData(): DemoData {
   return adapt(demoCompany());
+}
+
+/** Seat id per employee, from the access data (directory sync reads it). */
+export function seatIdsOf(c: DemoCompany): Map<string, string> {
+  const seats = new Map<string, string>();
+  for (const u of accessUserRows(c)) {
+    const first = u.rolesText.split(", ")[0] ?? "";
+    const role = ACCESS_ROLES.find((r) => r.label === first);
+    seats.set(u.employeeId, role?.id ?? "employee");
+  }
+  return seats;
+}
+
+/** Seat label by seat id, for screens (directory sync). */
+export function seatLabelOf(id: string): string {
+  return ACCESS_ROLES.find((r) => r.id === id)?.label ?? id;
 }

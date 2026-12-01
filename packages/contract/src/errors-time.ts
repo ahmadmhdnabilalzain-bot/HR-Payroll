@@ -46,4 +46,8 @@ export const TIME_ERROR_STATUS = {
   LOCATION_NOT_COLLECTED: 422,
   // Attendance device punches.
   DEVICE_PUNCH_NOT_AWAITING: 409,
+  // Live reader sync.
+  READER_DEVICE_EXISTS: 409,
+  READER_DEVICE_INACTIVE: 422,
+  READER_RUN_NOT_RETRYABLE: 409,
 } as const;

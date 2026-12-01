@@ -4,7 +4,9 @@ import type { IconName } from "../ui/Icon";
 import { featureAreaOn, featureOn } from "../feature-switch/mirror";
 import { moduleOn } from "../intel/modules";
 import { moduleOnById } from "../intel/people/flag";
+import { b6AreaOn } from "../b6/gate";
 import { talentAreaOn } from "../talentx/switch/mirror";
+import { xtraAreaOn } from "../engage/xtra/mirror";
 import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
@@ -79,7 +81,8 @@ const NEW_FEATURE_SECTIONS: readonly string[] = ["projects", "forecast",
 
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
-  me: "me.profile", intel: "intel.whatif",
+  me: "me.profile", intel: "intel.whatif", readers: "time.readers",
+  b6: "b6.switches",
 };
 
 /**
@@ -176,7 +179,9 @@ export function isReachable(a: Area, role: Viewer): boolean {
   // tenant leaves no panel entry, search hit or bar word.
   if (!areaOn(a.id)) return false;
   if (!talentAreaOn(a.id)) return false;
+  if (!b6AreaOn(a.id)) return false;
   if (!featureAreaOn(a.id)) return false;
+  if (!xtraAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

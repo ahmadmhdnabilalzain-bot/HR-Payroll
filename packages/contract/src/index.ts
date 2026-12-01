@@ -81,6 +81,7 @@ export * from "./time-wfh";
 export * from "./time-wfh-data";
 export * from "./time-calendar";
 export * from "./time-devices";
+export * from "./time-reader";
 export { HolidayList, SpecialPeriodList, WorkSiteList }
   from "./routes-time-settings";
 export * from "./tasks";

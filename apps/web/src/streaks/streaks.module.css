@@ -1,0 +1,96 @@
+/* Attendance streaks: ink, paper and grey only. Type and space tokens. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-inline-size: 0;
+  padding-block-end: var(--space-6);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding-block: var(--space-3);
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.fig {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.figNum {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.badges,
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}
+
+.place {
+  min-inline-size: 2ch;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.name {
+  flex: 1 1 12ch;
+  font-size: var(--text-md);
+}
+
+.state {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}

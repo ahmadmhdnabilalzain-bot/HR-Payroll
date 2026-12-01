@@ -23,6 +23,7 @@ import { PRO_EXAMPLES } from "./examples-pro";
 import { PURCHASE_EXAMPLES } from "./examples-purchase";
 import { TENANT_EXAMPLES } from "./examples-tenant";
 import { DEVICE_EXAMPLES } from "./examples-time-devices";
+import { READER_EXAMPLES } from "./examples-time-reader";
 import { TIME_EXAMPLES } from "./examples-time";
 import { SECURITY_EXAMPLES } from "./examples-security";
 
@@ -51,6 +52,7 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...MONTH_END_EXAMPLES,
   ...TENANT_EXAMPLES,
   ...DEVICE_EXAMPLES,
+  ...READER_EXAMPLES,
   ...MONITOR_EXAMPLES,
   ...MESSAGING_PRIVACY_EXAMPLES,
   ...BI_EXAMPLES,

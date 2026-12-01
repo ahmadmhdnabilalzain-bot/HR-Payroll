@@ -11,6 +11,7 @@ import {
   ROUTES,
   TENANT_ROUTES,
   TIME_DEVICE_ROUTES,
+  TIME_READER_ROUTES,
   WARNING_ROUTES,
   type RouteDef,
 } from "@payroll/contract";
@@ -173,6 +174,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
 const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
   ...PAYABLES_ROUTES, ...MONTH_END_ROUTES, ...TENANT_ROUTES,
   ...PRO_ROUTES, ...WARNING_ROUTES, ...BI_ROUTES, ...TIME_DEVICE_ROUTES,
+  ...TIME_READER_ROUTES,
   ...CRM_ROUTES, ...HELPDESK_ROUTES]
   .map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&

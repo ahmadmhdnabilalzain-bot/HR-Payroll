@@ -11,7 +11,7 @@ export const AttendanceRecord = z.object({
   /** Whole minutes, rounded down; null while open. */
   minutes: z.number().int().min(0).nullable(),
   /** "correction": an approved correction request (Plan 9 Ruling 7). */
-  source: z.enum(["self", "hr", "correction"]),
+  source: z.enum(["self", "hr", "correction", "device", "reader"]),
   note: z.string().nullable(),
   /** Plan 9 (additive): how the record was clocked. */
   method: z.enum(["web", "phone", "unknown"]).optional(),

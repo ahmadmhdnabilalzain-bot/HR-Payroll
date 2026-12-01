@@ -6,6 +6,8 @@ import { CHAIRMAN, leaversToSignIn, otherStaff, personaOf, type SignedIn }
   from "../demo/sign-in";
 import { seatWords } from "../nav/seats";
 import { useDemo, type Role } from "../demo/state";
+import { DemoIdp } from "../sso/DemoIdp";
+import { ssoSignInShown } from "../sso/gate";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
@@ -13,6 +15,7 @@ import { ROLE_KEY, ROLES } from "./RoleMenu";
 import { SmsCodeStep } from "./SmsCodeStep";
 import { UaePassSignIn } from "./UaePassSignIn";
 import { Wordmark } from "./Wordmark";
+import b from "../ui/button.module.css";
 import s from "./SignIn.module.css";
 
 /** Home, or a link with no page: nothing to send the person on to. */
@@ -28,6 +31,11 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const signIn = useSignIn();
+  const sso = state.sso.setting;
+  /** Required sign-in: only the break-glass account is offered. */
+  const shown = ssoSignInShown(sso);
+  const locked = (id: string): boolean => shown && sso.require &&
+    id !== sso.breakGlassId;
   const link = useRef(!atHome(location.hash));
   // The mobile-code step: only when its Feature switches setting is on.
   const smsOn = state.featureOn["sign-in-code"];
@@ -47,7 +55,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const card = (id: string, role: Role, who: SignedIn, i: number,
     word?: string) => {
     const e = data.people.person(id);
-    if (e === null) return null;
+    if (e === null || locked(id)) return null;
     return face({ id: e.id, name: e.name[lang], nameEn: e.name.en,
       job: e.role[lang], grade: t("shell.grade", { grade: String(e.grade) }),
       role: word ?? t(ROLE_KEY[role]) }, who, i);
@@ -103,6 +111,13 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           {link.current && <> {t("shell.signInLink")}</>}
         </p>
         <UaePassSignIn data={data} onSignedIn={p.onSignedIn} />
+        {shown && (<>
+          <h2 className={s.head}>{t("sso.signInHead")}</h2>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => dispatch({ type: "sso-start",
+              origin: "sign-in" })}>{t("sso.signInButton")}</button>
+          <DemoIdp origin="sign-in" />
+        </>)}
         <h2 className={s.head}>{t("shell.signInMain")}</h2>
         <ul className={s.list}>
           {ROLES.map((r, i) => card(personaOf(data, r), r,
@@ -132,8 +147,9 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
         </ul>
         <h2 className={s.head}>{t("shell.signInBoard")}</h2>
         <ul className={s.list}>
-          {face({ id: CHAIRMAN.word, name: CHAIRMAN.name[lang],
-            nameEn: CHAIRMAN.name.en, job: CHAIRMAN.job[lang], grade: null,
+          {!locked(CHAIRMAN.word) && face({ id: CHAIRMAN.word,
+            name: CHAIRMAN.name[lang], nameEn: CHAIRMAN.name.en,
+            job: CHAIRMAN.job[lang], grade: null,
             role: t("shell.readOnly") }, { role: "gm", meId: null,
             readOnly: true, grants: ["chairman_readonly"] },
             ROLES.length + staff.length + seats.length)}

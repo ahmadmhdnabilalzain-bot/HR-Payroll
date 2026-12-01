@@ -1,3 +1,4 @@
+import { FEATURE_OFF } from "../../src/feature-switch/mirror";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Role } from "../../src/demo/state";
 import { mirrorFeatures, resetFeatures }
@@ -19,9 +20,8 @@ describe("the shell's route guard", () => {
     // This checks the role rule, so every Feature switches setting is on
     // here. Each switch's own hide-and-refuse is tested apart, in
     // feature-switch-security.test.ts.
-    mirrorFeatures({ projects: true, forecast: true, "demo-connectors": true,
-      "ip-allow-list": true, "sign-in-code": true, "support-access": true,
-      "uae-pass": true });
+    mirrorFeatures(Object.fromEntries(Object.keys(FEATURE_OFF)
+      .map((k) => [k, true])) as typeof FEATURE_OFF);
     const key = (x: AreaRoute): string =>
       [x.section, ...(x.rest ?? [])].join("/");
     for (const a of ALL_AREAS) {

@@ -50,4 +50,9 @@ export const timeErrors = {
   LOCATION_NOT_COLLECTED: "The company does not collect location.",
   DEVICE_PUNCH_NOT_AWAITING: "This punch is already matched or " +
     "declined.",
+  READER_DEVICE_EXISTS: "A reader with this code is already registered.",
+  READER_DEVICE_INACTIVE: "This reader is not active. Make it active " +
+    "before a sync.",
+  READER_RUN_NOT_RETRYABLE: "Only a failed run that no one has tried " +
+    "again can be retried.",
 };

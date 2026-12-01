@@ -4,9 +4,12 @@ import { personFor } from "../../demo/time-off";
 import b from "../../ui/button.module.css";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey, T } from "../../i18n/t";
+import { featureOn } from "../../feature-switch/mirror";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import type { AccessData } from "./data";
+import { eventInfo } from "./hookEvents";
+import { ReceiverPanel, SignedDelivery } from "./HookSigned";
 import { NotFound } from "./Users";
 import { Status, stampText, useActor } from "./ui";
 import s from "./access.module.css";
@@ -114,7 +117,7 @@ const EVENT: Record<string, MessageKey> = {
   "employee.created": "swSetup.hookEvEmployee",
 };
 const eventText = (id: string, t: T): string => {
-  const k = EVENT[id];
+  const k = EVENT[id] ?? eventInfo(id)?.name;
   return k === undefined ? id : t(k);
 };
 
@@ -127,6 +130,9 @@ const outcomeText = (o: string, t: T): string => {
   return k === undefined ? o : t(k);
 };
 
+/** A failed delivery is tried again on this schedule (server rule). */
+const RETRY_NOTE = "webhookDemo.retryNote";
+
 export function HookRecord(p: { d: AccessData; id: string; tab: string;
   onTab(t: string): void }) {
   const h = p.d.hooks.find((x) => x.id === p.id);
@@ -137,6 +143,8 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
   if (h === undefined) {
     return <NotFound back={hrefOf("setup", "connections", "hooks")} />;
   }
+  // The signed-delivery tab and replay are new: off with the switch.
+  const webhooksOn = featureOn("webhooks");
   return (
     <RecordTabs title={h.name}
       lede={h.statusText}
@@ -149,13 +157,15 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
         value: h.deliveries.length },
       { label: t("swSetup.shSends"),
         value: h.events.map((e) => eventText(e, t)).join(", ") }]}
-      tab={p.tab === "settings" ? "settings" : "deliveries"}
+      tab={p.tab === "settings" || (webhooksOn && p.tab === "signed")
+        ? p.tab : "deliveries"}
       onTab={p.onTab}
       tabs={[{ id: "deliveries", label: t("swSetup.hookStatDeliveries"),
         render: () => (
         <ul className={s.panel}>
           {[...h.deliveries].reverse().map((x) => {
             const again = state.hooksResent[x.id];
+            const replayed = state.hooksReplayed[x.id];
             return (
               <li key={x.id} className={s.item}>
                 <span className={s.itemMain}>
@@ -168,6 +178,10 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
                       : ""}
                     {again !== undefined && t("swSetup.hookSentAgain",
                       { stamp: stampText(again) })}
+                    {replayed !== undefined && " " + t(
+                      "webhookDemo.replayStamp",
+                      { stamp: stampText(replayed) })}
+                    {x.outcome === "failed" && " " + t(RETRY_NOTE)}
                   </small>
                 </span>
                 <span className={s.itemEnd}>
@@ -186,11 +200,23 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
                       onClick={() => dispatch({ type: "hook-unresend",
                         id: x.id })}>{t("swSetup.shUndo")}</button>
                   ))}
+                  {webhooksOn && <button type="button" className={BTNQ}
+                    onClick={() => {
+                      dispatch({ type: "hook-replay", id: x.id,
+                        stamp: actor.stamp() });
+                      toast.show(t("webhookDemo.replayDone"));
+                    }}>{t("webhookDemo.replayBtn")}</button>}
                 </span>
               </li>
             );
           })}
         </ul>) },
+      ...(webhooksOn ? [{ id: "signed", label: t("webhookDemo.signTab"),
+        render: () => (
+        <>
+          <SignedDelivery h={h} />
+          <ReceiverPanel h={h} />
+        </>) }] : []),
       { id: "settings", label: t("swSetup.hookTabSettings"), render: () => (
         <KeyValues items={[{ label: t("swSetup.hookAddress"), value: (
           <span className={s.mono} dir="ltr">{h.url}</span>) },

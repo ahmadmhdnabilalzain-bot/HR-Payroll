@@ -3,11 +3,15 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync }
 import { resolve } from "node:path";
 import { PACKS, resolvePack } from "@payroll/tenant";
 import { describe, expect, it } from "vitest";
+import { B6_OFF, type B6On, mirrorB6 } from "../../src/b6/gate";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
+import { mirrorXtra, resetXtra } from "../../src/engage/xtra/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -32,8 +36,18 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  * changes). The leak scan switches them on before it walks them.
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
+/** Routes of the C4 switches (sso, webhooks, notices): c4.json. */
+const C4_ON = ["#/setup/access/sso", "#/setup/connections/events",
+  "#/setup/connections/hooks/new", "#/notify-email/", "#/notify-cards"];
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
   payprop: true, succext: true, devplan: true };
+/** The four B6 time switches (and the board), all on. */
+const B6_ALL_ON: B6On = { readers: true, location: true, streaks: true,
+  board: true, mileage: true };
+/** The B6 page sections: their routes are the switched-on B6 file. */
+const B6_SECTIONS = ["b6", "readers", "trail", "streaks", "mileage"];
+const isB6Route = (h: string): boolean => B6_SECTIONS.some((x) =>
+  h === `#/${x}` || h.startsWith(`#/${x}/`));
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -61,12 +75,39 @@ function routesFor(tenant: (typeof TENANTS)[number]):
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
+/** The routes of the B8 features, with every B8 switch on. */
+function routesOfB8(role: Seat): [string, string | null][] {
+  mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
+    B8_FEATURE_IDS.map((f) => [f, true])) } as typeof FEATURE_OFF);
+  try {
+    return routesOfNow(role, true);
+  } finally {
+    resetFeatures();
+  }
+}
+
+/** The B8 page prefix, and the file its routes are walked from. */
+const B8_FILE: [string, string][] = [
+  ["#/directory-sync", "b8-directory-sync"],
+  ["#/notice-channels", "b8-notice-channels"],
+  ["#/esign-provider", "b8-esign-provider"],
+];
+
 function routesOf(role: Seat, on = false): [string, string | null][] {
-  if (on) mirrorTalent(ALL_ON);
+  if (on) {
+    mirrorTalent(ALL_ON);
+    mirrorB6(B6_ALL_ON);
+    // The B8 switches and the C4 switches (sso, webhooks, notices), all on.
+    mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
+      B8_FEATURE_IDS.map((f) => [f, true])), sso: true, webhooks: true,
+      notices: true });
+  }
   try {
     return routesOfNow(role, on);
   } finally {
     resetTalent();
+    mirrorB6(B6_OFF);
+    resetFeatures();
   }
 }
 
@@ -113,6 +154,9 @@ function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
     extra.push(hash("talent-succession", ["person", "emp-012"]),
       hash("talent-succession", ["role", "head-of-corporate"]),
       hash("talent-succession", ["pool", "seed-10"]));
+    // The B6 switches page (HR and the General manager); its areas are
+    // found through the registry when their switches are on.
+    extra.push(hash("b6"));
   }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
@@ -223,14 +267,20 @@ describe("the route list the leak scan walks", () => {
     () => {
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
         const base = new Set(now[x.name] ?? []);
-        return [x.name, routesOf(x.seat, true).map(([h]) => h)
-          .filter((h) => !base.has(h))];
+        const talent = routesOf(x.seat, true).map(([h]) => h);
+        const b8 = routesOfB8(x.seat).map(([h]) => h);
+        return [x.name, [...talent, ...b8]
+          .filter((h, i, all) => all.indexOf(h) === i && !base.has(h))];
       }));
       const parts: Record<string, Record<string, string[]>> = {};
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
-          const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+          const b8 = B8_FILE.find(([p]) => h.startsWith(p));
+          const m = b8 !== undefined ? b8[1]
+            : isB6Route(h) ? "b6"
+            : C4_ON.some((p) => h.startsWith(p)) ? "c4"
+            : h.startsWith("#/talent-devplan") ? "talentx-devplan"
+            : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
@@ -248,8 +298,12 @@ describe("the route list the leak scan walks", () => {
         expect(JSON.parse(readFileSync(resolve(ON_DIR, `${m}.json`),
           "utf8"))).toEqual(p);
       }
-      // The development plans must be walked with their switch on.
+      // The development plans must be walked with their switch on, and
+      // so must the B6 pages (the readers, trail, streaks and mileage).
       expect(Object.keys(parts)).toContain("talentx-devplan");
+      expect(Object.keys(parts)).toContain("b6");
+      // Each B8 feature's pages are walked with its switch on.
+      for (const [, m] of B8_FILE) expect(Object.keys(parts)).toContain(m);
     });
 
   it("each file is a module of the registry, or core", () => {
@@ -258,6 +312,47 @@ describe("the route list the leak scan walks", () => {
       expect([f, ids.has(f.replace(/\.json$/, ""))]).toEqual([f, true]);
     }
   });
+});
+
+/** The extras' routes with both Setup switches on, per seat. */
+function xtraRoutesOf(): Record<string, string[]> {
+  mirrorXtra({ polls: true, points: true });
+  try {
+    return Object.fromEntries(SEATS.map((x) => [x.name,
+      routesOf(x.seat).filter(([, area]) => area !== null &&
+        /^(polls|points)\./.test(area)).map(([h]) => h)]));
+  } finally {
+    resetXtra();
+  }
+}
+
+describe("the switch-on route list of the Engagement extras", () => {
+  const now = xtraRoutesOf();
+  const file = resolve(process.cwd(), "e2e/leak-routes.x/xtra.json");
+
+  it("is up to date (LEAK_ROUTES_WRITE=1 rewrites it)", () => {
+    if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+      mkdirSync(resolve(file, ".."), { recursive: true });
+      writeFileSync(file, JSON.stringify(now, null, 1) + "\n");
+    }
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(now);
+  });
+
+  it("is empty while the switches are off, so the default walks never see it",
+    () => {
+      const off = routesOf(SEATS[0]!.seat).filter(([, a]) => a !== null &&
+        /^(polls|points)\./.test(a));
+      expect(off).toEqual([]);
+    });
+
+  it("gives HR the poll builder and the rewards catalogue, no one else",
+    () => {
+      expect(now["hr"]).toContain("#/engage/poll-builder");
+      expect(now["hr"]).toContain("#/engage/rewards");
+      expect(now["employee"]).not.toContain("#/engage/poll-builder");
+      expect(now["employee"]).not.toContain("#/engage/rewards");
+      expect(now["manager"]).not.toContain("#/engage/rewards");
+    });
 });
 
 describe("the shared money finder", () => {

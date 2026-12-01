@@ -84,13 +84,78 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
     keywords: { en: "uae pass emirates id national sign-in demo security",
       ar: "uae pass الهوية الإماراتية تسجيل الدخول تجريبي أمان" },
   },
+  // NEEDS NATIVE REVIEW: the Arabic of the three C4 features is new.
+  sso: {
+    title: { en: "Single sign-on", ar: "تسجيل الدخول الموحّد" },
+    what: { en: "A demo identity provider and a sign-in log, for HR and " +
+      "the General manager. Nothing is linked to a real company " +
+      "directory.",
+    ar: "مزوّد هوية تجريبي وسجل دخول، للموارد البشرية والمدير العام. " +
+      "لا يُربط شيء بدليل شركة حقيقي." },
+    keywords: { en: "single sign on sso directory login identity provider demo",
+      ar: "تسجيل الدخول الموحد هوية مزود" },
+  },
+  webhooks: {
+    title: { en: "Webhooks", ar: "خطافات الويب" },
+    what: { en: "Demo webhooks: event types, an endpoint form, and signed " +
+      "deliveries with replay. Nothing is sent outside the app.",
+    ar: "خطافات ويب تجريبية: أنواع الأحداث ونموذج نقطة الاستقبال " +
+      "والتسليمات الموقّعة مع الإعادة. لا يُرسل شيء خارج التطبيق." },
+    keywords: { en: "webhook webhooks endpoint event signed replay",
+      ar: "خطاف خطافات نقطة الاستقبال توقيع إعادة" },
+  },
+  notices: {
+    title: { en: "Notices by e-mail and chat",
+      ar: "الإشعارات بالبريد والدردشة" },
+    what: { en: "Notice preferences by kind, a daily digest and the demo " +
+      "mailbox. Chat is a Demo connector and is not connected.",
+    ar: "تفضيلات الإشعارات حسب النوع وملخص يومي وصندوق البريد التجريبي. " +
+      "الدردشة موصّل تجريبي غير متصل." },
+    keywords: { en: "notice notices e-mail email chat digest mailbox",
+      ar: "إشعار إشعارات بريد دردشة ملخص صندوق" },
+  },
+  "directory-sync": {
+    title: { en: "Directory sync (Demo connector)",
+      ar: "مزامنة الدليل (موصّل تجريبي)" },
+    what: { en: "Keeps people and groups in step with the company's " +
+      "directory through two Demo connectors. A preview is signed off " +
+      "by IT before it is applied. Nothing is ever deleted.",
+    ar: "تُبقي الأشخاص والمجموعات متوافقة مع دليل المؤسسة عبر موصّلين " +
+      "تجريبيين. تُوقَّع المعاينة من تقنية المعلومات قبل تطبيقها. لا يُحذف " +
+      "شيء أبداً." },
+    keywords: { en: "directory sync groups people preview demo connector",
+      ar: "دليل مزامنة مجموعات أشخاص معاينة موصل تجريبي" },
+  },
+  "notice-channels": {
+    title: { en: "Chat and messaging notices (Demo connector)",
+      ar: "إشعارات الدردشة والرسائل (موصّل تجريبي)" },
+    what: { en: "Sends notices and sign-off requests to Demo connectors for " +
+      "chat tools, a messaging app and SMS. Each person opts in for their " +
+      "own address.",
+    ar: "يرسل الإشعارات وطلبات التوقيع إلى موصّلات تجريبية لأدوات " +
+      "الدردشة وتطبيق الرسائل والرسائل النصية. يشترك كل شخص لعنوانه " +
+      "الخاص." },
+    keywords: { en: "notice chat messaging sms channels demo connector",
+      ar: "إشعار دردشة رسائل نصية قنوات موصل تجريبي" },
+  },
+  "esign-provider": {
+    title: { en: "Signature providers (Demo connector)",
+      ar: "مزودو التوقيع (موصّل تجريبي)" },
+    what: { en: "Sends documents for signature through a Demo signature " +
+      "provider. Built-in signing stays the default and the fallback.",
+    ar: "يرسل المستندات للتوقيع عبر مزود توقيع تجريبي. يبقى التوقيع " +
+      "المدمج هو الافتراضي والبديل." },
+    keywords: { en: "signature e-sign provider documents sign demo connector",
+      ar: "توقيع إلكتروني مزود مستندات موصل تجريبي" },
+  },
 };
 
 export const W = {
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
-    "connectors setup",
-  ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات" },
+    "connectors setup single sign-on webhooks notices digest",
+  ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات " +
+    "تسجيل الدخول الموحّد الخطافات الإشعارات" },
   lede: { en: "Each feature is off until HR or the General manager " +
     "switches it on. Switching one off hides its pages and keeps " +
     "everything entered.",
