@@ -125,7 +125,10 @@ export const Seq3D: React.FC<{ file: string; frames: number; len: number; zoom?:
 export type Region = readonly [x: number, y: number, w: number, h: number];
 export const cropStyle = (src: string, r: Region, width: number, vp = 1440): React.CSSProperties => {
   const s = width / r[2];
-  return { backgroundImage: `url(${staticFile(`cap/${src}.png`)})`, backgroundSize: `${vp * s}px auto`, backgroundPosition: `${-r[0] * s}px ${-r[1] * s}px`, backgroundRepeat: "no-repeat" };
+  // A wide region shown at up to about its own size is drawn from a 1440 px copy: a quarter of the memory of the
+  // 2880 px capture, which is what made the headless renderer tile and drop frames. Tight regions keep the full capture.
+  const url = r[2] >= 900 && width <= r[2] * 1.15 ? staticFile(`cap1x/${src}.jpg`) : staticFile(`cap/${src}.png`);
+  return { backgroundImage: `url(${url})`, backgroundSize: `${vp * s}px auto`, backgroundPosition: `${-r[0] * s}px ${-r[1] * s}px`, backgroundRepeat: "no-repeat" };
 };
 export const Card3D: React.FC<{
   src: string; region: Region; later?: { src: string; at: number }[]; kicker?: string; lines: string[]; sub?: string; vp?: number;

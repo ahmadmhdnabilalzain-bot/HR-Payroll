@@ -45,7 +45,7 @@ export const Shot: React.FC<{ file: string; from?: number; len: number; z0?: num
     );
   };
 /** Every capture used is loaded before the first frame that shows it: a CSS background alone is not waited for. */
-export const Preload: React.FC<{ caps: string[] }> = ({ caps }) => <div style={{ position: "absolute", left: 0, top: 0, width: 4, height: 4, overflow: "hidden", opacity: 0.01 }}>{caps.map((c) => <Img key={c} src={staticFile(`cap/${c}.png`)} style={{ width: 4, height: 4 }} />)}</div>;
+export const Preload: React.FC<{ caps: string[] }> = ({ caps }) => <div style={{ position: "absolute", left: 0, top: 0, width: 4, height: 4, overflow: "hidden", opacity: 0.01 }}>{caps.map((c) => <React.Fragment key={c}><Img src={staticFile(`cap1x/${c}.jpg`)} style={{ width: 4, height: 4 }} /><Img src={staticFile(`cap/${c}.png`)} style={{ width: 4, height: 4 }} /></React.Fragment>)}</div>;
 export const WhipDefs: React.FC = () => (
   <svg width="0" height="0" style={{ position: "absolute" }}>
     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => <filter key={n} id={`whip${n}`} x="-20%" width="140%"><feGaussianBlur stdDeviation={`${n * 6} 0`} /></filter>)}
@@ -208,7 +208,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at ${side > 0 ? 68 : 32}% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)`, transform: `scale(${1 + k * 0.08})` }} />
       </>)}
       <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: `${(cx / W) * 100}% 50%` }}>
-        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateZ(${lerp(-340, -40, ent) + k * 40}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${-side * k * 26}px) translateZ(${lerp(-340, -60, ent) + k * 80}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
             <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 26}px) scale(${1 + k * 0.03})`, transformOrigin: "0 0" }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}
