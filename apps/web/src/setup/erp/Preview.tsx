@@ -36,7 +36,7 @@ function Table(p: { label: string; head: string[]; ends?: number[];
 function Block(p: { title: string; hint?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Card as="section" labelledBy={id}>
+    <Card>
       <SectionHeader id={id} title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
       <div className={s.body}>{p.children}</div>
@@ -120,17 +120,16 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
     <Block title={t("swSetup.erpCardsTitle")}
       hint={t("swSetup.erpCardsHint")}>
       {p.src.cards.map((c) => (
-        <Card key={c.id} variant="flat">
-          <article className={s.card} aria-label={c.title} data-static="">
-            <strong>{m(c.title)}</strong>
-            {c.amount !== null && (
-              <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
-                size="md" tween={false} />)}
-            <small>{m(c.detail)}</small>
-            <div className={s.buttons}>{c.buttons.map((x) => (
-              <span key={x} className={s.fake}>{x}</span>))}</div>
-          </article>
-        </Card>
+        <article key={c.id} className={s.card} aria-label={c.title}
+          data-static="">
+          <strong>{m(c.title)}</strong>
+          {c.amount !== null && (
+            <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
+              size="md" tween={false} />)}
+          <small>{m(c.detail)}</small>
+          <div className={s.buttons}>{c.buttons.map((x) => (
+            <span key={x} className={s.fake}>{x}</span>))}</div>
+        </article>
       ))}
     </Block>
   );
