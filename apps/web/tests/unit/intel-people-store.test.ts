@@ -52,7 +52,7 @@ describe("anonymity: nothing names the reporter, pulse or survey", () => {
     const port = new DemoWhistlePort();
     expect((await port.read(DEMO_KEYS[0]))?.id).toBe("CS-0001");
     expect(await port.read("WB-NOPE")).toBeNull();
-    expect(newKey()).toMatch(/^WB-([A-Z2-9]{4}-){5}[A-Z2-9]{4}$/);
+    expect(newKey()).toMatch(/^WB-([0-9A-F]{4}-){7}[0-9A-F]{4}$/);
     expect(newKey()).not.toBe(newKey());
     expect(initialWhistle().cases).toHaveLength(2);
   });

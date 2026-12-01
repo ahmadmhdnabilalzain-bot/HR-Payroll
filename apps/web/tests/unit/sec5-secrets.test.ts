@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { beforeEach, describe, expect, it } from "vitest";
 import { openCandLink } from "../../src/candidateportal/access";
 import {
   CAND_INITIAL,
@@ -18,6 +20,14 @@ import { urlProblem } from "../../src/setup/access/hookUrl";
 import { newFeedSecret } from "../../src/reports/builder/feed-preview";
 import { linkOf } from "../../src/notify/email/channel";
 import { gapAudit } from "../../src/demo/audit-gaps";
+import { concernDoc } from "../../src/intel/people/docs";
+import {
+  caseForKey,
+  DEMO_KEYS,
+  DemoWhistlePort,
+  initialWhistle,
+  whistleStore,
+} from "../../src/intel/people/whistle";
 
 /*
  * Guessable secrets and tokens, and unsafe links. Each block names the
@@ -177,5 +187,78 @@ describe("the random helper is the only source", () => {
   it("returns hex of the requested length from the CSPRNG", () => {
     expect(randomHex(16)).toMatch(/^[0-9a-f]{32}$/);
     expect(randomHex(32)).toMatch(/^[0-9a-f]{64}$/);
+  });
+});
+
+describe("F: whistleblower case keys are random and never kept", () => {
+  beforeEach(() => whistleStore.reset());
+
+  it("two reports get different 128-bit keys, even with the same text",
+    async () => {
+      const port = new DemoWhistlePort();
+      const a = await port.open("fraud", "Same text.", TODAY);
+      const b = await port.open("fraud", "Same text.", TODAY);
+      expect(a.key).not.toBe(b.key);
+      expect(a.key).toMatch(/^WB-([0-9A-F]{4}-){7}[0-9A-F]{4}$/);
+      expect(b.key).toMatch(/^WB-([0-9A-F]{4}-){7}[0-9A-F]{4}$/);
+    });
+
+  it("stores the SHA-256 digest of the key, never the key", async () => {
+    const port = new DemoWhistlePort();
+    const { key, caseId } = await port.open("fraud", "Duplicate.", TODAY);
+    const c = whistleStore.get().cases.find((x) => x.id === caseId);
+    expect(c?.keyDigest).toBe(digestOf(key));
+    expect(c?.keyDigest).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(whistleStore.get())).not.toContain(key);
+    const seeded = initialWhistle().cases;
+    expect(seeded[0]?.keyDigest).toBe(digestOf(DEMO_KEYS[0]));
+    expect(seeded[1]?.keyDigest).toBe(digestOf(DEMO_KEYS[1]));
+    expect((await port.read(DEMO_KEYS[0]))?.id).toBe("CS-0001");
+    expect((await port.read(key.toLowerCase()))?.id).toBe(caseId);
+  });
+
+  it("a different key with the same 32-bit FNV value does not open a case",
+    () => {
+      // Birthday search for two keys with one 32-bit FNV-1a value. About
+      // 2^16 tries are enough; the search is deterministic.
+      const seen = new Map<number, string>();
+      let x = "";
+      let y = "";
+      for (let i = 0; y === ""; i += 1) {
+        const k = `WB-${i.toString(16).padStart(32, "0").toUpperCase()}`;
+        const h = fnv1a(k);
+        const prior = seen.get(h);
+        if (prior !== undefined) { x = prior; y = k; } else seen.set(h, k);
+      }
+      expect(x).not.toBe(y);
+      expect(fnv1a(x)).toBe(fnv1a(y));
+      const base = initialWhistle().cases[0]!;
+      const cases = [{ ...base, keyDigest: digestOf(x) }];
+      expect(caseForKey(cases, x)).toBe(cases[0]);
+      expect(caseForKey(cases, y)).toBeUndefined();
+    });
+
+  it("the key is in no state copy, responder view or export", async () => {
+    const port = new DemoWhistlePort();
+    const { key, caseId } = await port.open("fraud", "Duplicate.", TODAY);
+    await port.reply(key, "More detail.", TODAY);
+    const c = whistleStore.get().cases.find((x) => x.id === caseId)!;
+    const digest = digestOf(key);
+    // The live store holds the digest, never the key.
+    expect(JSON.stringify(whistleStore.get())).not.toContain(key);
+    expect(JSON.stringify(whistleStore.get())).toContain(digest);
+    // Responders' list and the concern summary hold neither.
+    for (const text of [JSON.stringify(await port.list()),
+      JSON.stringify(concernDoc(c))]) {
+      expect(text).not.toContain(key);
+      expect(text).not.toContain(digest);
+    }
+    // The demo's kept copy is built from the demo state; the case store is
+    // not part of it, and the responder screen never names the digest.
+    const src = (f: string): string => readFileSync(resolve(process.cwd(),
+      "src", f), "utf8");
+    expect(src("demo/persist.ts")).not.toMatch(/whistle/);
+    expect(src("demo/state.tsx")).not.toMatch(/whistle/);
+    expect(src("intel/people/Concerns.tsx")).not.toMatch(/keyDigest/);
   });
 });

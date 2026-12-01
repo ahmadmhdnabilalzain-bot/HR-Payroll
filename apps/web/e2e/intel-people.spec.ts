@@ -142,7 +142,7 @@ test("a concern: raised without a name, answered, passed up",
     await page.getByLabel("What happened").fill("A duplicate invoice.");
     await page.getByRole("button", { name: "Send" }).click();
     const key = (await page.getByTestId("case-key").textContent()) ?? "";
-    expect(key).toMatch(/^WB-([A-Z2-9]{4}-){5}[A-Z2-9]{4}$/);
+    expect(key).toMatch(/^WB-([0-9A-F]{4}-){7}[0-9A-F]{4}$/);
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Done" }).click();
     await page.getByLabel("Your key").fill(key);
