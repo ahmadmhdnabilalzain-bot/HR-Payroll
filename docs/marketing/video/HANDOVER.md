@@ -8,7 +8,7 @@ video; **no film is signed**.
 
 | Film | State | Verdict |
 |---|---|---|
-| Bank main film, opening 0–44.6 s (16:9) | Candidate 9 assembling when work stopped; candidate 8 passed the automatic sound checks and failed three of the author's own (section 3) | **Not signed.** Candidates 5 and 7 were each refused by an independent reviewer and a cold viewer |
+| Bank main film, opening 0–44.6 s (16:9) | Candidate 9 exists; picture checks pass, one sound check fails (the entrance, section 3) | **Not signed.** Candidates 5 and 7 were each refused by an independent reviewer and a cold viewer |
 | Bank main film, rest (to about 3:00) | Not started in the new standard. An older 3:07 cut exists (`out/MubinFlow_Main_16x9_v2.mp4`) and was **rejected by the owner** as slow | – |
 | Reels 1–3 (HR and Payroll, CRM and Sales, Purchase and Inventory) | Being built by the reels-A session, branch `claude/wip-film-reels-a` (not on the remote when this was written) | Unknown to this session |
 | Reels 4–6 (Finance and Bookkeeping, Hiring and Talent, Insights and Reports) | Being built by the reels-B session, branch `claude/wip-film-reels-b` (not on the remote when this was written) | Unknown to this session |
@@ -82,7 +82,7 @@ Candidate history and what each review found:
 | 6 | Automatic checks green; held back by the author (cards cross-fading, a five-second static shot) |
 | 7 | Independent reviewer: not signed, 0 blockers, 12 majors. Cold viewer: "not yet". Main points: the question "why is it this number?" was never answered; "flagged before they expire" over rows already expired; captions vanished as their last word landed; the figure built through "AED 933"; card crops through words; "Sample data" printed over cards; music 1.9 dB under the first sentence; music gone before the last words; cut sheets missed six transitions |
 | 8 | All of the above addressed (answer table added, new documents capture, later captions, whole-figure reveal, clean crops, steady music section, end fade). Author's checks then failed three things: 7.6 % identical frames (limit 3 %) because the table and cards sat still; music only 2.6 dB under line one; one frame at 31.4 s where the renderer dropped the incoming shot |
-| 9 | Table and cards now drift; music re-levelled (per line 8.4 to 12.8 dB under the voice); repair loop re-renders a flagged frame and its neighbour. **Was assembling when work stopped. Not audited, not reviewed.** |
+| 9 | Table and cards now drift; music re-levelled (per line 8.4 to 12.8 dB under the voice); repair loop re-renders a flagged frame and its neighbour. Assembled and audited by the author only (sha256 `c1ef51e6…ae78a5`, 44.6 s, 1,337 frames). **Picture passes:** 30 fps, 2.9 % identical frames (limit 3 %, so marginal), 0 pops, 0 tiled frames. **Sound fails one item:** −14.0 LUFS and true peak −1.8 dBTP are right, but the entrance rule fails (rises of 14 to 16 dB within 100 ms at 0.85–0.9 s and 1.65 s). Cause: lowering the opening bed to get the music under line one left the first word arriving out of near-silence. **Not listened to (no transcript or tag run), not reviewed, not signed.** |
 
 Open points on the opening that a reviewer will raise again unless decided:
 
@@ -98,9 +98,14 @@ Open points on the opening that a reviewer will raise again unless decided:
 
 ## 4. Next steps, in order
 
-1. Finish candidate 9: if `/tmp/claude-0/media/look2/candidate9.mp4` is missing (a fresh machine will not have
-   it), render again (section 8). Run every check in section 8 and write the results to
-   `acceptance/main-film-opening.md` (the existing `main-film-opening-next.md` is out of date).
+1. Fix candidate 9's entrance: the bed must be loud enough to carry the first word in, and the music must
+   still sit 8 dB under line one. Try `BED_UNDER` between 12 and 14 in `scripts/mix.py` with a slower rise of
+   the voice's first 150 ms, re-mix (no picture render needed: mux the new mix on to the frames), and re-run
+   `audit_audio.py` and the per-line measure until both pass. Then run every check in section 8, including
+   `listen.py`, and write the results to `acceptance/main-film-opening.md` (the existing
+   `main-film-opening-next.md` is out of date). The candidate file and its frames live in `/tmp/claude-0/media/`
+   on the old machine only; on a fresh machine render again (section 8). Add slightly more drift to the answer
+   table so identical frames fall clearly under 3 %.
 2. Build cut sheets that cover each whole transition: frames cut−3 to cut+21 (two sheets per cut with
    `cutsheets.py`, centred on cut+3 and cut+15).
 3. Commission a **fresh** independent reviewer and a cold viewer (briefs that worked are in section 9). Fix,
