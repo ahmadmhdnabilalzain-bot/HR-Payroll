@@ -4,6 +4,7 @@ import { crmAudit } from "./audit";
 import { CRM_INITIAL, type CrmSlice } from "./model";
 import { CRM_TYPES, reduceCrm, type CrmAction } from "./state";
 import { crmNotes, crmTasks } from "./work";
+import { CRM_SEAT_HOLDERS } from "./seats";
 
 declare module "../demo/state" {
   interface DemoState extends CrmSlice {}
@@ -31,6 +32,7 @@ export default defineModule({
       types: TYPES, reduce: reduceCrm }),
   ],
   areas: () => [{ group: "crm", areas: AREAS }],
+  seats: () => CRM_SEAT_HOLDERS,
   audit: () => [audit<CrmAction>(TYPES, (a, c) => crmAudit(a, c))],
   notes: () => [
     { id: "crm", place: "main", provide: (d, s) => crmNotes(d, s) },

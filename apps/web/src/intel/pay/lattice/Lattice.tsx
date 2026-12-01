@@ -104,8 +104,8 @@ function View(p: { l: LatticeData; money: boolean }) {
             </div>
             {!n.step.newLevel ? <p className={s.muted}>
               {t("swIntelPay.latSameLevel")}</p>
-              : n.roles.length === 0 ? <p className={s.muted}>
-                {t("swIntelPay.latNoRole")}</p> : (
+              : n.roles.length === 0 ? <Empty compact
+                title={t("swIntelPay.latNoRole")} /> : (
               <>
                 <p className={s.muted}>{t("swIntelPay.latRoles", {
                   titles: n.roles.map((r) => r.title).join(", ") })}</p>
