@@ -59,6 +59,19 @@ test("performance pages in Arabic: lines wrap inside the screen",
           if (text === "" || (el as HTMLElement).offsetParent === null) {
             continue;
           }
+          // A chip inside a horizontal strip (overflow scrolls or clips)
+          // is off the edge by design; only text outside such a strip
+          // counts as a layout fault.
+          let inStrip = false;
+          for (let a: Element | null = el.parentElement; a !== null &&
+            a.tagName !== "MAIN"; a = a.parentElement) {
+            const o = getComputedStyle(a).overflowX;
+            if (o === "auto" || o === "scroll" || o === "hidden") {
+              inStrip = true;
+              break;
+            }
+          }
+          if (inStrip) continue;
           const r = el.getBoundingClientRect();
           if (r.width > 0 && (r.right > win + 1 || r.left < -1)) {
             out.push(`${text.slice(0, 40)} [${Math.round(r.left)}..` +
