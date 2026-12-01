@@ -1,26 +1,21 @@
 /**
  * Work-site areas and the clock-in decision, pure. Where one location
- * reading lies against a site (a circle, or its polygon when it has
- * one), how the reading's accuracy is allowed for, and what the site's
- * rule does with a clock-in that is outside or cannot be placed. No
+ * reading lies against a site (a circle), how the reading's accuracy is
+ * allowed for, and what the site's rule does with a clock-in that is
+ * outside or cannot be placed. No
  * device, clock or storage is read here. The app passes the reading in,
  * uses the result once and keeps only the outcome, never the coordinates.
  *
  * Geometry: distances between points use the great-circle (haversine)
- * formula on a sphere of mean radius. Polygon tests use a local flat
- * projection around the polygon's first point, which is accurate for a
- * site (a few kilometres). Polygons must not cross the 180 degree
- * meridian. A polygon, when present, is the site's area; the centre and
- * radius are then kept for display only.
+ * formula on a sphere of mean radius. A site is a point and a radius.
  */
 
 export interface GeoPoint { lat: number; lng: number }
 
-/** A site's area: its centre and radius, or its polygon when it has one. */
+/** A site's area: its centre and radius (no polygon). */
 export interface SiteArea {
   centre: GeoPoint;
   radiusM: number;
-  polygon: readonly GeoPoint[] | null;
 }
 
 /** One location reading: where, and how sure (the radius in metres). */
@@ -46,7 +41,6 @@ export type ClockInDecision =
 
 const EARTH_RADIUS_M = 6371008.8;
 const EPS_M = 1e-6;
-const MAX_POLYGON_POINTS = 50;
 const rad = (d: number): number => d * Math.PI / 180;
 
 /** Great-circle distance between two points, in metres. Pure. */
@@ -99,50 +93,8 @@ function segmentM(p: Plane, a: Plane, b: Plane): number {
   return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
 }
 
-/** A polygon: 3 to 50 valid points, no span over 180 degrees of
- * longitude, and a real area (not three points on one line). */
-export function isValidPolygon(ring: readonly GeoPoint[]): boolean {
-  if (ring.length < 3 || ring.length > MAX_POLYGON_POINTS) return false;
-  if (!ring.every(isValidPoint)) return false;
-  const lngs = ring.map((p) => p.lng);
-  if (Math.max(...lngs) - Math.min(...lngs) > 180) return false;
-  const origin = ring[0]!;
-  return Math.abs(twiceArea(ring.map((p) => toPlane(p, origin)))) > EPS_M;
-}
-
-/** Inside a polygon, the boundary included. Planar, around the ring. */
-function insidePlane(p: Plane, pts: readonly Plane[]): boolean {
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i]!;
-    const b = pts[(i + 1) % pts.length]!;
-    if (segmentM(p, a, b) <= EPS_M) return true;
-  }
-  let inside = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const a = pts[i]!;
-    const b = pts[j]!;
-    if ((a.y > p.y) !== (b.y > p.y) &&
-      p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
-
 /** Distance from a point to the site's area in metres: 0 inside it. */
 export function distanceToAreaM(p: GeoPoint, area: SiteArea): number {
-  if (area.polygon !== null) {
-    const origin = area.polygon[0]!;
-    const pts = area.polygon.map((q) => toPlane(q, origin));
-    const here = toPlane(p, origin);
-    if (insidePlane(here, pts)) return 0;
-    let best = Infinity;
-    for (let i = 0; i < pts.length; i++) {
-      best = Math.min(best, segmentM(here, pts[i]!,
-        pts[(i + 1) % pts.length]!));
-    }
-    return best;
-  }
   const d = metresBetween(p, area.centre);
   return d <= area.radiusM ? 0 : d - area.radiusM;
 }

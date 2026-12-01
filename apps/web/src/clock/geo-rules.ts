@@ -82,7 +82,7 @@ export function sitePlan(places: readonly ClockPlace[],
     const p = places.find((x) => x.id === r.placeId);
     if (p === undefined) continue;
     plan.sites.push({ id: p.id, area: { centre: { lat: p.lat,
-      lng: p.lng }, radiusM: p.radiusM, polygon: null } });
+      lng: p.lng }, radiusM: p.radiusM } });
     plan.names[p.id] = p.name;
     plan.ruleOf[p.id] = r.rule;
   }

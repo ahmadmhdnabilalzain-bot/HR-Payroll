@@ -53,7 +53,6 @@ export const geofence = {
   sitesHeading: "Sites",
   centre: "Centre {lat}, {lng}",
   radius: "Radius {metres} m",
-  polygonNone: "Polygon: none",
   noRule: "No rule is set for this site.",
   appliesTo: "Applies to",
   ruleFor: "Rule for {site}",

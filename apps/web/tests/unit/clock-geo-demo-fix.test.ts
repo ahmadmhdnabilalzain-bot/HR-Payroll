@@ -6,7 +6,7 @@ import { demoFixToFix } from "../../src/clock/demo-fix";
 const sites = clockPlaces();
 const hq = sites.find((s) => s.id === "hq-abu-dhabi")!;
 const area = (s: { lat: number; lng: number; radiusM: number }) => ({
-  centre: { lat: s.lat, lng: s.lng }, radiusM: s.radiusM, polygon: null });
+  centre: { lat: s.lat, lng: s.lng }, radiusM: s.radiusM });
 
 describe("demo location fixes", () => {
   it("head office inside: inside the head office circle", () => {

@@ -120,7 +120,6 @@ test("work-sites-page-is-reachable-by-hr-only", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 }))
     .toHaveText("Work sites and geofence");
   await expect(page.getByLabel("Demo location")).toBeVisible();
-  await expect(page.getByText("Polygon: none").first()).toBeVisible();
   await roleAs(page, /Employee/);
   await hop(page, "#/time-off/work-sites");
   await expect(page.getByRole("heading", { name: "This page is for HR" }))

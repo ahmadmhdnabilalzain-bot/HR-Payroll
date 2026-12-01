@@ -53,7 +53,6 @@ export const geofence: ArOf<typeof en> = {
   sitesHeading: "المواقع",
   centre: "المركز {lat}، {lng}",
   radius: "نصف القطر {metres} م",
-  polygonNone: "المضلّع: لا يوجد",
   noRule: "لا توجد قاعدة لهذا الموقع.",
   appliesTo: "ينطبق على",
   ruleFor: "قاعدة {site}",

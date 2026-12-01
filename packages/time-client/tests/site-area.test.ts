@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   decideClockIn,
   distanceToAreaM,
-  isValidPolygon,
   metresBetween,
   MAX_ACCURACY_M,
   placeAtSites,
@@ -16,8 +15,7 @@ const HQ: GeoPoint = { lat: 24.4539, lng: 54.3773 };
 const dLat = (m: number): number => m / 6371008.8 * 180 / Math.PI;
 const north = (m: number): GeoPoint => ({ lat: HQ.lat + dLat(m),
   lng: HQ.lng });
-const circle = (radiusM: number): SiteArea => ({ centre: HQ, radiusM,
-  polygon: null });
+const circle = (radiusM: number): SiteArea => ({ centre: HQ, radiusM });
 const fix = (p: GeoPoint, accuracyM: number) => ({ ...p, accuracyM });
 
 describe("distance", () => {
@@ -80,59 +78,6 @@ describe("accuracy", () => {
   });
 });
 
-const SQUARE: GeoPoint[] = [
-  { lat: 24.45, lng: 54.37 }, { lat: 24.45, lng: 54.38 },
-  { lat: 24.46, lng: 54.38 }, { lat: 24.46, lng: 54.37 },
-];
-const squareArea: SiteArea = { centre: HQ, radiusM: 10, polygon: SQUARE };
-const mid = (a: GeoPoint, b: GeoPoint): GeoPoint => ({
-  lat: (a.lat + b.lat) / 2, lng: (a.lng + b.lng) / 2 });
-
-describe("polygon", () => {
-  it("interior, vertices and edge midpoints are inside", () => {
-    expect(distanceToAreaM({ lat: 24.455, lng: 54.375 }, squareArea))
-      .toBe(0);
-    expect(distanceToAreaM(SQUARE[0]!, squareArea)).toBe(0);
-    expect(distanceToAreaM(mid(SQUARE[0]!, SQUARE[1]!), squareArea))
-      .toBe(0);
-  });
-
-  it("the polygon replaces the circle: the centre can be outside", () => {
-    const off: SiteArea = { centre: HQ, radiusM: 500, polygon: [
-      { lat: 24.40, lng: 54.30 }, { lat: 24.40, lng: 54.31 },
-      { lat: 24.41, lng: 54.31 }] };
-    expect(distanceToAreaM(HQ, off)).toBeGreaterThan(1000);
-  });
-
-  it("a notch in a concave shape is outside", () => {
-    const L: GeoPoint[] = [
-      { lat: 0, lng: 0 }, { lat: 0, lng: 2 }, { lat: 1, lng: 2 },
-      { lat: 1, lng: 1 }, { lat: 2, lng: 1 }, { lat: 2, lng: 0 }];
-    const area: SiteArea = { centre: L[0]!, radiusM: 1, polygon: L };
-    expect(distanceToAreaM({ lat: 1.5, lng: 1.5 }, area)).toBeGreaterThan(0);
-    expect(distanceToAreaM({ lat: 0.5, lng: 1.5 }, area)).toBe(0);
-  });
-
-  it("winding order does not matter", () => {
-    const rev = { ...squareArea, polygon: [...SQUARE].reverse() };
-    const p = { lat: 24.455, lng: 54.375 };
-    expect(distanceToAreaM(p, rev)).toBe(distanceToAreaM(p, squareArea));
-  });
-
-  it("validity: needs three points, real area, no 180 span", () => {
-    expect(isValidPolygon(SQUARE)).toBe(true);
-    expect(isValidPolygon(SQUARE.slice(0, 2))).toBe(false);
-    const line = [{ lat: 1, lng: 1 }, { lat: 1, lng: 2 }, { lat: 1, lng: 3 }];
-    expect(isValidPolygon(line)).toBe(false);
-    expect(isValidPolygon([{ lat: 0, lng: -170 }, { lat: 1, lng: 170 },
-      { lat: 1, lng: 0 }])).toBe(false);
-    expect(isValidPolygon([{ lat: 91, lng: 0 }, { lat: 0, lng: 1 },
-      { lat: 1, lng: 1 }])).toBe(false);
-    expect(isValidPolygon(Array.from({ length: 51 }, (_, i) => ({
-      lat: 0, lng: i * 0.001 + (i % 2) * 0.001 })))).toBe(false);
-  });
-});
-
 describe("reading that cannot be placed", () => {
   it("no reading is none", () => {
     expect(placeFix(null, circle(150))).toEqual({ kind: "none" });
@@ -150,8 +95,7 @@ describe("reading that cannot be placed", () => {
 
 describe("nearest site", () => {
   const near = { id: "b", area: circle(150) };
-  const far = { id: "a", area: { centre: north(3000), radiusM: 150,
-    polygon: null } };
+  const far = { id: "a", area: { centre: north(3000), radiusM: 150 } };
 
   it("the site the reading is in wins, else the nearest", () => {
     expect(placeAtSites(fix(HQ, 5), [far, near])?.siteId).toBe("b");

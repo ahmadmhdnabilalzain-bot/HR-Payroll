@@ -23,7 +23,7 @@ const FIXES: [DemoFix, MessageKey][] = [
 
 /**
  * Work sites and geofence (HR only): each site's centre, radius, area
- * (no polygon yet), and the rule that applies to whom and on which
+ * and the rule that applies to whom and on which
  * shifts. HR may change a site's rule; each change is audited. Site
  * centres are the company's own; nothing about a person's location is
  * shown here.
@@ -71,7 +71,7 @@ export function WorkSites() {
                   <strong>{p.name}</strong>
                   <span className={s.muted}>{t("geofence.centre",
                     { lat: p.lat, lng: p.lng })}. {t("geofence.radius",
-                    { metres: p.radiusM })}. {t("geofence.polygonNone")}.
+                    { metres: p.radiusM })}.
                   </span>
                   {r === undefined ? <span className={s.muted}>
                     {t("geofence.noRule")}</span> : (
