@@ -1,98 +1,77 @@
-import html
-E=html.escape
 def tbl(rows):
-    head='<tr><th style="width:15%">Topic</th><th style="width:41%">MubinFlow: shown in the stage-1 demo</th><th style="width:44%">Keka: as described on its public pages</th></tr>'
+    head='<tr><th style="width:14%">Topic</th><th style="width:34%">MubinFlow: shown in the demonstration</th><th style="width:32%">Keka: as described on its public pages</th><th style="width:20%">Ask each vendor to show</th></tr>'
     b=''
     for r in rows:
-        b+=f'<tr><td class="f">{r[0]}</td><td class="sh">{r[1]}</td><td class="kk">{r[2]}</td></tr>'
+        b+=f'<tr><td class="f">{r[0]}</td><td class="sh">{r[1]}</td><td class="kk">{r[2]}</td><td>{r[3]}</td></tr>'
     return '<table>'+head+b+'</table>'
 def page(n,body):
-    return f'<section class="page"><div class="top"><span>MubinFlow compared with Keka</span><span>INTERNAL: for the salesman. Keka is named in this document only.</span></div>{body}<div class="foot"><span>Keka statements: public pages as read on 1 Dec 2026 (sources, page 5). MubinFlow statements: the stage-1 demo, 1 Dec 2026.</span><span>Page {n} of 5</span></div></section>'
+    return f'<section class="page"><div class="top"><span>MubinFlow compared with Keka</span><span>MubinFlow demonstration, 1 December 2026</span></div>{body}<div class="foot"><span>Keka statements: Keka\'s public pages, read 1 December 2026 (page 5). MubinFlow figures: fictional demonstration company.</span><span>Page {n} of 5</span></div></section>'
 P1="""<h1>MubinFlow compared with Keka</h1>
-<p class="sub">For a UAE bank buying HR and payroll: what each product shows or says on the points a bank tests, and where the difference can be checked in the room.</p>
-<div class="box"><b>How to read this.</b> The middle column is only what MubinFlow shows today in its demo, opened and read on 1 Dec 2026. The right-hand column is only what Keka's own public pages say, quoted or closely paraphrased, with the source tag [K1] to [K6] listed on page 5. We have not used Keka's product, its pages can change, and a page not describing something is not proof that the product lacks it. Neither side's compliance, certification or acceptance by any authority is claimed here, and no price is compared.</div>
-<h2>Five differences a bank can check in the room</h2>
-<table><tr><th style="width:4%">#</th><th style="width:25%">Point</th><th style="width:36%">MubinFlow: open this screen</th><th>Keka: what its pages say</th></tr>
-<tr><td>1</td><td class="f">Who releases pay, and what stops a bad file</td><td>Home: sign-off stays closed while one of 31 accounts is missing or mistyped; a different person (the General manager) signs off; "Checks before pay" lists each check.</td><td>Checks run before payroll is "finalized" and payroll summaries are reviewed before that [K3]. The pages read do not describe a rule that a different person must sign off the run, or what happens to a person with no account.</td></tr>
-<tr><td>2</td><td class="f">A settlement that shows its working</td><td>Final settlements, James Whitfield: AED 191,702.27 with service, day rate, 21 and 30 day steps, the limit, and the source of each rule.</td><td>Gratuity is calculated automatically from tenure, salary structure, nationality and contract terms, and liabilities are tracked [K2]. A step-by-step working screen is not described on the pages read.</td></tr>
-<tr><td>3</td><td class="f">Permits as cases with an outside PRO firm</td><td>PRO cases (8, 2 waiting on HR), the PRO firm set up in Setup, and a PRO coordinator seat with its own Home.</td><td>Tracks Emirates ID, residence visa, work permit and labour card expiries [K1]. PRO cases with an outside firm are not described on the pages read.</td></tr>
-<tr><td>4</td><td class="f">Hiring budget per position</td><td>Hiring budget: AED 1,395,284.67 first year, 340,659.67 committed, 759,600.00 offered, 295,025.00 left, over 5 positions.</td><td>Headcount planning to signed offer, and a live funnel by stage [K5]. A per-position budget with committed, offered and left is not described on the pages read.</td></tr>
-<tr><td>5</td><td class="f">Payroll in the books</td><td>Sign-off posts journal PR-0001 (AED 938,680.94); trial balance with debits equal to credits.</td><td>Integrates with an accounting stack to keep payroll runs and costs aligned with the books [K2]; the pages name tools such as Xero [K1].</td></tr></table>
-<h2>Where Keka's pages describe more, so the salesman is ready</h2>
+<p class="sub">Why a UAE bank can choose MubinFlow for HR and payroll: controls that are shown on screen, and a record that reaches the books.</p>
+<h2>What a bank needs from an HR and payroll platform</h2>
 <ul>
-<li><b>Pension contributions.</b> Keka says it calculates GPSSA contributions with built-in statutory rules [K3]. MubinFlow shows pension for UAE nationals as not included until the fund's rate is confirmed.</li>
-<li><b>Attendance hardware.</b> Keka says it syncs with 120+ biometric devices and supports geofenced check-ins, offline kiosks and several shift patterns [K1]. MubinFlow shows 3 registered example readers and makes no compatibility claim.</li>
-<li><b>Multiple entities, integrations and AI.</b> Keka describes separate payroll per trade licence, 100+ integrations and an AI assistant [K1]. In the MubinFlow demo nothing is connected, and its report finder only matches your words to a list.</li>
-<li><b>Stated security standards and hosting.</b> Keka's page names ISO 27001 and SOC 2 standards and local payroll data hosting [K2]. MubinFlow's security review is in-house and says it is not a certification; hosting is the bank's own written choice.</li>
-<li><b>Other modules.</b> Keka lists performance management and project operations [K1].</li>
-</ul>"""
-P2="<h2>Payroll and the salary file</h2>"+tbl([
-['UAE salary file','Salary file for October: 31 people, AED 933,730.94, 63 lines, "No problems found in the file", "Ready to upload ... Not confirmed by a bank test". The product does not send money; the bank checks the file again on upload.','"Bank-ready WPS SIF files" [K1]; salary information files "with built-in validations" [K2]; a separate payroll for each mainland and free-zone trade licence [K1].'],
-['Bank-account checks','An IBAN entered is checked at once (check digits); a mistyped one is refused in plain words; sign-off stays closed until all 31 pass; a person with no account is held out (AED 25,300.00) and named.','Automated checks find "missing statutory deductions, incorrect salary components, or policy conflicts" before payroll is finalised [K3].'],
-['Gratuity and settlements','Leaver AED 191,702.27 = gratuity AED 173,928.08 + unused leave AED 17,774.19, with working and rule sources; notice pay and other dues show "Not worked out" until HR adds them.','Gratuity calculated automatically from tenure, salary structures, nationality and contract terms; liabilities tracked through employment and applied in final settlements [K2].'],
-['Explaining pay changes','October against September -AED 19,669.06 with reasons; a variance report by cause (gross AED 14,719.06 lower).','"Review payroll summaries, statutory deductions, and salary adjustments before payroll is finalized" [K3]. A cause-by-cause variance report is not described on the pages read.'],
-['Rollout against the old system','Setup, "Compare old payroll": 12 people, 6 match, 6 differ, each with a likely cause.','"Parallel payroll runs" are part of guided set-up so the first payroll runs accurately [K2].'],
-['Pension (GPSSA)','Pension for UAE nationals shown as not included until the fund\'s rate is confirmed.','Calculates GPSSA contributions using built-in statutory rules [K3].'],
-])+"<h2>Controls and the audit trail</h2>"+tbl([
-['Separation of duties','HR prepares; the General manager signs off (27 October 2026 at 09:42); HR cannot sign off its own run. "Who signs what": 15 request types with named roles in order.','Pages describe review of payroll before it is finalised [K3] and a history of decisions in the HR record [K4]. They do not describe that the person who finalises must differ from the person who prepares.'],
-['A second step on money routes','"Second step": HR and the General manager choose which actions ask for a code again (pay run sign-off, bank detail change and others). The demo code is a labelled test code; the server checks the routes itself.','Not described on the pages read.'],
-['Out-of-cycle money','Other payments and run corrections have their own sign-off and payment record, and never change the month\'s totals.','Not described on the pages read.'],
-['Audit trail','60 entries linked by fingerprints; "Check the chain": all 60 fit; one edited entry: "Chain broken at entry 11". It detects a change; it does not prevent one.','Payroll is maintained with "a complete audit trail" and audit-ready records [K3]; the HR record keeps employee changes and document access in view [K4].'],
-['Access and outside readers','Access review signed off 30 Sep 2026 (12 users, 1 role narrowed); a read-only auditor seat for a set time that cannot change records or see bank details.','"Secure role-based access controls" are described for payroll software generally on the payroll page [K2].'],
-])
-P3="<h2>HR records, documents and PRO</h2>"+tbl([
-['Employee records and documents','Documents expiring: 24 listed (4 expired, 8 within 30 days, 6 within 60, 6 within 90): visas, labour cards, Emirates IDs, passports, insurance, licences. Salary certificate, proof of employment and bank letter follow written routes.','Employee records, org structures, and visa and Emirates ID documents in one place [K1]; the right document generated and filed at every stage, from offer to relieving letter [K4].'],
-['Permit expiries','Same Documents expiring list, expired first, with a PRO coordinator Home: 18 documents needing action, 7 PRO cases, 3 government cases.','Tracks Emirates ID, residence visa, work permit and labour card expiries for expatriate staff [K1].'],
-['PRO cases','8 cases, 2 waiting on HR, each with the PRO firm, date needed by and status (PRO-2026-0102, labour card renewal, needed by 1 November). Nothing is sent to any authority from the demo.','Not described on the pages read.'],
-['Letters from authorities','6 letters with owner, reply due date and status, overdue first.','Not described on the pages read.'],
-['Emiratisation','14 of 30, 46.7% on the recruiting reports, against a target the bank sets; not a legal finding; nothing is reported to any authority.','Reports "live Emiratization ratios to MOHRE against your quota targets" [K1].'],
-])+"<h2>Leave and time</h2>"+tbl([
-['Leave and balances','Request for 2 days: balance 22½ becomes 20½ while waiting; goes to the line manager, then HR; the calendar shows who else is off.','Applies "your leave, overtime, and Ramadan hours automatically" [K1].'],
-['Attendance','3 registered example readers (face, fingerprint, card, kiosk), 2 punches to match; overtime above the 2-hour daily limit flagged, every minute still paid.','Syncs with 120+ biometric devices in real time; geofenced check-ins and offline kiosks; 24×7, 12-hour and demand-based rosters [K1].'],
-])+"<h2>Hiring and talent budgets</h2>"+tbl([
-['Budget and offers','Per position: first-year AED 1,395,284.67, committed 340,659.67, offered 759,600.00, left 295,025.00; the General manager budgets and signs off changes.','"From headcount planning to signed offer" [K5]; shows aging candidates and recruiter workloads [K5].'],
-['Pipeline and reports','Stages with owners, target days and late flags; scorecards; 38 days average time to hire (2 hires), 67% offers accepted; nothing moves or rejects anyone by itself.','A live funnel of applications, screenings, interviews, offers and drop-offs [K5]; AI scoring of every profile and automatic interview scheduling [K5].'],
-])
-P4="<h2>Service desk</h2>"+tbl([
-['Queues and limits','Queues: Customer service, Digital banking support, IT help, HR help; 11 open, 3 not given to anyone; two clocks per ticket; "Service limits met": first response 79% (11 of 14), resolution 86% (6 of 7).','A helpdesk that centralises HR, IT, Finance and Admin queries and routes tickets automatically [K6, search excerpt]. Customer-facing queues are not described in the excerpt read.'],
-])+"<h2>Insights for executives</h2>"+tbl([
-['Executive view','Executive dashboard: net AED 933,730.94, gross AED 938,680.94, 31 paid, "nothing stops pay, 6 to check" in words; board report and owner brief; reports download as PDF, CSV or Excel.','An AI assistant answers questions across payroll, attendance, hiring and performance and cites the record behind each number; it also flags payroll anomalies [K1].'],
-])+"<h2>Finance and bookkeeping ties</h2>"+tbl([
-['Books from payroll','Sign-off posts PR-0001; trial balance AED 1,222,095.94 (with 19 demo opening journals); supplier bills signed by a second person; October statement matched 31 of 38 lines.','Integrates with an accounting stack to keep payroll runs, tax liabilities and workforce costs aligned with the books [K2]; names tools such as Xero [K1].'],
-['Connections','ERP connection reads "Not connected"; journal export is available; connectors are added per client. The bank channel is a labelled demo.','100+ integrations with tools such as Salesforce, Jira, Xero and Stripe [K1].'],
-])+"<h2>Privacy, access and data location</h2>"+tbl([
-['Hide amounts and roles','One switch masks every figure on screen; the IT manager sees no pay amounts and a pay page opens "This page is for HR".','Role-based access and encrypted payroll data storage are described on the payroll page for cloud payroll software generally [K2].'],
-['Data location and security status','Data residency records the bank\'s own written choice (UAE provider or own server). The security review is in-house and is not a certification (13 built and tested, 3 deployment-set, 4 deployment only, 3 not built, 2 planned).','"Local payroll data hosting" and ISO 27001 and SOC 2 standards are stated on the payroll page [K2]. Ask each vendor for written evidence.'],
-])+"<h2>Breadth, and available at handover</h2>"+tbl([
-['Beyond HR','CRM and sales and purchase and inventory are shown in the demo (open pipeline AED 579,000.00; requisition to matched bill).','Performance management and project operations are listed [K1]; a sales pipeline or purchasing module is not described on the pages read.'],
-['Available at handover','Marketing: not in the stage-1 demo; part of the product handed over.','Not described on the pages read.'],
-])
-P5="""<h2>Questions to put to both vendors</h2>
-<ul>
-<li>Where will payroll and HR data be held, and can that be stated in writing? (MubinFlow: the bank records its own choice in the product.)</li>
-<li>What independent evidence of security exists today, and what does it cover? (MubinFlow: none is claimed; an in-house review is available.)</li>
-<li>Can one person prepare, change a bank detail and release pay? Show it on screen.</li>
-<li>Run one of our past months beside our current payroll and list every difference with its likely cause.</li>
-<li>Generate our salary file and test it with our own bank before any go-live decision.</li>
-<li>Which of our systems does each product connect to today, and which connections are only planned?</li>
+<li>A pay run that <b>cannot be released</b> while one person cannot be paid, and that no single person can prepare and release alone.</li>
+<li>Every figure that can be <b>explained</b> to an executive, an auditor or a leaver, from the record.</li>
+<li>HR records, permits, hiring budgets and the service desk in <b>one place</b>, tied to the books, with access limited by role.</li>
 </ul>
-<h2>Sources: Keka's public pages as read on 1 Dec 2026</h2>
-<table><tr><th style="width:7%">Tag</th><th style="width:43%">Page</th><th>Page date and how it was read</th></tr>
-<tr><td>K1</td><td>keka.com/ae (Modern HR and payroll software for the UAE)</td><td>Page last modified 17 Nov 2026 (its metadata); text retrieved 1 Dec 2026 from a copy cached on 29 Nov 2026.</td></tr>
-<tr><td>K2</td><td>keka.com/ae/payroll-software</td><td>Last modified 10 Sep 2026; retrieved live 1 Dec 2026; statements read by topic query.</td></tr>
-<tr><td>K3</td><td>keka.com/ae/payroll-compliance</td><td>Last modified 10 Sep 2026; retrieved live 1 Dec 2026; read by topic query.</td></tr>
-<tr><td>K4</td><td>keka.com/hris</td><td>Last modified 17 Nov 2026; retrieved live 1 Dec 2026; read by topic query.</td></tr>
-<tr><td>K5</td><td>keka.com/hiring-software</td><td>Last modified 17 Nov 2026; retrieved live 1 Dec 2026; read by topic query.</td></tr>
-<tr><td>K6</td><td>keka.com/helpdesk</td><td>Search-result excerpt only, 1 Dec 2026; the page itself was not opened.</td></tr></table>
-<h2>What this comparison does not do</h2>
-<ul>
-<li>It does not test Keka. Where a row says "not described on the pages read", Keka may still offer it; ask the vendor and ask for it on screen.</li>
-<li>It claims nothing about either vendor's compliance, certification or acceptance by any authority or bank, and it compares no prices.</li>
-<li>Pages read were the UAE pages and the product pages they link to; Keka's help centre and documentation were not read for this version, so a capability described only there is absent from the right-hand column.</li>
-<li>MubinFlow statements come from the stage-1 demo on invented data (Zarqan Demo Bank): the opening film, phone layout, Arabic, downloads opened outside the browser and the real server were not checked.</li>
-</ul>
-<div class="box"><b>The one next step.</b> Offer the pilot: the bank's own past month run beside its current payroll, on its structure, with sample or masked records, and one more area of its choice. Every difference is listed with its likely cause, so the bank decides from its own numbers. Commercial terms are agreed in conversation after the pilot; none appear here.</div>"""
+<h2>The proof, in the demonstration</h2>
+<div class="fig">
+<div><b>AED 933,730.94</b><span>Net pay to 31 people. Sign-off stays closed while one account is missing or mistyped.</span></div>
+<div><b>AED 25,300.00</b><span>Held out for one person with no account, named on Home, until the bank detail is fixed.</span></div>
+<div><b>AED 938,680.94</b><span>Payroll journal PR-0001, posted to the ledger when the General manager signs off.</span></div>
+<div><b>AED 191,702.27</b><span>A leaver's settlement, opened step by step with the source of each rule.</span></div>
+<div><b>AED 295,025.00</b><span>Hiring budget left, after AED 340,659.67 committed and AED 759,600.00 offered.</span></div>
+<div><b>8 PRO cases</b><span>Permit renewals with an outside firm and a PRO coordinator's own Home.</span></div>
+</div>
+<h2>Five reasons MubinFlow fits a bank</h2>
+<table><tr><th style="width:4%">#</th><th style="width:30%">Reason</th><th>What you see in the MubinFlow demonstration</th></tr>
+<tr><td>1</td><td class="f">Pay cannot be released with an unpayable account</td><td>Every IBAN is checked as it is entered; sign-off opens only when all 31 pass; "Checks before pay" lists each check.</td></tr>
+<tr><td>2</td><td class="f">No single person moves money</td><td>HR prepares and the General manager signs off; bonuses, commissions and corrections each carry their own sign-off; the bank can ask for a code again on pay run sign-off and bank detail changes.</td></tr>
+<tr><td>3</td><td class="f">Payroll and the books agree</td><td>Sign-off posts journal PR-0001; the trial balance shows debits equal to credits, including 2110 Salaries payable AED 933,730.94.</td></tr>
+<tr><td>4</td><td class="f">Customers and staff on one service desk</td><td>Queues for Customer service, Digital banking support, IT help and HR help, each ticket with a first-response and a resolution clock.</td></tr>
+<tr><td>5</td><td class="f">Permits handled as cases</td><td>PRO cases with the PRO firm, date needed by and status, and a PRO coordinator seat that shows expiries, cases and letters from authorities.</td></tr></table>
+<p class="small">The pages that follow set each topic beside what Keka's own public pages say, with the page and date. Where Keka describes the same capability, the table says so and the last column names what to ask each vendor to show.</p>"""
+P2="<h2>Payroll and controls</h2>"+tbl([
+['Salary file and account checks','File for October: 31 people, AED 933,730.94, 63 lines, "No problems found in the file". An IBAN is checked as it is entered; a mistyped one is refused in plain words; sign-off stays closed until all 31 pass; the person held out is named (AED 25,300.00).','WPS SIF files with built-in validations [K2]; automated checks before payroll is finalised for missing statutory deductions, incorrect salary components and policy conflicts [K3].','A run with one bad account number: what stops it and who is told.'],
+['Who releases pay','HR prepares October; the General manager signs off (HR cannot sign off its own run). "Who signs what" holds 15 request routes. The bank chooses which actions ask for a code again, including pay run sign-off and bank detail change.','A maker-checker approval chain with designated approvers for payroll lock, salary or bonus changes and payroll setting changes; the initiator can withdraw before an approver acts [K7].','Which actions need a second person, and whether a bank detail change is one of them.'],
+['Money outside the month','An "Other payment" (bonus, commission, reimbursement, rectification) has its own sign-off, payment record and books entries; run corrections have their own sign-off. Neither changes the month\'s totals.','Off-cycle payroll for bonuses, commissions, reimbursements and termination payouts, so that they "don\'t interfere with your regular payroll schedule" [K8].','Who signs an out-of-cycle payment and where it appears in the books.'],
+['Settlement with its working','Leaver AED 191,702.27 = gratuity AED 173,928.08 + unused leave AED 17,774.19. The working opens: service 7 years 220 days, day rate AED 950.00, 21 then 30 days a year, the limit; each rule shows its source.','Gratuity calculated automatically from tenure, salary structures, nationality and contract terms, and tracked through employment [K2].','A settlement opened step by step.'],
+['Explaining a change in pay','October against September -AED 19,669.06 with three reasons (leaver -22,141.93, joiner +5,787.10, loan deduction -4,950.00); a variance report by cause.','Payroll analytics that show what moved cost each run: hires, exits, overtime, raises and deductions by department (a US payroll page) [K11].','October against September, by person and by cause.'],
+['Audit trail','Every entry is linked to the one before by a fingerprint. "Check the chain" reads "all entries fit" (61 entries once the October pay run is signed off); after one entry is edited it reads "Chain broken at entry 11".','A complete audit trail and audit-ready payroll records [K3].','Edit an entry and run the check.'],
+['Switching over','"Compare old payroll": 12 people, 6 match exactly, 6 differ, each difference with a likely cause.','Parallel payroll runs as part of guided set-up [K2].','Your own past month beside your current run.'],
+])
+P3="<h2>HR records, permits and time</h2>"+tbl([
+['Documents and expiries','Documents expiring: 24 listed (4 expired, 8 within 30 days, 6 within 60, 6 within 90): visas, labour cards, Emirates IDs, passports, insurance, licences; expired first. Salary certificate, proof of employment and bank letter follow written sign-off routes.','Employee records and visa and Emirates ID documents in one place; tracking of Emirates ID, residence visa, work permit and labour card expiries [K1]; visa tracking, cancellation workflows and alerts [K10].','Expired documents first, and who owns each.'],
+['PRO cases','8 cases, 2 waiting on HR, each with the PRO firm, date needed by and status (PRO-2026-0102, labour card renewal, needed by 1 November). Setup names the PRO firm and what it handles. The PRO coordinator has a Home of their own: 18 documents needing action, 7 PRO cases, 3 government cases.','Searches of keka.com and help.keka.com on 1 December 2026 for a PRO case workflow returned the visa-tracking pages above [K10], not a case workflow with an outside firm.','A renewal followed as a case, from HR to the PRO firm and back.'],
+['Emirati share','14 of 30, 46.7% on the recruiting reports, against the target the bank sets.','Live Emiratization ratios reported against quota targets [K1].','The ratio and the target it is read against.'],
+['Leave','A request for 2 days: annual balance 22½ becomes 20½ while it waits; it goes to the line manager, then HR; the calendar shows who else is off.','Leave, overtime and Ramadan hours applied automatically [K1].','A request from the employee to the booked leave.'],
+['Hiring budget','First-year AED 1,395,284.67 over 5 positions: committed AED 340,659.67, offered AED 759,600.00, left AED 295,025.00. The General manager budgets; HR asks for changes; changes are signed off.','A cost attached to every planned role; hiring limits per team or manager; the next requisition, job, offer or employee addition is blocked when the limit is reached [K9].','Committed, offered and left for each position.'],
+['Pipeline and reports','Stages with owners, target days, late flags and scorecards; 38 days average time to hire (2 hires), 67% of answered offers accepted; nothing moves or rejects anyone by itself.','A live funnel of applications, screenings, interviews, offers and drop-offs [K5].','Time in each stage, and who decides each move.'],
+])
+P4="<h2>Service, insight, books and access</h2>"+tbl([
+['Service desk','Queues: Customer service, Digital banking support, IT help, HR help. 11 open tickets, 3 not given to anyone; two clocks per ticket with a warning near the limit and escalation; "Service limits met" by queue and priority.','Automatic classification and assignment; first-response and resolution SLAs per category; escalation before an SLA is breached; dashboards per department head. Scope: HR, IT, Finance and Admin queries [K6].','A customer-facing queue and its service limits.'],
+['Executive view','Executive dashboard: net AED 933,730.94, gross AED 938,680.94, 31 paid, "nothing stops pay, 6 to check" in words; board report and owner brief; reports download as PDF, CSV or Excel.','An AI assistant that answers questions across payroll, attendance, hiring and performance and cites the record behind each number [K1].','The executive\'s view on the morning of pay day.'],
+['Books from payroll','Sign-off posts PR-0001 (AED 938,680.94); trial balance debits equal credits; supplier bills and payment batches each signed by a second person; October statement matched 31 of 38 lines, 6 exceptions listed.','Integration with an accounting stack to keep payroll runs, tax liabilities and workforce costs aligned with the books [K2]; tools such as Xero are named [K1].','Where a pay run appears in the ledger, and when.'],
+['Access and privacy','One switch masks every figure on screen. The IT manager sees connections, API keys and the audit chain with no pay amounts. Access review: last signed off 30 Sep 2026, 12 users checked, 1 role narrowed. A read-only auditor seat for a set time.','Secure role-based access controls, described for payroll software generally on the payroll page [K2].','What an administrator or an outside auditor can and cannot see.'],
+['Data location','Data residency records the bank\'s own hosting choice (hosted in the UAE by the provider it chooses, or on its own server), who recorded it and when.','Local payroll data hosting [K2].','The hosting choice, in writing.'],
+['Breadth','CRM and sales (open pipeline AED 579,000.00) and purchase and inventory (requisition to matched bill) are in the demonstration; Marketing is available at handover.','Performance management and project operations [K1]; integrations with tools such as Salesforce, Jira, Xero and Stripe [K1].','The modules the bank would use beyond HR.'],
+])
+P5="""<h2>The proposal: a pilot on your own structure</h2>
+<div class="box"><b>What we propose.</b> We set MubinFlow up on your structure and run one of your past months beside your current system. You receive the list of every difference and its likely cause, so the decision rests on your own numbers. You choose one more area to try, such as finance or hiring, and at the end you decide whether to go further. The pilot uses sample or masked records; real records are introduced once your hosting choice is recorded in writing. Commercial terms are discussed after you have seen the pilot.</div>
+<h2>Keka sources, read on 1 December 2026</h2>
+<table><tr><th style="width:6%">Tag</th><th style="width:46%">Page</th><th>Last modified; how it was read</th></tr>
+<tr><td>K1</td><td>keka.com/ae</td><td>17 Nov 2026; text from a copy cached on 29 Nov 2026</td></tr>
+<tr><td>K2</td><td>keka.com/ae/payroll-software</td><td>10 Sep 2026; opened 1 Dec 2026</td></tr>
+<tr><td>K3</td><td>keka.com/ae/payroll-compliance</td><td>10 Sep 2026; opened 1 Dec 2026</td></tr>
+<tr><td>K5</td><td>keka.com/hiring-software</td><td>17 Nov 2026; opened 1 Dec 2026</td></tr>
+<tr><td>K6</td><td>keka.com/helpdesk</td><td>17 Nov 2026; opened 1 Dec 2026</td></tr>
+<tr><td>K7</td><td>help.keka.com: Approval Workflow (Maker-Checker) for Payroll Finalisation</td><td>Help-centre article; opened 1 Dec 2026</td></tr>
+<tr><td>K8</td><td>help.keka.com: Introducing Off-Cycle Payroll</td><td>Help-centre article; opened 1 Dec 2026</td></tr>
+<tr><td>K9</td><td>keka.com/workforce-planning</td><td>22 Oct 2026; opened 1 Dec 2026</td></tr>
+<tr><td>K10</td><td>keka.com/blog: Grace period after visa cancellation in UAE</td><td>Search-result excerpt, 1 Dec 2026</td></tr>
+<tr><td>K11</td><td>keka.com/us/payroll-analytics (a US page)</td><td>Search-result excerpt, 1 Dec 2026</td></tr></table>
+<p class="small">Keka statements are Keka's own public statements, quoted or closely paraphrased; its product was not used and its pages can change. MubinFlow statements describe what the demonstration shows on its fictional company. No prices are compared and nothing here states that either product or any file has been accepted by an authority or a bank.</p>"""
 pages=[P1,P2,P3,P4,P5]
-doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Keka</title><link rel="stylesheet" href="style.css"><style>html{font-size:8.9pt}</style></head><body>'+''.join(page(i+1,p) for i,p in enumerate(pages))+'</body></html>'
+doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Keka</title><link rel="stylesheet" href="style.css"><style>html{font-size:10.3pt} th{font-size:9pt}</style></head><body>'+''.join(page(i+1,p) for i,p in enumerate(pages))+'</body></html>'
 open('/home/user/HR-Payroll/docs/sales/pdf-src/compare.html','w').write(doc)
 print('ok')

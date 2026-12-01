@@ -69,3 +69,44 @@ press "Skip".
 
 Standard line for anything not shown: "This is a demo, not all
 workflows will run."
+
+---
+
+## Salesman notes for the two client PDFs (kept out of the PDFs on purpose)
+
+The PDFs in `pdf/` are client-safe. These notes are for the salesman only.
+
+### Say these first, so you are never caught out
+
+- MubinFlow prepares and checks the salary file. The salary file page reads "Not confirmed by a bank test"; the bank checks it again when it uploads it. Nothing moves money.
+- Pension for UAE nationals is shown as not included until the fund's rate is confirmed (Home: "Net pay excludes pension for the 14 UAE nationals").
+- Nothing is connected in the demo: ERP connection reads "Not connected" (journal export is available; connectors are added per client), the bank channel is a labelled demo, no bank feed, no authority, no email leaves.
+- The second step in the demo uses a labelled test code; the server makes its own check on the routes listed. Do not call it a real second factor.
+- The security review page says it is an in-house review and not a certification: 13 built and tested, 3 where deployment sets the value, 4 deployment only, 3 not built, 2 planned. Do not volunteer the list; never contradict it.
+- The attendance reader types are fictional examples and no compatibility is claimed.
+- The Emiratisation block shows the bank's own target setting, not a legal finding. The sample's CRM and hiring wording is a bank's.
+- Arabic has been checked by an automated method, not by a native speaker. Phone layout, the opening film and downloads opened outside the browser were not walked.
+- The audit chain reads 60 entries on a fresh load and 61 after the October pay run is signed off in the demo path (the IT seat's Home reads 58).
+- Do not cite or open `#/helpdesk/my` (My requests): it is blank in the demo while a fix is in progress.
+- Marketing is labelled "available at handover" in the PDF. The module exists as built code (about 74 files under `apps/web/src/marketing`) on branch `claude/build-marketing`, not merged into the stage-1 build; its addresses do not open in the demo.
+
+### Where Keka's public pages describe more (be ready)
+
+Keka says: GPSSA contributions calculated with built-in statutory rules; sync with 120+ biometric devices, geofenced check-ins, offline kiosks and several shift patterns; separate payroll per mainland and free-zone trade licence; 100+ integrations; an AI assistant that answers questions across payroll, attendance, hiring and performance; ISO 27001 and SOC 2 standards and local payroll data hosting (its own statements); performance management and project operations. In the MubinFlow demo nothing is connected and the report finder only matches your words to a list.
+
+### What the Keka help centre and pages showed on 1 Dec 2026 (changes to the comparison)
+
+Searched help.keka.com and keka.com for each capability the first PDF called "not described". Result:
+- **Second-person sign-off of payroll: Keka does describe it** (help article "Approval Workflow (Maker-Checker) for Payroll Finalisation": review chain for payroll lock, salary or bonus changes and payroll setting changes). The row now compares depth: MubinFlow also gates bank detail changes and pay run sign-off with a second step, and holds out a person with no account; the PDF asks each vendor to show whether a bank detail change needs a second person.
+- **Off-cycle payments: Keka does describe it** (help article "Introducing Off-Cycle Payroll"). Row now says both do; difference is MubinFlow's own sign-off, payment record and books entries for each Other payment.
+- **Per-position hiring budget: Keka does describe a version** (workforce-planning page: cost attached to every planned role, hiring limits, requisition or offer blocked at the limit). Row now says both; MubinFlow's screen shows committed, offered and left per position.
+- **Variance by cause: Keka describes something similar** (US payroll analytics excerpt: what moved cost each run by hires, exits, overtime, raises, deductions). Row now says both.
+- **Settlement working:** Keka describes automatic gratuity calculation; a working screen was not found. The PDF no longer claims it is absent; it asks each vendor to open a settlement step by step.
+- **PRO cases:** only visa-tracking and alert pages were found (a blog excerpt). The PDF states what the searches returned, not that Keka lacks it.
+- **Helpdesk:** the page was opened. Keka describes automatic routing, per-category SLAs, escalation and department dashboards for HR, IT, Finance and Admin queries; a customer-facing queue is not mentioned.
+- Dropped rows: "second step on money routes", "letters from authorities" (not searched), attendance hardware, pension, security-standards and the "where Keka describes more" block.
+- Not read: docs.keka.com beyond search results, and Keka's product itself.
+
+### How the PDFs were verified
+
+Opened in the built stage-1 web app (branch `claude/deal-kit-stage1`, commit `348d818f`) on 1 Dec 2026 as HR manager, General manager, IT manager and PRO coordinator. Re-check figures against the head that will be deployed before handing the PDFs over.
