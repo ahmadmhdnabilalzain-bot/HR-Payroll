@@ -3,15 +3,13 @@ import { useDemo } from "../../demo/state";
 import { personFor, requestRows } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { rangeText } from "../../people/words";
+import { Status } from "../../people/team/common";
 import b from "../../ui/button.module.css";
-import { Card, StatusChip } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import { mayTake } from "../../timeoff/eligibility";
-import { kitTone } from "./kitTone";
-import mo from "./MoreV2.module.css";
 import { M } from "./words";
 
 const W = M.record;
@@ -33,10 +31,8 @@ export function LeaveFor() {
   const reasons = data.people.reasons();
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede}`} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
-        avatar={(r) => ({ id: r.employeeId, name: names.name(r.employeeId) })}
         segments={[{ id: "all", label: t("swShifts.tmAll"),
           match: () => true }]}
         columns={[
@@ -49,15 +45,14 @@ export function LeaveFor() {
           { key: "d", label: W.days, end: true, render: (r) =>
             String(r.halves / 2) },
           { key: "s", label: W.status, render: (r) => (
-            <StatusChip tone={kitTone(r.state === "booked" ? "ok"
-              : r.state === "waiting" ? "open" : "plain")}>
-              {W[r.state]}</StatusChip>) },
+            <Status tone={r.state === "booked" ? "ok"
+              : r.state === "waiting" ? "open" : "plain"}>
+              {W[r.state]}</Status>) },
         ]}
         empty={W.empty}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.button}</button>)} />
-      </Card>
       <ApprovalForm key={state.nextRequest} open={open} title={W.title}
         maker={names.name(hr)} checker={W.manager}
         submitLabel={W.submit} onClose={() => setOpen(false)}
