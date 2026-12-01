@@ -43,6 +43,18 @@ describe("Timeline", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
+  it("marks an information-only entry data-static, a link entry not", () => {
+    render(<Timeline label="History" items={[
+      { id: "c", date: "1 Jan 2020", title: "Joined as Analyst",
+        icon: FileText, informational: true },
+      ...items,
+    ]} />);
+    const rows = screen.getAllByRole("listitem");
+    expect(rows[0]?.hasAttribute("data-static")).toBe(true);
+    expect(rows[1]?.hasAttribute("data-static")).toBe(false);
+    expect(rows[2]?.hasAttribute("data-static")).toBe(false);
+  });
+
   it("hides the icon nodes from assistive technology", () => {
     const { container } = render(<Timeline label="History"
       items={items} />);

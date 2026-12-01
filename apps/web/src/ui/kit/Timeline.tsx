@@ -17,6 +17,8 @@ export interface TimelineItem {
   tone?: KitTone;
   /** Makes the whole card a link (at least 44 px tall). */
   href?: string;
+  /** Information only: the entry holds no control (data-static). */
+  informational?: boolean;
 }
 
 /**
@@ -54,6 +56,7 @@ export function Timeline(p: {
         );
         return (
           <li key={x.id} className={s.item} data-tone={tone}
+            data-static={x.informational === true ? "" : undefined}
             style={{ "--i": Math.min(i, 6) } as CSSProperties}>
             <span className={s.node} aria-hidden="true">
               <Icon size={16} strokeWidth={1.75} aria-hidden="true"

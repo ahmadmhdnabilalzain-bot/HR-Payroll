@@ -753,7 +753,8 @@ function History(q: { person: Person }) {
       <Timeline label={t("people.history")} dense items={ev.slice(0, 6)
         .map((e, i) => ({ id: `${e.date}-${String(i)}`,
           date: dayText(e.date, lang), title: e.text, icon: e.icon,
-          tone: e.tone, ...(e.href === undefined ? {} : { href: e.href }) }))}
+          tone: e.tone, ...(e.href === undefined ? {} : { href: e.href }),
+          informational: e.href === undefined }))}
       />
     </section>
   );
