@@ -12,7 +12,8 @@ import { expect, test, type Page } from "@playwright/test";
 const ON = "/?on=acct-split";
 const MAIN_IBAN = "AE070331234567890123456";
 const EXTRA_IBAN = "AE490339876543210987654";
-/** The shell's refusal title by URL: "This page is for ..." or "... outside your view." */
+/** The shell's refusal title by URL: "This page is for ..." or the
+ * "outside your view" wording. */
 const REFUSED = /^This page is (for |outside your view)/;
 
 /** Sets the role by the sign-in key, then reloads the same address. */
