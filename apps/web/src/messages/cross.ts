@@ -8,6 +8,7 @@ import {
   personName,
 } from "../entities/directory";
 import { MAIN_ENTITY } from "../entities/types";
+import { mayReachGroupPerson } from "../entities/directory";
 
 /**
  * Chats across the entities of the group, only while Group view is
@@ -33,6 +34,7 @@ export const firstNameOf = (d: DemoData, id: string): string =>
 export function entityTag(d: DemoData, s: S, id: string,
   spans = false): string | null {
   if (!s.entities.groupView) return null;
+  if (!mayReachGroupPerson(s, id, today(d))) return null;
   const e = entityOfPerson(s.entities, id, today(d));
   if (e === undefined || (e.id === MAIN_ENTITY && !spans)) return null;
   return e.name.en;
@@ -49,6 +51,7 @@ export const groupJob = (id: string): string | null =>
 
 export function crossConvs(d: DemoData, s: S): Conversation[] {
   if (!s.entities.groupView) return [];
+  if (!mayReachGroupPerson(s, "grp-001", today(d))) return [];
   const members = [personFor(d, "hr"), personFor(d, "gm"), "grp-001"];
   return [{ id: CROSS_CONV, kind: "group",
     title: "Handover with the sister company", memberIds: members,
@@ -57,6 +60,7 @@ export function crossConvs(d: DemoData, s: S): Conversation[] {
 
 export function crossMessages(d: DemoData, s: S): ChatMessage[] {
   if (!s.entities.groupView) return [];
+  if (!mayReachGroupPerson(s, "grp-001", today(d))) return [];
   return [{ id: "chat-x-m-0", conversationId: CROSS_CONV,
     fromId: "grp-001", at: `${today(d)}T08:20`,
     text: "Hello both. My team is ready to share the engineering " +
@@ -72,7 +76,7 @@ export function convTag(d: DemoData, s: S, c: Conversation, me: string)
   if (!s.entities.groupView) return null;
   const names = new Set<string>();
   for (const x of c.memberIds.filter((y) => y !== me)) {
-    const t = entityTag(d, s, x);
+    const t = entityTag(d, s, x);  // null when the seat may not see x
     if (t !== null) names.add(t);
   }
   return names.size === 0 ? null : [...names].join(", ");

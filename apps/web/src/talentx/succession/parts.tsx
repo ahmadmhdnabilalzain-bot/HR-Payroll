@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import { useDemo } from "../../demo/state";
 import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
 import { Empty } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { POINTS, READINESS, strengthOf, type Bench, type Counts,
-  type Payload, type Readiness, type Risk } from "./model";
+  type DeptBench, type Payload, type Readiness, type Risk } from "./model";
 import type { SuccApi } from "./use";
 import { useSay, type Say, type WKey } from "./words";
 import s from "./succession.module.css";
@@ -12,8 +13,9 @@ import s from "./succession.module.css";
 export const href = (...rest: string[]): string =>
   `#/talent-succession/${rest.join("/")}`;
 
-export const readWord = (say: Say, r: Readiness): string =>
-  say(`r_${r}` as WKey);
+/** The readiness band's name; the emergency band reads new with extras. */
+export const readWord = (say: Say, r: Readiness, ext: boolean): string =>
+  say(r === "emergency" && ext ? "r_emergency_ext" : `r_${r}` as WKey);
 export const riskWord = (say: Say, r: Risk): string =>
   say(`k_${r}` as WKey);
 export const benchWord = (say: Say, b: Bench): string =>
@@ -27,12 +29,12 @@ export function BenchPill(p: { level: Bench }) {
 
 export function Field(p: { label: string; value: string;
   onChange(v: string): void; options?: readonly [string, string][];
-  placeholder?: string }) {
+  placeholder?: string; type?: "date" | undefined }) {
   return (
     <label className={s.field}>
       <span>{p.label}</span>
       {p.options === undefined
-        ? <input value={p.value} placeholder={p.placeholder}
+        ? <input type={p.type} value={p.value} placeholder={p.placeholder}
           onChange={(e) => p.onChange(e.target.value)} />
         : (
           <select value={p.value}
@@ -44,8 +46,8 @@ export function Field(p: { label: string; value: string;
   );
 }
 
-export const readOptions = (say: Say): [string, string][] =>
-  READINESS.map((r) => [r, readWord(say, r)]);
+export const readOptions = (say: Say, ext: boolean): [string, string][] =>
+  READINESS.map((r) => [r, readWord(say, r, ext)]);
 export const riskOptions = (say: Say): [string, string][] =>
   (["high", "medium", "low"] as const).map((r) => [r, riskWord(say, r)]);
 
@@ -53,6 +55,8 @@ export const riskOptions = (say: Say): [string, string][] =>
 export function BenchDrawer(p: { open: boolean; onClose(): void;
   counts?: Counts | undefined; roleTitle?: string | undefined }) {
   const say = useSay();
+  const { state } = useDemo();
+  const ext = state.talentOn.succext === true;
   const { lang } = useLocale();
   const st = p.counts === undefined ? null : strengthOf(p.counts);
   return (
@@ -63,7 +67,7 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
           <h3 className={s.h2}>{p.roleTitle ?? say("dCounts")}</h3>
           <ul className={s.drawerList}>
             {READINESS.map((r) => (
-              <li key={r}>{readWord(say, r)}: {say("dPoints", {
+              <li key={r}>{readWord(say, r, ext)}: {say("dPoints", {
                 n: p.counts![r], p: POINTS[r],
                 t: p.counts![r] * POINTS[r] })}</li>))}
           </ul>
@@ -85,7 +89,26 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
 const STEP: Record<Payload["kind"], WKey> = { mark: "s_mark",
   edit: "s_edit", unmark: "s_unmark", nominate: "s_nominate",
   ready: "s_ready", withdraw: "s_withdraw", pool: "s_pool",
-  "pool-close": "s_pool_close", add: "s_add", drop: "s_drop" };
+  "pool-close": "s_pool_close", review: "s_review", add: "s_add",
+  drop: "s_drop" };
+
+/** Bench strength by department: one line per department. */
+export function DeptBenchList(p: { rows: readonly DeptBench[] }) {
+  const say = useSay();
+  return (
+    <ul className={s.list} aria-label={say("deptBench")}>
+      {p.rows.map((d) => (
+        <li key={d.key} className={s.row}>
+          <span className={s.text}>
+            <span className={s.head}>{d.label}</span>
+            <span className={s.muted}>{say("deptRow", { n: d.roles,
+              gap: d.gap, thin: d.thin, covered: d.covered,
+              strong: d.strong })}</span>
+          </span>
+        </li>))}
+    </ul>
+  );
+}
 
 /** The latest steps with an undo; the people are not named here. */
 export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {

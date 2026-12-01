@@ -47,8 +47,7 @@ export function Landing(p: { rest: string[] }) {
       state={plans.some((x) => x.overdue > 0)
         ? { word: t("swW2F.landingLateN", { count: String(plans.reduce(
           (n, x) => n + x.overdue, 0)) }), tone: "warning" }
-        : { word: plans.length === 0 ? t("swW2F.landingNoStarters")
-          : t("swW2F.landingOnTrack") }}
+        : { word: t("swW2F.landingOnTrack") }}
       lede={t("swDesk.landingLede")}>
       <Strip items={[[t("swDesk.landingStatNew"), plans.length],
         [t("swDesk.landingStatLate"), plans.reduce((n, x) =>

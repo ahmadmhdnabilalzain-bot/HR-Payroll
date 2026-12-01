@@ -9,6 +9,7 @@ import { shortDay } from "../team/common";
 import { today, type ReviewView } from "./model";
 import { ratingWords } from "./pieces";
 import { SelfSummary } from "./SelfForm";
+import { PlanLink } from "../../talentx/devplan/Link";
 import s from "./appraisal.module.css";
 
 /** The shared result: rating, the manager's words, both sets of ratings. */
@@ -29,6 +30,7 @@ export function ResultCard(p: { r: ReviewView }) {
         <span className="label">{t("swPeopleRest.resMgrWrote")}</span>
         <p>{comment === "" ? t("swPeopleRest.resNoComment") : comment}</p>
       </div>
+      <PlanLink personId={r.employeeId} />
       {hasMgr && r.template.competencies.map((c) => (
         <div key={c.id} className={s.compRow}>
           <strong>{c.title}</strong>

@@ -1,6 +1,6 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { Strip } from "./bits";
 import { NotAvailable } from "./NotAvailable";
 import { ObjectiveCard, okrHref } from "./parts";
@@ -43,8 +43,8 @@ export function Person(p: { id: string | "me" }) {
         [tr("swOkrOps.okrAtRisk"), atRisk(krs).length],
         [tr("swOkrOps.okrCheckInsDue"), t.due]]} />
       {objs.length === 0 ? (
-        <p className={s.muted}>{mine ? tr("swOkrOps.okrPerNone")
-          : tr("swOkrOps.okrPerHidden")}</p>
+        mine ? <Empty compact title={tr("swOkrOps.okrPerNone")} />
+          : <p className={s.muted}>{tr("swOkrOps.okrPerHidden")}</p>
       ) : (
         <ul className={s.list}>
           {objs.map((o) => <ObjectiveCard key={o.id} o={o} />)}
