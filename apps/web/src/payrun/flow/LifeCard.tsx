@@ -73,7 +73,8 @@ export function LifeCard() {
           {say("link.item")}</a>)}
     </li>);
   return (
-    <Card variant="flat" as="section" labelledBy="life-title" className={k.card}>
+    <Card variant="flat" as="section" labelledBy="life-title"
+      className={k.card}>
       <SectionHeader level={3} id="life-title" title={say("life.title")}
         sub={say("life.sub")} />
       <ol className={s.life}>
