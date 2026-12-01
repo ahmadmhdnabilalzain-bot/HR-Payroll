@@ -9,30 +9,38 @@
 
 /* ---- Tiles ------------------------------------------------------- */
 
+/* Twelve columns: four tiles in a row on desktop, two by two from
+ * 899 px down, and the money tiles full width on phone. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The entrance is in Tiles.tsx (listEnter.ts): movement only, a tile
+ * is never shown faded. */
+.tile {
+  grid-column: span 6;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .tile {
+    grid-column: span 3;
+  }
+}
+
 @media (max-width: 560px) {
   .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
   }
 
   .tile[data-money="true"] {
     grid-column: 1 / -1;
   }
-}
-
-/* The entrance is in Tiles.tsx (listEnter.ts): movement only, a tile
- * is never shown faded. */
-.tile {
-  min-inline-size: 0;
 }
 
 /* The tile's body: its context line, change and artwork. */
