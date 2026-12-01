@@ -370,3 +370,10 @@
     animation: none;
   }
 }
+
+/* A flat StatTile is a definition list: no UA margins on dl, dt, dd. */
+.statFlat,
+.statFlat dt,
+.statFlat dd {
+  margin: 0;
+}
