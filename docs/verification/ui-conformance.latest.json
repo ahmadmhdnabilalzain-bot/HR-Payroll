@@ -13935,5 +13935,51 @@
   },
   "detail": {},
   "threw": null
- }
+ },
+   {
+     "key": "#/acct-split",
+     "hash": "#/acct-split",
+     "seat": "hr",
+     "rank": 0,
+     "module": "acct-split",
+     "area": "Other",
+     "checks": {
+       "head": true,
+       "crumbs": true,
+       "state": true,
+       "primary": true,
+       "title": true,
+       "rows": true,
+       "flat": true,
+       "empty": true,
+       "buttons": true,
+       "numerals": true,
+       "sidetab": true
+     },
+     "detail": {},
+     "threw": null
+   },
+   {
+     "key": "#/acct-split-me",
+     "hash": "#/acct-split-me",
+     "seat": "employee",
+     "rank": 2,
+     "module": "acct-split",
+     "area": "Other",
+     "checks": {
+       "head": true,
+       "crumbs": true,
+       "state": true,
+       "primary": true,
+       "title": true,
+       "rows": true,
+       "flat": true,
+       "empty": true,
+       "buttons": true,
+       "numerals": true,
+       "sidetab": true
+     },
+     "detail": {},
+     "threw": null
+   }
 ]
