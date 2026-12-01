@@ -89,6 +89,10 @@ test("a concern about a feedback entry reaches HR's concerns page",
     await page.getByLabel("Praise", { exact: true }).check();
     await page.getByLabel("Your words")
       .fill("Shared the handover notes early.");
+    // A private entry is seen only by its recipient, so HR can report an
+    // entry only when the recipient, their manager and HR may read it.
+    await page.getByLabel("Recipient, their manager and HR", { exact: true })
+      .check();
     await page.getByRole("button", { name: "Send feedback", exact: true })
       .click();
     await expect(page).toHaveURL(/#\/perf-feedback$/);
