@@ -46,8 +46,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
   "bank-direct": {
     title: { en: "Direct bank payment status",
       ar: "حالة الدفع البنكي المباشر" },
-    what: { en: "The payment status tab of the bank channel, with a Demo " +
-      "connector. Nothing is sent to a real bank.",
+    what: { en: "The payment status tab, with a Demo connector. Nothing " +
+      "is sent to a real bank.",
     ar: "تبويب حالة الدفع في قناة الدفع البنكية، مع موصّل تجريبي. لا يُرسل " +
       "شيء إلى بنك حقيقي." },
   },
