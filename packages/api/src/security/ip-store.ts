@@ -59,11 +59,11 @@ export async function saveIpAllowList(tx: Db, companyId: string,
  * and routeId is not on it, so the row carries no data.
  */
 export async function ipRefusalFor(tx: Db, deps: HandlerDeps,
-  who: { companyId: string; userId: string }, clientIp: string):
+  who: { companyId: string; userId: string }, address: string | null):
   Promise<ApiError | null> {
   const list = await loadIpAllowList(tx, who.companyId);
   if (!list.enabled) return null;
-  if (ipGateDecision(list, clientIp).allowed) return null;
+  if (ipGateDecision(list, address).allowed) return null;
   await hrAudit(tx, { companyId: who.companyId,
     at: deps.now().toISOString(), actorUserId: who.userId,
     action: "security.ip-refused", entityType: "security-ip",

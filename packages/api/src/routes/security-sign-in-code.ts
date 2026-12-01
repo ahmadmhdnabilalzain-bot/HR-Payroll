@@ -22,6 +22,11 @@ import {
   parseSignInHandle,
   signInHandle,
 } from "../security/sign-in-code-store";
+import {
+  gateCodeCheck,
+  alertUserSend,
+  gateCodeSend,
+} from "../http/auth-throttle";
 import { DemoSmsConnector, type SmsConnector } from "../security/sms-connector";
 import {
   maskPhone,
@@ -158,9 +163,15 @@ async function sendIn(tx: Db, deps: HandlerDeps, companyId: string,
  */
 async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
   const { deps, body } = ctx;
+  // Counted before any lookup, per address: over it, 429 for everyone
+  // alike, so the answer never shows whether the account exists.
+  await gateCodeSend(ctx.enter, deps, ctx.clientIp,
+    "userId" in body ? body.userId : body.email);
   const user = await ctx.enter({ companyId: null, userId: null },
     (tx) => findUser(tx, body));
   if (user === null) return decoyAnswer(deps, deps.newId());
+  // Counted and alerted on under the person's id; nothing is held here.
+  await alertUserSend(ctx.enter, deps, user.id);
   const memberships = await ctx.enter({ companyId: null,
     userId: user.id }, (tx) => membershipsOf(tx, user.id));
   if (memberships.length !== 1) return decoyAnswer(deps, deps.newId());
@@ -176,6 +187,7 @@ async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
  */
 async function verifyCode(ctx: ReqCtx<SmsCodeVerifyRequest>) {
   const { deps, body } = ctx;
+  await gateCodeCheck(ctx.enter, deps, ctx.clientIp);
   const handle = parseSignInHandle(deps.keyring, body.challengeId);
   // No company, so nothing to audit: a malformed handle reads as wrong.
   if (handle === null) {

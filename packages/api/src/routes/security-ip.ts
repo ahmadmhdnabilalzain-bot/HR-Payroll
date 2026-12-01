@@ -32,7 +32,7 @@ async function getList(ctx: ReqCtx) {
 async function putList(ctx: ReqCtx<IpAllowListBody>) {
   const companyId = ctx.tenant!.companyId;
   // The saving admin's own address must stay inside an enabled list.
-  const decision = validateIpSave(ctx.body, ctx.clientIp);
+  const decision = validateIpSave(ctx.body, ctx.address);
   if (!decision.ok) {
     await auditFor(ctx, ENTITY, "security.ip-list-save-refused",
       companyId, { errorCode: decision.code });

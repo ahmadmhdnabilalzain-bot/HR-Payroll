@@ -19,7 +19,7 @@ import type { LetterPage } from "../pdf/renderer";
 import { routeBodyLimit } from "./body-limit";
 import { rateLimit } from "./rate-limit";
 import { limitClassOf, requestLimitsOf } from "./request-limits";
-import { clientIpOf } from "./client-ip";
+import { clientAddressOf, clientIpOf } from "./client-ip";
 import { ipRefusalFor } from "../security/ip-store";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
@@ -53,6 +53,12 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
    * security events. Never an identity: it can be shared or spoofed.
    */
   clientIp: string;
+  /**
+   * The caller's address as the sign-in network list reads it (see
+   * client-ip.ts), or null when it cannot be read. A list that is on
+   * refuses null.
+   */
+  address: string | null;
   user: Authed["user"] | null;
   session: Authed["session"] | null;
   tenant: Tenant | null;
@@ -258,6 +264,7 @@ function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
     clientIp: clientIpOf(c, deps.trustProxyHops ?? 0),
+    address: clientAddressOf(c, deps.trustProxyHops ?? 0),
     ...v, rawHeader: (name: string) => c.req.header(name) };
 }
 
@@ -314,7 +321,7 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     const who = { companyId, userId: auth.user.id };
     // Sign-in network list (off by default): one read, then a refusal.
     const notOnList = await ipRefusalFor(tx, handlerDeps, who,
-      clientIpOf(c, deps.trustProxyHops ?? 0));
+      clientAddressOf(c, deps.trustProxyHops ?? 0));
     if (notOnList !== null) return notOnList;
     const cls = limitClassOf(def, c.req.query("format") === "csv");
     const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
@@ -372,7 +379,7 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
   const notOnList = await withTenant(deps.db,
     { companyId: k.companyId, userId: k.user.id }, (tx) =>
       ipRefusalFor(tx, hd, { companyId: k.companyId, userId: k.user.id },
-        clientIpOf(c, deps.trustProxyHops ?? 0)));
+        clientAddressOf(c, deps.trustProxyHops ?? 0)));
   if (notOnList !== null) throw notOnList;
   return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },
     async (tx) => {

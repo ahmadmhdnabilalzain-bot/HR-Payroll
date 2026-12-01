@@ -156,3 +156,18 @@ export function contains(range: Cidr, address: Address): boolean {
     return (b & mask) === ((address.bytes[i] ?? 0) & mask);
   });
 }
+
+/**
+ * An address as text: dotted for IPv4, eight groups for IPv6 (lower
+ * case, no zero compression). Used so a request address enters the gate
+ * in one form, whatever form the caller sent it in.
+ */
+export function formatAddress(a: Address): string {
+  if (a.family === 4) return a.bytes.join(".");
+  const groups: string[] = [];
+  for (let i = 0; i < 16; i += 2) {
+    const hi = (a.bytes[i] ?? 0) << 8;
+    groups.push((hi | (a.bytes[i + 1] ?? 0)).toString(16));
+  }
+  return groups.join(":");
+}
