@@ -72,6 +72,10 @@
   gap: var(--space-4);
 }
 
+.to {
+  margin-inline: var(--space-1);
+}
+
 .nameLink {
   display: inline;
   padding: 0;
