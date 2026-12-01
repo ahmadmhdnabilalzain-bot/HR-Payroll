@@ -1,5 +1,6 @@
 import type { RecurTemplate } from "@payroll/engine";
-import { checkBalanced, recurProblem } from "@payroll/engine";
+import { checkBalanced, ledgerFils, recurProblem }
+  from "@payroll/engine";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { recurringAudit } from "../../src/books/recurring/audit";
 import { RECURRING_SEED, recurringSeed } from "../../src/books/recurring/seed";
@@ -15,8 +16,10 @@ const NEW: RecurTemplate = { id: "rt-new", name: "Printing",
   memo: "Printing and stationery", reason: "Booked by hand each quarter",
   frequency: "quarterly", start: "2027-03", end: null, dayRule: "last",
   lines: [
-    { account: "6670", debit: 10_000n, credit: 0n, note: "" },
-    { account: "2020", debit: 0n, credit: 10_000n, note: "" },
+    { account: "6670", debit: ledgerFils(10_000n),
+      credit: ledgerFils(0n), note: "" },
+    { account: "2020", debit: ledgerFils(0n),
+      credit: ledgerFils(10_000n), note: "" },
   ] };
 
 afterEach(() => { vi.unstubAllGlobals(); });
