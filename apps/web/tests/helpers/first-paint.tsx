@@ -1,6 +1,8 @@
 import { PACKS, resolvePack } from "@payroll/tenant";
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { useEffect, useState, type ComponentType } from "react";
+import {
+  Suspense, useEffect, useState, type ComponentType,
+} from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi }
   from "vitest";
 import { leakRoutes } from "../../e2e/leak-routes";
@@ -144,7 +146,11 @@ export function firstPaintOf(tenant: string): void {
           <LocaleProvider><DemoProvider source={source}>
             <ToastProvider><SignedIn seat={seatOf(seat)}>
               <RouteBoundary resetKey={hash}>
-                <View rest={route.rest} />
+                {/* As App.tsx: a lazy screen draws when its code has
+                  * arrived; the boundary is what the app puts there. */}
+                <Suspense fallback={null}>
+                  <View rest={route.rest} />
+                </Suspense>
               </RouteBoundary>
             </SignedIn></ToastProvider></DemoProvider></LocaleProvider>);
         try {
