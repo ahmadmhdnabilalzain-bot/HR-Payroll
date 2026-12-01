@@ -92,6 +92,7 @@
   border: 1px solid var(--tl-card-line);
   border-radius: var(--radius-pill);
   background: var(--tl-node-bg);
+  outline: 3px solid var(--color-bg);
   color: var(--tl-ink);
 }
 
@@ -109,7 +110,7 @@
 
 a.card {
   transition: transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 a.card:focus-visible {
@@ -119,7 +120,7 @@ a.card:focus-visible {
 
 @media (hover: hover) {
   a.card:hover {
-    box-shadow: var(--elev-2);
+    border-color: var(--color-divider-strong);
     transform: translateY(-1px);
   }
 }

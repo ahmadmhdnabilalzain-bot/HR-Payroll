@@ -263,3 +263,13 @@ Counts (final commit 1658cfd; the golden and unit runs as noted):
   reach that route); the final run shows only the two added lines.
 - Not done: the session-reminder flake (a test race, stage-1 too),
   and the golden walk's instability. Neither is in this branch's code.
+
+Merge (after the counts above): the branch had three commits from
+another session (b546d18, 4f69095, c7f9938: phone no-sideways spec, kit
+Card and StatTile accessible names, hairline Timeline ring and empty
+state). Merged with `git merge`, not rebased. Conflicts: TopBar (kept
+the 78 px wordmark and their max-inline-size) and Timeline (kept their
+outline ring, which is not a shadow). After the merge: typecheck pass,
+shard verify pass, unit suite 593 of 593 files, 7176 passed, 1 skipped,
+0 failed. The e2e counts above were run before the merge; the merge
+changed no e2e expectation.
