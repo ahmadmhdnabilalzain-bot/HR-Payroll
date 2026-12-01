@@ -4,6 +4,10 @@ import type { EnNamespace } from "../types";
  * the attendance log's outside-the-site filter and override. */
 export const geofence = {
   youAreAt: "You are at {site}.",
+  placeAt: "At {site}",
+  placeAway: "Away from site: add a reason",
+  placeNone: "Site not read",
+  whereAt: ", at {site}",
   youAreOutside: "You are {metres} m outside {site}.",
   unreliable: "Your location is not accurate enough to place you at {site}.",
   noRead: "No location was read, so {site} cannot be checked.",

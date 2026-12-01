@@ -126,7 +126,8 @@ export function ClockLog() {
   const where = (e: ClockEvent): string => {
     if (e.geoOutcome === "outside") return hr && e.placeName !== null
       ? `, ${t("geofence.outsideWord", { site: e.placeName })}` : "";
-    return e.placeName !== null ? `, at ${e.placeName}` : "";
+    return e.placeName !== null
+      ? t("geofence.whereAt", { site: e.placeName }) : "";
   };
   const saveNote = (): void => {
     if (noting === null || note.trim() === "") return;

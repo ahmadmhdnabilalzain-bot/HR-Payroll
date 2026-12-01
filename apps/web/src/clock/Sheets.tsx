@@ -66,9 +66,12 @@ const FIX_WORD: Record<DemoFix, MessageKey> = {
   "branch-inside": "geofence.demoBranch", denied: "geofence.demoDenied" };
 
 /** Where the fix put the person, in the words the screen uses. */
-export function placeWords(g: Geofence): string {
-  return g.kind === "at" ? `At ${g.place.name}` : g.kind === "away"
-    ? "Away from site: add a reason" : "Site not read";
+export function placeWords(g: Geofence,
+  t: (k: "geofence.placeAt" | "geofence.placeAway" |
+    "geofence.placeNone", v?: Record<string, string>) => string): string {
+  return g.kind === "at" ? t("geofence.placeAt", { site: g.place.name })
+    : g.kind === "away" ? t("geofence.placeAway")
+    : t("geofence.placeNone");
 }
 
 /**
@@ -235,7 +238,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
           alt={t("swMisc.clockPhotoAlt")} />}
         {taken !== null && (
           <p className={s.note} role="status">{geoOn ? "" :
-            `${placeWords(taken.geo)}.`}{" "}
+            `${placeWords(taken.geo, t)}.`}{" "}
             {taken.photoRef !== null ? t("swMisc.clockPhotoTaken")
               : t("swMisc.clockNoPhoto")}</p>)}
         <p className={s.muted}>{t("swMisc.clockPhotoRecord")}</p>

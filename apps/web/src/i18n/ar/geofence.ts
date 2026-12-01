@@ -5,6 +5,10 @@ import type { ArOf } from "../types";
 
 export const geofence: ArOf<typeof en> = {
   youAreAt: "أنت في {site}.",
+  placeAt: "في {site}",
+  placeAway: "خارج الموقع: أضف سببًا",
+  placeNone: "لم تُقرأ الصلاحية بعد",
+  whereAt: "، في {site}",
   youAreOutside: "أنت على بُعد {metres} م خارج {site}.",
   unreliable: "موقعك غير دقيق بما يكفي لتحديد مكانك في {site}.",
   noRead: "لم يُقرأ أي موقع، لذا لا يمكن التحقق من {site}.",
@@ -55,7 +59,7 @@ export const geofence: ArOf<typeof en> = {
   refuseOn: "رفض التسجيل خارج الموقع: مفعّل (إيقاف)",
   refuseOff: "رفض التسجيل خارج الموقع: متوقف (تفعيل)",
   ruleReason: "طلب سبب، ثم تعليم التسجيل",
-  ruleFlag: "قبول التسجيل وتعليمه للموارد البشرية",
+  ruleFlag: "السماح بالتسجيل وتعليمه للموارد البشرية",
   peopleAll: "الجميع",
   peopleHq: "موظفو المكتب الرئيسي",
   peopleBranch: "موظفو الفروع",
