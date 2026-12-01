@@ -180,6 +180,15 @@ describe("give, ask and reply, by URL", () => {
       expect(text).not.toMatch(NOT_WAITING);
     }, 30_000);
 
+  for (const role of ["hr", "gm", "manager"] as const) {
+    it(`${role} was not asked, so is refused the reply to request 2`,
+      async () => {
+        const text = await open(role, "#/perf-feedback/reply/2",
+          feedbackPrep());
+        expect(text).toMatch(NOT_WAITING);
+      }, 30_000);
+  }
+
   it("the employee the request was asked of may reply to it", async () => {
     const text = await open("employee", "#/perf-feedback/reply/2",
       feedbackPrep());
