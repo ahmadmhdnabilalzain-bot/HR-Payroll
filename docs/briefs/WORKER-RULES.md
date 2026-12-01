@@ -17,8 +17,11 @@ owner).
    pattern (module manifest, nav registry apps/web/src/nav/areas, demo
    state, i18n en and ar, unit tests, e2e spec, explain drawer, audit
    entries).
-4. Use parallel sub-agents on the HAIKU model for reading and editing
-   disjoint files. Only ONE process in your session runs tests at a time
+4. OWNER'S PERMANENT ACCOUNT RULE: every sub-session and every sub-agent
+   runs on Haiku 5.5 at MEDIUM effort, always. When you start a sub-agent,
+   set model "haiku" (and medium effort where the tool lets you). Never
+   start a sub-agent or session on another model. Use parallel haiku
+   sub-agents for reading and editing disjoint files. Only ONE process in your session runs tests at a time
    (Playwright --workers=1 --trace off).
 
 ## Hard rules (breaking one fails the task)
