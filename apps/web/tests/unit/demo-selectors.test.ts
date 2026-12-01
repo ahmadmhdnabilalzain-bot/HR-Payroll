@@ -33,7 +33,7 @@ describe("demo selectors", () => {
   it("counts-reconcile-with-the-rows", () => {
     expect(openIssues(d, INITIAL).length).toBe(d.headline().issuesOpen);
     expect(confirmations(d).length).toBe(d.headline().needsConfirmation);
-    expect(notes(d).length).toBe(1);
+    expect(notes(d).length).toBe(2);
     const ids = d.issues().map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
