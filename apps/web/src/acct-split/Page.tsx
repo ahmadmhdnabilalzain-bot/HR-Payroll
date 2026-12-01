@@ -17,6 +17,12 @@ import { splitProblems, type BankAccount, type Share,
 import s from "./acct-split.module.css";
 import { problemOf, wordOf } from "./words";
 import { Empty } from "../ui/templates/Empty";
+import { enabled, moduleTitle } from "../tenant/modules";
+import { NotOn } from "../tenant/NotOn";
+
+const MODULE = "acct-split";
+/** The module's own "not on" page when the company has it off. */
+const notOn = () => <NotOn title={moduleTitle(MODULE)} />;
 
 /**
  * Pay to several accounts (ROW 3). Two routes. `#/acct-split` is the HR
@@ -26,12 +32,14 @@ import { Empty } from "../ui/templates/Empty";
  */
 export function AcctSplitHr(_p: ViewProps) {
   const { state } = useDemo();
+  if (!enabled(MODULE)) return notOn();
   if (state.role === "hr" || state.role === "gm") return <Hr />;
   return <Outside />;
 }
 
 export function AcctSplitEmployee(_p: ViewProps) {
   const { state } = useDemo();
+  if (!enabled(MODULE)) return notOn();
   if (state.role === "employee") return <Employee />;
   return <Outside />;
 }

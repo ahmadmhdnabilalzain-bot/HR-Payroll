@@ -38,7 +38,7 @@ test("status: the tab, Demo connector, turn on, a sent batch shows",
     await expect(page.getByText(/^Direct bank payment is on\./))
       .toBeVisible();
     await expect(page.getByText(
-      "No batch has been sent over the Demo channel yet.")).toBeVisible();
+      "No batch has been sent to the Demo connector yet.")).toBeVisible();
 
     await go(page, "#/bankchan/supplier/batch-s2");
     await page.getByRole("button", { name: "Send over the Demo channel" })
@@ -46,7 +46,7 @@ test("status: the tab, Demo connector, turn on, a sent batch shows",
     await go(page, "#/bankchan/status");
     const batch = page.getByRole("region", { name: /^Batch / });
     await expect(batch).toBeVisible();
-    await expect(batch).toContainText("Sent over the Demo channel");
+    await expect(batch).toContainText("Sent to the Demo connector");
     await expect(page.getByText(
       "No batch has been sent over the Demo channel yet.")).toHaveCount(0);
 
@@ -72,8 +72,8 @@ test("status: with the switch off there is no tab and the page is not on",
 test("status: the IT manager is refused the status page",
   async ({ page }) => {
     await as(page, "it", `${ON}#/bankchan/status`);
-    await expect(page.getByRole("heading", { level: 1,
-      name: "Not available" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText(/^This page is (for |outside your view)/);
     await expect(page.getByText(/^Demo connector\./)).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Payment status",
       exact: true })).toHaveCount(0);

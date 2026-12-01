@@ -12,7 +12,8 @@ import { expect, test, type Page } from "@playwright/test";
 const ON = "/?on=acct-split";
 const MAIN_IBAN = "AE070331234567890123456";
 const EXTRA_IBAN = "AE490339876543210987654";
-const OUTSIDE = "This page is not open to your role.";
+/** The shell's refusal title by URL: "This page is for ..." or "... outside your view." */
+const REFUSED = /^This page is (for |outside your view)/;
 
 /** Sets the role by the sign-in key, then reloads the same address. */
 async function as(page: Page, role: string, url: string): Promise<void> {
@@ -91,12 +92,14 @@ test("split: the employee is outside HR's page and HR outside the " +
   "employee's",
   async ({ page }) => {
     await as(page, "employee", `${ON}#/acct-split`);
-    await expect(page.getByText(OUTSIDE)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText(REFUSED);
     await expect(page.getByRole("button", { name: "HR sign-off" }))
       .toHaveCount(0);
 
     await as(page, "hr", `${ON}#/acct-split-me`);
-    await expect(page.getByText(OUTSIDE)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText(REFUSED);
     await expect(page.getByRole("button", { name: "Send the request" }))
       .toHaveCount(0);
   });
@@ -138,7 +141,7 @@ test("split: with the switch off there is no entry and the page is not on",
     await page.goto("/#/acct-split");
     await expect(page.getByRole("heading", { level: 1 }))
       .toContainText("is not on for your company");
-    await page.goto("/#/acct-split-me");
+    await as(page, "employee", "/#/acct-split-me");
     await expect(page.getByRole("heading", { level: 1 }))
       .toContainText("is not on for your company");
   });
