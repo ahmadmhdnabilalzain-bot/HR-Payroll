@@ -18,7 +18,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr02",
@@ -39,7 +40,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr03",
@@ -60,7 +62,8 @@
   "module": "",
   "why": "",
   "notes": "Keka Hire tracks positions under a job; no seat-level structure found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr04",
@@ -81,7 +84,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr05",
@@ -102,7 +106,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr06",
@@ -123,7 +128,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr07",
@@ -144,7 +150,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr08",
@@ -165,7 +172,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr09",
@@ -190,7 +198,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr10",
@@ -211,7 +220,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr11",
@@ -232,7 +242,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr12",
@@ -253,7 +264,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr13",
@@ -274,7 +286,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr14",
@@ -295,7 +308,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr15",
@@ -316,7 +330,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr16",
@@ -337,7 +352,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr17",
@@ -353,7 +369,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: disciplinary action|warning letter|show.?cause|misconduct"
  },
  {
   "id": "hr18",
@@ -369,7 +386,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: suspend(ed)? (the )?employee|suspension"
  },
  {
   "id": "hr19",
@@ -390,7 +408,8 @@
   "module": "",
   "why": "",
   "notes": "Only a Keka blog on Emiratisation; no product document found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hr20",
@@ -411,7 +430,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py01",
@@ -432,7 +452,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py02",
@@ -448,7 +469,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: pre.?payroll (check|valid)|payroll (checks|validation) before"
  },
  {
   "id": "py03",
@@ -464,7 +486,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: hold.{0,30}(missing|invalid).{0,20}(bank|account)|no bank account"
  },
  {
   "id": "py04",
@@ -485,7 +508,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py05",
@@ -506,7 +530,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py06",
@@ -527,7 +552,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py07",
@@ -548,7 +574,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py08",
@@ -569,7 +596,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py09",
@@ -590,7 +618,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py10",
@@ -611,7 +640,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py11",
@@ -632,7 +662,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py12",
@@ -653,7 +684,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py13",
@@ -669,7 +701,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: deduction.{0,30}(based on (basic|gross|net)|basis)"
  },
  {
   "id": "py14",
@@ -694,7 +727,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py15",
@@ -715,7 +749,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py16",
@@ -736,7 +771,8 @@
   "module": "",
   "why": "",
   "notes": "Keka bulk settlement excludes gratuity, loans and arrears",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py17",
@@ -757,7 +793,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py18",
@@ -778,7 +815,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py19",
@@ -799,7 +837,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py20",
@@ -820,7 +859,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py21",
@@ -841,7 +881,8 @@
   "module": "",
   "why": "",
   "notes": "Keka compares finalised months; no variance by cause found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "py22",
@@ -857,7 +898,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: parallel run|run.{0,20}(old|previous) (system|payroll).{0,20}(compare|alongside)"
  },
  {
   "id": "py23",
@@ -873,7 +915,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: what.?if|payroll simulation|simulate"
  },
  {
   "id": "tm01",
@@ -894,7 +937,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm02",
@@ -915,7 +959,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm03",
@@ -936,7 +981,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm04",
@@ -957,7 +1003,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm05",
@@ -978,7 +1025,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm06",
@@ -994,7 +1042,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: leave (liability|provision)"
  },
  {
   "id": "tm07",
@@ -1015,7 +1064,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm08",
@@ -1036,7 +1086,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm09",
@@ -1057,7 +1108,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm10",
@@ -1078,7 +1130,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm11",
@@ -1099,7 +1152,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm12",
@@ -1120,7 +1174,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm13",
@@ -1141,7 +1196,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm14",
@@ -1157,7 +1213,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: minimum (staff|employees|headcount).{0,40}(leave|shift)|min(imum)? strength"
  },
  {
   "id": "tm15",
@@ -1178,7 +1235,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm16",
@@ -1199,7 +1257,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm17",
@@ -1220,7 +1279,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm18",
@@ -1236,7 +1296,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: activity (tracking|monitor)|screenshot capture|time tracker app|desktop agent"
  },
  {
   "id": "tm19",
@@ -1257,7 +1318,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "tm20",
@@ -1273,7 +1335,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: bradford"
  },
  {
   "id": "hi01",
@@ -1294,7 +1357,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi02",
@@ -1319,7 +1383,8 @@
   "module": "",
   "why": "",
   "notes": "Keka estimates budgets by department and role; per-requisition budget not confirmed",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi03",
@@ -1340,7 +1405,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi04",
@@ -1361,7 +1427,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi05",
@@ -1382,7 +1449,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi06",
@@ -1403,7 +1471,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi07",
@@ -1424,7 +1493,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi08",
@@ -1440,7 +1510,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: rank(ing)? candidates|candidate ranking|stated rules"
  },
  {
   "id": "hi09",
@@ -1461,7 +1532,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi10",
@@ -1482,7 +1554,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi11",
@@ -1503,7 +1576,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi12",
@@ -1524,7 +1598,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi13",
@@ -1540,7 +1615,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: cost.per.hire|cost of hire"
  },
  {
   "id": "hi14",
@@ -1561,7 +1637,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "hi15",
@@ -1577,7 +1654,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: candidate data (retention|deletion)|gdpr"
  },
  {
   "id": "le01",
@@ -1598,7 +1676,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le02",
@@ -1619,7 +1698,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le03",
@@ -1635,7 +1715,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: (training|course).{0,30}(expir|recurr)|mandatory training"
  },
  {
   "id": "le04",
@@ -1656,7 +1737,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le05",
@@ -1677,7 +1759,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le06",
@@ -1698,7 +1781,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le07",
@@ -1719,7 +1803,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "le08",
@@ -1740,7 +1825,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf01",
@@ -1761,7 +1847,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf02",
@@ -1782,7 +1869,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf03",
@@ -1803,7 +1891,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf04",
@@ -1824,7 +1913,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf05",
@@ -1845,7 +1935,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf06",
@@ -1866,7 +1957,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf07",
@@ -1887,7 +1979,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf08",
@@ -1908,7 +2001,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf09",
@@ -1916,7 +2010,7 @@
   "name": "Succession planning",
   "desc": "Ready-now and ready-later successors for key seats",
   "evidence": "#/talent-succession/map",
-  "mubinflow_status": "live",
+  "mubinflow_status": "handover",
   "keka_status": "partial",
   "keka_sources": [
    [
@@ -1924,12 +2018,13 @@
     "https://help.keka.com/hc/en-us/articles/39946630148625"
    ]
   ],
-  "priority": "",
-  "size": "",
-  "module": "",
-  "why": "",
+  "priority": "P2",
+  "size": "S",
+  "module": "seed data for the demonstration",
+  "why": "Built; the screen opens without demonstration data. Add seed data so it opens filled",
   "notes": "9-box and career paths described; no succession module found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf10",
@@ -1937,15 +2032,16 @@
   "name": "Talent pools",
   "desc": "Groups of high-potential people, with a report",
   "evidence": "#/talent-succession/pools",
-  "mubinflow_status": "live",
+  "mubinflow_status": "handover",
   "keka_status": "not_found",
   "keka_sources": [],
-  "priority": "",
-  "size": "",
-  "module": "",
-  "why": "",
+  "priority": "P2",
+  "size": "S",
+  "module": "seed data for the demonstration",
+  "why": "Built; the screen opens without demonstration data. Add seed data so it opens filled",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: (high.potential|hipo|talent pool).{0,40}(employee|succession)"
  },
  {
   "id": "pf11",
@@ -1966,7 +2062,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf12",
@@ -1987,7 +2084,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf13",
@@ -2008,7 +2106,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf14",
@@ -2029,7 +2128,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pf15",
@@ -2050,7 +2150,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr01",
@@ -2071,7 +2172,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr02",
@@ -2092,7 +2194,8 @@
   "module": "",
   "why": "",
   "notes": "Keka marketing says a PRO is notified on renewal; no case workflow with an outside firm found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr03",
@@ -2113,7 +2216,8 @@
   "module": "",
   "why": "",
   "notes": "Keka blog describes visa tracking and cancellation workflows",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr04",
@@ -2129,7 +2233,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: government (letter|correspondence)|authority letter|ministry letter"
  },
  {
   "id": "pr05",
@@ -2150,7 +2255,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr06",
@@ -2171,7 +2277,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pr07",
@@ -2187,7 +2294,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: verif(y|iable).{0,20}(letter|certificate)|qr code.{0,20}letter"
  },
  {
   "id": "pr08",
@@ -2208,7 +2316,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "sd01",
@@ -2229,7 +2338,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "sd09",
@@ -2245,7 +2355,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: customer (ticket|support queue|complaint)"
  },
  {
   "id": "sd02",
@@ -2266,7 +2377,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "sd03",
@@ -2287,7 +2399,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "sd04",
@@ -2308,7 +2421,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "sd05",
@@ -2324,7 +2438,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: (csat|satisfaction).{0,30}(ticket|helpdesk|resolved)"
  },
  {
   "id": "sd06",
@@ -2340,7 +2455,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: knowledge base.{0,30}(helpdesk|employee)|help article.{0,20}employee"
  },
  {
   "id": "sd07",
@@ -2356,7 +2472,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: site visit"
  },
  {
   "id": "sd08",
@@ -2377,7 +2494,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn01",
@@ -2393,7 +2511,8 @@
   "module": "",
   "why": "",
   "notes": "Expense GL codes described; no chart of accounts",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn02",
@@ -2414,7 +2533,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn03",
@@ -2430,7 +2550,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: trial balance"
  },
  {
   "id": "fn04",
@@ -2446,7 +2567,8 @@
   "module": "",
   "why": "",
   "notes": "Month-end close only partly described",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn05",
@@ -2454,21 +2576,22 @@
   "name": "Recurring journals",
   "desc": "Journals that repeat each month, from a template",
   "evidence": "#/books/recurring",
-  "mubinflow_status": "live",
+  "mubinflow_status": "handover",
   "keka_status": "not_found",
   "keka_sources": [],
-  "priority": "",
-  "size": "",
-  "module": "",
-  "why": "",
+  "priority": "P2",
+  "size": "S",
+  "module": "seed data for the demonstration",
+  "why": "Built; the screen opens without demonstration data. Add seed data so it opens filled",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: recurring journal"
  },
  {
   "id": "fn06",
   "area": "Finance and bookkeeping",
   "name": "VAT return preparation",
-  "desc": "VAT worked from the books for a person to review; nothing is filed for you",
+  "desc": "VAT return worksheet prepared for a person to review; nothing is filed",
   "evidence": "#/taxreturns/vat",
   "mubinflow_status": "live",
   "keka_status": "not_found",
@@ -2478,13 +2601,14 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: \\bvat (return|201)"
  },
  {
   "id": "fn07",
   "area": "Finance and bookkeeping",
   "name": "Corporate tax workings",
-  "desc": "Corporate tax worked from the books for a person to review",
+  "desc": "Corporate tax workings sheet prepared for a person to review",
   "evidence": "#/taxreturns/ct",
   "mubinflow_status": "live",
   "keka_status": "not_found",
@@ -2494,7 +2618,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: corporate tax (return|working)"
  },
  {
   "id": "fn08",
@@ -2515,7 +2640,8 @@
   "module": "",
   "why": "",
   "notes": "Keka tracks assets given to employees; no depreciation",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn09",
@@ -2531,7 +2657,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: bank reconciliation"
  },
  {
   "id": "fn10",
@@ -2547,7 +2674,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: (supplier|vendor) bill|accounts payable"
  },
  {
   "id": "fn11",
@@ -2563,7 +2691,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: (supplier|vendor) payment"
  },
  {
   "id": "fn12",
@@ -2579,7 +2708,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: supplier statement"
  },
  {
   "id": "fn13",
@@ -2588,14 +2718,15 @@
   "desc": "A budget for each cost, with commitments and over-budget alerts",
   "evidence": "#/budgets/actual",
   "mubinflow_status": "live",
-  "keka_status": "not_found",
+  "keka_status": "partial",
   "keka_sources": [],
   "priority": "",
   "size": "",
   "module": "",
   "why": "",
-  "notes": "",
-  "uae_relevant": true
+  "notes": "Keka PSA shows project budget variance; no company budget against actual found",
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn14",
@@ -2611,7 +2742,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: e.?invoic"
  },
  {
   "id": "fn15",
@@ -2632,7 +2764,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "fn16",
@@ -2648,7 +2781,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: accountant (workspace|access)|external accountant"
  },
  {
   "id": "pu01",
@@ -2664,7 +2798,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: purchase requisition"
  },
  {
   "id": "pu02",
@@ -2680,7 +2815,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: \\brfq\\b|supplier quote"
  },
  {
   "id": "pu03",
@@ -2696,7 +2832,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: purchase order"
  },
  {
   "id": "pu04",
@@ -2712,7 +2849,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: goods (received|receipt)|\\bgrn\\b"
  },
  {
   "id": "pu05",
@@ -2728,7 +2866,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: three.?way match"
  },
  {
   "id": "pu06",
@@ -2744,7 +2883,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: open commitments|commitments and open"
  },
  {
   "id": "pu07",
@@ -2760,7 +2900,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: supplier performance"
  },
  {
   "id": "pu08",
@@ -2776,7 +2917,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: stock (valuation|count|transfer)|inventory (valuation|count)"
  },
  {
   "id": "pu09",
@@ -2792,7 +2934,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: stock (location|transfer)|warehouse"
  },
  {
   "id": "cr01",
@@ -2813,7 +2956,8 @@
   "module": "",
   "why": "",
   "notes": "Keka PSA holds opportunities; leads only partly described",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "cr02",
@@ -2834,7 +2978,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "cr03",
@@ -2855,7 +3000,8 @@
   "module": "",
   "why": "",
   "notes": "No customer quotation document found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "cr04",
@@ -2871,7 +3017,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: quotation follow|renewal reminder"
  },
  {
   "id": "cr05",
@@ -2892,7 +3039,8 @@
   "module": "",
   "why": "",
   "notes": "Pipeline reports described; forecast only partly",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "cr06",
@@ -2908,7 +3056,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: crm template"
  },
  {
   "id": "ct01",
@@ -2924,7 +3073,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: contract register"
  },
  {
   "id": "ct02",
@@ -2940,7 +3090,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: clause library|contract clause"
  },
  {
   "id": "ct03",
@@ -2956,7 +3107,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: contract obligation"
  },
  {
   "id": "ct04",
@@ -2972,7 +3124,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: contract.{0,20}sign.?off"
  },
  {
   "id": "fl01",
@@ -2988,7 +3141,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: fleet|company car|vehicle"
  },
  {
   "id": "fl02",
@@ -3004,7 +3158,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: traffic fine"
  },
  {
   "id": "rp01",
@@ -3025,7 +3180,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp02",
@@ -3046,7 +3202,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp03",
@@ -3067,7 +3224,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp04",
@@ -3088,7 +3246,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp05",
@@ -3109,7 +3268,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp06",
@@ -3130,7 +3290,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "rp07",
@@ -3146,7 +3307,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: anomaly|payroll anomal|fraud check"
  },
  {
   "id": "rp08",
@@ -3162,7 +3324,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: labou?r law what.?if"
  },
  {
   "id": "rp10",
@@ -3183,7 +3346,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca01",
@@ -3204,7 +3368,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca02",
@@ -3225,7 +3390,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca03",
@@ -3241,7 +3407,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: re.?authenticat|step.?up (auth|approval)|fresh (code|otp)"
  },
  {
   "id": "ca04",
@@ -3257,7 +3424,8 @@
   "module": "",
   "why": "",
   "notes": "Keka audit logs record changes; a check that shows the log itself was altered was not found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: tamper|hash.?chain|immutable log"
  },
  {
   "id": "ca11",
@@ -3278,7 +3446,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca12",
@@ -3299,7 +3468,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca05",
@@ -3315,7 +3485,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: access review|user access review|access certification"
  },
  {
   "id": "ca06",
@@ -3336,7 +3507,8 @@
   "module": "",
   "why": "",
   "notes": "Keka custom roles can be read-only (Audit Manager role); no auditor seat that ends on a date",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca07",
@@ -3352,7 +3524,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: inspection pack"
  },
  {
   "id": "ca08",
@@ -3373,7 +3546,8 @@
   "module": "",
   "why": "",
   "notes": "Keka hides salary on a profile with an eye icon",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca09",
@@ -3394,7 +3568,8 @@
   "module": "",
   "why": "",
   "notes": "Keka offers hosting regions including the UAE; no hosting record in the product",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "ca10",
@@ -3410,7 +3585,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: data (subject )?request|retention (run|policy)|right to erasure"
  },
  {
   "id": "pl01",
@@ -3431,7 +3607,8 @@
   "module": "",
   "why": "",
   "notes": "Keka mobile app offers languages; Arabic interface only partly described",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pl02",
@@ -3452,7 +3629,8 @@
   "module": "entities",
   "why": "Group view exists but is off by default; turn on and demonstrate",
   "notes": "Multiple legal entities and pay groups are an add-on; no single group view",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pl03",
@@ -3473,7 +3651,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pl04",
@@ -3494,7 +3673,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pl05",
@@ -3515,7 +3695,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "pl07",
@@ -3536,7 +3717,8 @@
   "module": "apps/mobile (Expo; built and tested)",
   "why": "Staff expect a phone app; builds exist, store release not done",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n01",
@@ -3557,7 +3739,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n02",
@@ -3578,7 +3761,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n03",
@@ -3599,7 +3783,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n04",
@@ -3620,7 +3805,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n05",
@@ -3641,7 +3827,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n06",
@@ -3662,7 +3849,8 @@
   "module": "people (pay elements)",
   "why": "Staff benefits beyond pay need one record for cost and entitlement",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n07",
@@ -3683,7 +3871,8 @@
   "module": "people/appraisal",
   "why": "Ties recognition and reviews to the bank's own values",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n08",
@@ -3704,7 +3893,8 @@
   "module": "people/moves, docs",
   "why": "Offers accepted need papers collected before joining; Keka core",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n09",
@@ -3725,7 +3915,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n10",
@@ -3746,7 +3937,8 @@
   "module": "engage",
   "why": "Quick staff sentiment; Keka includes it",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n11",
@@ -3767,7 +3959,8 @@
   "module": "people/appraisal",
   "why": "Keka core; managers expect it beside reviews",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n12",
@@ -3788,7 +3981,8 @@
   "module": "engage",
   "why": "Keka add-on; low demand from banks",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n13",
@@ -3809,7 +4003,8 @@
   "module": "clock",
   "why": "Keka Foundation item; engagement tool",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n14",
@@ -3830,7 +4025,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n15",
@@ -3851,7 +4047,8 @@
   "module": "clock (time-client geofence)",
   "why": "Branch staff punching from a phone must be on site",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n16",
@@ -3872,7 +4069,8 @@
   "module": "clock",
   "why": "Field staff; privacy review needed",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n17",
@@ -3893,7 +4091,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n18",
@@ -3914,7 +4113,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n19",
@@ -3935,7 +4135,8 @@
   "module": "packages/time-client",
   "why": "Branches use biometric readers; device register exists, live sync does not",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n20",
@@ -3956,7 +4157,8 @@
   "module": "exppolicy",
   "why": "Keka add-on",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n21",
@@ -3977,7 +4179,8 @@
   "module": "packages/engine pension",
   "why": "Mandatory for UAE nationals; page shows sourced values only today",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n22",
@@ -3998,7 +4201,8 @@
   "module": "pension",
   "why": "DIFC entities; statement report exists",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n23",
@@ -4019,7 +4223,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n24",
@@ -4040,7 +4245,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n25",
@@ -4061,7 +4267,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n26",
@@ -4077,7 +4284,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: cash.?flow forecast"
  },
  {
   "id": "n27",
@@ -4098,7 +4306,8 @@
   "module": "",
   "why": "",
   "notes": "Keka pays commissions as an earning; no separate signed-off commission run found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n28",
@@ -4114,39 +4323,42 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: recurring charges"
  },
  {
   "id": "n29",
   "area": "Payroll and the salary file",
   "name": "Bonus pool drafts",
   "desc": "A bonus pool split across people, drafted before it is paid",
-  "mubinflow_status": "live",
+  "mubinflow_status": "handover",
   "evidence": "#/desk/bonus",
   "keka_status": "not_found",
   "keka_sources": [],
-  "priority": "",
-  "size": "",
-  "module": "",
-  "why": "",
+  "priority": "P2",
+  "size": "S",
+  "module": "seed data for the demonstration",
+  "why": "Built; the screen opens without demonstration data. Add seed data so it opens filled",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: bonus pool"
  },
  {
   "id": "n30",
   "area": "Payroll and the salary file",
   "name": "Remittance split",
   "desc": "Part of a salary paid to a family account abroad",
-  "mubinflow_status": "live",
+  "mubinflow_status": "handover",
   "evidence": "#/desk/remit",
   "keka_status": "not_found",
   "keka_sources": [],
-  "priority": "",
-  "size": "",
-  "module": "",
-  "why": "",
+  "priority": "P2",
+  "size": "S",
+  "module": "seed data for the demonstration",
+  "why": "Built; the screen opens without demonstration data. Add seed data so it opens filled",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: remittance"
  },
  {
   "id": "n31",
@@ -4162,7 +4374,8 @@
   "module": "bankchan",
   "why": "Today the bank uploads the file; direct payment needs bank agreements",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: direct bank (payment|api)|bank api"
  },
  {
   "id": "n32",
@@ -4178,7 +4391,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: dependants?"
  },
  {
   "id": "n33",
@@ -4194,7 +4408,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: iloe|unemployment insurance"
  },
  {
   "id": "n34",
@@ -4215,7 +4430,8 @@
   "module": "",
   "why": "",
   "notes": "Keka describes benefits (US-style); no UAE health-insurance register found",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n35",
@@ -4231,7 +4447,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: safety incident|incident report"
  },
  {
   "id": "n36",
@@ -4247,7 +4464,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: nafis|tawteen|emirati"
  },
  {
   "id": "n37",
@@ -4268,7 +4486,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n38",
@@ -4284,7 +4503,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: confidential (concern|report)|whistle"
  },
  {
   "id": "n39",
@@ -4305,7 +4525,8 @@
   "module": "postings",
   "why": "Keka Hire item; supports internal moves",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n40",
@@ -4326,7 +4547,8 @@
   "module": "postings",
   "why": "The bank's postings must reach candidates; today the board is a demonstration board",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n41",
@@ -4347,7 +4569,8 @@
   "module": "recruiting",
   "why": "Keka Hire item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n42",
@@ -4368,7 +4591,8 @@
   "module": "careers",
   "why": "Keka Hire item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n43",
@@ -4389,7 +4613,8 @@
   "module": "recruiting",
   "why": "Zoom, Meet and Teams links; Keka Hire item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n44",
@@ -4410,7 +4635,8 @@
   "module": "recruiting",
   "why": "Keka Hire item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n45",
@@ -4419,7 +4645,7 @@
   "desc": "Job descriptions checked against the bank's hiring rules",
   "mubinflow_status": "live",
   "evidence": "#/hirepol",
-  "keka_status": "not_found",
+  "keka_status": "partial",
   "keka_sources": [
    [
     "Creating and Managing Job Description Templates",
@@ -4430,8 +4656,9 @@
   "size": "",
   "module": "",
   "why": "",
-  "notes": "",
-  "uae_relevant": true
+  "notes": "Keka Hire has job description templates; no rule check against the bank's hiring rules found",
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n46",
@@ -4452,7 +4679,8 @@
   "module": "people/appraisal",
   "why": "Keka core; HR at a bank asks for it",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n47",
@@ -4473,7 +4701,8 @@
   "module": "people/appraisal",
   "why": "Words exist in the review module; not shown in the demonstration",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n48",
@@ -4494,7 +4723,8 @@
   "module": "people/talent",
   "why": "Keka core; ties skills to reviews",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n49",
@@ -4515,7 +4745,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n50",
@@ -4536,7 +4767,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n51",
@@ -4557,7 +4789,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n52",
@@ -4578,7 +4811,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n53",
@@ -4594,7 +4828,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: role (creep|review)"
  },
  {
   "id": "n54",
@@ -4610,7 +4845,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: bus.?factor|single point of"
  },
  {
   "id": "n55",
@@ -4619,14 +4855,15 @@
   "desc": "What a leaver knows, recorded before they go",
   "mubinflow_status": "live",
   "evidence": "#/intel/knowledge",
-  "keka_status": "not_found",
+  "keka_status": "partial",
   "keka_sources": [],
   "priority": "",
   "size": "",
   "module": "",
   "why": "",
-  "notes": "",
-  "uae_relevant": true
+  "notes": "Keka lists exit tasks and delegation of pending items on exit; no knowledge-capture record found",
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n56",
@@ -4635,14 +4872,15 @@
   "desc": "A new joiner's first weeks tracked against a plan",
   "mubinflow_status": "live",
   "evidence": "#/intel/ramp",
-  "keka_status": "not_found",
+  "keka_status": "partial",
   "keka_sources": [],
   "priority": "",
   "size": "",
   "module": "",
   "why": "",
-  "notes": "",
-  "uae_relevant": true
+  "notes": "Keka lists onboarding tasks and pre-boarding; no new-joiner progress view against a plan found",
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n57",
@@ -4663,7 +4901,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n58",
@@ -4684,7 +4923,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n59",
@@ -4705,7 +4945,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n60",
@@ -4726,7 +4967,8 @@
   "module": "schedule",
   "why": "Keka describes it; banks often receive files by SFTP",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n61",
@@ -4742,7 +4984,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: labou?r law (change|update|watch)"
  },
  {
   "id": "n62",
@@ -4758,7 +5001,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: emiratis"
  },
  {
   "id": "n63",
@@ -4774,7 +5018,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: reorgani[sz]ation (sandbox|simulat)|org.{0,10}simulat"
  },
  {
   "id": "n64",
@@ -4790,7 +5035,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: \\besg\\b"
  },
  {
   "id": "n65",
@@ -4806,7 +5052,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: sign.?off (speed|latency)|approval turnaround"
  },
  {
   "id": "n66",
@@ -4822,7 +5069,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: step.?up"
  },
  {
   "id": "n67",
@@ -4838,7 +5086,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: decision log"
  },
  {
   "id": "n68",
@@ -4854,7 +5103,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: payroll forecast"
  },
  {
   "id": "n69",
@@ -4875,7 +5125,8 @@
   "module": "packages/api auth",
   "why": "Banks expect single sign-on; the server supports it, the web app does not show it",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n70",
@@ -4896,7 +5147,8 @@
   "module": "auth",
   "why": "Keka Strength item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n71",
@@ -4917,7 +5169,8 @@
   "module": "auth, setup",
   "why": "Common bank control",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n72",
@@ -4938,7 +5191,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n73",
@@ -4959,7 +5213,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n74",
@@ -4980,7 +5235,8 @@
   "module": "setup/access",
   "why": "Keka describes it; banks ask who at the vendor can see data",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n75",
@@ -5001,7 +5257,8 @@
   "module": "packages/api",
   "why": "Server support exists; not in the demonstration",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n76",
@@ -5017,7 +5274,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: right.to.left|\\brtl\\b"
  },
  {
   "id": "n77",
@@ -5038,7 +5296,8 @@
   "module": "packages/api channels",
   "why": "Server sending exists; the demonstration uses a demo mailbox",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n78",
@@ -5059,7 +5318,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n79",
@@ -5080,7 +5340,8 @@
   "module": "setup/erp, ledger export",
   "why": "Keka lists many; MubinFlow exports a journal file today",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n80",
@@ -5101,7 +5362,8 @@
   "module": "setup/access",
   "why": "Joiner and leaver sync with Azure AD or Google",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n81",
@@ -5122,7 +5384,8 @@
   "module": "talent-verify",
   "why": "Keka integrates a provider; we track cases only",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n82",
@@ -5143,7 +5406,8 @@
   "module": "esign",
   "why": "Keka lists integrations; ours is built-in signing",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n83",
@@ -5159,7 +5423,8 @@
   "module": "auth",
   "why": "UAE-specific; banks ask about it",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: uae pass"
  },
  {
   "id": "n84",
@@ -5175,7 +5440,8 @@
   "module": "messaging-channel",
   "why": "Channel exists as a demonstration port only",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: whatsapp|\\bsms\\b"
  },
  {
   "id": "n85",
@@ -5196,7 +5462,8 @@
   "module": "messaging-channel",
   "why": "Keka add-on",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n86",
@@ -5212,7 +5479,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: bank statement import|import bank statement"
  },
  {
   "id": "n87",
@@ -5228,7 +5496,8 @@
   "module": "einvoice",
   "why": "Readiness checks exist; exchange needs an accredited provider",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": "help-centre corpus (2,429 articles) and keka.com page list, 1 Dec 2026, regex: e.?invoic|peppol"
  },
  {
   "id": "n88",
@@ -5249,7 +5518,8 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n89",
@@ -5270,7 +5540,8 @@
   "module": "billing",
   "why": "Keka PSA; low priority for a bank",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n90",
@@ -5291,7 +5562,8 @@
   "module": "crm",
   "why": "Keka PSA item",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n91",
@@ -5312,7 +5584,8 @@
   "module": "connectors",
   "why": "Keka PSA integrations",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  },
  {
   "id": "n92",
@@ -5333,6 +5606,7 @@
   "module": "",
   "why": "",
   "notes": "",
-  "uae_relevant": true
+  "uae_relevant": true,
+  "keka_search": ""
  }
 ]

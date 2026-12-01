@@ -6,8 +6,8 @@
 
 | Status | Rows |
 |---|---|
-| live (in the stage-1 demonstration) | 231 |
-| handover (built in the repository, not in the demonstration) | 8 |
+| live (in the stage-1 demonstration) | 226 |
+| handover (built in the repository, not in the demonstration) | 13 |
 | planned (not built yet; to build) | 35 |
 | not applicable in the UAE (India-only Keka items, listed at the end) | 4 groups |
 
@@ -35,6 +35,23 @@
 - **Rules for the PDF:** UAE only; British spelling; never the word that sign-off replaces (use sign off, book, decline); no prices, dates or durations; no compliance, certification or acceptance claims; no counts of capabilities in the PDF; no “coming soon”, “planned” or “roadmap” wording; the Keka column must stay true to Keka’s public pages (sources in `keka-matrix-final.md`).
 - **Important:** the client sees a tick and an asterisk for every row below. Build each row, or take it out of the PDF, before the PDF goes to the client.
 
+## Depends on third parties, not only on building
+
+The owner decides which of these to keep. Each needs an agreement, an account or a public interface outside our control.
+
+| Item | Rows | What it depends on |
+|---|---|---|
+| Job boards | Live job boards (LinkedIn, Bayt, GulfTalent, Indeed) | Each board’s partner terms and posting interface |
+| UAE Pass | UAE Pass sign-in | Registration with the UAE Pass service |
+| Biometric readers | Live biometric reader sync | The reader vendors’ interfaces and the bank’s devices |
+| Accounting connectors | Accounting connectors; journal export | Each vendor’s API and partner terms |
+| Government portals | MOHRE and other government connections, where public interfaces exist | Availability of a public interface and access rights |
+| SMS and WhatsApp | WhatsApp and SMS notices | A messaging provider account and template approval by the provider |
+| Bank agreements | Direct bank payment; bank statement formats | Agreements and technical onboarding with each bank |
+| E-invoicing | E-invoicing provider exchange | An accredited service provider |
+| Background checks and signatures | Background verification link; digital signature providers | Provider contracts and interfaces |
+| Identity and chat | Microsoft 365 and Google directory sync; single sign-on; Slack and Teams | The bank’s directory and chat tenancy |
+
 ## HR core and records
 
 | Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source | How to start |
@@ -51,6 +68,8 @@
 |---|---|---|---|---|---|---|---|
 | Pension contributions in the pay run: UAE nationals' pension worked out and shown in the pay run | planned | P1 | M | packages/engine pension | Mandatory for UAE nationals; page shows sourced values only today | [Understanding Social Insurance Contributions for GCC Countries](https://help.keka.com/hc/en-us/articles/39946695342353) | Read `packages/engine pension` and the nearest existing module in `apps/web/src`; add the screen and route; set `evidence` in features.json to the route; set `mubinflow_status` to `live`; rebuild. |
 | DIFC savings scheme (DEWS): Employer contributions for DIFC staff, with a statement | handover | P2 | M | pension | DIFC entities; statement report exists | [Managing DEWS Contributions in Keka (DIFC Free Zone)](https://help.keka.com/hc/en-us/articles/39946838915345) | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
+| Bonus pool drafts: A bonus pool split across people, drafted before it is paid | handover | P2 | S | seed data for the demonstration | Built; the screen opens without demonstration data. Add seed data so it opens filled | not in Keka | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
+| Remittance split: Part of a salary paid to a family account abroad | handover | P2 | S | seed data for the demonstration | Built; the screen opens without demonstration data. Add seed data so it opens filled | not in Keka | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
 | Direct bank payment: Salary paid through the bank's own channel, not only a file | planned | P3 | L | bankchan | Today the bank uploads the file; direct payment needs bank agreements | not in Keka | Read `bankchan` and the nearest existing module in `apps/web/src`; add the screen and route; set `evidence` in features.json to the route; set `mubinflow_status` to `live`; rebuild. |
 
 ## Time, shifts and leave
@@ -84,9 +103,17 @@
 
 | Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source | How to start |
 |---|---|---|---|---|---|---|---|
+| Succession planning: Ready-now and ready-later successors for key seats | handover | P2 | S | seed data for the demonstration | Built; the screen opens without demonstration data. Add seed data so it opens filled | [Use Calibration in Keka for Fair Reviews: Bell Curve, 9-Box Grid & New Comparison Tools](https://help.keka.com/hc/en-us/articles/39946630148625) | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
+| Talent pools: Groups of high-potential people, with a report | handover | P2 | S | seed data for the demonstration | Built; the screen opens without demonstration data. Add seed data so it opens filled | not in Keka | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
 | Performance improvement plans: A plan with goals, reviews and sign-off for a struggling employee | planned | P1 | M | people/appraisal | Keka core; HR at a bank asks for it | [Navigating the Performance Improvement Plan (PIP) Module in Keka HR](https://help.keka.com/hc/en-us/articles/39946630129297) | Read `people/appraisal` and the nearest existing module in `apps/web/src`; add the screen and route; set `evidence` in features.json to the route; set `mubinflow_status` to `live`; rebuild. |
 | Development plans: A plan per person from the review outcome | handover | P2 | S | people/appraisal | Words exist in the review module; not shown in the demonstration | [Calibrate Employee Ratings with Filters and Bell Curve Comparison](https://help.keka.com/hc/en-us/articles/42763026772497) | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
 | Competency framework: Competencies by role with levels | planned | P2 | M | people/talent | Keka core; ties skills to reviews | [Managing competencies for your employees](https://help.keka.com/hc/en-us/articles/39946787367313) | Read `people/talent` and the nearest existing module in `apps/web/src`; add the screen and route; set `evidence` in features.json to the route; set `mubinflow_status` to `live`; rebuild. |
+
+## Finance and bookkeeping
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source | How to start |
+|---|---|---|---|---|---|---|---|
+| Recurring journals: Journals that repeat each month, from a template | handover | P2 | S | seed data for the demonstration | Built; the screen opens without demonstration data. Add seed data so it opens filled | not in Keka | Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild. |
 
 ## Reports, insights and intelligence
 

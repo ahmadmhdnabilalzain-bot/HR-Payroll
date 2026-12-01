@@ -1,0 +1,18 @@
+T={
+'hr17':'disciplinary action|warning letter|show.?cause|misconduct','hr18':'suspend(ed)? (the )?employee|suspension','py02':'pre.?payroll (check|valid)|payroll (checks|validation) before','py03':'hold.{0,30}(missing|invalid).{0,20}(bank|account)|no bank account',
+'py13':'deduction.{0,30}(based on (basic|gross|net)|basis)','py22':'parallel run|run.{0,20}(old|previous) (system|payroll).{0,20}(compare|alongside)','py23':'what.?if|payroll simulation|simulate',
+'tm06':'leave (liability|provision)','tm14':'minimum (staff|employees|headcount).{0,40}(leave|shift)|min(imum)? strength','tm18':'activity (tracking|monitor)|screenshot capture|time tracker app|desktop agent','tm20':'bradford',
+'hi08':'rank(ing)? candidates|candidate ranking|stated rules','hi13':'cost.per.hire|cost of hire','hi15':'candidate data (retention|deletion)|gdpr','le03':'(training|course).{0,30}(expir|recurr)|mandatory training',
+'pf10':'(high.potential|hipo|talent pool).{0,40}(employee|succession)','pr04':'government (letter|correspondence)|authority letter|ministry letter','pr07':'verif(y|iable).{0,20}(letter|certificate)|qr code.{0,20}letter',
+'sd09':'customer (ticket|support queue|complaint)','sd05':'(csat|satisfaction).{0,30}(ticket|helpdesk|resolved)','sd06':'knowledge base.{0,30}(helpdesk|employee)|help article.{0,20}employee','sd07':'site visit',
+'fn03':'trial balance','fn05':'recurring journal','fn06':'\\bvat (return|201)','fn07':'corporate tax (return|working)','fn09':'bank reconciliation','fn10':'(supplier|vendor) bill|accounts payable','fn11':'(supplier|vendor) payment',
+'fn12':'supplier statement','fn13':'budget (against|vs|versus) actual|budget variance','fn14':'e.?invoic','fn16':'accountant (workspace|access)|external accountant',
+'pu01':'purchase requisition','pu02':'\\brfq\\b|supplier quote','pu03':'purchase order','pu04':'goods (received|receipt)|\\bgrn\\b','pu05':'three.?way match','pu06':'open commitments|commitments and open','pu07':'supplier performance','pu08':'stock (valuation|count|transfer)|inventory (valuation|count)','pu09':'stock (location|transfer)|warehouse',
+'cr04':'quotation follow|renewal reminder','cr06':'crm template','ct01':'contract register','ct02':'clause library|contract clause','ct03':'contract obligation','ct04':'contract.{0,20}sign.?off','fl01':'fleet|company car|vehicle','fl02':'traffic fine',
+'rp07':'anomaly|payroll anomal|fraud check','rp08':'labou?r law what.?if','ca03':'re.?authenticat|step.?up (auth|approval)|fresh (code|otp)','ca04':'tamper|hash.?chain|immutable log','ca05':'access review|user access review|access certification','ca07':'inspection pack',
+'ca10':'data (subject )?request|retention (run|policy)|right to erasure','n26':'cash.?flow forecast','n28':'recurring charges','n29':'bonus pool','n30':'remittance','n31':'direct bank (payment|api)|bank api',
+'n32':'dependants?','n33':'iloe|unemployment insurance','n35':'safety incident|incident report','n36':'nafis|tawteen|emirati','n38':'confidential (concern|report)|whistle','n45':'job description rule',
+'n53':'role (creep|review)','n54':'bus.?factor|single point of','n55':'knowledge transfer|handover notes?|exit handover','n56':'new.?hire (progress|ramp)|onboarding (progress|tracker)','n61':'labou?r law (change|update|watch)',
+'n62':'emiratis','n63':'reorgani[sz]ation (sandbox|simulat)|org.{0,10}simulat','n64':'\\besg\\b','n65':'sign.?off (speed|latency)|approval turnaround','n66':'step.?up','n67':'decision log','n68':'payroll forecast','n76':'right.to.left|\\brtl\\b',
+'n83':'uae pass','n84':'whatsapp|\\bsms\\b','n86':'bank statement import|import bank statement','n87':'e.?invoic|peppol',
+}

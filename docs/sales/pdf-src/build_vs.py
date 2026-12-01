@@ -45,9 +45,10 @@ def lines(r, size):
     d = max(1, math.ceil(len(r["desc"]) / (98.0 / (size * 0.3528 * 0.5))))
     return max(w, d)
 
-def pack(rs, pagemm, rowline, pad, areamm, f):
+def pack(rs, pagemm, rowline, pad, areamm, f, order=None):
+    order = order or ORDER
     out = [[]]; used = 0
-    for a in ORDER:
+    for a in order:
         ar = [r for r in rs if r['area'] == a]
         first = True
         for r in ar:
@@ -61,20 +62,27 @@ def pack(rs, pagemm, rowline, pad, areamm, f):
             out[-1][-1][1].append(r); used += h; first = False
     return out
 
-def fit(rs, npages, avail):
+def fit(rs, npages, avail, order=None):
     size = 8.6
     while size > 6.5:
         f = size
         rowline = size * 0.3528 * 1.27
         best = None
         for pad in [1.3, 1.1, 0.9, 0.75, 0.6, 0.5]:
-            pg = pack(rs, avail, rowline, 2 * pad + 0.4, 10.5, f)
+            pg = pack(rs, avail, rowline, 2 * pad + 0.4, 10.5, f, order)
             if len(pg) <= npages: best = (pg, size, pad); break
         if best: return best
         size = round(size - 0.1, 2)
     raise SystemExit('does not fit')
 
-further = [r for r in rows if r['keka_status'] != 'described']
+further = []
+for r in rows:
+    if r['keka_status'] != 'described':
+        q = dict(r)
+        if r['mubinflow_status'] != 'live': q['area'] = 'HANDOVER|All'
+        further.append(q)
+ORDER_F = ORDER + ['HANDOVER|All']
+BLURB['HANDOVER|All'] = ''
 parity = [r for r in rows if r['keka_status'] == 'described']
 
 def mf(r): return '<td class="c">' + TICK + ('' if r['mubinflow_status'] == 'live' else '<b class="as">*</b>') + '</td>'
@@ -93,7 +101,8 @@ def table_pages(first_no, npages, title, sub, size, pad, pg):
         blocks = pg[k] if k < len(pg) else []
         body = ('<h1 class="ph">%s</h1><p class="sub">%s</p>' % (esc(title), esc(sub))) if k == 0 else '<p class="cont">%s (continued)</p>' % esc(title)
         for a, ar, cont in blocks:
-            body += '<div class="area"><b>%s%s</b><span>%s</span></div>' % (esc(a), ' (continued)' if cont else '', esc(BLURB[a]))
+            lab = 'Delivered at handover' if a.startswith('HANDOVER|') else a
+            body += '<div class="area"><b>%s%s</b><span>%s</span></div>' % (esc(lab), ' (continued)' if cont else '', esc(BLURB[a] if not a.startswith('HANDOVER|') else 'Capabilities MubinFlow delivers in the system you receive at handover; not shown in the demonstration link today. Keka does not describe them, or describes them in part.'))
             body += '<table class="cb"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tr><th>Capability</th><th>What it does</th><th class="c">MubinFlow</th><th class="c">Keka</th></tr>'
             for r in ar:
                 body += '<tr><td class="f">%s</td><td>%s</td>%s%s</tr>' % (esc(r['name']), esc(r['desc']), mf(r), kk(r))
@@ -102,9 +111,16 @@ def table_pages(first_no, npages, title, sub, size, pad, pg):
     return out
 
 AVAIL = 297 - 11 - 21 - 20 - 13
-pgF, sizeF, padF = fit(further, 3, AVAIL)
-pgP, sizeP, padP = fit(parity, 5, AVAIL)
-print('further', len(pgF), sizeF, '| parity', len(pgP), sizeP)
+NF = 3
+while True:
+    try:
+        pgF, sizeF, padF = fit(further, NF, AVAIL, ORDER_F)
+        pgP, sizeP, padP = fit(parity, 8 - NF, AVAIL)
+        break
+    except SystemExit:
+        NF += 1
+        if NF > 5: raise
+print('further pages', NF, sizeF, '| parity pages', 8 - NF, sizeP)
 
 P1 = '''<h1>MubinFlow compared with Keka</h1>
 <p class="sub">One platform for a UAE bank’s people, pay, service desk and books, with the controls an auditor can test.</p>
@@ -118,13 +134,16 @@ P1 = '''<h1>MubinFlow compared with Keka</h1>
 <div><b>Permits and the UAE paperwork</b><span>Visas, labour cards, Emirates IDs and government letters tracked as cases with an owner, including the outside PRO firm.</span></div>
 <div><b>Breadth the bank can use</b><span>Purchasing, stock, sales, contracts, fleet and a service desk for customers sit beside HR, so fewer separate tools are needed.</span></div>
 </div>
+<h2>What the bank may no longer need to buy or maintain separately</h2>
+<div class="strip"><span>A bank-file preparation and checking tool</span><span>Leave, shift and attendance spreadsheets</span><span>A separate service-desk product</span><span>A bookkeeping package for payroll journals</span><span>A supplier-bill and payment workflow</span><span>A contracts register</span><span>A sales pipeline tool</span><span>Stock and purchasing sheets</span><span>A spreadsheet for the audit trail</span><span>A fleet and company-asset register</span></div>
+<p class="small">Depending on what the bank uses today.</p>
 <h2>How to read the tables</h2>
 <ul>
 <li>Each row is one capability, with a one-line description of what it does.</li>
 <li><b>MubinFlow:</b> a tick is a capability shown in the demonstration link. A tick with an asterisk (*) is delivered in the system you receive at handover and is not shown in the demonstration link today.</li>
 <li><b>Keka:</b> a tick means Keka’s public product pages or help centre describe the capability. “Partly” means it is described in part. An empty cell means it was not found there. Your plan or add-ons may differ, and each row can be checked in your own system.</li>
-<li>Pages 2 to 4 list where MubinFlow goes further. Pages 5 to 9 list where both products offer the capability. Page 10 sets out the next step and the Keka sources.</li>
-</ul>'''
+<li>Pages 2 to %d list where MubinFlow goes further. Pages %d to 9 list where both products offer the capability. Page 10 sets out the next step and the Keka sources.</li>
+</ul>''' % (1 + NF, 2 + NF)
 
 SRC = [
  ('K1', 'keka.com/ae', 'modified 17 Nov 2026'), ('K2', 'keka.com/ae/payroll-software', 'modified 10 Sep 2026'),
@@ -183,22 +202,23 @@ h1.ph{font-size:15pt;margin:0 0 0.5mm}
 .tbl table.cb td.c.k{background:#f7f6f2}
 .tbl table.cb td.part{font-size:.85em;color:#5b6270}
 .tk{display:inline-block;vertical-align:middle}
-b.as{color:#0f2a4a;font-size:1.1em;vertical-align:top;margin-left:0.4mm}
+b.as{color:#0f2a4a;font-size:1.9em;font-weight:900;line-height:.5;vertical-align:-0.15em;margin-left:0.5mm}
 .lead{font-size:9.6pt;line-height:1.42;margin:0 0 3mm}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm;margin:1.6mm 0 2mm}
 .why div{border:0.6pt solid #c5cad3;background:#f6f8fb;padding:2mm 2.6mm}
 .why b{display:block;font-size:9.4pt;color:#0f2a4a;margin-bottom:0.6mm}
 .why span{font-size:8.3pt;color:#2b3447}
 .pg1{font-size:10pt}
+.strip{display:flex;flex-wrap:wrap;gap:1.6mm;margin:1.4mm 0 1mm}.strip span{border:0.6pt solid #0f2a4a;background:#f2f6fb;padding:1mm 2.4mm;font-size:8.6pt;color:#0f2a4a}
 .pg10{font-size:9pt}
 .pg10 ul.big li{margin-bottom:1.4mm}
 .pg10 .box{padding:1.8mm 2.6mm}
 table.src td,table.src th{font-size:7.2pt;padding:0.5mm 1.5mm}
 '''
 
-pages = [page(1, P1)] + table_pages(2, 3, 'Where MubinFlow goes further',
+pages = [page(1, P1)] + table_pages(2, NF, 'Where MubinFlow goes further',
         'Capabilities MubinFlow offers that Keka’s public pages and help centre do not describe, or describe in part.', sizeF, padF, pgF) \
-      + table_pages(5, 5, 'Where both products offer the capability',
+      + table_pages(2 + NF, 8 - NF, 'Where both products offer the capability',
         'Capabilities that Keka’s public pages and help centre describe, alongside MubinFlow.', sizeP, padP, pgP) + [page(10, P10)]
 doc = '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Keka</title><link rel="stylesheet" href="style.css"><style>' + CSS + '</style></head><body>' + ''.join(pages) + '</body></html>'
 open(HERE + 'vs.html', 'w').write(doc)
@@ -210,9 +230,9 @@ def srcs(r):
     return '; '.join('[%s](%s)' % (t.replace('|', '/'), u) for t, u in s) if s else ('not found in Keka’s public pages or help centre' if r['keka_status'] == 'not_found' else 'see note')
 L = ['# Keka column: sources per row (salesman only)', '',
  'Read 1 December 2026. `described` = a Keka page or help-centre article describes it; `partial` = described in part (note says how); `not_found` = the Keka help centre (2,429 articles, read through its public help-centre interface) and the keka.com page list were searched and nothing matching was found. The keka.com product pages are behind an automated-access block: rows ticked from a product page rest on the page existing in keka.com’s public page list or on the pricing pages, and should be re-checked by hand before the PDF is sent. Generated from `pdf-src/features.json` by `pdf-src/build_vs.py`.', '',
- '| Row | Capability | MubinFlow | Keka | Sources / note |', '|---|---|---|---|---|']
+ '| Row | Capability | MubinFlow | Keka | Sources / note / search recorded |', '|---|---|---|---|---|']
 for r in rows:
-    L.append('| %s | %s | %s | %s | %s |' % (r['id'], r['name'], r['mubinflow_status'], r['keka_status'], srcs(r) + (' (' + r['notes'] + ')' if r['notes'] else '')))
+    L.append('| %s | %s | %s | %s | %s |' % (r['id'], r['name'], r['mubinflow_status'], r['keka_status'], srcs(r) + (' (' + r['notes'] + ')' if r['notes'] else '') + (' Search: ' + r['keka_search'] if r.get('keka_search') else '')))
 open(DOCS + 'keka-matrix-final.md', 'w').write('\n'.join(L) + '\n')
 
 todo = [r for r in rows if r['mubinflow_status'] != 'live']
@@ -232,6 +252,18 @@ B += ['', '## How to work from this file with no memory of the project', '',
  '- **To rebuild:** `python3 docs/sales/pdf-src/build_vs.py`, then render `docs/sales/pdf-src/vs.html` to `docs/sales/pdf/MubinFlow-vs-Keka.pdf` with Chromium (A4, backgrounds on, no margins). The script also rewrites `docs/sales/keka-matrix-final.md` and this file.',
  '- **Rules for the PDF:** UAE only; British spelling; never the word that sign-off replaces (use sign off, book, decline); no prices, dates or durations; no compliance, certification or acceptance claims; no counts of capabilities in the PDF; no “coming soon”, “planned” or “roadmap” wording; the Keka column must stay true to Keka’s public pages (sources in `keka-matrix-final.md`).',
  '- **Important:** the client sees a tick and an asterisk for every row below. Build each row, or take it out of the PDF, before the PDF goes to the client.', '']
+B += ['## Depends on third parties, not only on building', '', 'The owner decides which of these to keep. Each needs an agreement, an account or a public interface outside our control.', '',
+ '| Item | Rows | What it depends on |', '|---|---|---|',
+ '| Job boards | Live job boards (LinkedIn, Bayt, GulfTalent, Indeed) | Each board\u2019s partner terms and posting interface |',
+ '| UAE Pass | UAE Pass sign-in | Registration with the UAE Pass service |',
+ '| Biometric readers | Live biometric reader sync | The reader vendors\u2019 interfaces and the bank\u2019s devices |',
+ '| Accounting connectors | Accounting connectors; journal export | Each vendor\u2019s API and partner terms |',
+ '| Government portals | MOHRE and other government connections, where public interfaces exist | Availability of a public interface and access rights |',
+ '| SMS and WhatsApp | WhatsApp and SMS notices | A messaging provider account and template approval by the provider |',
+ '| Bank agreements | Direct bank payment; bank statement formats | Agreements and technical onboarding with each bank |',
+ '| E-invoicing | E-invoicing provider exchange | An accredited service provider |',
+ '| Background checks and signatures | Background verification link; digital signature providers | Provider contracts and interfaces |',
+ '| Identity and chat | Microsoft 365 and Google directory sync; single sign-on; Slack and Teams | The bank\u2019s directory and chat tenancy |', '']
 for a in ORDER:
     ar = [r for r in todo if r['area'] == a]
     if not ar: continue
