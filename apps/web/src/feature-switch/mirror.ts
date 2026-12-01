@@ -1,28 +1,27 @@
 /**
  * The optional features that the Setup switches turn on: the project
-/**
- * The optional features that the Setup switches turn on: the project
  * management module, the revenue forecast, the demo connectors, the
  * four security features (the sign-in network list, the mobile-code
  * sign-in step, support access and UAE Pass sign-in), the three C4
- * features (single sign-on, webhooks, notices by e-mail and chat) and
- * the three B8 features (directory sync, chat and messaging notices,
- * signature providers). The navigation registry and the section views
- * have no state in hand (they take only a role, an area id or a section
- * name), so the switch slice writes the current switches here whenever
- * they change, and `featureAreaOn`, `featureSectionOn` read them.
- * Writing the same value twice is harmless (as talentx/switch/mirror.ts).
- * OFF by default.
+ * features (single sign-on, webhooks, notices by e-mail and chat), the
+ * three B8 features (directory sync, chat and messaging notices,
+ * signature providers) and the pension extras (the GPSSA rate table and
+ * the pension journal, shown inline on the pension pages; it owns no
+ * area). The navigation registry and the section views have no state in
+ * hand (they take only a role, an area id or a section name), so the
+ * switch slice writes the current switches here whenever they change,
+ * and `featureAreaOn`, `featureSectionOn` read them. Writing the same
+ * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
  */
 export type FeatureId = "projects" | "forecast" | "demo-connectors" |
   "ip-allow-list" | "sign-in-code" | "support-access" | "uae-pass" |
   "sso" | "webhooks" | "notices" | "directory-sync" | "notice-channels" |
-  "esign-provider";
+  "esign-provider" | "pension-extras";
 
-/** The three features the switch screen lists (`Switches.tsx`). */
+/** The features the switch screen lists (`Switches.tsx`). */
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
   "demo-connectors", "ip-allow-list", "sign-in-code", "support-access",
-  "uae-pass", "sso", "webhooks", "notices"];
+  "uae-pass", "sso", "webhooks", "notices", "pension-extras"];
 
 /** The three B8 features: each has its own Setup switch (see `Switch.tsx`). */
 export const B8_FEATURE_IDS: readonly FeatureId[] = ["directory-sync",
@@ -34,7 +33,7 @@ export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
   "demo-connectors": false, "ip-allow-list": false, "sign-in-code": false,
   "support-access": false, "uae-pass": false, sso: false, webhooks: false,
   notices: false, "directory-sync": false, "notice-channels": false,
-  "esign-provider": false };
+  "esign-provider": false, "pension-extras": false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 

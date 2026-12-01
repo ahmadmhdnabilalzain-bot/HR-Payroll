@@ -9,7 +9,7 @@ import s from "../intel/workforce/intel.module.css";
 import { dayText } from "../people/words";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
-import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { amountsHidden, MONEY_MASK, useMaskText } from "../ui/mask";
 import { gccExplain } from "./explain";
 import { runOfTenant } from "./source";
 import { HOME_COUNTRIES, isHomeCountry, type HomeCountry }
@@ -29,6 +29,7 @@ type Lang = "en" | "ar";
 function Outcome(p: { o: GccOutcome; lang: Lang; say: Say;
   who: { id: string; name: string } }) {
   const o = p.o;
+  const mask = useMaskText();
   if (o.status === "computed") {
     return <><td>{p.say("st.computed")}</td>
       <td className={s.num}><Explainable explanation={gccExplain(
@@ -41,7 +42,7 @@ function Outcome(p: { o: GccOutcome; lang: Lang; say: Say;
   return <><td data-not-computed="">
     <strong>{p.say("st.notComputed")}</strong>
     {o.status === "not-computed" && <span className={s.muted}>
-      {" "}{o.reason[p.lang]}</span>}</td>
+      {" "}{mask(o.reason[p.lang])}</span>}</td>
   <td className={s.num}>-</td><td className={s.num}>-</td></>;
 }
 
@@ -117,6 +118,7 @@ function Example(p: { on: boolean; say: Say; lang: Lang }) {
 
 function Stays(p: { say: Say; lang: Lang }) {
   const run = runOfTenant();
+  const mask = useMaskText();
   const sample = fils(1000000n);
   const sources = new Map<string, string>();
   for (const pack of GCC_PACKS) {
@@ -137,14 +139,14 @@ function Stays(p: { say: Say; lang: Lang }) {
           homeCountry: c });
           return <li key={c} className={s.item} data-country={c}>
             <span><strong>{gccName(c, p.lang)}</strong>{" "}
-              {o.status === "not-computed" ? o.reason[p.lang]
+              {o.status === "not-computed" ? mask(o.reason[p.lang])
                 : p.say("gcc.staysOk")}</span></li>;
         })}
       </ul>
       <h4 className={s.cardTitle}>{p.say("gcc.sources")}</h4>
       <ul className={s.list}>
         {[...sources].map(([url, note]) => <li key={url}
-          className={s.item}><span>{note}</span></li>)}
+          className={s.item}><span>{mask(note)}</span></li>)}
       </ul>
     </div>);
 }

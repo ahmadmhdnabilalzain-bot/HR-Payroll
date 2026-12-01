@@ -10,7 +10,7 @@ export const pick = (p: Pair, lang: Lang): string => p[lang];
 export const fill = (text: string, v: Record<string, string>): string =>
   text.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
 
-/** The three features, in the order the page lists them. */
+/** The features, in the order the page lists them. */
 export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
   keywords: Pair }> = {
   projects: {
@@ -31,6 +31,19 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       "الأفضل والمتوقع والأسوأ." },
     keywords: { en: "forecast revenue pipeline setup",
       ar: "التوقعات توقع الإيرادات خط المبيعات" },
+  },
+  // NEEDS NATIVE REVIEW: the Arabic title and description below are
+  // authored by Claude.
+  "pension-extras": {
+    title: { en: "Pension rate table and journal",
+      ar: "جدول معدلات التقاعد ويومية التقاعد" },
+    what: { en: "Shows the dated GPSSA rate table and a monthly pension " +
+      "journal for sign off. Shows only while Compute pension is also on.",
+    ar: "يعرض جدول معدلات الهيئة العامة للمعاشات والتأمينات الاجتماعية " +
+      "المؤرخ ويومية تقاعد شهرية للتوقيع. يظهر فقط والخيار احتساب " +
+      "التقاعد مفعّل أيضاً." },
+    keywords: { en: "pension gpssa rate table journal sign off setup",
+      ar: "تقاعد معدلات جدول يومية توقيع الإعداد" },
   },
   "demo-connectors": {
     title: { en: "Demo connectors", ar: "الموصّلات التجريبية" },

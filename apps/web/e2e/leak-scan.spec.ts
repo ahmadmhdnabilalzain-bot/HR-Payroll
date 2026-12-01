@@ -4,6 +4,7 @@ import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes, leakRoutesOn, xtraLeakRoutes } from "./leak-routes";
 import { settleRoute } from "./leak-settle";
 import { grantSeatKeys, seatMenuName } from "./seat-menu";
+import { switchPensionExtrasOn } from "./pension-extras-helpers";
 
 const routes = leakRoutes();
 const routesOn = leakRoutesOn();
@@ -125,11 +126,13 @@ async function switchOnFeatures(page: Page): Promise<void> {
   await page.evaluate(() => { location.hash = "#/talent-extras"; });
   const row = page.locator('[data-feature="devplan"]');
   await expect(row).toBeVisible();
-  if (!(await row.getByRole("button", { name: "Switch on" }).count())) {
-    return;
+  if (await row.getByRole("button", { name: "Switch on" }).count()) {
+    await row.getByRole("button", { name: "Switch on" }).click();
+    await expect(row).toContainText("On");
   }
-  await row.getByRole("button", { name: "Switch on" }).click();
-  await expect(row).toContainText("On");
+  // The pension extras (the rate table and the journal), on the same
+  // Feature switches page. Idempotent, as the row above is.
+  await switchPensionExtrasOn(page);
 }
 
 /**

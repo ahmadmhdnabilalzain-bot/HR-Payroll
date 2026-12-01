@@ -23,6 +23,27 @@ export const EN = {
     "21st of the next month. UAE and GCC nationals stay Not computed.",
   "set.save": "Save pension settings",
   "set.saved": "Pension settings saved.",
+  "jr.title": "Pension journal",
+  "jr.lede": "A manual journal for this run's pension, as we read it: " +
+    "the employer share goes to employer social security, and the " +
+    "employee and employer shares go to social security payable. It " +
+    "waits for a second person to sign off in Journals. The pay run and " +
+    "its file do not change.",
+  "jr.button": "Prepare pension journal",
+  "jr.done": "Pension journal prepared for {period}. It waits for a " +
+    "second person to sign off in Journals.",
+  "jr.waiting": "Waiting for a second person to sign off in Journals.",
+  "jr.signed": "Signed off and posted in the ledger.",
+  "jr.declined": "Declined: nothing was posted.",
+  "jr.already": "Already prepared for {period}: one pension journal a " +
+    "month.",
+  "jr.nothing": "Nothing to book: no pension is computed for this run.",
+  "jr.off": "Compute pension is off, so there is no pension journal.",
+  "jr.onlyHr": "Only HR can prepare the pension journal.",
+  "jr.refused": "Not prepared: {why}.",
+  "jr.col.account": "Account",
+  "jr.col.debit": "Debit",
+  "jr.col.credit": "Credit",
   "set.version": "Version {n}, saved on {on}.",
   "set.none": "No version saved yet: both are off.",
   "rec.title": "Pension record of each UAE national",
@@ -178,6 +199,38 @@ export const EN = {
   "gb.kw": "all allowances, within a Kuwaiti dinar ceiling",
   "gb.qa": "basic plus social and housing allowance, within a " +
     "Qatari riyal ceiling",
+  "rate.title": "GPSSA rate table, with sources",
+  "rate.lede": "Each value the pension calculation uses, with its " +
+    "article, the date it takes effect and the date we last read it on " +
+    "an official page. A row marked Needs confirmation could not be " +
+    "re-read today: its value is unchanged and is used as we read it.",
+  "rate.col.value": "Value",
+  "rate.col.source": "Source",
+  "rate.col.status": "Status",
+  "rate.status.confirmed": "Confirmed",
+  "rate.status.open": "Needs confirmation",
+  "rate.lastRead": "last read {on}",
+  "rate.effective": "in force {on}",
+  "rate.notUsed": "reference only, not used in a calculation",
+  "rate.open": "{n} rows need confirmation before the figures are relied on.",
+  "rate.val.window": "1st to 15th of the next month",
+  "rate.val.late": "0.1% a day on overdue contributions",
+  "rate.val.fixing": "January salary, or the joining month",
+  "rate.val.base": "basic plus regular allowances, as GPSSA states",
+  "rate.row.dl57Employee": "Decree-Law 57: employee share",
+  "rate.row.dl57Employer": "Decree-Law 57: employer share",
+  "rate.row.dl57Support": "Decree-Law 57: government support, private sector",
+  "rate.row.dl57SupportBelow": "Decree-Law 57: support applies below",
+  "rate.row.dl57Min": "Decree-Law 57: minimum contribution salary",
+  "rate.row.dl57Max": "Decree-Law 57: maximum contribution salary",
+  "rate.row.l7Employee": "Law 7/1999: employee share",
+  "rate.row.l7Employer": "Law 7/1999: employer share",
+  "rate.row.l7Min": "Law 7/1999: minimum contribution salary",
+  "rate.row.l7Max": "Law 7/1999: maximum contribution salary",
+  "rate.row.fixing": "Contribution salary fixed for the year",
+  "rate.row.window": "Contributions paid",
+  "rate.row.late": "Late payment",
+  "rate.row.base": "Contribution salary: what it includes",
 };
 
 export type WordKey = keyof typeof EN;
@@ -199,6 +252,26 @@ export const AR: Record<WordKey, string> = {
     "من الشهر التالي. يبقى المواطنون الإماراتيون والخليجيون «غير محسوب».",
   "set.save": "حفظ إعدادات المعاش",
   "set.saved": "حُفظت إعدادات المعاش.",
+  // NEEDS NATIVE REVIEW
+  "jr.title": "قيد المعاش",
+  "jr.lede": "قيد يدوي لمعاش هذه الدورة، كما نقرؤه: تذهب حصة صاحب " +
+    "العمل إلى اشتراكات التأمينات الاجتماعية لصاحب العمل، وتذهب حصتا " +
+    "الموظف وصاحب العمل إلى اشتراكات التأمينات المستحقة. ينتظر توقيع " +
+    "شخص ثانٍ في اليوميات. لا تتغير دورة الرواتب وملفها.",
+  "jr.button": "إعداد قيد المعاش",
+  "jr.done": "أُعدّ قيد المعاش لشهر {period}. ينتظر توقيع شخص ثانٍ في " +
+    "اليوميات.",
+  "jr.waiting": "ينتظر توقيع شخص ثانٍ في اليوميات.",
+  "jr.signed": "وُقّع ورُحّل في الدفاتر.",
+  "jr.declined": "رُفض: لم يُرحَّل شيء.",
+  "jr.already": "أُعدّ قيد لشهر {period} من قبل: قيد معاش واحد في الشهر.",
+  "jr.nothing": "لا شيء لتسجيله: لا يُحسب معاش لهذه الدورة.",
+  "jr.off": "حساب المعاش متوقف، فلا يوجد قيد معاش.",
+  "jr.onlyHr": "الموارد البشرية وحدها تعدّ قيد المعاش.",
+  "jr.refused": "لم يُعدّ: {why}.",
+  "jr.col.account": "الحساب",
+  "jr.col.debit": "مدين",
+  "jr.col.credit": "دائن",
   "set.version": "النسخة {n}، حُفظت في {on}.",
   "set.none": "لم تُحفظ نسخة بعد: الإعدادان مغلقان.",
   "rec.title": "سجل معاش كل مواطن إماراتي",
@@ -345,6 +418,37 @@ export const AR: Record<WordKey, string> = {
   "gb.kw": "كل البدلات، ضمن سقف بالدينار الكويتي",
   "gb.qa": "الأساسي مع البدل الاجتماعي وبدل السكن، ضمن سقف بالريال " +
     "القطري",
+  "rate.title": "جدول نسب الهيئة مع مصادرها",
+  "rate.lede": "كل قيمة يستخدمها احتساب المعاش، مع مادتها وتاريخ سريانها " +
+    "وتاريخ آخر قراءة لها في صفحة رسمية. السطر الذي يحمل «يحتاج تأكيدًا» " +
+    "لم نتمكن من قراءته اليوم: قيمته دون تغيير وتُستخدم كما نقرؤها.",
+  "rate.col.value": "القيمة",
+  "rate.col.source": "المصدر",
+  "rate.col.status": "الحالة",
+  "rate.status.confirmed": "مؤكد",
+  "rate.status.open": "يحتاج تأكيدًا",
+  "rate.lastRead": "آخر قراءة {on}",
+  "rate.effective": "ساري من {on}",
+  "rate.notUsed": "للمرجعية فقط، لا تدخل في أي احتساب",
+  "rate.open": "{n} سطور تحتاج تأكيدًا قبل الاستناد إلى الأرقام.",
+  "rate.val.window": "من الأول إلى الخامس عشر من الشهر التالي",
+  "rate.val.late": "0.1% عن كل يوم على الاشتراكات المتأخرة",
+  "rate.val.fixing": "راتب شهر يناير، أو شهر الالتحاق",
+  "rate.val.base": "الأساسي مع البدلات المنتظمة، كما تذكر الهيئة",
+  "rate.row.dl57Employee": "المرسوم بقانون 57: حصة الموظف",
+  "rate.row.dl57Employer": "المرسوم بقانون 57: حصة صاحب العمل",
+  "rate.row.dl57Support": "المرسوم بقانون 57: دعم الحكومة، القطاع الخاص",
+  "rate.row.dl57SupportBelow": "المرسوم بقانون 57: الدعم ينطبق دون",
+  "rate.row.dl57Min": "المرسوم بقانون 57: الحد الأدنى لراتب الاشتراك",
+  "rate.row.dl57Max": "المرسوم بقانون 57: الحد الأقصى لراتب الاشتراك",
+  "rate.row.l7Employee": "القانون 7 لسنة 1999: حصة الموظف",
+  "rate.row.l7Employer": "القانون 7 لسنة 1999: حصة صاحب العمل",
+  "rate.row.l7Min": "القانون 7 لسنة 1999: الحد الأدنى لراتب الاشتراك",
+  "rate.row.l7Max": "القانون 7 لسنة 1999: الحد الأقصى لراتب الاشتراك",
+  "rate.row.fixing": "تثبيت راتب الاشتراك للسنة",
+  "rate.row.window": "سداد الاشتراكات",
+  "rate.row.late": "السداد المتأخر",
+  "rate.row.base": "راتب الاشتراك: ما يشمله",
 };
 
 function fill(text: string, v: Vars): string {
