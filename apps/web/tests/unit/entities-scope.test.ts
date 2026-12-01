@@ -4,17 +4,17 @@ import { choicesFor, activeOf } from "../../src/entities/a-active";
 import { MAIN_ENTITY, ALL } from "../../src/entities/types";
 import { entityOf } from "../../src/entities/data";
 import { reduceEntities, type EntitiesAction } from "../../src/entities/state";
-import { INITIAL } from "../../src/demo/state";
+import { INITIAL, type DemoState } from "../../src/demo/state";
 
-const gm = { ...INITIAL, role: "gm" as const, readOnly: false,
-  seatGrants: [] as never[] };
-const act = (s: typeof gm, a: EntitiesAction) => reduceEntities(s, a);
-const withView = (s: typeof gm) => act(s, { type: "ent-view", on: true,
+const gm: DemoState = { ...INITIAL, role: "gm", readOnly: false,
+  seatGrants: [] };
+const act = (s: DemoState, a: EntitiesAction) => reduceEntities(s, a);
+const withView = (s: DemoState) => act(s, { type: "ent-view", on: true,
   by: "gm" });
 /** A finance officer's seat (an employee with the grant). */
-const finance = (scope: string | null) => {
-  const s = { ...withView(gm), role: "employee" as const,
-    seatGrants: ["finance_officer"] as never[] };
+const finance = (scope: string | null): DemoState => {
+  const s: DemoState = { ...withView(gm), role: "employee",
+    seatGrants: ["finance_officer"] as DemoState["seatGrants"] };
   return scope === null ? s : { ...s, entities: { ...s.entities,
     scopes: { finance_officer: scope } } };
 };
