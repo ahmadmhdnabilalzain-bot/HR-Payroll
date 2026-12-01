@@ -108,3 +108,4 @@ export * from "./crm-templates";
 export * from "./crm-api";
 export * from "./helpdesk";
 export * from "./helpdesk-api";
+export * from "./fence";

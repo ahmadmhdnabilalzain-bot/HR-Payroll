@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   breakMinutes,
-  distanceM,
   drain,
   extraMinutes,
   flagsFor,
-  geofence,
   indicatorBar,
   mayDo,
   mayTakePhoto,
@@ -23,15 +21,10 @@ import {
   waiting,
   workedMinutes,
   type ClockKind,
-  type Place,
   type TimedEvent,
   type TrackingSession,
 } from "../src/clock";
 
-const HQ: Place = { id: "hq", name: "Head office", lat: 24.4539,
-  lng: 54.3773, radiusM: 150 };
-const BR: Place = { id: "br", name: "Branch", lat: 24.4667, lng: 54.3667,
-  radiusM: 150 };
 const kinds = (...k: ClockKind[]) => k.map((kind) => ({ kind }));
 
 describe("clock order", () => {
@@ -69,29 +62,6 @@ describe("minutes", () => {
     expect(workedMinutes(day.slice(0, 1), 500)).toBe(20);
     expect(workedMinutes(day.slice(0, 2), 900)).toBe(240);
     expect(breakMinutes(day.slice(0, 2), 750)).toBe(30);
-  });
-});
-
-describe("geofence", () => {
-  it("is at a site inside the radius", () => {
-    const g = geofence({ lat: 24.4540, lng: 54.3774, accuracyM: 10 },
-      [BR, HQ]);
-    expect(g.kind).toBe("at");
-    if (g.kind === "at") expect(g.place.id).toBe("hq");
-  });
-  it("is away outside every radius and names the nearest", () => {
-    const g = geofence({ lat: 24.5, lng: 54.5, accuracyM: 10 }, [HQ, BR]);
-    expect(g.kind).toBe("away");
-    if (g.kind === "away") expect(g.distanceM).toBeGreaterThan(150);
-  });
-  it("is unknown with no reading or no sites", () => {
-    expect(geofence(null, [HQ]).kind).toBe("unknown");
-    expect(geofence({ lat: 1, lng: 1, accuracyM: 1 }, []).kind)
-      .toBe("unknown");
-  });
-  it("measures about 111 km to one degree of latitude", () => {
-    const d = distanceM({ lat: 0, lng: 0 }, { lat: 1, lng: 0 });
-    expect(Math.round(d / 1000)).toBe(111);
   });
 });
 

@@ -1,120 +1,105 @@
-import type { DistanceBand } from "../api/contract";
-import type { ClockPlace } from "../demo/data/clock-types";
 import {
-  placeAtSites,
-  type Fix,
-  type Placement,
-  type SiteRef,
-} from "@payroll/time-client/clock";
-import type { GeoRule, GeoSiteRule, GeoOutcome } from "../demo/clock-state";
-import type { DemoData } from "../demo/data/types";
+  distanceBand,
+  insideFence,
+  metresBetween,
+  nearestSite,
+  type DistanceBand,
+  type FenceReading,
+  type FenceSite,
+} from "../api/contract";
+import type { ClockPlace } from "../demo/data/clock-types";
+import type { GeoOutcome } from "../demo/clock-state";
 
 /**
- * Which site rules apply to one person on one day, and where a reading
- * puts them against the sites that apply. Pure: the data and the store
- * are passed in. A person's home base is the head office or a branch
- * (read from their branch label); their shift is the day shift, or
- * late-night when it starts at or after 11:00, or none on a rest day.
+ * Where a clock-in is checked against the company's sites, and what the
+ * company setting does with it. Pure: the places and the setting are
+ * passed in. The in-fence rule itself is `insideFence` in
+ * @payroll/contract (Ruling B); this file only chooses the site and
+ * maps the result. A site is a point and a radius (Ruling D).
  */
 
-export const HQ_PLACE = "hq-abu-dhabi";
-/** A shift starting at or after this minute is late-night (11:00). */
-export const LATE_FROM_MINUTE = 660;
+/** The company's accuracy allowance in metres (the server's default). */
+export const ACCURACY_ALLOWANCE_M = 50;
 
-export type HomeBase = "hq" | "branch";
-export type ShiftKind = "day" | "late-night" | null;
-
-export interface GeoWho { homeBase: HomeBase; shift: ShiftKind }
-
-/** The head office or a branch, by the person's branch label. */
-export function homeBaseOf(d: DemoData, employeeId: string): HomeBase {
-  const person = d.people.person(employeeId);
-  const hq = d.clock.places.find((p) => p.id === HQ_PLACE);
-  if (person === null || hq === undefined) return "branch";
-  return person.branch.en.startsWith(hq.name) ? "hq" : "branch";
+/** The sites as the shared rule reads them. */
+export function sitesOf(places: readonly ClockPlace[]): FenceSite[] {
+  return places.map((p) => ({ id: p.id, radiusM: p.radiusM,
+    point: { lat: p.lat, lng: p.lng } }));
 }
 
-/** The day, late-night or no shift the person works on that date. */
-export function shiftKindOf(start: number, working: boolean): ShiftKind {
-  if (!working) return null;
-  return start >= LATE_FROM_MINUTE ? "late-night" : "day";
-}
-
-/** Who a rule is checked for: the person's base and shift that day. */
-export function whoFor(d: DemoData, employeeId: string, date: string)
-  : GeoWho {
-  const sh = d.clock.shift(employeeId, date);
-  return { homeBase: homeBaseOf(d, employeeId), shift: sh === null
-    ? null : shiftKindOf(sh.start, sh.working) };
-}
-
-/** True when the rule covers this person and shift. */
-export function ruleApplies(r: GeoSiteRule, who: GeoWho): boolean {
-  const people = r.people === "all" || r.people === who.homeBase;
-  const shifts = r.shifts === "all" ||
-    (who.shift !== null && r.shifts === who.shift);
-  return people && shifts;
-}
-
-/**
- * The rule that applies now (Ruling 12). With the company's refusal on,
- * every outside or unplaced clock-in is refused, as the server does.
- * With it off (the default), a site's block rule is a flag.
- */
-export function effectiveRule(rule: GeoRule, refuseOutside: boolean)
-  : GeoRule {
-  if (refuseOutside) return "block";
-  return rule === "block" ? "flag" : rule;
-}
-
-/** The sites a person's rules cover, with each site's rule. */
-export interface SitePlan {
-  sites: SiteRef[];
-  names: Record<string, string>;
-  ruleOf: Record<string, GeoRule>;
-}
-
-export function sitePlan(places: readonly ClockPlace[],
-  rules: readonly GeoSiteRule[], who: GeoWho): SitePlan {
-  const plan: SitePlan = { sites: [], names: {}, ruleOf: {} };
-  for (const r of rules) {
-    if (!ruleApplies(r, who)) continue;
-    const p = places.find((x) => x.id === r.placeId);
-    if (p === undefined) continue;
-    plan.sites.push({ id: p.id, area: { centre: { lat: p.lat,
-      lng: p.lng }, radiusM: p.radiusM } });
-    plan.names[p.id] = p.name;
-    plan.ruleOf[p.id] = r.rule;
-  }
-  return plan;
-}
-
-/** One clock-in checked against the nearest applicable site. */
+/** One clock-in checked against the nearest site. */
 export interface GeoCheck {
   placeId: string;
   placeName: string;
-  rule: GeoRule;
-  placement: Placement;
-  accuracyM: number | null;
   outcome: GeoOutcome;
+  /** The distance band when outside: never exact metres. */
+  distanceBand: DistanceBand | null;
+  accuracyM: number | null;
 }
 
 /**
- * The check for one reading. Null when no site applies to the person (no
- * check is made). A null reading (location not allowed) is `none`.
+ * The check for one reading against the company's sites. Null when there
+ * are no sites. No reading is `no-location`, checked against the first
+ * site by id so the page can name it.
  */
-export function checkAgainst(fix: Fix | null, plan: SitePlan)
-  : GeoCheck | null {
-  const hit = placeAtSites(fix, plan.sites);
-  if (hit === null) return null;
+export function checkAgainst(fix: FenceReading | null,
+  places: readonly ClockPlace[],
+  allowanceM: number = ACCURACY_ALLOWANCE_M): GeoCheck | null {
+  const sites = sitesOf(places);
+  if (sites.length === 0) return null;
+  const site = fix === null
+    ? [...sites].sort((a, b) => a.id < b.id ? -1 : 1)[0]!
+    : nearestSite(fix, sites)!;
+  const name = places.find((p) => p.id === site.id)?.name ?? site.id;
+  if (fix === null) {
+    return { placeId: site.id, placeName: name, outcome: "no-location",
+      distanceBand: null, accuracyM: null };
+  }
+  const inside = insideFence(fix, site, allowanceM);
   return {
-    placeId: hit.siteId,
-    placeName: plan.names[hit.siteId] ?? hit.siteId,
-    rule: plan.ruleOf[hit.siteId] ?? "block",
-    placement: hit.placement,
-    accuracyM: fix === null ? null : Math.round(fix.accuracyM),
-    outcome: hit.placement.kind,
+    placeId: site.id, placeName: name,
+    outcome: inside ? "inside" : "outside",
+    distanceBand: inside ? null
+      : distanceBand(metresBetween(fix, site.point)),
+    accuracyM: Math.round(fix.accuracyM),
   };
+}
+
+/** What the company setting does with a clock-in. */
+export interface ClockInDecision {
+  action: "allow" | "refuse";
+  /** Allowed although outside or unplaced: flagged for HR review. */
+  flagged: boolean;
+}
+
+/**
+ * Inside is allowed and not flagged. Outside or unplaced is recorded and
+ * flagged when the company setting is off (the default, Ruling A), and
+ * refused when it is on.
+ */
+export function decideClockIn(outcome: GeoOutcome,
+  refuseOutside: boolean): ClockInDecision {
+  if (outcome === "inside") return { action: "allow", flagged: false };
+  if (refuseOutside) return { action: "refuse", flagged: false };
+  return { action: "allow", flagged: true };
+}
+
+/** Where the non-geofence record places a reading (no accuracy allowance,
+ * as before). The same in-fence rule with an allowance of zero. */
+export type Geofence =
+  | { kind: "at"; place: ClockPlace; distanceM: number }
+  | { kind: "away"; nearest: ClockPlace; distanceM: number }
+  | { kind: "unknown" };
+
+export function geofence(r: FenceReading | null,
+  places: readonly ClockPlace[]): Geofence {
+  if (r === null || places.length === 0) return { kind: "unknown" };
+  const sites = sitesOf(places);
+  const site = nearestSite(r, sites)!;
+  const place = places.find((p) => p.id === site.id)!;
+  const d = Math.round(metresBetween(r, site.point));
+  return insideFence(r, site, 0) ? { kind: "at", place, distanceM: d }
+    : { kind: "away", nearest: place, distanceM: d };
 }
 
 /** The store fields one geofenced clock event keeps (never coordinates). */
@@ -122,11 +107,9 @@ export interface GeoFields {
   placeId: string | null;
   placeName: string | null;
   away: boolean;
-  awayReason: string | null;
   /** The distance band of an outside reading (never metres). */
   distanceBand: DistanceBand | null;
   accuracyM: number | null;
-  geoRule: GeoRule | null;
   geoOutcome: GeoOutcome | null;
   geoFlagged: boolean;
 }

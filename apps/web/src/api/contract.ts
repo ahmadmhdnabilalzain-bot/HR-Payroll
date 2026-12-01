@@ -312,4 +312,14 @@ export const toWirePayCorrectionCreate =
 
 /** The distance band helpers (never metres) for the clock geofence. */
 export { distanceBand } from "@payroll/contract";
+/** The one in-fence rule and its helpers (Ruling B). */
+export {
+  EARTH_RADIUS_M,
+  insideFence,
+  metresBetween,
+  nearestSite,
+  type FencePoint,
+  type FenceReading,
+  type FenceSite,
+} from "@payroll/contract";
 export type { DistanceBand } from "@payroll/contract";

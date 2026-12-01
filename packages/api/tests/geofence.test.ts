@@ -1,6 +1,6 @@
-import type { WorkSite } from "@payroll/contract";
+import { metresBetween, type WorkSite } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
-import { evaluateGeofence, haversineMeters } from "../src/time/geofence";
+import { evaluateGeofence } from "../src/time/geofence";
 
 const site = (id: string, lat: number, radiusM: number): WorkSite => ({
   id, name: id, point: { lat, lng: 1.5 }, radiusM, status: "active" });
@@ -11,7 +11,7 @@ const deg = (m: number) => m / 6371008.8 * 180 / Math.PI;
 
 describe("geofence", () => {
   it("0.01 degree of latitude is 1110 m after rounding", () => {
-    const d = haversineMeters({ lat: 1.5, lng: 1.5 },
+    const d = metresBetween({ lat: 1.5, lng: 1.5 },
       { lat: 1.51, lng: 1.5 });
     expect(Math.round(d / 10) * 10).toBe(1110);
   });

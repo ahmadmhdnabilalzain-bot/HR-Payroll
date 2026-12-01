@@ -16,6 +16,7 @@ import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { inScope, viewerScope } from "../people/redact";
 import { clockFacts } from "../time/clock-geofence";
+import { audit } from "../time/ctx";
 
 const co = (ctx: ReqCtx) => ctx.tenant!.companyId;
 
@@ -59,8 +60,16 @@ async function inNow(ctx: ReqCtx<ClockBody | undefined>) {
   if (t.employeeId === null) throw new ApiError("NO_EMPLOYEE_LINK");
   const facts = await clockFacts(ctx.tx, t.companyId, t.employeeId,
     ctx.body);
-  return toRecord(await clockIn(ctx.tx, t, ctx.deps.newId(),
+  const rec = toRecord(await clockIn(ctx.tx, t, ctx.deps.newId(),
     ctx.deps.now(), facts));
+  // Ruling 5: every outside-the-fence clock-in is audited, and listed
+  // for a manager to review. The audit keeps ids only (no site name,
+  // distance or coordinate).
+  if (facts.result === "outside") {
+    await audit(ctx, "clock.outside-site", "attendance", rec.id,
+      { attendanceId: rec.id });
+  }
+  return rec;
 }
 
 export function registerAttendanceRoutes(app: App, deps: AppDeps): void {

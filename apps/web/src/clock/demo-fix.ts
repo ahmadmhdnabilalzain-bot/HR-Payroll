@@ -1,5 +1,5 @@
 import type { ClockPlace } from "../demo/data/clock-types";
-import type { Fix } from "@payroll/time-client/clock";
+import { EARTH_RADIUS_M, type FenceReading } from "../api/contract";
 import type { DemoFix } from "../demo/clock-state";
 
 /**
@@ -9,14 +9,13 @@ import type { DemoFix } from "../demo/clock-state";
  * sites come in as arguments, nothing is read from a device or a clock.
  */
 
-const EARTH_RADIUS_M = 6371008.8;
 const DEMO_ACCURACY_M = 12;
 const OUTSIDE_BY_M = 180;
 const HQ = "hq-abu-dhabi";
 const KHALIDIYA = "br-khalidiya";
 
 /** The point `metres` due north of a site's centre. */
-function northOf(site: ClockPlace, metres: number): Fix {
+function northOf(site: ClockPlace, metres: number): FenceReading {
   const deg = metres / EARTH_RADIUS_M * 180 / Math.PI;
   return { lat: site.lat + deg, lng: site.lng, accuracyM: 15 };
 }
@@ -27,7 +26,7 @@ function northOf(site: ClockPlace, metres: number): Fix {
  * head office by its radius plus 180 m, so it reads 180 m outside.
  */
 export function demoFixToFix(demoFix: DemoFix,
-  sites: readonly ClockPlace[]): Fix | null {
+  sites: readonly ClockPlace[]): FenceReading | null {
   if (demoFix === "denied") return null;
   const at = (id: string): ClockPlace | undefined =>
     sites.find((s) => s.id === id);
