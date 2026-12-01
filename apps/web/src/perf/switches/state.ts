@@ -27,7 +27,7 @@ export interface PerfSwitchSlice {
 export type PerfSwitchAction =
   | { type: "perf-switch"; feature: PerfId; on: boolean; by: string;
     role: Role; at: string }
-  | { type: "perf-switch-undo"; id: number };
+  | { type: "perf-switch-undo"; id: number; role: Role };
 
 export const PERF_SWITCH_INITIAL: PerfSwitchSlice = {
   perfOn: { ...PERF_OFF }, perfLog: [], nextPerfEdit: 1,
@@ -45,6 +45,7 @@ export function reducePerfSwitch<S extends PerfSwitchSlice>(s: S,
         by: a.by, role: a.role, at: a.at, undone: false },
       ...s.perfLog] };
   }
+  if (a.role !== "hr" && a.role !== "gm") return s;
   const e = s.perfLog.find((x) => x.id === a.id);
   if (e === undefined || e.undone) return s;
   // Only the latest change to a feature can be taken back.

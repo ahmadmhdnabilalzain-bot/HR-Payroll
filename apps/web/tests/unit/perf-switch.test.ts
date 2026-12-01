@@ -47,11 +47,17 @@ describe("performance extras switches", () => {
     const one = flip(base, "feedback", true);
     const two = flip(one, "feedback", false);
     // The first change is no longer the latest: undo is refused.
-    expect(reducePerfSwitch(two, { type: "perf-switch-undo", id: 1 }))
-      .toBe(two);
-    const back = reducePerfSwitch(two, { type: "perf-switch-undo", id: 2 });
+    const undo = { type: "perf-switch-undo", id: 1, role: "hr" } as const;
+    expect(reducePerfSwitch(two, undo)).toBe(two);
+    const back = reducePerfSwitch(two, { ...undo, id: 2 });
     expect(back.perfOn.feedback).toBe(true);
     expect(back.perfLog.find((e) => e.id === 2)?.undone).toBe(true);
+  });
+
+  it("a manager cannot take a switch back", () => {
+    const one = flip(base, "pip", true);
+    const seat = { type: "perf-switch-undo", id: 1, role: "manager" } as const;
+    expect(reducePerfSwitch(one, seat)).toBe(one);
   });
 
   it("a feature area is hidden while its switch is off", () => {

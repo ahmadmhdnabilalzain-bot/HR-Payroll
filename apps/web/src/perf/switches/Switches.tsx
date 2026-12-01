@@ -65,7 +65,8 @@ export function PerfSwitches() {
                 {may && !e.undone && (
                   <Button variant="quiet"
                     onClick={() => dispatch({ type: "perf-switch-undo",
-                      id: e.id })}>{pick(W.undo, lang)}</Button>
+                      id: e.id, role: state.role })}>{pick(W.undo, lang)}
+                  </Button>
                 )}
               </li>
             ))}
