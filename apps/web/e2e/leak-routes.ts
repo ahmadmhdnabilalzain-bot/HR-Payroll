@@ -11,9 +11,10 @@ import { join } from "node:path";
  */
 const DIR = join(import.meta.dirname, "leak-routes.d");
 /**
- * The routes behind the talent switches. The development plans are off
- * by default; the succession person, role and pool pages are on by
- * default, but they live here because the golden text reads
+ * The routes behind the switches: the talent ones (the development plans
+ * are off by default; the succession person, role and pool pages are on
+ * by default) and the B3 ones (pre-boarding, the candidate portal and
+ * benefits, off by default). They live here because the golden text reads
  * leak-routes.d and must not change. The leak scan walks these after it
  * turns the switches on; the golden text does not read them.
  */

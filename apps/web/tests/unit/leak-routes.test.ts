@@ -8,6 +8,8 @@ import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures, type FeatureOn }
+  from "../../src/feature-switch/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -34,6 +36,11 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
   payprop: true, succext: true, devplan: true };
+/** The B3 feature switches (feature-switch/mirror.ts), on in the same
+ * pass: pre-boarding, the candidate portal and benefits. Their routes
+ * live in leak-routes.s as b3-*.json. */
+const B3_ON: FeatureOn = { ...FEATURE_OFF, preboarding: true,
+  candidate: true, benefits: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -62,11 +69,15 @@ function routesFor(tenant: (typeof TENANTS)[number]):
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
 function routesOf(role: Seat, on = false): [string, string | null][] {
-  if (on) mirrorTalent(ALL_ON);
+  if (on) {
+    mirrorTalent(ALL_ON);
+    mirrorFeatures(B3_ON);
+  }
   try {
     return routesOfNow(role, on);
   } finally {
     resetTalent();
+    resetFeatures();
   }
 }
 
@@ -113,6 +124,18 @@ function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
     extra.push(hash("talent-succession", ["person", "emp-012"]),
       hash("talent-succession", ["role", "head-of-corporate"]),
       hash("talent-succession", ["pool", "seed-10"]));
+  }
+  if (on) {
+    // Pre-boarding: the joiner's private page and the candidate portal's
+    // link page. Both tokens are well formed but unknown to the store,
+    // so each page refuses (the walk sees the refusal, no figure).
+    extra.push(hash("preboarding", ["join", `pre_${"0".repeat(32)}`]),
+      hash("candidate", [`cand_${"0".repeat(32)}`]));
+    // The candidate record, where HR issues the portal link (PortalLink).
+    const cand = data.recruiting.candidates()[0];
+    if (cand !== undefined) {
+      extra.push(hash("item", ["rec-candidate", cand.id]));
+    }
   }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
@@ -230,7 +253,12 @@ describe("the route list the leak scan walks", () => {
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
           const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+            ? "talentx-devplan"
+            : h.startsWith("#/preboarding") ? "b3-preboarding"
+            : h.startsWith("#/candidate")
+              || h.startsWith("#/item/rec-candidate") ? "b3-candidate"
+            : h.startsWith("#/benefits") ? "b3-benefits"
+            : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
