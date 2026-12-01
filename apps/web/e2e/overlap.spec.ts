@@ -79,13 +79,13 @@ test.describe("controls keep clear of each other", () => {
           const hits: Hit[] = [];
           const perRoute: string[] = [];
           const routes = leakRoutes()[role] ?? [];
-          let n = 0;
+          let visit = 0;
           for (const route of routes) {
             if (only !== "" && !route.includes(only)) continue;
             // A fresh document per route: state from the last route (a
             // hover, a scroll, a transition) must not reach this one.
-            n += 1;
-            await page.goto(`/?walk=${n}${route}`);
+            visit += 1;
+            await page.goto(`/?walk=${visit}${route}`);
             await expect(page.locator("main").first()).toBeAttached();
             // Rows animate in (listMotion); measure them at rest only.
             await page.waitForTimeout(SETTLE_MS);
