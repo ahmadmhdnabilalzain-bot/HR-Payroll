@@ -1,5 +1,5 @@
 import { RowChevron, RowLink } from "../ui/RowLink";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { groupWord, reviewHref, use360 } from "./store";
 import { requestsFor } from "./view";
 import { useW } from "./words";
@@ -29,8 +29,8 @@ export function Requests() {
               </span>
             </RowLink>
           </li>))}
-        {rows.length === 0 && <li className={s.row}>{w.reqNone}</li>}
       </ul>
+      {rows.length === 0 && <Empty compact title={w.reqNone} />}
     </section>
   );
 }

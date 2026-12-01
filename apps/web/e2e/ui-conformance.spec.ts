@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { probe } from "../../../scripts/ui-conformance-probe.mjs";
-import { screens } from "../../../scripts/ui-conformance-static.mjs";
+import { screens, seatScreens }
+  from "../../../scripts/ui-conformance-static.mjs";
+import { grantSeatKeys, seatMenuName } from "./seat-menu";
 
 /**
  * The D page template, live (LEDGER 24cr): every routed screen is
@@ -41,6 +43,13 @@ async function settle(page: Page): Promise<void> {
 
 const bySeat = new Map<string, ReturnType<typeof screens>>();
 for (const s of screens()) bySeat.set(s.seat, [...bySeat.get(s.seat) ?? [], s]);
+/** The grant seats rank after the named seats, so `screens()` audits
+ * them only where no named seat may open. Each is walked over every
+ * screen it may open, signed in through the menu. */
+for (const seat of grantSeatKeys()) {
+  if (bySeat.has(seat)) throw new Error(`${seat} is audited twice`);
+  bySeat.set(seat, seatScreens(seat));
+}
 
 for (const [seat, list] of bySeat) {
   test(`D template: ${seat} screens keep the checklist`,
@@ -51,10 +60,8 @@ for (const [seat, list] of bySeat) {
       await page.goto("/");
       await page.getByRole("heading", { level: 1 }).first().waitFor();
       if (seat !== "hr") {
-        const who = NAME[seat];
-        // A seat the menu does not offer is a defect in the screen list
-        // (scripts/ui-conformance-static.mjs SEATS), named at once.
-        if (who === undefined) throw new Error(`no menu seat: ${seat}`);
+        // A seat the menu does not offer is a defect: named at once.
+        const who = NAME[seat] ?? seatMenuName(seat);
         await page.getByRole("button", { name: /Signed in as/ }).first()
           .click();
         await page.getByRole("menuitemradio", { name: who })

@@ -4,7 +4,8 @@ import { buttonClass } from "../ui/Button";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
-import { groupPerson, mayStartAcross } from "../entities/directory";
+import { groupPerson, mayReachGroupPerson, mayStartAcross }
+  from "../entities/directory";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
@@ -36,7 +37,9 @@ export function Messages(p: ViewProps) {
       const conv = directWith(data, state, arg);
       const person = data.people.person(arg);
       const across = groupPerson(arg) !== undefined;
-      if (across ? conv === null && !mayStartAcross(state)
+      const reach = mayReachGroupPerson(state, arg,
+        data.messages.now.slice(0, 10));
+      if (across ? (conv === null && !mayStartAcross(state)) || !reach
         : person === null || (conv === null && person.status === "left")) {
         return <Missing />;
       }

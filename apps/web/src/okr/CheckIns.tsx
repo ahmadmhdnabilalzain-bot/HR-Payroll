@@ -1,5 +1,5 @@
 import { useLocale } from "../i18n/LocaleProvider";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { Strip } from "./bits";
 import { canNudge } from "./access";
 import { KrRow, okrHref } from "./parts";
@@ -34,8 +34,8 @@ export function CheckIns() {
         [t("swOkrOps.okrCisTeamRisk"), team.length]]} />
       <section className={s.section} aria-labelledby="ci-mine">
         <h2 id="ci-mine" className={s.h2}>{t("swOkrOps.okrCisMine")}</h2>
-        {due.length === 0 ? <p className={s.muted}>
-          {t("swOkrOps.okrCisNone")}</p> : (
+        {due.length === 0 ? <Empty compact
+          title={t("swOkrOps.okrCisNone")} /> : (
           <ul className={s.krs}>
             {due.map((k) => <KrRow key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}

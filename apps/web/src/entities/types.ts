@@ -202,6 +202,9 @@ export interface EntitiesState {
   posts: PayPost[];
   payChanges: PayChange[];
   edits: ProfileEdit[];
+  /** Seat limits: a seat id (see SCOPED_SEATS) to the one entity it may
+   * see. A seat with no entry sees the whole group. */
+  scopes: Record<string, string>;
   seq: number;
 }
 

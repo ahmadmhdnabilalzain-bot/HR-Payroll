@@ -45,12 +45,13 @@ describe("replay and refusals", () => {
   it("refuses what does not fit", () => {
     const v = replay(SEED, []);
     expect(refusal(v, { kind: "mark", jobKey: "branch-manager",
-      reason: "x", risk: "low" })).toBe("already-critical");
+      reason: "x", risk: "low", impact: "low", impactWhy: "x" }))
+      .toBe("already-critical");
     expect(refusal(v, { kind: "mark", jobKey: "teller", reason: " ",
-      risk: "low" })).toBe("reason");
+      risk: "low", impact: "low", impactWhy: "x" })).toBe("reason");
     expect(refusal(v, { kind: "nominate", jobKey: "teller",
-      personId: "emp-007", readiness: "now", note: "" }))
-      .toBe("not-critical");
+      personId: "emp-007", readiness: "now", note: "", action: "a",
+      due: "2027-01-31" })).toBe("not-critical");
     expect(refusal(v, { kind: "pool", name: "future BRANCH managers",
       purpose: "" })).toBe("pool-exists");
     expect(refusal(v, { kind: "drop", poolId: "seed-10",
@@ -58,7 +59,7 @@ describe("replay and refusals", () => {
   });
   it("a taken-back step leaves the picture", () => {
     const e = ev({ kind: "mark", jobKey: "teller", reason: "r",
-      risk: "low" });
+      risk: "low", impact: "low", impactWhy: "r" });
     expect(replay([], [e]).roles).toHaveLength(1);
     expect(replay([], [{ ...e, undone: true }]).roles).toHaveLength(0);
   });

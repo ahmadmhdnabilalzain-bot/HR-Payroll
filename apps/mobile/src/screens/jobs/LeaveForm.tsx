@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { TextInput, View } from "react-native";
 import { useApp } from "../../app/AppContext";
-import { validateLeave, type LeaveFormError } from "../../core/leave-form";
+import {
+  isOverBalance, requestDays, validateLeave, type LeaveFormError,
+} from "../../core/leave-form";
 import { useT } from "../../i18n/LocaleContext";
 import type { MessageKey } from "../../i18n/t";
 import { radius, space } from "../../theme/tokens";
 import { useTheme } from "../../theme/useTheme";
 import { Badge, Button, Card, Row, Section, Text } from "../../ui";
 
-export interface LeaveType { value: string; label: string }
+export interface LeaveType { value: string; label: string; available: number }
 
 const ERROR_KEY: Record<LeaveFormError, MessageKey> = {
   type: "leave.errType", start: "leave.errStart",
@@ -37,7 +39,7 @@ function DateField(p: { label: string; value: string;
   );
 }
 
-/** The request form: type, first and last day, send. */
+/** The request form: type, first and last day, the day count, send. */
 export function LeaveForm(p: { personId: string; types: LeaveType[];
   onSent: () => void }) {
   const { api } = useApp();
@@ -70,6 +72,10 @@ export function LeaveForm(p: { personId: string; types: LeaveType[];
   }
   const err = (k: LeaveFormError) =>
     shown.includes(k) ? t(ERROR_KEY[k]) : null;
+
+  const days = requestDays(start, end);
+  const picked = p.types.find((ty) => ty.value === typeId);
+  const over = isOverBalance(days, picked?.available ?? null);
   return (
     <Section title={t("leave.request")}>
       <View style={{ gap: space.s3 }}>
@@ -88,6 +94,20 @@ export function LeaveForm(p: { personId: string; types: LeaveType[];
           onChange={setStart} error={err("start")} />
         <DateField label={t("leave.to")} value={end}
           onChange={setEnd} error={err("end") ?? err("order")} />
+        {days === null ? null : (
+          <View style={{ gap: space.s1 }}>
+            <Text variant="headline" bold>
+              {t("common.days", { count: days })}
+            </Text>
+            {over && picked !== undefined ? (
+              <Text variant="meta" tone="warning">
+                {t("leave.overBalance", {
+                  days: t("common.days", { count: picked.available }),
+                })}
+              </Text>
+            ) : null}
+          </View>
+        )}
         <Button label={t("leave.submit")} working={sending}
           workingLabel={t("leave.submitting")} onPress={() => void send()} />
         {note === null ? null : (

@@ -5,13 +5,13 @@ import { jobKey } from "../i18n/keys";
 import { MIN_TARGET, radius, space } from "../theme/tokens";
 import { useTheme } from "../theme/useTheme";
 import { Badge } from "./Badge";
-import { Glyph, JOB_GLYPH } from "./Glyph";
+import { Icon, JOB_ICON } from "./Icon";
 import { Pressy } from "./Pressy";
 import { Text } from "./Text";
 
 export const TILE_HEIGHT = MIN_TARGET * 2;
 
-/** One everyday job: glyph, label and a count badge (never money). */
+/** One everyday job: its icon, label and a count badge (never money). */
 export function JobTile(p: { job: JobId; badge: number | null;
   onPress: () => void }) {
   const t = useT();
@@ -22,18 +22,19 @@ export function JobTile(p: { job: JobId; badge: number | null;
     ? label : `${label}, ${t("common.badge", { count })}`;
   return (
     <Pressy label={spoken} onPress={p.onPress}
-      style={{ flex: 1, minHeight: TILE_HEIGHT, backgroundColor:
-        colors.surface, borderRadius: radius.panel, borderWidth: 1,
-        borderColor: colors.hairline, padding: space.s3 }}>
-      <View style={{ flex: 1, justifyContent: "space-between" }}>
+      style={{ flex: 1, minHeight: TILE_HEIGHT,
+        backgroundColor: colors.surface2, borderRadius: radius.panel,
+        padding: space.s3 }}>
+      <View style={{ flex: 1, justifyContent: "space-between",
+        gap: space.s2 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start",
           justifyContent: "space-between" }}>
-          <Glyph name={JOB_GLYPH[p.job]} size={26} />
+          <Icon name={JOB_ICON[p.job]} size={26} color={colors.ink} />
           {count === null ? null
             : <Badge text={count > 99 ? "99+" : String(count)}
               tone="ink" label={t("common.badge", { count })} />}
         </View>
-        <Text variant="body" bold>{label}</Text>
+        <Text variant="meta" bold>{label}</Text>
       </View>
     </Pressy>
   );
