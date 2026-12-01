@@ -12,6 +12,8 @@
     "apps/web/e2e/shards.d/inventory.json",
     "apps/web/src/wiring/crm-stock.adapter.ts",
     "apps/web/src/wiring/purchase-stock*",
+    "apps/web/src/wiring/pos-stock*",
+    "apps/web/tests/unit/wiring-pos-stock*",
     "apps/web/src/wiring/stock-sales*",
     "apps/web/tests/unit/wiring-crm-stock*",
     "apps/web/tests/unit/wiring-purchase-stock*",
@@ -76,13 +78,23 @@
     {
       "file": "apps/web/tests/unit/module-state.test.ts",
       "pattern": "^  \"src/wiring/purchase-stock[^\\n]*\\n(    [^\\n]*\\n)*"
+    },
+    {
+      "file": "apps/web/tests/unit/pos-boundary.test.ts",
+      "pattern": "^  \"wiring/pos-stock\\.adapter\\.ts\": [^\\n]*\\n"
     }
   ],
   "edits": [
     {
       "file": "apps/web/src/ledger/books.ts",
-      "find": "\\.\\.\\.stockPostings\\(s, mode\\),\\s*",
+      "find": " ?\\.\\.\\.stockPostings\\(s, mode\\),",
       "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/tests/unit/pos-boundary.test.ts",
+      "find": "expect\\(joins\\)\\.toEqual\\(\\[[^\\]]*\\]\\);",
+      "replace": "expect(joins).toEqual([]);",
       "regex": true
     }
   ]

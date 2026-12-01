@@ -425,7 +425,14 @@
   "apps/web/tests/unit/talentx-payprop-mods.ts",
   "apps/web/tests/unit/desk-render-ipleak.test.tsx",
   "apps/web/tests/unit/desk-render-midday.test.tsx",
-  "apps/web/tests/unit/desk-render-policygap.test.tsx"
+  "apps/web/tests/unit/desk-render-policygap.test.tsx",
+  "apps/web/src/demo/pro-seed.ts",
+  "apps/web/src/demo/time-seed.ts",
+  "apps/web/tests/unit/pro-seed.test.ts",
+  "apps/web/tests/unit/time-seed.test.ts",
+  "apps/web/e2e/pro-seeded.spec.ts",
+  "apps/web/e2e/demo-warnings.spec.ts",
+  "apps/web/e2e/pro-transaction.spec.ts"
  ],
  "edits": [
   {
@@ -6749,7 +6756,7 @@
   },
   {
    "file": "apps/web/src/ledger/sources.ts",
-   "find": "import { chequeRefs } from \"../pro/money\";\n",
+   "find": "import { chequeRefs } from \"../pro/payables/links\";\n",
    "replace": ""
   },
   {
@@ -6840,7 +6847,7 @@
   },
   {
    "file": "apps/web/src/payables/BankCheck.tsx",
-   "find": "import { proRefOfBatch } from \"../pro/money\";\n",
+   "find": "import { proRefOfBatch } from \"../pro/payables/links\";\n",
    "replace": ""
   },
   {
@@ -6861,7 +6868,7 @@
   },
   {
    "file": "apps/web/src/payables/usePay.ts",
-   "find": "import { chequeRefs } from \"../pro/money\";\n",
+   "find": "import { chequeRefs } from \"../pro/payables/links\";\n",
    "replace": ""
   },
   {
@@ -8590,11 +8597,6 @@
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "toHaveLength(51 + ADDED.slices)",
-   "replace": "toHaveLength(61)"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "regex": true,
    "find": "\"hiring\", \"asks\", \"it\"[^]*?\"workflow\"\\]\\);",
    "replace": "@@Q22573x0@@"
@@ -9284,6 +9286,100 @@
    "find": ",\\s*\"attendance-pay\"(?=\\s*\\])",
    "replace": "",
    "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "const seeded = seedPro\\(seedTime\\([^]*?, d, reduce\\);\\n",
+   "replace": "const seeded = seedHistory({ ...s0 }, d, reduce);\n",
+   "regex": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": "\"demo-warnings\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": ",\\s*\"demo-warnings\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": "\\[\\s*\"demo-warnings\"\\s*\\]",
+   "replace": "[]",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\"pro-seeded\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": ",\\s*\"pro-seeded\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\\[\\s*\"pro-seeded\"\\s*\\]",
+   "replace": "[]",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\"pro-transaction\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": ",\\s*\"pro-transaction\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\\[\\s*\"pro-transaction\"\\s*\\]",
+   "replace": "[]",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "\"budgets\", \"crm\"",
+   "replace": "\"budgets\",\n        \"contracts\", \"crm\""
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "\"gexport\",",
+   "replace": "\"gexport\",\n        \"helpdesk\","
+  }
+ ],
+ "strip": [
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "pattern": "^import \\{ seedTime \\} from \"\\./time-seed\";\\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "pattern": "^import \\{ seedPro \\} from \"\\./pro-seed\";\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-state.test.ts",
+   "pattern": "^  \"src/pro/payport\\.ts\"[^\\n]*\\n",
    "optional": true
   }
  ]

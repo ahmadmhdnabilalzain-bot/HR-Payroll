@@ -6841,3 +6841,21 @@ satisfaction after closing, hand-off to a task or a site visit, reports
 variant 'My requests' on the same engine. Grants service_manager and
 service_agent; customer e-mail masked for read-only seats. Details,
 decisions and what remains: docs/verification/helpdesk-2026-11-30.md.
+
+### 24ea. Built: modularity (task 18), removal kit and proof (1 Dec 2026)
+- After the owner's 24dm ruling (master repo with everything on; a client
+  copy deletes what it did not buy) the Setup Modules page, editions and
+  per-edition matrix were stopped and not merged; packages/tenant is
+  untouched. Built instead: the import boundary test, the module
+  inventory map, the removal kit (`scripts/remove-module.mjs`, groups as
+  data in `scripts/removal/`), `run-on-copy.mjs` and the gated
+  `kit-copy.test.mjs`, behaviour-neutral master refactors that make
+  groups removable, and per-module registries (kernel.expect.ts,
+  state.reviewed.ts, shards.d, i18n glob) so merges stop conflicting.
+- Eight sets validated on copies (payroll, sales, inventory,
+  procurement, finance, all-optional, hr-payroll-only, finance-only):
+  lines, typecheck, shard verify, ledger check pass; unit and script
+  tests show only the master's baseline. Not run: Playwright, goldens,
+  PostgreSQL api tests. HR cannot go whole (people master, shell).
+- Details, risks and what remains: docs/verification/modularity-2026-11-30.md
+  and docs/ops/new-client-fork.md.

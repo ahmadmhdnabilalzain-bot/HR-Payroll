@@ -88,3 +88,23 @@ HR edits find nothing now (a note); they are dead and harmless.
 - Playwright was not run: spec edits are unverified in a browser.
 - Stale dead links: Home still links "My schedule" (me/schedule).
 - Backend: packages/api HR routes, contract and engine stay.
+
+## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+`finance-only` (hr, payroll) run strict on a copy: lines, typecheck,
+shard verify and the trial balance tests pass; the unit suite and the
+script tests fail only on the master baseline (ui-conformance x2;
+pg list, tenant-words, ci-coverage). Not run: Playwright, goldens,
+PostgreSQL api tests, package unit tests.
+- Fixed here: the PRO desk's Finance imports now name
+  `pro/payables/links` (moved in 9ccaf681), so the three payables and
+  ledger edits match again; the demo start-up seeds `pro-seed` and
+  `time-seed` are deleted with their tests and the call in
+  `demo/state.tsx` goes back to `seedHistory` alone; `demo-warnings`,
+  `pro-seeded` and `pro-transaction` specs leave with their shard
+  entries; the registry test's inbox and task lists keep `contracts`
+  and `helpdesk` (the helpdesk and contracts modules stay standing); the
+  `pro/payport.ts` line leaves the reviewed-state list; the slice count
+  is computed now, so the two hard-coded totals are gone.
+- Kept on purpose: helpdesk and contracts stay when HR goes. They use
+  the shared sign-off helpers (`signoff/helpers`, moved there from the
+  pay run view, a master refactor) and no people code.

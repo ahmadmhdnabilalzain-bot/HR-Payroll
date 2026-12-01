@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { deskAccess, mayWork, seatOfState } from "./access";
 import { nowOf } from "./clock";
 import type { Ticket } from "./model";

@@ -73,3 +73,30 @@ alone is a master refactor (a port for the ledger reads in stock).
    the menu words of the removed modules: regenerate in a browser
    (`GOLDEN_WRITE=1 ... golden-text.spec.ts`). Not run here.
 3. The e2e specs of other modules were not run against a copy.
+
+## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+Strict single runs of `sales`, `inventory` and `procurement`, and the
+sets `all-optional` and `hr-payroll-only`: lines, typecheck, shard
+verify and the finance check pass; the unit suite and the script tests
+fail only on the master baseline (ui-conformance x2; pg list,
+tenant-words, ci-coverage). Not run: Playwright, goldens, PostgreSQL
+api tests, package unit tests.
+- New modules and where they go. Each module keeps working without the
+  others through its own ports, so only the adapter between two modules
+  goes with the group that removes the other side:
+  - point of sale (`pos`): stays with sales, inventory and procurement
+    removed. It posts through the ledger hook, so the Finance group
+    deletes it. `pos-stock.adapter.ts` goes with inventory
+    (`pos-boundary.test.ts` loses its adapter lines).
+  - contracts: stays. `contracts-crm` goes with sales,
+    `contracts-purchase` with procurement, `contracts-suppliers` with
+    Finance; `contracts-docs` stays. The ports test keeps three
+    adapters and no deal picker when sales goes.
+  - helpdesk: stays. `crm-helpdesk.adapter.ts` goes with sales, with
+    its line in the reviewed module-state list.
+- Seats: `seats.ts` now also holds the two service seats, so the sales
+  edits cut only `sales_manager` and `sales_rep` and re-wrap the list.
+- The posting hook edit for stock keeps a newline so the line stays
+  within 80 characters when sales stays.
+- Master refactors, no behaviour change: the boundary tests of
+  contracts and helpdesk scan only folders that exist.

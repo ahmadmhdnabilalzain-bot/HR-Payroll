@@ -49,6 +49,10 @@
     "apps/web/e2e/leak-routes.d/desk-cashflow.json",
     "apps/web/src/wiring/crm-sales*",
     "apps/web/src/wiring/crm-stock.adapter.ts",
+    "apps/web/src/wiring/crm-helpdesk.adapter.ts",
+    "apps/web/src/wiring/contracts-crm.adapter.ts",
+    "apps/web/tests/unit/wiring-contracts-crm*",
+    "apps/web/tests/unit/wiring-crm-helpdesk*",
     "apps/web/src/wiring/stock-sales*",
     "apps/web/tests/unit/wiring-crm-*",
     "apps/web/tests/unit/wiring-stock-sales*"
@@ -298,19 +302,23 @@
     {
       "file": "packages/contract/src/routes.ts",
       "pattern": "^  CRM_ROUTES,\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^  \"src/wiring/crm-helpdesk[^\\n]*\\n(    [^\\n]*\\n)*"
     }
   ],
   "edits": [
     {
       "file": "apps/web/src/nav/seats.ts",
-      "find": "\\n  \\| \"sales_manager\" \\| \"sales_rep\";",
-      "replace": ";",
+      "find": "\"sales_manager\" \\| \"sales_rep\" \\| ",
+      "replace": "",
       "regex": true
     },
     {
       "file": "apps/web/src/nav/seats.ts",
-      "find": ",\\s*\"sales_manager\",\\s*\"sales_rep\"\\]",
-      "replace": "]",
+      "find": " ?\"sales_manager\",\\s*\"sales_rep\",\\s*",
+      "replace": "\n      ",
       "regex": true
     },
     {
@@ -326,8 +334,19 @@
     },
     {
       "file": "apps/web/tests/unit/seat-matrix.test.ts",
-      "find": "toHaveLength(14)",
-      "replace": "toHaveLength(12)"
+      "find": "toHaveLength(16)",
+      "replace": "toHaveLength(14)"
+    },
+    {
+      "file": "apps/web/tests/unit/contracts-ports.test.ts",
+      "find": "portFor(\"deal\").present && ",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/tests/unit/contracts-ports.test.ts",
+      "find": "(startsWith\\(\"contracts-\"\\)\\)\\)\\.toHaveLength)\\(4\\)",
+      "replace": "$1(3)",
+      "regex": true
     }
   ]
 }

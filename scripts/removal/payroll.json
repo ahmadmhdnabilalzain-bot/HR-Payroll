@@ -171,7 +171,9 @@
     "apps/web/e2e/attendance-pay.spec.ts",
     "apps/web/e2e/bank-channel.spec.ts",
     "apps/web/e2e/bulk-settle.spec.ts",
-    "apps/web/e2e/ux-pay-items.spec.ts"
+    "apps/web/e2e/ux-pay-items.spec.ts",
+    "apps/web/e2e/demo-settlement.spec.ts",
+    "apps/web/e2e/payslips-list.spec.ts"
   ],
   "strip": [
     {
@@ -416,7 +418,8 @@
     },
     {
       "file": "apps/web/src/people/People.tsx",
-      "pattern": "^import [{] PastPayslip [}][^\\n]*\\n"
+      "pattern": "^import [{] PastPayslip [}][^\\n]*\\n",
+      "optional": true
     },
     {
       "file": "apps/web/src/people/People.tsx",
@@ -2930,7 +2933,7 @@
     },
     {
       "file": "apps/web/src/people/People.tsx",
-      "find": "  if [(]sub === .payslip. && month[^]*?view=[{]sub[}] />;\n",
+      "find": "  return sub === .payslip.[^]*?view=[{]sub[}] />;\n",
       "replace": "  return <Profile id={who} view={sub} />;\n",
       "regex": true
     },
@@ -4131,11 +4134,6 @@
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
       "find": "\n@@u2.16",
       "replace": ""
-    },
-    {
-      "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "find": "51 + ADDED.slices",
-      "replace": "119"
     },
     {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -5746,6 +5744,48 @@
       "file": "apps/web/src/desk/policygap/model.ts",
       "find": "\n@@u1.2",
       "replace": ""
+    },
+    {
+      "file": "apps/web/e2e/shards.d/demo-seeds.json",
+      "find": "\"demo-settlement\", ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/demo-seeds.json",
+      "find": ",\\s*\"demo-settlement\"(?=\\s*\\])",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/demo-seeds.json",
+      "find": "\\[\\s*\"demo-settlement\"\\s*\\]",
+      "replace": "[]",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": "\"payslips-list\", ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"payslips-list\"(?=\\s*\\])",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": "\\[\\s*\"payslips-list\"\\s*\\]",
+      "replace": "[]",
+      "regex": true,
+      "optional": true
     }
   ]
 }

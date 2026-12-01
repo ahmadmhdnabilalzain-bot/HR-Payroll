@@ -65,8 +65,11 @@ describe("helpdesk server side: one-way dependency", () => {
     expect(found).toEqual(ALLOWED_NAMING);
   });
 
-  it.each(["ledger", "payables", "payroll", "people", "expenses",
-    "tenant", "audit"])("api folder %s never imports the helpdesk", (d) => {
+  // A client copy that deleted a module has no such folder to scan.
+  const FOLDERS = ["ledger", "payables", "payroll", "people", "expenses",
+    "tenant", "audit"].filter((d) => SRC.some((f) =>
+    f.startsWith(`packages/api/src/${d}/`)));
+  it.each(FOLDERS)("api folder %s never imports the helpdesk", (d) => {
     const list = SRC.filter((f) => f.startsWith(`packages/api/src/${d}/`));
     expect(list.length).toBeGreaterThan(0);
     for (const f of list) {
@@ -90,11 +93,13 @@ describe("helpdesk server side: one-way dependency", () => {
       "tenant"]);
   });
 
-  it("the route file takes one ledger helper, its error mapper", () => {
-    const f = "packages/api/src/routes/helpdesk.ts";
-    expect(importsOf(f).filter((i) => i.includes("ledger")))
-      .toEqual(["../ledger/api-errors"]);
-  });
+  it("the route file takes no ledger file, only the http error mapper",
+    () => {
+      const f = "packages/api/src/routes/helpdesk.ts";
+      expect(importsOf(f).filter((i) => i.includes("ledger")))
+        .toEqual([]);
+      expect(importsOf(f)).toContain("../http/guarded");
+    });
 
   it("the engine entry point is pure and used only by the api", () => {
     const users = SRC.filter((f) => importsOf(f).includes(

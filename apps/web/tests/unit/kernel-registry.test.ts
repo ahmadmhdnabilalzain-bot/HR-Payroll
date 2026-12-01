@@ -181,7 +181,8 @@ describe("the registry equals today's lists", () => {
       !ADDED.reducers.includes(t));
     expect(group(old.map(([t, s]) => [t, s.id])))
       .toEqual(group(Object.entries(today.reducers)));
-    expect(reg.list).toHaveLength(51 + ADDED.slices);
+    const slicesToday = new Set(Object.values(today.reducers)).size;
+    expect(reg.list).toHaveLength(slicesToday + ADDED.slices);
   });
 
   it("the start state is the same", () => {

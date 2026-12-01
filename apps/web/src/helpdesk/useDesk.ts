@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { deskAccess, mayManage, mayOpen, mayWork, seatOfState }
   from "./access";
 import type { DeskAction } from "./actions";

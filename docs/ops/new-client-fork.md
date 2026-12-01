@@ -133,15 +133,41 @@ It stays the owner's decision whether to revisit it as N grows.
 
 ## 8. Verified groups
 
-Filled in later. For each group below the result of the copy run is
-kept beside its group file.
+Run on a temporary copy with `node scripts/removal/run-on-copy.mjs
+<set>` on 1 Dec 2026, master HEAD f5036a35 (waves 7 to 9) plus the
+uncommitted master refactors listed in the group notes. The copy is
+the master's working tree, so the refactors and the group files are
+judged together. Every cell is pass: `lines` (80 characters), `pnpm -r
+typecheck`, `pnpm e2e:shard verify`, the leak-route lists regenerated
+once after the kit (`LEAK_ROUTES_WRITE=1`, done by the script), and
+the finance check (trial balance tests when Finance stays; "no ledger
+left behind" when it goes). Two cells carry the master's own
+failures, listed below the table.
 
-- hr: status: see scripts/removal/*.md
-- payroll: status: see scripts/removal/*.md
-- finance: status: see scripts/removal/*.md
-- sales: status: see scripts/removal/*.md
-- inventory: status: see scripts/removal/*.md
-- procurement: status: see scripts/removal/*.md
+| Set | Removed | Unit tests | Scripts tests | Finance check |
+|---|---|---|---|---|
+| payroll | payroll | baseline only | baseline only | ledger tests pass |
+| sales | sales | baseline only | baseline only | ledger tests pass |
+| inventory | inventory | baseline only | baseline only | ledger tests pass |
+| procurement | procurement | baseline only | baseline only | ledger tests pass |
+| finance | finance, sales, inventory, procurement | baseline only | baseline only | no ledger left behind |
+| all-optional | payroll, sales, inventory, procurement | baseline only | baseline only | ledger tests pass |
+| hr-payroll-only | finance, sales, inventory, procurement | baseline only | baseline only | no ledger left behind |
+| finance-only | hr, payroll | baseline only | baseline only | ledger tests pass |
+
+"Baseline only" means the failures the master has by itself:
+`ui-conformance` (the audit covers every routed screen; the baseline
+only shrinks) in the unit suite; and in the scripts tests the pg list,
+the tenant-words count and ci-coverage. Nothing else fails.
+
+NOT run, so not claimed: Playwright (every spec edit and every spec
+kept in a copy is unproven in a browser), the golden files
+(`e2e/golden/*.golden.txt`, need `GOLDEN_WRITE=1` in a browser run),
+the PostgreSQL api tests (`*.integration`, skipped without a
+database), and the packages' own unit tests (engine, contract, api,
+mcp): the script runs the web unit suite only. `hr` alone is not a
+set (it always takes payroll with it): it is covered by `finance-only`.
+Per-group notes: `scripts/removal/*.md`.
 
 ## Catalogues are found by glob
 

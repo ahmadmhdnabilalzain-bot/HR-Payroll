@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import {
   mayEditSetup,
   mayPrice,

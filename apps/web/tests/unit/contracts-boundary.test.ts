@@ -43,7 +43,10 @@ describe("one-way dependency: nothing names Contracts", () => {
     expect(bad).toEqual([]);
   });
 
-  it.each(NEVER)("web folder %s never imports it", (d) => {
+  // A client copy that deleted a module has no such folder to scan.
+  const THERE = NEVER.filter((d) => SRC.some((f) =>
+    f.startsWith(`src/${d}/`)));
+  it.each(THERE)("web folder %s never imports it", (d) => {
     const files = SRC.filter((f) => f.startsWith(`src/${d}/`));
     expect(files.length).toBeGreaterThan(0);
     for (const f of files) {
@@ -53,7 +56,9 @@ describe("one-way dependency: nothing names Contracts", () => {
 
   it("the posting hook does not know Contracts, and it has no postings",
     () => {
-      expect(readWeb("src/ledger/books.ts")).not.toMatch(/contracts/i);
+      const books = SRC.includes("src/ledger/books.ts")
+        ? readWeb("src/ledger/books.ts") : "";
+      expect(books).not.toMatch(/contracts/i);
       expect(SRC).not.toContain("src/contracts/postings.ts");
     });
 
@@ -65,7 +70,7 @@ describe("one-way dependency: nothing names Contracts", () => {
 describe("Contracts reaches the core, never another module", () => {
   const own = SRC.filter((f) => f.startsWith("src/contracts/"));
   const ALLOWED = ["components", "demo", "home", "i18n", "kernel", "nav",
-    "payrun", "tenant", "ui"];
+    "signoff", "tenant", "ui"];
 
   it("imports only the documented core folders", () => {
     const used = new Set<string>();

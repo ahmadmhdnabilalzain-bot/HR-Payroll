@@ -1,6 +1,6 @@
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
-import { guarded } from "../ledger/api-errors";
+import { guarded } from "../http/guarded";
 import {
   getSettings,
   listAudit,

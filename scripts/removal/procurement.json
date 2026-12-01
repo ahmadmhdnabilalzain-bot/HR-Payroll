@@ -20,6 +20,8 @@
     "packages/engine/src/purchase",
     "packages/engine/tests/purchase.test.ts",
     "apps/web/src/wiring/purchase-*",
+    "apps/web/src/wiring/contracts-purchase*",
+    "apps/web/tests/unit/wiring-contracts-purchase*",
     "apps/web/tests/unit/wiring-purchase-*"
   ],
   "strip": [

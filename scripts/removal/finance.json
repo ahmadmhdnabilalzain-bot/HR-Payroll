@@ -271,7 +271,21 @@
   "apps/web/e2e/leak-routes.d/desk-ctflags.json",
   "apps/web/e2e/bank-channel.spec.ts",
   "apps/web/e2e/bank-feed.spec.ts",
-  "apps/web/e2e/tax-returns.spec.ts"
+  "apps/web/e2e/tax-returns.spec.ts",
+  "apps/web/src/ledger/ClaimsToLedger.tsx",
+  "apps/web/src/ledger/claims-ledger.ts",
+  "apps/web/src/ledger/claims-seed.ts",
+  "apps/web/src/ledger/words-claims.ts",
+  "apps/web/src/pos",
+  "apps/web/e2e/pos.spec.ts",
+  "apps/web/e2e/leak-routes.d/pos.json",
+  "apps/web/e2e/shards.d/pos.json",
+  "apps/web/src/wiring/pos-stock*",
+  "apps/web/tests/helpers/pos.ts",
+  "apps/web/tests/unit/pos-*",
+  "apps/web/src/wiring/contracts-suppliers.adapter.ts",
+  "apps/web/e2e/demo-claims.spec.ts",
+  "apps/web/e2e/pro-transaction.spec.ts"
  ],
  "strip": [
   {
@@ -1336,6 +1350,22 @@
   {
    "file": "apps/web/e2e/shards.d/requests.json",
    "pattern": "\"accountant-workspace\", "
+  },
+  {
+   "file": "apps/web/src/ledger/claims.ts",
+   "pattern": "^import [^\\n]*claims-seed\";\\n"
+  },
+  {
+   "file": "apps/web/src/ledger/claims.ts",
+   "pattern": "^  // A seeded claim[^]*?^  \\}\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/pro-seed.test.ts",
+   "pattern": "^ +expect\\(seeded\\.payables\\.bills\\)[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/pro-seed.test.ts",
+   "pattern": "^ +const open = [^]*?toEqual\\(open\\(base\\)\\);\\n"
   }
  ],
  "edits": [
@@ -1627,11 +1657,6 @@
    "optional": true
   },
   {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "const ADDED = assemble(EXPECT_FILES);",
-   "replace": "const ADDED = assemble(EXPECT_FILES);\nADDED.slices -= 1;"
-  },
-  {
    "file": "apps/web/e2e/leak-routes.t/mirsal.json",
    "regex": true,
    "optional": true,
@@ -1651,6 +1676,48 @@
    "optional": true,
    "find": ",(?=\\n\\s*\\])",
    "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": "\"demo-claims\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": ",\\s*\"demo-claims\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/demo-seeds.json",
+   "find": "\\[\\s*\"demo-claims\"\\s*\\]",
+   "replace": "[]",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\"pro-transaction\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": ",\\s*\"pro-transaction\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\\[\\s*\"pro-transaction\"\\s*\\]",
+   "replace": "[]",
+   "regex": true,
+   "optional": true
   }
  ]
 }

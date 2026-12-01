@@ -3,10 +3,9 @@
 //   node scripts/removal/run-on-copy.mjs <set> [--keep]
 // <set> is a group, a comma list, or one of: all-optional, finance-only,
 // hr-payroll-only. The master is never touched: the copy is a git
-// worktree of HEAD (plus any uncommitted removal files from here).
+// worktree of HEAD plus the master's uncommitted changes.
 import {
-  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
-  readdirSync, statSync,
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -46,23 +45,44 @@ const sh = (cmd, cwd) => spawnSync(cmd, { cwd, shell: true,
 const out = (cmd, cwd) => spawnSync(cmd, { cwd, shell: true,
   encoding: "utf8" });
 
+/** The copy is HEAD plus everything the master has changed and not yet
+ * committed (so a master refactor and a group file are judged together,
+ * as they will be once committed). Removed files are removed. */
 function overlayUncommitted(copy) {
-  const from = join(MASTER, "scripts", "removal");
-  const to = join(copy, "scripts", "removal");
-  mkdirSync(to, { recursive: true });
-  for (const f of readdirSync(from)) {
-    if (f.endsWith(".json")) copyFileSync(join(from, f), join(to, f));
+  const names = (cmd) => (out(cmd, MASTER).stdout || "").split("\n")
+    .filter(Boolean);
+  const changed = [...names("git diff --name-only HEAD"),
+    ...names("git ls-files --others --exclude-standard")];
+  for (const f of new Set(changed)) {
+    const from = join(MASTER, f);
+    const to = join(copy, f);
+    if (!existsSync(from)) { rmSync(to, { force: true }); continue; }
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
   }
-  copyFileSync(join(MASTER, "scripts", "remove-module.mjs"),
-    join(copy, "scripts", "remove-module.mjs"));
 }
 
-/** Nothing outside the ledger's own folders may still name a ledger. */
-function ledgerReferences(copy) {
-  const r = out(`grep -rIlE "from \\"[^\\"]*/ledger[/\\"]" ` +
-    `apps/web/src apps/web/tests packages --include=*.ts ` +
-    `--include=*.tsx --exclude-dir=node_modules`, copy);
-  return (r.stdout || "").split("\n").filter(Boolean);
+/** The one ledger file a Finance-less copy keeps: HR's expense policy
+ * reads its label-to-category table (`categoryOfLabel`), and the group
+ * strips its ledger-facing half. Nothing else of the ledger may stay. */
+const LEDGER_KEEP = new Set(["apps/web/src/ledger/claims.ts"]);
+
+/** Ledger files still in the copy, and files that import one of them
+ * (a real import line only: a quoted import in a test fixture string,
+ * a sibling `./ledger` file and the engine's own money rules are not it). */
+function ledgerLeft(copy) {
+  const left = [];
+  for (const d of ["apps/web/src/ledger", "packages/api/src/ledger"]) {
+    const r = out(`find ${d} -type f`, copy);
+    for (const f of (r.stdout || "").split("\n").filter(Boolean)) {
+      if (!LEDGER_KEEP.has(f)) left.push(f);
+    }
+  }
+  const r = out(`grep -rIlP "^(import|export|\\}) [^'\\"]*from ` +
+    `\\"(\\.\\./)+ledger/(?!claims\\")" apps/web/src apps/web/tests ` +
+    `packages/api --include=*.ts --include=*.tsx ` +
+    `--exclude-dir=node_modules`, copy);
+  return [...left, ...(r.stdout || "").split("\n").filter(Boolean)];
 }
 
 export async function runOnCopy(spec, { keep = false } = {}) {
@@ -94,6 +114,11 @@ export async function runOnCopy(spec, { keep = false } = {}) {
       sh(`node scripts/remove-module.mjs ${want.join(",")}`, copy))) {
       return rows;
     }
+    // The leak-route lists name every module's routes; a copy that lost
+    // modules rewrites them first, so the test below judges the copy.
+    step("leak-routes regenerate", () => sh(
+      "cd apps/web && LEAK_ROUTES_WRITE=1 npx vitest run " +
+      "tests/unit/leak-routes.test.ts", copy));
     step("pnpm lines", () => sh("pnpm lines", copy));
     step("typecheck", () => sh("pnpm -r typecheck", copy));
     step("unit tests", () =>
@@ -115,9 +140,9 @@ export async function runOnCopy(spec, { keep = false } = {}) {
     } else {
       step("no ledger left behind", () => {
         const left = LEDGER_TESTS.filter((f) => existsSync(join(copy, f)));
-        const refs = ledgerReferences(copy);
-        for (const f of [...left, ...refs]) console.log(`still: ${f}`);
-        return left.length === 0 && refs.length === 0;
+        const rest = ledgerLeft(copy);
+        for (const f of [...left, ...rest]) console.log(`still: ${f}`);
+        return left.length === 0 && rest.length === 0;
       });
     }
     return rows;

@@ -49,3 +49,18 @@ modules still import payrun/flow, pay/derive, otherpay css).
   hook journals stay). Cut tests: ledger-render payroll cases, home-inbox
   link cases, schedule pay cases, undo cases for IBAN and salary holds.
 - The "explain net pay" and "run pay" palette actions stay registered.
+
+## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+Strict single run of `payroll` and the sets `all-optional` and
+`finance-only`: lines, typecheck, shard verify and the trial balance
+tests pass; the unit suite and the script tests fail only on the
+master baseline (ui-conformance x2; pg list, tenant-words,
+ci-coverage). Not run: Playwright, goldens, PostgreSQL api tests,
+package unit tests.
+- Fixed here: the people screen now passes the month to `Payslip` (the
+  past-payslip page was merged into it), so the `People.tsx` edit and
+  strip follow that text; the hard-coded slice total (119) is gone, the
+  registry test computes it; the `demo-settlement` and `payslips-list`
+  specs leave with their shard entries.
+- Master refactors, no behaviour change: contracts, helpdesk and the
+  till read `meOf` from `signoff/helpers`, not the pay run view.
