@@ -312,6 +312,10 @@ async function putPhone(ctx: ReqCtx<SignInPhoneBody, unknown,
   SignInPhoneParams>) {
   const companyId = ctx.tenant!.companyId;
   const userId = ctx.params.id;
+  // The same lock as the sends and the confirmation: a number cannot change
+  // between a confirmation's check and its write.
+  await ctx.tx.query("SELECT pg_advisory_xact_lock(hashtext($1))",
+    [`${companyId}:${userId}`]);
   const member = await ctx.tx.query(
     `SELECT 1 FROM memberships
      WHERE company_id = $1 AND user_id = $2 AND revoked_at IS NULL`,
@@ -391,6 +395,8 @@ async function confirmPhone(ctx: ReqCtx<SmsCodeVerifyRequest>) {
   const userId = ctx.user!.id;
   const handle = parseSignInHandle(deps.keyring, body.challengeId);
   if (handle === null || handle.companyId !== companyId) throw wrongCode();
+  await tx.query("SELECT pg_advisory_xact_lock(hashtext($1))",
+    [`${companyId}:${userId}`]);
   const store = await loadSignInChallenges(tx, companyId,
     { challengeId: handle.challengeId, lock: true });
   const stored = store.get(handle.challengeId);
@@ -408,10 +414,15 @@ async function confirmPhone(ctx: ReqCtx<SmsCodeVerifyRequest>) {
     return new Refuse(new ApiError(r.code, undefined,
       { attemptsLeft: String(r.attemptsLeft) }));
   }
-  await tx.query(
+  // Bound to the number that was checked, so a replacement cannot be
+  // confirmed, even if the lock above were ever dropped.
+  const set = await tx.query(
     `UPDATE security_sign_in_phones SET confirmed_at = $3
-     WHERE company_id = $1 AND user_id = $2`,
-    [companyId, userId, deps.now().toISOString()]);
+     WHERE company_id = $1 AND user_id = $2 AND phone_enc = $4
+       AND confirmed_at IS NULL
+     RETURNING user_id`,
+    [companyId, userId, deps.now().toISOString(), row.phone_enc]);
+  if (set.length !== 1) throw wrongCode();
   await auditFor(ctx, "sign-in-phone", PHONE_CONFIRMED, userId, {});
   const view: SignInPhoneView = { userId,
     maskedPhone: maskPhone(numberOf(deps, companyId, userId, row)) };

@@ -475,7 +475,10 @@ export async function refusalAudited(tx: Db, deps: HandlerDeps,
     { start: now, span: HOUR, n: 0, max: 1, until: 0 },
     (s) => now - s.start >= HOUR,
     () => room(tx, "ip-refuse", now, l.maxKeys, true));
-  if (w === null) return false;
+  // No room for a new key: fail closed, so the refusal is audited rather
+  // than silently dropped. The request limit still bounds how often that
+  // can happen for one caller.
+  if (w === null) return true;
   await bump(tx, "ip-refuse", key, w.n + 1);
   return w.n === 0;
 }
