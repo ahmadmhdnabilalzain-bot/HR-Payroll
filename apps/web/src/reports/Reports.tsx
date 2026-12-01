@@ -104,6 +104,7 @@ function Report(p: { id: ReportId }) {
       explain={table.explain} rowHref={table.rowHref}
       note={table.note}
       csvName={`${company}-${p.id}-${env.d.month}.csv`}
+      framed
       foot={t("reports.foot", {
         count: formatNumber(table.rows.length, lang) })} />
   );
