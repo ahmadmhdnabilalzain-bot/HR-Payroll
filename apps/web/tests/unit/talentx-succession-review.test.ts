@@ -31,7 +31,8 @@ describe("review dates", () => {
     const byName = (n: string) => v.pools.find((p) => p.name === n)!;
     expect(isOverdue(byName("Future branch managers").review ?? null, TODAY))
       .toBe(true);
-    expect(isOverdue(byName("Finance leaders").review ?? null, TODAY)).toBe(false);
+    expect(isOverdue(byName("Finance leaders").review ?? null, TODAY))
+      .toBe(false);
   });
 
   it("a pool with no date is not overdue, and a date can be set", () => {
