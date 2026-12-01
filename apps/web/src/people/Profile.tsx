@@ -44,11 +44,21 @@ import {
   expiryWord,
   statusLong,
   statusTone,
+  type Tone,
 } from "./words";
 import p from "./page.module.css";
 import s from "./Profile.module.css";
 import { Onion } from "../ux/people/Onion";
 import { Avatar } from "../ui/Avatar";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
+import { StatusChip } from "../ui/kit/StatusChip";
+import { Timeline } from "../ui/kit/Timeline";
+import {
+  CalendarDays, FileText, Landmark, ListChecks, LogOut, UserPlus,
+  type LucideIcon,
+} from "../ui/kit/icons";
+import type { KitTone } from "../ui/kit/tone";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { Kpis, PersonRequests, Reporting } from "./Reporting";
 import { MoreMenu, PageHead } from "../ui/templates";
@@ -128,19 +138,11 @@ export function Profile(q: { id: string; view?: string | undefined }) {
   return (
     <div className={`${p.page} ${s.page}`}>
       <header className={s.header}>
-        {/* The cover band: an original composition of accent tints and
-          * thin arcs (no photo, no gradient). The face overlaps it. */}
-        <div className={s.cover} aria-hidden="true">
-          <span className={s.arcA} />
-          <span className={s.arcB} />
-          <span className={s.arcC} />
-        </div>
         <div data-record-head="">
           <PageHead title={x.name[lang]}
             crumbs={state.role === "employee" ? undefined
               : [{ label: t(backKey), href: hrefOf("people") }]}
-            face={<Avatar id={x.id} name={x.name.en} size="lg"
-              className={s.face} />}
+            band={<Cover person={x} />}
             lede={`${x.role[lang]} · ${x.department[lang]} · ` +
               `${shortBranch(x.branch[lang])}` +
               (me ? ` · ${t("people.you")}` : "")}
@@ -158,19 +160,28 @@ export function Profile(q: { id: string; view?: string | undefined }) {
         </div>
         <Summary person={x} />
       </header>
-      <nav className={s.views} aria-label={t("swPeopleRest.profileViewsAria")}
-        data-profile-views="">
-        {views.map((v) => (
-          <a key={v.id} href={v.id === "" ? hrefOf("people", x.id)
-            : hrefOf("people", x.id, v.id)}
-            aria-current={v.id === view ? "page" : undefined}>
-            {t(v.label)}</a>
-        ))}
-      </nav>
       <div className={s.grid}>
+        <div className={s.cols}>
+          <Contact person={x} />
+          <JobCard person={x} />
+          <DocsStatus person={x} />
+        </div>
         <div className={s.main}>
+          <nav className={s.views}
+            aria-label={t("swPeopleRest.profileViewsAria")}
+            data-profile-views="">
+            {views.map((v) => (
+              <a key={v.id} href={v.id === "" ? hrefOf("people", x.id)
+                : hrefOf("people", x.id, v.id)}
+                aria-current={v.id === view ? "page" : undefined}>
+                {t(v.label)}</a>
+            ))}
+          </nav>
           {all && <Onion person={x} />}
           {on() && <Notes person={x} />}
+          {all && <Next person={x} />}
+          {(all || view === "timeline") && <History person={x} />}
+          {view === "timeline" && <HistoryList personId={x.id} />}
           {pay && on("pay") && <Pay person={x} />}
           {on("leave") && <Leave person={x} />}
           {on("job") && <Reporting person={x} />}
@@ -183,17 +194,26 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("equipment") && (
             <EquipmentSection employeeId={x.id} mine={me} />)}
           {view === "requests" && <PersonRequests person={x} />}
-          {view === "timeline" && <History person={x} />}
-          {view === "timeline" && <HistoryList personId={x.id} />}
         </div>
-        {all && (
-          <div className={s.side}>
-            <Next person={x} />
-            <History person={x} />
-          </div>
-        )}
       </div>
       <Footnote />
+    </div>
+  );
+}
+
+/**
+ * The cover band (Visual v2): an original composition of accent tints
+ * and thin arcs (no photo, no gradient). The tinted monogram sits inside
+ * the band, so nothing below the band is overlapped.
+ */
+function Cover(q: { person: Person }) {
+  const x = q.person;
+  return (
+    <div className={s.cover} aria-hidden="true">
+      <span className={s.arcA} />
+      <span className={s.arcB} />
+      <span className={s.arcC} />
+      <Avatar id={x.id} name={x.name.en} size={96} className={s.face} />
     </div>
   );
 }
@@ -280,16 +300,84 @@ function Summary(q: { person: Person }) {
   );
 }
 
+/** A titled block: a card, its title row, then its list or text. */
 function Section(q: { id: string; title: string; end?: ReactNode;
   children: ReactNode }) {
   return (
-    <section className={p.section} aria-labelledby={q.id}>
-      <header className={s.head}>
-        <h2 id={q.id} className={s.title}>{q.title}</h2>
-        {q.end}
-      </header>
+    <Card as="section" labelledBy={q.id} pad="none"
+      className={s.sectionCard}>
+      <SectionHeader level={2} id={q.id} title={q.title}
+        action={q.end} className={s.head} />
       {q.children}
-    </section>
+    </Card>
+  );
+}
+
+/** The left column: the work email and the Emirates ID. */
+function Contact(q: { person: Person }) {
+  const { t } = useLocale();
+  const x = q.person;
+  return (
+    <Section id="contact-title" title={t("people.contact")}>
+      <dl className={s.group}>
+        <Fact label={t("people.email")}>
+          <span className={s.email}>{x.email}</span>
+        </Fact>
+        <Fact label={t("people.emiratesId")}>
+          {x.emiratesIdMasked === "" ? t("people.eidNotYet")
+            : <EmiratesId person={x} />}
+        </Fact>
+      </dl>
+    </Section>
+  );
+}
+
+/** The left column: department, grade and the join date. */
+function JobCard(q: { person: Person }) {
+  const { lang, t } = useLocale();
+  const { data } = useDemo();
+  const x = q.person;
+  return (
+    <Section id="job-card-title" title={t("swPeopleRest.profileViewJob")}>
+      <dl className={s.group}>
+        <Fact label={t("people.department")}>{x.department[lang]}</Fact>
+        <Fact label={t("people.grade")}>
+          <span className="tabular">
+            {data.grades.of(x.id)?.text ?? x.grade}</span>
+        </Fact>
+        <Fact label={t("people.joined")}>{dayText(x.joinedOn, lang)}</Fact>
+      </dl>
+    </Section>
+  );
+}
+
+const TONE: Record<Tone, KitTone> = { neutral: "neutral", ok: "positive",
+  done: "positive", warn: "attention", danger: "critical", info: "info" };
+
+/** The left column: each paper with its expiry word, else a line. */
+function DocsStatus(q: { person: Person }) {
+  const { lang, t } = useLocale();
+  const { data } = useDemo();
+  const docs = data.people.documentsOf(q.person.id);
+  return (
+    <Section id="docs-card-title"
+      title={t("swPeopleRest.profileViewDocuments")}>
+      {docs.length === 0 ? (
+        <p className={p.empty}>{t("people.noDocuments")}</p>
+      ) : (
+        <ul className={s.group}>
+          {docs.map((d) => {
+            const [word, tone] = expiryWord(d, t);
+            return (
+              <li key={d.id} className={s.docRow}>
+                <span className={s.docKind}>{d.kind[lang]}</span>
+                <StatusChip tone={TONE[tone]} size="sm">{word}</StatusChip>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Section>
   );
 }
 
@@ -314,7 +402,6 @@ function Employment(q: { person: Person }) {
         <Fact label={t("people.staffNumber")}>
           <span className="tabular">{x.number}</span>
         </Fact>
-        <Fact label={t("people.joined")}>{dayText(x.joinedOn, lang)}</Fact>
         {x.probationEndsOn !== null && x.status === "probation" && (
           <Fact label={t("people.probationEnds")}>
             {dayText(x.probationEndsOn, lang)}
@@ -323,19 +410,8 @@ function Employment(q: { person: Person }) {
         {x.leftOn !== null && (
           <Fact label={t("people.lastDay")}>{dayText(x.leftOn, lang)}</Fact>
         )}
-        <Fact label={t("people.grade")}>
-          <span className="tabular">
-            {data.grades.of(x.id)?.text ?? x.grade}</span>
-        </Fact>
         <Fact label={t("people.nationality")}>
           {countryName(x.nationality, lang)}
-        </Fact>
-        <Fact label={t("people.email")}>
-          <span className={s.email}>{x.email}</span>
-        </Fact>
-        <Fact label={t("people.emiratesId")}>
-          {x.emiratesIdMasked === "" ? t("people.eidNotYet")
-            : <EmiratesId person={x} />}
         </Fact>
         {canSeePay(data, state, x.id) && (
           <Fact label={t("people.iban")}>
@@ -612,7 +688,8 @@ function Next(q: { person: Person }) {
   );
 }
 
-interface Event { date: string; text: string; href?: string }
+interface Event { date: string; text: string; href?: string;
+  icon: LucideIcon; tone: KitTone }
 
 /** What happened, newest first, from the records the demo holds. */
 function History(q: { person: Person }) {
@@ -628,15 +705,15 @@ function History(q: { person: Person }) {
   if (canSeePay(data, state, x.id) && data.people.payslip(x.id) !== null) {
     ev.push({ date: asOf, text: t("people.hSlip", {
       month: formatMonth(data.headline().runMonth, lang) }),
-    href: hrefOf("people", x.id, "payslip") });
+    href: hrefOf("people", x.id, "payslip"), icon: FileText, tone: "info" });
   }
   if (state.ibans[x.id] !== undefined && canSeePay(data, state, x.id)) {
     // Bank details live on My profile (own) or with the pay run's fixes.
     const bank = personFor(data, state.role) === x.id
       ? openable(state.role, "me", "profile")
       : openable(state.role, "pay-run", "fix");
-    ev.push({ date: asOf, text: t("people.hIban"),
-      ...(bank === undefined ? {} : { href: bank }) });
+    ev.push({ date: asOf, text: t("people.hIban"), icon: Landmark,
+      tone: "info", ...(bank === undefined ? {} : { href: bank }) });
   }
   const own = personFor(data, state.role) === x.id;
   const leaveHref = own && state.role !== "hr" && state.role !== "gm"
@@ -648,35 +725,34 @@ function History(q: { person: Person }) {
       ?? "";
     const w = word[r.state];
     ev.push({ date: r.startDate, text: t("people.hLeave", { type,
-      state: w === undefined ? r.state : t(w) }),
+      state: w === undefined ? r.state : t(w) }), icon: CalendarDays,
+    tone: "accent",
     ...(leaveHref === undefined ? {} : { href: leaveHref }) });
   }
   if (x.probationEndsOn !== null && x.probationEndsOn <= asOf) {
     const href = openable(state.role, "people", "growth", "probation");
     ev.push({ date: x.probationEndsOn, text: t("people.hProbation"),
+      icon: ListChecks, tone: "accent",
       ...(href === undefined ? {} : { href }) });
   }
   if (x.leftOn !== null) {
     const href = openable(state.role, "people", "moves", "leavers");
-    ev.push({ date: x.leftOn, text: t("people.lastDay"),
-      ...(href === undefined ? {} : { href }) });
+    ev.push({ date: x.leftOn, text: t("people.lastDay"), icon: LogOut,
+      tone: "neutral", ...(href === undefined ? {} : { href }) });
   }
   const joined = openable(state.role, "people", "moves", "joiners");
   ev.push({ date: x.joinedOn, text: t("people.hJoined", {
-    role: x.role[lang] }), ...(joined === undefined ? {} : { href: joined }) });
+    role: x.role[lang] }), icon: UserPlus, tone: "positive",
+  ...(joined === undefined ? {} : { href: joined }) });
   ev.sort((a, c) => (a.date < c.date ? 1 : a.date > c.date ? -1 : 0));
   return (
     <section className={s.history} aria-labelledby="hist-title">
       <h2 id="hist-title" className={s.nextLabel}>{t("people.history")}</h2>
-      <ol className={s.timeline}>
-        {ev.slice(0, 6).map((e, i) => (
-          <Go key={i} className={s.event} href={e.href} info>
-            <span className={s.eventDot} aria-hidden="true" />
-            <span className={s.eventText}>{e.text}</span>
-            <span className={s.eventDate}>{dayText(e.date, lang)}</span>
-          </Go>
-        ))}
-      </ol>
+      <Timeline label={t("people.history")} dense items={ev.slice(0, 6)
+        .map((e, i) => ({ id: `${e.date}-${String(i)}`,
+          date: dayText(e.date, lang), title: e.text, icon: e.icon,
+          tone: e.tone, ...(e.href === undefined ? {} : { href: e.href }) }))}
+      />
     </section>
   );
 }
