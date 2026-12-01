@@ -27,6 +27,13 @@ export function statusText(c: AuditCheck | null, tampered: boolean,
     : t("swReports.auBroken", { n: c.brokenAt ?? "" });
 }
 
+const PAY_WORDS = /\b(pay|payslip|salary|salaries|bank|iban|wage)\b/i;
+
+/** A trail row that a support seat may not see: the Pay group, or any
+ * row whose own words name pay or a bank account. */
+export const isPayRow = (r: AuditView): boolean => r.area === "Pay" ||
+  PAY_WORDS.test(`${r.action} ${r.summary} ${r.subject}`);
+
 /** Audit trail (LF): every entry, the chain check, and a tamper demo. */
 export function Audit() {
   const src = useReportsSource();
@@ -50,9 +57,14 @@ export function Audit() {
     summary: t("swReports.auEidSummary"),
     subject: data.people.person(e.employeeId)?.name[lang] ?? e.employeeId,
     shortHash: t("swReports.auNotChained"), shortPrev: "" })).reverse();
+  // A support seat sees no Pay-group rows, and no row whose words name
+  // pay or a bank account (security review, B3). The chain is still
+  // checked on every entry: this only hides rows from the screen.
+  const visible = state.supportId === null ? trail.rows
+    : trail.rows.filter((r) => !isPayRow(r));
   // Amounts in entry text are masked for display only; the chain is
   // checked on the entries as written.
-  const rows: AuditView[] = [...shown, ...trail.rows.map((r) => ({ ...r,
+  const rows: AuditView[] = [...shown, ...visible.map((r) => ({ ...r,
     summary: mask(tampered && r.seq === TAMPER_AT
       ? t("swReports.auEditedSuffix", { summary: r.summary })
       : r.summary), subject: mask(r.subject) }))];

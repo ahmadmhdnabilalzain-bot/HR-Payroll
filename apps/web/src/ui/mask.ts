@@ -23,10 +23,13 @@ export function useMaskText(): (text: string) => string {
 }
 
 /** Amounts are hidden, or the viewer is the IT manager, who sees no
- * one's pay (roles page: "sees no salaries"). */
-export function amountsHidden(s: { hideAmounts: boolean; role: string })
-  : boolean {
-  return s.hideAmounts || s.role === "it";
+ * one's pay (roles page: "sees no salaries"), or the viewer is a support
+ * seat: support sees money masked whatever the Hide amounts switch says
+ * (security review, B2). */
+export function amountsHidden(s: { hideAmounts: boolean; role: string;
+  supportId?: string | null }): boolean {
+  return s.hideAmounts || s.role === "it" ||
+    (s.supportId !== undefined && s.supportId !== null);
 }
 
 /**

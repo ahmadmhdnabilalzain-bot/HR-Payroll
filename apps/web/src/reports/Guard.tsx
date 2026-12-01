@@ -12,11 +12,15 @@ import s from "./Reports.module.css";
  * A deep link from another role lands here, not on the figures.
  */
 export function Guard(p: { children: ReactNode; gmOnly?: boolean;
-  itOk?: boolean }) {
+  itOk?: boolean;
+  /** A page the support route map opens, and that holds no pay for a
+   * support seat (reports/screens/Audit.tsx). Nothing else opens to it. */
+  supportOk?: boolean }) {
   const { state } = useDemo();
   const { t } = useLocale();
   const granted = useGranted();
-  const allowed = granted || state.role === "gm" ||
+  const support = state.supportId !== null && p.supportOk === true;
+  const allowed = granted || support || state.role === "gm" ||
     (state.role === "hr" && p.gmOnly !== true) ||
     (state.role === "it" && p.itOk === true);
   if (allowed) return <>{p.children}</>;

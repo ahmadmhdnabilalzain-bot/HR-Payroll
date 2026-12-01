@@ -31,7 +31,8 @@ const DAY = 24 * 60 * 60 * 1000;
 const seat = (over: Partial<SupportSeat> = {}): SupportSeat => ({
   id: "sup-1", scopes: ["reports-read"] as SupportScope[],
   fromMs: NOW - DAY, toMs: NOW + DAY, grantedBy: "hr", revokedAt: null,
-  status: "active", ...over,
+  status: "active", supportName: "Demo Support Engineer",
+  supportEmail: "support.demo@example.com", ...over,
 });
 
 /** The state a stored sign-in word leaves behind (as demo/state.tsx). */
@@ -53,10 +54,11 @@ const opens = (word: string, hash: string, seats?: SupportSeat[]) =>
   mayOpen(seatOf(stateFor(word, seats)), at(hash));
 
 describe("support sign-in: the stored word", () => {
-  it("reads support:<seatId> as an HR seat with that id", () => {
-    expect(parseSignedIn("support:sup-1", otherStaff(base)))
-      .toEqual({ role: "hr", meId: null, supportId: "sup-1" });
-  });
+  it("reads support:<seatId> as the least-privileged seat, never HR",
+    () => {
+      expect(parseSignedIn("support:sup-1", otherStaff(base)))
+        .toEqual({ role: "employee", meId: null, supportId: "sup-1" });
+    });
   it("reads an empty seat id as no sign-in", () => {
     expect(parseSignedIn("support:", otherStaff(base))).toBeNull();
   });

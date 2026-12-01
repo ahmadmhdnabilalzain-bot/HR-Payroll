@@ -23,7 +23,7 @@ export function AuditChanges() {
   const { data, state, source } = useDemo();
   const { lang, t } = useLocale();
   const src = useReportsSource();
-  const allowed = mayReadDiffs(state.role, state.readOnly);
+  const allowed = mayReadDiffs(state.role, state.readOnly, state.supportId);
   const rows = useMemo(() => {
     if (!allowed) return [];
     const trail = src.auditWith(state.auditAdded).rows;

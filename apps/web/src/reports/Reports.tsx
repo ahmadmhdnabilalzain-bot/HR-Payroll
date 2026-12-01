@@ -40,10 +40,10 @@ import { Variance } from "./screens/Variance";
 
 /** The newer reports, each on its own template page (WP7). */
 const SCREENS: Record<string, { view: ComponentType<ViewProps>;
-  gmOnly?: boolean; itOk?: boolean }> = {
+  gmOnly?: boolean; itOk?: boolean; supportOk?: boolean }> = {
   trend: { view: Trend }, variance: { view: Variance },
   overtime: { view: Overtime }, headcount: { view: Headcount },
-  leave: { view: Leave }, audit: { view: Audit, itOk: true },
+  leave: { view: Leave }, audit: { view: Audit, itOk: true, supportOk: true },
   files: { view: Files },
   "dashboard-hr": { view: DashboardHr },
   "dashboard-exec": { view: DashboardExec, gmOnly: true },
@@ -69,7 +69,8 @@ export function Reports(p: ViewProps) {
     return (
       <Suspense fallback={loading}>
         <Guard gmOnly={screen.gmOnly === true}
-          itOk={screen.itOk === true}>
+          itOk={screen.itOk === true}
+          supportOk={screen.supportOk === true}>
           <screen.view rest={p.rest} />
         </Guard>
       </Suspense>

@@ -38,7 +38,7 @@ const SECURITY: Security[] = [
     roles: ["hr", "gm"] },
   { feature: "support-access", area: "setup.security-support",
     route: { section: "setup", rest: ["security", "support"] },
-    roles: ["hr", "gm"] },
+    roles: ["hr", "it"] },
   { feature: "uae-pass", area: "setup.security-uae-pass",
     route: { section: "setup", rest: ["security", "uae-pass"] },
     roles: ["hr", "gm"] },

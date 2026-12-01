@@ -69,6 +69,7 @@ export const secSupport: ArOf<typeof en> = {
   code_NOT_STARTED: "مرفوض: لم يبدأ المقعد بعد",
   code_SCOPE_NOT_GRANTED: "مرفوض: هذا النطاق غير موجود في المقعد",
   code_ROUTE_NOT_OPEN: "مرفوض: ليس للدعم وصول إلى هذه الصفحة",
+  code_NOT_HOLDER: "مرفوض: هذا المقعد يحمله شخص آخر",
   routeReports: "التقارير: سجل التدقيق",
   routeHelpdesk: "مكتب المساعدة: قائمة التذاكر",
   routeSetup: "الإعداد: بيانات الشركة",

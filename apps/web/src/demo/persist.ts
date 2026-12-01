@@ -39,7 +39,12 @@ const DEBOUNCE_MS = 300;
  */
 export const OMIT: readonly string[] = ["role", "signedIn", "meId",
   "seatGrants", "readOnly", "focusIssue", "sourcesOpen", "eidShown",
-  "auditTampered", "auditCheck"];
+  "auditTampered", "auditCheck",
+  // Who a support seat is, and the demo clock it is judged at, come
+  // from the sign-in and the clock at load, never from the kept story
+  // (security review, E). The seats themselves, with their revoked
+  // flag and window, are kept and judged again at that clock.
+  "supportId", "supportNow"];
 
 /* ---------------------------- encoding ------------------------------- */
 

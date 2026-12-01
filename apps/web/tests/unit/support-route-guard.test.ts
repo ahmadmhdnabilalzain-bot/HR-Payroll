@@ -11,7 +11,8 @@ import { MONEY_SECTIONS, supportIdOf, supportPathDecision,
 /**
  * The support route guard, tested through the shell's registry function
  * (mayOpen), so a removed wiring fails these tests. The base role is
- * "hr", the worst case: without the guard HR would open the pay pages.
+ * "employee" (the seat's real role, sign-in.ts); the guard must judge by
+ * the seat alone, never by the role.
  */
 
 // The support feature is switched on for these tests; the switched-off
@@ -25,11 +26,13 @@ const ALL: SupportScope[] = ["reports-read", "helpdesk-read", "setup-read"];
 
 const seat = (over: Partial<SupportSeat> = {}): SupportSeat => ({
   id: "sup-1", scopes: ALL, fromMs: NOW - DAY, toMs: NOW + DAY,
-  grantedBy: "hr", revokedAt: null, status: "active", ...over,
+  grantedBy: "hr", revokedAt: null, status: "active",
+  supportName: "Demo Support Engineer",
+  supportEmail: "support.demo@example.com", ...over,
 });
 
 const viewer = (seats: SupportSeat[], id = "sup-1", now = NOW): Viewer => ({
-  role: "hr", grants: [], support: { seatId: id, seats, now } });
+  role: "employee", grants: [], support: { seatId: id, seats, now } });
 
 /** "#/reports/audit" -> the route the shell parses. */
 const at = (hash: string): AreaRoute => {
