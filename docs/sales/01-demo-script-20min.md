@@ -2,10 +2,12 @@
 
 For the owner, presenting from a laptop. Six stories, one per module
 group, in a fixed order. Every screen below was opened on branch
-`claude/deal-kit` (built from `claude/integration-wave8`) and every
-figure was read off the screen on 30 Nov 2026. If a figure on screen
-differs from this page, trust the screen and say "this is the sample
-company's figure".
+`claude/deal-kit-stage1` (the stage-1 build, commit `348d818f`), served
+as the built web app and clicked through with a browser script, and
+every figure was read off the screen on 1 Dec 2026. If a figure on
+screen differs from this page, trust the screen and say "this is the
+sample company's figure". Steps that could not be reproduced are listed
+at the end of this page under "Not reproduced".
 
 INTERNAL. Do not give this page to a client.
 
@@ -26,10 +28,12 @@ INTERNAL. Do not give this page to a client.
 
 ## Order matters
 
-Do the stories in this order. The finance books are empty until the
-pay run is signed off in story 1 (Journals shows 0 and Trial balance
-shows "Nothing here"). If the owner asks to start with Finance, do
-story 1 steps 1 to 3 first, then go on.
+Do the stories in this order. The finance books hold the sample
+company's opening history from the start (Journals shows "posted 19",
+trial balance AED 283,415.00). The pay run's own journal PR-0001 joins
+them only when the General manager signs the run off in story 1 (then
+"posted 20", AED 1,222,095.94). If the owner asks to start with
+Finance, do story 1 steps 1 to 3 first, then go on.
 
 ## Before the meeting (10 minutes, not part of the 20)
 
@@ -41,7 +45,7 @@ tab: a reload keeps it, closing the tab or `?reset=1` clears it.
 | P1 | Open the demo link in a fresh private window on the laptop. Zoom to 110% or 125% for a big screen. | The top bar reads "MubinFlow demo: fictional data". |
 | P2 | On "Sign in to Zarqan Demo Bank" click "Fatima Al Ketbi, HR manager". If an opening film plays, press "Skip". | Home reads "2 bank details are missing. Pay is held until they are fixed." |
 | P3 | Insights data: add `#/insights/import` to the end of the address, press Return. Click "Use demo data for Website", then "Use demo data for Social media". | Open "Website insights": it says "Demo data: fictional figures, not from any real account." |
-| P4 | Purchase chain: follow Appendix A (about 10 minutes). Skip it only if you accept that Purchase starts empty (story 4 then uses the live fallback). | `#/purchase/orders` lists PO-0001. |
+| P4 | Purchase starts filled: three orders PO-0001 to PO-0003, two requisitions, two goods received notes and three bills to match. Nothing to prepare. Appendix A (about 8 minutes) is optional: it adds a fourth order, PO-0004, so you can walk a requisition to a matched bill live. | `#/purchase/orders` shows "3 of 3 orders shown". |
 | P5 | Keep the offline copy of the demo on the desktop for a dead network. | It opens by double click. |
 | P6 | Go back to Home as Fatima. Do not close the tab. | Net pay still reads AED 933,730.94. |
 
@@ -51,9 +55,14 @@ across the top (scroll it sideways); Finance, Sales, Purchase and Stock
 pages sit in those strips. Faster: press the search bar (or Ctrl K,
 Cmd K on a Mac), type the page name, and CLICK THE ROW that carries the
 page name with its group word (Pay, People, Reports). Do not press
-Return on the first row: for two-word names such as "trial balance" it
-can land on the Reports list instead of the page (gap 1 in
-`05-demo-gaps.md`). Backup: type the address ending shown as "Address"
+Return on the first row. Checked on this build: for "trial balance",
+"stock items" and "stock valuation" the first row opens the generic
+Reports list and the second row is the page; for "bank reconciliation"
+and "supplier bills" the first row is a different page (a report, and
+"Supplier extras") and the second row is the one wanted; for "hiring
+budget" the first row is "Cost and budget" and "Hiring budget (People)"
+is the second; "executive dashboard" offers only "HR dashboard" (gap 1
+in `05-demo-gaps.md`). Backup: type the address ending shown as "Address"
 after each step; the story is kept when only the part after `#` changes.
 
 ## Clock
@@ -103,11 +112,14 @@ Say: "Home answers one question first: can this month be paid? Every
 figure opens to show how it was worked out."
 
 **Step 1.2 Fix the two bank details (2:00 to 3:00).** Click "Enter bank
-details". Click "Fill from bank letter", then "Save and check". On the
-next item ("Bank account number has a typo") click "Enter IBAN", then
-"Fill from bank letter", then "Save and check".
+details" (the box reads "IBAN for Priya Nair"). Click "Fill from bank
+letter", then "Save and check": Home now reads "1 bank detail is
+missing", "30 ready", and the button is still "Enter bank details".
+Click it again (the box now reads "IBAN for Juma Al Zaabi", the
+mistyped one), then "Fill from bank letter", then "Save and check".
 They see: Home reads "October pay is ready for sign-off"; "31 ready";
-"In the salary file AED 933,730.94"; "Held out: None".
+"In the salary file AED 933,730.94"; "Held out: None"; the button reads
+"Go to sign-off".
 Say: "The system will not let a month be signed off while one person
 cannot be paid, or an account number has a typo the bank would return.
 It catches it before payday."
@@ -118,24 +130,28 @@ person menu (top right) and choose "Reset the demo story", then redo
 **Step 1.3 Sign off as a second person (3:00 to 4:00).** Click the
 round initials at the top right, choose "KN General manager Khalid Al
 Nuaimi". Home reads "October pay waits for your sign-off". Click "Sign
-off October pay".
+off October pay". (Before both bank details are fixed this button is
+greyed and the page names who is holding the run back.)
 They see: "Sign-off recorded", "Khalid Al Nuaimi", "27 October 2026 at
-09:42", and "October salary file is next".
+09:42", and "October salary file is next". The time comes from the demo's own
+clock, which starts at 09:42.
 Say: "One person prepares, a different person signs off. HR cannot sign
 off their own run."
 
 **Step 1.4 The salary file (4:00 to 4:40).** Click "Open the salary
-file". They see "File October pay", "Salary file AED 933,730.94, 31
-people, dated 27 October 2026", "Ready to upload to Zarqan Demo Bank.
-Not confirmed by a bank test.", "63 lines: 31 salary, 31 allowance, 1
-control", "Held out: Nobody", "No problems found in the file", and a
-"Download salary file" button. Address: `#/pay-run/pay`.
+file" (it is a link). They see "File October pay", "Salary file AED
+933,730.94", "31 people, Zarqan Demo Bank, dated 27 October 2026",
+"Ready to upload to Zarqan Demo Bank. Not confirmed by a bank test.",
+"Lines 63: 31 salary, 31 allowance, 1 control", "Held out: Nobody", "No
+problems found in the file", a "Download salary file" button, and a
+five-step "life of the file" (File issued, Submitted, Paid or returned,
+Reconciled, Closed) that has not started. Address: `#/pay-run/pay`.
 Say: "We check the layout and every account before it leaves. Your bank
 checks it again when you upload. We do not send money."
 
 **Step 1.5 A leaver's settlement, explained (4:40 to 6:00).** Switch
-back to Fatima. Press the search bar, type "settlements", click
-the row "Final settlements" (Pay), or use the address
+back to Fatima. Press the search bar, type "settlements", press
+Return or click the row "Final settlements" (Pay), or use the address
 `#/pay-run/settlements` (the page tab reads "Settlements"). Click "James Whitfield".
 They see: gratuity AED 173,928.08; unused leave AED 17,774.19 (18.71
 days); notice pay, deductions and other dues marked "Not worked out"
@@ -158,9 +174,13 @@ your current system. 12 people in the file: 6 match exactly, 6 differ,
 month because the old file has no leaving date. The "old system" file
 is invented. Say: "In a pilot we run your October beside this one and
 list every difference. You decide which is right."
-Optional if time: leave. Switch to "JR Employee Jose Reyes", "Request
-leave", "Send request" (2 working days, 22 1/2 days left becomes 20 1/2),
-switch to "AM Team manager Arjun Menon", "Book" on Jose's row.
+Optional if time: leave. Switch to "JR Employee Jose Reyes", open
+Operations, "Time off" (`#/time-off`), click "Request time off" (the
+button is not called "Request leave"), pick 2 and 3 November in the
+calendar, "Send request" (2 working days; 22 1/2 days left becomes
+20 1/2; the request shows "Waiting for Arjun Menon"). Switch to "AM
+Team manager Arjun Menon": two requests wait (Jose's and Rafiq
+Hossain's); click "Book" on Jose's row.
 
 ## Story 2. Finance and Bookkeeping (6:00 to 9:00)
 
@@ -170,31 +190,42 @@ trusted until someone checks it.
 
 **Step 2.1 One sign-off posted the books (6:00 to 7:00).** Open
 "Journals" (rail Reports, finance tabs; address `#/ledger/journals`).
-They see: "Journals posted 1"; PR-0001, "27 October 2026", "Pay run
-signed off", AED 938,680.94, "Posted"; and under "What posts next" the
-steps that wait (salary file marked as paid, leaver settlement, expense
-claims). Open "Trial balance" (`#/ledger/trial`): "Everything posted",
-"Debits equal credits, exactly", total AED 938,680.94, six accounts
-including 2110 Salaries payable AED 933,730.94 and 5010 Salaries AED
-627,290.32. Click any figure with a dotted line to open its working.
+They see: "Journals posted 20" (19 before the sign-off). At the top
+PR-0001, "27 October 2026", "Pay run signed off", AED 938,680.94,
+"Posted". Under it OB-0001 to OB-0019, the sample company's "Demo
+opening" journals (sales invoices and receipts, supplier bills, goods
+received not billed, the opening stock count, fixed assets). Under "What
+posts next" the steps that wait (salary file marked as paid, statement
+line matched, leaver settlement, expense claims). Open "Trial balance"
+(`#/ledger/trial`): "Everything posted, to the demo's today", "Debits
+equal credits, exactly", total AED 1,222,095.94 (AED 283,415.00 before
+the sign-off) over 26 accounts, including 2110 Salaries payable AED
+933,730.94 and 5010 Salaries AED 627,290.32. The payroll journal PR-0001
+on its own is AED 938,680.94. Click any figure with a dotted line to
+open its working.
 Say: "The journal posted the moment the General manager signed off. No
-retyping." Do not claim this is your full set of books: in the demo
-the ledger carries payroll only (gap 2).
+retyping. The rest is the sample company's opening history." Do not
+claim this is your full set of books, and say the opening journals are
+demo history (gap 2).
 
 **Step 2.2 Supplier bills (7:00 to 8:00).** Rail "Pay", tab "Supplier
 bills" (`#/payables/bills`). They see six bills: two "Paid" (Gulf Peak
 Technology Trading LLC GP-2026-0388 AED 3,360.00; Al Noor Auto Garage
 LLC AN-77102 AED 1,890.00), two "Booked" (Tamkeen Training Institute
 TT-2026-221 AED 4,725.00; Cloudline Software FZ-LLC CL-88107 AED
-12,600.00), and the line "A draft is never booked by itself". Open the
-tab "Payments": batch PB-0001, AED 5,250.00, "Account statement
-confirms", "Paid". Open "Overview": "Statement lines not explained: 1".
+12,600.00), one "Declined" (Desert Rose Stationery Trading DR-5421 AED
+997.50), one "Draft" (Gulf Peak GP-2026-0415 AED 2,205.00), and the line
+"A draft is never booked by itself". Open the tab "Payments": batch
+PB-0001, AED 5,250.00, "Account statement confirms", "Paid"; batch
+PB-0002, AED 4,725.00, "Signed off". Open "Overview": "Statement lines
+not explained: 1".
 Say: "A different person signs every bill and every payment batch.
 This records and checks. It moves no money." (The page says so.)
 
 **Step 2.3 Bank reconciliation (8:00 to 9:00).** Switch to Fatima. Tab
 "Bank reconciliation" (`#/pay-run/recon`). Click "Load and match".
-They see "Matched 30 of 37", "6 exceptions", and the learned rule
+They see "Matched 31 of 38" (the statement file is the October one, 38
+lines), "6 exceptions", and the learned rule
 "Debits that say ACCOUNT MAINTENANCE FEE are bank charges". Click
 "Accept all 5 proposals": "1 exception" is left. Say: "Nothing posts
 or pays without a sign-off. The statement file here is a demo file;
@@ -244,32 +275,49 @@ and an invoice draft (not walked in the live script).
 Signed in as Khalid. Pain this removes: buying without a trail, bills
 paid that do not match what arrived, stock nobody can value.
 
-**Step 4.1 The finished chain (11:30 to 12:45)** (needs Appendix A).
-Tab "Purchase orders" (`#/purchase/orders`): PO-0001 to Gulf Peak
-Technology Trading LLC. Open it: the sign-off route (Department head,
-then General manager), "Download PDF". Open "Goods received": GRN-0001
-(6 chairs) and GRN-0002 (4). Open "Bills to match": PI-0001 "Does not
-match" ("Price above the order"), PI-0002 "Handed over" to Payables as
-a draft. Open "Commitments" (`#/purchase/commitments`): PO-0001 ordered
-AED 6,000.00 before VAT.
+**Step 4.1 The chain, already running (11:30 to 12:45).** Purchase is
+filled before you start; there is nothing to prepare (Appendix A only
+adds a fourth order). Search "purchase orders" and press Return or click
+the row (`#/purchase/orders`). It reads "3 of 3 orders shown": PO-0003
+Desert Rose Stationery Trading AED 5,139.75 "Waiting for sign-off";
+PO-0002 Gulf Peak Technology Trading LLC AED 3,570.00 "Partly received,
+not billed", "Sent"; PO-0001 Cloudline Software FZ-LLC AED 12,600.00
+"All received, all billed". Open PO-0002 (`#/purchase/orders/po-s2`):
+started from REQ-0001, signed off by the Department head (Arjun Menon,
+7 October), 10 docking stations ordered, 6 received, 0 billed, "Download
+PDF". Open "Receipts": GRN-0001 (Cloudline) and GRN-0002 (Gulf Peak,
+"Four to follow"). Open "Bills to match": PI-0003 (Gulf Peak) "Does not
+match" (billed AED 360.00 against AED 340.00 ordered, "Price above the
+order"; only the General manager or a finance seat can hand it over
+with a reason), PI-0002 "Matched" (ready to hand over), PI-0001 "Handed
+over" to Payables as a draft. Open "Commitments"
+(`#/purchase/commitments`): open commitment AED 3,400.00; PO-0002
+ordered 3,400.00, received 2,040.00, billed 0.00.
 Say: "Three-way match: order, goods received, bill. A bill priced above
 the order does not go through."
-Live fallback if Appendix A was skipped: "Purchase requisitions", "Raise
-a requisition" (or `#/purchase/requisitions/new`), fill "What it is for",
-"Cost centre", "Needed by", a line, quantity and price, "Save the
-draft", "Send for sign-off". Say that the rest of the chain follows
-the same pattern.
+If the owner wants to watch a requisition become an order: Appendix A
+(about 8 minutes; the new records are REQ-0003, RFQ-0001, PO-0004). Do
+not open REQ-0001: it is already "Ordered". The seeded REQ-0002 ("Archive
+boxes and labels", AED 2,050.00) waits for Arjun Menon's sign-off.
 
-**Step 4.2 Stock (12:45 to 14:00).** Search bar, "stock items" (Reports)
-(`#/stock/items`): five items, each with a code, unit and cost: A4 copy
-paper (PAP-A4) 60 boxes AED 5,100.00; printer toner (TON-K1) 12 AED
-3,720.00; floor cleaner 120 litres AED 780.00; Cat6 cable 600 metres
-AED 1,680.00; safety vests 35 AED 840.00. Open "Stock valuation"
-(`#/stock/valuation`): "Value of stock AED 12,120.00", "weighted
-average cost". Open "Stock movements": every in and out with the journal
-it posted. Say: "Stock in is booked when goods arrive; the supplier bill
-is matched to it later." Do not open "Low stock" or "Counts" (empty,
-gap 9).
+**Step 4.2 Stock (12:45 to 14:00).** Search bar, "stock items": click
+the second row, "Stock items (Reports)" (`#/stock/items`). They see 31
+items in four groups (Office supplies 9, IT and electronics 8, Cleaning
+and facilities 7, Safety and site 7), each with a code, name, group,
+quantity on hand and value. The first five rows: A4 copy paper (PAP-A4)
+22 boxes AED 1,966.00; printer toner (TON-K1) 4 each, marked "Low", AED
+1,240.00; floor cleaner (CLN-FL) 52 litres AED 338.00; Cat6 cable
+(CBL-C6) 370 metres AED 1,110.00; safety vests (VST-HV) 18 AED 432.00.
+Open "Valuation" (`#/stock/valuation`): "Value of stock AED 12,120.00"
+(stock at locations AED 11,928.00 plus stock in transit AED 192.00),
+"weighted average cost", and "The two agree" with 1320 Inventory in the
+books. Open "Movements": every in, out and adjustment, newest first,
+"with the journal each one posted to the books" (older ones read
+"History, before the books"). Optional: "Low stock" lists TON-K1 (4 on
+hand, reorder level 5) and NTB-A5 with a suggested order and "Raise a
+purchase requisition"; "Counts" shows COUNT-2 (closed) and COUNT-1
+(open). Say: "Stock in is booked when goods arrive; the supplier bill is
+matched to it later."
 
 ## Story 5. Hiring and Talent (14:00 to 16:30)
 
@@ -277,10 +325,11 @@ Signed in as Fatima. Pain this removes: candidates in email, no budget
 check on a hire, offers with no trail.
 
 **Step 5.1 Hiring budget (14:00 to 14:45).** Rail "People", then search
-"hiring budget" (`#/people/hiring/budget`). They see First-year budget
+"hiring budget" and click the second row, "Hiring budget (People)"
+(`#/people/hiring/budget`). They see First-year budget
 AED 1,395,284.67; Committed AED 340,659.67; Offered AED 759,600.00;
-Left AED 295,025.00, with the position list (Teller, Relationship
-manager, ...). Say: "The General manager budgets positions; every
+Left AED 295,025.00, with the position list (5 positions: Teller, Relationship
+manager, Credit analyst twice, Systems engineer). Say: "The General manager budgets positions; every
 offer shows what is left."
 
 **Step 5.2 Pipeline board (14:45 to 15:30).** Search "recruiting"
@@ -290,9 +339,12 @@ board": stages Applied, Screening, Interview, Offer with owner and
 target days, "late" flags, and "Score 4.0 of 5 from 1 scorecard". Page
 text: "nothing moves or rejects anyone by itself."
 
-**Step 5.3 Offers and reports (15:30 to 16:30).** Click "Offers":
-Anika Rao, Credit analyst, OL-2026-0005, AED 22,500.00, "Waiting for
-sign-off". Click "Reports and analytics" (`#/people/recruiting/reports`):
+**Step 5.3 Offers and reports (15:30 to 16:30).** Click "Offers" (`#/people/moves/offers`, 5 in the list): Anika Rao,
+Credit analyst, OL-2026-0005, AED 22,500.00, shown as "Draft" in the
+list (the Recruiting page shows the same offer as "Waiting for sign-off"
+under "Waiting for you"); others: Kavya Iyer Accepted, Daniel Okafor
+"Sent, waiting for an answer", Faisal Chaudhry Accepted, Mona Elsayed
+Declined. Click "Reports and analytics" (`#/people/recruiting/reports`):
 "38 days average time to hire (2 hires)", "67% offers accepted",
 stage conversion Applied 17, Screening 12, Interview 9, Offer 5,
 Accepted 2, sources. Optional: "Read a CV" then "Use the sample:
@@ -306,18 +358,21 @@ own target goes in this box" (gap 7).
 
 Signed in as Khalid, General manager.
 
-**Step 6.1 Executive dashboard (16:30 to 17:30).** Search "executive
-dashboard" (`#/reports/dashboard-exec`). They see "Net pay, Oct AED
+**Step 6.1 Executive dashboard (16:30 to 17:30).** Search "HR dashboard"
+(Reports) and click the tab "Executive", or use the address
+`#/reports/dashboard-exec` (searching "executive dashboard" offers only
+the HR dashboard). They see "Net pay, Oct AED
 933,730.94, -AED 19,669.06 against Sep", "Gross pay, Oct AED 938,680.94",
 "People paid 31", "Before sign-off ... nothing stops pay, 6 to check"
 with each item in words (overtime above the daily limit, loan deduction
-capped, visa and Emirates ID expiring), and gross pay month on month.
+capped, visa and Emirates ID expiring, the leaver's settlement needing
+notice pay, a sick day in probation), and gross pay month on month.
 Say: "Same numbers as the pay run, no spreadsheet in between."
 
 **Step 6.2 Variance and ask for a report (17:30 to 18:15).** Rail
 "Reports", type in "Ask for a report": `variance for september`, "Show
-report". The answer lists the cause of the change in gross, who and
-how much. For the current month open "Variance" (`#/reports/variance`):
+report" (`#/reports/variance/2026-09`). The answer is September against
+August: gross AED 41.67 lower, one cause, overtime, Jose Reyes. For the current month open "Variance" (`#/reports/variance`):
 October against September gross AED 14,719.06 lower, by cause: leaver
 (part month) -22,141.93, new joiner +5,787.10, unpaid leave -1,180.64,
 back pay +1,000.00, salary raise +1,000.00, overtime +816.41. Say:
@@ -325,8 +380,8 @@ back pay +1,000.00, salary raise +1,000.00, overtime +816.41. Say:
 written for you."
 
 **Step 6.3 Audit trail (18:15 to 18:45).** Tab "Audit trail"
-(`#/reports/audit`). Click "Check the chain": "Chain checked: all
-entries fit". Click "Edit one entry", then "Check the chain" again:
+(`#/reports/audit`). Click "Check the chain": "Chain checked: all 60 entries fit" (61 after
+story 1's sign-off; the count grows with what you do). Click "Edit one entry", then "Check the chain" again:
 "Chain broken at entry 11: its fingerprint no longer matches". Say what
 the page says: "Each action is
 written as an entry linked to the one before it by a fingerprint. The
@@ -334,7 +389,8 @@ check detects a change; it does not prevent one. It runs in your
 browser; it is not a legal proof."
 
 **Step 6.4 Website and social insights (18:45 to 19:00).** Open
-"Website insights" (loaded in P3): visits 17,823, applications 409,
+"Website insights" (loaded in P3): visits 17.8K (the screen rounds it), unique visitors 13.9K,
+applications 409,
 "Search is your biggest source: 34% of visits". Say: "These are the
 demo source's fictional figures. Real accounts are connected by the
 company; nothing here follows a person." Do not click "Connect" (gap 8).
@@ -379,57 +435,140 @@ answer.
 - Anything not shown today: "This is a demo, not all workflows will
   run."
 
-## Appendix A. Purchase chain prep (about 10 minutes)
+## Appendix A. Purchase chain, live walk (optional, about 8 minutes)
 
-Do this in the demo tab after P2 and before story 1. It builds one
-order through to a matched bill, using the same entries the automated
-check uses (it passes on this branch). Use the person menu (top
-right) for each switch. If you reset the story, this is lost.
+Purchase is already filled (PO-0001 to PO-0003). Use this only if the
+owner wants to watch one requisition become a matched bill, or you want
+a fourth order of your own. Do it in the demo tab after P2 and before
+story 1, or live in story 4. A reset of the story removes it. Use the
+person menu (top right) for each switch. Every step below was run on the
+stage-1 build. The records you make are numbered after the seeded ones:
+requisition REQ-0003 (address `req-3`), request for quotes RFQ-0001
+(`rfq-1`), order PO-0004 (`po-4`), goods received GRN-0003 and
+GRN-0004, bills PI-0004 and PI-0005. Do not use `req-1`: REQ-0001 is the
+seeded one and reads "Ordered", so it has nothing to sign off.
 
-1. Team manager Arjun Menon is the department head; HR raises, he
-   signs. Switch to "HR manager Fatima Al Ketbi". Open
-   `#/purchase/requisitions/new`.
-2. Fill "What it is for": `Office chairs`; "Cost centre": `CC-130`;
-   "Needed by": 2026-12-20; "Line 1: what is needed": `Desk chair`;
-   "Quantity": `10`; "Estimated price": `650`; "Expense account":
-   `6110`. It shows AED 6,500.00. Click "Save the draft", then "Send
-   for sign-off". It reads "Step 2: General manager" is needed.
-3. Switch to "AM Team manager Arjun Menon". Open
-   `#/purchase/requisitions/req-1` and click "Sign off". (The first
-   requisition number is REQ-0001.) Switch to "KN General manager
-   Khalid Al Nuaimi", open the same address, click "Sign off".
-4. Switch to HR. On the requisition click "Ask suppliers for quotes".
-   Tick "Desert Rose Stationery Trading" and "Gulf Peak Technology
-   Trading LLC". Click "Save the request" (RFQ-0001).
-5. Record two quotes. Supplier "Desert Rose Stationery Trading", lead
-   time 7, valid until 2026-11-30, price per unit 640, "Save the
-   quote". Then "Gulf Peak Technology Trading LLC", lead time 5, valid
+1. Switch to "HR manager Fatima Al Ketbi". Open
+   `#/purchase/requisitions/new` (or "Raise a requisition" on the
+   Requisitions list). Fill "What it is for": `Office chairs`; "Cost
+   centre": CC-130: Operations; "Needed by": 2026-12-20; "Line 1: what
+   is needed": `Desk chair`; "Quantity": `10`; "Estimated price per
+   unit": `650`; "Expense account": 6110: Computer equipment expensed.
+   Click "Save the draft": REQ-0003, "Draft", estimate AED 6,500.00.
+   Click "Send for sign-off": "Waiting for sign-off", with "Step 1:
+   Department head" and "Step 2: General manager", and "You raised this,
+   so another person signs it off."
+2. Switch to "AM Team manager Arjun Menon". Open
+   `#/purchase/requisitions/req-3` and click "Sign off" (it is the Step 1
+   Department head). Switch to "KN General manager Khalid Al Nuaimi",
+   open the same address, click "Sign off". The page reads "Signed off".
+3. Switch to HR, same address. Two links appear (they are links, not
+   buttons): "Ask suppliers for quotes" and "Make the purchase order".
+   Click "Ask suppliers for quotes". Tick "Desert Rose Stationery
+   Trading" and "Gulf Peak Technology Trading LLC". Click "Save the
+   request": RFQ-0001, "Open".
+4. Record two quotes on that page. "Supplier" (the first drop-down):
+   Desert Rose Stationery Trading, "Lead time in days" 7, "Valid until"
+   2026-11-30, "Line 1, Desk chair: price per unit" 640, "Save the
+   quote". Then Gulf Peak Technology Trading LLC, lead time 5, valid
    until 2026-11-30, price 600, "Save the quote". The comparison shows
-   totals AED 6,400.00 and AED 6,000.00 and "(best)". Click "Award the
-   quote".
-6. Click "Make the purchase order". "Deliver to": `Head office, Abu
-   Dhabi`. "Save draft" (PO-0001 v1, AED 6,300.00 with VAT), "Send for
-   sign-off".
-7. Arjun: `#/purchase/orders/po-1`, "Sign off". Khalid: same page,
-   "Sign off". HR: same page, "Mark as sent".
-8. HR: `#/purchase/receipts/new/po-1`. "Supplier's delivery note":
-   `DN-501`; "Received now: Desk chair": `6`; "Record receipt".
-   Repeat with `DN-502` and `4`.
-9. HR: `#/purchase/bills/new/po-1`. "Supplier's bill number":
-   `GP-9001`; "Billed now: Desk chair": `4`; "Price per unit: Desk
-   chair": `650`; "Save the bill" (it does not match). Again with
-   `GP-9002`, `6`, leaving the price: "Save the bill" (matched), then
-   "Hand over to Payables".
-10. Check: `#/purchase/commitments` shows PO-0001 with AED 6,000.00
-    ordered. Return to Home as Fatima.
+   AED 6,400.00 and AED 6,000.00 "(best)", ranks 2 and 1, and
+   "Recommended: Gulf Peak Technology Trading LLC". Click "Award the
+   quote" (leave "Supplier to award" as it is: it takes the recommended
+   quote, so no reason is needed): "Awarded to Gulf Peak Technology
+   Trading LLC by Fatima Al Ketbi".
+5. Click the link "Make the purchase order". The form is filled with the
+   supplier, the cost centre, the line at AED 600.00 and the delivery
+   date 20 December 2026. Type "Deliver to": `Head office, Abu Dhabi`.
+   Click "Save draft": PO-0004, "Draft", net AED 6,000.00, VAT AED
+   300.00, total with VAT AED 6,300.00, "Sent now, it would be signed off
+   by: Department head, General manager". Click "Send for sign-off".
+6. Arjun: `#/purchase/orders/po-4`, "Sign off". Khalid: same address,
+   "Sign off": "Signed off", "Nothing received, not billed". HR: same
+   address, "Mark as sent": "Sent".
+7. HR: on the order click the link "Receive goods" (or open
+   `#/purchase/receipts/new/po-4`). "Supplier's delivery note": `DN-501`;
+   "Received now: Desk chair": `6`; "Record receipt" (GRN-0003, AED
+   3,600.00). Repeat with `DN-502` and `4` (GRN-0004, AED 2,400.00).
+8. HR: `#/purchase/bills/new/po-4` (or "Match a bill" on the order).
+   "Supplier's bill number": `GP-9001`; "Billed now: Desk chair": `4`;
+   "Price per unit: Desk chair": `650`; "Save the bill": PI-0004 "Does
+   not match", flag "Price above the order", and "Hand over with an
+   exception" is greyed for HR (only the General manager or a finance
+   seat can use it, with a reason). Open the address again: `GP-9002`,
+   billed now `6`, leave the price at 600, "Save the bill": PI-0005
+   "Matched". Click "Hand over to Payables": "Handed over", "With
+   Payables: draft".
+9. Check: `#/purchase/commitments` shows PO-0004 ordered AED 6,000.00,
+   received 6,000.00, billed 3,600.00, open 2,400.00, and an open
+   commitment in total of AED 5,800.00 (PO-0004 2,400.00 plus PO-0002
+   3,400.00). Return to Home as Fatima. Note that this walk adds
+   entries to the audit trail (6.3 then reads one entry more).
+
+## Not reproduced, and changed since the earlier script
+
+Each line below was checked against the stage-1 build on 1 Dec 2026.
+
+Not reproduced as the earlier script wrote it (the script above has
+been corrected for each):
+
+1. Home, step 1.2: the second bank detail is not reached by "Enter IBAN"
+   on an item "Bank account number has a typo". Both are reached by
+   "Enter bank details" on Home, twice.
+2. Journals "posted 1" and trial balance AED 938,680.94: now "posted 20"
+   and AED 1,222,095.94 (19 demo opening journals plus PR-0001). The
+   figure AED 938,680.94 is PR-0001 only.
+3. Bank reconciliation "Matched 30 of 37": now "Matched 31 of 38".
+4. Stock items: now 31 items; the first five read 22 boxes AED 1,966.00,
+   4 AED 1,240.00, 52 litres AED 338.00, 370 metres AED 1,110.00, 18 AED
+   432.00. AED 5,100.00 for A4 paper is gone. Stock valuation AED
+   12,120.00 is unchanged. Low stock and Counts are no longer empty.
+5. Appendix A: "Sign off" on a requisition and "Ask suppliers for
+   quotes" are present, but only on the new requisition (REQ-0003). The
+   old script used `req-1`, which is now the seeded REQ-0001
+   ("Ordered"). "Ask suppliers for quotes" and "Make the purchase order"
+   are links, not buttons. Purchase is no longer empty (gap 3 in
+   `05-demo-gaps.md` is out of date).
+6. Step 4.1 as written (PO-0001 to Gulf Peak, 6 chairs, GRN-0001,
+   GRN-0002 chairs, PI-0001 "Does not match") is not what the seeded
+   screens show; see the rewritten step 4.1.
+7. Supplier bills: there are six bills but four are named in the old
+   text; the other two are one "Declined" and one "Draft".
+8. Search: "executive dashboard" does not reach the Executive dashboard
+   (it offers "HR dashboard"); "trial balance", "stock items", "stock
+   valuation", "bank reconciliation", "supplier bills" and "hiring
+   budget" do not open the right page from the first row.
+9. Leave: the button is "Request time off", not "Request leave".
+10. Offers: OL-2026-0005 reads "Draft" on the Offers list, not "Waiting
+    for sign-off" (the Recruiting page shows "Waiting for sign-off").
+11. Website insights: visits read "17.8K", not "17,823".
+12. Audit trail: "Chain checked: all 60 entries fit" (61 once the pay run
+    is signed off), not "all entries fit".
+
+Checked and unchanged: Home figures (net 933,730.94; gross 938,680.94
+less deductions 4,950.00; file 908,430.94 with 25,300.00 held, one
+person; October against September minus 19,669.06; the three reasons);
+HR waiting for a decision 4; salary file 63 lines and "No problems
+found"; James Whitfield's settlement AED 191,702.27, gratuity AED
+173,928.08, unused leave AED 17,774.19 and the gratuity working;
+variance by cause; CRM overview and pipeline figures; Marsa Fresh Foods
+facility; Q-S01; CRM templates; hiring budget figures; recruiting
+reports; the Executive dashboard; audit "Chain broken at entry 11";
+the "Compare old payroll" page (6 match, 6 differ).
+
+Not run on this pass (could not be reproduced here, or not walked):
+the opening film and its "Skip" (needs a graphics card; the sign-in page
+itself opened without one); the offline copy on the desktop (P5, not
+built or opened); downloads (salary file, PDFs, CSV) opened in another
+program; the phone layout; Arabic; step 3.4's optional conversion of a
+quotation to a customer; step 5.3's optional "Read a CV" and "Rank
+candidates"; clicking the weighted forecast figure in step 3.2. The
+repository's own end-to-end suites were not re-run for this change.
 
 ## What was and was not verified
 
-Verified on this branch by opening each screen and reading its text, and
-by running the automated checks for Purchase, Stock, CRM, Hiring,
-Insights, Payables, Ledger, Books, Reconciliation and Sales (27 of 28
-passed; the one failure, in a Hiring sign-off chain that this script
-does not use, is gap 11). Not verified: the opening film (needs a
-graphics card in the browser), the phone layout, Arabic text (the
-product itself says it has not been reviewed by a native speaker), and
-any download file opened in another program.
+Verified by serving the built web app of branch `claude/deal-kit-stage1`
+and clicking through every story with a browser script, reading each
+screen's text on 1 Dec 2026. Not verified: the items in the previous
+section, and any statement about how the product behaves outside this
+sample company.

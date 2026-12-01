@@ -62,6 +62,16 @@ land on the page when the words name an area, and give the rail (or
 
 ## G2. The books carry payroll only, and are empty until sign-off (A)
 
+**Stage-1 update (1 Dec 2026).** Partly changed. Before sign-off,
+Journals reads "posted 19" (demo opening journals OB-0001 to OB-0019:
+sales invoices and receipts, supplier bills, goods received not billed,
+the opening stock count, fixed assets) and the trial balance AED
+283,415.00; after sign-off "posted 20" and AED 1,222,095.94 over 26
+accounts (PR-0001 is AED 938,680.94). The evidence below is from the
+earlier build; do not quote its "empty" and "six-account" lines. Books,
+Journal export, Month-end close and Books integrity were not re-read on
+this pass.
+
 **Evidence.**
 - Before the pay run is signed off: Journals "Journals posted 0",
   Trial balance "Nothing here", Books "Nothing is posted yet", Journal
@@ -84,6 +94,13 @@ balance sheet show real figures.
 
 ## G3. Purchase starts empty (A)
 
+**Stage-1 update (1 Dec 2026).** Closed for the demo story. Purchase now
+opens with PO-0001 to PO-0003, REQ-0001 (ordered) and REQ-0002 (waiting
+for the Department head), GRN-0001 and GRN-0002, and bills PI-0001 to
+PI-0003; commitments AED 3,400.00 open. Appendix A is an optional live
+walk (new records REQ-0003, RFQ-0001, PO-0004). The evidence below is
+from the earlier build.
+
 **Evidence.** `#/purchase`: "Nothing has been raised yet. Start with a
 requisition." Requisitions, quotes, orders, goods received, bills to
 match, commitments and supplier performance all list nothing. The full
@@ -98,6 +115,13 @@ order, two receipts, a mismatched bill and a matched one handed to
 Payables) in the default demo story.
 
 ## G4. Bank reconciliation headline does not tie (B)
+
+**Stage-1 update (1 Dec 2026).** The headline now reads "Matched 31 of
+38" with "Payroll expected AED 1,125,858.21", "Bank shows AED
+1,057,493.21" and "Unexplained difference AED 68,440.00" (AED 15,000.00
+after "Accept all 5 proposals"); the page now sets out the make-up of
+"Payroll expected" (net pay, expense claims, the leaver's settlement).
+Keep the workaround. The evidence below is from the earlier build.
 
 **Evidence.** `#/pay-run/recon` after "Load and match": "Payroll
 expected AED 1,100,558.21", "Bank shows AED 1,032,193.21", "Unexplained
@@ -166,6 +190,12 @@ careers-only, and the dates are in the future.
 labelled Demo) and end its dates at the demo day.
 
 ## G9. Stock is thin; stale copy (B)
+
+**Stage-1 update (1 Dec 2026).** Changed: 31 items in four groups, Low
+stock and Counts hold records, stock valuation AED 12,120.00 agrees with
+the books. Transfers, Reservations, Count variances and the stale
+Low-stock copy were not re-read on this pass. The evidence below is from
+the earlier build.
 
 **Evidence.** Five office-supply items (AED 12,120.00 in total), one
 store. "Low stock: Nothing is low." Counts, Count variances, Transfers

@@ -70,26 +70,28 @@ still move.
 
 **Three screens to show.**
 1. Journals and Trial balance (`#/ledger/journals`, `#/ledger/trial`):
-   after the pay run is signed off, "Journals posted 1" and "Debits
-   equal credits, exactly" at AED 938,680.94.
+   after the pay run is signed off, "Journals posted 20" (PR-0001, AED
+   938,680.94, plus 19 demo opening journals) and "Debits equal credits,
+   exactly" at AED 1,222,095.94 over 26 accounts.
 2. Supplier bills and Supplier payments (`#/payables/bills`,
-   `#/payables/payments`): six bills, two paid, two booked (AED 4,725.00
-   and AED 12,600.00); batch PB-0001 AED 5,250.00 "Account statement
-   confirms".
+   `#/payables/payments`): six bills (two paid, two booked at AED
+   4,725.00 and AED 12,600.00, one declined, one draft); batch PB-0001
+   AED 5,250.00 "Account statement confirms".
 3. Bank reconciliation (`#/pay-run/recon`): "Load and match" gives
-   "30 of 37 matched, 6 exceptions"; "Accept all 5 proposals" leaves 1.
+   "Matched 31 of 38", "6 exceptions"; "Accept all 5 proposals" leaves 1.
 
 **Say.** "A different person signs every bill and every payment batch.
 Closed months stay closed; a late item posts to the next open month."
 **Do not say.** That the books are complete (in the demo the ledger
-carries payroll only); that anything is filed with, or accepted by, the
+carries the payroll journal and demo opening journals only); that anything is filed with, or accepted by, the
 tax authority (the VAT page says nothing is sent); that a bank feed is
 live (it reads "Not connected"); that e-invoicing is submitted (the
 page is a readiness check).
 
-**Status.** NEEDS SETUP: Journals, Trial balance, Books, Journal export
-and Month-end close are empty until the pay run is signed off. THIN
-after that: six accounts. Avoid Budget against actual and the VAT Box 1
+**Status.** On the stage-1 build the books hold 19 demo opening
+journals from the start (trial balance AED 283,415.00, 26 accounts after
+sign-off); the pay run journal PR-0001 joins them at sign-off. Other
+Books pages were not re-read on this pass. Avoid Budget against actual and the VAT Box 1
 figure (see gaps 5 and 6).
 
 ---
@@ -141,9 +143,10 @@ that does not match what arrived. Stock nobody can value. A price above
 the order slipping through.
 
 **Three screens to show.**
-1. Purchase orders (`#/purchase/orders`), PO-0001 with its sign-off
-   route and PDF, then Bills to match (`#/purchase/bills`): one bill
-   "Does not match: Price above the order", one handed to Payables.
+1. Purchase orders (`#/purchase/orders`), PO-0002 with its sign-off
+   route and PDF, then Bills to match (`#/purchase/bills`): PI-0003
+   "Does not match: Price above the order", PI-0002 "Matched", PI-0001
+   handed to Payables.
 2. Commitments and open orders (`#/purchase/commitments`): ordered,
    received, billed, open.
 3. Stock valuation (`#/stock/valuation`): "Value of stock AED
@@ -151,13 +154,16 @@ the order slipping through.
    (`#/stock/movements`) showing the journal each movement posted.
 
 **Say.** "Order, goods received, bill: all three must agree." **Do not
-say.** That stock is large or multi-site (five office items, one
-store). Do not open Low stock, Counts or Count variances (empty).
+say.** That stock is large (31 sample items, with a main store and a
+site store). Low stock and Counts now hold records (TON-K1 and NTB-A5;
+COUNT-1 and COUNT-2); Count variances was not re-read on this pass.
 
-**Status.** NEEDS SETUP: Purchase starts empty ("Nothing has been
-raised yet"); build the chain with Appendix A of the demo script
-before the meeting. Stock is THIN but solid. Stock pages still say
-"The purchase module is not part of this copy" (gap 9).
+**Status.** Purchase starts filled on the stage-1 build (three orders,
+two requisitions, two goods received notes, three bills to match);
+Appendix A of the demo script is an optional live walk. Whether the
+Low stock page still carries the "purchase module is not part of this
+copy" wording was not re-read on this pass (it now offers "Raise a
+purchase requisition").
 
 ---
 

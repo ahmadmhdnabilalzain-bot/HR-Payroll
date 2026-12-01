@@ -72,8 +72,9 @@ contents of downloaded files.
 7. **Navigation.** Because the first row of the search bar can land on
    the Reports list, the script tells the presenter to click the row
    with the page name (and gives addresses as backup). See gap 1.
-8. **Purchase.** Because it starts empty, the kit includes a 10-minute
-   prep (Appendix A) and a short live fallback. See gap 3.
+8. **Purchase.** On the stage-1 build Purchase starts filled; the kit
+   keeps Appendix A as an optional live walk (about 8 minutes). See
+   gap 3.
 9. **The sample is a bank.** The kit tells the presenter to say so in
    the first minute instead of hiding it. See gap 7.
 10. **Sign-off wording.** Where a route address contains the banned word
