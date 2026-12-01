@@ -1,8 +1,9 @@
 # B8 directory sync, chat notices and signature providers: closer report
 
-Branch: claude/b8-directory-channels. Last commit: 4918b27d. Status: NOT ready
-to merge. The unit suite and typecheck pass; the e2e, golden and shard gates
-have not been run.
+Status: NOT READY: e2e desktop and phone incomplete (directory-sync off-route
+test failed on desktop); switched and leak-bank-hidden shards, blank shards and
+golden hr/gm not run.
+Branch: claude/b8-directory-channels. Last commit: see git log.
 
 ## Features and switches (all OFF by default)
 
