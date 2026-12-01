@@ -86,6 +86,8 @@ export interface RunRecord {
   problems: LoggedProblem[];
   /** The seq of the failed run this run retries, when it is a retry. */
   retryOf?: number;
+  /** Set only by Send: the file went to the demo outbox. */
+  sent?: true;
 }
 
 export type ConnEvent = Base & (
@@ -215,8 +217,9 @@ export function whyNotRun(r: RunRecord): Why | null {
 
 // ---- the sent guard ----------------------------------------------------
 
-/** A journal file recorded as sent: a journal run that passed. */
-export const isSent = (r: Run): boolean => r.what === "journal" && r.ok;
+/** A journal file recorded as sent: a passing journal run that was sent. */
+export const isSent = (r: Run): boolean => r.what === "journal" && r.ok &&
+  r.sent === true;
 
 /** The demo outbox: every journal file sent, newest first. */
 export const outboxOf = (log: readonly ConnEvent[]): Run[] =>

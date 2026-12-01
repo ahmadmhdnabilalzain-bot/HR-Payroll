@@ -30,13 +30,23 @@ function refusal(say: Say, f: Failure): string {
 }
 
 /**
- * The journal export of one connector for a period. Preview makes the
- * file, reads it back and shows its lines and totals; it logs nothing.
+ * The journal file of one connector for a period. With the connectors
+ * switch off it is the base demo run, which logs the run. With it on, the
+ * preview and the send to the demo outbox.
+ */
+export function RunPanel(p: { info: ConnectorInfo }) {
+  const api = useConn();
+  return api.on ? <PreviewRun info={p.info} /> : <DemoRun info={p.info} />;
+}
+
+/**
+ * The preview of one connector's journal file for the period. Preview makes
+ * the file, reads it back and shows its lines and totals; it logs nothing.
  * Send puts the previewed file in the demo outbox and adds a log line.
  * The demo outbox is on this page only: no real system receives a file.
  * With amounts hidden nothing is made.
  */
-export function RunPanel(p: { info: ConnectorInfo }) {
+function PreviewRun(p: { info: ConnectorInfo }) {
   const { info } = p;
   const api = useConn();
   const say = useSay();
@@ -85,9 +95,9 @@ export function RunPanel(p: { info: ConnectorInfo }) {
       perJournal: made.perJournal, debit: made.debit,
       credit: made.credit, records: made.records, sample: made.sample });
   return (
-    <section className={l.card} aria-label={say("d.run")}>
-      <h2 className={l.h2}>{say("d.run")}</h2>
-      <p className={l.note}>{say("d.runLede")}</p>
+    <section className={l.card} aria-label={say("d.run.on")}>
+      <h2 className={l.h2}>{say("d.run.on")}</h2>
+      <p className={l.note}>{say("d.runLede.on")}</p>
       <div className={s.row}>
         <div className={l.field}>
           <label htmlFor="cn-from">{say("d.from")}</label>
@@ -112,7 +122,7 @@ export function RunPanel(p: { info: ConnectorInfo }) {
       <div className={l.acts}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={hidden || !dates} onClick={preview}>
-          {say("d.runBtn")}</button>
+          {say("d.runBtn.on")}</button>
         {made !== null && !hidden && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => downloadText(made.file, made.text,
@@ -127,7 +137,7 @@ export function RunPanel(p: { info: ConnectorInfo }) {
         <div role="status">
           <p className={l.note}>{sentBefore
             ? say("d.sent", { file: made.file, records: made.records })
-            : say("d.done", { file: made.file, records: made.records })}</p>
+            : say("d.done.on", { file: made.file, records: made.records })}</p>
           <h3 className={l.h2}>{say("d.lines")}</h3>
           <div className={s.scroll} role="region" tabIndex={0}
             aria-label={say("d.lines")}>
@@ -162,6 +172,92 @@ export function RunPanel(p: { info: ConnectorInfo }) {
           </dl>
           <p className={l.note}>{say("d.ties")}</p>
           <p className={l.note}>{say("d.booksTie")}</p>
+          <ExplainLink explanation={explain}>{say("x.link")}</ExplainLink>
+        </div>)}
+    </section>
+  );
+}
+
+/**
+ * The base demo run of the journal file (switch off): make it for the
+ * dates, read it back, check debits equal credits, log it. With amounts
+ * hidden no file is made (a file with amounts cannot be hidden once
+ * downloaded).
+ */
+function DemoRun(p: { info: ConnectorInfo }) {
+  const { info } = p;
+  const api = useConn();
+  const say = useSay();
+  const hidden = amountsHidden(api.s);
+  const [from, setFrom] = useState(`${RUN}-01`);
+  const [to, setTo] = useState(lastDayOf(RUN));
+  const [made, setMade] = useState<JournalRun | null>(null);
+  const [stop, setStop] = useState<Failure | null>(null);
+  const dates = from <= to;
+  const books = useMemo(() => api.journals.filter((j) => j.date >= from &&
+    j.date <= to), [api.journals, from, to]);
+  const run = (): void => {
+    const r = runJournals(info.id, books, from, to, api.conn, api.client);
+    if (!r.ok) {
+      setMade(null);
+      setStop(r);
+      return;
+    }
+    setStop(null);
+    setMade(r);
+    api.add(r.step);
+  };
+  const explain = made === null ? undefined : fileExplain(say,
+    { id: `${info.id}:${made.hash.slice(0, 12)}`, name: info.name,
+      perJournal: made.perJournal, debit: made.debit,
+      credit: made.credit, records: made.records, sample: made.sample });
+  return (
+    <section className={l.card} aria-label={say("d.run")}>
+      <h2 className={l.h2}>{say("d.run")}</h2>
+      <p className={l.note}>{say("d.runLede")}</p>
+      <div className={s.row}>
+        <div className={l.field}>
+          <label htmlFor="cn-from">{say("d.from")}</label>
+          <input id="cn-from" type="date" className={l.input} value={from}
+            onChange={(e) => setFrom(e.target.value)} />
+        </div>
+        <div className={l.field}>
+          <label htmlFor="cn-to">{say("d.to")}</label>
+          <input id="cn-to" type="date" className={l.input} value={to}
+            onChange={(e) => setTo(e.target.value)} />
+        </div>
+      </div>
+      {!dates && <p className={l.alert} role="alert">
+        {say("d.badDates")}</p>}
+      {hidden ? <p className={l.alert} role="alert">{say("d.hidden")}</p>
+        : dates && books.length === 0
+          ? <p className={l.note}>{say("d.sample")}</p> : null}
+      {!hidden && stop !== null && <p className={l.alert} role="alert">
+        {refusal(say, stop)}</p>}
+      <div className={l.acts}>
+        <button type="button" className={`${b.btn} ${b.primary}`}
+          disabled={hidden || !dates || !api.mayAct} onClick={run}>
+          {say("d.runBtn")}</button>
+        {made !== null && !hidden && (
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => downloadText(made.file, made.text,
+              "text/csv;charset=utf-8")}>{say("d.download")}</button>)}
+      </div>
+      {made !== null && !hidden && (
+        <div role="status">
+          <p className={l.note}>{say("d.done", { file: made.file,
+            records: made.records })}</p>
+          <h3 className={l.h2}>{say("d.result")}</h3>
+          <dl className={l.sums}>
+            <div><dt>{say("d.journals")}</dt><dd>{made.journals}</dd></div>
+            <div><dt>{say("d.records")}</dt><dd>{made.records}</dd></div>
+            <div><dt>{say("d.debits")}</dt>
+              <dd><Money value={fils(made.debit)} tween={false} /></dd></div>
+            <div><dt>{say("d.credits")}</dt>
+              <dd><Money value={fils(made.credit)} tween={false} /></dd>
+            </div>
+          </dl>
+          <p className={l.note}>{say("d.ties")}</p>
           <ExplainLink explanation={explain}>{say("x.link")}</ExplainLink>
         </div>)}
     </section>

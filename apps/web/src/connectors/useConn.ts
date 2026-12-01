@@ -18,17 +18,21 @@ export interface ConnApi extends LedgerApi {
   add(step: ConnStep): void;
   /** Sends a journal file to the demo outbox and logs it. */
   send(step: ConnStep): void;
+  /** The connectors switch. Off: the page is the base page. */
+  on: boolean;
 }
 
 /** The ledger plus the connector log, for the signed-in person. */
+export const useConnOn = (): boolean => useDemo().state.finOn.connectors;
+
 export function useConn(): ConnApi {
   const api = useLedger();
-  const { dispatch } = useDemo();
+  const { dispatch, state } = useDemo();
   const conn = api.s.connLog;
   const client = useMemo(() => mapOf(api.s.gexLog), [api.s.gexLog]);
   const journals = useMemo(() => exportJournalsOf(api.ledger),
     [api.ledger]);
-  return { ...api, conn, client, journals,
+  return { ...api, conn, client, journals, on: state.finOn.connectors,
     mayAct: (api.s.role === "hr" || api.s.role === "gm") && !api.s.readOnly,
     add: (step) => dispatch({ type: "conn-log",
       event: { ...step, by: api.me, on: api.today } as ConnDraftEvent }),

@@ -29,7 +29,7 @@ describe("finance feature switches", () => {
       filedrop: false, einvx: false });
     expect(FIN_SWITCH_INITIAL.finLog).toEqual([]);
     for (const id of FIN_FEATURES) expect(finOn(id)).toBe(false);
-    expect(finAreaOn("setup.connectors")).toBe(false);
+    expect(finAreaOn("setup.connectors")).toBe(true);
     expect(finAreaOn("filedrop.x")).toBe(false);
     expect(finAreaOn("einvx.x")).toBe(false);
   });

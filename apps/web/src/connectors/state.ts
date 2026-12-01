@@ -76,7 +76,8 @@ const whyNotAction = (log: readonly ConnEvent[], a: ConnAction): Why | null =>
 
 const eventOf = (a: ConnAction): ConnDraftEvent =>
   a.type === "conn-retry" ? { ...a.event, retryOf: a.of } as ConnDraftEvent
-    : a.event;
+    : a.type === "conn-send" ? { ...a.event, sent: true } as ConnDraftEvent
+      : a.event;
 
 export { CONN_INITIAL };
 

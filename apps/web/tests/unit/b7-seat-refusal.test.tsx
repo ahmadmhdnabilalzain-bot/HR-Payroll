@@ -97,12 +97,21 @@ describe("nav registry: the three pages are not listed for refused seats",
         }
       });
 
-    it("with the switches off, no seat reaches them, HR included", () => {
-      for (const role of [...ALLOWED, ...REFUSED]) {
-        for (const id of AREA_IDS) {
-          expect([role, id, isReachable(areaOf(id), role)])
-            .toEqual([role, id, false]);
+    it("with the switches off, no seat reaches the new pages, HR included",
+      () => {
+        const NEW = AREA_IDS.filter((id) => id !== "setup.connectors");
+        for (const role of [...ALLOWED, ...REFUSED]) {
+          for (const id of NEW) {
+            expect([role, id, isReachable(areaOf(id), role)])
+              .toEqual([role, id, false]);
+          }
         }
+      });
+
+    it("the connectors page is always there for HR and the GM only", () => {
+      for (const role of [...ALLOWED, ...REFUSED]) {
+        expect([role, isReachable(areaOf("setup.connectors"), role)])
+          .toEqual([role, ALLOWED.includes(role)]);
       }
     });
   });

@@ -37,6 +37,10 @@ const draft = (step: RunStep): ConnDraftEvent =>
 const add = (s: typeof CONN_INITIAL, step: RunStep) =>
   reduceConn(s, { type: "conn-log", event: draft(step) } as ConnAction);
 
+/** A journal file sent to the demo outbox (the switch on). */
+const send = (s: typeof CONN_INITIAL, step: RunStep) =>
+  reduceConn(s, { type: "conn-send", event: draft(step) } as ConnAction);
+
 const sentJournal = (id: ConnectorId) => {
   const r = runJournals(id, [], ...dates, [], client);
   if (!r.ok) throw new Error("run");
@@ -53,7 +57,7 @@ describe("the direction of a connector", () => {
   it("is read by the list page, not a literal", () => {
     const page = readFileSync(join(__dirname, "..", "..", "src",
       "connectors", "ListPage.tsx"), "utf8");
-    expect(page).toContain("c.dir.${c.direction}");
+    expect(page).toContain("directionWord(api.on, c.direction)");
     expect(page).not.toMatch(/say\("c\.dir\.both"\)/);
   });
 });
@@ -69,7 +73,7 @@ describe("the sent key", () => {
 describe("the sent guard", () => {
   it("refuses a journal file already sent, and writes nothing", () => {
     const r = sentJournal(first);
-    const s1 = add(CONN_INITIAL, r.step);
+    const s1 = send(CONN_INITIAL, r.step);
     expect(s1.connLog).toHaveLength(1);
     expect(whyNot(s1.connLog, draft(r.step))).toBe("already-sent");
     const s2 = add(s1, r.step);
@@ -78,7 +82,7 @@ describe("the sent guard", () => {
 
   it("allows the same file hash for another connector", () => {
     const r = sentJournal(first);
-    const s1 = add(CONN_INITIAL, r.step);
+    const s1 = send(CONN_INITIAL, r.step);
     expect(whyNot(s1.connLog, draft({ ...r.step, connector: second })))
       .toBeNull();
   });
@@ -127,7 +131,7 @@ describe("the retry of a failed run", () => {
 
   it("refuses a retry of a sent journal file as already-sent", () => {
     const r = sentJournal(first);
-    const s1 = add(CONN_INITIAL, r.step);
+    const s1 = send(CONN_INITIAL, r.step);
     expect(whyNotRetry(s1.connLog, 1, draft(r.step))).toBe("already-sent");
     expect(reduceConn(s1, { type: "conn-retry", of: 1,
       event: draft(r.step) })).toBe(s1);
@@ -158,15 +162,15 @@ describe("the reconciliation of the books", () => {
   const [n1, n2] = ids as [string, string];
 
   it("counts sent journals, lists the rest, once each", () => {
-    const log = add(CONN_INITIAL, sentJournal(first).step).connLog;
+    const log = send(CONN_INITIAL, sentJournal(first).step).connLog;
     const r = reconcile(log, [n1, n2, "SMP-9999", n1]);
     expect(r).toEqual({ sent: 2, notSent: ["SMP-9999"], sentTwice: [] });
     expect(Number.isInteger(r.sent)).toBe(true);
   });
 
   it("names a journal sent in two files", () => {
-    const s1 = add(CONN_INITIAL, sentJournal(first).step);
-    const s2 = add(s1, sentJournal(second).step);
+    const s1 = send(CONN_INITIAL, sentJournal(first).step);
+    const s2 = send(s1, sentJournal(second).step);
     const r = reconcile(s2.connLog, [n1, n2, "SMP-9999"]);
     expect(r).toEqual({ sent: 2, notSent: ["SMP-9999"],
       sentTwice: [n1, n2] });

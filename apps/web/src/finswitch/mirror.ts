@@ -17,21 +17,18 @@ export type FinOn = Record<FinFeature, boolean>;
 export const FIN_OFF: FinOn = { connectors: false, filedrop: false,
   einvx: false };
 
-/** Areas that belong to a feature but do not carry its id as a prefix. */
-const FEATURE_OF_AREA: Readonly<Record<string, FinFeature>> = {
-  "setup.connectors": "connectors",
-};
-
 let current: FinOn = { ...FIN_OFF };
 
 export function mirrorFin(on: FinOn): void {
   current = { ...on };
 }
 
-/** The feature an area belongs to, or null for an area that is not one. */
+/**
+ * The feature an area belongs to, or null for an area that is not one. The
+ * connectors page (setup.connectors) is not switched: it is always there,
+ * and its switch only shows the new parts of the page.
+ */
 export function featureOfArea(areaId: string): FinFeature | null {
-  const exact = FEATURE_OF_AREA[areaId];
-  if (exact !== undefined) return exact;
   if (areaId.startsWith("filedrop.")) return "filedrop";
   if (areaId.startsWith("einvx.")) return "einvx";
   return null;
