@@ -6910,3 +6910,17 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Perf: home first load about 2.9 MB compressed; CPU 4x slowdown 4.2 s against a
   4 s budget; code-splitting branch claude/stage2-perf is stage 2.
 - Corporate tax register is not tied to the ledger in stage 1.
+
+## 26. Stage 1 deployed and controller handover (1 Dec 2026)
+- Owner said deploy. Candidate ec5f6ed54 was pushed to the tracked branch
+  claude/quirky-wozniak-b7xkvr (fast-forward) and deployed by API as
+  dep-dc75f3s0916s73el1r1g at 05:13 UTC; status live. Live-address CSP and
+  route smoke (hr and gm, 17 routes each) passed with zero violations.
+  Rollback target stays 7744898 (dep-dc4ip27f3r2c73bhkt9g).
+- Not yet done: blueprint sync (adds CSP, Permissions-Policy, HSTS headers;
+  approved in principle, owner's last word was "just deploy") and the fuller
+  live smoke before the link is shared.
+- Owner asked for fixes to keep running and a second deploy when they are
+  done. Open: fix16-dead, fix17-uiconf, golden regeneration, quiet-machine
+  re-runs (see the handover).
+- Full working handover for the next account: docs/CONTROLLER-HANDOVER-2026-12-01.md.
