@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
-import { personFor } from "../../demo/time-off";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import s from "../../talentx/assess/assess.module.css";
 import { valueReport } from "./selectors";
+import { valuesScope } from "./scope";
 import { pick, W } from "./words";
 
 /**
@@ -22,12 +22,11 @@ export function ValuesReport() {
   const [from, setFrom] = useState(`${asOf.slice(0, 4)}-01-01`);
   const [to, setTo] = useState(asOf);
   const hrGm = state.role === "hr" || state.role === "gm";
-  const me = personFor(data, state.role);
   const managerOf = (id: string): string | null =>
     data.grades.reportsTo(id)?.manager?.employeeId ?? null;
   const bad = from === "" || to === "" || from > to;
   const rows = bad ? [] : valueReport(state, from, to, managerOf,
-    hrGm ? undefined : (id) => managerOf(id) === me);
+    valuesScope(data, state));
   const any = rows.some((r) => r.count > 0);
 
   return (
