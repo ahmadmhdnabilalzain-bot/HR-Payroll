@@ -1,0 +1,75 @@
+/* The mobile-code step: six boxes, 44px tap targets, one column. */
+.step {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 60ch;
+}
+
+.title {
+  font-size: var(--text-xl, 22px);
+  font-weight: 600;
+  margin: 0;
+}
+
+.lede,
+.muted {
+  color: var(--color-text-muted);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.boxes {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.box {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  text-align: center;
+  font: inherit;
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-control);
+}
+
+.box:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.demo {
+  border: 1px dashed var(--color-hairline);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-3);
+}
+
+.demoHead {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+
+.code {
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-1) 0 0;
+}
