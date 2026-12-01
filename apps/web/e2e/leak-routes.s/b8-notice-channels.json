@@ -1,0 +1,58 @@
+{
+ "hr": [
+  "#/notice-channels/log",
+  "#/notice-channels"
+ ],
+ "gm": [
+  "#/notice-channels/log",
+  "#/notice-channels"
+ ],
+ "manager": [
+  "#/notice-channels"
+ ],
+ "employee": [
+  "#/notice-channels"
+ ],
+ "it": [
+  "#/notice-channels"
+ ],
+ "finance_officer": [
+  "#/notice-channels"
+ ],
+ "accountant": [
+  "#/notice-channels"
+ ],
+ "pro_coordinator": [
+  "#/notice-channels"
+ ],
+ "office_admin": [
+  "#/notice-channels"
+ ],
+ "compliance_officer": [
+  "#/notice-channels"
+ ],
+ "fleet_manager": [
+  "#/notice-channels"
+ ],
+ "recruiter": [
+  "#/notice-channels"
+ ],
+ "branch_manager": [
+  "#/notice-channels"
+ ],
+ "auditor_readonly": [
+  "#/notice-channels"
+ ],
+ "sales_manager": [
+  "#/notice-channels"
+ ],
+ "sales_rep": [
+  "#/notice-channels"
+ ],
+ "service_manager": [
+  "#/notice-channels"
+ ],
+ "service_agent": [
+  "#/notice-channels"
+ ]
+}

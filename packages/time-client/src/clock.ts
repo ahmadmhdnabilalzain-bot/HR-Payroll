@@ -250,3 +250,7 @@ export function photoLabel(time: string, site: string,
   deviceTime: boolean): string {
   return `${time}${deviceTime ? " (device time)" : ""} | ${site}`;
 }
+
+// Pure location-trail and streak rules, re-exported for the web app.
+export * from "./location-trail";
+export * from "./streaks";

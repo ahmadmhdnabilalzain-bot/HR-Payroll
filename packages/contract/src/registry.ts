@@ -27,6 +27,7 @@ import { PRO_SCHEMAS } from "./registry-pro";
 import { PURCHASE_SCHEMAS } from "./registry-purchase";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import { DEVICE_SCHEMAS } from "./registry-time-devices";
+import { READER_SCHEMAS } from "./registry-time-reader";
 import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
@@ -96,6 +97,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...PAY_LEAVER_SCHEMAS,
   ...TENANT_SCHEMAS,
   ...DEVICE_SCHEMAS,
+  ...READER_SCHEMAS,
   ...MONITOR_SCHEMAS,
   ...WARNING_SCHEMAS,
   ...BI_SCHEMAS,

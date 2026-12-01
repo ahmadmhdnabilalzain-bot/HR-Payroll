@@ -217,6 +217,9 @@ importers:
       '@payroll/tenant':
         specifier: workspace:*
         version: link:../tenant
+      '@payroll/time-client':
+        specifier: workspace:*
+        version: link:../time-client
       '@payroll/wps':
         specifier: workspace:*
         version: link:../wps

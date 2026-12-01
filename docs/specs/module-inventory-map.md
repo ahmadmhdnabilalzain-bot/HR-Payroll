@@ -64,6 +64,11 @@ owns a state slice.
 | `monitor` | monitor | - | all | same | - | yes |
 | `intranet` | intranet | - | all | same | - | yes |
 | `devices` | devices | - | all | same | - | yes |
+| `readersync` | readersync | - | all | readers | - | yes |
+| `locationtrail` | locationtrail | - | hr, gm | trail | - | yes |
+| `mileage` | mileage | - | hr, gm | mileage | - | yes |
+| `streaks` | streaks | - | hr, gm | streaks | - | yes |
+| `b6-switches` | b6 | - | hr, gm | b6 | - | - |
 | `dataimport` | dataimport | - | all | dimport | - | yes |
 | `calsync` | calsync | - | all | same | - | yes |
 | `docgaps` | docgaps | - | all | same | - | yes |
@@ -73,6 +78,9 @@ owns a state slice.
 | `notify-cards` | notify/cards | - | all | same | - | yes |
 | `notify-email` | notify/email | - | all | same | - | yes |
 | `sso` | sso | - | all | same | - | yes |
+| `directory-sync` | directory-sync | - | all | directory-sync | - | yes |
+| `notice-channels` | notice-channels | - | all | notice-channels | - | yes |
+| `esign-provider` | esign-provider | - | all | esign-provider | - | yes |
 | `workflow` | workflow | - | all | same | - | yes |
 | `reports-builder` | reports/builder | - | all | - | - | yes |
 | `benchmarks` | benchmarks | - | all | same | - | yes |

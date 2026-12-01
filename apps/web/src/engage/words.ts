@@ -175,6 +175,8 @@ export const EN = {
   "gv.nocash": "No cash value: leave out amounts, prices, rewards and " +
     "points. {n} of {max} characters.",
   "gv.send": "Post my thanks",
+  "gv.points": "Points to give ({n} left this month)",
+  "gv.noPoints": "None",
   "pf.title": "Recognition",
   "pf.none": "No recognition yet.",
   "pf.from": "From {name}, for {cat}, {date}",
@@ -368,6 +370,8 @@ export const AR: Record<WordKey, string> = {
   "gv.nocash": "لا قيمة نقدية: دون مبالغ أو أسعار أو مكافآت أو نقاط. " +
     "{n} من {max} حرفًا.",
   "gv.send": "انشر شكري",
+  "gv.points": "نقاط للعطاء ({n} متبقية هذا الشهر)",
+  "gv.noPoints": "بلا",
   "pf.title": "التقدير",
   "pf.none": "لا تقدير بعد.",
   "pf.from": "من {name}، على {cat}، {date}",

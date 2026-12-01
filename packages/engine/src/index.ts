@@ -93,9 +93,13 @@ export * from "./staffing";
 export * from "./partleave";
 export * from "./calsync";
 export * from "./exppolicy";
+export * from "./mileage";
 export * from "./airticket";
 export * from "./bulk";
 export * from "./messaging";
+export * from "./directory/index";
+export * from "./esign-provider";
+export * from "./notices";
 export * from "./privacy/anonymise";
 
 export * from "./warnings";

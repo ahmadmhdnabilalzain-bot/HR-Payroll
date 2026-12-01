@@ -7,7 +7,10 @@
     ".": "./src/index.ts",
     "./clock": "./src/clock.ts",
     "./agent": "./src/agent.ts",
-    "./devices": "./src/devices/index.ts"
+    "./devices": "./src/devices/index.ts",
+    "./location-trail": "./src/location-trail/index.ts",
+    "./streaks": "./src/streaks/index.ts",
+    "./reader": "./src/reader/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

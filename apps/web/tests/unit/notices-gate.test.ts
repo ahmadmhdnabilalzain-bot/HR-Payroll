@@ -41,7 +41,8 @@ describe("matrix, digest and chat blocks are gated", () => {
 
 describe("mailbox row set", () => {
   // The pre-branch rule: delivered mail, HR and GM see all, others own.
-  const pre = (log: { state: string; employeeId: string }[], all: boolean,
+  const pre = (log: { state: string; employeeId: string; reason: string }[],
+    all: boolean,
     me: string) => log.filter((e) => e.state === "delivered" &&
       (all || e.employeeId === me));
   const log = [
