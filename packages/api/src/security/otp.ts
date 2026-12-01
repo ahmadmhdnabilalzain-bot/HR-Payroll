@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
  * One-time codes for the mobile-code sign-in step. Pure: the clock is
@@ -24,6 +24,14 @@ const CODE_SPACE = 10 ** CODE_DIGITS;
 
 /** A uniform number in [0, 1). Injected so tests can fix it. */
 export type Random = () => number;
+
+/**
+ * The production source: 48 bits from the OS CSPRNG, scaled to [0, 1).
+ * 2^48 is exact in a double, so every value is uniform and < 1. Callers
+ * must not pass a non-cryptographic source (Math.random) in production.
+ */
+export const cryptoRandom: Random = () =>
+  randomBytes(6).readUIntBE(0, 6) / 2 ** 48;
 
 /** What is stored. No field holds the code. */
 export interface Challenge {
@@ -91,7 +99,10 @@ export function sameDigest(a: string, b: string): boolean {
  * A new challenge. The code is drawn first, then the id and the salt.
  * Callers send `code` by text message and keep only `challenge`.
  */
-export function issueCode(now: number, random: Random): IssuedCode {
+export function issueCode(
+  now: number,
+  random: Random = cryptoRandom,
+): IssuedCode {
   const code = codeFrom(random);
   const id = bytesFrom(random, ID_BYTES).toString("base64url");
   const salt = bytesFrom(random, SALT_BYTES).toString("hex");
