@@ -243,11 +243,22 @@ describe("the route list the leak scan walks", () => {
             JSON.stringify(p, null, 1) + "\n");
         }
       }
+      // The pay-extras file (acct-split and bank status) is derived from
+      // module switches this walk cannot turn on; it is checked below.
+      const PAY_EXTRAS = "pay-extras";
       expect(readdirSync(ON_DIR).sort())
-        .toEqual(Object.keys(parts).map((m) => `${m}.json`).sort());
+        .toEqual([...Object.keys(parts), PAY_EXTRAS]
+          .map((m) => `${m}.json`).sort());
       for (const [m, p] of Object.entries(parts)) {
         expect(JSON.parse(readFileSync(resolve(ON_DIR, `${m}.json`),
           "utf8"))).toEqual(p);
+      }
+      const pay = JSON.parse(readFileSync(resolve(ON_DIR,
+        `${PAY_EXTRAS}.json`), "utf8")) as Record<string, string[]>;
+      for (const list of Object.values(pay)) {
+        for (const h of list) {
+          expect(/^#\/(acct-split|bankchan\/status)/.test(h)).toBe(true);
+        }
       }
       // The development plans must be walked with their switch on.
       expect(Object.keys(parts)).toContain("talentx-devplan");
