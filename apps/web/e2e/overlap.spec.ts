@@ -83,7 +83,10 @@ test.describe("controls keep clear of each other", () => {
             if (only !== "" && !route.includes(only)) continue;
             await page.evaluate((r) => { location.hash = r; }, route);
             await expect(page.locator("main").first()).toBeAttached();
+            // Rows animate in (listMotion); measure them at rest only.
             await page.waitForTimeout(SETTLE_MS);
+            await page.evaluate(() => Promise.allSettled(
+              document.getAnimations().map((a) => a.finished)));
             const found = await page.evaluate(scan);
             if (found.length === 0) continue;
             const n = (g: string, k: string) => found.filter((f) =>
