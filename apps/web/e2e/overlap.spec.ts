@@ -85,8 +85,15 @@ test.describe("controls keep clear of each other", () => {
             await expect(page.locator("main").first()).toBeAttached();
             // Rows animate in (listMotion); measure them at rest only.
             await page.waitForTimeout(SETTLE_MS);
-            await page.evaluate(() => Promise.allSettled(
-              document.getAnimations().map((a) => a.finished)));
+            // Only finite animations, and never for longer than 1 s (an
+            // infinite one never finishes).
+            await page.evaluate(() => Promise.race([
+              Promise.allSettled(document.getAnimations()
+                .filter((a) => a.effect?.getComputedTiming().iterations !==
+                  Infinity)
+                .map((a) => a.finished)),
+              new Promise((done) => setTimeout(done, 1000)),
+            ]));
             const found = await page.evaluate(scan);
             if (found.length === 0) continue;
             const n = (g: string, k: string) => found.filter((f) =>
