@@ -89,7 +89,7 @@ test("step-up: maker cannot sign, the checker needs the second device",
     await form.getByRole("button", { name: "Fill a sample account" }).click();
     await form.getByLabel("Reason").fill("The employee changed bank.");
     await form.getByRole("button", { name: "Raise the request" }).click();
-    await expect(page.getByText("Request raised. The other approver is " +
+    await expect(page.getByText("Request raised. The other signer is " +
       "next.")).toBeVisible();
     // The maker has no Sign off.
     await expect(page.getByRole("button", { name: "Sign off" }))
@@ -202,7 +202,7 @@ test("latency hides small groups and the totals that would give them away",
       name: "Sign-off speed" })).toBeVisible();
     await expect(page.getByText(/Fewer than 5/).first()).toBeVisible();
     await expect(page.getByText("Not shown").first()).toBeVisible();
-    await page.getByRole("button", { name: "By approver role" }).click();
+    await page.getByRole("button", { name: "By signer role" }).click();
     await expect(page.getByRole("rowheader", { name: "General manager" }))
       .toBeVisible();
     // Nobody is named.
