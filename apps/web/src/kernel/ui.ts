@@ -24,6 +24,13 @@ export interface UiDef {
   views?: () => Partial<Record<Section, ComponentType<ViewProps>>>;
   /** A panel per item fix kind the module owns. */
   fixes?: () => FixPanels;
+  /**
+   * The page a deep link shows when the route guard (nav/registry.ts
+   * `mayOpen`) refuses the seat, per section. A module gives one when its
+   * own words say why the seat is refused; a section with none shows the
+   * shared "This page is for ..." page.
+   */
+  refusals?: () => Partial<Record<Section, ComponentType<ViewProps>>>;
 }
 
 export function defineUi<const U extends UiDef>(u: U): U {
@@ -36,13 +43,32 @@ const FILES = import.meta.glob<{ default?: UiDef }>("../**/module.ui.tsx",
 export interface Ui {
   views(): Partial<Record<Section, ComponentType<ViewProps>>>;
   fixes(): Readonly<Record<string, (f: never) => ReactNode>>;
+  refusals(): Partial<Record<Section, ComponentType<ViewProps>>>;
 }
 
 export function buildUi(defs: readonly UiDef[]): Ui {
   let views: Partial<Record<Section, ComponentType<ViewProps>>> | null =
     null;
   let fixes: Record<string, (f: never) => ReactNode> | null = null;
+  let refusals: Partial<Record<Section, ComponentType<ViewProps>>> | null =
+    null;
   return {
+    refusals() {
+      if (refusals === null) {
+        refusals = {};
+        const from = new Map<string, string>();
+        for (const d of defs) {
+          for (const [k, v] of Object.entries(d.refusals?.() ?? {})) {
+            const was = from.get(k);
+            if (was !== undefined) throw new Error(`refusal page "${k}" ` +
+              `is registered by both ${was} and ${d.id}`);
+            from.set(k, d.id);
+            (refusals as Record<string, unknown>)[k] = v;
+          }
+        }
+      }
+      return refusals;
+    },
     views() {
       if (views === null) {
         views = {};
