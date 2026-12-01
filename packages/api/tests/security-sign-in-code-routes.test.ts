@@ -136,6 +136,24 @@ describe("checking a code", () => {
     }
   });
 
+  it("a made-up handle for this company is audited as a wrong code, " +
+    "with no handle or code kept", async () => {
+    const ctx = await makeApp();
+    const { s } = await company(ctx, "verify-audit-co");
+    const { code } = await seedSignInChallenge(ctx, s.companyId, PERSON);
+    const made = signInHandle(ctx.deps.keyring, s.companyId,
+      "AAAAAAAAAAAAAAAAAAAAAA");
+    const r = await verify(ctx, made, code);
+    expect(r.status).toBe(400);
+    const rows = (await auditRows(ctx, s.companyId)).filter((x) =>
+      x.action === "security.sign-in-code-verify-refused");
+    expect(rows).toEqual([{ action: "security.sign-in-code-verify-refused",
+      data: { errorCode: "SMS_CODE_WRONG" } }]);
+    const kept = JSON.stringify(rows);
+    expect(kept).not.toContain(made);
+    expect(kept).not.toContain(code);
+  });
+
   it("a challenge issued to one person is not checked for another",
     async () => {
     const ctx = await makeApp();
@@ -335,6 +353,25 @@ describe("checking a code under a row lock", () => {
     const b = await verify(ctx, handle, wrong);
     expect(b.body.error.detail).toEqual({ attemptsLeft: "3" });
   });
+});
+
+describe("setting a phone for someone outside the company", () => {
+  it("is 404 NOT_FOUND, and the refusal is audited with its code only",
+    async () => {
+      const ctx = await makeApp();
+      const { s, it } = await company(ctx, "phone-miss-co");
+      const phone = "+971501000701";
+      const r = await call(ctx.app, it.token, s.companyId, "PUT",
+        `/v1/security/sign-in-phones/${OTHER_PERSON}`, { phone });
+      expect(r.status, r.text).toBe(404);
+      expect(r.body.error.code).toBe("NOT_FOUND");
+      expect(r.text).not.toContain(phone);
+      const rows = (await auditRows(ctx, s.companyId)).filter((x) =>
+        x.action === "security.sign-in-phone-refused");
+      expect(rows).toEqual([{ action: "security.sign-in-phone-refused",
+        data: { errorCode: "NOT_FOUND" } }]);
+      expect(JSON.stringify(rows)).not.toContain(phone);
+    });
 });
 
 describe("sending a code to a phone on file", () => {

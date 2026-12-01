@@ -35,6 +35,8 @@ const SENT = "security.sign-in-code-sent";
 const VERIFIED = "security.sign-in-code-verified";
 const SETTING = "security.sign-in-code-setting";
 const PHONE_SET = "security.sign-in-phone-set";
+const PHONE_REFUSED = "security.sign-in-phone-refused";
+const VERIFY_REFUSED = "security.sign-in-code-verify-refused";
 
 /**
  * The demo connector for sign-in texts. Nothing leaves the process: each
@@ -192,6 +194,15 @@ async function verifyCode(ctx: ReqCtx<SmsCodeVerifyRequest>) {
     // An unknown handle (a refused send's, or a made-up one) is wrong; it
     // has no person, so there is nothing to audit against.
     if (stored === undefined) {
+      // A refused send for no account seals a made-up company, which has
+      // no row: only a real company can be audited (company_id is a key).
+      const real = await tx.query("SELECT 1 FROM companies WHERE id = $1",
+        [companyId]);
+      if (real.length > 0) {
+        await hrAudit(tx, { companyId, at, actorUserId: null,
+          action: VERIFY_REFUSED, entityType: "sign-in-code",
+          entityId: null, data: { errorCode: "SMS_CODE_WRONG" } });
+      }
       const wrong: VerifyOutcome = { ok: false, code: "SMS_CODE_WRONG",
         attemptsLeft: 0 };
       return wrong;
@@ -220,7 +231,13 @@ async function putPhone(ctx: ReqCtx<SignInPhoneBody, unknown,
     `SELECT 1 FROM memberships
      WHERE company_id = $1 AND user_id = $2 AND revoked_at IS NULL`,
     [companyId, userId]);
-  if (member.length === 0) throw new ApiError("NOT_FOUND");
+  if (member.length === 0) {
+    // The entity is a uuid column: a non-uuid id is audited on the company.
+    await auditFor(ctx, "sign-in-phone", PHONE_REFUSED,
+      UUID.test(userId) ? userId : companyId,
+      { errorCode: "NOT_FOUND" });
+    return new Refuse(new ApiError("NOT_FOUND"));
+  }
   const sealed = ctx.deps.keyring.encryptGlobal(
     phoneAad(companyId, userId), ctx.body.phone);
   await ctx.tx.query(

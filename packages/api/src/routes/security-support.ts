@@ -7,7 +7,7 @@ import type {
   SupportSeatList,
 } from "@payroll/contract";
 import type { AppDeps } from "../deps";
-import { register, type App, type ReqCtx } from "../http/context";
+import { register, Refuse, type App, type ReqCtx } from "../http/context";
 import { auditFor } from "../audit/hr-audit";
 import { ApiError } from "../http/errors";
 import { UUID } from "../db/tenant";
@@ -52,8 +52,12 @@ async function grantSeat(ctx: Ctx<SupportSeatGrant>): Promise<SupportSeat> {
   const r = grantSupportSeat(ws.store, { ...ctx.body, id,
     grantedBy: ctx.user!.id }, nowMs(ctx));
   if (!r.ok) {
-    throw new ApiError("VALIDATION_FAILED", undefined,
-      { fields: [r.problem === "ID_TAKEN" ? "id" : "body"] });
+    // A refusal commits (Refuse, not a throw), so its audit row lands.
+    await auditFor(ctx, "support-seat",
+      "security.support-seat-grant-refused", companyId,
+      { errorCode: "VALIDATION_FAILED" });
+    return new Refuse(new ApiError("VALIDATION_FAILED", undefined,
+      { fields: [r.problem === "ID_TAKEN" ? "id" : "body"] }));
   }
   await ws.flush(ctx.tx, companyId);
   await auditFor(ctx, "support-seat", "support.seat-granted", r.seat.id);
@@ -66,7 +70,12 @@ async function revokeSeat(ctx: Ctx<unknown, Id>): Promise<SupportSeat> {
     true);
   const r = revokeSupportSeat(ws.store, ctx.params.id, nowMs(ctx),
     ctx.user!.id);
-  if (!r.ok) throw new ApiError("NOT_FOUND");
+  if (!r.ok) {
+    await auditFor(ctx, "support-seat",
+      "security.support-seat-revoke-refused", companyId,
+      { errorCode: "NOT_FOUND" });
+    return new Refuse(new ApiError("NOT_FOUND"));
+  }
   await ws.flush(ctx.tx, companyId);
   await auditFor(ctx, "support-seat", "support.seat-revoked", r.seat.id);
   return r.seat;

@@ -85,6 +85,11 @@ describe("grant", () => {
       const again = await grant(w, ["setup-read"]);
       expect(again.status).toBe(400);
       expect(again.body.error.code).toBe("VALIDATION_FAILED");
+      const refused = await w.q<{ data: unknown }>(
+        "SELECT data FROM audit_events WHERE company_id = $1 " +
+        "AND action = 'security.support-seat-grant-refused'");
+      expect(refused.map((x) => x.data)).toEqual([
+        { errorCode: "VALIDATION_FAILED" }]);
       const list = await req(w.app, w.owner, w.c, "listSupportSeats");
       expect(list.body.seats).toHaveLength(1);
       expect(list.body.seats[0].scopes).toEqual(["reports-read"]);
@@ -187,6 +192,11 @@ describe("attempts", () => {
       { id: "no-such-seat" });
     expect(r.status).toBe(404);
     expect(r.body.error.code).toBe("NOT_FOUND");
+    const refused = await w.q<{ data: unknown }>(
+      "SELECT data FROM audit_events WHERE company_id = $1 " +
+      "AND action = 'security.support-seat-revoke-refused'");
+    expect(refused.map((x) => x.data)).toEqual([
+      { errorCode: "NOT_FOUND" }]);
   });
 });
 
