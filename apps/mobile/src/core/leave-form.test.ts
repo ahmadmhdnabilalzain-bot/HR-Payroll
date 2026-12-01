@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { isIsoDate, validateLeave } from "./leave-form";
+import {
+  isIsoDate, isOverBalance, requestDays, validateLeave,
+} from "./leave-form";
 import { minuteText } from "./minute-text";
 
 const ok = { typeId: "annual", startDate: "2026-12-01",
@@ -27,6 +29,29 @@ describe("validateLeave", () => {
       .toEqual(["end"]);
     expect(validateLeave({ ...ok, endDate: "2026-11-30" }))
       .toEqual(["order"]);
+  });
+});
+
+describe("requestDays", () => {
+  it("counts both ends, across months and leap days", () => {
+    expect(requestDays("2026-12-01", "2026-12-01")).toBe(1);
+    expect(requestDays("2026-12-01", "2026-12-03")).toBe(3);
+    expect(requestDays("2026-11-29", "2026-12-02")).toBe(4);
+    expect(requestDays("2028-02-28", "2028-03-01")).toBe(3);
+  });
+  it("is null until the range is valid", () => {
+    expect(requestDays("", "2026-12-03")).toBeNull();
+    expect(requestDays("2026-12-03", "2026-12-01")).toBeNull();
+    expect(requestDays("2026-02-30", "2026-03-01")).toBeNull();
+  });
+});
+
+describe("isOverBalance", () => {
+  it("warns only when the request is more than the balance", () => {
+    expect(isOverBalance(5, 4.5)).toBe(true);
+    expect(isOverBalance(4.5, 4.5)).toBe(false);
+    expect(isOverBalance(null, 2)).toBe(false);
+    expect(isOverBalance(2, null)).toBe(false);
   });
 });
 

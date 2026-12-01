@@ -16,6 +16,8 @@ export interface ScreenProps {
   headerEnd?: ReactNode;
   /** False for screens that scroll their own list. */
   scroll?: boolean;
+  /** Content below the scroll area, inside the safe area (a tab bar). */
+  bottom?: ReactNode;
   children: ReactNode;
 }
 
@@ -47,6 +49,7 @@ export function Screen(p: ScreenProps) {
       ) : (
         <ScrollView contentContainerStyle={inner}>{p.children}</ScrollView>
       )}
+      {p.bottom}
     </SafeAreaView>
   );
 }

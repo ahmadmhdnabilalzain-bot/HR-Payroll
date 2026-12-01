@@ -1,3 +1,4 @@
+import { daysBetween } from "@payroll/engine";
 import type { LeaveRequestInput } from "./views";
 
 export type LeaveFormError = "type" | "start" | "end" | "order";
@@ -33,4 +34,19 @@ export function validateLeave(
     errors.push("order");
   }
   return errors;
+}
+
+/**
+ * Calendar days from the first to the last, both counted: a display
+ * figure only. Null when the dates are not a valid range yet.
+ */
+export function requestDays(start: string, end: string): number | null {
+  if (!isIsoDate(start) || !isIsoDate(end) || end < start) return null;
+  return daysBetween(start, end) + 1;
+}
+
+/** True when the request is more than the balance left (display only). */
+export function isOverBalance(days: number | null,
+  available: number | null): boolean {
+  return days !== null && available !== null && days > available;
 }
