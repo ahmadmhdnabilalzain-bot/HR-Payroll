@@ -1,5 +1,8 @@
 import { defineUi } from "../../kernel/ui";
-import { Switches } from "./Switches";
+import { lazyNamed } from "../../kernel/lazy";
+
+const Switches = lazyNamed(
+  () => import("./Switches"), "Switches");
 
 export default defineUi({
   id: "talentx-switch",

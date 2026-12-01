@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { BankChannelView } from "./BankChannelView";
+import { lazyNamed } from "../kernel/lazy";
+
+const BankChannelView = lazyNamed(
+  () => import("./BankChannelView"), "BankChannelView");
 
 export default defineUi({
   id: "bankchan",

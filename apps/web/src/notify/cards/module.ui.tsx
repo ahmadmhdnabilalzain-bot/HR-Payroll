@@ -1,5 +1,8 @@
 import { defineUi } from "../../kernel/ui";
-import { ChatCards } from "./ChatCards";
+import { lazyNamed } from "../../kernel/lazy";
+
+const ChatCards = lazyNamed(
+  () => import("./ChatCards"), "ChatCards");
 
 export default defineUi({
   id: "notify-cards",

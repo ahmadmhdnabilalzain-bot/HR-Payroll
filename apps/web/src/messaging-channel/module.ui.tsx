@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { MessagingView } from "./MessagingView";
+import { lazyNamed } from "../kernel/lazy";
+
+const MessagingView = lazyNamed(
+  () => import("./MessagingView"), "MessagingView");
 
 export default defineUi({
   id: "messaging-channel",

@@ -134,18 +134,21 @@ export function App() {
   );
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
-    return Portal === undefined ? null : <Portal rest={route.rest} />;
+    return Portal === undefined ? null : <Suspense fallback={null}>
+      <Portal rest={route.rest} /></Suspense>;
   }
   // The career page opens to anyone, signed in or not (src/postings).
   if (route.section === "careers" && route.unknown !== true) {
     const Careers = VIEWS.careers;
-    return Careers === undefined ? null : <Careers rest={route.rest} />;
+    return Careers === undefined ? null : <Suspense fallback={null}>
+      <Careers rest={route.rest} /></Suspense>;
   }
   // The concerns page, the leaver's survey and a data room link open
   // outside the shell (src/intel/people/parts.tsx): no sign-in, no bar.
   if (route.section === "intel" && isOutside(route.rest)) {
     const Page = VIEWS.intel;
-    return Page === undefined ? null : <Page rest={route.rest} />;
+    return Page === undefined ? null : <Suspense fallback={null}>
+      <Page rest={route.rest} /></Suspense>;
   }
   if (!state.signedIn && !atWelcome) {
     return <SignIn onSignedIn={signedIn} />;
@@ -189,7 +192,8 @@ export function App() {
               <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
                 {route.unknown === true ? <Outside key="missing" missing /> : <>
                   {allowed && <GroupTabs route={route} />}
-                  {allowed ? <View key={shown} rest={route.rest} />
+                  {allowed ? <Suspense fallback={null}>
+                    <View key={shown} rest={route.rest} /></Suspense>
                   : <Outside key={`outside-${shown}`} />}
                 </>}
               </RouteBoundary>

@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { SecondStepPage } from "./SecondStepPage";
+import { lazyNamed } from "../kernel/lazy";
+
+const SecondStepPage = lazyNamed(
+  () => import("./SecondStepPage"), "SecondStepPage");
 
 export default defineUi({
   id: "second-step",

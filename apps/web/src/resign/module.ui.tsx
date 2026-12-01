@@ -2,7 +2,10 @@ import { useDemo } from "../demo/state";
 import { defineUi } from "../kernel/ui";
 import { Decide } from "./Decide";
 import { rowsOf } from "./model";
-import { ResignView } from "./ResignView";
+import { lazyNamed } from "../kernel/lazy";
+
+const ResignView = lazyNamed(
+  () => import("./ResignView"), "ResignView");
 
 /** The decision, in place, on the item page. */
 function ResignFix(p: { id: string }) {

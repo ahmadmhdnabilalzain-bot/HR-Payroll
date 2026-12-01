@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { LeaveAdvView } from "./LeaveAdvView";
+import { lazyNamed } from "../kernel/lazy";
+
+const LeaveAdvView = lazyNamed(
+  () => import("./LeaveAdvView"), "LeaveAdvView");
 
 export default defineUi({
   id: "leaveadv",

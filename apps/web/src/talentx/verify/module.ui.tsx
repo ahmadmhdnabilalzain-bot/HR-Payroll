@@ -1,5 +1,8 @@
 import { defineUi } from "../../kernel/ui";
-import { VerifyView } from "./VerifyView";
+import { lazyNamed } from "../../kernel/lazy";
+
+const VerifyView = lazyNamed(
+  () => import("./VerifyView"), "VerifyView");
 
 export default defineUi({
   id: "talentx-verify",

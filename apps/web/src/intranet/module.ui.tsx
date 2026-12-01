@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { IntranetView } from "./IntranetView";
+import { lazyNamed } from "../kernel/lazy";
+
+const IntranetView = lazyNamed(
+  () => import("./IntranetView"), "IntranetView");
 
 export default defineUi({
   id: "intranet",

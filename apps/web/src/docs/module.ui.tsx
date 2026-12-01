@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { DocPage } from "./DocPage";
+import { lazyNamed } from "../kernel/lazy";
+
+const DocPage = lazyNamed(
+  () => import("./DocPage"), "DocPage");
 
 export default defineUi({
   id: "docs",

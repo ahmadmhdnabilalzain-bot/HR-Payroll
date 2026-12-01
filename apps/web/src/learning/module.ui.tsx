@@ -1,6 +1,9 @@
 import { defineUi } from "../kernel/ui";
 import { LearningFix } from "./ItemFix";
-import { LearningView } from "./LearningView";
+import { lazyNamed } from "../kernel/lazy";
+
+const LearningView = lazyNamed(
+  () => import("./LearningView"), "LearningView");
 
 export default defineUi({
   id: "learning",

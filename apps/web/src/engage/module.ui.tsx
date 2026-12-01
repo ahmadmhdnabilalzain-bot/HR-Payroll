@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { EngageView } from "./EngageView";
+import { lazyNamed } from "../kernel/lazy";
+
+const EngageView = lazyNamed(
+  () => import("./EngageView"), "EngageView");
 
 export default defineUi({
   id: "engage",

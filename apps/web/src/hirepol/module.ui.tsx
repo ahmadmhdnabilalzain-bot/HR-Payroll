@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { HirePolView } from "./HirePolView";
+import { lazyNamed } from "../kernel/lazy";
+
+const HirePolView = lazyNamed(
+  () => import("./HirePolView"), "HirePolView");
 
 export default defineUi({
   id: "hirepol",

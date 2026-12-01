@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { WfhAgentView } from "./WfhAgentView";
+import { lazyNamed } from "../kernel/lazy";
+
+const WfhAgentView = lazyNamed(
+  () => import("./WfhAgentView"), "WfhAgentView");
 
 export default defineUi({
   id: "wfhagent",

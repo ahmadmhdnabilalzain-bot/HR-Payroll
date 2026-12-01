@@ -1,6 +1,9 @@
 import { defineUi } from "../kernel/ui";
-import { OkrView } from "./OkrView";
 import { OkrFix } from "./ItemFix";
+import { lazyNamed } from "../kernel/lazy";
+
+const OkrView = lazyNamed(
+  () => import("./OkrView"), "OkrView");
 
 export default defineUi({
   id: "okr",

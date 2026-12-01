@@ -1,7 +1,10 @@
 import { useDemo } from "../demo/state";
 import { defineUi } from "../kernel/ui";
 import { CaseActions } from "./Actions";
-import { SuspensionView } from "./SuspensionView";
+import { lazyNamed } from "../kernel/lazy";
+
+const SuspensionView = lazyNamed(
+  () => import("./SuspensionView"), "SuspensionView");
 
 function SuspensionFix(p: { id: string }) {
   const { state } = useDemo();

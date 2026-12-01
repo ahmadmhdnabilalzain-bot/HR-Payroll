@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { CompOffView } from "./CompOffView";
+import { lazyNamed } from "../kernel/lazy";
+
+const CompOffView = lazyNamed(
+  () => import("./CompOffView"), "CompOffView");
 
 export default defineUi({
   id: "compoff",

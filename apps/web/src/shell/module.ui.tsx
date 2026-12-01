@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { SectionPage } from "./SectionPage";
+import { lazyNamed } from "../kernel/lazy";
+
+const SectionPage = lazyNamed(
+  () => import("./SectionPage"), "SectionPage");
 
 export default defineUi({
   id: "shell",

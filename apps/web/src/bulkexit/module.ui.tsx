@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { BulkExitView } from "./View";
+import { lazyNamed } from "../kernel/lazy";
+
+const BulkExitView = lazyNamed(
+  () => import("./View"), "BulkExitView");
 
 export default defineUi({
   id: "bulkexit",

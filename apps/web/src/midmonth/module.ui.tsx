@@ -1,5 +1,8 @@
 import { defineUi } from "../kernel/ui";
-import { MidMonthChange } from "./Page";
+import { lazyNamed } from "../kernel/lazy";
+
+const MidMonthChange = lazyNamed(
+  () => import("./Page"), "MidMonthChange");
 
 export default defineUi({
   id: "midmonth",
