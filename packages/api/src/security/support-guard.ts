@@ -37,7 +37,9 @@ const PAY_WORDS: ReadonlySet<string> = new Set([
 ]);
 
 export function isPayRoute(routeId: string): boolean {
-  return routeId.toLowerCase().split(/[./_-]+/)
+  // Camel case is split first, so getPayRun reads as get, pay, run.
+  return routeId.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase()
+    .split(/[\s./_-]+/)
     .some((part) => PAY_WORDS.has(part));
 }
 

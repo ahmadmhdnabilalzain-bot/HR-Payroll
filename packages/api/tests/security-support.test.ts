@@ -275,6 +275,12 @@ describe("support guard", () => {
     expect(isPayRoute("pay.run")).toBe(true);
   });
 
+  it("catches camel-case pay ids such as getPayRun and listPayslips", () => {
+    expect(isPayRoute("getPayRun")).toBe(true);
+    expect(isPayRoute("listPayslips")).toBe(true);
+    expect(isPayRoute("getPayslip")).toBe(true);
+    expect(isPayRoute("listHelpdeskTickets")).toBe(false);
+  });
   it("treats pay as whole words, so display is not pay", () => {
     expect(isPayRoute("display.summary")).toBe(false);
     expect(isPayRoute("setup-pay-rules")).toBe(true);

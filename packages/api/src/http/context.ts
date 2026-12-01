@@ -367,6 +367,13 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
   c.set("userId", k.user.id);
   c.set("companyId", k.companyId);
   await readBodyFirst(c, def);
+  // The sign-in network list applies to keys too. Its own transaction
+  // commits the refusal's audit row before the error is thrown.
+  const notOnList = await withTenant(deps.db,
+    { companyId: k.companyId, userId: k.user.id }, (tx) =>
+      ipRefusalFor(tx, hd, { companyId: k.companyId, userId: k.user.id },
+        clientIpOf(c, deps.trustProxyHops ?? 0)));
+  if (notOnList !== null) throw notOnList;
   return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },
     async (tx) => {
       const tenant: Tenant = { companyId: k.companyId, role: "hr",
