@@ -1,5 +1,6 @@
 import { Pending } from "../ProgressLine";
 import { Skeleton, SkeletonGroup, SkeletonTable } from "../Skeleton";
+import l from "./Loading.module.css";
 import m from "./motion.module.css";
 import s from "./templates.module.css";
 
@@ -24,5 +25,10 @@ export function Loading(p: { label: string; rows?: number;
         numeric={[3]} />
     </SkeletonGroup>
   );
-  return p.page === false ? bones : <div className={s["page"]}>{bones}</div>;
+  if (p.page === false) return bones;
+  return (
+    <div className={s["page"]}>
+      <div className={l["card"]}>{bones}</div>
+    </div>
+  );
 }

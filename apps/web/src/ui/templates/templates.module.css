@@ -44,7 +44,7 @@
   min-block-size: 44px;
   margin-block-end: var(--space-3);
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 18px;
 }
 
@@ -111,7 +111,10 @@
   min-inline-size: 0;
 }
 
+/* Ink, not muted: the title is the one loud thing in a quiet head. */
 .title {
+  margin: 0;
+  color: var(--color-ink);
   font-size: var(--text-title);
   font-weight: 600;
   letter-spacing: -0.4px;
@@ -130,10 +133,12 @@
   margin-block-start: var(--space-3);
 }
 
+/* Right-aligned on the title row; wrapped under the title on phones. */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-2);
   min-block-size: var(--text-title-lh);
   margin-block: calc((var(--text-title-lh) - 44px) / 2);
@@ -424,6 +429,84 @@
   font-size: var(--text-sm);
 }
 
+/* The LF card: one flat kit card holds the header (title and count,
+ * then the search and filters in one row), the list and the footer
+ * (the count and the sources line). */
+.lfCard {
+  min-inline-size: 0;
+}
+
+.lfHead {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.lfCount {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.lfTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* The primary action sits at the right of the header's line. */
+.lfActs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+}
+
+.lfFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.lfFoot .shown {
+  margin-inline-start: 0;
+}
+
+/* The list sits flush in the card: no second surface, no corners. */
+.lfCard .list {
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Desktop: the filter button is not shown, and the sheet is only a
+ * wrapper, so its chips and filters stay in the toolbar's row. */
+.filterBtn {
+  display: none;
+}
+
+.filterSheet {
+  display: contents;
+}
+
+.filterHead {
+  display: none;
+}
+
 /* overflow: clip, not hidden, so the column headers can stick. */
 .list {
   margin: 0;
@@ -471,6 +554,25 @@
   text-decoration: none;
 }
 
+/* The row's one link covers the row (::after); other links in the
+ * cells sit above it, so no link is ever inside another link. */
+.rowOpen {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row[data-linked] .cell a,
+.row[data-linked] .cellMain a:not(.rowOpen) {
+  position: relative;
+  z-index: 1;
+}
+
 /* The hairline between rows sits inset and widens to full bleed on
  * hover (D); the tone arrives with it. */
 li + li > .row::before {
@@ -490,34 +592,35 @@ li + li > .row::before {
 }
 
 @media (hover: hover) {
-  a.row:hover {
+  .row[data-linked]:hover {
     background: var(--color-surface-secondary);
   }
 
-  a.row:hover::before,
-  li:hover > a.row::before,
-  li:hover + li > a.row::before {
+  .row[data-linked]:hover::before,
+  li:hover > .row[data-linked]::before,
+  li:hover + li > .row[data-linked]::before {
     inset-inline: 0;
     background: var(--color-border);
   }
 }
 
-a.row:focus-visible::before {
+.row[data-linked]:focus-within::before {
   inset-inline: 0;
 }
 
-a.row:active {
+.row[data-linked]:active {
   background: var(--color-surface-secondary);
 }
 
 /* The row whose record was open last: marked when you come back, by a
  * tint and a full hairline round the row (no side stripe). */
-a.row[aria-current="true"] {
+.row[data-current="true"] {
   background: var(--color-surface-secondary);
   border: var(--hw, 1px) solid var(--color-border);
 }
 
-a.row:focus-visible {
+/* The focus ring sits on the row when its link has the focus. */
+.row[data-linked]:focus-within {
   outline: 2px solid var(--color-focus, var(--color-text));
   outline-offset: -2px;
 }
@@ -559,12 +662,12 @@ a.row:focus-visible {
 }
 
 @media (hover: hover) {
-  .actRow:has(> a.row:hover) {
+  .actRow:has(> .row[data-linked]:hover) {
     background: var(--color-surface-secondary);
   }
 }
 
-.actRow:has(> a.row:active) {
+.actRow:has(> .row[data-linked]:active) {
   background: var(--color-surface-secondary);
 }
 
@@ -630,6 +733,20 @@ a.row:focus-visible {
   font-weight: 500;
 }
 
+/* A status pill takes its status tint; the dot and the word say it
+ * too, so the colour is never the only sign. */
+.pill[data-tone="ok"] {
+  background: var(--color-success-soft);
+}
+
+.pill[data-tone="warn"] {
+  background: var(--color-warning-bg);
+}
+
+.pill[data-tone="stop"] {
+  background: var(--color-danger-soft);
+}
+
 .dot {
   flex: none;
   inline-size: 8px;
@@ -659,22 +776,123 @@ a.row:focus-visible {
   color: var(--color-text-muted);
 }
 
-/* The same footprint as the filled list: five rows and a header. */
+/* Phones: the search and one Filter button share the header's row;
+ * the chips and the extra filters open in a sheet from the bottom
+ * (a popover, so they are in the DOM once). */
+@media (max-width: 760px) {
+  .toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .toolbar > .searchBox {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+
+  .filterBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-block-size: 44px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-md);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .filterBtn:active {
+    background: var(--color-surface-secondary);
+  }
+
+  .filterSheet {
+    display: none;
+    inset-inline: 0;
+    inset-block: auto 0;
+    inline-size: auto;
+    max-block-size: 80dvh;
+    margin: 0;
+    padding: var(--space-5);
+    padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
+    border: 0;
+    border-start-start-radius: var(--radius-lg);
+    border-start-end-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-pop);
+    overflow: auto;
+    gap: var(--space-4);
+  }
+
+  .filterSheet:popover-open {
+    display: grid;
+    align-content: start;
+  }
+
+  .filterSheet::backdrop {
+    background: color-mix(in srgb, var(--color-scrim) 28%, transparent);
+  }
+
+  .filterHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .filterTitle {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .filterClose {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .filterSheet .segScroll {
+    max-inline-size: none;
+    overflow: visible;
+  }
+
+  .filterSheet .segments {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .filterSheet .segments button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* The same footprint as the filled list: five rows and a header. The
+ * state is a card (the kit Card's surface and pad md) with its column
+ * centred in it. */
 .emptyState {
   display: grid;
-  align-content: start;
-  justify-items: start;
+  align-content: center;
+  justify-items: center;
   gap: var(--space-3);
   min-block-size: calc(var(--row-h, 56px) * 5 + 36px);
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-}
-
-/* With a drawing the state centres on it, like a quiet poster. */
-.emptyState[data-art] {
-  justify-items: center;
+  box-shadow: var(--elev-1);
   text-align: center;
 }
 
@@ -715,6 +933,7 @@ a.row:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-4);
 }
 
@@ -724,13 +943,14 @@ a.row:focus-visible {
   text-decoration: none;
 }
 
-/* RT: an 8 + 4 column record: content (tabs) and a side panel with
- * the figures, the next action and the history. */
+/* RT: a record: a header card, the tab strip and the tab's cards on a
+ * 12-column grid, with a side panel of figures, the next action and the
+ * history. The side panel is on the right on desktop, first on phones. */
 .record {
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
   grid-template-areas: "head head" "main side" "main past" "main .";
   grid-template-rows: auto auto auto 1fr;
-  column-gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 }
 
@@ -740,8 +960,16 @@ a.row:focus-visible {
   grid-template-rows: none;
 }
 
+/* The header card: the face, the title, the key facts, the status pill
+ * and the actions. */
 .recordHead {
   grid-area: head;
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
 }
 
 .recordMain {
@@ -751,25 +979,32 @@ a.row:focus-visible {
   min-inline-size: 0;
 }
 
+/* The cards of the side panel and the history share one look. */
+.past,
+.asideFigures,
+.asideBlock {
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
+}
+
 /* The history: under the panel on desktop, after the tabs on phones. */
 .past {
   display: grid;
   grid-area: past;
   gap: var(--space-3);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
+  min-inline-size: 0;
 }
 
 .aside {
   display: grid;
   grid-area: side;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   min-inline-size: 0;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
+  gap: var(--space-5);
 }
 
 .asideFigures {
@@ -805,13 +1040,7 @@ a.row:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-hairline);
-}
-
-.asideBlock:first-child {
-  padding-block-start: 0;
-  border-block-start: 0;
+  min-inline-size: 0;
 }
 
 .asideTitle {
@@ -839,26 +1068,46 @@ a.row:focus-visible {
   text-align: center;
 }
 
+/* The history as a rail: a dot per entry on the inline-start side, the
+ * date above the words, the newest entry's dot in the accent. */
 .timeline {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .timeline li {
+  position: relative;
   display: grid;
   gap: 2px;
-  padding-inline-start: var(--space-4);
-  border-inline-start: 1px solid var(--color-hairline);
+  padding-inline-start: var(--space-5);
+  border-inline-start: 2px solid var(--color-divider);
+}
+
+.timeline li::before {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: -7px;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-text-muted);
+  content: "";
 }
 
 .timeline li:last-child {
-  border-inline-start-color: var(--color-text);
+  border-inline-start-color: transparent;
+}
+
+.timeline li:last-child::before {
+  background: var(--color-accent);
 }
 
 .timeline small {
+  order: -1;
   color: var(--color-text-muted);
   font-size: 13px;
 }
@@ -874,13 +1123,18 @@ a.row:focus-visible {
   font-weight: 500;
 }
 
+/* The tab strip: text tabs on a hairline; the chosen one carries a 2 px
+ * accent underline. It never wraps: on a phone it scrolls sideways. */
 .tabs {
   display: flex;
+  flex-wrap: nowrap;
   min-inline-size: 0;
   max-inline-size: 100%;
   gap: var(--space-1);
   border-block-end: 1px solid var(--color-divider);
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
 }
 
 .tabs button {
@@ -898,13 +1152,25 @@ a.row:focus-visible {
   font-size: var(--text-md);
   font-weight: 500;
   white-space: nowrap;
-  transition: color var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-out);
+  scroll-snap-align: start;
+  transition: color var(--dur-fast) ease;
 }
 
 .tabs button[aria-selected="true"] {
   border-block-end-color: var(--color-accent);
   color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .tabs button:hover {
+    color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs button {
+    transition: none;
+  }
 }
 
 /* A tab's count: a small pill, accent-tinted on the chosen tab. */
@@ -927,10 +1193,24 @@ a.row:focus-visible {
   color: var(--color-accent-text);
 }
 
+/* A tab's content: a 12-column grid with 24 px gutters; each card takes
+ * the full row. On a phone the grid is one column. */
 .tabPanel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+@media (min-width: 761px) {
+  .tabPanel {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.tabPanel > * {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
 }
 
 .kv {
@@ -1504,16 +1784,17 @@ a.row:focus-visible {
   line-height: 18px;
 }
 
-/* The page's one sources line. */
+/* The page's one sources line: 12 px, muted, in the footer strip of
+ * the card it sits in (a hairline above it). */
 .foot {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  padding-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--color-hairline);
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 18px;
 }
 
@@ -1693,10 +1974,19 @@ a.row:focus-visible {
   }
 }
 
-/* ST: grouped inset lists. */
+/* ST: grouped inset lists. A section that holds an inset list is a card:
+ * the list is an inset box on the card's tint, hairlines between rows. */
 .block {
   display: grid;
   gap: var(--space-2);
+}
+
+.block:has(> .grouped) {
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-secondary);
 }
 
 .blockTitle {
@@ -1707,6 +1997,7 @@ a.row:focus-visible {
 .grouped {
   margin: 0;
   padding: 0;
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-panel);
   background: var(--color-surface);
   list-style: none;
@@ -1762,6 +2053,11 @@ a.row:focus-visible {
   justify-content: flex-end;
 }
 
+/* The row's button is a 44 px target, whatever the button's size. */
+.setRow .rowAct > * {
+  min-block-size: 44px;
+}
+
 .rowAct > * {
   gap: 2px;
   text-decoration: none;
@@ -1802,7 +2098,8 @@ a.row:focus-visible {
     grid-template-rows: none;
   }
 
-  .aside,
+  .asideFigures,
+  .asideBlock,
   .past {
     padding: var(--space-4);
   }
@@ -1833,6 +2130,10 @@ a.row:focus-visible {
 
   .rowAct:empty {
     display: none;
+  }
+
+  .block:has(> .grouped) {
+    padding: var(--space-4);
   }
 
   .paper {
