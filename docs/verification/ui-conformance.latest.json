@@ -13935,5 +13935,28 @@
   },
   "detail": {},
   "threw": null
+ },
+ {
+  "key": "#/setup/access/sso",
+  "hash": "#/setup/access/sso",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
  }
 ]
