@@ -3,8 +3,8 @@
 import type { Msg } from "./types";
 
 /** Arabic strings for the home work; keys match en-home.ts. */
-export const arHome: Record<string, Msg> = {
+export const arHome = {
   "home.more": "المزيد",
   "tabs.home": "الرئيسية",
   "tabs.bar": "القائمة الرئيسية",
-};
+} as const satisfies Record<string, Msg>;

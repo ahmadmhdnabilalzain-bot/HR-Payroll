@@ -27,6 +27,7 @@ export function HomeScreen() {
   const home = useCached(`home:${personId}`, () => api.home(personId));
   const clock = useClockToday();
   const data = home.status === "ready" ? home.data : null;
+  const offline = home.status === "ready" && home.offline;
   const split = splitJobs(data?.jobs ?? []);
   const showClock = data !== null && hasJob(data.jobs, "today")
     && clock.view !== null;
@@ -40,7 +41,7 @@ export function HomeScreen() {
       <LoadState state={home} />
       {data === null ? null : (
         <View style={{ gap: space.s4 }}>
-          <OfflineBanner visible={home.offline || clock.offline} />
+          <OfflineBanner visible={offline || clock.offline} />
           <View style={{ flexDirection: "row", alignItems: "center",
             gap: space.s3 }}>
             <Avatar name={data.person.name[locale]} size={56} />
