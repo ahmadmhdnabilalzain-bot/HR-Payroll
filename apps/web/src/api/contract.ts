@@ -309,3 +309,7 @@ export const toWirePayCorrectionCreate =
   (a: AppPayCorrectionCreate): PayCorrectionCreate =>
     ({ reason: a.reason,
       lines: a.lines.map((l) => ({ ...l, amount: to(l.amount) })) });
+
+/** The distance band helpers (never metres) for the clock geofence. */
+export { distanceBand } from "@payroll/contract";
+export type { DistanceBand } from "@payroll/contract";

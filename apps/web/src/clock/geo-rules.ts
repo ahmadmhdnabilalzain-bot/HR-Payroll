@@ -1,4 +1,4 @@
-import type { DistanceBand } from "@payroll/contract";
+import type { DistanceBand } from "../api/contract";
 import type { ClockPlace } from "../demo/data/clock-types";
 import {
   placeAtSites,

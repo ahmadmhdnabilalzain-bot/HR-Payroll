@@ -11,7 +11,7 @@ import { browserCamera, browserPlace, DeviceError, VAULT,
   type CameraSession } from "./ports";
 import { hhmmOf, minuteOf, type DemoFix } from "../demo/clock-state";
 import { decideClockIn } from "@payroll/time-client/clock";
-import { distanceBand as bandOf } from "@payroll/contract";
+import { distanceBand as bandOf } from "../api/contract";
 import { demoFixToFix } from "./demo-fix";
 import { checkAgainst, effectiveRule, sitePlan, whoFor, type GeoCheck,
   type GeoFields } from "./geo-rules";

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { distanceBand as bandOf } from "@payroll/contract";
+import { distanceBand as bandOf } from "../api/contract";
 import {
   nextKinds,
   undoOpen,

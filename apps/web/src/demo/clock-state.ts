@@ -1,4 +1,4 @@
-import type { DistanceBand } from "@payroll/contract";
+import type { DistanceBand } from "../api/contract";
 import {
   drain,
   mayDo,
