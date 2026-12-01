@@ -304,7 +304,7 @@ function Summary(q: { person: Person }) {
 function Section(q: { id: string; title: string; end?: ReactNode;
   children: ReactNode }) {
   return (
-    <Card as="section" labelledBy={q.id} pad="none"
+    <Card as="section" labelledBy={q.id} pad="none" variant="flat"
       className={s.sectionCard}>
       <SectionHeader level={2} id={q.id} title={q.title}
         action={q.end} className={s.head} />

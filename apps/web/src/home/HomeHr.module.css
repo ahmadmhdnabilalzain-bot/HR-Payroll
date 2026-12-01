@@ -81,9 +81,12 @@
   outline-offset: 2px;
 }
 
+/* One track that can narrow: the grids and lists inside keep their
+ * minimum widths (320 px) without pushing the page past a phone. */
 .restBody {
   display: grid;
   gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .grid {

@@ -670,7 +670,6 @@ a.row:focus-visible {
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
 }
 
 /* With a drawing the state centres on it, like a quiet poster. */

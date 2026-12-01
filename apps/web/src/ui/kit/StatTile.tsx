@@ -34,14 +34,8 @@ export function Delta(p: { delta: StatDelta }) {
   );
 }
 
-/**
- * A headline figure on a card (Visual v2): a label, the big figure
- * (pass <Money/> for an amount so Hide amounts masks it, or a
- * formatted count), an optional change with its arrow, a line of
- * context, a sparkline and an icon chip. `href` makes the tile a
- * link to where the figure is made.
- */
-export function StatTile(p: {
+/** The parts every headline figure has, interactive or flat. */
+interface StatTileBase {
   label: ReactNode;
   value: ReactNode;
   delta?: StatDelta | undefined;
@@ -50,13 +44,45 @@ export function StatTile(p: {
   icon?: LucideIcon | undefined;
   tone?: KitTone | undefined;
   hue?: KitHue | undefined;
-  href?: string | undefined;
   rise?: number | undefined;
   className?: string | undefined;
   /** Names the tile's container for assistive technology. */
   ariaLabel?: string | undefined;
   labelledBy?: string | undefined;
-}) {
+}
+
+/** The interactive tile: a link when `href` is set, else a plain card. */
+export interface LinkStatTile extends StatTileBase {
+  flat?: false | undefined;
+  /** Makes the tile one link to where the figure is made. */
+  href?: string | undefined;
+}
+
+/**
+ * The flat tile: a figure that only informs. A hairline and no shadow,
+ * no hover or press styling, not focusable, no link or button role.
+ * Label and value are a definition list (dt, dd) and the card is
+ * `informational`, so the dead-click check skips it. It takes no href.
+ */
+export interface FlatStatTile extends StatTileBase {
+  flat: true;
+  href?: undefined;
+  /** On by default for a flat tile; pass false only with a reason. */
+  informational?: boolean | undefined;
+}
+
+export type StatTileProps = LinkStatTile | FlatStatTile;
+
+/**
+ * A headline figure on a card (Visual v2): a label, the big figure
+ * (pass <Money/> for an amount so Hide amounts masks it, or a
+ * formatted count), an optional change with its arrow, a line of
+ * context, a sparkline and an icon chip. `href` makes the tile a
+ * link to where the figure is made. `flat` makes a non-interactive
+ * tile for a figure that only informs (see FlatStatTile).
+ */
+export function StatTile(p: StatTileProps) {
+  if (p.flat === true) return <FlatTile {...p} />;
   const body = (
     <div className={s.stat}>
       <span className={s.statLabel}>{p.label}</span>
@@ -84,6 +110,42 @@ export function StatTile(p: {
       {...(p.ariaLabel !== undefined ? { ariaLabel: p.ariaLabel } : {})}
       {...(p.labelledBy !== undefined ? { labelledBy: p.labelledBy } : {})}>
       {body}
+    </Card>
+  );
+}
+
+/**
+ * The flat form. The label is a dt and the figure a dd, in one dl, so
+ * a reader hears a term and its value. The icon sits inside the label
+ * (decorative), the change and context are further dd lines.
+ */
+function FlatTile(p: FlatStatTile) {
+  const inform = p.informational !== false;
+  return (
+    <Card variant="flat" pad="md" informational={inform}
+      {...(p.rise !== undefined ? { rise: p.rise } : {})}
+      {...(p.className !== undefined ? { className: p.className } : {})}
+      {...(p.ariaLabel !== undefined ? { ariaLabel: p.ariaLabel } : {})}
+      {...(p.labelledBy !== undefined ? { labelledBy: p.labelledBy } : {})}>
+      <dl className={`${s.stat} ${s.statFlat}`}>
+        <dt className={s.statLabel}>
+          {p.icon !== undefined && (
+            <IconChip icon={p.icon} tone={p.tone ?? "accent"} size={28}
+              {...(p.hue !== undefined ? { hue: p.hue } : {})} />
+          )}
+          <span>{p.label}</span>
+        </dt>
+        <dd className={s.statValue}>{p.value}</dd>
+        {p.spark !== undefined && p.icon === undefined && (
+          <dd className={s.statSpark}>{p.spark}</dd>
+        )}
+        {(p.delta !== undefined || p.sub !== undefined) && (
+          <dd className={s.statFoot}>
+            {p.delta !== undefined && <Delta delta={p.delta} />}
+            {p.sub !== undefined && <span>{p.sub}</span>}
+          </dd>
+        )}
+      </dl>
     </Card>
   );
 }
