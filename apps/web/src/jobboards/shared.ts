@@ -1,4 +1,5 @@
-import { fils, type Fils } from "@payroll/engine";
+import type { Fils } from "@payroll/engine";
+import { fromWireMoney } from "../api/contract";
 import { useDemo } from "../demo/state";
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
@@ -20,12 +21,13 @@ export function candidateRows(d: DemoData, s: DemoState): CandidateRow[] {
     source: c.source, closed: isClosed(c) }));
 }
 
-/** An amount typed in dirhams (up to two decimals) as whole fils. */
-export function parseAed(text: string): Fils | null {
+/** An amount typed in dirhams (up to two decimals) as whole fils. The
+ * wire parser of the contract does the conversion; this only pads the
+ * typed text to two decimals first. */
+export function costFromInput(text: string): Fils | null {
   const m = /^(\d{1,9})(?:\.(\d{1,2}))?$/.exec(text.trim());
   if (m === null) return null;
-  const frac = (m[2] ?? "").padEnd(2, "0");
-  return fils(BigInt(m[1]!) * 100n + BigInt(frac));
+  return fromWireMoney(`${m[1]}.${(m[2] ?? "").padEnd(2, "0")}`);
 }
 
 /** Fill {name} placeholders in a line. */

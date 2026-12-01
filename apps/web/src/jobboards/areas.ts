@@ -7,7 +7,7 @@ import type { Area } from "../nav/types";
  * it is reached from the list. */
 export const AREAS: readonly Area[] = [
   { id: "hireplus.boards.list", section: "people", group: "hiring",
-    label: { en: "Job boards (Demo connectors)",
+    label: { en: "Demo job boards",
       ar: "لوحات الوظائف (موصلات تجريبية)" },
     status: "live", archetype: "custom", roles: ["hr", "gm"],
     route: { section: "job-boards" },

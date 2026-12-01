@@ -11,7 +11,7 @@ import { arrivalCount, connectorIndex, sourceOf, type Connector }
 import { movedOn, receivedBatches, statusOf, type BoardStatus }
   from "./log";
 import type { Outcome } from "./state";
-import { candidateRows, fill, parseAed, useJb } from "./shared";
+import { candidateRows, fill, costFromInput, useJb } from "./shared";
 import { FAIL, pick, STATUS_KEY, W } from "./words";
 import c from "./jobboards.module.css";
 
@@ -53,7 +53,7 @@ export function BoardRow(p: { r: ReqView; conn: Connector; may: boolean }) {
     return pick(W.detailNone, lang);
   })();
   const saveCost = () => {
-    const amount = parseAed(text);
+    const amount = costFromInput(text);
     if (amount === null) { setBad(true); return; }
     setBad(false);
     send({ kind: "cost", reqKey: p.r.key, connectorId: p.conn.id, amount },

@@ -16,7 +16,7 @@ export const AREAS: readonly Area[] = [
     keywords: "internal job board vacancy position open role apply " +
       "interested staff transfer internal candidate hiring manager" },
   { id: "hireplus.internal.settings", section: "setup", group: "people",
-    label: { en: "Internal job board settings",
+    label: { en: "Internal board settings",
       ar: "إعدادات لوحة الوظائف الداخلية" },
     status: "live", archetype: "ST", roles: ["hr", "gm"], noIt: true,
     route: { section: "internal-jobs", rest: ["settings"] },
