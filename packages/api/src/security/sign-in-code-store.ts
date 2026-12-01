@@ -1,5 +1,6 @@
 import type { Db } from "../db/db";
 import { UUID } from "../db/tenant";
+import type { Keyring } from "../crypto/keyring";
 import type { ChallengeStore, StoredChallenge } from "./sms-signin-service";
 
 /**
@@ -9,22 +10,35 @@ import type { ChallengeStore, StoredChallenge } from "./sms-signin-service";
  * Every row holds the stored challenge (a digest, never the code).
  */
 
-/** The public handle: `<companyId>.<challengeId>`. base64url has no dot. */
-const HANDLE_SEP = ".";
+/**
+ * The public handle is sealed: the company id and the challenge id are
+ * encrypted with the master key, so a caller reads neither. The plaintext
+ * is always the same length (a uuid, then a 22-character challenge id),
+ * so a sealed handle and a decoy have the same shape.
+ */
+const HANDLE_AAD = "sign-in-handle";
 const CHALLENGE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const UUID_LEN = 36;
 
-export function signInHandle(companyId: string, challengeId: string):
-  string {
-  return `${companyId}${HANDLE_SEP}${challengeId}`;
+export function signInHandle(keyring: Keyring, companyId: string,
+  challengeId: string): string {
+  return keyring.encryptGlobal(HANDLE_AAD, `${companyId}${challengeId}`);
 }
 
-/** The company and challenge id in a handle, or null if malformed. */
-export function parseSignInHandle(handle: string):
+/**
+ * The company and challenge id in a handle, or null if it does not open
+ * (tampered, made up, or sealed under another key).
+ */
+export function parseSignInHandle(keyring: Keyring, handle: string):
   { companyId: string; challengeId: string } | null {
-  const at = handle.indexOf(HANDLE_SEP);
-  if (at < 0) return null;
-  const companyId = handle.slice(0, at);
-  const challengeId = handle.slice(at + HANDLE_SEP.length);
+  let plain: string;
+  try {
+    plain = keyring.decryptGlobal(HANDLE_AAD, handle);
+  } catch {
+    return null;
+  }
+  const companyId = plain.slice(0, UUID_LEN);
+  const challengeId = plain.slice(UUID_LEN);
   if (!UUID.test(companyId) || !CHALLENGE_ID.test(challengeId)) return null;
   return { companyId: companyId.toLowerCase(), challengeId };
 }

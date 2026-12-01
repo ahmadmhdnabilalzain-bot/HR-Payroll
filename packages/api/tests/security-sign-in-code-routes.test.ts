@@ -10,6 +10,7 @@ import type { Db } from "../src/db/db";
 import { verifySmsCode } from "../src/security/sms-signin-service";
 import { seedSignInChallenge } from "./helpers/security-sign-in-code-flow";
 import { signInDemoOutbox } from "../src/routes/security-sign-in-code";
+import { parseSignInHandle } from "../src/security/sign-in-code-store";
 import { member, seedCompany, type Seeded } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
 
@@ -126,7 +127,8 @@ describe("checking a code", () => {
     const ctx = await makeApp();
     const { s } = await company(ctx, "unknown-co");
     const { code } = await seedSignInChallenge(ctx, s.companyId, PERSON);
-    const unknown = signInHandle(s.companyId, "AAAAAAAAAAAAAAAAAAAAAA");
+    const unknown = signInHandle(ctx.deps.keyring, s.companyId,
+      "AAAAAAAAAAAAAAAAAAAAAA");
     for (const handle of [unknown, "no-dot-here", "x.y"]) {
       const r = await verify(ctx, handle, code);
       expect(r.status, handle).toBe(400);
@@ -140,7 +142,7 @@ describe("checking a code", () => {
     const { s } = await company(ctx, "owner-co");
     const { handle, code } = await seedSignInChallenge(ctx, s.companyId,
       PERSON);
-    const id = handle.slice(handle.indexOf(".") + 1);
+    const id = challengeIdOf(ctx, handle);
     const now = ctx.clock.now.getTime();
     const refused = await withTenant(ctx.deps.db,
       { companyId: s.companyId, userId: null }, async (tx) => {
@@ -177,9 +179,16 @@ describe("what is kept and returned", () => {
       .toEqual(["wrong", "ok", "wrong"]);
     const all = [...texts, JSON.stringify(rows)].join("\n");
     expect(all).not.toContain(code);
-    expect(all).not.toContain(handle.slice(handle.indexOf(".") + 1));
+    expect(all).not.toContain(challengeIdOf(ctx, handle));
   });
 });
+
+/** The challenge id inside a handle. Opens the seal: test-only. */
+function challengeIdOf(ctx: Ctx, handle: string): string {
+  const id = parseSignInHandle(ctx.deps.keyring, handle)?.challengeId;
+  if (id === undefined) throw new Error("handle does not open");
+  return id;
+}
 
 /** Records the SQL each transaction runs, from now on (for the lock tests). */
 function captureSql(ctx: Ctx): string[] {
@@ -243,6 +252,40 @@ describe("asking for a code: one answer for every refusal", () => {
         expect(v.body.error.code).toBe("SMS_CODE_WRONG");
       }
     });
+});
+
+describe("the handle is sealed", () => {
+  it("shows no company id without the key, and a tampered handle is " +
+    "wrong", async () => {
+    const ctx = await makeApp();
+    const { s, it } = await company(ctx, "sealed-co");
+    await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
+      { enabled: true });
+    await call(ctx.app, it.token, s.companyId, "PUT",
+      `/v1/security/sign-in-phones/${s.owner.userId}`,
+      { phone: "+971501000601" });
+    const r = await call(ctx.app, null, null, "POST", SEND,
+      { userId: s.owner.userId });
+    expect(r.status).toBe(200);
+    const handle: string = r.body.challengeId;
+    // Neither the handle nor its raw bytes (read as base64) carries the
+    // company id: only the key opens it.
+    expect(handle).not.toContain(s.companyId);
+    for (const enc of ["base64", "base64url"] as const) {
+      expect(Buffer.from(handle, enc).toString("latin1"))
+        .not.toContain(s.companyId);
+    }
+    expect(parseSignInHandle(ctx.deps.keyring, handle)?.companyId)
+      .toBe(s.companyId);
+
+    // A tampered handle does not open, so verify reads it as wrong.
+    const at = handle.length - 6;
+    const flipped = handle.slice(0, at) +
+      (handle[at] === "A" ? "B" : "A") + handle.slice(at + 1);
+    const v = await verify(ctx, flipped, "123456");
+    expect(v.status).toBe(400);
+    expect(v.body.error.code).toBe("SMS_CODE_WRONG");
+  });
 });
 
 describe("the send lock", () => {

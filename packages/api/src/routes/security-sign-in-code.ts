@@ -101,7 +101,7 @@ function decoyAnswer(deps: HandlerDeps, companyId: string):
   SmsCodeSendResponse {
   const id = Buffer.from(deps.randomBytes(16)).toString("base64url");
   return {
-    challengeId: signInHandle(companyId, id),
+    challengeId: signInHandle(deps.keyring, companyId, id),
     resendAfterSeconds: Math.ceil(RESEND_WAIT_MS / 1000),
     expiresInSeconds: Math.ceil(CODE_TTL_MS / 1000),
   };
@@ -143,7 +143,7 @@ async function sendIn(tx: Db, deps: HandlerDeps, companyId: string,
   await hrAudit(tx, { companyId, at, actorUserId: userId, action: SENT,
     entityType: "user", entityId: userId, data: {} });
   return {
-    challengeId: signInHandle(companyId, sent.challengeId),
+    challengeId: signInHandle(deps.keyring, companyId, sent.challengeId),
     resendAfterSeconds: sent.resendAfterSeconds,
     expiresInSeconds: sent.expiresInSeconds,
   };
@@ -175,7 +175,7 @@ async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
  */
 async function verifyCode(ctx: ReqCtx<SmsCodeVerifyRequest>) {
   const { deps, body } = ctx;
-  const handle = parseSignInHandle(body.challengeId);
+  const handle = parseSignInHandle(deps.keyring, body.challengeId);
   // No company, so nothing to audit: a malformed handle reads as wrong.
   if (handle === null) {
     throw new ApiError("SMS_CODE_WRONG", undefined,
