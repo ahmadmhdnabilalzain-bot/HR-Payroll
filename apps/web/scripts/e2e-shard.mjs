@@ -163,7 +163,9 @@ function build(rebuild) {
     const b = spawnSync("pnpm", ["exec", "vite", "build"],
       { cwd: WEB, stdio: "inherit" });
     if (b.status !== 0) throw new Error("vite build failed");
-    writeFileSync(STAMP, JSON.stringify({ source, dist: hashDir(dir) }));
+    // Pretty-printed so the line-length check (pnpm lines) stays green.
+    writeFileSync(STAMP,
+      JSON.stringify({ source, dist: hashDir(dir) }, null, 2) + "\n");
   }
   return { source, dist: hashDir(dir) };
 }
