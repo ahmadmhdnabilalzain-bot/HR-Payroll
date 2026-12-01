@@ -24,8 +24,12 @@ async function setSwitch(page: Page, id: string, on: boolean)
   : Promise<void> {
   await go(page, "#/perf-extras");
   const row = page.locator(`[data-feature="${id}"]`);
-  await row.getByRole("button", { name: on ? "Switch on" : "Switch off" })
-    .click();
+  await expect(row).toBeVisible();
+  // Click only when the state differs: the button names the change.
+  if (!(await row.getByText(on ? /^On$/ : /^Off$/).isVisible())) {
+    const name = on ? "Switch on" : "Switch off";
+    await row.getByRole("button", { name }).click();
+  }
   await expect(row.getByText(on ? /^On$/ : /^Off$/)).toBeVisible();
 }
 
