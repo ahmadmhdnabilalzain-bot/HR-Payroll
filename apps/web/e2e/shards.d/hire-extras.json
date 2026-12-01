@@ -5,6 +5,7 @@
     "job-boards",
     "candidate-tags",
     "internal-jobs",
-    "verify-orders"
+    "verify-orders",
+    "hire-extras-seats"
   ]
 }
