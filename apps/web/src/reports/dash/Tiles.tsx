@@ -93,7 +93,8 @@ function Tile(p: { t: TileModel; why?: Explanation | undefined;
       {t.label}</a>);
   return (
     <StatTile label={label} icon={ICON[t.id] ?? BarChart3}
-      {...(p.href === undefined ? {} : { href: p.href })}
+      {...(p.href === undefined ? { flat: true as const }
+        : { href: p.href })}
       value={p.why === undefined ? figure : (
         <Explainable explanation={p.why}>{figure}</Explainable>)}
       sub={(
