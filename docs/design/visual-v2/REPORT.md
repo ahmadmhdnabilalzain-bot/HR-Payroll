@@ -130,4 +130,21 @@ None so far. See `text-changes.md`.
    the current tab has an accent underline (`people/Profile.module.css`).
    Not done: the left card column (identity, reports-to, reportees), the
    main area as tabbed cards, the dated timeline, the avatar overlap.
-7. Verification: in progress (unit suite, typecheck, lines, shots).
+7. Verification (latest state, commit daf04c4 and after):
+   - `pnpm -r typecheck`: passes. `pnpm lines`: passes. CSP check: zero
+     violations.
+   - Unit suite: the last full run (before the fixes below) had 2 failures
+     in `ui-conformance.test.ts`. Fixed in 174fe0a: the phone trend site
+     moved (HomeHr.tsx 89 to 93, same site) and a stale PayRunHero site was
+     dropped. The ratchet file passes (6 of 6). A full suite rerun after
+     these fixes has NOT been done.
+   - e2e core shard, desktop, own port 4612: 112 passed, 1 failed (axe
+     list rule from the rail group label, fixed in a56da88), then the
+     dark-theme test passed after its expectation moved to the Ink token
+     (daf04c4). The core shard was not rerun in full after that. The phone
+     project was not run.
+   - Golden shard: NOT run. The golden text will gain "Work", "Money" and
+     "Company" (see text-changes.md) and the phone breadcrumb removal.
+   - Shots: after-* set re-taken from the latest build (Paper, Ink, Arabic
+     desktop, phone, profile). Every after shot is under 400 KB.
+   - Build size: route JS about 9.70 MB (was 9.69 MB before the work).
