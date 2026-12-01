@@ -51,7 +51,10 @@
 
 ## What remains (see RELEASE.md section 9)
 
-- Leave day count: calendar days shown, working days deducted. Decide.
+- Leave day count now uses the web's rule (countDays in demo-data): weekends
+  and public holidays are not counted, on the form and in the mock deduction.
+  Tests in apps/mobile/src/core/leave-form.test.ts check the same figure as
+  the web for a weekend span and a National Day span.
 - Unused `approvals.approve*` keys to remove.
 - Papers have no chevron (no detail screen). Sign documents have no date.
 - Demo data repeats roles and some names are English in Arabic.

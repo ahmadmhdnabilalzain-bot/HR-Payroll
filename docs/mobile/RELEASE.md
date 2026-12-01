@@ -139,8 +139,6 @@ Not verified:
 
 ## 9. Known gaps before submission
 
-- Leave day count: the form shows calendar days, but the demo deducts
-  working days only. Decide which one the bank sees, then match it.
 - Sign-off wording: `approvals.approve`, `approvals.approving` and
   `approvals.approved` still exist as unused keys. Remove them.
 - Papers have no chevron, because no paper detail screen exists yet.

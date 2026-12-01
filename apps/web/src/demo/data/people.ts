@@ -1,21 +1,17 @@
 import {
   accruedHalves,
-  addDays,
   balanceHalves,
-  countLeaveHalves,
-  daysBetween,
   fils,
   type Payslip,
 } from "@payroll/engine";
 import {
   ANNUAL_POLICY,
+  countDays,
   DEMO_LABELS,
   explainLine,
   explainPayslipLine,
   isDemoLabelKey,
   holidays,
-  isHoliday,
-  isWorkingDay,
   PENSION_NOT_COMPUTED,
   pastMonthSlips,
   payslipByEmployee,
@@ -31,7 +27,6 @@ import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
 import type {
   AnnualBalance,
-  DayCount,
   LeaveRequestView,
   LeaveTypeId,
   LeaveUse,
@@ -41,6 +36,9 @@ import type {
   Person,
   PersonStatus,
 } from "./people-types";
+
+/** The one rule, shared with the phone app (see demo-data). */
+export { countDays };
 
 /**
  * The People and Time off view over the demo company. Imported only by
@@ -241,31 +239,6 @@ function balanceOf(c: DemoCompany, employeeId: string, uses: LeaveUse[])
   return { employeeId, year: 2026, accruedHalves: accrued,
     takenHalves: b.takenHalves, pendingHalves: pending,
     availableDays: b.availableHalves / 2, basis: null };
-}
-
-/**
- * The engine's working-day count: the weekend is Sat and Sun, and the
- * sample public holidays (Setup, Public holidays) are skipped too.
- */
-export function countDays(startDate: string, endDate: string): DayCount {
-  if (endDate < startDate) {
-    return { halves: 0, weekendDays: 0, holidayDays: 0 };
-  }
-  const restDates = new Set<string>();
-  const holidayDates = new Set<string>();
-  const n = daysBetween(startDate, endDate) + 1;
-  for (let i = 0; i < n; i++) {
-    const d = addDays(startDate, i);
-    if (!isWorkingDay(d)) restDates.add(d);
-    else if (isHoliday(d)) holidayDates.add(d);
-  }
-  const r = countLeaveHalves({ start: startDate, end: endDate,
-    startPart: "full", endPart: "full" }, "working",
-  { restDates, holidayDates });
-  const why = (w: string): number => r.skipped.filter((x) => x.why === w)
-    .length;
-  return { halves: r.halves, weekendDays: why("rest-day"),
-    holidayDays: why("holiday") };
 }
 
 /** The sample public holiday a date falls in, or null. */

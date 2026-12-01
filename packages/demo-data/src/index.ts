@@ -16,6 +16,7 @@ export * from "./pay-inputs";
 export * from "./pension";
 export * from "./payroll";
 export * from "./leave";
+export * from "./leave-days";
 export * from "./company";
 export * from "./selectors";
 export * from "./summaries";

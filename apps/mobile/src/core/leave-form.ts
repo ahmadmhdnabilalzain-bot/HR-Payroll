@@ -1,4 +1,4 @@
-import { daysBetween } from "@payroll/engine";
+import { countDays } from "@payroll/demo-data";
 import type { LeaveRequestInput } from "./views";
 
 export type LeaveFormError = "type" | "start" | "end" | "order";
@@ -37,12 +37,13 @@ export function validateLeave(
 }
 
 /**
- * Calendar days from the first to the last, both counted: a display
- * figure only. Null when the dates are not a valid range yet.
+ * Working days of the request, by the same rule the web leave pages
+ * use (countDays in demo-data: weekends and public holidays are not
+ * counted). Null when the dates are not a valid range yet.
  */
 export function requestDays(start: string, end: string): number | null {
   if (!isIsoDate(start) || !isIsoDate(end) || end < start) return null;
-  return daysBetween(start, end) + 1;
+  return countDays(start, end).halves / 2;
 }
 
 /** True when the request is more than the balance left (display only). */
