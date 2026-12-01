@@ -6,7 +6,7 @@ import { INITIAL, reduce, type Action, type DemoState }
 import { SALES } from "../../src/demo-connectors/sales";
 import { runsOf } from "../../src/demo-connectors/state";
 import { TRACKER } from "../../src/demo-connectors/tracker";
-import { world } from "../../src/crm/world";
+import { pipelineOf } from "../../src/kernel/opp-port";
 
 const src = buildDemoSource();
 const d = src.at({});
@@ -23,7 +23,7 @@ const runTracker = (s: DemoState, on = DAY): DemoState => reduce(s,
 
 /** The opportunities this connector made, from the CRM's own world. */
 const ours = (s: DemoState) => Object.values(s.demoConnLinks).flatMap((id) =>
-  world(s.crm).opps.filter((o) => o.id === id));
+  pipelineOf(s).rows.filter((o) => o.id === id));
 
 describe("a run of the sales connector", () => {
   it("writes opportunities through the CRM and logs the counts", () => {
@@ -34,7 +34,7 @@ describe("a run of the sales connector", () => {
       failed: 1, rows: 6, connector: "sales", on: DAY });
     expect(log?.problems).toEqual([{ ext: "S-1099",
       code: "stage-unknown" }]);
-    expect(ours(s).every((o) => Number.isSafeInteger(o.value))).toBe(true);
+    expect(ours(s).every((o) => Number.isSafeInteger(o.amountFils))).toBe(true);
     expect(ours(s).map((o) => o.owner).sort())
       .toEqual([p.gmId, p.gmId, p.hrId, p.hrId, p.managerId].sort());
   });
@@ -43,7 +43,7 @@ describe("a run of the sales connector", () => {
     const one = runSales(INITIAL);
     const two = runSales(one);
     expect(ours(two)).toHaveLength(5);
-    expect(world(two.crm).opps).toHaveLength(world(one.crm).opps.length);
+    expect(pipelineOf(two).rows).toHaveLength(pipelineOf(one).rows.length);
     const [latest, first] = runsOf(two, "sales");
     expect(latest).toMatchObject({ created: 0, updated: 0, skipped: 5,
       failed: 1 });
@@ -58,7 +58,7 @@ describe("a run of the sales connector", () => {
     expect(log).toMatchObject({ created: 0, updated: 3, skipped: 2 });
     const meridian = ours(two).find((o) =>
       o.name.startsWith("Meridian"));
-    expect(meridian).toMatchObject({ value: 19250000,
+    expect(meridian).toMatchObject({ amountFils: 19250000,
       stage: "contacted" });
   });
 

@@ -2,9 +2,6 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { PROJECTS, SEED_ENTRIES } from "../../src/billing/seed";
 import type { BillEntry, BillProject } from "../../src/billing/types";
-import { CRM_INITIAL } from "../../src/crm/model";
-import { resolveTemplate } from "../../src/crm/templates";
-import { world } from "../../src/crm/world";
 import {
   AVERAGE_OF_MONTHS,
   BEST_LIFT_POINTS,
@@ -211,8 +208,9 @@ describe("billing part", () => {
 describe("the demo forecast", () => {
   const data = buildDemoData();
   const input = (): ForecastIn => ({ asOf: data.payCalendar().asOf,
-    opps: world(CRM_INITIAL).opps,
-    stages: resolveTemplate(CRM_INITIAL).stages, projects: PROJECTS,
+    // The pipeline comes from the port; none is wired here, so it is
+    // empty, as the demo month is (the CRM part is nothing).
+    opps: [], stages: STAGES, projects: PROJECTS,
     entries: SEED_ENTRIES,
     person: (id) => ({ id, jobKey: data.grades.roleOf(id)?.jobKey ?? "" }) });
 
@@ -228,30 +226,32 @@ describe("the demo forecast", () => {
       const wm = w?.months[i]!;
       expect(bm.total).toBeGreaterThanOrEqual(xm.total);
       expect(xm.total).toBeGreaterThanOrEqual(wm.total);
-      expect(bm.crm).toBeGreaterThanOrEqual(xm.crm);
-      expect(xm.crm).toBeGreaterThanOrEqual(wm.crm);
+      expect(bm.pipeAmt).toBeGreaterThanOrEqual(xm.pipeAmt);
+      expect(xm.pipeAmt).toBeGreaterThanOrEqual(wm.pipeAmt);
       expect(bm.billing).toBeGreaterThanOrEqual(xm.billing);
       expect(xm.billing).toBeGreaterThanOrEqual(wm.billing);
     }
   });
   it("totals are the two parts, and parts are their lines", () => {
     for (const m of buildForecast(input(), "expected").months) {
-      expect(m.total).toBe(m.crm + m.billing);
-      expect(m.crm).toBe(m.pipe.reduce((n, l) => n + l.weighted, 0));
+      expect(m.total).toBe(m.pipeAmt + m.billing);
+      expect(m.pipeAmt).toBe(m.pipe.reduce((n, l) => n + l.weighted, 0));
       expect(m.billing).toBe(m.bill.reduce((n, l) => n + l.amountFils, 0));
     }
   });
   it("counts no won or lost seed opportunity", () => {
-    const f = buildForecast(input(), "best");
-    const ids = f.months.flatMap((m) => m.pipe.map((l) => l.id));
-    const won = world(CRM_INITIAL).opps.filter((o) =>
-      /won|lost/.test(o.stage)).map((o) => o.id);
-    expect(won.length).toBeGreaterThan(0);
-    for (const id of won) expect(ids).not.toContain(id);
+    const local = [opp("w1", "won", 900_000, "2026-11-05"),
+      opp("l1", "lost", 800_000, "2026-11-06"),
+      opp("n1", "mid", 100_000, "2026-11-20")];
+    const f2 = buildForecast({ ...input(), opps: local }, "best");
+    const ids2 = f2.months.flatMap((m) => m.pipe.map((l) => l.id));
+    expect(ids2).toContain("n1");
+    expect(ids2).not.toContain("w1");
+    expect(ids2).not.toContain("l1");
   });
   it("expected total of the demo month, in fils", () => {
     const m = buildForecast(input(), "expected").months[0]!;
-    expect(m.crm).toBe(0);
+    expect(m.pipeAmt).toBe(0);
     expect(m.total).toBe(m.billing);
     expect(m.billing).toBeGreaterThan(0);
     expect(m.total).toBe(9_894_633);

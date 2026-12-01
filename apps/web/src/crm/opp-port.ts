@@ -93,4 +93,8 @@ export const oppPortOfPipeline: OppPort = {
     return commit(b, s, reduceCrm(s, { type: "crm-opp-move", id, stage,
       lostReason: "", by, on }));
   },
+  takeState(state) {
+    const st = state as { crm: unknown };
+    return { crm: st.crm };
+  },
 };

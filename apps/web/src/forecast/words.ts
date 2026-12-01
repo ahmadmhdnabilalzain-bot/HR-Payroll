@@ -23,7 +23,7 @@ export const EN = {
   "fc.stripNow": "Demo month",
   "fc.tableLabel": "Forecast by month",
   "fc.col.month": "Month",
-  "fc.col.crm": "Sales pipeline",
+  "fc.col.pipe": "Sales pipeline",
   "fc.col.billing": "Project hours",
   "fc.col.total": "Total",
   "fc.why": "Why this figure",
@@ -63,16 +63,16 @@ export const EN = {
   "fc.ex.working": "This forecast's working",
   "fc.ex.scope": "Forecast only: not booked revenue, not a sale, not " +
     "in the ledger. No record is changed.",
-  "fc.ex.title.crm": "Sales pipeline, {month}",
+  "fc.ex.title.pipe": "Sales pipeline, {month}",
   "fc.ex.title.bill": "Project hours, {month}",
   "fc.ex.title.total": "Forecast total, {month}",
-  "fc.ex.summary.crm": "Open opportunities counted in {month}, each at " +
+  "fc.ex.summary.pipe": "Open opportunities counted in {month}, each at " +
     "its value times the chance of the {view} view.",
   "fc.ex.summary.bill": "Billable hours for {month} at the rate card, " +
     "in the {view} view.",
   "fc.ex.summary.total": "The sales pipeline and the project hours of " +
     "{month}, added, in the {view} view.",
-  "fc.ex.result.crm": "Pipeline part",
+  "fc.ex.result.pipe": "Pipeline part",
   "fc.ex.result.bill": "Hours part",
   "fc.ex.result.total": "Forecast total",
   "fc.ex.pipeRow": "{name}, {stage}, chance {chance} percent",
@@ -118,7 +118,7 @@ export const AR: Record<WordKey, string> = {
   "fc.stripNow": "شهر العرض",
   "fc.tableLabel": "التوقعات حسب الشهر",
   "fc.col.month": "الشهر",
-  "fc.col.crm": "خط المبيعات",
+  "fc.col.pipe": "خط المبيعات",
   "fc.col.billing": "ساعات المشاريع",
   "fc.col.total": "الإجمالي",
   "fc.why": "لماذا هذا الرقم",
@@ -157,16 +157,16 @@ export const AR: Record<WordKey, string> = {
   "fc.ex.working": "حساب هذا التوقع",
   "fc.ex.scope": "توقع فقط: ليس إيراداً مثبتاً ولا بيعاً ولا قيداً " +
     "في دفتر الأستاذ. لا يتغير أي سجل.",
-  "fc.ex.title.crm": "خط المبيعات، {month}",
+  "fc.ex.title.pipe": "خط المبيعات، {month}",
   "fc.ex.title.bill": "ساعات المشاريع، {month}",
   "fc.ex.title.total": "إجمالي التوقع، {month}",
-  "fc.ex.summary.crm": "الفرص المفتوحة المحتسبة في {month}، كل منها " +
+  "fc.ex.summary.pipe": "الفرص المفتوحة المحتسبة في {month}، كل منها " +
     "بقيمتها ضرب احتمال {view}.",
   "fc.ex.summary.bill": "الساعات القابلة للفوترة في {month} بأسعار " +
     "جدول الأسعار، في عرض {view}.",
   "fc.ex.summary.total": "خط المبيعات وساعات المشاريع في {month}، " +
     "مجموعين، في عرض {view}.",
-  "fc.ex.result.crm": "جزء خط المبيعات",
+  "fc.ex.result.pipe": "جزء خط المبيعات",
   "fc.ex.result.bill": "جزء الساعات",
   "fc.ex.result.total": "إجمالي التوقع",
   "fc.ex.pipeRow": "{name}، {stage}، الاحتمال {chance} بالمئة",

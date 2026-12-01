@@ -21,7 +21,7 @@ describe("the two Demo connectors", () => {
   });
 
   it("feed the CRM and the task list, behind one interface", () => {
-    expect(SALES.target).toBe("crm");
+    expect(SALES.target).toBe("pipe");
     expect(TRACKER.target).toBe("tasks");
     expect(connectorOf("sales")).toBe(SALES);
     expect(connectorOf("tracker")).toBe(TRACKER);

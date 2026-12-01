@@ -219,7 +219,7 @@ export function billingPart(projects: readonly BillProject[],
 
 export interface MonthFigure {
   month: string;
-  crm: number;
+  pipeAmt: number;
   billing: number;
   total: number;
   pipe: PipeLine[];
@@ -260,9 +260,9 @@ export function buildForecast(i: ForecastIn, s: Scenario): Forecast {
       const lines = pipe.lines.filter((l) => l.month === month);
       const part = billingPart(i.projects, i.entries, i.person, month,
         last, s);
-      const crm = sum(lines.map((l) => l.weighted));
+      const pipeAmt = sum(lines.map((l) => l.weighted));
       const billing = sum(part.lines.map((l) => l.amountFils));
-      return { month, crm, billing, total: crm + billing, pipe: lines,
+      return { month, pipeAmt, billing, total: pipeAmt + billing, pipe: lines,
         bill: part.lines, unpricedMinutes: part.unpricedMinutes,
         forecastHours: last !== null && month > last,
         overdue: lines.filter((l) => l.overdue).length };

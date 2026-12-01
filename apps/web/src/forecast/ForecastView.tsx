@@ -12,7 +12,7 @@ import type { ViewProps } from "../views";
 import { Segmented } from "../ui/Button";
 import { Money } from "../ui/Money";
 import { PageHead, StatusPill } from "../ui/templates";
-import { billExplain, crmExplain, totalExplain, type ExCtx }
+import { billExplain, pipeExplain, totalExplain, type ExCtx }
   from "./explain";
 import {
   AVERAGE_OF_MONTHS,
@@ -98,7 +98,7 @@ export function ForecastView(_p: ViewProps) {
           <thead>
             <tr>
               <th scope="col">{say("fc.col.month")}</th>
-              <th scope="col" className={s.num}>{say("fc.col.crm")}</th>
+              <th scope="col" className={s.num}>{say("fc.col.pipe")}</th>
               <th scope="col" className={s.num}>
                 {say("fc.col.billing")}</th>
               <th scope="col" className={s.num}>{say("fc.col.total")}</th>
@@ -113,10 +113,10 @@ export function ForecastView(_p: ViewProps) {
                     ? "fc.hoursForecast" : "fc.hoursLogged")}</span>
                 </th>
                 <td className={s.num}><span className={s.cell}>
-                  <Money value={F(m.crm)} size="sm" />
+                  <Money value={F(m.pipeAmt)} size="sm" />
                   {m.overdue > 0 ? <span className={s.sub}>
                     {say("fc.overdue", { n: m.overdue })}</span> : null}
-                  <ExplainLink explanation={crmExplain(m, ctx)}>
+                  <ExplainLink explanation={pipeExplain(m, ctx)}>
                     {say("fc.why")}</ExplainLink></span></td>
                 <td className={s.num}><span className={s.cell}>
                   <Money value={F(m.billing)} size="sm" />

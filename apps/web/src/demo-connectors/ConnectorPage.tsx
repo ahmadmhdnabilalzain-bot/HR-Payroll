@@ -1,7 +1,6 @@
 import { fils } from "@payroll/engine";
 import { ExplainLink } from "../components/explain";
-import { resolveTemplate } from "../crm/templates";
-import { world } from "../crm/world";
+import { oppPort, pipelineOf } from "../kernel/opp-port";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Page } from "../ledger/bits";
 import { TASKS_HREF } from "../tasks/model";
@@ -49,7 +48,7 @@ export function ConnectorPage(p: { connector: Connector }) {
         </div>
       </section>
       <LastRun dc={dc} c={c} name={name} last={last} />
-      {c.target === "crm" ? <Opportunities dc={dc} c={c} name={name} />
+      {c.target === "pipe" ? <Opportunities dc={dc} c={c} name={name} />
         : <Issues dc={dc} c={c} />}
       <PageFoot />
     </Page>
@@ -88,8 +87,9 @@ function Opportunities(p: { dc: DcApi; c: Connector; name: string }) {
   const { dc, c } = p;
   const { say } = dc;
   const { lang } = useLocale();
-  const tpl = resolveTemplate(dc.state.crm);
-  const opps = world(dc.state.crm).opps;
+  const pipe = pipelineOf(dc.state);
+  const opps = pipe.rows.map((o) => ({ id: o.id, name: o.name,
+    value: o.amountFils, stage: o.stage }));
   const ids = Object.entries(dc.state.demoConnLinks).filter(([k]) =>
     k.startsWith(`${c.id}|`)).map(([, v]) => v);
   const rows = ids.flatMap((id) => opps.filter((o) => o.id === id));
@@ -97,8 +97,8 @@ function Opportunities(p: { dc: DcApi; c: Connector; name: string }) {
     value: o.value }));
   const total = rows.reduce((a, o) => a + o.value, 0);
   return (
-    <section className={l.card} aria-label={say("c.keptTitle.crm")}>
-      <h2 className={l.h2}>{say("c.keptTitle.crm")}</h2>
+    <section className={l.card} aria-label={say("c.keptTitle.pipe")}>
+      <h2 className={l.h2}>{say("c.keptTitle.pipe")}</h2>
       {rows.length === 0 ? <p className={l.note}>{say("c.keptNone")}</p>
         : (
           <>
@@ -112,13 +112,13 @@ function Opportunities(p: { dc: DcApi; c: Connector; name: string }) {
             <ul className={s.list}>
               {rows.map((o) => (
                 <li key={o.id}>
-                  <RowLink href={`#/crm/opportunities/${o.id}`}
+                  <RowLink href={oppPort()?.href(o.id) ?? "#"}
                     className={`${s.item} ${s.runItem}`}
-                    label={say("c.keptOpen.crm", { ref: o.name })}>
+                    label={say("c.keptOpen.pipe", { ref: o.name })}>
                     <span className={s.stack}>
                       <span className={s.name}>{o.name}</span>
                       <span className={s.sub}>{say("c.stage", { stage:
-                        tpl.stages.find((x) => x.id === o.stage)
+                        pipe.stages.find((x) => x.id === o.stage)
                           ?.label[lang] ?? o.stage })}</span>
                       <span><Money value={fils(BigInt(o.value))}
                         tween={false} /></span>

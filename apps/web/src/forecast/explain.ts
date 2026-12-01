@@ -69,7 +69,7 @@ function chanceRule(c: ExCtx): ExplainRule {
 const hoursText = (c: ExCtx, minutes: number): string =>
   c.say("fc.ex.hoursText", { h: c.hours(minutes) });
 
-const base = (c: ExCtx, kind: "crm" | "bill" | "total", m: MonthFigure,
+const base = (c: ExCtx, kind: "pipe" | "bill" | "total", m: MonthFigure,
   subject: string): Pick<Explanation, "id" | "title" | "subject" |
   "summary" | "scope"> => {
   const month = c.monthName(m.month);
@@ -80,13 +80,13 @@ const base = (c: ExCtx, kind: "crm" | "bill" | "total", m: MonthFigure,
 };
 
 /** The pipeline part of a month: one line per open opportunity. */
-export function crmExplain(m: MonthFigure, c: ExCtx): Explanation {
+export function pipeExplain(m: MonthFigure, c: ExCtx): Explanation {
   const { say } = c;
   const steps: ExplainStep[] = m.pipe.map((l) => ({
     text: say(l.overdue ? "fc.ex.pipeOverdue" : "fc.ex.pipeRow",
       { name: l.name, stage: c.stageName(l.stage), chance: l.chance }),
     value: money(f(l.weighted)), op: "add" as const }));
-  steps.push({ text: say("fc.ex.total"), value: money(f(m.crm)),
+  steps.push({ text: say("fc.ex.total"), value: money(f(m.pipeAmt)),
     op: "total" });
   const inputs: ExplainInput[] = m.pipe.map((l) => ({
     label: say("fc.ex.inputValue", { name: l.name }),
@@ -99,8 +99,8 @@ export function crmExplain(m: MonthFigure, c: ExCtx): Explanation {
   const left = [say("fc.ex.left.won")];
   if (c.beyond > 0) left.push(say("fc.ex.left.beyond",
     { n: c.beyond, month: c.monthName(c.lastShown) }));
-  return { ...base(c, "crm", m, c.monthName(m.month)),
-    result: { label: say("fc.ex.result.crm"), value: money(f(m.crm)) },
+  return { ...base(c, "pipe", m, c.monthName(m.month)),
+    result: { label: say("fc.ex.result.pipe"), value: money(f(m.pipeAmt)) },
     inputs, rules, steps, notComputed: left };
 }
 
@@ -166,7 +166,7 @@ export function totalExplain(m: MonthFigure, c: ExCtx): Explanation {
     result: { label: say("fc.ex.result.total"), value: money(f(m.total)) },
     inputs: [], rules: [chanceRule(c)],
     steps: [
-      { text: say("fc.ex.partCrm"), value: money(f(m.crm)), op: "add" },
+      { text: say("fc.ex.partCrm"), value: money(f(m.pipeAmt)), op: "add" },
       { text: say("fc.ex.partBill"), value: money(f(m.billing)),
         op: "add" },
       { text: say("fc.ex.total"), value: money(f(m.total)),

@@ -49,6 +49,15 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  * front page). Other sections (People, Time, Home) check the person
  * themselves, so an unnamed path there is left to the view.
  */
+/**
+ * The sections of the switched feature modules (projects, forecast and
+ * demo connectors). A section root's role rule also refuses its own
+ * sub-pages by URL for the seats it excludes; other sections keep their
+ * existing rules, so no other page's access moves.
+ */
+const NEW_FEATURE_SECTIONS: readonly string[] = ["projects", "forecast",
+  "demo-connectors"];
+
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
   me: "me.profile", intel: "intel.whatif",
@@ -83,7 +92,9 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   // #/forecast): the area's role rule decides, so a seat it excludes is
   // refused by URL and not only by the view.
   const root = ALL_AREAS.filter((a) => a.status === "live" &&
-    typeof a.route !== "function" && keyOf(a.route).length >= 1 &&
+    typeof a.route !== "function" &&
+    NEW_FEATURE_SECTIONS.includes(a.route.section) &&
+    keyOf(a.route).length >= 1 &&
     keyOf(a.route).length <= path.length &&
     keyOf(a.route).every((x, i) => path[i] === x));
   if (root.length > 0) return root.some((a) => roleAllows(a, seat));

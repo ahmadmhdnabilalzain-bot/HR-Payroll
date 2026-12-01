@@ -29,7 +29,7 @@ declare module "../demo/state" {
 export default defineModule({
   id: "demo-connectors",
   title: "Demo connectors",
-  requires: ["crm", "tasks"],
+  requires: ["tasks"],
   sections: ["demo-connectors"],
   slices: () => [
     slice<DemoConnAction>({ id: "demo-connectors",

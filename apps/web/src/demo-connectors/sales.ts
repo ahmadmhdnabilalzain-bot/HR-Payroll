@@ -1,5 +1,4 @@
 import { isoValid } from "./dates";
-import { CRM_MAX_FILS } from "../api/contract";
 import {
   rowOn,
   type Batch,
@@ -15,6 +14,10 @@ import {
 } from "./connector";
 
 /** "Sales system (Demo connector)": the label is part of the contract. */
+/** The largest value a pipeline row may hold, in fils (a cap, not a
+ * price). */
+const MAX_FILS = 1_000_000_000_000;
+
 export const SALES_LABEL = "Sales system (Demo connector)";
 
 export const SALES_MAPPING: readonly MapRow[] = [
@@ -75,7 +78,7 @@ function check(row: OppRow, s: ConnStore): Problem["code"] | null {
   if (row.ext.trim() === "") return "id-missing";
   if (rowOn(s, "name") && row.name.trim() === "") return "name-missing";
   if (rowOn(s, "value") && !(Number.isSafeInteger(row.value) &&
-    row.value >= 0 && row.value <= CRM_MAX_FILS)) return "value-bad";
+    row.value >= 0 && row.value <= MAX_FILS)) return "value-bad";
   if (rowOn(s, "closeBy") && !isoValid(row.closeBy)) return "date-bad";
   if (rowOn(s, "stage") && !s.stages.includes(row.stage)) {
     return "stage-unknown";
@@ -136,7 +139,7 @@ function plan(batch: Batch, s: ConnStore): Plan {
 export const SALES: Connector = {
   id: "sales",
   label: SALES_LABEL,
-  target: "crm",
+  target: "pipe",
   mapping: SALES_MAPPING,
   fetch: (now) => ({ kind: "opps", rows: DEALS.map((d) => asOn(d, now)) }),
   plan,

@@ -75,6 +75,9 @@ export interface OppPort {
   /** True when the record moved. */
   moveOpportunity(id: string, stage: string, by: string,
     on: string): boolean;
+  /** The part of a state the pipeline keeps, to hand back after writes
+   * made inside `withOppState`. Other parts are left to the caller. */
+  takeState(state: unknown): object;
 }
 
 let wired: OppPort | null = null;

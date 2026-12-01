@@ -58,7 +58,7 @@ export function valueExplain(say: Say, name: string,
     summary: say("x.valueSummary"),
     result: { label: say("x.valueTotal"), value: money(fils(BigInt(total))) },
     inputs: [{ label: say("x.valueInputs"), value: n(lines.length),
-      from: say("x.from.crm") }],
+      from: say("x.from.pipe") }],
     rules: [{ text: say("x.valueRule"), status: "convention",
       statusLabel: null, citation: say("x.rulePlace") }],
     steps: [

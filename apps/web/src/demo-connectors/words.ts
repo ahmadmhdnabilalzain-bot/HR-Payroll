@@ -31,7 +31,7 @@ export const WORDS = {
   "l.col.target": ["Feeds", "يغذّي"],
   "l.col.status": ["Last run", "آخر تشغيل"],
   "l.col.when": ["Run on", "تاريخ التشغيل"],
-  "l.target.crm": ["Opportunities in the CRM", "الفرص في إدارة العملاء"],
+  "l.target.pipe": ["Opportunities in the CRM", "الفرص في إدارة العملاء"],
   "l.target.tasks": ["Tasks linked to projects",
     "مهام مرتبطة بالمشاريع"],
   "l.st.never": ["Not run yet", "لم يُشغَّل بعد"],
@@ -46,7 +46,7 @@ export const WORDS = {
     "لا يمكنك فتح هذه الصفحة."],
   // One connector.
   "c.back": ["All Demo connectors", "كل الموصّلات التجريبية"],
-  "c.lede.crm": ["Brings fictional opportunities into the CRM. An " +
+  "c.lede.pipe": ["Brings fictional opportunities into the CRM. An " +
     "external id maps to one opportunity, so a second run updates or " +
     "skips and never duplicates.",
   "يُدخل فرصًا خيالية إلى إدارة العملاء. كل معرّف خارجي يقابل فرصة " +
@@ -84,11 +84,11 @@ export const WORDS = {
   "t.skipped": ["Skipped", "تُخطّي"],
   "t.failed": ["Failed", "فشل"],
   "t.rows": ["{n} rows", "{n} صفًا"],
-  "c.keptTitle.crm": ["Opportunities brought in", "الفرص المُدخلة"],
+  "c.keptTitle.pipe": ["Opportunities brought in", "الفرص المُدخلة"],
   "c.keptTitle.tasks": ["Issues linked to tasks", "مشكلات مرتبطة بمهام"],
   "c.keptNone": ["Nothing is linked yet. Run the connector.",
     "لا شيء مرتبط بعد. شغّل الموصّل."],
-  "c.keptOpen.crm": ["Open opportunity {ref}", "افتح الفرصة {ref}"],
+  "c.keptOpen.pipe": ["Open opportunity {ref}", "افتح الفرصة {ref}"],
   "c.keptOpen.tasks": ["Open task {ref}", "افتح المهمة {ref}"],
   "c.keptTotal": ["Value of the opportunities brought in",
     "قيمة الفرص المُدخلة"],
@@ -174,6 +174,9 @@ export const WORDS = {
     "المشكلة لا تحدد مشروعًا."],
   "p.gone": ["The linked record is no longer there.",
     "السجل المرتبط لم يعد موجودًا."],
+  // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+  "p.pipeline-unavailable": ["The sales pipeline is not available.",
+    "خط المبيعات غير متاح."],
   "p.refused": ["The target refused the change.", "رفضت الجهة الهدف التغيير."],
   "p.stage-refused": ["The record was made but its stage rules refused " +
     "the move, so it stayed at the first stage.",
@@ -202,7 +205,7 @@ export const WORDS = {
     "connector brought in, added up from the CRM.",
   "القيمة الحالية لكل فرصة أدخلها هذا الموصّل، مجموعة من إدارة العملاء."],
   "x.valueInputs": ["Opportunities brought in", "الفرص المُدخلة"],
-  "x.from.crm": ["The CRM", "إدارة العملاء"],
+  "x.from.pipe": ["The CRM", "إدارة العملاء"],
   "x.valueRule": ["The value is the one the CRM holds now, in whole fils.",
     "القيمة هي ما تحتفظ به إدارة العملاء الآن، بالفلس كاملًا."],
   "x.valueTotal": ["Total value", "القيمة الإجمالية"],

@@ -98,15 +98,16 @@ function mine<T>(r: Readonly<Record<string, T>>, c: string):
 /** The store as the plan reads it. */
 export function storeOf(s: DcHost, c: Connector,
   owners: Readonly<Record<string, string>>, today: string): ConnStore {
+  const pipe = pipelineOf(s);
   return {
     today,
     links: mine(s.demoConnLinks, c.id),
-    opps: world(s.crm).opps.map((o) => ({ id: o.id, name: o.name,
-      value: o.value, stage: o.stage, closeBy: o.closeBy })),
+    opps: pipe.rows.map((o) => ({ id: o.id, name: o.name,
+      value: o.amountFils, stage: o.stage, closeBy: o.closeBy })),
     tasks: s.tasksMade.map((t) => ({ id: t.id, title: t.title,
       done: t.status === "done" || s.tasksDone.includes(t.id) })),
     remote: mine(s.demoConnRemote, c.id),
-    stages: resolveTemplate(s.crm).stages.map((x) => x.id),
+    stages: pipe.stages.map((x) => x.id),
     off: Object.keys(mine(s.demoConnOff, c.id)),
     owners,
   };
@@ -135,7 +136,30 @@ export function runOf<S extends DcHost>(s: S, a: Extract<DemoConnAction,
   { type: "dcn-run" }>): RunOutcome<S> | null {
   const c = connectorOf(a.connector);
   if (c === undefined || !mayAct(s) || a.by === "" || !isoValid(a.on) ||
-    (a.batch.kind === "opps") !== (c.target === "crm")) return null;
+    (a.batch.kind === "opps") !== (c.target === "pipe")) return null;
+  if (c.target === "pipe" && oppPort() === null) return unavailable(s, c, a);
+  // The pipeline's writes land in the scope; its slice is taken back here.
+  const scoped = withOppState(s, () => applyRun(s, c, a));
+  // The port says which part of the state it kept (the pipeline's own).
+  const kept = oppPort()?.takeState(scoped.state) ?? {};
+  return { ...scoped.value, state: { ...scoped.value.state, ...kept } };
+}
+
+/** A run the pipeline cannot take: every row is logged as a problem. */
+function unavailable<S extends DcHost>(s: S, c: Connector,
+  a: Extract<DemoConnAction, { type: "dcn-run" }>): RunOutcome<S> {
+  const rows: readonly { readonly ext: string }[] = a.batch.rows;
+  const code: ProblemCode = "pipeline-unavailable";
+  const problems = rows.map((r) => ({ ext: r.ext, code }));
+  return { state: s, plan: { ...EMPTY_PLAN, problems },
+    log: { connector: c.id, by: a.by, on: a.on, rows: rows.length,
+      created: 0, updated: 0, skipped: 0, failed: rows.length,
+      problems: problems.slice(0, MAX_PROBLEMS) } };
+}
+
+/** The plan, its changes applied in order. Runs inside the scope. */
+function applyRun<S extends DcHost>(s: S, c: Connector,
+  a: Extract<DemoConnAction, { type: "dcn-run" }>): RunOutcome<S> {
   const plan = c.plan(a.batch, storeOf(s, c, a.owners, a.on));
   let cur: S = s;
   const links = { ...s.demoConnLinks };
@@ -188,7 +212,7 @@ function apply<S extends DcHost>(s: S, ch: Change,
   a: Extract<DemoConnAction, { type: "dcn-run" }>, label: string,
   off: (id: string) => boolean): Applied<S> {
   switch (ch.kind) {
-    case "opp-create": return createOpp(s, ch.row, a, label, off);
+    case "opp-create": return createOpp(s, ch.row, a, off);
     case "opp-update": return updateOpp(s, ch, a);
     case "task-create": return createTask(s, ch.row, ch.ext, a, label);
     case "task-done": return markDone(s, ch.taskId, a);
@@ -197,63 +221,47 @@ function apply<S extends DcHost>(s: S, ch: Change,
   }
 }
 
-function moveStage<S extends DcHost>(s: S, id: string, stage: string,
-  a: { by: string; on: string }): { state: S; ok: boolean } {
-  const next = reduceCrm(s, { type: "crm-opp-move", id, stage,
-    lostReason: "", by: a.by, on: a.on });
-  return { state: next, ok: next !== s };
-}
-
+/** A new opportunity at the stage the row asks for, or the first open
+ * stage when that stage is switched off. The pipeline reports the stage
+ * it ended in; a stage it refused is a problem row, the record is kept. */
 function createOpp<S extends DcHost>(s: S, row: OppRow,
   a: { by: string; on: string; owners: Record<string, string> },
-  label: string, off: (id: string) => boolean): Applied<S> {
-  const tpl = resolveTemplate(s.crm);
-  const id = peek(s.crm, "opp");
-  const first = tpl.stages.find((x) => x.kind === "open") ?? tpl.stages[0];
-  const input: OppInput = { id: "",
-    name: off("name") ? row.ext : row.name, companyId: null,
-    contactId: null, offerType: tpl.offerTypes[0]?.id ?? "", values: {},
-    value: off("value") ? 0 : row.value,
+  off: (id: string) => boolean): Applied<S> {
+  const p = oppPort();
+  const first = p?.stages().find((x) => x.kind === "open");
+  if (p === null || first === undefined) return fail(s);
+  const want = off("stage") ? first.id : row.stage;
+  const made = p.addOpportunity({ externalId: row.ext,
+    name: off("name") ? row.ext : row.name, stage: want,
+    amountFils: off("value") ? 0 : row.value,
     closeBy: off("closeBy") ? a.on : row.closeBy,
-    note: note(row.ext, label), termMonths: null };
-  const owner = off("owner") ? a.by : a.owners[row.owner] ?? a.by;
-  const saved = reduceCrm(s, { type: "crm-opp-save", opp: input,
-    by: owner, on: a.on });
-  if (saved === s) return fail(s);
-  const out: Applied<S> = { state: saved, ok: true, link: id };
-  if (off("stage") || first === undefined || row.stage === first.id) {
-    return out;
-  }
-  const m = moveStage(saved, id, row.stage, a);
-  return { ...out, state: m.state, ...(m.ok ? {}
-    : { stage: "stage-refused" as const }) };
+    owner: off("owner") ? a.by : a.owners[row.owner] ?? a.by,
+    by: a.by, on: a.on });
+  if (made === null) return fail(s);
+  return { state: s, ok: true, link: made.id,
+    ...(made.stage === want ? {} : { stage: "stage-refused" as const }) };
 }
 
 function updateOpp<S extends DcHost>(s: S, ch: Extract<Change,
   { kind: "opp-update" }>, a: { by: string; on: string }): Applied<S> {
-  const base = world(s.crm).opps.find((o) => o.id === ch.oppId);
-  if (base === undefined) return { state: s, ok: false,
-    problem: "gone" };
-  let cur: S = s;
+  const p = oppPort();
+  const base = p?.opportunities().find((o) => o.id === ch.oppId);
+  if (p === null || base === undefined) {
+    return { state: s, ok: false, problem: "gone" };
+  }
   const f = ch.fields;
   if (f.includes("name") || f.includes("value") || f.includes("closeBy")) {
-    const input: OppInput = { id: base.id,
+    const saved = p.updateOpportunity(base.id, {
       name: f.includes("name") ? ch.row.name : base.name,
-      companyId: base.companyId, contactId: base.contactId,
-      offerType: base.offerType, values: base.values,
-      value: f.includes("value") ? ch.row.value : base.value,
+      amountFils: f.includes("value") ? ch.row.value : base.amountFils,
       closeBy: f.includes("closeBy") ? ch.row.closeBy : base.closeBy,
-      note: base.note, termMonths: base.termMonths };
-    const saved = reduceCrm(cur, { type: "crm-opp-save", opp: input,
-      by: a.by, on: a.on });
-    if (saved === cur) return fail(s);
-    cur = saved;
+    }, a.by, a.on);
+    if (!saved) return fail(s);
   }
-  const out: Applied<S> = { state: cur, ok: true };
+  const out: Applied<S> = { state: s, ok: true };
   if (!f.includes("stage")) return out;
-  const m = moveStage(cur, base.id, ch.row.stage, a);
-  return { ...out, state: m.state, ...(m.ok ? {}
-    : { stage: "stage-refused" as const }) };
+  return p.moveOpportunity(base.id, ch.row.stage, a.by, a.on) ? out
+    : { ...out, stage: "stage-refused" as const };
 }
 
 function createTask<S extends DcHost>(s: S, row: IssueRow, ext: string,

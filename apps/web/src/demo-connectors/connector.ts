@@ -9,7 +9,7 @@
  */
 
 /** What a connector writes to. */
-export type Target = "crm" | "tasks";
+export type Target = "pipe" | "tasks";
 
 export type IssueStatus = "open" | "in-progress" | "done";
 
