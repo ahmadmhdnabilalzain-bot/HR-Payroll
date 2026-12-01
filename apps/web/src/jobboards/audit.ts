@@ -11,42 +11,48 @@ import type { JbAction } from "./state";
  * away changes nothing and leaves no line; a board refusing a posting is
  * a recorded step and does.
  */
-export function jobBoardAudit(a: JbAction, c: AuditCtx)
+export function jobBoardAudit(a: JbAction, c: AuditCtx,
+  titleOf: (reqKey: string) => string = (k) => reqTitle(c, k))
   : AuditAddition | null {
   const op = a.op;
   if (op.kind === "undo") {
     const e = c.s.jbLog.find((x) => x.seq === op.of);
     if (e === undefined || e.op.kind === "undo") return null;
-    return line(c, e.op.reqKey, e.op.connectorId, "undone",
-      "took back the latest step on");
+    return step(c, e.op.reqKey, e.op.connectorId, "undone",
+      "took back the latest step on", titleOf);
   }
-  const verb = { publish: "published to", update: "updated the posting on",
-    close: "closed the posting on", cost: "recorded a demo cost for the " +
-      "posting on", receive: "received demo applications from" }[op.kind];
   if (op.kind === "receive") {
     const n = arrivalCount(a.on, connectorIndex(op.connectorId),
       receivedBatches(c.s.jbLog, op.reqKey, op.connectorId));
-    return line(c, op.reqKey, op.connectorId, "received",
-      `received ${n} demo application${n === 1 ? "" : "s"} from`);
+    return step(c, op.reqKey, op.connectorId, "received",
+      `received ${n} demo application${n === 1 ? "" : "s"} from`, titleOf);
   }
-  if (op.kind === "publish" || op.kind === "update") {
-    if (!op.outcome.ok) {
-      return line(c, op.reqKey, op.connectorId, "refused",
-        "tried to post to", `refused: ${op.outcome.reason}`);
-    }
+  if ((op.kind === "publish" || op.kind === "update") && !op.outcome.ok) {
+    return step(c, op.reqKey, op.connectorId, "refused",
+      "tried to post to", titleOf, ` (refused: ${op.outcome.reason})`);
   }
-  return line(c, op.reqKey, op.connectorId, op.kind, verb);
+  return step(c, op.reqKey, op.connectorId, op.kind, verbOf(op.kind),
+    titleOf);
 }
 
-function line(c: AuditCtx, reqKey: string, connectorId: string,
-  code: string, verb: string, reason?: string): AuditAddition {
-  const title = reqViews(c.d, c.s).find((r) => r.key === reqKey)?.title ??
+const verbOf = (kind: "publish" | "update" | "close" | "cost"): string =>
+  kind === "publish" ? "published to" : kind === "update"
+    ? "updated the posting on" : kind === "close"
+      ? "closed the posting on" : "recorded a demo cost for the posting on";
+
+function reqTitle(c: AuditCtx, reqKey: string): string {
+  return reqViews(c.d, c.s).find((r) => r.key === reqKey)?.title ??
     "a position";
+}
+
+function step(c: AuditCtx, reqKey: string, connectorId: string,
+  code: string, verb: string, titleOf: (k: string) => string,
+  tail = ""): AuditAddition {
+  const title = titleOf(reqKey);
   const board = connectorById(connectorId)?.name.en ?? connectorId;
-  const why = reason === undefined ? "" : ` (${reason})`;
   return c.make(`people.jobboard-${code}`, "people",
     { kind: "requisition", id: reqKey, type: "rec-requisition",
       label: `Requisition ${reqKey}, ${title}` },
-    `${c.who} ${verb} ${board} for ${title}${why}. The board is a ` +
+    `${c.who} ${verb} ${board} for ${title}${tail}. The board is a ` +
       "Demo connector: nothing was sent outside the demo.");
 }
