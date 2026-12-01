@@ -90,7 +90,7 @@ test("a concern about a feedback entry reaches HR's concerns page",
     await seat(page, /Employee/);
     const me = await page.getByRole("button", { name: /Signed in as/ })
       .textContent();
-    const employee = /Signed in as(.+?),/.exec(me ?? "")?.[1].trim() ?? "";
+    const employee = /Signed in as(.+?),/.exec(me ?? "")?.[1]?.trim() ?? "";
     expect(employee).not.toBe("");
     await seat(page, /Team manager/);
     await go(page, "#/perf-feedback/give");

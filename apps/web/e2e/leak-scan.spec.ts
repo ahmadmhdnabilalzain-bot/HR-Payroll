@@ -115,19 +115,28 @@ async function openExplains(page: Page): Promise<string[]> {
 }
 
 /**
- * Turns the development plans switch on as HR (the switch is in the
- * demo state, so it holds for every seat after it). Idempotent: a switch
- * that is already on is left alone.
+ * Turns the development plans and the four performance extras on as HR
+ * (the switches are in the demo state, so they hold for every seat after
+ * it). Idempotent: a switch that is already on is left alone.
  */
 async function switchOnFeatures(page: Page): Promise<void> {
   await page.evaluate(() => { location.hash = "#/talent-extras"; });
   const row = page.locator('[data-feature="devplan"]');
   await expect(row).toBeVisible();
-  if (!(await row.getByRole("button", { name: "Switch on" }).count())) {
-    return;
+  if (await row.getByRole("button", { name: "Switch on" }).count()) {
+    await row.getByRole("button", { name: "Switch on" }).click();
+    await expect(row).toContainText("On");
   }
-  await row.getByRole("button", { name: "Switch on" }).click();
-  await expect(row).toContainText("On");
+  // The four performance extras, on `#/perf-extras` (perf/switches).
+  await page.evaluate(() => { location.hash = "#/perf-extras"; });
+  for (const id of ["pip", "feedback", "competency", "values"]) {
+    const perf = page.locator(`[data-feature="${id}"]`);
+    await expect(perf).toBeVisible();
+    if (await perf.getByRole("button", { name: "Switch on" }).count()) {
+      await perf.getByRole("button", { name: "Switch on" }).click();
+    }
+    await expect(perf).toContainText("On");
+  }
 }
 
 async function pickRole(page: Page, role: Role): Promise<void> {

@@ -8,6 +8,8 @@ import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { mirrorPerf, PERF_IDS, type PerfOn, resetPerf }
+  from "../../src/perf/switches/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
   from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -34,6 +36,10 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
   payprop: true, succext: true, devplan: true };
+/** The four performance extras (improvement plans, feedback, competency,
+ * values), all on: the leak scan switches them on before it walks them. */
+const PERF_ALL: PerfOn = Object.fromEntries(
+  PERF_IDS.map((id) => [id, true])) as PerfOn;
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -62,11 +68,15 @@ function routesFor(tenant: (typeof TENANTS)[number]):
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
 function routesOf(role: Seat, on = false): [string, string | null][] {
-  if (on) mirrorTalent(ALL_ON);
+  if (on) {
+    mirrorTalent(ALL_ON);
+    mirrorPerf(PERF_ALL);
+  }
   try {
     return routesOfNow(role, on);
   } finally {
     resetTalent();
+    resetPerf();
   }
 }
 
@@ -113,6 +123,15 @@ function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
     extra.push(hash("talent-succession", ["person", "emp-012"]),
       hash("talent-succession", ["role", "head-of-corporate"]),
       hash("talent-succession", ["pool", "seed-10"]));
+    // Performance extras: the pages of each feature and their sub-pages.
+    // A seat that may not open one drops it (mayOpen, below).
+    extra.push(hash("perf-pip"),
+      hash("perf-feedback"), hash("perf-feedback", ["give"]),
+      hash("perf-feedback", ["ask"]), hash("perf-feedback", ["concerns"]),
+      hash("perf-competency"), hash("perf-competency", ["gaps"]),
+      hash("perf-competency", ["assess"]), hash("perf-competency", ["new"]),
+      hash("perf-values"), hash("perf-values", ["manage"]),
+      hash("perf-values", ["report"]));
   }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
@@ -230,7 +249,8 @@ describe("the route list the leak scan walks", () => {
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
           const m = h.startsWith("#/talent-devplan")
-            ? "talentx-devplan" : "talentx-succession";
+            ? "talentx-devplan"
+            : h.startsWith("#/perf-") ? "perf" : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }
@@ -250,6 +270,7 @@ describe("the route list the leak scan walks", () => {
       }
       // The development plans must be walked with their switch on.
       expect(Object.keys(parts)).toContain("talentx-devplan");
+      expect(Object.keys(parts)).toContain("perf");
     });
 
   it("each file is a module of the registry, or core", () => {
