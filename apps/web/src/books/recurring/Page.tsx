@@ -2,6 +2,7 @@ import {
   fils,
   recurNextRun,
   recurPostingDate,
+  recurReverseKey,
   type RecurTemplate,
 } from "@payroll/engine";
 import { Suspense, useState } from "react";
@@ -21,7 +22,7 @@ import { Empty, Loading, PageFoot, PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { NewRecurring } from "./NewRecurring";
-import { planRuns } from "./run";
+import { planReversal, planRuns } from "./run";
 import { recurExplain, recurTotal } from "./explain";
 import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
@@ -32,11 +33,12 @@ const TONE = { active: "done", paused: "check", ended: "neutral" } as const;
 
 /** One template: what it is, when it is next due, and what to do. */
 function Card(p: { x: RecurState; books: BooksApi; say: Say;
-  mayAct: boolean }) {
+  mayAct: boolean; onNote: (text: string) => void }) {
   const { x, books, say } = p;
   const t: RecurTemplate = x.template;
   const { lang } = useLocale();
   const acct = useAcct();
+  const lsay = useLedgerSay();
   const toast = useToast();
   const next = x.status === "ended" ? null
     : recurNextRun(t, books.api.today, x.ran);
@@ -51,6 +53,24 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
     "recurring-end"): boolean => p.mayAct && whyNotRecurring(books.log,
     { kind, templateId: t.id, by: books.api.me, on: books.api.today }) ===
     null;
+  const runs = [...x.ran].sort();
+  const reverse = (period: string): void => {
+    const plan = planReversal(books.log, books.api.s.ledgerLog,
+      books.api.me, books.api.today, t.id, period);
+    if (!("make" in plan)) {
+      const code = "ledger" in plan.refused ? null : plan.refused.books;
+      const k = code === null ? null : whyKey(code);
+      const why = "ledger" in plan.refused
+        ? lsay(whyWord(plan.refused.ledger))
+        : k === null ? code! : say(k);
+      p.onNote(say("refused", { period: `${t.name} ${period}`, why }));
+      return;
+    }
+    books.api.log({ kind: "j-prepare", ...plan.make.draft });
+    books.add({ kind: "recurring-reverse", templateId: t.id, period,
+      key: plan.make.key });
+    toast.show(say("reversed"));
+  };
   return (
     <li className={s.item}>
       <span className={s.itemMain}>
@@ -69,6 +89,30 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
         <span className={s.note}>{say("amount")}:{" "}
           <Money value={fils(recurTotal(t))} size="sm" tween={false} />
           {". "}{say("runs")}: {x.ran.size}</span>
+        {runs.length === 0 ? (
+          <span className={s.note}>{say("noRuns")}</span>
+        ) : (
+          <ul className={s.list} aria-label={say("runList")}>
+            {runs.map((period) => {
+              const done = x.reversed.has(period);
+              const may = p.mayAct && whyNotRecurring(books.log, {
+                kind: "recurring-reverse", templateId: t.id, period,
+                key: recurReverseKey(t.id, period), by: books.api.me,
+                on: books.api.today }) === null;
+              return (
+                <li key={period} className={s.item}>
+                  <span className={s.itemMain}>
+                    <span className={s.note}>{say(done ? "run.reversed"
+                      : "run.prepared", { period })}</span>
+                  </span>
+                  {may && (
+                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                      aria-label={`${say("reverse")} ${period}`}
+                      onClick={() => reverse(period)}>
+                      {say("reverse")}</button>)}
+                </li>);
+            })}
+          </ul>)}
       </span>
       <Status tone={TONE[x.status]}>{say(`status.${x.status}`)}</Status>
       <span className={s.acts}>
@@ -144,7 +188,7 @@ function List() {
           <ul className={s.list}>
             {states.map((x) => (
               <Card key={x.template.id} x={x} books={books} say={say}
-                mayAct={mayAct} />))}
+                mayAct={mayAct} onNote={(n) => setNotes([n])} />))}
           </ul>)}
       </section>
       <PageFoot />

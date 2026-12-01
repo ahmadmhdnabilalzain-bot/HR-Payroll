@@ -13,4 +13,6 @@ export type RecurringEvent =
   | { kind: "recurring-resume"; templateId: string }
   | { kind: "recurring-end"; templateId: string }
   | { kind: "recurring-run"; templateId: string; period: string;
+    key: string }
+  | { kind: "recurring-reverse"; templateId: string; period: string;
     key: string };

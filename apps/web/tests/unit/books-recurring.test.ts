@@ -1,4 +1,9 @@
-import { ledgerFils, recurKey, type RecurTemplate } from "@payroll/engine";
+import {
+  ledgerFils,
+  recurKey,
+  recurReverseKey,
+  type RecurTemplate,
+} from "@payroll/engine";
 import { describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
@@ -16,8 +21,8 @@ import {
   type LedgerSlice,
 } from "../../src/ledger/state";
 import { recurringAudit } from "../../src/books/recurring/audit";
-import { planRuns } from "../../src/books/recurring/run";
-import { recurDue, recurStates, whyNotRecurring }
+import { planReversal, planRuns } from "../../src/books/recurring/run";
+import { recurDue, recurStateOf, recurStates, whyNotRecurring }
   from "../../src/books/recurring/rules";
 import type { BooksDraftEvent, BooksEvent } from "../../src/books/types";
 
@@ -110,8 +115,9 @@ describe("pause, resume and end", () => {
   it("a paused template makes no journal until it is resumed", () => {
     const paused = books(save, { kind: "recurring-pause",
       templateId: "rt-1" });
-    expect(recurStates(paused)[0]!.status).toBe("paused");
-    expect(recurDue(recurStates(paused)[0]!, "2026-12-31")).toEqual([]);
+    const x = recurStateOf(paused, "rt-1")!;
+    expect(x.status).toBe("paused");
+    expect(recurDue(x, "2026-12-31")).toEqual([]);
     expect(planRuns(paused, [], hr, "2026-12-31").make).toEqual([]);
     const back = books(save, { kind: "recurring-pause",
       templateId: "rt-1" }, { kind: "recurring-resume",
@@ -196,5 +202,58 @@ describe("the audit line", () => {
       expect(a!.summary).not.toMatch(/\d{1,3}(,\d{3})+|AED|\b5000\b/);
       expect(a!.action).toMatch(/^pay\.books-recurring-/);
     }
+  });
+});
+
+describe("reversing a run", () => {
+  const ran = books(save, { kind: "recurring-run", templateId: "rt-1",
+    period: "2026-10", key: recurKey("rt-1", "2026-10") });
+  it("makes one reversing journal, dated today, with the lines swapped",
+    () => {
+      const p = planReversal(ran, [], hr, "2026-11-03", "rt-1", "2026-10");
+      expect("make" in p).toBe(true);
+      if (!("make" in p)) return;
+      expect(p.make.key).toBe("rt-1:2026-10:reverse");
+      expect(p.make.draft.date).toBe("2026-11-03");
+      expect(p.make.draft.lines.map((l) => [l.account, l.debit, l.credit]))
+        .toEqual([["6120", 0n, 5000n], ["2020", 5000n, 0n]]);
+    });
+
+  it("reverses a run once: the second try is refused and creates nothing",
+    () => {
+      const once = books(save, { kind: "recurring-run", templateId: "rt-1",
+        period: "2026-10", key: recurKey("rt-1", "2026-10") },
+      { kind: "recurring-reverse", templateId: "rt-1", period: "2026-10",
+        key: recurReverseKey("rt-1", "2026-10") });
+      expect(recurStateOf(once, "rt-1")!.reversed.has("2026-10")).toBe(true);
+      expect(planReversal(once, [], hr, "2026-11-03", "rt-1", "2026-10"))
+        .toEqual({ refused: { books: "rec-already-reversed" } });
+    });
+
+  it("refuses to reverse a period that was never run", () => {
+    expect(planReversal(books(save), [], hr, "2026-11-03", "rt-1",
+      "2026-10")).toEqual({ refused: { books: "rec-not-run" } });
+  });
+
+  it("refuses a reversal dated in a soft-closed month, creating nothing",
+    () => {
+      const soft = asLedger([{ kind: "period-ask", by: hr, on: "2026-11-02",
+        period: "2026-11", to: "soft-closed", reason: "Month end",
+        posted: [] }, { kind: "period-decide", by: gm, on: "2026-11-02",
+        of: 1, verdict: "sign", note: "" }]);
+      const p = planReversal(ran, soft.ledgerLog, hr, "2026-11-03", "rt-1",
+        "2026-10");
+      expect(p).toEqual({ refused: { ledger: "soft-closed-month" } });
+    });
+
+  it("the reversal's own event is audited without an amount", () => {
+    const e = { kind: "recurring-reverse", templateId: "rt-1",
+      period: "2026-10", key: "rt-1:2026-10:reverse" } as const;
+    const make = (action: string, area: "pay", subject: { kind: string;
+      id: string; label: string }, summary: string) =>
+      ({ action, area, actorId: hr, on: "2026-10-31", subject, summary });
+    const a = recurringAudit(e, make as never, "HR");
+    expect(a).not.toBeNull();
+    expect(JSON.stringify(a)).not.toMatch(/5000|50\.00/);
   });
 });

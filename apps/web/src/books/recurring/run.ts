@@ -1,4 +1,5 @@
-import { draftFor, recurKey, type RecurDraft } from "@payroll/engine";
+import { draftFor, recurKey, recurReverseKey, reversalDraft,
+  type RecurDraft } from "@payroll/engine";
 import type { LedgerEvent } from "../../ledger/state";
 import { whyNotPrepare } from "../../ledger/state";
 import type { Why } from "../../ledger/periods";
@@ -47,4 +48,33 @@ export function planRuns(books: readonly BooksEvent[],
     }
   }
   return { make, refused };
+}
+
+export interface PlannedReversal {
+  templateId: string;
+  period: string;
+  key: string;
+  draft: RecurDraft;
+}
+
+/**
+ * What "Reverse" on one run would do today: the reversing journal, dated
+ * today, when the books rule and the ledger's own check both pass. A
+ * refused reversal creates nothing and says why.
+ */
+export function planReversal(books: readonly BooksEvent[],
+  ledger: readonly LedgerEvent[], me: string, today: string,
+  templateId: string, period: string)
+  : { make: PlannedReversal } | { refused: { books: string } | { ledger:
+    Why } } {
+  const x = recurStates(books).find((r) => r.template.id === templateId);
+  if (x === undefined) return { refused: { books: "rec-unknown" } };
+  const key = recurReverseKey(templateId, period);
+  const mine = whyNotRecurring(books, { kind: "recurring-reverse",
+    templateId, period, key, by: me, on: today });
+  if (mine !== null) return { refused: { books: mine } };
+  const draft = reversalDraft(draftFor(x.template, period), today, period);
+  const theirs = whyNotPrepare(ledger, draft);
+  if (theirs !== null) return { refused: { ledger: theirs } };
+  return { make: { templateId, period, key, draft } };
 }

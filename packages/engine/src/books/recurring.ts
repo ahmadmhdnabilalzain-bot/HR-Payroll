@@ -176,3 +176,20 @@ export function recurProblem(t: RecurTemplate): RecurProblem | null {
   }
   return null;
 }
+
+/** The idempotency key of one reversal: a run is reversed at most once. */
+export const recurReverseKey = (templateId: string, period: string): string =>
+  `${templateId}:${period}:reverse`;
+
+/**
+ * The journal that reverses a run: every line swapped (debit for credit),
+ * dated on `date` (the day it is reversed), worded with the period it
+ * undoes. Balanced whenever the run was.
+ */
+export function reversalDraft(d: RecurDraft, date: string, period: string)
+  : RecurDraft {
+  return { date, memo: `Reversal: ${d.memo}`,
+    reason: `${d.reason} Reverses the recurring run for ${period}.`,
+    lines: d.lines.map((l) => ({ account: l.account, debit: l.credit,
+      credit: l.debit, note: l.note })) };
+}

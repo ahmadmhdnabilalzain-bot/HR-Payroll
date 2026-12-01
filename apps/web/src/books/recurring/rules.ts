@@ -2,11 +2,13 @@ import {
   dueRuns,
   recurKey,
   recurProblem,
+  recurReverseKey,
   type RecurTemplate,
 } from "@payroll/engine";
 import { accountOf } from "../../ledger/accounts";
 import type { BooksDraftEvent, BooksEvent } from "../types";
 import type { RecurringEvent } from "./events";
+import { RECURRING_SEED } from "./seed";
 
 export type RecurStatus = "active" | "paused" | "ended";
 
@@ -15,29 +17,41 @@ export interface RecurState {
   status: RecurStatus;
   /** The periods run so far (one entry each, in the books log). */
   ran: ReadonlySet<string>;
+  /** The periods whose run has been reversed (one entry each). */
+  reversed: ReadonlySet<string>;
 }
 
 const mine = (e: { kind: string }): e is RecurringEvent & { kind: string } =>
   e.kind.startsWith("recurring-");
 
-/** Every template as the log leaves it, in the order first saved. */
+/**
+ * Every template as the log leaves it, in the order first saved. The
+ * demonstration's seeded templates come first and are read beside the
+ * log (they are not in it: the books log stays plain data).
+ */
 export function recurStates(log: readonly { kind: string }[])
   : RecurState[] {
   const by = new Map<string, { template: RecurTemplate;
-    status: RecurStatus; ran: Set<string> }>();
-  for (const e of log.filter(mine)) {
+    status: RecurStatus; ran: Set<string>; reversed: Set<string> }>();
+  for (const e of [...RECURRING_SEED, ...log].filter(mine)) {
     switch (e.kind) {
       case "recurring-save": {
         const t = (e as Extract<RecurringEvent,
           { kind: "recurring-save" }>).template;
         const old = by.get(t.id);
         by.set(t.id, { template: t, status: old?.status ?? "active",
-          ran: old?.ran ?? new Set() });
+          ran: old?.ran ?? new Set(), reversed: old?.reversed ?? new Set() });
         break;
       }
       case "recurring-run": {
         const r = e as Extract<RecurringEvent, { kind: "recurring-run" }>;
         by.get(r.templateId)?.ran.add(r.period);
+        break;
+      }
+      case "recurring-reverse": {
+        const r = e as Extract<RecurringEvent,
+          { kind: "recurring-reverse" }>;
+        by.get(r.templateId)?.reversed.add(r.period);
         break;
       }
       default: {
@@ -95,6 +109,19 @@ export function whyNotRecurring(log: readonly BooksEvent[],
       const x = recurStateOf(log, e.templateId);
       return x === undefined ? "rec-unknown"
         : x.status === "ended" ? "rec-ended" : null;
+    }
+    case "recurring-reverse": {
+      const x = recurStateOf(log, e.templateId);
+      if (x === undefined) return "rec-unknown";
+      if (e.key !== recurReverseKey(e.templateId, e.period)) {
+        return "rec-bad-key";
+      }
+      if (!x.ran.has(e.period)) return "rec-not-run";
+      if (x.reversed.has(e.period) || log.some((y) =>
+        y.kind === "recurring-reverse" && y.key === e.key)) {
+        return "rec-already-reversed";
+      }
+      return null;
     }
     case "recurring-run": {
       const x = recurStateOf(log, e.templateId);
