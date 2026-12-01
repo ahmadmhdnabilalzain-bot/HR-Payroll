@@ -6841,3 +6841,72 @@ satisfaction after closing, hand-off to a task or a site visit, reports
 variant 'My requests' on the same engine. Grants service_manager and
 service_agent; customer e-mail masked for read-only seats. Details,
 decisions and what remains: docs/verification/helpdesk-2026-11-30.md.
+
+## 25. Stage 1 deploy, Keka comparison PDF and the build list (1 Dec 2026)
+
+Added 1 Dec 2026 by the controller session. Owner's words are marked
+"Owner:"; the rest are the controller's calls, which the owner can overrule.
+
+### 25a. Owner decisions (1 Dec)
+- Owner: no deployment until the owner says so in plain words. Stage 1 is the
+  small safe candidate; stage 2 (code-splitting, QA B and C branches,
+  ux-implement, 320 px shell work on claude/stage2-narrow, first-load work on
+  claude/stage2-perf) comes after. Release candidate 2 (subscriptions,
+  manufacturing, marketing, ERP port 1) stays out of both stages.
+- Owner: the blueprint sync is allowed because it does not affect manar-erp.
+  Checked read-only: the hr-payroll blueprint (exs-dc3urcui0phs738l6ol0,
+  auto-sync off, paused) covers only the demo site srv-dc3urhajnfac73avp20g;
+  manar-erp is a separate blueprint from another repository. Plan: deploy the
+  candidate to the tracked branch claude/quirky-wozniak-b7xkvr (the candidate
+  now contains that branch, so it is a fast-forward), run the smoke test, then
+  sync the blueprint (adds the CSP, Permissions-Policy and HSTS headers), then
+  a short header smoke. Rollback commit: 7744898 (deploy dep-dc4ip27f3r2c73bhkt9g).
+- Owner: slow-network results (3G and slow 4G) are not a bar for the first
+  deploy; the UAE is on 5G and 4G. Firefox is out of the test bar.
+- Owner: one sales PDF, ten pages, for the bank client: MubinFlow compared with
+  Keka, checkboxes with a one-line description per capability, no demo-data
+  examples, every Keka add-on and integration included, nothing dropped unless
+  it does not apply in the UAE. No totals in the PDF. No marketing or
+  manufacturing. Every MubinFlow row carries a tick; a tick with an asterisk
+  means delivered at handover and not in the demonstration link today.
+- Owner: the bank will not use the system for at least a month, so what is
+  marked with an asterisk is built before handover. The owner builds those
+  from another account.
+- Owner: video work is paused; the Higgsfield retake clips (24) are on branch
+  claude/footage-retakes; handovers are in docs/marketing/video/HANDOVER.md
+  (claude/wip-film-final), media/launch-film-v3/reelsA/HANDOVER.md and
+  reelsB/HANDOVER.md. Brand pronunciation: MUE-bin Flow.
+
+### 25b. The build list (rows marked * in the PDF)
+The full list, with priority, size, module and why, is generated from
+docs/sales/pdf-src/features.json by docs/sales/pdf-src/build_vs.py into
+docs/sales/BUILD-LEDGER.md (branch claude/deal-kit-stage1). Status per row:
+live, handover (built, not in the demo) or planned (not built). To flip a
+row: set mubinflow_status to live in features.json and rebuild.
+Highest priority planned items at the time of writing:
+1. IP address allow-list (P1, S). 2. Live biometric reader sync (P1, M).
+3. Live job boards, LinkedIn, Bayt, GulfTalent, Indeed (P1, M).
+4. Microsoft 365 and Google directory sync (P1, M).
+5. Pension contributions in the pay run for UAE nationals (P1, M).
+6. Performance improvement plans (P1, M). 7. Pre-boarding (P1, M).
+8. Accounting connectors, QuickBooks to Dynamics (P1, L).
+9. Continuous feedback (P2, S). 10. Custom hiring stages (P2, S).
+Some rows depend on third parties (job boards, UAE Pass, biometric vendors,
+accounting connectors, government portals, SMS and WhatsApp providers), not
+only on building; the build list marks them.
+Keka research (1 Dec): Keka's public pages and help centre describe almost all
+of core HR, payroll (including WPS files and gratuity), time, hiring,
+performance (360 reviews, calibration, OKRs, improvement plans) and a
+lightweight CRM and invoicing in its projects product. The real gaps in Keka's
+published material are the general ledger and bookkeeping, purchasing and
+stock, contracts register, fleet, tamper-evident audit chain, a second step
+before money actions and a read-only outside auditor seat. Sources and dates:
+docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research-b.
+
+### 25c. Known open items at the time of writing (stage 1 head 2b4b40dc1 plus fixes)
+- Quick e2e shards never gated before this run had stale tests and a few real
+  defects (Home "Other changes" and several tiles with no click target); fix
+  branches fix9 to fix16 carry them; golden text regeneration comes last.
+- Perf: home first load about 2.9 MB compressed; CPU 4x slowdown 4.2 s against a
+  4 s budget; code-splitting branch claude/stage2-perf is stage 2.
+- Corporate tax register is not tied to the ledger in stage 1.
