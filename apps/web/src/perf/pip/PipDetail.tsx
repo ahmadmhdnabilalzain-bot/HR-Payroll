@@ -19,7 +19,8 @@ import { nameOf, useWho } from "./view";
 import { BLOCK, EVENT, fill, OUTCOME, pick, STATUS, SUPPORT, W } from "./words";
 
 /** `#/perf-pip/<id>`: one plan, its goals, reviews, reply, outcome and
- * sign-off, and its history. A seat that may not see it gets "outside". */
+ * sign-off, and its history. A seat that may not see it reads it as
+ * missing, as a plan that does not exist (see labour/resolve.ts). */
 export function PipDetail(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
