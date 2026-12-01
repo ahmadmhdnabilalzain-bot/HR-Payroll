@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import s from "../hrflags/flags.module.css";
 import b from "../ui/button.module.css";
-import { RateTable } from "./RateTable";
 import { pensionSettingsOf } from "./state";
 import { usePensionSteps } from "./use";
 import { useWords } from "./words";
@@ -18,7 +17,6 @@ export function PensionSettingsBlock() {
   const { state } = useDemo();
   const steps = usePensionSteps();
   const now = pensionSettingsOf(state);
-  const extras = state.featureOn["pension-extras"];
   const [compute, setCompute] = useState(now.computePension);
   const [difc, setDifc] = useState(now.difcEmployer);
   if (state.role !== "hr" && state.role !== "gm") return null;
@@ -46,7 +44,6 @@ export function PensionSettingsBlock() {
           <span className={s.muted}>{say("set.difcHelp")}</span>
         </label>
       </fieldset>
-      {now.computePension && extras && <RateTable />}
       {steps.may && <button type="submit"
         className={`${b.btn} ${b.secondary}`}>{say("set.save")}</button>}
       <p className={s.hist}>{last === undefined ? say("set.none")

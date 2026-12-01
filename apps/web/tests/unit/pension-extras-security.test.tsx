@@ -40,8 +40,9 @@ const area = (id: string) => {
 /**
  * Each surface: its hash, its section, and the area that names it.
  * `#/paypolicy` is not listed: it is an existing page that IT already
- * opens; the rate table on it is hidden from non-HR seats by
- * PensionSettingsBlock (returns null), which is not a URL guard.
+ * opens and it shows no rate table. The rate table is on the pension
+ * page (`#/intel/pension`), shown to HR and the General manager only by
+ * the page's own check (not a URL guard).
  */
 const SURFACES: [string, string, string][] = [
   ["#/feature-switches", "feature-switches", "setup.feature-switches"],
