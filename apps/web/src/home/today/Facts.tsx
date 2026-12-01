@@ -1,3 +1,9 @@
+import { IconChip } from "../../ui/kit/IconChip";
+import {
+  Info, ListChecks, MessageCircleQuestion, Users, Wallet, FileText,
+  type LucideIcon,
+} from "../../ui/kit/icons";
+import type { KitTone } from "../../ui/kit/tone";
 import type { ReactNode } from "react";
 import { Explainable } from "../../components/explain";
 import type { Explanation } from "../../components/explain/types";
@@ -38,11 +44,23 @@ export function Facts(p: { label: string; facts: readonly Fact[];
   );
 }
 
+/** The icon and tone of each fact (a meaning, with a word beside it). */
+const MARK: Record<string, { icon: LucideIcon; tone: KitTone }> = {
+  staff: { icon: Users, tone: "accent" },
+  held: { icon: Wallet, tone: "attention" },
+  docs: { icon: FileText, tone: "info" },
+  asks: { icon: MessageCircleQuestion, tone: "accent" },
+  handling: { icon: ListChecks, tone: "accent" },
+};
+
 function Tile(p: { f: Fact }) {
   const { f } = p;
+  const mark = MARK[f.id] ?? { icon: Info, tone: "neutral" as KitTone };
   return (
     <li className={s.tile}>
       <div className={s.box}>
+        <IconChip icon={mark.icon} tone={mark.tone} size={36}
+          className={s.chip} />
         {f.href === null
           ? <span className={s.label}>{f.label}</span>
           : <a className={`${s.label} ${s.link}`} href={f.href}>

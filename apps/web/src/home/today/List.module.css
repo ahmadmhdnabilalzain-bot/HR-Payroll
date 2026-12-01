@@ -1,10 +1,14 @@
-/* The Today board's ruled columns: a 2 px ink rule on top, hairline
- * rows, no cards. */
+/* The Today board's columns: each one a card (the hero's surface, line
+ * and shadow), hairline rows inside. */
 .col {
   display: grid;
   align-content: start;
   min-inline-size: 0;
-  border-block-start: var(--rule-w) solid var(--color-text);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
 }
 
 .head {
@@ -53,6 +57,7 @@
 }
 
 .row {
+  min-block-size: 44px;
   border-block-start: var(--hw) solid var(--color-divider);
 }
 
@@ -205,8 +210,8 @@
 .cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-6);
-  align-items: start;
+  gap: var(--space-5);
+  align-items: stretch;
 }
 
 .cols[data-n="2"] {

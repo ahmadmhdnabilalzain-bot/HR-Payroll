@@ -66,3 +66,18 @@ NOT STARTED. No after shot.
 
 ## Text changes
 None so far. See `text-changes.md`.
+
+## Round 3 (controller: never stop, items 1 to 7 in order)
+- Item 1 (phone home): PARTLY, as listed above. The docked "Log arrival"
+  strip is NOT removed: the clock rule says the one-tap clock is on every
+  page (clock/Bars.tsx "on every page"). Removing it from the home needs a
+  decision from the owner or the controller.
+- Item 2 (desktop stat tile cards): DONE. `home/today/Facts.tsx` and
+  `Facts.module.css`: each fact is a card with an IconChip, label, figure,
+  sparkline and context line; whole tile is the link. Phone 2 by 2 grid
+  is the same CSS (item 10 of the phone list: done).
+- Item 3 (Fix / Decisions / Digest cards): PARTLY. The three columns are
+  cards with equal heights and 24 px gutters; rows are 44 px. Still open:
+  avatars and status pills in rows, the dated rail with dots in the
+  digest, and the sources moved into card footers.
+- Items 4 to 7: NOT STARTED.
