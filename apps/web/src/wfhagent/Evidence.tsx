@@ -1,4 +1,5 @@
 import type { EvidenceFlag } from "@payroll/time-client/agent";
+import { Empty } from "../ui/templates";
 import { ExplainLink } from "../components/explain/Explain";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -29,8 +30,8 @@ export function Evidence(p: { rows: readonly EvidenceRow[]; who: string;
     <section className={s.card} aria-labelledby="wfh-ev" data-static="">
       <h2 id="wfh-ev" className={s.title}>{t("wfh.evidenceTitle")}</h2>
       <p className={s.muted}>{t("wfh.flagsNote")}</p>
-      {p.rows.length === 0 ? <p className={s.text}>
-        {t("wfh.evidenceEmpty")}</p> : (
+      {p.rows.length === 0
+        ? <Empty compact title={t("wfh.evidenceEmpty")} /> : (
         <ul className={s.days}>
           {p.rows.map((e) => (
             <li key={e.date} className={s.day}

@@ -495,12 +495,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/people/team/org/:id": {
-   "checks": [
-    "flat"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/intel/merge-shared": {
    "checks": [
     "empty"
