@@ -24,7 +24,8 @@ export async function seedSignInChallenge(ctx: Ctx, companyId: string,
     store.put({ ...challenge, userId });
     await store.save(tx);
   });
-  return { handle: signInHandle(companyId, challenge.id), code };
+  return { handle: signInHandle(ctx.deps.keyring, companyId, challenge.id),
+    code };
 }
 
 /**
