@@ -65,7 +65,7 @@ export const EN_KB = {
   "vis.window": "{from} to {to}",
   "vis.ticket": "Ticket",
   "vis.assignee": "Goes: {name}",
-  "vis.nobody": "Nobody booked yet",
+  "vis.nobody": "Not booked",
   "vis.book": "Book",
   "vis.bookFor": "Book {site}",
   "vis.done": "Mark done",

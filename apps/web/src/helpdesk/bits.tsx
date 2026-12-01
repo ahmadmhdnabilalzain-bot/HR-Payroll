@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Empty as TplEmpty, PageHead, type HeaderState }
+  from "../ui/templates";
 import b from "../ui/button.module.css";
 import type { Message, Priority, Status, Ticket } from "./model";
 import type { ClockState } from "./sla";
@@ -12,13 +15,17 @@ export const deskHref = (...rest: string[]): string =>
   hrefOf("helpdesk", ...rest);
 
 export function Page(p: { title: string; children: ReactNode;
-  actions?: ReactNode }) {
+  actions?: ReactNode; state?: HeaderState }) {
+  const { t } = useLocale();
+  const desk = useDesk();
+  const home = desk.say("core.title");
+  const crumbs = [{ label: t("home.crumbHome"), href: "#/" },
+    ...(p.title === home ? [] : [{ label: home, href: deskHref() }])];
   return (
     <div className={s.wrap}>
-      <div className={s.head}>
-        <h1 className={s.h1}>{p.title}</h1>
-        {p.actions}
-      </div>
+      <PageHead title={p.title} crumbs={crumbs}
+        {...(p.state === undefined ? {} : { state: p.state })}
+        actions={p.actions} />
       {p.children}
     </div>
   );
@@ -34,7 +41,7 @@ export function Field(p: { label: string; children: ReactNode;
 }
 
 export function Empty(p: { text: string }) {
-  return <p className={s.empty}>{p.text}</p>;
+  return <TplEmpty title={p.text} compact />;
 }
 
 type Tab = [WordKey, string[]];

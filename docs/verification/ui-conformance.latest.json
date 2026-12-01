@@ -945,11 +945,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -957,23 +957,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -984,38 +968,19 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"You have not asked for anything yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4714,11 +4679,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4726,23 +4691,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13799,11 +13748,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13811,23 +13760,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13838,11 +13771,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13850,23 +13783,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13877,11 +13794,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13889,23 +13806,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13916,11 +13817,11 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13928,23 +13829,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13955,38 +13840,19 @@
   "module": "helpdesk",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"Nobody booked yet\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
