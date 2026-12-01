@@ -37,6 +37,8 @@ export interface CaptureInput {
   camera: CameraSession | null;
   /** Why the camera could not open, when it did not. */
   cameraGap: Gap | null;
+  /** Geofence on: the site the sheet checked, or null when outside it. */
+  geoSite?: string | null;
 }
 
 export interface Captured {
@@ -67,7 +69,9 @@ export async function captureOnce(i: CaptureInput, place: PlacePort | null,
     if (i.camera === null) gaps.push(i.cameraGap ?? "no-camera");
     else {
       try {
-        const site = geo.kind === "at" ? geo.place.name
+        const site = i.geoSite !== undefined
+          ? i.geoSite ?? "away from site"
+          : geo.kind === "at" ? geo.place.name
           : geo.kind === "away" ? "away from site" : "site not read";
         const label = photoLabel(i.time, site, i.deviceTime);
         const url = await i.camera.snap(label);

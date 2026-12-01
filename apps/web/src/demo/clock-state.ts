@@ -7,7 +7,7 @@ import {
   type ClockKind,
   type Gap,
 } from "@payroll/time-client/clock";
-import type { SiteRule } from "@payroll/time-client/site-area";
+import type { SiteRule } from "@payroll/time-client/clock";
 
 /**
  * Employee attendance logging (apps/web/src/clock). One slice in the demo

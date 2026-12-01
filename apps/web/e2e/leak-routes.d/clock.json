@@ -1,6 +1,7 @@
 {
  "hr": [
-  "#/time-off/clock-log"
+  "#/time-off/clock-log",
+  "#/time-off/work-sites"
  ],
  "gm": [
   "#/time-off/clock-log"

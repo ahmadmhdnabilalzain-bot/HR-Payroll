@@ -1,0 +1,65 @@
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
+import type { geofence as en } from "../en/geofence";
+import type { ArOf } from "../types";
+
+export const geofence: ArOf<typeof en> = {
+  youAreAt: "أنت في {site}.",
+  youAreOutside: "أنت على بُعد {metres} م خارج {site}.",
+  unreliable: "موقعك غير دقيق بما يكفي لتحديد مكانك في {site}.",
+  noRead: "لم يُقرأ أي موقع، لذا لا يمكن التحقق من {site}.",
+  refused: "تسجيل الحضور هنا غير مسموح: أنت لست في {site}. اطلب تصحيح " +
+    "يومك بدلًا من ذلك.",
+  requestCorrection: "طلب تصحيح",
+  reasonLabel: "سبب وجودك خارج {site}",
+  chooseReason: "اختر سببًا",
+  flagNote: "سيُعلَّم هذا التسجيل للموارد البشرية.",
+  demoLocation: "الموقع التجريبي",
+  demoInside: "المكتب الرئيسي، داخل الموقع",
+  demoHq180: "المكتب الرئيسي، خارج الموقع بمسافة 180 م",
+  demoBranch: "الفرع، داخل الموقع",
+  demoDenied: "الموقع غير مسموح به (لا قراءة)",
+  privacy: "يُقرأ موقعك مرة واحدة، لحظة تسجيل الحضور أو الانصراف، ولا يُحفظ " +
+    "منه إلا نتيجة المكان. لا تُحفظ الإحداثيات أبدًا.",
+  flagHr: "معلَّم للموارد البشرية",
+  outsideWord: "خارج {site}",
+  countLine: "{total} أحداث اليوم: {outside} خارج موقع، و{flagged} معلَّمة " +
+    "للموارد البشرية، و{noted} بملاحظة تجاوز.",
+  filterLabel: "تصفية سجل الحضور",
+  filterAll: "كل الأحداث",
+  filterOutside: "خارج الموقع",
+  overrideButton: "إضافة ملاحظة تجاوز",
+  overrideTitle: "تجاوز الموارد البشرية",
+  overrideLede: "اذكر سبب الإبقاء على هذا التسجيل. تُكتب الملاحظة في سجل " +
+    "التدقيق باسمك.",
+  overrideLabel: "ملاحظة التجاوز",
+  overrideSave: "حفظ الملاحظة",
+  overrideShown: "تجاوز من {by}: {note}",
+  sitesTitle: "مواقع العمل والنطاق الجغرافي",
+  sitesLede: "مكان التحقق من تسجيل الحضور مقابل موقع، وما يحدث عند وقوعه " +
+    "خارجه. للموارد البشرية فقط.",
+  stateTitle: "الحالة",
+  sitesOn: "النطاق الجغرافي مفعّل لهذه الشركة.",
+  sitesOff: "النطاق الجغرافي متوقف. لا يُتحقق من تسجيلات الحضور مقابل " +
+    "المواقع حتى تفعّله الموارد البشرية من الإعدادات.",
+  sitesHeading: "المواقع",
+  centre: "المركز {lat}، {lng}",
+  radius: "نصف القطر {metres} م",
+  polygonNone: "المضلّع: لا يوجد",
+  noRule: "لا توجد قاعدة لهذا الموقع.",
+  appliesTo: "ينطبق على",
+  ruleFor: "قاعدة {site}",
+  ruleBlock: "رفض التسجيل خارج الموقع",
+  ruleReason: "طلب سبب، ثم تعليم التسجيل",
+  ruleFlag: "قبول التسجيل وتعليمه للموارد البشرية",
+  peopleAll: "الجميع",
+  peopleHq: "موظفو المكتب الرئيسي",
+  peopleBranch: "موظفو الفروع",
+  shiftsAll: "كل الورديات",
+  shiftsDay: "الوردية النهارية",
+  shiftsLate: "الورديات المتأخرة والليلية",
+};
+
+declare module "../types" {
+  interface ArCatalogParts { geofence: typeof geofence }
+}

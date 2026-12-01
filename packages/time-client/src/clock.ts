@@ -250,3 +250,6 @@ export function photoLabel(time: string, site: string,
   deviceTime: boolean): string {
   return `${time}${deviceTime ? " (device time)" : ""} | ${site}`;
 }
+
+/* Work-site areas and the clock-in decision (site-area.ts). */
+export * from "./site-area";
