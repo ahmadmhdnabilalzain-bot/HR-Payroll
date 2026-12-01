@@ -6,6 +6,7 @@ import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
@@ -79,6 +80,7 @@ function Employee() {
   const on = data.people.asOf;
   const runMonth = data.headline().runMonth;
   const net = slip?.netFils ?? fils(0n);
+  const hidden = amountsHidden(state);
   const input: SplitInput = { main: bankOf("main", main),
     extras: extras.map((d, i) => ({ ...bankOf(`x${i}`, d),
       share: shareOf(d) })), reason: "" };
@@ -89,10 +91,10 @@ function Employee() {
   const setExtra = (i: number, patch: Partial<Draft>) =>
     setExtras((xs) => xs.map((x, j) => j === i ? { ...x, ...patch } : x));
   const field = (label: string, value: string, set: (v: string) => void,
-    id: string) => (
+    id: string, ro = false) => (
     <label className={s.field}>
       <span>{label}</span>
-      <input id={id} className={s.input} value={value}
+      <input id={id} className={s.input} value={value} readOnly={ro}
         onChange={(e) => set(e.target.value)} />
     </label>);
 
@@ -155,8 +157,10 @@ function Employee() {
                 </select>
               </label>
               {field(d.kind === "fixed" ? wordOf("amount", lang)
-                : wordOf("percent", lang), d.amount,
-              (v) => setExtra(i, { amount: v }), `x${i}-amount`)}
+                : wordOf("percent", lang),
+              hidden && d.kind === "fixed" ? MONEY_MASK : d.amount,
+              (v) => setExtra(i, { amount: v }), `x${i}-amount`,
+              hidden && d.kind === "fixed")}
               {extras.length > 1 && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   onClick={() => setExtras(extras.filter((_, j) =>

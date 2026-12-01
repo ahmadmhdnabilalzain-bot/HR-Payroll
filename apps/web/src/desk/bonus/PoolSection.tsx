@@ -183,7 +183,7 @@ function PoolCard(p: { d: PoolDraft }) {
           </tbody>
         </table>
       </div>
-      {adjusting !== null && (
+      {adjusting !== null && !hidden && (
         <AdjustForm d={d} group={adjusting} label={labelOf(adjusting)}
           onDone={() => setAdjusting(null)} />)}
       <div className={s.tableWrap}>

@@ -18,7 +18,7 @@ import { returnedRows, rowsOf, stageOf, totalExplain, totalsOf,
   type Stage, type StatusRow } from "./model";
 
 /**
- * `#/bankchan/status`: each batch sent over the Demo channel, its
+ * `#/bankchan/status`: each batch sent to the Demo connector, its
  * stage, its counts and amounts, and a row per line that links to the
  * employee's record (salary) or the batch (supplier). Behind the
  * company setting "Direct bank payment", off by default. Returned

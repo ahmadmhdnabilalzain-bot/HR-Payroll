@@ -8,7 +8,7 @@ import type { Say } from "../words";
  * The payment status page's figures, as pure functions. Each batch
  * (the salary file, or a supplier batch) is one `ChanReport`: every
  * sent line is matched, rejected or missing, and every result line
- * the Demo channel sent back that matches no sent line is unexpected.
+ * the Demo connector sent back that matches no sent line is unexpected.
  * `matchResult` keeps all of them, so none is dropped here either.
  * Nothing on this page reports a result from a real bank.
  */
@@ -86,7 +86,7 @@ export const returnedRows = (rows: readonly StatusRow[]): StatusRow[] =>
 export function returnInput(row: StatusRow, runMonth: string,
   payeeId: string): OtherInput {
   return { type: "rectification", payee: payeeId, amount: Number(row.fils),
-    note: "Line returned on the Demo channel", runMonth, line: row.line,
+    note: "Line returned on the Demo connector", runMonth, line: row.line,
     rect: "rejected-line" };
 }
 
