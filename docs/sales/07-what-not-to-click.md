@@ -110,3 +110,12 @@ Searched help.keka.com and keka.com for each capability the first PDF called "no
 ### How the PDFs were verified
 
 Opened in the built stage-1 web app (branch `claude/deal-kit-stage1`, commit `348d818f`) on 1 Dec 2026 as HR manager, General manager, IT manager and PRO coordinator. Re-check figures against the head that will be deployed before handing the PDFs over.
+
+### Keka comparison, second pass (1 Dec 2026): what Keka describes, so you are not caught out
+
+Searched keka.com and help.keka.com again; the PDF now keeps only six differences and lists what both describe.
+- **Keka describes (do not claim a difference):** maker-checker for payroll lock and salary or bonus changes; off-cycle payroll; F&F settlement with gratuity, notice buyout and loans; comp-off; rotational shifts; loans and advances; partial salary hold; bonus types and components; requisitions with headcount limits and cost per planned role; helpdesk SLAs, escalation and dashboards; audit logs (who, what, when); payroll analytics by cause (US page); a sales pipeline and quotations inside project operations; a monthly journal-voucher integration to an accounting system.
+- **Not found in searches (stated as "did not appear in searches", never as "Keka lacks it"):** a general ledger or trial balance inside Keka; purchasing or inventory (only job postings hosted on Keka's careers pages); a tamper check on the audit log; a fresh code before an individual administrator action (Keka describes login two-factor and bank verification that resets on change); a read-only outside auditor seat (Keka describes logs of its own support staff); a PRO case workflow with an outside firm (Keka describes visa tracking, cancellation workflows and alerts).
+- **Dropped from PDF 2 because Keka describes the same:** hiring budget per position, settlement working, explained pay changes, compare-old-payroll, comp-off and shifts, Payroll Depth and Time Extras items, executive "ask for a report" (Keka has an AI assistant), data location, attendance hardware, pension. Those stay in PDF 1 as MubinFlow features without comparison.
+- **Counts used:** 111 `module.ts` modules in the stage-1 tree; 440 of 484 addresses opened in testing (the rest are employee-, manager- or IT-only or not in stage 1).
+- **Doc-based, not seen on a screen:** the optional GA-0001 gratuity accrual journal switch and the loan chain (HR, Finance, General manager) come from docs/verification (payroll-depth-b); the screens say a company sets the chain and the limit.
