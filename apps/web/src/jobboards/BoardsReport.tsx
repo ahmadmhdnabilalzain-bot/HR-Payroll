@@ -31,7 +31,7 @@ export function BoardsReport() {
       <PageHead id="jb-r" title={pick(W.reportTitle, lang)} back={back}
         lede={pick(W.reportLede, lang)} />
       <div className={c.scroll} role="region" tabIndex={0}
-        aria-label={pick(W.reportTitle, lang)}>
+        aria-label={pick(W.reportTable, lang)}>
         <table className={c.table}>
           <caption className="visually-hidden">
             {pick(W.reportTitle, lang)}</caption>

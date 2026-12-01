@@ -118,6 +118,7 @@ export const W = {
     "taken back.",
   ar: "تقدم أحد المتقدمين في خط التوظيف، لذلك لا يمكن التراجع عن هذا." },
   reportTitle: { en: "Report by board", ar: "تقرير حسب اللوحة" },
+  reportTable: { en: "Figures by board", ar: "الأرقام حسب اللوحة" },
   reportLede: { en: "Demo figures for each Demo connector. Cost is what HR " +
     "typed in.",
   ar: "أرقام تجريبية لكل موصل تجريبي. التكلفة هي ما كتبته الموارد البشرية." },
