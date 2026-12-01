@@ -35,7 +35,7 @@ v *= gain(-18.0 - st_max(v))
 vo_gate = np.convolve((np.abs(v[:, 0]) > 0.01).astype(float), np.ones(int(0.03 * SR)), "same") > 0          # where a word is sounding
 # music
 m, sr = sf.read(os.environ.get("MUSIC", "/tmp/claude-0/media/main210/audio/music.wav")); m = st(m)[int(moff * SR):]; m = fit(m)
-m *= gain((meter.integrated_loudness(v) - 9.0) - meter.integrated_loudness(m))
+m *= gain((meter.integrated_loudness(v) - float(os.environ.get("MUSIC_UNDER", "9.0"))) - meter.integrated_loudness(m))
 fi_ = int(1.6 * SR); m[:fi_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi_) / fi_))[:, None]
 bn = int(5.0 * SR); tb = np.arange(bn) / SR; benv = np.where(tb < 0.7, 10 ** (-26 * (1 - tb / 0.7) / 20), 1.0) * np.minimum(1, tb / 0.03) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tb - 3.2) / 1.8, 0, 1)))   # rises evenly in decibels, holds through the first lines, then leaves
 air = sosfilt(butter(2, [250, 2200], btype='band', fs=SR, output='sos'), rng.standard_normal(bn)); tone = sum(np.sin(2 * np.pi * f_ * tb) * a_ for f_, a_ in [(73.4, 1.0), (110.0, 0.6), (146.8, 0.35)])

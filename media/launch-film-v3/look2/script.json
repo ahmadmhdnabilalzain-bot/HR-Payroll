@@ -14,12 +14,12 @@
    "lines": [
     {
      "id": "k0",
-     "text": "Every month, your organisation makes a promise to its people."
+     "text": "Every month, your organisation makes a promise to its people: payroll."
     },
     {
      "id": "k1",
      "text": "Every name. Every figure. Checked before it is sent.",
-     "gap": 0.1
+     "gap": 0.0
     },
     {
      "id": "k2",
@@ -60,7 +60,7 @@
     {
      "id": "k10",
      "text": "Documents, contracts and visas in one place, flagged before they expire.",
-     "gap": 0.1
+     "gap": 0.05
     },
     {
      "id": "k11",
