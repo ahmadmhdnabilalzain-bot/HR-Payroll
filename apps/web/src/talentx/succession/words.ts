@@ -49,6 +49,8 @@ export const W = {
   r_soon: { en: "Ready in 1 to 2 years", ar: "جاهز خلال سنة إلى سنتين" },
   r_later: { en: "Ready in 3+ years", ar: "جاهز بعد 3 سنوات أو أكثر" },
   r_emergency: { en: "Emergency cover only", ar: "تغطية طارئة فقط" },
+  // The band name with the succession extras on (the band is the same)
+  r_emergency_ext: { en: "Emergency cover", ar: "تغطية طارئة" },
   k_high: { en: "High", ar: "مرتفع" },
   k_medium: { en: "Medium", ar: "متوسط" },
   k_low: { en: "Low", ar: "منخفض" },
@@ -183,7 +185,59 @@ export const W = {
   s_pool: { en: "Pool created", ar: "إنشاء مجموعة" },
   s_pool_close: { en: "Pool closed", ar: "إغلاق مجموعة" },
   s_add: { en: "Member added", ar: "إضافة عضو" },
+  s_review: { en: "Review date set", ar: "تحديد موعد المراجعة" },
   s_drop: { en: "Member removed", ar: "إزالة عضو" },
+  // Impact of loss, development actions and review dates
+  impact: { en: "Impact if lost", ar: "أثر الفقد" },
+  impactWhy: { en: "Why losing it would hurt", ar: "لماذا يضر فقدانه" },
+  action: { en: "Development action", ar: "إجراء التطوير" },
+  due: { en: "Due by", ar: "موعد الإنجاز" },
+  actionLine: { en: "Action: {what}, due {date}",
+    ar: "الإجراء: {what}، موعده {date}" },
+  needAction: { en: "Write the development action first.",
+    ar: "اكتب إجراء التطوير أولًا." },
+  needDue: { en: "Pick a due date first.", ar: "اختر موعد الإنجاز أولًا." },
+  reviewOn: { en: "Next review: {date}", ar: "المراجعة التالية: {date}" },
+  noReview: { en: "No review date is set.", ar: "لم يُحدَّد موعد للمراجعة." },
+  overdue: { en: "Review overdue", ar: "المراجعة متأخرة" },
+  reviewRule: { en: "A review is overdue when its date is before today.",
+    ar: "تكون المراجعة متأخرة عندما يسبق موعدها اليوم." },
+  reviewSet: { en: "Set the review date", ar: "تحديد موعد المراجعة" },
+  reviewDate: { en: "Review date", ar: "موعد المراجعة" },
+  reviewed: { en: "Review date set.", ar: "تم تحديد موعد المراجعة." },
+  deptBench: { en: "Bench strength by department",
+    ar: "قوة البدلاء حسب الإدارة" },
+  deptLede: { en: "Each department's critical roles, counted by bench band.",
+    ar: "الأدوار الحرجة في كل إدارة، معدودة حسب فئة البدلاء." },
+  deptRow: { en: "{n} critical: {gap} gap, {thin} thin, {covered} covered, " +
+    "{strong} strong",
+  ar: "{n} حرجة: {gap} فجوة، {thin} ضعيف، {covered} مغطّى، {strong} قوي" },
+  devActions: { en: "Successors and development actions",
+    ar: "الخلفاء وإجراءات التطوير" },
+  devNone: { en: "No successor has a development action.",
+    ar: "لا يوجد خليفة له إجراء تطوير." },
+  nine: { en: "Nine-box: {box}", ar: "شبكة الأداء والإمكانات: {box}" },
+  nineNone: { en: "No nine-box placement yet.",
+    ar: "لا يوجد موضع في شبكة الأداء والإمكانات بعد." },
+  nineOpen: { en: "Open the nine-box", ar: "فتح شبكة الأداء والإمكانات" },
+  reqPool: { en: "Suggested from talent pools",
+    ar: "مقترحات من مجموعات المواهب" },
+  reqPoolLede: { en: "Members of a talent pool whose skills or grade fit " +
+    "this requisition, best first. Suggestions only: HR decides who to " +
+    "invite.",
+  ar: "أعضاء في مجموعة مواهب تتطابق مهاراتهم أو درجتهم مع هذا الشاغر، " +
+    "الأفضل أولًا. اقتراحات فقط: تقرر الموارد البشرية من تدعو." },
+  reqPoolNone: { en: "No pool member fits this requisition yet.",
+    ar: "لا يوجد عضو في المجموعات يناسب هذا الشاغر بعد." },
+  reqFit: { en: "{pool}: {n} points, {shared} shared skills, {gap} grades " +
+    "apart",
+  ar: "{pool}: {n} نقطة، {shared} مهارات مشتركة، بفارق {gap} درجات" },
+  reqRule: { en: "Each shared skill adds 15 points, up to 3 skills. The " +
+    "grade adds 30 on the same grade, 20 one grade apart, 10 two apart, " +
+    "and nothing beyond. A member with no shared skill is not suggested.",
+  ar: "كل مهارة مشتركة تضيف 15 نقطة، حتى 3 مهارات. وتضيف الدرجة 30 " +
+    "نقطة عند الدرجة نفسها، و20 عند درجة واحدة، و10 عند درجتين، ولا شيء " +
+    "بعد ذلك. لا يُقترح عضو ليس له مهارة مشتركة." },
   // Appraisal words (the 1 to 5 scale)
   a1: { en: "Needs improvement", ar: "يحتاج إلى تحسين" },
   a2: { en: "Partly meets expectations", ar: "يحقق التوقعات جزئيًا" },
