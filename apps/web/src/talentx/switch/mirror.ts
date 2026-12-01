@@ -15,12 +15,12 @@ export const TALENT_IDS: readonly TalentId[] = ["assess", "verify",
 
 export type TalentOn = Record<TalentId, boolean>;
 
-/** Starting state of the switches. Owner ruling 24dm keeps the first
- * three on in the master. The controller brief of 1 Dec 2026 puts the
- * succession and development plan features behind switches that are
- * OFF by default, so they show only once HR or the GM turns them on. */
+/** Starting state of the switches. Owner ruling 24dm: the master has
+ * these on. Succession was live on the candidate, so it stays on. The
+ * development plans feature is new and starts OFF, so it shows only
+ * once HR or the GM turns it on (controller brief, 1 Dec 2026). */
 export const TALENT_OFF: TalentOn = { assess: true, verify: true,
-  succession: false, payprop: true, devplan: false };
+  succession: true, payprop: true, devplan: false };
 
 let current: TalentOn = { ...TALENT_OFF };
 

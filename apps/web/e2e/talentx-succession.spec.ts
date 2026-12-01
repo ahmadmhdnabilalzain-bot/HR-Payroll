@@ -15,14 +15,18 @@ async function asRole(page: Page, name: RegExp): Promise<void> {
 const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
-/** HR switches the succession feature on in Setup, then the map opens. */
+/**
+ * HR makes sure the succession feature is on in Setup (it starts on for
+ * the bank, so this only clicks when it reads Off), then the map opens.
+ */
 async function switchOn(page: Page): Promise<void> {
   await page.goto("/");
   await go(page, "#/talent-extras");
-  await page.locator("[data-feature=succession]")
-    .getByRole("button", { name: "Switch on" }).click();
-  await expect(page.locator("[data-feature=succession]")
-    .getByText("On", { exact: true })).toBeVisible();
+  const row = page.locator("[data-feature=succession]");
+  if (await row.getByRole("button", { name: "Switch on" }).count()) {
+    await row.getByRole("button", { name: "Switch on" }).click();
+  }
+  await expect(row.getByText("On", { exact: true })).toBeVisible();
 }
 
 test("HR switches it on, then walks the critical roles, a role and the report",
@@ -99,11 +103,12 @@ test("manager, IT and employee are kept out, by link too", async ({ page },
   info) => {
   test.skip(info.project.name === "phone", "role menu is an avatar");
   await switchOn(page);
-  for (const role of [/Team manager/, /IT manager/, /Employee/]) {
+  for (const role of [/Team manager/, /IT manager/, /Employee/,
+    /Finance officer/]) {
     await asRole(page, role);
     await go(page, "#/talent-succession/map");
+    await expect(page.getByText(/This page is/).first()).toBeVisible();
     await expect(page.getByText("Critical roles")).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
 });
 
@@ -118,8 +123,14 @@ test("the pages render in Arabic with no pay on them", async ({ page }) => {
 });
 
 test("with the switch off the pages are not on, and the map is empty",
-  async ({ page }) => {
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
     await page.goto("/");
+    await go(page, "#/talent-extras");
+    await page.locator("[data-feature=succession]")
+      .getByRole("button", { name: "Switch off" }).click();
     await go(page, "#/talent-succession/map");
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toContainText("is not on for your company");
     await expect(page.getByText("Critical roles")).toHaveCount(0);
   });

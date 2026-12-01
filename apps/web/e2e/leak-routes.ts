@@ -10,6 +10,13 @@ import { join } from "node:path";
  * the specs run in node and cannot ask the app's registry.
  */
 const DIR = join(import.meta.dirname, "leak-routes.d");
+/**
+ * The routes that exist only with a talent switch on (development
+ * plans, and the succession person, role and pool pages). The leak scan
+ * walks them after it turns those switches on; the golden text does not
+ * read them, so the golden walk never changes.
+ */
+const ON_DIR = join(import.meta.dirname, "leak-routes.s");
 /** The other tenants' full lists, one file each (the unit test writes
  * them). */
 const TENANT_DIR = join(import.meta.dirname, "leak-routes.t");
@@ -25,13 +32,22 @@ export function leakRoutes(tenant: string | null = null): LeakRoutes {
     return JSON.parse(readFileSync(join(TENANT_DIR, `${tenant}.json`),
       "utf8")) as LeakRoutes;
   }
+  return readRoutes(DIR);
+}
+
+/** The routes of the switched-on features (see ON_DIR). */
+export function leakRoutesOn(): LeakRoutes {
+  return readRoutes(ON_DIR);
+}
+
+function readRoutes(dir: string): LeakRoutes {
   const out: LeakRoutes = {};
-  const names = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
+  const names = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
   // `core` first, then the modules by name; a route counts once.
   names.sort((a, b) => (a === "core.json" ? -1 : b === "core.json" ? 1
     : a.localeCompare(b)));
   for (const f of names) {
-    const part = JSON.parse(readFileSync(join(DIR, f), "utf8")) as
+    const part = JSON.parse(readFileSync(join(dir, f), "utf8")) as
       LeakRoutes;
     for (const [seat, routes] of Object.entries(part)) {
       const have = out[seat] ??= [];

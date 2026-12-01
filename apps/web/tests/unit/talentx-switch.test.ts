@@ -16,7 +16,7 @@ import { FEATURE, W } from "../../src/talentx/switch/words";
 
 const off0: TalentSwitchSlice = { ...TALENT_SWITCH_INITIAL,
   talentOn: { assess: false, verify: false, succession: false,
-    payprop: false } };
+    payprop: false, devplan: false } };
 const on = (s: TalentSwitchSlice, feature: (typeof TALENT_IDS)[number],
   role: "hr" | "gm" | "manager" = "hr") =>
   reduceTalentSwitch(s, { type: "talent-switch", feature, on: true,
@@ -25,14 +25,14 @@ const on = (s: TalentSwitchSlice, feature: (typeof TALENT_IDS)[number],
 afterEach(() => resetTalent());
 
 describe("talent extras switches", () => {
-  it("start on for assess, verify and payprop (owner ruling 24dm), " +
-    "and off for succession and development plans (brief 1 Dec 2026)", () => {
+  it("start on for assess, verify, succession and payprop (owner " +
+    "ruling 24dm), and off for development plans (brief 1 Dec 2026)", () => {
     expect(TALENT_SWITCH_INITIAL.talentOn).toEqual(TALENT_OFF);
-    for (const id of ["assess", "verify", "payprop"] as const) {
+    for (const id of ["assess", "verify", "succession", "payprop"] as const) {
       expect(talentAreaOn(`${id}.anything`)).toBe(true);
       expect(talentOn(id)).toBe(true);
     }
-    for (const id of ["succession", "devplan"] as const) {
+    for (const id of ["devplan"] as const) {
       expect(talentAreaOn(`${id}.anything`)).toBe(false);
       expect(talentOn(id)).toBe(false);
     }

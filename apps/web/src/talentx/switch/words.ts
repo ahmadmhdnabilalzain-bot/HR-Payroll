@@ -50,10 +50,10 @@ export const FEATURE: Record<TalentId, { title: Pair; what: Pair;
 
 export const W = {
   title: { en: "Talent extras", ar: "إضافات المواهب" },
-  lede: { en: "Optional features. Each is off until HR or the " +
+  lede: { en: "Four optional features. Each is off until HR or the " +
     "General manager switches it on. Switching one off hides its pages " +
     "and keeps everything entered.",
-  ar: "ميزات اختيارية. كل ميزة متوقفة حتى تشغّلها الموارد البشرية " +
+  ar: "أربع ميزات اختيارية. كل ميزة متوقفة حتى تشغّلها الموارد البشرية " +
     "أو المدير العام. إيقافها يخفي صفحاتها ويُبقي ما أُدخل." },
   on: { en: "On", ar: "مفعّلة" },
   off: { en: "Off", ar: "متوقفة" },

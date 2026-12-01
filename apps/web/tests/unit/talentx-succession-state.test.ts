@@ -28,10 +28,13 @@ const ON: DemoState = { ...INITIAL, talentOn: { ...INITIAL.talentOn,
   succession: true } };
 
 describe("succession reducer", () => {
-  it("is off by default; the seed shows once the switch is on", () => {
-    expect(INITIAL.talentOn.succession).toBe(false);
-    expect(succView(INITIAL).roles).toHaveLength(0);
-    expect(succView(ON).roles).toHaveLength(3);
+  it("is on by default (live on the candidate); the seed shows while " +
+    "the switch is on, and is empty when it is off", () => {
+    expect(INITIAL.talentOn.succession).toBe(true);
+    expect(succView(INITIAL).roles).toHaveLength(3);
+    const OFF = { ...INITIAL, talentOn: { ...INITIAL.talentOn,
+      succession: false } };
+    expect(succView(OFF).roles).toHaveLength(0);
   });
   it("does, refuses and undoes", () => {
     const mark: Payload = { kind: "mark", jobKey: "teller",

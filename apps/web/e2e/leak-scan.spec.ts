@@ -1,9 +1,15 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
-import { leakRoutes } from "./leak-routes";
+import { leakRoutes, leakRoutesOn } from "./leak-routes";
 
 const routes = leakRoutes();
+const routesOn = leakRoutesOn();
+/** The walk for the bank: the default routes, then the switched-on ones. */
+const walkFor = (role: Role, tenant: Tenant | null): string[] => [
+  ...(tenantRoutes(tenant)[role] ?? []),
+  ...(tenant === null ? routesOn[role] ?? [] : []),
+];
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
   tenant === null ? routes : leakRoutes(tenant);
 
@@ -103,6 +109,22 @@ async function openExplains(page: Page): Promise<string[]> {
   return out;
 }
 
+/**
+ * Turns the development plans switch on as HR (the switch is in the
+ * demo state, so it holds for every seat after it). Idempotent: a switch
+ * that is already on is left alone.
+ */
+async function switchOnFeatures(page: Page): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/talent-extras"; });
+  const row = page.locator('[data-feature="devplan"]');
+  await expect(row).toBeVisible();
+  if (!(await row.getByRole("button", { name: "Switch on" }).count())) {
+    return;
+  }
+  await row.getByRole("button", { name: "Switch on" }).click();
+  await expect(row).toContainText("On");
+}
+
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name: ROLE_NAME[role] }).first()
@@ -138,9 +160,14 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
   await pickRole(page, role);
+  if (tenant === null) {
+    await pickRole(page, "hr");
+    await switchOnFeatures(page);
+    await pickRole(page, role);
+  }
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  for (const hash of walkFor(role, tenant)) {
     if (process.env["LEAK_OUT"]) appendFileSync(
       `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
@@ -205,7 +232,12 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  if (tenant === null) {
+    await pickRole(page, "hr");
+    await switchOnFeatures(page);
+    await pickRole(page, role);
+  }
+  for (const hash of walkFor(role, tenant)) {
     await page.evaluate((h) => { location.hash = h; }, hash);
     await page.waitForTimeout(120);
     if (process.env["LEAK_OUT"]) appendFileSync(
