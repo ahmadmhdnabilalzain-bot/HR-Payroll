@@ -15,9 +15,9 @@ import s from "../desk.module.css";
 import { basicOfCompany } from "./basic";
 import { IDEA } from "./id";
 import { signerOf } from "./model";
-import { POOL_GROUPS, POOL_PERIODS, POOL_RULES, handoffOf,
-  poolDraftsOf, poolMayAdjust, poolMaySign, type PoolDraft,
-  type PoolEnvelope, type PoolLine } from "./pool";
+import { POOL_GROUPS, POOL_PERIODS, POOL_RULES, filsInput, handoffOf,
+  poolAmount, poolDraftsOf, poolMayAdjust, poolMaySign, typedFils,
+  type PoolDraft, type PoolEnvelope, type PoolLine } from "./pool";
 import { useWords, type Say } from "./words";
 
 const STATE_KEY = { draft: "p.stDraft", sent: "p.stSent",
@@ -64,20 +64,20 @@ function PoolForm() {
   const [period, setPeriod] = useState<string>(POOL_PERIODS[0]!);
   const [by, setBy] = useState<PoolGroup>("department");
   const [rule, setRule] = useState<PoolRule>("equal");
-  const [pool, setPool] = useState(String(BONUS_POOL.amount / 100));
+  const [pool, setPool] = useState(filsInput(BigInt(BONUS_POOL.amount)));
   const [tried, setTried] = useState(false);
   const hidden = amountsHidden(state);
-  const aed = Number(pool);
+  const amt = poolAmount(pool);
   const bad = name.trim() === "" ? "p.errName"
-    : !(aed > 0 && aed <= 100_000_000) ? "p.errPool" : null;
+    : amt === null ? "p.errPool" : null;
   return (
     <form className={s.form} onSubmit={(e) => {
       e.preventDefault();
       setTried(true);
-      if (bad !== null || hidden) return;
+      if (bad !== null || hidden || amt === null) return;
       act.log({ idea: IDEA, kind: "bonus-pool",
         ref: `p${String(state.desk.next)}`, note: name.trim().slice(0, 40),
-        data: { period, by, rule, pool: Math.round(aed * 100) } },
+        data: { period, by, rule, pool: Number(amt) } },
       say("p.toastSaved"));
       setName("");
     }}>
@@ -254,18 +254,20 @@ function AdjustForm(p: { d: PoolDraft; group: string; label: string;
   const say = useWords();
   const c = useDeskLite();
   const act = useDo();
+  const hidden = amountsHidden(useDemo().state);
   const env = d.envelopes.find((e) => e.group === p.group)!;
   const rows = d.lines.filter((x) => x.group === p.group);
   const [vals, setVals] = useState<Record<string, string>>(() =>
     Object.fromEntries(rows.map((x) => [x.employeeId,
-      String(Number(x.amount) / 100)])));
+      filsInput(BigInt(x.amount))])));
   const [err, setErr] = useState<string | null>(null);
   const save = (): void => {
+    if (hidden) return;
     const changes: Record<string, bigint> = {};
     for (const x of rows) {
-      const n = Math.round(Number(vals[x.employeeId]) * 100);
-      if (!Number.isFinite(n)) return setErr("p.errTotal");
-      changes[x.employeeId] = BigInt(n);
+      const n = typedFils(vals[x.employeeId] ?? "");
+      if (n === null) return setErr("p.errTotal");
+      changes[x.employeeId] = n;
     }
     const current = Object.fromEntries(rows.map((x) => [x.employeeId,
       BigInt(x.amount)]));
@@ -287,14 +289,15 @@ function AdjustForm(p: { d: PoolDraft; group: string; label: string;
         {rows.map((x) => (
           <label key={x.employeeId} className={s.field}>{x.name}
             <input className={s.input} inputMode="decimal" dir="ltr"
-              value={vals[x.employeeId] ?? ""}
+              value={hidden ? MONEY_MASK : vals[x.employeeId] ?? ""}
+              readOnly={hidden}
               onChange={(e) => setVals({ ...vals,
                 [x.employeeId]: e.target.value })} /></label>))}
       </div>
       {err !== null && <p className={s.meta}>{say(err)}</p>}
       <div className={s.actions}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={c.viewer.readOnly}>{say("p.adjustSave")}</button>
+          disabled={c.viewer.readOnly || hidden}>{say("p.adjustSave")}</button>
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={p.onDone}>{say("p.adjustCancel")}</button>
       </div>

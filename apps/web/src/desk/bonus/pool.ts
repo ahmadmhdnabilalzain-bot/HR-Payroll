@@ -2,6 +2,7 @@ import {
   adjustEnvelope, fils, poolSplit, poolWeight, type Fils, type PoolGroup,
   type PoolPerson, type PoolRule,
 } from "@payroll/engine";
+import { parseAmountInput } from "../../i18n/amount-input";
 import { tenantConfig } from "../../tenant/tenant";
 import { isOffice, type DeskCtx } from "../ctx";
 import { BONUS_POOL } from "../data";
@@ -33,6 +34,32 @@ export const POOL_SETTING = "poolDrafts";
 /** Whether this company has the pool drafts on. Off by default. */
 export const poolDraftsOn = (): boolean =>
   tenantConfig().modules[IDEA]?.settings[POOL_SETTING] === true;
+
+/** An AED amount a person typed, exact (no float): "1234.5" is 123450
+ * fils. Blank reads as zero, as the field always did. A minus sign is
+ * kept, so the caller can refuse it. Null when it is not an amount. */
+export function typedFils(text: string): Fils | null {
+  const t = text.trim();
+  if (t === "") return fils(0n);
+  const neg = t.startsWith("-");
+  try {
+    const f = parseAmountInput(neg ? t.slice(1) : t);
+    return neg ? fils(-f) : f;
+  } catch {
+    return null;
+  }
+}
+
+/** A pool typed in AED: above nothing, at most 100 million AED. */
+export function poolAmount(text: string): Fils | null {
+  const f = typedFils(text);
+  return f !== null && f > 0n && f <= 10_000_000_000n ? f : null;
+}
+
+/** Fils as the text an amount input shows, exact: 123450 is "1234.50". */
+export function filsInput(f: bigint): string {
+  return `${f / 100n}.${String(f % 100n).padStart(2, "0")}`;
+}
 
 export type PoolState = "draft" | "sent" | "signed" | "declined";
 

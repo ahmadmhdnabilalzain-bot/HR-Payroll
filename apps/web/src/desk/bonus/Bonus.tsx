@@ -20,7 +20,7 @@ import { branchDoc } from "./doc";
 import { baselineOf, branchesOf, IDEA, maySign, RULE_WORD, signerOf,
   type Branch, type Rule } from "./model";
 import { PoolSection } from "./PoolSection";
-import { poolDraftsOn } from "./pool";
+import { filsInput, poolAmount, poolDraftsOn } from "./pool";
 
 const STATE_KEY = { draft: "swDesk.bonusStateDraft",
   sent: "swDesk.bonusStateSent", signed: "swDesk.bonusStateSigned",
@@ -82,18 +82,18 @@ function Form() {
   const [name, setName] = useState("");
   const [rule, setRule] = useState<Rule>("equal");
   const [probation, setProbation] = useState(true);
-  const [pool, setPool] = useState(String(BONUS_POOL.amount / 100));
+  const [pool, setPool] = useState(filsInput(BigInt(BONUS_POOL.amount)));
   const hidden = amountsHidden(state);
-  const aed = Number(pool);
+  const amt = poolAmount(pool);
   const bad = name.trim() === "" ? t("swDesk.bonusErrName")
-    : !(aed > 0 && aed <= 100_000_000) ? t("swDesk.bonusErrPool") : null;
+    : amt === null ? t("swDesk.bonusErrPool") : null;
   return (
     <form className={s.form} onSubmit={(e) => {
       e.preventDefault();
-      if (bad !== null) return;
+      if (bad !== null || amt === null) return;
       act.log({ idea: IDEA, kind: "bonus-draft",
         ref: `b${String(state.desk.next)}`, note: name.trim().slice(0, 40),
-        data: { rule, probation, pool: Math.round(aed * 100) } },
+        data: { rule, probation, pool: Number(amt) } },
       t("swDesk.bonusToastSaved"));
       setName("");
     }}>
