@@ -385,19 +385,21 @@ div.page {
   inset-block-start: 96px;
 }
 
+/* The side cards (Visual v2): the same card surface as the hero. */
 .next,
 .history {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
   padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--elev-1);
 }
 
 .history {
-  background: transparent;
-  padding-block-start: 0;
+  padding-block-start: var(--space-5);
 }
 
 .nextLabel {
@@ -530,8 +532,9 @@ div.page {
   }
 }
 
+/* The current tab: the accent underline, the word in the text colour. */
 .views a[aria-current="page"] {
-  background: var(--color-surface-2);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
   color: var(--color-text);
   font-weight: 600;
 }

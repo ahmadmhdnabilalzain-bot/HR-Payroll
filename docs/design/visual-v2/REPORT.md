@@ -120,3 +120,14 @@ None so far. See `text-changes.md`.
    the first tiles; in a real viewport they scroll under them.
 5-7: NOT STARTED (rail labels and company card; profile left column,
    tabs and timeline; Arabic and dark shots, unit suite, core e2e).
+
+5. Rail: DONE for the labels and company card. "Work", "Money" and
+   "Company" group labels above the items, with the company's name and
+   monogram at the foot (`shell/Rail.tsx`, `Rail.module.css`). New visible
+   text: see text-changes.md (Arabic marked for native review). The golden
+   text will gain these three lines.
+6. Profile: PARTLY. The Next and History side cards are cards now, and
+   the current tab has an accent underline (`people/Profile.module.css`).
+   Not done: the left card column (identity, reports-to, reportees), the
+   main area as tabbed cards, the dated timeline, the avatar overlap.
+7. Verification: in progress (unit suite, typecheck, lines, shots).
