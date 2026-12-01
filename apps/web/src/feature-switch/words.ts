@@ -38,8 +38,8 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
   "directory-sync": {
     title: { en: "Directory sync (Demo connector)",
       ar: "مزامنة الدليل (موصّل تجريبي)" },
-    what: { en: "Keeps people and groups in step with the company's directory " +
-      "through two Demo connectors. A preview is signed off by IT before " +
+    what: { en: "Keeps people and groups in step with the company's " +
+      "directory through two Demo connectors. A preview is signed off by IT before " +
       "it is applied. Nothing is ever deleted.",
     ar: "تُبقي الأشخاص والمجموعات متوافقة مع دليل المؤسسة عبر موصّلين " +
       "تجريبيين. تُوقَّع المعاينة من تقنية المعلومات قبل تطبيقها. لا يُحذف " +
