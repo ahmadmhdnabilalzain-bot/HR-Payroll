@@ -43,7 +43,8 @@ test("HR switches Polls on from Setup, and its pages open",
   await expect(card(page, POLLS).getByText("Off", { exact: true }))
     .toBeVisible();
   await go(page, "#/engage/polls");
-  await expect(page.getByRole("heading", { level: 1, name: /Not available|This page is for/ }))
+  await expect(page.getByRole("heading", { level: 1,
+    name: /Not available|This page is for/ }))
     .toBeVisible();
   await go(page, "#/engage-extras");
   await card(page, POLLS).getByRole("button", { name: "Switch on" })
@@ -84,7 +85,8 @@ test("an employee cannot open the poll builder, by URL", async ({ page }) => {
   await card(page, POLLS).getByRole("button", { name: "Switch on" })
     .click();
   await asRole(page, "#/engage/poll-builder", "employee");
-  await expect(page.getByRole("heading", { level: 1, name: /Not available|This page is for/ }))
+  await expect(page.getByRole("heading", { level: 1,
+    name: /Not available|This page is for/ }))
     .toBeVisible();
 });
 
@@ -94,7 +96,8 @@ test("a manager cannot open the rewards catalogue, by URL",
   await card(page, POINTS).getByRole("button", { name: "Switch on" })
     .click();
   await asRole(page, "#/engage/rewards", "manager");
-  await expect(page.getByRole("heading", { level: 1, name: /Not available|This page is for/ }))
+  await expect(page.getByRole("heading", { level: 1,
+    name: /Not available|This page is for/ }))
     .toBeVisible();
 });
 
