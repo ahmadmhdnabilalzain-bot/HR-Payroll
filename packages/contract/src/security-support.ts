@@ -22,9 +22,15 @@ export type SupportSeatStatus = z.infer<typeof SupportSeatStatus>;
 
 const MAX_WINDOW_MS = SUPPORT_WINDOW_MAX_DAYS * 24 * 60 * 60 * 1000;
 
-/** What IT or HR submit to grant a seat. Times carry their UTC offset. */
+/**
+ * What IT or HR submit to grant a seat. Times carry their UTC offset.
+ * The grant names the support person the seat is for: only a request
+ * made by that identity (its account email) can use the seat.
+ */
 export const SupportSeatGrant = z.object({
   scopes: z.array(SupportScope).min(1).max(3),
+  supportName: z.string().trim().min(1).max(120),
+  supportEmail: z.email().max(254),
   fromIso: z.iso.datetime({ offset: true }),
   toIso: z.iso.datetime({ offset: true }),
   reason: z.string().trim().min(1).max(200),
@@ -52,6 +58,8 @@ export const SupportSeat = z.object({
   fromMs: z.number().int(),
   toMs: z.number().int(),
   grantedBy: z.string().min(1),
+  supportName: z.string().min(1),
+  supportEmail: z.string().min(1),
   revokedAt: z.number().int().nullable(),
   status: SupportSeatStatus,
 });
@@ -60,7 +68,7 @@ export type SupportSeat = z.infer<typeof SupportSeat>;
 /** Why a route was opened or refused. The screen words it, per locale. */
 export const SupportDecisionCode = z.enum(["OPENED", "PAY_NEVER",
   "NO_SEAT", "REVOKED", "EXPIRED", "NOT_STARTED", "SCOPE_NOT_GRANTED",
-  "ROUTE_NOT_OPEN"]);
+  "ROUTE_NOT_OPEN", "NOT_HOLDER"]);
 export type SupportDecisionCode = z.infer<typeof SupportDecisionCode>;
 
 /** One attempt by support to open a route: kept whether it opened or not. */

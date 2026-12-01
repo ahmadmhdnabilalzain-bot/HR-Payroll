@@ -56,7 +56,8 @@ async function grant(w: Co, scopes: SupportScope[], fromDays = -1,
   toDays = 6) {
   const now = w.clock.now.getTime();
   const r = await req(w.app, w.hr, w.c, "grantSupportSeat", {}, {
-    scopes, ...window(now, fromDays, toDays), reason: "Export check" });
+    scopes, ...window(now, fromDays, toDays), reason: "Export check",
+    supportName: "Demo Support", supportEmail: "support.demo@example.com" });
   return r;
 }
 
@@ -114,7 +115,7 @@ describe("attempts", () => {
     const w = await company("open-ok");
     const seat = await grant(w, ["reports-read"]);
     const r = await attempt(w, seat.body.id, "reports-read",
-      "ledgerTrialBalance");
+      "ledgerBalanceSheet");
     expect(r.status).toBe(200);
     expect(r.body).toEqual({ allowed: true, reason: "OPENED" });
   });
@@ -143,7 +144,7 @@ describe("attempts", () => {
   it("refuses an unknown seat id with NO_SEAT, and logs it", async () => {
     const w = await company("open-none");
     const r = await attempt(w, "no-such-seat", "reports-read",
-      "ledgerTrialBalance");
+      "ledgerBalanceSheet");
     expect(r.status).toBe(200);
     expect(r.body).toEqual({ allowed: false, reason: "NO_SEAT" });
     const log = await req(w.app, w.owner, w.c, "listSupportAccessLog");
@@ -164,7 +165,7 @@ describe("attempts", () => {
     const w = await company("open-exp");
     const seat = await grant(w, ["reports-read"], -2, -1);
     const r = await attempt(w, seat.body.id, "reports-read",
-      "ledgerTrialBalance");
+      "ledgerBalanceSheet");
     expect(r.body).toEqual({ allowed: false, reason: "EXPIRED" });
   });
 
@@ -182,7 +183,7 @@ describe("attempts", () => {
       const rows = await w.q<{ revoked_at: string }>(
         "SELECT revoked_at FROM security_support_seats WHERE company_id = $1");
       expect(Number(rows[0]!.revoked_at)).toBe(firstAt);
-      const r = await attempt(w, id, "reports-read", "ledgerTrialBalance");
+      const r = await attempt(w, id, "reports-read", "ledgerBalanceSheet");
       expect(r.body).toEqual({ allowed: false, reason: "REVOKED" });
     });
 
@@ -206,7 +207,7 @@ describe("access log and audit", () => {
       const w = await company("log-rows");
       const seat = await grant(w, ["reports-read"]);
       const id = seat.body.id as string;
-      await attempt(w, id, "reports-read", "ledgerTrialBalance");
+      await attempt(w, id, "reports-read", "ledgerBalanceSheet");
       await attempt(w, id, "reports-read", "listEmployees");
       await attempt(w, id, "helpdesk-read", "listHelpdeskTickets");
       const log = await req(w.app, w.owner, w.c, "listSupportAccessLog");
@@ -217,7 +218,7 @@ describe("access log and audit", () => {
         .toEqual(["OPENED", "ROUTE_NOT_OPEN", "SCOPE_NOT_GRANTED"]);
       expect(log.body.entries[0]).toEqual({ at: Number(
         w.clock.now.getTime()), seatId: id, scope: "reports-read",
-        route: "ledgerTrialBalance", outcome: "opened", reason: "OPENED" });
+        route: "ledgerBalanceSheet", outcome: "opened", reason: "OPENED" });
     });
 
   it("writes an audit row for each grant, revoke and attempt",
@@ -225,7 +226,7 @@ describe("access log and audit", () => {
       const w = await company("audit-rows");
       const seat = await grant(w, ["reports-read"]);
       const id = seat.body.id as string;
-      await attempt(w, id, "reports-read", "ledgerTrialBalance");
+      await attempt(w, id, "reports-read", "ledgerBalanceSheet");
       await attempt(w, id, "reports-read", "listEmployees");
       await req(w.app, w.hr, w.c, "revokeSupportSeat", { id });
       const rows = await w.q<{ action: string; entity_id: string }>(

@@ -21,6 +21,8 @@ import { rateLimit } from "./rate-limit";
 import { limitClassOf, requestLimitsOf } from "./request-limits";
 import { clientIpOf } from "./client-ip";
 import { ipRefusalFor } from "../security/ip-store";
+import { seatIdOf, SUPPORT_SEAT_HEADER,
+  supportRequestRefusal } from "../security/support-request";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
 
@@ -30,6 +32,8 @@ export interface Env {
     routeId: string | null;
     companyId: string | null;
     userId: string | null;
+    /** The support seat this request is made under, if any. */
+    supportSeatId: string | null;
     cleanups: Cleanup[];
   };
 }
@@ -56,6 +60,11 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
   user: Authed["user"] | null;
   session: Authed["session"] | null;
   tenant: Tenant | null;
+  /**
+   * The support seat this request is made under (X-Support-Seat), or
+   * null. A seat request never holds the pay grant (see principalFor).
+   */
+  supportSeatId: string | null;
   /**
    * The request's one transaction: tenant routes run as payroll_app
    * with app.company_id = X-Company-Id and app.user_id = caller; user
@@ -258,6 +267,7 @@ function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
     clientIp: clientIpOf(c, deps.trustProxyHops ?? 0),
+    supportSeatId: c.get("supportSeatId") ?? null,
     ...v, rawHeader: (name: string) => c.req.header(name) };
 }
 
@@ -305,11 +315,19 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
   // one. Membership and role are checked first, so a stranger's
   // company id never has a count written under it. Its own short
   // transaction commits whatever the request does next.
+  const seatId = seatIdOf(c.req.header(SUPPORT_SEAT_HEADER));
   const refusal = await withTenant(deps.db, { companyId,
     userId: auth.user.id }, async (tx) => {
     const tenant = await resolveTenant(tx, auth, companyId);
     checkRole(def, tenant);
     checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
+    // A request under a support seat is gated here, before the handler.
+    // Its refusal is returned, so the refusal row commits with it.
+    if (seatId !== null) {
+      const seatRefusal = await supportRequestRefusal(tx, companyId,
+        seatId, def.id, auth.user.email, deps.now(), auth.user.id);
+      if (seatRefusal !== null) return seatRefusal;
+    }
     const { db: _db, ...handlerDeps } = deps;
     const who = { companyId, userId: auth.user.id };
     // Sign-in network list (off by default): one read, then a refusal.
@@ -323,6 +341,7 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     return gate(tx, handlerDeps, who);
   });
   if (refusal !== null) throw refusal;
+  c.set("supportSeatId", seatId);
   let v: Validated | null = null;
   const step = (fn: (ctx: ReqCtx) => Promise<unknown>) =>
     withTenant(deps.db, { companyId, userId: auth.user.id }, async (tx) => {

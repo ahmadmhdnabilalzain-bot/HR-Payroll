@@ -13,9 +13,12 @@ const REPORTS: SupportScope = "reports-read";
 const HELPDESK: SupportScope = "helpdesk-read";
 const SETUP: SupportScope = "setup-read";
 
+/**
+ * Not listed: ledgerTrialBalance and ledgerGeneralLedger. Both show pay
+ * postings (pay account totals and individual pay journal lines) to any
+ * reader who holds view-pay-cost, and a seat is never such a reader.
+ */
 const MAP: Record<string, SupportScope> = {
-  ledgerTrialBalance: REPORTS,
-  ledgerGeneralLedger: REPORTS,
   ledgerByDimension: REPORTS,
   ledgerProfitAndLoss: REPORTS,
   ledgerBalanceSheet: REPORTS,

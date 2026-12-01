@@ -32,6 +32,7 @@ export async function actorCtx<B = unknown>(tx: Db, deps: HandlerDeps,
     throw new ApiError("TENANT_FORBIDDEN");
   }
   return { deps, requestId: deps.newId(), clientIp: "internal", user,
+    supportSeatId: null,
     session: { tokenHash: "", userId, mfa: false, via,
       expiresAt: deps.now().toISOString() },
     tenant: { companyId, role: m.role, employeeId: m.employee_id },

@@ -25,7 +25,8 @@ function grant(over: Partial<SupportSeatGrant> & { id?: string } = {})
   : SupportSeatGrant & { id: string; grantedBy: string } {
   return { id: "sup-1", grantedBy: "HR manager",
     scopes: ["reports-read"], fromIso: FROM_ISO, toIso: TO_ISO,
-    reason: "Fix a report export", ...over };
+    reason: "Fix a report export", supportName: "Demo Support",
+    supportEmail: "support.demo@example.com", ...over };
 }
 
 /** A store with one seat holding every scope, active at NOW. */

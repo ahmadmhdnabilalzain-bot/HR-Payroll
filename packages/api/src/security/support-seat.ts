@@ -29,6 +29,8 @@ export interface SeatRequest {
   fromIso: string;
   toIso: string;
   reason: string;
+  supportName: string;
+  supportEmail: string;
 }
 
 export type GrantProblem =
@@ -41,6 +43,7 @@ export type GrantProblem =
   | "SCOPE_UNKNOWN"
   | "PAY_NOT_GRANTABLE"
   | "REASON_REQUIRED"
+  | "HOLDER_REQUIRED"
   | "ID_REQUIRED";
 
 export type GrantResult =
@@ -69,6 +72,21 @@ function scopeProblem(scopes: readonly string[]): GrantProblem | null {
   return null;
 }
 
+/**
+ * The named support identity: a name, and the account email that must
+ * make the request. The email is kept lower case so matching is exact.
+ * Null when either is blank or the email has no "@" and a domain.
+ */
+export function holderOf(req: Pick<SeatRequest, "supportName"
+  | "supportEmail">): { name: string; email: string } | null {
+  const name = req.supportName.trim();
+  const email = req.supportEmail.trim().toLowerCase();
+  if (name === "" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return null;
+  }
+  return { name, email };
+}
+
 /** Start and end as epoch ms, or the problem when they are not times. */
 function windowOf(req: SeatRequest): {
   fromMs: number; toMs: number } | GrantProblem {
@@ -90,6 +108,8 @@ export function grantSeat(req: SeatRequest, now: number): GrantResult {
   if (reason.length === 0 || reason.length > REASON_MAX) {
     return { ok: false, problem: "REASON_REQUIRED" };
   }
+  const holder = holderOf(req);
+  if (holder === null) return { ok: false, problem: "HOLDER_REQUIRED" };
   const scopeBad = scopeProblem(req.scopes);
   if (scopeBad !== null) return { ok: false, problem: scopeBad };
   const win = windowOf(req);
@@ -103,6 +123,7 @@ export function grantSeat(req: SeatRequest, now: number): GrantResult {
   const scopes = req.scopes.filter(isScope);
   const base = { id: req.id, scopes,
     fromMs: win.fromMs, toMs: win.toMs, grantedBy: req.grantedBy,
+    supportName: holder.name, supportEmail: holder.email,
     revokedAt: null };
   return { ok: true, seat: { ...base, status: statusOf(base, now) } };
 }

@@ -11,6 +11,8 @@ const seat = {
   fromMs: FROM_MS,
   toMs: TO_MS,
   grantedBy: "HR manager",
+  supportName: "Demo Support Engineer",
+  supportEmail: "support.demo@example.com",
   revokedAt: null,
   status: "scheduled",
 };

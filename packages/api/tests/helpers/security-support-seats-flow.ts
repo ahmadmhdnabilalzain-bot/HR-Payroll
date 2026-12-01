@@ -30,11 +30,12 @@ export async function securitySupportSeatsFlow(ctx: Ctx, hit: Hitter):
     scopes: ["reports-read", "helpdesk-read", "setup-read"],
     fromIso: new Date(now - HOUR).toISOString(),
     toIso: new Date(now + 7 * DAY).toISOString(),
-    reason: "Conformance check" });
+    reason: "Conformance check", supportName: "Conformance Support",
+    supportEmail: "support-conf-staff@example.com" });
   const id = seat.body.id as string;
   await hit("listSupportSeats", owner, c);
   await hit("attemptSupportOpen", hr, c, { id }, { scope: "reports-read",
-    routeId: "ledgerTrialBalance" });
+    routeId: "ledgerBalanceSheet" });
   await hit("revokeSupportSeat", hr, c, { id });
   await hit("listSupportAccessLog", owner, c);
 }
