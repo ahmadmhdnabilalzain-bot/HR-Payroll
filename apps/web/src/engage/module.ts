@@ -30,7 +30,8 @@ declare module "../demo/state" {
     xpolls: PollAction;
     xpoints: PointsAction;
   }
-  interface SectionMap { engage: true; "engage-extras": true }
+  interface SectionMap { engage: true }
+  interface SectionMap { "engage-extras": true }
 }
 
 const TYPES = { "engage-survey": true, "engage-answer": true,

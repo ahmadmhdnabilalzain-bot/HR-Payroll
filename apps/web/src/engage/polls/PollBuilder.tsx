@@ -7,9 +7,8 @@ import { Page, Problems } from "../parts";
 import { staffOf } from "../people";
 import s from "../engage.module.css";
 import { pollPhase } from "./model";
-import {
-  KIND_WORD, type PollsCtx, PollMissing, usePolls,
-} from "./pollView";
+import { KIND_WORD, type PollsCtx, usePolls } from "./pollView";
+import { PollMissing } from "./PollPage";
 import { pollProblems, tidyPoll, type PollProblem } from "./validate";
 import type { Poll, PollAudience, PollKind } from "./types";
 
@@ -29,7 +28,7 @@ const blank = (id: string, me: string, today: string): Poll => ({ id,
  * see results. A draft can be saved or published (both checked first).
  * A sent poll is locked; an open one can be closed now.
  */
-export function PollBuilder(p: { id?: string }) {
+export function PollBuilder(p: { id?: string | undefined }) {
   const x = usePolls();
   const found = p.id === undefined ? undefined : x.polls.defs[p.id];
   if (!x.canBuild || (p.id !== undefined && (found === undefined ||

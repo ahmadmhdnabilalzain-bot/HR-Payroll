@@ -54,6 +54,7 @@ export function reducePoints<S extends PointsSlice>(s: S,
     case "points-redeem-decide": {
       const r = d.redemptions.find((x) => x.id === a.id);
       if (r === undefined || r.status !== "requested") return s;
+      if (r.by === a.by) return s;
       if (a.decision === "decline" && (a.reason ?? "").trim() === "") {
         return s;
       }

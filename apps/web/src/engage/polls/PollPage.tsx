@@ -29,7 +29,10 @@ export function PollPage(p: { id: string }) {
   const voted = voters.includes(x.me);
   const eligible = inAudience(x.d, def, x.me);
   const res = pollResults(def, x.polls.votes[def.id] ?? []);
-  const shows = canSeeResults(def, { me: x.me, reader: x.reader }, voted);
+  // Results and the who-voted list appear only once the poll is closed,
+  // so a live tally cannot be differenced against the voter list.
+  const shows = phase === "closed" &&
+    canSeeResults(def, { me: x.me, reader: x.reader }, voted);
   const asked = staffOf(x.d).filter((m) => inAudience(x.d, def, m.id));
   const { say, lang } = x;
   return (
@@ -66,7 +69,7 @@ export function PollPage(p: { id: string }) {
             </ul>)}
         </section>
       ) : <p className={s.basis}>{say("pl.resultsPrivate")}</p>}
-      {!def.anonymous && x.hr && def.status === "published" && (
+      {!def.anonymous && x.hr && phase === "closed" && (
         <section className={s.section} aria-labelledby="pl-who">
           <h2 id="pl-who" className={s.h2}>{say("pl.whoVoted")}</h2>
           <p className={s.meta}>{say("pl.whoNote")}</p>

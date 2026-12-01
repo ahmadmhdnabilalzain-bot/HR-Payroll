@@ -142,10 +142,12 @@ function Redeem({ e }: { e: Points }) {
 
 /** HR only: the catalogue, and the requests waiting for a decision. */
 function Rewards({ e }: { e: Points }) {
-  const { pts, say, role, canAct } = e;
+  const { pts, say, role, canAct, me } = e;
   const [editing, setEditing] = useState<string>("new");
   if (role !== "hr" || !canAct) return <NotAvailable />;
-  const open = pts.redemptions.filter((r) => r.status === "requested");
+  // A requester never decides their own request (separation of duties).
+  const open = pts.redemptions.filter((r) => r.status === "requested" &&
+    r.by !== me);
   const item = pts.catalogue.find((x) => x.id === editing);
   return (
     <Page id="pt-rewards" title={say("rw.title")} lede={say("rw.lede")}
