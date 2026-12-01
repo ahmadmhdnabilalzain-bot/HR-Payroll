@@ -49,7 +49,7 @@ export function Assess() {
 function AssessTable(p: { id: string; me: string; rows: PersonGapRow[] }) {
   const { lang } = useLocale();
   return (
-    <div className={s.scroll} role="region" tabIndex={0}
+    <div className={`${s.scroll} ${s.reflow}`} role="region" tabIndex={0}
       aria-label={p.id}>
       <table className={s.table}>
         <thead>
@@ -65,9 +65,12 @@ function AssessTable(p: { id: string; me: string; rows: PersonGapRow[] }) {
           {p.rows.map((r) => (
             <tr key={r.competencyId}>
               <th scope="row">{pick(r.name, lang)}</th>
-              <td>{r.expected ?? pick(W.notYet, lang)}</td>
-              <td><Cell id={p.id} cid={r.competencyId} kind="self" /></td>
-              <td><Cell id={p.id} cid={r.competencyId} kind="manager" /></td>
+              <td data-label={pick(W.expectedWord, lang)}>
+                {r.expected ?? pick(W.notYet, lang)}</td>
+              <td data-label={pick(W.self, lang)}>
+                <Cell id={p.id} cid={r.competencyId} kind="self" /></td>
+              <td data-label={pick(W.manager, lang)}>
+                <Cell id={p.id} cid={r.competencyId} kind="manager" /></td>
               <td><Record id={p.id} cid={r.competencyId}
                 kind={p.id === p.me ? "self" : "manager"}
                 expected={r.expected} /></td>

@@ -32,8 +32,8 @@ export function Gaps() {
         <>
           <h2>{pick(W.byCompetency, lang)}</h2>
           <p className={s.note}>{pick(W.gapsNote, lang)}</p>
-          <div className={s.scroll} role="region" tabIndex={0}
-            aria-label={pick(W.byCompetency, lang)}>
+          <div className={`${s.scroll} ${s.reflow}`} role="region"
+            tabIndex={0} aria-label={pick(W.byCompetency, lang)}>
             <table className={s.table}>
               <thead>
                 <tr>
@@ -49,17 +49,18 @@ export function Gaps() {
                     <th scope="row"><a href={`#/perf-competency/${
                       r.competencyId}`} className={s.name}>
                       {pick(r.name, lang)}</a></th>
-                    <td>{r.figures}</td>
-                    <td>{r.withGap}</td>
-                    <td>{r.averageGap === null ? pick(W.noFigure, lang)
-                      : r.averageGap.toFixed(1)}</td>
+                    <td data-label={pick(W.figures, lang)}>{r.figures}</td>
+                    <td data-label={pick(W.withGap, lang)}>{r.withGap}</td>
+                    <td data-label={pick(W.avgGap, lang)}>
+                      {r.averageGap === null ? pick(W.noFigure, lang)
+                        : r.averageGap.toFixed(1)}</td>
                   </tr>))}
               </tbody>
             </table>
           </div>
           <h2>{pick(W.byPerson, lang)}</h2>
-          <div className={s.scroll} role="region" tabIndex={0}
-            aria-label={pick(W.byPerson, lang)}>
+          <div className={`${s.scroll} ${s.reflow}`} role="region"
+            tabIndex={0} aria-label={pick(W.byPerson, lang)}>
             <table className={s.table}>
               <thead>
                 <tr>
@@ -76,7 +77,8 @@ export function Gaps() {
                         {data.employee(id).name[lang]}</a>
                     </th>
                     {personGaps(cs, id).map((g) => (
-                      <td key={g.competencyId}>
+                      <td key={g.competencyId}
+                        data-label={pick(g.name, lang)}>
                         <GapCell gap={g.gap} />
                       </td>))}
                   </tr>))}
