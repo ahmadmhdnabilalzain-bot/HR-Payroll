@@ -23,6 +23,14 @@ async function as(page: Page, role: string, url: string): Promise<void> {
   await page.reload();
 }
 
+/** Turns the feature's Setup row on as HR (Feature switches page). */
+async function rowOn(page: Page, title: string): Promise<void> {
+  await as(page, "hr", "/?on=acct-split#/feature-switches");
+  await page.getByRole("button", { name: `${title}: Off` }).click();
+  await expect(page.getByRole("button", { name: `${title}: On` }))
+    .toBeVisible();
+}
+
 /** The employee fills a main account and one extra account, then sends. */
 async function askForSplit(page: Page, mainIban = MAIN_IBAN): Promise<void> {
   await as(page, "employee", `${ON}#/acct-split-me`);
@@ -48,6 +56,7 @@ async function askForSplit(page: Page, mainIban = MAIN_IBAN): Promise<void> {
 test("split: HR turns it on, the employee asks, HR signs off, a second " +
   "person signs off",
   async ({ page }) => {
+    await rowOn(page, "Pay to several accounts");
     const errors: string[] = [];
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
@@ -92,6 +101,7 @@ test("split: HR turns it on, the employee asks, HR signs off, a second " +
 test("split: the employee is outside HR's page and HR outside the " +
   "employee's",
   async ({ page }) => {
+    await rowOn(page, "Pay to several accounts");
     await as(page, "employee", `${ON}#/acct-split`);
     await expect(page.getByRole("heading", { level: 1 }))
       .toHaveText(REFUSED);
@@ -107,6 +117,7 @@ test("split: the employee is outside HR's page and HR outside the " +
 
 test("split: a bad account is refused and nothing is queued",
   async ({ page }) => {
+    await rowOn(page, "Pay to several accounts");
   await as(page, "hr", `${ON}#/acct-split`);
   await page.getByRole("button", { name: "Turn on", exact: true }).click();
   await expect(page.getByText("On: employees can ask for a split."))
@@ -121,6 +132,7 @@ test("split: a bad account is refused and nothing is queued",
 
 test("split: HR who signed off cannot give the second sign-off",
   async ({ page }) => {
+    await rowOn(page, "Pay to several accounts");
     await as(page, "hr", `${ON}#/acct-split`);
     await page.getByRole("button", { name: "Turn on", exact: true })
       .click();

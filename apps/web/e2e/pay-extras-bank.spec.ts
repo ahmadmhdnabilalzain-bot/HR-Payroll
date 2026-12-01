@@ -18,12 +18,21 @@ async function as(page: Page, role: string, url: string): Promise<void> {
   await page.reload();
 }
 
+/** Turns the feature's Setup row on as HR (Feature switches page). */
+async function rowOn(page: Page, title: string): Promise<void> {
+  await as(page, "hr", "/?on=bank-status#/feature-switches");
+  await page.getByRole("button", { name: `${title}: Off` }).click();
+  await expect(page.getByRole("button", { name: `${title}: On` }))
+    .toBeVisible();
+}
+
 const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
 test("status: the tab, Demo connector, turn on, a sent batch shows",
   async ({ page }) => {
+    await rowOn(page, "Direct bank payment status");
     await as(page, "hr", `${ON}#/bankchan`);
     await expect(page.getByRole("heading", { level: 1,
       name: "Bank channel" })).toBeVisible();
@@ -71,6 +80,7 @@ test("status: with the switch off there is no tab and the page is not on",
 
 test("status: the IT manager is refused the status page",
   async ({ page }) => {
+    await rowOn(page, "Direct bank payment status");
     await as(page, "it", `${ON}#/bankchan/status`);
     await expect(page.getByRole("heading", { level: 1 }))
       .toHaveText(/^This page is (for |outside your view)/);
