@@ -17,7 +17,7 @@ export const webhookDemo: ArOf<typeof en> = {
   evCarryIds: "يحمل معرّف الحدث والوقت ومعرّف الشركة ومعرّف {entity}. " +
     "لا شيء غير ذلك.",
   evCarryOutcome: "يحمل معرّف الحدث والوقت ومعرّف الشركة ومعرّف {entity} " +
-    "والنتيجة: معتمد أو مرفوض أو مُعاد.",
+    "والنتيجة: تم التوقيع أو الرفض أو الإعادة.",
   evEntityEmployee: "موظف",
   evEntityLeave: "طلب إجازة",
   evEntityPayRun: "دورة رواتب",

@@ -14,7 +14,7 @@ export const webhookDemo = {
   evCarryIds: "Carries the event id, the time, the company id and the " +
     "id of {entity}. Nothing else.",
   evCarryOutcome: "Carries the event id, the time, the company id, the " +
-    "id of {entity} and the outcome: approved, rejected or returned.",
+    "id of {entity} and the outcome: signed off, rejected or returned.",
   evEntityEmployee: "an employee",
   evEntityLeave: "a leave request",
   evEntityPayRun: "a pay run",
