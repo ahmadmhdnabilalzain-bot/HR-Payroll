@@ -111,11 +111,11 @@ export async function openSupportWorkspace(tx: Db, companyId: string,
   return {
     store,
     reasons,
-    flush: async (db, companyId) => {
+    flush: async (tx, companyId) => {
       for (const seatId of dirty) {
         const seat = seats.get(seatId)!;
         if (!known.has(seatId)) {
-          await db.query(
+          await tx.query(
             `INSERT INTO security_support_seats (company_id, id, scopes,
                from_ms, to_ms, granted_by, reason, revoked_at)
              VALUES ($1, $2, $3::text[], $4, $5, $6, $7, $8)`,
@@ -124,14 +124,14 @@ export async function openSupportWorkspace(tx: Db, companyId: string,
               seat.revokedAt]);
         } else if (seat.revokedAt !== null) {
           // The first revoke time is kept: only a live seat is set.
-          await db.query(
+          await tx.query(
             `UPDATE security_support_seats SET revoked_at = $3
               WHERE company_id = $1 AND id = $2 AND revoked_at IS NULL`,
             [companyId, seat.id, seat.revokedAt]);
         }
       }
       for (const e of pending) {
-        await db.query(
+        await tx.query(
           `INSERT INTO security_support_access_log (company_id, at,
              seat_id, scope, route, outcome, reason)
            VALUES ($1, $2, $3, $4, $5, $6, $7)`,

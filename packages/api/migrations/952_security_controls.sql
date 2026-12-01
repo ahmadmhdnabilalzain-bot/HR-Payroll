@@ -86,7 +86,7 @@ CREATE POLICY security_support_access_log_tenant
 GRANT SELECT, INSERT, UPDATE ON security_ip_allow_list TO payroll_app;
 GRANT SELECT, INSERT, UPDATE ON security_sign_in_code_settings
   TO payroll_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON security_sign_in_challenges
+GRANT SELECT, INSERT, UPDATE ON security_sign_in_challenges
   TO payroll_app;
 GRANT SELECT, INSERT, UPDATE ON security_support_seats TO payroll_app;
 -- The access log is append only: no UPDATE or DELETE grant.

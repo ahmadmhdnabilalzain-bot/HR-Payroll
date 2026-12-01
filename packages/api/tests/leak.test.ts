@@ -72,6 +72,8 @@ function forbidden(role: Role): string[] {
 type Kind = string | null;
 /** `{id}` kinds per route; a GET tenant route missing here fails. */
 const ID_KIND: Record<string, Kind> = {
+  getIpAllowList: null, getSignInCodeSettings: null,
+  listSupportSeats: null, listSupportAccessLog: null,
   getCompany: null, listUsers: null, listEmployees: null,
   getEmployee: "employee", getEmployeeBank: "employee",
   listDepartments: null, listLeaveTypes: null, listLeaveRequests: null,

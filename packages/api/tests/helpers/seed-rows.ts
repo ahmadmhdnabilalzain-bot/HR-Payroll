@@ -2,6 +2,7 @@ import type { Db } from "../../src/db/db";
 import { seedChannelRows } from "./seed-rows-channels";
 import { seedDocumentRows } from "./seed-rows-documents";
 import { seedTimeRows } from "./seed-rows-time";
+import { seedSecurityRows } from "./seed-rows-security";
 import { seedHrRows } from "./seed-rows-hr";
 import { seedExpenseRows } from "./seed-rows-expenses";
 import { seedTenantConfigRows } from "./seed-rows-tenant";
@@ -66,6 +67,7 @@ async function seedPeople(admin: Db, c: string): Promise<void> {
   await seedTime(admin, c, rowId(c, "f1"));
   await seedPay(admin, c, rowId(c, "f1"));
   await seedTimeRows(admin, c, rowId(c, "f1"));
+  await seedSecurityRows(admin, c);
 }
 
 const CHAIN = JSON.stringify([{ who: "hr", mfaStepUp: false },
