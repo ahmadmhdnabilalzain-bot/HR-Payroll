@@ -1,31 +1,31 @@
 import { audit, defineModule, slice } from "../../kernel/define";
 import {
-  IP_INITIAL,
-  type IpAction,
-  type IpSlice,
-  reduceIp,
+  SIGNIN_NET_INITIAL,
+  type SignInNetAction,
+  type SignInNetSlice,
+  reduceSignInNet,
 } from "./ip-state";
-import { ipAudit } from "./ip-audit";
+import { signInAudit } from "./ip-audit";
 
 declare module "../../demo/state" {
-  interface DemoState extends IpSlice {}
-  interface ActionMap { ip: IpAction }
+  interface DemoState extends SignInNetSlice {}
+  interface ActionMap { signInNet: SignInNetAction }
 }
 
 export default defineModule({
   id: "setup-security-ip",
   slices: () => [
-    slice<IpAction>({ id: "ip", initial: IP_INITIAL,
+    slice<SignInNetAction>({ id: "signInNet", initial: SIGNIN_NET_INITIAL,
       types: {
-        "ip-toggle": true, "ip-add": true, "ip-remove": true,
-        "ip-save": true, "ip-discard": true,
+        "signin-net-toggle": true, "signin-net-add": true, "signin-net-remove": true,
+        "signin-net-save": true, "signin-net-discard": true,
       },
-      reduce: reduceIp }),
+      reduce: reduceSignInNet }),
   ],
   audit: () => [
-    audit<IpAction>({
-      "ip-toggle": true, "ip-add": true, "ip-remove": true,
-      "ip-save": true, "ip-discard": true,
-    }, (a, c) => ipAudit(a, c)),
+    audit<SignInNetAction>({
+      "signin-net-toggle": true, "signin-net-add": true, "signin-net-remove": true,
+      "signin-net-save": true, "signin-net-discard": true,
+    }, (a, c) => signInAudit(a, c)),
   ],
 });

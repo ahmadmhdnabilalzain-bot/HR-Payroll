@@ -11,12 +11,12 @@ import { buttonClass } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import access from "../access/access.module.css";
 import {
-  canSave,
-  DEMO_INSIDE,
-  DEMO_OUTSIDE,
-  IP_MAX_ENTRIES,
+  canSaveSignIn,
+  SIGNIN_DEMO_INSIDE,
+  SIGNIN_DEMO_OUTSIDE,
+  SIGNIN_MAX_ENTRIES,
 } from "./ip-state";
-import { IP_STRINGS, type IpStringKey } from "./ip-strings";
+import { SIGNIN_STRINGS, type SignInStringKey } from "./ip-strings";
 import s from "./ip.module.css";
 
 type Vars = Record<string, string>;
@@ -34,45 +34,45 @@ function fill(text: string, vars: Vars = {}): string {
 export function IpAllowList() {
   const { state, dispatch } = useDemo();
   const { lang } = useLocale();
-  const S = IP_STRINGS[lang];
-  const say = (k: IpStringKey, vars?: Vars): string => fill(S[k], vars);
+  const S = SIGNIN_STRINGS[lang];
+  const say = (k: SignInStringKey, vars?: Vars): string => fill(S[k], vars);
   const [cidr, setCidr] = useState("");
   const [name, setName] = useState("");
   const [demo, setDemo] = useState(false);
 
-  const draft = state.ipDraft;
-  const saved = state.ipSaved;
+  const draft = state.signInDraft;
+  const saved = state.signInSaved;
   const cidrText = cidr.trim();
   const nameText = name.trim();
   const cidrOk = isValidCidr(cidrText);
   const nameOk = nameText.length >= 1 && nameText.length <= 60;
-  const addable = cidrOk && nameOk && draft.entries.length < IP_MAX_ENTRIES;
+  const addable = cidrOk && nameOk && draft.entries.length < SIGNIN_MAX_ENTRIES;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
-  const lockedOut = wouldLockOut(draft, DEMO_INSIDE);
-  const saveOk = canSave(draft);
-  const test = checkAddress(draft, DEMO_INSIDE);
-  const outside = checkAddress(saved, DEMO_OUTSIDE);
+  const lockedOut = wouldLockOut(draft, SIGNIN_DEMO_INSIDE);
+  const saveOk = canSaveSignIn(draft);
+  const test = checkAddress(draft, SIGNIN_DEMO_INSIDE);
+  const outside = checkAddress(saved, SIGNIN_DEMO_OUTSIDE);
 
   const add = (e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (!addable) return;
-    dispatch({ type: "ip-add", cidr: cidrText, label: nameText });
+    dispatch({ type: "signin-net-add", cidr: cidrText, label: nameText });
     setCidr("");
     setName("");
   };
 
   const testText = !draft.enabled ? say("testOff") : test.allowed
-    ? say("testIn", { address: DEMO_INSIDE,
+    ? say("testIn", { address: SIGNIN_DEMO_INSIDE,
       name: test.matchedLabel ?? "" })
-    : say("testOut", { address: DEMO_INSIDE });
+    : say("testOut", { address: SIGNIN_DEMO_INSIDE });
 
   return (
     <>
       <PageHead title={S.title} lede={S.lede}
         back={{ label: S.back, href: hrefOf("setup") }} />
       <div className={access.group}>
-        <section aria-labelledby="ip-switch-title">
-          <h2 id="ip-switch-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-switch-title">
+          <h2 id="signin-net-switch-title" className={access.blockTitle}>
             {S.switchLabel}
           </h2>
           <ul className={access.panel}>
@@ -82,7 +82,7 @@ export function IpAllowList() {
                   className={s.switch}
                   aria-checked={draft.enabled}
                   aria-label={S.switchLabel}
-                  onClick={() => dispatch({ type: "ip-toggle",
+                  onClick={() => dispatch({ type: "signin-net-toggle",
                     enabled: !draft.enabled })}>
                   {draft.enabled ? S.switchOn : S.switchOff}
                 </button>
@@ -92,8 +92,8 @@ export function IpAllowList() {
           </ul>
         </section>
 
-        <section aria-labelledby="ip-list-title">
-          <h2 id="ip-list-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-list-title">
+          <h2 id="signin-net-list-title" className={access.blockTitle}>
             {S.listTitle}
           </h2>
           {draft.entries.length === 0 ? (
@@ -108,7 +108,7 @@ export function IpAllowList() {
                   </div>
                   <button type="button" className={s.button}
                     aria-label={say("removeNamed", { name: r.label })}
-                    onClick={() => dispatch({ type: "ip-remove",
+                    onClick={() => dispatch({ type: "signin-net-remove",
                       id: r.id, label: r.label })}>
                     {S.removeNamed.replace("{name}", "").trim()}
                   </button>
@@ -118,8 +118,8 @@ export function IpAllowList() {
           )}
         </section>
 
-        <section aria-labelledby="ip-add-title">
-          <h2 id="ip-add-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-add-title">
+          <h2 id="signin-net-add-title" className={access.blockTitle}>
             {S.addTitle}
           </h2>
           <form className={s.form} onSubmit={add}>
@@ -150,20 +150,20 @@ export function IpAllowList() {
           </form>
         </section>
 
-        <section aria-labelledby="ip-test-title">
-          <h2 id="ip-test-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-test-title">
+          <h2 id="signin-net-test-title" className={access.blockTitle}>
             {S.testTitle}
           </h2>
           <p className={s.quiet}>{testText}</p>
         </section>
 
-        <section aria-labelledby="ip-save-title">
-          <h2 id="ip-save-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-save-title">
+          <h2 id="signin-net-save-title" className={access.blockTitle}>
             {S.save}
           </h2>
           {lockedOut && (
             <p role="alert" className={s.alert}>
-              {say("lockOut", { address: DEMO_INSIDE })}
+              {say("lockOut", { address: SIGNIN_DEMO_INSIDE })}
             </p>
           )}
           {!lockedOut && !saveOk && (
@@ -172,20 +172,20 @@ export function IpAllowList() {
           <div className={s.row}>
             <button type="button" className={buttonClass("primary")}
               disabled={!saveOk || !dirty}
-              onClick={() => dispatch({ type: "ip-save" })}>
+              onClick={() => dispatch({ type: "signin-net-save" })}>
               {S.save}
             </button>
             <button type="button" className={buttonClass("quiet")}
               disabled={!dirty}
-              onClick={() => dispatch({ type: "ip-discard" })}>
+              onClick={() => dispatch({ type: "signin-net-discard" })}>
               {S.discard}
             </button>
           </div>
           <p className={s.quiet}>{S.changes}</p>
         </section>
 
-        <section aria-labelledby="ip-demo-title">
-          <h2 id="ip-demo-title" className={access.blockTitle}>
+        <section aria-labelledby="signin-net-demo-title">
+          <h2 id="signin-net-demo-title" className={access.blockTitle}>
             <span className={s.badge}>{S.demoLabel}</span>
           </h2>
           <div className={s.row}>
@@ -196,13 +196,13 @@ export function IpAllowList() {
             </button>
           </div>
           {demo && (
-            <div className={access.panel} aria-labelledby="ip-out-title">
+            <div className={access.panel} aria-labelledby="signin-net-out-title">
               <div className={s.form}>
-                <h3 id="ip-out-title" className={access.blockTitle}>
+                <h3 id="signin-net-out-title" className={access.blockTitle}>
                   {S.outsideTitle}
                 </h3>
                 <p className={s.quiet}>
-                  {say("demoNote", { address: DEMO_OUTSIDE })}
+                  {say("demoNote", { address: SIGNIN_DEMO_OUTSIDE })}
                 </p>
                 {outside.allowed ? (
                   <p className={s.quiet}>{S.allowedNow}</p>
