@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_AREAS } from "../../src/nav/areas";
-import { roleAllows } from "../../src/nav/registry";
+import { mayOpen, roleAllows } from "../../src/nav/registry";
 import type { Role } from "../../src/demo/state";
 
 /** The Single sign-on page (row 1): HR and IT may open it, the employee
@@ -14,9 +14,17 @@ describe("single sign-on page: who may open it", () => {
     expect(roleAllows(SSO, seat("manager"))).toBe(false);
   });
 
-  it("HR and IT seats can open the page", () => {
+  it("HR and General manager seats can open the page", () => {
     expect(roleAllows(SSO, seat("hr"))).toBe(true);
-    expect(roleAllows(SSO, seat("it"))).toBe(true);
+    expect(roleAllows(SSO, seat("gm"))).toBe(true);
+  });
+
+  it("the IT seat is refused, also when it types the address", () => {
+    expect(roleAllows(SSO, seat("it"))).toBe(false);
+    expect(mayOpen("it", { section: "setup", rest: ["access", "sso"] }))
+      .toBe(false);
+    expect(mayOpen("employee", { section: "setup",
+      rest: ["access", "sso"] })).toBe(false);
   });
 
   it("the page is a route under the access section", () => {
