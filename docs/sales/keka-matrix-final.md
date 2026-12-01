@@ -121,7 +121,7 @@ Read 1 December 2026. `described` = a Keka page or help-centre article describes
 | sd05 | Customer satisfaction rating | live | not_found | not found in Keka’s public pages or help centre |
 | sd06 | Help articles | live | not_found | not found in Keka’s public pages or help centre |
 | sd07 | Site visits | live | not_found | not found in Keka’s public pages or help centre |
-| sd08 | IT requests and equipment records | live | described | [How can we collect asset damage charges?](https://help.keka.com/hc/en-us/articles/39946779972369) |
+| sd08 | Asset tracking and IT requests | live | described | [How can we collect asset damage charges?](https://help.keka.com/hc/en-us/articles/39946779972369) |
 | fn01 | Chart of accounts | live | partial | see note (Expense GL codes described; no chart of accounts) |
 | fn02 | Payroll journal to the books | live | described | [Accounting Integration with Zoho Books](https://help.keka.com/hc/en-us/articles/39946770475153) |
 | fn03 | Trial balance | live | not_found | not found in Keka’s public pages or help centre |
@@ -262,7 +262,7 @@ Read 1 December 2026. `described` = a Keka page or help-centre article describes
 | n74 | Support access granted by the bank | planned | described | [Keka MCP Connector](https://help.keka.com/hc/en-us/articles/52711896556433) |
 | n75 | Webhooks | handover | described | [Frequently Asked Questions – Keka API Usage and Integration](https://help.keka.com/hc/en-us/articles/39946809363985) |
 | n76 | Right-to-left layout | live | not_found | not found in Keka’s public pages or help centre |
-| n77 | E-mail notifications | handover | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| n77 | Notices by e-mail and chat | handover | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
 | n78 | Named connectors | live | described | [Accounting Integration with Zoho Books](https://help.keka.com/hc/en-us/articles/39946770475153) |
 | n79 | Accounting connectors (QuickBooks, Zoho, Xero, NetSuite, SAP, Dynamics) | planned | described | [NetSuite integration with keka](https://help.keka.com/hc/en-us/articles/51331011731217) |
 | n80 | Microsoft 365 and Google directory sync | planned | described | [Set Up Microsoft Active Directory SSO (OIDC) with Keka](https://help.keka.com/hc/en-us/articles/41086865947025) |
@@ -277,3 +277,4 @@ Read 1 December 2026. `described` = a Keka page or help-centre article describes
 | n89 | Project management | planned | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
 | n90 | Revenue forecasting | planned | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
 | n91 | Salesforce and Jira connectors | planned | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| n92 | Travel desk | live | described | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |

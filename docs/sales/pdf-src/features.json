@@ -2361,7 +2361,7 @@
  {
   "id": "sd08",
   "area": "Service desk",
-  "name": "IT requests and equipment records",
+  "name": "Asset tracking and IT requests",
   "desc": "Equipment requests, IT stock and who holds what",
   "evidence": "#/it/requests",
   "mubinflow_status": "live",
@@ -5022,8 +5022,8 @@
  {
   "id": "n77",
   "area": "Add-ons and integrations",
-  "name": "E-mail notifications",
-  "desc": "Notices sent by e-mail, with a log",
+  "name": "Notices by e-mail and chat",
+  "desc": "Notices sent to staff by e-mail or a chat channel",
   "mubinflow_status": "handover",
   "evidence": "",
   "keka_status": "described",
@@ -5311,6 +5311,27 @@
   "size": "M",
   "module": "connectors",
   "why": "Keka PSA integrations",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n92",
+  "area": "HR core and records",
+  "name": "Travel desk",
+  "desc": "Travel and ticket requests routed for sign-off and booking",
+  "evidence": "#/people/requests/travel",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
   "notes": "",
   "uae_relevant": true
  }

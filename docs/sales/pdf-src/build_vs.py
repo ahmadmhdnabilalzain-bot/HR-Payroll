@@ -235,9 +235,9 @@ B += ['', '## How to work from this file with no memory of the project', '',
 for a in ORDER:
     ar = [r for r in todo if r['area'] == a]
     if not ar: continue
-    B += ['## ' + a, '', '| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |', '|---|---|---|---|---|---|---|']
+    B += ['## ' + a, '', '| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source | How to start |', '|---|---|---|---|---|---|---|---|']
     for r in ar:
-        B.append('| %s: %s | %s | %s | %s | %s | %s | %s |' % (r['name'], r['desc'], r['mubinflow_status'], r['priority'], r['size'], r['module'], r['why'], srcs(r) if r['keka_status'] != 'not_found' else 'not in Keka'))
+        B.append('| %s: %s | %s | %s | %s | %s | %s | %s | %s |' % (r['name'], r['desc'], r['mubinflow_status'], r['priority'], r['size'], r['module'], r['why'], srcs(r) if r['keka_status'] != 'not_found' else 'not in Keka', ('Read `' + r['module'] + '` and the nearest existing module in `apps/web/src`; add the screen and route; set `evidence` in features.json to the route; set `mubinflow_status` to `live`; rebuild.') if r['mubinflow_status'] == 'planned' else ('Built already: add it to the demonstration (route and seed data), set `evidence`, set `live`, rebuild.')))
     B.append('')
 B += ['## Not applicable in the UAE (Keka items left out of the PDF)', '',
  '| Keka item | Reason |', '|---|---|',
