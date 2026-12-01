@@ -54,3 +54,18 @@ test("intake: a scan from an unknown sender can be filed", async ({ page }) => {
   await row.getByRole("button", { name: "File it" }).click();
   await expect(page.getByRole("dialog").first()).toBeVisible();
 });
+
+test("my requests: an air ticket row opens its facts, not itself", async ({
+  page }) => {
+  await signIn(page, "employee");
+  await open(page, "#/me/hr-requests");
+  // An air ticket has no page of its own: its row used to link to the
+  // list it was on. Its Details button opens the facts (W1b, known list
+  // item 8; the CARRIED exemption for Air ticket rows is gone).
+  const row = page.locator("main li, main tr", { hasText: "Air ticket" })
+    .first();
+  await expect(row).toBeVisible();
+  await row.getByRole("button", { name: "Details" }).click();
+  await expect(page.getByRole("dialog").first()).toBeVisible();
+  await expect(page.getByRole("dialog").first()).toContainText("Air ticket");
+});
