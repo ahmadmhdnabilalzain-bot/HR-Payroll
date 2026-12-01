@@ -172,12 +172,13 @@ export function NetTrend() {
         ))}
         {other !== null && (
           <li>
-            <span className={s.driver}>
+            <a className={s.driver}
+              href={hrefOf("reports", "variance")}>
               <span className={s.who}>
                 <span className={s.name}>{t("home.trendOther")}</span>
               </span>
               <Signed value={other} />
-            </span>
+            </a>
           </li>
         )}
       </ul>
