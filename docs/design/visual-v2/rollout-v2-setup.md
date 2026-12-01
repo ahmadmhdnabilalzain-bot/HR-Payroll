@@ -98,3 +98,25 @@ All 28 JPEGs are under 300 KB.
 - ERP Teams articles keep their own card, no nested card
 - Merge of origin/claude/visual-v2-foundation (85bc603)
 - ERP preview block back to an unnamed section (no second region)
+
+## Kit gap for the foundation session: local 12-column grid
+
+Five Setup stylesheets each set their own 12-column grid with 24 px
+gutters (`repeat(12, minmax(0, 1fr))`, `gap: var(--space-5)`), and a
+child rule that spans the row or a fixed number of columns. The kit has
+no grid primitive and no list-card primitive, so these are local copies.
+Replace them with one kit primitive (a grid with 12 columns and a
+`span` prop, plus a list card with rows at 44 px and an "All" header
+action) in one pass.
+
+| Class | File | Used by |
+| --- | --- | --- |
+| `.grid` (+ `.grid > *` full row) | `apps/web/src/setup/home/SetupHome.module.css` | `setup/home/SetupHome.tsx` |
+| `.grid` (+ `.grid > *` full row) | `apps/web/src/setup/privacy/privacy.module.css` | `setup/privacy/RemovalTab.tsx` |
+| `.more` (+ `.more > .panel` span 4) | `apps/web/src/setup/rule-change/rule-change.module.css` | `setup/rule-change/RuleChange.tsx` |
+| `.twelve` (+ `.yearCard` full row) | `apps/web/src/setup/structure/structure.module.css` | `setup/structure/Holidays.tsx` |
+| `.rest` (+ `.rest > *` full row) | `apps/web/src/setup/erp/erp.module.css` | `setup/erp/Erp.tsx` |
+
+List rows (44 px, hairline between rows, a link or a plain row) are
+local in the same files as `.list`/`.row` (SetupHome), `.rows`/`.row`
+(privacy, rule-change) and `.row` (erp, structure).
