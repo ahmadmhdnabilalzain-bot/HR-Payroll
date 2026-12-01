@@ -466,6 +466,24 @@
   }
 }
 
+/* A 320 px phone: the brand, search and four 44 px tools need 348 px,
+ * so the bar gives back padding and wordmark width (no tool shrinks). */
+@media (max-width: 359px) {
+  .inner {
+    padding-inline: var(--space-2);
+  }
+
+  .brand {
+    min-inline-size: 0;
+    padding-inline-start: 0;
+  }
+
+  .brand :global(.wordmark) {
+    inline-size: 76px;
+    max-inline-size: 100%;
+  }
+}
+
 /* Touch screens and phone widths: at least 44 by 44 px. */
 @media (pointer: coarse), (max-width: 760px) {
   .iconBtn,

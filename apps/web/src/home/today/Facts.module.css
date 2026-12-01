@@ -129,3 +129,25 @@
     padding-inline-start: 0;
   }
 }
+
+/* A narrow phone: the tiles stack, so a figure like AED 25,300.00 and
+ * its padding fit the width instead of pushing the page sideways. */
+@media (max-width: 400px) {
+  .strip,
+  .strip[data-n="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile,
+  .tile:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .tile:nth-child(n + 2) {
+    border-block-start: var(--hw) solid var(--color-divider-strong);
+  }
+
+  .tile .box {
+    padding-inline-start: 0;
+  }
+}
