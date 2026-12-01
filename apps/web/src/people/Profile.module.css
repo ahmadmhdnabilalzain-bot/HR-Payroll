@@ -49,7 +49,7 @@ div.page {
   transform: translateY(-50%);
   margin: 0;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--color-surface);
+  outline: 3px solid var(--color-surface);
 }
 
 @media (max-width: 760px) {
@@ -412,7 +412,6 @@ div.page {
   border-radius: var(--radius-card-lg);
   background: var(--color-surface);
   border: 1px solid var(--card-line);
-  box-shadow: var(--elev-1);
 }
 
 .history {
@@ -502,7 +501,8 @@ div.page {
 
 /* The current tab: the accent underline, the word in the text colour. */
 .views a[aria-current="page"] {
-  box-shadow: inset 0 -2px 0 var(--color-accent);
+  border-block-end: 2px solid var(--color-accent);
+  margin-block-end: -2px;
   color: var(--color-text);
   font-weight: 600;
 }

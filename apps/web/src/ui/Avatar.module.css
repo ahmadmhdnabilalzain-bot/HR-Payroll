@@ -115,7 +115,8 @@
 
 .presence[data-presence="out"] {
   background: var(--color-surface);
-  box-shadow: inset 0 0 0 2px var(--color-grey-500);
+  outline: 2px solid var(--color-grey-500);
+  outline-offset: -2px;
 }
 
 .stack {
@@ -124,7 +125,7 @@
 }
 
 .stacked {
-  box-shadow: 0 0 0 2px var(--color-surface);
+  outline: 2px solid var(--color-surface);
 }
 
 .stacked + .stacked {
