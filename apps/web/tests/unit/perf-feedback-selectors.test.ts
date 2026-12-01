@@ -70,11 +70,19 @@ describe("feedback visibility", () => {
     expect(feed.received.map((r) => r.entry.id)).toEqual([2]);
   });
 
-  it("the giver of a private entry sees a stub, never its text", () => {
+  it("the giver of a private entry reads what they wrote, in full", () => {
     const s = slice([priv]);
     const feed = feedFor(s, "emp-002", me("emp-002", "employee"), managerOf);
     expect(feed.given).toHaveLength(1);
-    expect(feed.given[0]?.redacted).toBe(true);
+    expect(feed.given[0]?.redacted).toBe(false);
+    expect(feed.given[0]?.entry.text).toBe(priv.text);
+  });
+
+  it("a stranger sees neither a private entry nor a stub for it", () => {
+    const s = slice([priv]);
+    const feed = feedFor(s, "emp-001", me("emp-020", "manager"), managerOf);
+    expect(feed.received).toEqual([]);
+    expect(feed.given).toEqual([]);
   });
 
   it("the recipient sees their own feed in full", () => {

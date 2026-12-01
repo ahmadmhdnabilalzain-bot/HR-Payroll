@@ -62,14 +62,13 @@ export interface PersonFeed {
 }
 
 /** A person's feed as a viewer may see it, newest first. An entry the
- * viewer may not read is left out, except that the giver is told a
- * private one exists (redacted). */
+ * viewer may not read is left out. The giver always reads what they
+ * wrote, so their own private entries show in full in their feed. */
 export function feedFor(s: FeedbackSlice, personId: string, v: Viewer,
   managerOf: (id: string) => string | null): PersonFeed {
   const row = (e: FeedbackEntry): FeedRow | null => {
-    const can = canSeeEntry(e, v, managerOf);
-    if (!can && v.id !== e.fromId) return null;
-    return { entry: e, redacted: !can };
+    const can = canSeeEntry(e, v, managerOf) || v.id === e.fromId;
+    return can ? { entry: e, redacted: false } : null;
   };
   const pick = (rows: (FeedRow | null)[]): FeedRow[] =>
     rows.filter((r): r is FeedRow => r !== null);
