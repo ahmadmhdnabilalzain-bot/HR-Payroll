@@ -1,7 +1,9 @@
 # Objection handling for owners and finance heads
 
 INTERNAL. Every answer below uses only what exists on branch
-`claude/deal-kit` on 30 Nov 2026: a screen you can open, or a line in
+`claude/deal-kit-stage1` (the stage-1 build): the screens named here were
+re-opened on 1 Dec 2026, and the repo notes are unchanged. An answer is a
+screen you can open, or a line in
 the repo's own notes (named in brackets). Where the repo does not
 support a claim, the answer says so and gives the honest line instead.
 
@@ -30,7 +32,8 @@ support a claim, the answer says so and gives the honest line instead.
 
 ### A1. "Does our data stay in the UAE?"
 
-Checked against the repo on 30 Nov 2026: the repo does NOT support the
+Checked against the repo (notes dated 30 Nov 2026; the Data residency page
+was re-opened on 1 Dec 2026): the repo does NOT support the
 claim "your data stays in the UAE". Do not make it.
 
 **Say.** "Where your data is kept is your choice and your statement. The
@@ -162,8 +165,8 @@ control", "No problems found in the file".
 it follows, as we read the law, and says plainly where a rule is our
 working rule because the law is silent. Please check it by hand against
 your own case." Ask how their current system counts the days.
-**Show.** Settlement for James Whitfield (`#/pay-run/settlements/
-emp-014`): gratuity AED 173,928.08, the working, the limit "not
+**Show.** Settlement for James Whitfield (
+`#/pay-run/settlements/emp-014`): gratuity AED 173,928.08, the working, the limit "not
 reached", "Rules used" with sources.
 **Do not say.** "Correct under the law", "compliant".
 
@@ -296,3 +299,5 @@ each screen named above on this branch. Not checked: any statement of
 law (the legal register itself says nobody can certify UAE law); any
 hosting provider's location (none is named in the repo); the real
 server behaviour (the demo does not call it).
+
+The phone layout and the Arabic screens were not re-checked on 1 Dec 2026 (answer C3 rests on the earlier reading).

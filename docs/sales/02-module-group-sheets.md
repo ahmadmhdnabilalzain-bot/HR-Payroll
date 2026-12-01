@@ -3,7 +3,7 @@
 INTERNAL. One page per group for the owner to read before a meeting.
 Each sheet has what the owner sees, the pain it removes, three screens
 to show, what to say, and what not to say. Screens and figures were
-read on branch `claude/deal-kit` on 30 Nov 2026. The sample company is
+read on branch `claude/deal-kit-stage1` (the stage-1 build) on 1 Dec 2026. The sample company is
 Zarqan Demo Bank (invented). Addresses are typed after `#`, for example
 `#/pay-run/pay`. Story steps are in `01-demo-script-20min.md`.
 
@@ -85,7 +85,7 @@ Closed months stay closed; a late item posts to the next open month."
 **Do not say.** That the books are complete (in the demo the ledger
 carries the payroll journal and demo opening journals only); that anything is filed with, or accepted by, the
 tax authority (the VAT page says nothing is sent); that a bank feed is
-live (it reads "Not connected"); that e-invoicing is submitted (the
+live (the reconciliation page says the demo has no live bank feed); that e-invoicing is submitted (the
 page is a readiness check).
 
 **Status.** On the stage-1 build the books hold 19 demo opening
@@ -160,10 +160,10 @@ COUNT-1 and COUNT-2); Count variances was not re-read on this pass.
 
 **Status.** Purchase starts filled on the stage-1 build (three orders,
 two requisitions, two goods received notes, three bills to match);
-Appendix A of the demo script is an optional live walk. Whether the
-Low stock page still carries the "purchase module is not part of this
-copy" wording was not re-read on this pass (it now offers "Raise a
-purchase requisition").
+Appendix A of the demo script is an optional live walk. The old
+"purchase module is not part of this copy" wording is gone from Low
+stock and Receipts; Low stock now offers "Raise a purchase
+requisition".
 
 ---
 
@@ -194,8 +194,8 @@ beside each result); that jobs are posted live (the board is a Demo
 board and nothing leaves the demo). The Emiratisation block says "the
 bank's target": read it as "your own target".
 
-**Status.** SOLID. One automated check fails in a Hiring sign-off chain
-(HR alone signs); the script does not use that chain (gap 11).
+**Status.** SOLID. The Hiring sign-off chain with HR alone signing was
+not re-checked on this pass (gap 11); the script does not use it.
 
 ---
 
@@ -226,5 +226,6 @@ owner's own accounts (they are demo-source figures until the company
 connects its own; every social account reads "Not connected"); that the
 audit check proves anything legally (the page says it does not).
 
-**Status.** Reports SOLID. Insights NEEDS SETUP: load the demo source
-first (prep step P3), and its dates run past the demo's day (gap 8).
+**Status.** SOLID. Reports open with content. Website and social
+insights open already filled with the demo source (dates end 25 October
+2026, before the demo day); no account is connected (gap 8).

@@ -5,6 +5,8 @@ tidy version of sections 1 to 6 once the controller has cleared the
 gates in section 7. No prices, no dates, no promises: lengths are in
 weeks and are the planned shape of the work, not a commitment.
 
+Checked against the stage-1 build on 1 Dec 2026: the "Compare old payroll" page (`#/setup/migration/parallel`) opens with 12 people in the file, 6 matching exactly, 6 differing and a likely cause for 6; the Data residency and Security review pages read as described. No other screen claim in this outline was changed.
+
 ## 1. The offer in three sentences
 
 "We set the product up on your structure and run one of your past

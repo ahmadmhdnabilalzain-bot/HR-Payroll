@@ -3,11 +3,13 @@
 Empty, thin or misleading screens found while preparing the deal kit,
 ranked by how much each would hurt a LIVE demo to a UAE company owner
 or general manager (and the finance head beside them). Branch
-`claude/deal-kit` (from `claude/integration-wave8`), read on 30 Nov
-2026 by opening each screen in the built app as HR, General manager and
-IT manager, and by running the automated checks for Purchase, Stock,
-CRM, Hiring, Insights, Payables, Ledger, Books, Reconciliation and
-Sales (27 of 28 passed). No product code was changed.
+`claude/deal-kit` (from `claude/integration-wave8`), first read on 30
+Nov 2026 by opening each screen as HR, General manager and IT manager.
+Re-read on 1 Dec 2026 on the stage-1 build (`claude/deal-kit-stage1`,
+commit `348d818f`): each gap below that changed carries a "Stage-1
+update" paragraph; the evidence under it is from the earlier build. The
+repository's automated checks were not re-run on 1 Dec. No product code
+was changed.
 
 Scale. **A** = can embarrass the presenter or stop a story. **B** =
 weakens the story or invites a question that cannot be answered. **C** =
@@ -21,14 +23,14 @@ already owns the area; the controller decides.
 | Rank | ID | Sev | Effort | Gap |
 |---|---|---|---|---|
 | 1 | G1 | A | S to M | Finding a page: search traps and no entry for Finance, Sales, Purchase, Stock in the rail |
-| 2 | G2 | A | L | The books carry payroll only, and are empty until the pay run is signed off |
-| 3 | G3 | A | M | Purchase starts empty |
-| 4 | G4 | B | S | Bank reconciliation headline does not tie to the pay run |
-| 5 | G5 | B | S | Budget against actual shows an absurd favourable variance |
-| 6 | G6 | B | S | VAT return Box 1 does not tie to the sales on screen |
+| 2 | G2 | A | L | The books carry payroll only, and are empty until the pay run is signed off (stage 1: partly closed, 19 opening journals from the start) |
+| 3 | G3 | A | M | Purchase starts empty (stage 1: closed, seeded) |
+| 4 | G4 | B | S | Bank reconciliation headline does not tie to the pay run (stage 1: still open, make-up now shown) |
+| 5 | G5 | B | S | Budget against actual shows an absurd favourable variance (stage 1: improved) |
+| 6 | G6 | B | S | VAT return Box 1 does not tie to the sales on screen (stage 1: changed, not re-tied) |
 | 7 | G7 | B | S | Sample is a bank: CRM template, hiring copy, Emiratisation copy |
-| 8 | G8 | B | S | Insights: nothing connected, no data until the demo source is loaded, dates past the demo day |
-| 9 | G9 | B | M | Stock is thin and one stock page has stale copy |
+| 8 | G8 | B | S | Insights: nothing connected, no data until the demo source is loaded, dates past the demo day (stage 1: largely closed) |
+| 9 | G9 | B | M | Stock is thin and one stock page has stale copy (stage 1: changed) |
 | 10 | G10 | B | S | Screens that read "empty" until an action is taken first |
 | 11 | G11 | B | S | One Hiring sign-off check fails |
 | 12 | G12 | C | S | A candidate and an employee share a name |
@@ -37,6 +39,12 @@ already owns the area; the controller decides.
 ---
 
 ## G1. Finding a page (A)
+
+**Stage-1 update (1 Dec 2026).** Still open and re-checked: for "trial
+balance", "stock items", "stock valuation", "bank reconciliation",
+"supplier bills" and "hiring budget" the first row (Return) opens the
+Reports list or another page; the second row is the right one.
+"Executive dashboard" offers only the HR dashboard.
 
 **Evidence.**
 - The search bar (Ctrl K or Cmd K): for two-word page names the first
@@ -136,6 +144,13 @@ on the page, or align the seeded statement with the run.
 
 ## G5. Budget against actual (B)
 
+**Stage-1 update (1 Dec 2026).** Improved. `#/budgets/actual` now reads
+"Variance to date -AED 8,320.94", with real actuals for most cost
+centres (for example Retail and branches budget AED 144,000.00, actual
+AED 145,356.46, "Adverse") and "No actuals yet" on Executive office.
+The "100% Favourable" wall and the millions are gone. Not re-tied to the
+other finance screens, so still leave it closed unless asked.
+
 **Evidence.** `#/budgets/actual`: "Variance to date +AED 3,585,319.06",
 Executive office budget to date AED 875,000.00, actual AED 0.00,
 "100.0% Favourable". Only payroll is in the books (G2).
@@ -146,6 +161,12 @@ instead of a favourable variance when actuals are missing, or seed
 actuals.
 
 ## G6. VAT return Box 1 does not tie (B)
+
+**Stage-1 update (1 Dec 2026).** Changed. `#/taxreturns/vat` now reads
+"Box 1, standard-rated supplies, Abu Dhabi AED 50,000.00" (VAT AED
+2,500.00), "Being prepared", "Not complete yet", four items to settle
+and "Not decided yet" on each input tax. Whether Box 1 ties to the
+sales invoices on screen was not checked; do not read Box 1 aloud.
 
 **Evidence.** `#/taxreturns/vat`: "Box 1, standard-rated supplies,
 Abu Dhabi AED 4,354,200.00" (VAT AED 217,710.00), against aged
@@ -159,6 +180,10 @@ sent to the authority"; do not read Box 1.
 invoices.
 
 ## G7. The sample is a bank (B)
+
+**Stage-1 update (1 Dec 2026).** Unchanged: "Template in force: Bank
+products desk" and "The bank's target" on Recruiting reports are still
+on screen.
 
 **Evidence.** CRM overview "Template in force: Bank products desk";
 deals such as "Marsa Fresh Foods: working-capital facility", offer
@@ -177,6 +202,14 @@ trading company) is L and would help every owner who is not a bank.
 
 ## G8. Insights (B)
 
+**Stage-1 update (1 Dec 2026).** Largely closed. Website, social and
+funnel insights open already filled with the demo source ("Demo data:
+fictional figures, not from any real account", "336 rows, 2026-08-31 to
+2026-10-25" for website, 224 rows for social), so the dates no longer run
+past the demo day. Website visits read "17.8K". Social accounts still
+read "Not connected": do not press "Connect". The data is still about
+careers pages and applications.
+
 **Evidence.** Before loading the demo source: every social account
 "Not connected", Website insights "Connect your website", Hiring
 funnel "No data yet", Saved views empty. After "Use demo data": website
@@ -193,8 +226,10 @@ labelled Demo) and end its dates at the demo day.
 
 **Stage-1 update (1 Dec 2026).** Changed: 31 items in four groups, Low
 stock and Counts hold records, stock valuation AED 12,120.00 agrees with
-the books. Transfers, Reservations, Count variances and the stale
-Low-stock copy were not re-read on this pass. The evidence below is from
+the books. The stale "purchase module is not part of this copy" wording
+is gone from Low stock and Receipts, and Transfers holds a transfer
+(XFER-2, in transit, AED 192.00). Reservations and Count variances were
+not re-read on this pass. The evidence below is from
 the earlier build.
 
 **Evidence.** Five office-supply items (AED 12,120.00 in total), one
@@ -209,6 +244,14 @@ location, a transfer, a reservation, one low item and one count.
 
 ## G10. Empty until an action is taken (B)
 
+**Stage-1 update (1 Dec 2026).** Partly changed. Accountant workspace is
+now "Active" with one shared item; Books integrity reads "19 journals
+checked" and "Checks passed 8 of 8" (and still "Not run yet in this
+session" until "Run the check now"); Journal export is "Ready to export";
+Recurring journals still reads "No recurring journal yet"; Month-end
+close still reads "0 of 8 steps done" for October; Bank reconciliation
+still waits for "Load and match". Bank feeds was not re-read.
+
 **Evidence.** Accountant workspace "No accountant"; Bank feeds "Not read
 yet" and all zeros; Recurring journals "No recurring journal yet";
 Bank reconciliation "Waiting for the bank statement" until "Load and
@@ -221,6 +264,10 @@ list): seed one read, one export and one integrity run.
 
 ## G11. One Hiring sign-off check fails (B)
 
+**Stage-1 update (1 Dec 2026).** Not re-checked: the automated check was
+not re-run on this pass. Keep the workaround (the kit never changes the
+sign-off chain).
+
 **Evidence.** `apps/web/e2e/hiring-req.spec.ts:145` "the one-step chain:
 HR alone signs a request off" fails on this branch: it cannot find the
 text "signs it off." on `#/people/hiring/requests/hreq-new-1`. The other
@@ -231,6 +278,10 @@ step during the demo. The kit never does.
 
 ## G12. A candidate and an employee share a name (C)
 
+**Stage-1 update (1 Dec 2026).** Unchanged: Priya Nair is on the
+pipeline board (Screening, Credit analyst) and is the employee whose
+bank details are missing.
+
 **Evidence.** Priya Nair is the employee whose bank details are missing
 (Credit and risk) and also a candidate for Credit analyst on the
 pipeline board.
@@ -239,6 +290,10 @@ applying for a job.
 **Route.** Seed fix (rename the candidate).
 
 ## G13. The older salesman guide is out of date (C)
+
+**Stage-1 update (1 Dec 2026).** The file still exists unchanged
+(`docs/marketing/internal/Salesman-Demo-Guide.md`); this kit replaces
+it for the demo.
 
 **Evidence.** `docs/marketing/internal/Salesman-Demo-Guide.md` marks
 "bank feeds, VAT and corporate-tax return preparation, e-invoicing
@@ -263,7 +318,7 @@ auditor seat were not opened.
 
 If the controller can only route three small things before the first
 meetings: (1) G7 generic wording and G12 rename, (2) G1 answer row
-lands on the page, (3) G4 and G5 so no figure on a finance screen
-contradicts another. If it can route one large thing: G2 and G3 as one
+lands on the page, (3) G4 and G6 so no figure on a finance screen
+contradicts another (G5 has improved on stage 1). If it can route one large thing: G2 and G3 as one
 "complete the sample company" session, because a finance head tests
 whether the books tie.

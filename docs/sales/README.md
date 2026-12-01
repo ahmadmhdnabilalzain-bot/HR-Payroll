@@ -2,16 +2,21 @@
 
 INTERNAL. For the owner, to win two or three UAE client deals. Docs
 only: no product code, no deployment, no Render access, no pull
-request. Branch `claude/deal-kit`, built from
-`claude/integration-wave8`, written 30 Nov 2026.
+request. First written on branch `claude/deal-kit` (from
+`claude/integration-wave8`) on 30 Nov 2026; brought up to date on branch
+`claude/deal-kit-stage1` (the stage-1 build, commit `348d818f`) on 1 Dec
+2026, by opening the addresses in the built web app. PDF copies of the
+six numbered documents are in `pdf/`.
 
 | File | What it is |
 |---|---|
-| `01-demo-script-20min.md` | 20-minute demo for an owner or general manager: click-by-click steps on the real screens, six stories (one per module group), headline figures card, recovery card, Purchase prep appendix. |
+| `01-demo-script-20min.md` | 20-minute demo for an owner or general manager: click-by-click steps on the real screens, six stories (one per module group), headline figures card, recovery card, optional live Purchase walk (Appendix A), and the list of what could not be reproduced. |
 | `02-module-group-sheets.md` | One page per module group: what the owner sees, the pain it removes, three screens to show, what to say and not say, status. |
 | `03-objection-handling.md` | Answers for owners and finance heads using only what exists; says plainly where the repo does not support a claim. |
 | `04-pilot-offer-outline.md` | Pilot scope, weeks (indicative), what the client provides, gates, no prices. |
 | `05-demo-gaps.md` | Thirteen empty, thin or misleading screens, ranked by harm to a live demo, with a route to a build session. |
+| `06-scene-ready-modules.md` | For the social reels: which screens opened clean, which need a look first and which are closed or not in stage 1, sorted by group (rebuilt on 1 Dec 2026 from a page-by-page script run). |
+| `07-what-not-to-click.md` | One page for next to the laptop: figures that change, buttons and addresses that trip people, screens to leave closed. |
 
 ## House rules applied
 

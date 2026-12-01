@@ -44,7 +44,7 @@ tab: a reload keeps it, closing the tab or `?reset=1` clears it.
 |---|---|---|
 | P1 | Open the demo link in a fresh private window on the laptop. Zoom to 110% or 125% for a big screen. | The top bar reads "MubinFlow demo: fictional data". |
 | P2 | On "Sign in to Zarqan Demo Bank" click "Fatima Al Ketbi, HR manager". If an opening film plays, press "Skip". | Home reads "2 bank details are missing. Pay is held until they are fixed." |
-| P3 | Insights data: add `#/insights/import` to the end of the address, press Return. Click "Use demo data for Website", then "Use demo data for Social media". | Open "Website insights": it says "Demo data: fictional figures, not from any real account." |
+| P3 | Insights data: nothing to do on the stage-1 build. Website and social insights open already filled with the demo source. (If you ever see them empty, add `#/insights/import` to the address and click "Use demo data for Website", then "Use demo data for Social media".) | Open "Website insights": it says "Demo data: fictional figures, not from any real account." and "336 rows, 2026-08-31 to 2026-10-25". |
 | P4 | Purchase starts filled: three orders PO-0001 to PO-0003, two requisitions, two goods received notes and three bills to match. Nothing to prepare. Appendix A (about 8 minutes) is optional: it adds a fourth order, PO-0004, so you can walk a requisition to a matched bill live. | `#/purchase/orders` shows "3 of 3 orders shown". |
 | P5 | Keep the offline copy of the demo on the desktop for a dead network. | It opens by double click. |
 | P6 | Go back to Home as Fatima. Do not close the tab. | Net pay still reads AED 933,730.94. |
@@ -79,7 +79,7 @@ after each step; the story is kept when only the part after `#` changes.
 | 7 | Close | 1 | 19:00 to 20:00 |
 
 If you are late at 9:00, cut story 5 to its first two steps and story 4
-to the finished-chain view. Never cut story 1.
+to the orders list and the commitments page. Never cut story 1.
 
 ---
 
@@ -125,7 +125,7 @@ cannot be paid, or an account number has a typo the bank would return.
 It catches it before payday."
 If it goes wrong: "Undo" shows for a few seconds; worst case open the
 person menu (top right) and choose "Reset the demo story", then redo
-1.2 (30 seconds). Remember a reset also clears Appendix A and P3.
+1.2 (30 seconds). Remember a reset also clears Appendix A if you did it.
 
 **Step 1.3 Sign off as a second person (3:00 to 4:00).** Click the
 round initials at the top right, choose "KN General manager Khalid Al
@@ -389,7 +389,7 @@ check detects a change; it does not prevent one. It runs in your
 browser; it is not a legal proof."
 
 **Step 6.4 Website and social insights (18:45 to 19:00).** Open
-"Website insights" (loaded in P3): visits 17.8K (the screen rounds it), unique visitors 13.9K,
+"Website insights" (already filled, see P3): visits 17.8K (the screen rounds it), unique visitors 13.9K,
 applications 409,
 "Search is your biggest source: 34% of visits". Say: "These are the
 demo source's fictional figures. Real accounts are connected by the
