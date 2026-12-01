@@ -21,6 +21,9 @@ const CENTRAL: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/kernel/registry.ts": "the module registry, built once",
+  // The Engagement extras' switch mirror: written by the switch reducer
+  // from the story (as talentx/switch/mirror.ts does), read by the nav.
+  "src/engage/xtra/mirror.ts": "the extras' switches, mirrored from state",
   "src/kernel/ui.ts": "the module screens, built once",
   "src/demo/prefetch.ts": "a started flag for chunk prefetch",
   // The tenant is read from the address when the page loads; changing
