@@ -59,9 +59,9 @@ export function CheckPage() {
           <SectionHeader id="check-figures"
             title={say("check.figures")} />
           <div className={f.figures}>
-            <StatTile label={say("check.net", { n: h.headcount })}
+            <StatTile flat label={say("check.net", { n: h.headcount })}
               value={<Money value={h.netTotalFils} size="hero" />} />
-            <StatTile label={say("check.file", { n: h.sifPeople })}
+            <StatTile flat label={say("check.file", { n: h.sifPeople })}
               value={<Money value={h.sifTotalFils} size="lg" />} />
           </div>
           <p className={f.foot}>{open === 0 ? say("check.allChecked")

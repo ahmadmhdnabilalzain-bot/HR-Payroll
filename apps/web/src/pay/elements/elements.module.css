@@ -55,7 +55,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
 }
 .switchRow {
   display: flex;
@@ -72,7 +72,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
 }
 .row {
   display: grid;
@@ -168,7 +168,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
 }
 .field {
   display: grid;
@@ -222,7 +222,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
 }
 .total {
   display: flex;

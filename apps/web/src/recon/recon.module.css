@@ -43,7 +43,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
   min-inline-size: 0;
 }
 
@@ -250,7 +250,7 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
+  box-shadow: none;
   min-inline-size: 0;
 }
 

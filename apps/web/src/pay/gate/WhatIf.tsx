@@ -163,11 +163,11 @@ export function WhatIf() {
           : t("swPay.wifNoChange", { name: r.name })}
         </p>
         <div className={s.pair}>
-          <StatTile label={t("swPay.wifNetAsRun", { name: r.name })}
+          <StatTile flat label={t("swPay.wifNetAsRun", { name: r.name })}
             value={<Money value={r.before.net} tween={false} />} />
           <span className={s.arrow} aria-hidden="true">→</span>
           <div data-after={changed} className={s.afterFig}>
-            <StatTile label={t("swPay.wifWith")} tone="accent"
+            <StatTile flat label={t("swPay.wifWith")} tone="accent"
               value={<Money value={r.after.net} />} />
           </div>
         </div>
