@@ -17,7 +17,7 @@ describe("impact of loss on a critical role", () => {
   it("the seed carries an impact and a reason for each critical role", () => {
     for (const r of v.roles) {
       expect(["low", "medium", "high"]).toContain(r.impact);
-      expect(r.impactWhy.trim()).not.toBe("");
+      expect((r.impactWhy ?? "").trim()).not.toBe("");
     }
     expect(v.roles.find((r) => r.jobKey === "head-of-corporate")!.impact)
       .toBe("high");
@@ -34,7 +34,7 @@ describe("impact of loss on a critical role", () => {
 describe("development action per successor", () => {
   it("every seeded successor has an action and a due date", () => {
     for (const s of v.successors) {
-      expect(s.action.trim()).not.toBe("");
+      expect((s.action ?? "").trim()).not.toBe("");
       expect(s.due).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });

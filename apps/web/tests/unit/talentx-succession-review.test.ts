@@ -29,9 +29,9 @@ describe("review dates", () => {
   it("the seed has one overdue pool and one not yet due", () => {
     const v = replay(SEED, []);
     const byName = (n: string) => v.pools.find((p) => p.name === n)!;
-    expect(isOverdue(byName("Future branch managers").review, TODAY))
+    expect(isOverdue(byName("Future branch managers").review ?? null, TODAY))
       .toBe(true);
-    expect(isOverdue(byName("Finance leaders").review, TODAY)).toBe(false);
+    expect(isOverdue(byName("Finance leaders").review ?? null, TODAY)).toBe(false);
   });
 
   it("a pool with no date is not overdue, and a date can be set", () => {
@@ -43,7 +43,7 @@ describe("review dates", () => {
       { ...ev({ kind: "pool", name: "Tellers", purpose: "" }), id },
     ]);
     expect(v1.pools[0]!.review).toBe("2026-09-01");
-    expect(isOverdue(v1.pools[0]!.review, TODAY)).toBe(true);
+    expect(isOverdue(v1.pools[0]!.review ?? null, TODAY)).toBe(true);
   });
 
   it("refuses a review date that is not a date, or an unknown pool", () => {
