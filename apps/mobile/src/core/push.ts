@@ -6,8 +6,8 @@ import type { Locale } from "./views";
 export const DEMO_PUSH = {
   title: { en: "Demo push", ar: "إشعار تجريبي" },
   body: {
-    en: "Two approvals are waiting for you. This is a demo.",
-    ar: "لديك موافقتان بانتظارك. هذا إشعار تجريبي.",
+    en: "Two decisions are waiting for you. This is a demo.",
+    ar: "لديك قراران بانتظارك. هذا إشعار تجريبي.",
   },
 };
 
