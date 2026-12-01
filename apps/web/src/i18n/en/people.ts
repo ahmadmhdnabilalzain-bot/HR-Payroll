@@ -43,6 +43,7 @@ export const people = {
   backTeam: "Your team",
   you: "You",
   employment: "Employment",
+  contact: "Contact",
   staffNumber: "Staff number",
   joined: "Joined",
   service: { one: "{count} year", other: "{count} years" },
