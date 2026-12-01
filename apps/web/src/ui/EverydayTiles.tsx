@@ -59,7 +59,8 @@ export function EverydayTiles(p: { className?: string }) {
               <span>{t(x.label)}</span>
             </a>
           ) : (
-            <button type="button" className={s.tile}
+            // Opens the command surface (a dialog), not a page.
+            <button type="button" className={s.tile} aria-haspopup="dialog"
               onClick={() => openCommand("ask")}>
               <Glyph name={x.glyph} size={22} />
               <span>{t(x.label)}</span>

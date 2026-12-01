@@ -1,0 +1,127 @@
+{
+ "hr": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "gm": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "manager": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "employee": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "it": [
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "finance_officer": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "accountant": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "pro_coordinator": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "office_admin": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "compliance_officer": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "fleet_manager": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "recruiter": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "branch_manager": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "auditor_readonly": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "sales_manager": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "sales_rep": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "service_manager": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ],
+ "service_agent": [
+  "#/talent-devplan/list",
+  "#/talent-devplan/person/emp-012",
+  "#/talent-devplan/person/emp-017",
+  "#/talent-devplan/person/emp-018",
+  "#/talent-devplan/person/emp-019"
+ ]
+}

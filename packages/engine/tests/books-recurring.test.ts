@@ -10,6 +10,8 @@ import {
   recurNextRun,
   recurPostingDate,
   recurProblem,
+  recurReverseKey,
+  reversalDraft,
   type RecurTemplate,
 } from "../src";
 
@@ -120,5 +122,22 @@ describe("the journal a run makes", () => {
       .toBe("unbalanced");
     expect(recurProblem({ ...T, lines: [T.lines[0]!, { ...T.lines[1]!,
       credit: f(1n) }] })).toBe("unbalanced");
+  });
+});
+
+describe("reversing a run", () => {
+  const run = draftFor(T, "2026-10");
+  it("swaps every line, keeps the balance and dates the reversal", () => {
+    const r = reversalDraft(run, "2026-11-03", "2026-10");
+    expect(r.date).toBe("2026-11-03");
+    expect(r.memo).toBe("Reversal: Office rent (2026-10)");
+    expect(r.lines.map((l) => [l.account, l.debit, l.credit])).toEqual(
+      run.lines.map((l) => [l.account, l.credit, l.debit]));
+    expect(() => checkBalanced(r.lines)).not.toThrow();
+  });
+  it("has its own key, apart from the run's", () => {
+    expect(recurReverseKey("rt-1", "2026-10")).toBe("rt-1:2026-10:reverse");
+    expect(recurReverseKey("rt-1", "2026-10")).not.toBe(
+      recurKey("rt-1", "2026-10"));
   });
 });

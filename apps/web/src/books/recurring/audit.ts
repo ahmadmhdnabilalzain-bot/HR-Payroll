@@ -23,6 +23,9 @@ export function recurringAudit(e: RecurringEvent, make: Make,
       "resumed a recurring journal.");
     case "recurring-end": return line("ended", "Recurring journal",
       "ended a recurring journal; it makes no more journals.");
+    case "recurring-reverse": return line("reversed", "Recurring journal",
+      `reversed the run for ${e.period}; a reversing manual journal was ` +
+        "prepared and waits for a second person to sign it off.");
     case "recurring-run": return line("run", "Recurring journal",
       `ran the recurring journal for ${e.period}; a manual journal was ` +
         "prepared and waits for a second person to sign it off.");

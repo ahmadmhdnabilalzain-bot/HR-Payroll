@@ -32,7 +32,7 @@ import { useWords, type Say } from "./words";
 export function Focus(p: { rest: string[] }) {
   const c = useDeskLite();
   const say = useWords();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const port = useMemo(() => demoCalendar(c.s.meetings.items, c.asOf),
     [c.s.meetings.items, c.asOf]);
   const pic = picture(c, port);
@@ -58,7 +58,7 @@ export function Focus(p: { rest: string[] }) {
     <Page id="focus" title={say("t.title")} lede={say("t.lede")}
       state={pending.length > 0 ? { word: say("t.stateSome",
         { n: pending.length }), tone: "warning" }
-        : { word: say("t.stateNone"), tone: "success" }}
+        : { word: t("swW2F.landingOnTrack"), tone: "success" }}
       {...(ref === undefined ? {} : { back: { label: say("t.title"),
         href: hrefOf("desk", "focus") } })}
       actions={seesTeams(c.viewer) ? <DownloadDoc filename="calendar-focus"

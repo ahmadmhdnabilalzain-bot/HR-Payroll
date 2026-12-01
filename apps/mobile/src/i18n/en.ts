@@ -1,6 +1,10 @@
 import type { Msg } from "./types";
 import { enA } from "./en-a";
 import { enB } from "./en-b";
+import { enHome } from "./en-home";
+import { enClock } from "./en-clock";
+import { enJobs } from "./en-jobs";
+import { enPay } from "./en-pay";
 
 export const en = {
   "app.name": "MubinFlow",
@@ -21,7 +25,7 @@ export const en = {
     one: "{count} item waiting", other: "{count} items waiting",
   },
   "status.pending": "Pending",
-  "status.approved": "Approved",
+  "status.approved": "Signed off",
   "status.rejected": "Declined",
   "status.paid": "Paid",
   "status.held": "Held",
@@ -44,7 +48,7 @@ export const en = {
   "home.tile.tasks": "Tasks",
   "home.tile.sign": "Sign",
   "home.tile.papers": "My papers",
-  "home.tile.approvals": "Approvals",
+  "home.tile.approvals": "Decisions",
   "home.tile.away": "Who is away",
   "home.tile.team": "Team today",
   "home.tile.waiting": "Waiting on HR",
@@ -137,14 +141,11 @@ export const en = {
   "papers.empty": "No papers on file.",
   "papers.number": "Number {number}",
   "papers.expires": "Expires {date}",
-  "approvals.title": "Approvals",
+  "approvals.title": "Decisions",
   "approvals.waiting": "Waiting for you",
   "approvals.empty": "Nothing is waiting for you.",
-  "approvals.approve": "Approve",
   "approvals.decline": "Decline",
-  "approvals.approving": "Approving...",
   "approvals.declining": "Declining...",
-  "approvals.approved": "Approved",
   "approvals.declined": "Declined",
   "approvals.requested": "Asked on {date}",
   "approvals.leave": "Leave",
@@ -184,6 +185,10 @@ export const en = {
   "settings.about": "Demo build: fictional data",
   ...enA,
   ...enB,
+  ...enHome,
+  ...enClock,
+  ...enJobs,
+  ...enPay,
 } as const satisfies Record<string, Msg>;
 
 export type MessageKey = keyof typeof en;
