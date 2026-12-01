@@ -160,8 +160,11 @@ describe("roles, areas and words", () => {
       [mayOpen(r as never), mayAct(r as never)])).toEqual([[true, true],
       [true, false], [true, true], [false, false], [false, false]]);
   });
-  it("the areas sit in IT's panel only", () => {
-    for (const a of AREAS) expect(a.roles).toEqual(["it"]);
+  it("readers: HR, GM and IT's panels; the run log in IT's", () => {
+    for (const a of AREAS) {
+      expect(a.roles, a.id).toEqual(a.id === "time.reader-runs"
+        ? ["it"] : ["hr", "gm", "it"]);
+    }
   });
   it("every word in both languages with the same placeholders", () => {
     const ph = (v: string) => [...v.matchAll(/\{(\w+)\}/g)]
