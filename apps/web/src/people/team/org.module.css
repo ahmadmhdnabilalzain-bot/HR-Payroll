@@ -658,16 +658,25 @@ button.person {
 }
 
 @media (min-width: 761px) {
+  /* The info button gets its own 44 px column beside the person link
+   * (not laid over its corner), and an empty 44 px column on the other
+   * side keeps the name centred in the card. */
   .node[data-depth="0"] > .row .box,
   .level1 > .node > .row .box {
-    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: start;
+  }
+
+  .node[data-depth="0"] > .row .person,
+  .level1 > .node > .row .person {
+    grid-column: 2;
   }
 
   .node[data-depth="0"] > .row .info,
   .level1 > .node > .row .info {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: calc(-1 * var(--space-2));
+    grid-column: 3;
+    grid-row: 1;
   }
 }
 
