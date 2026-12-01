@@ -42,12 +42,12 @@ export default defineModule({
       "clock-consent-withdraw" | "clock-event" |
       "clock-undo" | "clock-setting" | "clock-photo-view" |
       "clock-pause" | "clock-resume" | "geo-switch" | "geo-rule" |
-      "geo-demo-fix" | "geo-override" }>>({
+      "geo-demo-fix" | "geo-refuse" | "geo-override" }>>({
       "clock-consent": true, "clock-consent-withdraw": true,
       "clock-event": true, "clock-undo": true, "clock-setting": true,
       "clock-photo-view": true, "clock-pause": true, "clock-resume": true,
       "geo-switch": true, "geo-rule": true, "geo-demo-fix": true,
-      "geo-override": true,
+      "geo-refuse": true, "geo-override": true,
     }, (a, c) =>
       clockAudit(a, c.s, c.d, c.make, c.who)),
   ],
