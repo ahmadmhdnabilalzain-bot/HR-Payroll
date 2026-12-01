@@ -339,7 +339,8 @@ function JobCard(q: { person: Person }) {
   const { data } = useDemo();
   const x = q.person;
   return (
-    <Section id="job-card-title" title={t("swPeopleRest.profileViewJob")}>
+    <Section id="job-card-title" informational
+      title={t("swPeopleRest.profileViewJob")}>
       <dl className={s.group}>
         <Fact label={t("people.department")}>{x.department[lang]}</Fact>
         <Fact label={t("people.grade")}>
