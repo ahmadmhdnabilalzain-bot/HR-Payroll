@@ -266,10 +266,12 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
     it("the inbox and the providers leave it out", () => {
       const r = registry();
       const off = (m: string): boolean => !INSURER_ONLY.includes(m as never);
-      // Only these stay: they belong to no tenant flag.
+      // Only these stay: they belong to no tenant flag. The polls and
+      // points tiles are defined here but shown only while their Setup
+      // switch is on (TileDef.when), so they are listed beside them.
       expect(r.tiles(off).map((t) => t.id).sort())
-        .toEqual(["recognition", "resignations"]);
-      expect(r.tiles()).toHaveLength(4);
+        .toEqual(["points", "polls", "recognition", "resignations"]);
+      expect(r.tiles()).toHaveLength(6);
       use("zarqan");
       expect(sectionOn("commissions")).toBe(false);
       expect(areaOn("commissions.report")).toBe(false);

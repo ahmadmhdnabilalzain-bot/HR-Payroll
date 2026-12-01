@@ -1,0 +1,98 @@
+{
+ "hr": [
+  "#/engage/polls",
+  "#/engage/poll-builder",
+  "#/engage/points",
+  "#/engage/redeem",
+  "#/engage/rewards",
+  "#/engage/points-report"
+ ],
+ "gm": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem",
+  "#/engage/points-report"
+ ],
+ "manager": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem",
+  "#/engage/points-report"
+ ],
+ "employee": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "it": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "finance_officer": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "accountant": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "pro_coordinator": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "office_admin": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "compliance_officer": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "fleet_manager": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "recruiter": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "branch_manager": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem",
+  "#/engage/points-report"
+ ],
+ "auditor_readonly": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "sales_manager": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "sales_rep": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "service_manager": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ],
+ "service_agent": [
+  "#/engage/polls",
+  "#/engage/points",
+  "#/engage/redeem"
+ ]
+}
