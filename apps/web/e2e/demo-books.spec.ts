@@ -5,7 +5,7 @@ import { findMoney } from "../src/ui/moneyScan";
  * The books carry the sample company before anyone acts (G2, G5, G6):
  * the demo opening journals are listed and labelled on Journals, the
  * trial balance balances and ties to the sub-ledgers (receivables
- * 32,375.00, payables 17,325.00, stock 12,120.00, assets 98,949.13),
+ * 10,687,935.00 with the sales register, payables 17,325.00, stock 12,120.00, assets 98,949.13),
  * the income statement and balance sheet are drawn, the VAT return's
  * Box 1 is the invoices' standard-rated net, and Budget against actual
  * reads "No actuals yet" where nothing is posted. Then the General
@@ -72,7 +72,7 @@ test("the books before and after sign-off: opening, ties, VAT, budget",
       "1320 Inventory", "3090 Opening balances, demo"]) {
       await expect(page.getByText(t).first()).toBeVisible();
     }
-    for (const n of ["32,375.00", "17,325.00", "12,120.00"]) {
+    for (const n of ["10,687,935.00", "17,325.00", "12,120.00"]) {
       await expect(page.locator("main")).toContainText(n);
     }
 
@@ -94,7 +94,9 @@ test("the books before and after sign-off: opening, ties, VAT, budget",
     await go(page, "#/taxreturns/vat");
     await expect(h1(page, /^VAT return, /)).toBeVisible();
     await expect(page.locator("main")).toContainText("Box 1, ");
-    await expect(page.locator("main")).toContainText("50,000.00");
+    // Box 1 AZ: the invoices (50,000.00) and the register (4,354,200.00
+    // less its credit note) net 4,404,200.00.
+    await expect(page.locator("main")).toContainText("4,404,200.00");
     await expect(page.locator("main")).not.toContainText("4,354,200.00");
 
     // Budget against actual: no 100 per cent favourable line.
@@ -136,7 +138,7 @@ test("the books before and after sign-off: opening, ties, VAT, budget",
     await expect(page.getByText("Debits equal credits, exactly").first())
       .toBeVisible();
     await expect(page.getByText(/5010 Salaries/).first()).toBeVisible();
-    await expect(page.locator("main")).toContainText("32,375.00");
+    await expect(page.locator("main")).toContainText("10,687,935.00");
     await go(page, "#/books/statements/balance");
     await expect(page.getByText("Balance sheet: assets equal liabilities, " +
       "equity and result.").first()).toBeVisible();
@@ -169,7 +171,7 @@ test("no finance page of the walk is blank, and IT is kept out",
     for (const hash of PAGES) {
       await go(page, hash);
       const text = await page.locator("body").innerText();
-      expect(text).not.toContain("32,375.00");
+      expect(text).not.toContain("10,687,935.00");
       expect(text).not.toContain("938,680.94");
     }
   });

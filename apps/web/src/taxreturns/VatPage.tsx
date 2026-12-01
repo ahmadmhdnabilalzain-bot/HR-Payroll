@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Explainable } from "../components/explain";
-import { useLedger } from "../ledger/sources";
+import { booksJournalsOf } from "../ledger/income";
 import s from "../otherpay/otherpay.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { docLabel, dueExplain, lineExplain, ncWords } from "./explain-vat";
@@ -113,10 +113,13 @@ export function VatPage(p: { t: Tax }) {
   const { t } = p;
   const { say, state } = t;
   const sales = state.sales;
-  const { ledger } = useLedger();
+  // The books' journals, read synchronously: the page must not suspend
+  // on the pay chunks (the VAT screen needs income and output VAT only).
+  const books = useMemo(() => booksJournalsOf(state, t.asOf),
+    [state, t.asOf]);
   const v = useMemo(() => vatView(state.payables, state.taxReturns,
-    t.asOf, { sales }, ledger.journals), [state.payables,
-    state.taxReturns, t.asOf, sales, ledger.journals]);
+    t.asOf, { sales }, books), [state.payables, state.taxReturns, t.asOf,
+    sales, books]);
   const period = say("period", { from: t.day(v.period.start),
     to: t.day(v.period.end) });
   const sign = signOf(state.taxReturns, v.key);
