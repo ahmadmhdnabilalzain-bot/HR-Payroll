@@ -8,6 +8,7 @@ import {
   type FileDropSlice,
 } from "../../src/filedrop/state";
 import { WORDS } from "../../src/filedrop/words";
+import type { DemoState } from "../../src/demo/state";
 
 const KEY = "SECRET-KEY-VALUE-7731";
 const start: FileDropSlice = FILEDROP_INITIAL;
@@ -126,8 +127,9 @@ describe("Reports by SFTP: the audit lines", () => {
   const make = (action: string, area: string, subject: unknown,
     summary: string) => ({ action, area, actorId: "emp-001",
     on: "2026-10-27", subject, summary });
-  const ctx = (s: FileDropSlice) => ({ s, d: null as never, make: make as
-    never, who: "Sara Demo" });
+  const ctx = (s: FileDropSlice) => ({
+    s: s as unknown as DemoState, d: null as never, make: make as never,
+    who: "Sara Demo" });
 
   it("names the destination and host, never a key", () => {
     const line = fileDropAudit({ type: "filedrop", op: "destination",

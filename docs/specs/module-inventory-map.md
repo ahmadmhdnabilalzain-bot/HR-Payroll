@@ -202,6 +202,9 @@ owns a state slice.
 | `talentx-payprop` | talentx/payprop | - | all | - | - | - |
 | `talentx-succession` | talentx/succession | - | all | - | - | - |
 | `talentx-switch` | talentx/switch | - | all | - | - | - |
+| `finance-switch` | finswitch | - | all | fin-switch | - | yes |
+| `filedrop` | filedrop | - | all | filedrop | - | yes |
+| `einvx` | einvx | - | all | einvx | - | yes |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
 | `desk-access` | desk/access | desk | all | - | - | - |
 | `desk-agency` | desk/agency | desk | all | - | - | - |

@@ -14,6 +14,7 @@ import {
 import { rowStatus, storeFrom } from "../../src/einvx/outbox";
 import { WORDS } from "../../src/einvx/words";
 import { OUTBOX } from "../../src/einvx/sample";
+import type { Role } from "../../src/demo/state";
 
 const AT = "2026-12-01";
 
@@ -24,7 +25,9 @@ function start(on = true): Kept {
     finOn: { ...FIN_OFF, einvx: on } };
 }
 
-const hr = { by: "emp-001", role: "hr" as const, at: AT };
+const hr: { by: string; role: Role; at: string } = {
+  by: "emp-001", role: "hr", at: AT,
+};
 
 function send(s: Kept, number: string, who = hr): Kept {
   return reduceEinvx(s, { type: "einvx-send", number, ...who });
