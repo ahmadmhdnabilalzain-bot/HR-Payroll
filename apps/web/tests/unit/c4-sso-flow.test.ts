@@ -64,9 +64,10 @@ describe("single sign-on refusals in the sign-in log and the trail", () => {
         decision: { ok: false, reason }, on: "2026-12-01" } as never,
       make as never, "HR");
       expect(lines).toHaveLength(1);
-      expect(lines[0]).toMatch(/^sso\.sign-in-refused\|/);
-      expect(lines[0]).not.toMatch(/@/);
-      expect(lines[0].toLowerCase()).not.toMatch(/approv/);
+      const line = lines[0] ?? "";
+      expect(line).toMatch(/^sso\.sign-in-refused\|/);
+      expect(line).not.toMatch(/@/);
+      expect(line.toLowerCase()).not.toMatch(/approv/);
     });
 
   it("every action writes a trail line (none is silent)", () => {

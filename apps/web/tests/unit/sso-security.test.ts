@@ -1,9 +1,10 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { createElement, useEffect } from "react";
+import { createElement, useEffect, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { As, source } from "../helpers/show";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen, roleAllows } from "../../src/nav/registry";
+import type { AreaRoute } from "../../src/nav/types";
 import { DemoProvider, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { SsoSetup } from "../../src/sso/SsoSetup";
@@ -25,7 +26,7 @@ vi.mock("../../src/feature-switch/mirror", async (orig) => {
  * (its view renders the "outside" answer). Each refusal test fails if its
  * guard is removed: the page then shows its settings and its log. */
 const SSO = ALL_AREAS.find((a) => a.id === "setup.sso")!;
-const ROUTE = { section: "setup", rest: ["access", "sso"] };
+const ROUTE: AreaRoute = { section: "setup", rest: ["access", "sso"] };
 const seat = (role: Role) => ({ role, grants: [] });
 const ALL_SEATS: readonly Role[] = ["hr", "gm", "manager", "employee", "it"];
 const OPEN_SEATS: readonly Role[] = ["hr", "gm"];
@@ -42,11 +43,16 @@ afterEach(() => {
 
 const heading = (name: string) => screen.queryByRole("heading", { name });
 
+/** The app's providers around a tree (children passed as props). */
+function providers(children: ReactNode) {
+  return createElement(LocaleProvider, { children:
+    createElement(DemoProvider, { source, children:
+      createElement(ToastProvider, { children }) }) });
+}
+
 function page(role: Role) {
-  return render(createElement(LocaleProvider, null,
-    createElement(DemoProvider, { source },
-      createElement(ToastProvider, null,
-        createElement(As, { role }, createElement(SsoSetup))))));
+  return render(providers(createElement(As, { role,
+    children: createElement(SsoSetup) })));
 }
 
 describe("single sign-on page: refused by URL (shell guard)", () => {
@@ -108,11 +114,11 @@ const SIGN_IN_OPTION = "Sign in with your company account " +
 
 describe("sign-in screen: the sign-in option honours the switch", () => {
   function signIn() {
-    return render(createElement(LocaleProvider, null,
-      createElement(DemoProvider, { source },
-        createElement(ToastProvider, null,
-          createElement(SettingOn), createElement(SignIn,
-            { onSignedIn: () => undefined })))));
+    return render(providers(createElement("div", { children: [
+      createElement(SettingOn, { key: "on" }),
+      createElement(SignIn, { key: "in",
+        onSignedIn: () => undefined }),
+    ] })));
   }
 
   it("shows the option when the switch is on and the company setting is on",
