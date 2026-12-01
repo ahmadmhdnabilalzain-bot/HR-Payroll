@@ -34,6 +34,7 @@ const GUARDED: Record<string, string> = {
   putEmployeeSalary: "changes pay",
   signOffAccountCorrection: "signs off a bank account correction",
   putPayRunChain: "changes who signs off a pay run",
+  putOtherPaymentChain: "changes who signs off an other payment",
   putPaymentChannel: "changes how pay is sent",
   submitPayment: "sends the issued file",
   downloadSifFile: "downloads the salary file",
@@ -55,6 +56,11 @@ const IN_HANDLER: [string, string, string[]][] = [
     ["mfaStepUp", "checkRecentMfa"]],
   ["approveStep", "approvals/decide.ts",
     ["stepUpOf", "MFA_RECENT_REQUIRED"]],
+  // Different person at each step (SOD_VIOLATION); the last step needs a
+  // recent code, set by the chain (putOtherPaymentChain refuses a chain
+  // whose last step has none).
+  ["signOffOtherPayment", "otherpay/flow.ts",
+    ["SOD_VIOLATION", "mfaStepUp", "checkRecentMfa"]],
 ];
 
 /** Money routes that need no recent code, each with its reason. */
@@ -104,6 +110,24 @@ const UNGUARDED: Record<string, string> = {
   putBillFieldReview: "an append-only review mark, audited; no money",
   recordExitSettlementSignature: "records a signed document; no money",
   undoExitSettlementSignature: "undoes a record; no money moves",
+  createPayCorrection: "a draft correction; its sign-off is a different " +
+    "person with a recent code on the last step (pay-corrections.ts)",
+  createOtherPayment: "a draft; sign-off is by other people (see " +
+    "signOffOtherPayment)",
+  declineOtherPayment: "a decline moves no money; a different person " +
+    "at the step, by role or grant",
+  voidOtherPayment: "voids a draft only; nothing is posted before sign-off",
+  recordOtherPayment: "records a reference after sign-off; refused for " +
+    "the final signer (SOD_VIOLATION); moves no money itself",
+  attachOtherPaymentStatementLine: "a statement check; refused for the " +
+    "person who recorded the payment (SOD_VIOLATION)",
+  issueFile: "hands over a file already signed off; refused for anyone " +
+    "who checked or signed the run; sending is guarded (submitPayment)",
+  recordFileResult: "records the institution's reply to an issued and " +
+    "sent file; reconciling it is by a second person",
+  reconcileFile: "the statement match; refused for who recorded the " +
+    "results (SOD_VIOLATION)",
+  closeFile: "closes a reconciled file; refused for who issued it",
   recordProPayment: "records that a payment was made; moves no money",
 };
 
