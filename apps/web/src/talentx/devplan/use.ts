@@ -43,6 +43,7 @@ export function useDev() {
   /** Takes a step; says why not when it cannot be taken. */
   const act = (p: Payload, done: string): boolean => {
     const why = refusal(view, p, whoFor(p.personId));
+    if (why === "no-change") return false;
     if (why !== null) {
       toast.show(say(FIELD.has(why) ? "needFields" : "refused"));
       return false;

@@ -61,6 +61,7 @@ export const W = {
   status: { en: "Status", ar: "الحالة" },
   addGoal: { en: "Add goal", ar: "إضافة هدف" },
   goalAdded: { en: "Goal added.", ar: "تمت إضافة الهدف." },
+  statusSet: { en: "Status changed.", ar: "تم تغيير الحالة." },
   g_not_started: { en: "Not started", ar: "لم يبدأ" },
   g_on_track: { en: "On track", ar: "على المسار" },
   g_behind: { en: "Behind", ar: "متأخر" },
@@ -125,32 +126,17 @@ export const W = {
   s_sign: { en: "Sign-off", ar: "توقيع" },
   // Pages and PDF
   pdfTitle: { en: "Development plan", ar: "خطة التطوير" },
-  role: { en: "Role", ar: "الدور" },
   pdfSigned: { en: "Signed off by both", ar: "موقّعة من الطرفين" },
   pdfNotSigned: { en: "Not yet signed by the {who}.",
     ar: "لم يوقّعها {who} بعد." },
-  pdfLede: { en: "Goals, skills, actions, check-ins and both sign-offs. " +
-    "No pay is shown.",
-  ar: "الأهداف والمهارات والإجراءات والمتابعات وتوقيع الطرفين. لا يظهر " +
-    "أي راتب." },
   refused: { en: "That step is not open to you now.",
     ar: "هذه الخطوة غير متاحة لك الآن." },
   needFields: { en: "Fill in the fields marked as needed.",
     ar: "أكمل الحقول المطلوبة." },
   gateTitle: { en: "Development plans", ar: "خطط التطوير" },
-  outsideLine: { en: "Only HR, the General manager, the line manager and " +
-    "the employee see a plan.",
-  ar: "لا يرى الخطة إلا الموارد البشرية والمدير العام والمدير المباشر " +
-    "والموظف." },
   // Form labels
-  pick: { en: "Choose", ar: "اختر" },
-  pickPerson: { en: "Choose a person", ar: "اختر موظفًا" },
-  person: { en: "Person", ar: "الموظف" },
-  go: { en: "Open", ar: "فتح" },
-  save: { en: "Save", ar: "حفظ" },
   // Form hints
   pdf: { en: "Download PDF", ar: "تنزيل PDF" },
-  dateHint: { en: "yyyy-mm-dd", ar: "yyyy-mm-dd" },
 } as const satisfies Record<string, Pair>;
 
 export type WKey = keyof typeof W;

@@ -42,7 +42,7 @@ export function GoalsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
                     options={pairs(GOAL_STATUSES, goalWord)}
                     onChange={(v) => o.act({ kind: "goal-status",
                       personId: plan.personId, goalId: g.id,
-                      status: v as "on-track" }, say("goalAdded"))} />
+                      status: v as "on-track" }, say("statusSet"))} />
                 ) : <span>{say("status")}: {goalWord(g.status)}</span>}
               </li>))}
           </ul>)}
@@ -133,7 +133,7 @@ export function ActionsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
                   options={pairs(ACTION_STATUSES, statusWord)}
                   onChange={(v) => o.act({ kind: "action-status",
                     personId: plan.personId, actionId: a.id,
-                    status: v as "planned" }, say("actionAdded"))} />
+                    status: v as "planned" }, say("statusSet"))} />
               ) : <span>{say("status")}: {statusWord(a.status)}</span>}
             </li>))}
         </ul>)}
