@@ -7,7 +7,6 @@ export const G = {
     kpis: "KPIs the role is measured on", grade: "Grade range",
     starts: "Starting grade", reportsTo: "Reports to",
     dept: "Department", heldBy: "Held by", open: "Role description",
-    openFor: "Role description: {name}",
     guidelines: "Company guidelines", grades: "Company grades",
     profile: "Open {name}'s profile" },
   reporting: { title: "Reporting line", reportsTo: "Reports to",
@@ -17,12 +16,7 @@ export const G = {
     path: "Line up to the General manager" },
   kpi: { title: "KPIs this year", none: "No KPIs set yet for this year.",
     all: "See all KPIs", position: "Measured on" },
-  org: { findMe: "Find me", you: "You are here",
-    youShort: "You", dept: "Department", place: "Place", grade: "Grade",
-    anyDept: "All departments", anyPlace: "All places",
-    anyGrade: "All grades", reports: "{n} reporting",
-    filters: "Filter the chart",
-    path: "Your line: {path}" },
+  org: { grade: "Grade" },
   grades: { title: "Company grades",
     lede: "Every role has a grade. A grade is a number for the level " +
       "and a letter, A, B or C, for the step inside it: a manager at " +

@@ -10,7 +10,6 @@ import { PageHead } from "../../ui/templates";
 import { type PdfDoc } from "../../pdf";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { profileHref } from "./common";
-import { fill } from "./words";
 import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./org.module.css";
 import { Avatar } from "../../ui/Avatar";
@@ -18,7 +17,6 @@ import { Footnote } from "../../components/explain";
 import { canSee, personFor } from "../../demo/time-off";
 import { GradeChip } from "../../ui/GradeChip";
 import { Picker } from "../Picker";
-import { G } from "./org-words";
 import { RoleSheet } from "./RoleSheet";
 
 /** Everyone at and below a node, counting the node itself. */
@@ -160,8 +158,10 @@ export function OrgChart(q0: { focus?: string | undefined }) {
       <PageHead title={t("team.orgTitle")} lede={t("team.orgLede")} actions={(
         <DownloadDoc doc={(): PdfDoc => ({ kind: "list",
           title: t("team.orgTitle"),
-          subtitle: t("team.orgLede"), sections: [{ table: { columns: ["Person",
-            "Title", "Department", "Reports to", "Team"],
+          subtitle: t("team.orgLede"), sections: [{ table: { columns: [
+            t("team.orgColPerson"), t("team.orgColTitle"),
+            t("team.orgColDept"), t("team.orgColReports"),
+            t("team.orgColTeam")],
           rows: [...all.values()].map((x) => [x.node.name, x.node.title,
             x.node.departmentText, x.parent === null ? "\u2013"
               : all.get(x.parent)?.node.name ?? "",
@@ -185,26 +185,27 @@ export function OrgChart(q0: { focus?: string | undefined }) {
         </div>
         {all.has(me) && (
           <button type="button" className={`${b.btn} ${b.secondary} ${s.tall}`}
-            onClick={findMe} data-find-me="">{G.org.findMe}</button>)}
+            onClick={findMe} data-find-me="">{t("team.orgFindMe")}</button>)}
         <span className={s.count} aria-live="polite">
           {t("team.orgShown", { n: matches, total: all.size })}
         </span>
       </div>
-      <div className={s.filters} role="group" aria-label={G.org.filters}>
-        <Picker label={G.org.dept} value={dept} onChange={setDept}
+      <div className={s.filters} role="group"
+        aria-label={t("team.orgFilters")}>
+        <Picker label={t("team.orgDept")} value={dept} onChange={setDept}
           options={opts(nodes.map((n) => n.departmentText),
-            G.org.anyDept)} />
-        <Picker label={G.org.place} value={place} onChange={setPlace}
+            t("team.orgAnyDept"))} />
+        <Picker label={t("team.orgPlace")} value={place} onChange={setPlace}
           options={opts(nodes.map((n) => n.locationText),
-            G.org.anyPlace)} />
-        <Picker label={G.org.grade} value={grade} onChange={setGrade}
-          options={[{ value: "", label: G.org.anyGrade },
+            t("team.orgAnyPlace"))} />
+        <Picker label={t("team.orgGrade")} value={grade} onChange={setGrade}
+          options={[{ value: "", label: t("team.orgAnyGrade") },
             ...data.grades.ladder().map((g) => ({ value: String(g.grade),
               label: g.display.title }))]} />
       </div>
       {focus !== null && path.size > 0 && (
         <p className={s.trail} data-trail="">
-          {fill(G.org.path, { path: [...pathOf(focus)].reverse()
+          {t("team.orgPath", { path: [...pathOf(focus)].reverse()
             .map((id) => all.get(id)!.node.name)
             .concat(all.get(focus)!.node.name)
             .join(` ${trailArrow()} `) })}
@@ -264,6 +265,7 @@ function Person(p: { n: OrgChartNode; depth: number; place: string | null;
   onRole(id: string): void }) {
   const { n } = p;
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const see = canSee(data, state, n.employeeId);
   const body = (
     <>
@@ -274,7 +276,7 @@ function Person(p: { n: OrgChartNode; depth: number; place: string | null;
           <span className={s.name}>{n.name}</span>
           <GradeChip id={n.employeeId} />
           {p.me && <span className={s.you} data-you="">
-            {G.org.you}</span>}
+            {t("team.orgYou")}</span>}
         </span>
         <span className={s.title}>
           {n.title}{p.place === null || p.depth === 0 ? ""
@@ -296,7 +298,7 @@ function Person(p: { n: OrgChartNode; depth: number; place: string | null;
         : <button type="button" className={s.person} {...marks}
           onClick={() => p.onRole(n.employeeId)}>{body}</button>}
       <button type="button" className={s.info}
-        aria-label={fill(G.role.openFor, { name: n.name })}
+        aria-label={t("team.orgRoleOpenFor", { name: n.name })}
         onClick={() => p.onRole(n.employeeId)}>
         <Icon name="info" size={16} />
       </button>
