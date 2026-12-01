@@ -136,8 +136,8 @@ describe("checking a code", () => {
     }
   });
 
-  it("a made-up handle for this company is audited as a wrong code, " +
-    "with no handle or code kept", async () => {
+  it("a made-up handle writes no audit row (unauthenticated path: " +
+    "no log flooding), and the answer is the same wrong code", async () => {
     const ctx = await makeApp();
     const { s } = await company(ctx, "verify-audit-co");
     const { code } = await seedSignInChallenge(ctx, s.companyId, PERSON);
@@ -147,11 +147,7 @@ describe("checking a code", () => {
     expect(r.status).toBe(400);
     const rows = (await auditRows(ctx, s.companyId)).filter((x) =>
       x.action === "security.sign-in-code-verify-refused");
-    expect(rows).toEqual([{ action: "security.sign-in-code-verify-refused",
-      data: { errorCode: "SMS_CODE_WRONG" } }]);
-    const kept = JSON.stringify(rows);
-    expect(kept).not.toContain(made);
-    expect(kept).not.toContain(code);
+    expect(rows).toEqual([]);
   });
 
   it("a challenge issued to one person is not checked for another",
