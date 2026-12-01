@@ -29,6 +29,7 @@ import {
   type NamedLine,
 } from "./match";
 import { mayUse, sendOf } from "./state";
+import { StatusPage } from "./status/StatusPage";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "../payables/payables.module.css";
@@ -39,7 +40,8 @@ import s from "../payables/payables.module.css";
  * read one story), supplier payment batches, and the demo layouts.
  */
 const TABS: [WordKey, string[]][] = [["tab.salary", []],
-  ["tab.supplier", ["supplier"]], ["tab.layouts", ["layouts"]]];
+  ["tab.supplier", ["supplier"]], ["tab.status", ["status"]],
+  ["tab.layouts", ["layouts"]]];
 
 function Tabs(p: { at: string; say: Say }) {
   return (
@@ -288,7 +290,8 @@ export function BankChannelView(p: ViewProps) {
     return <div className={s.wrap}><PageHead title={say("na.title")} />
     <p className={s.muted}>{say("na.body")}</p></div>;
   }
-  const at = a === "supplier" || a === "layouts" ? a : "";
+  const at = a === "supplier" || a === "layouts" || a === "status" ? a
+    : "";
   return (
     <div className={s.wrap}>
       <PageHead title={say("title")} />
@@ -299,6 +302,7 @@ export function BankChannelView(p: ViewProps) {
       {at === "supplier" && (id === undefined ? <SupplierList />
         : <SupplierBatch id={id} />)}
       {at === "layouts" && <Layouts />}
+      {at === "status" && <StatusPage />}
       <p className={s.muted}><a href={hrefOf("reports", "audit")}>
         {say("audit.see")}</a></p>
     </div>

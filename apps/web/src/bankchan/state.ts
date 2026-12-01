@@ -27,7 +27,9 @@ export interface ChanSend extends Stamp {
   read: Stamp | null;
 }
 
-export interface BankChanState { sends: ChanSend[] }
+/** `direct` is the company setting "Direct bank payment": off by
+ * default; when off the file download flow is what the company uses. */
+export interface BankChanState { sends: ChanSend[]; direct?: boolean }
 
 export interface BankChanSlice { bankChan: BankChanState }
 
@@ -36,9 +38,13 @@ export const BANKCHAN_INITIAL: BankChanState = { sends: [] };
 export type BankChanAction =
   | { type: "bc-send"; batch: string; layout: string; rule: ChanRule;
     by: string; on: string }
-  | { type: "bc-read"; batch: string; by: string; on: string };
+  | { type: "bc-read"; batch: string; by: string; on: string }
+  | { type: "bc-direct"; value: boolean; by: string; on: string };
 
-export const BANKCHAN_TYPES = ["bc-send", "bc-read"] as const;
+export const BANKCHAN_TYPES = ["bc-send", "bc-read", "bc-direct"] as const;
+
+/** Whether the company has "Direct bank payment" on (off by default). */
+export const directOn = (c: BankChanState): boolean => c.direct === true;
 
 type Host = BankChanSlice & PayablesSlice & { role: string;
   readOnly: boolean; seatGrants: readonly GrantId[] };
@@ -69,6 +75,8 @@ export function reduceBankChan<S extends Host>(s: S, a: BankChanAction)
         rule: cleanRule(a.rule, sent), ref: demoRefOf(`${b.ref}:${
           a.layout}`), by: a.by, on: a.on, read: null }]);
     }
+    case "bc-direct":
+      return { ...s, bankChan: { ...c, direct: a.value } };
     case "bc-read": {
       const x = sendOf(c, a.batch);
       if (x === undefined || x.read !== null) return s;

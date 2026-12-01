@@ -15,6 +15,13 @@ import { sendOf, type BankChanAction } from "./state";
 export function bankChanAudit(a: BankChanAction, c: AuditCtx):
   AuditAddition | null {
   const { make, who } = c;
+  if (a.type === "bc-direct") {
+    const subject: AuditAddition["subject"] = { kind: "payment-channel",
+      id: "direct-bank-payment", label: "Direct bank payment" };
+    return make("pay.direct-bank-payment", "pay", subject,
+      `${who} turned Direct bank payment ${a.value ? "on" : "off"}. ` +
+      "Nothing left the system.");
+  }
   const w = world(c.s.payables);
   const b = batchOf(w, a.batch);
   const label = b?.ref ?? "A payment batch";

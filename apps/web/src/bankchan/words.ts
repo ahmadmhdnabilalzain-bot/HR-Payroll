@@ -111,6 +111,39 @@ export const EN = {
   "ex.unexpected": "Unexpected lines are listed and not added to the " +
     "file total.",
   "ex.scope": "Demo channel, demo rule",
+  "tab.status": "Payment status",
+  "stat.title": "Payment status",
+  "stat.intro": "Each batch sent over the Demo channel, its result lines " +
+    "and where each line stands. Nothing is sent from this page.",
+  "stat.off": "Direct bank payment is off. Payments go by the file " +
+    "download, as before.",
+  "stat.on": "Direct bank payment is on. This page shows what the Demo " +
+    "channel was sent and what it returned.",
+  "stat.turnOn": "Turn on Direct bank payment",
+  "stat.turnOff": "Turn off Direct bank payment",
+  "stat.none": "No batch has been sent over the Demo channel yet.",
+  "stat.salary": "Salary file {name}",
+  "stat.stage.drafted": "Not sent yet",
+  "stat.stage.sent": "Sent over the Demo channel",
+  "stat.stage.received": "Result lines received",
+  "stat.stage.matched": "Matched",
+  "stat.stage.returned": "Returned lines",
+  "stat.counts": "{matched} matched, {returned} returned, {review} in review.",
+  "stat.sent": "Sent", "stat.matchedAmt": "Matched",
+  "stat.returnedAmt": "Returned",
+  "stat.reviewAmt": "In review (not in the total)",
+  "stat.sumNote": "Matched and returned lines add up to the sent total.",
+  "stat.supplierReturn": "A returned supplier line has no pay-run line to " +
+    "correct, so it stays here for review.",
+  "stat.reviewNote": "Unexpected lines are listed and not added to the " +
+    "total.",
+  "stat.why.title": "Batch total",
+  "stat.why.summary": "The sum of the lines sent over the Demo channel, " +
+    "in fils.",
+  "stat.why.total": "Sent total", "stat.why.step": "Lines sent",
+  "stat.why.rule": "Demo channel, demo rule. Nothing left the system.",
+  "stat.openPerson": "Open the employee record",
+  "stat.openBatch": "Open the batch",
 };
 
 export type WordKey = keyof typeof EN;
@@ -217,6 +250,38 @@ export const AR: Record<WordKey, string> = {
   "ex.missing": "مفقود من النتيجة", "ex.total": "إجمالي الملف",
   "ex.unexpected": "تُعرض الأسطر غير المتوقعة ولا تُضاف إلى إجمالي الملف.",
   "ex.scope": "القناة التجريبية، قاعدة العرض",
+  "tab.status": "حالة الدفع",
+  "stat.title": "حالة الدفع",
+  "stat.intro": "كل دفعة أُرسلت عبر القناة التجريبية، وأسطر نتيجتها، " +
+    "وموقع كل سطر. لا يُرسل شيء من هذه الصفحة.",
+  "stat.off": "الدفع المباشر عبر البنك متوقف. تسير المدفوعات بتنزيل " +
+    "الملف كما كان.",
+  "stat.on": "الدفع المباشر عبر البنك مفعّل. تعرض هذه الصفحة ما أُرسل " +
+    "إلى القناة التجريبية وما أعادته.",
+  "stat.turnOn": "تفعيل الدفع المباشر عبر البنك",
+  "stat.turnOff": "إيقاف الدفع المباشر عبر البنك",
+  "stat.none": "لم تُرسل أي دفعة عبر القناة التجريبية بعد.",
+  "stat.salary": "ملف الرواتب {name}",
+  "stat.stage.drafted": "لم تُرسل بعد",
+  "stat.stage.sent": "أُرسلت عبر القناة التجريبية",
+  "stat.stage.received": "وصلت أسطر النتيجة",
+  "stat.stage.matched": "مطابقة",
+  "stat.stage.returned": "أسطر مُعادة",
+  "stat.counts": "{matched} مطابق، {returned} مُعاد، {review} قيد المراجعة.",
+  "stat.sent": "المُرسل", "stat.matchedAmt": "المطابق",
+  "stat.returnedAmt": "المُعاد",
+  "stat.reviewAmt": "قيد المراجعة (غير داخلة في الإجمالي)",
+  "stat.sumNote": "الأسطر المطابقة والمُعادة تساوي إجمالي المُرسل.",
+  "stat.supplierReturn": "السطر المُعاد لمورد لا يقابله سطر في تشغيل " +
+    "الرواتب لتصحيحه، لذا يبقى هنا للمراجعة.",
+  "stat.reviewNote": "تُعرض الأسطر غير المتوقعة ولا تُضاف إلى الإجمالي.",
+  "stat.why.title": "إجمالي الدفعة",
+  "stat.why.summary": "مجموع الأسطر المُرسلة عبر القناة التجريبية، " +
+    "بالفلس.",
+  "stat.why.total": "المُرسل", "stat.why.step": "الأسطر المُرسلة",
+  "stat.why.rule": "القناة التجريبية، قاعدة العرض. لم يغادر شيء النظام.",
+  "stat.openPerson": "فتح سجل الموظف",
+  "stat.openBatch": "فتح الدفعة",
 };
 
 function fill(text: string, v: Vars): string {
