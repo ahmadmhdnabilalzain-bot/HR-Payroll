@@ -1,4 +1,5 @@
 import { mirrorTalent } from "../talentx/switch/mirror";
+import { mirrorXtra } from "../engage/xtra/mirror";
 import {
   createContext,
   useContext,
@@ -222,6 +223,7 @@ export function DemoProvider(p: { source: DemoSource;
     });
   usePersistStory(state);
   mirrorTalent(state.talentOn);
+  mirrorXtra(state.xtraOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(
