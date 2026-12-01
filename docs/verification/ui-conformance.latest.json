@@ -14021,5 +14021,74 @@
   },
   "detail": {},
   "threw": null
+ },
+ {
+  "key": "#/feature-switches",
+  "hash": "#/feature-switches",
+  "seat": "hr",
+  "rank": 0,
+  "module": "feature-switch",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/forecast",
+  "hash": "#/forecast",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/projects/pj-credit",
+  "hash": "#/projects/pj-credit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
  }
 ]
