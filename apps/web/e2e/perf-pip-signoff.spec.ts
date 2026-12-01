@@ -79,7 +79,9 @@ test("HR who opened a plan cannot sign it; the chain runs in order",
     await planRow(page, name).click();
     await expect(page.getByRole("heading", { level: 1, name }))
       .toBeVisible();
-    await page.getByLabel(/^Outcome/).selectOption("met");
+    await page.getByRole("region", { name: "Outcome and sign-off" })
+      .getByRole("combobox", { name: "Outcome", exact: true })
+      .selectOption("met");
     await page.getByLabel("Summary of the outcome")
       .fill("Met every target in the review period.");
     await page.getByRole("button", { name: "Record outcome", exact: true })
