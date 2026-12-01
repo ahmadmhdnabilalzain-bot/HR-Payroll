@@ -60,8 +60,12 @@ test("status shows the envelope and its certificate record",
     await expect(page.getByText(/Sent to the Demo signature provider/))
       .toBeVisible();
     await go(page, "#/esign-provider/status");
-    await page.getByRole("link", { name: title, exact: true }).first()
+    await page.getByRole("link").filter({ hasText: title }).first()
       .click();
+    // Each check moves the demo one step: sent, viewed, then signed.
+    for (let i = 0; i < 2; i += 1) {
+      await page.getByRole("button", { name: "Check status" }).click();
+    }
     await expect(page.getByRole("region", { name: "Certificate record" }))
       .toBeVisible();
     await expect(page.getByText("Envelope").first()).toBeVisible();

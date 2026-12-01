@@ -23,19 +23,25 @@ async function switchOnAsHr(page: Page): Promise<void> {
   await expect(sw).toBeChecked();
 }
 
-/** The employee opts in to chat on their own page, and confirms. */
-async function optInAsEmployee(page: Page): Promise<void> {
+/** The employee opts in to a connector on their own page, and confirms. */
+async function optInAsEmployee(page: Page,
+  channel: { region: RegExp; label: string; value: string;
+    last4: string }): Promise<void> {
   await asRole(page, /Employee/);
   await go(page, "#/notice-channels");
-  const sec = page.getByRole("region", { name: CHAT });
-  await sec.getByLabel("Your chat id").fill("CH-0001");
+  const sec = page.getByRole("region", { name: channel.region });
+  await sec.getByLabel(channel.label).fill(channel.value);
   await sec.getByRole("checkbox", { name: /I want notices on this/ })
     .click();
   await sec.getByRole("button", { name: "Turn on", exact: true }).click();
-  await sec.getByLabel("Last four characters").fill("0001");
+  await sec.getByLabel("Last four characters").fill(channel.last4);
   await sec.getByRole("button", { name: "Confirm", exact: true }).click();
   await expect(sec.getByTestId("nc-mine")).toContainText("On since");
 }
+const CHAT_IN = { region: CHAT, label: "Your chat id", value: "CH-0001",
+  last4: "0001" };
+const SMS_IN = { region: /SMS/, label: "Your demo phone number",
+  value: "+971 50 000 0001", last4: "0001" };
 
 test("off: the log and mine routes show the not-on page", async ({ page }) => {
   await page.goto("/");
@@ -59,7 +65,7 @@ test("an employee opts in on My notices after a confirmation",
     await go(page, "#/notice-channels");
     await expect(page.getByText("Only you can turn a connector on or off. " +
       "HR cannot.")).toBeVisible();
-    await optInAsEmployee(page);
+    await optInAsEmployee(page, CHAT_IN);
   });
 
 test("HR cannot opt a person in from the Setup page", async ({ page }) => {
@@ -87,13 +93,10 @@ test("HR sets a quiet window on Setup and it saves", async ({ page }) => {
 test("the delivery log shows a line for a queued notice",
   async ({ page }) => {
     await switchOnAsHr(page);
-    await optInAsEmployee(page);
+    await optInAsEmployee(page, SMS_IN);
     await asRole(page, /HR manager/);
     await go(page, "#/notice-channels/setup");
     await page.locator("#nc-kind").selectOption({ label: "Test notice" });
-    const to = page.locator("#nc-to option").nth(1);
-    await page.locator("#nc-to").selectOption(
-      (await to.getAttribute("value")) ?? "");
     await page.getByRole("button", { name: "Queue notice" }).click();
     await expect(page.getByText(/Nothing was sent to anyone/).first())
       .toBeVisible();

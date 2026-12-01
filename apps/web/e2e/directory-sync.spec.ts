@@ -14,6 +14,9 @@ const asRole = async (page: Page, role: RegExp): Promise<void> => {
   await page.getByRole("menuitemradio", { name: role }).click();
 };
 const SWITCH = /Directory sync is on/;
+/** The message line of a step (the empty live region is skipped). */
+const flash = (page: Page) => page.getByRole("status")
+  .filter({ hasText: /\S/ });
 
 /** HR turns the switch on and saves a mapping, from the Setup page. */
 async function switchOnAsHr(page: Page): Promise<void> {
@@ -33,7 +36,7 @@ async function prepareAsHr(page: Page): Promise<void> {
   await expect(page.getByTestId("dir-counts")).toBeVisible();
   await page.getByRole("checkbox", { name: /Dry run/ }).uncheck();
   await page.getByRole("button", { name: "Prepare preview" }).click();
-  await expect(page.getByRole("status")).toContainText("Preview prepared");
+  await expect(flash(page)).toContainText("Preview prepared");
 }
 
 test("off: the run and log routes show the not-on page", async ({ page }) => {
@@ -66,7 +69,7 @@ test("HR prepares a preview, and a dry run is shown as one",
     await expect(page.getByRole("checkbox", { name: /Dry run/ }))
       .toBeChecked();
     await page.getByRole("button", { name: "Prepare preview" }).click();
-    await expect(page.getByRole("status")).toContainText("Preview prepared");
+    await expect(flash(page)).toContainText("Preview prepared");
     await expect(page.getByRole("cell", { name:
       "Dry run, nothing applied", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Sign off this preview" }))
@@ -81,10 +84,10 @@ test("IT signs off the preview and applies it", async ({ page }) => {
   await asRole(page, /IT manager/);
   await go(page, "#/directory-sync/run");
   await page.getByRole("button", { name: "Sign off this preview" }).click();
-  await expect(page.getByRole("status")).toContainText("Signed off by IT");
+  await expect(flash(page)).toContainText("Signed off by IT");
   await page.getByRole("button", { name: "Apply the signed-off preview" })
     .click();
-  await expect(page.getByRole("status")).toContainText("Applied:");
+  await expect(flash(page)).toContainText("Applied:");
 });
 
 test("the run log shows the lines of the run", async ({ page }) => {
