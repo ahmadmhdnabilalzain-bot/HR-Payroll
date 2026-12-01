@@ -29,7 +29,8 @@ export interface TalentSwitchSlice {
 export type TalentSwitchAction =
   | { type: "talent-switch"; feature: TalentId; on: boolean; by: string;
     role: Role; at: string }
-  | { type: "talent-switch-undo"; id: number };
+  | { type: "talent-switch-undo"; id: number; by: string; role: Role;
+    at: string };
 
 export const TALENT_SWITCH_INITIAL: TalentSwitchSlice = {
   talentOn: { ...TALENT_OFF }, talentLog: [], nextTalentEdit: 1 };
@@ -46,6 +47,7 @@ export function reduceTalentSwitch<S extends TalentSwitchSlice>(s: S,
         by: a.by, role: a.role, at: a.at, undone: false },
       ...s.talentLog] };
   }
+  if (a.role !== "hr" && a.role !== "gm") return s;
   const e = s.talentLog.find((x) => x.id === a.id);
   if (e === undefined || e.undone) return s;
   const latest = s.talentLog.find((x) => x.feature === e.feature &&

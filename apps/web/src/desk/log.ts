@@ -10,6 +10,9 @@
  * and `data` keys in its own folder, and this file is never edited to
  * add one.
  */
+import type { Role } from "../demo/state";
+import { adjustAllowed } from "./bonus/adjustGate";
+
 export type DeskScalar = string | number | boolean;
 
 export interface DeskEntry {
@@ -36,7 +39,7 @@ export interface DeskSlice {
 }
 
 export type DeskAction =
-  | { type: "desk-log"; entry: DeskDraft }
+  | { type: "desk-log"; entry: DeskDraft; role: Role }
   | { type: "desk-unlog"; seq: number };
 
 export const DESK_INITIAL: DeskSlice = { desk: { log: [], next: 1 } };
@@ -45,8 +48,11 @@ export const DESK_INITIAL: DeskSlice = { desk: { log: [], next: 1 } };
  * reducer that runs twice (StrictMode) cannot fork the counter. */
 export function reduceDesk<S extends DeskSlice>(s: S, a: DeskAction): S {
   switch (a.type) {
-    case "desk-log": return { ...s, desk: { next: s.desk.next + 1,
-      log: [...s.desk.log, { ...a.entry, seq: s.desk.next }] } };
+    case "desk-log": {
+      if (!adjustAllowed(s, a.role, a.entry)) return s;
+      return { ...s, desk: { next: s.desk.next + 1,
+        log: [...s.desk.log, { ...a.entry, seq: s.desk.next }] } };
+    }
     case "desk-unlog": return { ...s, desk: { ...s.desk,
       log: s.desk.log.filter((e) => e.seq !== a.seq) } };
   }

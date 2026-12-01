@@ -62,7 +62,7 @@ export function Page() {
         <Row id="readers" title={W.readers.title} what={W.readers.what}
           on={state.readerSync.on} lang={lang}>
           {btn(state.readerSync.on, (v) => dispatch({ type: "rs-switch",
-            on: v }))}
+            on: v, by: personFor(data, state.role), role: state.role }))}
         </Row>
         <Row id="location" title={W.location.title}
           what={W.location.what} on={state.locTrail.companyOn} lang={lang}>

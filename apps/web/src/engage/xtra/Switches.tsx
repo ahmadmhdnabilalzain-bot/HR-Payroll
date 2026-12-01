@@ -73,7 +73,8 @@ export function XtraSwitches() {
                       <button type="button"
                         className={`${b.btn} ${b.secondary}`}
                         onClick={() => dispatch({ type:
-                          "xtra-switch-undo", id: e.id })}>
+                          "xtra-switch-undo", id: e.id, by,
+                          role: state.role, at: data.people.asOf })}>
                         {pick(XTRA_W.undo, lang)}</button>)}
                 </li>))}
             </ul>)}

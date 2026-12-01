@@ -1,5 +1,6 @@
 import { DEMO_READER_NAME } from "@payroll/time-client/devices";
 import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import {
@@ -37,7 +38,8 @@ export function useReader() {
   return {
     act,
     switchTo: (on: boolean): void => {
-      dispatch({ type: "rs-switch", on });
+      dispatch({ type: "rs-switch", on, by: personFor(data, state.role),
+        role: state.role });
       toast.show(t(on ? "readersync.switchedOn" : "readersync.switchedOff"));
     },
     register: (): void => {

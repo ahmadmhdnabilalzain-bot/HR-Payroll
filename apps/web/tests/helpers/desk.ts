@@ -17,5 +17,5 @@ export const ctx = (s: DemoState): DeskCtx => ctxOf(d, s, t);
 /** Log a step as a person on the demo's today. */
 export const log = (s: DemoState, e: Pick<DeskDraft, "idea" | "kind" |
   "ref"> & Partial<Pick<DeskDraft, "note" | "data">>, by = "emp-028")
-  : DemoState => reduce(s, { type: "desk-log", entry: { note: "",
-  data: {}, ...e, by, on: d.people.asOf } });
+  : DemoState => reduce(s, { type: "desk-log", role: s.role,
+  entry: { note: "", data: {}, ...e, by, on: d.people.asOf } });

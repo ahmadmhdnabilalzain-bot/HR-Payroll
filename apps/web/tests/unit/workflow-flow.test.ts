@@ -48,7 +48,7 @@ function built(steps = STEPS): DemoState {
   let s = as("hr");
   s = go(s, { type: "wf-save", requestType: "expense", steps, by: hr, on: ON });
   return go(s, { type: "wf-switch", requestType: "expense", on: true,
-    by: hr, day: ON });
+    by: hr, day: ON, role: "hr" });
 }
 
 function send(s: DemoState, amount: bigint): DemoState {
@@ -156,13 +156,13 @@ describe("audit lines", () => {
     step({ type: "wf-save", requestType: "expense", steps: STEPS, by: hr,
       on: ON });
     step({ type: "wf-switch", requestType: "expense", on: true, by: hr,
-      day: ON });
+      day: ON, role: "hr" });
     const sent = send(s, 200_000n);
     const draft = sent.catAsks[0]!;
     step({ type: "ask-new", draft });
     step(mark(s, mgr, 1));
     step({ type: "wf-switch", requestType: "expense", on: false, by: hr,
-      day: ON });
+      day: ON, role: "hr" });
     expect(lines[0]).toMatch(/^setup\.workflow-built: .*version 1, 3 steps/);
     expect(lines[1]).toMatch(/^setup\.workflow-edited: .*version 2/);
     expect(lines[2]).toMatch(/^setup\.workflow-on: .*custom route/);
@@ -185,7 +185,7 @@ describe("the fixed chain stays the default", () => {
   it("a built route that is off changes nothing", () => {
     let s = built();
     s = go(s, { type: "wf-switch", requestType: "expense", on: false,
-      by: hr, day: ON });
+      by: hr, day: ON, role: "hr" });
     expect(customRoute(d, s, "expense", emp, 200_000n)).toBeNull();
   });
 
@@ -194,7 +194,7 @@ describe("the fixed chain stays the default", () => {
     s = go(s, { type: "wf-save", requestType: "leave", steps: STEPS,
       by: hr, on: ON });
     s = go(s, { type: "wf-switch", requestType: "leave", on: true, by: hr,
-      day: ON });
+      day: ON, role: "hr" });
     expect(customRoute(d, s, "leave", emp, null)).toBeNull();
   });
 
@@ -202,7 +202,7 @@ describe("the fixed chain stays the default", () => {
     let s = go(as("hr"), { type: "wf-save", requestType: "expense",
       steps: [], by: hr, on: ON });
     s = go(s, { type: "wf-switch", requestType: "expense", on: true,
-      by: hr, day: ON });
+      by: hr, day: ON, role: "hr" });
     expect(s.wfChains["expense"]!.on).toBe(false);
   });
 

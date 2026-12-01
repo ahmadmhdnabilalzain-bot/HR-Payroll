@@ -11,7 +11,8 @@ import {
 } from "../../src/perf/competency/state";
 
 const base: CompetencySlice = { ...COMPETENCY_INITIAL };
-const reports = ["emp-101", "emp-102"];
+// Real demo ids: emp-003 manages emp-005, emp-007 and emp-008; emp-006
+// reports to emp-004, so it is not a report of emp-003.
 const LEVELS = [1, 2, 3, 4] as const;
 
 /** A valid competency to save: four levels, one behaviour each. */
@@ -32,9 +33,9 @@ const save = (s: CompetencySlice, by: string, role: "hr" | "gm" |
 
 type AssessAct = Extract<CompetencyAction, { type: "comp-assess" }>;
 function assess(s: CompetencySlice, over: Partial<AssessAct> = {}) {
-  const a: AssessAct = { type: "comp-assess", employeeId: "emp-101",
+  const a: AssessAct = { type: "comp-assess", employeeId: "emp-005",
     competencyId: "cmp-together", kind: "manager", level: 3,
-    by: "emp-100", role: "manager", at: "2026-12-01", reports, ...over };
+    by: "emp-003", role: "manager", at: "2026-12-01", ...over };
   return reduceCompetency(s, a);
 }
 
@@ -153,23 +154,23 @@ describe("comp-assess: who may record what", () => {
   });
 
   it("a manager records the manager assessment of a direct report", () => {
-    const s = assess(base, { employeeId: "emp-101" });
+    const s = assess(base, { employeeId: "emp-005" });
     expect(s.perfAssessments[0]?.kind).toBe("manager");
-    expect(s.perfAssessments[0]?.by).toBe("emp-100");
+    expect(s.perfAssessments[0]?.by).toBe("emp-003");
   });
 
   it("a manager cannot record a manager assessment for a non-report",
     () => {
-      expect(assess(base, { employeeId: "emp-999" })).toBe(base);
+      expect(assess(base, { employeeId: "emp-006" })).toBe(base);
     });
 
   it("a manager cannot give themselves a manager assessment", () => {
-    expect(assess(base, { employeeId: "emp-100", by: "emp-100",
-      reports: ["emp-100"] })).toBe(base);
+    expect(assess(base, { employeeId: "emp-003", by: "emp-003" }))
+      .toBe(base);
   });
 
   it("an employee cannot record a manager assessment", () => {
-    expect(assess(base, { role: "employee", by: "emp-101" })).toBe(base);
+    expect(assess(base, { role: "employee", by: "emp-005" })).toBe(base);
   });
 
   it("HR and the General manager record no assessments", () => {

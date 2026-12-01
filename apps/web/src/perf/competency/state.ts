@@ -1,4 +1,6 @@
+import { adaptGrades } from "../../demo/data/grades";
 import type { Role } from "../../demo/state";
+import { tenantCompany } from "../../tenant/company";
 import { type Pair } from "../switches/words";
 import { SEED_COMPETENCIES } from "./seed";
 
@@ -45,15 +47,27 @@ export type CompetencyAction =
   | { type: "comp-remove"; id: string; by: string; role: Role; at: string }
   | { type: "comp-assess"; employeeId: string; competencyId: string;
     kind: "self" | "manager"; level: Level; by: string; role: Role;
-    at: string;
-    /** The assessor's direct reports, read from the grades data by the
-     * screen. The manager check uses this list. */
-    reports: readonly string[] };
+    at: string };
 
 export const COMPETENCY_INITIAL: CompetencySlice = {
   perfCompetencies: SEED_COMPETENCIES.map((c) => ({ ...c })),
   perfAssessments: [], nextCompetency: 5, nextAssessment: 1,
 };
+
+const viewOf = new WeakMap<object, ReturnType<typeof adaptGrades>>();
+
+/** The direct reports of a manager, read from the company the screens
+ * use (the same grades view, one per company). Never from an action: an
+ * action names who it is about, the company says who reports to whom. */
+function directReportsOf(by: string): readonly string[] {
+  const c = tenantCompany();
+  let v = viewOf.get(c);
+  if (v === undefined) {
+    v = adaptGrades(c);
+    viewOf.set(c, v);
+  }
+  return v.reportsTo(by)?.directReportIds ?? [];
+}
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const filled = (p: Pair): boolean => p.en.trim() !== "" &&
@@ -103,7 +117,7 @@ export function refusal(s: CompetencySlice, a: CompetencyAction): string |
       a.role === "manager") ? null : "self";
   }
   if (a.role !== "manager" || a.by === a.employeeId) return "who";
-  return a.reports.includes(a.employeeId) ? null : "reports";
+  return directReportsOf(a.by).includes(a.employeeId) ? null : "reports";
 }
 
 export function reduceCompetency<S extends CompetencySlice>(s: S,

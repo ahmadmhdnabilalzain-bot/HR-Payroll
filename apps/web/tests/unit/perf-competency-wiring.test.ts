@@ -67,8 +67,7 @@ describe("competency wiring", () => {
     const ctx = { s: COMPETENCY_INITIAL, d: {} as never, who: "Lina", make };
     const a: CompetencyAction = { type: "comp-assess",
       employeeId: "emp-101", competencyId: "cmp-together", kind: "manager",
-      level: 3, by: "emp-100", role: "manager", at: "2026-12-01",
-      reports: ["emp-101"] };
+      level: 3, by: "emp-100", role: "manager", at: "2026-12-01" };
     competencyAudit(a, ctx as never);
     expect(made[0]).toBe("competency.assess");
     expect(made[1]).toContain("Lina recorded a manager assessment");

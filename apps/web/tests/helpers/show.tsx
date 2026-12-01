@@ -25,7 +25,7 @@ export function As(p: { role: Role; meId?: string; hide?: boolean;
     dispatch({ type: "sign-in", role: p.role, meId: p.meId ?? null,
       seatGrants: [], readOnly: p.readOnly === true } as never);
     for (const entry of p.logs ?? []) {
-      dispatch({ type: "desk-log", entry });
+      dispatch({ type: "desk-log", role: p.role, entry });
     }
     if (p.hide === true) dispatch({ type: "toggle-amounts" });
     if (p.approve !== undefined) {

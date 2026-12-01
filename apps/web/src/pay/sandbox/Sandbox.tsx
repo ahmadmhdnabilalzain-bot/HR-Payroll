@@ -216,7 +216,7 @@ export function Sandbox() {
     { fils: r.difference.net, signed: true },
     { fils: r.difference.gross, signed: true },
     r.pensionNotComputed
-      ? t("swPay.sbxPension", { cost: r.display.employerCost })
+      ? t("swPay.sbxPension", { cost: mask(r.display.employerCost) })
       : { fils: r.difference.employerCost, signed: true }]);
   const total: Cell[] = [t("swPay.sbxWhole", { n: result.rows.length,
     total: result.rows.length + result.unchanged }), "",

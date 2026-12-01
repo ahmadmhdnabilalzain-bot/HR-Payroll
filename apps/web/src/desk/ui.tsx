@@ -58,7 +58,8 @@ export function useDo(): Do {
   return {
     log: (f, said) => {
       const seq = state.desk.next;
-      dispatch({ type: "desk-log", entry: draft(f) });
+      dispatch({ type: "desk-log", entry: draft(f),
+        role: c.viewer.role });
       toast.show(said, () => dispatch({ type: "desk-unlog", seq }));
     },
     book: (t, f, said) => {
@@ -68,7 +69,8 @@ export function useDo(): Do {
         assigneeId: t.assigneeId, assignerId: c.viewer.me,
         dueDate: t.dueDate, linkedTo: null, createdBy: c.viewer.me,
         createdOn: c.asOf, note: t.note } });
-      dispatch({ type: "desk-log", entry: draft(f, { taskId }) });
+      dispatch({ type: "desk-log", entry: draft(f, { taskId }),
+        role: c.viewer.role });
       toast.show(said, () => {
         dispatch({ type: "desk-unlog", seq });
         dispatch({ type: "task-unassign", id: taskId });
@@ -78,7 +80,7 @@ export function useDo(): Do {
     logMany: (list, said) => {
       const from = state.desk.next;
       list.forEach((f) => dispatch({ type: "desk-log",
-        entry: draft(f) }));
+        entry: draft(f), role: c.viewer.role }));
       toast.show(said, () => list.forEach((_f, i) => dispatch({
         type: "desk-unlog", seq: from + i })));
     },
@@ -92,7 +94,7 @@ export function useDo(): Do {
           dueDate: x.t.dueDate, linkedTo: null, createdBy: c.viewer.me,
           createdOn: c.asOf, note: x.t.note } });
         dispatch({ type: "desk-log", entry: draft(x.f,
-          { taskId: ids[i]! }) });
+          { taskId: ids[i]! }), role: c.viewer.role });
       });
       toast.show(said, () => list.forEach((_x, i) => {
         dispatch({ type: "desk-unlog", seq: from + i });

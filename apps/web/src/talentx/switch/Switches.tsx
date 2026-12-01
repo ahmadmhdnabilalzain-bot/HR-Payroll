@@ -64,7 +64,9 @@ export function Switches() {
                 {may && !e.undone && (
                   <Button variant="quiet"
                     onClick={() => dispatch({ type: "talent-switch-undo",
-                      id: e.id })}>{pick(W.undo, lang)}</Button>
+                      id: e.id, by: personFor(data, state.role),
+                      role: state.role, at: data.people.asOf })}>{pick(
+                      W.undo, lang)}</Button>
                 )}
               </li>
             ))}

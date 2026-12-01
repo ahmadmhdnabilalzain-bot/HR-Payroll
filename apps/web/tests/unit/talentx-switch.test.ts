@@ -85,11 +85,13 @@ describe("talent extras switches", () => {
   it("undo restores the switch and marks the entry", () => {
     const s = on(off0, "payprop");
     const id = s.talentLog[0]?.id ?? 0;
-    const u = reduceTalentSwitch(s, { type: "talent-switch-undo", id });
+    const u = reduceTalentSwitch(s, { type: "talent-switch-undo", id,
+      by: "emp-001", role: "hr", at: "2026-10-31" });
     expect(u.talentOn.payprop).toBe(false);
     expect(u.talentLog[0]?.undone).toBe(true);
     expect(talentAreaOn("payprop.proposals")).toBe(false);
-    expect(reduceTalentSwitch(u, { type: "talent-switch-undo", id }))
+    expect(reduceTalentSwitch(u, { type: "talent-switch-undo", id,
+      by: "emp-001", role: "hr", at: "2026-10-31" }))
       .toBe(u);
   });
 
@@ -114,6 +116,7 @@ describe("talent extras switches", () => {
       at: "2026-10-31" });
     const first = a.talentLog[0]?.id ?? 0;
     expect(reduceTalentSwitch(b, { type: "talent-switch-undo",
-      id: first })).toBe(b);
+      id: first, by: "emp-001", role: "hr", at: "2026-10-31" }))
+      .toBe(b);
   });
 });

@@ -17,7 +17,7 @@ export function SwitchPanel(p: { type: string; dirty: boolean }) {
   const on = def?.on === true;
   const flip = (next: boolean): void => {
     o.act({ type: "wf-switch", requestType: p.type, on: next, by: o.me,
-      day: o.today });
+      day: o.today, role: o.state.role });
     toast.show(say(next ? "sw.doneOn" : "sw.doneOff"));
   };
   return (

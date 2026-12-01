@@ -79,11 +79,13 @@ describe("engagement extras switches", () => {
 
   it("undo restores the previous value and marks the entry", () => {
     const s = flip(XTRA_SWITCH_INITIAL, "polls", true);
-    const u = reduceXtraSwitch(s, { type: "xtra-switch-undo", id: 1 });
+    const u = reduceXtraSwitch(s, { type: "xtra-switch-undo", id: 1,
+      by: "emp-010", role: "hr", at: AT });
     expect(u.xtraOn.polls).toBe(false);
     expect(u.xtraLog[0]?.undone).toBe(true);
     expect(xtraAreaOn("polls.list")).toBe(false);
-    expect(reduceXtraSwitch(u, { type: "xtra-switch-undo", id: 1 }))
+    expect(reduceXtraSwitch(u, { type: "xtra-switch-undo", id: 1,
+      by: "emp-010", role: "hr", at: AT }))
       .toBe(u);
   });
 
@@ -92,7 +94,7 @@ describe("engagement extras switches", () => {
     const off = flip(on, "points", false);
     expect(xtraOn("points")).toBe(false);
     const back = reduceXtraSwitch(off, { type: "xtra-switch-undo",
-      id: 2 });
+      id: 2, by: "emp-010", role: "hr", at: AT });
     expect(back.xtraOn.points).toBe(true);
     expect(xtraAreaOn("points.catalogue")).toBe(true);
   });
@@ -100,7 +102,8 @@ describe("engagement extras switches", () => {
   it("undo only the newest live edit of a feature", () => {
     const a = flip(XTRA_SWITCH_INITIAL, "polls", true);
     const b = flip(a, "polls", false);
-    expect(reduceXtraSwitch(b, { type: "xtra-switch-undo", id: 1 }))
+    expect(reduceXtraSwitch(b, { type: "xtra-switch-undo", id: 1,
+      by: "emp-010", role: "hr", at: AT }))
       .toBe(b);
   });
 });

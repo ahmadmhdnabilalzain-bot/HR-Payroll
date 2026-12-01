@@ -45,7 +45,8 @@ const apply = (s: DemoState, p: Planned): DemoState => {
   }
   return n;
 };
-const on = send(send(INITIAL, { type: "rs-switch", on: true }),
+const on = send(send(INITIAL, { type: "rs-switch", on: true,
+  by: "emp-001", role: "hr" }),
   { type: "dev-add", device: demoDevice(d.people.asOf) });
 
 describe("the switch: off and empty by default", () => {
@@ -60,7 +61,8 @@ describe("the switch: off and empty by default", () => {
     expect(s.readerRuns).toEqual([]);
   });
   it("switching to the same value is a no-op", () => {
-    expect(send(INITIAL, { type: "rs-switch", on: false })).toBe(INITIAL);
+    expect(send(INITIAL, { type: "rs-switch", on: false, by: "emp-001",
+      role: "hr" })).toBe(INITIAL);
   });
 });
 

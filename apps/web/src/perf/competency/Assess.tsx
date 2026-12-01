@@ -39,16 +39,14 @@ export function Assess() {
         <section key={id} aria-labelledby={`as-${id}`}>
           <h2 id={`as-${id}`}>{data.employee(id).name[lang]}
             {id === me ? ` (${pick(W.you, lang)})` : ""}</h2>
-          <AssessTable id={id} me={me} rows={personGaps(cs, id)}
-            reports={reports} />
+          <AssessTable id={id} me={me} rows={personGaps(cs, id)} />
         </section>))}
       <PageFoot />
     </div>
   );
 }
 
-function AssessTable(p: { id: string; me: string; rows: PersonGapRow[];
-  reports: readonly string[] }) {
+function AssessTable(p: { id: string; me: string; rows: PersonGapRow[] }) {
   const { lang } = useLocale();
   return (
     <div className={s.scroll} role="region" tabIndex={0}
@@ -72,7 +70,7 @@ function AssessTable(p: { id: string; me: string; rows: PersonGapRow[];
               <td><Cell id={p.id} cid={r.competencyId} kind="manager" /></td>
               <td><Record id={p.id} cid={r.competencyId}
                 kind={p.id === p.me ? "self" : "manager"}
-                expected={r.expected} reports={p.reports} /></td>
+                expected={r.expected} /></td>
             </tr>))}
         </tbody>
       </table>
@@ -98,7 +96,7 @@ function Cell(p: { id: string; cid: string; kind: Assessment["kind"] }) {
 /** A level picker and a Record button. The level starts at the expected
  * level (or 1) so a plain Record is a sensible first step. */
 function Record(p: { id: string; cid: string; kind: Assessment["kind"];
-  expected: number | null; reports: readonly string[] }) {
+  expected: number | null }) {
   const { state, data, dispatch } = useDemo();
   const { lang } = useLocale();
   const cs = useCompState();
@@ -108,7 +106,7 @@ function Record(p: { id: string; cid: string; kind: Assessment["kind"];
   const [msg, setMsg] = useState<string | null>(null);
   const act: CompetencyAction = { type: "comp-assess", employeeId: p.id,
     competencyId: p.cid, kind: p.kind, level, by: me, role: state.role,
-    at: data.people.asOf, reports: p.reports };
+    at: data.people.asOf };
   const why = refusal(cs, act);
   const label = pick(W.pick, lang);
   return (
