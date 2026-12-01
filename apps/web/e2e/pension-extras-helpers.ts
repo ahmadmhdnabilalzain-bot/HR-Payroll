@@ -31,11 +31,17 @@ export async function switchPensionExtrasOn(page: Page): Promise<void> {
   await go(page, SWITCHES);
   const row = page.locator('[data-feature="pension-extras"]');
   await expect(row).toBeVisible();
-  const on = row.getByRole("button", { name: "Switch on" });
-  if ((await on.count()) === 0) return;
-  await on.click();
-  await expect(row).toContainText("On");
+  const toggle = row.getByRole("button", { name: TOGGLE });
+  if ((await toggle.getAttribute("aria-pressed")) === "true") return;
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
 }
+
+/**
+ * The row's toggle on the Feature switches page: a button named
+ * "<title>: On" or "<title>: Off" with aria-pressed.
+ */
+export const TOGGLE = /^Pension rate table and journal: /;
 
 /** Switches the role menu to a seat (the name is the menu item's). */
 export async function pickSeat(page: Page, name: RegExp): Promise<void> {

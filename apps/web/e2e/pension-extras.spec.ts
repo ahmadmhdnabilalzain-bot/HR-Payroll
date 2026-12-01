@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
-  EMPLOYEE, GM, IT, REPORT, SETTINGS, SWITCHES, computeSample, go,
+  EMPLOYEE, GM, IT, REPORT, SETTINGS, SWITCHES, TOGGLE, computeSample, go,
   pickSeat, switchPensionExtrasOn, turnComputeOn,
 } from "./pension-extras-helpers";
 
@@ -25,8 +25,8 @@ test("the pension extras are off by default", async ({ page }) => {
   await go(page, SWITCHES);
   const row = page.locator(ROW);
   await expect(row).toBeVisible();
-  await expect(row.getByRole("button", { name: "Switch on" }))
-    .toBeVisible();
+  await expect(row.getByRole("button", { name: TOGGLE }))
+    .toHaveAttribute("aria-pressed", "false");
 
   await go(page, SETTINGS);
   await expect(page.getByRole("heading", { level: 1 }).first())
@@ -101,7 +101,7 @@ test("the IT manager is refused the Feature switches page by URL",
     await expect(page.getByText("You cannot open this page."))
       .toBeVisible();
     await expect(page.locator(ROW)).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Switch on" }))
+    await expect(page.getByRole("button", { name: TOGGLE }))
       .toHaveCount(0);
   });
 
@@ -113,7 +113,7 @@ test("an employee is refused the Feature switches page by URL",
     await expect(page.getByText("You cannot open this page."))
       .toBeVisible();
     await expect(page.locator(ROW)).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Switch on" }))
+    await expect(page.getByRole("button", { name: TOGGLE }))
       .toHaveCount(0);
   });
 
