@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode,
   type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
-import { Card, SectionHeader } from "../kit";
+import { Card } from "../kit";
 import { FaceWithGrade } from "../GradeChip";
 import { useGlide } from "../glide";
 import b from "../button.module.css";
@@ -217,7 +217,11 @@ export function FilterList<T>(p: {
       <Card variant="flat" pad="none" className={s.lfCard}>
       <div className={s.lfHead}>
         <div className={s.lfTitleRow}>
-          <SectionHeader title={p.title} count={p.rows.length} />
+          {/* Not a heading: the page title is the one heading. */}
+          <div className={s.lfTitleBox}>
+            <span className={s.lfTitle}>{p.title}</span>
+            <span className={s.lfCount}>{p.rows.length}</span>
+          </div>
           {acts !== undefined && <div className={s.lfActs}>{acts}</div>}
         </div>
         {(searching || chipRow || (p.rows.length > 0 &&
