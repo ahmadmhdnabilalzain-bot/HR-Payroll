@@ -59,12 +59,14 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
     case "geo-refuse": return make("time.geofence-refuse", "time",
       { kind: "setting", id: "geofence-refuse", label: "Refuse outside" },
       `${who} set refusal outside the site ${a.on ? "on" : "off"}.`);
-    case "geo-rule": {
-      const site = d.clock.places.find((p) => p.id === a.rule.placeId)
-        ?.name ?? a.rule.placeId;
-      return make("time.geofence-rule", "time",
-        { kind: "setting", id: a.rule.placeId, label: site },
-        `${who} set the clock-in rule for ${site} to ${a.rule.rule}.`);
+    case "geo-review": {
+      const e = s.clockEvents.find((x) => x.id === a.eventId);
+      if (e === undefined) return null;
+      const word = a.verdict === "looks-right" ? "Looks right"
+        : "Query";
+      return make("time.geofence-review", "time", emp(e.employeeId),
+        `${who} marked ${name(e.employeeId)}'s outside clock-in ` +
+        `"${word}".`);
     }
     case "geo-demo-fix": return make("time.geofence-demo-fix", "time",
       { kind: "setting", id: "geofence-demo", label: "Demo location" },

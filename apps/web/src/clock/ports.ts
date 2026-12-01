@@ -1,4 +1,4 @@
-import type { Reading } from "@payroll/time-client/clock";
+import type { FenceReading as Reading } from "../api/contract";
 
 /**
  * The side effects of a clock event, as ports: the live front camera,

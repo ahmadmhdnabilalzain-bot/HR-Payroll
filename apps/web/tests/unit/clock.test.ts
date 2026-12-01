@@ -35,7 +35,7 @@ const draft = (kind: ClockKind, minute: number, o: Partial<ClockDraft> = {})
   : ClockDraft => ({ employeeId: jose, date, kind, minute, madeMs: 1000,
   via: "phone", placeId: null, placeName: null, away: false,
   awayReason: null,
-  geoRule: null, geoOutcome: null, geoFlagged: false,
+  geoOutcome: null, geoFlagged: false,
   distanceBand: null, accuracyM: null, photoRef: null,
   gaps: [], gapReason: null, ...o });
 const consent = (agreed = true): Action => ({ type: "clock-consent",

@@ -67,7 +67,7 @@ export function useClockActions(): ClockActions {
       via: matchMedia("(max-width: 767px)").matches ? "phone" : "laptop",
       placeId: null, placeName: null, away: false, awayReason: null,
       distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
-      gapReason: null, geoRule: null, geoOutcome: null, geoFlagged: false,
+      gapReason: null, geoOutcome: null, geoFlagged: false,
       ...x } });
     toast.show(`${PAST[kind]}, ${state.clockNow}.`);
   };

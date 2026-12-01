@@ -49,6 +49,10 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
 };
 
 export const W = {
+  refuseOn: { en: "Refuse outside the site: on (turn off)",
+    ar: "رفض خارج الموقع: مفعّل (إيقاف)" },
+  refuseOff: { en: "Refuse outside the site: off (turn on)",
+    ar: "رفض خارج الموقع: متوقف (تشغيل)" },
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
     "connectors geofence clock-in setup",

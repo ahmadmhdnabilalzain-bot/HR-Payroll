@@ -1,11 +1,10 @@
 import {
-  geofence,
   photoLabel,
   type ClockKind,
   type Gap,
-  type Geofence,
-  type Place,
 } from "@payroll/time-client/clock";
+import type { ClockPlace } from "../demo/data/clock-types";
+import { geofence, type Geofence } from "./geo-rules";
 import {
   DeviceError,
   type CameraSession,
@@ -29,7 +28,7 @@ export interface CaptureRules {
 export interface CaptureInput {
   kind: ClockKind;
   rules: CaptureRules;
-  places: readonly Place[];
+  places: readonly ClockPlace[];
   /** "08:02" on the demo clock; the server's time in the real product. */
   time: string;
   deviceTime: boolean;

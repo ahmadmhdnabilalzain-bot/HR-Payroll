@@ -1,17 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { effectiveRule } from "../../src/clock/geo-rules";
+import { decideClockIn } from "../../src/clock/geo-rules";
 
-/** Ruling 12: the company setting decides refusal; default is flag. */
-describe("effective site rule", () => {
-  it("off: a block rule is a flag; the other rules keep their meaning", () => {
-    expect(effectiveRule("block", false)).toBe("flag");
-    expect(effectiveRule("reason", false)).toBe("reason");
-    expect(effectiveRule("flag", false)).toBe("flag");
+/** Ruling A and C: one company setting, off by default. */
+describe("the company refusal setting decides an outside clock-in", () => {
+  it("inside is allowed and never flagged, setting on or off", () => {
+    expect(decideClockIn("inside", false))
+      .toEqual({ action: "allow", flagged: false });
+    expect(decideClockIn("inside", true))
+      .toEqual({ action: "allow", flagged: false });
   });
 
-  it("on: every site refuses outside, as the server does", () => {
-    expect(effectiveRule("block", true)).toBe("block");
-    expect(effectiveRule("reason", true)).toBe("block");
-    expect(effectiveRule("flag", true)).toBe("block");
+  it("off (the default): outside is recorded and flagged, not refused", () => {
+    expect(decideClockIn("outside", false))
+      .toEqual({ action: "allow", flagged: true });
+    expect(decideClockIn("no-location", false))
+      .toEqual({ action: "allow", flagged: true });
+  });
+
+  it("on: every outside or unplaced clock-in is refused", () => {
+    expect(decideClockIn("outside", true))
+      .toEqual({ action: "refuse", flagged: false });
+    expect(decideClockIn("no-location", true))
+      .toEqual({ action: "refuse", flagged: false });
   });
 });

@@ -8,7 +8,6 @@ import {
   type ClockKind,
   type Gap,
 } from "@payroll/time-client/clock";
-import type { SiteRule } from "@payroll/time-client/clock";
 
 /**
  * Employee attendance logging (apps/web/src/clock). One slice in the demo
@@ -22,35 +21,26 @@ import type { SiteRule } from "@payroll/time-client/clock";
  * a clock: every action carries its own time.
  */
 
-/** What a site does with a clock-in that is not inside it. */
-export type GeoRule = SiteRule;
-
-/** Which people a site's rule applies to. */
-export type GeoPeople = "all" | "hq" | "branch";
-
-/** Which shifts a site's rule applies to. */
-export type GeoShifts = "all" | "day" | "late-night";
-
 /** The demo's location reading, chosen by the demo, never read. */
 export type DemoFix = "hq-inside" | "hq-180m" | "branch-inside" |
   "denied";
 
 /** Where a clock-in's reading put the person, when geofence is on. */
-export type GeoOutcome = "inside" | "outside" | "unreliable" | "none";
+export type GeoOutcome = "inside" | "outside" | "no-location";
 
-export interface GeoSiteRule {
-  placeId: string;
-  rule: GeoRule;
-  people: GeoPeople;
-  shifts: GeoShifts;
+/** The company's one refusal setting, read from this slice (Ruling C). */
+export interface GeoSetting {
+  demoFix: DemoFix;
+  /** Refuse every outside or unplaced clock-in. Off by default: such a
+   * clock-in is recorded and flagged for review (Ruling A). */
+  refuseOutside: boolean;
 }
 
-export interface GeoSetting {
-  rules: GeoSiteRule[];
-  demoFix: DemoFix;
-  /** Ruling 12: refuse every outside or unplaced clock-in (off = record
-   * and flag for review, the default). */
-  refuseOutside: boolean;
+/** A manager's or HR's review of a flagged clock-in. */
+export interface GeoReview {
+  verdict: "looks-right" | "query";
+  by: string;
+  on: string;
 }
 
 /** An HR override of a flagged or outside clock-in, with its note. */
@@ -86,17 +76,16 @@ export interface ClockEvent {
   /** A wanted photo or place is missing, and why. */
   gaps: Gap[];
   gapReason: string | null;
-  /** The site rule that applied, when geofence was on. */
-  geoRule: GeoRule | null;
   geoOutcome: GeoOutcome | null;
-  /** Allowed although outside (the rule was reason or flag). */
+  /** Allowed although outside or unplaced: flagged for review. */
   geoFlagged: boolean;
+  review: GeoReview | null;
   override: GeoOverride | null;
   undone: boolean;
 }
 
 export type ClockDraft = Omit<ClockEvent, "id" | "queued" | "deviceTime" |
-  "undone" | "override">;
+  "undone" | "override" | "review">;
 
 export type PhotoAccess = "hr" | "hr-gm" | "hr-manager";
 
@@ -139,7 +128,8 @@ export type ClockAction =
   | { type: "clock-setting"; setting: ClockSetting }
   | { type: "clock-photo-view"; eventId: string; by: string; on: string }
   | { type: "geo-refuse"; on: boolean; by: string; when: string }
-  | { type: "geo-rule"; rule: GeoSiteRule; by: string; when: string }
+  | { type: "geo-review"; eventId: string; verdict: GeoReview["verdict"];
+    by: string; on: string }
   | { type: "geo-demo-fix"; demoFix: DemoFix }
   | { type: "geo-override"; eventId: string; note: string; by: string;
     on: string };
@@ -154,15 +144,7 @@ export const CLOCK_INITIAL: ClockSlice = {
   clockSetting: { mode: "photo+location", retentionDays: 90,
     access: "hr" },
   clockViews: [], clockSeq: 1,
-  clockGeo: { demoFix: "hq-inside", refuseOutside: false,
-    rules: [
-    { placeId: "hq-abu-dhabi", rule: "block", people: "all",
-      shifts: "all" },
-    { placeId: "br-khalidiya", rule: "reason", people: "branch",
-      shifts: "all" },
-    { placeId: "br-al-ain", rule: "flag", people: "all",
-      shifts: "all" },
-  ] } };
+  clockGeo: { demoFix: "hq-inside", refuseOutside: false } };
 
 export const minuteOf = (hhmm: string): number =>
   Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
@@ -198,7 +180,7 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
       }
       const ev: ClockEvent = { ...d, id: `clk-${s.clockSeq}`,
         queued: !s.clockOnline, deviceTime: !s.clockOnline, undone: false,
-        override: null };
+        override: null, review: null };
       return { ...s, clockSeq: s.clockSeq + 1,
         clockEvents: [ev, ...s.clockEvents],
         clockPaused: d.kind === "out" || d.kind === "in"
@@ -244,13 +226,10 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
         eventId: a.eventId, by: a.by, on: a.on }, ...s.clockViews] };
     case "geo-refuse":
       return { ...s, clockGeo: { ...s.clockGeo, refuseOutside: a.on } };
-    case "geo-rule": {
-      const i = s.clockGeo.rules.findIndex((r) =>
-        r.placeId === a.rule.placeId);
-      const rules = i < 0 ? [...s.clockGeo.rules, a.rule]
-        : s.clockGeo.rules.map((r, j) => j === i ? a.rule : r);
-      return { ...s, clockGeo: { ...s.clockGeo, rules } };
-    }
+    case "geo-review":
+      return { ...s, clockEvents: s.clockEvents.map((e) =>
+        e.id === a.eventId ? { ...e, review: { verdict: a.verdict,
+          by: a.by, on: a.on } } : e) };
     case "geo-demo-fix":
       return { ...s, clockGeo: { ...s.clockGeo, demoFix: a.demoFix } };
     case "geo-override": {

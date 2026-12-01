@@ -1,73 +1,53 @@
 import { describe, expect, it } from "vitest";
 import { clockPlaces } from "@payroll/demo-data";
-import { CLOCK_INITIAL, type GeoSiteRule } from "../../src/demo/clock-state";
+import { distanceBand } from "../../src/api/contract";
 import { demoFixToFix } from "../../src/clock/demo-fix";
-import {
-  checkAgainst,
-  ruleApplies,
-  shiftKindOf,
-  sitePlan,
-  type GeoWho,
-} from "../../src/clock/geo-rules";
+import { checkAgainst, geofence } from "../../src/clock/geo-rules";
 
 const places = clockPlaces();
-const rules = CLOCK_INITIAL.clockGeo.rules;
-const hqPerson: GeoWho = { homeBase: "hq", shift: "day" };
-const branchPerson: GeoWho = { homeBase: "branch", shift: "late-night" };
+const hq = places.find((p) => p.id === "hq-abu-dhabi")!;
 
-const rule = (p: Partial<GeoSiteRule>): GeoSiteRule => ({
-  placeId: "hq-abu-dhabi", rule: "block", people: "all", shifts: "all",
-  ...p });
-
-describe("geofence rules for one person", () => {
-  it("people by home base, shifts by the day", () => {
-    expect(ruleApplies(rule({ people: "hq" }), hqPerson)).toBe(true);
-    expect(ruleApplies(rule({ people: "branch" }), hqPerson)).toBe(false);
-    expect(ruleApplies(rule({ shifts: "day" }), branchPerson)).toBe(false);
-    expect(ruleApplies(rule({ shifts: "late-night" }), branchPerson))
-      .toBe(true);
+describe("checking a clock-in against the company's sites", () => {
+  it("head office at 180 m: outside head office, banded distance", () => {
+    const c = checkAgainst(demoFixToFix("hq-180m", places), places);
+    expect(c).toMatchObject({ placeId: "hq-abu-dhabi",
+      placeName: "Head office", outcome: "outside", accuracyM: 15,
+      distanceBand: distanceBand(hq.radiusM + 180) });
   });
 
-  it("a rest day has no shift, so only all-shift rules apply", () => {
-    const rest: GeoWho = { homeBase: "hq", shift: null };
-    expect(ruleApplies(rule({ shifts: "day" }), rest)).toBe(false);
-    expect(ruleApplies(rule({ shifts: "all" }), rest)).toBe(true);
+  it("inside a site: inside, no band", () => {
+    const c = checkAgainst(demoFixToFix("branch-inside", places), places);
+    expect(c).toMatchObject({ placeId: "br-khalidiya", outcome: "inside",
+      distanceBand: null });
   });
 
-  it("a shift starting from 11:00 is late-night; a rest day has none", () => {
-    expect(shiftKindOf(480, true)).toBe("day");
-    expect(shiftKindOf(660, true)).toBe("late-night");
-    expect(shiftKindOf(1320, true)).toBe("late-night");
-    expect(shiftKindOf(480, false)).toBeNull();
+  it("no reading: no-location, checked against the first site by id", () => {
+    const c = checkAgainst(demoFixToFix("denied", places), places);
+    expect(c?.outcome).toBe("no-location");
+    expect(c?.accuracyM).toBeNull();
+    expect(c?.placeId).toBe([...places].map((p) => p.id).sort()[0]);
+  });
+
+  it("no sites: no check at all", () => {
+    expect(checkAgainst(demoFixToFix("hq-inside", places), [])).toBeNull();
   });
 });
 
-describe("checking a clock-in against the applicable sites", () => {
-  it("head office staff at 180 m: outside head office, block rule", () => {
-    const plan = sitePlan(places, rules, hqPerson);
-    const c = checkAgainst(demoFixToFix("hq-180m", places), plan);
-    expect(c).toMatchObject({ placeId: "hq-abu-dhabi",
-      placeName: "Head office", rule: "block", outcome: "outside",
-      accuracyM: 15 });
-    expect(c?.placement).toEqual({ kind: "outside", distanceM: 180 });
+describe("the record of a reading with no accuracy allowance", () => {
+  it("inside the head office circle is at that site", () => {
+    const g = geofence(demoFixToFix("hq-inside", places), places);
+    expect(g).toMatchObject({ kind: "at", place: { id: "hq-abu-dhabi" } });
   });
 
-  it("branch staff inside Khalidiya: inside, the branch rule", () => {
-    const plan = sitePlan(places, rules, branchPerson);
-    const c = checkAgainst(demoFixToFix("branch-inside", places), plan);
-    expect(c).toMatchObject({ placeId: "br-khalidiya", rule: "reason",
-      outcome: "inside" });
+  it("180 m outside is away from the nearest site", () => {
+    const g = geofence(demoFixToFix("hq-180m", places), places);
+    expect(g).toMatchObject({ kind: "away",
+      nearest: { id: "hq-abu-dhabi" } });
   });
 
-  it("no reading gives outcome none for the nearest applicable site", () => {
-    const plan = sitePlan(places, rules, branchPerson);
-    const c = checkAgainst(demoFixToFix("denied", places), plan);
-    expect(c?.outcome).toBe("none");
-    expect(c?.accuracyM).toBeNull();
-  });
-
-  it("no applicable site gives no check at all", () => {
-    const plan = sitePlan(places, [], hqPerson);
-    expect(checkAgainst(demoFixToFix("hq-inside", places), plan)).toBeNull();
+  it("no reading or no site is unknown", () => {
+    expect(geofence(null, places)).toEqual({ kind: "unknown" });
+    expect(geofence({ lat: 1, lng: 1, accuracyM: 1 }, [])).toEqual(
+      { kind: "unknown" });
   });
 });

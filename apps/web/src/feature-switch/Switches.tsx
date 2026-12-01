@@ -52,6 +52,18 @@ export function Switches() {
                 onClick={() => flip(id, !on)}>
                 {pick(on ? W.on : W.off, lang)}
               </Button>
+              {id === "geofence" && (
+                <Button size="m" variant="secondary" disabled={!may}
+                  aria-pressed={state.clockGeo.refuseOutside}
+                  data-testid="geo-refuse"
+                  onClick={() => dispatch({ type: "geo-refuse",
+                    on: !state.clockGeo.refuseOutside,
+                    by: personFor(data, state.role),
+                    when: data.people.asOf })}>
+                  {pick(state.clockGeo.refuseOutside ? W.refuseOn
+                    : W.refuseOff, lang)}
+                </Button>
+              )}
               {last !== undefined && !last.undone && may && (
                 <Button size="m" variant="quiet"
                   onClick={() => dispatch({ type: "feature-switch-undo",

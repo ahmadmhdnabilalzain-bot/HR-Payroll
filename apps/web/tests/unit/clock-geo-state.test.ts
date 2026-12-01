@@ -20,7 +20,7 @@ const draft = (kind: ClockKind, minute: number): ClockDraft => ({
   employeeId: who, date, kind, minute, madeMs: 1000, via: "phone",
   placeId: null, placeName: null, away: false, awayReason: null,
   distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
-  gapReason: null, geoRule: null, geoOutcome: null, geoFlagged: false });
+  gapReason: null, geoOutcome: null, geoFlagged: false });
 
 const consent: ClockAction = { type: "clock-consent", employeeId: who,
   agreed: true, on: date, noticeVersion: 1 };
@@ -28,18 +28,9 @@ const consent: ClockAction = { type: "clock-consent", employeeId: who,
 const started = (): ClockSlice => run(CLOCK_INITIAL, consent);
 
 describe("clock geofence state", () => {
-  it("starts off with the three default rules", () => {
+  it("starts with one refusal setting, off, and the demo fix", () => {
     const g = CLOCK_INITIAL.clockGeo;
-    expect(g.rules.length).toBe(3);
-    expect(g.demoFix).toBe("hq-inside");
-    expect(g.rules).toEqual([
-      { placeId: "hq-abu-dhabi", rule: "block", people: "all",
-        shifts: "all" },
-      { placeId: "br-khalidiya", rule: "reason", people: "branch",
-        shifts: "all" },
-      { placeId: "br-al-ain", rule: "flag", people: "all",
-        shifts: "all" },
-    ]);
+    expect(g).toEqual({ demoFix: "hq-inside", refuseOutside: false });
   });
 
   it("the geofence switch is a feature switch: on and back off", () => {
@@ -52,15 +43,29 @@ describe("clock geofence state", () => {
     expect(off.featureOn.geofence).toBe(false);
   });
 
-  it("geo-rule replaces the rule for that placeId only", () => {
-    const s = run(CLOCK_INITIAL, { type: "geo-rule", by: "HR",
-      when: date, rule: { placeId: "br-al-ain", rule: "block",
-        people: "hq", shifts: "day" } });
-    expect(s.clockGeo.rules).toHaveLength(3);
-    expect(s.clockGeo.rules[2]).toEqual({ placeId: "br-al-ain",
-      rule: "block", people: "hq", shifts: "day" });
-    expect(s.clockGeo.rules[0]).toEqual(CLOCK_INITIAL.clockGeo.rules[0]);
-    expect(s.clockGeo.rules[1]).toEqual(CLOCK_INITIAL.clockGeo.rules[1]);
+  it("geo-refuse sets the one company setting, on and back off", () => {
+    const on = run(CLOCK_INITIAL, { type: "geo-refuse", on: true,
+      by: "HR", when: date });
+    expect(on.clockGeo.refuseOutside).toBe(true);
+    const off = run(on, { type: "geo-refuse", on: false, by: "HR",
+      when: date });
+    expect(off.clockGeo.refuseOutside).toBe(false);
+  });
+
+  it("geo-review sets the verdict on that event only", () => {
+    const s = run(started(), { type: "clock-event",
+      draft: draft("in", 480) }, { type: "clock-event",
+      draft: draft("out", 1000) });
+    const [out, inn] = [s.clockEvents[0]!, s.clockEvents[1]!];
+    const r = run(s, { type: "geo-review", eventId: out.id,
+      verdict: "query", by: "Manager", on: date });
+    expect(r.clockEvents[0]!.review).toEqual({ verdict: "query",
+      by: "Manager", on: date });
+    expect(r.clockEvents[1]!.id).toBe(inn.id);
+    expect(r.clockEvents[1]!.review).toBeNull();
+    const again = run(r, { type: "geo-review", eventId: out.id,
+      verdict: "looks-right", by: "Manager", on: date });
+    expect(again.clockEvents[0]!.review?.verdict).toBe("looks-right");
   });
 
   it("geo-demo-fix sets the demo fix", () => {
@@ -103,7 +108,7 @@ describe("clock geofence state", () => {
       draft: draft("in", 480) });
     const e = s.clockEvents[0]!;
     expect(s.clockGeo.refuseOutside).toBe(false);
-    expect(e.geoRule).toBeNull();
+    expect(e.review).toBeNull();
     expect(e.geoOutcome).toBeNull();
     expect(e.geoFlagged).toBe(false);
     expect(e.override).toBeNull();
