@@ -6,7 +6,7 @@ import type { Area } from "../nav/types";
  * HR only; IT never sees it.
  */
 export const AREAS: readonly Area[] = [
-  { id: "hireplus.verifylink.orders", section: "people", group: "people",
+  { id: "hireplus.verifylink.orders", section: "people", group: "hiring",
     label: { en: "Background check orders", ar: "طلبات التحقق من الخلفية" },
     status: "live", archetype: "custom", roles: ["hr"], noIt: true,
     route: { section: "verify-orders" },

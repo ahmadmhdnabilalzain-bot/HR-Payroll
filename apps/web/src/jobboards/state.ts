@@ -1,5 +1,6 @@
 import type { Fils } from "@payroll/engine";
 import { fils } from "@payroll/engine";
+import { hireplusOn } from "../hireplus/mirror";
 import type { MovesSlice } from "../demo/moves-state";
 import { reduceRec, type RecSlice } from "../demo/recruiting-state";
 import type { Role } from "../demo/state";
@@ -7,6 +8,7 @@ import { applicantOf, arrivalCount, connectorById, connectorIndex,
   sourceOf, type JbFail } from "./connectors";
 import { latestStep, movedOn, receivedBatches, statusOf }
   from "./log";
+import { BOARD_WORD } from "./words";
 
 /**
  * Job-board steps for one open position on one Demo connector: an
@@ -73,6 +75,7 @@ function undoable(log: JbEntry[], of: number): JbEntry | null {
 
 export function reduceJb<S extends JbSlice & RecSlice & MovesSlice>(s: S,
   a: JbAction): S {
+  if (!hireplusOn("boards")) return s;
   if (a.role !== "hr") return s;
   const op = a.op;
   if (op.kind === "undo") return undoStep(s, a, op.of);
@@ -92,8 +95,8 @@ export function reduceJb<S extends JbSlice & RecSlice & MovesSlice>(s: S,
         on: a.on, op: { kind: "cand-add", reqKey: op.reqKey,
           name: who.name, nationality: "OT", email: who.email,
           phone: who.phone, source: sourceOf(conn), cvFile: "",
-          expectation: fils(0n), note: "Applied through a Demo " +
-            "connector.", referrerId: null } });
+          expectation: fils(0n), note: BOARD_WORD.note.en,
+          referrerId: null } });
     }
   }
   return { ...next, jbLog: [...s.jbLog, entry], nextJb: s.nextJb + 1 };

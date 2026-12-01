@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
+import { mirrorHireplus } from "../../src/hireplus/mirror";
+import { HIREPLUS_INITIAL, reduceHirePlus }
+  from "../../src/hireplus/state";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import type { RecOp } from "../../src/demo/recruiting-state";
 import { INITIAL, reduce, type DemoState, type Role }
@@ -37,6 +40,11 @@ const book = (link: string): RecOp => ({ kind: "interview-book",
   notify: true });
 const ivOf = (s: DemoState) => intViews(d, s).find((i) => i.id === "rint-1")!;
 const addDays = (iso: string, n: number): string => d.hiring.addDays(iso, n);
+
+// The video switch is off by default. HR turns it on for these tests.
+mirrorHireplus(reduceHirePlus(HIREPLUS_INITIAL, { type: "hireplus-switch",
+  feature: "video", on: true, by: "emp-001", role: "hr", at: "2026-12-01" })
+  .hireOn);
 
 describe("the connector link", () => {
   it("is the same link for the same interview, on a host that is not real",

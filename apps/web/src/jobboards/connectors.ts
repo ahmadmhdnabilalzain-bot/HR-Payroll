@@ -1,6 +1,7 @@
 import type { JobPost } from "../demo/recruiting-state";
+import type { Lang } from "../i18n/types";
 import { DEMO_BOARD, type FailCode } from "../postings/boards";
-import { CONN, type Pair } from "./words";
+import { BOARD_WORD, CONN, pick, type Pair } from "./words";
 
 /**
  * The job-board connectors: four labelled Demo connectors. Each one is
@@ -61,7 +62,23 @@ export const connectorIndex = (id: string): number =>
 export const sourceOf = (c: Connector): string =>
   `Job board: ${c.name.en}`;
 
-/** Fictional applicants only. Names are from this fixed list. */
+/** The source word as a reader sees it. English is the stored value;
+ * Arabic reads the same board's Arabic name. */
+export function sourceText(stored: string, lang: Lang): string {
+  const hit = CONNECTORS.find((c) => sourceOf(c) === stored);
+  if (lang === "en" || hit === undefined) return stored;
+  return `${pick(BOARD_WORD.source, lang)}: ${hit.name[lang]}`;
+}
+
+/** The applicant note as a reader sees it (stored in English). */
+export const noteText = (stored: string, lang: Lang): string =>
+  stored === BOARD_WORD.note.en ? pick(BOARD_WORD.note, lang) : stored;
+
+/**
+ * Fictional English sample names. They are candidate names: the record
+ * holds one name and it shows as stored in every language, like any
+ * other candidate's name, so no Arabic form is kept for them.
+ */
 export const APPLICANTS: readonly string[] = ["Demo applicant Noor",
   "Demo applicant Samir", "Demo applicant Hala", "Demo applicant Karim",
   "Demo applicant Mona", "Demo applicant Tariq", "Demo applicant Reem",

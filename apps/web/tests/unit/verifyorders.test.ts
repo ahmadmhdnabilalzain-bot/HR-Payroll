@@ -6,15 +6,31 @@ import { daysBefore, dayDiff, foldOrders, isRealDate, PROVIDER_NAME,
 import { reduceVerifyLink, VERIFYLINK_INITIAL, type VerifyLinkAction }
   from "../../src/verifyorders/state";
 import type { Role } from "../../src/demo/state";
+import { HIREPLUS_OFF, mirrorHireplus } from "../../src/hireplus/mirror";
+import { HIREPLUS_INITIAL, reduceHirePlus }
+  from "../../src/hireplus/state";
 
 const D = "2026-12-01";
 const hr = (on = D): Stamp => ({ by: "emp-001", role: "hr", on });
 const subject = { kind: "candidate" as const, id: "cand-001" };
 const ALL = ["identity", "employment", "education"] as const;
 
+// The order log is gated by the hiring switch, which is off by default.
+// Turn it on (as HR would) before any test or fixture runs.
+mirrorHireplus(reduceHirePlus(HIREPLUS_INITIAL, { type: "hireplus-switch",
+  feature: "verifylink", on: true, by: "emp-001", role: "hr", at: D })
+  .hireOn);
+
+/** Returns the value, or throws a clear error when it is missing. */
+function must<T>(v: T | undefined, why: string): T {
+  if (v === undefined) throw new Error(`expected ${why}`);
+  return v;
+}
+
 type S = typeof VERIFYLINK_INITIAL;
 const run = (s: S, a: VerifyLinkAction): S => reduceVerifyLink(s, a);
-const orderOf = (s: S) => foldOrders(s.verifyLinkLog).orders[0];
+const orderOf = (s: S) =>
+  must(foldOrders(s.verifyLinkLog).orders[0], "a verify order");
 
 /** An order with consent, all three checks, every document received. */
 function readyToSend(): { s: S; id: string } {
@@ -281,5 +297,17 @@ describe("audit", () => {
     verifyLinkAudit(a, c as never);
     expect(lines[0]?.action).toBe("people.verifylink-consent");
     expect(lines[0]?.summary).not.toContain("Written");
+  });
+});
+
+describe("the hiring switch gates the reducer", () => {
+  it("changes nothing while the switch is off", () => {
+    mirrorHireplus({ ...HIREPLUS_OFF });
+    try {
+      expect(run(VERIFYLINK_INITIAL, { type: "verifyorders-open", subject,
+        st: hr() })).toBe(VERIFYLINK_INITIAL);
+    } finally {
+      mirrorHireplus({ ...HIREPLUS_OFF, verifylink: true });
+    }
   });
 });

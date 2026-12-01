@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { Button } from "../ui/Button";
 import { Guide, PageHead, StatusPill } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
-import { PROVIDER_NAME, statusOf, subjectKey, type Subject }
+import { statusOf, subjectKey, type Subject }
   from "./model";
 import { TONE, type V } from "./view";
 
@@ -67,7 +67,7 @@ export function OrdersList({ v }: { v: V }) {
   return (
     <div className={tp.page}>
       <PageHead title={say("title")} lede={say("lede")}
-        meta={<span>{say("provider", { name: PROVIDER_NAME })}</span>} />
+        meta={<span>{say("provider", { name: say("providerName") })}</span>} />
       {v.orders.length === 0 ? (
         <Guide title={say("list.noneTitle")} why={say("list.noneWhy")}
           steps={[say("list.step1"), say("list.step2"),

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { fils } from "@payroll/engine";
+import { mirrorHireplus } from "../../src/hireplus/mirror";
+import { HIREPLUS_INITIAL, reduceHirePlus }
+  from "../../src/hireplus/state";
 import { maySee, mayAct } from "../../src/jobboards/access";
 import { jobBoardAudit } from "../../src/jobboards/audit";
 import {
@@ -49,6 +52,11 @@ const publish = (id = PN, outcome: JbOp = { kind: "publish", reqKey: REQ,
   connectorId: id, outcome: { ok: true } }) => act(outcome);
 const ok = (id = PN) => publish(id);
 const status = (s: Slice, id = PN) => statusOf(s.jbLog, REQ, id).status;
+
+// The job boards switch is off by default. HR turns it on for these tests.
+mirrorHireplus(reduceHirePlus(HIREPLUS_INITIAL, { type: "hireplus-switch",
+  feature: "boards", on: true, by: "emp-001", role: "hr", at: "2026-12-01" })
+  .hireOn);
 
 describe("connector registry", () => {
   it("has exactly four connectors with the exact names", () => {

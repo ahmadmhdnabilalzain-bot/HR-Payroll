@@ -7,7 +7,7 @@ import type { Area } from "../nav/types";
  * reads; nobody else is listed.
  */
 export const AREAS: readonly Area[] = [
-  { id: "hireplus.stages.editor", section: "people", group: "people",
+  { id: "hireplus.stages.editor", section: "people", group: "hiring",
     label: { en: "Hiring stages", ar: "مراحل التوظيف" }, status: "live",
     archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "hire-stages" },

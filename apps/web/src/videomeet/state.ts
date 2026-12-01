@@ -1,3 +1,4 @@
+import { hireplusOn } from "../hireplus/mirror";
 import type { Role } from "../demo/state";
 import type { ReminderKey } from "./reminders";
 
@@ -42,6 +43,7 @@ export function liveVideo(s: Pick<VideoSlice, "videoLog">): VideoEntry[] {
 }
 
 export function reduceVideo<S extends VideoSlice>(s: S, a: VideoAction): S {
+  if (!hireplusOn("video")) return s;
   if (a.role !== "hr") return s;
   const op = a.op;
   const live = liveVideo(s);

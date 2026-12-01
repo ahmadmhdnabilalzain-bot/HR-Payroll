@@ -167,6 +167,14 @@ export const FAIL: Record<JbFail, Pair> = {
     ar: "تاريخ الإغلاق أقل من 7 أيام" },
 };
 
+/** The stored board source and applicant note, with their Arabic. The
+ * stored English stays the same; the screens show the words here. */
+export const BOARD_WORD = {
+  source: { en: "Job board", ar: "لوحة وظائف" },
+  note: { en: "Applied through a Demo connector.",
+    ar: "تقدّم عبر موصل تجريبي." },
+} as const satisfies Record<string, Pair>;
+
 /** The status word for a board's state. */
 export const STATUS_KEY = { "not-published": "notPublished",
   published: "published", closed: "closed", refused: "refused" } as const;

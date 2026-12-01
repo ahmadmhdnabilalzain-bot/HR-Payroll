@@ -1,4 +1,5 @@
 import { fils } from "@payroll/engine";
+import { hireplusOn } from "../hireplus/mirror";
 import { reduceRec, type RecAction } from "../demo/recruiting-state";
 import type { DemoState, Role } from "../demo/state";
 import { interestsOf, liveEntries, settingNow } from "./log";
@@ -110,6 +111,7 @@ function undo(s: DemoState, a: InternalAction, r: Undo): DemoState {
 }
 
 export function reduceInternal(s: DemoState, a: InternalAction): DemoState {
+  if (!hireplusOn("internal")) return s;
   if (s.readOnly) return s;
   const r = a.request;
   switch (r.kind) {

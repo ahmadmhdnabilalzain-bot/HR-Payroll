@@ -79,11 +79,25 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   // answers "not on for your company" itself (spec 2.7 rule 4).
   const seat = { ...asSeat(role), hidden: [] as readonly string[] };
   if (best.length > 0) return best.some((a) => roleAllows(a, seat));
-  const front = UNLISTED[r.section];
+  const front = UNLISTED[r.section] ?? HIRE_FRONTS[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);
   return a !== undefined && roleAllows(a, role);
 }
+
+/**
+ * The bare front of each hiring extra's section (`#/hire-stages`, and
+ * so on). Their areas have one-part routes, which the longest-prefix
+ * match above skips, so the front is checked against its own area here.
+ * Without this a refused seat would open the page by typing the URL.
+ */
+const HIRE_FRONTS: Partial<Record<string, string>> = {
+  "hire-stages": "hireplus.stages.editor",
+  "internal-jobs": "hireplus.internal.board",
+  "job-boards": "hireplus.boards.list",
+  "verify-orders": "hireplus.verifylink.orders",
+  "hire-extras": "hireplus.setup",
+};
 
 /**
  * True when one of the grants opens this path (the longest area route

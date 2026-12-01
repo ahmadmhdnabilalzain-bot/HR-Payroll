@@ -1,3 +1,4 @@
+import { hireplusOn } from "../hireplus/mirror";
 import type { Role } from "../demo/state";
 import { applyOp, canUndo, placesOf, setsOf, type StageEntry,
   type StageOp } from "./model";
@@ -24,6 +25,7 @@ export const STAGES_TYPES = { "stages-edit": true, "stages-undo": true } as
 
 export function reduceStages<S extends StagesSlice>(s: S,
   a: StagesAction): S {
+  if (!hireplusOn("stages")) return s;
   if (a.role !== "hr") return s;
   if (a.type === "stages-undo") {
     const e = s.stageLog.find((x) => x.id === a.id);

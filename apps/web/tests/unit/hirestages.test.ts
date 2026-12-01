@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Role } from "../../src/demo/state";
+import { mirrorHireplus } from "../../src/hireplus/mirror";
+import { HIREPLUS_INITIAL, reduceHirePlus }
+  from "../../src/hireplus/state";
 import { mayShowColumns, stageSeat } from "../../src/hirestages/access";
 import {
   MAX_STAGES,
@@ -37,6 +40,11 @@ const started = (): StagesSlice => edit(STAGES_INITIAL,
 const names = (s: StagesSlice): string[] =>
   (setsOf(s.stageLog)[KEY] ?? []).map((x) => x.label.en);
 const pair = (en: string, ar: string): Pair => ({ en, ar });
+
+// The stages switch is off by default. HR turns it on for these tests.
+mirrorHireplus(reduceHirePlus(HIREPLUS_INITIAL, { type: "hireplus-switch",
+  feature: "stages", on: true, by: "emp-001", role: "hr", at: "2026-12-01" })
+  .hireOn);
 
 describe("custom hiring stages: the set", () => {
   it("starts from the five defaults, once", () => {

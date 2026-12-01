@@ -4,7 +4,7 @@ import { Button } from "../ui/Button";
 import { PageHead, StatusPill } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { allReceived, CHECK_IDS, daysBefore, DOC_STEPS, lastStep,
-  PROVIDER_NAME, READY_AFTER_DAYS, statusOf, type CheckId, type DocRow,
+  READY_AFTER_DAYS, statusOf, type CheckId, type DocRow,
   type DocStep, type Order } from "./model";
 import { TONE, type V } from "./view";
 
@@ -136,7 +136,7 @@ export function OrderPage({ v, id }: { v: V; id: string }) {
       <PageHead title={v.name(o.subject)} lede={say("order.lede")}
         back={back} badge={<StatusPill tone={TONE[st]}>
           {say(`status.${st}`)}</StatusPill>}
-        meta={<span>{say("provider", { name: PROVIDER_NAME })}
+        meta={<span>{say("provider", { name: say("providerName") })}
           {" · "}{say("order.opened", { name: v.who(o.opened.by),
             date: v.day(o.opened.on) })}</span>} />
       <section aria-label={say("consent.title")}>

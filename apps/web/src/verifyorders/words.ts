@@ -16,6 +16,8 @@ export const WORDS = {
   "طلبات لمرشح أو موظف جديد من المزوّد التجريبي. لا يراها إلا الموارد " +
     "البشرية."],
   "provider": ["Provider: {name}", "المزوّد: {name}"],
+  "providerName": ["Demo provider (Demo connector)",
+    "المزوّد التجريبي (موصل تجريبي)"],
   "list.start": ["Start an order", "ابدأ طلباً"],
   "list.subject": ["Candidate or new joiner", "مرشح أو موظف جديد"],
   "list.pick": ["Choose a person", "اختر شخصاً"],

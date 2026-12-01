@@ -1,3 +1,4 @@
+import { Outside } from "../shell/Outside";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
@@ -17,6 +18,7 @@ import { FEATURE, pick, W } from "./words";
 export function HirePlusSwitches() {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
+  if (state.role !== "hr" && state.role !== "gm") return <Outside />;
   const may = (state.role === "hr" || state.role === "gm") &&
     !state.readOnly;
   const flip = (feature: (typeof HIREPLUS_IDS)[number], on: boolean) =>

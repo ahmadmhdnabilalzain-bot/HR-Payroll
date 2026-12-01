@@ -1,5 +1,8 @@
 import { addDays } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
+import { mirrorHireplus } from "../../src/hireplus/mirror";
+import { HIREPLUS_INITIAL, reduceHirePlus }
+  from "../../src/hireplus/state";
 import {
   isCurrent,
   maySee,
@@ -50,6 +53,11 @@ const person = (over: Partial<Person> = {}): Person => ({
   email: "layla@zarqan.example", status: "active", nationality: "AE",
   ...over,
 } as unknown as Person);
+
+// The internal board's switch is off by default. HR turns it on here.
+mirrorHireplus(reduceHirePlus(HIREPLUS_INITIAL, { type: "hireplus-switch",
+  feature: "internal", on: true, by: "emp-001", role: "hr", at: "2026-12-01" })
+  .hireOn);
 
 describe("the internal window", () => {
   it("closes on the sign-off date plus the days", () => {

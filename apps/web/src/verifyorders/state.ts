@@ -1,3 +1,4 @@
+import { hireplusOn } from "../hireplus/mirror";
 import type { Role } from "../demo/state";
 import { applyEvent, foldOrders, liveOf, type CheckId, type DocStep,
   type Op, type OrderEvent, type Stamp, type Subject } from "./model";
@@ -56,6 +57,7 @@ function opOf(a: Exclude<VerifyLinkAction, { type: "verifyorders-undo" }>)
 
 export function reduceVerifyLink<S extends VerifyLinkSlice>(s: S,
   a: VerifyLinkAction): S {
+  if (!hireplusOn("verifylink")) return s;
   if (a.st.role !== "hr") return s;
   const seq = s.verifyLinkNext;
   const log = s.verifyLinkLog;
