@@ -9,7 +9,7 @@ export default {
     "entities",
   ],
   reducers: [
-    "ent-view", "ent-active", "ent-rate-add", "ent-rate-void",
+    "ent-view", "ent-scope", "ent-active", "ent-rate-add", "ent-rate-void",
     "ent-profile-save", "ent-move", "ent-pay-set", "ent-pay-post",
     "ent-recharge",
   ],

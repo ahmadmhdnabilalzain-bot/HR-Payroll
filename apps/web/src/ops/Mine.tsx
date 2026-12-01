@@ -1,6 +1,8 @@
 import { useId, useState } from "react";
+import { featureOn } from "../feature-switch/mirror";
 import type { ScheduleCellRow } from "../demo/data/time-types";
 import { hrefOf } from "../demo/route";
+import { TASKS as PROJECT_TASKS } from "../projects/seed";
 import { useLocale } from "../i18n/LocaleProvider";
 import { LinkItem } from "../ui/RowLink";
 import { useDemo } from "../demo/state";
@@ -30,6 +32,7 @@ import {
 } from "./parts";
 import { swapLine } from "./Schedules";
 import { DoneButton, TaskSheet } from "./TaskParts";
+import { withProjectTasks } from "./project-tasks";
 import s from "./ops.module.css";
 
 /** Ask to swap a shift with a colleague: it goes to your manager. */
@@ -226,7 +229,8 @@ export function MyTasks(p: { rest: string[] }) {
   const t = useTimeData();
   const who = useWho();
   const { state } = useDemo();
-  const rows = tasksOf(t, state, new Set([who.me]));
+  const rows = withProjectTasks(tasksOf(t, state, new Set([who.me])),
+    PROJECT_TASKS, state, who.me, t.asOf, featureOn("projects"));
   return (
     <>
       <FilterList title={tr("swOkrOps.opsMineTasks")}

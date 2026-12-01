@@ -32,6 +32,7 @@ export const EN: Record<string, string> = {
   "bld.fig.peak": "peak occupancy",
   "bld.fig.kwh": "energy",
   "bld.fig.per": "kWh per occupant-day",
+  "bld.unit.kwh": "kWh",
   "bld.propHead": "Proposals",
   "bld.propLabel": "Zones used under the setting",
   "bld.propose": "{zone} is used under {pct}% of its seats on {days}: " +
@@ -123,6 +124,7 @@ export const AR: Record<string, string> = {
   "bld.fig.peak": "ذروة الإشغال",
   "bld.fig.kwh": "الطاقة",
   "bld.fig.per": "ك.و.س لكل يوم-شاغل",
+  "bld.unit.kwh": "ك.و.س",
   "bld.propHead": "مقترحات",
   "bld.propLabel": "مناطق استخدامها دون الإعداد",
   "bld.propose": "تُستخدم {zone} بأقل من {pct}% من مقاعدها في {days}: " +

@@ -61,10 +61,6 @@ export const ALLOW: readonly Allow[] = [
     why: "Leaver notes are private to the leaver's chain and HR; a seat " +
       "outside them is shown none, by design." },
   // Pages that start empty and are filled by an action on screen.
-  { key: "#/books/recurring",
-    seats: ["hr", "gm", "finance_officer", "accountant"],
-    why: "No recurring journal template is saved before the first one " +
-      "is made on screen (24dm); the page says so and offers New." },
   { key: "#/intel/merge", seats: ["hr"],
     why: "Structure sandbox drafts are made by the user; none is saved " +
       "before the first what-if." },

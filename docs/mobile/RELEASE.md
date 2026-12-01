@@ -109,18 +109,41 @@ Google Play, are coming." (LEDGER 24cz.)
 
 ## 8. What is verified here, and what is not
 
-Verified in this repository:
+Verified in this repository (controller session, 1 December 2026):
 
-- The web export builds (`pnpm --filter @payroll/mobile export:web`).
-- Unit tests and the smoke script pass.
-- Type checks pass.
+- Unit tests: 17 files, 116 tests pass (`pnpm --filter @payroll/mobile test`).
+  The smoke checks pass: app.json and eas.json parse, bundle ids are
+  still placeholders, no direct clock reads, source lines at most 80.
+- Type checks pass for the whole workspace (`pnpm -r typecheck`) and
+  for the mobile app on its own.
+- The web export builds (`npx expo export --platform web`).
+- Six web screenshots, taken from that export at 390 x 844 with device
+  scale 2, are in `docs/mobile/screens/`: sign-in, home, clock-in,
+  payslip detail, leave, and manager approvals. They are JPEG files,
+  each under 300 KB. Run `node scripts/screens.mjs` to retake them.
+- An Arabic home screen renders right to left in the web build. The
+  tab bar, tile grid and areas list follow the reading direction.
+- The web app and the live site's build command are unaffected: the
+  mobile app is not a dependency of `@payroll/web`. See the build proof
+  in docs/verification/claude-c6-mobile-app-2026-12-01.md.
 
 Not verified:
 
 - No iOS simulator, Android emulator or real device was available.
+  Every screenshot is a web render, not a device screen.
 - Face ID, fingerprint and notification prompts are untested on
   hardware.
 - Store builds with `eas build` have not been run.
+- The Arabic strings are marked "needs native review" in
+  `src/i18n/ar*.ts`. A native speaker should read them before submission.
 
-A real-device pass on at least one iPhone and one Android phone is still
-needed before submitting.
+## 9. Known gaps before submission
+
+- Sign-off wording: `approvals.approve`, `approvals.approving` and
+  `approvals.approved` still exist as unused keys. Remove them.
+- Papers have no chevron, because no paper detail screen exists yet.
+- Documents to sign show no date, because the view has no date field.
+- Demo data repeats the role in the sign-in list (for example "HR
+  manager · HR manager"). Fix the demo data, not the screen.
+- Shift names and some person names come from the English demo data
+  even in Arabic. Translate them in the demo data before a store build.

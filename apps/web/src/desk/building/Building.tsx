@@ -35,8 +35,9 @@ export function Building(_p: { rest: string[] }) {
   const quiet = pic.rows.filter((r) => r.state !== null);
   const stat = (id: "zones" | "days" | "kwh" | "proposals",
     value: number) => [say(`bld.s.${id}`), (
-    <>{value} <WhyButton say={say} what={say(`bld.s.${id}`)}
-      onOpen={() => setWhy({ kind: "stat", id })} /></>)] as const;
+    <>{id === "kwh" ? <KwhFig value={value} say={say} /> : value}{" "}
+      <WhyButton say={say} what={say(`bld.s.${id}`)}
+        onOpen={() => setWhy({ kind: "stat", id })} /></>)] as const;
   return (
     <Page id="building" title={say("bld.title")} lede={say("bld.lede")}
       state={open.length > 0
@@ -97,6 +98,13 @@ function Cell(p: { r: ZoneRow; fig: Fig; say: Say; onWhy(w: Why): void;
   );
 }
 
+/** An energy figure with its unit after it: "kWh", or "ك.و.س" in Arabic. */
+function KwhFig(p: { value: number; say: Say }) {
+  return (
+    <>{p.value} <span data-unit="kWh">{p.say("bld.unit.kwh")}</span></>
+  );
+}
+
 function ZoneTable(p: { pic: Picture; say: Say; onWhy(w: Why): void }) {
   const { say, onWhy } = p;
   return (
@@ -115,7 +123,7 @@ function ZoneTable(p: { pic: Picture; say: Say; onWhy(w: Why): void }) {
               <Cell r={r} fig="peak" say={say} onWhy={onWhy}>
                 {r.peak}</Cell>
               <Cell r={r} fig="kwh" say={say} onWhy={onWhy}>
-                {r.kwh}</Cell>
+                <KwhFig value={r.kwh} say={say} /></Cell>
               <Cell r={r} fig="per" say={say} onWhy={onWhy}>
                 {r.perOccTenths === null ? "-"
                   : tenths(r.perOccTenths)}</Cell>

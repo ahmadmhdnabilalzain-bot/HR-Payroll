@@ -3,25 +3,27 @@ import type { HomeJob, JobId } from "../core/views";
 import { space } from "../theme/tokens";
 import { JobTile } from "./JobTile";
 
-const chunk2 = <T,>(xs: readonly T[]): T[][] => {
+const chunk3 = <T,>(xs: readonly T[]): T[][] => {
   const out: T[][] = [];
-  for (let i = 0; i < xs.length; i += 2) out.push(xs.slice(i, i + 2));
+  for (let i = 0; i < xs.length; i += 3) out.push(xs.slice(i, i + 3));
   return out;
 };
 
-/** The jobs in 2 columns (the phone everyday-jobs grid). */
+/** The everyday jobs in 3 equal columns (a short last row keeps widths). */
 export function JobGrid(p: { jobs: readonly HomeJob[];
   onOpen: (job: JobId) => void }) {
   return (
     <View style={{ gap: space.s3 }}>
-      {chunk2(p.jobs).map((pair) => (
-        <View key={pair[0]?.id} style={{ flexDirection: "row",
+      {chunk3(p.jobs).map((row) => (
+        <View key={row[0]?.id} style={{ flexDirection: "row",
           gap: space.s3 }}>
-          {pair.map((j) => (
+          {row.map((j) => (
             <JobTile key={j.id} job={j.id} badge={j.badge}
               onPress={() => p.onOpen(j.id)} />
           ))}
-          {pair.length === 1 ? <View style={{ flex: 1 }} /> : null}
+          {Array.from({ length: 3 - row.length }, (_, i) => (
+            <View key={`pad-${i}`} style={{ flex: 1 }} />
+          ))}
         </View>
       ))}
     </View>

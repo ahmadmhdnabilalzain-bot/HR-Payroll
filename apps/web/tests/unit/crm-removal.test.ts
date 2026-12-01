@@ -100,7 +100,7 @@ const REGISTRATION = new RegExp("(/crm\\b|\\bcrm[-._]|[-._\"']crm\\b|" +
 /** Files the test suite writes itself (leak-route lists, golden text):
  * the removal kit regenerates them (LEAK_ROUTES_WRITE=1, the golden
  * spec), so they are one registration, not one per file. */
-const GENERATED = /^apps\/web\/e2e\/(leak-routes\.[dt]\/|golden\/)/;
+const GENERATED = /^apps\/web\/e2e\/(leak-routes\.[dst]\/|golden\/)/;
 
 function mentions(): string[] {
   const roots = ["apps/web/src", "apps/web/tests", "apps/web/e2e",
@@ -149,7 +149,7 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "apps/web/scripts/e2e-shards.mjs": "the crm e2e spec in a shard",
   "apps/web/e2e/shards.d/sales.json": "the sales group's shard list " +
     "(deleted whole by the kit)",
-  // Generated lists (e2e/leak-routes.d and .t, e2e/golden) are not listed
+  // Generated lists (e2e/leak-routes.d, .s and .t, e2e/golden) are not listed
   // here: the kit regenerates them (LEAK_ROUTES_WRITE=1, golden spec).
   // Web tests that list every module, area, action or state slice.
   "apps/web/tests/unit/boundaries.test.ts": "allows @payroll/engine/crm",

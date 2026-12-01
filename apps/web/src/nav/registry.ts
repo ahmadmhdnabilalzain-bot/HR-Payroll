@@ -1,6 +1,7 @@
 import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
+import { featureAreaOn } from "../feature-switch/mirror";
 import { moduleOn } from "../intel/modules";
 import { moduleOnById } from "../intel/people/flag";
 import { talentAreaOn } from "../talentx/switch/mirror";
@@ -49,6 +50,15 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  * front page). Other sections (People, Time, Home) check the person
  * themselves, so an unnamed path there is left to the view.
  */
+/**
+ * The sections of the switched feature modules (projects, forecast and
+ * demo connectors). A section root's role rule also refuses its own
+ * sub-pages by URL for the seats it excludes; other sections keep their
+ * existing rules, so no other page's access moves.
+ */
+const NEW_FEATURE_SECTIONS: readonly string[] = ["projects", "forecast",
+  "demo-connectors"];
+
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
   me: "me.profile", intel: "intel.whatif",
@@ -79,6 +89,16 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   // answers "not on for your company" itself (spec 2.7 rule 4).
   const seat = { ...asSeat(role), hidden: [] as readonly string[] };
   if (best.length > 0) return best.some((a) => roleAllows(a, seat));
+  // A section root whose one area has a one-segment route (for example
+  // #/forecast): the area's role rule decides, so a seat it excludes is
+  // refused by URL and not only by the view.
+  const root = ALL_AREAS.filter((a) => a.status === "live" &&
+    typeof a.route !== "function" &&
+    NEW_FEATURE_SECTIONS.includes(a.route.section) &&
+    keyOf(a.route).length >= 1 &&
+    keyOf(a.route).length <= path.length &&
+    keyOf(a.route).every((x, i) => path[i] === x));
+  if (root.length > 0) return root.some((a) => roleAllows(a, seat));
   const front = UNLISTED[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);
@@ -132,6 +152,7 @@ export function isReachable(a: Area, role: Viewer): boolean {
   if (!areaOn(a.id)) return false;
   if (!talentAreaOn(a.id)) return false;
   if (!b3AreaOn(a.id)) return false;
+  if (!featureAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

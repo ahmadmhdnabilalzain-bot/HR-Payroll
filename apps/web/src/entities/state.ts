@@ -24,6 +24,8 @@ import {
  */
 export type EntitiesAction =
   | { type: "ent-view"; on: boolean; by: string }
+  | { type: "ent-scope"; seat: string; entityId: string | null;
+    by: string }
   | { type: "ent-active"; id: string }
   | { type: "ent-rate-add"; ccy: string; date: string; rate: string;
     source: string; by: string; on: string }
@@ -40,14 +42,48 @@ export type EntitiesAction =
     on: string }
   | { type: "ent-recharge"; input: RechargeInput; by: string; on: string };
 
-export const ENTITIES_ACTIONS = ["ent-view", "ent-active", "ent-rate-add",
+export const ENTITIES_ACTIONS = ["ent-view", "ent-scope", "ent-active",
+  "ent-rate-add",
   "ent-rate-void", "ent-profile-save", "ent-move", "ent-pay-set",
   "ent-pay-post", "ent-recharge"] as const;
 
 export const ENTITIES_INITIAL: EntitiesSlice = { entities: {
   groupView: false, active: MAIN_ENTITY, rates: [], voids: [],
   moves: [], recharges: [], posts: [], payChanges: [], edits: [],
-  seq: SAMPLE_RATES.length + 1 } };
+  scopes: {}, seq: SAMPLE_RATES.length + 1 } };
+
+/** The seats a Group-view limit can be set on: the money seats. HR and
+ * the General manager are the office and always see the whole group. */
+export const SCOPED_SEATS = ["finance_officer", "accountant"] as const;
+export const isScopedSeat = (seat: string): boolean =>
+  (SCOPED_SEATS as readonly string[]).includes(seat);
+
+/** The one entity a seat is limited to, or null when it sees the group. */
+export function scopeOf(s: { role: string; seatGrants: readonly string[];
+  entities: { scopes: Record<string, string> } }): string | null {
+  if (s.role === "hr" || s.role === "gm") return null;
+  for (const seat of SCOPED_SEATS) {
+    const e = s.entities.scopes[seat];
+    if (e !== undefined && s.seatGrants.includes(seat)) return e;
+  }
+  return null;
+}
+
+/** True when an action would reach outside the viewer's entity. */
+function outsideScope(scope: string, a: EntitiesAction): boolean {
+  switch (a.type) {
+    case "ent-active": return a.id !== scope;
+    case "ent-profile-save": return a.entityId !== scope;
+    case "ent-pay-post": return a.entityId !== scope;
+    case "ent-pay-set": {
+      const g = GROUP_EMPLOYEES.find((x) => x.id === a.personId);
+      return (g?.entityId ?? MAIN_ENTITY) !== scope;
+    }
+    case "ent-recharge": return a.input.from !== scope &&
+      a.input.to !== scope;
+    default: return false;
+  }
+}
 
 type Host = EntitiesSlice & { role: string; readOnly: boolean;
   seatGrants: readonly string[] };
@@ -143,7 +179,19 @@ export function reduceEntities<S extends Host>(s: S, a: EntitiesAction): S {
       active: MAIN_ENTITY }) : s;
   }
   if (!e.groupView || !maySee(s)) return s;
+  const scope = scopeOf(s);
+  if (scope !== null && outsideScope(scope, a)) return s;
   switch (a.type) {
+    case "ent-scope": {
+      if (!mayChange(s, false) || !isScopedSeat(a.seat) ||
+        (a.entityId !== null && entityOf(a.entityId) === undefined)) {
+        return s;
+      }
+      const scopes = { ...e.scopes };
+      if (a.entityId === null) delete scopes[a.seat];
+      else scopes[a.seat] = a.entityId;
+      return put(s, { scopes });
+    }
     case "ent-active":
       return a.id === "all" || entityOf(a.id) !== undefined
         ? put(s, { active: a.id }) : s;

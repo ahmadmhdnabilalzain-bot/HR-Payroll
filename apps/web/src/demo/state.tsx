@@ -1,3 +1,4 @@
+import { mirrorFeatures } from "../feature-switch/mirror";
 import { mirrorTalent } from "../talentx/switch/mirror";
 import { mirrorB3 } from "../b3/mirror";
 import { preEnabled } from "../preboarding/state";
@@ -228,6 +229,7 @@ export function DemoProvider(p: { source: DemoSource;
   mirrorTalent(state.talentOn);
   mirrorB3({ preboarding: preEnabled(state), candidate: candEnabled(state),
     benefits: benEnabled(state) });
+  mirrorFeatures(state.featureOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(
