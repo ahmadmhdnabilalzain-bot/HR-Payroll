@@ -106,7 +106,7 @@ export function Board(p: { reqKey?: string | undefined }) {
                     "text/plain"))}>
                   <Card as="section" labelledBy={id} variant="tinted" pad="sm"
                     className={h.colCard}>
-                    <SectionHeader id={id} level={3} title={rule.label}
+                    <SectionHeader id={id} level={2} title={rule.label}
                       count={here.length} />
                     <span className={s.colMeta}>{rule.ownerText}{rule.days > 0
                       ? t("swRecruiting.boardTarget", { days: rule.days })
