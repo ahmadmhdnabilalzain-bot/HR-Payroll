@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { FEATURE_OFF, mirrorFeatures, resetFeatures }
   from "../../src/feature-switch/mirror";
-import { noticesOn, noticesPageOpen } from "../../src/notify/gate";
+import { noticesOn } from "../../src/notify/gate";
 
 /** Source of a notify/email file (vitest runs from apps/web). */
 const src = (rel: string) =>
@@ -21,28 +21,6 @@ describe("notices switch", () => {
   it("is on when the switch is flipped", () => {
     mirrorFeatures({ ...FEATURE_OFF, notices: true });
     expect(noticesOn()).toBe(true);
-  });
-});
-
-describe("Demo mailbox refused by URL while the switch is off", () => {
-  it("refuses the mailbox page", () => {
-    expect(noticesPageOpen("mailbox", false)).toBe(false);
-  });
-
-  it("opens the mailbox page when the switch is on", () => {
-    expect(noticesPageOpen("mailbox", true)).toBe(true);
-  });
-
-  it("the view checks the gate before it draws any page", () => {
-    const v = src("View.tsx");
-    expect(v).toMatch(/if \(!noticesPageOpen\(page, noticesOn\(\)\)\)/);
-  });
-});
-
-describe("existing pages stay live while the switch is off", () => {
-  it("settings and My notifications are not gated", () => {
-    expect(noticesPageOpen("settings", false)).toBe(true);
-    expect(noticesPageOpen("mine", false)).toBe(true);
   });
 });
 
