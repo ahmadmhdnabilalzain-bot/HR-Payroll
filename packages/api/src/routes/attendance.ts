@@ -16,7 +16,10 @@ import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { inScope, viewerScope } from "../people/redact";
 import { clockFacts } from "../time/clock-geofence";
-import { audit } from "../time/ctx";
+import { audit, nowIso } from "../time/ctx";
+import { timeAudit } from "../audit/time-audit";
+import { withTenant } from "../db/tenant";
+import type { Db } from "../db/db";
 
 const co = (ctx: ReqCtx) => ctx.tenant!.companyId;
 
@@ -55,11 +58,28 @@ async function fix(ctx: ReqCtx<AttendanceCorrection, unknown,
   return correctAttendance(ctx, ctx.params.id, ctx.body);
 }
 
-async function inNow(ctx: ReqCtx<ClockBody | undefined>) {
+async function inNow(ctx: ReqCtx<ClockBody | undefined>, db: Db) {
   const t = ctx.tenant!;
   if (t.employeeId === null) throw new ApiError("NO_EMPLOYEE_LINK");
-  const facts = await clockFacts(ctx.tx, t.companyId, t.employeeId,
-    ctx.body);
+  let facts;
+  try {
+    facts = await clockFacts(ctx.tx, t.companyId, t.employeeId, ctx.body);
+  } catch (e) {
+    // A refusal rolls the request back, so its audit row is written
+    // after the rollback, in its own short transaction (ids only).
+    if (e instanceof ApiError && e.code === "OUTSIDE_SITE_REFUSED") {
+      const { companyId, employeeId } = t;
+      const userId = ctx.user!.id;
+      const at = nowIso(ctx);
+      ctx.onFailure(async () => {
+        await withTenant(db, { companyId, userId }, (tx) =>
+          timeAudit(tx, { companyId, at, actorUserId: userId,
+            action: "clock.refused-outside-site", entityType: "employee",
+            entityId: employeeId, data: {} }));
+      });
+    }
+    throw e;
+  }
   const rec = toRecord(await clockIn(ctx.tx, t, ctx.deps.newId(),
     ctx.deps.now(), facts));
   // Ruling 5: every outside-the-fence clock-in is audited, and listed
@@ -73,7 +93,7 @@ async function inNow(ctx: ReqCtx<ClockBody | undefined>) {
 }
 
 export function registerAttendanceRoutes(app: App, deps: AppDeps): void {
-  register(app, deps, "clockIn", inNow);
+  register(app, deps, "clockIn", (ctx) => inNow(ctx, deps.db));
   register(app, deps, "clockOut", async (ctx) => toRecord(await clockOut(
     ctx.tx, ctx.tenant!, ctx.deps.now())));
   register(app, deps, "listAttendance", list);
