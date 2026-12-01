@@ -13,6 +13,17 @@ import type { PunchRec } from "./state";
 import { atText, dirWord, reasonWord } from "./words";
 import s from "./devices.module.css";
 
+/**
+ * A badge number as a short tag: leading zeros dropped ("0029" reads
+ * "#29"), and a long number split in two ("7312" reads "#73-12") so it
+ * never reads as a four-digit amount.
+ */
+const badgeText = (b: string): string => {
+  if (!/^\d+$/.test(b)) return b;
+  const n = String(Number(b));
+  return n.length < 4 ? `#${n}` : `#${n.slice(0, -2)}-${n.slice(-2)}`;
+};
+
 /** One punch on a line: when, device, badge, in or out, then `end`. */
 function Line(p: { x: PunchRec; end: ReactNode; actions?: ReactNode }) {
   const { t } = useLocale();
@@ -20,7 +31,7 @@ function Line(p: { x: PunchRec; end: ReactNode; actions?: ReactNode }) {
     <li className={s.line}>
       <span>{atText(p.x.at)}</span>
       <span>{p.x.deviceCode}</span>
-      <span>{p.x.badge}</span>
+      <span>{badgeText(p.x.badge)}</span>
       <span>{dirWord(p.x.direction, t)}</span>
       <span>{p.end}</span>
       <span className={s.actions}>{p.actions}</span>

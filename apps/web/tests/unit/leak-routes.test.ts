@@ -70,7 +70,8 @@ function routesOf(role: Seat): [string, string | null][] {
   extra.push(hash("pay-run", ["fix"]),
     hash("reports", ["inspection", "room"]));
   // A tab of the workforce module, not an area of its own (GCC pension).
-  extra.push(hash("intel", ["pension"]));
+  extra.push(hash("intel", ["pension"]), hash("intel", ["emirati-records"]),
+    hash("intel", ["nafis"]));
   // Appraisals: the cycle's tabs and a review record (outcomes show pay).
   for (const tab of ["overview", "calibration", "outcomes", "reports"]) {
     extra.push(hash("people", ["growth", "appraisals", "cyc-2026-q4",

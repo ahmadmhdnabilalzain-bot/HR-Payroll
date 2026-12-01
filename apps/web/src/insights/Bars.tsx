@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { CopySlide } from "../ui/templates/ChartKit";
 import t from "../ui/templates/templates.module.css";
@@ -54,7 +54,7 @@ export function Bars(p: { points: BarPoint[]; label: string;
             </tr></thead>
             <tbody>{p.points.map((x) => (
               <tr key={x.key}><td>{x.label}</td>
-                <td className={s["num"]}>{formatNumber(x.value, lang)}
+                <td className={s["num"]}>{formatCount(x.value, lang)}
                 </td></tr>))}</tbody>
           </table>
         </div>
@@ -73,7 +73,7 @@ export function Bars(p: { points: BarPoint[]; label: string;
                   height={h} rx={4}
                   className={x.focus === true ? t["markInk"]
                     : t["markGrey"]}>
-                  <title>{`${x.label}: ${formatNumber(x.value, lang)}`}
+                  <title>{`${x.label}: ${formatCount(x.value, lang)}`}
                   </title>
                 </rect>
                 <text x={left + bar / 2} y={TOP + plot - h - 8}

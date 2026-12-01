@@ -1,7 +1,7 @@
 import { fils } from "@payroll/engine";
 import { useEffect, useMemo, useState } from "react";
 import { hrefOf } from "../demo/route";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
@@ -32,7 +32,7 @@ export function SocialPage(p: { params?: Params }) {
     ? say("r.src.demo") : say("r.src.csv", { label: soc.label });
   const why = (id: string) => soc === null ? undefined
     : explainSocial(id, rows, { source: sourceText, lang });
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const plat = (k: string): string => say(`p.${k}` as WordKey);
   const signed = (n: number): string =>
     `${n > 0 ? "+" : n < 0 ? "−" : ""}${num(Math.abs(n))}`;

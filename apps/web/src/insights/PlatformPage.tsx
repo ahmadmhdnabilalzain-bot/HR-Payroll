@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { hubOf, platformOf } from "./calc-hub";
@@ -66,7 +66,7 @@ export function PlatformPage(p: { platform: Platform }) {
         <PageFoot />
       </div>);
   }
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   const why = (id: string) => explainHub(`${id}:${platform}`, rows,
     { source: factsOf(api).source, lang });
   const posts = topPostsOf(mine, platform);

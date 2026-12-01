@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
-import { formatDayMonth, formatNumber } from "../i18n/format";
+import { formatDayMonth, formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
@@ -31,7 +31,7 @@ export function WebsiteHub() {
   const site = useMemo(() => siteOf(rows), [rows]);
   const viaConnection = liveConnections(log, "website")
     .includes("website");
-  const num = (n: number): string => formatNumber(n, lang);
+  const num = (n: number): string => formatCount(n, lang);
   if (web === null) {
     return (
       <div className={l["page"]}>
