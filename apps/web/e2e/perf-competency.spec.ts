@@ -136,3 +136,22 @@ test("off: competencies are not in the people navigation",
     await expect(page.getByRole("link", { name: "Competency gaps",
       exact: true })).toHaveCount(0);
   });
+
+test("an employee records a self assessment level for a competency",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    await seat(page, /Employee/);
+    await go(page, "#/perf-competency/assess");
+    await expect(page.getByRole("heading", { name: /\(You\)$/ }))
+      .toBeVisible();
+    const row = page.getByRole("row")
+      .filter({ hasText: "Working together" }).first();
+    await expect(row).toBeVisible();
+    // Cells: expected, self, manager, then the Record control.
+    const self = row.getByRole("cell").nth(1);
+    await row.getByRole("combobox").selectOption("4");
+    await row.getByRole("button", { name: "Record", exact: true }).click();
+    await expect(self).toHaveText(/^4/);
+    await expect(self).not.toContainText("Not yet");
+  });

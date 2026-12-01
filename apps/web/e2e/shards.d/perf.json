@@ -1,6 +1,6 @@
 {
   "perf": [
-    "perf-pip", "perf-feedback", "perf-competency", "perf-values",
-    "perf-seats"
+    "perf-pip", "perf-pip-signoff", "perf-feedback", "perf-competency",
+    "perf-values", "perf-seats"
   ]
 }
