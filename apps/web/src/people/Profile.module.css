@@ -413,7 +413,6 @@ div.page {
   border-radius: var(--radius-card-lg);
   background: var(--color-surface);
   border: 1px solid var(--card-line);
-  box-shadow: var(--elev-1);
 }
 
 .history {
@@ -502,10 +501,23 @@ div.page {
 }
 
 /* The current tab: the accent underline, the word in the text colour. */
+.views a {
+  position: relative;
+}
+
+/* The current tab: a 2 px accent rule under it (a rule, not a shadow). */
 .views a[aria-current="page"] {
-  box-shadow: inset 0 -2px 0 var(--color-accent);
   color: var(--color-text);
   font-weight: 600;
+}
+
+.views a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-3);
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--color-accent);
 }
 
 .views a:focus-visible {

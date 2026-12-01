@@ -92,7 +92,6 @@
   border: 1px solid var(--tl-card-line);
   border-radius: var(--radius-pill);
   background: var(--tl-node-bg);
-  box-shadow: 0 0 0 3px var(--color-bg);
   color: var(--tl-ink);
 }
 
