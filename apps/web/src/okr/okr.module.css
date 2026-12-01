@@ -1,6 +1,7 @@
 /* OKRs: only what the shared templates do not give. Ink and grey. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   max-inline-size: var(--container);
   margin-inline: auto;

@@ -1,6 +1,7 @@
 /* Absence (24bb): ink, paper, grey. Type tokens only. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   max-inline-size: var(--container);
   margin-inline: auto;

@@ -1,6 +1,7 @@
 /* Terms and categories (PEO-004, PEO-028): ink, paper and grey only. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block-end: var(--space-6);
 }

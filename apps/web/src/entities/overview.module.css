@@ -1,6 +1,7 @@
 /* The group's own screens (overview, profile, switch, top-bar entity
  * switcher): ink, paper and grey; tokens only; 44 px targets. */
-.page { display: grid; gap: var(--space-4); }
+.page { display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 
 .note { color: var(--color-text-muted); font-size: var(--text-sm); }
 
