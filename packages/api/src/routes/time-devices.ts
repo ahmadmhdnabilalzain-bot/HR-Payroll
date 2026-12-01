@@ -8,8 +8,8 @@ import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import { audit, co, nowIso } from "../time/ctx";
 import { writeDeviceAttendance } from "../time/device-attendance";
+import { assertInEmployment } from "../time/employment";
 import {
-  assertEmployee,
   awaitingPunch,
   insertPunch,
   toDevicePunch,
@@ -44,7 +44,7 @@ async function list(ctx: ReqCtx<unknown, DevicePunchQuery>) {
 
 async function match(ctx: IdCtx<DevicePunchMatch>) {
   const r = await awaitingPunch(ctx.tx, co(ctx), ctx.params.id);
-  await assertEmployee(ctx.tx, co(ctx), ctx.body.employeeId);
+  await assertInEmployment(ctx.tx, co(ctx), ctx.body.employeeId, r.at);
   const [u] = await ctx.tx.query<DevicePunchRow>(
     `UPDATE device_punches SET status = 'matched', employee_id = $3,
        decided_by = $4, decided_at = $5

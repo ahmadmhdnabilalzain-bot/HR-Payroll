@@ -3,6 +3,11 @@ import { badgeKey, clockTime, validDay } from "../devices/fields";
 import type { BadgeHolder, KnownDevice } from "../devices/match";
 import { punchKey } from "../devices/parse";
 import type { NormalPunch, PunchDirection } from "../devices/types";
+import {
+  outsideEmployment,
+  type EmploymentWindow,
+  type OutsideEmployment,
+} from "./employment";
 import type {
   RawReaderPunch,
   ReaderConnector,
@@ -12,32 +17,42 @@ import type {
 /**
  * One sync run, pure: pull from the connector since the cursor, check
  * each raw punch, leave out repeats (the devices' own punchKey), map the
- * reader's person code to a person, and turn the reader's Dubai wall
- * time into UTC. Nothing here reads a clock: `until` is passed in.
+ * reader's person code to a person, keep a punch only on a day the
+ * person was employed, and turn the reader's Dubai wall time into UTC.
+ * Nothing here reads a clock: `until` is passed in.
  */
 const DEVICE = /^[A-Z0-9][A-Z0-9-]{1,31}$/;
 const PERSON = /^[A-Z0-9]{1,20}$/;
 const AT = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
 
-/** Why one raw punch could not be kept: a stable code. */
-export type SyncProblem = "device" | "person" | "time" | "direction";
+/**
+ * Why one raw punch could not be kept: a stable code. The two last ones
+ * are a punch on a day outside the person's employment.
+ */
+export type SyncProblem = "device" | "person" | "time" | "direction" |
+  OutsideEmployment;
 
+/**
+ * One line the run could not keep. It carries the line's place in what
+ * the reader sent and the problem, never the line itself: a raw line
+ * holds a person's code.
+ */
 export interface SyncError {
   /** 0-based place in what the reader sent. */
   index: number;
   problem: SyncProblem;
-  /** The punch as sent, for the log (no person's name). */
-  raw: string;
 }
 
 export type ReaderUnmatchedReason = "unknown-person" | "unknown-device" |
-  "disabled-device";
+  "disabled-device" | OutsideEmployment;
 
 export interface SyncedPunch extends NormalPunch {
   /** The time in UTC (`...Z`). */
   atUtc: string;
   /** The duplicate key (device, person code, local time). */
   key: string;
+  /** 0-based place of the line in what the reader sent. */
+  index: number;
   source: "reader";
 }
 
@@ -61,6 +76,8 @@ export interface SyncInput {
   kept: ReadonlySet<string>;
   /** Person code (leading zeros aside) to employee id. */
   people: ReadonlyMap<string, string>;
+  /** Each employee id's employment span (every id in `people`). */
+  employment: ReadonlyMap<string, EmploymentWindow>;
   /** The registry; a device not listed, or disabled, never matches. */
   devices: readonly KnownDevice[];
   offsetMinutes?: number;
@@ -79,9 +96,6 @@ export interface SyncResult {
   /** The cursor after the run: `until` when it worked, else unchanged. */
   cursor: string | null;
 }
-
-const rawText = (p: RawReaderPunch): string =>
-  `${p.deviceCode},${p.personCode},${p.at},${p.direction ?? ""}`;
 
 function check(p: RawReaderPunch): NormalPunch | SyncProblem {
   const deviceCode = String(p.deviceCode ?? "").trim().toUpperCase();
@@ -136,7 +150,7 @@ export function syncRun(i: SyncInput): SyncResult {
   pulled.punches.forEach((raw, index) => {
     const n = check(raw);
     if (typeof n === "string") {
-      errors.push({ index, problem: n, raw: rawText(raw) });
+      errors.push({ index, problem: n });
       return;
     }
     const key = punchKey(n);
@@ -146,14 +160,22 @@ export function syncRun(i: SyncInput): SyncResult {
     }
     seen.add(key);
     const s: SyncedPunch = { ...n, atUtc: localToUtc(n.at, offset), key,
-      source: "reader" };
+      index, source: "reader" };
     const dev = i.devices.find((d) => d.code === n.deviceCode);
     const who = i.people.get(badgeKey(n.badge));
+    const term = who === undefined ? undefined : i.employment.get(who);
+    const outside = term === undefined ? null
+      : outsideEmployment(n.at.slice(0, 10), term);
     if (dev === undefined) unmatched.push({ ...s, reason: "unknown-device" });
     else if (dev.status === "disabled") {
       unmatched.push({ ...s, reason: "disabled-device" });
-    } else if (who === undefined) {
+    } else if (who === undefined || term === undefined) {
       unmatched.push({ ...s, reason: "unknown-person" });
+    } else if (outside !== null) {
+      // Kept awaiting a match, never matched: the day is outside the
+      // person's employment. The log says why, by its problem word.
+      unmatched.push({ ...s, reason: outside });
+      errors.push({ index, problem: outside });
     } else punches.push({ ...s, employeeId: who });
   });
   const cursor = i.cursor !== null && i.cursor > i.until ? i.cursor

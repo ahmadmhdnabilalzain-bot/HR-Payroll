@@ -6,6 +6,28 @@ export const WEBHOOK_EVENT_TYPES = ["employee.created", "employee.updated",
   "expense-claim.decided"] as const;
 export const WebhookEventType = z.enum([...WEBHOOK_EVENT_TYPES, "ping"]);
 
+/**
+ * Renamed events: a stored subscription may still hold the old name, so
+ * readers map it to the current one. Maps each old name to its new name.
+ */
+export const WEBHOOK_EVENT_RENAMES: Readonly<Record<string, string>> = {
+  "pay-run.approved": "pay-run.signed-off",
+};
+
+/** The current name for a stored event name; other names pass through. */
+export function currentEventType(name: string): string {
+  if (!Object.prototype.hasOwnProperty.call(WEBHOOK_EVENT_RENAMES, name)) {
+    return name;
+  }
+  return WEBHOOK_EVENT_RENAMES[name] as string;
+}
+
+/** The type and every old name that maps to it: what may be stored. */
+export function storedEventNames(type: string): string[] {
+  return [type, ...Object.keys(WEBHOOK_EVENT_RENAMES)
+    .filter((old) => WEBHOOK_EVENT_RENAMES[old] === type)];
+}
+
 /** Thin events: ids only; consumers fetch details with an API key. */
 export const WebhookEvent = z.object({
   id: z.string().regex(/^evt_[0-9a-f-]{36}$/),

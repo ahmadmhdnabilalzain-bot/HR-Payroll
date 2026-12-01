@@ -1,7 +1,8 @@
-import type {
-  WebhookEndpoint,
-  WebhookEndpointCreate,
-  WebhookEndpointUpdate,
+import {
+  currentEventType,
+  type WebhookEndpoint,
+  type WebhookEndpointCreate,
+  type WebhookEndpointUpdate,
 } from "@payroll/contract";
 import { channelAudit } from "../channels/audit";
 import { channelSealer } from "../channels/crypto";
@@ -20,8 +21,13 @@ interface EpRow {
   secret_last4: string; consecutive_failures: number; created_at: string;
 }
 
+/** Current names, each once, in stored order (old names are renamed). */
+const eventNames = (stored: string[]) =>
+  [...new Set(stored.map(currentEventType))];
+
 const view = (r: EpRow): WebhookEndpoint => ({ id: r.id, url: r.url,
-  description: r.description, events: r.events as WebhookEndpoint["events"],
+  description: r.description,
+  events: eventNames(r.events) as WebhookEndpoint["events"],
   status: r.status, pausedReason: r.paused_reason,
   secretHint: `whsec_…${r.secret_last4}`,
   consecutiveFailures: r.consecutive_failures, createdAt: r.created_at });
@@ -95,7 +101,8 @@ export async function updateEndpoint(ctx: ReqCtx<WebhookEndpointUpdate,
        status = $6, paused_reason = $7, consecutive_failures = $8,
        updated_at = $9 WHERE company_id = $1 AND id = $2`,
     [ctx.tenant!.companyId, r.id, b.url ?? r.url,
-      b.description ?? r.description, `{${(b.events ?? r.events).join(",")}}`,
+      b.description ?? r.description,
+      `{${(b.events ?? eventNames(r.events)).join(",")}}`,
       status, status === "paused" ? (b.status === "paused" ? "manual"
         : r.paused_reason) : null,
       b.status === "active" ? 0 : r.consecutive_failures,

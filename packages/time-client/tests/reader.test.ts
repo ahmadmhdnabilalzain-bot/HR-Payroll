@@ -11,6 +11,7 @@ import {
   demoReader,
   demoSyncUntil,
   MAX_SYNC_ATTEMPTS,
+  outsideEmployment,
   peopleMap,
   retryPlan,
   retrySync,
@@ -25,13 +26,19 @@ const people = peopleMap([{ employeeId: "a", badges: ["0001"] },
   { employeeId: "b", badges: ["2"] }, { employeeId: "c", badges: ["3"] },
   { employeeId: "d", badges: ["003"] }]);
 const devices = [{ code: DEMO_READER_DEVICE, status: "active" as const }];
+/** Everyone on file was employed from long before the demo day. */
+const since = (joiningDate: string, lastWorkingDate: string | null = null) =>
+  ({ joiningDate, lastWorkingDate });
+const employed = new Map([["a", since("2020-01-01")],
+  ["b", since("2020-01-01")], ["c", since("2020-01-01")],
+  ["d", since("2020-01-01")]]);
 
 const input = (over: Partial<SyncInput> = {}): SyncInput => ({
   connector: demoReader({ personCodes: CODES,
     failFirstTry: DEMO_FAIL_FIRST_TRY(DAY) }),
   deviceCode: DEMO_READER_DEVICE, cursor: null,
   until: demoSyncUntil(DAY, 1), kept: new Set(), people, devices,
-  ...over });
+  employment: employed, ...over });
 
 describe("the Demo reader", () => {
   it("is labelled and deterministic from the day", () => {
@@ -113,7 +120,10 @@ describe("one sync run", () => {
   it("names a malformed punch in the errors", () => {
     const r = syncRun(input({ until: `${DAY}T17:30:00` }));
     expect(r.errors).toEqual([{ index: expect.any(Number),
-      problem: "person", raw: `${DEMO_READER_DEVICE},,${DAY}T12:05:00,in` }]);
+      problem: "person" }]);
+    // The line itself is never kept: no raw text, no person code.
+    expect(JSON.stringify(r.errors)).not.toContain(DEMO_READER_DEVICE);
+    expect(JSON.stringify(r.errors)).not.toContain(DAY);
     const bad: ReaderConnector = { id: "x", name: "x", demo: true,
       pull: () => ({ ok: true, punches: [
         { deviceCode: "bad code", personCode: "1", at: `${DAY}T08:00:00`,
@@ -133,6 +143,64 @@ describe("one sync run", () => {
     expect(r).toMatchObject({ status: "failed", failure: "offline",
       attempt: 1, cursor: `${DAY}T08:30:00`, punches: [], pulled: 0 });
   });
+  it("each punch and each error names its line's place in the feed",
+    () => {
+      const feed: ReaderConnector = { id: "f", name: "f", demo: true,
+        pull: () => ({ ok: true, punches: [
+          { deviceCode: DEMO_READER_DEVICE, personCode: "1",
+            at: `${DAY}T08:00:00`, direction: "in" },
+          { deviceCode: DEMO_READER_DEVICE, personCode: "",
+            at: `${DAY}T08:05:00`, direction: "in" },
+          { deviceCode: DEMO_READER_DEVICE, personCode: "2",
+            at: `${DAY}T08:10:00`, direction: "in" }] }) };
+      const r = syncRun(input({ connector: feed }));
+      expect(r.punches.map((p) => [p.employeeId, p.index]))
+        .toEqual([["a", 0], ["b", 2]]);
+      expect(r.errors).toEqual([{ index: 1, problem: "person" }]);
+    });
+  it("a punch after the last working date is unmatched, not matched",
+    () => {
+      // Person 0002 left on the day before the demo day.
+      const left = new Map(employed);
+      left.set("b", since("2020-01-01", "2026-10-26"));
+      const r = syncRun(input({ employment: left,
+        until: `${DAY}T17:30:00` }));
+      expect(r.punches.map((p) => p.employeeId)).not.toContain("b");
+      const gone = r.unmatched.filter((p) => p.badge === "0002");
+      expect(gone.map((p) => p.reason)).toEqual(
+        ["after-last-working-date", "after-last-working-date"]);
+      expect(r.errors.filter((e) => e.problem ===
+        "after-last-working-date")).toHaveLength(2);
+    });
+  it("a punch on the last working date still matches", () => {
+    const left = new Map(employed);
+    left.set("b", since("2020-01-01", DAY));
+    const r = syncRun(input({ employment: left, until: `${DAY}T17:30:00` }));
+    expect(r.punches.map((p) => p.employeeId)).toContain("b");
+    expect(r.errors.map((e) => e.problem)).not.toContain(
+      "after-last-working-date");
+  });
+  it("a punch before the joining date is unmatched", () => {
+    const early = new Map(employed);
+    early.set("b", since("2026-10-28"));
+    const r = syncRun(input({ employment: early,
+      until: `${DAY}T17:30:00` }));
+    expect(r.punches.map((p) => p.employeeId)).not.toContain("b");
+    expect(r.unmatched.filter((p) => p.badge === "0002")
+      .map((p) => p.reason)).toEqual(["before-start-date",
+      "before-start-date"]);
+  });
+  it("the employment window decides by Dubai day, both ends included",
+    () => {
+      const w = since("2026-10-27", "2026-10-28");
+      expect(outsideEmployment("2026-10-26", w)).toBe("before-start-date");
+      expect(outsideEmployment("2026-10-27", w)).toBeNull();
+      expect(outsideEmployment("2026-10-28", w)).toBeNull();
+      expect(outsideEmployment("2026-10-29", w))
+        .toBe("after-last-working-date");
+      expect(outsideEmployment("2026-10-29", since("2026-01-01")))
+        .toBeNull();
+    });
   it("UTC across midnight", () => {
     const night: ReaderConnector = { id: "n", name: "n", demo: true,
       pull: () => ({ ok: true, punches: [{ deviceCode: DEMO_READER_DEVICE,

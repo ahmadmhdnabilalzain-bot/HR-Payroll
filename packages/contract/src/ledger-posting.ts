@@ -6,7 +6,14 @@ import {
   SERIES_SHAPE,
 } from "./ledger-journal";
 import { LedgerMoney } from "./ledger-money";
-import { Id, IsoDate, Timestamp, listOf, text } from "./primitives";
+import {
+  Id,
+  IsoDate,
+  pageOf,
+  Timestamp,
+  listOf,
+  text,
+} from "./primitives";
 
 /**
  * Wire types for the ledger routes (slice A1b, spec 3.3, 3.6, 3.11).
@@ -36,17 +43,6 @@ export const ExceptionListQuery = z.object({
   limit: PageLimit,
   after: z.string().regex(EXCEPTION_CURSOR).optional(),
 });
-
-/**
- * A list that never hides rows: `truncated` is true when more exist
- * past this page, and `next` is then the `after` for the next call
- * (null on the last page). A caller that ignores both still knows it
- * did not see everything.
- */
-function pageOf<T extends z.ZodType>(item: T) {
-  return z.object({ items: z.array(item), truncated: z.boolean(),
-    next: z.string().nullable() });
-}
 
 /** A line of a manual journal as a person writes it. */
 export const ManualJournalLine = z.object({

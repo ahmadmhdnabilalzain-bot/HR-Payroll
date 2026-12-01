@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Id, listOf, text, Timestamp } from "./primitives";
+import { Id, pageOf, text, Timestamp } from "./primitives";
 import { DeviceCode } from "./time-devices";
 
 /**
@@ -41,7 +41,26 @@ export const DeviceRegistryEntry = z.object({
   createdAt: Timestamp,
 });
 export type DeviceRegistryEntry = z.infer<typeof DeviceRegistryEntry>;
-export const DeviceRegistryList = listOf(DeviceRegistryEntry);
+/** Rows per page of a reader list when no limit is asked. */
+export const READER_PAGE_DEFAULT = 50;
+/** The most rows one reader list page holds. */
+export const READER_PAGE_MAX = 200;
+const PageLimit = z.coerce.number().int().min(1).max(READER_PAGE_MAX)
+  .optional();
+/** A sync run's cursor: its start (microseconds, UTC), `|`, its id. */
+export const READER_RUN_CURSOR =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\|[0-9a-f-]{36}$/;
+
+/**
+ * Registry list: `limit` rows in code order, from the `after` code (the
+ * `next` of the page before).
+ */
+export const DeviceRegistryQuery = z.object({
+  limit: PageLimit,
+  after: DeviceCode.optional(),
+});
+export type DeviceRegistryQuery = z.infer<typeof DeviceRegistryQuery>;
+export const DeviceRegistryList = pageOf(DeviceRegistryEntry);
 
 export const ReaderSyncRequest = z.object({
   deviceCode: DeviceCode,
@@ -51,13 +70,17 @@ export type ReaderSyncRequest = z.infer<typeof ReaderSyncRequest>;
 export const ReaderSyncStatus = z.enum(["ok", "failed"]);
 export const ReaderFailure = z.enum(["offline", "timeout", "refused"]);
 export const ReaderSyncProblem = z.enum(["device", "person", "time",
-  "direction", "attendance"]);
+  "direction", "attendance", "before-start-date",
+  "after-last-working-date"]);
 
-/** One punch the run could not keep, and why (no person's name). */
+/**
+ * One line the run could not keep: its place in what the reader sent,
+ * and the problem. The line itself is never kept or sent (it holds a
+ * person's code).
+ */
 export const ReaderSyncError = z.object({
   index: z.number().int().min(0),
   problem: ReaderSyncProblem,
-  raw: z.string().max(200),
 });
 
 /** One run as the sync log keeps it. */
@@ -82,11 +105,15 @@ export const ReaderSyncLogEntry = z.object({
   startedAt: Timestamp,
 });
 export type ReaderSyncLogEntry = z.infer<typeof ReaderSyncLogEntry>;
-export const ReaderSyncLog = listOf(ReaderSyncLogEntry);
+/** The sync log, newest first, one page at a time. */
+export const ReaderSyncLog = pageOf(ReaderSyncLogEntry);
 
 export const ReaderSyncLogQuery = z.object({
   deviceCode: DeviceCode.optional(),
   status: ReaderSyncStatus.optional(),
+  limit: PageLimit,
+  /** The `next` of the page before. */
+  after: z.string().regex(READER_RUN_CURSOR).optional(),
 });
 export type ReaderSyncLogQuery = z.infer<typeof ReaderSyncLogQuery>;
 

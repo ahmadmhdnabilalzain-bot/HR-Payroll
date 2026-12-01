@@ -3,6 +3,10 @@ import {
   AttendanceRecord,
   buildOpenApi,
   DeviceRegistryInput,
+  DeviceRegistryQuery,
+  ReaderSyncLogQuery,
+  ReaderSyncLogEntry,
+  READER_PAGE_MAX,
   EXAMPLES,
   ERROR_STATUS,
   ReaderSyncRequest,
@@ -64,5 +68,29 @@ describe("live reader sync routes", () => {
     expect(ERROR_STATUS.READER_DEVICE_EXISTS).toBe(409);
     expect(ERROR_STATUS.READER_DEVICE_INACTIVE).toBe(422);
     expect(ERROR_STATUS.READER_RUN_NOT_RETRYABLE).toBe(409);
+  });
+  it("lists take a limit (at most 200) and an after cursor", () => {
+    expect(READER_PAGE_MAX).toBe(200);
+    expect(ReaderSyncLogQuery.safeParse({ limit: "200" }).success).toBe(true);
+    expect(ReaderSyncLogQuery.safeParse({ limit: "201" }).success).toBe(false);
+    expect(ReaderSyncLogQuery.safeParse({ limit: "0" }).success).toBe(false);
+    expect(ReaderSyncLogQuery.safeParse({ after: "nonsense" }).success)
+      .toBe(false);
+    expect(DeviceRegistryQuery.safeParse({ limit: 5, after: "DEMO-RD-01" })
+      .success).toBe(true);
+    expect(DeviceRegistryQuery.safeParse({ after: "bad code" }).success)
+      .toBe(false);
+  });
+  it("an error row carries the line's place and problem, no raw line", () => {
+    const e = { index: 3, problem: "person", raw: "DEMO-RD-01,,x,in" };
+    const parsed = ReaderSyncLogEntry.shape.errors.element.parse(e);
+    expect(Object.keys(parsed).sort()).toEqual(["index", "problem"]);
+    expect(ReaderSyncLogEntry.shape.errors.element.shape).not.toHaveProperty(
+      "raw");
+  });
+  it("the employment problems are error words too", () => {
+    const ok = ReaderSyncLogEntry.shape.errors.element.safeParse({
+      index: 0, problem: "after-last-working-date" });
+    expect(ok.success).toBe(true);
   });
 });

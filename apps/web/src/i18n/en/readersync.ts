@@ -96,6 +96,8 @@ export const readersync = {
   pPerson: "no person code",
   pTime: "not a real date or time",
   pDirection: "neither in nor out",
+  pStart: "before start date",
+  pEnd: "after last working date",
   fOffline: "The reader did not answer (offline).",
   fTimeout: "The reader took too long to answer.",
   fRefused: "The reader refused the connection.",

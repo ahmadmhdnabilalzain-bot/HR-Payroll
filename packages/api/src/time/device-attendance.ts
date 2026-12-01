@@ -3,6 +3,7 @@ import { ApiError } from "../http/errors";
 import { minutesBetween } from "../attendance/attendance";
 import { closePauses } from "../wfh/pause";
 import { dubaiDate } from "./dubai";
+import { assertInEmployment } from "./employment";
 import { assertUnlocked } from "./locks";
 import type { DevicePunchRow } from "./device-punches";
 
@@ -23,13 +24,15 @@ interface Who {
  * Writes the one attendance row for a confirmed match (source
  * 'device'; employee_id = owner, created_by = confirming actor).
  * 'in' (or no direction) opens a record; 'out' closes the person's open
- * record, or, with none open, keeps a zero-minute row. Refuses a day
- * under a submitted or approved timesheet. Idempotent per punch.
+ * record, or, with none open, keeps a zero-minute row. Refuses a punch
+ * outside the person's employment, and a day under a submitted or
+ * approved timesheet. Idempotent per punch.
  */
 export async function writeDeviceAttendance(tx: Db, p: DevicePunchRow,
   w: Who): Promise<DeviceAttendance> {
   const at = new Date(p.at).toISOString();
   const date = dubaiDate(new Date(at));
+  await assertInEmployment(tx, w.companyId, w.employeeId, at);
   await assertUnlocked(tx, w.companyId, w.employeeId, [date]);
   const [kept] = await tx.query<{ id: string }>(
     "SELECT id FROM attendance WHERE device_punch_id = $1", [p.id]);

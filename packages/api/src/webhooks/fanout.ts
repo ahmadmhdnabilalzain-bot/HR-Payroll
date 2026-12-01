@@ -1,3 +1,4 @@
+import { storedEventNames } from "@payroll/contract";
 import type { DomainEvent } from "../channels/events";
 import type { EventCtx } from "../channels/notify";
 
@@ -63,7 +64,8 @@ export async function webhookFanOut(c: EventCtx, e: DomainEvent)
   if (f === null) return;
   const eps = await c.tx.query<{ id: string }>(
     `SELECT id FROM webhook_endpoints WHERE company_id = $1
-       AND status = 'active' AND $2 = ANY (events)`, [c.companyId, f.type]);
+       AND status = 'active' AND events && $2::text[]`,
+    [c.companyId, storedEventNames(f.type)]);
   if (eps.length === 0) return;
   const eventId = await insertWebhookEvent(c, f);
   for (const ep of eps) await insertWebhookDelivery(c, ep.id, eventId);

@@ -6,5 +6,6 @@
  */
 export * from "./types";
 export * from "./demo";
+export * from "./employment";
 export * from "./sync";
 export * from "./retry";

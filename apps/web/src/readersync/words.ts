@@ -9,7 +9,9 @@ import type { ReaderRunRec } from "./state";
 /** Screen words for the reader sync codes (both languages). */
 const PROBLEM: Record<SyncProblem, MessageKey> = {
   device: "readersync.pDevice", person: "readersync.pPerson",
-  time: "readersync.pTime", direction: "readersync.pDirection" };
+  time: "readersync.pTime", direction: "readersync.pDirection",
+  "before-start-date": "readersync.pStart",
+  "after-last-working-date": "readersync.pEnd" };
 
 const FAILURE: Record<ReaderFailure, MessageKey> = {
   offline: "readersync.fOffline", timeout: "readersync.fTimeout",
