@@ -40,6 +40,7 @@ export const Root: React.FC = () => (
     <Composition id="MainTall" component={Main} durationInFrames={MAIN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ audio: true }} />
     {REELS.map((r) => <Composition key={r.id} id={r.id} component={ReelFilm} durationInFrames={Math.round(r.total * 24)} fps={24} width={1080} height={1920} defaultProps={{ id: r.id, audio: true }} />)}
     <Composition id="Reels60" component={Reels} durationInFrames={REELS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ audio: true }} />
+    {require("./reelsB").reelsB()}
     <Composition id="Master90" component={Master90} durationInFrames={M_TOTAL} fps={M_FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Film" component={Film} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="KitReel" component={KitReel} durationInFrames={REEL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />

@@ -1,0 +1,112 @@
+{
+ "group": "Finance and Bookkeeping",
+ "lines": [
+  {
+   "id": "h1",
+   "text": "Month end. Every figure has to agree."
+  },
+  {
+   "id": "h2",
+   "text": "And someone always asks: who checked this?"
+  },
+  {
+   "id": "h3",
+   "text": "In MubinFlow, the books follow the work."
+  },
+  {
+   "id": "f1",
+   "text": "On sign-off, payroll posts to the ledger."
+  },
+  {
+   "id": "f2",
+   "text": "Debits equal credits, exactly."
+  },
+  {
+   "id": "f3",
+   "text": "A closed month stays closed."
+  },
+  {
+   "id": "f4",
+   "text": "Every supplier bill needs a second signature."
+  },
+  {
+   "id": "f5",
+   "text": "What customers owe is aged, day by day."
+  },
+  {
+   "id": "f6",
+   "text": "Budgets sit beside actuals, by cost centre."
+  },
+  {
+   "id": "f7",
+   "text": "Assets sit in one register, each with its book value."
+  },
+  {
+   "id": "f8",
+   "text": "The forecast shows whether the account covers the run."
+  },
+  {
+   "id": "f9",
+   "text": "Corporate tax workings are prepared, line by line."
+  },
+  {
+   "id": "f10",
+   "text": "The VAT workings show what a person still has to decide."
+  },
+  {
+   "id": "f11",
+   "text": "Each supplier's payment account is signed off before use."
+  },
+  {
+   "id": "f12",
+   "text": "Run it beside your current system, and see every difference."
+  },
+  {
+   "id": "c1",
+   "text": "So when someone asks, there is an answer."
+  },
+  {
+   "id": "g1",
+   "text": "Finance and bookkeeping, in one place."
+  },
+  {
+   "id": "e1",
+   "text": "MubinFlow. Everything in its place. Everything in flow.",
+   "spd": 0.95,
+   "gap": 0.45
+  }
+ ],
+ "music_offset": 55.0,
+ "sfx": [
+  [
+   "h2",
+   "air-04-low",
+   -16
+  ],
+  [
+   "f1",
+   "air-02-swoosh",
+   -14
+  ],
+  [
+   "f4",
+   "air-01-short",
+   -15
+  ],
+  [
+   "f7",
+   "air-02-swoosh",
+   -14
+  ],
+  [
+   "f10",
+   "air-01-short",
+   -15
+  ],
+  [
+   "c1",
+   "rise-01-subtle",
+   -14
+  ]
+ ]
+}
