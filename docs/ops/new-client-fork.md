@@ -34,14 +34,21 @@ node scripts/remove-module.mjs sales,inventory
 node scripts/remove-module.mjs sales,inventory --check
 ```
 
-- `--dry-run` prints every delete, strip and edit and the tests it
-  would prune, and changes nothing. Always run it first.
+- `--dry-run` prints every delete, strip and edit and changes nothing.
+  The list of tests it would prune is only exact in a real run (a
+  dry run prunes on the untouched tree and reports none). Run the kit
+  on the duplicate, read the log, and commit the result.
 - The groups are data in `scripts/removal/<group>.json`: files to
   `delete`, patterns to `strip`, text to `edit`. A path that is
   already gone is skipped, so the kit can be run again safely.
 - A `strip` or `edit` that matches nothing stops the run with an error
-  (unless marked optional): that means the master changed and the
-  group file needs updating. Do not ignore it.
+  when one group runs alone, or with `--strict` (unless marked
+  optional): the master changed and the group file needs updating.
+  With several groups a miss on a file an earlier entry already changed
+  is a harmless note; any other miss prints `DRIFT` and a count at the
+  end. Run `--strict` on a copy at each release freeze and fix every
+  DRIFT line. A missing FILE is skipped silently, so a renamed file
+  shows up only through typecheck on the copy.
 - A group that another group `needs` takes its dependents with it:
   removing Finance also removes Sales and Procurement; removing HR
   also removes Payroll. The kit prints what it will remove.
@@ -137,12 +144,19 @@ Run on a temporary copy with `node scripts/removal/run-on-copy.mjs
 <set>` on 1 Dec 2026, master HEAD 07bbeb399 (wave 9 complete) plus the
 uncommitted master refactors listed in the group notes. The copy is
 the master's working tree, so the refactors and the group files are
-judged together. Every cell is pass: `lines` (80 characters), `pnpm -r
-typecheck`, `pnpm e2e:shard verify`, the leak-route lists regenerated
-once after the kit (`LEAK_ROUTES_WRITE=1`, done by the script), and
-the finance check (trial balance tests when Finance stays; "no ledger
-left behind" when it goes). Two cells carry the master's own
-failures, listed below the table.
+judged together (those refactors are now commit 6d3792829; the table
+was produced one commit earlier). These pass in every row: `lines`
+(80 characters), `pnpm -r typecheck`, `pnpm e2e:shard verify` (it
+prints the master's duplicate-spec lines but exits 0), the leak-route
+lists regenerated once after the kit (`LEAK_ROUTES_WRITE=1`, done by
+the script), and the finance check. The finance check is a smoke test,
+not a proof of a trial balance for the product: with Finance kept it
+re-runs the six ledger test files that still exist; with Finance gone
+it looks for ledger import lines in the web source and tests. The
+columns after it show what failed beyond the master's own failures.
+Note: `kit-copy.test.mjs` asserts zero failing rows, so on the master's
+baseline failures it needs a baseline allowance before it can serve as
+a gate; until then read the table by hand.
 
 | Set | Removed | Unit tests | Scripts tests | Finance check |
 |---|---|---|---|---|

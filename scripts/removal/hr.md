@@ -3,7 +3,7 @@
 Run on a COPY: `node scripts/remove-module.mjs hr --root <copy>`.
 `needs: []`, but Payroll has `needs: ["hr"]`, so removing HR also
 removes Payroll (the closure runs HR first, then Payroll). Target: a
-client who bought Finance only. Checked on a fresh copy of edd6964d
+client who bought Finance only. Checked on a fresh copy of 07bbeb399
 (waves 7 and 8, HR and Payroll applied together).
 
 ## Decision
@@ -70,7 +70,7 @@ Payroll's later lines find nothing (a note, not an error). Some older
 HR edits find nothing now (a note); they are dead and harmless.
 `kernel-registry.test.ts` filters today's lists with an `HR_GONE` set.
 
-## Checked on a fresh copy (edd6964d)
+## Checked on a fresh copy (07bbeb399)
 - `pnpm lines`: ok. `pnpm -r typecheck`: clean (web src and tests).
 - Unit: 3562 pass. Fails are only the baseline ones (i18n
   ar-files-flagged, ui-conformance x3) and leak-routes (regen below).

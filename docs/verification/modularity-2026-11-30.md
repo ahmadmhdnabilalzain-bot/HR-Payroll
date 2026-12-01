@@ -73,6 +73,26 @@ browser run), the PostgreSQL api tests, the packages' own unit tests on
 the copies, and any e2e spec for this task (nothing user-facing was
 added: there is no Modules page).
 
+## Reviewer findings (independent read) and what was done
+- Fixed: a miss in a multi-group run was silent; it now prints DRIFT
+  with a count unless an earlier group changed that file, and
+  `--strict` throws. A strict run of `finance` shows real stale edits
+  (for example messaging-channel/LogPage.tsx): they are a to-do list
+  for the next freeze, not fixed. `--dry-run` cannot show prunes
+  (documented). The copy overlay ignores renames (`--no-renames`).
+- Documented, not fixed: the finance check is a smoke test; the prune
+  is single pass and ignores package-alias imports and `vi.mock`;
+  hr.json has many sentinel regex edits that are hard to review;
+  `kit-copy.test.mjs` needs a baseline allowance to be a gate; the
+  boundary test does not yet treat pos, helpdesk, contracts, einvoice
+  and the payroll and HR folders as optional, sees no template-string
+  dynamic import or `import.meta.glob`, and lets any package barrel and
+  any `ports.ts` import freely.
+- `ui/AmountInput` is not behaviour neutral for the leaveadv, loanask,
+  assets, budgets and bulkexit screens: the merge with wave 9's version
+  shows an empty hidden field empty (not masked) and adds placeholder
+  and `type="text"`. Accepted as wave 9's intended behaviour.
+
 ## What remains and the honest risks
 - The kit is DATA over a moving master: every merged wave can break a
   group file (wave 9 did: pos, helpdesk, contracts). Re-run

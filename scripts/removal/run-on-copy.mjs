@@ -51,7 +51,7 @@ const out = (cmd, cwd) => spawnSync(cmd, { cwd, shell: true,
 function overlayUncommitted(copy) {
   const names = (cmd) => (out(cmd, MASTER).stdout || "").split("\n")
     .filter(Boolean);
-  const changed = [...names("git diff --name-only HEAD"),
+  const changed = [...names("git diff --no-renames --name-only HEAD"),
     ...names("git ls-files --others --exclude-standard")];
   for (const f of new Set(changed)) {
     const from = join(MASTER, f);

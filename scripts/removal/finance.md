@@ -1,7 +1,7 @@
 # Removal kit: the Finance group (scripts/removal/finance.json)
 
 Run on a COPY: `node scripts/remove-module.mjs finance --root <copy>`.
-Checked on a copy of edd6964d. `finance,payroll` together runs strict.
+Checked on a copy of 07bbeb399. `finance,payroll` together runs strict.
 
 ## What goes
 - Web: ledger (but claims.ts stays), payables, recon, setup/erp, gexport,

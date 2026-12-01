@@ -114,9 +114,19 @@ export function apply(base, names, groups, dryRun) {
   log(`removing: ${list.join(", ")}${dryRun ? " (dry run)" : ""}`);
   // One group alone must match everything. Several groups may cut the
   // same line: the second finds it gone, which is not an error.
-  const miss = (m) => {
-    if (list.length === 1) throw new Error(m);
-    log(`note   ${m} (an earlier group may have removed it)`);
+  // A miss on a file that an earlier entry of this run already changed
+  // is that overlap; anything else (a renamed or drifted file) throws.
+  const touched = new Set();
+  let drift = 0;
+  const miss = (m, file) => {
+    if (touched.has(file)) {
+      log(`note   ${m} (an earlier group changed this file)`);
+    } else if (list.length === 1 || flag("--strict")) {
+      throw new Error(m);
+    } else {
+      drift += 1;
+      log(`DRIFT  ${m} (the file may have moved: check the group file)`);
+    }
   };
   for (const n of list) {
     const g = groups[n];
@@ -134,8 +144,9 @@ export function apply(base, names, groups, dryRun) {
       const next = text.replace(re, "");
       log(`strip  ${e.file} /${e.pattern}/ (${text === next ? 0 : "yes"})`);
       if (text === next && !e.optional) {
-        miss(`strip matched nothing: ${e.file} ${e.pattern}`);
+        miss(`strip matched nothing: ${e.file} ${e.pattern}`, e.file);
       }
+      if (text !== next) touched.add(e.file);
       if (!dryRun) writeFileSync(at, next);
     }
     for (const e of g.edits ?? []) {
@@ -146,11 +157,15 @@ export function apply(base, names, groups, dryRun) {
         e.replace ?? "") : text.split(e.find).join(e.replace ?? "");
       log(`edit   ${e.file}`);
       if (text === next && !e.optional) {
-        miss(`edit matched nothing: ${e.file} ${e.find}`);
+        miss(`edit matched nothing: ${e.file} ${e.find}`, e.file);
       }
+      if (text !== next) touched.add(e.file);
       if (!dryRun) writeFileSync(at, next);
     }
   }
+  if (drift > 0) log(`${drift} entr${drift === 1 ? "y" : "ies"} matched ` +
+    "nothing and no earlier group explains it: re-run with --strict " +
+    "and fix the group files");
   const pruned = pruneBroken(base, dryRun);
   log(`pruned ${pruned} test file(s)`);
   return list;
