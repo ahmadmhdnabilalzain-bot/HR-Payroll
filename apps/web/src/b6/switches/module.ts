@@ -18,7 +18,10 @@ export default defineModule({
   areas: () => [{ group: "b6", areas: [
     { id: "b6.switches", section: "setup", group: "time",
       label: { en: "Time switches", ar: "مفاتيح الوقت" },
-      status: "live", archetype: "custom", roles: ["hr", "gm"],
+      // planned: not in navigation, All pages or search while the four
+      // features are off (golden story). Reached by URL; the URL guard
+      // (UNLISTED in nav/registry.ts) keeps it to HR and the GM.
+      status: "planned", archetype: "custom", roles: ["hr", "gm"],
       noIt: true, route: { section: "b6" },
       keywords: "time switches reader location streaks leaderboard " +
         "mileage on off" },
