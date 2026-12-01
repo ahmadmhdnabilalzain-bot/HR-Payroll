@@ -21,3 +21,9 @@ apps/web typecheck: tests/unit/pro-desk.test.ts(148,14): error TS2590: Expressio
 apps/web typecheck: tests/unit/resume.test.ts(100,28): error TS2590: Expression produces a union type that is too complex to represent.
 ```
 
+- b7-finance-connectors | branch commit b058d08f6 | SKIPPED (reset to 60ed2101c; nothing of this branch kept) | conflicts: apps/web/e2e/leak-routes.t/elnilein.json, apps/web/e2e/leak-routes.t/mirsal.json, apps/web/e2e/leak-routes.t/najma.json, apps/web/scripts/e2e-shards.mjs, apps/web/src/demo/state.tsx, apps/web/src/nav/registry.ts, apps/web/src/setup/home/summary.ts, docs/specs/module-inventory-map.md | typecheck exit 0 and lines ok; the targeted unit run fails: 1 test in tests/unit/ui-conformance.test.ts. The regenerated audit (pnpm ui:conformance) now reports books/recurring empty=false, which is not in the baseline; HEAD's audit had it true. The b7 diff does not touch that page. Cause not found within the effort budget, so the branch is skipped. | exact failing output:
+```
+ FAIL  tests/unit/ui-conformance.test.ts > UI conformance ratchet > no screen breaks a rule its baseline entry does not allow
+AssertionError: expected [ '#/books/recurring: empty' ] to deeply equal []
+```
+
