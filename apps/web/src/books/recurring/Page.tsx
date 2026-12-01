@@ -100,7 +100,7 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
           <Money value={fils(recurTotal(t))} size="sm" tween={false} />
           {". "}{say("runs")}: {x.ran.size}</span>
         {runs.length === 0 ? (
-          <span className={s.note}>{say("noRuns")}</span>
+          <Empty compact title={say("noRuns")} />
         ) : (
           <ul className={s.list} aria-label={say("runList")}>
             {runs.map((period) => {
