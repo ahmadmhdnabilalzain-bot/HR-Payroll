@@ -55,8 +55,7 @@ export function CheckPage() {
         <Card variant="flat" className={f.card}>
           <ChainList label={say("chain.label")} rows={runRows(api)} />
         </Card>
-        <Card variant="flat" as="section" labelledBy="check-figures"
-          className={f.card}>
+        <section className={f.panel} aria-labelledby="check-figures">
           <SectionHeader id="check-figures"
             title={say("check.figures")} />
           <div className={f.figures}>
@@ -96,7 +95,7 @@ export function CheckPage() {
           {!finance && v.seat !== null && (
             <a className={s.inlineLink} href={hrefOf("pay-run", "approve")}>
               {say("check.open")}</a>)}
-        </Card>
+        </section>
       </div>
       <CloseCard />
     </section>

@@ -156,7 +156,7 @@ export function WhatIf() {
         </div>
       </form>
       </Card>
-      <Card variant="flat" pad="md">
+      <div className={s.panel}>
       <section className={s.result} aria-live="polite"
         aria-label={t("swPay.wifChanges")}>
         <p className={s.lead}>{changed ? r.asked.join(". ") + "."
@@ -194,7 +194,7 @@ export function WhatIf() {
         </Card>
         <p className={s.muted}>{t("swPay.wifNote")}</p>
       </section>
-      </Card>
+      </div>
       <Footnote />
     </div>
   );
