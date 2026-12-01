@@ -3,7 +3,8 @@ import { formatDate } from "../i18n/format";
 import { itemHref } from "../item/href";
 import type { ReqView } from "../recruiting/reqs";
 import b from "../ui/button.module.css";
-import { Card, StatusChip, type KitTone } from "../ui/kit";
+import { Card } from "../ui/kit";
+import { StatusPill, type StatusTone } from "../ui/templates";
 import { mayAct } from "./access";
 import { BOARDS, type Board } from "./boards";
 import { postingOf, tryBuild, type PostingView, type PostStatus }
@@ -12,8 +13,8 @@ import { usePost } from "./usePost";
 import { failWord } from "./words";
 import s from "./postings.module.css";
 
-const TONE: Record<PostStatus, KitTone> = { draft: "neutral",
-  posted: "positive", closed: "info", failed: "critical" };
+const TONE: Record<PostStatus, StatusTone> = { draft: "neutral",
+  posted: "ok", closed: "done", failed: "stop" };
 
 const verb = (v: PostingView): "post" | "close" | "repost" =>
   v.status === "posted" ? "close" : v.status === "draft" ? "post"
@@ -72,8 +73,8 @@ export function PostingRows(p: { reqs: readonly ReqView[] }) {
                   href={itemHref("rec-requisition", r.key)}>{r.title}</a>
                 <div className={s.quiet}>{r.departmentText}</div></th>
                 <td>{bd.name[lang]}</td>
-                <td><StatusChip tone={TONE[v.status]} quiet>
-                  {t(`postings.${v.status}`)}</StatusChip></td>
+                <td><StatusPill tone={TONE[v.status]}>
+                  {t(`postings.${v.status}`)}</StatusPill></td>
                 <td>{detail(v)}</td>
                 <td>{act ? (
                   <button type="button" className={`${b.btn} ${b.secondary}`}
