@@ -1,3 +1,4 @@
+import type { Role } from "../demo/state";
 import type { PunchDirection } from "@payroll/time-client/devices";
 import type {
   ReaderFailure,
@@ -72,7 +73,7 @@ export const READER_INITIAL: ReaderSlice = {
 };
 
 export type ReaderAction =
-  | { type: "rs-switch"; on: boolean }
+  | { type: "rs-switch"; on: boolean; by: string; role: Role }
   | { type: "rs-run"; run: Omit<ReaderRunRec, "id" | "retried">;
     punches: Omit<ReaderPunchRec, "id" | "runId">[] };
 
@@ -83,6 +84,7 @@ export function reduceReader<S extends ReaderSlice>(s: S,
   a: ReaderAction): S {
   switch (a.type) {
     case "rs-switch":
+      if (a.role !== "hr" && a.role !== "it") return s;
       if (s.readerSync.on === a.on) return s;
       return { ...s, readerSync: { ...s.readerSync, on: a.on } };
     case "rs-run": {

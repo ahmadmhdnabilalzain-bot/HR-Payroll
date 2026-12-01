@@ -27,7 +27,8 @@ export interface XtraSwitchSlice {
 export type XtraSwitchAction =
   | { type: "xtra-switch"; feature: XtraId; on: boolean; by: string;
     role: Role; at: string }
-  | { type: "xtra-switch-undo"; id: number };
+  | { type: "xtra-switch-undo"; id: number; by: string; role: Role;
+    at: string };
 
 export const XTRA_SWITCH_INITIAL: XtraSwitchSlice = {
   xtraOn: { ...XTRA_OFF }, xtraLog: [], nextXtraEdit: 1 };
@@ -45,6 +46,7 @@ export function reduceXtraSwitch<S extends XtraSwitchSlice>(s: S,
         by: a.by, role: a.role, at: a.at, undone: false },
       ...s.xtraLog] };
   }
+  if (a.role !== "hr" && a.role !== "gm") return s;
   const e = s.xtraLog.find((x) => x.id === a.id);
   if (e === undefined || e.undone) return s;
   const latest = s.xtraLog.find((x) => x.feature === e.feature &&

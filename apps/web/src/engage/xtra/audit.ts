@@ -31,9 +31,11 @@ export function pollAudit(a: PollAction, c: AuditCtx): AuditAddition | null {
   const d = c.s.xpolls.defs;
   if (a.type === "poll-vote") {
     const q = d[a.pollId];
+    // An anonymous poll (or one not known here) never names the voter.
+    const named = q !== undefined && !q.anonymous;
     return c.make("people.poll-voted", "people",
       { kind: "poll", id: a.pollId, label: q?.question ?? "Poll" },
-      `${c.who} voted in a poll.`);
+      named ? `${c.who} voted in a poll.` : "Someone voted in a poll.");
   }
   const verb = a.op === "save" ? "saved as a draft"
     : a.op === "publish" ? "published" : "closed";

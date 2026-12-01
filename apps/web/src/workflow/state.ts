@@ -1,3 +1,4 @@
+import type { Role } from "../demo/state";
 import type { ChainDef, StepDef } from "./types";
 
 /**
@@ -30,7 +31,7 @@ export type WorkflowAction =
   | { type: "wf-save"; requestType: string; steps: StepDef[]; by: string;
     on: string }
   | { type: "wf-switch"; requestType: string; on: boolean; by: string;
-    day: string };
+    day: string; role: Role };
 
 export const WORKFLOW_ACTIONS = ["wf-save", "wf-switch"] as const;
 
@@ -48,6 +49,7 @@ function save<S extends WorkflowSlice>(s: S,
 
 function flip<S extends WorkflowSlice>(s: S,
   a: Extract<WorkflowAction, { type: "wf-switch" }>): S {
+  if (a.role !== "hr" && a.role !== "gm") return s;
   const was = s.wfChains[a.requestType];
   if (was === undefined || was.on === a.on) return s;
   if (a.on && was.steps.length === 0) return s;
