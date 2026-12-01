@@ -36,7 +36,7 @@ function Table(p: { label: string; head: string[]; ends?: number[];
 function Block(p: { title: string; hint?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Card>
+    <Card as="section">
       <SectionHeader id={id} title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
       <div className={s.body}>{p.children}</div>

@@ -1,6 +1,11 @@
 # Visual v2 roll-out: Setup (branch claude/v2-setup)
 
-Branch `claude/v2-setup`, from `claude/visual-v2-foundation` (a228b51).
+Branch `claude/v2-setup`, from `claude/visual-v2-foundation` (a228b51),
+merged with `origin/claude/visual-v2-foundation` at b546d18 (merge 85bc603,
+both sides kept). Controller rules applied: no text line removed, renamed,
+split or merged; no element type changed and no wrapper added to pass a
+check; a tile that links nowhere uses the flat variant (no Setup page
+uses a StatTile); content does not clip.
 Composition only: no shared kit, shell, rail, top bar, Home or shared
 template was edited. No visible wording was added or removed in Setup.
 
@@ -13,7 +18,7 @@ template was edited. No visible wording was added or removed in Setup.
 | `#/setup/structure/holidays` | year list in a kit Card with SectionHeader; statuses as StatusChip | desktop, phone (before and after) |
 | `#/setup/rules/...` status words | `StatusWord` renders StatusChip (official positive, secondary attention, unsourced critical, others neutral) | via the Holidays shot |
 | `#/setup/privacy/run` (and Removal blocks) | `Status` in privacy/common renders StatusChip; RemovalTab and RemovalReport blocks as cards with rows 44 px | desktop, phone (before and after) |
-| `#/setup/erp/erp`, `#/setup/erp/gl`, `#/setup/erp/teams` | preview blocks are kit Cards with SectionHeader; Teams articles keep their original markup (an extra card made the walk report dead tiles, so it was reverted) | gl and teams: desktop, phone (before and after) |
+| `#/setup/erp/erp`, `#/setup/erp/gl`, `#/setup/erp/teams` | preview blocks are kit Cards (`section`, no accessible name, as in the base) with SectionHeader; Teams articles keep their original markup (an extra card made the walk report dead tiles, so it was reverted) | gl and teams: desktop, phone (before and after) |
 
 ## Pages not done, and why
 
@@ -53,19 +58,21 @@ template was edited. No visible wording was added or removed in Setup.
 - `pnpm lines`: passes ("line length ok"). The generated
   `apps/web/e2e-progress/` folder (git-ignored) had to be deleted before
   the gate passed, because the checker reads every .json in the tree.
-- Full web unit suite: 592 files passed, 7171 tests passed, 1 skipped
-  (the skip predates this branch; no test was added, skipped, weakened or
-  deleted). The ui-conformance ratchet is part of that suite and passed.
-- e2e `setup` shard: desktop 6 of 6 passed; phone 6 of 6 passed (after
-  the ERP Teams fix).
+- Full web unit suite (after the merge): 593 files passed, 7176 tests
+  passed, 1 skipped (the skip predates this branch; no test was added,
+  skipped, weakened or deleted). The ui-conformance ratchet is part of
+  that suite and passed.
+- e2e `setup` shard (after the merge): desktop 6 of 6 passed; phone 6 of
+  6 passed.
 - e2e `leak-bank-hidden`: 14 of 14 passed.
 - e2e `nodead-clicks`: the full walk hit its 75-minute limit (410 passed,
   3 failed, 2509 not run). The three failures were the ERP Teams tiles
   (`#/setup/erp/teams`, pressable-looking cards with no target), fixed in
-  `3c124ce`. The Setup slice of the walk (`--grep setup`) then passed
-  72 of 72 on desktop. The full walk was not rerun: it needs more time than
-  this session had.
-- e2e `golden` (hr and gm): both fail on the text diff, no lines removed.
+  `3c124ce`. The Setup slice of the walk (`--grep setup`) passed 72 of 72
+  on desktop before the merge and again after it. The full walk was not
+  rerun: it needs more time than this session had.
+- e2e `golden` (hr and gm, after the merge): both fail on the text diff;
+  removed lines 0 in both.
   Added lines, identical in hr and gm: "Work" and "Z" (the company monogram),
   each 10 times, from the foundation rail group label and company card
   (see `text-changes.md`). The Setup pages add no lines. The golden files
@@ -89,3 +96,5 @@ All 28 JPEGs are under 300 KB.
 - Keep the shared access Status unchanged
 - Setup home rows wrap on phone
 - ERP Teams articles keep their own card, no nested card
+- Merge of origin/claude/visual-v2-foundation (85bc603)
+- ERP preview block back to an unnamed section (no second region)
