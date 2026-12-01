@@ -37,7 +37,7 @@ export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   scope: oneOf(["my", "team", "company-deadlines"]),
   provider: oneOf(["google", "microsoft"]),
   events: listOf(["employee.created", "employee.updated",
-    "leave.requested", "leave.decided", "pay-run.approved",
+    "leave.requested", "leave.decided", "pay-run.signed-off",
     "expense-claim.decided"]),
   pausedReason: oneOf(["manual", "failing", "gone"]),
   graceHours: isInt,

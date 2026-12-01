@@ -17,7 +17,7 @@ describe("webhook event types", () => {
   });
 
   it("maps the demo's pay run action to the server type", () => {
-    expect(serverTypeOf("payrun.signed-off")).toBe("pay-run.approved");
+    expect(serverTypeOf("payrun.signed-off")).toBe("pay-run.signed-off");
     expect(serverTypeOf("employee.created")).toBe("employee.created");
     expect(serverTypeOf("unknown.thing")).toBe("ping");
   });
@@ -33,7 +33,7 @@ describe("webhook event types", () => {
     () => {
       const w = wireOf({ eventId: "evt_1", eventAction: "payrun.signed-off",
         at: "2026-10-27T09:50:00" });
-      expect(w.type).toBe("pay-run.approved");
+      expect(w.type).toBe("pay-run.signed-off");
       expect(w.headers.map((h) => h.name)).toEqual(["x-webhook-id",
         "x-webhook-timestamp"]);
       expect(JSON.parse(w.body).data).not.toHaveProperty("amount");

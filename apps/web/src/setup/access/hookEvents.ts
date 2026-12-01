@@ -32,7 +32,7 @@ export const EVENT_INFO: readonly EventInfo[] = [
   { type: "leave.decided", name: "webhookDemo.evLeaveDecided",
     entity: "leave-request", entityKey: "webhookDemo.evEntityLeave",
     decision: true },
-  { type: "pay-run.approved", name: "webhookDemo.evPayRun",
+  { type: "pay-run.signed-off", name: "webhookDemo.evPayRun",
     entity: "pay-run", entityKey: "webhookDemo.evEntityPayRun",
     decision: false },
   { type: "expense-claim.decided", name: "webhookDemo.evExpenseDecided",
@@ -45,8 +45,8 @@ export const EVENT_INFO: readonly EventInfo[] = [
 
 /** The demo's own event names (audit actions) mapped to server types. */
 const DEMO_ACTION: Record<string, string> = {
-  "payrun.signed-off": "pay-run.approved",
-  "payrun.approved": "pay-run.approved",
+  "payrun.signed-off": "pay-run.signed-off",
+  "payrun.approved": "pay-run.signed-off",
   "employee.created": "employee.created",
 };
 

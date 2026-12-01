@@ -392,7 +392,7 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
     month: r.month, createdBy: r.created_by, approvedBy: ctx.user!.id }, at);
   await notifyHeld(ctx, r.id, { year: r.year, month: r.month },
     again.payslips.filter((x) => x.held !== null).length);
-  await emitEvent(eventCtx(ctx), { type: "pay-run.approved",
+  await emitEvent(eventCtx(ctx), { type: "pay-run.signed-off",
     payRunId: r.id, period: { year: r.year, month: r.month } });
   return toPayRunIn(tx, await loadRun(tx, c, r.id));
 }

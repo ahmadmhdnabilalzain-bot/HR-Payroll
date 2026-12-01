@@ -2,7 +2,7 @@ import { z } from "zod";
 import { Id, listOf, Timestamp } from "./primitives";
 
 export const WEBHOOK_EVENT_TYPES = ["employee.created", "employee.updated",
-  "leave.requested", "leave.decided", "pay-run.approved",
+  "leave.requested", "leave.decided", "pay-run.signed-off",
   "expense-claim.decided"] as const;
 export const WebhookEventType = z.enum([...WEBHOOK_EVENT_TYPES, "ping"]);
 
