@@ -4,7 +4,8 @@ import type { ValueDef } from "./state";
 
 /** The feedback fields the report reads: the recipient, the date and the
  * values named. The rest of the entry is not read here. */
-export type ReadFeedback = Pick<FeedbackEntry, "toId" | "on" | "valueIds">;
+export type ReadFeedback = Pick<FeedbackEntry,
+  "toId" | "on" | "valueIds" | "visibility">;
 
 /** What the selectors read from the state. `perfFeedback` is optional
  * so a state without the feedback slice still works (no entries). */
@@ -49,8 +50,11 @@ export function valueReport(state: ValuesRead, fromIso: string,
   toIso: string, managerOf: (employeeId: string) => string | null,
   inScope: (employeeId: string) => boolean = () => true)
   : ValueReportRow[] {
+  // Private entries are seen only by their giver and recipient, so
+  // they never count here: HR and managers see manager-visible entries.
   const entries = (state.perfFeedback ?? []).filter((f) =>
-    f.on >= fromIso && f.on <= toIso && inScope(f.toId));
+    f.visibility !== "private" && f.on >= fromIso && f.on <= toIso &&
+    inScope(f.toId));
   const ids: string[] = state.perfValues.map((v) => v.id);
   for (const f of entries) {
     for (const id of f.valueIds) if (!ids.includes(id)) ids.push(id);

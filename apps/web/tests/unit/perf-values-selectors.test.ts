@@ -9,7 +9,7 @@ import { VALUES_INITIAL } from "../../src/perf/values/state";
 
 const entry = (over: Partial<FeedbackEntry>): FeedbackEntry => ({
   id: 1, fromId: "emp-001", toId: "emp-010", kind: "praise",
-  text: "Thanks", valueIds: [], goalId: null, visibility: "private",
+  text: "Thanks", valueIds: [], goalId: null, visibility: "manager",
   on: "2026-06-10", requestId: null, ...over,
 });
 
@@ -21,6 +21,16 @@ const managerOf = (id: string): string | null => MANAGER[id] ?? null;
 
 const state = (perfFeedback: FeedbackEntry[]): ValuesRead => ({
   perfValues: VALUES_INITIAL.perfValues, perfFeedback,
+});
+
+describe("valueReport privacy", () => {
+  it("never counts a private entry, for HR or a manager", () => {
+    const rows = valueReport(state([
+      entry({ id: 1, visibility: "private", valueIds: ["val-1"] }),
+      entry({ id: 2, visibility: "manager", valueIds: ["val-1"] }),
+    ]), "2026-06-01", "2026-06-30", managerOf);
+    expect(rows.find((r) => r.valueId === "val-1")?.count).toBe(1);
+  });
 });
 
 describe("valueOptions", () => {
