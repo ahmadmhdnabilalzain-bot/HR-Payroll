@@ -25,7 +25,8 @@ import {
 } from "../../src/connectors/state";
 
 type RunStep = Extract<ConnStep, { kind: "run" }>;
-const [first, second] = CONNECTOR_IDS as readonly ConnectorId[];
+const first = CONNECTOR_IDS[0] as ConnectorId;
+const second = CONNECTOR_IDS[1] as ConnectorId;
 const on = "2026-10-27";
 const dates = ["2026-10-01", "2026-10-31"] as const;
 const client = new Map<string, { code: string; name: string }>();
@@ -140,8 +141,8 @@ describe("the retry of a failed run", () => {
       expect(whyNotRetry(s1.connLog, 1, draft(other.step))).toBe("bad-run");
       expect(whyNotRetry(s1.connLog, 9, draft(passing.step)))
         .toBe("bad-run");
-      expect(whyNot(s1.connLog, { ...draft(passing.step), retryOf: 1 }))
-        .toBe("bad-run");
+      const bare = { ...draft(passing.step), retryOf: 1 } as ConnDraftEvent;
+      expect(whyNot(s1.connLog, bare)).toBe("bad-run");
     });
 
   it("refuses a second retry once a retry has passed", () => {
