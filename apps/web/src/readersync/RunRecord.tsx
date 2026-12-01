@@ -77,7 +77,6 @@ export function RunRecord(p: { id: string }) {
                 <li key={e.index} className={s.line}>
                   <span>{t("readersync.errLine", { n: e.index + 1,
                     problem: problemWord(e.problem, t) })}</span>
-                  <code className={s.raw}>{e.raw}</code>
                 </li>))}
             </ul>) },
       ]} />

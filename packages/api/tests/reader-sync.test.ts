@@ -103,7 +103,7 @@ describe("live reader sync", () => {
       expect(again.body).toMatchObject({ status: "ok", attempt: 2,
         retryOf: failedId, cursorAfter: "2026-03-02T08:30:00.000Z" });
       expect(again.body.errors).toEqual([{ index: expect.any(Number),
-        problem: "person", raw: "DEMO-RD-01,,2026-03-02T12:05:00,in" }]);
+        problem: "person" }]);
       const twice = await as("hr", "POST",
         `${P}/sync-runs/${failedId}/retry`);
       expect(twice.status).toBe(409);

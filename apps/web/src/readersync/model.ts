@@ -44,6 +44,10 @@ export const keptKeys = (s: DemoState): Set<string> => new Set([
 export const nextSlot = (s: DemoState): number =>
   s.readerRuns.filter((r) => r.retryOf === null).length + 1;
 
+/** Each person's employment span, from the demo's own people. */
+const spans = (d: DemoData) => new Map(d.people.people().map((p) => [p.id,
+  { joiningDate: p.joinedOn, lastWorkingDate: p.leftOn }] as const));
+
 function input(d: DemoData, s: DemoState, until: string,
   cursor: string | null): SyncInput {
   const hs = holders(d);
@@ -54,6 +58,7 @@ function input(d: DemoData, s: DemoState, until: string,
       failFirstTry: DEMO_FAIL_FIRST_TRY(d.people.asOf) }),
     deviceCode: DEMO_READER_DEVICE, cursor, until, kept: keptKeys(s),
     people: peopleMap(hs), devices: s.punchDevices,
+    employment: spans(d),
   };
 }
 

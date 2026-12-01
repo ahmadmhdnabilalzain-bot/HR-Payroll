@@ -62,15 +62,3 @@ export async function awaitingPunch(tx: Db, companyId: string, id: string)
   }
   return r;
 }
-
-/** The person must be on this company's file. */
-export async function assertEmployee(tx: Db, companyId: string,
-  employeeId: string): Promise<void> {
-  const rows = await tx.query(
-    "SELECT 1 FROM employees WHERE company_id = $1 AND id = $2",
-    [companyId, employeeId]);
-  if (rows.length === 0) {
-    throw new ApiError("VALIDATION_FAILED", "no such employee",
-      { fields: ["body.employeeId"] });
-  }
-}

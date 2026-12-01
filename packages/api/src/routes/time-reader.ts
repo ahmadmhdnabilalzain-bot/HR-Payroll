@@ -1,5 +1,6 @@
 import type {
   DeviceRegistryInput,
+  DeviceRegistryQuery,
   ReaderSyncLogQuery,
   ReaderSyncRequest,
   ReaderSyncRun,
@@ -32,9 +33,10 @@ const runData = (r: ReaderSyncRun) => ({ status: r.status,
   count: r.matched, duplicateCount: r.duplicates,
   errorCount: r.errors.length });
 
-async function listDevices(ctx: ReqCtx) {
-  return { items: (await listRegistry(ctx.tx, co(ctx)))
-    .map(toRegistryEntry) };
+async function listDevices(ctx: ReqCtx<unknown, DeviceRegistryQuery>) {
+  const page = await listRegistry(ctx.tx, co(ctx), ctx.query);
+  return { items: page.items.map(toRegistryEntry),
+    truncated: page.truncated, next: page.next };
 }
 
 async function registerDevice(ctx: ReqCtx<DeviceRegistryInput>) {
@@ -58,8 +60,9 @@ async function sync(ctx: ReqCtx<ReaderSyncRequest>) {
 }
 
 async function list(ctx: ReqCtx<unknown, ReaderSyncLogQuery>) {
-  return { items: (await listRuns(ctx.tx, co(ctx), ctx.query))
-    .map(toLogEntry) };
+  const page = await listRuns(ctx.tx, co(ctx), ctx.query);
+  return { items: page.items.map(toLogEntry), truncated: page.truncated,
+    next: page.next };
 }
 
 /** The failed run's span again, with the next attempt number. */

@@ -57,6 +57,7 @@ const ACTION: Record<string, string> = {
   "payrun.calculated": "Pay run worked out",
   "payrun.submitted": "Pay run sent for sign-off",
   "payrun.approved": "Pay run signed off",
+  "pay-run.approved": "Pay run signed off",
   "payrun.signed-off": "Pay run signed off",
   "wps.file-created": "Salary file made",
   "wps.file-sent": "Salary file sent",

@@ -2,9 +2,11 @@ import type { ReaderSyncLogEntry, ReaderSyncRun } from "@payroll/contract";
 import { staffBadge } from "@payroll/time-client/devices";
 import {
   DEMO_FAIL_FIRST_TRY,
+  RESEND_MINUTES,
   demoReader,
   peopleMap,
   syncRun,
+  type EmploymentWindow,
   type SyncedPunch,
 } from "@payroll/time-client/reader";
 import type { Db } from "../db/db";
@@ -21,12 +23,14 @@ import {
 /**
  * One reader sync run on the server: the pure run from
  * @payroll/time-client/reader (pull, repeats left out, person code to
- * person, Dubai time to UTC), then each punch kept in device_punches;
- * a matched one is booked in the attendance register as source
- * 'reader', the rest wait there for a match. Every run, failed or not,
- * is one row of the sync log.
+ * person, a punch kept only inside the person's employment, Dubai time
+ * to UTC), then each punch kept in device_punches; a matched one is
+ * booked in the attendance register as source 'reader', the rest wait
+ * there for a match. Every run, failed or not, is one row of the sync
+ * log, and the log holds no raw line.
  */
 const OFFSET_MS = 4 * 3600 * 1000;
+const RESEND_MS = RESEND_MINUTES * 60 * 1000;
 
 /** UTC instant to the reader's Dubai wall time, to the second. */
 export const dubaiLocal = (at: string): string =>
@@ -60,27 +64,40 @@ export interface RunSpec {
   until: string;
 }
 
+/** Everyone on file: their badges and their employment spans. */
 async function people(tx: Db, companyId: string) {
-  const rows = await tx.query<{ id: string; number: string }>(
-    `SELECT id, number FROM employees WHERE company_id = $1
-     ORDER BY number, id`, [companyId]);
+  const rows = await tx.query<{ id: string; number: string;
+    joining_date: string; last_working_date: string | null }>(
+    `SELECT id, number, joining_date, last_working_date FROM employees
+     WHERE company_id = $1 ORDER BY number, id`, [companyId]);
   const holders = rows.map((r) => ({ employeeId: r.id,
     badges: [staffBadge(r.number)].filter((b): b is string => b !== null) }));
   const codes = holders.flatMap((h) => h.badges).slice(0, DEMO_READER_STAFF);
-  return { map: peopleMap(holders), codes };
+  const employment = new Map<string, EmploymentWindow>(rows.map((r) => [
+    r.id, { joiningDate: r.joining_date,
+      lastWorkingDate: r.last_working_date }]));
+  return { map: peopleMap(holders), codes, employment };
 }
 
-async function keptKeys(tx: Db, companyId: string, code: string)
-  : Promise<Set<string>> {
+/**
+ * The duplicate keys of this reader's punches kept in the run's span:
+ * from the cursor less the resent minutes (a pull reaches back over
+ * them) to the run's end. Punches kept before the span cannot repeat
+ * in this run, so they are not loaded.
+ */
+async function keptKeys(tx: Db, companyId: string, code: string,
+  span: { from: string | null; until: string }): Promise<Set<string>> {
+  const from = span.from === null ? null
+    : new Date(Date.parse(span.from) - RESEND_MS).toISOString();
   const rows = await tx.query<{ badge_key: string; at: string | Date }>(
     `SELECT badge_key, at FROM device_punches
-     WHERE company_id = $1 AND device_code = $2`, [companyId, code]);
+     WHERE company_id = $1 AND device_code = $2
+       AND at <= $3::timestamptz
+       AND ($4::timestamptz IS NULL OR at >= $4::timestamptz)`,
+    [companyId, code, span.until, from]);
   return new Set(rows.map((r) =>
     `${code}|${r.badge_key}|${dubaiLocal(iso(r.at))}`));
 }
-
-const raw = (p: SyncedPunch): string =>
-  `${p.deviceCode},${p.badge},${p.at},${p.direction ?? ""}`;
 
 export async function runOnce(tx: Db, c: RunCtx, s: RunSpec)
   : Promise<ReaderSyncRun> {
@@ -93,11 +110,13 @@ export async function runOnce(tx: Db, c: RunCtx, s: RunSpec)
         ...(flaky(s.reader.code) ? [untilLocal] : [])] }),
     deviceCode: s.reader.code, attempt: s.attempt,
     cursor: s.cursor === null ? null : dubaiLocal(s.cursor),
-    until: untilLocal, kept: await keptKeys(tx, c.companyId, s.reader.code),
-    people: who.map, devices: [{ code: s.reader.code, status: "active" }],
+    until: untilLocal,
+    kept: await keptKeys(tx, c.companyId, s.reader.code,
+      { from: s.cursor, until: s.until }),
+    people: who.map, employment: who.employment,
+    devices: [{ code: s.reader.code, status: "active" }],
   });
-  const errors: ReaderSyncLogEntry["errors"] = r.errors.map((e) => ({
-    index: e.index, problem: e.problem, raw: e.raw.slice(0, 200) }));
+  const errors: ReaderSyncLogEntry["errors"] = [...r.errors];
   const attendanceIds: string[] = [];
   const unmatchedPunchIds: string[] = [];
   let duplicates = r.duplicates;
@@ -127,10 +146,10 @@ export async function runOnce(tx: Db, c: RunCtx, s: RunSpec)
       attendanceIds.push(a.attendanceId);
     } catch (e) {
       if (!(e instanceof ApiError)) throw e;
-      // Refused by the register (a locked day, an open record): the
-      // punch waits for a person to look, and the log says why.
-      errors.push({ index: errors.length, problem: "attendance",
-        raw: raw(p) });
+      // Refused by the register (a locked day, an open record, a day
+      // outside employment): the punch waits for a person to look, and
+      // the log names the line and the problem.
+      errors.push({ index: p.index, problem: "attendance" });
       unmatchedPunchIds.push(row.id);
     }
   }

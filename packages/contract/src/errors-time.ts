@@ -46,6 +46,8 @@ export const TIME_ERROR_STATUS = {
   LOCATION_NOT_COLLECTED: 422,
   // Attendance device punches.
   DEVICE_PUNCH_NOT_AWAITING: 409,
+  // A punch on a day outside the person's employment.
+  PUNCH_OUTSIDE_EMPLOYMENT: 422,
   // Live reader sync.
   READER_DEVICE_EXISTS: 409,
   READER_DEVICE_INACTIVE: 422,

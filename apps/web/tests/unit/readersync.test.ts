@@ -192,3 +192,21 @@ describe("roles, areas and words", () => {
     expect(DEMO_READER_DEVICE).toBe("DEMO-RD-01");
   });
 });
+
+describe("a sync log line holds no raw line, no person code", () => {
+  it("an error row is the line's place and the problem word only", () => {
+    // The garbled line is inside the third slot of the day.
+    const s2 = apply(apply(on, planRun(d, on)),
+      planRun(d, apply(on, planRun(d, on))));
+    const p = planRun(d, s2);
+    const errs = p.run.run.errors;
+    expect(errs.length).toBeGreaterThan(0);
+    for (const e of errs) expect(Object.keys(e).sort()).toEqual(
+      ["index", "problem"]);
+    expect(JSON.stringify(p.run)).not.toContain(DEMO_READER_DEVICE + ",");
+  });
+  it("the run page never renders a raw line", () => {
+    const src = readWeb("src/readersync/RunRecord.tsx");
+    expect(src).not.toMatch(/\.raw\b/);
+  });
+});

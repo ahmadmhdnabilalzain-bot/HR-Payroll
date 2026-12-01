@@ -68,6 +68,17 @@ export function listOf<T extends z.ZodType>(item: T) {
   return z.object({ items: z.array(item) });
 }
 
+/**
+ * A list that never hides rows: `truncated` is true when more exist
+ * past this page, and `next` is then the `after` for the next call
+ * (null on the last page). A caller that ignores both still knows it
+ * did not see everything.
+ */
+export function pageOf<T extends z.ZodType>(item: T) {
+  return z.object({ items: z.array(item), truncated: z.boolean(),
+    next: z.string().nullable() });
+}
+
 export const IdParams = z.object({ id: Id });
 export const Health = z.object({ status: z.literal("ok") });
 /** Body of a 204 response (there is none). */

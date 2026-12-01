@@ -4,6 +4,7 @@ import {
   DeviceRegistryEntry,
   DeviceRegistryInput,
   DeviceRegistryList,
+  DeviceRegistryQuery,
   ReaderHealth,
   ReaderSyncLog,
   ReaderSyncLogQuery,
@@ -21,7 +22,8 @@ const one = { params: IdParams };
  */
 export const TIME_READER_ROUTES: readonly RouteDef[] = [
   ten(PAYROLL, { id: "listReaderDevices", method: "GET",
-    path: `${P}/devices`, response: DeviceRegistryList }),
+    path: `${P}/devices`, query: DeviceRegistryQuery,
+    response: DeviceRegistryList }),
   ten(PAYROLL, { id: "registerReaderDevice", method: "POST",
     path: `${P}/devices`, body: DeviceRegistryInput,
     response: DeviceRegistryEntry, status: 201 }),

@@ -1,4 +1,4 @@
-import type { WebhookErrorCode } from "@payroll/contract";
+import { currentOutcome, type WebhookErrorCode } from "@payroll/contract";
 import { canonicalJson } from "../audit/canonical";
 import { channelAudit } from "../channels/audit";
 import { channelSealer } from "../channels/crypto";
@@ -52,7 +52,8 @@ async function claim(tx: Db, deps: HandlerDeps, c: string, id: string)
   const evId = `evt_${d.event_id}`;
   const body = canonicalJson({ id: evId, type: d.type, createdAt: d.ev_at,
     companyId: c, data: { entityType: d.entity_type, entityId: d.entity_id,
-      ...(d.outcome === null ? {} : { outcome: d.outcome }) } });
+      ...(d.outcome === null ? {} : { outcome: currentOutcome(d.outcome) })
+    } });
   return { id, url: d.url, endpointId: d.endpoint_id, eventId: evId, body,
     attempt: d.attempt_count + 1, secrets: [open("secret", d.secret_enc),
       ...(prevLive ? [open("secret", d.prev_secret_enc!)] : [])] };

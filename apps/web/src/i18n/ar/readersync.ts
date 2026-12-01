@@ -100,6 +100,8 @@ export const readersync: ArOf<typeof en> = {
   pPerson: "لا رمز للشخص",
   pTime: "ليس تاريخًا أو وقتًا صحيحًا",
   pDirection: "ليست دخولًا ولا خروجًا",
+  pStart: "قبل تاريخ المباشرة",
+  pEnd: "بعد آخر يوم عمل",
   fOffline: "لم يرد جهاز القراءة (غير متصل).",
   fTimeout: "تأخر جهاز القراءة في الرد.",
   fRefused: "رفض جهاز القراءة الاتصال.",
