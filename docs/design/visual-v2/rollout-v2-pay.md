@@ -73,9 +73,11 @@ gate, bonus, commission, recon; sandbox (more/sandbox); intel pay wps
 - `pnpm -r typecheck`: web typecheck PASS (tsc --noEmit exit clean after
   the flow/CloseCard fix by the sign-off agent). Full workspace typecheck
   was not re-run as a single pass after the last commit.
-- Full web unit suite (`npx vitest run tests/unit`): RUNNING at the time
-  of writing; result NOT yet recorded here. Earlier duplicate runs were
-  killed (they shared one log and exhausted memory). Narrow runs that
+- Full web unit suite (`npx vitest run tests/unit`): PASS, 0 failed.
+  Test Files 592 passed (592); Tests 7171 passed, 1 skipped (7172); exit
+  0. The skip was already present on a228b51 (no `.skip` added on this
+  branch). Earlier duplicate runs were killed (they shared one log and
+  exhausted memory). Narrow runs that
   passed in agent reports: variable-pay, commissions-label, style-rules,
   intel-pay, intel-whatif, recon, recon-tie, recon-payables,
   sandbox-referrals, checks-wp, paycorr-render, flow-render,
