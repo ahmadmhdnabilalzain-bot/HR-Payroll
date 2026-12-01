@@ -59,12 +59,47 @@ Recurring journals:
   clamping, catch-up, end month), once-only runs, the closed-month refusal and
   sign-off by a second person.
 
+## Round 1 of the controller's review (applied)
+
+1. Reversal waits for the run's own journal. A run's journal is found by its
+   ledger number (recorded on the run as `ledgerSeq`). Waiting: refused with
+   "The run still waits for sign-off. Withdraw or decline it instead."
+   Declined: refused with "That run was declined, so there is nothing to
+   reverse." Signed: allowed. The Reverse button shows only when allowed.
+   Note: there is no withdraw action in the ledger; the sentence is the
+   controller's wording and should be changed if withdraw does not exist.
+2. The seed is read only for the Zarqan default tenant (`?tenant=` absent or
+   `zarqan`). Other companies (`najma`, `mirsal`, `elnilein`) read none of it.
+   Open question: with Group view on, the seed still shows. It is the bank's
+   own template list and is not entity-specific. Say if it should hide too.
+3. Seed events carry seq 0 and are never written into the log. The log numbers
+   from 1 (`BOOKS_INITIAL`). Tests: a template saved after the seed is seq 1,
+   a save under a seeded id replaces the seed once, and the audit line names
+   only the real template.
+4. Tests: every seed account (6130, 1215, 6310, 2020) exists in the chart, and
+   each template passes `recurProblem` and `checkBalanced`.
+5. Removed the stale `#/books/recurring` entry from `e2e/blank-allow.ts`.
+6. Entity-limited seat (item 8), see below.
+
+## Entity-limited seat (group view), round 1 item 8
+
+- A seat can be limited to one entity. Limitable seats are the finance officer
+  and the accountant (`SCOPED_SEATS`). HR and the General manager set the limit
+  in Setup, behind Group view, and never have one.
+- Enforced in the reducer (refusal returns the state unchanged): switching to
+  another entity or to All entities; profile saves, group pay posts and pay
+  changes for another entity; recharges that do not touch the seat's entity.
+- Read side: `accessOf` gives `scope` and never `consolidated`; `activeOf` and
+  `choicesFor` return only the seat's entity.
+- Audit line for each limit set or lifted (no amount).
+- Tests: `tests/unit/entities-scope.test.ts` (refusals asserted by identity).
+- NOT covered: search, reports and exports. A limited seat can still see other
+  entities there. This is not built.
+
 ## Not built (the brief's remaining items)
 
-- Group view: an entity-limited seat (a seat that sees one entity only) does
-  not exist in the seat model. Building it needs a new scope in the seat
-  grants, guards on every group screen, and security checks. It was not
-  started.
 - Recurring journals: the "skipped" list is only the refusal notes shown
   after a run. A persisted skip record was not built.
 - No e2e spec was added or run for the reversal and seed. Unit tests only.
+- No shard runs, no golden diff, no leak-bank-hidden run in this round.
+- Search, reports and exports do not yet respect a seat limit.

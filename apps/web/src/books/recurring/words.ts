@@ -44,8 +44,10 @@ export const WORDS = {
   "runs": ["Runs so far", "التشغيلات حتى الآن"],
   "runList": ["Runs and reversals", "التشغيلات والعكوس"],
   "noRuns": ["No run yet.", "لا تشغيل بعد."],
-  "run.prepared": ["{period}: prepared for sign-off",
-    "{period}: أُعدّ للتوقيع"],
+  "run.waiting": ["{period}: waiting for sign-off",
+    "{period}: ينتظر التوقيع"],
+  "run.signed": ["{period}: signed off", "{period}: تم التوقيع"],
+  "run.declined": ["{period}: declined", "{period}: مرفوض"],
   "run.reversed": ["{period}: reversed", "{period}: تم عكسه"],
   "reverse": ["Reverse", "اعكس"],
   "reversed": ["Reversal prepared. It waits for a second person to sign " +
@@ -136,6 +138,11 @@ export const WORDS = {
     "to reverse.", "لم تُشغَّل هذه الفترة، فلا شيء لعكسه."],
   "why.rec-already-reversed": ["That run has already been reversed.",
     "تم عكس هذا التشغيل من قبل."],
+  "why.rec-run-waiting": ["The run still waits for sign-off. Withdraw or " +
+    "decline it instead.", "ما زال التشغيل ينتظر التوقيع. اسحبه أو ارفضه " +
+    "بدلًا من ذلك."],
+  "why.rec-run-declined": ["That run was declined, so there is nothing to " +
+    "reverse.", "رُفض ذلك التشغيل، فلا شيء لعكسه."],
   "why.rec-not-due": ["That period is not due.", "هذه الفترة غير مستحقة."],
   "why.rec-bad-key": ["The run key does not match.",
     "مفتاح التشغيل غير مطابق."],

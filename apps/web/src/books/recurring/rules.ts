@@ -8,7 +8,7 @@ import {
 import { accountOf } from "../../ledger/accounts";
 import type { BooksDraftEvent, BooksEvent } from "../types";
 import type { RecurringEvent } from "./events";
-import { RECURRING_SEED } from "./seed";
+import { recurringSeed } from "./seed";
 
 export type RecurStatus = "active" | "paused" | "ended";
 
@@ -19,6 +19,8 @@ export interface RecurState {
   ran: ReadonlySet<string>;
   /** The periods whose run has been reversed (one entry each). */
   reversed: ReadonlySet<string>;
+  /** Each run's period and the ledger number of the journal it made. */
+  journals: ReadonlyMap<string, number>;
 }
 
 const mine = (e: { kind: string }): e is RecurringEvent & { kind: string } =>
@@ -32,20 +34,23 @@ const mine = (e: { kind: string }): e is RecurringEvent & { kind: string } =>
 export function recurStates(log: readonly { kind: string }[])
   : RecurState[] {
   const by = new Map<string, { template: RecurTemplate;
-    status: RecurStatus; ran: Set<string>; reversed: Set<string> }>();
-  for (const e of [...RECURRING_SEED, ...log].filter(mine)) {
+    status: RecurStatus; ran: Set<string>; reversed: Set<string>;
+    journals: Map<string, number> }>();
+  for (const e of [...recurringSeed(), ...log].filter(mine)) {
     switch (e.kind) {
       case "recurring-save": {
         const t = (e as Extract<RecurringEvent,
           { kind: "recurring-save" }>).template;
         const old = by.get(t.id);
         by.set(t.id, { template: t, status: old?.status ?? "active",
-          ran: old?.ran ?? new Set(), reversed: old?.reversed ?? new Set() });
+          ran: old?.ran ?? new Set(), reversed: old?.reversed ?? new Set(),
+          journals: old?.journals ?? new Map() });
         break;
       }
       case "recurring-run": {
         const r = e as Extract<RecurringEvent, { kind: "recurring-run" }>;
         by.get(r.templateId)?.ran.add(r.period);
+        by.get(r.templateId)?.journals.set(r.period, r.ledgerSeq);
         break;
       }
       case "recurring-reverse": {

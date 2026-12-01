@@ -1,4 +1,6 @@
+import { DEFAULT_TENANT } from "@payroll/tenant";
 import { ledgerFils, type RecurTemplate } from "@payroll/engine";
+import { tenantIdOf } from "../../tenant/tenant";
 import type { BooksEvent } from "../types";
 
 /**
@@ -38,7 +40,20 @@ const TEMPLATES: readonly RecurTemplate[] = [
     ] },
 ];
 
-/** The seeded saves as the books log holds them (numbered 1 and 2). */
+/**
+ * The seeded saves, read beside the books log and never written into it.
+ * Their seq is 0: the log numbers its own entries from 1 (BOOKS_INITIAL),
+ * so a seeded entry can never share a number with a real one.
+ */
 export const RECURRING_SEED: readonly BooksEvent[] = TEMPLATES.map(
-  (template, i) => ({ kind: "recurring-save", template, seq: i + 1,
+  (template) => ({ kind: "recurring-save", template, seq: 0,
     by: SEED_BY, on: SEED_ON }) as BooksEvent);
+
+/**
+ * The seed for the company on screen: Zarqan Demo Bank's default story
+ * only. Any other company (another tenant id) reads none of it.
+ */
+export function recurringSeed(): readonly BooksEvent[] {
+  const search = typeof location === "undefined" ? "" : location.search;
+  return tenantIdOf(search) === DEFAULT_TENANT ? RECURRING_SEED : [];
+}

@@ -71,7 +71,7 @@ describe("what Run due journals plans", () => {
 
   it("runs each period exactly once", () => {
     const ran = books(save, { kind: "recurring-run", templateId: "rt-1",
-      period: "2026-10", key: recurKey("rt-1", "2026-10") });
+      period: "2026-10", key: recurKey("rt-1", "2026-10"), ledgerSeq: 1 });
     expect(planRuns(ran, [], hr, "2026-10-31").make).toEqual([]);
     const dup = whyNotRecurring(ran, { kind: "recurring-run",
       templateId: "rt-1", period: "2026-10", key: "rt-1:2026-10", by: hr,
@@ -181,7 +181,7 @@ describe("a recurring journal in the ledger", () => {
   it("after the run, the same period is not made again", () => {
     const first = planRuns(books(save), [], hr, "2026-10-31").make[0]!;
     const log = books(save, { kind: "recurring-run", templateId: "rt-1",
-      period: first.period, key: first.key });
+      period: first.period, key: first.key, ledgerSeq: 1 });
     expect(planRuns(log, [], hr, "2026-10-31").make).toEqual([]);
   });
 });
@@ -205,12 +205,19 @@ describe("the audit line", () => {
   });
 });
 
+/** A ledger in which the run's journal (number 1) has the given fate. */
+const runLedger = (verdict: "sign" | "decline" | null) => asLedger([
+  prep(hr, "2026-10-31"),
+  ...(verdict === null ? [] : [{ kind: "j-decide" as const, by: gm,
+    on: "2026-10-31", of: 1, verdict, note: "Checked against the file" }])]);
+const ranOct = books(save, { kind: "recurring-run", templateId: "rt-1",
+  period: "2026-10", key: recurKey("rt-1", "2026-10"), ledgerSeq: 1 });
+
 describe("reversing a run", () => {
-  const ran = books(save, { kind: "recurring-run", templateId: "rt-1",
-    period: "2026-10", key: recurKey("rt-1", "2026-10") });
   it("makes one reversing journal, dated today, with the lines swapped",
     () => {
-      const p = planReversal(ran, [], hr, "2026-11-03", "rt-1", "2026-10");
+      const p = planReversal(ranOct, runLedger("sign").ledgerLog, hr,
+        "2026-11-03", "rt-1", "2026-10");
       expect("make" in p).toBe(true);
       if (!("make" in p)) return;
       expect(p.make.key).toBe("rt-1:2026-10:reverse");
@@ -219,15 +226,28 @@ describe("reversing a run", () => {
         .toEqual([["6120", 0n, 5000n], ["2020", 5000n, 0n]]);
     });
 
+  it("waits while the run's own journal waits for sign-off", () => {
+    expect(planReversal(ranOct, runLedger(null).ledgerLog, hr,
+      "2026-11-03", "rt-1", "2026-10")).toEqual({
+      refused: { books: "rec-run-waiting" } });
+  });
+
+  it("is refused once the run's journal was declined", () => {
+    expect(planReversal(ranOct, runLedger("decline").ledgerLog, hr,
+      "2026-11-03", "rt-1", "2026-10")).toEqual({
+      refused: { books: "rec-run-declined" } });
+  });
+
   it("reverses a run once: the second try is refused and creates nothing",
     () => {
       const once = books(save, { kind: "recurring-run", templateId: "rt-1",
-        period: "2026-10", key: recurKey("rt-1", "2026-10") },
+        period: "2026-10", key: recurKey("rt-1", "2026-10"), ledgerSeq: 1 },
       { kind: "recurring-reverse", templateId: "rt-1", period: "2026-10",
         key: recurReverseKey("rt-1", "2026-10") });
       expect(recurStateOf(once, "rt-1")!.reversed.has("2026-10")).toBe(true);
-      expect(planReversal(once, [], hr, "2026-11-03", "rt-1", "2026-10"))
-        .toEqual({ refused: { books: "rec-already-reversed" } });
+      expect(planReversal(once, runLedger("sign").ledgerLog, hr,
+        "2026-11-03", "rt-1", "2026-10")).toEqual({
+        refused: { books: "rec-already-reversed" } });
     });
 
   it("refuses to reverse a period that was never run", () => {
@@ -237,13 +257,15 @@ describe("reversing a run", () => {
 
   it("refuses a reversal dated in a soft-closed month, creating nothing",
     () => {
-      const soft = asLedger([{ kind: "period-ask", by: hr, on: "2026-11-02",
+      const soft = asLedger([prep(hr, "2026-10-31"),
+        { kind: "j-decide", by: gm, on: "2026-10-31", of: 1,
+          verdict: "sign", note: "" },
+        { kind: "period-ask", by: hr, on: "2026-11-02",
         period: "2026-11", to: "soft-closed", reason: "Month end",
         posted: [] }, { kind: "period-decide", by: gm, on: "2026-11-02",
-        of: 1, verdict: "sign", note: "" }]);
-      const p = planReversal(ran, soft.ledgerLog, hr, "2026-11-03", "rt-1",
-        "2026-10");
-      expect(p).toEqual({ refused: { ledger: "soft-closed-month" } });
+        of: 3, verdict: "sign", note: "" }]);
+      expect(planReversal(ranOct, soft.ledgerLog, hr, "2026-11-03", "rt-1",
+        "2026-10")).toEqual({ refused: { ledger: "soft-closed-month" } });
     });
 
   it("the reversal's own event is audited without an amount", () => {

@@ -39,7 +39,7 @@ export function planRuns(books: readonly BooksEvent[],
       const draft = draftFor(t, period);
       const base = { templateId: t.id, name: t.name, period };
       const mine = whyNotRecurring(books, { kind: "recurring-run",
-        templateId: t.id, period, key, by: me, on: today });
+        templateId: t.id, period, key, by: me, on: today, ledgerSeq: 0 });
       const theirs = mine === null ? whyNotPrepare(ledger, draft) : null;
       if (mine !== null) refused.push({ ...base, from: { books: mine } });
       else if (theirs !== null) refused.push({ ...base,
@@ -48,6 +48,17 @@ export function planRuns(books: readonly BooksEvent[],
     }
   }
   return { make, refused };
+}
+
+/** Where a run's journal stands in the ledger. */
+export type RunJournal = "waiting" | "signed" | "declined";
+
+/** The sign-off state of the ledger journal with this number. */
+export function runJournal(ledger: readonly LedgerEvent[], seq: number)
+  : RunJournal {
+  const d = ledger.find((e) => e.kind === "j-decide" && e.of === seq);
+  if (d === undefined || d.kind !== "j-decide") return "waiting";
+  return d.verdict === "sign" ? "signed" : "declined";
 }
 
 export interface PlannedReversal {
@@ -73,6 +84,11 @@ export function planReversal(books: readonly BooksEvent[],
   const mine = whyNotRecurring(books, { kind: "recurring-reverse",
     templateId, period, key, by: me, on: today });
   if (mine !== null) return { refused: { books: mine } };
+  // A run can be reversed only once its own journal is signed off.
+  const seq = x.journals.get(period);
+  const state = seq === undefined ? "waiting" : runJournal(ledger, seq);
+  if (state === "waiting") return { refused: { books: "rec-run-waiting" } };
+  if (state === "declined") return { refused: { books: "rec-run-declined" } };
   const draft = reversalDraft(draftFor(x.template, period), today, period);
   const theirs = whyNotPrepare(ledger, draft);
   if (theirs !== null) return { refused: { ledger: theirs } };
