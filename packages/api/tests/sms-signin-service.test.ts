@@ -155,7 +155,7 @@ describe("sending a code", () => {
     expect(kept?.usedAt).toBe(T0);
   });
 
-  it("a challenge issued to someone else is refused without an attempt", async () => {
+  it("refuses another person's challenge without an attempt", async () => {
     const h = harness();
     const r = await sendSmsCode(h.at(T0), {
       userId: USER, phone: PHONE, enabledForCompany: true,
