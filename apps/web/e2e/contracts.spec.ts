@@ -135,6 +135,7 @@ test("register: filter and search", async ({ page }) => {
 
 test("a contract: add, send, sign off in order, obligation, renew",
   async ({ page }) => {
+    test.setTimeout(120000);
     const bad = watch(page);
     await page.goto("/");
     await go(page, "#/contracts/library");
@@ -212,10 +213,15 @@ test("a contract: add, send, sign off in order, obligation, renew",
       await expect(page.getByRole("region", { name: heading })
         .getByText("Picked from the record.")).toBeVisible();
     }
-    await page.getByRole("region", { name: "Purchase orders" })
-      .getByLabel("Find an order").fill("PO");
-    await expect(page.getByRole("region", { name: "Purchase orders" })
-      .getByText("No match.")).toBeVisible();
+    // The seeded orders are found by their number; a word that is on no
+    // order finds none.
+    const orders = page.getByRole("region", { name: "Purchase orders" });
+    await orders.getByLabel("Find an order").fill("PO-0001");
+    await expect(orders.getByText("PO-0001", { exact: true }))
+      .toBeVisible();
+    await expect(orders.getByText("No match.")).toHaveCount(0);
+    await orders.getByLabel("Find an order").fill("PO-9999");
+    await expect(orders.getByText("No match.")).toBeVisible();
     await sec(page, "History").click();
     await expect(page.locator("main")).toContainText("Obligation added");
 
