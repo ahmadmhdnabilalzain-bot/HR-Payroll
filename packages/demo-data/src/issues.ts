@@ -79,7 +79,15 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   // Task 36 (M5): sick days in probation are unpaid by the law; the flag
   // and the trace line stay on the payslip, but the sample run's "to
   // check" count is the headline and does not move (LEDGER 24dm).
-  if (f.code === "SICK_LEAVE_IN_PROBATION") return [];
+  // It is kept as a note, so it is found but not counted.
+  if (f.code === "SICK_LEAVE_IN_PROBATION") {
+    return [issue({ code: f.code, kind: "note", severity: "info",
+      source: "engine", employeeId: s.employeeId, subjectId: s.id,
+      title: "Sick day in probation",
+      raisedAs: f.message, en: `${possessive(nameOf(c, s.employeeId))} ` +
+        "sick leave fell in the probation period. The unpaid days are " +
+        "listed as their own item." })];
+  }
   if (f.code !== "OVERTIME_DAILY_CAP_EXCEEDED") {
     return [issue({ code: f.code, source: "engine",
       employeeId: s.employeeId, subjectId: s.id, title: "Payroll check",

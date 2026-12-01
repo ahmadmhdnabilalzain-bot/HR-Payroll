@@ -31,7 +31,7 @@ describe("expiry feed (bb6)", () => {
       expect(r.expiresOn).toBe(d.expiresOn);
       expect(r.kind).toBe(d.kind);
     }
-    expect(issuesOf(c)).toHaveLength(10);
+    expect(issuesOf(c)).toHaveLength(11);
     expect(headline(c).issuesOpen).toBe(8);
     expect(headline(c).pendingApprovals).toBe(4);
   });

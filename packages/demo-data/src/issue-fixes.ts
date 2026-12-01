@@ -30,6 +30,9 @@ export const FIX: Record<string, Fix> = {
   SICK_UNPAID_PROBATION: { kind: "review", fix: { en: "Let the " +
     "employee know before payday.", ar: "أبلغ الموظف قبل يوم الصرف بأن " +
     "اليوم المرضي بدون أجر." } },
+  SICK_LEAVE_IN_PROBATION: { kind: "review", fix: { en: "Check the " +
+    "sick days against the leave record before sign off.",
+  ar: "راجع أيام المرض مع سجل الإجازات قبل التوقيع." } },
   DOCUMENT_EXPIRING: { kind: "renew-document", fix: { en: "Start the " +
     "renewal with the PRO now, before the expiry date.", ar: "ابدأ " +
     "التجديد الآن مع مندوب العلاقات الحكومية قبل تاريخ الانتهاء." } },
