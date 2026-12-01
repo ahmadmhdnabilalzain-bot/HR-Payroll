@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useDemo } from "../../demo/state";
 import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
 import { Empty } from "../../ui/templates";
@@ -12,8 +13,9 @@ import s from "./succession.module.css";
 export const href = (...rest: string[]): string =>
   `#/talent-succession/${rest.join("/")}`;
 
-export const readWord = (say: Say, r: Readiness): string =>
-  say(`r_${r}` as WKey);
+/** The readiness band's name; the emergency band reads new with extras. */
+export const readWord = (say: Say, r: Readiness, ext: boolean): string =>
+  say(r === "emergency" && ext ? "r_emergency_ext" : `r_${r}` as WKey);
 export const riskWord = (say: Say, r: Risk): string =>
   say(`k_${r}` as WKey);
 export const benchWord = (say: Say, b: Bench): string =>
@@ -44,8 +46,8 @@ export function Field(p: { label: string; value: string;
   );
 }
 
-export const readOptions = (say: Say): [string, string][] =>
-  READINESS.map((r) => [r, readWord(say, r)]);
+export const readOptions = (say: Say, ext: boolean): [string, string][] =>
+  READINESS.map((r) => [r, readWord(say, r, ext)]);
 export const riskOptions = (say: Say): [string, string][] =>
   (["high", "medium", "low"] as const).map((r) => [r, riskWord(say, r)]);
 
@@ -53,6 +55,8 @@ export const riskOptions = (say: Say): [string, string][] =>
 export function BenchDrawer(p: { open: boolean; onClose(): void;
   counts?: Counts | undefined; roleTitle?: string | undefined }) {
   const say = useSay();
+  const { state } = useDemo();
+  const ext = state.talentOn.succext === true;
   const { lang } = useLocale();
   const st = p.counts === undefined ? null : strengthOf(p.counts);
   return (
@@ -63,7 +67,7 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
           <h3 className={s.h2}>{p.roleTitle ?? say("dCounts")}</h3>
           <ul className={s.drawerList}>
             {READINESS.map((r) => (
-              <li key={r}>{readWord(say, r)}: {say("dPoints", {
+              <li key={r}>{readWord(say, r, ext)}: {say("dPoints", {
                 n: p.counts![r], p: POINTS[r],
                 t: p.counts![r] * POINTS[r] })}</li>))}
           </ul>

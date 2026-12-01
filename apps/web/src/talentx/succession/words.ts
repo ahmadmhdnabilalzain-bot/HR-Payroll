@@ -48,7 +48,9 @@ export const W = {
   r_now: { en: "Ready now", ar: "جاهز الآن" },
   r_soon: { en: "Ready in 1 to 2 years", ar: "جاهز خلال سنة إلى سنتين" },
   r_later: { en: "Ready in 3+ years", ar: "جاهز بعد 3 سنوات أو أكثر" },
-  r_emergency: { en: "Emergency cover", ar: "تغطية طارئة" },
+  r_emergency: { en: "Emergency cover only", ar: "تغطية طارئة فقط" },
+  // The band name with the succession extras on (the band is the same)
+  r_emergency_ext: { en: "Emergency cover", ar: "تغطية طارئة" },
   k_high: { en: "High", ar: "مرتفع" },
   k_medium: { en: "Medium", ar: "متوسط" },
   k_low: { en: "Low", ar: "منخفض" },

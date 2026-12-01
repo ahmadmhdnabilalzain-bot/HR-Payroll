@@ -9,7 +9,7 @@ const go = async (page: Page, hash: string): Promise<void> => {
 };
 
 const ON_BY_DEFAULT = ["assess", "verify", "succession", "payprop"] as const;
-const OFF_BY_DEFAULT = ["devplan"] as const;
+const OFF_BY_DEFAULT = ["devplan", "succext"] as const;
 
 test("four are on and open", async ({ page }) => {
   await page.goto("/");

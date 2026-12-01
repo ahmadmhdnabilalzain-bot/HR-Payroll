@@ -26,16 +26,21 @@ export interface Stamp {
   on: string;
 }
 
+/**
+ * A step. The extras (impact and why; the development action and its
+ * due date) are read only while the succession extras are on; a step
+ * from before the extras carries none of them.
+ */
 export type Payload =
   | { kind: "mark"; jobKey: string; reason: string; risk: Risk;
-    impact: Risk; impactWhy: string }
+    impact?: Risk; impactWhy?: string }
   | { kind: "edit"; jobKey: string; reason: string; risk: Risk;
-    impact: Risk; impactWhy: string }
+    impact?: Risk; impactWhy?: string }
   | { kind: "unmark"; jobKey: string; reason: string }
   | { kind: "nominate"; jobKey: string; personId: string;
-    readiness: Readiness; note: string; action: string; due: string }
+    readiness: Readiness; note: string; action?: string; due?: string }
   | { kind: "ready"; jobKey: string; personId: string;
-    readiness: Readiness; note: string; action: string; due: string }
+    readiness: Readiness; note: string; action?: string; due?: string }
   | { kind: "withdraw"; jobKey: string; personId: string; reason: string }
   | { kind: "pool"; name: string; purpose: string }
   | { kind: "pool-close"; poolId: string }
@@ -50,15 +55,20 @@ export interface SuccEvent {
   undone: boolean;
 }
 
+/**
+ * The view types. The fields marked as extras (succext) are present
+ * only while the succession extras are on; with them off the picture
+ * is the one the succession pages had before (no extra keys at all).
+ */
 export interface CriticalRole {
   jobKey: string;
   /** Why the role is critical. */
   reason: string;
   /** Risk of vacancy: how likely the role is to fall empty. */
   risk: Risk;
-  /** Impact if lost: how much harm a vacancy would do. */
-  impact: Risk;
-  impactWhy: string;
+  /** Extra: impact if lost, and why. */
+  impact?: Risk;
+  impactWhy?: string;
   stamp: Stamp;
 }
 
@@ -67,9 +77,9 @@ export interface Successor {
   personId: string;
   readiness: Readiness;
   note: string;
-  /** The development action that gets them ready, and its due date. */
-  action: string;
-  due: string;
+  /** Extra: the development action that gets them ready, and when. */
+  action?: string;
+  due?: string;
   /** Who nominated, and when. */
   stamp: Stamp;
 }
@@ -78,8 +88,8 @@ export interface Pool {
   id: string;
   name: string;
   purpose: string;
-  /** The next review date (ISO), or null while none is set. */
-  review: string | null;
+  /** Extra: the next review date (ISO), or null while none is set. */
+  review?: string | null;
   stamp: Stamp;
 }
 
@@ -123,8 +133,15 @@ export function isIsoDate(t: string): boolean {
 export const isOverdue = (review: string | null, today: string): boolean =>
   review !== null && review < today;
 
-/** Why a step cannot be taken against this picture, or null. */
-export function refusal(v: View, p: Payload): string | null {
+/** The impact of a role; a role marked before the extras reads medium. */
+export const impactOf = (r: CriticalRole): Risk => r.impact ?? "medium";
+
+/**
+ * Why a step cannot be taken against this picture, or null. `ext` is
+ * the succession extras switch: off, the extra fields are not asked for
+ * and a review step is refused.
+ */
+export function refusal(v: View, p: Payload, ext = true): string | null {
   const role = (k: string) => v.roles.find((r) => r.jobKey === k);
   const succ = (k: string, id: string) => v.successors.find((s) =>
     s.jobKey === k && s.personId === id);
@@ -132,26 +149,29 @@ export function refusal(v: View, p: Payload): string | null {
   switch (p.kind) {
     case "mark":
       return role(p.jobKey) !== undefined ? "already-critical"
-        : !has(p.reason) || !has(p.impactWhy) ? "reason" : null;
+        : !has(p.reason) || (ext && !has(p.impactWhy ?? "")) ? "reason"
+          : null;
     case "edit":
       return role(p.jobKey) === undefined ? "not-critical"
-        : !has(p.reason) || !has(p.impactWhy) ? "reason" : null;
+        : !has(p.reason) || (ext && !has(p.impactWhy ?? "")) ? "reason"
+          : null;
     case "unmark":
       return role(p.jobKey) === undefined ? "not-critical"
         : !has(p.reason) ? "reason" : null;
     case "nominate":
       return role(p.jobKey) === undefined ? "not-critical"
         : succ(p.jobKey, p.personId) !== undefined ? "already-successor"
-          : !has(p.action) ? "action"
-            : !isIsoDate(p.due) ? "due" : null;
+          : ext && !has(p.action ?? "") ? "action"
+            : ext && !isIsoDate(p.due ?? "") ? "due" : null;
     case "ready": {
       const s = succ(p.jobKey, p.personId);
       return s === undefined ? "not-successor"
-        : !has(p.action) ? "action"
-          : !isIsoDate(p.due) ? "due"
+        : ext && !has(p.action ?? "") ? "action"
+          : ext && !isIsoDate(p.due ?? "") ? "due"
             : s.readiness === p.readiness && s.note === p.note &&
-              s.action === p.action && s.due === p.due ? "no-change"
-              : null;
+              (!ext || ((s.action ?? "") === (p.action ?? "") &&
+                (s.due ?? "") === (p.due ?? "")))
+              ? "no-change" : null;
     }
     case "withdraw":
       return succ(p.jobKey, p.personId) === undefined ? "not-successor"
@@ -163,7 +183,7 @@ export function refusal(v: View, p: Payload): string | null {
     case "pool-close":
       return pool(p.poolId) === undefined ? "no-pool" : null;
     case "review":
-      return pool(p.poolId) === undefined ? "no-pool"
+      return !ext ? "off" : pool(p.poolId) === undefined ? "no-pool"
         : !isIsoDate(p.due) ? "due" : null;
     case "add":
       return pool(p.poolId) === undefined ? "no-pool"
@@ -177,35 +197,41 @@ export function refusal(v: View, p: Payload): string | null {
 }
 
 /** One step applied; a step that no longer fits changes nothing. */
-export function apply(v: View, e: SuccEvent): View {
+export function apply(v: View, e: SuccEvent, ext = true): View {
   const p = e.p;
-  if (refusal(v, p) !== null) return v;
+  if (refusal(v, p, ext) !== null) return v;
   switch (p.kind) {
     case "mark":
       return { ...v, roles: [...v.roles, { jobKey: p.jobKey,
-        reason: p.reason, risk: p.risk, impact: p.impact,
-        impactWhy: p.impactWhy, stamp: e.stamp }] };
+        reason: p.reason, risk: p.risk, stamp: e.stamp,
+        ...(ext ? { impact: p.impact ?? "medium",
+          impactWhy: p.impactWhy ?? "" } : {}) }] };
     case "edit":
       return { ...v, roles: v.roles.map((r) => r.jobKey === p.jobKey
-        ? { ...r, reason: p.reason, risk: p.risk, impact: p.impact,
-          impactWhy: p.impactWhy } : r) };
+        ? { ...r, reason: p.reason, risk: p.risk,
+          ...(ext ? { impact: p.impact ?? "medium",
+            impactWhy: p.impactWhy ?? "" } : {}) }
+        : r) };
     case "unmark":
       return { ...v, roles: v.roles.filter((r) => r.jobKey !== p.jobKey) };
     case "nominate":
       return { ...v, successors: [...v.successors, { jobKey: p.jobKey,
         personId: p.personId, readiness: p.readiness, note: p.note,
-        action: p.action, due: p.due, stamp: e.stamp }] };
+        stamp: e.stamp,
+        ...(ext ? { action: p.action ?? "", due: p.due ?? "" } : {}) }] };
     case "ready":
       return { ...v, successors: v.successors.map((s) =>
         s.jobKey === p.jobKey && s.personId === p.personId
           ? { ...s, readiness: p.readiness, note: p.note,
-            action: p.action, due: p.due } : s) };
+            ...(ext ? { action: p.action ?? "", due: p.due ?? "" } : {}) }
+          : s) };
     case "withdraw":
       return { ...v, successors: v.successors.filter((s) =>
         !(s.jobKey === p.jobKey && s.personId === p.personId)) };
     case "pool":
       return { ...v, pools: [...v.pools, { id: e.id, name: p.name.trim(),
-        purpose: p.purpose, review: null, stamp: e.stamp }] };
+        purpose: p.purpose, stamp: e.stamp,
+        ...(ext ? { review: null } : {}) }] };
     case "pool-close":
       return { ...v, pools: v.pools.filter((x) => x.id !== p.poolId),
         members: v.members.filter((m) => m.poolId !== p.poolId) };
@@ -221,11 +247,14 @@ export function apply(v: View, e: SuccEvent): View {
   }
 }
 
-/** The picture: the seed, then the log oldest first, minus undone. */
+/**
+ * The picture: the seed, then the log oldest first, minus undone. With
+ * the extras off (ext false) the extra fields are never set.
+ */
 export function replay(seed: readonly SuccEvent[],
-  log: readonly SuccEvent[]): View {
+  log: readonly SuccEvent[], ext = true): View {
   return [...seed, ...[...log].reverse().filter((e) => !e.undone)]
-    .reduce(apply, EMPTY_VIEW);
+    .reduce((v, e) => apply(v, e, ext), EMPTY_VIEW);
 }
 
 export type Counts = Record<Readiness, number>;

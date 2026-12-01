@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Button } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import { countsOf, isIsoDate, strengthOf, type Readiness, type Risk,
-  type Successor } from "./model";
+import { countsOf, impactOf, isIsoDate, strengthOf, type Readiness,
+  type Risk, type Successor } from "./model";
 import { BenchDrawer, BenchPill, Field, href, readOptions, readWord,
   riskOptions, Steps } from "./parts";
 import { useSucc, type SuccApi } from "./use";
@@ -12,29 +12,29 @@ import s from "./succession.module.css";
 /** The development action of a successor, with its due date. */
 function ActionLine(p: { o: SuccApi; x: Successor }) {
   const { o, x } = p;
-  return <span>{o.say("actionLine", { what: x.action, date: o.day(x.due) })}
-  </span>;
+  return <span>{o.say("actionLine", { what: x.action ?? "",
+    date: o.day(x.due ?? "") })}</span>;
 }
 
 function SuccessorRow(p: { o: SuccApi; x: Successor }) {
   const { o, x } = p;
-  const { say } = o;
+  const { say, ext } = o;
   const [r, setR] = useState<Readiness>(x.readiness);
   const [note, setNote] = useState(x.note);
-  const [act, setAct] = useState(x.action);
-  const [due, setDue] = useState(x.due);
+  const [act, setAct] = useState(x.action ?? "");
+  const [due, setDue] = useState(x.due ?? "");
   const [why, setWhy] = useState("");
-  const nine = o.nine(x.personId);
+  const nine = ext ? o.nine(x.personId) : null;
   const change = (): void => {
-    if (act.trim() === "") return o.tell(say("needAction"));
-    if (!isIsoDate(due)) return o.tell(say("needDue"));
+    if (ext && act.trim() === "") return o.tell(say("needAction"));
+    if (ext && !isIsoDate(due)) return o.tell(say("needDue"));
     if (r === x.readiness && note.trim() === x.note &&
-      act.trim() === x.action && due === x.due) {
+      (!ext || (act.trim() === x.action && due === x.due))) {
       return o.tell(say("noChange"));
     }
     o.act({ kind: "ready", jobKey: x.jobKey, personId: x.personId,
-      readiness: r, note: note.trim(), action: act.trim(), due },
-    say("saved"));
+      readiness: r, note: note.trim(), action: ext ? act.trim() : "",
+      due: ext ? due : "" }, say("saved"));
   };
   return (
     <li className={s.row}>
@@ -44,13 +44,15 @@ function SuccessorRow(p: { o: SuccApi; x: Successor }) {
         <span className={s.muted}>{say("grade", {
           code: o.grade(x.personId) })}, {say("rating", {
           word: o.ratingWord(x.personId) })}</span>
-        <span>{readWord(say, x.readiness)}{x.note !== "" && `: ${x.note}`}
+        <span>{readWord(say, x.readiness, ext)}{x.note !== "" &&
+          `: ${x.note}`}
         </span>
-        <span className={s.muted}><ActionLine o={o} x={x} /></span>
-        <span className={s.muted}>{nine === null ? say("nineNone")
+        {ext && <span className={s.muted}><ActionLine o={o} x={x} /></span>}
+        {ext && <span className={s.muted}>{nine === null
+          ? say("nineNone")
           : <>{say("nine", { box: nine.box })}{" "}
             <a className={s.link} href={nine.href}>
-              {say("nineOpen")}</a></>}</span>
+              {say("nineOpen")}</a></>}</span>}
         <span className={s.muted}>{say("nominatedBy", {
           name: o.name(x.stamp.by), date: o.day(x.stamp.on) })}</span>
       </span>
@@ -58,11 +60,12 @@ function SuccessorRow(p: { o: SuccApi; x: Successor }) {
         <span className={s.inline}>
           <Field label={say("readiness")} value={r}
             onChange={(v) => setR(v as Readiness)}
-            options={readOptions(say)} />
+            options={readOptions(say, ext)} />
           <Field label={say("note")} value={note} onChange={setNote} />
-          <Field label={say("action")} value={act} onChange={setAct} />
-          <Field label={say("due")} value={due} type="date"
-            onChange={setDue} />
+          {ext && <Field label={say("action")} value={act}
+            onChange={setAct} />}
+          {ext && <Field label={say("due")} value={due} type="date"
+            onChange={setDue} />}
           <Button variant="secondary" onClick={change}>
             {say("change")}</Button>
           <Field label={say("withdrawWhy")} value={why} onChange={setWhy} />
@@ -80,7 +83,7 @@ function SuccessorRow(p: { o: SuccApi; x: Successor }) {
 /** `#/talent-succession/role/<jobKey>`: one critical role and bench. */
 export function RolePage(p: { jobKey: string }) {
   const o = useSucc();
-  const { say, view } = o;
+  const { say, view, ext } = o;
   const role = view.roles.find((r) => r.jobKey === p.jobKey);
   const [cand, setCand] = useState("");
   const [ready, setReady] = useState<Readiness>("soon");
@@ -89,7 +92,8 @@ export function RolePage(p: { jobKey: string }) {
   const [due, setDue] = useState("");
   const [reason, setReason] = useState(role?.reason ?? "");
   const [risk, setRisk] = useState<Risk>(role?.risk ?? "medium");
-  const [impact, setImpact] = useState<Risk>(role?.impact ?? "medium");
+  const [impact, setImpact] = useState<Risk>(role === undefined
+    ? "medium" : impactOf(role));
   const [impactWhy, setImpactWhy] = useState(role?.impactWhy ?? "");
   const [off, setOff] = useState("");
   const [open, setOpen] = useState(false);
@@ -113,14 +117,15 @@ export function RolePage(p: { jobKey: string }) {
     <div className={`${t.page} ${s.page}`}>
       <PageHead title={o.title(p.jobKey)} back={back}
         lede={`${o.dept(p.jobKey)}. ${say("risk")}: ${say(
-          `k_${role.risk}`)}. ${say("impact")}: ${say(`k_${role.impact}`)}.`}
+          `k_${role.risk}`)}.${ext ? ` ${say("impact")}: ${say(
+          `k_${impactOf(role)}`)}.` : ""}`}
         badge={<BenchPill level={st.level} />}
         actions={<Button variant="secondary" onClick={() => setOpen(true)}>
           {say("why")}</Button>} />
       <section className={s.section}>
         <h2 className={s.h2}>{say("critical")}</h2>
         <p>{role.reason}</p>
-        <p>{say("impactWhy")}: {role.impactWhy}</p>
+        {ext && <p>{say("impactWhy")}: {role.impactWhy}</p>}
         <p className={s.muted}>{say("markedBy", { name: o.name(
           role.stamp.by), date: o.day(role.stamp.on) })}</p>
         <p className={s.muted}>{say("holders")}: {[...holders].map(
@@ -141,18 +146,19 @@ export function RolePage(p: { jobKey: string }) {
               [string, string])} />
           <Field label={say("readiness")} value={ready}
             onChange={(v) => setReady(v as Readiness)}
-            options={readOptions(say)} />
+            options={readOptions(say, ext)} />
           <Field label={say("note")} value={note} onChange={setNote} />
-          <Field label={say("action")} value={act} onChange={setAct} />
-          <Field label={say("due")} value={due} type="date"
-            onChange={setDue} />
+          {ext && <Field label={say("action")} value={act}
+            onChange={setAct} />}
+          {ext && <Field label={say("due")} value={due} type="date"
+            onChange={setDue} />}
           <Button variant="primary" onClick={() => {
             if (pickCand === "") return;
-            if (act.trim() === "") return o.tell(say("needAction"));
-            if (!isIsoDate(due)) return o.tell(say("needDue"));
+            if (ext && act.trim() === "") return o.tell(say("needAction"));
+            if (ext && !isIsoDate(due)) return o.tell(say("needDue"));
             if (o.act({ kind: "nominate", jobKey: p.jobKey,
               personId: pickCand, readiness: ready, note: note.trim(),
-              action: act.trim(), due },
+              action: ext ? act.trim() : "", due: ext ? due : "" },
             say("nominated"))) { setNote(""); setCand(""); setAct("");
               setDue(""); }
           }}>{say("nominateBtn")}</Button>
@@ -163,21 +169,26 @@ export function RolePage(p: { jobKey: string }) {
             onChange={(v) => setRisk(v as Risk)}
             options={riskOptions(say)} />
           <Field label={say("reason")} value={reason} onChange={setReason} />
-          <Field label={say("impact")} value={impact}
-            onChange={(v) => setImpact(v as Risk)}
-            options={riskOptions(say)} />
-          <Field label={say("impactWhy")} value={impactWhy}
-            onChange={setImpactWhy} />
+          {ext && <>
+            <Field label={say("impact")} value={impact}
+              onChange={(v) => setImpact(v as Risk)}
+              options={riskOptions(say)} />
+            <Field label={say("impactWhy")} value={impactWhy}
+              onChange={setImpactWhy} />
+          </>}
           <Button variant="secondary" onClick={() => {
-            if (reason.trim() === "" || impactWhy.trim() === "") {
+            if (reason.trim() === "" || (ext && impactWhy.trim() === "")) {
               return o.tell(say("needReason"));
             }
             if (reason.trim() === role.reason && risk === role.risk &&
-              impact === role.impact && impactWhy.trim() === role.impactWhy) {
+              (!ext || (impact === impactOf(role) &&
+                impactWhy.trim() === role.impactWhy))) {
               return o.tell(say("noChange"));
             }
             o.act({ kind: "edit", jobKey: p.jobKey, reason: reason.trim(),
-              risk, impact, impactWhy: impactWhy.trim() }, say("saved"));
+              risk, impact: ext ? impact : impactOf(role),
+              impactWhy: ext ? impactWhy.trim() : role.impactWhy ?? "" },
+            say("saved"));
           }}>{say("save")}</Button>
         </section>
         <section className={s.form} aria-labelledby="sx-off">

@@ -19,9 +19,11 @@ export function useSucc() {
   const { lang } = useLocale();
   const say = useSay();
   const toast = useToast();
+  /** The succession extras switch (impact, actions, review dates...). */
+  const ext = state.talentOn.succext === true;
   const view: View = useMemo(() => succView(state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [state.succEvents, state.talentOn.succession]);
+    [state.succEvents, state.talentOn.succession, ext]);
   const me = personFor(data, state.role);
   const may = maySucc(state.role);
   const edit = may && !state.readOnly;
@@ -66,7 +68,7 @@ export function useSucc() {
   const people = data.people.people().filter((p) => p.status !== "left");
   /** Takes a step; says why not when it cannot be taken. */
   const act = (p: Payload, done: string): boolean => {
-    if (!edit || refusal(view, p) !== null) {
+    if (!edit || refusal(view, p, ext) !== null) {
       toast.show(say("refused"));
       return false;
     }
@@ -82,7 +84,7 @@ export function useSucc() {
     toast.show(say("undoneToast"));
   };
   const tell = (m: string): void => toast.show(m);
-  return { data, state, lang, say, tell, view, edit, may, name, day,
+  return { data, state, lang, say, tell, view, ext, edit, may, name, day,
     profile, holders, title, dept, deptKey, nine, ratingWord, people, act,
     undo, grade: (id: string): string => data.grades.of(id)?.code ?? "" };
 }

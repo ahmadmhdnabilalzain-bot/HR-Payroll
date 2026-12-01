@@ -8,19 +8,21 @@
  * harm (the same pattern as intel/workforce/flags.ts).
  */
 export type TalentId = "assess" | "verify" | "succession" | "payprop" |
-  "devplan";
+  "devplan" | "succext";
 
 export const TALENT_IDS: readonly TalentId[] = ["assess", "verify",
-  "succession", "payprop", "devplan"];
+  "succession", "payprop", "devplan", "succext"];
 
 export type TalentOn = Record<TalentId, boolean>;
 
 /** Starting state of the switches. Owner ruling 24dm: the master has
  * these on. Succession was live on the candidate, so it stays on. The
  * development plans feature is new and starts OFF, so it shows only
- * once HR or the GM turns it on (controller brief, 1 Dec 2026). */
+ * once HR or the GM turns it on (controller brief, 1 Dec 2026). The
+ * succession and pool extras (succext) are new too and start OFF: with
+ * them off, the succession pages read exactly as they did before. */
 export const TALENT_OFF: TalentOn = { assess: true, verify: true,
-  succession: true, payprop: true, devplan: false };
+  succession: true, payprop: true, devplan: false, succext: false };
 
 let current: TalentOn = { ...TALENT_OFF };
 

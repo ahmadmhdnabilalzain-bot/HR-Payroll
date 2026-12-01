@@ -33,6 +33,12 @@ const subjectOf = (k: Payload["kind"], id: string)
   k === "drop"
     ? "A talent pool" : "A critical role" });
 
+/** The wording before the extras, kept while they are off. */
+const PRE: Partial<Record<Payload["kind"], string>> = {
+  edit: "changed the reason or risk of a critical role",
+  ready: "changed a successor's readiness",
+};
+
 export function successionAudit(a: SuccAction, c: AuditCtx)
   : AuditAddition | null {
   if (a.type === "succ-undo") {
@@ -42,7 +48,9 @@ export function successionAudit(a: SuccAction, c: AuditCtx)
       subjectOf(e.p.kind, e.id),
       `${c.who} took back a succession step.`);
   }
-  const [code, text] = TEXT[a.p.kind];
+  const [code, base] = TEXT[a.p.kind];
+  const ext = c.s.talentOn.succext === true;
+  const text = ext ? base : PRE[a.p.kind] ?? base;
   return c.make(`people.succession-${code}`, "people",
     subjectOf(a.p.kind, a.p.kind === "pool" ? "new" : "step"),
     `${c.who} ${text}.`);

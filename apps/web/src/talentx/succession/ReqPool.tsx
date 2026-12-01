@@ -15,13 +15,15 @@ import s from "./succession.module.css";
 /**
  * On a requisition page: the talent pools' members whose skills or
  * grade fit the requisition, best first, with the rule behind the
- * points. Shown only while the succession switch is on, and to HR and
- * the General manager. A suggestion: nothing is sent to anyone.
+ * points. Shown only while the succession and succession extras
+ * switches are on, and to HR and the General manager. A suggestion:
+ * nothing is sent to anyone.
  */
 export function PoolSuggest(p: { reqKey: string }) {
   const { state } = useDemo();
   // Off, or not HR and the General manager: nothing is read at all.
-  if (!state.talentOn.succession || !maySucc(state.role)) return null;
+  if (!state.talentOn.succession || !state.talentOn.succext ||
+    !maySucc(state.role)) return null;
   return <PoolPanel reqKey={p.reqKey} />;
 }
 

@@ -8,8 +8,9 @@ import { useSucc, type SuccApi } from "./use";
 import s from "./succession.module.css";
 
 /** The review date of a pool: the date, or none, and an overdue flag. */
-function ReviewLine(p: { o: SuccApi; review: string | null }) {
-  const { o, review } = p;
+function ReviewLine(p: { o: SuccApi; review: string | null | undefined }) {
+  const { o } = p;
+  const review = p.review ?? null;
   const late = isOverdue(review, o.data.people.asOf);
   return (
     <span className={s.inline}>
@@ -39,7 +40,7 @@ export function Pools() {
                   <a className={`${s.link} ${s.head}`}
                     href={href("pool", x.id)}>{x.name}</a>
                   <span className={s.muted}>{x.purpose}</span>
-                  <ReviewLine o={o} review={x.review} />
+                  {o.ext && <ReviewLine o={o} review={x.review} />}
                 </span>
                 <span>{say("members", { n: view.members.filter((m) =>
                   m.poolId === x.id).length })}</span>
@@ -87,21 +88,22 @@ export function PoolPage(p: { id: string }) {
   return (
     <div className={`${t.page} ${s.page}`}>
       <PageHead title={pool.name} lede={pool.purpose} back={back} />
-      <section className={s.section} aria-labelledby="sx-rev">
-        <h2 id="sx-rev" className={s.h2}>{say("reviewDate")}</h2>
-        <ReviewLine o={o} review={pool.review} />
-        <p className={s.muted}>{say("reviewRule")}</p>
-        {o.edit && (
-          <div className={s.inline}>
-            <Field label={say("reviewDate")} value={due} type="date"
-              onChange={setDue} />
-            <Button variant="secondary" onClick={() => {
-              if (!isIsoDate(due)) return o.tell(say("needDue"));
-              if (o.act({ kind: "review", poolId: p.id, due },
-                say("reviewed"))) setDue("");
-            }}>{say("reviewSet")}</Button>
-          </div>)}
-      </section>
+      {o.ext && (
+        <section className={s.section} aria-labelledby="sx-rev">
+          <h2 id="sx-rev" className={s.h2}>{say("reviewDate")}</h2>
+          <ReviewLine o={o} review={pool.review} />
+          <p className={s.muted}>{say("reviewRule")}</p>
+          {o.edit && (
+            <div className={s.inline}>
+              <Field label={say("reviewDate")} value={due} type="date"
+                onChange={setDue} />
+              <Button variant="secondary" onClick={() => {
+                if (!isIsoDate(due)) return o.tell(say("needDue"));
+                if (o.act({ kind: "review", poolId: p.id, due },
+                  say("reviewed"))) setDue("");
+              }}>{say("reviewSet")}</Button>
+            </div>)}
+        </section>)}
       {mem.length === 0 ? <p className={s.muted}>{say("noMembers")}</p> : (
         <ul className={s.list}>
           {mem.map((m) => (

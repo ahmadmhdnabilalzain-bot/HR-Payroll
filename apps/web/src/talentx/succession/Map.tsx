@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import { benchByDept, roleRows, type Risk } from "./model";
+import { benchByDept, impactOf, roleRows, type Risk } from "./model";
 import { BenchDrawer, BenchPill, DeptBenchList, Field, href, riskOptions,
   Steps } from "./parts";
 import { useSucc } from "./use";
@@ -16,7 +16,7 @@ import s from "./succession.module.css";
  */
 export function SuccessionMap() {
   const o = useSucc();
-  const { say, view, data, edit } = o;
+  const { say, view, data, edit, ext } = o;
   const rows = roleRows(view);
   const depts = benchByDept(rows.map(({ role, strength }) => ({
     key: o.deptKey(role.jobKey), label: o.dept(role.jobKey),
@@ -48,8 +48,8 @@ export function SuccessionMap() {
                     href={href("role", role.jobKey)}>
                     {o.title(role.jobKey)}</a>
                   <span className={s.muted}>{o.dept(role.jobKey)}, {
-                    say("risk")}: {say(`k_${role.risk}`)}, {
-                    say("impact")}: {say(`k_${role.impact}`)}</span>
+                    say("risk")}: {say(`k_${role.risk}`)}{ext && <>, {
+                    say("impact")}: {say(`k_${impactOf(role)}`)}</>}</span>
                   <span className={s.muted}>{say("successors")}: {
                     view.successors.filter((x) =>
                       x.jobKey === role.jobKey).length}</span>
@@ -63,16 +63,17 @@ export function SuccessionMap() {
               </li>))}
           </ul>)}
       </section>
-      <section className={s.section} aria-labelledby="sx-dept">
-        <h2 id="sx-dept" className={s.h2}>{say("deptBench")}</h2>
-        <p className={s.muted}>{say("deptLede")}</p>
-        {depts.length === 0 ? <p className={s.muted}>{say("noRoles")}</p>
-          : <DeptBenchList rows={depts} />}
-        <div className={s.actions}>
-          <Button variant="quiet" onClick={() => setDeptOpen(true)}>
-            {say("why")}</Button>
-        </div>
-      </section>
+      {ext && (
+        <section className={s.section} aria-labelledby="sx-dept">
+          <h2 id="sx-dept" className={s.h2}>{say("deptBench")}</h2>
+          <p className={s.muted}>{say("deptLede")}</p>
+          {depts.length === 0 ? <p className={s.muted}>{say("noRoles")}</p>
+            : <DeptBenchList rows={depts} />}
+          <div className={s.actions}>
+            <Button variant="quiet" onClick={() => setDeptOpen(true)}>
+              {say("why")}</Button>
+          </div>
+        </section>)}
       {edit && (
         <section className={s.form} aria-labelledby="sx-mark">
           <h2 id="sx-mark" className={s.h2}>{say("markTitle")}</h2>
@@ -85,18 +86,22 @@ export function SuccessionMap() {
                 onChange={(v) => setRisk(v as Risk)}
                 options={riskOptions(say)} />
               <Field label={say("reason")} value={why} onChange={setWhy} />
-              <Field label={say("impact")} value={impact}
-                onChange={(v) => setImpact(v as Risk)}
-                options={riskOptions(say)} />
-              <Field label={say("impactWhy")} value={impactWhy}
-                onChange={setImpactWhy} />
+              {ext && <>
+                <Field label={say("impact")} value={impact}
+                  onChange={(v) => setImpact(v as Risk)}
+                  options={riskOptions(say)} />
+                <Field label={say("impactWhy")} value={impactWhy}
+                  onChange={setImpactWhy} />
+              </>}
               <Button variant="primary" onClick={() => {
-                if (why.trim() === "" || impactWhy.trim() === "") {
+                if (why.trim() === "" || (ext && impactWhy.trim() === "")) {
                   return o.tell(say("needReason"));
                 }
                 if (o.act({ kind: "mark", jobKey: pick,
-                  reason: why.trim(), risk, impact,
-                  impactWhy: impactWhy.trim() }, say("marked"))) {
+                  reason: why.trim(), risk,
+                  impact: ext ? impact : "medium",
+                  impactWhy: ext ? impactWhy.trim() : "" },
+                say("marked"))) {
                   setWhy(""); setImpactWhy(""); setJob("");
                 }
               }}>{say("mark")}</Button>
@@ -116,7 +121,8 @@ export function SuccessionMap() {
       <BenchDrawer open={open !== null} onClose={() => setOpen(null)}
         counts={shown?.strength.counts}
         roleTitle={open === null ? undefined : o.title(open)} />
-      <BenchDrawer open={deptOpen} onClose={() => setDeptOpen(false)} />
+      {ext && <BenchDrawer open={deptOpen}
+        onClose={() => setDeptOpen(false)} />}
     </div>
   );
 }

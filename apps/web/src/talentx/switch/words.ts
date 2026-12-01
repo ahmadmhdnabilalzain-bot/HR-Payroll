@@ -38,6 +38,18 @@ export const FEATURE: Record<TalentId, { title: Pair; what: Pair;
     ar: "خطة لكل موظف تتضمن الأهداف والمهارات والإجراءات المؤرخة " +
       "ومتابعات التقدم وتوقيع المدير والموظف." },
     href: "#/talent-devplan" },
+  succext: {
+    title: { en: "Succession and pool extras",
+      ar: "إضافات التعاقب ومجموعات المواهب" },
+    what: { en: "Impact of loss, development actions with due dates, " +
+      "readiness bands, bench by department, nine-box placement, pool " +
+      "review dates and requisition matches. Needs succession on. HR " +
+      "and the General manager only.",
+    ar: "أثر الفقد، وإجراءات التطوير بمواعيد الإنجاز، وفئات الجاهزية، " +
+      "وقوة البدلاء حسب الإدارة، وموضع شبكة الأداء والإمكانات، ومواعيد " +
+      "مراجعة المجموعات، ومطابقة الشواغر. تحتاج تفعيل التعاقب. " +
+      "للموارد البشرية والمدير العام فقط." },
+    href: "#/talent-succession/map" },
   payprop: {
     title: { en: "Performance pay proposals",
       ar: "مقترحات الأجر المرتبط بالأداء" },

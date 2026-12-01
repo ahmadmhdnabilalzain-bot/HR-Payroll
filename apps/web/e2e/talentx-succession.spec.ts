@@ -28,11 +28,20 @@ async function switchOn(page: Page): Promise<void> {
   }
   await expect(row.getByText("On", { exact: true })).toBeVisible();
 }
+/** The succession extras (succext) start off: HR switches them on. */
+async function switchExtOn(page: Page): Promise<void> {
+  await switchOn(page);
+  const row = page.locator("[data-feature=succext]");
+  if (await row.getByRole("button", { name: "Switch on" }).count()) {
+    await row.getByRole("button", { name: "Switch on" }).click();
+  }
+  await expect(row.getByText("On", { exact: true })).toBeVisible();
+}
 
 test("HR switches it on, then walks the critical roles, a role and the report",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
-    await switchOn(page);
+    await switchExtOn(page);
     await go(page, "#/talent-succession/map");
     await expect(page.getByRole("heading", { level: 1,
       name: "Succession planning" })).toBeVisible();
@@ -62,7 +71,7 @@ test("HR switches it on, then walks the critical roles, a role and the report",
 test("a successor is named with an action and a due date, then undone",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
-    await switchOn(page);
+    await switchExtOn(page);
     await go(page, "#/talent-succession/role/finance-manager");
     const form = page.locator("section[aria-labelledby=sx-nom]");
     await form.getByLabel("Development action").fill("Sign off one close");
@@ -76,7 +85,7 @@ test("a successor is named with an action and a due date, then undone",
 test("a pool takes a member, shows its review date and the person view",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
-    await switchOn(page);
+    await switchExtOn(page);
     await go(page, "#/talent-succession/pools");
     await page.getByRole("link", { name: "Future branch managers" }).click();
     await expect(page.getByText("Added by").first()).toBeVisible();
@@ -93,7 +102,7 @@ test("a pool takes a member, shows its review date and the person view",
 test("a requisition shows the talent pool suggestions", async ({ page },
   info) => {
   test.skip(info.project.name === "phone", "role menu is an avatar");
-  await switchOn(page);
+  await switchExtOn(page);
   await go(page, "#/item/rec-requisition/req-002");
   await expect(page.getByRole("heading", { name:
     "Suggested from talent pools" })).toBeVisible();
@@ -133,4 +142,21 @@ test("with the switch off the pages are not on, and the map is empty",
     await expect(page.getByRole("heading", { level: 1 }))
       .toContainText("is not on for your company");
     await expect(page.getByText("Critical roles")).toHaveCount(0);
+  });
+
+test("with the extras off the succession pages keep their pre-branch text",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await switchOn(page);
+    await go(page, "#/talent-succession/map");
+    await expect(page.getByText("Critical roles").first()).toBeVisible();
+    await expect(page.getByText("Impact if lost")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name:
+      "Bench strength by department" })).toHaveCount(0);
+    await expect(page.getByText("Review overdue")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name:
+      "Suggested from talent pools" })).toHaveCount(0);
+    await go(page, "#/talent-succession/report");
+    await expect(page.getByRole("heading", { name:
+      "Successors and development actions" })).toHaveCount(0);
   });
