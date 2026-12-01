@@ -4,6 +4,7 @@ import {
   type PackTemplate,
   type PersonalDetails,
   type PrePack,
+  createDayOne,
   newPack,
   rejectDoc,
   remind,
@@ -48,7 +49,9 @@ export type PreAction =
   | { type: "pre-sign"; id: string; docId: string; on: string }
   | { type: "pre-remind"; id: string; by: string; on: string;
     note: string }
-  | { type: "pre-revoke"; id: string; by: string; on: string };
+  | { type: "pre-revoke"; id: string; by: string; on: string }
+  | { type: "pre-dayone"; id: string; by: string; on: string;
+    template: PackTemplate };
 
 export const PRE_INITIAL: PreSlice = { preSettings: [], prePacks: [],
   preNext: 1 };
@@ -98,6 +101,8 @@ export function reducePre<S extends PreSlice>(s: S, a: PreAction): S {
         return upd(a.id, (p) => remind(p, a.by, a.on, a.note));
       case "pre-revoke":
         return upd(a.id, (p) => ({ ...p, revoked: true }));
+      case "pre-dayone":
+        return upd(a.id, (p) => createDayOne(p, a.template, a.by, a.on));
     }
   } catch {
     return s;

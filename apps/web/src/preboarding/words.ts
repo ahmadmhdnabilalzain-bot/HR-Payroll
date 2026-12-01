@@ -68,6 +68,121 @@ export const WORDS = {
   planTitle: p("First-week plan", "خطة الأسبوع الأول"),
   day: p("Day {n}", "اليوم {n}"),
   saved: p("Saved", "تم الحفظ"),
+  // Joiner page and HR day-one step. Each Arabic line needs native review.
+  // ar: needs native review
+  linkShownOnce: p("Copy this link now. It is shown once and is not stored.",
+    "انسخ هذا الرابط الآن. يُعرض مرة واحدة ولا يُحفظ."),
+  // ar: needs native review
+  linkLabel: p("Joiner link", "رابط المنضم"),
+  // ar: needs native review
+  refusedTitle: p("This link is not available",
+    "هذا الرابط غير متاح"),
+  // ar: needs native review
+  refusedBody: p("Check the link you were sent, or ask HR for a new one.",
+    "تحقق من الرابط المُرسل إليك، أو اطلب رابطاً جديداً من الموارد البشرية."),
+  // ar: needs native review
+  joinWelcome: p("Welcome, {name}", "أهلاً بك، {name}"),
+  // ar: needs native review
+  joinStart: p("Your start date is {date}.", "تاريخ مباشرتك هو {date}."),
+  // ar: needs native review
+  docsTitle: p("Documents to upload", "الأوراق المطلوب رفعها"),
+  // ar: needs native review
+  docsLede: p("Upload a clear copy of each paper. HR checks each one.",
+    "ارفع نسخة واضحة من كل ورقة. تتحقق الموارد البشرية من كل واحدة."),
+  // ar: needs native review
+  demoNothing: p("Demo: nothing leaves this browser.",
+    "عرض تجريبي: لا يغادر شيء هذا المتصفح."),
+  // ar: needs native review
+  uploadPaper: p("Upload {paper}", "رفع {paper}"),
+  // ar: needs native review
+  uploadedWord: p("Uploaded", "مرفوعة"),
+  // ar: needs native review
+  verifiedWord: p("Verified", "تم التحقق"),
+  // ar: needs native review
+  fileShown: p("File: {file}", "الملف: {file}"),
+  // ar: needs native review
+  fieldLegalName: p("Full legal name", "الاسم القانوني الكامل"),
+  // ar: needs native review
+  fieldPreferred: p("Preferred name", "الاسم المفضل"),
+  // ar: needs native review
+  fieldDob: p("Date of birth (YYYY-MM-DD)", "تاريخ الميلاد (YYYY-MM-DD)"),
+  // ar: needs native review
+  fieldMobile: p("Mobile", "الهاتف المحمول"),
+  // ar: needs native review
+  fieldEmail: p("Personal email", "البريد الإلكتروني الشخصي"),
+  // ar: needs native review
+  fieldAddress: p("Home address", "عنوان السكن"),
+  // ar: needs native review
+  fieldEmergencyName: p("Emergency contact name",
+    "اسم جهة الاتصال للطوارئ"),
+  // ar: needs native review
+  fieldEmergencyPhone: p("Emergency contact phone",
+    "هاتف جهة الاتصال للطوارئ"),
+  // ar: needs native review
+  fieldBankName: p("Bank name", "اسم البنك"),
+  // ar: needs native review
+  fieldAccountHolder: p("Account holder name", "اسم صاحب الحساب"),
+  // ar: needs native review
+  fieldIban: p("IBAN (only the last four digits are kept)",
+    "رقم IBAN (تُحفظ الأرقام الأربعة الأخيرة فقط)"),
+  // ar: needs native review
+  saveDetails: p("Save details", "حفظ البيانات"),
+  // ar: needs native review
+  fillRequired: p("Fill in every required field.",
+    "املأ كل الحقول المطلوبة."),
+  // ar: needs native review
+  ibanInvalid: p("Enter a valid IBAN. Its last four characters must be " +
+    "digits.", "أدخل رقم IBAN صالحاً. يجب أن تكون آخر أربعة أحرف أرقاماً."),
+  // ar: needs native review
+  signTitle: p("Sign your documents", "وقّع مستنداتك"),
+  // ar: needs native review
+  signLede: p("Type your full name as it is in your personal details, " +
+    "then sign each document.",
+  "اكتب اسمك الكامل كما هو في بياناتك الشخصية، ثم وقّع كل مستند."),
+  // ar: needs native review
+  signTyped: p("Your full name", "اسمك الكامل"),
+  // ar: needs native review
+  signButton: p("Sign", "توقيع"),
+  // ar: needs native review
+  signed: p("Signed", "موقّع"),
+  // ar: needs native review
+  notSigned: p("Not yet signed", "لم يُوقَّع بعد"),
+  // ar: needs native review
+  signNeedsDetails: p("Save your personal details first.",
+    "احفظ بياناتك الشخصية أولاً."),
+  // ar: needs native review
+  signMismatch: p("The name does not match your personal details.",
+    "الاسم لا يطابق بياناتك الشخصية."),
+  // ar: needs native review
+  docContract: p("Employment contract", "عقد العمل"),
+  // ar: needs native review
+  docConduct: p("Code of conduct", "مدونة السلوك"),
+  // ar: needs native review
+  docData: p("Data policy", "سياسة البيانات"),
+  // ar: needs native review
+  dayOneTitle: p("Your first day", "يومك الأول"),
+  // ar: needs native review
+  startOn: p("Start date: {date}", "تاريخ المباشرة: {date}"),
+  // ar: needs native review
+  bringTitle: p("What to bring", "ما يجب إحضاره"),
+  // ar: needs native review
+  bringLine: p("The original of each paper you uploaded.",
+    "الأصل من كل ورقة رفعتها."),
+  // ar: needs native review
+  contactTitle: p("Who to contact", "من تتصل به"),
+  // ar: needs native review
+  contactLine: p("{name}, {role}", "{name}، {role}"),
+  // ar: needs native review
+  planLine: p("{title}: {where}", "{title}: {where}"),
+  // ar: needs native review
+  daySummary: p("{name} starts {start}. {papers} papers and {signs} " +
+    "signed documents are on file.",
+  "{name} تبدأ في {start}. لدينا {papers} ورقة و{signs} مستندات موقّعة."),
+  // ar: needs native review
+  dayOneCopy: p("Creating the record copies the personal details and the " +
+    "signed documents once. Bank details are not copied.",
+  "إنشاء السجل ينسخ البيانات الشخصية والمستندات الموقّعة مرة واحدة. " +
+    "لا تُنسخ البيانات البنكية."),
 } as const;
 
 export type WordKey = keyof typeof WORDS;

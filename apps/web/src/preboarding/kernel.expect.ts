@@ -5,6 +5,7 @@ export default {
   reducers: [
     "pre-settings", "pre-start", "pre-upload", "pre-verify",
     "pre-reject", "pre-personal", "pre-sign", "pre-remind", "pre-revoke",
+    "pre-dayone",
   ],
   stateKeys: ["preSettings", "prePacks", "preNext"],
   slices: 1,

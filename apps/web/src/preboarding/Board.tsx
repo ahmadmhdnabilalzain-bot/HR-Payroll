@@ -12,35 +12,13 @@ import {
   templateFor,
 } from "./model";
 import { preEnabled } from "./state";
-import { type W, useW } from "./words";
+import { joinerName } from "./joiner";
+import { kindWord } from "./labels";
+import { demoHash, newToken } from "./token";
+import { useW } from "./words";
 import s from "./board.module.css";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** FNV-1a 32-bit. Demo only: the real build hashes with SHA-256 on the
- * server, as the PRO portal does. Only the hash is stored. */
-export function demoHash(text: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h.toString(16).padStart(8, "0");
-}
-
-/** A random link token. The caller passes it to the store; reducers
- * never draw randomness. */
-export function newToken(): string {
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  return `pre_${Array.from(bytes, (x) => x.toString(16)
-    .padStart(2, "0")).join("")}`;
-}
-
-const kindWord = (w: W, k: DocKind): string => w(
-  ({ passport: "kindPassport", "visa-page": "kindVisa",
-    "emirates-id": "kindEid", photo: "kindPhoto",
-    certificate: "kindCert", "bank-letter": "kindBank" } as const)[k]);
 
 /** `#/preboarding/board`. HR and the general manager only. */
 export function Board() {
@@ -112,6 +90,7 @@ function StartForm() {
   const [who, setWho] = useState("");
   const [start, setStart] = useState("");
   const [err, setErr] = useState<string | null>(null);
+  const [link, setLink] = useState<string | null>(null);
   const taken = new Set(state.prePacks.filter((p) => !p.revoked)
     .map((p) => p.joinerId));
   const joiners = data.moves.joiners().filter((j) => !taken.has(j.id));
@@ -120,10 +99,14 @@ function StartForm() {
     const pick = joiners.find((j) => j.id === who) ?? joiners[0];
     if (pick === undefined) { setErr(w("noJoiners")); return; }
     setErr(null);
+    // The token is shown once, in this component only. The store keeps
+    // its hash, so the link cannot be shown again after this screen.
+    const token = newToken();
     dispatch({ type: "pre-start", joinerId: pick.id,
       by: personFor(data, state.role), on: data.people.asOf,
-      startDate: start, expiresOn: start, tokenHash: demoHash(newToken()),
+      startDate: start, expiresOn: start, tokenHash: demoHash(token),
       template: templateFor({ jobFamily: "general", nationality: "any" }) });
+    setLink(token);
     toast.show(w("saved"));
   };
   return (
@@ -146,6 +129,23 @@ function StartForm() {
           onClick={submit} disabled={state.readOnly}>{w("start")}</button>
       </div>
       {err !== null && <p role="alert">{err}</p>}
+      {link !== null && <LinkOnce token={link} />}
+    </div>
+  );
+}
+
+/** The joiner's link, shown once. Only this component holds the token. */
+function LinkOnce({ token }: { token: string }) {
+  const w = useW();
+  const base = globalThis.location?.href.split("#")[0] ?? "";
+  const url = `${base}#/preboarding/join/${token}`;
+  return (
+    <div className={s.item}>
+      <p>{w("linkShownOnce")}</p>
+      <label className={s.field}>{w("linkLabel")}
+        <input readOnly value={url} className={s.hit}
+          onFocus={(e) => e.currentTarget.select()} />
+      </label>
     </div>
   );
 }
@@ -155,8 +155,7 @@ function PackRow({ pack }: { pack: PrePack }) {
   const { data, state, dispatch } = useDemo();
   const tpl = templateFor({ jobFamily: "general", nationality: "any" });
   const pr = progressOf(pack, tpl);
-  const name = data.people.people().find((x) => x.id === pack.joinerId)
-    ?.name.en ?? pack.joinerId;
+  const name = joinerName(data, pack.joinerId);
   const by = personFor(data, state.role);
   const on = data.people.asOf;
   return (

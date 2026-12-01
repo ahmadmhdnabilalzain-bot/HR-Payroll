@@ -37,6 +37,14 @@ const PERSONAL: PersonalDetails = {
   homeAddress: "Demo address",
   emergencyContactName: "Demo contact",
   emergencyContactPhone: "+971500000001",
+  bankName: "Demo Bank",
+  accountHolderName: "Test Joiner",
+  ibanLast4: "3456",
+};
+
+const CTX = {
+  joinerName: "Test Joiner",
+  contact: { name: "Demo HR", role: "HR manager" },
 };
 
 function fresh() {
@@ -86,7 +94,8 @@ describe("pre-boarding: documents and progress", () => {
     const rej = rejectDoc(up, "passport", "hr", TODAY, "Blurred scan");
     const pr = progressOf(rej, tpl);
     expect(pr.open).toContainEqual({ kind: "passport", why: "rejected" });
-    const shown = joinerView(rej, tpl).docs.find((d) => d.kind === "passport");
+    const docs = joinerView(rej, tpl, CTX).docs;
+    const shown = docs.find((d) => d.kind === "passport");
     expect(shown?.reason).toBe("Blurred scan");
   });
 
@@ -142,15 +151,15 @@ describe("pre-boarding: joiner link", () => {
   });
 
   it("the joiner view never carries pay or other people's data", () => {
-    const v = joinerView(complete(), tpl);
+    const v = joinerView(complete(), tpl, CTX);
     const text = JSON.stringify(v).toLowerCase();
     expect(text).not.toContain("salary");
     expect(text).not.toContain("pay");
     expect(text).not.toContain("tokenhash");
     expect(text).not.toContain("emp-");
     expect(Object.keys(v).sort()).toEqual([
-      "docs", "expiresOn", "personal", "plan", "progress", "signDocIds",
-      "signedDocIds", "startDate",
+      "contact", "docs", "expiresOn", "joinerName", "personal", "plan",
+      "progress", "signDocIds", "signedDocIds", "startDate",
     ]);
   });
 

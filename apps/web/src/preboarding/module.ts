@@ -26,7 +26,7 @@ export default defineModule({
       types: { "pre-settings": true, "pre-start": true,
         "pre-upload": true, "pre-verify": true, "pre-reject": true,
         "pre-personal": true, "pre-sign": true, "pre-remind": true,
-        "pre-revoke": true },
+        "pre-revoke": true, "pre-dayone": true },
       reduce: reducePre }),
   ],
   areas: () => [{ group: "preboarding", areas: PRE_AREAS }],

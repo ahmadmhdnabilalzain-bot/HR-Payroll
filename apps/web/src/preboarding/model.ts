@@ -39,6 +39,10 @@ export interface PersonalDetails {
   homeAddress: string;
   emergencyContactName: string;
   emergencyContactPhone: string;
+  bankName: string;
+  accountHolderName: string;
+  /** The last four digits of the IBAN. The full number is never kept. */
+  ibanLast4: string;
 }
 
 export interface PlanItem {
@@ -65,6 +69,27 @@ export interface PrePack {
   signDocIds: string[];
   plan: PlanItem[];
   reminders: { on: string; by: string; note: string }[];
+  /** Set once HR creates the employee record from a complete pack. */
+  dayOne: DayOneStamp | null;
+}
+
+export interface DayOneRecord {
+  employeeFrom: string;
+  legalName: string;
+  preferredName: string;
+  dateOfBirth: string;
+  mobile: string;
+  personalEmail: string;
+  homeAddress: string;
+  emergencyContact: { name: string; phone: string };
+  documentIds: Record<string, string>;
+  signedDocIds: string[];
+}
+
+export interface DayOneStamp {
+  on: string;
+  by: string;
+  record: DayOneRecord;
 }
 
 export interface PackTemplate {
@@ -132,6 +157,7 @@ export function newPack(input: {
     signDocIds: [...input.template.signDocIds],
     plan: [...input.template.plan],
     reminders: [],
+    dayOne: null,
   };
 }
 
@@ -197,17 +223,39 @@ export function rejectDoc(
   };
 }
 
-export function savePersonal(
-  pack: PrePack,
-  details: PersonalDetails,
-): PrePack {
+/**
+ * The last four digits of an IBAN. The full number is typed once and
+ * never stored: only this tail is kept. Throws unless the number has the
+ * IBAN shape and its last four characters are digits.
+ */
+export function ibanLast4(iban: string): string {
+  const clean = iban.replace(/\s+/g, "").toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(clean)) {
+    throw new Error("iban invalid");
+  }
+  const tail = clean.slice(-4);
+  if (!/^\d{4}$/.test(tail)) throw new Error("iban invalid");
+  return tail;
+}
+
+/** Throws unless every required personal field is filled. */
+export function checkPersonal(details: PersonalDetails): void {
   const required: (keyof PersonalDetails)[] = [
     "legalName", "dateOfBirth", "mobile", "personalEmail",
-    "emergencyContactName", "emergencyContactPhone",
+    "emergencyContactName", "emergencyContactPhone", "bankName",
+    "accountHolderName",
   ];
   for (const k of required) {
     if (details[k].trim() === "") throw new Error(`${k} required`);
   }
+  if (!/^\d{4}$/.test(details.ibanLast4)) throw new Error("iban invalid");
+}
+
+export function savePersonal(
+  pack: PrePack,
+  details: PersonalDetails,
+): PrePack {
+  checkPersonal(details);
   return { ...pack, personal: { ...details } };
 }
 
@@ -272,18 +320,7 @@ export function progressOf(pack: PrePack, template: PackTemplate): Progress {
 export function dayOneRecord(
   pack: PrePack,
   template: PackTemplate,
-): {
-  employeeFrom: string;
-  legalName: string;
-  preferredName: string;
-  dateOfBirth: string;
-  mobile: string;
-  personalEmail: string;
-  homeAddress: string;
-  emergencyContact: { name: string; phone: string };
-  documentIds: Record<string, string>;
-  signedDocIds: string[];
-} {
+): DayOneRecord {
   const pr = progressOf(pack, template);
   if (!pr.complete || pack.personal === null) {
     throw new Error("pre-boarding not complete");
@@ -310,10 +347,29 @@ export function dayOneRecord(
   };
 }
 
+/**
+ * HR creates the employee record from a complete pack, once. The bank
+ * details are not part of the record (see dayOneRecord).
+ */
+export function createDayOne(
+  pack: PrePack,
+  template: PackTemplate,
+  by: string,
+  on: string,
+): PrePack {
+  if (pack.revoked) throw new Error("link stopped");
+  if (pack.dayOne !== null) throw new Error("record already created");
+  const record = dayOneRecord(pack, template);
+  return { ...pack, dayOne: { on, by, record } };
+}
+
 /** What the joiner's private link may show. Allow-list only. */
 export interface JoinerView {
   startDate: string;
   expiresOn: string;
+  /** The joiner's own name, and the HR contact for day one. */
+  joinerName: string;
+  contact: { name: string; role: string };
   personal: PersonalDetails | null;
   docs: { kind: DocKind; state: DocState; reason: string | null }[];
   signDocIds: string[];
@@ -322,11 +378,17 @@ export interface JoinerView {
   progress: { done: number; required: number };
 }
 
-export function joinerView(pack: PrePack, template: PackTemplate): JoinerView {
+export function joinerView(
+  pack: PrePack,
+  template: PackTemplate,
+  ctx: { joinerName: string; contact: { name: string; role: string } },
+): JoinerView {
   const pr = progressOf(pack, template);
   return {
     startDate: pack.startDate,
     expiresOn: pack.expiresOn,
+    joinerName: ctx.joinerName,
+    contact: { ...ctx.contact },
     personal: pack.personal ? { ...pack.personal } : null,
     docs: requiredKinds(template).map((k) => ({
       kind: k,
