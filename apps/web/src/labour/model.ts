@@ -20,12 +20,19 @@ export function warnDays(): number {
   return typeof v === "number" && v > 0 ? v : DEFAULT_WARN_DAYS;
 }
 
-/** Crews and papers: HR, the General manager and a line manager. */
+/** Crews and papers: HR, the General manager and a line manager. A
+ * support sign-in and a read-only seat open none of it. */
 export const mayOpenCrews = (v: Viewer): boolean => !v.readOnly &&
+  v.support !== true &&
   (v.role === "hr" || v.role === "gm" || v.role === "manager");
 
 /** Trades name people and their work: HR and the General manager. */
 export const mayOpenTrades = (v: Viewer): boolean => !v.readOnly &&
+  v.support !== true && (v.role === "hr" || v.role === "gm");
+
+/** Move a worker to another crew: HR and the General manager only. A
+ * line manager sees their crews but moves no one. */
+export const mayMoveCrew = (v: Viewer): boolean => mayOpenCrews(v) &&
   (v.role === "hr" || v.role === "gm");
 
 export type PaperState = "expired" | "ending" | "valid";
@@ -145,13 +152,19 @@ function scoped(x: Crew, v: Viewer): Crew {
     toBook: due.filter((p) => p.taskId === null) };
 }
 
-/** The crews a viewer may see: all for HR and the General manager; for
- * a line manager, the crews they or their reports are in, showing only
- * those people (another team's papers are not theirs to read). */
+/** The crews a viewer may see. An allow-list: all for HR and the General
+ * manager; for a line manager, the crews they or their reports are in,
+ * showing only those people (another team's papers are not theirs to
+ * read). A read-only seat reaches only what its grants list, and no
+ * grant lists labour, so it sees none; a support sign-in sees none. */
 export function crewsFor(c: Src, v: Viewer): Crew[] {
-  const all = crewsOf(c);
-  if (v.role !== "manager") return all;
-  return all.map((x) => scoped(x, v)).filter((x) => x.members.length > 0);
+  if (v.support === true || v.readOnly) return [];
+  if (v.role === "hr" || v.role === "gm") return crewsOf(c);
+  if (v.role === "manager") {
+    return crewsOf(c).map((x) => scoped(x, v))
+      .filter((x) => x.members.length > 0);
+  }
+  return [];
 }
 
 export interface TradeRow {
