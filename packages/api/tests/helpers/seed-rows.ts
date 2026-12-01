@@ -15,6 +15,8 @@ import { seedProRows } from "./seed-rows-pro";
 import { seedTask33Rows } from "./seed-rows-task33";
 import { seedCrmRows } from "./seed-rows-crm";
 import { seedHelpdeskRows } from "./seed-rows-helpdesk";
+import { seedOtherPaymentRows } from "./seed-rows-otherpay";
+import { seedPayCorrectionRows } from "./seed-rows-paycorr";
 
 const AT = "2026-03-01T08:00:00.000Z";
 const H0 = "0".repeat(64);
@@ -178,6 +180,8 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
   await seedTask33Rows(admin, c, s.userId, rowId(c, "f1"));
   await seedCrmRows(admin, c, s.userId);
   await seedHelpdeskRows(admin, c, s.userId);
+  await seedOtherPaymentRows(admin, c, s.userId, rowId(c, "f1"));
+  await seedPayCorrectionRows(admin, c, s.userId, rowId(c, "f1"));
   await seedMessagingRows(admin, c, rowId(c, "f1"), s.userId);
 }
 
