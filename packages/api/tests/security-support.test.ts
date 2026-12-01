@@ -56,11 +56,9 @@ describe("grant validation", () => {
   });
 
   it("allows exactly 30 days and refuses 30 days plus one ms", () => {
-    const edge = request({ toIso: new Date(FROM + 30 * DAY)
-      .toISOString() });
+    const edge = request({ toIso: "2026-12-31T00:00:00+04:00" });
     expect(problemOf(edge)).toBe("none");
-    const over = request({ toIso: new Date(FROM + 30 * DAY + 1)
-      .toISOString() });
+    const over = request({ toIso: "2026-12-31T00:00:00.001+04:00" });
     expect(problemOf(over)).toBe("WINDOW_TOO_LONG");
   });
 
@@ -291,7 +289,7 @@ describe("support guard", () => {
     expect(d.entry.outcome).toBe("refused");
   });
 
-  it("refuses when the route needs a different scope from the one asked", () => {
+  it("refuses a route under a scope other than the one asked", () => {
     const both = seatAt({ status: "active", scopes: ["reports-read",
       "helpdesk-read"] });
     const d = supportMayOpen([both], "sup-1", "helpdesk-read",

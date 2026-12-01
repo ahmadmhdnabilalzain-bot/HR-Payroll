@@ -43,7 +43,6 @@ const en = {
   labelReason: "Reason",
   labelGrantedBy: "Granted by",
   seatWindow: "{from} to {to}",
-  grantedBy: "{by}, {role}, {on}",
   revoke: "Revoke",
   revoked: "Seat revoked. Support has no access from now.",
   noSeats: "No support seat is granted. The vendor's support staff " +
@@ -76,7 +75,6 @@ const en = {
   routeHelpdesk: "Helpdesk: ticket list",
   routeSetup: "Setup: company details",
   routePay: "Pay: pay run",
-  noAccess: "Only IT and HR can change support access.",
   bySupport: "Vendor support",
   roleSupport: "Vendor",
 };
@@ -120,7 +118,6 @@ const ar: Record<keyof typeof en, string> = {
   labelReason: "السبب",
   labelGrantedBy: "مُنح بواسطة",
   seatWindow: "من {from} إلى {to}",
-  grantedBy: "{by}، {role}، {on}",
   revoke: "إلغاء الوصول",
   revoked: "أُلغي المقعد. لا يملك الدعم وصولا من الآن.",
   noSeats: "لم يُمنح أي مقعد دعم. فريق الدعم لدى المورد لا يرى شيئا.",
@@ -152,7 +149,6 @@ const ar: Record<keyof typeof en, string> = {
   routeHelpdesk: "مكتب المساعدة: قائمة التذاكر",
   routeSetup: "الإعداد: بيانات الشركة",
   routePay: "الرواتب: تشغيل الرواتب",
-  noAccess: "تمنح الموارد البشرية وتقنية المعلومات وصول الدعم فقط.",
   bySupport: "دعم المورد",
   roleSupport: "المورد",
 };
