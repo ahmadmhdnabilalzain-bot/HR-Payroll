@@ -193,7 +193,7 @@
   color: var(--color-text);
 }
 
-.cell[data-end="true"] {
+[data-end="true"] {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
