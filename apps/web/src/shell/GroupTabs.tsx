@@ -71,7 +71,7 @@ function Tabs(p: { found: NonNullable<ReturnType<typeof tabsAt>>;
   return (
     <nav className={s.wrap} aria-label={p.label} data-vt="tabs">
       <div className={s.line}>
-        <ul className={s.tabs} ref={row}>
+        <ul className={s.tabs} ref={row} data-scroll="tabs">
           {shown.map((a) => (
             <li key={a.id}>
               <a className={s.tab} href={hrefOfArea(a)}
