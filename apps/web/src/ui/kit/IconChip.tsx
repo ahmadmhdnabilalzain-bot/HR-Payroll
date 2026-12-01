@@ -11,9 +11,14 @@ import type { KitHue, KitTone } from "./tone";
  * one chip that leads. Decorative: the label beside it carries the
  * name.
  */
-export function IconChip(p: { icon: LucideIcon; tone?: KitTone | undefined;
-  hue?: KitHue | undefined; size?: 28 | 36 | 44 | undefined; solid?: boolean | undefined;
-  className?: string | undefined }) {
+export function IconChip(p: {
+  icon: LucideIcon;
+  tone?: KitTone | undefined;
+  hue?: KitHue | undefined;
+  size?: 28 | 36 | 44 | undefined;
+  solid?: boolean | undefined;
+  className?: string | undefined;
+}) {
   const size = p.size ?? 36;
   return (
     <span className={`${s.chip} ${s.tone} ${p.className ?? ""}`}

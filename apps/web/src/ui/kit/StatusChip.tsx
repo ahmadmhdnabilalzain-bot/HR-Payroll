@@ -19,9 +19,14 @@ const MARK: Record<KitTone, LucideIcon> = { positive: CheckCircle2,
  * and word only, for a dense row); `icon` replaces the tone's own
  * mark.
  */
-export function StatusChip(p: { tone: KitTone; children: ReactNode;
-  icon?: LucideIcon | undefined; size?: "sm" | "md" | undefined; quiet?: boolean | undefined;
-  className?: string | undefined }) {
+export function StatusChip(p: {
+  tone: KitTone;
+  children: ReactNode;
+  icon?: LucideIcon | undefined;
+  size?: "sm" | "md" | undefined;
+  quiet?: boolean | undefined;
+  className?: string | undefined;
+}) {
   return (
     <span className={`${s.status} ${s.tone} ${p.className ?? ""}`}
       data-tone={p.tone} data-size={p.size ?? "sm"}

@@ -7,9 +7,15 @@ import s from "./kit.module.css";
  * link such as "All 8"). `id` lets the section point at its title
  * (aria-labelledby).
  */
-export function SectionHeader(p: { title: ReactNode; id?: string | undefined;
-  level?: 2 | 3 | undefined; count?: ReactNode | undefined; sub?: ReactNode | undefined;
-  action?: ReactNode | undefined; className?: string | undefined }) {
+export function SectionHeader(p: {
+  title: ReactNode;
+  id?: string | undefined;
+  level?: 2 | 3 | undefined;
+  count?: ReactNode | undefined;
+  sub?: ReactNode | undefined;
+  action?: ReactNode | undefined;
+  className?: string | undefined;
+}) {
   const H = p.level === 3 ? "h3" : "h2";
   return (
     <div className={`${s.section} ${p.className ?? ""}`}>

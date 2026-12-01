@@ -15,10 +15,15 @@ type Pad = "none" | "sm" | "md" | "lg";
  * - `as` picks the element ("section" with `labelledBy` for a titled
  *   block, "li" inside a list).
  */
-export function Card(p: { children: ReactNode;
-  variant?: "elevated" | "flat" | "tinted" | undefined; tone?: KitTone | undefined; pad?: Pad | undefined;
-  as?: "div" | "section" | "article" | "li" | undefined; href?: string | undefined;
-  labelledBy?: string | undefined; className?: string | undefined;
+export function Card(p: {
+  children: ReactNode;
+  variant?: "elevated" | "flat" | "tinted" | undefined;
+  tone?: KitTone | undefined;
+  pad?: Pad | undefined;
+  as?: "div" | "section" | "article" | "li" | undefined;
+  href?: string | undefined;
+  labelledBy?: string | undefined;
+  className?: string | undefined;
   /** The place in a row of cards, for the staggered entrance. */
   rise?: number | undefined }) {
   const cls = [s.card, s.tone, p.rise !== undefined ? s.rise : "",

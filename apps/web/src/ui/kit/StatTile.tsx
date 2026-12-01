@@ -41,10 +41,19 @@ export function Delta(p: { delta: StatDelta }) {
  * context, a sparkline and an icon chip. `href` makes the tile a
  * link to where the figure is made.
  */
-export function StatTile(p: { label: ReactNode; value: ReactNode;
-  delta?: StatDelta | undefined; sub?: ReactNode | undefined; spark?: ReactNode | undefined;
-  icon?: LucideIcon | undefined; tone?: KitTone | undefined; hue?: KitHue | undefined; href?: string | undefined;
-  rise?: number | undefined; className?: string | undefined }) {
+export function StatTile(p: {
+  label: ReactNode;
+  value: ReactNode;
+  delta?: StatDelta | undefined;
+  sub?: ReactNode | undefined;
+  spark?: ReactNode | undefined;
+  icon?: LucideIcon | undefined;
+  tone?: KitTone | undefined;
+  hue?: KitHue | undefined;
+  href?: string | undefined;
+  rise?: number | undefined;
+  className?: string | undefined;
+}) {
   const body = (
     <div className={s.stat}>
       <span className={s.statLabel}>{p.label}</span>

@@ -1,10 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "./icons";
 import s from "./Timeline.module.css";
-
-/** The tones the kit shares: the accent, four statuses and none. */
-export type KitTone =
-  | "accent" | "positive" | "attention" | "critical" | "info" | "neutral";
+import type { KitTone } from "./tone";
 
 /** One dated entry on the rail. */
 export interface TimelineItem {

@@ -3,6 +3,8 @@ import {
   cleanup, fireEvent, render, screen,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { buildDemoSource } from "../../src/demo/data/adapter";
+import { DemoProvider } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import {
   RecordTabs, type RecordTab,
@@ -17,9 +19,11 @@ const tabs: RecordTab[] = [
     render: () => <p>Documents body</p> },
 ];
 
-const show = () => render(<LocaleProvider>
-  <RecordTabs title="Record" stats={[]} tabs={tabs} />
-</LocaleProvider>);
+const show = () => render(<DemoProvider source={buildDemoSource()}>
+  <LocaleProvider>
+    <RecordTabs title="Record" stats={[]} tabs={tabs} />
+  </LocaleProvider>
+</DemoProvider>);
 
 describe("RecordTabs tabs", () => {
   it("keeps the tablist pattern", () => {

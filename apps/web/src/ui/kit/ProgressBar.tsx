@@ -15,9 +15,15 @@ export interface ProgressPart {
  * (the same words the page writes under it), so the state never
  * rests on colour or length alone.
  */
-export function ProgressBar(p: { label: string; max: number;
-  value?: number | undefined; tone?: KitTone | undefined; parts?: readonly ProgressPart[];
-  size?: "sm" | "md" | undefined; className?: string | undefined }) {
+export function ProgressBar(p: {
+  label: string;
+  max: number;
+  value?: number | undefined;
+  tone?: KitTone | undefined;
+  parts?: readonly ProgressPart[] | undefined;
+  size?: "sm" | "md" | undefined;
+  className?: string | undefined;
+}) {
   const max = Math.max(p.max, 0);
   const parts: readonly ProgressPart[] = p.parts ?? [{ id: "value",
     value: p.value ?? 0, ...(p.tone !== undefined ? { tone: p.tone }

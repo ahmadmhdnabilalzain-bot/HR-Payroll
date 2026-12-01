@@ -94,7 +94,10 @@ const ART: Record<EmptyArtName, ReactNode> = {
  * lines, one accent detail and a soft accent shape behind. Purely
  * decorative: hidden from assistive technology, never focusable.
  */
-export function EmptyArt(p: { name: EmptyArtName; className?: string }) {
+export function EmptyArt(p: {
+  name: EmptyArtName;
+  className?: string | undefined;
+}) {
   return (
     <svg className={`${s.art} ${p.className ?? ""}`} viewBox="0 0 120 96"
       width="120" height="96" aria-hidden="true" focusable="false"
