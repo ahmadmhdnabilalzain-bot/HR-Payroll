@@ -106,7 +106,9 @@ Still to build (see HANDOFF section 6): `EmptyArt` (export it from
 6. Grid: 12 columns, 24 px gutters (`--space-5`), equal card heights.
 7. Phone: one card per block, the primary action last and full width,
    no breadcrumb, 44 px targets.
-8. Gates: `pnpm lines`, `pnpm -r typecheck`, the unit suite (the
+8. Keep every existing accessible name: a `Card` or `StatTile` that
+   had a name keeps it (`ariaLabel` or `labelledBy`).
+9. Gates: `pnpm lines`, `pnpm -r typecheck`, the unit suite (the
    ui-conformance ratchet may need a line-number update only where the
    same site moved), the CSP check, and the after shots.
 

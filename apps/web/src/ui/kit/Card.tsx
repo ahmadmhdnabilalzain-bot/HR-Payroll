@@ -14,6 +14,8 @@ type Pad = "none" | "sm" | "md" | "lg";
  * - `href` makes the whole card one link; it lifts on hover.
  * - `as` picks the element ("section" with `labelledBy` for a titled
  *   block, "li" inside a list).
+ * - `ariaLabel` and `labelledBy` name the card for assistive technology.
+ *   They land on the card's root element (the link when `href` is set).
  */
 export function Card(p: {
   children: ReactNode;
@@ -22,6 +24,7 @@ export function Card(p: {
   pad?: Pad | undefined;
   as?: "div" | "section" | "article" | "li" | undefined;
   href?: string | undefined;
+  ariaLabel?: string | undefined;
   labelledBy?: string | undefined;
   className?: string | undefined;
   /** The place in a row of cards, for the staggered entrance. */
@@ -35,7 +38,8 @@ export function Card(p: {
   if (p.href !== undefined) {
     return (
       <a className={cls} href={p.href} data-link="" {...data}
-        style={style} aria-labelledby={p.labelledBy}>
+        style={style} aria-label={p.ariaLabel}
+        aria-labelledby={p.labelledBy}>
         {p.children}
       </a>
     );
@@ -43,7 +47,7 @@ export function Card(p: {
   const Tag = p.as ?? "div";
   return (
     <Tag className={cls} {...data} style={style}
-      aria-labelledby={p.labelledBy}>
+      aria-label={p.ariaLabel} aria-labelledby={p.labelledBy}>
       {p.children}
     </Tag>
   );
