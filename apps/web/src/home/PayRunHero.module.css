@@ -32,9 +32,9 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
-  gap: var(--space-7);
-  align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -44,11 +44,17 @@
   }
 }
 
+/* The hero card: the figure, its action and the ready bar. */
 .lead {
   display: grid;
   align-content: start;
   gap: var(--space-1);
   min-inline-size: 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
 }
 
 .figure {
@@ -260,7 +266,7 @@
 }
 
 @media (max-width: 560px) {
-  .hero {
+  .lead {
     padding: var(--space-4);
   }
 
