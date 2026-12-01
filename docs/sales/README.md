@@ -5,10 +5,10 @@ only: no product code, no deployment, no Render access, no pull
 request. First written on branch `claude/deal-kit` (from
 `claude/integration-wave8`) on 30 Nov 2026; brought up to date on branch
 `claude/deal-kit-stage1` (the stage-1 build, commit `348d818f`) on 1 Dec
-2026, by opening the addresses in the built web app. The two sales PDFs
-(`pdf/MubinFlow-what-it-gives-a-bank.pdf` and
-`pdf/MubinFlow-compared-with-Keka.pdf`, 5 pages each) are built from the HTML in
-`pdf-src/`; the numbered Markdown files stay the salesman's guide.
+2026, by opening the addresses in the built web app. The sales PDF
+(`pdf/MubinFlow-vs-Keka.pdf`, 10 pages, a checkbox comparison) is built by
+`pdf-src/build_vs.py` from `pdf-src/vs-features.txt` and `pdf-src/keka_map.py`;
+the source of every Keka cell is in `keka-matrix-final.md`; the numbered Markdown files stay the salesman's guide.
 
 | File | What it is |
 |---|---|
