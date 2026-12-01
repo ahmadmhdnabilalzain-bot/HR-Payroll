@@ -34,12 +34,12 @@ P1='''<h1>What MubinFlow gives a bank</h1>
 <div><b>4</b><span>Decisions waiting for HR on Home</span></div>
 </div>
 <div class="box"><b>How to read this document.</b> Every capability named here opens on screen in the stage-1 demo; the middle column says which screen and what it reads. The right-hand column says what the capability does for the bank and how: it describes a mechanism, not a saving, and no percentage or price is claimed. MubinFlow prepares and checks; it does not move money, and nothing in it states that any authority or bank has accepted it.</div>
-<h2>The 20-minute path that shows it</h2>
-<table><tr><th style="width:12%">Minutes</th><th style="width:30%">Story</th><th>What the bank sees</th></tr>
-<tr><td>1 to 6</td><td class="f">HR and payroll</td><td>Home, the two bank-detail fixes, the second person's sign-off, the salary file, a leaver's settlement.</td></tr>
-<tr><td>6 to 9</td><td class="f">Finance ties</td><td>The sign-off posts journal PR-0001; trial balance; supplier bills; statement reconciliation.</td></tr>
-<tr><td>9 to 16</td><td class="f">Hiring, HR records, service desk</td><td>Hiring budget and pipeline; documents expiring and PRO cases; the service desk and its limits.</td></tr>
-<tr><td>16 to 20</td><td class="f">Executive and security</td><td>Executive dashboard, variance, audit-trail check, hide amounts, then the pilot proposal.</td></tr></table>
+<h2>The demo path that shows it</h2>
+<table><tr><th style="width:12%">Order</th><th style="width:30%">Story</th><th>What the bank sees</th></tr>
+<tr><td>1</td><td class="f">HR and payroll</td><td>Home, the two bank-detail fixes, the second person's sign-off, the salary file, a leaver's settlement.</td></tr>
+<tr><td>2</td><td class="f">Finance ties</td><td>The sign-off posts journal PR-0001; trial balance; supplier bills; statement reconciliation.</td></tr>
+<tr><td>3</td><td class="f">Hiring, HR records, service desk</td><td>Hiring budget and pipeline; documents expiring and PRO cases; the service desk and its limits.</td></tr>
+<tr><td>4</td><td class="f">Executive and security</td><td>Executive dashboard, variance, audit-trail check, hide amounts, then the pilot proposal.</td></tr></table>
 <p class="small">The step-by-step script, the answers to a bank's objections and the screens not to open are in the salesman's Markdown guide (<code>docs/sales/01</code>, <code>03</code>, <code>07</code>).</p>'''
 P2='''<h2>Payroll and the salary file</h2>'''+tbl(H,[
 ['One answer to "can this month be paid?"','Home reads net pay <b>AED 933,730.94</b> to 31 people. "Why this number": gross AED 938,680.94 less deductions AED 4,950.00. At the start the file is AED 908,430.94 (30 people) and AED 25,300.00 is held for one person with no account.','Finance sees what can be paid and what is held, with the working, before anyone prepares a file.'],
