@@ -52,7 +52,9 @@ test("opens filled, dry run, personal account refused, import, IT out",
     for (const tab of ["funnel", "campaigns", "content", "compare"]) {
       await go(page, `#/insights/analysis/${tab}`);
       await expect(page.getByText("No data yet")).toHaveCount(0);
-      await expect(page.locator("main")).toContainText(/\d,\d{3}/);
+      // Counts read compactly (1.2K) so none looks like an amount; money
+      // keeps its grouped form (3,750.00).
+      await expect(page.locator("main")).toContainText(/\d(\.\d)?K|\d,\d{3}/);
     }
     await go(page, "#/insights/analysis/funnel");
     await expect(page.getByRole("row", { name: /^Reach \d/ }))
