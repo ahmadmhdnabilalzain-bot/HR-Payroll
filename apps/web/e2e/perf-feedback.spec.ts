@@ -59,8 +59,8 @@ test("HR asks colleagues for feedback", async ({ page }) => {
   await page.getByRole("checkbox").first().check();
   await page.getByLabel("Your question")
     .fill("What should I keep doing in client calls?");
-  await page.getByRole("button", { name: "Ask for feedback", exact: true })
-    .click();
+  await page.getByRole("main")
+    .getByRole("button", { name: "Ask for feedback", exact: true }).click();
   await expect(page.getByText("Request sent.").first()).toBeVisible();
 });
 

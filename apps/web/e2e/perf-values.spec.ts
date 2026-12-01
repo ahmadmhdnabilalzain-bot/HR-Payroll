@@ -46,6 +46,8 @@ test("HR adds a value on the manage page", async ({ page }) => {
     .fill("Works as one team toward shared goals.");
   await page.getByLabel("Description in Arabic", { exact: true })
     .fill("يعمل كفريق واحد نحو أهداف مشتركة.");
+  await page.getByRole("button", { name: "Add a behaviour", exact: true })
+    .click();
   await page.getByLabel("Behaviour in English", { exact: true }).first()
     .fill("Shares updates early");
   await page.getByLabel("Behaviour in Arabic", { exact: true }).first()

@@ -10,10 +10,10 @@ const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
-const rx = (s: string): RegExp =>
-  new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-
 const REFUSED = /This page is (for |outside)/;
+// A plan the seat may not see reads as missing, so a typed link does not
+// show that the plan exists (see labour/resolve.ts for the rule).
+const MISSING = /This page does not exist/;
 
 async function seat(page: Page, label: RegExp): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
@@ -51,8 +51,9 @@ async function openPlan(page: Page, index: number): Promise<string> {
 
 /** The id of a plan, read from its row link in the list. */
 async function planId(page: Page, name: string): Promise<string> {
-  const href = await page.getByRole("link", { name: rx(name) }).first()
-    .getAttribute("href");
+  // The row is a list item with `data-href` (no link role; see PipList).
+  const href = await page.locator("[data-href]", { hasText: name }).first()
+    .getAttribute("data-href");
   return (href ?? "").split("/").pop() ?? "";
 }
 
@@ -65,7 +66,7 @@ test("an employee cannot open another person's improvement plan",
     expect(id).not.toBe("");
     await seat(page, /Employee/);
     await go(page, `#/perf-pip/${id}`);
-    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+    await expect(page.getByRole("heading", { level: 1, name: MISSING }))
       .toBeVisible();
     await expect(page.getByRole("main")).not.toContainText(name);
     await expect(page.getByRole("main"))
@@ -118,7 +119,7 @@ test("a manager sees only their own team's plans", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: reportName }))
     .toBeVisible();
   await go(page, `#/perf-pip/${otherId}`);
-  await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+  await expect(page.getByRole("heading", { level: 1, name: MISSING }))
     .toBeVisible();
   await expect(page.getByRole("main")).not.toContainText(otherName);
 });
@@ -138,13 +139,19 @@ test("the finance officer is refused on the plan and HR-only pages",
     await page.getByRole("button", { name: /Sign in as Karim Saade/ })
       .click();
     for (const h of [`#/perf-pip`, `#/perf-pip/${id}`,
-      "#/perf-feedback/concerns", "#/perf-competency",
+      "#/perf-feedback/concerns",
       "#/perf-competency/gaps", "#/perf-values/manage",
       "#/perf-values/report"]) {
       await go(page, h);
-      await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      const heading = h.startsWith("#/perf-pip/") ? MISSING : REFUSED;
+      await expect(page.getByRole("heading", { level: 1, name: heading }))
         .toBeVisible();
     }
+    // The competency root is the seat's own self assessment, not HR's
+    // framework (the framework is HR and the GM only).
+    await go(page, "#/perf-competency");
+    await expect(page.getByRole("region", { name: /\(You\)$/ }))
+      .toBeVisible();
     // Its own pages stay open: the feed and the values list.
     await go(page, "#/perf-feedback");
     await expect(page.getByRole("heading", { level: 1,
