@@ -33,7 +33,7 @@ test("off by default: no mileage claim on My expenses", async ({ page },
   await expect(h1(page)).toHaveText("Mileage claims from distance");
   await expect(page.getByLabel("Mileage claims from distance"))
     .not.toBeChecked();
-  await expect(page.getByText(/No rate per kilometre is set/)).toBeVisible();
+  await expect(page.getByText(/rate per kilometre is still unset/)).toBeVisible();
   await roleAs(page, /^Employee/);
   await go(page, "#/me/expenses");
   await expect(page.getByRole("button", { name: "New claim" }).first())
@@ -60,12 +60,16 @@ test("HR switches it on; a changed distance needs a reason and is flagged",
     const sheet = page.getByRole("dialog");
     await sheet.getByLabel("From place").selectOption({ index: 1 });
     await sheet.getByLabel("To place").selectOption({ index: 4 });
-    await expect(sheet.getByLabel("Distance (km)")).not.toHaveValue("");
-    await expect(sheet.getByLabel("Distance (km)")).not.toBeEditable();
+    await expect(sheet.getByLabel("Distance (km)", { exact: true })).not.toHaveValue("");
+    await expect(sheet.getByLabel("Distance (km)", { exact: true })).not.toBeEditable();
     await sheet.getByRole("button", { name: "Why this figure" }).click();
     await expect(page.getByText("Demo distance connector").first())
       .toBeVisible();
+    // Escape closes the sheet as well as the drawer: reopen and reselect.
     await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Mileage claim" }).click();
+    await sheet.getByLabel("From place").selectOption({ index: 1 });
+    await sheet.getByLabel("To place").selectOption({ index: 4 });
 
     await sheet.getByLabel("Adjust distance (km)").fill("999");
     await sheet.getByRole("button", { name: "Send for sign off" }).click();
