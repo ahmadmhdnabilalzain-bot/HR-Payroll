@@ -1,3 +1,4 @@
+import { mirrorFeatures } from "../feature-switch/mirror";
 import { mirrorTalent } from "../talentx/switch/mirror";
 import {
   createContext,
@@ -249,6 +250,7 @@ export function DemoProvider(p: { source: DemoSource;
     });
   usePersistStory(state);
   mirrorTalent(state.talentOn);
+  mirrorFeatures(state.featureOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(

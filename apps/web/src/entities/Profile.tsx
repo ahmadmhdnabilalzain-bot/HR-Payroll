@@ -24,7 +24,8 @@ export function Profile(p: { id?: string | undefined }) {
   const { state } = useDemo();
   const { lang } = useLocale();
   const say = useWords();
-  const act = activeOf(state.entities.active, accessOf(state).consolidated);
+  const acc = accessOf(state);
+  const act = activeOf(state.entities.active, acc.consolidated, acc.scope);
   const id = p.id ?? (act === ALL ? MAIN_ENTITY : act);
   const e = entityNow(state.entities, id);
   if (e === undefined) return <Outside missing />;

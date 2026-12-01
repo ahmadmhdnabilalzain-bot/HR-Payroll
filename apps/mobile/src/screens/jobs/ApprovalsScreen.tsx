@@ -22,7 +22,7 @@ function ApprovalCard(p: {
 }) {
   const { t, locale } = useLocale();
   const { item } = p;
-  const labels = decisionLabels(item.kind);
+  const labels = decisionLabels();
   const mine = p.busy?.id === item.id ? p.busy.d : null;
   const open = () => void Linking.openURL(webUrlFor(item.webPath));
   return (
@@ -41,9 +41,9 @@ function ApprovalCard(p: {
           : <Money fils={item.amountFils} bold />}
         <View style={{ flexDirection: "row", gap: space.s2 }}>
           <View style={{ flex: 1 }}>
-            <Button label={t(labels.approve)} hint={item.title[locale]}
+            <Button label={t(labels.signOff)} hint={item.title[locale]}
               working={mine === "approve"}
-              workingLabel={t(labels.approving)}
+              workingLabel={t(labels.signingOff)}
               disabled={p.locked && mine === null}
               onPress={() => p.onDecide("approve")} />
           </View>
@@ -62,7 +62,7 @@ function ApprovalCard(p: {
   );
 }
 
-/** The decisions inbox: approve (or sign off) and decline. */
+/** The decisions inbox: sign off or decline. */
 export function ApprovalsScreen() {
   const { api } = useApp();
   const nav = useNav();
@@ -83,7 +83,7 @@ export function ApprovalsScreen() {
       await api.decide(personId, item.id, d);
       setGone((g) => [...g, item.id]);
       const outcome = d === "approve"
-        ? t(decisionLabels(item.kind).approved) : t("approvals.declined");
+        ? t(decisionLabels().signedOff) : t("approvals.declined");
       setNote(t("approvals.confirmed",
         { outcome, title: item.title[locale] }));
     } catch (e) {

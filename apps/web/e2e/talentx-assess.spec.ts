@@ -14,11 +14,24 @@ const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
-const SKIP = "role menu is an avatar";
+/**
+ * Hide amounts: the top bar on a desktop; on a phone it is in the
+ * avatar menu (a checkbox item, which stays open until Escape).
+ */
+async function hideAmounts(page: Page, phone: boolean): Promise<void> {
+  if (!phone) {
+    await page.getByRole("button", { name: /Hide amounts/ }).first()
+      .click();
+    return;
+  }
+  await page.locator("button[aria-haspopup=menu]").click();
+  await page.getByRole("menuitemcheckbox", { name: /Hide amounts/ })
+    .click();
+  await page.keyboard.press("Escape");
+}
 
 test("HR sets an https meeting link, opened in the client's tool",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", SKIP);
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-assess/interviews");
     await expect(page.getByRole("heading", { name: "Interview slots" })
@@ -41,8 +54,7 @@ test("HR sets an https meeting link, opened in the client's tool",
   });
 
 test("an interviewer on the panel files one scorecard; the average opens "
-  + "an explain drawer", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", SKIP);
+  + "an explain drawer", async ({ page }) => {
   await page.goto("/");
   await asRole(page, /Team manager/);
   await go(page, "#/talent-assess/interviews");
@@ -64,8 +76,7 @@ test("an interviewer on the panel files one scorecard; the average opens "
 });
 
 test("HR builds a set, gives it out, enters answers and sees the score",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", SKIP);
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-assess/sets");
     const seeded = page.locator("[data-set=set-s1]");
@@ -95,7 +106,7 @@ test("HR builds a set, gives it out, enters answers and sees the score",
 
 test("the candidate results page shows slots, scorecards and scores, and "
   + "Hide amounts masks the pay asked", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop", "Hide amounts: top bar");
+  const phone = info.project.name === "phone";
   await page.goto("/");
   await go(page, "#/talent-assess/candidate/cand-005");
   await expect(page.getByRole("heading", { name: /Results for Layla Barakat/ })
@@ -105,13 +116,12 @@ test("the candidate results page shows slots, scorecards and scores, and "
   await expect(page.getByText("Average 3.9 of 5")).toBeVisible();
   await expect(page.getByText("3 of 6 points, 50 percent")).toBeVisible();
   await expect(page.getByText(/AED/).first()).toBeVisible();
-  await page.getByRole("button", { name: "Hide amounts" }).first().click();
+  await hideAmounts(page, phone);
   await expect(page.getByText(/AED\s?[\d,]+/)).toHaveCount(0);
 });
 
 test("a hiring manager reads without nationality or pay; IT and the "
-  + "employee are outside", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", SKIP);
+  + "employee are outside", async ({ page }) => {
   await page.goto("/");
   await asRole(page, /Team manager/);
   await go(page, "#/talent-assess/candidate/cand-005");
@@ -129,8 +139,7 @@ test("a hiring manager reads without nationality or pay; IT and the "
 });
 
 test("the General manager reads only: no link form, no builder",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", SKIP);
+  async ({ page }) => {
     await page.goto("/");
     await asRole(page, /General manager/);
     await go(page, "#/talent-assess/interviews");

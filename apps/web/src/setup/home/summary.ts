@@ -109,6 +109,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.calendar-feeds": "Leave and holidays in a calendar app",
   "setup.email-in": "Papers sent by email land on the record",
   "setup.erp": "People kept in step with the finance system",
+  "setup.feature-switches": "Projects, forecast and demo connectors: on or off",
+  "setup.demo-connectors": "Demo sales and issue connectors, off until on",
   "intel.culture-settings": "Which people and culture modules are on, " +
     "and their gates",
   "setup.gl": "The payroll journal for the ledger",

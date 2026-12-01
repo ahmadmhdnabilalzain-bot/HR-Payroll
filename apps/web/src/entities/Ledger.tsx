@@ -1,8 +1,11 @@
 import { hrefOf, navigate } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { accessOf } from "./access";
+import { useWords } from "./words";
 import { EntityPicker, Page } from "./b-Page";
 import { Journal } from "./b-Journals";
 import { Trial } from "./b-Trial";
-import { startEntity } from "./b-fx";
+import { entityGate } from "./b-fx";
 import { useFx } from "./b-use";
 import { GROUP_CHART, entityOf } from "./data";
 import { journalsOf } from "./ic";
@@ -15,16 +18,21 @@ import s from "./fx.module.css";
  */
 export function Ledger(p: { id?: string | undefined }) {
   const fx = useFx();
+  const { state } = useDemo();
+  const denied = useWords();
   const { say, es, lang } = fx;
-  const id = startEntity(p.id ?? es.active, true);
+  const scope = accessOf(state).scope;
+  const id = entityGate(p.id, es.active, scope);
+  if (id === null) return <Page title={denied("denied")}>{null}</Page>;
   const entity = entityOf(id);
   if (entity === undefined) return null;
   const js = journalsOf(es, id);
   return (
     <Page title={say("b.led.title")}>
       <div className={s.bar}>
-        <EntityPicker label={say("nav.entity")} value={id} bank
-          onChange={(v) => navigate("entities", "ledger", v)} />
+        {scope === null && (
+          <EntityPicker label={say("nav.entity")} value={id} bank
+            onChange={(v) => navigate("entities", "ledger", v)} />)}
       </div>
       <p className={s.muted}>{say("b.led.base", { ccy: entity.baseCcy })}</p>
       {id === "e-bank" && <p className={s.muted}>{say("b.led.bank")}{" "}

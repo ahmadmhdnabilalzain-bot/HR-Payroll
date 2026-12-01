@@ -2,9 +2,25 @@ import { useState } from "react";
 import { Button } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { isIsoDate, isOverdue } from "./model";
 import { Field, href, Steps } from "./parts";
-import { useSucc } from "./use";
+import { useSucc, type SuccApi } from "./use";
 import s from "./succession.module.css";
+
+/** The review date of a pool: the date, or none, and an overdue flag. */
+function ReviewLine(p: { o: SuccApi; review: string | null | undefined }) {
+  const { o } = p;
+  const review = p.review ?? null;
+  const late = isOverdue(review, o.data.people.asOf);
+  return (
+    <span className={s.inline}>
+      <span className={s.muted}>{review === null ? o.say("noReview")
+        : o.say("reviewOn", { date: o.day(review) })}</span>
+      {late && <span className={`${s.pill} ${s.gap}`}>
+        {o.say("overdue")}</span>}
+    </span>
+  );
+}
 
 /** `#/talent-succession/pools`: the named pools and a form for a new. */
 export function Pools() {
@@ -24,6 +40,7 @@ export function Pools() {
                   <a className={`${s.link} ${s.head}`}
                     href={href("pool", x.id)}>{x.name}</a>
                   <span className={s.muted}>{x.purpose}</span>
+                  {o.ext && <ReviewLine o={o} review={x.review} />}
                 </span>
                 <span>{say("members", { n: view.members.filter((m) =>
                   m.poolId === x.id).length })}</span>
@@ -54,6 +71,7 @@ export function PoolPage(p: { id: string }) {
   const [cand, setCand] = useState("");
   const [why, setWhy] = useState("");
   const [drop, setDrop] = useState<Record<string, string>>({});
+  const [due, setDue] = useState("");
   const back = { label: say("poolsBack"), href: href("pools") };
   if (pool === undefined) {
     return (
@@ -70,6 +88,22 @@ export function PoolPage(p: { id: string }) {
   return (
     <div className={`${t.page} ${s.page}`}>
       <PageHead title={pool.name} lede={pool.purpose} back={back} />
+      {o.ext && (
+        <section className={s.section} aria-labelledby="sx-rev">
+          <h2 id="sx-rev" className={s.h2}>{say("reviewDate")}</h2>
+          <ReviewLine o={o} review={pool.review} />
+          <p className={s.muted}>{say("reviewRule")}</p>
+          {o.edit && (
+            <div className={s.inline}>
+              <Field label={say("reviewDate")} value={due} type="date"
+                onChange={setDue} />
+              <Button variant="secondary" onClick={() => {
+                if (!isIsoDate(due)) return o.tell(say("needDue"));
+                if (o.act({ kind: "review", poolId: p.id, due },
+                  say("reviewed"))) setDue("");
+              }}>{say("reviewSet")}</Button>
+            </div>)}
+        </section>)}
       {mem.length === 0 ? <p className={s.muted}>{say("noMembers")}</p> : (
         <ul className={s.list}>
           {mem.map((m) => (

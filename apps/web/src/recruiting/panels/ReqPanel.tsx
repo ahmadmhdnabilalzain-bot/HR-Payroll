@@ -11,6 +11,7 @@ import { candViews, isClosed, postOf, settingOf } from "../log";
 import { chainOfReq, defaultPost, reqByKey } from "../reqs";
 import { useRec } from "../useRec";
 import { EmirCard } from "../../hirecost/EmirCard";
+import { PoolSuggest } from "../../talentx/succession/ReqPool";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
@@ -98,6 +99,7 @@ function Position(p: { id: string }) {
         <p><a href={hrefOf("people", "recruiting", "board", r.key)}>{t(
           "swRecruiting.rqOpenBoard")}</a></p>
       </div>
+      <PoolSuggest reqKey={r.key} />
     </div>
   );
 }

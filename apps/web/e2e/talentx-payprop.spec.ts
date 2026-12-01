@@ -10,13 +10,28 @@ async function asRole(page: Page, name: RegExp): Promise<void> {
   await page.getByRole("menuitemradio", { name }).click();
 }
 
+/**
+ * Hide amounts: the top bar on a desktop; on a phone it is in the
+ * avatar menu (a checkbox item, which stays open until Escape).
+ */
+async function hideAmounts(page: Page, phone: boolean): Promise<void> {
+  if (!phone) {
+    await page.getByRole("button", { name: /Hide amounts/ }).first()
+      .click();
+    return;
+  }
+  await page.locator("button[aria-haspopup=menu]").click();
+  await page.getByRole("menuitemcheckbox", { name: /Hide amounts/ })
+    .click();
+  await page.keyboard.press("Escape");
+}
+
 const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
 test("HR prepares, the GM signs off, HR books; pay is untouched",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-payprop/proposals");
     await expect(page.getByRole("heading", { name: "Pay proposals" }))
@@ -51,22 +66,20 @@ test("HR prepares, the GM signs off, HR books; pay is untouched",
 
 test("the table and the report open; Hide amounts masks", async ({ page },
   info) => {
-  test.skip(info.project.name === "phone", "Hide amounts: top bar");
+  const phone = info.project.name === "phone";
   await page.goto("/");
   await go(page, "#/talent-payprop/table");
   await expect(page.getByRole("heading",
     { name: "Rating-to-percent table" })).toBeVisible();
   await go(page, "#/talent-payprop/proposals");
-  await page.getByRole("button", { name: /Hide amounts/ }).first().click();
+  await hideAmounts(page, phone);
   await expect(page.getByText("••••••").first()).toBeVisible();
   await go(page, "#/talent-payprop/report");
   await expect(page.getByRole("heading",
     { name: "Pay proposal report" })).toBeVisible();
 });
 
-test("the manager sees none of it, and Arabic draws", async ({ page },
-  info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("the manager sees none of it, and Arabic draws", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("prefs",
     JSON.stringify({ lang: "ar", theme: "light" })));
   await page.goto("/");

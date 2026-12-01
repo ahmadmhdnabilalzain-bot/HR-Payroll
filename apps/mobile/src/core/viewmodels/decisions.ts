@@ -1,20 +1,21 @@
 import type {
-  ApprovalView, ExpiryView, WaitingView,
+  ExpiryView, WaitingView,
 } from "../views";
 
 export interface DecisionLabels {
-  approve: "approvals.approve" | "approvals.signOff";
-  approving: "approvals.approving" | "approvals.signingOff";
-  approved: "approvals.approved" | "approvals.signedOff";
+  signOff: "approvals.signOff";
+  signingOff: "approvals.signingOff";
+  signedOff: "approvals.signedOff";
 }
 
-/** Pay runs are "signed off", never "approved" (product rule). */
-export function decisionLabels(kind: ApprovalView["kind"]): DecisionLabels {
-  return kind === "pay-run"
-    ? { approve: "approvals.signOff", approving: "approvals.signingOff",
-      approved: "approvals.signedOff" }
-    : { approve: "approvals.approve", approving: "approvals.approving",
-      approved: "approvals.approved" };
+/**
+ * Every decision is "sign off" (and "signed off"), never "approve" or
+ * "approved", whatever the item (product rule). The Decision value
+ * "approve" is internal and never shown.
+ */
+export function decisionLabels(): DecisionLabels {
+  return { signOff: "approvals.signOff",
+    signingOff: "approvals.signingOff", signedOff: "approvals.signedOff" };
 }
 
 const SLA_RANK: Record<WaitingView["sla"], number> = {
