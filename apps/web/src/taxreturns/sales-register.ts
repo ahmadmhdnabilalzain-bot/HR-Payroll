@@ -66,9 +66,3 @@ export const SALES: readonly Sale[] = [
 /** Rows dated inside [from, to]. */
 export const salesIn = (from: string, to: string): Sale[] =>
   SALES.filter((x) => x.date >= from && x.date <= to);
-
-/** Net sales (credit notes subtracted) in [from, to], in fils. */
-export function netSales(from: string, to: string): number {
-  return salesIn(from, to).reduce((n, x) =>
-    n + (x.kind === "credit-note" ? -x.net : x.net), 0);
-}

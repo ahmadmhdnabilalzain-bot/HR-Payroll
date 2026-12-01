@@ -121,7 +121,8 @@ export function ctLines(v: CtView, c: Ctx): CtLine[] {
       to: c.day(v.asOf) }), value: money(B(v.sales)) }], null,
     { sign: "add" });
   sales.ex.inputs = [{ label: c.say("in.register"),
-    value: text(c.say("from.register")), from: c.say("from.register") }];
+    value: text(c.say("from.registerLedger")),
+    from: c.say("from.registerLedger") }];
   return [
     sales,
     ...v.income.map((a) => acctLine(v, a, "income", c)),

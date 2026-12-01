@@ -148,6 +148,7 @@ export const EN: Readonly<Record<string, string>> = {
   "in.journalsN": "{n} journals",
   "in.register": "Sales register",
   "from.register": "Sales register",
+  "from.registerLedger": "The ledger: sales register journals (account 4010)",
   "from.bills": "Supplier bills (payables)",
   "from.invoices": "Sales invoices and credit notes (Sales)",
   "from.ledger": "The demo ledger",
