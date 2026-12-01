@@ -1,9 +1,10 @@
 // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
 // native speaker. Western digits throughout.
+import type { enPay } from "./en-pay";
 import type { Msg } from "./types";
 
 /** Arabic strings for payslips, documents to sign and papers. */
-export const arPay: Record<string, Msg> = {
+export const arPay: Record<keyof typeof enPay, Msg> = {
   "pay.month.1": "يناير",
   "pay.month.2": "فبراير",
   "pay.month.3": "مارس",

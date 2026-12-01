@@ -39,8 +39,9 @@ async function shot(page, name) {
 
 const tab = (page, label) =>
   page.getByRole("button", { name: label, exact: true }).last();
+// A tile's name carries its count ("Approvals, 2 items waiting").
 const tile = (page, label) =>
-  page.getByRole("button", { name: label, exact: true }).first();
+  page.getByRole("button", { name: new RegExp(`^${label}(,|$)`) }).first();
 
 async function main() {
   mkdirSync(out, { recursive: true });
