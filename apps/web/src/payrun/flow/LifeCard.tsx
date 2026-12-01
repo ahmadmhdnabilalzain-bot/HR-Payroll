@@ -2,9 +2,11 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { itemHref } from "../../item/href";
 import { useRunDetail } from "../../demo/useRunDetail";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import k from "./flow.module.css";
 import { Sheet } from "../../ui/templates";
 import {
   lifeOf,
@@ -71,9 +73,9 @@ export function LifeCard() {
           {say("link.item")}</a>)}
     </li>);
   return (
-    <section className={s.block} aria-labelledby="life-title">
-      <h3 id="life-title" className={s.blockTitle}>{say("life.title")}</h3>
-      <p className={s.blockSub}>{say("life.sub")}</p>
+    <Card as="section" labelledBy="life-title" className={k.card}>
+      <SectionHeader level={3} id="life-title" title={say("life.title")}
+        sub={say("life.sub")} />
       <ol className={s.life}>
         {row("issued", f.file !== null ? "done" : "now", say("life.issued"),
           f.file === null ? say("life.notIssued")
@@ -239,6 +241,6 @@ export function LifeCard() {
             {say("life.rectify")}</a></p>)}
 
       <CloseCard />
-    </section>
+    </Card>
   );
 }
