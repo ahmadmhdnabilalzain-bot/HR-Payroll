@@ -7,6 +7,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { Lang } from "../i18n/types";
 import type { Tone } from "../people/words";
 import p from "../people/page.module.css";
+import { canDecideTime } from "./decisions";
 
 /** The Time data, loaded once as its own chunk (suspends on first use). */
 export function useTimeData(): TimeData {
@@ -38,8 +39,7 @@ export function useWho(): Who {
     name: (id) => find(id)?.name[lang] ?? id,
     jobOf: (id) => find(id)?.role[lang] ?? "",
     approverOf: (id) => data.people.approverOf(id),
-    canDecide: (id) => id !== me && (state.role === "hr" ||
-      data.people.approverOf(id) === me) };
+    canDecide: (id) => canDecideTime(data, state, id) };
 }
 
 /** A status: a word and a dot, never a pill (people/page.module.css). */

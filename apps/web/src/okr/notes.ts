@@ -4,6 +4,7 @@ import type { DemoState } from "../demo/state";
 import { itemHref } from "../item/href";
 import { personFor } from "../demo/time-off";
 import { shortDay } from "./fmt";
+import type { Kr } from "./model";
 import { needing } from "./select";
 import { okrView, viewerOf, visibleView } from "./store";
 
@@ -17,10 +18,15 @@ import { okrView, viewerOf, visibleView } from "./store";
  * note's words (the note says "a personal key result").
  */
 
+/** My key results at risk or due a check-in: the list behind "OKRs". */
+export function okrNeeding(d: DemoData, s: DemoState): Kr[] {
+  const v = visibleView(okrView(d, s), viewerOf(d, s));
+  return needing(v, personFor(d, s.role));
+}
+
 /** "OKRs": my key results at risk or due a check-in. */
 export function okrCount(d: DemoData, s: DemoState): number {
-  const v = visibleView(okrView(d, s), viewerOf(d, s));
-  return needing(v, personFor(d, s.role)).length;
+  return okrNeeding(d, s).length;
 }
 
 export function okrNotes(d: DemoData, s: DemoState)

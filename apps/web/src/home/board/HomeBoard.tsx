@@ -1,4 +1,5 @@
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Board } from "./Board";
 import {
   companyBoard,
@@ -19,6 +20,7 @@ import { B } from "./words";
  */
 export function HomeBoard(p: { variant?: "company" }) {
   const { data, state } = useDemo();
+  const { lang } = useLocale();
   if (p.variant === "company") {
     return <Board id="company-board" title={B.companyTitle}
       tiles={companyBoard(data, state)}
@@ -35,7 +37,7 @@ export function HomeBoard(p: { variant?: "company" }) {
   }
   if (state.role === "manager") {
     return <Board id="team-board" title={B.teamBoardTitle}
-      tiles={managerBoard(data, state)} />;
+      tiles={managerBoard(data, state, lang)} />;
   }
   return null;
 }

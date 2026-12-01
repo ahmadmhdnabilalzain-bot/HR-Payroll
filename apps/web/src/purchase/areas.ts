@@ -1,13 +1,13 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
-import { meOf } from "../payrun/flow/view";
 import type { Area, NavCtx } from "../nav/types";
-import { centreHeads, waitingCount } from "./work";
+import { purchaseToSign } from "../home/board/decisions";
 
 const ROLES = ["hr", "gm", "manager"] as const;
 const at = (...rest: string[]) => ({ section: "purchase" as const, rest });
+/** What the viewer signs or matches in Purchasing: one count with the
+ * manager's Home card (home/board/decisions.ts). */
 const count = (c: NavCtx): number | null => {
-  const n = waitingCount(c.state, meOf(c.data, c.state),
-    c.data.payCalendar().asOf, centreHeads(c.data));
+  const n = purchaseToSign(c.data, c.state);
   return n === 0 ? null : n;
 };
 

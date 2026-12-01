@@ -24,3 +24,30 @@ The rail group labels are visible on desktop pages the golden walk reads,
 so the golden text will gain the lines "Work", "Money" and "Company"
 (open rail). Phone breadcrumb removal changes the phone walk only.
 The controller regenerates the goldens from this list.
+
+## Walkfix 4: the team manager's Home and the reviews page
+
+Visible lines that change for the team manager (Arjun Menon, demo day
+27 October). Arabic marked NEEDS NATIVE REVIEW where new. The reviews
+page is English-only by its own word file; its Arabic lines are in
+home/board/words-ar.ts (REVIEWS_AR).
+
+| Screen | Change | EN old → new | AR old → new | Status |
+| --- | --- | --- | --- | --- |
+| Home (team manager) | headline counts every decision, or names the one | "One leave request waits for you." → "7 things wait for your decision." | "طلب إجازة واحد بانتظارك." → "7 أمور بانتظار قرارك." | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | headline, nothing waiting | "No leave requests wait for you." → "Nothing waits for your decision." | "لا طلبات إجازة بانتظارك." → "لا شيء بانتظار قرارك." | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | "My team's requests": status | "Watch" → "Needs action" | (existing words) | - |
+| Home (team manager) | "Reviews due": count and unit | "4 to finish" → "2 to rate now" | "to finish" → "للتقييم الآن" | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | "Reviews due": status | "Watch" → "Needs action" | (existing words) | - |
+| Home (team manager) | "Reviews due": fact | "2 ready to rate now" → "2 waiting on the employee's self review" | "{n} ready to rate now" (English) → "{n} بانتظار التقييم الذاتي من الموظف" | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | NEW card "Overtime to decide" (Needs action, count 2) | (new) "Overtime to decide"; unit "to decide"; worst "{name}: {n} to decide"; fact "Claims {claims} · Crew requests {crew}"; empty "No overtime waits for you"; link "Open overtime" | "العمل الإضافي للقرار"; "للقرار"; "{name}: {n} بانتظار قرارك"; "المطالبات {claims} · طلبات الفريق {crew}"; "لا يوجد عمل إضافي بانتظارك"; "فتح العمل الإضافي" | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | NEW card "Purchases to sign off" (Needs action, count 2) | (new) "Purchases to sign off"; unit "to sign off"; worst "{number}: {title}" or "Order {number}"; fact "Requisitions {reqs} · Orders and bills {orders}"; empty "Nothing in purchasing waits for you"; link "Open purchasing" | "مشتريات للتوقيع"; "للتوقيع"; "{number}: {title}" or "أمر شراء {number}"; "الطلبات {reqs} · أوامر الشراء والفواتير {orders}"; "لا شيء في المشتريات بانتظارك"; "فتح المشتريات" | AR NEEDS NATIVE REVIEW |
+| Home (team manager) | NEW card "Check-ins" (Watch, count 3; not a decision) | (new) "Check-ins"; unit "key results to check in"; worst "{title}: at risk or due a check-in" or "Every key result is on track"; link "Open check-ins" | "تحديثات التقدم"; "نتائج رئيسية تحتاج تحديثًا"; "{title}: معرضة للخطر أو تستحق تحديثًا" or "كل نتائجك الرئيسية على المسار"; "فتح تحديثات التقدم" | AR NEEDS NATIVE REVIEW |
+| Team reviews page (me/team-reviews) | lede count | "Reviews to do: 2." → "2 to rate now." | (page English-only) "{n} للتقييم الآن" | AR NEEDS NATIVE REVIEW |
+| Team reviews page | status of a review the employee has not sent | "Not started" / "Self review in progress" → "Waiting on the employee" | (page English-only) "بانتظار الموظف" | AR NEEDS NATIVE REVIEW |
+| Rail (team manager) | Operations badge 7 → 2; Requests 1 → 1; Pay 2 → 2; Me 6 → 2 | badge numbers only | (numbers) | - |
+
+## Walkfix 4: rail badges for the other seats
+Only the badge numbers move (no wording): HR Operations 7 → 6; General
+manager Operations 14 → 4; employee Operations 3 → 0 and Me 5 → 0. Home
+headline and HR's "Waiting for a decision" (4) are unchanged.

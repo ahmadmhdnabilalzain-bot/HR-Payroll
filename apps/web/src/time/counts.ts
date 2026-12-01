@@ -1,7 +1,10 @@
+import type { DemoData } from "../demo/data/types";
+import type { ClaimRow, CrewRequest, TimeData } from "../demo/data/time-types";
 import { peekTime } from "../demo/data/time-load";
+import type { DemoState } from "../demo/state";
 import { visibleIds } from "../demo/time-off";
 import type { NavCtx } from "../nav/types";
-import { phaseOf } from "./decisions";
+import { canDecideTime, phaseOf } from "./decisions";
 import { needsLook, todayRows } from "./Today";
 
 /**
@@ -14,17 +17,32 @@ export const attendanceLook = (c: NavCtx): number | null => {
     new Set(visibleIds(c.data, c.state))).filter(needsLook).length;
 };
 
+/**
+ * The claims this viewer decides and that wait: the Overtime page's own
+ * list. A person's own claim, or one whose approver is someone else, is
+ * not a decision for the viewer (see canDecideTime).
+ */
+export function claimsToDecide(t: TimeData, d: DemoData,
+  s: DemoState): ClaimRow[] {
+  return t.claims.filter((x) => canDecideTime(d, s, x.employeeId) &&
+    phaseOf(x, s) === "waiting");
+}
+
+/** The crew overtime requests this viewer decides and that are open. */
+export function crewToDecide(t: TimeData, d: DemoData,
+  s: DemoState): CrewRequest[] {
+  return t.crew.filter((x) => canDecideTime(d, s, x.requestedBy) &&
+    s.timeDecided[x.id] === undefined);
+}
+
 export const claimsWaiting = (c: NavCtx): number | null => {
   const t = peekTime();
-  const ids = new Set(visibleIds(c.data, c.state));
-  return t === null ? null : t.claims.filter((x) => ids.has(x.employeeId) &&
-    phaseOf(x, c.state) === "waiting").length;
+  return t === null ? null : claimsToDecide(t, c.data, c.state).length;
 };
 
 export const crewWaiting = (c: NavCtx): number | null => {
   const t = peekTime();
-  return t === null ? null : t.crew.filter((x) =>
-    c.state.timeDecided[x.id] === undefined).length;
+  return t === null ? null : crewToDecide(t, c.data, c.state).length;
 };
 
 export const punchesToMatch = (c: NavCtx): number | null => {
