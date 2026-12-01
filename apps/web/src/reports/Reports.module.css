@@ -1,4 +1,6 @@
-/* Reports home: the catalogue list. Report pages use the RP template. */
+/* Reports home (Visual v2): the ask box and one card per group of
+ * reports on a 12-column grid with 24 px gutters. Report pages use the
+ * RP template (framed). */
 
 .loading {
   padding-block: var(--space-7);
@@ -10,36 +12,45 @@
   color: var(--color-text-muted);
 }
 
-/* Each group: a 13px sentence-case label over a two-column grid of
- * report cards (one column on a phone). A card is the title at 17/22
- * and the question it answers on one line. */
-.groupBlock {
+.grid {
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+/* A group's card: a title row, then its reports as list rows. */
+.groupCard {
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.head {
+  padding-block: var(--space-4) var(--space-2);
+  padding-inline: var(--space-4);
 }
 
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list li {
-  display: grid;
-  min-inline-size: 0;
+.list li + li {
+  border-block-start: 1px solid var(--color-hairline);
 }
 
+/* One report: a list row, 44 px at least, the whole row is the link. */
 .item {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-block-size: 72px;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
   color: inherit;
   text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease-out);
@@ -57,7 +68,7 @@
 
 .item:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .item > svg {
@@ -87,18 +98,13 @@
   white-space: nowrap;
 }
 
-.group {
-  margin-block-start: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 500;
+@media (min-width: 761px) {
+  .groupCard {
+    grid-column: span 6;
+  }
 }
 
 @media (max-width: 760px) {
-  .list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* On a phone the question wraps rather than hiding its end. */
   .itemBlurb {
     white-space: normal;
@@ -106,7 +112,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list li {
-    animation: none;
+  .item {
+    transition: none;
   }
 }

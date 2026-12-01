@@ -2,6 +2,7 @@ import { useState } from "react";
 import { navigate } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { examples, interpret } from "./interpret";
 import { useAskContext } from "./useAsk";
@@ -35,7 +36,8 @@ export function AskBox(p: { autoFocus?: boolean;
     navigate("reports", ...a.rest);
   };
   return (
-    <section className={s.box} aria-labelledby="ask-report-title">
+    <Card as="section" pad="md" labelledBy="ask-report-title"
+      className={s.box}>
       <h2 id="ask-report-title" className={p.titled === true
         ? "visually-hidden" : s.title}>{t("swReports.askTitle")}</h2>
       <form className={s.form} onSubmit={(e) => {
@@ -74,6 +76,6 @@ export function AskBox(p: { autoFocus?: boolean;
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

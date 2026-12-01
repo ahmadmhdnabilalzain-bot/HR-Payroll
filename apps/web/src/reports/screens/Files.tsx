@@ -67,6 +67,7 @@ export function Files() {
       rows={cells}
       note={`${t("reports.filesNote")}${held === 0 ? "" : ` ${t(
         "swReports.fiHeldNote", { count: held })}`}`}
-      csvName={`${company}-files-${d.month}.csv`} />
+      csvName={`${company}-files-${d.month}.csv`}
+      framed />
   );
 }

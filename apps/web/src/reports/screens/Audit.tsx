@@ -5,6 +5,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey, T } from "../../i18n/t";
 import { FilterList } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import type { PdfDoc } from "../../pdf";
 import b from "../../ui/button.module.css";
 import { AuditChanges } from "../../auditdiff/AuditChanges";
@@ -105,7 +106,9 @@ export function Audit() {
             {t("swReports.shCheckChain")}</button>
         </div>
       )} />
-    <AuditChanges />
+    <Card as="div" pad="md" className={s.diff}>
+      <AuditChanges />
+    </Card>
     </>
   );
 }
