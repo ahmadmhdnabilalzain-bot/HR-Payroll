@@ -52,6 +52,13 @@ export const ESSENTIAL_KINDS: readonly EmailKind[] = ["decision-request",
 export const isEssential = (k: EmailKind): boolean =>
   ESSENTIAL_KINDS.includes(k);
 
+/**
+ * The Unsubscribe button is offered for a non-required company kind only;
+ * a required notice and the digest never carry it.
+ */
+export const unsubscribeOffered = (k: MailKind): boolean =>
+  k !== DIGEST_KIND && !isEssential(k);
+
 /** The hash route each mail links back to, when it has no `link`. */
 export const DEFAULT_LINK: Readonly<Record<MailKind, string>> = {
   "payslip-ready": "#/me/payslips",

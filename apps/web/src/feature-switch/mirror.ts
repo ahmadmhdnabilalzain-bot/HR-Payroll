@@ -1,21 +1,23 @@
 /**
- * The three optional features that the Setup switches turn on: the
- * project management module, the revenue forecast and the demo
- * connectors. The navigation registry and the section views have no
- * state in hand (they take only a role or a section name), so the switch
+ * The Setup switches of the optional features: the project management
+ * module, the revenue forecast, the demo connectors, and the three C4
+ * features (single sign-on, webhooks, notices by e-mail and chat). The
+ * navigation registry and the section views have no state in hand (they
+ * take only a role or a section name), so the switch
  * slice writes the current switches here whenever they change, and
  * `featureAreaOn` and `featureSectionOn` read them. Writing the same
  * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors" |
+  "sso" | "webhooks" | "notices";
 
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "sso", "webhooks", "notices"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, sso: false, webhooks: false, notices: false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -29,6 +31,9 @@ const AREA_OF = new Map<string, FeatureId>([
   ["time.project-resources", "projects"],
   ["pay.forecast", "forecast"],
   ["setup.demo-connectors", "demo-connectors"],
+  ["setup.sso", "sso"],
+  ["setup.hook-events", "webhooks"],
+  ["setup.hook-add", "webhooks"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */
@@ -36,6 +41,9 @@ const PREFIX: readonly [string, FeatureId][] = [
   ["projects", "projects"],
   ["pay.forecast", "forecast"],
   ["demo-connectors", "demo-connectors"],
+  ["sso", "sso"],
+  ["webhooks", "webhooks"],
+  ["notices", "notices"],
 ];
 
 /** The sections each feature owns (their module.ts). */

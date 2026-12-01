@@ -21,7 +21,8 @@ afterEach(() => resetFeatures());
 
 describe("feature switches: state", () => {
   it("all three start OFF, with an empty log", () => {
-    expect(FEATURE_IDS).toEqual(["projects", "forecast", "demo-connectors"]);
+    expect(FEATURE_IDS).toEqual(["projects", "forecast", "demo-connectors",
+      "sso", "webhooks", "notices"]);
     expect(start.featureOn).toEqual(FEATURE_OFF);
     for (const id of FEATURE_IDS) expect(start.featureOn[id]).toBe(false);
     expect(start.featureLog).toEqual([]);

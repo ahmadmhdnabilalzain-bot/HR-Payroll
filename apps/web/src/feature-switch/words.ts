@@ -35,13 +35,38 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
     ar: "موصّلان تجريبيان موسومان ببيانات وهمية: نظام مبيعات ومتتبّع " +
       "مسائل، ولكل منهما سجل تشغيل. لا يخرج شيء من التطبيق." },
   },
+  // NEEDS NATIVE REVIEW: the Arabic of the three C4 features is new.
+  sso: {
+    title: { en: "Single sign-on", ar: "تسجيل الدخول الموحّد" },
+    what: { en: "A demo identity provider and a sign-in log, for HR and " +
+      "the General manager. Nothing is linked to a real company " +
+      "directory.",
+    ar: "مزوّد هوية تجريبي وسجل دخول، للموارد البشرية والمدير العام. " +
+      "لا يُربط شيء بدليل شركة حقيقي." },
+  },
+  webhooks: {
+    title: { en: "Webhooks", ar: "خطافات الويب" },
+    what: { en: "Demo webhooks: event types, an endpoint form, and signed " +
+      "deliveries with replay. Nothing is sent outside the app.",
+    ar: "خطافات ويب تجريبية: أنواع الأحداث ونموذج نقطة الاستقبال " +
+      "والتسليمات الموقّعة مع الإعادة. لا يُرسل شيء خارج التطبيق." },
+  },
+  notices: {
+    title: { en: "Notices by e-mail and chat",
+      ar: "الإشعارات بالبريد والدردشة" },
+    what: { en: "Notice preferences by kind, a daily digest and the demo " +
+      "mailbox. Chat is a Demo connector and is not connected.",
+    ar: "تفضيلات الإشعارات حسب النوع وملخص يومي وصندوق البريد التجريبي. " +
+      "الدردشة موصّل تجريبي غير متصل." },
+  },
 };
 
 export const W = {
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
-    "connectors setup",
-  ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات" },
+    "connectors setup single sign-on webhooks notices digest",
+  ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات " +
+    "تسجيل الدخول الموحّد الخطافات الإشعارات" },
   lede: { en: "Each feature is off until HR or the General manager " +
     "switches it on. Switching one off hides its pages and keeps " +
     "everything entered.",

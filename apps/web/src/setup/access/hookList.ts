@@ -6,6 +6,9 @@ export type HookRow = AccessData["hooks"][number];
 /** The most endpoints one company may have (server: 10 per company). */
 export const HOOK_LIMIT = 10;
 
+/** True when one more endpoint may be added to `count` existing ones. */
+export const canAddHook = (count: number): boolean => count < HOOK_LIMIT;
+
 function rowOf(h: AddedHook): HookRow {
   return { id: h.id, name: h.name, url: h.url,
     secretMasked: h.secretMasked, events: h.events,

@@ -8,15 +8,15 @@ declare module "../demo/state" {
   interface ActionMap { sso: SsoAction }
 }
 
-/** Every action type; the handler writes a line only for the first
- * three (ssoAudit returns null for the rest). */
+/** Every action type; each one writes one trail line (ssoAudit). */
 const AUDITED = {
   "sso-setting": true, "sso-start": true, "sso-pick": true,
   "sso-result": true, "sso-cancel": true,
 } as const;
 
-/** Single sign-on (row 1): a Setup switch OFF by default, the demo
- * identity provider and the sign-in log. Pages: setup/access/sso. */
+/** Single sign-on (C4): the Setup switch "sso" (OFF by default) is the
+ * master; the page and the sign-in option read it (gate.ts). The demo
+ * identity provider and the sign-in log. Page: setup/access/sso. */
 export default defineModule({
   id: "sso",
   slices: () => [

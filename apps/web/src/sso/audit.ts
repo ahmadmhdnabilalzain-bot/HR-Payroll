@@ -27,6 +27,14 @@ export function ssoAudit(a: SsoAction, make: Make,
       return make("sso.setting-changed", "access",
         sub("sso", "Company sign-in"),
         `${who} changed the company sign-in settings.`);
+    case "sso-pick":
+      return make("sso.account-picked", "access",
+        sub("sso", "Company sign-in"),
+        `${who} picked an account at the Demo identity provider.`);
+    case "sso-cancel":
+      return make("sso.idp-closed", "access",
+        sub("sso", "Company sign-in"),
+        `${who} closed the Demo identity provider without a decision.`);
     case "sso-start":
       return make("sso.test-started", "access",
         sub("sso", "Company sign-in"),

@@ -9,7 +9,8 @@ import { Banner, Block, StateWord, useEmailView } from "./common";
 import { COPY, KIND_NAME, reasonText } from "./copy";
 import { DIGEST_AT, HHMM, nextDay } from "./quiet";
 import type { SendItem } from "./state";
-import { EMAIL_KINDS, fill, TEMPLATES, type EmailKind } from "./templates";
+import { EMAIL_KINDS, fill, isEssential, TEMPLATES, type EmailKind }
+  from "./templates";
 import s from "./email.module.css";
 
 /** `#/notify-email/settings`: the company switch, kinds, log. */
@@ -92,8 +93,8 @@ export function SetupEmail() {
       <Block title={t("kinds")}>
         {EMAIL_KINDS.map((k) => (
           <label key={k} className={s.check}>
-            <input type="checkbox" checked={ne.kinds[k]}
-              disabled={!canEdit}
+            <input type="checkbox" checked={isEssential(k) ||
+              ne.kinds[k]} disabled={!canEdit || isEssential(k)}
               onChange={(e) => dispatch({ type: "notify-email-setting",
                 by, change: { t: "kind", kind: k,
                   on: e.target.checked } })} />

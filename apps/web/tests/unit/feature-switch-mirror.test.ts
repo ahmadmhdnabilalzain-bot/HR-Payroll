@@ -38,7 +38,7 @@ describe("feature switches: the mirror", () => {
 
   it("leaves every unrelated area always on", () => {
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
-    mirrorFeatures({ projects: false, forecast: false,
+    mirrorFeatures({ ...FEATURE_OFF, projects: false, forecast: false,
       "demo-connectors": false });
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
   });
@@ -73,8 +73,8 @@ describe("feature switches: the mirror", () => {
       expect(featureAreaOn("time.projects")).toBe(true);
       expect(featureAreaOn("pay.forecast")).toBe(false);
       flipTo("demo-connectors", true);
-      expect(s.featureOn).toEqual({ projects: true, forecast: false,
-        "demo-connectors": true });
+      expect(s.featureOn).toEqual({ ...FEATURE_OFF, projects: true,
+        forecast: false, "demo-connectors": true });
     });
 
   it("names every feature area that is listed", () => {

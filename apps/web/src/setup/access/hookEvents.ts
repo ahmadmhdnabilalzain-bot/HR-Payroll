@@ -15,8 +15,10 @@ export interface EventInfo {
   name: MessageKey;
   entity: EventEntity;
   entityKey: MessageKey;
-  /** True when the event also carries the outcome of a decision. */
+  /** True when the event also carries an outcome. */
   decision: boolean;
+  /** The outcome a pay run carries once signed off (words, not codes). */
+  outcome?: string;
 }
 
 export const EVENT_INFO: readonly EventInfo[] = [
@@ -34,7 +36,7 @@ export const EVENT_INFO: readonly EventInfo[] = [
     decision: true },
   { type: "pay-run.signed-off", name: "webhookDemo.evPayRun",
     entity: "pay-run", entityKey: "webhookDemo.evEntityPayRun",
-    decision: false },
+    decision: true, outcome: "signed-off" },
   { type: "expense-claim.decided", name: "webhookDemo.evExpenseDecided",
     entity: "expense-claim", entityKey: "webhookDemo.evEntityExpense",
     decision: true },
@@ -46,7 +48,6 @@ export const EVENT_INFO: readonly EventInfo[] = [
 /** The demo's own event names (audit actions) mapped to server types. */
 const DEMO_ACTION: Record<string, string> = {
   "payrun.signed-off": "pay-run.signed-off",
-  "payrun.approved": "pay-run.signed-off",
   "employee.created": "employee.created",
 };
 
@@ -73,7 +74,7 @@ const EVENT_ID = "evt_00000000-0000-4000-8000-00000000000a";
 export function examplePayload(info: EventInfo, at: string): string {
   return thinBody({ eventId: EVENT_ID, type: info.type, at,
     entityType: info.entity, entityId: ENTITY_ID[info.entity],
-    outcome: undefined });
+    outcome: info.outcome });
 }
 
 /** One stored delivery as it went out: headers and body, in order. */
@@ -93,8 +94,7 @@ export function wireOf(x: { eventId: string; eventAction: string;
   const entityId = ENTITY_ID[entity];
   const ts = String(epochOf(x.at));
   const body = thinBody({ eventId: x.eventId, type, at: x.at,
-    entityType: entity, entityId,
-    outcome: undefined });
+    entityType: entity, entityId, outcome: info?.outcome });
   return { id: x.eventId, ts, body, type, headers: [
     { name: "x-webhook-id", value: x.eventId },
     { name: "x-webhook-timestamp", value: ts }] };

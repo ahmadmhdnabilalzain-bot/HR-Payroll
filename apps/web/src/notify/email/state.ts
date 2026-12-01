@@ -130,7 +130,8 @@ function deliver(s: NotifyEmailState, it: SendItem, test: boolean,
     at: it.at, holdUntil: null, test, channel: "email" };
   const skip = (reason: string): LogEntry => ({ ...base, reason });
   if (!s.enabled) return skip("company-disabled");
-  if (!test && !s.kinds[it.kind]) return skip("channel-off");
+  // A required kind is never switched off, company-wide or by a person.
+  if (!test && !required && !s.kinds[it.kind]) return skip("channel-off");
   if (!test && !required && pref.optIn[it.kind] !== true) {
     return skip("no-opt-in");
   }
@@ -253,6 +254,11 @@ export function reduceNotifyEmail<S extends NotifyEmailSlice>(st: S,
   let next: NotifyEmailState;
   switch (a.type) {
     case "notify-email-setting":
+      if (a.change.t === "kind" && isEssential(a.change.kind) &&
+        !a.change.on) {
+        next = s;
+        break;
+      }
       next = a.change.t === "enabled"
         ? note({ ...s, enabled: a.change.on }, a.by,
           `E-mail notifications ${a.change.on ? "on" : "off"}`)

@@ -3,21 +3,32 @@ import { personaOf } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
+import { seatOf } from "../nav/seats";
+import { Outside } from "../shell/Outside";
 import { useToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { parseDomains } from "./flow";
+import { ssoPageOpen } from "./gate";
 import { DemoIdp } from "./DemoIdp";
 import { SsoLog } from "./SsoLog";
 import type { SsoSetting } from "./state";
 import s from "./sso.module.css";
 
 /**
- * Setup: `#/setup/access/sso`. The company's single sign-on settings, a
- * test through the demo identity provider and the sign-in log. HR may
- * change it; the General manager and IT may read it. No pay is shown.
+ * Setup: `#/setup/access/sso`. HR and the General manager only: any other
+ * seat, and every seat while the Setup switch is off, gets the page's
+ * "outside" answer (the same answer as a page that does not exist). The
+ * shell's route guard refuses it by URL too. HR may change the settings;
+ * the General manager reads them. No pay is shown.
  */
 export function SsoSetup() {
+  const { state } = useDemo();
+  if (!ssoPageOpen(seatOf(state))) return <Outside />;
+  return <SsoPage />;
+}
+
+function SsoPage() {
   const { data, state, dispatch } = useDemo();
   const { t, lang } = useLocale();
   const toast = useToast();

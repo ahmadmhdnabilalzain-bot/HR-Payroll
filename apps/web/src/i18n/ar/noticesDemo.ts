@@ -38,6 +38,10 @@ export const noticesDemo: ArOf<typeof en> = {
   chEmailOnly: "البريد الإلكتروني",
   chChatOnly: "الدردشة",
   chatEmpty: "الدردشة غير متصلة، لذلك لا تُسجَّل إشعارات دردشة.",
+  chatTrafficLeave: "طلب الإجازة الخاص بـ{name} بانتظار قرار.",
+  chatTrafficOpen: "افتح التطبيق للتوقيع عليه أو رفضه.",
+  chatTrafficPapers: "ينتهي {paper} الخاص بـ{name} في {date}. يرجى إرسال " +
+    "النسخة المجددة إلى الموارد البشرية.",
 };
 
 declare module "../types" {

@@ -138,6 +138,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.chat-cards": "Decision cards for the client's chat tool",
   "setup.notify-email": "E-mail notices and the demo mailbox",
   "setup.sso": "Company sign-in: the demo identity provider",
+  "setup.hook-events": "The event types a demo webhook can send",
+  "setup.hook-add": "A new demo endpoint, with signed deliveries",
   "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
   "purchase.settings": "Purchase tolerances and sign-off routes",

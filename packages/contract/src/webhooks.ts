@@ -16,7 +16,8 @@ export const WebhookEvent = z.object({
     entityType: z.enum(["employee", "leave-request", "pay-run",
       "expense-claim", "endpoint"]),
     entityId: Id,
-    outcome: z.enum(["approved", "rejected", "returned"]).optional(),
+    outcome: z.enum(["approved", "signed-off", "rejected", "returned"])
+      .optional(),
   }),
 });
 export type WebhookEvent = z.infer<typeof WebhookEvent>;

@@ -22,7 +22,8 @@ export function toWebhookEvent(e: DomainEvent): WebhookFact | null {
       return { type: e.type, entityType: "leave-request",
         entityId: e.leaveRequestId, outcome: e.outcome };
     case "pay-run.signed-off":
-      return { type: e.type, entityType: "pay-run", entityId: e.payRunId };
+      return { type: e.type, entityType: "pay-run", entityId: e.payRunId,
+        outcome: "signed-off" };
     case "approval.closed":
       return e.subjectType !== "expense-claim" ? null
         : { type: "expense-claim.decided", entityType: "expense-claim",

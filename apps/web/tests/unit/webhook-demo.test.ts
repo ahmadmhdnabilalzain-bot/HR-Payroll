@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WEBHOOK_EVENT_TYPES } from "@payroll/contract";
 import { mayOpen } from "../../src/nav/registry";
-import { EVENT_INFO, examplePayload, serverTypeOf, wireOf }
+import { EVENT_INFO, eventInfo, examplePayload, serverTypeOf, wireOf }
   from "../../src/setup/access/hookEvents";
 import { epochOf, maskSecret, demoSecretFor, signatureFor,
   signatureMatches, SECRET_PREFIX } from "../../src/setup/access/hookSign";
@@ -22,11 +22,38 @@ describe("webhook event types", () => {
     expect(serverTypeOf("unknown.thing")).toBe("ping");
   });
 
+  it("no longer maps the old pay-run.approved name", () => {
+    expect(serverTypeOf("payrun.approved")).toBe("ping");
+    expect(EVENT_INFO.map((e) => e.type)).not.toContain("pay-run.approved");
+  });
+
+  it("keeps the word approved out of every payload preview", () => {
+    for (const e of EVENT_INFO) {
+      expect(examplePayload(e, "2026-12-01T09:00:00"), e.type)
+        .not.toMatch(/approv/i);
+    }
+  });
+
   it("keeps every example body free of money-looking text", () => {
     for (const e of EVENT_INFO) {
       const body = examplePayload(e, "2026-12-01T09:00:00");
       expect(body, e.type).not.toMatch(MONEY_LIKE);
     }
+  });
+
+  it("previews the pay run body with its outcome signed off", () => {
+    const info = eventInfo("pay-run.signed-off")!;
+    const body = JSON.parse(examplePayload(info, "2026-12-01T09:00:00"));
+    expect(body.type).toBe("pay-run.signed-off");
+    expect(body.data).toEqual({ entityType: "pay-run",
+      entityId: "00000000-0000-4000-8000-000000000003",
+      outcome: "signed-off" });
+  });
+
+  it("keeps the outcome out of events that carry none", () => {
+    const info = eventInfo("employee.created")!;
+    const body = JSON.parse(examplePayload(info, "2026-12-01T09:00:00"));
+    expect(body.data).not.toHaveProperty("outcome");
   });
 
   it("builds a delivery's wire with the three headers and a thin body",
@@ -37,6 +64,7 @@ describe("webhook event types", () => {
       expect(w.headers.map((h) => h.name)).toEqual(["x-webhook-id",
         "x-webhook-timestamp"]);
       expect(JSON.parse(w.body).data).not.toHaveProperty("amount");
+      expect(JSON.parse(w.body).data.outcome).toBe("signed-off");
       expect(w.body).not.toMatch(MONEY_LIKE);
     });
 });
@@ -80,6 +108,11 @@ describe("endpoint address rule", () => {
 
   it("says when the text is not an address", () => {
     expect(urlProblem("not a url")).toBe("notUrl");
+    expect(urlProblem("")).toBe("notUrl");
+  });
+
+  it("refuses a one-word host as not public", () => {
+    expect(urlProblem("https://intranet/x")).toBe("local");
   });
 });
 

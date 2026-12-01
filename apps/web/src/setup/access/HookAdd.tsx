@@ -10,7 +10,7 @@ import { PageHead } from "../../ui/templates";
 import type { AccessData } from "./data";
 import { EVENT_INFO } from "./hookEvents";
 import { demoSecretFor, maskSecret } from "./hookSign";
-import { HOOK_LIMIT } from "./hookList";
+import { canAddHook } from "./hookList";
 import { urlProblem, type UrlProblem } from "./hookUrl";
 import { useActor } from "./ui";
 import s from "./access.module.css";
@@ -45,7 +45,7 @@ export function HookAdd(p: { d: AccessData }) {
   const [pending, setPending] = useState<Pending | null>(null);
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
-  const full = p.d.hooks.length >= HOOK_LIMIT;
+  const full = !canAddHook(p.d.hooks.length);
 
   const submit = (): void => {
     const problem = urlProblem(url);

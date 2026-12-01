@@ -5,7 +5,8 @@ import { Banner, useEmailView } from "./common";
 import { demoMailbox, linkOf } from "./channel";
 import { COPY } from "./copy";
 import { prefOf } from "./state";
-import { DIGEST_KIND, isEssential, type EmailKind } from "./templates";
+import { isEssential, unsubscribeOffered, type EmailKind }
+  from "./templates";
 import s from "./email.module.css";
 
 const channel = demoMailbox();
@@ -59,7 +60,7 @@ export function Mailbox() {
                 ) : (
                   <p className={s.muted}>
                     {tl("noticesDemo.footerOptional")}
-                    {own && e.kind !== DIGEST_KIND && (off ? (
+                    {own && unsubscribeOffered(e.kind) && (off ? (
                       <span> {tl("noticesDemo.unsubscribed")}</span>
                     ) : (
                       <>{" "}<button type="button"
