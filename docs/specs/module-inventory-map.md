@@ -95,6 +95,7 @@ owns a state slice.
 | `bankfeed` | bankfeed | - | all | - | - | yes |
 | `bankchan` | bankchan | - | all | same | - | yes |
 | `acct-split` | acct-split | - | all | - | - | - |
+| `bank-status` | bankchan/status | - | none (off by default) | - | - | - |
 | `einvoice` | einvoice | - | all | same | - | yes |
 | `entities` | entities | - | all | same | - | yes |
 | `accountant` | accountant | - | all | same | - | yes |
