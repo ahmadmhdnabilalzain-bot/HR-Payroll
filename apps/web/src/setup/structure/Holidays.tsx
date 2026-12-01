@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { formatMonth } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { MonthCalendar, type CalEvent } from "../../ui/templates";
 import type { StructureData } from "./data";
 import s from "./structure.module.css";
-import { Rows, Status } from "./ui";
+import { Rows } from "./ui";
 
 const shift = (ym: string, step: number): string => {
   const [y, m] = ym.split("-").map(Number);
@@ -16,6 +17,7 @@ const shift = (ym: string, step: number): string => {
 export function Holidays(p: { d: StructureData }) {
   const { d } = p;
   const { lang, t } = useLocale();
+  const yearId = useId();
   const first = d.holidays[0]!.from.slice(0, 7);
   const last = d.holidays.at(-1)!.to.slice(0, 7);
   const [month, setMonth] = useState((d.nextHoliday ?? d.holidays[0]!)
@@ -33,15 +35,20 @@ export function Holidays(p: { d: StructureData }) {
         month={month} monthLabel={formatMonth(month, lang)}
         rows={[{ id: "hol", label: t("swSetup.hlRow") }]} events={events}
         onMonth={step} />
-      <section className={s.below} aria-label={t("swSetup.hlAll")}>
-        <h2 className={s.sectionTitle}>{t("swSetup.hlYear")}</h2>
-        <Rows label={t("swSetup.hlAll")} rows={d.holidays.map((h) => ({
-          key: h.id, title: h.name,
-          help: `${h.display.dates}, ${h.display.weekdays}`,
-          value: (
-            <Status tone={h.state === "upcoming" ? "ok" : "none"}>
-              {t("swSetup.hlWhen", { when: h.display.when,
-                days: h.display.workingDays })}</Status>) }))} />
+      <section className={`${s.below} ${s.twelve}`}
+        aria-label={t("swSetup.hlAll")}>
+        <Card as="section" labelledBy={yearId} pad="md"
+          className={s.yearCard}>
+          <SectionHeader id={yearId} title={t("swSetup.hlYear")} />
+          <Rows label={t("swSetup.hlAll")} rows={d.holidays.map((h) => ({
+            key: h.id, title: h.name,
+            help: `${h.display.dates}, ${h.display.weekdays}`,
+            value: (
+              <StatusChip tone={h.state === "upcoming" ? "positive"
+                : "neutral"}>
+                {t("swSetup.hlWhen", { when: h.display.when,
+                  days: h.display.workingDays })}</StatusChip>) }))} />
+        </Card>
       </section>
     </div>
   );

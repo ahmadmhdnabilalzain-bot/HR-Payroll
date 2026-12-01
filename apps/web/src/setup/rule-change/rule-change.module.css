@@ -1,8 +1,9 @@
-/* S09 rule-change preview: the blocks below the report. Tokens only;
- * logical properties; colour only on the stage dot, with its word. */
+/* S09 rule-change preview: the blocks below the report, as Visual v2
+ * cards on a 12-column grid (24 px gutters). Tokens only; logical
+ * properties; colour only on the stage dot, with its word. */
 .more {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -10,23 +11,20 @@
   padding: 0 var(--page-pad) var(--space-8);
 }
 
-.panel {
+.more > .panel {
+  grid-column: span 4;
   display: grid;
   align-content: start;
   gap: var(--space-3);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   min-inline-size: 0;
 }
 
-.panel h2 {
+.more > .panel p {
   margin: 0;
-  font-size: var(--text-lg);
 }
 
-.panel p {
-  margin: 0;
+.more > .panel > .foot {
+  margin-block-start: auto;
 }
 
 .flag {
@@ -34,6 +32,34 @@
   border-radius: var(--radius-control);
   background: var(--color-surface-2);
   font-weight: 600;
+}
+
+.kvWrap > dl > div {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  min-block-size: 44px;
+  align-content: center;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.kvWrap dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.kvWrap dd {
+  margin: 0;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--card-line);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .link {
@@ -68,6 +94,12 @@
   cursor: pointer;
 }
 
+@media (hover: hover) {
+  .person:hover {
+    background: var(--color-surface-2);
+  }
+}
+
 .person[aria-pressed="true"] {
   background: var(--color-surface-2);
   border-color: var(--color-text-muted);
@@ -98,30 +130,6 @@
   font-size: var(--text-sm);
 }
 
-.stage {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: 600;
-}
-
-.stage::before {
-  content: "";
-  flex: none;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-warning);
-}
-
-.stage[data-tone="done"]::before {
-  background: var(--color-success);
-}
-
-.stage[data-tone="held"]::before {
-  background: var(--color-text-faint);
-}
-
 .steps {
   display: grid;
   margin: 0;
@@ -134,9 +142,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-1) var(--space-4);
-  min-block-size: 48px;
+  min-block-size: 44px;
   align-items: center;
-  border-block-start: 1px solid var(--color-divider);
+}
+
+.steps li + li {
+  border-block-start: 1px solid var(--card-line);
 }
 
 .steps small {
@@ -157,8 +168,14 @@
 }
 
 @media (max-width: 1100px) {
-  .more {
-    grid-template-columns: minmax(0, 1fr);
+  .more > .panel {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 600px) {
+  .more > .panel {
+    grid-column: 1 / -1;
   }
 }
 
