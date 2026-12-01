@@ -5,6 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { NotAvailable } from "../parts";
 import { XTRA_IDS, type XtraId } from "./mirror";
 import { pick, XTRA_TITLE, XTRA_W, XTRA_WHAT } from "./words";
 import s from "../engage.module.css";
@@ -17,8 +18,10 @@ import s from "../engage.module.css";
 export function XtraSwitches() {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
-  const may = (state.role === "hr" || state.role === "gm") &&
-    !state.readOnly;
+  // The route itself refuses the other seats (the shell's guard does not
+  // cover a one-segment route), so they get "Not available", not a page.
+  if (state.role !== "hr" && state.role !== "gm") return <NotAvailable />;
+  const may = !state.readOnly;
   const by = personFor(data, state.role);
   const flip = (feature: XtraId, on: boolean): void => {
     dispatch({ type: "xtra-switch", feature, on, by, role: state.role,
