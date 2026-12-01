@@ -113,7 +113,8 @@ export const EN = {
   "ex.scope": "Demo channel, demo rule",
   "tab.status": "Payment status",
   "stat.title": "Payment status",
-  "stat.intro": "Each batch sent over the Demo channel, its result lines " +
+  "stat.intro": "Demo connector. Each batch sent over the Demo channel, " +
+    "its result lines " +
     "and where each line stands. Nothing is sent from this page.",
   "stat.off": "Direct bank payment is off. Payments go by the file " +
     "download, as before.",
@@ -122,7 +123,7 @@ export const EN = {
   "stat.turnOn": "Turn on Direct bank payment",
   "stat.turnOff": "Turn off Direct bank payment",
   "stat.none": "No batch has been sent over the Demo channel yet.",
-  "stat.salary": "Salary file {name}",
+  "stat.salary": "Pay file {name}",
   "stat.stage.drafted": "Not sent yet",
   "stat.stage.sent": "Sent over the Demo channel",
   "stat.stage.received": "Result lines received",
@@ -252,7 +253,8 @@ export const AR: Record<WordKey, string> = {
   "ex.scope": "القناة التجريبية، قاعدة العرض",
   "tab.status": "حالة الدفع",
   "stat.title": "حالة الدفع",
-  "stat.intro": "كل دفعة أُرسلت عبر القناة التجريبية، وأسطر نتيجتها، " +
+  "stat.intro": "موصل تجريبي. كل دفعة أُرسلت عبر القناة التجريبية، " +
+    "وأسطر نتيجتها، " +
     "وموقع كل سطر. لا يُرسل شيء من هذه الصفحة.",
   "stat.off": "الدفع المباشر عبر البنك متوقف. تسير المدفوعات بتنزيل " +
     "الملف كما كان.",

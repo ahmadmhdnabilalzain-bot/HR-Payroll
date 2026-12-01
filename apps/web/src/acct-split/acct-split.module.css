@@ -44,7 +44,7 @@
 
 .problem {
   font-size: 13px;
-  color: #a32020;
+  color: var(--color-danger);
   margin: 0;
 }
 
@@ -84,6 +84,6 @@
 
 @media (hover: hover) {
   .card:hover {
-    border-color: #1f6f8b;
+    border-color: var(--color-accent);
   }
 }

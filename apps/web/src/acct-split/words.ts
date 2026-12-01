@@ -10,7 +10,8 @@ export const WORDS = {
   title: ["Pay to several accounts", "الدفع إلى عدة حسابات"],
   lede: ["An employee can split net pay between a main account and up " +
     "to four extra accounts. HR signs off, a second person signs off " +
-    "the bank change, and the split starts in the pay month HR picks.",
+    "the change of bank details, and the split starts in the pay month " +
+    "HR picks.",
   "يمكن للموظف تقسيم صافي الراتب بين حساب رئيسي وحتى أربعة حسابات " +
     "إضافية. يوقّع قسم الموارد البشرية، ويوقّع شخص ثانٍ على تغيير " +
     "الحساب البنكي، ويبدأ التقسيم في شهر الراتب الذي يختاره القسم."],
@@ -19,7 +20,7 @@ export const WORDS = {
   settingTitle: ["Setting", "الإعداد"],
   settingOn: ["On: employees can ask for a split.",
     "مفعّل: يمكن للموظفين طلب التقسيم."],
-  settingOff: ["Off: no split applies anywhere. The salary file and the " +
+  settingOff: ["Off: no split applies anywhere. The pay file and the " +
     "payslips are unchanged.",
   "متوقف: لا يُطبّق أي تقسيم في أي مكان. ملف الرواتب وكشوف الرواتب " +
     "بلا تغيير."],
@@ -64,7 +65,8 @@ export const WORDS = {
   hrSignOff: ["HR sign-off", "توقيع الموارد البشرية"],
   secondSignOff: ["Second sign-off", "التوقيع الثاني"],
   decline: ["Decline", "ارفض"],
-  heldNote: ["The bank change is held until a second person signs off. " +
+  heldNote: ["A change of bank details is held until a second person " +
+    "signs off. " +
     "It is not used in any file or payslip until then.",
   "تغيير الحساب البنكي معلّق حتى يوقّع شخص ثانٍ. لا يُستخدم في أي ملف " +
     "أو كشف راتب قبل ذلك."],
@@ -76,7 +78,7 @@ export const WORDS = {
   "لماذا هذا الرقم: يأخذ كل حساب إضافي مبلغه الثابت أو نسبته من الصافي، " +
     "مقرّبة إلى أقرب فلس. يأخذ الحساب الرئيسي الباقي، فتساوي البنود " +
     "الصافي تماماً."],
-  fileTitle: ["Salary file lines", "بنود ملف الرواتب"],
+  fileTitle: ["Pay file lines", "بنود ملف الرواتب"],
   total: ["Total of the lines", "مجموع البنود"],
   refused: ["The split does not fit the net and is not applied.",
     "التقسيم لا يتسع للصافي ولا يُطبّق."],
@@ -93,7 +95,7 @@ export const WORDS = {
       "هذا الآيبان موجود في الطلب."],
     HOLDER_REQUIRED: ["Type the account holder name.",
       "اكتب اسم صاحب الحساب."],
-    BANK_REQUIRED: ["Type the bank name.", "اكتب اسم البنك."],
+    BANK_REQUIRED: ["Type a bank name.", "اكتب اسم بنك."],
     ROUTING_REQUIRED: ["The routing code is nine digits.",
       "رمز التوجيه تسعة أرقام."],
     SPLIT_NO_EXTRA: ["Add at least one extra account.",

@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/acct-split"
+ ],
+ "gm": [
+  "#/acct-split"
+ ],
+ "employee": [
+  "#/acct-split-me"
+ ],
+ "finance_officer": [
+  "#/acct-split-me"
+ ],
+ "accountant": [
+  "#/acct-split-me"
+ ],
+ "pro_coordinator": [
+  "#/acct-split-me"
+ ],
+ "office_admin": [
+  "#/acct-split-me"
+ ],
+ "compliance_officer": [
+  "#/acct-split-me"
+ ],
+ "fleet_manager": [
+  "#/acct-split-me"
+ ],
+ "recruiter": [
+  "#/acct-split-me"
+ ],
+ "auditor_readonly": [
+  "#/acct-split-me"
+ ],
+ "sales_manager": [
+  "#/acct-split-me"
+ ],
+ "sales_rep": [
+  "#/acct-split-me"
+ ],
+ "service_manager": [
+  "#/acct-split-me"
+ ],
+ "service_agent": [
+  "#/acct-split-me"
+ ]
+}

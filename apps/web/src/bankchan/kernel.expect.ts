@@ -7,7 +7,7 @@ export default {
     "bankchan",
   ],
   reducers: [
-    "bc-send", "bc-read",
+    "bc-send", "bc-read", "bc-direct",
   ],
   stateKeys: [
     "bankChan",

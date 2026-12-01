@@ -8,7 +8,7 @@ import { effectiveMonthOk, SETTING_DEFAULT, splitProblems,
  *
  *   waiting-hr      the employee asked; HR signs off and picks the pay
  *                   month the split takes effect from
- *   waiting-second  HR signed off; the bank change is HELD until a
+ *   waiting-second  HR signed off; a change of bank details is HELD until a
  *                   second person, not the requester and not HR, signs
  *                   it off (the second-person rule for bank changes)
  *   in-force        it applies to the file and the payslip from the
