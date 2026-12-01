@@ -46,6 +46,9 @@ const buildStamp = {
       void;
     warn: (message: string) => void;
   }) {
+    /* Only the e2e runner asks for it (E2E_BUILD_STAMP=1): a public
+     * build (Render) must not publish a stamp of this checkout. */
+    if (process.env["E2E_BUILD_STAMP"] !== "1") return;
     try {
       /* A file URL from a variable, not an import: the .mjs is not
        * typed for tsc (no allowJs), and this runs in Node only. */

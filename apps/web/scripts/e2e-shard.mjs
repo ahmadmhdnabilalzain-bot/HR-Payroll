@@ -158,7 +158,8 @@ function build(rebuild) {
   if (why !== null) {
     console.log(`server: building the app (vite build): ${why}`);
     const b = spawnSync("pnpm", ["exec", "vite", "build"],
-      { cwd: WEB, stdio: "inherit" });
+      { cwd: WEB, stdio: "inherit",
+        env: { ...process.env, E2E_BUILD_STAMP: "1" } });
     if (b.status !== 0) throw new Error("vite build failed");
     writeFileSync(STAMP, JSON.stringify({ source, dist: hashDir(dir) }));
   }

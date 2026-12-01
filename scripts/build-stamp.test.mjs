@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compareStamps, foreignServerMessage, makeStamp, parseStamp }
+import { checkoutId, compareStamps, foreignServerMessage, makeStamp,
+  parseStamp }
   from "../apps/web/scripts/build-stamp.mjs";
 
 const WEB = "/repo/apps/web";
@@ -80,4 +81,11 @@ test("foreignServerMessage uses the port it is given, not a default", () => {
   const msg = foreignServerMessage({ port: 5999, problems: ["web differs"] });
   assert.match(msg, /port 5999/);
   assert.doesNotMatch(msg, /4173/);
+});
+
+test("checkoutId is a short hash, never the folder path", () => {
+  const id = checkoutId("/home/someone/private/apps/web");
+  assert.match(id, /^[0-9a-f]{16}$/);
+  assert.equal(id, checkoutId("/home/someone/private/apps/web"));
+  assert.notEqual(id, checkoutId("/elsewhere/apps/web"));
 });

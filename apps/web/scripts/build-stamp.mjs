@@ -81,8 +81,17 @@ export function sourceId(run = vcs) {
     .digest("hex").slice(0, 12)}`;
 }
 
+/**
+ * A short id for a checkout folder: a hash, so the stamp never holds the
+ * absolute path of the machine that built it.
+ */
+export function checkoutId(dir) {
+  return createHash("sha256").update(resolve(dir)).digest("hex")
+    .slice(0, 16);
+}
+
 /** The stamp for the checkout as it is now, for a build to write. */
 export function currentStamp(run = vcs) {
   return makeStamp({ commit: headCommit(run), source: sourceId(run),
-    web: resolve(WEB) });
+    web: checkoutId(WEB) });
 }
