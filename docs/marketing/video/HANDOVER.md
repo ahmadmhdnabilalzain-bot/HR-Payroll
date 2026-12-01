@@ -86,11 +86,10 @@ Candidate history and what each review found:
 
 Open points on the opening that a reviewer will raise again unless decided:
 
-1. **Small labels at 360 px wide.** Kickers and the "Sample data" line cannot be read at 360 px on a 16:9
-   film. Proposal sent to the controller: test 16:9 at phone-landscape width (about 800 px) and keep 360 px for
-   the 9:16 reels. Not yet ruled on.
-2. **Word-timed lines quote the voice.** `copy-standard.md` now says a word-timed line over footage may quote
-   the voice and a headline beside a product screen may not. The controller has not confirmed this.
+1. **Small labels on 16:9: DECIDED (controller, 1 Dec 2026).** Test small labels on a 16:9 film at
+   phone-landscape width (about 800 px), not at 360 px. The 360 px test stays for the 9:16 reels.
+2. **Word-timed lines: DECIDED (controller, 1 Dec 2026).** A word-timed line over footage may quote the
+   voice; a headline beside a product screen may not. `copy-standard.md` says the same.
 3. **Three different men in nine seconds** (shots for k2 to k4). The retakes in section 6 give one consistent
    manager; swap them in (R05a, R05b, R05c) after checking the man matches across clips.
 4. The two measures of music level disagree: the mix report's whole-file figure and the per-line figure. The
@@ -221,7 +220,7 @@ Two agents per candidate, neither having seen an earlier one.
   are stopped (one download per film, never reusable); the CC0 library replaces it.
 - **App wording:** several screens say "paid" and the top bar has the Arabic toggle, so the Home hero and the
   pay-run review screens cannot be shown until the app text changes and they are re-captured.
-- **Rulings wanted from the controller:** points 1 and 2 in section 3.
+- **Rulings from the controller:** none outstanding; points 1 and 2 in section 3 are decided.
 
 ## 11. What I would do first
 
