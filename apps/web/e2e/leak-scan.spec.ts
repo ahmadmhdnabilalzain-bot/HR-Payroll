@@ -2,6 +2,7 @@ import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes } from "./leak-routes";
+import { settleRoute } from "./leak-settle";
 
 const routes = leakRoutes();
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
@@ -145,7 +146,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
       `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
     await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.waitForTimeout(120);
+    await settleRoute(page, hash);
     bad.push(...await leaks(page, `${at} ${hash}`));
     await hoverCharts(page);
     bad.push(...await leaks(page, `${at} ${hash} (hover)`));
@@ -207,7 +208,7 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   const at = tenant === null ? role : `${tenant} ${role}`;
   for (const hash of tenantRoutes(tenant)[role] ?? []) {
     await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.waitForTimeout(120);
+    await settleRoute(page, hash);
     if (process.env["LEAK_OUT"]) appendFileSync(
       `${process.env["LEAK_OUT"]}${tag(tenant)}.actprog`,
       `${Date.now()} ${hash}\n`);

@@ -10,6 +10,9 @@ const EXTENSIONS = new Set([
 const SKIP_DIRS = new Set([
   "node_modules", "dist", "dist-offline", ".superpowers", "test-results",
   "playwright-report", ".expo",
+  // The e2e runner's git-ignored output (apps/web/.gitignore): generated,
+  // never source, and holds no tracked file.
+  "e2e-progress",
 ]);
 const SKIP_FILES = new Set([
   "pnpm-lock.yaml",
