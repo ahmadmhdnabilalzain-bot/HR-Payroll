@@ -135,7 +135,7 @@ function List() {
       <PageHead title={say("title")} lede={say("lede")} />
       <div className={css.grid}>
         <Card as="section" labelledBy="recurring-title" pad="md"
-          className={css.block}>
+          ariaLabel={say("title")} className={css.block}>
           <SectionHeader id="recurring-title" level={2}
             title={say("title")} />
           <div className={css.body}>

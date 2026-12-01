@@ -80,7 +80,8 @@ function FeedCard(p: { f: FeedFigures; account: string;
   const demo = p.f.feed === "demo";
   const name = say(demo ? "demo.name" : "live.name");
   return (
-    <Card as="section" labelledBy={titleId} pad="md" className={pg.feed}>
+    <Card as="section" labelledBy={titleId} pad="md" className={pg.feed}
+      ariaLabel={name}>
       <SectionHeader id={titleId} title={name} action={
         <StatusChip tone={demo ? "info" : "neutral"}>
           {say(demo ? "state.demo" : "state.none")}</StatusChip>} />
@@ -117,7 +118,8 @@ function Log(p: { log: BankFeedState; recon: string; link: string;
   const rows = [...p.log.pulls].reverse();
   return (
     <div className={pg.full} data-static="">
-      <Card as="section" labelledBy={titleId} pad="md">
+      <Card as="section" labelledBy={titleId} pad="md"
+        ariaLabel={say("log")}>
         <SectionHeader id={titleId} title={say("log")} />
         {rows.length === 0 ? <Empty compact title={say("log.none")} /> : (
           <div className={pg.scroll} role="region" tabIndex={0}

@@ -3,7 +3,7 @@ import {
   type ExportLayout,
 } from "@payroll/engine";
 import { fils } from "@payroll/engine";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -11,6 +11,7 @@ import { downloadBytes } from "../lib/download";
 import { Page } from "../ledger/bits";
 import { RUN } from "../ledger/sources";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { amountsHidden } from "../ui/mask";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
@@ -22,6 +23,7 @@ import { useGex } from "./useGex";
 import { useSay, type Say, type WordKey } from "./words";
 import l from "../ledger/ledger.module.css";
 import x from "./gexport.module.css";
+import v from "./export-page.module.css";
 
 const lastDay = (period: string): string => {
   const [y, m] = period.split("-").map(Number);
@@ -46,40 +48,44 @@ function refusal(say: Say, why: { code: string; journal?: string }): string {
 function Log(p: { say: Say }) {
   const api = useGex();
   const { lang } = useLocale();
+  const id = useId();
   const rows = exportsOf(api.gex).reverse();
   return (
-    <section className={l.card} aria-label={p.say("x.log")}>
-      <h2 className={l.h2}>{p.say("x.log")}</h2>
-      <p className={l.note}>{p.say("x.logLede")}</p>
-      {rows.length === 0 ? <Empty compact title={p.say("x.logNone")} />
-        : (
-          <div className={x.scroll} role="region" tabIndex={0}
-            aria-label={p.say("x.log")}>
-            <table className={l.table}>
-              <thead><tr>
-                {(["when", "by", "layout", "dates", "file", "records",
-                  "debits", "credits", "hash"] as const).map((k) => (
-                  <th key={k} scope="col">{p.say(`x.col.${k}` as
-                    WordKey)}</th>))}
-              </tr></thead>
-              <tbody>{rows.map((e) => (
-                <tr key={e.seq}>
-                  <td>{formatDate(e.on, lang)}</td>
-                  <td>{api.d.employee(e.by).name[lang]}</td>
-                  <td>{p.say(layoutWord(e.layout))}</td>
-                  <td>{e.from} / {e.to}</td>
-                  <td>{e.file}</td>
-                  <td>{e.records}</td>
-                  <td><Money value={fils(BigInt(e.debit))} tween={false} />
-                  </td>
-                  <td><Money value={fils(BigInt(e.credit))} tween={false} />
-                  </td>
-                  <td className={x.hash}>{e.hash}</td>
-                </tr>))}
-              </tbody>
-            </table>
-          </div>)}
-    </section>
+    <Card as="section" labelledBy={id} ariaLabel={p.say("x.log")}
+      pad="md">
+      <div className={v.stack}>
+        <SectionHeader id={id} title={p.say("x.log")} />
+        <p className={l.note}>{p.say("x.logLede")}</p>
+        {rows.length === 0 ? <Empty compact title={p.say("x.logNone")} />
+          : (
+            <div className={x.scroll} role="region" tabIndex={0}
+              aria-label={p.say("x.log")}>
+              <table className={l.table}>
+                <thead><tr>
+                  {(["when", "by", "layout", "dates", "file", "records",
+                    "debits", "credits", "hash"] as const).map((k) => (
+                    <th key={k} scope="col">{p.say(`x.col.${k}` as
+                      WordKey)}</th>))}
+                </tr></thead>
+                <tbody>{rows.map((e) => (
+                  <tr key={e.seq}>
+                    <td>{formatDate(e.on, lang)}</td>
+                    <td>{api.d.employee(e.by).name[lang]}</td>
+                    <td>{p.say(layoutWord(e.layout))}</td>
+                    <td>{e.from} / {e.to}</td>
+                    <td>{e.file}</td>
+                    <td>{e.records}</td>
+                    <td><Money value={fils(BigInt(e.debit))} tween={false} />
+                    </td>
+                    <td><Money value={fils(BigInt(e.credit))} tween={false} />
+                    </td>
+                    <td className={x.hash}>{e.hash}</td>
+                  </tr>))}
+                </tbody>
+              </table>
+            </div>)}
+      </div>
+    </Card>
   );
 }
 
@@ -91,6 +97,8 @@ export function ExportPage() {
   const toast = useToast();
   const { state } = useDemo();
   const hidden = amountsHidden(state);
+  const layoutId = useId();
+  const resultId = useId();
   const [layout, setLayout] = useState<ExportLayout>("generic");
   const [from, setFrom] = useState(`${RUN}-01`);
   const [to, setTo] = useState(lastDay(RUN));
@@ -123,79 +131,86 @@ export function ExportPage() {
         state={hidden ? { word: say("x.st.hidden"), tone: "warning" }
           : ok ? { word: say("x.st.ready"), tone: "success" }
             : { word: say("x.st.stop"), tone: "warning" }} />
-      <section className={l.card} aria-label={say("x.layout")}>
-        <fieldset className={x.fieldset}>
-          <legend className={l.h2}>{say("x.layout")}</legend>
-          {EXPORT_LAYOUTS.map((k) => (
-            <label key={k} className={x.choice}>
-              <input type="radio" name="layout" checked={layout === k}
-                onChange={() => setLayout(k)} />
-              <span className={x.choiceText}>
-                <span>{say(layoutWord(k))}</span>
-                <span className={l.note}>{say(`x.help.${k}` as WordKey)}</span>
-              </span>
-            </label>))}
-        </fieldset>
-        <div className={x.row}>
-          <div className={l.field}>
-            <label htmlFor="gx-from">{say("x.from")}</label>
-            <input id="gx-from" type="date" className={l.input}
-              value={from} onChange={(e) => setFrom(e.target.value)} />
+      <Card as="section" labelledBy={layoutId}
+        ariaLabel={say("x.layout")} pad="md">
+        <div className={v.stack}>
+          <SectionHeader id={layoutId} title={say("x.layout")} />
+          <fieldset className={x.fieldset}>
+            <legend className="visually-hidden">{say("x.layout")}</legend>
+            {EXPORT_LAYOUTS.map((k) => (
+              <label key={k} className={x.choice}>
+                <input type="radio" name="layout" checked={layout === k}
+                  onChange={() => setLayout(k)} />
+                <span className={x.choiceText}>
+                  <span>{say(layoutWord(k))}</span>
+                  <span className={l.note}>{say(`x.help.${k}` as WordKey)}</span>
+                </span>
+              </label>))}
+          </fieldset>
+          <div className={x.row}>
+            <div className={l.field}>
+              <label htmlFor="gx-from">{say("x.from")}</label>
+              <input id="gx-from" type="date" className={l.input}
+                value={from} onChange={(e) => setFrom(e.target.value)} />
+            </div>
+            <div className={l.field}>
+              <label htmlFor="gx-to">{say("x.to")}</label>
+              <input id="gx-to" type="date" className={l.input} value={to}
+                onChange={(e) => setTo(e.target.value)} />
+            </div>
           </div>
-          <div className={l.field}>
-            <label htmlFor="gx-to">{say("x.to")}</label>
-            <input id="gx-to" type="date" className={l.input} value={to}
-              onChange={(e) => setTo(e.target.value)} />
-          </div>
+          {!dates && <p className={l.alert} role="alert">
+            {say("x.badDates")}</p>}
+          <label className={x.choice}>
+            <input type="checkbox" checked={bom}
+              onChange={(e) => setBom(e.target.checked)} />
+            <span>{say("x.bom")}</span>
+          </label>
+          <label className={x.choice}>
+            <input type="checkbox" checked={checksum}
+              onChange={(e) => setChecksum(e.target.checked)} />
+            <span>{say("x.checksum")}</span>
+          </label>
         </div>
-        {!dates && <p className={l.alert} role="alert">
-          {say("x.badDates")}</p>}
-        <label className={x.choice}>
-          <input type="checkbox" checked={bom}
-            onChange={(e) => setBom(e.target.checked)} />
-          <span>{say("x.bom")}</span>
-        </label>
-        <label className={x.choice}>
-          <input type="checkbox" checked={checksum}
-            onChange={(e) => setChecksum(e.target.checked)} />
-          <span>{say("x.checksum")}</span>
-        </label>
-      </section>
-      <section className={l.card} aria-label={say("x.result")}>
-        <h2 className={l.h2}>{say("x.result")}</h2>
-        {hidden ? <p className={l.alert} role="alert">
-          {say("x.hidden")}</p>
-          : stop !== null ? (
-            <>
-              {stop.code === "EXPORT_EMPTY"
-                ? <Empty compact title={say("x.empty")} />
-                : <p className={l.alert} role="alert">
-                  {refusal(say, stop)}</p>}
-            </>)
-            : plan !== null && plan.ok ? (
+      </Card>
+      <Card as="section" labelledBy={resultId}
+        ariaLabel={say("x.result")} pad="md">
+        <div className={v.stack}>
+          <SectionHeader id={resultId} title={say("x.result")} />
+          {hidden ? <p className={l.alert} role="alert">
+            {say("x.hidden")}</p>
+            : stop !== null ? (
               <>
-                <dl className={l.sums}>
-                  <div><dt>{say("x.journals")}</dt>
-                    <dd>{plan.file.journals}</dd></div>
-                  <div><dt>{say("x.records")}</dt>
-                    <dd>{plan.file.records}</dd></div>
-                  <div><dt>{say("x.debits")}</dt>
-                    <dd><Money value={fils(plan.file.debit)}
-                      tween={false} /></dd></div>
-                  <div><dt>{say("x.credits")}</dt>
-                    <dd><Money value={fils(plan.file.credit)}
-                      tween={false} /></dd></div>
-                </dl>
-                <p className={l.note}>{say(plan.file.tiesToTrial
-                  ? "x.ties" : "x.tiesNot")}</p>
-              </>) : null}
-        <div className={l.acts}>
-          <Button variant="primary" disabled={!ok}
-            onClick={() => take("csv")}>{say("x.downloadCsv")}</Button>
-          <Button disabled={!ok} onClick={() => take("xlsx")}>
-            {say("x.downloadXlsx")}</Button>
+                {stop.code === "EXPORT_EMPTY"
+                  ? <Empty compact title={say("x.empty")} />
+                  : <p className={l.alert} role="alert">
+                    {refusal(say, stop)}</p>}
+              </>)
+              : plan !== null && plan.ok ? (
+                <>
+                  <dl className={l.sums}>
+                    <div><dt>{say("x.journals")}</dt>
+                      <dd>{plan.file.journals}</dd></div>
+                    <div><dt>{say("x.records")}</dt>
+                      <dd>{plan.file.records}</dd></div>
+                    <div><dt>{say("x.debits")}</dt>
+                      <dd><Money value={fils(plan.file.debit)}
+                        tween={false} /></dd></div>
+                    <div><dt>{say("x.credits")}</dt>
+                      <dd><Money value={fils(plan.file.credit)}
+                        tween={false} /></dd></div>
+                  </dl>
+                  <p className={l.note}>{say(plan.file.tiesToTrial
+                    ? "x.ties" : "x.tiesNot")}</p>
+                </>) : null}
+          <div className={l.acts}>
+            <Button variant="primary" disabled={!ok}
+              onClick={() => take("csv")}>{say("x.downloadCsv")}</Button>
+            <Button disabled={!ok} onClick={() => take("xlsx")}>
+              {say("x.downloadXlsx")}</Button>
+          </div>
         </div>
-      </section>
+      </Card>
       <Log say={say} />
       <PageFoot />
     </Page>

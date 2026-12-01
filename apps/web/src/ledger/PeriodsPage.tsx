@@ -163,6 +163,7 @@ export function PeriodsPage() {
           href: hrefOf("ledger", "journals") }]} />
       <div className={ps.grid}>
         <Card as="section" labelledBy="periods-title" pad="md"
+          ariaLabel={say("p.period")}
           className={ps.wide}>
           <SectionHeader id="periods-title" title={say("p.period")} />
           <div className={ps.body}>
@@ -176,7 +177,8 @@ export function PeriodsPage() {
               <p className={s.note}>{say("p.readOnly")}</p>
             </div>)}
         </Card>
-        <Card as="article" labelledBy="history-title" pad="md"
+        <Card as="section" labelledBy="history-title" pad="md"
+          ariaLabel={say("p.history")}
           className={ps.side}>
           <SectionHeader id="history-title" title={say("p.history")} />
           <div className={ps.body}>

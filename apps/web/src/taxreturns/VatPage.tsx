@@ -140,7 +140,7 @@ export function VatPage(p: { t: Tax }) {
             {t.day(v.due.dueDate)}</Explainable>} />
         <StatTile className={tp.stat} icon={ShieldCheck}
           label={say("f.stage")} value={<span className={tp.chips}>
-            <Chip state={stage}>{say(`stage.${stage}`)}</Chip>
+            <Chip state={stage}>{say(`stage.${stage}`)}</Chip>{" "}
             <Chip state={r.status}>{say(`vst.${r.status}`)}</Chip>
           </span>} />
         <StatTile className={tp.stat} icon={Banknote}

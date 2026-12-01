@@ -63,7 +63,8 @@ function List(p: { say: Say }) {
       <PageHead title={say("title")} lede={say("lede")}
         crumbs={[{ label: say("crumb"), href: hrefOf("books", "close") }]} />
       <div className={g.grid}>
-        <Card as="section" labelledBy="close-months" pad="md">
+        <Card as="section" labelledBy="close-months" pad="md"
+          ariaLabel={say("months")}>
           <SectionHeader id="close-months" title={say("months")} />
           <ul className={g.rows}>
             {LISTED_PERIODS.map((m) => {
@@ -121,7 +122,8 @@ function Carry(p: { bk: BooksApi; period: string; say: Say }) {
       value: count(roll.reset.length, String(roll.reset.length)) }],
     notComputed: [say("x.not")], scope: say("x.scope") };
   return (
-    <Card as="section" labelledBy="close-carry" pad="md">
+    <Card as="section" labelledBy="close-carry" pad="md"
+      ariaLabel={say("carry.title", { month })}>
       <SectionHeader id="close-carry" title={say("carry.title", { month })} />
       <p className={s.note}>{say("carry.lede", { month })}</p>
       {lines.length === 0 ? <p className={s.note}>{say("carry.none")}</p>
@@ -214,7 +216,8 @@ function Detail(p: { period: string; say: Say }) {
             <p className={s.note}>{say("month.before")}</p>
           </Card>
         ) : (
-          <Card as="section" labelledBy="close-steps" pad="md">
+          <Card as="section" labelledBy="close-steps" pad="md"
+            ariaLabel={say("col.step")}>
             <h2 id="close-steps" className={g.srOnly}>{say("col.step")}</h2>
             <ol className={g.rows}>
               {list.steps.map((row) => {
@@ -273,7 +276,8 @@ function Detail(p: { period: string; say: Say }) {
           </Card>)}
         {!before && <Carry bk={bk} period={period} say={say} />}
         {!before && (
-          <Card as="section" labelledBy="close-ask" pad="md">
+          <Card as="section" labelledBy="close-ask" pad="md"
+            ariaLabel={say("ask.title")}>
             <SectionHeader id="close-ask" title={say("ask.title")} />
             {status === "closed" && <p className={s.note}>
               {say("ask.final")}</p>}
@@ -317,7 +321,8 @@ function Detail(p: { period: string; say: Say }) {
                     (form === "ask" ? askWhy : reopenWhy) ?? ""))}</p>)}
               </div>)}
           </Card>)}
-        <Card as="section" labelledBy="close-history" pad="md">
+        <Card as="section" labelledBy="close-history" pad="md"
+          ariaLabel={say("history")}>
           <SectionHeader id="close-history" title={say("history")} />
           {history.length === 0 ? <p className={s.note}>
             {say("history.none")}</p> : (

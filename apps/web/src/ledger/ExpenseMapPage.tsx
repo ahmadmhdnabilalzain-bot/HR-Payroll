@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { categoryName, claimCategories } from "./claims";
@@ -18,6 +19,7 @@ import { currentOverrides, waitingMapAsks } from "./mapLog";
 import { MapWaiting } from "./MapWaiting";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "./ledger.module.css";
+import m from "./matrix-pages.module.css";
 
 /** The words of one entry's VAT code: ours, or the table's. */
 const vatWord = (say: Say, e: ExpenseMapEntry): string =>
@@ -103,7 +105,8 @@ export function ExpenseMapPage() {
           ? { word: say("state.waiting", { n: asks.length }),
             tone: "warning" }
           : { word: say("state.upToDate"), tone: "success" }} />
-      <section className={s.card} aria-label={say("em.title")}>
+      <Card as="section" pad="md" className={m.body}
+        ariaLabel={say("em.title")}>
         <p className={s.note}>{say("em.vatNote")}</p>
         <div className={s.tableWrap}>
         <table className={s.table}>
@@ -129,10 +132,11 @@ export function ExpenseMapPage() {
         </table>
         </div>
         {!env.canAct && <p className={s.note}>{say("em.readOnly")}</p>}
-      </section>
+      </Card>
       <ClaimsToLedger env={env} />
-      <section className={s.card} aria-label={say("em.fallback.title")}>
-        <h2 className={s.h2}>{say("em.fallback.title")}</h2>
+      <Card as="section" pad="md" className={m.body}
+        ariaLabel={say("em.fallback.title")}>
+        <SectionHeader title={say("em.fallback.title")} />
         <p className={s.note}>{say("em.fallback.text")}</p>
         <ul className={s.list}>
           <li className={s.item}>
@@ -144,10 +148,10 @@ export function ExpenseMapPage() {
                 {say("em.change")}</button>)}
           </li>
         </ul>
-      </section>
-      <section className={s.card} aria-label={say("em.unmapped.title")}
-        data-static="">
-        <h2 className={s.h2}>{say("em.unmapped.title")}</h2>
+      </Card>
+      <Card as="section" pad="md" className={m.body}
+        ariaLabel={say("em.unmapped.title")}>
+        <SectionHeader title={say("em.unmapped.title")} />
         {own.length === 0 ? (
           <p className={s.note}>{say("em.unmapped.none")}</p>
         ) : (
@@ -173,7 +177,7 @@ export function ExpenseMapPage() {
             })}
           </ul>
         )}
-      </section>
+      </Card>
       {open !== null && env.canAct && (
         <MapChangeForm key={open} code={open} env={env}
           name={open === FALLBACK ? say("em.fallback.title")
