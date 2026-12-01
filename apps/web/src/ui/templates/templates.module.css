@@ -543,6 +543,13 @@ li + li > .row::before {
   z-index: 1;
 }
 
+/* A link that wraps is one box, so the hit area of a cell link is the
+ * whole link, not the gap between its lines. */
+.row[data-row-box] a:not(.rowLink) {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 /* Cells wrap rather than cut: a row grows to two lines if it must. */
 .cell {
   min-inline-size: 0;
@@ -1418,7 +1425,7 @@ li + li > .row::before {
   font-variant-numeric: tabular-nums;
 }
 
-.table td:first-child {
+.table td {
   position: relative;
 }
 

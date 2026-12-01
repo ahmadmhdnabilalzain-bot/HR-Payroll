@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode,
+import { useEffect, useId, useRef, useState, type ReactNode,
   type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
@@ -333,15 +333,13 @@ type RowProps<T> = Pick<Parameters<typeof FilterList<T>>[0],
 function Row<T>(q: { p: RowProps<T>; r: T; k: string }) {
   const { p, r } = q;
   const mask = useMaskText();
+  const id = useId();
   const href = p.rowHref?.(r);
   const who = p.avatar?.(r);
-  // The row is a plain box; its one link sits in the main cell and
-  // stretches over the row (a link may not sit inside a link). Other
-  // links in the row lie above it (templates.module.css, .rowLink).
-  const rowLink = (body: ReactNode) => (
-    <a className={s.rowLink} href={href} data-row=""
-      aria-current={href === lastRecord() ? "true" : undefined}
-      data-row-name={who?.name}>{body}</a>);
+  // The row is a plain box. Its one row link is empty and takes its name
+  // from the first cell (aria-labelledby), so a link inside that cell (a
+  // document, a case) is never nested in a link: it lies above the row
+  // link (templates.module.css, .rowLink).
   const cells = p.columns.map((c, i) => i > 0 ? (
     <span key={c.key} className={s.cell} data-end={c.end === true}>
       <span className={s.cellLabel}>{c.label}</span>
@@ -350,9 +348,15 @@ function Row<T>(q: { p: RowProps<T>; r: T; k: string }) {
   ) : (
     <span key={c.key} className={s.cellMain} data-row-main="">
       {who !== undefined && <FaceWithGrade id={who.id} name={who.name} />}
-      <span className={s.cellText}>{href === undefined
-        ? maskNode(mask, c.render(r))
-        : rowLink(maskNode(mask, c.render(r)))}</span>
+      <span className={s.cellText}>
+        {href !== undefined && (
+          <a className={s.rowLink} href={href} data-row=""
+            aria-labelledby={id}
+            aria-current={href === lastRecord() ? "true" : undefined}
+            data-row-name={who?.name} />
+        )}
+        <span id={id}>{maskNode(mask, c.render(r))}</span>
+      </span>
     </span>
   ));
   const row = <div className={s.row}
