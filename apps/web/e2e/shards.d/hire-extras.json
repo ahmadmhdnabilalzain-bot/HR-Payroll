@@ -1,3 +1,6 @@
 {
-  "hire-extras": []
+  "hire-extras": [
+    "verify-orders",
+    "internal-jobs"
+  ]
 }
