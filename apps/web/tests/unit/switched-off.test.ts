@@ -151,11 +151,11 @@ function Turn(p: { on: SwitchedId[]; children: ReactNode }) {
 
 /** A view under the app's providers, for a seat, with switches on. */
 function mount(el: ReactNode, role: Role, on: SwitchedId[] = []) {
-  return render(createElement(LocaleProvider, null,
-    createElement(DemoProvider, { source },
-      createElement(ToastProvider, null,
-        createElement(As, { role: role as never },
-          createElement(Turn, { on }, el))))));
+  const inner = createElement(Turn, { on, children: el });
+  const seat = createElement(As, { role: role as Role, children: inner });
+  const toast = createElement(ToastProvider, { children: seat });
+  const demo = createElement(DemoProvider, { source, children: toast });
+  return render(createElement(LocaleProvider, { children: demo }));
 }
 
 const NOT_ON = /is not on for your company/;

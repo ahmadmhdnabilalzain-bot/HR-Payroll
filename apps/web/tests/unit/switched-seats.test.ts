@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import type { Role } from "../../src/demo/state";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen, roleAllows } from "../../src/nav/registry";
-import type { AreaRoute, Section } from "../../src/nav/types";
+import type { AreaRoute } from "../../src/nav/types";
 
 /**
  * Seat refusal by URL: the shell's route guard (mayOpen) decides, not a
  * missing link. The switches play no part here: a switched feature's
  * pages are refused by seat whatever the switch says.
  */
-const route = (section: Section, ...rest: string[]): AreaRoute =>
+const route = (section: AreaRoute["section"], ...rest: string[]): AreaRoute =>
   ({ section, rest });
 
 const area = (id: string) => {
