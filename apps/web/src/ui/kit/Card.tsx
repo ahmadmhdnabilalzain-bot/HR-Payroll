@@ -5,8 +5,9 @@ import type { KitTone } from "./tone";
 type Pad = "none" | "sm" | "md" | "lg";
 
 /**
- * A card (Visual v2): a white surface lifted off the tinted canvas by
- * a soft shadow (a hairline ring in the dark themes).
+ * A card (Visual v2): a white surface on the tinted canvas, edged by a
+ * hairline (flat: no shadow, no gradient; the dark themes use the same
+ * hairline).
  * - `variant` "elevated" (the default), "flat" (a hairline only, for a
  *   card inside a card) or "tinted" (a tone's tint and line: a notice,
  *   a record entry).

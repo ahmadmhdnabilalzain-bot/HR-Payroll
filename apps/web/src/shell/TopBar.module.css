@@ -405,13 +405,17 @@
     font-size: var(--text-sm);
   }
 
+  /* The wordmark gives way first: the tools cluster keeps its size. */
   .brand {
+    flex: 0 1 auto;
     inline-size: auto;
+    min-inline-size: 0;
   }
 
   .brand :global(.wordmark) {
     block-size: auto;
     inline-size: 92px;
+    max-inline-size: 100%;
   }
 
   .search {
