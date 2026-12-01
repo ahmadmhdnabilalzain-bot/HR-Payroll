@@ -82,6 +82,8 @@ export type SendOutcome =
 
 export interface VerifyRequest {
   challengeId: string;
+  /** The person signing in. A challenge issued to someone else is refused. */
+  userId: string;
   code: string;
 }
 
@@ -124,9 +126,18 @@ export async function sendSmsCode(
     };
   }
   const { code, challenge } = issueCode(deps.now, deps.random);
-  await deps.connector.send(req.phone, messageFor(code));
-  // Stored only once the text has gone out; the plaintext is dropped here.
-  deps.store.put({ ...challenge, userId: req.userId });
+  // Reserve the slot before the await: a second request now sees this
+  // challenge in the resend check instead of racing past it.
+  const stored: StoredChallenge = { ...challenge, userId: req.userId };
+  deps.store.put(stored);
+  try {
+    await deps.connector.send(req.phone, messageFor(code));
+  } catch (err) {
+    // A text that never left cannot be entered: spend the code, keep the
+    // slot (the resend wait still applies), and let the caller see the error.
+    deps.store.put({ ...stored, usedAt: deps.now });
+    throw err;
+  }
   return {
     ok: true,
     challengeId: challenge.id,
@@ -142,7 +153,9 @@ export function verifySmsCode(
 ): VerifyOutcome {
   const stored = deps.store.get(req.challengeId);
   // An unknown id gets the same answer as a wrong code: no hint.
-  if (stored === undefined) {
+  // A challenge issued to someone else reads the same, and does not spend
+  // that person's attempts.
+  if (stored === undefined || stored.userId !== req.userId) {
     return { ok: false, code: "SMS_CODE_WRONG", attemptsLeft: 0 };
   }
   const r = verifyCode(stored, req.code, deps.now);

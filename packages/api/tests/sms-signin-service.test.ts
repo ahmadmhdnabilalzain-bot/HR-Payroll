@@ -150,8 +150,40 @@ describe("sending a code", () => {
         enabledForCompany: true,
       }),
     ).rejects.toThrow("gateway down");
-    expect(store.latestFor(USER)).toBeUndefined();
+    // The slot is kept, but the stored code is spent: nothing can verify.
+    const kept = store.latestFor(USER);
+    expect(kept?.usedAt).toBe(T0);
   });
+
+  it("a challenge issued to someone else is refused without an attempt", async () => {
+    const h = harness();
+    const r = await sendSmsCode(h.at(T0), {
+      userId: USER, phone: PHONE, enabledForCompany: true,
+    });
+    if (!r.ok) throw new Error("send failed");
+    const other = verifySmsCode(h.at(T0), {
+      challengeId: r.challengeId, userId: "someone-else", code: "000000",
+    });
+    expect(other).toEqual({
+      ok: false, code: "SMS_CODE_WRONG", attemptsLeft: 0,
+    });
+    const mine = verifySmsCode(h.at(T0), {
+      challengeId: r.challengeId, userId: USER, code: wrongOf(sent(h)),
+    });
+    expect(mine).toMatchObject({ ok: false, attemptsLeft: 4 });
+  });
+
+  it("two sends in a row race to one slot: the second is refused", async () => {
+    const h = harness();
+    const request = { userId: USER, phone: PHONE, enabledForCompany: true };
+    const [a, b] = await Promise.all([
+      sendSmsCode(h.at(T0), request),
+      sendSmsCode(h.at(T0), request),
+    ]);
+    const oks = [a, b].filter((x) => x.ok).length;
+    expect(oks).toBe(1);
+  });
+  
 });
 
 describe("verifying a code", () => {
@@ -162,11 +194,13 @@ describe("verifying a code", () => {
     const code = sent(h);
     const first = await verifySmsCode(h.at(T0 + MIN), {
       challengeId: r.challengeId,
+      userId: USER,
       code,
     });
     expect(first).toEqual({ ok: true, attemptsLeft: 5 });
     const again = verifySmsCode(h.at(T0 + 2 * MIN), {
       challengeId: r.challengeId,
+      userId: USER,
       code,
     });
     expect(again).toMatchObject({ ok: false, code: "SMS_CODE_WRONG" });
@@ -179,6 +213,7 @@ describe("verifying a code", () => {
     const code = sent(h);
     const out = verifySmsCode(h.at(T0), {
       challengeId: r.challengeId,
+      userId: USER,
       code: wrongOf(code),
     });
     expect(out).toEqual({ ok: false, code: "SMS_CODE_WRONG", attemptsLeft: 4 });
@@ -191,6 +226,7 @@ describe("verifying a code", () => {
     if (!r.ok) throw new Error("send refused");
     const out = verifySmsCode(h.at(T0), {
       challengeId: r.challengeId,
+      userId: USER,
       code: "12345x",
     });
     expect(out).toMatchObject({ ok: false, code: "SMS_CODE_WRONG" });
@@ -205,6 +241,7 @@ describe("verifying a code", () => {
     for (let i = 0; i < 4; i++) {
       const out = verifySmsCode(h.at(T0), {
         challengeId: r.challengeId,
+      userId: USER,
         code: wrongOf(code),
       });
       if (!out.ok) left.push(out.attemptsLeft);
@@ -212,6 +249,7 @@ describe("verifying a code", () => {
     expect(left).toEqual([4, 3, 2, 1]);
     const fifth = verifySmsCode(h.at(T0), {
       challengeId: r.challengeId,
+      userId: USER,
       code: wrongOf(code),
     });
     expect(fifth).toEqual({
@@ -221,6 +259,7 @@ describe("verifying a code", () => {
     });
     const right = verifySmsCode(h.at(T0), {
       challengeId: r.challengeId,
+      userId: USER,
       code,
     });
     expect(right).toMatchObject({ ok: false, code: "SMS_CODE_LOCKED" });
@@ -234,6 +273,7 @@ describe("verifying a code", () => {
     for (let i = 0; i < 5; i++) {
       verifySmsCode(h.at(T0), {
         challengeId: first.challengeId,
+      userId: USER,
         code: wrongOf(oldCode),
       });
     }
@@ -242,6 +282,7 @@ describe("verifying a code", () => {
     const newCode = sent(h);
     const out = verifySmsCode(h.at(T0 + 30_000), {
       challengeId: next.challengeId,
+      userId: USER,
       code: newCode,
     });
     expect(out).toEqual({ ok: true, attemptsLeft: 5 });
@@ -254,6 +295,7 @@ describe("verifying a code", () => {
     const code = sent(h);
     const out = verifySmsCode(h.at(T0 + 5 * MIN), {
       challengeId: r.challengeId,
+      userId: USER,
       code,
     });
     expect(out).toEqual({
@@ -270,6 +312,7 @@ describe("verifying a code", () => {
     const code = sent(h);
     const out = verifySmsCode(h.at(T0 + 5 * MIN - 1), {
       challengeId: r.challengeId,
+      userId: USER,
       code,
     });
     expect(out).toEqual({ ok: true, attemptsLeft: 5 });
@@ -282,6 +325,7 @@ describe("verifying a code", () => {
     const code = sent(h);
     verifySmsCode(h.at(T0 + 6 * MIN), {
       challengeId: r.challengeId,
+      userId: USER,
       code: wrongOf(code),
     });
     expect(h.store.get(r.challengeId)?.attempts).toBe(0);
@@ -301,7 +345,8 @@ describe("verifying a code", () => {
     const r = await sendAt(h, T0);
     if (!r.ok) throw new Error("send refused");
     const code = sent(h);
-    verifySmsCode(h.at(T0 + MIN), { challengeId: r.challengeId, code });
+    verifySmsCode(h.at(T0 + MIN), { challengeId: r.challengeId,
+      userId: USER, code });
     const stored = h.store.get(r.challengeId);
     expect(stored?.usedAt).toBe(T0 + MIN);
     expect(JSON.stringify(stored)).not.toContain(code);
