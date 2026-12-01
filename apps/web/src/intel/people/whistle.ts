@@ -1,22 +1,28 @@
+import { digestOf, randomHex } from "../../lib/secrets";
 import { createStore } from "./store";
 
 /**
  * The concerns channel as its OWN service (LEDGER 24k, spec idea 4).
  * It has its own store, separate from the HR slice, and it is reached
  * only through the port below. Rules this file keeps:
- *  - a case holds a category, days, a thread and the HASH of the
- *    reporter's key; never a person, an address, a session, a device or
- *    a user agent;
- *  - the reporter authenticates with the key alone;
+ *  - a case holds a category, days, a thread and the SHA-256 DIGEST of
+ *    the reporter's key, never the key; never a person, an address, a
+ *    session, a device or a user agent;
+ *  - the key is 128 random bits, shown once, and is never derived from
+ *    the report's number, date or text;
+ *  - the reporter authenticates with the key alone, matched on the full
+ *    digest;
+ *  - responders never read a digest (see publicCase);
  *  - responders are recorded as a role and a day, never beside the
  *    reporter;
  *  - nothing here calls the demo's audit trail (it stamps who acted).
  *
- * DEMO ONLY: the store lives in this browser tab and the hash is a
- * small non-secret function. The demo screens say "Demo: anonymity is not
- * implemented in this build". A real service needs its own backend,
- * database and credentials, a slow salted hash, no access logs with
- * addresses, no browser storage and no analytics, and a security review.
+ * DEMO ONLY: the store lives in this browser tab. The demo screens say
+ * "Demo: anonymity is not implemented in this build". A real service
+ * needs its own backend, database and credentials, rate limits on key
+ * guesses, no access logs with addresses, no browser storage and no
+ * analytics, and a security review. The key is random, so a fast digest
+ * is enough for it; the lookup rate limit is what matters.
  */
 
 export type Speaker = "reporter" | "hr" | "reviewer" | "gm" | "chair";
@@ -29,7 +35,8 @@ export interface Case {
   id: string;
   category: string;
   createdOn: string;
-  keyHash: string;
+  /** SHA-256 of the reporter's key (64 hex digits). Never the key. */
+  keyDigest: string;
   status: CaseStatus;
   /** Who must act next on the escalation path. */
   level: Level;
@@ -37,6 +44,9 @@ export interface Case {
   conflict: boolean;
   thread: Msg[];
 }
+
+/** A case as a responder reads it: the reporter's digest is left out. */
+export type PublicCase = Omit<Case, "keyDigest">;
 
 export interface CaseView {
   id: string;
@@ -57,7 +67,7 @@ export interface WhistlePort {
   /** Reporter: read the thread by key. */
   read(key: string): Promise<CaseView | null>;
   /** Responders only (the real service checks the role itself). */
-  list(): Promise<Case[]>;
+  list(): Promise<PublicCase[]>;
   respond(caseId: string, text: string, as: Speaker, day: string)
     : Promise<boolean>;
   escalate(caseId: string, to: Level, day: string, by: Speaker)
@@ -75,39 +85,39 @@ export interface WhistleState {
 /** Demo keys for the seeded cases, shown on the check page (demo). */
 export const DEMO_KEYS = ["WB-DEMO-HARA-0001", "WB-DEMO-FRAU-0002"] as const;
 
-/** A small non-secret hash for the demo (not for real use). */
-export function demoHash(text: string): string {
-  let a = 0x811c9dc5;
-  let b = 0x01000193;
-  for (let i = 0; i < text.length; i += 1) {
-    a = Math.imul(a ^ text.charCodeAt(i), 16777619) >>> 0;
-    b = Math.imul(b + a + i, 2246822519) >>> 0;
-  }
-  return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+/** The form a key is matched in: trimmed and in upper case. */
+const normaliseKey = (key: string): string => key.trim().toUpperCase();
+
+/** The digest a case keeps for its key: SHA-256, all 64 hex digits. */
+const digestKey = (key: string): string => digestOf(normaliseKey(key));
+
+/**
+ * The case a key opens, or undefined. The key is digested and compared
+ * on the full digest, never on a prefix or a shorter hash.
+ */
+export function caseForKey(cases: readonly Case[], key: string):
+  Case | undefined {
+  const d = digestKey(key);
+  return cases.find((c) => c.keyDigest === d);
 }
 
-const ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
-
-/** A random key shown once: WB- and six groups of four (120 bits). */
-export function newKey(random: (n: number) => Uint8Array = bytes): string {
-  const raw = random(24);
-  const chars = Array.from(raw, (b) => ALPHABET[b % ALPHABET.length]);
-  const groups = Array.from({ length: 6 }, (_, i) =>
-    chars.slice(i * 4, i * 4 + 4).join(""));
+/**
+ * A random key, shown once: "WB-" and eight groups of four hex digits.
+ * The 32 digits come from the platform's CSPRNG (randomHex), which is
+ * 128 random bits.
+ */
+export function newKey(): string {
+  const hex = randomHex(16).toUpperCase();
+  const groups = Array.from({ length: 8 }, (_, i) =>
+    hex.slice(i * 4, i * 4 + 4));
   return `WB-${groups.join("-")}`;
-}
-
-function bytes(n: number): Uint8Array {
-  const out = new Uint8Array(n);
-  globalThis.crypto.getRandomValues(out);
-  return out;
 }
 
 export const initialWhistle = (): WhistleState => ({
   seq: 3, log: [],
   cases: [
     { id: "CS-0001", category: "harassment", createdOn: "2026-10-20",
-      keyHash: demoHash(DEMO_KEYS[0]), status: "open", level: "reviewer",
+      keyDigest: digestKey(DEMO_KEYS[0]), status: "open", level: "reviewer",
       conflict: false, thread: [
         { from: "reporter", on: "2026-10-20", text: "A colleague keeps " +
           "making remarks about my age in team meetings. Others have " +
@@ -117,7 +127,7 @@ export const initialWhistle = (): WhistleState => ({
           "else would be willing to speak to us? You do not need to " +
           "tell us who you are." }] },
     { id: "CS-0002", category: "fraud", createdOn: "2026-10-25",
-      keyHash: demoHash(DEMO_KEYS[1]), status: "new", level: "reviewer",
+      keyDigest: digestKey(DEMO_KEYS[1]), status: "new", level: "reviewer",
       conflict: false, thread: [
         { from: "reporter", on: "2026-10-25", text: "Two supplier " +
           "invoices in the same month look duplicated. I think they were " +
@@ -136,13 +146,16 @@ const patchCase = (id: string, f: (c: Case) => Case): boolean => {
   return true;
 };
 
-const byKey = (key: string): Case | undefined => {
-  const h = demoHash(key.trim());
-  return whistleStore.get().cases.find((c) => c.keyHash === h);
-};
+const byKey = (key: string): Case | undefined =>
+  caseForKey(whistleStore.get().cases, key);
 
 const view = (c: Case): CaseView => ({ id: c.id, category: c.category,
   status: c.status, thread: c.thread });
+
+/** The case without the reporter's digest: what responders may read. */
+const publicCase = (c: Case): PublicCase => ({ id: c.id,
+  category: c.category, createdOn: c.createdOn, status: c.status,
+  level: c.level, conflict: c.conflict, thread: c.thread });
 
 const note = (role: Speaker, day: string, action: string, caseId: string):
   void => put((s) => ({ ...s, log: [...s.log, { role, day, action,
@@ -154,7 +167,7 @@ export class DemoWhistlePort implements WhistlePort {
     const key = newKey();
     const id = `CS-${String(whistleStore.get().seq).padStart(4, "0")}`;
     put((s) => ({ ...s, seq: s.seq + 1, cases: [...s.cases, { id,
-      category, createdOn: day, keyHash: demoHash(key), status: "new",
+      category, createdOn: day, keyDigest: digestKey(key), status: "new",
       level: "reviewer", conflict: false, thread: [{ from: "reporter",
         text, on: day }] }] }));
     return Promise.resolve({ key, caseId: id });
@@ -174,7 +187,7 @@ export class DemoWhistlePort implements WhistlePort {
     return Promise.resolve(c === undefined ? null : view(c));
   }
 
-  list() { return Promise.resolve(whistleStore.get().cases); }
+  list() { return Promise.resolve(whistleStore.get().cases.map(publicCase)); }
 
   respond(caseId: string, text: string, as: Speaker, day: string) {
     const done = patchCase(caseId, (c) => ({ ...c, status: "open",
