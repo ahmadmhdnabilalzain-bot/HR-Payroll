@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   UAEPASS_INITIAL, linkPerson, maskedEmiratesId, normaliseEmiratesId,
-  reduceUaePass, type UaePassState,
+  reduceUaePass, uaePassAudit, type UaePassState,
 } from "../../src/shell/uaepass-state";
-import { uaepassStrings } from "../../src/shell/uaepass-strings";
+import { en } from "../../src/i18n/en";
+import { ar } from "../../src/i18n/ar";
 import { readWeb } from "../helpers/files";
 
 const ON: UaePassState = { ...UAEPASS_INITIAL, enabled: true };
 const DAY = "2026-12-01";
-const H1 = "hash-of-first-id";
-const H2 = "hash-of-second-id";
+const H1 = "784-****-*******-1";
+const H2 = "784-****-*******-2";
 
 describe("UAE Pass switch", () => {
   it("is off by default", () => {
@@ -17,70 +18,89 @@ describe("UAE Pass switch", () => {
     expect(UAEPASS_INITIAL.links).toEqual([]);
   });
 
-  it("turns on and records an audit entry", () => {
+  it("turns on", () => {
     const s = reduceUaePass(UAEPASS_INITIAL,
-      { type: "set-enabled", enabled: true, on: DAY });
+      { type: "uaepass-switch", enabled: true });
     expect(s.enabled).toBe(true);
-    expect(s.audit).toEqual([{ action: "uaepass.switched", personId: null,
-      enabled: true, on: DAY }]);
   });
 
-  it("does not change or audit when set to its current value", () => {
+  it("does not change when set to its current value", () => {
     const s = reduceUaePass(UAEPASS_INITIAL,
-      { type: "set-enabled", enabled: false, on: DAY });
+      { type: "uaepass-switch", enabled: false });
     expect(s).toBe(UAEPASS_INITIAL);
   });
 
   it("does not mutate the state it was given", () => {
     const before = JSON.stringify(UAEPASS_INITIAL);
     reduceUaePass(UAEPASS_INITIAL,
-      { type: "set-enabled", enabled: true, on: DAY });
+      { type: "uaepass-switch", enabled: true });
     expect(JSON.stringify(UAEPASS_INITIAL)).toBe(before);
+  });
+
+  it("writes an audit line for the switch, naming no ID", () => {
+    const line = uaePassAudit({ type: "uaepass-switch", enabled: true },
+      fakeCtx("Lina"));
+    expect(line?.action).toBe("auth.uaepass-switch");
+    expect(line?.summary).toBe("Lina switched on UAE Pass sign-in (demo " +
+      "connector).");
   });
 });
 
+/** An audit context that keeps what the page would write. */
+function fakeCtx(who: string) {
+  return { s: {} as never, d: {} as never, who,
+    make: (action: string, area: string, subject: object, summary: string) =>
+      ({ action, area, subject, summary, actorId: "x", on: DAY }) as never };
+}
+
 describe("linking a demo person", () => {
   it("refuses every link while the switch is off", () => {
-    expect(linkPerson(UAEPASS_INITIAL, "p-ali", H1, DAY))
+    expect(linkPerson(UAEPASS_INITIAL, "p-ali", H1))
       .toEqual({ ok: false, code: "UAEPASS_DISABLED" });
   });
 
-  it("links a person and audits it", () => {
-    const r = linkPerson(ON, "p-ali", H1, DAY);
+  it("links a person by the masked ID only", () => {
+    const r = linkPerson(ON, "p-ali", H1);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.state.links).toEqual([{ personId: "p-ali", hash: H1 }]);
-    expect(r.state.audit).toEqual([{ action: "uaepass.linked",
-      personId: "p-ali", enabled: null, on: DAY }]);
+    expect(r.state.links).toEqual([{ personId: "p-ali", maskedId: H1 }]);
+    expect(JSON.stringify(r.state)).not.toMatch(/\d{15}/);
+  });
+
+  it("writes an audit line for the link, naming no ID", () => {
+    const line = uaePassAudit({ type: "uaepass-link", personId: "p-ali",
+      maskedId: H1 }, fakeCtx("Lina"));
+    expect(line?.action).toBe("auth.uaepass-linked");
+    expect(line?.summary).not.toContain("784");
   });
 
   it("accepts the same ID again for the same person", () => {
-    const first = linkPerson(ON, "p-ali", H1, DAY);
+    const first = linkPerson(ON, "p-ali", H1);
     if (!first.ok) throw new Error("link failed");
-    const again = linkPerson(first.state, "p-ali", H1, DAY);
+    const again = linkPerson(first.state, "p-ali", H1);
     expect(again.ok).toBe(true);
     if (again.ok) expect(again.state.links).toHaveLength(1);
   });
 
   it("refuses to relink a person to a different identity", () => {
-    const first = linkPerson(ON, "p-ali", H1, DAY);
+    const first = linkPerson(ON, "p-ali", H1);
     if (!first.ok) throw new Error("link failed");
-    expect(linkPerson(first.state, "p-ali", H2, DAY))
+    expect(linkPerson(first.state, "p-ali", H2))
       .toEqual({ ok: false, code: "UAEPASS_ALREADY_LINKED" });
   });
 
   it("refuses an ID already held by another person", () => {
-    const first = linkPerson(ON, "p-ali", H1, DAY);
+    const first = linkPerson(ON, "p-ali", H1);
     if (!first.ok) throw new Error("link failed");
-    expect(linkPerson(first.state, "p-bob", H1, DAY))
+    expect(linkPerson(first.state, "p-bob", H1))
       .toEqual({ ok: false, code: "UAEPASS_ID_IN_USE" });
   });
 
   it("leaves state unchanged on refusal through the reducer", () => {
-    const first = linkPerson(ON, "p-ali", H1, DAY);
+    const first = linkPerson(ON, "p-ali", H1);
     if (!first.ok) throw new Error("link failed");
     expect(reduceUaePass(first.state,
-      { type: "link", personId: "p-ali", hash: H2, on: DAY }))
+      { type: "uaepass-link", personId: "p-ali", maskedId: H2 }))
       .toBe(first.state);
   });
 });
@@ -110,28 +130,29 @@ describe("Emirates ID input", () => {
 });
 
 describe("UAE Pass words", () => {
-  const en = uaepassStrings.en;
-  const ar = uaepassStrings.ar;
+  const words = en.secUaePass;
+  const arWords = ar.secUaePass;
 
   it("has identical keys in English and Arabic", () => {
-    expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort());
+    expect(Object.keys(arWords).sort()).toEqual(Object.keys(words).sort());
   });
 
   it("has no empty words", () => {
-    for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(en[key].trim()).not.toBe("");
-      expect(ar[key].trim()).not.toBe("");
+    for (const key of Object.keys(words) as (keyof typeof words)[]) {
+      expect(words[key].trim()).not.toBe("");
+      expect(arWords[key].trim()).not.toBe("");
     }
   });
 
   it("names the button exactly, with Demo connector", () => {
-    expect(en.buttonLabel)
+    expect(words.buttonLabel)
       .toBe("Sign in with UAE Pass (Demo connector)");
-    expect(en.demoNote).toContain("Demo connector");
+    expect(words.demoNote).toContain("Demo connector");
   });
 
   it("uses none of the banned words", () => {
-    const all = [...Object.values(en), ...Object.values(ar)].join(" ");
+    const all = [...Object.values(words), ...Object.values(arWords)]
+      .join(" ");
     expect(all.toLowerCase()).not.toContain("approved");
   });
 

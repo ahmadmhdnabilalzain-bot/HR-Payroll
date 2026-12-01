@@ -412,6 +412,19 @@ export const errors = {
     "them. Reload and try again.",
   PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
   PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
+  IP_NOT_ALLOWED: "Sign-in is only allowed from the company's networks. " +
+    "This address is not on the list IT has set.",
+  IP_LOCKOUT: "Save is blocked. Saving this list would stop your own " +
+    "address from signing in. Add a network that holds it first.",
+  IP_BAD_CIDR: "Use an address and a size, like 10.20.0.0/24. Bits after " +
+    "the size must be zero.",
+  SMS_CODE_WRONG: "That code is not right. Try again.",
+  SMS_CODE_EXPIRED: "This code has expired. Send a new one.",
+  SMS_CODE_LOCKED: "Too many tries. Send a new code to start again.",
+  SMS_CODE_RESEND_SOON: "Wait a moment before sending another code.",
+  SMS_SIGNIN_OFF: "Mobile-code sign-in is not available here.",
+  SMS_SIGNIN_NO_PHONE: "No sign-in phone is stored for this person, so a " +
+    "code cannot be sent.",
 } satisfies EnNamespace;
 
 declare module "../types" {

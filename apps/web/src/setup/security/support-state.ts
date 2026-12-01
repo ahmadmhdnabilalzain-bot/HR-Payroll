@@ -9,46 +9,37 @@ import { supportMayOpen, type SupportRouteMap }
   from "../../../../../packages/api/src/security/support-guard";
 import { grantSeat, revokeSeat, type SeatRequest }
   from "../../../../../packages/api/src/security/support-seat";
-import type { Stamp } from "../access/state";
+import type { AuditCtx } from "../../kernel/define";
+import type { AuditAddition } from "../../demo/audit-state";
 
 /**
  * The support seats granted by IT or HR, and what support tried to open
- * (security review, B1). A pure reducer: the page passes `now` (the
- * demo clock) in each action, so the reducer never reads the real time.
- * Every grant, revoke and visit leaves an audit entry, and the entries
- * hold codes, not words, so each locale words them on the screen.
+ * (security review, B1). Two slices of the demo store: `supportSeats`
+ * (the seats, and the reason each was given) and `supportLog` (every
+ * visit, opened or refused). Pure: the page passes `now` (the demo
+ * clock) in each action, so the reducers never read the real time.
+ * Each change is written to the audit trail by supportAudit below.
  */
 
-export type SupportAuditKind = "grant" | "revoke" | "opened" | "refused";
-
-export interface SupportAuditEntry {
-  id: string;
-  kind: SupportAuditKind;
-  seatId: string;
-  /** Set for a visit: the scope and route support tried. */
-  scope: SupportScope | null;
-  route: string | null;
-  /** Set for a grant: the reason the IT or HR person gave. */
-  note: string | null;
-  stamp: Stamp;
+/** Seats and the reason given for each, keyed by seat id. */
+export interface SupportSeatsSlice {
+  supportSeats: readonly SupportSeat[];
+  supportReasons: Readonly<Record<string, string>>;
 }
 
-export interface SupportSlice {
-  seats: readonly SupportSeat[];
-  /** Every attempt by support, opened or refused, oldest first. */
-  visits: readonly SupportAccessLogEntry[];
-  audit: readonly SupportAuditEntry[];
-  /** Counter for ids, made in the reducer so StrictMode stays sound. */
-  nextId: number;
+/** Every attempt by support, opened or refused, oldest first. */
+export interface SupportLogSlice {
+  supportLog: readonly SupportAccessLogEntry[];
 }
 
-export type SupportAction =
+export type SupportSeatAction =
   | { type: "support-grant";
     request: Omit<SeatRequest, "id" | "grantedBy">;
-    grantedBy: string; now: number; stamp: Stamp }
-  | { type: "support-revoke"; id: string; now: number; stamp: Stamp }
-  | { type: "support-visit"; seatId: string; scope: SupportScope;
-    route: string; now: number; stamp: Stamp };
+    grantedBy: string; now: number }
+  | { type: "support-revoke"; id: string; now: number };
+
+export type SupportVisitAction = { type: "support-visit"; seatId: string;
+  scope: SupportScope; route: string; now: number };
 
 /**
  * The routes support may open in the demo, each with the one scope that
@@ -61,43 +52,73 @@ export const SUPPORT_ROUTES: SupportRouteMap = {
 };
 
 /** Default: no seats, so the support vendor sees nothing. */
-export const SUPPORT_INITIAL: SupportSlice = { seats: [], visits: [],
-  audit: [], nextId: 1 };
+export const SUPPORT_SEATS_INITIAL: SupportSeatsSlice = {
+  supportSeats: [], supportReasons: {},
+};
+export const SUPPORT_LOG_INITIAL: SupportLogSlice = { supportLog: [] };
 
-export function reduceSupport<S extends SupportSlice>(s: S,
-  a: SupportAction): S {
+/** The seat id for the next grant: one more than the seats held. */
+const nextSeatId = (s: SupportSeatsSlice): string =>
+  `sup-${s.supportSeats.length + 1}`;
+
+export function reduceSupportSeats<S extends SupportSeatsSlice>(s: S,
+  a: SupportSeatAction): S {
   switch (a.type) {
     case "support-grant": {
-      const id = `sup-${s.nextId}`;
+      const id = nextSeatId(s);
       const r = grantSeat({ ...a.request, id, grantedBy: a.grantedBy },
         a.now);
-      // The page checks the grant first and shows the problem; a refused
-      // grant changes nothing here either.
+      // A refused grant changes nothing; the page shows the problem first.
       if (!r.ok) return s;
-      return { ...s, seats: [...s.seats, r.seat],
-        audit: [...s.audit, { id: `sup-aud-${s.nextId + 1}`, kind: "grant",
-          seatId: id, scope: null, route: null, note: a.request.reason,
-          stamp: a.stamp }],
-        nextId: s.nextId + 2 };
+      return { ...s, supportSeats: [...s.supportSeats, r.seat],
+        supportReasons: { ...s.supportReasons, [id]: a.request.reason } };
     }
     case "support-revoke": {
-      const seat = s.seats.find((x) => x.id === a.id);
+      const seat = s.supportSeats.find((x) => x.id === a.id);
       if (seat === undefined || seat.revokedAt !== null) return s;
-      return { ...s, seats: s.seats.map((x) => x.id === a.id
-        ? revokeSeat(x, a.now) : x),
-      audit: [...s.audit, { id: `sup-aud-${s.nextId}`, kind: "revoke",
-        seatId: a.id, scope: null, route: null, note: null,
-        stamp: a.stamp }],
-      nextId: s.nextId + 1 };
+      return { ...s, supportSeats: s.supportSeats.map((x) => x.id === a.id
+        ? revokeSeat(x, a.now) : x) };
     }
-    case "support-visit": {
-      const d = supportMayOpen(s.seats, a.seatId, a.scope, a.route, a.now,
-        SUPPORT_ROUTES);
-      return { ...s, visits: [...s.visits, d.entry],
-        audit: [...s.audit, { id: `sup-aud-${s.nextId}`,
-          kind: d.allowed ? "opened" : "refused", seatId: a.seatId,
-          scope: a.scope, route: a.route, note: null, stamp: a.stamp }],
-        nextId: s.nextId + 1 };
+  }
+}
+
+export function reduceSupportLog<S extends SupportSeatsSlice & SupportLogSlice>
+  (s: S, a: SupportVisitAction): S {
+  const d = supportMayOpen(s.supportSeats, a.seatId, a.scope, a.route,
+    a.now, SUPPORT_ROUTES);
+  return { ...s, supportLog: [...s.supportLog, d.entry] };
+}
+
+/** Whether a visit would open, for the audit line (pure, as the reducer). */
+export function visitOpens(s: SupportSeatsSlice, a: SupportVisitAction)
+  : boolean {
+  return supportMayOpen(s.supportSeats, a.seatId, a.scope, a.route, a.now,
+    SUPPORT_ROUTES).allowed;
+}
+
+/**
+ * One audit line per grant, revoke and visit. The grant line names the
+ * scopes and the dates, never the reason (the seat keeps that).
+ */
+export function supportAudit(a: SupportSeatAction | SupportVisitAction,
+  c: AuditCtx): AuditAddition | null {
+  const subject = { kind: "support-seat", id: "support",
+    label: "Support access" };
+  switch (a.type) {
+    case "support-grant": {
+      const from = a.request.fromIso.slice(0, 10);
+      const to = a.request.toIso.slice(0, 10);
+      return c.make("access.support-seat-granted", "access", subject,
+        `${c.who} granted support access (${a.request.scopes.join(", ")})` +
+        ` from ${from} to ${to}.`);
     }
+    case "support-revoke":
+      return c.make("access.support-seat-revoked", "access", subject,
+        `${c.who} revoked a support seat.`);
+    case "support-visit":
+      return c.make(visitOpens(c.s, a) ? "access.support-opened"
+        : "access.support-refused", "access", subject,
+      `Support ${visitOpens(c.s, a) ? "opened" : "was refused"} ` +
+        `${a.route} on seat ${a.seatId}.`);
   }
 }

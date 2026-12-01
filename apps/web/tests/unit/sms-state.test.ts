@@ -10,12 +10,15 @@ import {
   smsReducer,
   type SmsState,
 } from "../../src/shell/sms-state";
-import { smsText, SMS_STRINGS } from "../../src/shell/sms-strings";
+import { en } from "../../src/i18n/en";
+import { ar } from "../../src/i18n/ar";
+import { createT } from "../../src/i18n/t";
 import {
-  demoCheck,
+  checkDemoCode,
   demoCode,
   demoLastCode,
-  demoSend,
+  newDemoCode,
+  type DemoCode,
 } from "../../src/shell/sms-demo";
 
 const sentState = (over: Partial<SmsState> = {}): SmsState => ({
@@ -159,36 +162,37 @@ describe("demo code service", () => {
   });
 
   it("locks after five wrong codes and never shows the code then", () => {
-    demoSend("+971 50 *** 0999", "d1", "424242");
-    let last = { outcome: "none", attemptsLeft: 0 } as ReturnType<
-      typeof demoCheck>;
+    let p: DemoCode | null = newDemoCode("d1", "424242");
+    let last = { outcome: "none", attemptsLeft: 0, next: p } as ReturnType<
+      typeof checkDemoCode>;
     for (let i = 0; i < SMS_MAX_ATTEMPTS; i++) {
-      last = demoCheck("+971 50 *** 0999", "d1", "000000");
+      last = checkDemoCode(p, "d1", "000000");
+      p = last.next;
     }
     expect(last.outcome).toBe("locked");
-    expect(demoCheck("+971 50 *** 0999", "d1", "424242").outcome)
-      .toBe("locked");
+    expect(checkDemoCode(p, "d1", "424242").outcome).toBe("locked");
   });
 
   it("a right code is accepted once and then spent", () => {
-    demoSend("+971 50 *** 0998", "d2", "123123");
-    expect(demoLastCode("+971 50 *** 0998")).toBe("123123");
-    expect(demoCheck("+971 50 *** 0998", "d2", "123123").outcome).toBe("ok");
-    expect(demoCheck("+971 50 *** 0998", "d2", "123123").outcome)
-      .toBe("none");
-    expect(demoLastCode("+971 50 *** 0998")).toBeNull();
+    const sent = newDemoCode("d2", "123123");
+    expect(demoLastCode(sent)).toBe("123123");
+    const first = checkDemoCode(sent, "d2", "123123");
+    expect(first.outcome).toBe("ok");
+    expect(checkDemoCode(first.next, "d2", "123123").outcome).toBe("none");
+    expect(demoLastCode(first.next)).toBeNull();
   });
 });
 
 describe("strings and audit lines", () => {
   it("has the same keys in English and Arabic", () => {
-    expect(Object.keys(SMS_STRINGS.ar).sort())
-      .toEqual(Object.keys(SMS_STRINGS.en).sort());
+    expect(Object.keys(ar.secSignCode).sort())
+      .toEqual(Object.keys(en.secSignCode).sort());
   });
 
   it("fills the slots, and never uses the word approved", () => {
-    expect(smsText("en", "sms.digit", { n: 3 })).toBe("Digit 3 of six");
-    const all = Object.values(SMS_STRINGS.en).join(" ").toLowerCase();
+    expect(createT("en")("secSignCode.digit", { n: 3 }))
+      .toBe("Digit 3 of six");
+    const all = Object.values(en.secSignCode).join(" ").toLowerCase();
     expect(all).not.toContain("approved");
   });
 

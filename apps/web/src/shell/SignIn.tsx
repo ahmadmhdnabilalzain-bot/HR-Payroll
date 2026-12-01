@@ -11,7 +11,6 @@ import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { ROLE_KEY, ROLES } from "./RoleMenu";
 import { SmsCodeStep } from "./SmsCodeStep";
-import { useSmsEnabled } from "./sms-settings";
 import { UaePassSignIn } from "./UaePassSignIn";
 import { Wordmark } from "./Wordmark";
 import s from "./SignIn.module.css";
@@ -27,11 +26,11 @@ const atHome = (hash: string): boolean => /^(#\/?(home\/?)?)?$/.test(hash);
  */
 export function SignIn(p: { onSignedIn(role: Role): void }) {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
+  const { data, state, dispatch } = useDemo();
   const signIn = useSignIn();
   const link = useRef(!atHome(location.hash));
   // The mobile-code step: only when the company switch is on.
-  const smsOn = useSmsEnabled();
+  const smsOn = state.signInCode.enabled;
   const [pending, setPending] = useState<SignedIn | null>(null);
   const finish = (who: SignedIn): void => {
     signIn(who);
@@ -39,6 +38,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   };
   const pick = (who: SignedIn) => (): void => {
     if (smsOn) {
+      dispatch({ type: "signin-code-reset" });
       setPending(who);
       return;
     }

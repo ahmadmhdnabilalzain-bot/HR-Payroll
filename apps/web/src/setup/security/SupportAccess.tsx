@@ -1,32 +1,26 @@
-import { useReducer, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import type { SupportScope, SupportSeat, SupportSeatStatus }
   from "@payroll/contract";
 import { grantSeat, statusOf, type GrantProblem }
   from "../../../../../packages/api/src/security/support-seat";
 import { useDemo } from "../../demo/state";
+import type { EnCatalog } from "../../i18n/en";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { stampNow } from "../../signoff/helpers";
 import a from "../../reports/inspection/audit.module.css";
 import b from "../../ui/button.module.css";
 import { KeyValues, RecordTabs, Sheet } from "../../ui/templates";
-import { Status, stampText, useActor, type Tone } from "../access/ui";
-import type { Stamp } from "../access/state";
-import { fill, supportStrings, type SupportKey } from "./support-strings";
-import {
-  reduceSupport,
-  SUPPORT_INITIAL,
-  type SupportAction,
-  type SupportAuditKind,
-  type SupportSlice,
-} from "./support-state";
+import { Status, useActor, type Tone } from "../access/ui";
+
+type SupportKey = keyof EnCatalog["secSupport"];
 
 /**
  * S-support (security review, B1): IT or HR grant the bank's support
  * vendor a time-boxed seat, see its status, revoke it, and read what
- * support opened and what was refused. The seats live in this page
- * (a reducer), not in the demo store, so the default demo is unchanged.
+ * support opened and what was refused. The seats and the log live in
+ * the demo store (slices supportSeats and supportLog); this page reads
+ * them and dispatches. Every change is audited (support-state.ts).
  */
-
 
 const SCOPE_KEY: Record<SupportScope, SupportKey> = {
   "reports-read": "scopeReportsRead",
@@ -46,11 +40,6 @@ const TONE: Record<SupportSeatStatus, Tone> = {
 const ROUTE_KEY: Record<string, SupportKey> = {
   "reports.audit": "routeReports", "helpdesk.tickets": "routeHelpdesk",
   "setup.company": "routeSetup", "pay.run": "routePay",
-};
-
-const AUDIT_KEY: Record<SupportAuditKind, SupportKey> = {
-  grant: "auditGrant", revoke: "auditRevoke", opened: "auditOpened",
-  refused: "auditRefused",
 };
 
 /** Trial visits: stand-ins for the vendor's own sign-in (demo only). */
@@ -91,11 +80,8 @@ const uaeStamp = (ms: number): string =>
 const addDays = (day: string, n: number): string =>
   UTC_DAY.format(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000);
 
-const reduceAction = (s: SupportSlice, act: SupportAction): SupportSlice =>
-  reduceSupport(s, act);
-
 function GrantSheet(p: { now: number; asOf: string; t: T; open: boolean;
-  onGrant(req: { scopes: string[]; fromIso: string; toIso: string;
+  onGrant(req: { scopes: SupportScope[]; fromIso: string; toIso: string;
     reason: string }): void; onClose(): void }) {
   const { t } = p;
   const [scopes, setScopes] = useState<SupportScope[]>(["reports-read"]);
@@ -186,29 +172,24 @@ function SeatCard(p: { seat: SupportSeat; now: number; t: T;
 
 /** S-support: grant, watch and revoke the vendor's support seats. */
 export function SupportAccess() {
-  const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { data, state, dispatch } = useDemo();
+  const { t: tr } = useLocale();
   const actor = useActor();
-  const [sup, send] = useReducer(reduceAction, SUPPORT_INITIAL);
   const [sheet, setSheet] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const S = supportStrings[lang === "ar" ? "ar" : "en"];
-  const t: T = (k, vars = {}) => fill(S[k], vars);
+  const t: T = (k, vars) => tr(`secSupport.${k}`, vars);
   // The demo clock: the demo's day, from 09:30 (signoff/helpers).
   const now = Date.parse(stampNow(data));
   const asOf = data.payCalendar().asOf;
   const canGrant = state.role === "hr" || state.role === "it";
-  const stamp = (): Stamp => ({ by: t("bySupport"),
-    role: t("roleSupport"), on: asOf });
-  const active = sup.seats.filter((x) => statusOf(x, now) === "active")
-    .length;
-  const scheduled = sup.seats.filter((x) => statusOf(x, now) ===
+  const seats = state.supportSeats;
+  const visits = state.supportLog;
+  const active = seats.filter((x) => statusOf(x, now) === "active").length;
+  const scheduled = seats.filter((x) => statusOf(x, now) ===
     "scheduled").length;
   const grantNote = (id: string): string | null =>
-    sup.audit.find((x) => x.kind === "grant" && x.seatId === id)?.note
-      ?? null;
-  const visits = sup.visits;
-  const lastSeat = sup.seats.at(-1)?.id ?? "";
+    state.supportReasons[id] ?? null;
+  const lastSeat = seats.at(-1)?.id ?? "";
 
   return (
     <>
@@ -229,14 +210,13 @@ export function SupportAccess() {
             <div className={a.stack}>
               {notice !== null && <p className={a.sub} role="status">
                 {notice}</p>}
-              {sup.seats.length === 0 ? (
+              {seats.length === 0 ? (
                 <p className={a.empty}>{t("noSeats")}</p>
-              ) : sup.seats.map((seat) => (
+              ) : seats.map((seat) => (
                 <SeatCard key={seat.id} seat={seat} now={now} t={t}
                   reason={grantNote(seat.id)} canRevoke={canGrant}
                   onRevoke={() => {
-                    send({ type: "support-revoke", id: seat.id, now,
-                      stamp: actor.stamp() });
+                    dispatch({ type: "support-revoke", id: seat.id, now });
                     setNotice(t("revoked"));
                   }} />
               ))}
@@ -252,9 +232,9 @@ export function SupportAccess() {
                   {TRIALS.map((x) => (
                     <button key={x.key} type="button"
                       className={`${b.btn} ${b.secondary} ${a.tap}`}
-                      onClick={() => send({ type: "support-visit",
+                      onClick={() => dispatch({ type: "support-visit",
                         seatId: lastSeat, scope: x.scope, route: x.route,
-                        now, stamp: stamp() })}>{t(x.key)}</button>
+                        now })}>{t(x.key)}</button>
                   ))}
                 </div>
               </section>
@@ -269,7 +249,7 @@ export function SupportAccess() {
                           ? v.route : t(ROUTE_KEY[v.route] as SupportKey)}
                         </span>
                         <small className={a.sub}>
-                          {t(`code_${v.reason}`)}</small>
+                          {t(`code_${v.reason}` as SupportKey)}</small>
                       </span>
                       <span className={a.end}>
                         {v.outcome === "opened" ? t("logOpened")
@@ -280,15 +260,6 @@ export function SupportAccess() {
                   ))}
                 </ul>
               )}
-              <h2 className={a.sectionTitle}>{t("auditTitle")}</h2>
-              <ul className={a.panel}>
-                {[...sup.audit].reverse().map((x) => (
-                  <li key={x.id} className={a.row}>
-                    <span className={a.main}>{t(AUDIT_KEY[x.kind])}</span>
-                    <span className={a.end}>{stampText(x.stamp)}</span>
-                  </li>
-                ))}
-              </ul>
             </section>
           ) },
         ]} />
@@ -296,8 +267,8 @@ export function SupportAccess() {
         <GrantSheet now={now} asOf={asOf} t={t} open
           onClose={() => setSheet(false)}
           onGrant={(req) => {
-            send({ type: "support-grant", request: req,
-              grantedBy: actor.name, now, stamp: actor.stamp() });
+            dispatch({ type: "support-grant", request: req,
+              grantedBy: actor.name, now });
             setNotice(t("granted", { from: req.fromIso.slice(0, 10),
               to: req.toIso.slice(0, 10) }));
           }} />

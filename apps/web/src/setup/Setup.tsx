@@ -19,6 +19,7 @@ import { SetupStructure } from "./structure/SetupStructure";
 import { SetupHome } from "./home/SetupHome";
 import { SmsCodeSetup } from "./security/SmsCodeSetup";
 import { SupportAccess } from "./security/SupportAccess";
+import { UaePassSetup } from "./security/UaePassSetup";
 import { Templates } from "./signing/Templates";
 import { WhoSigns } from "./signing/WhoSigns";
 import { seatOf } from "../nav/seats";
@@ -69,6 +70,11 @@ function SetupArea(p: ViewProps) {
   if (p.rest[0] === "security" && p.rest[1] === "support") {
     return <SupportAccess />;
   }
+  if (p.rest[0] === "security" && p.rest[1] === "uae-pass") {
+    return <UaePassSetup />;
+  }
+  // `#/setup/security/sign-in-code`; the bare `#/setup/security` keeps
+  // working and shows the same page.
   if (p.rest[0] === "security") return <SmsCodeSetup />;
   if (p.rest[0] === "pro") return <SetupPro />;
   if (p.rest[0] === "more") return <SetupMore {...p} />;

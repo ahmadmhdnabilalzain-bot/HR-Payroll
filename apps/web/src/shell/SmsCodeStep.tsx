@@ -1,34 +1,26 @@
-import {
-  useEffect,
-  useReducer,
-  useRef,
-  type ChangeEvent,
-  type ClipboardEvent,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, type ChangeEvent, type ClipboardEvent,
+  type KeyboardEvent } from "react";
+import type { EnCatalog } from "../i18n/en";
 import { useLocale } from "../i18n/LocaleProvider";
+import { useDemo } from "../demo/state";
 import { buttonClass } from "../ui/Button";
 import {
-  DEMO_EXPIRES_SECONDS,
   DEMO_PHONE,
-  DEMO_RESEND_SECONDS,
-  demoCheck,
+  checkDemoCode,
   demoCode,
   demoLastCode,
-  demoSend,
   type DemoCheck,
 } from "./sms-demo";
-import { smsText } from "./sms-strings";
 import {
   canCheck,
   canSend,
   enteredCode,
-  initialSms,
   isTicking,
-  smsReducer,
   SMS_DIGITS,
 } from "./sms-state";
 import s from "./SmsCodeStep.module.css";
+
+type Key = keyof EnCatalog["secSignCode"];
 
 /** A uniform number in [0, 1) from the browser's secure source. */
 const randomUnit = (): number =>
@@ -42,23 +34,28 @@ const outcomeOf = (r: DemoCheck): "ok" | "wrong" | "locked" | "expired" =>
 
 /**
  * The second sign-in step, shown only when the company switch is on.
- * Send a code, type it into six boxes, check it. Demo only: the code is
- * shown in the "Demo SMS connector" panel, never sent anywhere.
+ * Send a code, type it into six boxes, check it. The step and the code
+ * live in the demo store (signInCode); this page reads and sends only.
+ * Demo only: the code is shown in the "Demo SMS connector" panel, never
+ * sent anywhere.
  */
 export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
-  const { lang } = useLocale();
-  const say = (key: Parameters<typeof smsText>[1],
-    vars?: Record<string, string | number>) => smsText(lang, key, vars);
-  const [st, dispatch] = useReducer(smsReducer, initialSms);
+  const { t } = useLocale();
+  const say = (key: Key, vars?: Record<string, string | number>) =>
+    t(`secSignCode.${key}`, vars);
+  const { state, dispatch } = useDemo();
+  const sc = state.signInCode;
+  const st = sc.step;
   const boxes = useRef<(HTMLInputElement | null)[]>([]);
   const done = useRef(false);
   const ticking = isTicking(st);
 
   useEffect(() => {
     if (!ticking) return;
-    const id = setInterval(() => dispatch({ type: "tick" }), 1000);
+    const id = setInterval(() => dispatch({ type: "signin-code-tick" }),
+      1000);
     return () => clearInterval(id);
-  }, [ticking]);
+  }, [ticking, dispatch]);
 
   useEffect(() => {
     if (st.phase !== "passed" || done.current) return;
@@ -67,26 +64,21 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
   }, [st.phase, p]);
 
   const send = () => {
-    dispatch({ type: "send" });
     if (!canSend(st)) return;
-    const challengeId = newId();
-    demoSend(DEMO_PHONE, challengeId, demoCode(randomUnit));
-    dispatch({ type: "sent", challengeId, sentTo: DEMO_PHONE,
-      resendAfterSeconds: DEMO_RESEND_SECONDS,
-      expiresInSeconds: DEMO_EXPIRES_SECONDS });
+    dispatch({ type: "signin-code-send", challengeId: newId(),
+      code: demoCode(randomUnit), sentTo: DEMO_PHONE });
     boxes.current[0]?.focus();
   };
 
   const check = () => {
     if (!canCheck(st)) return;
-    dispatch({ type: "check" });
-    const r = demoCheck(DEMO_PHONE, st.challengeId ?? "", enteredCode(st));
-    dispatch({ type: "checked", outcome: outcomeOf(r.outcome),
-      attemptsLeft: r.attemptsLeft });
+    const r = checkDemoCode(sc.code, st.challengeId ?? "", enteredCode(st));
+    dispatch({ type: "signin-code-checked", outcome: outcomeOf(r.outcome),
+      attemptsLeft: r.attemptsLeft, code: r.next });
   };
 
   const typeAt = (i: number) => (e: ChangeEvent<HTMLInputElement>) => {
-    dispatch({ type: "digit", index: i, value: e.target.value });
+    dispatch({ type: "signin-code-digit", index: i, value: e.target.value });
     if (/\d/.test(e.target.value) && i < SMS_DIGITS - 1) {
       boxes.current[i + 1]?.focus();
     }
@@ -108,39 +100,39 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
     if (digits.length === 0) return;
     e.preventDefault();
     [...digits].forEach((value, index) =>
-      dispatch({ type: "digit", index, value }));
+      dispatch({ type: "signin-code-digit", index, value }));
     boxes.current[Math.min(digits.length, SMS_DIGITS) - 1]?.focus();
   };
 
-  const sendLabel = st.phase === "idle" ? say("sms.send")
-    : st.resendIn > 0 ? say("sms.resendIn", { s: st.resendIn })
-      : say("sms.resend");
+  const sendLabel = st.phase === "idle" ? say("send")
+    : st.resendIn > 0 ? say("resendIn", { s: st.resendIn })
+      : say("resend");
   const feedback = st.error === null ? "" : st.error === "wrong"
-    ? say("sms.wrong", { left: st.attemptsLeft })
-    : st.error === "expired" ? say("sms.expired")
-      : st.error === "locked" ? say("sms.locked")
-        : st.error === "resend-soon" ? say("sms.resendSoon")
-          : say("sms.sendFailed");
-  const code = st.sentTo === null ? null : demoLastCode(DEMO_PHONE);
+    ? say("wrong", { left: st.attemptsLeft })
+    : st.error === "expired" ? say("expired")
+      : st.error === "locked" ? say("locked")
+        : st.error === "resend-soon" ? say("resendSoon")
+          : say("sendFailed");
+  const code = st.sentTo === null ? null : demoLastCode(sc.code);
   const live = st.phase === "sent" && !st.spent;
 
   return (
     <section aria-labelledby="sms-step-title" className={s.step}>
       <h2 id="sms-step-title" className={s.title}>
-        {say("sms.stepTitle")}</h2>
-      <p className={s.lede}>{say("sms.stepLede")}</p>
+        {say("stepTitle")}</h2>
+      <p className={s.lede}>{say("stepLede")}</p>
       <div className={s.row}>
         <button type="button" className={buttonClass("secondary")}
           disabled={!canSend(st)} onClick={send}>{sendLabel}</button>
         {st.sentTo !== null && (
-          <p className={s.muted}>{say("sms.sentTo", { to: st.sentTo })}</p>)}
+          <p className={s.muted}>{say("sentTo", { to: st.sentTo })}</p>)}
       </div>
-      <div role="group" aria-label={say("sms.stepTitle")} className={s.boxes}>
+      <div role="group" aria-label={say("stepTitle")} className={s.boxes}>
         {st.digits.map((d, i) => (
           <input key={i} ref={(el) => { boxes.current[i] = el; }}
             className={s.box} inputMode="numeric" type="text"
             autoComplete={i === 0 ? "one-time-code" : "off"}
-            aria-label={say("sms.digit", { n: i + 1 })} value={d}
+            aria-label={say("digit", { n: i + 1 })} value={d}
             disabled={!live} onChange={typeAt(i)} onKeyDown={keyAt(i)}
             onPaste={pasteAt} />
         ))}
@@ -150,18 +142,18 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
       <div className={s.row}>
         <button type="button" className={buttonClass("primary")}
           disabled={!canCheck(st)} onClick={check}>
-          {say("sms.check")}</button>
+          {say("check")}</button>
         <button type="button" className={buttonClass("quiet")}
-          onClick={p.onBack}>{say("sms.back")}</button>
+          onClick={p.onBack}>{say("back")}</button>
       </div>
       {st.sentTo !== null && (
         <aside aria-labelledby="sms-demo-head" className={s.demo}
           data-demo="">
           <h3 id="sms-demo-head" className={s.demoHead}>
-            {say("sms.demoHead")}</h3>
-          <p className={s.muted}>{say("sms.demoNote")}</p>
+            {say("demoHead")}</h3>
+          <p className={s.muted}>{say("demoNote")}</p>
           {code !== null && (
-            <p className={s.code}>{say("sms.demoCode", { to: DEMO_PHONE,
+            <p className={s.code}>{say("demoCode", { to: DEMO_PHONE,
               code })}</p>)}
         </aside>
       )}
