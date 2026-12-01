@@ -1,0 +1,32 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; color: #14171f; font-size: 8.3pt; line-height: 1.34; }
+body { margin: 0; }
+.page { width: 210mm; height: 297mm; padding: 13mm 14mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.top { display: flex; justify-content: space-between; font-size: 7pt; color: #5b6270; border-bottom: 0.6pt solid #c5cad3; padding-bottom: 1.6mm; margin-bottom: 4mm; letter-spacing: .02em; }
+.foot { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 6.8pt; color: #5b6270; border-top: 0.6pt solid #c5cad3; padding-top: 1.4mm; }
+h1 { font-size: 21pt; line-height: 1.12; margin: 0 0 2mm; color: #0f2a4a; letter-spacing: -0.01em; }
+.sub { font-size: 10.5pt; color: #34405a; margin: 0 0 4mm; }
+h2 { font-size: 11.5pt; margin: 4.2mm 0 1.6mm; color: #0f2a4a; border-bottom: 1.2pt solid #0f2a4a; padding-bottom: 0.8mm; }
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 9.2pt; margin: 3mm 0 1mm; color: #0f2a4a; }
+p { margin: 0 0 1.8mm; }
+ul { margin: 0 0 2mm 4.2mm; padding: 0; }
+li { margin: 0 0 0.9mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.2mm 0 2mm; table-layout: fixed; }
+th, td { border: 0.5pt solid #c5cad3; padding: 0.95mm 1.5mm; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+th { background: #eaeef4; font-size: 7.6pt; color: #0f2a4a; text-transform: none; }
+td.f { font-weight: 700; color: #0f2a4a; }
+td.sh { background: #f4f9f5; }
+td.kk { background: #f7f6f2; }
+.fig { display: flex; flex-wrap: wrap; gap: 2mm; margin: 1.5mm 0 2.5mm; }
+.fig div { flex: 1 1 31%; border: 0.6pt solid #c5cad3; background: #f6f8fb; padding: 1.6mm 2.2mm; }
+.fig b { display: block; font-size: 11pt; color: #0f2a4a; }
+.fig span { font-size: 7.2pt; color: #4a5366; }
+.box { border: 0.8pt solid #0f2a4a; background: #f2f6fb; padding: 2.4mm 3mm; margin: 2.4mm 0; }
+.box.warn { border-color: #8a5a00; background: #fbf6ea; }
+.small { font-size: 7.4pt; color: #4a5366; }
+.tag { display: inline-block; font-size: 6.8pt; border: 0.5pt solid #0f2a4a; border-radius: 2pt; padding: 0 1.2mm; color: #0f2a4a; margin-left: 1mm; white-space: nowrap; }
+.cols { display: flex; gap: 4mm; } .cols > div { flex: 1; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.4pt; background: #eef0f4; padding: 0 1mm; }
