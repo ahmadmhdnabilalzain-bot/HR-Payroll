@@ -56,6 +56,28 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
         : emp(e.employeeId), `${who} opened an attendance photo` +
         `${e === undefined ? "" : ` of ${name(e.employeeId)}`}.`);
     }
+    case "geo-switch": return make("time.geofence-switch", "time",
+      { kind: "setting", id: "geofence", label: "Geofence rules" },
+      `${who} turned geofence rules ${a.on ? "on" : "off"} for clock-in.`);
+    case "geo-rule": {
+      const site = d.clock.places.find((p) => p.id === a.rule.placeId)
+        ?.name ?? a.rule.placeId;
+      return make("time.geofence-rule", "time",
+        { kind: "setting", id: a.rule.placeId, label: site },
+        `${who} set the clock-in rule for ${site} to ${a.rule.rule}.`);
+    }
+    case "geo-demo-fix": return make("time.geofence-demo-fix", "time",
+      { kind: "setting", id: "geofence-demo", label: "Demo location" },
+      `${who} set the demo location to ${a.demoFix}.`);
+    case "geo-override": {
+      // The note's text is never written to the trail.
+      if (a.note.trim() === "") return null;
+      const e = s.clockEvents.find((x) => x.id === a.eventId);
+      if (e === undefined) return null;
+      return make("time.geofence-override", "time", emp(e.employeeId),
+        `${who} recorded an HR override on ${name(e.employeeId)}'s ` +
+        "clock-in.");
+    }
     default: return null;
   }
 }
