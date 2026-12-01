@@ -28,6 +28,24 @@ export function storedEventNames(type: string): string[] {
     .filter((old) => WEBHOOK_EVENT_RENAMES[old] === type)];
 }
 
+/**
+ * Renamed outcomes: "approved" is now "signed-off" (the words a user
+ * reads). A stored or in-flight outcome is read as its new name.
+ */
+export const WEBHOOK_OUTCOME_RENAMES: Readonly<Record<string, string>> = {
+  approved: "signed-off",
+};
+
+export const WEBHOOK_OUTCOMES = ["signed-off", "rejected", "returned"] as const;
+export const WebhookOutcome = z.enum(WEBHOOK_OUTCOMES);
+export type WebhookOutcome = z.infer<typeof WebhookOutcome>;
+
+/** The current name for a stored outcome; other values pass through. */
+export function currentOutcome(value: string): string {
+  return Object.prototype.hasOwnProperty.call(WEBHOOK_OUTCOME_RENAMES, value)
+    ? WEBHOOK_OUTCOME_RENAMES[value] as string : value;
+}
+
 /** Thin events: ids only; consumers fetch details with an API key. */
 export const WebhookEvent = z.object({
   id: z.string().regex(/^evt_[0-9a-f-]{36}$/),
@@ -38,8 +56,7 @@ export const WebhookEvent = z.object({
     entityType: z.enum(["employee", "leave-request", "pay-run",
       "expense-claim", "endpoint"]),
     entityId: Id,
-    outcome: z.enum(["approved", "signed-off", "rejected", "returned"])
-      .optional(),
+    outcome: WebhookOutcome.optional(),
   }),
 });
 export type WebhookEvent = z.infer<typeof WebhookEvent>;

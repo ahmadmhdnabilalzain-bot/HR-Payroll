@@ -1,4 +1,4 @@
-import { storedEventNames } from "@payroll/contract";
+import { currentOutcome, storedEventNames } from "@payroll/contract";
 import type { DomainEvent } from "../channels/events";
 import type { EventCtx } from "../channels/notify";
 
@@ -21,14 +21,14 @@ export function toWebhookEvent(e: DomainEvent): WebhookFact | null {
         entityId: e.leaveRequestId };
     case "leave.decided":
       return { type: e.type, entityType: "leave-request",
-        entityId: e.leaveRequestId, outcome: e.outcome };
+        entityId: e.leaveRequestId, outcome: currentOutcome(e.outcome) };
     case "pay-run.signed-off":
       return { type: e.type, entityType: "pay-run", entityId: e.payRunId,
         outcome: "signed-off" };
     case "approval.closed":
       return e.subjectType !== "expense-claim" ? null
         : { type: "expense-claim.decided", entityType: "expense-claim",
-          entityId: e.subjectId, outcome: e.outcome };
+          entityId: e.subjectId, outcome: currentOutcome(e.outcome) };
     default: return null;
   }
 }
