@@ -47,7 +47,16 @@ retake clips on `claude/footage-retakes` (`eb241c47a`) is used**: the notice arr
 vertical takes V10b, V17, V27 and the phone shot S04v would replace the weakest crops (F10b, F17, F27) and give
 a true "screen inside the footage" shot.
 
-## 3. Known conflicts with advice from the main film session (received after the work was cut; not yet applied)
+## 3. DECIDED by the controller, 1 Dec 2026 03:24 UTC (use the main film's standard); not yet applied in the code
+
+| # | Decision | What it changes here |
+|---|---|---|
+| D1 | The end sting is the approved-v1 tall sting, unmodified, nothing over it, its own sound. The controller wrote "MubinFlow_StingEnTall approved-v1"; I read that as `docs/marketing/video/out/logo/MubinFlow_Sting_approved-v1_EnTall.mp4` (sha256 `2482fbfd...`), the file the main film session named. If the other file was meant, ask before rendering | `EndSting` source; the closing voice line is spoken before the sting; `mix.py` fades the reel mix out before the sting and level-matches the sting's sound only; `sound.py` and `cues` sting time |
+| D2 | No fade, focus, scale or push transitions. Use the main film's approved transition palette (read it from the main film's current composition on `claude/wip-film-final`) | `FX` in `kit.tsx` and the `fx` of every shot in `Reel1.tsx`, `Reel2.tsx`, `Reel3.tsx`; then re-run `beats.py` |
+| D3 | Picture leads the word by 0.2 s | default `lead` in `cues` (0.45 to 0.2) and the 0.45 in `beats.py` and `sound.py`; re-check each shot's length and the effect placing |
+| D4 | Voice speed 0.81 | `"speed"` in each `script.json`; trim about 15 words a reel to stay near 60 s; re-run `tts90.py`, `sound.py`, `mix.py` |
+
+The notes below are the detail behind these decisions and three further points from the main film session.
 
 1. **Sting.** I end on `MubinFlow_StingEnTall.mp4` with the closing voice line over it and the sting's sound 7 dB
    under the voice. The main session says: use `MubinFlow_Sting_approved-v1_EnTall.mp4`, unmodified, nothing over
@@ -84,7 +93,7 @@ Oct". Reel 3 avoids supplier bills and payments lists ("Paid" badges).
 
 ## 5. Next steps, in order
 
-1. Settle section 3 items 1 to 4 with the controller; edit scripts, `kit.tsx`, `mix.py`; re-run voice.
+1. Apply decisions D1 to D4 (section 3): edit scripts, `kit.tsx`, the three reel files, `mix.py`, `sound.py`, `beats.py`; re-run voice.
 2. Fetch the retakes; conform the ones used; swap them in.
 3. Serve the product, run `capture/regiontext.mjs`, then `stills.sh` for all three reels and read every still.
 4. Reel 1 only: mix, `render.sh` at `SCALE=1`, confirm 0 pops, 0 tiled, repeated under 3 %; then `SCALE=2`.
@@ -111,7 +120,7 @@ git fetch --depth 1 origin claude/integration-wave8 && git worktree add /tmp/cla
 cd media/launch-film-v3/reelsA/capture
 DSF=3 node capture.mjs shots-m.json && DSF=3 node capture.mjs shots-m23.json
 DSF=3 VW=430 VH=1500 PRE=m- node walk.mjs && python3 crops.py
-mkdir -p ../../kit/public/reelsA && cp <the agreed sting file> ../../kit/public/reelsA/
+mkdir -p ../../kit/public/reelsA && cp ../../../../docs/marketing/video/out/logo/MubinFlow_Sting_approved-v1_EnTall.mp4 ../../kit/public/reelsA/   # D1
 # one reel
 cd media/launch-film-v3
 FILM_OUT=/tmp/claude-0/media python3 -I scripts/tts90.py reelsA/reel1
@@ -136,7 +145,7 @@ has signed and the controller's detectors are clean; only the controller sends t
 
 ## 8. Blockers and open questions
 
-- Which sting file ends the reels (section 3, item 1).
+- Sting: decided (D1); only the file-name reading noted there is to be confirmed.
 - Reel 1 runs 61.7 s and reel 3 has 159 words; both need trimming if the voice slows to 0.81.
 - Footage is 720p, enlarged 2.7 times for 9:16; it is soft. The vertical retakes help only where they exist.
 - The effects and the synthesised bed have been measured, not heard by a person.
