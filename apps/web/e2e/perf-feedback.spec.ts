@@ -82,15 +82,16 @@ test("HR opens the concerns page, which is empty", async ({ page }) => {
 
 test("a concern about a feedback entry reaches HR's concerns page",
   async ({ page }) => {
+    // A concern names both ends of the entry, and HR never sees a concern
+    // that names HR. So the team manager gives the praise and reports it.
     await page.goto("/");
     await setSwitch(page, true);
+    await seat(page, /Team manager/);
     await go(page, "#/perf-feedback/give");
     await page.locator("form select").first().selectOption({ index: 1 });
     await page.getByLabel("Praise", { exact: true }).check();
     await page.getByLabel("Your words")
       .fill("Shared the handover notes early.");
-    // A private entry is seen only by its recipient, so HR can report an
-    // entry only when the recipient, their manager and HR may read it.
     await page.getByLabel("Recipient, their manager and HR", { exact: true })
       .check();
     await page.getByRole("button", { name: "Send feedback", exact: true })
@@ -105,6 +106,7 @@ test("a concern about a feedback entry reaches HR's concerns page",
       .click();
     await expect(page.getByText(
       "Sent to HR. The person named will not be told.")).toBeVisible();
+    await seat(page, /HR/);
     await go(page, "#/perf-feedback/concerns");
     await expect(page.getByText(
       "The praise was meant to pressure a colleague.")).toBeVisible();
