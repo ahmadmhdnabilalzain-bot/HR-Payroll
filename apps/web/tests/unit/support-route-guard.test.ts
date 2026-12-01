@@ -1,8 +1,8 @@
 import type { SupportScope, SupportSeat } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import type { AreaRoute } from "../../src/nav/types";
-import { mayOpen, type Viewer } from "../../src/nav/registry";
-import { seatOf, type Seat } from "../../src/nav/seats";
+import { mayOpen } from "../../src/nav/registry";
+import { seatOf, type Seat, type Viewer } from "../../src/nav/seats";
 import { MONEY_SECTIONS, supportIdOf, supportPathDecision,
   supportViewerOf } from "../../src/nav/support-route-guard";
 

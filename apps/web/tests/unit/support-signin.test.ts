@@ -32,7 +32,8 @@ const seat = (over: Partial<SupportSeat> = {}): SupportSeat => ({
 function stateFor(word: string, seats: SupportSeat[] = [seat()]) {
   const who = parseSignedIn(word, otherStaff(base))!;
   return { role: who.role, seatGrants: who.grants ?? [],
-    readOnly: who.readOnly === true, supportId: who.supportId,
+    readOnly: who.readOnly === true,
+    ...(who.supportId === undefined ? {} : { supportId: who.supportId }),
     supportSeats: seats, supportNow: NOW };
 }
 

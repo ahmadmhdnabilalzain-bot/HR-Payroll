@@ -41,7 +41,7 @@ const auditOf = (s: Both, a: SupportAction): string | undefined => {
   const ctx = { s, d: {} as never, who: "HR manager",
     make: (action: string, _area: string, _subject: object,
       summary: string) => ({ action, summary }) as never };
-  return (supportAudit(a, ctx) as unknown as { action: string } | null)
+  return (supportAudit(a, ctx as never) as unknown as { action: string } | null)
     ?.action;
 };
 
