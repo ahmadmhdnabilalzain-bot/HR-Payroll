@@ -11,7 +11,7 @@ import {
   sourceOf,
 } from "../../src/jobboards/connectors";
 import { reportRows, statusOf, liveJb } from "../../src/jobboards/log";
-import { parseAed } from "../../src/jobboards/shared";
+import { costFromInput } from "../../src/jobboards/shared";
 import {
   JB_INITIAL,
   reduceJb,
@@ -257,10 +257,10 @@ describe("applications from a board", () => {
 
 describe("cost and the report", () => {
   it("parses dirhams to whole fils, and refuses junk", () => {
-    expect(parseAed("1250.5")).toBe(fils(125050n));
-    expect(parseAed("12")).toBe(fils(1200n));
-    expect(parseAed("12.345")).toBeNull();
-    expect(parseAed("")).toBeNull();
+    expect(costFromInput("1250.5")).toBe(fils(125050n));
+    expect(costFromInput("12")).toBe(fils(1200n));
+    expect(costFromInput("12.345")).toBeNull();
+    expect(costFromInput("")).toBeNull();
   });
 
   it("records a cost, and the report divides it in whole fils", () => {
