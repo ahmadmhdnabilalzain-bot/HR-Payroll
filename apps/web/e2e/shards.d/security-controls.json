@@ -3,6 +3,7 @@
     "security-ip-list",
     "security-sign-in-code",
     "security-support-access",
-    "security-uae-pass"
+    "security-uae-pass",
+    "security-feature-switches"
   ]
 }
