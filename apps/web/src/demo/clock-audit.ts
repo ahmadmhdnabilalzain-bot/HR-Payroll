@@ -56,6 +56,9 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
         : emp(e.employeeId), `${who} opened an attendance photo` +
         `${e === undefined ? "" : ` of ${name(e.employeeId)}`}.`);
     }
+    case "geo-refuse": return make("time.geofence-refuse", "time",
+      { kind: "setting", id: "geofence-refuse", label: "Refuse outside" },
+      `${who} set refusal outside the site ${a.on ? "on" : "off"}.`);
     case "geo-switch": return make("time.geofence-switch", "time",
       { kind: "setting", id: "geofence", label: "Geofence rules" },
       `${who} turned geofence rules ${a.on ? "on" : "off"} for clock-in.`);

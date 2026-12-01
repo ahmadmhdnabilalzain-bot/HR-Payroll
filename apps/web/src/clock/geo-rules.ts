@@ -55,6 +55,17 @@ export function ruleApplies(r: GeoSiteRule, who: GeoWho): boolean {
   return people && shifts;
 }
 
+/**
+ * The rule that applies now (Ruling 12). With the company's refusal on,
+ * every outside or unplaced clock-in is refused, as the server does.
+ * With it off (the default), a site's block rule is a flag.
+ */
+export function effectiveRule(rule: GeoRule, refuseOutside: boolean)
+  : GeoRule {
+  if (refuseOutside) return "block";
+  return rule === "block" ? "flag" : rule;
+}
+
 /** The sites a person's rules cover, with each site's rule. */
 export interface SitePlan {
   sites: SiteRef[];

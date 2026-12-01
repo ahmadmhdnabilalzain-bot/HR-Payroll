@@ -28,6 +28,7 @@ export default defineModule({
         "clock-pause": true, "clock-photo-view": true, "clock-resume": true,
         "clock-setting": true, "clock-undo": true,
         "geo-switch": true, "geo-rule": true, "geo-demo-fix": true,
+        "geo-refuse": true,
         "geo-override": true,
       },
       reduce: reduceClock }),

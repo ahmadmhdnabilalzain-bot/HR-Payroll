@@ -4,6 +4,8 @@ export const timeErrors = {
   HOLIDAY_EXISTS: "There is already a holiday on that date.",
   PERIOD_OVERLAP: "This period overlaps another one.",
   WORK_SITE_REQUIRED: "Choose at least one active work site.",
+  OUTSIDE_SITE_REFUSED: "Clock-in is refused outside the work site. " +
+    "Ask HR for a correction.",
   SHIFT_RETIRED: "That shift is retired. Choose another shift.",
   SWAP_SELF: "You cannot swap a shift with yourself.",
   SWAP_IN_PAST: "Shifts in the past cannot be swapped.",

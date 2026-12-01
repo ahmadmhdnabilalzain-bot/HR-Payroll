@@ -1,5 +1,6 @@
 import type { GeoPeople, GeoRule, GeoShifts, DemoFix }
   from "../demo/clock-state";
+import b from "../ui/button.module.css";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
@@ -48,6 +49,14 @@ export function WorkSites() {
             {FIXES.map(([v, l]) => (
               <option key={v} value={v}>{t(l)}</option>))}
           </select></label>
+        <p className={s.muted}>{t("geofence.refuseNote")}</p>
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          aria-pressed={geo.refuseOutside} data-testid="geo-refuse"
+          onClick={() => dispatch({ type: "geo-refuse",
+            on: !geo.refuseOutside, by: me, when: date })}>
+          {t(geo.refuseOutside ? "geofence.refuseOn"
+            : "geofence.refuseOff")}
+        </button>
       </section>
       <section className={s.stack} aria-labelledby="geo-sites">
         <h2 id="geo-sites" className={s.title}>{t("geofence.sitesHeading")}

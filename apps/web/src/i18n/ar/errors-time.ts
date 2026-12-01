@@ -7,6 +7,8 @@ export const timeErrors: Record<keyof typeof en, string> = {
   HOLIDAY_EXISTS: "توجد عطلة في هذا التاريخ.",
   PERIOD_OVERLAP: "هذه الفترة تتداخل مع فترة أخرى.",
   WORK_SITE_REQUIRED: "اختر موقع عمل نشطًا واحدًا على الأقل.",
+  OUTSIDE_SITE_REFUSED: "تم رفض تسجيل الحضور خارج موقع العمل. " +
+    "اطلب من الموارد البشرية تصحيحًا.",
   SHIFT_RETIRED: "هذه المناوبة متوقفة. اختر مناوبة أخرى.",
   SWAP_SELF: "لا يمكنك تبديل مناوبة مع نفسك.",
   SWAP_IN_PAST: "لا يمكن تبديل مناوبات في الماضي.",

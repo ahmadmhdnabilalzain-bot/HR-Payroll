@@ -12,8 +12,8 @@ import { browserCamera, browserPlace, DeviceError, VAULT,
 import { hhmmOf, minuteOf, type DemoFix } from "../demo/clock-state";
 import { decideClockIn } from "@payroll/time-client/clock";
 import { demoFixToFix } from "./demo-fix";
-import { checkAgainst, sitePlan, whoFor, type GeoCheck, type GeoFields }
-  from "./geo-rules";
+import { checkAgainst, effectiveRule, sitePlan, whoFor, type GeoCheck,
+  type GeoFields } from "./geo-rules";
 import s from "./clock.module.css";
 
 /** The first-use notice: what is recorded, who sees it, how to say no. */
@@ -105,12 +105,14 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   const check: GeoCheck | null = geoOn ? checkAgainst(fix, sitePlan(
     data.clock.places, state.clockGeo.rules, whoFor(data, p.employeeId,
       todayOf(data)))) : null;
-  const decision = check === null ? null : decideClockIn(check.rule,
+  const ruleNow = check === null ? "flag" : effectiveRule(check.rule,
+    state.clockGeo.refuseOutside);
+  const decision = check === null ? null : decideClockIn(ruleNow,
     check.placement, away !== "");
   const geoGaps: Gap[] = check !== null && fix === null
     ? ["location-refused"] : [];
   const geoReason = check !== null && check.placement.kind !== "inside" &&
-    check.rule === "reason";
+    ruleNow === "reason";
   const geoFields: GeoFields | null = check === null || decision === null
     ? null : {
       placeId: check.placeId, placeName: check.placeName,
@@ -118,7 +120,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
       awayReason: geoReason && away !== "" ? away : null,
       distanceM: check.placement.kind === "outside"
         ? check.placement.distanceM : null,
-      accuracyM: check.accuracyM, geoRule: check.rule,
+      accuracyM: check.accuracyM, geoRule: ruleNow,
       geoOutcome: check.outcome,
       geoFlagged: decision.action === "allow" && decision.flagged,
     };

@@ -63,9 +63,14 @@ test("switch-off-keeps-the-default-clock-in-story", async ({ page }) => {
     .toHaveCount(0);
 });
 
-test("geofence-180m-outside-is-refused-by-the-block-rule",
+test("geofence-180m-outside-is-refused-when-company-refusal-is-on",
   async ({ page }) => {
     await geofenceOn(page);
+    // Ruling 12: refusal is the company setting, off by default.
+    await hop(page, "#/time-off/work-sites");
+    await page.getByTestId("geo-refuse").click();
+    await expect(page.getByTestId("geo-refuse"))
+      .toHaveAttribute("aria-pressed", "true");
     await roleAs(page, /Employee/);
     await hop(page, "#/me/clock");
     await clockIn(page);

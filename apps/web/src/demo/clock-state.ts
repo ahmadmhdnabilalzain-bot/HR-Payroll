@@ -48,6 +48,9 @@ export interface GeoSetting {
   on: boolean;
   rules: GeoSiteRule[];
   demoFix: DemoFix;
+  /** Ruling 12: refuse every outside or unplaced clock-in (off = record
+   * and flag for review, the default). */
+  refuseOutside: boolean;
 }
 
 /** An HR override of a flagged or outside clock-in, with its note. */
@@ -135,6 +138,7 @@ export type ClockAction =
   | { type: "clock-setting"; setting: ClockSetting }
   | { type: "clock-photo-view"; eventId: string; by: string; on: string }
   | { type: "geo-switch"; on: boolean; by: string; when: string }
+  | { type: "geo-refuse"; on: boolean; by: string; when: string }
   | { type: "geo-rule"; rule: GeoSiteRule; by: string; when: string }
   | { type: "geo-demo-fix"; demoFix: DemoFix }
   | { type: "geo-override"; eventId: string; note: string; by: string;
@@ -150,7 +154,8 @@ export const CLOCK_INITIAL: ClockSlice = {
   clockSetting: { mode: "photo+location", retentionDays: 90,
     access: "hr" },
   clockViews: [], clockSeq: 1,
-  clockGeo: { on: false, demoFix: "hq-inside", rules: [
+  clockGeo: { on: false, demoFix: "hq-inside", refuseOutside: false,
+    rules: [
     { placeId: "hq-abu-dhabi", rule: "block", people: "all",
       shifts: "all" },
     { placeId: "br-khalidiya", rule: "reason", people: "branch",
@@ -239,6 +244,8 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
         eventId: a.eventId, by: a.by, on: a.on }, ...s.clockViews] };
     case "geo-switch":
       return { ...s, clockGeo: { ...s.clockGeo, on: a.on } };
+    case "geo-refuse":
+      return { ...s, clockGeo: { ...s.clockGeo, refuseOutside: a.on } };
     case "geo-rule": {
       const i = s.clockGeo.rules.findIndex((r) =>
         r.placeId === a.rule.placeId);

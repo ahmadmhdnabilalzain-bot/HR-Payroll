@@ -44,13 +44,20 @@ export async function clockFacts(tx: Db, companyId: string,
       distanceM: null, exception: null };
   }
   const sites = await activeSites(tx, companyId, profile.workSiteIds);
-  const allowance = (await getTimeSettings(tx, companyId))
-    .accuracyAllowanceM;
+  const settings = await getTimeSettings(tx, companyId);
+  const allowance = settings.accuracyAllowanceM;
   const reading = body?.locationDecision === "declined" ||
     body?.locationDecision === "unavailable" ? null
     : body?.location ?? null;
   const g = evaluateGeofence(profile.geofenceMode, sites, reading,
     allowance);
+  // Ruling 12: the default is record and flag. The company setting turns
+  // an outside or unplaced clock-in into a refusal.
+  const unplaced = g.result === "outside" || g.result === "no-location";
+  if (settings.refuseOutsideSite && unplaced &&
+    profile.geofenceMode !== "off") {
+    throw new ApiError("OUTSIDE_SITE_REFUSED");
+  }
   return { ...base, result: g.result, siteId: g.siteId,
     distanceM: g.distanceM,
     exception: exceptionOf(profile.geofenceMode, g.result) };

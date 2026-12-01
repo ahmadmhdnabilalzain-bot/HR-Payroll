@@ -49,7 +49,12 @@ export const geofence = {
   noRule: "No rule is set for this site.",
   appliesTo: "Applies to",
   ruleFor: "Rule for {site}",
-  ruleBlock: "Refuse outside the site",
+  ruleBlock: "Refuse outside the site (when the company setting is on)",
+  refuseNote: "Company setting. Off: an outside or unplaced clock-in is " +
+    "recorded and flagged for HR review. On: it is refused with a plain " +
+    "reason.",
+  refuseOn: "Refusal outside the site: on (turn off)",
+  refuseOff: "Refusal outside the site: off (turn on)",
   ruleReason: "Ask for a reason, then flag",
   ruleFlag: "Allow and flag for HR",
   peopleAll: "Everyone",
