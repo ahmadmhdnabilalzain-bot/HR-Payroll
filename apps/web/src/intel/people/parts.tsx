@@ -3,7 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
-import { ProgressBar, StatTile, StatusChip } from "../../ui/kit";
+import { StatTile, StatusChip } from "../../ui/kit";
 import type { KitTone } from "../../ui/kit/tone";
 import s from "./intel.module.css";
 
@@ -61,11 +61,13 @@ export function Notice(p: { title?: string; strong?: boolean;
 
 export function Bar(p: { label: string; value: number; of: number;
   text: string }) {
+  const pct = p.of <= 0 ? 0 : Math.round(100 * p.value / p.of);
   return (
     <div className={s.bar}>
       <span>{p.label}</span>
-      <span aria-hidden="true">
-        <ProgressBar label={p.text} max={p.of} value={p.value} />
+      <span className={s.barTrack} aria-hidden="true">
+        <span className={s.barFill} style={{ display: "block",
+          inlineSize: `${pct}%` }} />
       </span>
       <span>{p.text}</span>
     </div>

@@ -64,7 +64,7 @@ export function Positions() {
         { key: "band", label: w.band, end: true, render: (x) => (
           <span>
             <Money value={x.basicMin.value} size="sm" tween={false} />
-            {" to "}
+            <span className={s.to}>to</span>
             <Money value={x.basicMax.value} size="sm" tween={false} />
           </span>) },
       ]}

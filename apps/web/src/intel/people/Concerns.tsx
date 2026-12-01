@@ -96,9 +96,11 @@ export function ConcernsPage(p: { id?: string | undefined }) {
                   {c.id}</a></td>
                 <td>{catWord(c.category)}</td>
                 <td>{dayText(c.createdOn)}</td>
-                <td><Mark state={c.status === "closed" ? "done"
-                  : c.status === "new" ? "warn" : "open"}>
-                  {t(STATUS[c.status])}</Mark>
+                <td className={s.statusCell}>
+                  <span className={s.rowBreak} aria-hidden="true" />
+                  <Mark state={c.status === "closed" ? "done"
+                    : c.status === "new" ? "warn" : "open"}>
+                    {t(STATUS[c.status])}</Mark>
                 </td>
                 <td>{t(LEVEL[c.level])}</td>
               </tr>))}

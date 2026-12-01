@@ -133,6 +133,21 @@
   font-weight: 500;
 }
 
+/* Concerns table: the status starts a line of text and reads on the
+   same line as the cell after it. */
+.statusCell > .rowBreak {
+  display: block;
+}
+
+.statusCell > [data-quiet] {
+  display: inline;
+}
+
+.statusCell > [data-quiet] svg {
+  vertical-align: -2px;
+  margin-inline-end: 6px;
+}
+
 .tableWrap {
   overflow-x: auto;
 }
@@ -242,6 +257,18 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-sm);
+}
+
+.barTrack {
+  block-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-surface);
+}
+
+.barFill {
+  block-size: 100%;
+  background: var(--color-text);
 }
 
 @media (max-width: 560px) {

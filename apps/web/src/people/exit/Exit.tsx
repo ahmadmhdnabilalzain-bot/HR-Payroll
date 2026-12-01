@@ -75,7 +75,8 @@ export function Exit(p: { rest: string[] }) {
         ]}
         empty={X.empty}
         actions={state.role === "hr" ? <Schedule /> : undefined} />
-      <Card as="section" labelledBy="exit-summary" pad="md">
+      <section aria-label={X.summary}>
+      <Card as="div" labelledBy="exit-summary" pad="md">
         <SectionHeader level={2} id="exit-summary" title={X.summary} />
         {counts.length === 0 ? <p className={f.hint}>{X.noSummary}</p> : (
           <ul className={s.list}>
@@ -85,6 +86,7 @@ export function Exit(p: { rest: string[] }) {
           </ul>)}
         <p className={f.hint}>{X.basis(held.length)}</p>
       </Card>
+      </section>
     </>
   );
 }
