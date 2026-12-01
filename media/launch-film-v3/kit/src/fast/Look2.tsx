@@ -17,13 +17,13 @@ const FX: React.FC<{ type: Fx; children: React.ReactNode }> = ({ type, children 
   const k = io(interpolate(f, [0, N], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   let st: React.CSSProperties = {};
   if (type === "fade") st = { opacity: k };
-  if (type === "focus") st = { opacity: k, filter: k < 1 ? `blur(${(1 - k) * 18}px)` : undefined };
+  if (type === "focus") st = { opacity: k, transform: `scale(${1.04 - 0.04 * k})` };        // no blur on a wrapper: the renderer tiles the frame
   if (type === "left") st = { transform: `translateX(${(1 - k) * 100}%)`, boxShadow: "-60px 0 120px rgba(0,0,0,0.6)" };
   if (type === "right") st = { transform: `translateX(${-(1 - k) * 100}%)`, boxShadow: "60px 0 120px rgba(0,0,0,0.6)" };
   if (type === "up") st = { transform: `translateY(${(1 - k) * 100}%)`, boxShadow: "0 -60px 120px rgba(0,0,0,0.6)" };
   if (type === "sweep") { const x = k * 135; st = { clipPath: `polygon(0 0, ${x}% 0, ${x - 25}% 100%, 0 100%)` }; }
   if (type === "iris") st = { clipPath: `circle(${k * 120}% at 70% 45%)` };
-  if (type === "scale") st = { opacity: Math.min(1, k * 1.6), transform: `scale(${1.6 - 0.6 * k})`, filter: k < 1 ? `blur(${(1 - k) * 12}px)` : undefined };
+  if (type === "scale") st = { opacity: Math.min(1, k * 1.6), transform: `scale(${1.28 - 0.28 * k})` };
   if (type === "push") st = { opacity: Math.min(1, k * 1.4), transform: `scale(${0.8 + 0.2 * k})` };
   return (
     <AbsoluteFill style={st}>
@@ -44,7 +44,7 @@ const Stack: React.FC<{ t0: number; items: [string, string, string][] }> = ({ t0
 type Sh = [number, Fx, (len: number) => React.ReactNode];
 const s = (x: number) => Math.round(x * F30);
 const SHOTS: Sh[] = [
-  [0, "cut", (len) => <Shot file="F01_take1" from={15} len={len} whip={0} z0={1.03} z1={1.2}><Stack t0={0} items={[["Every month,", "k0", "every"], ["a promise.", "k0", "promise"]]} /></Shot>],
+  [0, "cut", (len) => <Shot file="F01_take1" from={15} len={len} whip={0} z0={1.03} z1={1.3}><Stack t0={0} items={[["Every month,", "k0", "every"], ["a promise.", "k0", "promise"]]} /></Shot>],
   [s(W("k1") - 0.45), "sweep", (len) => <Shot file="F02a_take1" from={20} len={len} whip={0}><Stack t0={W("k1") - 0.45} items={[["Every name.", "k1", "every"], ["Every figure.", "k1", "figure"], ["Before it is sent.", "k1", "checked"]]} /></Shot>],
   [s(W("k2") - 0.45), "focus", (len) => <Shot file="F05a_take2" from={0} len={len} z0={1} z1={1} whip={0} dark={0.12}><Insert trk={trk as any} from={0} src="home" region={[216, 96, 1224, 640]} /><Chips t0={W("k2") - 0.45} ox={390} oy={480} line="k2" farAt={W("k3")} goneAt={W("k4") - 0.3} /></Shot>],
   [s(W("k2", "bank") - 0.2), "cut", (len) => <Shot file="F05b_take2" from={20} len={len} whip={0} dark={0.2}><Chips t0={W("k2", "bank") - 0.2} ox={390} oy={480} line="k2" farAt={W("k3")} goneAt={W("k4") - 0.3} /><div style={{ position: "absolute", left: 0, right: 0, top: 850 }}><Words line="k3" y={0} size={92} center hot="different" t0={W("k2", "bank") - 0.2} /></div></Shot>],

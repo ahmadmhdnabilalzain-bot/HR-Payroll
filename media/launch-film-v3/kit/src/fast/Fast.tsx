@@ -149,7 +149,7 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
   const D = 1700, P = 1150, cap = useCap();
   let cam = -1400;                                           // camera depth
   for (let i = 0; i < STOPS_.length; i++) { const a = i ? STOPS_[i - 1] : t0, z0 = i ? (i - 1) * D - 240 : -1400; if (t >= a) cam = lerp(z0, i * D - 240, p(t, a, STOPS_[i] - a, "io")); }
-  cam += (t - t0) * 9;                                      // never at rest
+  cam += (t - t0) * 38;                                      // never at rest
   const grid = p(t, gridAt, 0.7, "snap"), gout = p(t, gridAt - 0.15, 0.3, "in");
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
@@ -160,7 +160,7 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
         const s = P / (P + d), side = i % 2 ? 1 : -1, pw = 1320, ph = (pw * region[3]) / region[2];
         const near = Math.max(0, Math.min(1, (150 - d) / 250)), far = Math.min(1, d / 4200), lab = Math.max(0, Math.min(1, (820 - d) / 260)) * Math.max(0, Math.min(1, (d - 150) / 110)) * cap;
         return (
-          <div key={i} style={{ position: "absolute", left: W / 2, top: H / 2 - 20, transform: `translate(${side * (300 + near * 900) * s}px, ${(i % 3 - 1) * 40 * s}px) scale(${s}) rotateY(${-side * 13}deg) rotateX(3deg)`, opacity: (1 - near) * (1 - far * 0.75) * (1 - gout), filter: (far * 6) > 0.05 ? `blur(${far * 6}px)` : undefined }}>
+          <div key={i} style={{ position: "absolute", left: W / 2, top: H / 2 - 20, transform: `translate(${side * (300 + near * 900) * s}px, ${(i % 3 - 1) * 40 * s}px) scale(${s}) rotateY(${-side * 13}deg) rotateX(3deg)`, opacity: (1 - near) * Math.max(0, Math.min(1, (1500 - d) / 420)) * (1 - gout), filter: (far * 6) > 0.05 ? `blur(${far * 6}px)` : undefined }}>
             <div style={{ position: "absolute", left: -pw / 2, top: -ph / 2, width: pw, height: ph, borderRadius: 26, backgroundColor: "#fff", ...cropStyle(src, region, pw), boxShadow: "0 60px 160px rgba(0,0,0,0.6), 0 0 0 1.5px rgba(255,255,255,0.14)" }} />
             <div style={{ position: "absolute", left: side > 0 ? -pw / 2 - 30 : undefined, right: side < 0 ? -pw / 2 - 30 : undefined, top: -ph / 2 - 150, transform: side > 0 ? "translateX(-100%)" : "translateX(100%)", fontFamily: FONT, fontSize: 150, fontWeight: 600, letterSpacing: -5, color: C.paper, whiteSpace: "nowrap", textShadow: "0 10px 60px rgba(0,0,0,0.6)", opacity: lab }}>{label}</div>
           </div>
@@ -208,7 +208,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at ${side > 0 ? 68 : 32}% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)`, transform: `scale(${1 + k * 0.08})` }} />
       </>)}
       <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: `${(cx / W) * 100}% 50%` }}>
-        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${-side * k * 26}px) translateZ(${lerp(-340, -60, ent) + k * 80}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${-side * k * 46}px) translateZ(${lerp(-340, -60, ent) + k * 90}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
             <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 26}px) scale(${1 + k * 0.03})`, transformOrigin: "0 0" }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}

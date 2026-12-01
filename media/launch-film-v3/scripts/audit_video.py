@@ -25,16 +25,18 @@ for m in (1, 2, 3, 4):                                      # an excursion of m 
 flags.sort()
 def ncc(a, b):
     a = a - a.mean(); b = b - b.mean(); d = np.sqrt((a * a).sum() * (b * b).sum()); return float((a * b).sum() / d) if d > 1e-6 else 0.0
-tiles = []                                                   # a tiled frame repeats the same picture in halves or thirds
+def repeat_score(g):                                          # how strongly the picture repeats itself at a large shift
+    g = g - g.mean(1, keepdims=True); g = g - g.mean(0, keepdims=True)
+    if g.std() < 1.0: return 0.0
+    A = np.fft.irfft2(np.abs(np.fft.rfft2(g)) ** 2, s=g.shape); A = A / (A[0, 0] + 1e-9); H, Wd = g.shape
+    A = np.fft.fftshift(A); cy, cx = H // 2, Wd // 2; m = np.ones_like(A, bool)
+    m[cy - int(H * 0.18): cy + int(H * 0.18) + 1, cx - int(Wd * 0.18): cx + int(Wd * 0.18) + 1] = False     # ignore small shifts: every picture is like itself nearby
+    return float(A[m].max())
+score = np.array([repeat_score(F[i].astype(np.float32)) for i in range(n)])
+tiles = []                                                   # a tiled frame repeats far more than its neighbours do
 for i in range(n):
-    g = F[i].astype(np.float32); g = g - g.mean(1, keepdims=True); g = g - g.mean(0, keepdims=True)        # remove gradients that every picture has (sky over ground): a tile repeats detail
-    if g.std() < 4: continue                                 # flat frames cannot be judged
-    best = 0.0
-    for parts, axis in ((2, 1), (3, 1), (2, 0), (3, 0)):
-        size = g.shape[axis] // parts; cells = [np.take(g, range(k * size, (k + 1) * size), axis=axis) for k in range(parts)]
-        if min(c.std() for c in cells) < 3: continue
-        best = max(best, min(ncc(cells[k], cells[k + 1]) for k in range(parts - 1)))
-    if best > 0.55: tiles.append((i, round(best, 2)))
+    near = np.concatenate([score[max(0, i - 8): max(0, i - 2)], score[i + 3: i + 9]])
+    if score[i] > 0.42 and (len(near) == 0 or score[i] > np.median(near) + 0.22): tiles.append((i, round(float(score[i]), 2)))
 print(f"{os.path.basename(v)}: {pr} | unique {kept}/{n} = {100*kept/n:.1f}% (repeated {100-100*kept/n:.1f}%) | pops flagged: {len(flags)} | tiled frames: {len(tiles)}")
 for i, c in tiles[:20]: print(f"  frame {i} ({i/30:.2f}s): tiled, similarity {c}")
 for i, a, b, s_ in flags: print(f"  frame {i} ({i/30:.2f}s): in {a} out {b} across {s_}")
