@@ -135,6 +135,7 @@ export function OwnerBriefScreen() {
         { label: t("swReports.bfColWhat") },
         { label: t("swReports.shFigure"), end: true }]}
       rowHref={(r) => areaHref(String(rows[r]?.[0] ?? ""))}
-      rows={rows} csvName="owner-brief-2026-10-27.csv" note={brief.note} />
+      rows={rows} csvName="owner-brief-2026-10-27.csv"
+      note={brief.note} framed />
   );
 }

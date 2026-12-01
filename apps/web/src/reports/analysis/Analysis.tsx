@@ -5,6 +5,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import { ReportPage } from "../../ui/templates";
 import s from "../../pay/gate/gate.module.css";
+import a from "./analysis.module.css";
+import { Card } from "../../ui/kit";
 
 const MASK = "AED ••••••";
 
@@ -44,35 +46,39 @@ export function AnalysisBuilder() {
       bars={r.rows.map((y) => most === 0n ? 0
         : Number(y.value * 1000n / most))}
       meta={(
-        <div className={s.controls} role="group"
-          aria-label={t("swReports.anBuild")}>
-          <div className={s.segments} role="group"
-            aria-label={t("swReports.anDataset")}>
-            {x.datasets.map((d) => (
-              <button key={d.id} type="button" className={s.segment}
-                aria-pressed={d.id === ds.id} onClick={() => pick(d.id)}>
-                {d.label}</button>
-            ))}
+        <Card pad="md">
+          <div className={`${s.controls} ${a.controls}`} role="group"
+            aria-label={t("swReports.anBuild")}>
+            <div className={`${s.segments} ${a.tabs}`} role="group"
+              aria-label={t("swReports.anDataset")}>
+              {x.datasets.map((d) => (
+                <button key={d.id} type="button" className={s.segment}
+                  aria-pressed={d.id === ds.id} onClick={() => pick(d.id)}>
+                  {d.label}</button>
+              ))}
+            </div>
+            <label className={s.field}>
+              <span>{t("swReports.anGroupBy")}</span>
+              <select value={dim.id}
+                onChange={(e) => setDim(e.target.value)}>
+                {ds.dims.map((d) => (
+                  <option key={d.id} value={d.id}>{d.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className={s.field}>
+              <span>{t("swReports.anAddUp")}</span>
+              <select value={measure.id}
+                onChange={(e) => setM(e.target.value)}>
+                {ds.measures.map((d) => (
+                  <option key={d.id} value={d.id}>{d.label}</option>
+                ))}
+              </select>
+            </label>
           </div>
-          <label className={s.field}>
-            <span>{t("swReports.anGroupBy")}</span>
-            <select value={dim.id} onChange={(e) => setDim(e.target.value)}>
-              {ds.dims.map((d) => (
-                <option key={d.id} value={d.id}>{d.label}</option>
-              ))}
-            </select>
-          </label>
-          <label className={s.field}>
-            <span>{t("swReports.anAddUp")}</span>
-            <select value={measure.id} onChange={(e) => setM(e.target.value)}>
-              {ds.measures.map((d) => (
-                <option key={d.id} value={d.id}>{d.label}</option>
-              ))}
-            </select>
-          </label>
-        </div>
+        </Card>
       )}
       csvName={`analysis-${ds.id}-${dim.id}-${measure.id}.csv`}
-      note={t("swReports.anNote", { source: ds.source })} />
+      note={t("swReports.anNote", { source: ds.source })} framed />
   );
 }
