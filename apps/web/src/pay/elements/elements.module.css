@@ -1,11 +1,17 @@
-/* Pay elements and contributions: ink, paper and greys; tokens only. */
+/* Pay elements and contributions (Visual v2): cards on the canvas,
+   list cards with 44 px rows, a 12-column grid with 24 px gutters.
+   Tokens only; logical properties only. */
 .wrap {
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: var(--space-5) var(--page-pad) var(--space-8);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.wrap > * {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
 }
 @media (max-width: 600px) {
   .wrap {
@@ -30,9 +36,10 @@
 }
 .honest {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border: 1px dashed var(--color-divider-strong);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -43,11 +50,12 @@
 }
 .card {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: none;
 }
 .switchRow {
   display: flex;
@@ -61,16 +69,22 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: none;
 }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-2) var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
+}
+.row:last-child {
+  border-block-end: 0;
 }
 @media (max-width: 600px) {
   .row {
@@ -82,6 +96,12 @@
   gap: var(--space-1);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
 }
 .rowMain a {
   display: inline-flex;
@@ -144,6 +164,11 @@
   display: grid;
   gap: var(--space-3);
   max-inline-size: 560px;
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: none;
 }
 .field {
   display: grid;
@@ -178,14 +203,26 @@
 }
 .table th,
 .table td {
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border-block-end: 1px solid var(--color-divider);
   text-align: start;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
+.table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  font-weight: 600;
+}
 .tableWrap {
-  overflow-x: auto;
+  max-block-size: 60vh;
+  overflow: auto;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: none;
 }
 .total {
   display: flex;

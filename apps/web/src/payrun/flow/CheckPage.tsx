@@ -3,6 +3,7 @@ import { isBlocking, openIssues } from "../../demo/derive";
 import { hrefOf } from "../../demo/route";
 import { formatMonth } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
@@ -12,6 +13,7 @@ import { ChainList } from "./ChainList";
 import { CloseCard } from "./CloseCard";
 import { runRows } from "./rows";
 import { useRunFlow } from "./useRunFlow";
+import f from "./flow.module.css";
 import s from "../PayRun.module.css";
 
 /**
@@ -50,21 +52,19 @@ export function CheckPage() {
         lede={say("check.sub", { month:
           formatMonth(h.runMonth, api.lang) })} />
       <div className={s.approveGrid}>
-        <ChainList label={say("chain.label")} rows={runRows(api)} />
-        <div className={s.approveBox}>
-          <h2 className={s.blockTitle}>{say("check.figures")}</h2>
-          <dl className={s.approveFigures}>
-            <div>
-              <dt>{say("check.net", { n: h.headcount })}</dt>
-              <dd className={s.approveLead}>
-                <Money value={h.netTotalFils} size="hero" /></dd>
-            </div>
-            <div>
-              <dt>{say("check.file", { n: h.sifPeople })}</dt>
-              <dd><Money value={h.sifTotalFils} size="lg" /></dd>
-            </div>
-          </dl>
-          <p className={s.checksLine}>{open === 0 ? say("check.allChecked")
+        <Card variant="flat" className={f.card}>
+          <ChainList label={say("chain.label")} rows={runRows(api)} />
+        </Card>
+        <section className={f.panel} aria-labelledby="check-figures">
+          <SectionHeader id="check-figures"
+            title={say("check.figures")} />
+          <div className={f.figures}>
+            <StatTile flat label={say("check.net", { n: h.headcount })}
+              value={<Money value={h.netTotalFils} size="hero" />} />
+            <StatTile flat label={say("check.file", { n: h.sifPeople })}
+              value={<Money value={h.sifTotalFils} size="lg" />} />
+          </div>
+          <p className={f.foot}>{open === 0 ? say("check.allChecked")
             : say("check.openChecks", { n: open })}</p>
           {finance && mine && (
             <div className={s.approveActions}>
@@ -95,7 +95,7 @@ export function CheckPage() {
           {!finance && v.seat !== null && (
             <a className={s.inlineLink} href={hrefOf("pay-run", "approve")}>
               {say("check.open")}</a>)}
-        </div>
+        </section>
       </div>
       <CloseCard />
     </section>

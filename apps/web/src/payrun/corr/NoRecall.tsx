@@ -1,3 +1,5 @@
+import { Card } from "../../ui/kit";
+import f from "../flow/flow.module.css";
 import { useCorr } from "./useCorr";
 import s from "../PayRun.module.css";
 
@@ -8,12 +10,14 @@ import s from "../PayRun.module.css";
 export function NoRecall() {
   const { say } = useCorr();
   return (
-    <div className={s.why} data-tone="info" role="note"
-      data-testid="no-recall">
-      <span className={s.whyText}>
-        <strong>{say("norecall.title")}</strong>
-        <span>{say("norecall.body")}</span>
-      </span>
-    </div>
+    <Card variant="tinted" tone="info" pad="sm" className={f.card}>
+      <div className={s.why} data-tone="info" role="note"
+        data-testid="no-recall">
+        <span className={s.whyText}>
+          <strong>{say("norecall.title")}</strong>
+          <span>{say("norecall.body")}</span>
+        </span>
+      </div>
+    </Card>
   );
 }

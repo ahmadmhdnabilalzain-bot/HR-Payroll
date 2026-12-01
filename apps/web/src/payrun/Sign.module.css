@@ -255,3 +255,42 @@
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
+
+/* Visual v2: each sign-off block is a kit Card on the column. */
+.blockCard {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.blockCard .rows {
+  margin: 0;
+}
+
+.blockCard .row {
+  min-block-size: 44px;
+}
+
+.blockCard .eyebrow {
+  margin-block-start: 0;
+}
+
+.tableWrap {
+  max-block-size: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.tableWrap thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

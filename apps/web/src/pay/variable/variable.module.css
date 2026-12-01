@@ -1,11 +1,14 @@
-/* Bonus run and commission statement: rows and meters. Ink and grey. */
+/* Bonus run and commission statement: rows and meters (Visual v2:
+ * every block is a card on the kit's surface, rows sit on hairlines). */
 
-/* The list template's own list: a panel, a hairline between rows. */
+/* A card: the kit's edge and lift, a hairline between rows. */
 .list {
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--elev-1);
   list-style: none;
   overflow: clip;
 }
@@ -15,7 +18,7 @@
   align-items: center;
   gap: var(--space-4);
   min-block-size: 56px;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-5);
 }
 
 .list > li + li {
@@ -44,6 +47,11 @@
 }
 
 /* A person's name: ink, not the browser's blue. */
+/* A person's monogram at the start of a row. */
+.avatar {
+  flex: none;
+}
+
 .name {
   justify-self: start;
   color: var(--color-text);
@@ -87,8 +95,6 @@
   justify-items: start;
   gap: var(--space-3);
   padding: var(--space-6) var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .empty p {
@@ -111,13 +117,12 @@
 }
 
 /* Meters: a track of segments, a fill that grows by transform. */
+/* The meter sits inside a kit Card (the card carries the edge). */
 .meter {
   display: grid;
   gap: var(--space-2);
   margin: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: var(--space-5);
 }
 
 .meterHead {

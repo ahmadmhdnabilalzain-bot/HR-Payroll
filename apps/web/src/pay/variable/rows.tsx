@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { fils, type Fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
+import { Avatar } from "../../ui/kit";
 import v from "./variable.module.css";
 
 /** The list template's panel, for rows that sit inside a tab. */
@@ -9,11 +10,17 @@ export function VarList(p: { label: string; children: ReactNode }) {
   return <ul className={v.list} aria-label={p.label}>{p.children}</ul>;
 }
 
-/** One row: the text (a name or label, then small print) and its end. */
+/** One row: a monogram for a person, the text (a name or label, then
+ * small print) and its end. */
 export function VarRow(p: { title: ReactNode; note?: ReactNode;
-  end: ReactNode }) {
+  end: ReactNode; avatar?: { id: string; name: string } | undefined }) {
   return (
     <li>
+      {p.avatar !== undefined && (
+        <span className={v.avatar}>
+          <Avatar id={p.avatar.id} name={p.avatar.name} size={32} />
+        </span>
+      )}
       <span className={v.text}>{p.title}
         {p.note !== undefined && p.note !== null && <small>{p.note}</small>}
       </span>

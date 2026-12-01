@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
+import { Avatar, Card, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { LinkItem } from "../ui/RowLink";
 import { FilterList, RecordTabs } from "../ui/templates";
@@ -97,11 +98,12 @@ function SlipState(p: { id: string; month: string; held: boolean }) {
   const month = p.month;
   return (
     <>
-      {p.held && <Status tone="check">{t("swPay.runSlipHeld")}</Status>}
+      {p.held && (
+        <StatusChip tone="attention">{t("swPay.runSlipHeld")}</StatusChip>)}
       {who?.leftOn?.startsWith(month) === true && (
-        <Status tone="neutral">{t("swPay.runSlipLeft")}</Status>)}
+        <StatusChip tone="neutral">{t("swPay.runSlipLeft")}</StatusChip>)}
       {who?.joinedOn.startsWith(month) && (
-        <Status tone="neutral">{t("swPay.runSlipJoined")}</Status>)}
+        <StatusChip tone="neutral">{t("swPay.runSlipJoined")}</StatusChip>)}
     </>
   );
 }
@@ -117,6 +119,7 @@ function SlipRow(p: { r: PastRunView; x: PastRunView["slips"][number] }) {
     <LinkItem className={s.row} href={current
       ? hrefOf("people", p.x.employeeId, "payslip")
       : hrefOf("people", p.x.employeeId, "payslip", p.r.key)}>
+      <Avatar id={p.x.employeeId} name={p.x.name} size={32} />
       <span className={s.rowText}>{p.x.name}
         <small>{t("swPay.shGross")}{" "}
           <Money value={p.x.gross} size="sm" /></small>
@@ -160,25 +163,30 @@ function RunPage(p: { r: PastRunView }) {
           r.changes.length === 0 ? (
             <p className={s.muted}>{t("swPay.runNoCompare")}</p>
           ) : (
-            <ul className={s.list} aria-label={t("swPay.runWho")}>
-              {r.changes.map((c) => (
-                <li key={c.employeeId} className={s.row}>
-                  <span className={s.rowText}>{c.name}
-                    <small>{reasonText(t, c.reasons)}</small></span>
-                  <span className={s.rowEnd}><Change value={c.change} />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <Card variant="flat" pad="none">
+              <ul className={s.list} aria-label={t("swPay.runWho")}>
+                {r.changes.map((c) => (
+                  <li key={c.employeeId} className={s.row}>
+                    <Avatar id={c.employeeId} name={c.name} size={32} />
+                    <span className={s.rowText}>{c.name}
+                      <small>{reasonText(t, c.reasons)}</small></span>
+                    <span className={s.rowEnd}><Change value={c.change} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           ) },
         { id: "payslips",
           label: t("swPay.runPayslipsN", { count: r.slips.length }),
           render: () => (
-            <ul className={s.list} aria-label={t("swPay.runPayslips")}>
-              {r.slips.map((x) => (
-                <SlipRow key={x.employeeId} r={r} x={x} />
-              ))}
-            </ul>
+            <Card variant="flat" pad="none">
+              <ul className={s.list} aria-label={t("swPay.runPayslips")}>
+                {r.slips.map((x) => (
+                  <SlipRow key={x.employeeId} r={r} x={x} />
+                ))}
+              </ul>
+            </Card>
           ) },
       ]} />
   );

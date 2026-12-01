@@ -13,6 +13,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Card } from "../../ui/kit";
 import { type PdfDoc } from "../../pdf";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { useToast } from "../../ui/Toast";
@@ -88,7 +89,7 @@ export function BonusRuns() {
       <>
         <div className={s.page}>
           <PageHead title={t("swPay.shBonusRuns")} lede={t("swPay.bonLede")} />
-          <div className={vs.empty}>
+          <Card variant="flat" pad="none" className={vs.empty}>
             <p>{state.role === "hr"
               ? t("swPay.bonNonePrepare", { label: v.bonus.label })
               : t("swPay.bonNoneHr")}
@@ -98,7 +99,7 @@ export function BonusRuns() {
               <summary>{t("swPay.bonHow")}</summary>
               <p>{v.bonus.basis}</p>
             </details>
-          </div>
+          </Card>
           <PageFoot />
         </div>
         {open && <NewBonus onClose={() => setOpen(false)} />}
@@ -312,6 +313,7 @@ function Run(p: { run: BonusRun }) {
       <VarList label={t("swPay.bonPeopleRun")}>
         {rows.map((x) => (
           <VarRow key={x.employeeId}
+            avatar={{ id: x.employeeId, name: x.name }}
             title={<NameLink href={hrefOf("people", x.employeeId)}>
               {x.name}</NameLink>}
             note={t("swPay.bonRowNote", { job: x.jobText, rating: x.rating,
@@ -359,6 +361,7 @@ function Run(p: { run: BonusRun }) {
               <VarList label={t("swPay.bonNetAfter")}>
                 {rows.map((x) => (
                   <VarRow key={x.employeeId} title={x.name}
+                    avatar={{ id: x.employeeId, name: x.name }}
                     note={<>{t("swPay.bonDedTaken")}{" "}
                       <Money value={x.deductions} size="sm" /></>}
                     end={<Explainable explanation={v.bonusNet(x)}>

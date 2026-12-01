@@ -1,0 +1,76 @@
+/* Intel pay blocks (Visual v2): cards on a 12-column grid. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-4);
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure {
+  min-inline-size: 0;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowItem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.rowItem + .rowItem {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.cardList {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A table scrolls inside its card; its header stays in view. */
+.scroll {
+  overflow: auto;
+  max-block-size: 60vh;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+}
+
+.scroll thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface-2);
+}

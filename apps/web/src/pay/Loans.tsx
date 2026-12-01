@@ -30,9 +30,11 @@ import {
   type Tone,
 } from "./parts";
 import type { PayRequest } from "./pay-state";
+import g from "./v2Group.module.css";
 import s from "./pay.module.css";
 import type { LoanStatus, LoanView, ScheduleLine } from "./types";
 import { signTab } from "../people/esign/Sign";
+import { Card } from "../ui/kit";
 
 const LIST = hrefOf("pay-run", "loans");
 const KIND: Record<"loan" | "advance", MessageKey> = {
@@ -222,15 +224,16 @@ function LoanPage(p: { loan: LoanView }) {
             <p className={s.muted}>
               {t("swPay.loanNoDeductions", { month: l.firstDeduction })}</p>
           ) : (
-            <ul className={s.list} aria-label={t("swPay.shDeductions")}>
+            <Card variant="flat" pad="md">
+            <ul className={g.list} aria-label={t("swPay.shDeductions")}>
               {l.ledger.map((r) => (
-                <li key={r.month} className={s.row}>
-                  <span className={s.rowText}>
+                <li key={r.month} className={g.row}>
+                  <span className={g.rowText}>
                     <span>{r.month}</span>
-                    <small>{t("swPay.loanBalanceAfter")} {" "}
+                    <small className={g.note}>{t("swPay.loanBalanceAfter")}{" "}
                       <Money value={r.balance} size="sm" /></small>
                   </span>
-                  <span className={s.rowEnd}>
+                  <span className={g.rowEnd}>
                     {ex !== undefined && r.month === pay.thisRun ? (
                       <Explainable explanation={ex}>
                         <Money value={r.taken} size="sm" />
@@ -240,31 +243,36 @@ function LoanPage(p: { loan: LoanView }) {
                 </li>
               ))}
             </ul>
+            </Card>
           ) },
         { id: "schedule", label: t("swPay.loanSchedule"), render: () => (
-          <div className={s.stack}>
+          <Card variant="flat" pad="md">
+          <div className={g.stack}>
             {l.schedule.length === 0 ? (
               <p className={s.muted}>{t("swPay.loanSchedNone")}</p>
             ) : (
-              <ul className={s.list} aria-label={t("swPay.loanSchedule")}>
+              <ul className={g.list} aria-label={t("swPay.loanSchedule")}>
                 {l.schedule.map((r) => (
-                  <li key={r.on} className={s.row}>
-                    <span className={s.rowText}>
+                  <li key={r.on} className={g.row}>
+                    <span className={g.rowText}>
                       <span>{formatDate(r.on, lang)}</span>
-                      <small>{t(SCHEDULE_WORD[r.state])}</small>
+                      <small className={g.note}>{t(SCHEDULE_WORD[r.state])}
+                      </small>
                     </span>
-                    <span className={s.rowEnd}>
+                    <span className={g.rowEnd}>
                       <Money value={r.amount} size="sm" />
                     </span>
                   </li>
                 ))}
               </ul>
             )}
-            <p className={s.note}>{t("swPay.loanSchedNote")}</p>
+            <p className={g.note}>{t("swPay.loanSchedNote")}</p>
           </div>
+          </Card>
         ) },
         { id: "terms", label: t("swPay.loanTerms"), render: () => (
-          <div className={s.stack}>
+          <Card variant="flat" pad="md">
+          <div className={g.stack}>
             <KeyValues items={[
               { label: t("swPay.shStatus"), value: <Status tone={tone}>{label}
               </Status> },
@@ -272,8 +280,9 @@ function LoanPage(p: { loan: LoanView }) {
               { label: t("swPay.loanFirstDeduction"),
                 value: `${l.firstDeduction} 2026` },
             ]} />
-            <p className={s.note}>{l.note}</p>
+            <p className={g.note}>{l.note}</p>
           </div>
+          </Card>
         ) },
         signTab(`loan:${l.ref}`),
       ]} />
@@ -300,15 +309,17 @@ function RequestPage(p: { r: PayRequest }) {
           <RequestPanel r={r}
             what={t("swPay.loanReqWhat", { what })} />) },
         { id: "details", label: t("swPay.shDetails"), render: () => (
-          <div className={s.stack}>
+          <Card variant="flat" pad="md">
+          <div className={g.stack}>
             <KeyValues items={[
               { label: t("swPay.shStatus"), value: <RequestStatus r={r} /> },
               { label: t("swPay.loanFirstDeduction"), value: r.month ?? "" },
               { label: t("swPay.shReason"), value: r.reason === ""
                 ? t("swPay.loanNoneGiven") : r.reason },
             ]} />
-            <p className={s.note}>{t("swPay.loanNote")}</p>
+            <p className={g.note}>{t("swPay.loanNote")}</p>
           </div>
+          </Card>
         ) },
       ]} />
   );

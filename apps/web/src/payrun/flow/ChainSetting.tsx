@@ -1,6 +1,8 @@
 import { CHAIN_IDS, isChainId, type ChainId } from "./chain";
 import { useRunFlow } from "./useRunFlow";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
+import f from "./flow.module.css";
 import s from "../PayRun.module.css";
 
 /**
@@ -32,16 +34,16 @@ export function ChainSetting() {
     </label>
   );
   return (
-    <section className={s.block} aria-labelledby="chain-set-title">
-      <h2 id="chain-set-title" className={s.blockTitle}>
-        {say("setup.title")}</h2>
-      <p className={s.blockSub}>{say("setup.sub")}</p>
+    <Card variant="flat" as="section" labelledBy="chain-set-title"
+      className={f.card}>
+      <SectionHeader id="chain-set-title" title={say("setup.title")}
+        sub={say("setup.sub")} />
       <div className={s.lifeForm}>
         {select("run", v.flow.chain)}
         {select("other", v.flow.otherChain)}
         {!gm && <p className={s.blockSub}>{say("setup.gm")}</p>}
         {gm && locked && <p className={s.blockSub}>{say("setup.locked")}</p>}
       </div>
-    </section>
+    </Card>
   );
 }
