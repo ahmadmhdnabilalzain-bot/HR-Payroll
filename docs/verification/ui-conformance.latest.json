@@ -13935,5 +13935,28 @@
   },
   "detail": {},
   "threw": null
+ },
+ {
+  "key": "#/time-off/work-sites",
+  "hash": "#/time-off/work-sites",
+  "seat": "hr",
+  "rank": 0,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
  }
 ]
