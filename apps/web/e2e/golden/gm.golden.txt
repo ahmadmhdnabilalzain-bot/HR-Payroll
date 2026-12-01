@@ -18611,9 +18611,11 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Find a screen
 Fold the rail
 Give recognition
+HR help
 Help articles
 Hide amounts
 Home
+IT help
 Inbox
 Intranet pages
 KN
@@ -18649,6 +18651,7 @@ Setup
 Signed in as
 Skip to the page
 Synced calendar
+Who you can ask
 You have not asked for anything yet.
 Your settlement document
 [aria-label] 10 waiting
@@ -62174,7 +62177,9 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Nothing here
 November 2026
+November 2026: no run started yet
 October 2026
+October 2026: no run started yet
 Off-cycle
 One run for each month. Ask twice, or press twice, and you still get one run.
 Open
@@ -62183,6 +62188,7 @@ Other payments
 Past runs
 Pay
 Pay month
+Pay months
 Pay run
 Payroll cash cover
 People
@@ -69294,13 +69300,21 @@ A flag is a warning for people to look at. It never stops a request or changes p
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Compliance: 2 on the roster, no minimum set
+Corporate banking: 5 on the roster, no minimum set
+Credit and risk: 3 on the roster, no minimum set
 Days when fewer people are at work than the minimum you set, worked out from the roster and booked leave.
+Departments
 Every day in October 2026 is at or above its minimum.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive office: 2 on the roster, no minimum set
+Finance: 2 on the roster, no minimum set
 Fold the rail
 Hide amounts
 Home
+Human resources: 2 on the roster, no minimum set
 Inbox
+Information technology: 2 on the roster, no minimum set
 KN
 Khalid Al Nuaimi
 Late and absent
@@ -69313,11 +69327,13 @@ Nothing here
 October 2026
 Open
 Operations
+Operations: 5 on the roster, no minimum set
 Pay
 People
 Planning
 Previous month
 Reports
+Retail and branches: 8 on the roster, no minimum set
 Rosters
 Schedules
 Search people and actions
@@ -69385,8 +69401,14 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance devices
 Check staffing minimums
+Compliance: 2 on the roster, no minimum set
+Corporate banking: 5 on the roster, no minimum set
+Credit and risk: 3 on the roster, no minimum set
 Day rules
+Departments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive office: 2 on the roster, no minimum set
+Finance: 2 on the roster, no minimum set
 Fold the rail
 Hide amounts
 Holiday calendar
@@ -69394,7 +69416,9 @@ Holidays
 Home
 Hours
 How many people must be at work. A change is saved as a new version; earlier versions are kept.
+Human resources: 2 on the roster, no minimum set
 Inbox
+Information technology: 2 on the roster, no minimum set
 KN
 Khalid Al Nuaimi
 Leave
@@ -69402,9 +69426,11 @@ MubinFlow demo: fictional data
 Nothing here
 Open
 Operations
+Operations: 5 on the roster, no minimum set
 Pay
 People
 Reports
+Retail and branches: 8 on the roster, no minimum set
 Rules
 Save version
 Search people and actions
