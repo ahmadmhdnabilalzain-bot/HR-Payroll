@@ -8,6 +8,7 @@ export default {
   ],
   reducers: [
     "feature-switch",
+    "feature-switch-undo",
   ],
   stateKeys: [
     "featureOn", "featureLog", "nextFeatureEdit",

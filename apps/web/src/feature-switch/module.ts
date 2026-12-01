@@ -14,7 +14,7 @@ declare module "../demo/state" {
   interface SectionMap { "feature-switches": true }
 }
 
-const TYPES = { "feature-switch": true } as const;
+const TYPES = { "feature-switch": true, "feature-switch-undo": true } as const;
 
 /**
  * The Setup switches of the three optional features (projects, the

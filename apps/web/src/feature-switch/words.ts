@@ -54,4 +54,5 @@ export const W = {
   lastBy: { en: "Last change: {by}, {date}.",
     ar: "آخر تغيير: {by}، {date}." },
   never: { en: "Not changed yet.", ar: "لم تتغير بعد." },
+  undo: { en: "Undo last change", ar: "التراجع عن آخر تغيير" },
 } as const satisfies Record<string, Pair>;

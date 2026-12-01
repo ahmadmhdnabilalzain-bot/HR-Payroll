@@ -52,6 +52,14 @@ export function Switches() {
                 onClick={() => flip(id, !on)}>
                 {pick(on ? W.on : W.off, lang)}
               </Button>
+              {last !== undefined && !last.undone && may && (
+                <Button size="m" variant="quiet"
+                  onClick={() => dispatch({ type: "feature-switch-undo",
+                    id: last.id, by: personFor(data, state.role),
+                    role: state.role, at: data.people.asOf })}>
+                  {pick(W.undo, lang)}
+                </Button>
+              )}
             </li>
           );
         })}
