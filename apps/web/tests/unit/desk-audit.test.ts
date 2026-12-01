@@ -35,9 +35,9 @@ describe("the audit line of every desk step", () => {
       const entry = { idea: page.id, kind, ref: "emp-018_2026-11-16",
         by: "emp-028", on: d.people.asOf, note,
         data: { taskId: "task-new-1", stepId: "visa" } };
-      const log = auditFor({ type: "desk-log", entry }, s0, d);
+      const log = auditFor({ type: "desk-log", role: s0.role, entry }, s0, d);
       expect(log, "a line is written").not.toBeNull();
-      const s1 = reduce(s0, { type: "desk-log", entry });
+      const s1 = reduce(s0, { type: "desk-log", role: s0.role, entry });
       const undo = auditFor({ type: "desk-unlog", seq: 1 }, s1, d);
       expect(undo, "an undo is its own line").not.toBeNull();
       for (const line of [log!, undo!]) {

@@ -35,13 +35,20 @@ function Pick(p: { draft: SandboxDraftSpec; children: ReactNode }) {
 async function showSandbox(hide: boolean, draft: SandboxDraft) {
   let r!: ReturnType<typeof render>;
   await act(async () => {
-    r = render(createElement(LocaleProvider, null,
-      createElement(DemoProvider, { source },
-        createElement(ToastProvider, null,
-          createElement(As, { role: "hr" as const, hide },
-            createElement(Pick, { draft: draft as SandboxDraftSpec },
-              createElement(Suspense, { fallback: null },
-                createElement(Sandbox, null))))))));
+    r = render(
+      <LocaleProvider>
+        <DemoProvider source={source}>
+          <ToastProvider>
+            <As role="hr" hide={hide}>
+              <Pick draft={draft as SandboxDraftSpec}>
+                <Suspense fallback={null}>
+                  <Sandbox />
+                </Suspense>
+              </Pick>
+            </As>
+          </ToastProvider>
+        </DemoProvider>
+      </LocaleProvider>);
   });
   await screen.findByRole("heading", { level: 1 });
   return r;

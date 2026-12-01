@@ -120,7 +120,7 @@ describe("talent extras (talentx): undo needs HR or the GM", () => {
     const s = reduceTalentSwitch(TALENT_OFF, { type: "talent-switch",
       feature: "payprop", on: true, by: EMP, role: "employee", at: AT });
     expect(s).toBe(TALENT_OFF);
-    expect(talentOn("payprop")).toBe(false);
+    expect(s.talentOn.payprop).toBe(false);
   });
 
   it("an employee's undo is refused and the switch stays on", () => {
