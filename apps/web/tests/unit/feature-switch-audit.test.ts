@@ -15,8 +15,9 @@ const ctx = (who: string): AuditCtx => ({ s: {} as never, d: {} as never,
   make, who });
 
 const act = (feature: "projects" | "forecast" | "demo-connectors" |
-  "pension-extras", on: boolean): FeatureSwitchAction => ({ type: "feature-switch", feature,
-  on, by: "emp-001", role: "hr", at: "2026-12-01" });
+  "pension-extras", on: boolean): FeatureSwitchAction => ({
+  type: "feature-switch", feature, on, by: "emp-001", role: "hr",
+  at: "2026-12-01" });
 
 describe("feature switches: audit lines", () => {
   it("writes one line for each flip, naming who and which feature", () => {
