@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { Problems } from "../parts";
 import s from "../engage.module.css";
 import { REPORT_MIN } from "./state";
@@ -40,18 +41,20 @@ export function ReportPost(p: { kudoId: string }) {
         {say("rep.toggle")}</button>
     </div>);
   return (
-    <div className={s.form}>
-      <label className={s.field}><span>{say("rep.reason")}</span>
-        <textarea className={s.input} rows={3} value={reason}
-          onChange={(x) => setReason(x.target.value)} /></label>
-      <Problems list={bad} />
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={send}>{say("rep.send")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => { setOpen(false); setBad([]); }}>
-          {say("rep.cancel")}</button>
+    <Card variant="flat" pad="md" container>
+      <div className={s.form}>
+        <label className={s.field}><span>{say("rep.reason")}</span>
+          <textarea className={s.input} rows={3} value={reason}
+            onChange={(x) => setReason(x.target.value)} /></label>
+        <Problems list={bad} />
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={send}>{say("rep.send")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => { setOpen(false); setBad([]); }}>
+            {say("rep.cancel")}</button>
+        </div>
       </div>
-    </div>
+    </Card>
   );
 }

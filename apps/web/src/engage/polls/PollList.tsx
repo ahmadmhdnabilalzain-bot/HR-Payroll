@@ -1,8 +1,9 @@
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import b from "../../ui/button.module.css";
+import { StatusChip } from "../../ui/kit";
 import { RowChevron, RowLink } from "../../ui/RowLink";
-import { Page, Pill } from "../parts";
+import { Page } from "../parts";
 import s from "../engage.module.css";
 import { pollPhase } from "./model";
 import {
@@ -52,7 +53,9 @@ function Row(p: { x: PollsCtx; poll: Poll }) {
       <RowLink href={hrefOf("engage", "poll", poll.id)} className={s.card}>
         <span className={s.cardHead}>
           <span className={s.cardTitle}>{poll.question}</span>
-          <Pill strong={phase === "open"}>{say(PHASE_WORD[phase])}</Pill>
+          <StatusChip tone={phase === "open" ? "attention" : "neutral"}>
+            {say(PHASE_WORD[phase])}
+          </StatusChip>
         </span>
         <span className={s.meta}>
           {say("pl.line", { who: audienceLabel(x, poll.audience),
