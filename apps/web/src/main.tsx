@@ -15,6 +15,7 @@ import { ApiProvider } from "./api/ApiProvider";
 import { bootApi } from "./api/boot";
 import { loadDemoSource } from "./demo/data/load";
 import { loadRunSource } from "./demo/data/run-load";
+import { loadTimeSource } from "./demo/data/time-load";
 import { loadPayFx } from "./payfx/load";
 import { DemoProvider } from "./demo/state";
 import { LocaleProvider } from "./i18n/LocaleProvider";
@@ -72,8 +73,11 @@ const API = bootApi({
 
 const root = document.getElementById("root");
 try {
+  // The Time data feeds the bell and the navigation counts from the
+  // first render (the rail counts are computed once per data change, so
+  // a late load would leave them stale until the next navigation).
   const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
-    loadPayFx()]);
+    loadPayFx(), loadTimeSource()]);
   if (root !== null) {
     // A throw React cannot hand to a boundary (the locale provider, the
     // panel itself) ends here, not in a blank page.

@@ -1,6 +1,5 @@
 import { loadReportsSource } from "../reports/load";
 import { loadRunSource } from "./data/run-load";
-import { loadTimeSource } from "./data/time-load";
 import { loadLiveExplain } from "./live-explain-load";
 import { VIEWS } from "../views";
 import type { Preloadable } from "../kernel/lazy";
@@ -22,10 +21,8 @@ const preloadView = (section: "pay-run"): Promise<void> | undefined =>
  *   or the pay run loads what it needs at once.
  * Each loader runs once (the loaders cache their promise).
  */
-// The Time data feeds the bell and the navigation counts from the first
-// screen, so it loads with the idle chain (it is a lazy chunk).
+// (The Time data loads at boot in main.tsx: the navigation counts read it.)
 const IDLE: (() => unknown)[] = [loadLiveExplain, loadReportsSource,
-  loadTimeSource,
   () => preloadView("pay-run"),
   // The run as first opened (no IBANs entered yet), worked out once.
   () => loadRunSource().then((x) => x.at({}))];
