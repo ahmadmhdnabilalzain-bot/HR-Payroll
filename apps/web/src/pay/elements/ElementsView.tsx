@@ -36,6 +36,7 @@ function NextRun(p: { o: El }) {
     .map((d) => d.month.amount));
   return (
     <>
+      <Card variant="flat" pad="none" container>
       <ul className={s.rows}>
         {ids.map((id) => {
           const mine = due.filter((d) => d.rec.employeeId === id);
@@ -70,6 +71,7 @@ function NextRun(p: { o: El }) {
           );
         })}
       </ul>
+      </Card>
       <p className={s.total}>
         <span>{o.say("next.total", { month })}</span>
         <Money value={added} size="sm" tween={false} />
@@ -139,9 +141,11 @@ function List(p: { o: El }) {
       </p>
       {items.length === 0 ? <p className={s.muted}>{o.say("list.none")}</p>
         : (
-          <ul className={s.rows}>
-            {items.map((r) => <Row key={r.id} o={o} r={r} />)}
-          </ul>)}
+          <Card variant="flat" pad="none" container>
+            <ul className={s.rows}>
+              {items.map((r) => <Row key={r.id} o={o} r={r} />)}
+            </ul>
+          </Card>)}
       <Card variant="flat" as="section" labelledBy="el-next-title" container>
         <SectionHeader level={2} id="el-next-title"
           title={o.say("set.title")} />
