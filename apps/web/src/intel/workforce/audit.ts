@@ -60,6 +60,7 @@ export function intelAudit(a: IntelAction, s: DemoState, make: Make,
       ? "people.workforce-proposal-signed-off"
       : "people.workforce-proposal-declined", "people", prop(a.id),
     `${who} ${a.status === "signed-off" ? "signed off" : "declined"} ` +
-      "a proposal. Nothing in pay or hiring changed.");
+      "a proposal. Nothing in pay or hiring changed." +
+      (a.status === "declined" ? " A reason was given." : ""));
   }
 }

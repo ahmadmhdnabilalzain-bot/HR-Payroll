@@ -282,12 +282,12 @@ describe("discounts by role", () => {
       expect(go(w, "hr", { ...ask, pct: 5 }).s.pos).toBe(w.s.pos);
       // The requester cannot sign off, nor can HR (not a signer).
       const mine = { type: "pos-signoff-decide", id: "so-1", verdict:
-        "sign-off", note: "", by: hr, on: DAY } as const;
+        "sign-off", by: hr, on: DAY } as const;
       expect(go(w, "hr", mine).s.pos).toBe(w.s.pos);
       // A manager's own limit is 5%: cannot sign off 25%.
       expect(go(w, "manager", { ...mine, by: mgr }).s.pos).toBe(w.s.pos);
       // The General manager signs off.
-      w = go(w, "gm", { ...mine, by: gm, note: "Fine for this customer" });
+      w = go(w, "gm", { ...mine, by: gm });
       expect(w.s.pos.signoffs[0]).toMatchObject({ status: "signed",
         by: gm });
       // The sale uses it, and it is used up.
@@ -309,10 +309,11 @@ describe("discounts by role", () => {
     w = go(w, "hr", { type: "pos-signoff-ask", kind: "sale", pct: 50,
       subject: "Whole sale", by: hr, on: DAY });
     const dec = { type: "pos-signoff-decide", id: "so-1", verdict:
-      "decline", note: "", by: gm, on: DAY } as const;
+      "decline", reason: "", by: gm, on: DAY } as const;
     expect(go(w, "gm", dec).s.pos).toBe(w.s.pos);
-    w = go(w, "gm", { ...dec, note: "Too deep for this order" });
+    w = go(w, "gm", { ...dec, reason: "Too deep for this order" });
     expect(w.s.pos.signoffs[0]!.status).toBe("declined");
+    expect(w.s.pos.signoffs[0]!.note).toBe("Too deep for this order");
     expect(w.trail.at(-1)).toBe("pos.discount-declined");
   });
 });
@@ -483,7 +484,7 @@ describe("the audit trail", () => {
     w = go(w, "hr", { type: "pos-signoff-ask", kind: "line", pct: 30,
       subject: "Pens", by: hr, on: DAY });
     w = go(w, "gm", { type: "pos-signoff-decide", id: "so-1", verdict:
-      "sign-off", note: "", by: gm, on: DAY });
+      "sign-off", by: gm, on: DAY });
     w = go(w, "hr", { type: "pos-offline", offline: true, by: hr,
       day: DAY });
     w = go(w, "hr", saleA(w.s, [["PEN-B10", 1]]));

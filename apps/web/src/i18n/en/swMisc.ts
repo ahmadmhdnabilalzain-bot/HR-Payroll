@@ -424,6 +424,7 @@ export const swMisc = {
   itemBook: "Book",
   itemSignOff: "Sign off",
   itemDecline: "Decline",
+  itemDeclineTitle: "Decline {title}",
   itemMarkInProgress: "Mark in progress",
   itemMarkReplied: "Mark replied",
   itemCloseIt: "Close it",

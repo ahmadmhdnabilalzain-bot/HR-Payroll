@@ -4,6 +4,8 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { useDesk, type DeskCtx } from "../ctx";
 import { deskItemId } from "../define";
@@ -130,11 +132,15 @@ function TaskRow(p: { t: CoverTask; a: Absence; c: DeskCtx;
       <span className={s.meta}> {row.basis}</span></td>
       <td>{status}
         {can && (
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => act.log({ idea: IDEA, kind: "cover-waive",
-              ref: a.key, data: { sourceId: row.task.id } },
-            t("swDesk.coverToastDeclined"))}>
-            {t("swDesk.coverDeclineBtn")}</button>)}</td>
+          <DeclineControl label={t("swDesk.coverDeclineBtn")}
+            title={t("swDesk.coverDeclineBtn")}
+            submitLabel={t("swDesk.coverDeclineBtn")}
+            className={`${b.btn} ${b.quiet}`}
+            onDecline={(why) => act.log({ idea: IDEA, kind: "cover-waive",
+              ref: a.key, note: why, data: { sourceId: row.task.id } },
+            t("swDesk.coverToastDeclined"))} />)}
+        <DeclineReason reason={row.waived && row.waivedNote !== ""
+          ? row.waivedNote : null} /></td>
     </tr>
   );
 }

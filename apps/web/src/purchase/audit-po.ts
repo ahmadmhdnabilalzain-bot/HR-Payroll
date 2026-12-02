@@ -4,6 +4,9 @@ import { supplierOf, world } from "../payables/world";
 import { numberOf } from "./helpers";
 import type { PoAction } from "./reduce-po";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 const ROLE: Record<string, string> = { "department-head":
   "department head", "finance-officer": "finance officer",
 gm: "General manager" };
@@ -61,7 +64,8 @@ export function poAudit(a: PoAction, c: AuditCtx): AuditAddition | null {
       return make(a.verdict === "sign-off" ? "purchase.order-signed-off"
         : "purchase.order-declined", "pay", order(a.id),
       `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} ` +
-        `purchase order ${label(a.id)} as ${ROLE[step] ?? "signer"}.`);
+        `purchase order ${label(a.id)} as ${ROLE[step] ?? "signer"}.` +
+        (a.verdict === "decline" ? GIVEN : ""));
     }
     case "pur-po-undo": return make("purchase.order-decision-undone",
       "pay", order(a.id), `${who} took back a decision on purchase ` +

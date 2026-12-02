@@ -92,6 +92,14 @@ const h1 = (name: string | RegExp) => screen.getByRole("heading",
   { level: 1, name });
 const RAW = /\b(kb|vis|set|core)\.[a-z]/;
 
+// jsdom has no modal dialog: stand in for it (as the decline sheet tests do).
+HTMLDialogElement.prototype.showModal = function show() {
+  this.setAttribute("open", "");
+};
+HTMLDialogElement.prototype.close = function close() {
+  this.removeAttribute("open");
+};
+
 describe("help articles list", () => {
   it("shows a requester only published staff and both articles", () => {
     show("requester", (d) => <ArticleList desk={d} />, "en", withDrafts);
@@ -297,6 +305,9 @@ describe("site visits", () => {
     show("manager", (d) => <VisitList desk={d} />);
     fireEvent.click(screen.getByRole("button",
       { name: "Decline Al Ain branch, back office" }));
+    fireEvent.change(screen.getByLabelText("Reason"),
+      { target: { value: "The branch is closed that day." } });
+    fireEvent.click(screen.getByRole("button", { name: "Decline" }));
     expect(visit().state).toBe("declined");
     expect(screen.getAllByText("Declined")).toHaveLength(2);
   });

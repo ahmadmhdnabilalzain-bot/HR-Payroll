@@ -11,6 +11,9 @@ import type { DemoEmployee } from "../data";
 import { useLocale } from "../../../i18n/LocaleProvider";
 import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
+import b from "../../../ui/button.module.css";
+import { DeclineControl } from "../../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../../ui/decline/DeclineReason";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { useMaskText } from "../../../ui/mask";
 import { Money } from "../../../ui/Money";
@@ -252,6 +255,8 @@ function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
                 </ul>
                 {ag === undefined ? null : <p className={s.muted}>
                   {t("swIntelPay.slAgreedOn", { date: day(ag.agreedOn) })}</p>}
+                {sg !== undefined && sg.verdict === "declined" && (
+                  <DeclineReason reason={sg.reason} />)}
                 <div className={s.actions}>
                   {ag === undefined && (viewer.role === "hr" ||
                     viewer.me === x.personId) && canAct(viewer) ? (
@@ -268,10 +273,13 @@ function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
                     onClick={() => ip.step({ kind: "slider-sign",
                       sliderSeq: x.seq, verdict: "signed" }, "Signed off")}
                     />
-                    <Btn label={t("swIntelPay.liabDecline")}
-                      onClick={() => ip.step({
+                    <DeclineControl label={t("swIntelPay.liabDecline")}
+                      className={`${b.btn} ${b.secondary}`}
+                      title={t("swIntelPay.slDeclineTitle")}
+                      submitLabel={t("swIntelPay.liabDecline")}
+                      onDecline={(reason) => ip.step({
                       kind: "slider-sign", sliderSeq: x.seq,
-                      verdict: "declined" }, "Declined")} /></>) : null}
+                      verdict: "declined", reason }, "Declined")} /></>) : null}
                   {sg !== undefined && canSign(viewer) ? (
                     <Btn label={t("swIntelPay.liabTakeBack")} onClick={() =>
                       ip.undo(sg.seq)} />) : null}

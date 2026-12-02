@@ -1,7 +1,8 @@
-import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, Method, Page, Status, Tabs } from "./Bits";
 import { JournalTable } from "./JournalTable";
@@ -92,7 +93,6 @@ export function RunPage(p: { a: Assets; id: string }) {
   const { a } = p;
   const { say, w, state } = a;
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const r = runOf(w, p.id);
   if (r === undefined) {
     return <Page title={say("run.title")}><Tabs at="run" say={say} />
@@ -102,10 +102,15 @@ export function RunPage(p: { a: Assets; id: string }) {
   const reversed = state.ledgerLog.some((e) => e.kind === "reverse" &&
     e.of === jid);
   const sign = maySign(a.seat) && r.by !== a.me && r.state === "waiting";
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    a.act({ type: "fa-run-decide", id: r.id, verdict, by: a.me,
+  const signOff = (): void => {
+    a.act({ type: "fa-run-decide", id: r.id, verdict: "sign-off", by: a.me,
+      on: a.today });
+    toast.show(say("run.posted"));
+  };
+  const declineWith = (reason: string): void => {
+    a.act({ type: "fa-run-decide", id: r.id, verdict: "decline", by: a.me,
       on: a.today, reason });
-    toast.show(say(verdict === "sign-off" ? "run.posted" : "run.declined"));
+    toast.show(say("run.declined"));
   };
   return (
     <Page title={say("run.heading", { month: a.month(r.month) })}>
@@ -120,8 +125,7 @@ export function RunPage(p: { a: Assets; id: string }) {
         <li><strong>{say("run.journalDate")}</strong>{a.day(r.date)}</li>
         {r.decidedBy !== null && <li><strong>{say("run.decidedBy")}
         </strong>{a.who(r.decidedBy)}, {a.day(r.decidedOn)}</li>}
-        {r.reason !== "" && <li><strong>{say("run.reason")}</strong>
-          {r.reason}</li>}
+        {r.reason !== "" && <li><DeclineReason reason={r.reason} /></li>}
         <li><strong>{say("run.total")}</strong>
           <Explainable explanation={runSumWhy(say, r.month, r.lines.map(
             (l) => ({ tag: assetOf(w, l.assetId)?.tag ?? "",
@@ -161,18 +165,16 @@ export function RunPage(p: { a: Assets; id: string }) {
         <div className={s.form}>
           <p className={s.note}>{say("run.waitingNote", {
             who: a.who(r.by) })}</p>
-          {sign && <label className={s.field}>{say("run.declineWhy")}
-            <input value={reason}
-              onChange={(e) => setReason(e.target.value)} /></label>}
           <div className={s.actions}>
             {sign && <>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide("sign-off")}>{say("act.signOff")}
+                onClick={signOff}>{say("act.signOff")}
               </button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                disabled={reason.trim().length < 3}
-                onClick={() => decide("decline")}>{say("act.decline")}
-              </button></>}
+              <DeclineControl label={say("act.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                title={say("run.declineTitle")}
+                submitLabel={say("run.declineSubmit")}
+                onDecline={declineWith} /></>}
             {r.by === a.me && <>
               <span className={s.muted}>{say("run.notYours")}</span>
               <button type="button" className={`${b.btn} ${b.quiet}`}

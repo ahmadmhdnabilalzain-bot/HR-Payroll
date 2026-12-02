@@ -16,6 +16,7 @@ import {
   signOffCheck,
   stageGate,
 } from "@payroll/engine/crm";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { GrantId } from "../nav/seats";
 import type { CrmAction, QuoteInput } from "./actions";
 import {
@@ -463,11 +464,14 @@ function quoteDecide(c: Cx, a: A<"crm-quote-decide">, seat: Seat):
     q.by === a.by) return false;
   const ok = signOffCheck({ needs: q.needs, maker: q.submittedBy ?? q.by,
     signer: a.by, signerRole: c.acc, signerIsGm: seat.role === "gm" }).ok;
-  const reason = clean(a.reason, 400);
+  // The one rule for every decline: no valid reason, no decline.
+  if (!ok || (a.verdict === "decline" && !isDeclineReason(a.reason))) {
+    return false;
+  }
   const sign = a.verdict === "sign-off";
-  if (!ok || (!sign && reason.length < 3)) return false;
   c.d.quotes = put(c.d.quotes, { ...q, state: sign ? "signed-off"
-    : "declined", decidedBy: a.by, decidedOn: a.on, decideReason: reason });
+    : "declined", decidedBy: a.by, decidedOn: a.on,
+    decideReason: a.verdict === "decline" ? cleanReason(a.reason) : "" });
   event(c.d, "quote", q.id, a.by, a.on, sign ? "signed-off" : "declined",
     q.ref);
   return true;

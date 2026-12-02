@@ -46,8 +46,9 @@ export type DeskAction =
     assignee: string; due: string; by: string; at: number }
   | { type: "hd-visit-request"; id: string; site: string; from: string;
     to: string; note: string; by: string; at: number }
+  /** A decline needs its reason (decline-reason.ts); other states none. */
   | { type: "hd-visit-set"; id: string; state: VisitState;
-    assignee: string | null; by: string; at: number }
+    assignee: string | null; by: string; at: number; reason?: string }
   | { type: "hd-canned-save"; canned: Canned; by: string; at: number }
   | { type: "hd-canned-remove"; id: string; by: string; at: number }
   | { type: "hd-article-save"; article: Article; by: string; at: number }

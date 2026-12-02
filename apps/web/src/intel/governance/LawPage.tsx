@@ -13,6 +13,8 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
@@ -241,6 +243,8 @@ function Draft(p: { d: LawDraft }) {
         <a href={e.note.link} target="_blank" rel="noopener noreferrer">
           {t("swIntelGov.lawTheSource")}</a></p>
       <blockquote className={s.note}>{e.note.quote}</blockquote>
+      {so !== null && so.verdict === "decline" && (
+        <DeclineReason reason={so.reason} />)}
       <p aria-label={t("swIntelGov.lawRedline")} data-testid="redline">
         {parts.map((x, i) => x.type === "same" ? <span key={i}>{x.text}{" "}
         </span> : x.type === "del"
@@ -254,10 +258,13 @@ function Draft(p: { d: LawDraft }) {
             onClick={() => run({ kind: "law-signoff", draftSeq: p.d.seq,
               verdict: "approve" }, t("swIntelGov.lawSignToast"))}>
             {t("swIntelGov.signOff")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => run({ kind: "law-signoff", draftSeq: p.d.seq,
-              verdict: "decline" }, t("swIntelGov.lawDeclineToast"))}>
-            {t("swIntelGov.decline")}</button></>}
+          <DeclineControl label={t("swIntelGov.decline")}
+            className={`${b.btn} ${b.secondary}`}
+            title={t("swIntelGov.lawDeclineTitle")}
+            submitLabel={t("swIntelGov.decline")}
+            onDecline={(reason) => run({ kind: "law-signoff",
+              draftSeq: p.d.seq, verdict: "decline", reason },
+            t("swIntelGov.lawDeclineToast"))} /></>}
         {so === null && v.me === e.by && canAct(v, "lawwatch") && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "gov-unlog", seq: p.d.seq })}>

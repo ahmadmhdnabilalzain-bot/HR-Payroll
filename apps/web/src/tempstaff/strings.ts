@@ -72,6 +72,8 @@ export const EN = {
   stDeclined: "Declined", declinedBecause: "Declined:",
   signOff: "Sign off", decline: "Decline", reopen: "Take back the sign-off",
   declineReason: "Reason for declining",
+  declineTitle: "Decline these hours",
+  declineSubmit: "Decline the hours",
   lockedByInvoice: "Locked: the invoice check for this period is marked " +
     "ready for payables.",
   toastEntered: "Hours saved for sign-off.", toastSigned: "Signed off.",
@@ -201,6 +203,8 @@ export const AR: Record<Key, string> = {
   stDeclined: "مرفوض", declinedBecause: "مرفوض:",
   signOff: "توقيع", decline: "رفض", reopen: "سحب التوقيع",
   declineReason: "سبب الرفض",
+  declineTitle: "رفض هذه الساعات",
+  declineSubmit: "ارفض الساعات",
   lockedByInvoice: "مقفل: فحص الفاتورة لهذه الفترة مدوّن كجاهز للمدفوعات.",
   toastEntered: "حُفظت الساعات للتوقيع.", toastSigned: "تم التوقيع.",
   toastDeclined: "تم الرفض. يمكن للمدير إدخال الساعات من جديد.",

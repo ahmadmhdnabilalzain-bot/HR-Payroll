@@ -38,8 +38,7 @@ const add = (over: Partial<AssetInput> = {}): AssetsAction =>
 const prep = (month: string, by = A): AssetsAction =>
   ({ type: "fa-run-prepare", month, by, on: DAY });
 const sign = (id: string, by = B): AssetsAction =>
-  ({ type: "fa-run-decide", id, verdict: "sign-off", by, on: DAY,
-    reason: "" });
+  ({ type: "fa-run-decide", id, verdict: "sign-off", by, on: DAY });
 const asset = (cost: number, residual: number, life: number,
   acquired = "2026-10-05"): Pick<Asset, "cost" | "residual" | "life" |
   "acquired"> => ({ cost, residual, life, acquired });

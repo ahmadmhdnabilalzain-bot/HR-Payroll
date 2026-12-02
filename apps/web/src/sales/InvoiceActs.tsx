@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { Err } from "./Bits";
 import { maySign, mayWork } from "./access";
@@ -46,15 +47,15 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
       dupReason: reason }, say("inv.sent"),
     { type: "sal-inv-takeback", id: inv.id, by: sal.me });
   };
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    if (verdict === "decline" && !reasonOk(reason)) {
-      fail(say("inv.errReason")); return;
-    }
-    if (verdict === "sign-off" && fail(sal.lockWhy(inv.date))) return;
-    act({ type: "sal-inv-decide", id: inv.id, verdict, by: sal.me,
-      on: sal.today, reason }, say(verdict === "sign-off" ? "inv.issued"
-      : "inv.returned"), verdict === "sign-off" ? { type: "sal-inv-undo",
-      id: inv.id, by: sal.me } : undefined);
+  const signOff = (): void => {
+    if (fail(sal.lockWhy(inv.date))) return;
+    act({ type: "sal-inv-decide", id: inv.id, verdict: "sign-off",
+      by: sal.me, on: sal.today }, say("inv.issued"),
+    { type: "sal-inv-undo", id: inv.id, by: sal.me });
+  };
+  const declineWith = (text: string): void => {
+    act({ type: "sal-inv-decide", id: inv.id, verdict: "decline",
+      by: sal.me, on: sal.today, reason: text }, say("inv.returned"));
   };
   const doVoid = (): void => {
     if (!reasonOk(reason)) { fail(say("inv.errReason")); return; }
@@ -115,10 +116,12 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
         <Err text={err} />
         <div className={s.actions}>
           {sign && <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("sign-off")}>{say("inv.signOff")}</button>}
-          {sign && <button type="button"
+            onClick={signOff}>{say("inv.signOff")}</button>}
+          {sign && <DeclineControl label={say("inv.sendBack")}
             className={`${b.btn} ${b.secondary}`}
-            onClick={() => decide("decline")}>{say("inv.sendBack")}</button>}
+            title={say("inv.declineTitle")}
+            submitLabel={say("inv.declineSubmit")}
+            onDecline={declineWith} />}
           {inv.submittedBy === sal.me && <button type="button"
             className={`${b.btn} ${b.quiet}`} onClick={() => act({
               type: "sal-inv-takeback", id: inv.id, by: sal.me },

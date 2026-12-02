@@ -1,4 +1,5 @@
 import type { OpsHoliday } from "./data/intel-ops-types";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 
 /**
  * The intelligence and operations pack during the demo
@@ -105,11 +106,25 @@ export const OPS_INITIAL: OpsSlice = { ops: { log: [], next: 1,
 export const nextOpsId = (s: OpsSlice, prefix: string): string =>
   `${prefix}-${String(s.ops.next)}`;
 
+/**
+ * A contractor or role review prompt is declined only with a valid
+ * reason (decline-reason.ts); it is stored trimmed. Other events pass.
+ */
+function declineChecked(e: OpsDraftEvent): OpsDraftEvent | null {
+  if (e.kind !== "cr-decline" && e.kind !== "ct-decline") return e;
+  return isDeclineReason(e.reason)
+    ? { ...e, reason: cleanReason(e.reason) } : null;
+}
+
 export function reduceOps<S extends OpsSlice>(s: S, a: OpsAction): S {
   switch (a.type) {
-    case "ops-log": return { ...s, ops: { ...s.ops,
-      log: [...s.ops.log, { ...a.event, seq: s.ops.next } as OpsEvent],
-      next: s.ops.next + 1 } };
+    case "ops-log": {
+      const event = declineChecked(a.event);
+      if (event === null) return s;
+      return { ...s, ops: { ...s.ops,
+        log: [...s.ops.log, { ...event, seq: s.ops.next } as OpsEvent],
+        next: s.ops.next + 1 } };
+    }
     case "ops-unlog": return { ...s, ops: { ...s.ops,
       log: s.ops.log.filter((e) => e.seq !== a.seq) } };
     case "ops-set": return { ...s, ops: { ...s.ops,

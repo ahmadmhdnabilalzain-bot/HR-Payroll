@@ -111,14 +111,15 @@ describe("the chain", () => {
     const signed = go(as("manager", s), { type: "pl-signoff",
       id: "PL-0001", by: mgr, on: TODAY });
     const m = as("manager", signed);
+    const why = "Team cover is needed that day.";
     expect(go(m, { type: "pl-decline", id: "PL-0001", by: mgr,
-      on: TODAY })).toBe(m);
+      on: TODAY, reason: why })).toBe(m);
     const out = go(as("hr", signed), { type: "pl-decline",
-      id: "PL-0001", by: hr, on: TODAY });
+      id: "PL-0001", by: hr, on: TODAY, reason: why });
     expect(out.partRequests[0]).toMatchObject({ status: "declined",
-      declined: { by: hr, stage: "signed-off" } });
+      declined: { by: hr, stage: "signed-off", reason: why } });
     const early = go(as("gm", s), { type: "pl-decline", id: "PL-0001",
-      by: gm, on: TODAY });
+      by: gm, on: TODAY, reason: why });
     expect(early.partRequests[0]?.declined?.stage).toBe("raised");
   });
   it("withdraw: only the person, only while open", () => {

@@ -39,7 +39,7 @@ const signed = (): PurchaseState => step(run(PURCHASE_EMPTY,
     lines: [line(), line({ description: "Toner", qtyMilli: 2000 })] },
   by: BUYER, on: DAY },
   { type: "pur-req-submit", id: "req-1", by: BUYER, on: DAY }),
-{ type: "pur-req-decide", id: "req-1", verdict: "sign-off", reason: "",
+{ type: "pur-req-decide", id: "req-1", verdict: "sign-off",
   by: HEAD, on: DAY }, "manager");
 
 const rfqIn = (over: Partial<RfqInput> = {}): RfqInput => ({ id: "",

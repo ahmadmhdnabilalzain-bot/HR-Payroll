@@ -3,12 +3,13 @@ import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { waitingExplanation } from "./explain";
 import { counts, mayAct, splitAwaiting } from "./model";
-import { DeclineSheet, PickSheet } from "./Sheets";
+import { PickSheet } from "./Sheets";
 import type { PunchRec } from "./state";
 import { atText, dirWord, reasonWord } from "./words";
 import s from "./devices.module.css";
@@ -51,7 +52,6 @@ export function MatchPunches() {
   const toast = useToast();
   const [picking, setPicking] = useState<{ p: PunchRec;
     candidates: string[] } | null>(null);
-  const [declining, setDeclining] = useState<PunchRec | null>(null);
   const act = mayAct(state.role);
   const c = counts(state.devicePunches);
   const { auto, pick } = splitAwaiting(state, data);
@@ -110,7 +110,16 @@ export function MatchPunches() {
               actions={<>
                 {btn(t("devices.pick"), () => setPicking({ p: x.p,
                   candidates: x.o.candidates }))}
-                {btn(t("devices.decline"), () => setDeclining(x.p))}
+                {act && <DeclineControl label={t("devices.decline")}
+                  title={t("devices.declineTitle")}
+                  submitLabel={t("devices.confirmDecline")}
+                  note={t("devices.reasonHint")}
+                  className={`${b.btn} ${b.secondary}`}
+                  onDecline={(reason) => {
+                    dispatch({ type: "dev-decline", id: x.p.id, reason });
+                    toast.show(t("devices.declinedToast"), () =>
+                      dispatch({ type: "dev-reopen", id: x.p.id }));
+                  }} />}
               </>} />)}
           </ul>)}
       </div>
@@ -134,8 +143,6 @@ export function MatchPunches() {
       <PickSheet key={picking?.p.id ?? "none"} punch={picking?.p ?? null}
         candidates={picking?.candidates ?? []}
         onClose={() => setPicking(null)} />
-      <DeclineSheet key={declining?.id ?? "none-d"} punch={declining}
-        onClose={() => setDeclining(null)} />
       <PageFoot />
     </section>
   );

@@ -38,7 +38,8 @@ export const partleaveAudit = (): AuditDef => audit<PartAction>(TYPES,
       case "pl-book": return c.make("time.partleave-booked", "time",
         sub, `${c.who} booked part-day leave ${of}.`);
       case "pl-decline": return c.make("time.partleave-declined", "time",
-        sub, `${c.who} declined part-day leave ${of}.`);
+        sub, `${c.who} declined part-day leave ${of}. A reason was ` +
+        "given.");
       case "pl-withdraw": return c.make("time.partleave-withdrawn",
         "time", sub, `${c.who} withdrew part-day leave ${of}.`);
     }

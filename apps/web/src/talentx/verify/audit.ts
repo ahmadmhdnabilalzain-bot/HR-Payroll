@@ -2,6 +2,9 @@ import type { AuditAddition } from "../../demo/audit-state";
 import type { AuditCtx } from "../../kernel/define";
 import type { BgCheckAction } from "./state";
 
+/** The line's words when a hold or a decline was given a reason. */
+const GIVEN = " A reason was given.";
+
 /**
  * One audit line per step. It names the case or the setting, never a
  * candidate's name, contact detail, result or reason.
@@ -33,11 +36,11 @@ export function verifyAudit(a: BgCheckAction, c: AuditCtx)
     case "verify-decide":
       return line(a.verdict === "cleared" ? "cleared" : "held", a.caseId,
         a.verdict === "cleared" ? "recorded cleared to proceed."
-          : "recorded a hold.");
+          : "recorded a hold." + GIVEN);
     case "verify-signoff":
       return line(a.verdict === "signed" ? "hold-signed" : "hold-declined",
         a.caseId, a.verdict === "signed" ? "signed off a hold."
-          : "declined a hold.");
+          : "declined a hold." + GIVEN);
     case "verify-close":
       return line("closed", a.caseId, "closed a case.");
     case "verify-undo":

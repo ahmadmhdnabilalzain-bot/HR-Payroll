@@ -72,6 +72,8 @@ export interface StepReq {
   stage: StepStage;
   decidedBy: string | null;
   decideSeq: number | null;
+  /** The reason it was declined with, or null (none for an approval). */
+  declineReason: string | null;
   effective: Effective | null;
 }
 
@@ -98,6 +100,7 @@ export function stepRequests(d: DemoData, s: Pick<DemoState, "govLog">)
       raisedOn: e.on, checkerRole: role, checkerId: blockedWhy === null
         ? checkerId : null, blockedWhy, stage, decidedBy: decide?.by ?? null,
       decideSeq: decide?.seq ?? null,
+      declineReason: decide?.verdict === "decline" ? decide.reason : null,
       effective: stage === "done" && e.draft.kind === "iban-change"
         && confirm !== undefined ? effectiveFrom(confirm.on, cfg) : null };
   });

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import type { Approval } from "../../demo/data/types";
+import { reasonOf } from "../../demo/decline-reason";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey, T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Money } from "../../ui/Money";
 import {
   ApprovalForm,
@@ -160,6 +162,8 @@ export function SplitRecord(props: { id: string }) {
                 value: <Money value={a.amountFils} /> }]),
             ]} />
             <p className={s.small}>{t("swRequests.spNote")}</p>
+            <DeclineReason className={s.small} reason={reasonOf(
+              p.state.declineReasons, a.id)} />
           </div>) },
         { id: "history", label: t("swRequests.tabHistory"),
           render: () => <History items={historyOf(p, a, t)} /> },
@@ -175,13 +179,18 @@ export function SplitRecord(props: { id: string }) {
           help: t("swRequests.spWhyHelp") }]}
         onSubmit={(v) => {
           const old = verdict;
+          const oldWhy = reasonOf(p.state.declineReasons, a.id);
           p.dispatch({ type: "undecide", id: a.id });
           p.dispatch({ type: "appr-reset", id: a.id,
             stamp: stamp(v["reason"] ?? "", null) });
           p.toast.show(t("swRequests.spSentBackMsg"), () => {
             p.dispatch({ type: "appr-reset-undo", id: a.id });
-            if (old !== undefined) {
-              p.dispatch({ type: "decide", id: a.id, verdict: old });
+            // A decline comes back with the reason it was given with.
+            if (old === "approve") {
+              p.dispatch({ type: "decide", id: a.id, verdict: "approve" });
+            } else if (old === "decline" && oldWhy !== null) {
+              p.dispatch({ type: "decide", id: a.id, verdict: "decline",
+                reason: oldWhy });
             }
           });
           return null;

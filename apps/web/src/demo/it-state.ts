@@ -7,6 +7,8 @@
  * the log and the request catalogue's own marks (src/it/model.ts), so
  * an undo is simply taking the entry off again.
  */
+import { cleanReason, isDeclineReason } from "./decline-reason";
+
 export type ItStatus = "waiting-signoff" | "ready-to-order" | "ordered" |
   "ready-to-collect" | "delivered" | "declined";
 
@@ -49,6 +51,13 @@ export const IT_INITIAL: ItSlice = { itLog: [], nextIt: 1 };
 export function reduceIt<S extends ItSlice>(s: S, a: ItAction): S {
   switch (a.type) {
     case "it-log":
+      // A decline is recorded only with its reason (decline-reason.ts).
+      if (a.event.kind === "status" && a.event.status === "declined") {
+        if (!isDeclineReason(a.event.reason)) return s;
+        return { ...s, itLog: [...s.itLog, { ...a.event,
+          reason: cleanReason(a.event.reason), seq: s.nextIt } as ItEvent],
+        nextIt: s.nextIt + 1 };
+      }
       return { ...s, itLog: [...s.itLog, { ...a.event,
         seq: s.nextIt } as ItEvent], nextIt: s.nextIt + 1 };
     case "it-unlog":

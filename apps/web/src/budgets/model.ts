@@ -59,6 +59,8 @@ export interface Reason {
   state: ReasonState;
   decidedBy: string | null;
   decidedOn: string | null;
+  /** Why it was declined; "" when given or not yet decided. */
+  declineReason: string;
 }
 
 export interface Settings {

@@ -61,6 +61,7 @@ describe("cover while away", () => {
     expect(a1.tasks[0]!.bookedTaskId).toBe("task-new-1");
     expect(a1.open).toBe(3);
     const s2 = log(s1, { idea: IDEA, kind: "cover-waive", ref: key,
+      note: "No one suitable is free that week.",
       data: { sourceId: rafiq.tasks[1]!.task.id } });
     expect(absencesOf(ctx(s2), s2)[0]!.open).toBe(2);
     const s3 = reduce(s2, { type: "desk-unlog", seq: 1 });

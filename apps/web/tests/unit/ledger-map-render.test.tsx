@@ -10,6 +10,15 @@ import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
 import { As, source } from "../helpers/show";
 
+// jsdom has no <dialog> methods: the decline sheet opens with an attribute.
+const dialogProto = HTMLDialogElement.prototype;
+dialogProto.showModal ??= function (this: HTMLDialogElement) {
+  this.setAttribute("open", "");
+};
+dialogProto.close ??= function (this: HTMLDialogElement) {
+  this.removeAttribute("open");
+};
+
 /**
  * The Expense accounts screen, rendered: one row per category with the
  * design-choice label, a change goes to a second person, and only then
@@ -122,10 +131,10 @@ describe("the Expense accounts screen", () => {
       fireEvent.click(screen.getByRole("button", { name: "as gm" }));
       fireEvent.click(await screen.findByRole("button",
         { name: "Decline" }));
-      fireEvent.change(screen.getByLabelText("Why are you declining?"),
+      fireEvent.change(screen.getByLabelText("Reason"),
         { target: { value: "Not now" } });
       fireEvent.click(screen.getByRole("button",
-        { name: "Decline with this reason" }));
+        { name: "Decline the change" }));
       expect(await screen.findByText(/Declined by .* Not now/)).toBeTruthy();
       expect(within(row("Taxi")).getByText("6630 Local transport and taxis"))
         .toBeTruthy();

@@ -3,6 +3,9 @@ import { keyOf } from "./model";
 import type { LearnAction } from "./state";
 import { learnView } from "./store";
 
+/** The line's words when a decline was given a reason (never the text). */
+const GIVEN = " A reason was given.";
+
 /**
  * One audit line per Learning action. The trail is read by the IT
  * manager, so a line names the course and what was done, never a score,
@@ -48,7 +51,7 @@ export const learnAudit = (): AuditDef => audit<LearnAction>(TYPES,
         ? "people.learning-confirmed" : "people.learning-declined", "people",
       item(e.personId, e.courseId), `${c.who} ${e.decision === "confirm"
         ? "confirmed" : "declined"} a completion of ${
-        title(e.courseId)}.`);
+        title(e.courseId)}.${e.decision === "decline" ? GIVEN : ""}`);
       case "cert": return c.make("people.learning-certificate-added",
         "people", { kind: "certificate", id: `cert-${String(c.s.nextLearn)}`,
           label: e.title, personId: e.personId },

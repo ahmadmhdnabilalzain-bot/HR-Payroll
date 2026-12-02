@@ -3,6 +3,9 @@ import type { AuditCtx } from "../kernel/define";
 import type { PosAction } from "./state";
 import { productOf, saleOf, shiftOf, world } from "./world";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 type Subject = AuditAddition["subject"];
 
 /**
@@ -59,7 +62,7 @@ export function posAudit(a: PosAction, c: AuditCtx): AuditAddition | null {
       ? "pos.discount-signed" : "pos.discount-declined", "pay",
     { kind: "pos-signoff", id: a.id, label: "A discount sign-off" },
     `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} a ` +
-      "till discount.");
+      "till discount." + (a.verdict === "decline" ? GIVEN : ""));
     case "pos-offline": return make("pos.offline-set", "pay",
       { kind: "pos-setup", id: "offline", label: "Till offline mode" },
       `${who} switched the till ${a.offline ? "to working offline"

@@ -286,7 +286,7 @@ describe("the reducer", () => {
       expect(world(p).find((x) => x.id === "bud-1")!.state)
         .toBe("signed-off");
       p = reduceBudgets(seat(p, "hr"), { type: "bud-decide", id: "bud-2",
-        verdict: "sign-off", by: A, on: DAY, reason: "" }).budgets;
+        verdict: "sign-off", by: A, on: DAY }).budgets;
       const w = world(p);
       expect(w.find((x) => x.id === "bud-2")!.state).toBe("signed-off");
       expect(w.find((x) => x.id === "bud-1")!.state).toBe("superseded");
@@ -363,8 +363,12 @@ describe("reasons and the rules", () => {
       expect(run(p, same)).toBe(p);
       const q = run(p, { ...same, by: B });
       expect(q.reasons[0]).toMatchObject({ state: "given", decidedBy: B });
-      const d = run(p, { ...same, by: B, verdict: "decline" });
+      expect(run(p, { ...same, by: B, verdict: "decline", reason: "" }))
+        .toBe(p);
+      const d = run(p, { ...same, by: B, verdict: "decline",
+        reason: "Not the right account" });
       expect(d.reasons[0]!.state).toBe("declined");
+      expect(d.reasons[0]!.declineReason).toBe("Not the right account");
     });
 
   it("the rules are a whole percent 1 to 100 and a valid amount", () => {

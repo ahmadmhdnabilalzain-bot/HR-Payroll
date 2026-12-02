@@ -128,7 +128,6 @@ export const devices = {
   choose: "Choose a person",
   suggested: "People who hold this badge: {names}.",
   declineTitle: "Decline this punch",
-  reason: "Reason",
   reasonHint: "Kept with the punch.",
   confirmMatch: "Match punch",
   confirmDecline: "Decline punch",

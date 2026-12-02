@@ -42,12 +42,11 @@ const story = (): PayablesState => {
       account: "6120", taxCode: "SR" }], printedTotal: null, source: "hand",
     fromDraft: null, fileHash: null }, by: A, on: DAY },
   { type: "pay-bill-submit", id, by: A, dupReason: "" },
-  { type: "pay-bill-decide", id, verdict: "sign-off", by: B, on: DAY,
-    reason: "" },
+  { type: "pay-bill-decide", id, verdict: "sign-off", by: B, on: DAY },
   { type: "pay-batch-create", billIds: [id], by: A, on: DAY });
   const batch = world(p).batches.at(-1)!;
   p = run(p, { type: "pay-batch-decide", id: batch.id, verdict: "sign-off",
-    by: B, on: DAY, reason: "" },
+    by: B, on: DAY },
   { type: "pay-batch-paid", id: batch.id, by: A, on: DAY });
   const paid = world(p).batches.at(-1)!;
   return run(p, { type: "pay-stmt-add", date: DAY, text: `Transfer ${
@@ -126,7 +125,7 @@ describe("payables in the ledger", () => {
     // Taken back and signed again, it pays the account now on file.
     const again = run(p, { type: "pay-batch-undo", id: batch.id, by: B },
       { type: "pay-batch-decide", id: batch.id, verdict: "sign-off", by: B,
-        on: DAY, reason: "" },
+        on: DAY },
       { type: "pay-batch-paid", id: batch.id, by: A, on: DAY });
     expect(world(again).batches.at(-1)!.state).toBe("paid");
   });

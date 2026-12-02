@@ -32,7 +32,7 @@ const order = (over: Partial<OrderInput> = {}): OrderInput => ({ id: "",
 const send: [Role, PurchaseAction][] = [
   ["hr", { type: "pur-po-submit", id: "po-4", by: ME, on: DAY }],
   ["manager", { type: "pur-po-decide", id: "po-4", verdict: "sign-off",
-    reason: "", by: "emp-001", on: DAY }],
+    by: "emp-001", on: DAY }],
   ["hr", { type: "pur-po-send", id: "po-4", by: ME, on: DAY }]];
 const SEED: [Role, PurchaseAction][] = [
   ["hr", { type: "pur-po-save", order: order(), by: ME, on: DAY }],
@@ -52,7 +52,7 @@ const SEED: [Role, PurchaseAction][] = [
       account: "6110", itemId: null }] }, by: ME, on: DAY }],
   ["hr", { type: "pur-req-submit", id: "req-3", by: ME, on: DAY }],
   ["manager", { type: "pur-req-decide", id: "req-3", verdict: "sign-off",
-    reason: "", by: "emp-001", on: DAY }],
+    by: "emp-001", on: DAY }],
 ];
 
 function Seeded(p: { role: Role; hide: boolean; children: ReactNode }) {

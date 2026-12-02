@@ -1,8 +1,8 @@
 import { EXIT_ROUTES } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { seatOfSession } from "../payrun/flow/model";
 import { clean } from "../payrun/flow/state";
 import {
-  MAX_REASON,
   MAX_REF,
   idOf,
   isAmount,
@@ -118,11 +118,11 @@ function runStep<S extends Host>(s: S, a: BulkExitAction): S {
       return put(s, swapRun(b, a.id, (x) => ({ ...x,
         signed: { by: a.by, on: a.on } })));
     case "bx-run-decline": {
-      const reason = clean(a.reason, MAX_REASON);
+      // One reason for the whole run (decline-reason.ts), kept trimmed.
       if (seat !== "gm" || st !== "waiting" || a.by === r.made.by ||
-        reason.length < 3) return s;
+        !isDeclineReason(a.reason)) return s;
       return put(s, swapRun(b, a.id, (x) => ({ ...x,
-        declined: { by: a.by, on: a.on, reason } })));
+        declined: { by: a.by, on: a.on, reason: cleanReason(a.reason) } })));
     }
     case "bx-run-paid": {
       const ref = clean(a.ref, MAX_REF);

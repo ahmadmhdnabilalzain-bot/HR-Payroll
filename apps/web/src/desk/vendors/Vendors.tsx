@@ -6,6 +6,8 @@ import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
 import { addDaysIso, financeOf, useDeskLite } from "../ctx";
@@ -135,15 +137,20 @@ function Card(p: { x: Standing }) {
                 ref: x.vendor.id, data: { answer: "signed-off" } },
               t("swDesk.vendorsToastSigned"))}>
               {t("swDesk.vendorsSignedBtn")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => act.log({ idea: IDEA, kind: "vendor-answer",
-                ref: x.vendor.id, data: { answer: "declined" } },
-              t("swDesk.vendorsToastDeclined"))}>
-              {t("swDesk.vendorsDeclinedBtn")}</button>
+            <DeclineControl label={t("swDesk.vendorsDeclinedBtn")}
+              title={t("swDesk.vendorsDeclinedBtn")}
+              submitLabel={t("swDesk.vendorsDeclinedBtn")}
+              className={`${b.btn} ${b.quiet}`}
+              onDecline={(why) => act.log({ idea: IDEA,
+                kind: "vendor-answer", ref: x.vendor.id, note: why,
+                data: { answer: "declined" } },
+              t("swDesk.vendorsToastDeclined"))} />
           </>)}
         {x.answer !== null && <Pill strong>{x.answer === "signed-off"
           ? t("swDesk.vendorsSignedPill")
           : t("swDesk.vendorsDeclinedPill")}</Pill>}
+        <DeclineReason reason={x.answer === "declined" && x.answerNote !==
+          "" ? x.answerNote : null} />
       </div>
       <form className={s.row} onSubmit={(e) => {
         e.preventDefault();

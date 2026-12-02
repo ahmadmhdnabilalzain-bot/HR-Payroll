@@ -4,6 +4,7 @@ import type { Sheet } from "../lib/xlsx";
 import { DownloadData } from "../ui/DownloadData";
 import { useToast } from "../ui/Toast";
 import { Explainable } from "../components/explain";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { balanceExplain } from "./explain";
 import { leaversOf, lineBalance } from "./facts";
@@ -44,7 +45,6 @@ function Steps(p: { o: Bulk; r: ResettleRun }) {
 function Actions(p: { o: Bulk; r: ResettleRun }) {
   const { o, r } = p;
   const toast = useToast();
-  const [why, setWhy] = useState("");
   const [ref, setRef] = useState("");
   const st = runState(r);
   const go = (a: Parameters<Bulk["act"]>[0], word: string): void => {
@@ -61,15 +61,13 @@ function Actions(p: { o: Bulk; r: ResettleRun }) {
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => go({ type: "bx-run-sign", ...base },
                 "toast.signed")}>{o.say("run.sign")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={why.trim().length < 3}
-              onClick={() => go({ type: "bx-run-decline", ...base,
-                reason: why }, "toast.declined")}>
-              {o.say("run.decline")}</button>
+            <DeclineControl label={o.say("run.decline")}
+              title={o.say("run.declineTitle")}
+              submitLabel={o.say("run.decline")}
+              note={o.say("run.declineNote")} className={`${b.btn} ${b.quiet}`}
+              onDecline={(reason) => go({ type: "bx-run-decline", ...base,
+                reason }, "toast.declined")} />
           </p>
-          <label className={s.field}>{o.say("run.declineWhy")}
-            <input value={why} maxLength={200}
-              onChange={(e) => setWhy(e.target.value)} /></label>
         </>))}
       {o.hr && st === "signed-off" && (<>
         <label className={s.field}>{o.say("run.ref")}

@@ -227,6 +227,7 @@ export const learning = {
   decline: "Decline",
   declineDo: "Decline with this reason",
   declineReason: "Why it is declined",
+  declineTitle: "Decline this completion",
   notYoursToConfirm: "Someone else confirms this one.",
   openMine: "Open My learning",
   openPerson: "Open the person's learning",

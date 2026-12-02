@@ -93,7 +93,8 @@ describe("import, match, decline, undo", () => {
     expect(counts(s.devicePunches)).toEqual({ imported: 3, matched: 2,
       declined: 1, awaiting: 0 });
     // A decided punch is not decided again; undo puts it back.
-    expect(send(s, { type: "dev-decline", id: "dp-1-1", reason: "x" })
+    expect(send(s, { type: "dev-decline", id: "dp-1-1",
+      reason: "Another reason" })
       .devicePunches[0]?.state).toBe("matched");
     const back = send(s, { type: "dev-reopen", id: "dp-1-2" });
     expect(back.devicePunches[1]).toMatchObject({ state: "awaiting",
@@ -135,7 +136,7 @@ describe("import, match, decline, undo", () => {
       expect(JSON.stringify(line), a.type).not.toContain("Secret");
     }
     const s = send(imported, { type: "dev-decline", id: "dp-1-2",
-      reason: "x" });
+      reason: "Test" });
     expect(auditFor({ type: "dev-reopen", id: "dp-1-2" } as Action, s, d)
       ?.action).toBe("time.device-punch-reopened");
   });

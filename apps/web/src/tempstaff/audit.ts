@@ -81,7 +81,8 @@ export const tempAudit = (): AuditDef => audit<TempAction>(TYPES,
       case "tmp-sheet-sign": return c.make("time.temp-sheet-signed",
         "time", sheet(a.id), `${who} signed off ${sheet(a.id).label}.`);
       case "tmp-sheet-decline": return c.make("time.temp-sheet-declined",
-        "time", sheet(a.id), `${who} declined ${sheet(a.id).label}.`);
+        "time", sheet(a.id), `${who} declined ${sheet(a.id).label}. A ` +
+        "reason was given.");
       case "tmp-sheet-reopen": return c.make("time.temp-sheet-reopened",
         "time", sheet(a.id), `${who} took back the sign-off of ` +
         `${sheet(a.id).label}.`);

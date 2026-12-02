@@ -7,6 +7,7 @@ import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { Guide, PageHead } from "../ui/templates";
@@ -123,6 +124,8 @@ function Body(p: { id: string; own: boolean; title: string }) {
               </span>
               <Money value={fils(BigInt(c.amount))} size="sm" />
               <StateWord state={c.state} />
+              {c.declineReason !== "" && <span className={s.muted}>
+                <DeclineReason reason={c.declineReason} /></span>}
             </li>))}</ul>}
         <p className={s.muted}>
           <a href={hrefOf("airticket", "claims")}>{w("queueTitle")}</a>

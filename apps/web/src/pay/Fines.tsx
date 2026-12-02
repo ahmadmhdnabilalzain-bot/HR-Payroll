@@ -1,4 +1,7 @@
 import { SendNotice } from "./notice/SendNotice";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
+import { RowDeclineDecision } from "./RowDeclineDecision";
 import { personOf } from "../demo/derive";
 import { useGoesIntoText } from "../hrflags/GoesInto";
 import { hrefOf } from "../demo/route";
@@ -13,7 +16,6 @@ import {
   FilterList,
   KeyValues,
   RecordTabs,
-  RowDecision,
 } from "../ui/templates";
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
@@ -42,17 +44,25 @@ function FineRow(p: { f: FineView }) {
   const toast = useToast();
   const d = state.fineDecisions[p.f.id];
   const goes = useGoesIntoText();
-  const decide = (choice: FineChoice) => (): void => {
-    dispatch({ type: "fine-decide", id: p.f.id, decision: { choice,
-      by: personOf(data, state.role), on: data.payCalendar().asOf } });
-    toast.show(choice === "bank" ? t("swPay.finNotedBank")
-      : t("swPay.finNotedRecover", { goes }),
-    () => dispatch({ type: "fine-undo", id: p.f.id }));
+  const by = personOf(data, state.role);
+  const on = data.payCalendar().asOf;
+  const bank = (): void => {
+    dispatch({ type: "fine-decide", id: p.f.id,
+      decision: { choice: "bank", by, on } });
+    toast.show(t("swPay.finNotedBank"),
+      () => dispatch({ type: "fine-undo", id: p.f.id }));
+  };
+  const recover = (reason: string): void => {
+    dispatch({ type: "fine-decide", id: p.f.id,
+      decision: { choice: "recover", reason, by, on } });
+    toast.show(t("swPay.finNotedRecover", { goes }),
+      () => dispatch({ type: "fine-undo", id: p.f.id }));
   };
   return (
-    <RowDecision open={d === undefined} mine
-      yes={{ label: t("swPay.finCompanyPays"), run: decide("bank") }}
-      no={{ label: t("swPay.finRecover"), run: decide("recover") }}
+    <RowDeclineDecision open={d === undefined} mine
+      yes={{ label: t("swPay.finCompanyPays"), run: bank }}
+      decline={{ label: t("swPay.finRecover"), submit: t("paydecline.submit"),
+        title: t("paydecline.fineTitle"), onDecline: recover }}
       undo={() => dispatch({ type: "fine-undo", id: p.f.id })} />
   );
 }
@@ -106,12 +116,19 @@ function FinePage(p: { f: FineView }) {
   const toast = useToast();
   const d = state.fineDecisions[f.id];
   const goes = useGoesIntoText();
-  const decide = (choice: FineChoice): void => {
-    dispatch({ type: "fine-decide", id: f.id, decision: { choice,
-      by: personOf(data, state.role), on: data.payCalendar().asOf } });
-    toast.show(choice === "bank" ? t("swPay.finNotedBank")
-      : t("swPay.finNotedRecover", { goes }),
-    () => dispatch({ type: "fine-undo", id: f.id }));
+  const by = personOf(data, state.role);
+  const on = data.payCalendar().asOf;
+  const bank = (): void => {
+    dispatch({ type: "fine-decide", id: f.id,
+      decision: { choice: "bank", by, on } });
+    toast.show(t("swPay.finNotedBank"),
+      () => dispatch({ type: "fine-undo", id: f.id }));
+  };
+  const recover = (reason: string): void => {
+    dispatch({ type: "fine-decide", id: f.id,
+      decision: { choice: "recover", reason, by, on } });
+    toast.show(t("swPay.finNotedRecover", { goes }),
+      () => dispatch({ type: "fine-undo", id: f.id }));
   };
   return (
     <RecordTabs title={f.name}
@@ -124,11 +141,12 @@ function FinePage(p: { f: FineView }) {
             href={hrefOf("pay-run", "fines", f.id)} />
           {d === undefined ? (
             <>
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                onClick={() => decide("recover")}>
-                {t(CHOICE.recover)}</button>
+              <DeclineControl label={t(CHOICE.recover)}
+                className={`${b.btn} ${b.secondary}`}
+                title={t("paydecline.fineTitle")}
+                submitLabel={t("paydecline.submit")} onDecline={recover} />
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide("bank")}>
+                onClick={bank}>
                 {t(CHOICE.bank)}</button>
             </>
           ) : (
@@ -136,6 +154,8 @@ function FinePage(p: { f: FineView }) {
               onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
               {t("swPay.partsTakeBackDecision")}</button>
           )}
+          <DeclineReason reason={d?.choice === "recover" ? d.reason : null}
+            className={s.muted} />
         </>
       )}
       stats={[

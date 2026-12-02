@@ -3,13 +3,15 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import {
   ApprovalForm,
   FilterList,
   KeyValues,
   RecordTabs,
-  RowDecision,
 } from "../../ui/templates";
+import { RowDeclineDecision } from "../requests/DeclineRow";
 import { NotFound } from "./Outside";
 import { History, type HistoryItem } from "./History";
 import { queueRows, requestIsOpen, requestRows, type QueueRow,
@@ -41,16 +43,17 @@ export function Requests() {
           r.id)}
         avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
         rowActions={(r) => (
-          <RowDecision open={requestIsOpen(r) && r.href === null} mine
+          <RowDeclineDecision open={requestIsOpen(r) && r.href === null}
+            mine
             yes={r.status === "open" ? { label: t("swRequests.rqStart"),
               run: () => p.record(r.id, "in-progress",
                 t("swRequests.rqStartedMsg"), r.step) }
               : { label: t("swRequests.rqMarkDone"),
                 run: () => p.record(r.id, "done",
                   t("swRequests.rqDoneMsg"), r.step) }}
-            no={{ label: t("swRequests.btnDecline"),
-              run: () => p.record(r.id, "declined",
-                t("swRequests.rqDeclinedMsg"), r.step) }}
+            declineLabel={t("swRequests.btnDecline")}
+            onDecline={(why) => p.record(r.id, "declined",
+              t("swRequests.rqDeclinedMsg"), r.step, why)}
             undo={r.step === null ? undefined
               : () => p.dispatch({ type: "paper-undo", id: r.id })} />
         )}
@@ -167,10 +170,12 @@ export function RequestRecord(props: { id: string }) {
           onClick={() => set("done", t("swRequests.rqDoneMsg"))}>
           {t("swRequests.rqMarkDone")}</button>
       )}
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => set("declined",
-          t("swRequests.rqDeclinedMsg"))}>
-        {t("swRequests.btnDecline")}</button>
+      <DeclineControl label={t("swRequests.btnDecline")}
+        title={t("swRequests.btnDecline")}
+        submitLabel={t("swRequests.btnDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => p.record(r.id, "declined",
+          t("swRequests.rqDeclinedMsg"), prev, why)} />
     </>
   ) : r.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -199,6 +204,8 @@ export function RequestRecord(props: { id: string }) {
               label: t("swRequests.tabDetails"),
               value: r.note }]),
           ]} />
+          <DeclineReason reason={r.step?.status === "declined"
+            ? r.step.reason ?? null : null} />
           {link !== null && (
             <a className={s.link} href={link}>{linkLabel}</a>
           )}

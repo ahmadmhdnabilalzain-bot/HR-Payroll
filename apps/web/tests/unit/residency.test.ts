@@ -69,7 +69,8 @@ describe("residency setting", () => {
     const p2 = act(w, { type: "res-propose", value: "client-server",
       note: "", by: "e", on: "2026-11-30T09:33:00" });
     const dec = act({ ...p2, role: "gm" }, { type: "res-decline", by: "g",
-      on: "2026-11-30T09:34:00" });
+      on: "2026-11-30T09:34:00",
+      reason: "Client needs the current setting" });
     expect(dec.residency.value).toBe("uae-hosting");
     expect(dec.residency.history.map((e) => e.kind)).toEqual(["set",
       "proposed", "withdrawn", "proposed", "declined"]);

@@ -30,7 +30,8 @@ export function gexAudit(a: GexAction, c: AuditCtx): AuditAddition | null {
       subject(String(e.of), "Account mapping"),
       `${who} ${e.verdict === "sign" ? "signed off" : "declined"} ` +
         `${ask?.change.kind === "chart" ? "a chart replacement"
-          : "an account mapping change"}.`);
+          : "an account mapping change"}.` +
+        (e.verdict === "decline" ? " A reason was given." : ""));
     }
     case "export": return make("pay.journals-exported", "pay",
       subject(e.hash.slice(0, 12), "Journal export"),

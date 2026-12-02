@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../../demo/decline-reason";
 import type { Role } from "../../demo/state";
 import {
   bandOf,
@@ -40,7 +41,9 @@ export interface Proposal {
   /** The line manager's comment, recorded by HR as read-only text. */
   comment: (Stamp & { text: string; from: string }) | null;
   submitted: Stamp | null;
-  decision: (Stamp & { verdict: "signed" | "declined" }) | null;
+  /** The decision; a decline carries its reason, a sign-off none. */
+  decision: (Stamp & { verdict: "signed" | "declined"; reason: string })
+    | null;
   booked: Stamp | null;
 }
 
@@ -67,7 +70,7 @@ export type PayPropAction =
   | { type: "payprop-submit"; key: string; stamp: Stamp; pool: bigint }
   | { type: "payprop-unsubmit"; key: string }
   | { type: "payprop-decide"; key: string; verdict: "signed" | "declined";
-    stamp: Stamp }
+    reason: string; stamp: Stamp }
   | { type: "payprop-undecide"; key: string }
   | { type: "payprop-book"; key: string; stamp: Stamp }
   | { type: "payprop-unbook"; key: string };
@@ -198,9 +201,14 @@ function reduceProposal<S extends PayPropSlice>(s: S,
         : put({ ...p, submitted: a.stamp });
     case "payprop-unsubmit":
       return st !== "waiting" ? s : put({ ...p, submitted: null });
-    case "payprop-decide":
-      return a.stamp.role !== "gm" || st !== "waiting" ? s
-        : put({ ...p, decision: { ...a.stamp, verdict: a.verdict } });
+    case "payprop-decide": {
+      // A decline needs its reason; a sign-off keeps none.
+      const declined = a.verdict === "declined";
+      return a.stamp.role !== "gm" || st !== "waiting" ||
+        (declined && !isDeclineReason(a.reason)) ? s
+        : put({ ...p, decision: { ...a.stamp, verdict: a.verdict,
+          reason: declined ? cleanReason(a.reason) : "" } });
+    }
     case "payprop-undecide":
       return p.decision === null || p.booked !== null ? s
         : put({ ...p, decision: null });

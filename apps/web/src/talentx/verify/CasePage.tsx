@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { Button } from "../../ui/Button";
+import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Drawer, useDrawerParam } from "../../ui/Drawer";
 import { PageHead, StatusPill } from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
@@ -87,14 +90,18 @@ function Decision({ v, c }: { v: V; c: VerifyCase }) {
   const [reason, setReason] = useState("");
   const dec = standing(c);
   const attention = c.checks.some((r) => r.result?.outcome === "attention");
-  const decide = (verdict: "cleared" | "held"): void => v.act({
-    type: "verify-decide", caseId: c.id, verdict, reason, st: v.stamp() });
+  const decide = (verdict: "cleared" | "held", why: string): void => v.act({
+    type: "verify-decide", caseId: c.id, verdict, reason: why,
+    st: v.stamp() });
   return (
     <section className={s.block} aria-labelledby="vc-decision">
       <h2 id="vc-decision" className={s.h2}>{say("dec.title")}</h2>
       {dec === null && c.decision !== null && c.signoff !== null && (
         <p className={s.text}>{say("dec.declined", { name: v.who(
           c.signoff.by) })}</p>
+      )}
+      {c.signoff?.verdict === "declined" && (
+        <DeclineReason reason={c.signoff.reason} />
       )}
       {dec !== null ? (
         <p className={s.text}>{say(dec.verdict === "cleared"
@@ -111,10 +118,12 @@ function Decision({ v, c }: { v: V; c: VerifyCase }) {
               onChange={(e) => setReason(e.target.value)} /></label>
           <div className={s.actions}>
             <Button variant="primary" disabled={attention &&
-              reason.trim() === ""} onClick={() => decide("cleared")}>
-              {say("dec.doClear")}</Button>
-            <Button variant="secondary" disabled={reason.trim() === ""}
-              onClick={() => decide("held")}>{say("dec.doHold")}</Button>
+              reason.trim() === ""} onClick={() => decide("cleared", reason
+              .trim())}>{say("dec.doClear")}</Button>
+            <DeclineControl label={say("dec.doHold")}
+              title={say("dec.holdTitle")} submitLabel={say("dec.doHold")}
+              className={`${b.btn} ${b.secondary}`}
+              onDecline={(why) => decide("held", why)} />
           </div>
         </div>
       ) : <p className={s.muted}>{say("dec.hrDecides")}</p>}
@@ -130,11 +139,14 @@ function Decision({ v, c }: { v: V; c: VerifyCase }) {
               <div className={s.actions}>
                 <Button variant="primary" onClick={() => v.act({
                   type: "verify-signoff", caseId: c.id, verdict: "signed",
-                  st: v.stamp() })}>{say("sign.do")}</Button>
-                <Button variant="secondary" onClick={() => v.act({
-                  type: "verify-signoff", caseId: c.id,
-                  verdict: "declined", st: v.stamp() })}>
-                  {say("sign.decline")}</Button>
+                  reason: "", st: v.stamp() })}>{say("sign.do")}</Button>
+                <DeclineControl label={say("sign.decline")}
+                  title={say("sign.declineTitle")}
+                  submitLabel={say("sign.decline")}
+                  className={`${b.btn} ${b.secondary}`}
+                  onDecline={(why) => v.act({ type: "verify-signoff",
+                    caseId: c.id, verdict: "declined", reason: why,
+                    st: v.stamp() })} />
               </div>
             )}
           </>

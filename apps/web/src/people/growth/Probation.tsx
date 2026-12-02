@@ -45,7 +45,7 @@ export function Probation() {
   const day = shortDay;
   const checkerName = data.people.person(gmId)?.name.en ?? "";
   const call = (x: ProbationEvaluationView, c: ProbationCall): void => {
-    dispatch({ type: "team-probation-decide", id: x.id, byId: me.id,
+    dispatch({ type: "team-probation-call", id: x.id, byId: me.id,
       on: data.people.asOf, call: c });
     toast.show(fill(g.decidedToast, { text: c === "confirm" ? g.confirmed
       : g.kept, name: x.employeeName }),

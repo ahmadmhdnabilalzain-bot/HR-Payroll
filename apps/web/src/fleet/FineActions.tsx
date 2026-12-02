@@ -3,6 +3,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { Sheet, StatusPill } from "../ui/templates";
@@ -100,6 +102,9 @@ export function FineActions(p: { id: string }) {
       {f.payable?.state === "declined" && (
         <p className={s.muted}>{tr("swFleetIt.fnPayDeclined", { name: name(
           f.payable.signer ?? "") })}</p>)}
+      {f.payable?.state === "declined" && <DeclineReason
+        reason={f.payable.declineReason === "" ? null
+          : f.payable.declineReason} className={s.muted ?? ""} />}
       {f.recovery !== null && f.recovery.state !== "declined" && (
         <>
           <p>{f.recovery.state === "waiting"
@@ -112,6 +117,9 @@ export function FineActions(p: { id: string }) {
         </>)}
       {f.recovery?.state === "declined" && (
         <p className={s.muted}>{tr("swFleetIt.fnRecDeclined")}</p>)}
+      {f.recovery?.state === "declined" && <DeclineReason
+        reason={f.recovery.declineReason === "" ? null
+          : f.recovery.declineReason} className={s.muted ?? ""} />}
       {f.dispute !== null && (
         <p>{tr("swFleetIt.fnDisputed", { name: name(f.dispute.by),
           date: dayWord(f.dispute.on), note: f.dispute.note })}{" "}
@@ -171,11 +179,14 @@ export function FineActions(p: { id: string }) {
                 of: f.waiting === "payable" ? "payable" : "recovery",
                 verdict: "sign" }, tr("swFleetIt.fnSignedToast"))}>
               {tr("swFleetIt.fnSignOff")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => act.log({ kind: "sign", fineId: f.id,
+            <DeclineControl label={tr("swFleetIt.fnDecline")}
+              className={`${b.btn} ${b.secondary}`}
+              title={tr("swFleetIt.fnDeclineTitle")}
+              submitLabel={tr("swFleetIt.fnDeclineSubmit")}
+              onDecline={(reason) => act.log({ kind: "sign", fineId: f.id,
                 of: f.waiting === "payable" ? "payable" : "recovery",
-                verdict: "decline" }, tr("swFleetIt.fnDeclinedToast"))}>
-              {tr("swFleetIt.fnDecline")}</button>
+                verdict: "decline", reason },
+              tr("swFleetIt.fnDeclinedToast"))} />
           </>)}
         {role === "gm" && f.waiting !== null && f.driverId === me && (
           <span className={s.muted}>{tr("swFleetIt.fnYours")}</span>)}

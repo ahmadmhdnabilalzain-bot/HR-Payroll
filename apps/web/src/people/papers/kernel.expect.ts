@@ -2,6 +2,7 @@
 export default {
   reducers: [
     "paper-remind",
+    "paper-decline",
   ],
   slices: 0,
 };

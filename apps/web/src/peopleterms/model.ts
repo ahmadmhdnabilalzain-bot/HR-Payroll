@@ -115,6 +115,8 @@ export interface TermsChange {
   status: ChangeStatus;
   decidedBy: string | null;
   decidedOn: Iso | null;
+  /** The reason a change was declined with (a decline only). */
+  declineReason?: string;
 }
 
 export type TermsError = "hours" | "months" | "notice" | "probationEnd" |

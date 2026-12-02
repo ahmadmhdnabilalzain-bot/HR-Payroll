@@ -115,6 +115,8 @@ export const EN1 = {
   "so.note": "Note (needed to decline)",
   "so.sign": "Sign off",
   "so.decline": "Decline",
+  "so.declineTitle": "Decline this discount",
+  "so.declineSubmit": "Decline the discount",
   "so.waitingFor": "Waiting for a manager or the General manager.",
   "why.seat": "Your seat may not do this at the till.",
   "why.no-shift": "Open a shift to start selling.",

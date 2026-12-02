@@ -1,5 +1,7 @@
 import { seatOf } from "../nav/seats";
 import { DropBar } from "../docread/DropDocument";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
@@ -77,11 +79,11 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
   const draft = draftReply(data, p.c, p.r);
   const [text, setText] = useState(draft.text);
   const me = data.employee(personFor(data, state.role)).name.en;
-  const answer = (outcome: "sent" | "declined"): void => {
+  const answer = (outcome: "sent" | "declined", reason = ""): void => {
     dispatch({ type: "pro-answer", answer: { requestId: p.r.id, outcome,
       by: personFor(data, state.role), role: state.role,
       on: data.expiry.asOf, note: text.trim() === "" ? me : text.trim(),
-      fileName: outcome === "sent" ? draft.fileName : null } });
+      fileName: outcome === "sent" ? draft.fileName : null, reason } });
     toast.show(outcome === "sent" ? say("cr.repSent")
       : say("cr.reqDecl"), () => dispatch({ type: "pro-unanswer",
       requestId: p.r.id }));
@@ -97,10 +99,16 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
           {dayText(p.r.on, "en")}
         </span>
         {p.r.answer !== null ? (
-          <span className={s.meta}>{p.r.answer.outcome === "sent"
-            ? say("pp.answered") : say("pp.declined")}: {mask(p.r.answer.note)}
-            {p.r.answer.fileName !== null
-              ? ` (${p.r.answer.fileName})` : ""}</span>
+          <>
+            <span className={s.meta}>{p.r.answer.outcome === "sent"
+              ? say("pp.answered") : say("pp.declined")}:{" "}
+              {mask(p.r.answer.note)}
+              {p.r.answer.fileName !== null
+                ? ` (${p.r.answer.fileName})` : ""}</span>
+            {p.r.answer.outcome === "declined" && (
+              <DeclineReason reason={p.r.answer.reason ?? null} />
+            )}
+          </>
         ) : p.hr ? (
           <>
             <div className={s.field}>
@@ -114,8 +122,11 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={() => answer("sent")}>{word}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => answer("declined")}>{say("cr.decline")}</button>
+              <DeclineControl label={say("cr.decline")}
+                title={say("dec.requestTitle")}
+                submitLabel={say("cr.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                onDecline={(reason) => answer("declined", reason)} />
             </span>
           </>
         ) : null}
@@ -131,12 +142,11 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
   const toast = useToast();
   const mask = useMaskText();
   const { t } = useLocale();
-  const [reason, setReason] = useState("");
   const q = p.q;
-  const decide = (outcome: "signed-off" | "declined"): void => {
+  const decide = (outcome: "signed-off" | "declined", reason = ""): void => {
     dispatch({ type: "pro-decide", decision: { quoteId: q.id, outcome,
       by: personFor(data, state.role), role: state.role,
-      on: data.expiry.asOf, reason: reason.trim() } });
+      on: data.expiry.asOf, reason } });
     const inv = q.kind === "invoice";
     toast.show(outcome === "signed-off"
       ? (inv ? say("inv.toast") : say("cr.qSigned"))
@@ -157,18 +167,16 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
         {q.flags.map((f) => <p key={f} className={s.flag}>{f}</p>)}
         {q.decision === null && p.hr && (
           <>
-            <div className={s.field}>
-              <label htmlFor={`why-${q.id}`}>{say("cr.reason")}</label>
-              <input id={`why-${q.id}`} value={reason}
-                onChange={(e) => setReason(e.target.value)} />
-            </div>
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={() => decide("signed-off")}>
                 {q.kind === "invoice" ? say("inv.signOff")
                   : say("cr.signQ")}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => decide("declined")}>{say("cr.decline")}</button>
+              <DeclineControl label={say("cr.decline")}
+                title={say("dec.quoteTitle")}
+                submitLabel={say("cr.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                onDecline={(why) => decide("declined", why)} />
             </span>
           </>
         )}
@@ -180,6 +188,9 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
               who: data.employee(q.decision.by).name.en,
               day: dayText(q.decision.on, "en") })}
           </span>
+        )}
+        {q.decision?.outcome === "declined" && (
+          <DeclineReason reason={q.decision.reason} />
         )}
       </div>
     </li>

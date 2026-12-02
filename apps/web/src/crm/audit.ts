@@ -17,6 +17,9 @@ import {
  */
 type Subject = AuditAddition["subject"];
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 export function crmAudit(a: CrmAction, c: AuditCtx): AuditAddition | null {
   const w = world(c.s.crm);
   const tpl = resolveTemplate(c.s.crm);
@@ -122,7 +125,7 @@ export function crmAudit(a: CrmAction, c: AuditCtx): AuditAddition | null {
     case "crm-quote-decide": return make(a.verdict === "sign-off"
       ? "crm.quote-signed-off" : "crm.quote-declined", "pay", quote(a.id),
     `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} ` +
-      `quotation ${ref(a.id)}.`);
+      `quotation ${ref(a.id)}.` + (a.verdict === "decline" ? GIVEN : ""));
     case "crm-quote-takeback": return make("crm.quote-taken-back", "pay",
       quote(a.id), `${who} took back quotation ${ref(a.id)}.`);
     case "crm-quote-send": return make("crm.quote-sent", "pay",

@@ -4,6 +4,7 @@ import {
   partleaveWindow,
   type PartleaveKind,
 } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Role } from "../demo/state";
 
 /**
@@ -38,7 +39,9 @@ export interface PartRequest {
   raised: PartStamp;
   signedOff: PartStamp | null;
   booked: PartStamp | null;
-  declined: (PartStamp & { stage: "raised" | "signed-off" }) | null;
+  /** The reason a decline was given with (decline-reason.ts). */
+  declined: (PartStamp & { stage: "raised" | "signed-off";
+    reason: string }) | null;
   withdrawn: PartStamp | null;
 }
 
@@ -98,7 +101,8 @@ export type PartAction =
     by: string; on: string }
   | { type: "pl-signoff"; id: string; by: string; on: string }
   | { type: "pl-book"; id: string; by: string; on: string }
-  | { type: "pl-decline"; id: string; by: string; on: string }
+  | { type: "pl-decline"; id: string; by: string; on: string;
+    reason: string }
   | { type: "pl-withdraw"; id: string; by: string; on: string };
 
 export const PARTLEAVE_ACTIONS = ["pl-settings", "pl-raise", "pl-signoff",
@@ -174,6 +178,8 @@ export function reducePartleave<S extends Host>(s: S, a: PartAction): S {
         booked: { by: a.by, on: a.on } }));
     }
     case "pl-decline": {
+      // The one rule for a decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
       if (mine === undefined) return s;
       if (mine.status !== "raised" && mine.status !== "signed-off") {
         return s;
@@ -182,8 +188,9 @@ export function reducePartleave<S extends Host>(s: S, a: PartAction): S {
       // After sign-off only HR (who books) may decline.
       if (mine.status === "signed-off" && s.role !== "hr") return s;
       const stage = mine.status;
+      const reason = cleanReason(a.reason);
       return swap(s, a.id, (r) => ({ ...r, status: "declined",
-        declined: { by: a.by, on: a.on, stage } }));
+        declined: { by: a.by, on: a.on, stage, reason } }));
     }
     case "pl-withdraw": {
       if (mine === undefined || mine.employeeId !== a.by) return s;

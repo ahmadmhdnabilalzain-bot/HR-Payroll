@@ -37,7 +37,8 @@ export const suspAudit = (): AuditDef => audit<SuspAction>(TYPES,
       case "susp-signoff": return c.make("people.suspension-signed",
         "people", sub, `${c.who} signed off ${k.reference}.`);
       case "susp-decline": return c.make("people.suspension-declined",
-        "people", sub, `${c.who} declined ${k.reference}.`);
+        "people", sub, `${c.who} declined ${k.reference}. A reason was ` +
+          "given.");
       case "susp-takeback": return c.make("people.suspension-taken-back",
         "people", sub, `${c.who} took back ${k.reference}. It stays in ` +
         "the history.");

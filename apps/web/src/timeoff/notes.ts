@@ -34,12 +34,17 @@ export function leaveNotes(d: DemoData, s: DemoState): NoteRow[] {
     }
     if (r.employeeId === me && v !== undefined) {
       const yes = v === "approve";
+      // A declined request says why, when the decline gave a reason.
+      const why = s.declineReasons[r.approvalId];
+      const reasonEn = !yes && why !== undefined ? ` Reason: ${why}` : "";
+      const reasonAr = !yes && why !== undefined ? ` السبب: ${why}` : "";
       out.push(sessionNote(me, `leave-done:${r.id}:${me}:${v}`,
         d.people.asOf, yes ? "Your time off was booked"
           : "Your time off was declined",
-        `${when}, by ${nameOf(d, r.checkerId)}.`, href,
+        `${when}, by ${nameOf(d, r.checkerId)}.${reasonEn}`, href,
         { title: yes ? "تم حجز إجازتك" : "تم رفض طلب إجازتك",
-          text: `${when}، من ${nameOf(d, r.checkerId)}.` }, "info"));
+          text: `${when}، من ${nameOf(d, r.checkerId)}.${reasonAr}` },
+        "info"));
     }
   }
   return out;

@@ -111,6 +111,8 @@ export const AR1: Record<keyof typeof EN1, string> = {
   "so.note": "ملاحظة (مطلوبة عند الرفض)",
   "so.sign": "توقيع",
   "so.decline": "رفض",
+  "so.declineTitle": "رفض هذا الخصم",
+  "so.declineSubmit": "ارفض الخصم",
   "so.waitingFor": "بانتظار مدير أو المدير العام.",
   "why.seat": "مقعدكم لا يسمح بهذه الخطوة في الصندوق.",
   "why.no-shift": "افتحوا وردية لبدء البيع.",

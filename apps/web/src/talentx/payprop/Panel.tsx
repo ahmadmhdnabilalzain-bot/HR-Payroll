@@ -5,6 +5,9 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Money } from "../../ui/Money";
 import { StatusPill, type StatusTone } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -137,6 +140,8 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
         {chain.length === 0 ? <p className={s.note}>{say("ch.none")}</p> : (
           <ol className={s.list}>{chain.map((c) => <li key={c}>{c}</li>)}
           </ol>)}
+        {pr?.decision?.verdict === "declined" && (
+          <DeclineReason reason={pr.decision.reason} />)}
         {pr?.comment != null && (
           <p>{say("commentFrom", { name: name(pr.comment.from) })}
             {": "}{pr.comment.text}</p>)}
@@ -191,11 +196,14 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
             key }, null, "unsubmit")}
           {gm && r.status === "waiting" && (<>
             {step({ type: "payprop-decide", key, verdict: "signed",
-              stamp: p.stamp }, { type: "payprop-undecide", key },
+              reason: "", stamp: p.stamp }, { type: "payprop-undecide", key },
             "signOff", "primary")}
-            {step({ type: "payprop-decide", key, verdict: "declined",
-              stamp: p.stamp }, { type: "payprop-undecide", key },
-            "decline")}
+            <DeclineControl label={say("decline")}
+              title={say("declineTitle")} submitLabel={say("decline")}
+              className={`${b.btn} ${b.secondary}`}
+              onDecline={(reason) => act({ type: "payprop-decide", key,
+                verdict: "declined", reason, stamp: p.stamp },
+              { type: "payprop-undecide", key })} />
           </>)}
           {gm && (r.status === "signed" || r.status === "declined") &&
             step({ type: "payprop-undecide", key }, null, "undecide")}

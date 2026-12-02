@@ -75,6 +75,8 @@ export const swFleetIt: ArOf<typeof en> = {
   fnSignOff: "توقيع",
   fnSignedToast: "تم التوقيع.",
   fnDecline: "رفض",
+  fnDeclineTitle: "رفض طلب الغرامة هذا",
+  fnDeclineSubmit: "ارفض الطلب",
   fnDeclinedToast: "تم الرفض.",
   fnYours: "هذه المخالفة عليك: يوقّع عليها شخص آخر.",
   fnDispute: "الاعتراض على هذه المخالفة",

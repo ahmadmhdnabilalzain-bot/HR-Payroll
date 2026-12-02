@@ -140,6 +140,7 @@ export const AR: Record<keyof typeof EN, string> = {
   "step.signedDone": "تم التوقيع الداخلي.",
   "step.declineReason": "سبب الرفض",
   "step.decline": "رفض", "step.declinedDone": "تم الرفض.",
+  "step.declineTitle": "ارفض هذه الخطوة، مع ذكر السبب",
   "step.reopen": "إعادة الفتح كمسودة",
   "step.separate": "لا يجوز لمن أرسل هذا العقد للمراجعة أن يوقّعه " +
     "داخلياً (إعداد في تذكيرات العقود).",

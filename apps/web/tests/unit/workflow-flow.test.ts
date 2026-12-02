@@ -125,7 +125,9 @@ describe("the custom route gates a claim end to end", () => {
 
   it("a declined step closes the request", () => {
     let s = send(built(), 200_000n);
-    s = go(s, mark(s, mgr, 1, "declined"));
+    s = go(s, { type: "ask-mark", mark: { askId: s.catAsks[0]!.id,
+      order: 1, verdict: "declined", by: mgr, name: mgr, title: "",
+      role: "hr", on: ON, comment: "Over budget for the quarter." } });
     expect(askRows(s)[0]!.progress.state).toBe("declined");
   });
 

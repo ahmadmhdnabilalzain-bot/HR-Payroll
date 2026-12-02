@@ -116,7 +116,8 @@ describe("corrections, bonus, loans and fines in the next run", () => {
   it("a declined or withdrawn request changes nothing", () => {
     let s = send(INITIAL, "correction", payable[1]!, 5000n, null);
     s = reduce(as(s, "gm"), { type: "decide", id:
-      s.payRequests[0]!.approvalId, verdict: "decline" });
+      s.payRequests[0]!.approvalId, verdict: "decline",
+      reason: "Not in the plan" });
     expect(itemsOf(s)).toEqual([]);
     s = send(INITIAL, "correction", payable[1]!, 5000n, null);
     s = reduce(s, { type: "pay-withdraw", id: s.payRequests[0]!.id });
@@ -167,7 +168,8 @@ describe("corrections, bonus, loans and fines in the next run", () => {
   it("a recovered fine is taken as a violation deduction, capped", () => {
     const f = fx.ctx.fines[0]!;
     const s = reduce(INITIAL, { type: "fine-decide", id: f.id,
-      decision: { choice: "recover", by: id("hr"), on: "2026-10-27" } });
+      decision: { choice: "recover", reason: "Driver accepted it",
+        by: id("hr"), on: "2026-10-27" } });
     const n = fx.nextRun(itemsOf(s));
     const p = n.people.find((q) => q.employeeId === f.employeeId)!;
     const line = p.lines[0]!;
@@ -232,7 +234,7 @@ describe("a request reaches the General manager", () => {
 
   it("closes everywhere once decided, and the audit says so", () => {
     const item = approvalItems(d, sent).find((a) => a.id === ap)!;
-    const act = decideAction(d, "gm", item, "approve");
+    const act = decideAction(d, "gm", item, { verdict: "approve" });
     const done = reduce(as(sent, "gm"), act);
     expect(decisionsFor(d, done).map((a) => a.id)).not.toContain(ap);
     expect(inboxTasks(d, done).some((t) => !t.done &&
@@ -254,7 +256,8 @@ describe("a request reaches the General manager", () => {
     expect(auditFor({ type: "pay-withdraw", id: sent.payRequests[0]!.id },
       sent, d)!.action).toBe("pay.request-withdrawn");
     expect(auditFor({ type: "fine-decide", id: "f", decision: {
-      choice: "recover", by: id("hr"), on: "2026-10-27" } }, hr, d)!
+      choice: "recover", reason: "Driver accepted it", by: id("hr"),
+      on: "2026-10-27" } }, hr, d)!
       .action).toBe("pay.fine-decided");
   });
 
@@ -270,7 +273,8 @@ describe("a request reaches the General manager", () => {
     const item = decisionsFor(d, gm).find((a) => a.id ===
       "bonus-ap:bonus-run-1")!;
     expect(item).toBeDefined();
-    const done = reduce(gm, decideAction(d, "gm", item, "approve"));
+    const done = reduce(gm, decideAction(d, "gm", item,
+      { verdict: "approve" }));
     expect(done.bonusRuns[0]!.decision?.verdict).toBe("signed");
     expect(decisionsFor(d, done).length).toBe(decisionsFor(d, gm).length - 1);
   });

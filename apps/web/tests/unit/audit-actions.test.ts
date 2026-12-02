@@ -30,7 +30,8 @@ describe("the audit trail grows with the demo", () => {
     const steps: Action[] = [
       { type: "iban", employeeId: some, value: "AE070331234567890123456" },
       { type: "decide", id: payRun.id, verdict: "approve" },
-      { type: "decide", id: leave.id, verdict: "decline" },
+      { type: "decide", id: leave.id, verdict: "decline",
+        reason: "Not in this month's plan." },
       { type: "rule-edit", edit: { key: "policy:annualDays", value: 30,
         what: "Annual leave days", who: "x", role: "HR", on: d
           .payCalendar().asOf } },

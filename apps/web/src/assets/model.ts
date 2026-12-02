@@ -88,6 +88,8 @@ export interface CatChange {
   state: ChangeState;
   decidedBy: string | null;
   decidedOn: string | null;
+  /** Why it was declined; "" when signed off or not yet decided. */
+  declineReason: string;
 }
 
 export type Method = "sold" | "scrapped";

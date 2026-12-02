@@ -36,7 +36,7 @@ export function agentComAudit(a: AgentComAction, c: AuditCtx)
     case "agentcom-decide":
       return make(a.decision.verdict === "signed" ? "signed" : "declined",
         a.decision.verdict === "signed" ? "signed off the statements."
-          : "declined the statements.");
+          : "declined the statements. A reason was given.");
     case "agentcom-undecide":
       return make("decision-undone", "took back the decision.");
     case "agentcom-book":

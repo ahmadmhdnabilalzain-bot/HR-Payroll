@@ -22,10 +22,12 @@ export function usePapers() {
   const byLine = (verb: string, step: PaperStep): string =>
     `${verb} by ${nameOf(step.by)}, ${roleOf(step.by)}, ${when(step.on)}`;
   /** Record a step; the toast says what happened and offers undo. */
+  /** A decline takes its reason (paper-decline refuses none). */
   const record = (id: string, status: string, message: string,
-    prev: PaperStep | null): void => {
-    dispatch({ type: "paper-step", id,
-      step: stepBy(data, state, status) });
+    prev: PaperStep | null, reason = ""): void => {
+    const step = stepBy(data, state, status);
+    dispatch(status === "declined" ? { type: "paper-decline", id,
+      step: { ...step, reason } } : { type: "paper-step", id, step });
     toast.show(message, () => dispatch(prev === null
       ? { type: "paper-undo", id }
       : { type: "paper-step", id, step: prev }));

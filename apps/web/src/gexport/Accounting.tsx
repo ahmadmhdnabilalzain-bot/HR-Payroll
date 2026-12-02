@@ -8,6 +8,8 @@ import { Page } from "../ledger/bits";
 import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { Empty, PageHead } from "../ui/templates";
+import { cleanReason } from "../demo/decline-reason";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import {
   asksOf,
@@ -184,37 +186,20 @@ function MapTable(p: { api: GexApi; say: Say }) {
 function Answer(p: { api: GexApi; ask: Ask; say: Say }) {
   const { api, ask, say } = p;
   const toast = useToast();
-  const [declining, setDeclining] = useState(false);
-  const [note, setNote] = useState("");
   const sign = whyNotDecide(api.gex, api.me, ask.seq, "sign", "");
-  const no = whyNotDecide(api.gex, api.me, ask.seq, "decline", note);
   if (!api.canDecide || ask.by === api.me) return null;
-  if (declining) {
-    return (
-      <div className={l.field}>
-        <label htmlFor={`gx-no-${ask.seq}`}>{say("a.declineWhy")}</label>
-        <textarea id={`gx-no-${ask.seq}`} className={l.area} value={note}
-          onChange={(e) => setNote(e.target.value)} />
-        <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={no !== null} onClick={() => {
-              api.add({ kind: "decide", of: ask.seq, verdict: "decline",
-                note });
-              toast.show(say("a.declined"));
-            }}>{say("a.declineSend")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setDeclining(false)}>
-            {say("a.cancel")}</button>
-        </div>
-        <Refused why={note === "" ? null : no} say={say} />
-      </div>
-    );
-  }
   return (
     <>
       <div className={l.acts}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setDeclining(true)}>{say("a.decline")}</button>
+        <DeclineControl label={say("a.decline")}
+          className={`${b.btn} ${b.secondary}`}
+          title={say("a.declineTitle")}
+          submitLabel={say("a.declineSubmit")}
+          onDecline={(reason) => {
+            api.add({ kind: "decide", of: ask.seq, verdict: "decline",
+              note: cleanReason(reason) });
+            toast.show(say("a.declined"));
+          }} />
         <button type="button" className={`${b.btn} ${b.primary}`}
           disabled={sign !== null} onClick={() => {
             api.add({ kind: "decide", of: ask.seq, verdict: "sign",

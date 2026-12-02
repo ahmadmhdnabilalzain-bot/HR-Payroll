@@ -1728,7 +1728,7 @@
   "request-new": "reducePapers",
   "team-probation-send": "reduceTeam",
   "team-probation-withdraw": "reduceTeam",
-  "team-probation-decide": "reduceTeam",
+  "team-probation-call": "reduceTeam",
   "team-probation-undo": "reduceTeam",
   "team-remind": "reduceTeam",
   "team-unremind": "reduceTeam",

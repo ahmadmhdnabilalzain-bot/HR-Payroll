@@ -37,7 +37,8 @@ export function ipAudit(a: IpAction, s: DemoState, _d: DemoData,
         "moves).");
     case "earmark-decision": return line("earmark-decision",
       "Earmark proposal", `${e.verdict === "signed" ? "signed off"
-        : "declined"} an earmark proposal.`);
+        : "declined"} an earmark proposal.` +
+        (e.verdict === "declined" ? " A reason was given." : ""));
     case "wps-note": return line("wps-note", "Bank rule note",
       "entered a bank rule note with its source.");
     case "wps-fix": return line("wps-fix", "File fix",
@@ -61,7 +62,8 @@ export function ipAudit(a: IpAction, s: DemoState, _d: DemoData,
       "Compensation proposal", "recorded the employee's agreement.");
     case "slider-sign": return line("slider-sign", "Compensation proposal",
       `${e.verdict === "signed" ? "signed off" : "declined"} a ` +
-        "compensation proposal.");
+        "compensation proposal." +
+        (e.verdict === "declined" ? " A reason was given." : ""));
     case "dep-claim": return line("dep-claim", "Allowance claim",
       "recorded an allowance claim.");
     case "dep-renewal": return line("dep-renewal", "Dependant renewal",

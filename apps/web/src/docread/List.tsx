@@ -6,6 +6,8 @@ import { MONEY_MASK } from "../ui/mask";
 import { Empty, PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useUi } from "../time/uiWords";
 import { canOpen, canSignOff, targetsFor } from "./access";
 import { CLASS_WORD, TARGET_WORD } from "./checks";
@@ -64,9 +66,9 @@ export function List(p: { bundle?: string }) {
       (p.bundle === undefined || r.bundleId === p.bundle);
   });
   const name = (id: string): string => data.people.person(id)?.name.en ?? id;
-  const decide = (d: Draft, v: "sign-off" | "decline"): void => {
+  const decide = (d: Draft, v: "sign-off" | "decline", why = ""): void => {
     dispatch({ type: "docread-decide", draftId: d.id, verdict: v,
-      by: me, on: dr.on, reason: "" });
+      by: me, on: dr.on, reason: why });
     if (v === "sign-off" && d.target === "employee-doc" && d.ref !== null) {
       dispatch({ type: "expiry-upload", upload: { rowId: d.ref,
         fileName: state.readings.find((x) => x.id === d.readingId)
@@ -144,7 +146,10 @@ export function List(p: { bundle?: string }) {
                       {t("swRecon.listReadyBooking")}{" "}
                       <a href="#/payables/bills">{t("swRecon.listOpenBills")}
                       </a></span>)}
-                  {d.reason !== "" && <span>{d.reason}</span>}
+                  {d.reason !== "" && d.state !== "declined" &&
+                    <span>{d.reason}</span>}
+                  <DeclineReason reason={d.state === "declined" &&
+                    d.reason !== "" ? d.reason : null} />
                 </div>
                 <StatusChip tone={STATE_TONE[d.state]}>
                   {t(STATE_KEY[d.state])}</StatusChip>
@@ -155,9 +160,11 @@ export function List(p: { bundle?: string }) {
                         className={`${b.btn} ${b.primary}`}
                         onClick={() => decide(d, "sign-off")}>
                         {t("swRecon.listSignOff")}</button>}
-                      <button type="button" className={`${b.btn} ${b.quiet}`}
-                        onClick={() => decide(d, "decline")}>
-                        {t("swRecon.listDecline")}</button>
+                      <DeclineControl label={t("swRecon.listDecline")}
+                        title={t("swRecon.listDecline")}
+                        submitLabel={t("swRecon.listDecline")}
+                        className={`${b.btn} ${b.quiet}`}
+                        onDecline={(why) => decide(d, "decline", why)} />
                     </>)}
                   {d.state === "draft" && !may && (
                     <span className={s.muted}>{mine

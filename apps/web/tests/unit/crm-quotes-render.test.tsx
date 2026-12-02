@@ -153,7 +153,7 @@ describe("Quotations", () => {
       act(() => crm().dispatch({ type: "sign-in", role: "gm", meId: null,
         seatGrants: [], readOnly: false } as never));
       act(() => crm().act({ type: "crm-quote-decide", id,
-        verdict: "sign-off", reason: "", by, on }));
+        verdict: "sign-off", by, on }));
       for (const k of crm().tpl.quote.sendRequires) {
         act(() => crm().act({ type: "crm-attach", recordKind: "quote",
           recordId: id, kind: k, name: "file.pdf", by: crm().me, on }));

@@ -29,7 +29,8 @@ export function itAudit(a: ItAction, s: DemoState, d: DemoData,
   switch (e.kind) {
     case "status": return make("time.it-status", "time", subj(e.askId),
       `${who} set an IT request to ${STATUS_TEXT[e.status]
-        .toLowerCase()}${e.reason === null ? "" : `: ${e.reason}`}.`);
+        .toLowerCase()}${e.status === "declined" ? ". A reason was given"
+        : e.reason === null ? "" : `: ${e.reason}`}.`);
     case "tech": return make("time.it-assigned", "time", subj(e.askId),
       `${who} gave an IT request to ${d.it.team.find((t) =>
         t.id === e.techId)?.name ?? "a technician"}.`);

@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -68,6 +69,8 @@ export interface RequestsSlice {
 
 export type RequestsAction =
   | { type: "req-step"; id: string; step: ReqStep }
+  /** A decline is recorded only with its reason in the step's note. */
+  | { type: "req-decline"; id: string; step: ReqStep }
   | { type: "req-undo"; id: string }
   /** The person took a waiting change back (to send a replacement). */
   | { type: "req-withdraw"; id: string; step: ReqStep; employeeId: string;
@@ -100,6 +103,11 @@ export function reduceRequests<S extends RequestsSlice>(s: S,
   switch (a.type) {
     case "req-step":
       return { ...s, reqSteps: { ...s.reqSteps, [a.id]: a.step } };
+    case "req-decline":
+      // The one rule for every decline: no valid reason, no decline.
+      if (!isDeclineReason(a.step.note)) return s;
+      return { ...s, reqSteps: { ...s.reqSteps, [a.id]: { ...a.step,
+        note: cleanReason(a.step.note) } } };
     case "req-undo": return { ...s, reqSteps: without(s.reqSteps, a.id) };
     case "req-withdraw":
       return { ...s, reqSteps: { ...s.reqSteps, [a.id]: a.step } };
@@ -125,9 +133,17 @@ export function reduceRequests<S extends RequestsSlice>(s: S,
       return { ...s, apprSplits: { ...s.apprSplits, [a.id]: a.stamp } };
     case "appr-split-undo":
       return { ...s, apprSplits: without(s.apprSplits, a.id) };
-    case "req-chain-step":
+    case "req-chain-step": {
+      // A decline is recorded only with its reason, kept as the note.
+      if (a.step.status === "declined") {
+        if (!isDeclineReason(a.step.note)) return s;
+        return { ...s, reqChain: { ...s.reqChain,
+          [a.id]: [...(s.reqChain[a.id] ?? []), { ...a.step,
+            note: cleanReason(a.step.note) }] } };
+      }
       return { ...s, reqChain: { ...s.reqChain,
         [a.id]: [...(s.reqChain[a.id] ?? []), a.step] } };
+    }
     case "req-chain-undo": {
       const left = (s.reqChain[a.id] ?? []).slice(0, -1);
       return { ...s, reqChain: left.length === 0 ? without(s.reqChain, a.id)

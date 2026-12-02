@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { GrantId } from "../nav/seats";
 import { canAttach, canSignOff, type Who } from "./access";
 import { blocks, duplicateOf } from "./duplicate";
@@ -153,10 +154,14 @@ export function reduceDocread<S extends Host>(s: S, a: DocreadAction): S {
       if (d.by === a.by) return s;
       if (!canSignOff({ role: s.role, grants: s.seatGrants,
         readOnly: s.readOnly }, d.target)) return s;
+      // A decline is recorded only with its reason (decline-reason.ts).
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
+      const reason = a.verdict === "decline" ? cleanReason(a.reason)
+        : a.reason;
       return { ...s, drafts: s.drafts.map((x) => x.id !== d.id ? x
         : { ...x, state: a.verdict === "sign-off" ? "signed-off"
           : "declined", decidedBy: a.by, decidedOn: a.on,
-        reason: a.reason }) };
+        reason }) };
     }
     case "docread-undecide":
       return { ...s, drafts: s.drafts.map((d) => d.id === a.draftId &&

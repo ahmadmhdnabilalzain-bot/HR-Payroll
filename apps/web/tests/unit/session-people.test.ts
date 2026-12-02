@@ -71,7 +71,8 @@ describe("a signed-off new hire reflects across the demo", () => {
   it("nothing joins until the General manager signs off", () => {
     expect(withSessionPeople(d, sent)).toBe(d);
     expect(withSessionPeople(d, run(sent, { type: "decide",
-      id: hire.approvalId, verdict: "decline" }))).toBe(d);
+      id: hire.approvalId, verdict: "decline",
+      reason: "Not in this month's plan." }))).toBe(d);
   });
 
   it("people, chart, staff pickers and the manager team grow by one", () => {

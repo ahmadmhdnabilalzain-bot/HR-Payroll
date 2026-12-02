@@ -19,6 +19,8 @@ import {
   type StatusTone,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { useVariableSource } from "./load";
 import type { CommissionStatement } from "./source";
 import { Clawback, varStyles as r } from "./rows";
@@ -58,12 +60,17 @@ export function CommissionStatements() {
       who: mc.checker }), () => dispatch({
       type: "commission-unprepare", month: plan.month }));
   };
-  const decide = (verdict: "signed" | "declined"): void => {
+  const sign = (): void => {
     dispatch({ type: "commission-decide", month: plan.month,
-      decision: { ...stamp, verdict } });
-    toast.show(t(verdict === "signed" ? "swPay.comToastSigned"
-      : "swPay.comToastDeclined"),
-    () => dispatch({ type: "commission-undecide", month: plan.month }));
+      decision: { ...stamp, verdict: "signed" } });
+    toast.show(t("swPay.comToastSigned"),
+      () => dispatch({ type: "commission-undecide", month: plan.month }));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "commission-decide", month: plan.month,
+      decision: { ...stamp, verdict: "declined", reason } });
+    toast.show(t("swPay.comToastDeclined"),
+      () => dispatch({ type: "commission-undecide", month: plan.month }));
   };
   const btn = (kind: "primary" | "secondary", label: string,
     onClick: () => void): ReactNode => (
@@ -80,10 +87,11 @@ export function CommissionStatements() {
           month: plan.month })) : null)
     : state.role === "gm"
       ? (st === "waiting" ? (
-        <>{btn("primary", t("swPay.partsSignOff"),
-          () => decide("signed"))}
-          {btn("secondary", t("swPay.partsDecline"),
-            () => decide("declined"))}</>)
+        <>{btn("primary", t("swPay.partsSignOff"), sign)}
+          <DeclineControl label={t("swPay.partsDecline")}
+            className={`${b.btn} ${b.secondary}`}
+            title={t("paydecline.commissionTitle")}
+            submitLabel={t("paydecline.submit")} onDecline={decline} /></>)
         : st === "signed" || st === "declined"
           ? btn("secondary", t("swPay.bonTakeBackDecision"), () => dispatch({
             type: "commission-undecide", month: plan.month })) : null)
@@ -101,7 +109,9 @@ export function CommissionStatements() {
       lede={t("swPay.comLede", { month: plan.monthText,
         paidWith: plan.paidWith })}
       meta={<span><StatusPill tone={TONE[st]}>{t(COMMISSION_WORD[st])}
-      </StatusPill> <span className={s.muted}>{line}</span></span>}
+      </StatusPill> <span className={s.muted}>{line}</span>
+        <DeclineReason reason={month?.decision?.verdict === "declined"
+          ? month.decision.reason : null} className={s.muted} /></span>}
       rows={plan.statements} rowKey={(x) => x.employeeId}
       searchText={(x) => `${x.name} ${x.jobText}`} summary={[]}
       rowHref={(x) => hrefOf("pay-run", "commission", x.employeeId)}

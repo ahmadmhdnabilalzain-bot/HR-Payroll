@@ -2,6 +2,7 @@ import { useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { canDecide } from "./access";
 import { useLearnDo } from "./actions";
 import { Refusal } from "./bits";
@@ -19,14 +20,12 @@ export function Decide(p: { personId: string; courseId: string }) {
   const { t, lang } = useLocale();
   const { view, viewer } = useLearning();
   const act = useLearnDo();
-  const [why, setWhy] = useState(false);
-  const [note, setNote] = useState("");
   const [problem, setProblem] = useState<Problem | null>(null);
   const e = view.enrol(p.personId, p.courseId);
   const course = view.course(p.courseId);
   if (e === undefined || course === undefined || e.state !== "review" ||
     e.claim === null) return null;
-  const go = (decision: "confirm" | "decline"): void => {
+  const go = (decision: "confirm" | "decline", note = ""): void => {
     const bad = checkDecide(viewer, view, p.personId, p.courseId, decision,
       note);
     setProblem(bad);
@@ -44,23 +43,16 @@ export function Decide(p: { personId: string; courseId: string }) {
       {e.claim.note === "" ? "" : ` ${e.claim.note}`}</p>
       {canDecide(viewer, p.personId) ? (
         <>
-          {why && (
-            <div className={s.field}>
-              <label className={s.label} htmlFor={`dc-${p.courseId}-${
-                p.personId}`}>{t("learning.declineReason")}</label>
-              <textarea id={`dc-${p.courseId}-${p.personId}`}
-                className={s.area} value={note}
-                onChange={(x) => setNote(x.target.value)} />
-            </div>)}
           <Refusal problem={problem} />
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => go("confirm")}>{t("learning.confirm")}
             </button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => (why ? go("decline") : setWhy(true))}>
-              {why ? t("learning.declineDo") : t("learning.decline")}
-            </button>
+            <DeclineControl label={t("learning.decline")}
+              title={t("learning.declineTitle")}
+              submitLabel={t("learning.declineDo")}
+              className={`${b.btn} ${b.secondary}`}
+              onDecline={(reason) => go("decline", reason)} />
           </div>
         </>) : <p className={s.muted}>{t("learning.notYoursToConfirm")}</p>}
     </div>

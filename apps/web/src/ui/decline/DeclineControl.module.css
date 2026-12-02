@@ -1,0 +1,4 @@
+/* The host holds the button and the sheet; it takes no box of its own. */
+.host {
+  display: contents;
+}

@@ -1,6 +1,7 @@
 import { whyNotSign, whyNotUndo } from "../payrun/flow/chain";
 import { seatOfSession } from "../payrun/flow/model";
 import { clean } from "../payrun/flow/state";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import {
   MAX_REASON,
   blankSigns,
@@ -110,8 +111,10 @@ export function reduceLoanAsk<S extends Host>(s: S, a: LoanAskAction): S {
     }
     case "lr-decline": {
       const n = stepFor(x, a.by, seat);
-      const reason = clean(a.reason, MAX_REASON);
-      return n < 0 || reason.length < 3 ? s : put(s, swap(items, a.id,
+      // The one rule for a decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
+      const reason = cleanReason(a.reason);
+      return n < 0 ? s : put(s, swap(items, a.id,
         (y) => ({ ...y, declined: { by: a.by, on: a.on, reason,
           step: n } })));
     }

@@ -50,7 +50,7 @@ describe("a change to the count", () => {
 
   it("is not applied when declined, and a decision stands", () => {
     let s = run(propose(EMIRATI_INITIAL), { op: "decline", id: "emi-1",
-      by: "gm-1", on: "d" });
+      by: "gm-1", on: "d", reason: "Not in this month's plan." });
     expect(s.emirati.applied).toEqual({});
     s = run(s, { op: "signoff", id: "emi-1", by: "gm-2", on: "d" });
     expect(s.emirati.pending[0]?.status).toBe("declined");

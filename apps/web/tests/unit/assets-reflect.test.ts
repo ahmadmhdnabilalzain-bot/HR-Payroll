@@ -55,7 +55,7 @@ const walk = (): Walk => {
   by: A, on: DAY });
   step("hr", { type: "fa-run-prepare", month: "2026-10", by: A, on: DAY });
   step("gm", { type: "fa-run-decide", id: "run-1", verdict: "sign-off",
-    by: B, on: DAY, reason: "" });
+    by: B, on: DAY });
   return w;
 };
 

@@ -12,7 +12,9 @@ import { canMove, moveWithin } from "../ui/routeMotion";
 import { mayOpen } from "../nav/registry";
 import { hrefOf, parseHash } from "./route";
 import { writeSignedIn, type SignedIn } from "./sign-in";
-import { useDemo, type Role, type Verdict } from "./state";
+import { useDemo, type Role } from "./state";
+import type { Decision } from "./approvals";
+import { reasonOf } from "./decline-reason";
 
 export interface RunApproval {
   phase: RunPhase;
@@ -23,7 +25,10 @@ export interface RunApproval {
   canDecide: boolean;
   /** The chain wants the Finance check first (payrun/flow, 24bf). */
   financeWaiting: boolean;
-  decide(verdict: Verdict): void;
+  /** A sign-off, or a decline with the reason it is given with. */
+  decide(decision: Decision): void;
+  /** The reason the run was declined with, or null. */
+  declineReason: string | null;
 }
 
 /**
@@ -42,8 +47,13 @@ export function useRunApproval(): RunApproval {
     financeWaiting,
     canDecide: id !== null && isChecker && blockedBy.length === 0 &&
       !financeWaiting && state.decided[id] === undefined,
-    decide: (verdict) => {
-      if (id !== null) dispatch({ type: "decide", id, verdict });
+    declineReason: id === null ? null
+      : reasonOf(state.declineReasons, id),
+    decide: (decision) => {
+      if (id === null) return;
+      dispatch(decision.verdict === "approve"
+        ? { type: "decide", id, verdict: "approve" }
+        : { type: "decide", id, verdict: "decline", reason: decision.reason });
     } };
 }
 

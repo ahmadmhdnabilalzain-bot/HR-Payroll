@@ -15,7 +15,7 @@ export const LEGACY_AUDITED = {
   "time-decide": true, "request-leave": true, "withdraw-leave": true,
   "restore-leave": true, "esign": true, "req-new": true,
   "req-chain-step": true, "req-chain-undo": true, "req-new-undo": true,
-  "req-withdraw": true,
+  "req-withdraw": true, "req-decline": true, "paper-decline": true,
   "ask-new": true, "ask-mark": true, "ask-unmark": true, "ask-print": true,
   "signing-edit": true, "signing-undo": true, "template-save": true,
   "template-undo": true, "policy-ack": true, "policy-unack": true,

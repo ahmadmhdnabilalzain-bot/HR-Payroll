@@ -438,6 +438,7 @@ export const swMisc: ArOf<typeof en> = {
   itemBook: "حجز",
   itemSignOff: "توقيع",
   itemDecline: "رفض",
+  itemDeclineTitle: "رفض {title}",
   itemMarkInProgress: "تعليم كقيد التنفيذ",
   itemMarkReplied: "تعليم كمُجاب عنه",
   itemCloseIt: "إغلاق",

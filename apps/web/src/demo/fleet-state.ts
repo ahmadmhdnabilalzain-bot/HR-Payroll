@@ -46,7 +46,7 @@ export type FleetEvent = Base & (
   | { kind: "pay"; fineId: string }
   | { kind: "recover"; fineId: string }
   | { kind: "sign"; fineId: string; of: "payable" | "recovery";
-    verdict: "sign" | "decline" }
+    verdict: "sign" | "decline"; reason?: string }
   | { kind: "recovered"; fineId: string }
   | { kind: "dispute"; fineId: string; note: string; taskId: string }
   | { kind: "close"; fineId: string });

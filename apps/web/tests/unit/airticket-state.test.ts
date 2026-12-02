@@ -119,7 +119,12 @@ describe("claims and the chain", () => {
     const h = { by: hr, on: TODAY, role: "hr" as Role };
     expect(run(s, { type: "at-claim-book", id, ...h }).atClaims[0]!.state)
       .toBe("waiting-manager");
-    s = run(s, { type: "at-claim-decline", id, ...h });
+    // A blank reason is refused, so the claim stays open.
+    expect(run(s, { type: "at-claim-decline", id, ...h, reason: "" })
+      .atClaims[0]!.state).toBe("waiting-manager");
+    s = run(s, { type: "at-claim-decline", id, ...h,
+      reason: "Not on the travel plan" });
+    expect(s.atClaims[0]!.declineReason).toBe("Not on the travel plan");
     expect(atPositionOf(d, s, nonNational)!.balance.pending).toBe(0n);
     expect(run(s, { type: "at-claim-sign", id, ...h }).atClaims[0]!.state)
       .toBe("declined");
@@ -189,7 +194,8 @@ describe("audit lines", () => {
     const id = s.atClaims[0]!.id;
     const h = { id, by: hr, on: TODAY, role: "hr" as Role };
     acts.push({ type: "at-claim-sign", ...h },
-      { type: "at-claim-decline", ...h }, { type: "at-claim-book", ...h },
+      { type: "at-claim-decline", ...h, reason: "Not on the travel plan" },
+      { type: "at-claim-book", ...h },
       { type: "at-link", id, requestId: "r1", by: hr, on: TODAY });
     for (const a of acts) {
       const line = auditFor(a, s, d);

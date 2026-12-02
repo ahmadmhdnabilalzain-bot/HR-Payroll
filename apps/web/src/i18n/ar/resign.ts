@@ -84,6 +84,7 @@ export const resign: ArOf<typeof en> = {
   accept: "قبول",
   signOff: "توقيع",
   decline: "رفض",
+  declineTitle: "ارفض الاستقالة",
   withdraw: "سحب",
   acceptedToast: "قُبلت: استقالة {name}",
   signedToast: "وُقّعت: استقالة {name}",

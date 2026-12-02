@@ -2,6 +2,7 @@ import { useState } from "react";
 import { signOffCheck } from "@payroll/engine/crm";
 import type { CrmQuote } from "../api/contract";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import type { Crm } from "./useCrm";
 import s from "./crm-quotes.module.css";
 
@@ -38,16 +39,13 @@ export function QuoteActions(p: { crm: Crm; q: CrmQuote;
   onEdit: () => void }) {
   const { crm, q } = p;
   const { say, tpl } = crm;
-  const [reason, setReason] = useState("");
   const [said, setSaid] = useState("");
-  const [err, setErr] = useState("");
   if (!crm.canWork) return <p className={s.muted}>{say("quo.readOnly")}</p>;
   const base = { by: crm.me, on: crm.today };
   const go = (a: Parameters<Crm["act"]>[0], done: Parameters<typeof say>[0],
   ): void => {
     crm.act(a);
     setSaid(say(done));
-    setErr("");
   };
   const mine = q.by === crm.me || q.submittedBy === crm.me;
   const check = signOffCheck({ needs: q.needs, maker: q.by, signer: crm.me,
@@ -100,22 +98,19 @@ export function QuoteActions(p: { crm: Crm; q: CrmQuote;
             : "quo.role.sales_manager") })}</p>)}
       {q.state === "waiting" && !mine && check.ok && (
         <div className={s.form}>
-          <label className={s.field}>{say("quo.reason")}
-            <textarea value={reason} maxLength={400}
-              onChange={(e) => setReason(e.target.value)} /></label>
           <div className={s.bar}>
             {btn("quo.signOff", () => go({ type: "crm-quote-decide",
-              id: q.id, verdict: "sign-off", reason: "", ...base },
+              id: q.id, verdict: "sign-off", ...base },
             "quo.done.signOff"), b.primary)}
-            {btn("quo.decline", () => {
-              if (reason.trim() === "") { setErr(say("quo.reasonNeeded"));
-                return; }
-              go({ type: "crm-quote-decide", id: q.id, verdict: "decline",
-                reason: reason.trim(), ...base }, "quo.done.decline");
-            })}
+            <DeclineControl label={say("quo.decline")}
+              className={`${b.btn} ${b.secondary ?? ""}`}
+              title={say("quo.declineTitle")}
+              submitLabel={say("quo.declineSubmit")}
+              onDecline={(reason) => go({ type: "crm-quote-decide",
+                id: q.id, verdict: "decline", reason, ...base },
+              "quo.done.decline")} />
           </div>
         </div>)}
-      {err !== "" && <p className={s.error} role="alert">{err}</p>}
       {said !== "" && <p className={s.muted} role="status">{said}</p>}
     </div>
   );

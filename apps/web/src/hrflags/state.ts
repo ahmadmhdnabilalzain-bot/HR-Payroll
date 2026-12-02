@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Role } from "../demo/state";
 
 /**
@@ -38,6 +39,8 @@ export interface ShortDecision {
   by: string;
   on: string;
   role: Role;
+  /** Why it is not justified (needed for that answer; "" otherwise). */
+  reason: string;
 }
 
 /** What a person wrote about one short day, and HR's answer. The free
@@ -66,7 +69,9 @@ export type FlagsAction =
   | { type: "hrf-short-reason"; employeeId: string; date: string;
     reason: string; fileName: string | null; on: string }
   | { type: "hrf-short-decide"; employeeId: string; date: string;
-    status: ShortStatus; by: string; on: string; role: Role };
+    /** Needed for "not-justified" (a decline); "" for "justified". */
+    status: ShortStatus; reason: string; by: string; on: string;
+    role: Role };
 
 export const FLAGS_INITIAL: FlagsSlice = { payPolicy: [], shortNotes: {} };
 
@@ -104,13 +109,16 @@ export function reduceFlags<S extends FlagsSlice>(s: S, a: FlagsAction): S {
         fileName: a.fileName, sentOn: a.on, decision: null } } };
     }
     case "hrf-short-decide": {
+      // The one rule for every decline: not justified needs its reason.
+      const declined = a.status === "not-justified";
+      if (declined && !isDeclineReason(a.reason)) return s;
       const key = shortKey(a.employeeId, a.date);
       const old = s.shortNotes[key] ?? { key, employeeId: a.employeeId,
         date: a.date, reason: "", fileName: null, sentOn: a.on,
         decision: null };
       return { ...s, shortNotes: { ...s.shortNotes, [key]: { ...old,
-        decision: { status: a.status, by: a.by, on: a.on,
-          role: a.role } } } };
+        decision: { status: a.status, by: a.by, on: a.on, role: a.role,
+          reason: declined ? cleanReason(a.reason) : "" } } } };
     }
   }
 }

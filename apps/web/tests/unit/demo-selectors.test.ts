@@ -89,7 +89,7 @@ describe("demo selectors", () => {
     expect(now(reduce(s0, { type: "decide", id: run,
       verdict: "approve" }))).toBe("pay");
     const declined = reduce(s0, { type: "decide", id: run,
-      verdict: "decline" });
+      verdict: "decline", reason: "Bank details still missing" });
     expect(now(declined)).toBe("approve");
     expect(runPhase(src.at(declined.ibans), declined)).toBe("declined");
     const undone = reduce(declined, { type: "undecide", id: run });

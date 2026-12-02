@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { isDeclineReason } from "./decline-reason";
 import type { MoveStep, MovesSlice } from "./moves-state";
 import type { Role } from "./state";
 
@@ -136,6 +137,9 @@ function coupleOf(op: RecOp): Couple | null {
 
 export function reduceRec<S extends RecSlice & MovesSlice>(s: S,
   a: RecAction): S {
+  // A decline is recorded only with its reason (decline-reason.ts).
+  if (a.op.kind === "decide" && a.op.verdict === "decline" &&
+    !isDeclineReason(a.op.reason)) return s;
   const n = s.nextRec;
   const entry: RecEntry = { seq: n, op: a.op, by: a.by, role: a.role,
     on: a.on };

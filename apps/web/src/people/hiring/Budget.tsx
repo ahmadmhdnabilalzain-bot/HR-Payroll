@@ -15,6 +15,8 @@ import {
   Landmark,
   Wallet,
 } from "../../ui/kit/icons";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import {
@@ -263,8 +265,6 @@ export function BudgetRecord(p: { id: string }) {
   const rows = budgetRows(data, state);
   const r = rows.find((x) => x.id === p.id);
   const [asking, setAsking] = useState(false);
-  const [declining, setDeclining] = useState(false);
-  const [note, setNote] = useState("");
   if (r === undefined) return <Outside missing />;
   const reqs = requestsNow(data, state);
   const ex = data.hiring.explain;
@@ -285,6 +285,9 @@ export function BudgetRecord(p: { id: string }) {
       dispatch({ type: "budget-undecide", askId: ask.id }));
   };
   const req = reqs.find((x) => x.id === r.requestId);
+  const lastDeclineWhy = asksNow(data, state).filter((a) =>
+    a.budgetId === r.id && a.decision?.verdict === "declined")
+    .at(-1)?.decision?.note || null;
   const history = [
     ...(r.signedOff === null ? [] : [{ when: r.signedOff.on.display,
       what: t("swHiring.budHistSigned", { name: r.signedOff.name }) }]),
@@ -313,9 +316,11 @@ export function BudgetRecord(p: { id: string }) {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => decide("signed-off", "")}>
             {t("swHiring.budBtnSignChange")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setDeclining(true)}>
-            {t("swHiring.gDecline")}</button>
+          <DeclineControl label={t("swHiring.gDecline")}
+            title={t("swHiring.budDeclineTitle")}
+            submitLabel={t("swHiring.gDecline")}
+            className={`${b.btn} ${b.secondary}`}
+            onDecline={(why) => decide("declined", why)} />
         </>
       )}
       {state.role === "gm" && ask === null && decidedHere !== undefined && (
@@ -408,6 +413,7 @@ export function BudgetRecord(p: { id: string }) {
                     data.hiring.statusText[req.status].toLowerCase()}</a> },
               ]} />
               <p className={h.quiet}>{r.note}</p>
+              <DeclineReason reason={lastDeclineWhy} className={h.quiet} />
               </Card>
             </div>
           ) },
@@ -415,26 +421,6 @@ export function BudgetRecord(p: { id: string }) {
             <CostTables cost={r.cost} title={r.title} />
           ) }]} />
       <AskChange row={r} open={asking} onClose={() => setAsking(false)} />
-      <Sheet open={declining} title={t("swHiring.budDeclineTitle")}
-        onClose={() => setDeclining(false)}>
-        <form className={h.stack} onSubmit={(e) => {
-          e.preventDefault();
-          if (note.trim() === "") return;
-          decide("declined", note.trim());
-          setNote("");
-          setDeclining(false);
-        }}>
-          <label className={h.field}>
-            <span>{t("swHiring.budWhyHr")}</span>
-            <textarea value={note} required
-              onChange={(e) => setNote(e.target.value)} />
-          </label>
-          <div className={h.actions}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}>
-              {t("swHiring.gDecline")}</button>
-          </div>
-        </form>
-      </Sheet>
     </>
   );
 }

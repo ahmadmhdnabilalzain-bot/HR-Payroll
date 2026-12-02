@@ -4,6 +4,7 @@ import { addDays, endOfTerm, isIso } from "./dates";
 import type { Contract, ContractFields, ContractsSlice, ContractsState,
   Fils, Hist, HistKind, LinkKind, Settings, Step } from "./model";
 import { isFils, LINK_KINDS } from "./model";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { fieldsOk, reasonOk, settingsOk } from "./plan";
 import { CONTRACTS_INITIAL } from "./seed";
 import { contractOf, nextStep, senderOf } from "./world";
@@ -153,14 +154,15 @@ function signoff(p: ContractsState, a: Extract<ContractsAction,
 function decline(p: ContractsState, a: Extract<ContractsAction,
   { type: "con-decline" }>, c: Contract): ContractsState | null {
   const i = nextStep(c);
-  if (i < 0 || c.steps[i]!.personId !== a.by || !reasonOk(a.reason)) {
+  if (i < 0 || c.steps[i]!.personId !== a.by ||
+    !isDeclineReason(a.reason)) {
     return null;
   }
+  const why = cleanReason(a.reason);
   const steps = c.steps.map((x, k): Step => k === i ? { ...x,
-    state: "declined", on: a.on, note: a.reason.trim() } : x);
-  return note(put(p, { ...c, steps, stored: "declined",
-    reason: a.reason.trim() }), c.id, "declined", a.by, a.on,
-  a.reason.trim());
+    state: "declined", on: a.on, note: why } : x);
+  return note(put(p, { ...c, steps, stored: "declined", reason: why }),
+    c.id, "declined", a.by, a.on, why);
 }
 
 function renew(p: ContractsState, a: Extract<ContractsAction,

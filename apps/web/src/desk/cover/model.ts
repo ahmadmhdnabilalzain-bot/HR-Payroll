@@ -19,6 +19,8 @@ export interface CoverTask {
   bookedTaskId: string | null;
   /** True when someone declined cover for this task. */
   waived: boolean;
+  /** The reason cover was declined with, or "" (a decline only). */
+  waivedNote: string;
   /** "before": due before the first day away, so it may be finished
    * first; "during": due while away. */
   when: "before" | "during";
@@ -130,10 +132,11 @@ function absenceOf(c: DeskCtx, s: DeskSlice,
     const b = backupFor(c, employeeId, span.from, span.to, load);
     const hit = booked.filter((e) => e.ref === key &&
       e.data["sourceId"] === t.id).at(-1);
+    const no = waived.filter((e) => e.ref === key &&
+      e.data["sourceId"] === t.id).at(-1);
     return { task: t, backupId: b.id, basis: b.basis,
       bookedTaskId: hit === undefined ? null : String(hit.data["taskId"]),
-      waived: waived.some((e) => e.ref === key &&
-        e.data["sourceId"] === t.id),
+      waived: no !== undefined, waivedNote: no?.note ?? "",
       when: t.dueDate < span.from ? "before" : "during" };
   });
   return { key, employeeId, from: span.from, to: span.to,

@@ -193,7 +193,7 @@ describe("the case state machine", () => {
     const r = s.proRequests[0]!;
     s = run(s, { type: "pro-answer", answer: { requestId: r.id,
       outcome: "declined", by: hrId, role: "hr", on: asOf, note: "No",
-      fileName: null } });
+      fileName: null, reason: "The letter is not in the file" } });
     expect(caseViews(d, s)[0]!.requests[0]!.answer!.outcome)
       .toBe("declined");
     s = run(s, { type: "pro-unanswer", requestId: r.id });

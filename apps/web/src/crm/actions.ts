@@ -79,8 +79,8 @@ export type CrmAction =
   // Quotations.
   | { type: "crm-quote-save"; quote: QuoteInput; by: string; on: string }
   | { type: "crm-quote-submit"; id: string; by: string; on: string }
-  | { type: "crm-quote-decide"; id: string; verdict: "sign-off" | "decline";
-    reason: string; by: string; on: string }
+  | { type: "crm-quote-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "crm-quote-takeback"; id: string; by: string; on: string }
   | { type: "crm-quote-send"; id: string; by: string; on: string }
   | { type: "crm-quote-answer"; id: string;

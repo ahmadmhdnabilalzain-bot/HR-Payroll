@@ -93,13 +93,13 @@ describe("a sales walk reaches the ledger", () => {
       dupReason: "" });
     expect(waitingFor(w.s, gm).map((i) => i.id)).toEqual(["inv-1"]);
     w = go(w, "gm", { type: "sal-inv-decide", id: "inv-1", verdict:
-      "sign-off", by: gm, on: DAY, reason: "" });
+      "sign-off", by: gm, on: DAY });
     w = go(w, "hr", rcpt("inv-1", 50_000));
     w = go(w, "hr", inv("cust-s2", 7_777));
     w = go(w, "hr", { type: "sal-inv-submit", id: "inv-2", by: hr,
       dupReason: "" });
     w = go(w, "gm", { type: "sal-inv-decide", id: "inv-2", verdict:
-      "sign-off", by: gm, on: DAY, reason: "" });
+      "sign-off", by: gm, on: DAY });
     w = go(w, "hr", { type: "sal-inv-void", id: "inv-2", reason:
       "Wrong customer", date: DAY, by: hr, on: DAY });
     expect(w.trail).toEqual(["sales.invoice-drafted", "sales.invoice-sent",

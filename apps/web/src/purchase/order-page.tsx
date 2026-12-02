@@ -1,6 +1,7 @@
 import { signOffRoute } from "@payroll/engine";
 import { useState } from "react";
 import { ExplainLink } from "../components/explain/Explain";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { hrefOf, navigate } from "../demo/route";
 import { accountLabel } from "../payables/chart";
 import { DownloadPdf } from "../pdf";
@@ -183,17 +184,18 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
         {o.state === "waiting" && !canSign && pur.signRole === step &&
           <p className={s.muted}>{say("po.notYoursToSign")}</p>}
         {canSign && (<>
-          {reasonBox("po.declineWhy")}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => run({ type: "pur-po-decide", id: o.id,
-                verdict: "sign-off", reason: "", by: me, on: pur.today },
+                verdict: "sign-off", by: me, on: pur.today },
               "po.t.signed")}>{say("act.signOff")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={!why} onClick={() => run({ type: "pur-po-decide",
-                id: o.id, verdict: "decline", reason, by: me,
-                on: pur.today }, "po.t.declined")}>
-              {say("act.decline")}</button>
+            <DeclineControl label={say("act.decline")}
+              className={`${b.btn} ${b.quiet}`}
+              title={say("po.declineTitle")}
+              submitLabel={say("po.declineSubmit")}
+              onDecline={(text) => run({ type: "pur-po-decide", id: o.id,
+                verdict: "decline", reason: text, by: me, on: pur.today },
+              "po.t.declined")} />
           </div></>)}
         {canUndo && <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}

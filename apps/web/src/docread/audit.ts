@@ -54,7 +54,8 @@ export function docreadAudit(a: DocreadAction, s: DemoState, make: Make,
         ? "people.document-draft-signed-off" : "people.document-draft-" +
         "declined", "people", subj(d.readingId), `${who} ` +
         `${a.verdict === "sign-off" ? "signed off" : "declined"} a draft ` +
-        `for ${TARGET_WORD[d.target]} from a document.`);
+        `for ${TARGET_WORD[d.target]} from a document.` +
+        (a.verdict === "decline" ? " A reason was given." : ""));
     }
     case "docread-undecide": {
       const d = draft(a.draftId);

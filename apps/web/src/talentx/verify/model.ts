@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../../demo/decline-reason";
 import type { Role } from "../../demo/state";
 import type { Pair } from "../switch/words";
 
@@ -59,7 +60,9 @@ export interface CheckRun { type: string; result: DemoResult | null;
   resultBy: VerifyStamp | null }
 export interface Decision extends VerifyStamp { verdict: "cleared" | "held";
   reason: string }
-export interface Signoff extends VerifyStamp { verdict: "signed" | "declined" }
+/** A sign-off; a decline carries its reason, a sign-off none. */
+export interface Signoff extends VerifyStamp { verdict: "signed" | "declined";
+  reason: string }
 
 export interface VerifyCase {
   id: string;
@@ -86,7 +89,7 @@ export type Op =
   | { k: "send" }
   | { k: "result"; check: string }
   | { k: "decide"; verdict: "cleared" | "held"; reason: string }
-  | { k: "signoff"; verdict: "signed" | "declined" }
+  | { k: "signoff"; verdict: "signed" | "declined"; reason: string }
   | { k: "close" }
   | { k: "retention"; months: number }
   | { k: "type-on"; id: string; on: boolean }
@@ -202,10 +205,12 @@ export function applyEvent(f: Fold, e: VerifyEvent): Fold | null {
   }
   if (c === undefined || c.closed !== null && o.k !== "signoff") return null;
   if (o.k === "signoff") {
+    const declined = o.verdict === "declined";
     return e.role !== "gm" || c.closed !== null || c.signoff !== null ||
-      c.decision?.verdict !== "held" ? null
+      c.decision?.verdict !== "held" ||
+      (declined && !isDeclineReason(o.reason)) ? null
       : put(f, c.id, (x) => ({ ...x, signoff: { ...stamp(e),
-        verdict: o.verdict } }));
+        verdict: o.verdict, reason: declined ? cleanReason(o.reason) : "" } }));
   }
   if (!hr) return null;
   switch (o.k) {
@@ -240,10 +245,14 @@ export function applyEvent(f: Fold, e: VerifyEvent): Fold | null {
             resultBy: stamp(e) } : r) }));
     }
     case "decide": {
-      const needsWhy = o.verdict === "held" || c.checks.some((r) =>
+      // A hold always needs a valid reason; a cleared needs one when a
+      // result needs attention.
+      const needsWhy = c.checks.some((r) =>
         r.result?.outcome === "attention");
+      const refused = o.verdict === "held" ? !isDeclineReason(o.reason)
+        : needsWhy && o.reason.trim() === "";
       return c.sent === null || !allResults(c) || standing(c) !== null ||
-        (needsWhy && o.reason.trim() === "") ? null
+        refused ? null
         : put(f, c.id, (x) => ({ ...x, signoff: null, decision: {
           ...stamp(e), verdict: o.verdict, reason: o.reason.trim() } }));
     }

@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { GrantId } from "../nav/seats";
 import { maySign, mayViewPayCost, mayWork, seatOfState, type Seat }
   from "./access";
@@ -31,13 +32,13 @@ export type BudgetsAction =
     by: string }
   | { type: "bud-submit"; id: string; by: string }
   | { type: "bud-takeback"; id: string; by: string }
-  | { type: "bud-decide"; id: string; verdict: "sign-off" | "decline";
-    by: string; on: string; reason: string }
+  | { type: "bud-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "bud-discard"; id: string; by: string }
   | { type: "bud-reason"; year: number; cc: string; account: string;
     period: string; text: string; by: string; on: string }
-  | { type: "bud-reason-decide"; id: string;
-    verdict: "sign-off" | "decline"; by: string; on: string }
+  | { type: "bud-reason-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "bud-settings"; settings: Settings; by: string };
 
 export const BUDGETS_TYPES = ["bud-new", "bud-cc-save", "bud-submit",
@@ -136,11 +137,13 @@ export function reduceBudgets<S extends Host>(s: S, a: BudgetsAction): S {
       const b = mine(a.id);
       if (b === undefined || b.state !== "waiting" || !maySign(seat) ||
         a.by === b.by || a.by === b.submittedBy) return s;
-      if (a.verdict === "decline" && !reasonOk(a.reason)) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
       return set({ budgets: swap(p.budgets, a.id, (x) => ({ ...x,
         state: a.verdict === "sign-off" ? "signed-off" : "declined",
         decidedBy: a.by, decidedOn: a.on,
-        decideReason: clean(a.reason, 300) })) });
+        decideReason: a.verdict === "decline"
+          ? cleanReason(a.reason) : "" })) });
     }
     case "bud-discard": {
       const b = mine(a.id);
@@ -152,9 +155,13 @@ export function reduceBudgets<S extends Host>(s: S, a: BudgetsAction): S {
       const r = p.reasons.find((x) => x.id === a.id);
       if (r === undefined || r.state !== "waiting" || !maySign(seat) ||
         r.by === a.by) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
       return set({ reasons: swap(p.reasons, a.id, (x) => ({ ...x,
         state: a.verdict === "sign-off" ? "given" : "declined",
-        decidedBy: a.by, decidedOn: a.on })) });
+        decidedBy: a.by, decidedOn: a.on,
+        declineReason: a.verdict === "decline"
+          ? cleanReason(a.reason) : "" })) });
     }
     case "bud-settings": {
       const v = settingsOk(a.settings);
@@ -177,7 +184,7 @@ function reasonAdd<S extends Host>(s: S, a: Extract<BudgetsAction,
   const r: Reason = { id: `rsn-${p.next.reason}`, year: a.year, cc,
     account: a.account, period: a.period, text, by: a.by, on: a.on,
     state: p.settings.reasonSignOff ? "waiting" : "given",
-    decidedBy: null, decidedOn: null };
+    decidedBy: null, decidedOn: null, declineReason: "" };
   return { ...s, budgets: { ...p, reasons: [...p.reasons, r],
     next: { ...p.next, reason: p.next.reason + 1 } } };
 }

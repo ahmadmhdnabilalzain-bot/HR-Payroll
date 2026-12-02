@@ -30,7 +30,8 @@ const last = (s: DemoState): string => s.auditAdded.at(-1)?.summary ?? "";
 const BASE: Record<BaseAction["type"], true> = { role: true,
   "sign-in": true, "sign-out": true, "toggle-amounts": true, iban: true,
   "unset-iban": true, resolve: true, reopen: true, decide: true,
-  undecide: true, "focus-issue": true, sources: true, "task-done": true,
+  undecide: true,
+  "focus-issue": true, sources: true, "task-done": true,
   "task-undone": true, "notes-read": true, "notes-unread": true };
 
 const types = [...Object.keys(BASE), ...registry().slices().list
@@ -131,9 +132,10 @@ describe("the lines that were missing", () => {
     s = run(s, { type: "undecide", id: ap });
     expect(last(s)).toMatch(/took back the decision on the new employee/);
     s = run({ ...s, role: "gm" }, { type: "decide", id: ap,
-      verdict: "decline" });
+      verdict: "decline", reason: "Role is not funded this year." });
     expect(last(s)).toBe("Khalid Al Nuaimi declined the new employee " +
-      "record for Zainab Test.");
+      "record for Zainab Test. A reason was given.");
+    expect(last(s)).not.toContain("not funded");
   });
 
   it("a time card correction says booked, and names the person", () => {
@@ -164,7 +166,8 @@ describe("the lines that were missing", () => {
 
   it("a traffic fine decision says recover or company pays", () => {
     const a = run(as("hr"), { type: "fine-decide", id: "fine-1",
-      decision: { choice: "recover", by: hr, on: "2026-10-27" } });
+      decision: { choice: "recover", reason: "Driver accepted it", by: hr,
+        on: "2026-10-27" } });
     expect(last(a)).toMatch(/^Fatima Al Ketbi chose to recover/);
     const b = run(as("hr"), { type: "fine-decide", id: "fine-1",
       decision: { choice: "bank", by: hr, on: "2026-10-27" } });

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { rowClick } from "../ui/rowClick";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { Amt, AmountInput, Page, Status, Tabs } from "./Bits";
 import { mayWork, maySign } from "./access";
@@ -67,11 +68,15 @@ export function ApprovalPage(p: { bud: Bud }) {
   const x = waitingFor(bud.state, bud.me);
   const mineWaiting = w.filter((v) => v.state === "waiting" &&
     !x.budgets.some((y) => y.id === v.id));
-  const decide = (id: string, verdict: "sign-off" | "decline"): void => {
-    bud.act({ type: "bud-reason-decide", id, verdict, by: bud.me,
-      on: bud.today });
-    toast.show(say(verdict === "sign-off" ? "act.signedOff"
-      : "act.declined"));
+  const signOff = (id: string): void => {
+    bud.act({ type: "bud-reason-decide", id, verdict: "sign-off",
+      by: bud.me, on: bud.today });
+    toast.show(say("act.signedOff"));
+  };
+  const declineWith = (id: string, reason: string): void => {
+    bud.act({ type: "bud-reason-decide", id, verdict: "decline",
+      by: bud.me, on: bud.today, reason });
+    toast.show(say("act.declined"));
   };
   return (
     <Page title={say("apr.title")}>
@@ -116,11 +121,13 @@ export function ApprovalPage(p: { bud: Bud }) {
             {maySign(bud.seat) && (
               <div className={s.rowActions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => decide(r.id, "sign-off")}>
+                  onClick={() => signOff(r.id)}>
                   {say("act.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => decide(r.id, "decline")}>
-                  {say("act.decline")}</button>
+                <DeclineControl label={say("act.decline")}
+                  className={`${b.btn} ${b.secondary}`}
+                  title={say("rsn.declineTitle")}
+                  submitLabel={say("rsn.declineSubmit")}
+                  onDecline={(reason) => declineWith(r.id, reason)} />
               </div>)}
           </li>))}
       </ul>

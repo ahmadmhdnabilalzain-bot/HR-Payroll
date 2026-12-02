@@ -23,6 +23,7 @@ import { useProWords } from "./words";
 import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
 import { PageHeader } from "../ui/templates/PageHeader";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { TheEmployer, theEmployer } from "../tenant/say";
 
 /**
@@ -174,6 +175,9 @@ function Case(p: { c: CaseView; token: string }) {
                     {r.answer.fileName !== null
                       ? ` (${r.answer.fileName})` : ""}</span>
                 )}
+                {r.answer?.outcome === "declined" && (
+                  <DeclineReason reason={r.answer.reason ?? null} />
+                )}
               </li>
             ))}
           </ul>
@@ -197,6 +201,9 @@ function Case(p: { c: CaseView; token: string }) {
                   : q.id !== m.accepted?.id ? say("pp.signedOff")
                     : m.finance === null ? say("p.signed")
                       : say("p.accepted")}</span>
+              {q.decision?.outcome === "declined" && (
+                <DeclineReason reason={q.decision.reason} />
+              )}
               {q.id === m.accepted?.id && m.finance === null &&
                 m.hr !== null && <span className={s.meta}>
                 {say("p.waitFin")}</span>}

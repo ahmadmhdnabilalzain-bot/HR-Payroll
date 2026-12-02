@@ -1,4 +1,5 @@
 import { useRunApproval } from "../demo/actions";
+import type { Decision } from "../demo/approvals";
 import { runApprovalId } from "../demo/derive";
 import { decisionLocked, useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -12,7 +13,8 @@ import { forgetDecision, recordDecision } from "./model";
  * undo it.
  */
 export function useDecide(): {
-  decide(v: "approve" | "decline"): void;
+  /** A sign-off, or a decline with the reason it is given with. */
+  decide(d: Decision): void;
   undo(): void;
 } {
   const { t } = useLocale();
@@ -27,11 +29,11 @@ export function useDecide(): {
     dispatch({ type: "undecide", id });
   };
   return {
-    decide: (v) => {
+    decide: (d) => {
       if (id === null) return;
       recordDecision(id);
-      a.decide(v);
-      toast.show(t(v === "approve" ? "payrun.signedToast"
+      a.decide(d);
+      toast.show(t(d.verdict === "approve" ? "payrun.signedToast"
         : "payrun.sentBackToast"), undo);
     },
     undo,

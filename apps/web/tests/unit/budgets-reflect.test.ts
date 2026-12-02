@@ -225,10 +225,10 @@ describe("a budget travels from draft to the budget in force", () => {
 
   it("the maker cannot sign off; the GM does; it supersedes v1", () => {
     const refused = go(w, "hr", { type: "bud-decide", id: "bud-1",
-      verdict: "sign-off", by: hr, on, reason: "" });
+      verdict: "sign-off", by: hr, on });
     expect(refused.s.budgets).toBe(w.s.budgets);
     w = go(w, "gm", { type: "bud-decide", id: "bud-1", verdict: "sign-off",
-      by: gm, on, reason: "" });
+      by: gm, on });
     const v = world(w.s.budgets);
     expect(v.find((b) => b.id === "bud-1")!.state).toBe("signed-off");
     expect(v.find((b) => b.id === "bud-s1")!.state).toBe("superseded");

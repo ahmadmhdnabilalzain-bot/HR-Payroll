@@ -42,7 +42,7 @@ const acct = (n: number, name: string): PayAcct =>
 const change = (n: number, supplierId: string, b: PayAcct,
   state: BankChange["state"], on: string, reason: string): BankChange =>
   ({ id: `chg-s${n}`, supplierId, acct: b, reason, by: MAKER, on, state,
-    decidedBy: CHECKER, decidedOn: on });
+    decidedBy: CHECKER, decidedOn: on, declineReason: "" });
 
 export const SEED_CHANGES: readonly BankChange[] = [
   change(1, "sup-s1", acct(11, "Sample Commercial A"), "signed-off",

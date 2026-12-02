@@ -23,11 +23,13 @@ export function useRequests() {
   const byLine = (verb: string, step: ReqStep): string =>
     `${verb} by ${nameOf(step.by)}, ${ROLE_WORD[step.role]}, ` +
     when(step.on);
-  /** Record a step; the toast says what happened and offers undo. */
+  /** Record a step; the toast says what happened and offers undo. A
+   * decline takes its reason as the note (req-decline refuses none). */
   const record = (id: string, status: string, message: string,
     prev: ReqStep | null, note = ""): void => {
-    dispatch({ type: "req-step", id,
-      step: stepBy(data, state, status, note) });
+    const step = stepBy(data, state, status, note);
+    dispatch(status === "declined" ? { type: "req-decline", id, step }
+      : { type: "req-step", id, step });
     toast.show(message, () => dispatch(prev === null
       ? { type: "req-undo", id } : { type: "req-step", id, step: prev }));
   };

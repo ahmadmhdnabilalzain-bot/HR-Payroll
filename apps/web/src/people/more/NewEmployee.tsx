@@ -6,9 +6,12 @@ import type { NewHire } from "../../demo/more-state";
 import { useSwitchRole } from "../../demo/actions";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { reasonOf } from "../../demo/decline-reason";
 import { parseAmountInput } from "../../i18n/amount-input";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useActor } from "../moves/view";
 import { Status, whoIs, type Tone } from "../team/common";
@@ -71,11 +74,16 @@ export function NewEmployee() {
       startOn: x.startOn.iso, now: "to-add", start: x, hire: null })),
   ];
   const waiting = live.some((h) => nowOf(h) === "waiting");
-  const decide = (h: NewHire, v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: h.approvalId, verdict: v });
-    toast.show(fill(v === "approve" ? W.signedToast : W.declinedToast,
-      { name: h.name }), () => dispatch({ type: "undecide",
-      id: h.approvalId }));
+  const decide = (h: NewHire): void => {
+    dispatch({ type: "decide", id: h.approvalId, verdict: "approve" });
+    toast.show(fill(W.signedToast, { name: h.name }), () =>
+      dispatch({ type: "undecide", id: h.approvalId }));
+  };
+  const decline = (h: NewHire, reason: string): void => {
+    dispatch({ type: "decide", id: h.approvalId, verdict: "decline",
+      reason });
+    toast.show(fill(W.declinedToast, { name: h.name }), () =>
+      dispatch({ type: "undecide", id: h.approvalId }));
   };
   const takeBack = (h: NewHire): void => {
     dispatch({ type: "more-hire-withdraw", id: h.id });
@@ -120,6 +128,9 @@ export function NewEmployee() {
               <Status tone={TONE[r.now]}>{WORD[r.now]}</Status>
               {r.hire !== null && r.now !== "waiting" && (
                 <span className={s.sub}>{who(r.hire)}</span>)}
+              {r.hire !== null && r.now === "declined" && (
+                <DeclineReason className={s.sub} reason={reasonOf(
+                  state.declineReasons, r.hire.approvalId)} />)}
               {r.hire !== null && r.now === "signed" && (
                 <span className={s.sub}>{fill(W.joinsOn,
                   { date: dayText(r.hire.startOn, "en") })}</span>)}
@@ -145,13 +156,12 @@ export function NewEmployee() {
                   <button type="button"
                     className={`${b.btn} ${b.secondary} ${s.tall}`}
                     aria-label={`${W.signOff}: ${h.name}`}
-                    onClick={() => decide(h, "approve")}>{W.signOff}
+                    onClick={() => decide(h)}>{W.signOff}
                   </button>
-                  <button type="button"
+                  <DeclineControl label={W.decline} title={W.decline}
+                    submitLabel={W.decline}
                     className={`${b.btn} ${b.quiet} ${s.tall}`}
-                    aria-label={`${W.decline}: ${h.name}`}
-                    onClick={() => decide(h, "decline")}>{W.decline}
-                  </button>
+                    onDecline={(why) => decline(h, why)} />
                 </span>);
             }
             if (r.now === "waiting") {

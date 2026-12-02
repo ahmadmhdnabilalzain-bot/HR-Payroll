@@ -29,7 +29,7 @@ export function loanAskAudit(a: LoanAskAction, c: AuditCtx):
       `${who} ${x !== undefined && x.signs.filter((y) => y === null)
         .length === 1 ? "gave the final sign-off to" : "checked"} ${what}.`);
     case "lr-decline": return make("pay.loan-request-declined", "pay",
-      subject, `${who} declined ${what} with a reason.`);
+      subject, `${who} declined ${what}. A reason was given.`);
     case "lr-undo": return make("pay.loan-request-step-undone", "pay",
       subject, `${who} took back their step on ${what}.`);
     case "lr-withdraw": return make("pay.loan-request-withdrawn", "pay",

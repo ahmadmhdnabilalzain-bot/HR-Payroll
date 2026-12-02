@@ -69,12 +69,12 @@ function paid(): DemoState {
     by: gm, on: asOf });
   const bill = s.payables.bills[0]!;
   s = run(s, { type: "pay-bill-decide", id: bill.id, verdict: "sign-off",
-    by: gm, on: asOf, reason: "" });
+    by: gm, on: asOf });
   s = run(s, { type: "pay-batch-create", billIds: [bill.id], by: hr,
     on: asOf });
   const b = s.payables.batches[0]!;
   s = run(s, { type: "pay-batch-decide", id: b.id, verdict: "sign-off",
-    by: gm, on: asOf, reason: "" });
+    by: gm, on: asOf });
   return run(s, { type: "pay-batch-paid", id: b.id, by: hr, on: asOf });
 }
 const transfer = (s: DemoState): DemoState => run(s, { type: "pro-pay",
@@ -220,7 +220,8 @@ describe("payment, the statement and the invoice", () => {
     expect(moneyOf(s, "pc-1").match!.diffQuote).toBe(1000n);
     const first = s.proQuotes.find((q) => q.kind === "invoice")!;
     s = run(s, { type: "pro-decide", decision: { quoteId: first.id,
-      outcome: "declined", by: hr, role: "hr", on: asOf, reason: "no" } });
+      outcome: "declined", by: hr, role: "hr", on: asOf,
+      reason: "Invoice is a duplicate" } });
     s = run(s, quoteOf("invoice", 16000n, null, "pc-1", "i2.pdf"));
     expect(moneyOf(s, "pc-1").match!.flags).toContain("duplicate");
   });
@@ -234,11 +235,11 @@ function paidFrom(s0: DemoState): DemoState {
     by: gm, on: asOf });
   const bill = s.payables.bills[0]!;
   s = run(s, { type: "pay-bill-decide", id: bill.id, verdict: "sign-off",
-    by: gm, on: asOf, reason: "" });
+    by: gm, on: asOf });
   s = run(s, { type: "pay-batch-create", billIds: [bill.id], by: hr,
     on: asOf });
   s = run(s, { type: "pay-batch-decide", id: s.payables.batches[0]!.id,
-    verdict: "sign-off", by: gm, on: asOf, reason: "" });
+    verdict: "sign-off", by: gm, on: asOf });
   return run(s, { type: "pay-batch-paid", id: s.payables.batches[0]!.id,
     by: hr, on: asOf });
 }

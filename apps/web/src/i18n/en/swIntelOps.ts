@@ -15,6 +15,7 @@ export const swIntelOps = {
   cmnNoneYet: "None yet.",
   cmnReason: "Reason, if you decline",
   cmnDeclined: "Declined: {reason}",
+  cmnDeclineTitle: "Decline this review prompt",
   cmnReviewBooked: "Review booked as a task.",
   cmnPromptDeclined: "Prompt declined.",
   cmnWhereRead: "Where you read it",

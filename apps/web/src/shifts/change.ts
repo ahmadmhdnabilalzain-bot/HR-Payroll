@@ -99,11 +99,15 @@ export function declineChangeOps(d: DemoData, ids: Ids, w: Doer, tr: T,
   ...told(d, ids, w, tr, c, "rot.nDeclined", ` ${reason}`), ids.op()];
 }
 
+/** The audit line: a decline says a reason was given, never what it was. */
 export const changeAudit = (d: DemoData, tr: T, c: ChangeReq,
-  word: "asked" | "signed-off" | "declined" | "withdrawn") => audit(
-  `time.shift-change-${word}`, tr(word === "asked" ? "rot.aChAsked"
+  word: "asked" | "signed-off" | "declined" | "withdrawn") => {
+  const said = tr(word === "asked" ? "rot.aChAsked"
     : word === "signed-off" ? "rot.aChSigned" : word === "declined"
       ? "rot.aChDeclined" : "rot.aChWithdrawn", { name: nameOf(d,
       c.employeeId), day: d.shifts.lib.dayWord(c.date), to: shiftLabel(d,
-      c.toShiftId) }), "shift", c.id, `${tr("rot.chgOne")}, ${d.shifts.lib
-    .dayWord(c.date)}`, "shift-swap");
+      c.toShiftId) });
+  return audit(`time.shift-change-${word}`, word === "declined"
+    ? `${said} ${tr("rot.aChGiven")}` : said, "shift", c.id,
+  `${tr("rot.chgOne")}, ${d.shifts.lib.dayWord(c.date)}`, "shift-swap");
+};

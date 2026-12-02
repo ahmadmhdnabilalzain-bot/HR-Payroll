@@ -217,6 +217,7 @@ export const learning: ArOf<typeof en> = {
   decline: "رفض",
   declineDo: "رفض بهذا السبب",
   declineReason: "سبب الرفض",
+  declineTitle: "ارفض هذا الإنجاز",
   notYoursToConfirm: "شخص آخر يؤكد هذا الإنجاز.",
   openMine: "فتح تعلّمي",
   openPerson: "فتح تعلّم الموظف",

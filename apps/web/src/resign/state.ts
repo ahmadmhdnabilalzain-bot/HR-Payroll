@@ -6,6 +6,7 @@ import {
   type Step,
 } from "./flow";
 import type { DemoState } from "../demo/state";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 
 /**
  * Resignations an employee sends (LEDGER 24at). One slice: the
@@ -110,10 +111,14 @@ export function reduceResign(s: DemoState, a: ResignAction): DemoState {
         reference: referenceOf(a.draft.sentOn, n) }, ...s.resignations],
       nextResign: n + 1 };
     case "resign-mark": {
+      // A decline keeps its reason in the mark's comment (decline-reason).
+      const declined = a.mark.verdict === "declined";
       const c = chainFor(s, a.mark.target);
-      if (c === null || !markAllowed(c, s.resignMarks, a.mark.target,
-        a.mark)) return s;
-      return { ...s, resignMarks: [...s.resignMarks, { ...a.mark, seq: n }],
+      if (c === null || (declined && !isDeclineReason(a.mark.comment)) ||
+        !markAllowed(c, s.resignMarks, a.mark.target, a.mark)) return s;
+      const mark = declined ? { ...a.mark,
+        comment: cleanReason(a.mark.comment) } : a.mark;
+      return { ...s, resignMarks: [...s.resignMarks, { ...mark, seq: n }],
         nextResign: n + 1 };
     }
     case "resign-change":
