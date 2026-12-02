@@ -5,7 +5,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
-import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
+import { FilterList } from "../ui/templates";
+import { StatusChip, type KitTone } from "../ui/kit";
 import { FlagsFor, useFlags } from "../hrflags/RedFlag";
 import { attentionIds } from "./attention";
 import b from "../ui/button.module.css";
@@ -16,10 +17,10 @@ import { PeopleSheet } from "../grid/sheets/PeopleSheet";
 import { statusLong, statusTone, statusWord, type Tone } from "./words";
 import s from "./PeopleList.module.css";
 
-/** The people's own tones, on the template's status dot. */
-const TONE: Record<Tone, StatusTone> = {
-  ok: "ok", info: "neutral", neutral: "neutral", warn: "warn",
-  danger: "stop", done: "done",
+/** The people's own tones, on the kit's status chip. */
+const TONE: Record<Tone, KitTone> = {
+  ok: "positive", info: "info", neutral: "neutral", warn: "attention",
+  danger: "critical", done: "positive",
 };
 
 /**
@@ -51,14 +52,14 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
   const resigning = useResignWord();
   const status = (x: Person) => x.status === "active" &&
     resigning(x.id) !== null ? (
-    <StatusPill tone="warn">{resigning(x.id)}</StatusPill>
+    <StatusChip tone="attention">{resigning(x.id)}</StatusChip>
   ) : x.status !== "active" ? (
     <span title={statusLong(x, t, lang)}>
-      <StatusPill tone={TONE[statusTone(x)]}>
-        {statusWord(x, t)}</StatusPill>
+      <StatusChip tone={TONE[statusTone(x)]}>
+        {statusWord(x, t)}</StatusChip>
     </span>
   ) : needs.has(x.id) ? (
-    <StatusPill tone="warn">{t("people.segAttentionShort")}</StatusPill>
+    <StatusChip tone="attention">{t("people.segAttentionShort")}</StatusChip>
   ) : null;
   return (
     <FilterList<Person>

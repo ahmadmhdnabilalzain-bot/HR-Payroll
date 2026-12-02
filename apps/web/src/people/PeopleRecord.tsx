@@ -13,6 +13,7 @@ import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { AskField } from "../shell/AskField";
 import { GradeChip } from "../ui/GradeChip";
+import { Card, StatTile } from "../ui/kit";
 import { Icon } from "../ui/Icon";
 import { Money } from "../ui/Money";
 import { Kbd } from "../ui/Row";
@@ -71,18 +72,18 @@ export function PeopleRecord(p: { id: string; tab: RecordTab;
         {x.role[lang]}, {x.department[lang]}
         <GradeChip id={x.id} />
       </p>
-      <dl className={s.facts}>
-        <div><dt>{t("people.wsJoined")}</dt>
-          <dd>{formatDayMonth(x.joinedOn, lang)} {x.joinedOn.slice(0, 4)}</dd>
-        </div>
-        <div><dt>{t("people.wsLeave")}</dt>
-          <dd>{balance === null ? t("timeoff.notJoined")
-            : dayCountText(balance.availableDays, t, lang)}</dd></div>
+      <div className={s.facts}>
+        <StatTile flat label={t("people.wsJoined")}
+          value={<>{formatDayMonth(x.joinedOn, lang)} {x.joinedOn.slice(0, 4)}
+          </>} />
+        <StatTile flat label={t("people.wsLeave")}
+          value={balance === null ? t("timeoff.notJoined")
+            : dayCountText(balance.availableDays, t, lang)} />
         {slip !== null && slip !== undefined && (
-          <div><dt>{t("people.wsNextPay")}</dt>
-            <dd><Money value={slip.netFils} size="md" /></dd></div>
+          <StatTile flat label={t("people.wsNextPay")}
+            value={<Money value={slip.netFils} size="md" />} />
         )}
-      </dl>
+      </div>
       <div role="tablist" aria-label={t("people.wsRecord")}
         className={s.tabs}>
         {tabs.map((v) => (
@@ -93,18 +94,20 @@ export function PeopleRecord(p: { id: string; tab: RecordTab;
         ))}
       </div>
       <div role="tabpanel" className={s.panel}>
-        <Panel tab={p.tab} id={x.id} />
-        {p.tab === "benefits" && benTab && (
-          <PersonBenefits id={x.id} canEdit={canEdit} />
-        )}
-        {p.tab === "time" && <Plain items={mine.map((r) => ({ id: r.id,
-          text: `${formatDayMonth(r.startDate, lang)} – ` +
-            `${formatDayMonth(r.endDate, lang)}, ${r.state}` }))}
-        none={t("timeoff.requestsEmpty")} />}
-        {p.tab === "documents" && <Plain items={docs.map((d) => ({
-          id: d.id, text: `${d.kind[lang]}: ` +
-            `${formatDayMonth(d.expiresOn, lang)} ${d.expiresOn.slice(0, 4)}`,
-        }))} none={t("people.wsNoDocs")} />}
+        <Card container pad="md">
+          <Panel tab={p.tab} id={x.id} />
+          {p.tab === "benefits" && benTab && (
+            <PersonBenefits id={x.id} canEdit={canEdit} />
+          )}
+          {p.tab === "time" && <Plain items={mine.map((r) => ({ id: r.id,
+            text: `${formatDayMonth(r.startDate, lang)} – ` +
+              `${formatDayMonth(r.endDate, lang)}, ${r.state}` }))}
+          none={t("timeoff.requestsEmpty")} />}
+          {p.tab === "documents" && <Plain items={docs.map((d) => ({
+            id: d.id, text: `${d.kind[lang]}: ` +
+              `${formatDayMonth(d.expiresOn, lang)} ${d.expiresOn.slice(0, 4)}`,
+          }))} none={t("people.wsNoDocs")} />}
+        </Card>
       </div>
       <p className={s.hint}>
         <Kbd>H</Kbd> {t("people.wsHistoryHint")}
