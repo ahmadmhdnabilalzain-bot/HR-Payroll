@@ -1,0 +1,87 @@
+/*
+ * Hiring return (desk/hiroi). The kit draws the cards, chips and
+ * figures; these rules place the figures row, the department and
+ * requisition tables, and the revenue form. Tokens only.
+ */
+.totals {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-5);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: start;
+}
+
+.table td {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-3);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  block-size: 44px;
+}
+
+.table tbody tr + tr {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.muted {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.warn {
+  margin: var(--space-3) 0 0;
+  color: var(--color-critical);
+  font-size: var(--text-sm);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
