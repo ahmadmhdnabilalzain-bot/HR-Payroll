@@ -144,6 +144,18 @@ describe("the state machine", () => {
     expect(run(done, mark(id, P.hrId, 2, "declined"))).toBe(done);
   });
 
+  it("a decline needs a reason, kept trimmed on the step", () => {
+    const decline = (comment: string): Action => ({ type: "resign-mark",
+      mark: { target: id, order: 1, verdict: "declined", by: P.managerId,
+        on: TODAY, comment } });
+    expect(run(sent, decline("ab"))).toBe(sent);
+    const m = run(sent, decline("  Notice is too short.  "));
+    expect(rowsOf(d, m)[0]!.progress.last?.comment).toBe(
+      "Notice is too short.");
+    expect(auditFor(decline("Notice is too short."), sent, d)?.summary)
+      .not.toContain("Notice is too short");
+  });
+
   it("a decline closes it, and an undo takes the last step back", () => {
     const m = run(sent, mark(id, P.managerId, 1, "declined"));
     expect(rowsOf(d, m)[0]!.progress.phase).toBe("declined");

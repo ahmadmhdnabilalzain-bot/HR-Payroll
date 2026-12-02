@@ -4,6 +4,7 @@ import {
   placePosting,
   type LedgerFils,
 } from "@payroll/engine";
+import { isDeclineReason } from "../demo/decline-reason";
 import { accountOf } from "./accounts";
 import { seatOfSession } from "../signoff/helpers";
 import { SEED_WAITING } from "./claims-seed";
@@ -193,7 +194,7 @@ export function whyNot(log: readonly LedgerEvent[],
       }
       if (p.by === e.by) return "same-person";
       if (e.verdict === "decline") {
-        return e.note.trim().length < 3 ? "need-decline-reason" : null;
+        return isDeclineReason(e.note) ? null : "need-decline-reason";
       }
       return whyNotPlace(log, p.date);
     }

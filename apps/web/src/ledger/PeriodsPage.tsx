@@ -1,9 +1,11 @@
 import type { PeriodStatus } from "@payroll/engine";
 import { useState } from "react";
+import { cleanReason } from "../demo/decline-reason";
 import { hrefOf } from "../demo/route";
 import { exportedLine } from "../gexport/periodLine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { Card, SectionHeader, StatusChip } from "../ui/kit/index";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
@@ -32,38 +34,20 @@ const monthName = (p: string, lang: "en" | "ar"): string =>
 function Answer(p: { ask: PeriodAsk; api: LedgerApi; say: Say }) {
   const { ask, api, say } = p;
   const toast = useToast();
-  const [declining, setDeclining] = useState(false);
-  const [note, setNote] = useState("");
   const sign = whyNot(api.s.ledgerLog, { kind: "period-decide",
     of: ask.seq, verdict: "sign", note: "", by: api.me, on: api.today });
-  const no = whyNot(api.s.ledgerLog, { kind: "period-decide",
-    of: ask.seq, verdict: "decline", note, by: api.me, on: api.today });
   if (!api.canDecide || ask.by === api.me) return null;
-  if (declining) {
-    return (
-      <div className={s.field}>
-        <label htmlFor={`pd-${ask.seq}`}>{say("p.declineWhy")}</label>
-        <textarea id={`pd-${ask.seq}`} className={s.area} value={note}
-          onChange={(e) => setNote(e.target.value)} />
-        <div className={s.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={no !== null} onClick={() => {
-              api.log({ kind: "period-decide", of: ask.seq,
-                verdict: "decline", note });
-              toast.show(say("p.declined"));
-            }}>{say("draft.send")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setDeclining(false)}>
-            {say("draft.cancel")}</button>
-        </div>
-        <WhyLine why={note === "" ? null : no} say={say} />
-      </div>
-    );
-  }
   return (
     <div className={s.acts}>
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => setDeclining(true)}>{say("p.decline")}</button>
+      <DeclineControl label={say("p.decline")}
+        className={`${b.btn} ${b.secondary}`}
+        title={say("p.declineTitle")}
+        submitLabel={say("p.declineSubmit")}
+        onDecline={(reason) => {
+          api.log({ kind: "period-decide", of: ask.seq,
+            verdict: "decline", note: cleanReason(reason) });
+          toast.show(say("p.declined"));
+        }} />
       <button type="button" className={`${b.btn} ${b.primary}`}
         disabled={sign !== null} onClick={() => {
           api.log({ kind: "period-decide", of: ask.seq, verdict: "sign",

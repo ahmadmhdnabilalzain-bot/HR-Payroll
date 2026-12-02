@@ -1,3 +1,4 @@
+import { isDeclineReason } from "../demo/decline-reason";
 import {
   canMovePeriod,
   type PeriodStatus,
@@ -116,6 +117,6 @@ export function whyNotDecide(all: AnyLog, by: string,
     return "already-decided";
   }
   if (ask.by === by) return "same-person";
-  return verdict === "decline" && note.trim().length < 3
+  return verdict === "decline" && !isDeclineReason(note)
     ? "need-decline-reason" : null;
 }

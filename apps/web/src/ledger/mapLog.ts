@@ -1,3 +1,4 @@
+import { isDeclineReason } from "../demo/decline-reason";
 import {
   EXPENSE_MAP_PACKS,
   mapChanges,
@@ -156,7 +157,7 @@ export function whyNotMapDecide(all: AnyLog, by: string, of: number,
   }
   if (ask.by === by) return "same-person";
   if (verdict === "decline") {
-    return note.trim().length < 3 ? "need-decline-reason" : null;
+    return isDeclineReason(note) ? null : "need-decline-reason";
   }
   return issuesOf(ask.changes).length > 0 ? "map-invalid" : null;
 }

@@ -6,6 +6,7 @@ import {
   type ClientMap,
   type ExportLayout,
 } from "@payroll/engine";
+import { isDeclineReason } from "../demo/decline-reason";
 import { ACCOUNTS } from "../ledger/accounts";
 
 /**
@@ -189,7 +190,7 @@ export function whyNotDecide(log: readonly GexEvent[], by: string,
   if (decisionOf(log, of) !== undefined) return "already-decided";
   if (ask.by === by) return "same-person";
   if (verdict === "decline") {
-    return note.trim().length < 3 ? "need-decline-reason" : null;
+    return isDeclineReason(note) ? null : "need-decline-reason";
   }
   // The chart may have moved since: the row must still fit it.
   const again = ask.change.kind === "chart" ? null

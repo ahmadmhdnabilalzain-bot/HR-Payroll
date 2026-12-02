@@ -29,7 +29,8 @@ export function ledgerAudit(a: LedgerAction, s: DemoState, make: Make,
     case "j-decide": return line(e.verdict === "sign"
       ? "journal-signed" : "journal-declined", "Manual journal",
     e.verdict === "sign" ? "signed off a manual journal and it posted."
-      : "declined a manual journal; nothing was posted.");
+      : "declined a manual journal; nothing was posted. A reason was " +
+        "given.");
     case "reverse": return line("journal-reversed", "Journal",
       "reversed a posted journal with a reason; the reversal is a new " +
         "journal and the first one stays.");
@@ -46,10 +47,11 @@ export function ledgerAudit(a: LedgerAction, s: DemoState, make: Make,
       ? "map-signed" : "map-declined", "Expense accounts",
     e.verdict === "sign" ? "signed off a change to the expense account " +
       "map; it applies to claims signed off from now."
-      : "declined a change to the expense account map; nothing changed.");
+      : "declined a change to the expense account map; nothing changed. " +
+        "A reason was given.");
     case "period-decide": return line(e.verdict === "sign"
       ? "period-signed" : "period-declined", "Period",
     e.verdict === "sign" ? "signed off a period move."
-      : "declined a period move.");
+      : "declined a period move. A reason was given.");
   }
 }
