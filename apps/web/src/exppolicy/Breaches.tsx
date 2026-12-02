@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import tpl from "../ui/templates/templates.module.css";
 import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -99,7 +100,7 @@ export function Breaches(p: { mine: boolean }) {
   const claims = [...new Map(all.map((f) => [f.claim.id, f.claim]))
     .values()];
   return (
-    <div className={s.frame}>
+    <div className={tpl.page}>
       <PageHead title={say(p.mine ? "br.mineTitle" : "br.title")}
         lede={say(p.mine ? "br.mineLede" : "br.lede")} />
       {claims.length === 0 ? (

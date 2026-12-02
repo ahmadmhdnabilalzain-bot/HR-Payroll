@@ -4,13 +4,10 @@
  * inside one. Colours, radii and spacing come from theme/tokens.css.
  */
 
+/* The page frame (gutters, width, head spacing) is the ui/templates
+ * .page the root also carries; this only lets a grid column shrink. */
 .page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  max-inline-size: 760px;
-  margin-block-start: var(--space-5);
-  margin-block-end: var(--space-6);
+  min-inline-size: 0;
 }
 
 .out:focus-visible {

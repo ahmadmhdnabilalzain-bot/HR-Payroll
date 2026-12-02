@@ -16,6 +16,7 @@ import { Card, StatusChip, type KitTone } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import e from "./extra.module.css";
+import a from "./after.module.css";
 import { fill, X } from "./words";
 import { customRoute, customRouteText } from "../../workflow/asks-hook";
 import { MileageClaimButton } from "../../mileage";
@@ -130,11 +131,13 @@ export function MyExpenses() {
         empty={W.empty} />
       {/* The receipt reader is a secondary action, collapsed by default:
           the claim above is the main one. */}
+      <div className={a.after}>
       <details>
         <summary className={`${b.btn} ${b.secondary}`}>
           {t("swMisc.homeFromReceipt")}</summary>
         <DropBar target="expense" />
       </details>
+      </div>
       {open && (
         <ApprovalForm open title={W.form} maker={myName}
           checker="" route={`${mask(routeText)} ${goes}`}

@@ -1,0 +1,10 @@
+/* The gutter for content that follows a page's own frame: the frame
+ * gives its gutters only to what sits inside it. Tokens only. */
+.after {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 0 var(--page-pad) var(--space-8);
+}

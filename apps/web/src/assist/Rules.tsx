@@ -10,6 +10,7 @@ import { CATEGORY_RULES } from "./receipt/category";
 import { ROLE_WORD, RULES } from "./rules";
 import { useSay } from "./words";
 import s from "./assist.module.css";
+import tpl from "../ui/templates/templates.module.css";
 
 /**
  * Every documented rule of the Assistant, from the rule table itself
@@ -25,7 +26,7 @@ export function Rules() {
   const i = lang === "ar" ? 1 : 0;
   const canSwitch = state.role === "hr" || state.role === "gm";
   return (
-    <div className={s.page}>
+    <div className={`${tpl.page} ${s.page}`}>
       <PageHead title={say("r.title")} lede={say("r.lede")}
         back={{ label: say("r.back"), href: hrefOf("assist", "ask") }} />
       {/* Read-only for a role that cannot switch it: information only. */}

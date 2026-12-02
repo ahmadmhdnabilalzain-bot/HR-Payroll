@@ -1,0 +1,22 @@
+/* The month's day grid keeps every word whole: on a phone it scrolls
+ * sideways inside its own box instead of cutting the cell labels. */
+.calScroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.calScroll:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.calScroll .calFit {
+  grid-template-columns: repeat(7, minmax(64px, 1fr));
+  min-inline-size: 460px;
+}
+
+@media (min-width: 768px) {
+  .calScroll .calFit {
+    min-inline-size: 0;
+  }
+}

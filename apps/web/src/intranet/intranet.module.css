@@ -35,8 +35,11 @@
   text-decoration: none;
 }
 
+/* The chosen tab lifts off the strip like the kit segments do: a
+ * surface and a faint edge, not a heavy ink outline. */
 .tabs a[aria-current="page"] {
-  border-color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--card-line);
   font-weight: 600;
 }
 

@@ -1,12 +1,8 @@
-/* Expense policy (EXP-011), Visual v2: the cards, the section titles and
- * the status words come from ui/kit. This sheet only lays out the
+/* Expense policy (EXP-011), Visual v2: the page frame comes from
+ * ui/templates (templates.module.css .page), the cards, the section
+ * titles and the status words from ui/kit. This sheet only lays out the
  * forms, the breach rows and the report controls. Tokens only, logical
  * properties, 44 px targets. */
-.frame {
-  display: grid;
-  gap: var(--space-5);
-}
-
 .form {
   display: grid;
   gap: var(--space-3);

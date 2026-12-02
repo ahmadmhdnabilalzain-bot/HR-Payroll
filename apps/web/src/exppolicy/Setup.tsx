@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import tpl from "../ui/templates/templates.module.css";
 import { AmountInput } from "../ui/AmountInput";
 import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
@@ -85,7 +86,7 @@ export function Setup() {
     toast.show(say("set.saved"));
   };
   return (
-    <div className={s.frame}>
+    <div className={tpl.page}>
       <PageHead title={say("set.title")} lede={say("set.lede")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();

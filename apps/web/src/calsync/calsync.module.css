@@ -10,10 +10,27 @@
   gap: var(--space-5);
 }
 
+/* The fieldset takes no browser box: the kit card is the only frame. */
 .form {
   display: grid;
   gap: var(--space-3);
   max-inline-size: 560px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form > legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+}
+
+/* The stacked text of a flat card: a title, a line, a status. */
+.body {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
 }
 
 .muted {

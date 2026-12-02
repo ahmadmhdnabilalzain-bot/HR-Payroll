@@ -18,6 +18,7 @@ import { ScanInput } from "./ScanInput";
 import type { FieldName, Parsed } from "./types";
 import { useScanSay, type ScanKey } from "./words-scan";
 import a from "../assist.module.css";
+import tpl from "../../ui/templates/templates.module.css";
 import s from "./scan.module.css";
 
 interface Read { text: string; parsed: Parsed; from: Form }
@@ -47,7 +48,8 @@ export function Scan() {
     : receiptDuplicate(form, checked.total, textHash(read?.text ?? ""),
       state, me), [form, checked, read, state, me]);
   if (!canAttach(seat, "expense")) return (
-    <div className={a.page}><PageHead title={say("sc.title")} />
+    <div className={`${tpl.page} ${a.page}`}>
+      <PageHead title={say("sc.title")} />
       <p>{say("sc.noRole")}</p></div>);
   const doRead = (t: string): void => {
     if (t.trim() === "") return setNote(say("sc.empty"));
@@ -80,7 +82,7 @@ export function Scan() {
     navigate("me", "expenses");
   };
   return (
-    <div className={a.page}>
+    <div className={`${tpl.page} ${a.page}`}>
       <PageHead title={say("sc.title")} lede={say("sc.lede")} />
       <Card container pad="md">
         <p className={a.how}><strong>{say("sc.limit")}</strong>{" "}

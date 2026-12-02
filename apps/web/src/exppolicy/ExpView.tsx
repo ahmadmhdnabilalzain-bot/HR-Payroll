@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import tpl from "../ui/templates/templates.module.css";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { Breaches } from "./Breaches";
@@ -48,7 +49,7 @@ function Off() {
   const say = useSay();
   const { state } = useDemo();
   return (
-    <div className={s.frame}>
+    <div className={tpl.page}>
       <PageHead title={say("off.title")} lede={say("off.text")} />
       {(state.role === "hr" || state.role === "gm") && (
         <p><a className={`${b.btn} ${b.secondary}`}
