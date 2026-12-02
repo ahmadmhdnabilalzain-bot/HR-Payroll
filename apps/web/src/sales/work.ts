@@ -7,7 +7,7 @@ import { meOf } from "../payrun/flow/view";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { maySign, mayView, seatOfState } from "./access";
-import type { Invoice } from "./model";
+import type { Invoice, InvoiceView } from "./model";
 import { customerOf, world } from "./world";
 
 /**
@@ -24,12 +24,20 @@ export function waitingFor(s: DemoState, me: string): Invoice[] {
     s.sales.voids[i.id] === undefined);
 }
 
+/** Issued invoices whose credit note waits for a second person: anyone
+ * with the sign-off seat except the one who raised it. */
+export function waitingCredits(s: DemoState, me: string): InvoiceView[] {
+  if (!maySign(seatOfState(s))) return [];
+  return world(s.sales).invoices.filter((i) => i.pendingVoid !== null &&
+    i.pendingVoid.state === "waiting" && i.pendingVoid.by !== me);
+}
+
 const INV = (id: string): string => hrefOf("sales", "invoices", id);
 
 export function salesTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
   const w = world(s.sales);
-  return waitingFor(s, me).map((i) => {
+  const invoices = waitingFor(s, me).map((i) => {
     const name = customerOf(w, i.customerId)?.name ?? "";
     return sessionTask(me, `sal-inv-task:${i.id}`,
       `Sign off a sales invoice: ${name}`,
@@ -37,6 +45,16 @@ export function salesTasks(d: DemoData, s: DemoState): TaskRow[] {
         title: `وقّع على فاتورة مبيعات: ${name}`,
         text: "الإصدار يمنحها رقمها ويسجلها في الدفاتر" });
   });
+  const credits = waitingCredits(s, me).map((i) => {
+    const name = customerOf(w, i.customerId)?.name ?? "";
+    return sessionTask(me, `sal-cn-task:${i.id}`,
+      `Sign off a credit note: ${name}`,
+      "Signing it off credits the invoice and reverses its journal",
+      i.pendingVoid?.on ?? "", INV(i.id), {
+        title: `وقّع على إشعار دائن: ${name}`,
+        text: "التوقيع يُلغي الفاتورة ويعكس قيدها" });
+  });
+  return [...invoices, ...credits];
 }
 
 export function salesNotes(d: DemoData, s: DemoState): NoteRow[] {
@@ -51,6 +69,13 @@ export function salesNotes(d: DemoData, s: DemoState): NoteRow[] {
     `${name(i.customerId)}. Open Sales invoices.`, INV(i.id), {
       title: "فاتورة مبيعات بانتظار توقيعك",
       text: `${name(i.customerId)}. افتح فواتير المبيعات.` }));
+  for (const i of waitingCredits(s, me)) {
+    out.push(sessionNote(me, `sal-cn-ask:${i.id}:${me}`,
+      i.pendingVoid?.on ?? "", "A credit note waits for your sign-off",
+      `${name(i.customerId)}. Open Sales invoices.`, INV(i.id), {
+        title: "إشعار دائن بانتظار توقيعك",
+        text: `${name(i.customerId)}. افتح فواتير المبيعات.` }));
+  }
   for (const i of s.sales.invoices) {
     if (i.by !== me || s.sales.voids[i.id] !== undefined) continue;
     if (i.state === "issued") {

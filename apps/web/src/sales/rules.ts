@@ -96,7 +96,8 @@ export function whyNotAllocs(w: World, allocs: readonly Alloc[])
   for (const a of live) {
     if (!isFils(a.amount)) return "bad-amount";
     const i = w.invoices.find((x) => x.id === a.invoiceId);
-    if (i === undefined || i.owed === 0) return "not-open";
+    if (i === undefined || i.owed === 0 ||
+      i.pendingVoid?.state === "waiting") return "not-open";
     if (a.amount > i.owed) return "over";
   }
   return null;

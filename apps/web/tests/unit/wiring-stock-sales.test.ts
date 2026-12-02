@@ -64,12 +64,22 @@ describe("ON: sign-off issues stock", () => {
     expect(onHand(s)).toBe(14);
     expect(s.stock.moves.filter((m) => m.kind === "void")).toHaveLength(1);
   });
-  it("void takes it back; undoing the void issues it again", () => {
+  it("a credit note takes the stock back only once it is signed off", () => {
     const before = value(INITIAL);
     let s = invoice(INITIAL, 1, "MRK-WB", 3);
     s = run(s, "hr", { type: "sal-inv-void", id: "inv-1", reason: "Wrong",
       date: DAY, by: hr, on: DAY });
+    expect(before - value(s)).toBe(4_800);
+    s = run(s, "gm", { type: "sal-cn-decide", id: "inv-1", verdict:
+      "sign-off", reason: "", by: gm, on: DAY });
     expect(value(s)).toBe(before);
+    expect(cannotIssueStock(s)).toEqual([]);
+  });
+  it("taking back a waiting credit note leaves the stock out", () => {
+    const before = value(INITIAL);
+    let s = invoice(INITIAL, 1, "MRK-WB", 3);
+    s = run(s, "hr", { type: "sal-inv-void", id: "inv-1", reason: "Wrong",
+      date: DAY, by: hr, on: DAY });
     s = run(s, "hr", { type: "sal-void-undo", id: "inv-1", by: hr });
     expect(before - value(s)).toBe(4_800);
     expect(cannotIssueStock(s)).toEqual([]);

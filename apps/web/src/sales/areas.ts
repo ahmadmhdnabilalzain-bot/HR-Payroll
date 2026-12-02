@@ -1,7 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { meOf } from "../payrun/flow/view";
 import type { Area, NavCtx } from "../nav/types";
-import { waitingFor } from "./work";
+import { waitingCredits, waitingFor } from "./work";
 
 const OFFICE = ["hr", "gm"] as const;
 const at = (...rest: string[]) => ({ section: "sales" as const, rest });
@@ -9,7 +9,9 @@ const at = (...rest: string[]) => ({ section: "sales" as const, rest });
 /** What waits for this person's sign-off: their own number, never a
  * decision in the approvals inbox. */
 const waiting = (c: NavCtx): number | null => {
-  const n = waitingFor(c.state, meOf(c.data, c.state)).length;
+  const me = meOf(c.data, c.state);
+  const n = waitingFor(c.state, me).length +
+    waitingCredits(c.state, me).length;
   return n === 0 ? null : n;
 };
 

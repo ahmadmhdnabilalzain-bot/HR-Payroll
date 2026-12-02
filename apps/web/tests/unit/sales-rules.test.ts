@@ -275,17 +275,55 @@ describe("receipts, voids and credit notes", () => {
       date: DAY, on: DAY })).toBe(once);
   });
 
-  it("an issued invoice is credited in full, and not once paid on", () => {
+  it("an issued invoice is credited in full, once a second person signs "
+    + "the credit note off, and not once paid on", () => {
     const paid = rcpt(issued(), 1_000);
     expect(run(paid, "hr", { type: "sal-inv-void", id: "inv-1",
       reason: "Wrong customer", date: DAY, by: hr, on: DAY })).toBe(paid);
-    const s = run(issued(), "hr", { type: "sal-inv-void", id: "inv-1",
+    const raised = run(issued(), "hr", { type: "sal-inv-void", id: "inv-1",
       reason: "Wrong customer", date: DAY, by: hr, on: DAY });
+    const v = invoiceOf(world(raised), "inv-1")!;
+    expect(v.shown).toBe("cn-waiting");
+    expect(v.void).toBeNull();
+    expect(v.owed).toBe(v.total);
+    const s = run(raised, "gm", { type: "sal-cn-decide", id: "inv-1",
+      verdict: "sign-off", reason: "", by: gm, on: DAY });
     expect(invoiceOf(world(s), "inv-1")!.void?.creditNo).toBe("CN-0002");
     expect(invoiceOf(world(s), "inv-1")!.shown).toBe("void");
-    const undone = run(s, "hr", { type: "sal-void-undo", id: "inv-1",
+    expect(run(s, "hr", { type: "sal-void-undo", id: "inv-1",
+      by: hr })).toBe(s);
+  });
+
+  it("the raiser cannot sign off their own credit note; a decline keeps "
+    + "the invoice unchanged, with a reason", () => {
+    const raised = run(issued(), "hr", { type: "sal-inv-void", id: "inv-1",
+      reason: "Wrong customer", date: DAY, by: hr, on: DAY });
+    expect(run(raised, "hr", { type: "sal-cn-decide", id: "inv-1",
+      verdict: "sign-off", reason: "", by: hr, on: DAY })).toBe(raised);
+    expect(run(raised, "gm", { type: "sal-cn-decide", id: "inv-1",
+      verdict: "decline", reason: " ", by: gm, on: DAY })).toBe(raised);
+    const d = run(raised, "gm", { type: "sal-cn-decide", id: "inv-1",
+      verdict: "decline", reason: "Not a duplicate", by: gm, on: DAY });
+    const v = invoiceOf(world(d), "inv-1")!;
+    expect(v.shown).toBe("issued");
+    expect(v.void).toBeNull();
+    expect(v.owed).toBe(v.total);
+    expect(d.voids["inv-1"]!.creditNo).toBe("");
+    // While it waits nothing can be received against the invoice; once
+    // declined the invoice is open again, as it was.
+    expect(rcpt(raised, 1_000)).toBe(raised);
+    expect(rcpt(d, 1_000).receipts).toHaveLength(1);
+  });
+
+  it("taking back a waiting credit note leaves the invoice as it was", () => {
+    const raised = run(issued(), "hr", { type: "sal-inv-void", id: "inv-1",
+      reason: "Wrong customer", date: DAY, by: hr, on: DAY });
+    expect(run(raised, "gm", { type: "sal-void-undo", id: "inv-1",
+      by: gm })).toBe(raised);
+    const back = run(raised, "hr", { type: "sal-void-undo", id: "inv-1",
       by: hr });
-    expect(invoiceOf(world(undone), "inv-1")!.shown).toBe("issued");
+    expect(invoiceOf(world(back), "inv-1")!.shown).toBe("issued");
+    expect(back.voids).toEqual({});
   });
 
   it("a void needs a reason", () => {
