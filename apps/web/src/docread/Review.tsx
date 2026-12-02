@@ -310,7 +310,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               </div>)}
           </Card>
           {(docClass === "invoice" || docClass === "quotation") && (
-            <Card as="section" labelledBy="rev-supplier" pad="md" informational>
+            <Card as="section" pad="md" informational>
               <SectionHeader level={2} id="rev-supplier"
                 title={t("swRecon.revSupplierVerify")} />
               <ul className={s.checks}>

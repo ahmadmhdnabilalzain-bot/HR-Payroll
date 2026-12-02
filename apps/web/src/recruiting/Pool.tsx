@@ -37,10 +37,10 @@ export function Pool() {
       <PageHead id="pool-h" title={t("swRecruiting.poolTitle")}
         lede={t("swRecruiting.poolLede")}
         back={{ label: t("swRecruiting.listBack"), href: hubHref() }} />
-      <Card as="section" labelledBy="pool-list" pad="md" container
+      {/* Unnamed: the page's own section is the "Pool" landmark. */}
+      <Card as="section" pad="md" container
         informational={pool.length === 0}>
-        <SectionHeader level={2} id="pool-list"
-          title={t("swRecruiting.poolTitle")} />
+        <SectionHeader level={2} title={t("swRecruiting.poolTitle")} />
         {pool.length === 0 ? <p className={s.quiet}>{t(
           "swRecruiting.poolEmpty")}</p> : (
           <Scroll label={t("swRecruiting.poolTableLabel")}>
@@ -137,7 +137,8 @@ export function Referrals() {
           : { label: t("swRecruiting.listBack"), href: hubHref() }} />
       {vacancies.length === 0 ? <p className={s.quiet}>{t(
         "swRecruiting.refNoPosition", { employer: theEmployer() })}</p> : (
-        <Card as="section" labelledBy="ref-f" pad="md" container>
+        // The form below is the named landmark; the card is not.
+        <Card as="section" pad="md" container>
           <SectionHeader id="ref-f" title={t("swRecruiting.refSomeone")} />
           <form className={k.form} onSubmit={(e) => { e.preventDefault();
             send(); }} aria-labelledby="ref-f">
