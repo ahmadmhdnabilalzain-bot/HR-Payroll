@@ -2,6 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { feedOf } from "../docs/catalogue";
+import { docHref } from "../docs/href";
 import { isDocKind } from "../docs/kinds";
 import { OpenDocument } from "../docs/OpenDocument";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -52,7 +53,8 @@ export function MyDocuments() {
       lede={task === undefined ? t("me.documentsLede")
         : `${task.title}. ${task.dueText}.`}
       actions={action} rows={rows} rowKey={(x) => x.id}
-      rowHref={() => hrefOf("me", "profile")}
+      rowHref={(x) => isDocKind(x.kind)
+        ? docHref(x.kind, x.id) : hrefOf("me", "profile")}
       columns={[
         { key: "d", label: t("me.colDocument"), render: (x) => {
           const name = x.kindText.charAt(0).toUpperCase() +

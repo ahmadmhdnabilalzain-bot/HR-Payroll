@@ -706,6 +706,34 @@ li + li > .row::before {
   background: var(--color-surface-secondary);
 }
 
+/* The row's link covers the whole row, buttons column included: a press
+ * outside the buttons opens the record. The link's own box is its first
+ * column only, so its stretched box (::after) is the row; the buttons
+ * sit above it and pass presses through where they are empty. */
+.actRow {
+  position: relative;
+}
+
+.actRow > .row {
+  position: static;
+}
+
+.actRow > .row[data-linked]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.actRow > .rowActs {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.actRow > .rowActs > * {
+  pointer-events: auto;
+}
+
 .headActs {
   align-self: stretch;
   border-block-end: 1px solid var(--color-hairline);
