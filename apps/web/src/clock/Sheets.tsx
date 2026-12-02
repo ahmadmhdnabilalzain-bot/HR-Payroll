@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import type { ClockKind, Gap, Geofence } from "@payroll/time-client/clock";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Sheet } from "../ui/templates";
 import { captureOnce, type Captured } from "./flow";
 import { captureRules, todayOf } from "./model";
+import { ACTION_WORD } from "./words";
 import { browserCamera, browserPlace, DeviceError, VAULT,
   type CameraSession } from "./ports";
 import { hhmmOf, minuteOf } from "../demo/clock-state";
@@ -49,11 +49,6 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
 }
 
 export interface Taken { captured: Captured; time: string }
-
-const WORD: Record<ClockKind, MessageKey> = {
-  in: "swMisc.clockWordIn", out: "swMisc.clockWordOut",
-  "break-start": "swMisc.clockWordBreakStart",
-  "break-end": "swMisc.clockWordBreakEnd" };
 
 /** Where the fix put the person, in the words the screen uses. */
 export function placeWords(g: Geofence): string {
@@ -126,7 +121,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   const ready = taken !== null && (!needAway || away !== "") &&
     (!needGap || gap !== "");
   return (
-    <Sheet open title={t(WORD[p.kind])} onClose={p.onClose}>
+    <Sheet open title={t(ACTION_WORD[p.kind])} onClose={p.onClose}>
       <div className={s.stack}>
         <p className={s.muted}>{t(online ? "swMisc.clockPhotoTimeDemo"
           : "swMisc.clockPhotoTimeNoSignal", { time })}</p>
@@ -156,8 +151,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
             onClick={() => void take()}>
               {wantsCamera && cameraGap === null
                 ? t("swMisc.clockTakePhotoAnd",
-                  { action: t(WORD[p.kind]).toLowerCase() })
-                : t(WORD[p.kind])}</button>
+                  { action: t(ACTION_WORD[p.kind]).toLowerCase() })
+                : t(ACTION_WORD[p.kind])}</button>
           </div>) : (
           <>
             {needAway && (
@@ -183,7 +178,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
                   awayReason: needAway ? away : null,
                   gapReason: needGap ? gap : null })}>
                 {t("swMisc.clockConfirmAction",
-                  { action: t(WORD[p.kind]).toLowerCase() })}</button>
+                  { action: t(ACTION_WORD[p.kind]).toLowerCase() })}</button>
             </div>
           </>)}
       </div>

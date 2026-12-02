@@ -15,6 +15,7 @@ import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
 import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
+import { phoneClockShows } from "./clock/phoneBar";
 import { AgentBar } from "./wfhagent/AgentBar";
 import { ProgressLine } from "./ui/ProgressLine";
 import clockCss from "./clock/clock.module.css";
@@ -125,9 +126,9 @@ export function App() {
     seen.observe(el, { subtree: true, childList: true, characterData: true });
     return () => seen.disconnect();
   }, [home, lang, welcome]);
-  /* The one-tap phone clock: not where the clock itself is on screen. */
-  const phoneClock = !(route.section === "me" && route.rest[0] === "clock")
-    && !(route.section === "home" && state.role === "employee");
+  /* The one-tap phone clock: only where the person's own time is the
+   * subject (clock/phoneBar.ts). The page keeps room for it. */
+  const phoneClock = phoneClockShows(route, state.role);
   const paletteEl = (
     <CommandPalette open={palette !== null} mode={palette ?? "go"}
       onClose={() => setPalette(null)} />

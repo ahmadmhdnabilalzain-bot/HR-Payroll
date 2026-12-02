@@ -22,6 +22,9 @@ regenerates it); the golden diff is listed under "Golden".
 | Request a hire (form) | cost summary says what is needed until Role and Grade are chosen | Choose a role and a grade to see the cost | اختر الدور الوظيفي والدرجة لرؤية التكلفة | AR NEEDS NATIVE REVIEW |
 | Request a hire (form) | a missing required field is said beside it after sending is tried | Choose a role before sending. (and grade, reason) | اختر ... قبل الإرسال. | AR NEEDS NATIVE REVIEW |
 | Request a hire (form) | confirmation before sending | Send this request? / Check the details. The request goes on once it is sent. / Send request / Back | إرسال هذا الطلب؟ / راجع التفاصيل. يمضي الطلب بعد إرساله. / إرسال الطلب / رجوع | AR NEEDS NATIVE REVIEW |
+| Phone only: clock bar (Home, Me > Attendance, Me > Time card) | the one-tap button now shows the Arabic words for its action (same words as the card) | Log arrival, Log departure, Start break, End break (unchanged) | تسجيل الوصول، تسجيل الانصراف، بدء الاستراحة، إنهاء الاستراحة | AR NEEDS NATIVE REVIEW (existing words) |
+| Clock card (Home for employees, Me > Clock) | the card's action buttons use the same translated words | (unchanged) | the Arabic words above | AR NEEDS NATIVE REVIEW (existing words) |
+| Phone only: clock bar removed from every other page | the button no longer appears on other people's records, lists, forms, Setup or other pages (desktop unchanged) | removed | removed | - |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,

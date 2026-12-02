@@ -65,6 +65,9 @@ const quick = [
   // Phone width: no sideways scroll on the main screens (one browser).
   shard("phone-sideways", "quick", 15, spec("phone-no-sideways"),
     { project: "desktop" }),
+  // The phone clock bar: where it shows, its label, the end of the page.
+  shard("phone-clock-bar", "quick", 15, spec("phone-clock-bar"),
+    { project: "phone" }),
 ];
 
 const walks = [
