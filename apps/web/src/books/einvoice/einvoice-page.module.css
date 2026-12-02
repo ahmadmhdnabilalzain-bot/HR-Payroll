@@ -1,7 +1,7 @@
 /*
- * Invoice file import (Visual v2): each block sits in a kit card. The
- * card body stacks its parts with the page's 12 px gap; the paragraph
- * margins are reset so the card sets the rhythm. Tokens only.
+ * Invoice file import (Visual v2): the page sits in the shared frame,
+ * each block is a kit card, and a card's body stacks its parts. Forms
+ * and tables are local to this page (no payables styles). Tokens only.
  */
 .body {
   display: grid;
@@ -18,4 +18,113 @@
 .live {
   display: grid;
   min-inline-size: 0;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 640px;
+  min-inline-size: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.field input:not([type="file"]),
+.field select,
+.field textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.honest {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-critical);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.where {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.where li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+/* Wide tables scroll inside their own region, never the page. */
+.scroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.table .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 }

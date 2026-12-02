@@ -1,4 +1,5 @@
 import { PageHead } from "../../ui/templates";
+import tpl from "../../ui/templates/templates.module.css";
 import { useState } from "react";
 import { XML_LIMITS } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
@@ -7,7 +8,6 @@ import b from "../../ui/button.module.css";
 import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { usePay } from "../../payables/usePay";
-import s from "../../payables/payables.module.css";
 import { useBooks } from "../api";
 import type { BooksDraftEvent } from "../types";
 import { EinBlock, EinPanel, ReadView, CheckView } from "./Result";
@@ -79,26 +79,26 @@ export function EinvoicePage(_p: { rest: string[] }) {
   };
   const refusal = res !== null && !res.ok ? res : null;
   return (
-    <div className={s.wrap}>
+    <div className={tpl.page}>
       <PageHead title={say("title")} />
-      <p className={s.muted}>{say("lede")}</p>
-      <p className={s.muted}>{say("limits")}</p>
+      <p className={c.muted}>{say("lede")}</p>
+      <p className={c.muted}>{say("limits")}</p>
       <EinPanel>
-        <div className={s.form}>
-          <label className={s.field}>{say("file.label")}
+        <div className={c.form}>
+          <label className={c.field}>{say("file.label")}
             <input type="file" accept=".xml,text/xml,application/xml"
               onChange={(e) => { void pick(e.target.files?.[0]);
                 e.target.value = ""; }} /></label>
-          {hidden ? <p className={s.honest}>{say("hidden.note")}</p> : (
-            <label className={s.field}>{say("paste.label")}
+          {hidden ? <p className={c.honest}>{say("hidden.note")}</p> : (
+            <label className={c.field}>{say("paste.label")}
               <textarea value={text} dir="ltr" rows={6}
                 onChange={(e) => setText(e.target.value)} /></label>)}
-          {text !== "" && <p className={s.muted}>{say("loaded",
+          {text !== "" && <p className={c.muted}>{say("loaded",
             { name, size: text.length })}</p>}
-          <label className={s.field}>{say("name.label")}
+          <label className={c.field}>{say("name.label")}
             <input value={name} dir="ltr"
               onChange={(e) => setName(e.target.value)} /></label>
-          <div className={s.actions}>
+          <div className={c.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => load(text, name)}>{say("read")}</button>
             {res !== null && <button type="button"
@@ -108,8 +108,8 @@ export function EinvoicePage(_p: { rest: string[] }) {
         </div>
       </EinPanel>
       <EinBlock title={say("demo.title")}>
-        <p className={s.muted}>{say("demo.note")}</p>
-        <div className={s.actions}>
+        <p className={c.muted}>{say("demo.note")}</p>
+        <div className={c.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => load(DEMO_FILE, DEMO_NAME)}>
             {say("demo.known")}</button>
@@ -138,13 +138,13 @@ export function EinvoicePage(_p: { rest: string[] }) {
             say={say} apply={apply} setApply={setApply} />}
           {done === null ? (
             <EinPanel>
-              {!pay.allowed && <p className={s.error} role="alert">
+              {!pay.allowed && <p className={c.error} role="alert">
                 {say("add.noaccess")}</p>}
-              {pay.allowed && !plan.ok && <p className={s.error}
+              {pay.allowed && !plan.ok && <p className={c.error}
                 role="alert">{say("add.failed")}</p>}
-              {msg !== "" && <p className={s.error} role="alert">{msg}</p>}
-              <p className={s.muted}>{say("add.note")}</p>
-              <div className={s.actions}>
+              {msg !== "" && <p className={c.error} role="alert">{msg}</p>}
+              <p className={c.muted}>{say("add.note")}</p>
+              <div className={c.actions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
                   disabled={!pay.allowed || !plan.ok}
                   onClick={addDraft}>{say("add")}</button>
@@ -152,7 +152,7 @@ export function EinvoicePage(_p: { rest: string[] }) {
             </EinPanel>
           ) : (
             <div role="status" className={c.live}>
-              <Card as="section" pad="md">
+              <Card as="section" pad="md" container>
                 <div className={c.body}>
                   <p>{say("added")}</p>
                   <p><a href={hrefOf("payables", "bills", done)}>
