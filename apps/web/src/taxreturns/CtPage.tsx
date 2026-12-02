@@ -41,7 +41,8 @@ function Row(p: { t: Tax; l: CtLine }) {
 function Lines(p: { t: Tax; lines: CtLine[] }) {
   const { say } = p.t;
   return (
-    <Card as="section" labelledBy="ct-lines" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="ct-lines" pad="md"
+        className={tp.full}>
       <SectionHeader id="ct-lines" title={say("ct.lines")} />
       <div className={tp.tableWrap}>
         <table className={tp.table}>
@@ -120,10 +121,10 @@ export function CtPage(p: { t: Tax }) {
         <AdjForm t={t} v={v} edit={edit} />
         <SbrForm t={t} v={v} edit={edit} />
         <Notes t={t} v={v} />
-        <Card pad="md" className={tp.full}>
+        <Card container pad="md" className={tp.full}>
           <SignOff t={t} ret="ct" sign={sign} ready={ctReady(v)} />
         </Card>
-        <Card variant="flat" pad="md" className={tp.full}>
+        <Card container variant="flat" pad="md" className={tp.full}>
           <p className={tp.lede}>{say("filing.note")}</p>
           <div className={tp.actions}>
             <TaxPdf t={t} ret="ct" name={`corporate-tax-${v.period.start}`}

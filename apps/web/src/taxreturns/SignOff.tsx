@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
 import b from "../ui/button.module.css";
+import { SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
 import {
   STEPS,
   whyNotDecline,
@@ -10,6 +10,7 @@ import {
   whyNotUndo,
 } from "./chain";
 import type { RetKind, RetSign } from "./model";
+import tp from "./tax-pages.module.css";
 import type { Tax } from "./useTax";
 
 /**
@@ -46,15 +47,16 @@ export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
   const mayUndo = whyNotUndo(r.signs, t.me) === null;
   const step = n < 0 ? null : STEPS[n]!;
   return (
-    <section aria-labelledby={`${ret}-chain`} className={s.form}>
-      <h2 id={`${ret}-chain`} className={s.h2}>{say("chain.title")}</h2>
-      <p className={s.muted}>{say("chain.lede")}</p>
+    <section aria-labelledby={`${ret}-chain`} className={tp.form}>
+      <SectionHeader level={2} id={`${ret}-chain`}
+        title={say("chain.title")} />
+      <p className={tp.muted}>{say("chain.lede")}</p>
       {r.declined !== null && (
-        <p className={s.note} role="status">{say("chain.declined", {
+        <p className={tp.note} role="status">{say("chain.declined", {
           name: t.who(r.declined.by), date: t.day(r.declined.on),
           reason: r.declined.reason })}</p>)}
       <ChainList label={say("chain.title")} rows={rowsOf(t, r)} />
-      <div className={s.actions}>
+      <div className={tp.actions}>
         {step !== null && why === null && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => {
@@ -69,11 +71,11 @@ export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
             }}>{say("act.undo")}</button>)}
       </div>
       {step !== null && why !== null && why !== "done" && (
-        <p className={s.muted} data-why={why}>{say(`why.${why}`, {
+        <p className={tp.muted} data-why={why}>{say(`why.${why}`, {
           step: say(`chain.${step}.who`) })}</p>)}
       {mayDecline && (
-        <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
+        <div className={tp.form}>
+          <label className={tp.field}>{say("act.declineWhy")}
             <input value={reason} maxLength={300}
               onChange={(e) => setReason(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.quiet}`}

@@ -1,7 +1,44 @@
 /*
- * Tax returns (Visual v2): the 12-column grid, the card parts and the
- * boxes table. Colours, type and space come from tokens only.
+ * Tax returns (Visual v2): the 12-column grid, the page tabs, the
+ * rows of the adjustments and portal boxes, and the boxes table.
+ * Colours, type and space come from tokens only.
  */
+.wrap {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  max-inline-size: 100%;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -61,16 +98,68 @@
   min-inline-size: 0;
 }
 
-.pair {
+.rows {
   display: grid;
-  gap: var(--space-3);
-  min-inline-size: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 600px) {
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.rowMain {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.rowSide {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  font-size: var(--text-sm);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
 }
 
 .chips {
@@ -95,6 +184,19 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-inline-size: 72ch;
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .foot {
@@ -131,7 +233,7 @@
   font-weight: 600;
 }
 
-.table .num {
+.num {
   text-align: end;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -140,5 +242,15 @@
 @media (hover: hover) {
   .table tbody tr:hover {
     background: var(--color-surface-2);
+  }
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowSide {
+    justify-items: start;
   }
 }
