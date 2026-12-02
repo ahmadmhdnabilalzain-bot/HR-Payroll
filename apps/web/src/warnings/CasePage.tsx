@@ -6,8 +6,10 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
+import { Block } from "./Block";
 import { CaseActions } from "./CaseActions";
 import { heldLetter, ruleWord, rungWord } from "./letter";
 import { imposeLeft, mayAct, STATUS_KEY, visibleCases } from "./model";
@@ -32,8 +34,7 @@ function LetterBlock(p: { k: WarnCase }) {
   const may = p.k.status === "booked" && mayAct(data, state,
     p.k.employeeId);
   return (
-    <div className={s.block}>
-      <h2 className={s.h2}>{t("warnings.letterTitle")}</h2>
+    <Block title={t("warnings.letterTitle")}>
       {editing ? (
         <>
           <div className={s.field}>
@@ -83,7 +84,7 @@ function LetterBlock(p: { k: WarnCase }) {
           <p className={s.muted}>{t("warnings.pdfNote")}</p>
         </>
       )}
-    </div>
+    </Block>
   );
 }
 
@@ -120,30 +121,30 @@ export function CasePage(p: { id: string }) {
         {t(STATUS_KEY[k.status])}</StatusPill>} />
       <div className={s.split}>
         <div className={s.page}>
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.evidence")}</h2>
+          <Block title={t("warnings.evidence")}>
             <p>{t("warnings.seenLine", { count: k.evidence.length,
               days: k.windowDays, rule: ruleWord(k.ruleId, lang) })}</p>
-            <ul className={s.list}>
-              {k.evidence.map((e) => (
-                <li key={e} className={s.line}><span>{day(e)}</span></li>))}
-            </ul>
+            <Card container pad="none" variant="flat">
+              <ul className={s.cardList}>
+                {k.evidence.map((e) => (
+                  <li key={e} className={s.cardRow}>
+                    <span>{day(e)}</span></li>))}
+              </ul>
+            </Card>
             {hrView && (
               <p className={s.muted}>
                 <a href={hrefOf("absence", "person", k.employeeId)}>
                   {t("warnings.openAbsence")}</a>{" · "}
                 <a href={hrefOf("time-off", "attendance")}>
                   {t("warnings.openAttendance")}</a></p>)}
-          </div>
+          </Block>
           {k.status === "declined" ? (
-            <div className={s.block}>
-              <h2 className={s.h2}>{t("warnings.declinedWhy")}</h2>
+            <Block title={t("warnings.declinedWhy")}>
               <p>{k.reason}</p>
-            </div>
+            </Block>
           ) : (
             <>
-              <div className={s.block}>
-                <h2 className={s.h2}>{t("warnings.statementTitle")}</h2>
+              <Block title={t("warnings.statementTitle")}>
                 {k.statement === null
                   ? <p className={s.muted}>{t("warnings.noStatement")}</p>
                   : (
@@ -155,36 +156,33 @@ export function CasePage(p: { id: string }) {
                       { name: nm(k.statement.by),
                         day: day(k.statement.on) })}</p>
                     </>)}
-              </div>
+              </Block>
               <LetterBlock k={k} key={`${k.id}:${k.edited}`} />
               {k.grievance !== null && (
-                <div className={s.block}>
-                  <h2 className={s.h2}>{t("warnings.grievanceTitle")}</h2>
+                <Block title={t("warnings.grievanceTitle")}>
                   <p data-testid="warn-grievance">{k.grievance.text}</p>
                   <p className={s.muted}>{day(k.grievance.on)}</p>
-                  <h2 className={s.h2}>{t("warnings.outcomeTitle")}</h2>
+                  <SectionHeader level={3}
+                    title={t("warnings.outcomeTitle")} />
                   {k.outcome === null
                     ? <p className={s.muted}>
                       {t("warnings.noOutcome")}</p>
                     : <p data-testid="warn-outcome">{k.outcome.text}</p>}
-                </div>)}
+                </Block>)}
               {k.status === "revoked" && (
-                <div className={s.block}>
-                  <h2 className={s.h2}>{t("warnings.revokedWhy")}</h2>
+                <Block title={t("warnings.revokedWhy")}>
                   <p>{k.reason}</p>
-                </div>)}
+                </Block>)}
             </>)}
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.historyTitle")}</h2>
+          <Block title={t("warnings.historyTitle")}>
             <ol className={s.history}>
               {k.events.map((e, i) => (
                 <li key={`${e.kind}${i}`}>{day(e.on)}{": "}
                   {eventWord(lang, e.kind)}</li>))}
             </ol>
-          </div>
+          </Block>
         </div>
-        <aside className={s.block} aria-label={t("warnings.actionsTitle")}>
-          <h2 className={s.h2}>{t("warnings.actionsTitle")}</h2>
+        <Block title={t("warnings.actionsTitle")}>
           <dl className={s.facts}>
             <dt>{t("warnings.step")}</dt>
             <dd>{rungWord(k.rung, lang)}</dd>
@@ -205,7 +203,7 @@ export function CasePage(p: { id: string }) {
           {k.ladderEnded && <p className={s.note} role="status">
             {t("warnings.ladderEnded")}</p>}
           <CaseActions k={k} />
-        </aside>
+        </Block>
       </div>
       <PageFoot />
     </section>

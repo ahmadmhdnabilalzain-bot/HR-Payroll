@@ -5,9 +5,11 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { Block } from "./Block";
 import { CaseActions, Written } from "./CaseActions";
 import { mayAct, ownCase, STATUS_KEY } from "./model";
 import { checklistOf, LAW_LINKS, unpaidSickByMisconduct, monthOf }
@@ -37,30 +39,30 @@ function Checklist(p: { c: WarnCase; edit: boolean }) {
     id === "authority" ? auth : id === "medical" ? med
       : id === "awareness" ? aware : undefined;
   return (
-    <div className={s.block}>
-      <h2 className={s.h2}>{say("evidenceTitle")}</h2>
-      <ul className={s.list} data-testid="sick-checklist">
-        {rows.map((r) => {
-          const label = say(r.id === "authority" ? "chk_authority"
-            : r.id === "awareness" ? "chk_awareness"
-              : r.id === "statement" ? "chk_statement" : "chk_medical");
-          const t = tick(r.id);
-          return (
-            <li key={r.id} className={s.line}>
-              {p.edit && t !== undefined ? (
-                <label className={k.opt}>
-                  <input type="checkbox" checked={t} onChange={(e) =>
-                    (r.id === "authority" ? setAuth
-                      : r.id === "awareness" ? setAware : setMed)(
-                      e.target.checked)} />
-                  {label}</label>
-              ) : <span>{label}</span>}
-              <span className={s.lineEnd}>
-                {`${say(r.held ? "heldYes" : "heldNo")} · ${say(
-                  r.required ? "required" : "optional")}`}</span>
-            </li>);
-        })}
-      </ul>
+    <Block title={say("evidenceTitle")}>
+      <Card container pad="none" variant="flat">
+        <ul className={s.cardList} data-testid="sick-checklist">
+          {rows.map((r) => {
+            const label = say(r.id === "authority" ? "chk_authority"
+              : r.id === "awareness" ? "chk_awareness"
+                : r.id === "statement" ? "chk_statement" : "chk_medical");
+            const t = tick(r.id);
+            return (
+              <li key={r.id} className={s.cardRow}>
+                {p.edit && t !== undefined ? (
+                  <label className={k.opt}>
+                    <input type="checkbox" checked={t} onChange={(e) =>
+                      (r.id === "authority" ? setAuth
+                        : r.id === "awareness" ? setAware : setMed)(
+                        e.target.checked)} />
+                    {label}</label>
+                ) : <span>{label}</span>}
+                <span className={s.lineEnd}>
+                  {`${say(r.held ? "heldYes" : "heldNo")} · ${say(
+                    r.required ? "required" : "optional")}`}</span>
+              </li>);
+          })}
+        </ul></Card>
       {p.edit && (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -72,7 +74,7 @@ function Checklist(p: { c: WarnCase; edit: boolean }) {
               toast.show(say("toastEvidence"));
             }}>{say("evidenceSave")}</button>
         </div>)}
-    </div>
+    </Block>
   );
 }
 
@@ -90,8 +92,7 @@ function FindingForm(p: { c: WarnCase }) {
   const ok = sickMayDecide(p.c, unpaid) && note.trim() !== "" &&
     (!unpaid || days.length > 0);
   return (
-    <div className={s.block}>
-      <h2 className={s.h2}>{say("findingLabel")}</h2>
+    <Block title={say("findingLabel")}>
       <label className={k.opt}>
         <input type="radio" name="sick-finding" checked={!unpaid}
           onChange={() => setUnpaid(false)} />{say("optPaid")}</label>
@@ -126,7 +127,7 @@ function FindingForm(p: { c: WarnCase }) {
             toast.show(say("toastFinding"));
           }}>{say("record")}</button>
       </div>
-    </div>
+    </Block>
   );
 }
 
@@ -223,25 +224,26 @@ export function SickCasePage(p: { c: WarnCase }) {
         {t(STATUS_KEY[c.status])}</StatusPill>} />
       <div className={s.split}>
         <div className={s.page}>
-          <div className={s.block}>
-            <h2 className={s.h2}>{say("groundTitle")}</h2>
+          <Block title={say("groundTitle")}>
             <p data-testid="sick-ground">{say("groundLine",
               { ground: say(groundKey(x.ground)) })}</p>
-            <h2 className={s.h2}>{say("daysTitle")}</h2>
-            <ul className={s.list}>
-              {c.evidence.map((e) => (
-                <li key={e} className={s.line}><span>{day(e)}</span></li>))}
-            </ul>
+            <SectionHeader level={3} title={say("daysTitle")} />
+            <Card container pad="none" variant="flat">
+              <ul className={s.cardList}>
+                {c.evidence.map((e) => (
+                  <li key={e} className={s.cardRow}>
+                    <span>{day(e)}</span></li>))}
+              </ul>
+            </Card>
             {hrView && (
               <p className={s.muted}>
                 <a href={hrefOf("absence", "person", c.employeeId)}>
                   {say("openAbsence")}</a></p>)}
-          </div>
+          </Block>
           <Checklist c={c} key={`${c.id}:${c.events.length}`}
             edit={hrView && mayAct(data, state, c.employeeId) &&
               c.status === "booked" && f === null} />
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.statementTitle")}</h2>
+          <Block title={t("warnings.statementTitle")}>
             {c.statement === null
               ? <p className={s.muted}>{t("warnings.noStatement")}</p>
               : (
@@ -253,9 +255,8 @@ export function SickCasePage(p: { c: WarnCase }) {
                   { name: nm(c.statement.by),
                     day: day(c.statement.on) })}</p>
                 </>)}
-          </div>
-          <div className={s.block}>
-            <h2 className={s.h2}>{say("findingTitle")}</h2>
+          </Block>
+          <Block title={say("findingTitle")}>
             {!shown || f === null
               ? <p className={s.muted}>{say("findingNone")}</p>
               : (
@@ -267,33 +268,29 @@ export function SickCasePage(p: { c: WarnCase }) {
                   <p className={s.muted}>{say("findingBy",
                     { name: nm(f.by), day: day(f.on) })}</p>
                 </>)}
-          </div>
+          </Block>
           {c.grievance !== null && (
-            <div className={s.block}>
-              <h2 className={s.h2}>{t("warnings.grievanceTitle")}</h2>
+            <Block title={t("warnings.grievanceTitle")}>
               <p data-testid="warn-grievance">{c.grievance.text}</p>
-              <h2 className={s.h2}>{t("warnings.outcomeTitle")}</h2>
+              <SectionHeader level={3} title={t("warnings.outcomeTitle")} />
               {c.outcome === null
                 ? <p className={s.muted}>{t("warnings.noOutcome")}</p>
                 : <p data-testid="warn-outcome">{c.outcome.text}</p>}
-            </div>)}
+            </Block>)}
           {c.status === "revoked" && (
-            <div className={s.block}>
-              <h2 className={s.h2}>{t("warnings.revokedWhy")}</h2>
+            <Block title={t("warnings.revokedWhy")}>
               <p>{c.reason}</p>
-            </div>)}
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.historyTitle")}</h2>
+            </Block>)}
+          <Block title={t("warnings.historyTitle")}>
             <ol className={s.history}>
               {c.events.map((e, i) => (
                 <li key={`${e.kind}${i}`}>{day(e.on)}{": "}
                   {eventWord(lang, e.kind)}</li>))}
             </ol>
-          </div>
+          </Block>
           <SickRules />
         </div>
-        <aside className={s.block} aria-label={t("warnings.actionsTitle")}>
-          <h2 className={s.h2}>{t("warnings.actionsTitle")}</h2>
+        <Block title={t("warnings.actionsTitle")}>
           <dl className={s.facts}>
             <dt>{t("warnings.booked")}</dt>
             <dd>{day(c.bookedOn)}</dd>
@@ -309,7 +306,7 @@ export function SickCasePage(p: { c: WarnCase }) {
           </dl>
           {hrView && <p className={s.muted}>{say("effectNote")}</p>}
           <SickActions c={c} />
-        </aside>
+        </Block>
       </div>
       <PageFoot />
     </section>

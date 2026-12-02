@@ -5,8 +5,10 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { Block } from "./Block";
 import { mayAct } from "./model";
 import { caseOnSource, GROUNDS, sickSources, sourceByKey } from "./sick";
 import { sickT } from "./sickWords";
@@ -49,34 +51,34 @@ export function SickList() {
     <section className={`${s.page} ${s.frame}`} aria-labelledby="sk-h">
       <PageHead id="sk-h" title={say("title")} lede={say("lede")}
         back={{ label: t("warnings.title"), href: hrefOf("warnings") }} />
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("sickTitle")}</h2>
+      <Block title={say("sickTitle")}>
         {rows.length === 0 ? (
           <p className={s.muted} data-testid="sick-none">
             {say("sickNone")}</p>
         ) : (
-          <ul className={s.list} data-testid="sick-list">
-            {rows.map((r) => {
-              const open = caseOnSource(state, r.key);
-              return (
-                <li key={r.key} className={s.line}>
-                  <a href={hrefOf("absence", "person", r.employeeId)}>
-                    {nm(r.employeeId)}</a>
-                  <span className={s.lineEnd}>{say("sickLine", {
-                    from: formatDate(r.startDate, lang),
-                    to: formatDate(r.endDate, lang),
-                    count: r.days.length })}</span>
-                  {open === undefined
-                    ? <a className={`${b.btn} ${b.secondary}`}
-                      href={hrefOf("warnings", "sick", r.key)}>
-                      {say("raise")}</a>
-                    : <a className={`${b.btn} ${b.quiet}`}
-                      href={hrefOf("warnings", open.id)}>
-                      {say("openIt", { ref: open.reference })}</a>}
-                </li>);
-            })}
-          </ul>)}
-      </div>
+          <Card container pad="none" variant="flat">
+            <ul className={s.cardList} data-testid="sick-list">
+              {rows.map((r) => {
+                const open = caseOnSource(state, r.key);
+                return (
+                  <li key={r.key} className={s.cardRow}>
+                    <a href={hrefOf("absence", "person", r.employeeId)}>
+                      {nm(r.employeeId)}</a>
+                    <span className={s.lineEnd}>{say("sickLine", {
+                      from: formatDate(r.startDate, lang),
+                      to: formatDate(r.endDate, lang),
+                      count: r.days.length })}</span>
+                    {open === undefined
+                      ? <a className={`${b.btn} ${b.secondary}`}
+                        href={hrefOf("warnings", "sick", r.key)}>
+                        {say("raise")}</a>
+                      : <a className={`${b.btn} ${b.quiet}`}
+                        href={hrefOf("warnings", open.id)}>
+                        {say("openIt", { ref: open.reference })}</a>}
+                  </li>);
+              })}
+            </ul></Card>)}
+      </Block>
       <PageFoot />
     </section>
   );
@@ -119,18 +121,19 @@ export function SickRaise(p: { source: string }) {
     <section className={`${s.page} ${s.frame}`} aria-labelledby="sr-h">
       <PageHead id="sr-h" title={say("raiseHead", { name })}
         lede={say("raiseLede")} back={back} />
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("daysTitle")}</h2>
-        <ul className={s.list}>
-          {src.days.map((d) => (
-            <li key={d} className={s.line}>
-              <span>{formatDate(d, lang)}</span></li>))}
-        </ul>
+      <Block title={say("daysTitle")}>
+        <Card container pad="none" variant="flat">
+          <ul className={s.cardList}>
+            {src.days.map((d) => (
+              <li key={d} className={s.cardRow}>
+                <span>{formatDate(d, lang)}</span></li>))}
+          </ul></Card>
         <p className={s.muted}>
           <a href={hrefOf("absence", "person", src.employeeId)}>
             {say("openAbsence")}</a></p>
-      </div>
-      <fieldset className={s.block}>
+      </Block>
+      <Card pad="md" className={s.block}>
+      <fieldset className={s.bare}>
         <legend className={s.h2}>{say("groundTitle")}</legend>
         {GROUNDS.map((g) => (
           <div key={g}>
@@ -142,7 +145,9 @@ export function SickRaise(p: { source: string }) {
             <p className={k.hint}>{say(NOTE_KEY[g])}</p>
           </div>))}
       </fieldset>
-      <fieldset className={s.block}>
+      </Card>
+      <Card pad="md" className={s.block}>
+      <fieldset className={s.bare}>
         <legend className={s.h2}>{say("evidenceTitle")}</legend>
         <label className={k.opt}>
           <input type="checkbox" checked={authority}
@@ -162,6 +167,7 @@ export function SickRaise(p: { source: string }) {
             onChange={(e) => setMedical(e.target.checked)} />
           {say("chk_medical")}</label>
       </fieldset>
+      </Card>
       {refused ? <p className={s.note} role="alert"
         data-testid="sick-overlap">{say("raiseOverlap")}</p> : null}
       <div className={s.row}>
