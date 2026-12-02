@@ -90,7 +90,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
 }
@@ -246,14 +246,16 @@
 
 .cell {
   display: grid;
+  min-inline-size: 0;
+}
+
+.cellBox {
+  display: grid;
   align-content: start;
   gap: var(--space-1);
+  block-size: 100%;
   min-block-size: 132px;
-  min-inline-size: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  box-sizing: border-box;
 }
 
 .cell h3 {
@@ -325,7 +327,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
 }
