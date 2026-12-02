@@ -1,5 +1,6 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { formatDate } from "../i18n/format";
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { useDemo } from "../demo/state";
 import type { ViewProps } from "../kernel/ui";
@@ -54,7 +55,7 @@ function List(p: { list: Vacancy[] }) {
       {p.list.length === 0 ? <p>{t("postings.careersEmpty")}</p> : (
         <ul className={s.jobs} aria-label={t("postings.careersList")}>
           {p.list.map((v) => (
-            <li key={v.key} className={s.job}>
+            <Card as="li" key={v.key} pad="md" container className={s.job}>
               <div>
                 <div className={s.jobTitle}>{v.title}</div>
                 <div className={s.quiet}>{v.departmentText}, {v.place}
@@ -64,7 +65,7 @@ function List(p: { list: Vacancy[] }) {
               <a className={`${b.btn} ${b.secondary}`}
                 href={careersHref(v.key)} aria-label={t("postings.viewLabel",
                   { role: v.title })}>{t("postings.view")}</a>
-            </li>))}
+            </Card>))}
         </ul>)}
     </>
   );

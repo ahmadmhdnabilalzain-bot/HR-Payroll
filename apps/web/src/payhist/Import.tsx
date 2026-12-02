@@ -200,7 +200,11 @@ export function ImportPage(p: { o: Hist }) {
           <p className={s.muted}>{o.say("imp.cols")}</p>
         </div>
       </Card>
-      {o.hidden ? <p className={s.note}>{o.say("imp.hidden")}</p> : (
+      {o.hidden ? (
+        <Card informational pad="md">
+          <p className={s.note}>{o.say("imp.hidden")}</p>
+        </Card>
+      ) : (
         <Card pad="md" container>
         <div className={s.form}>
           <label className={s.field}>{o.say("imp.text")}

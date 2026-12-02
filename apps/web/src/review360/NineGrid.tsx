@@ -1,3 +1,4 @@
+import { Card } from "../ui/kit";
 import { LEVELS, type GridView, type Level } from "./model";
 import { boxKey, inBox, type BoxKey } from "./ninebox";
 import type { Words } from "./words";
@@ -44,13 +45,16 @@ export function NineGrid(p: { g: GridView; w: Words;
           return (
             <li key={`${pot}${perf}`} className={s.cell}
               data-n={ids.length} data-box={boxKey(pot, perf)}>
-              <h3>{w[name]}, {ids.length}</h3>
-              <p className={s.cellMean}>{w[mean]}</p>
-              <p className={s.cellMean}>{w.axisPerf}: {LEVEL_WORD(w, perf)}.
-                {" "}{w.axisPot}: {LEVEL_WORD(w, pot)}.</p>
-              <ul className={s.names}>
-                {ids.map((id) => <li key={id}>{p.nameOf(id)}</li>)}
-              </ul>
+              <Card variant="flat" pad="md" informational
+                className={s.cellBox}>
+                <h3>{w[name]}, {ids.length}</h3>
+                <p className={s.cellMean}>{w[mean]}</p>
+                <p className={s.cellMean}>{w.axisPerf}: {LEVEL_WORD(w, perf)}.
+                  {" "}{w.axisPot}: {LEVEL_WORD(w, pot)}.</p>
+                <ul className={s.names}>
+                  {ids.map((id) => <li key={id}>{p.nameOf(id)}</li>)}
+                </ul>
+              </Card>
             </li>);
         }))}
       </ul>

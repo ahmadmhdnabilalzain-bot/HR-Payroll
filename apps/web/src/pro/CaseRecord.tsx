@@ -12,6 +12,7 @@ import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
 import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
+import { Card } from "../ui/kit";
 import { RecordTabs, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { CloseCase } from "./CloseCase";
@@ -280,13 +281,14 @@ export function CaseRecord(p: { id: string }) {
             <QuoteRow key={q.id} q={q} hr={hr} />)}</ul>
         </div>) },
       { id: "email", label: say("cr.emailSent"), render: () => (
-        <section className={s.email} aria-label={say("cr.emailAs")}>
+        <Card as="section" variant="flat" pad="md" informational
+          ariaLabel={say("cr.emailAs")} className={s.email}>
           <span className={s.meta}>{say("cr.to", { to: email.to })}</span>
           <span className={s.meta}>{say("cr.subject",
             { subject: email.subject })}</span>
           <pre>{email.body}</pre>
           <p className={s.note}>{data.pro.note}</p>
-        </section>) },
+        </Card>) },
     ]} />
     </>
   );
