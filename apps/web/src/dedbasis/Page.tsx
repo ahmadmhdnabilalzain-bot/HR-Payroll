@@ -10,6 +10,7 @@ import { dedbasisExplain } from "../payfx/dedbasis-explain";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import {
@@ -78,32 +79,34 @@ export function DeductionBasis(_p: ViewProps) {
         save();
       }}>
         {DED_TYPES.map((k) => (
-          <fieldset key={k} className={s.kind} data-testid={`ded-type-${k}`}>
-            <legend><strong>{t(TYPE_KEY[k])}</strong></legend>
-            {isCurrent(saved[k]) && <p className={s.muted}>
-              {t("dedbasis.current")}</p>}
-            <label className={s.field}>
-              <strong>{t("dedbasis.basisLabel")}</strong>
-              <select value={draft[k].basis} disabled={!may}
-                aria-label={`${t(TYPE_KEY[k])}: ${t("dedbasis.basisLabel")}`}
-                onChange={(e) => set(k, e.target.value as BasisChoice,
-                  pct[k])}>
-                {(["current", "basic", "gross", "net"] as const).map((o) =>
-                  <option key={o} value={o}>{t(OPT_KEY[o])}</option>)}
-              </select>
-            </label>
-            {!isCurrent(draft[k]) && (
+          <Card key={k} pad="md" container className={s.kind}>
+            <fieldset className={s.fieldset} data-testid={`ded-type-${k}`}>
+              <legend className={s.legend}>{t(TYPE_KEY[k])}</legend>
+              {isCurrent(saved[k]) && <p className={s.muted}>
+                {t("dedbasis.current")}</p>}
               <label className={s.field}>
-                <strong>{t("dedbasis.percentLabel")}</strong>
-                <input type="number" min={0} max={100} step="0.01"
-                  inputMode="decimal" value={pct[k]} disabled={!may}
-                  aria-label={`${t(TYPE_KEY[k])}: ` +
-                    t("dedbasis.percentLabel")}
-                  onChange={(e) => set(k, draft[k].basis, e.target.value)}
-                />
-                <span className={s.muted}>{t("dedbasis.percentHelp")}</span>
-              </label>)}
-          </fieldset>))}
+                <strong>{t("dedbasis.basisLabel")}</strong>
+                <select value={draft[k].basis} disabled={!may}
+                  aria-label={`${t(TYPE_KEY[k])}: ${t("dedbasis.basisLabel")}`}
+                  onChange={(e) => set(k, e.target.value as BasisChoice,
+                    pct[k])}>
+                  {(["current", "basic", "gross", "net"] as const).map((o) =>
+                    <option key={o} value={o}>{t(OPT_KEY[o])}</option>)}
+                </select>
+              </label>
+              {!isCurrent(draft[k]) && (
+                <label className={s.field}>
+                  <strong>{t("dedbasis.percentLabel")}</strong>
+                  <input type="number" min={0} max={100} step="0.01"
+                    inputMode="decimal" value={pct[k]} disabled={!may}
+                    aria-label={`${t(TYPE_KEY[k])}: ` +
+                      t("dedbasis.percentLabel")}
+                    onChange={(e) => set(k, draft[k].basis, e.target.value)}
+                  />
+                  <span className={s.muted}>{t("dedbasis.percentHelp")}</span>
+                </label>)}
+            </fieldset>
+          </Card>))}
         {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
           {t("dedbasis.save")}</button>}
       </form>
@@ -119,68 +122,69 @@ function Rows(p: { run: DedRun }) {
   const { data } = useDemo();
   const { run } = p;
   return (
-    <section aria-labelledby="dedbasis-list" data-testid="dedbasis-list">
-      <h2 id="dedbasis-list" className={s.title}>
-        {t("dedbasis.listTitle", { month: run.month })}</h2>
-      <p className={s.note}>{t("dedbasis.draftNote")}</p>
-      {DED_TYPES.map((k) => {
-        const rows = run.rows.filter((r) => r.type === k);
-        return (
-          <div key={k} data-testid={`ded-list-${k}`}>
-            <h3 className={s.title}>{t(TYPE_KEY[k])}</h3>
-            {rows.length === 0 ? (
-              <Empty compact title={t("dedbasis.nobody",
-                { month: run.month })} />
-            ) : (
-              <div className={s.list}>
-                <div className={`${s.row} ${s.head}`} aria-hidden="true">
-                  <span>{t("dedbasis.colPerson")}</span>
-                  <span>{t("dedbasis.colToday")}</span>
-                  <span>{t("dedbasis.colUnder")}</span>
-                  <span className={s.end}>{t("dedbasis.colChange")}</span>
-                </div>
-                {rows.map((r) => {
-                  const name = data.employee(r.employeeId).name;
-                  return (
-                    <div key={`${r.employeeId}-${r.ref}`} className={s.row}
-                      data-testid={`ded-row-${r.employeeId}-${r.ref}`}>
-                      <a className={s.who}
-                        href={hrefOf("people", r.employeeId)}>
-                        {name[lang]}</a>
-                      <span><Money value={r.takenBefore} size="sm"
-                        tween={false} /></span>
-                      <span><Money value={r.takenAfter} size="sm"
-                        tween={false} /></span>
-                      <span className={s.end}>
-                        <Explainable explanation={dedbasisExplain(r,
-                          name.en, run.scope)}>
-                          <Money value={fils(r.netAfter - r.netBefore)}
-                            size="sm" tween={false} signed />
-                        </Explainable>
-                      </span>
-                      <span className={s.wide}>
-                        {r.basis === null ? t("dedbasis.keepsCurrent")
-                          : t("dedbasis.takenFrom",
-                            { basis: t(WORD_KEY[r.basis]) })}
-                        {" · "}{r.label}</span>
-                      {r.deferred > 0n && (
-                        <span className={s.wide}>{t("dedbasis.deferred")}
-                          {" "}<Money value={r.deferred} size="sm"
-                            tween={false} /></span>)}
-                    </div>
-                  );
-                })}
-              </div>)}
-          </div>);
-      })}
-      <dl className={s.sums}>
-        <div><dt>{t("dedbasis.sumBefore")}</dt>
-          <dd><Money value={run.netBefore} size="md" tween={false} />
-          </dd></div>
-        <div><dt>{t("dedbasis.sumAfter")}</dt>
-          <dd><Money value={run.netAfter} size="md" tween={false} />
-          </dd></div>
-      </dl>
-    </section>
+    <Card as="section" labelledBy="dedbasis-list" pad="md" container
+      className={s.listCard}>
+      <div data-testid="dedbasis-list">
+        <SectionHeader id="dedbasis-list" level={2}
+          title={t("dedbasis.listTitle", { month: run.month })} />
+        <p className={s.note}>{t("dedbasis.draftNote")}</p>
+        {DED_TYPES.map((k) => {
+          const rows = run.rows.filter((r) => r.type === k);
+          return (
+            <div key={k} className={s.group} data-testid={`ded-list-${k}`}>
+              <SectionHeader level={3} title={t(TYPE_KEY[k])} />
+              {rows.length === 0 ? (
+                <Empty compact title={t("dedbasis.nobody",
+                  { month: run.month })} />
+              ) : (
+                <div className={s.list}>
+                  <div className={`${s.row} ${s.head}`} aria-hidden="true">
+                    <span>{t("dedbasis.colPerson")}</span>
+                    <span>{t("dedbasis.colToday")}</span>
+                    <span>{t("dedbasis.colUnder")}</span>
+                    <span className={s.end}>{t("dedbasis.colChange")}</span>
+                  </div>
+                  {rows.map((r) => {
+                    const name = data.employee(r.employeeId).name;
+                    return (
+                      <div key={`${r.employeeId}-${r.ref}`} className={s.row}
+                        data-testid={`ded-row-${r.employeeId}-${r.ref}`}>
+                        <a className={s.who}
+                          href={hrefOf("people", r.employeeId)}>
+                          {name[lang]}</a>
+                        <span><Money value={r.takenBefore} size="sm"
+                          tween={false} /></span>
+                        <span><Money value={r.takenAfter} size="sm"
+                          tween={false} /></span>
+                        <span className={s.end}>
+                          <Explainable explanation={dedbasisExplain(r,
+                            name.en, run.scope)}>
+                            <Money value={fils(r.netAfter - r.netBefore)}
+                              size="sm" tween={false} signed />
+                          </Explainable>
+                        </span>
+                        <span className={s.wide}>
+                          {r.basis === null ? t("dedbasis.keepsCurrent")
+                            : t("dedbasis.takenFrom",
+                              { basis: t(WORD_KEY[r.basis]) })}
+                          {" · "}{r.label}</span>
+                        {r.deferred > 0n && (
+                          <span className={s.wide}>{t("dedbasis.deferred")}
+                            {" "}<Money value={r.deferred} size="sm"
+                              tween={false} /></span>)}
+                      </div>
+                    );
+                  })}
+                </div>)}
+            </div>);
+        })}
+        <div className={s.sums}>
+          <StatTile flat label={t("dedbasis.sumBefore")}
+            value={<Money value={run.netBefore} size="md" tween={false} />} />
+          <StatTile flat label={t("dedbasis.sumAfter")}
+            value={<Money value={run.netAfter} size="md" tween={false} />} />
+        </div>
+      </div>
+    </Card>
   );
 }
