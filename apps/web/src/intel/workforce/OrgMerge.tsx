@@ -71,7 +71,7 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
           </div>
         </form>
       </Card>
-      <Card as="section" labelledBy="om-yours">
+      <Card as="section" labelledBy="om-yours" container>
         <SectionHeader level={2} id="om-yours"
           title={t("swIntelGov.omYours")} />
         {intel.drafts.length === 0 ? (

@@ -142,7 +142,7 @@ function List(p: { o: El }) {
           <ul className={s.rows}>
             {items.map((r) => <Row key={r.id} o={o} r={r} />)}
           </ul>)}
-      <Card variant="flat" as="section" labelledBy="el-next-title">
+      <Card variant="flat" as="section" labelledBy="el-next-title" container>
         <SectionHeader level={2} id="el-next-title"
           title={o.say("set.title")} />
         {on ? (

@@ -92,7 +92,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
           })}
         </ol>
       </Panel>
-      <Panel title={W.progress}>
+      <Panel title={W.progress} informational>
         <Meter label={W.selfIn} value={prog.selfSent} of={prog.eligible} />
         <Meter label={W.mgrIn} value={prog.managerSent}
           of={prog.eligible} />

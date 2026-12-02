@@ -77,7 +77,7 @@ export function ConcernsPage(p: { id?: string | undefined }) {
         [t("swIntelPeople.concernsStatusOpen"), nOpen],
         [t("swIntelPeople.concernsStatusClosed"),
           mine.filter((c) => c.status === "closed").length]]} />
-      <Card pad="none">
+      <Card pad="none" informational>
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
