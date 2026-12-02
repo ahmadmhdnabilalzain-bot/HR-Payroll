@@ -51,3 +51,13 @@ Full suites after merge 1 (worktree at 08942639, same commands): engine 0 (1824)
 - The push printed "This repository moved. Please use the new location: .../MubinFlow.git" once. The branch is updated on the remote (ls-remote confirms head 54dcbf6f); nothing else was pushed. Pushed only to claude/integration-final. No PR, no deploy.
 - Worktrees used for the merge-1 suite and the base proof are removed or outside the repo.
 - Commit trailers carry the Claude-Session link only; no model identifier in commits or this log.
+
+## Integrator 6
+
+Starting commit: a9ed29b3 (claude/integration-final, log of integrator 5). Branch heads pinned as in the brief: fix-geofence-oneplace 8c313b44, sec-3b-login-gate 115a6826, fix-e2e-deadclicks 55e0ef61, fix-review360-blank 1378b6bd (all four heads matched on fetch).
+
+Setup: `pnpm install --frozen-lockfile` was run for real before the first check (no node_modules existed in this checkout; the first typecheck and test attempts failed on that, not on the merges). The shard verify command runs from apps/web: `cd apps/web && node scripts/e2e-shard.mjs verify`.
+
+| # | Branch | Branch commit | Merge commit | Conflicted files | Exit codes | Fixes / notes |
+|---|---|---|---|---|---|---|
+| 1 | claude/fix-geofence-oneplace | 8c313b44 | 65ab80ec | none (auto-merged) | typecheck 0; lines 0; shard verify 0; api touched files (one-place, clock-refusal, geofence, attendance) 4 files 23 pass | Clean merge. `packages/api/tests/one-place.test.ts` is green (test file unchanged). `clock-refusal.test.ts` expectation was changed by the branch itself (it now asserts the refusal audit row); no expectation changed by the integrator |
