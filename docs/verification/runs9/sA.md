@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shards still running (perf, time, nodead-dashboards done; nodead-home, nodead-bell pending)
+STATUS: INCOMPLETE: shard nodead-bell pending
 
 Runner: sA
 Commit tested: af584af8f6d9a4339d307953dcc635f0e39a0503 (fetched from claude/design-joined-c; checked out detached)
@@ -24,3 +24,9 @@ Install: pnpm install --frozen-lockfile (exit 0)
 - passed: 8, failed: 0, skipped: 8, did not run: 0
 - duration: 155s (limit 20 min + 15)
 - The 8 skipped are all [phone] project runs of e2e/no-dead-dashboards.spec.ts (lines 142, 158, 171, 197, 226, 243, 267, 280). The shard reports them as skipped; the log gives no reason.
+
+## nodead-home
+- exit: 0
+- passed: 7, failed: 0, skipped: 7, did not run: 0
+- duration: 96s (limit 25 min + 15)
+- The 7 skipped are all [phone] project runs of e2e/no-dead-home.spec.ts (lines 156, 156, 207, 249, 249, 277, 313). The shard reports them as skipped; the log gives no reason.
