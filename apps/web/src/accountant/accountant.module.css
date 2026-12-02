@@ -81,9 +81,8 @@
 }
 
 .tab[aria-selected="true"] {
-  background: var(--color-surface);
-  box-shadow: var(--elev-1);
-  color: var(--color-text);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 600;
 }
 
@@ -171,7 +170,7 @@
   padding: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-sm);
@@ -199,14 +198,7 @@
 .comment {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-}
-
-.comment[data-side="finance"] {
-  background: var(--color-accent-tint);
+  min-inline-size: 0;
 }
 
 .who {

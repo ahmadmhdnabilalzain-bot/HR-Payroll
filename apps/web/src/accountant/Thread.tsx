@@ -53,12 +53,15 @@ export function Thread(p: { shareId: string; side: Side }) {
       {all.length === 0 ? <p className={s.note}>{say("c.empty")}</p> : (
         <ul className={s.thread}>
           {all.map((c) => (
-            <li key={c.id} className={s.comment} data-side={c.side}>
+            <Card key={c.id} as="li" pad="sm" informational
+              variant={c.side === "finance" ? "tinted" : "flat"}
+              tone={c.side === "finance" ? "accent" : undefined}
+              className={s.comment}>
               <span className={s.who}>{say("c.line", { by: w.who(c.by),
                 side: say(c.side === "accountant" ? "c.accountant"
                   : "c.finance"), on: w.day(c.on) })}</span>
               <p className={s.text}>{c.text}</p>
-            </li>
+            </Card>
           ))}
         </ul>
       )}
