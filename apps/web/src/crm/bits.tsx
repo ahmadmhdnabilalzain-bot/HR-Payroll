@@ -1,10 +1,12 @@
 import { CRM_MAX_FILS, type CrmEvent, type CrmRecordKind }
   from "../api/contract";
 import { fils } from "@payroll/engine";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { Avatar, Card, SectionHeader, StatTile, StatusChip }
+  from "../ui/kit";
 import { Empty as SharedEmpty, PageHead } from "../ui/templates";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import b from "../ui/button.module.css";
@@ -66,9 +68,56 @@ export function Field(p: { label: string; children: ReactNode;
   );
 }
 
+/** The kit's designed empty state inside a crm section. The shared
+ * template draws a soft shadow; `.emptyHost` makes it a hairline. */
 export function Empty(p: { text: string }) {
-  return <SharedEmpty compact title={p.text} />;
+  return (
+    <div className={s.emptyHost}>
+      <SharedEmpty compact art="inbox" title={p.text} />
+    </div>
+  );
 }
+
+/** A titled block on a kit card: the title row, then the body. */
+export function Panel(p: { title: string; children: ReactNode;
+  count?: ReactNode; sub?: ReactNode; action?: ReactNode }) {
+  const id = useId();
+  return (
+    <Card as="section" labelledBy={id} pad="md">
+      <SectionHeader level={3} id={id} title={p.title}
+        {...(p.count === undefined ? {} : { count: p.count })}
+        {...(p.sub === undefined ? {} : { sub: p.sub })}
+        {...(p.action === undefined ? {} : { action: p.action })} />
+      {p.children}
+    </Card>
+  );
+}
+
+/** Headline figures, read only: flat kit tiles in a row (2 by 2 on a
+ * phone). Pass <Amt/> for money so Hide amounts masks it. */
+export function Figures(p: { items: { key: string; label: ReactNode;
+  value: ReactNode }[] }) {
+  return (
+    <div className={s.figures}>
+      {p.items.map((t) => (
+        <StatTile key={t.key} flat label={t.label} value={t.value} />))}
+    </div>
+  );
+}
+
+/** A stage kind as a kit status: open is info, won positive, lost
+ * critical. The word is the stage's own name. */
+export function kindTone(kind: string): "info" | "positive"
+  | "critical" {
+  return kind === "won" ? "positive" : kind === "lost" ? "critical"
+    : "info";
+}
+
+/** A person as a kit avatar, beside their name (decorative). */
+export function Face(p: { id: string; name: string }) {
+  return <Avatar id={p.id} name={p.name} size={32} />;
+}
+
 
 type Tab = [WordKey | "vocab:leads" | "vocab:quotes" | "vocab:renewals",
   string[]];
@@ -106,8 +155,8 @@ export function Tabs(p: { at: string }) {
 export function StagePill(p: { id: string }) {
   const crm = useCrm();
   const st = crm.stage(p.id);
-  return <span className={s.pill} data-kind={st?.kind ?? "open"}>
-    {st === undefined ? p.id : crm.label(st.label)}</span>;
+  return <StatusChip tone={kindTone(st?.kind ?? "open")}>
+    {st === undefined ? p.id : crm.label(st.label)}</StatusChip>;
 }
 
 const EVENT_KINDS = ["created", "edited", "state", "converted",

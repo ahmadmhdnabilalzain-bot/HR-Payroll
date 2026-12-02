@@ -6,6 +6,7 @@ import { Money } from "../ui/Money";
 import { rowClick } from "../ui/rowClick";
 import { CellView, ReportPage as Template } from "../ui/templates";
 import { Page } from "./bits";
+import { Card } from "../ui/kit";
 import {
   buildReport,
   rateExplanation,
@@ -41,10 +42,11 @@ export function ReportsHome(p: { crm: Crm }) {
       <ul className={s.list}>
         {REPORT_IDS.map((id) => (
           <li key={id}>
-            <a className={s.card} href={`#/crm/reports/${id}`}>
+            <Card href={`#/crm/reports/${id}`} pad="md"
+              className={s.reportLink}>
               <span className={s.name}>{say(`rep.${id}.name`)}</span>
               <span className={s.q}>{say(`rep.${id}.q`)}</span>
-            </a>
+            </Card>
           </li>
         ))}
       </ul>

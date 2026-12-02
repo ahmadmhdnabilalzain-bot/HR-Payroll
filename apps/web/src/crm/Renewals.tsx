@@ -1,6 +1,9 @@
 import { useState } from "react";
+import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit";
+import { Face, Figures, Page, Panel } from "./bits";
 import { useRowLink } from "../ui/RowLink";
-import { Page } from "./bits";
 import {
   dueCounts, filterRenewals, renewalRows, type RenewalRow, type Window,
 } from "./renewal-view";
@@ -27,26 +30,23 @@ export function RenewalList(p: { crm: Crm }) {
   return (
     <Page title={say("ren.title")}>
       <p className={s.muted}>{say("ren.sub")}</p>
-      <section className={s.box} aria-label={say("ren.rule.title")}>
-        <h2 className={s.boxTitle}>{say("ren.rule.title")}</h2>
-        <p>{rule.enabled ? say("ren.rule.text", { days:
-          rule.remindDaysBefore, owner: say(
-            `ren.owner.${rule.ownerRole}`) }) : say("ren.rule.off")}</p>
-        {kinds.length > 0 && <p>{say("ren.attach",
-          { kinds: kinds.join(", ") })}</p>}
-        {crm.canManage
-          ? <a className={s.link} href="#/crm/templates">
-            {say("ren.rule.edit")}</a>
-          : <p className={s.muted}>{say("ren.rule.fixed")}</p>}
-      </section>
-      <ul className={s.counts}>
-        {([["ren.count.open", n.open], ["ren.count.overdue", n.overdue],
-          ["ren.count.d30", n.d30], ["ren.count.d60", n.d60],
-          ["ren.count.d90", n.d90]] as const).map(([k, v]) => (
-          <li key={k} className={s.count}>
-            <span className={s.countN}>{v}</span>
-            <span className={s.muted}>{say(k)}</span></li>))}
-      </ul>
+      <Panel title={say("ren.rule.title")}>
+        <div className={s.rule}>
+          <p>{rule.enabled ? say("ren.rule.text", { days:
+            rule.remindDaysBefore, owner: say(
+              `ren.owner.${rule.ownerRole}`) }) : say("ren.rule.off")}</p>
+          {kinds.length > 0 && <p>{say("ren.attach",
+            { kinds: kinds.join(", ") })}</p>}
+          {crm.canManage
+            ? <a className={s.link} href="#/crm/templates">
+              {say("ren.rule.edit")}</a>
+            : <p className={s.muted}>{say("ren.rule.fixed")}</p>}
+        </div>
+      </Panel>
+      <Figures items={([["ren.count.open", n.open],
+        ["ren.count.overdue", n.overdue], ["ren.count.d30", n.d30],
+        ["ren.count.d60", n.d60], ["ren.count.d90", n.d90]] as const)
+        .map(([k, v]) => ({ key: k, label: say(k), value: v }))} />
       <div className={s.filters}>
         <label className={s.field}>{say("ren.f.window")}
           <select value={win}
@@ -71,8 +71,10 @@ export function RenewalList(p: { crm: Crm }) {
       {shown.length === 0
         ? <p className={s.muted}>{say(rows.length === 0 ? "ren.empty"
           : "ren.empty.filter")}</p>
-        : <ul className={s.list}>{shown.map((x) => (
-          <Row key={x.r.id} crm={crm} x={x} />))}</ul>}
+        : <Card as="section" pad="none" ariaLabel={say("ren.title")}>
+          <ul className={s.list}>{shown.map((x) => (
+            <Row key={x.r.id} crm={crm} x={x} />))}</ul>
+        </Card>}
     </Page>
   );
 }
@@ -81,6 +83,10 @@ function kindLabel(crm: Crm, id: string): string {
   const k = crm.tpl.attachmentKinds.find((a) => a.id === id);
   return k === undefined ? id : crm.label(k.label);
 }
+
+const STATUS_TONE: Record<RenewalRow["status"], KitTone> = {
+  "not-due": "neutral", reminder: "info", due: "attention",
+  overdue: "critical", closed: "neutral" };
 
 function daysWords(crm: Crm, x: RenewalRow): string {
   const { say } = crm;
@@ -104,9 +110,10 @@ function Row(p: { crm: Crm; x: RenewalRow }) {
   return (
     <li {...link} className={`${s.row} ${link.className}`}>
       <div className={s.head}>
+        <Face id={x.r.owner} name={crm.who(x.r.owner)} />
         <span className={s.name}>{x.opp?.name ?? x.r.oppId}</span>
-        <span className={s.pill} data-st={x.status}>
-          {say(`ren.st.${x.status}`)}</span>
+        <StatusChip tone={STATUS_TONE[x.status]}>
+          {say(`ren.st.${x.status}`)}</StatusChip>
       </div>
       <dl className={s.facts}>
         <div><dt>{say("ren.col.company")}</dt><dd>{x.company}</dd></div>
@@ -131,7 +138,7 @@ function Row(p: { crm: Crm; x: RenewalRow }) {
           <a href={href}>{say("ren.attach.open")}</a></p>)}
       <div className={s.acts}>
         {crm.canWork && open && x.r.renewalOppId === null && (
-          <button type="button" className={s.btn} data-primary=""
+          <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => crm.act({ type: "crm-renewal-start",
               id: x.r.id, by: me, on: today })}>
             {say("ren.start", { noun: noun.toLowerCase() })}</button>)}
@@ -140,11 +147,11 @@ function Row(p: { crm: Crm; x: RenewalRow }) {
             href={`#/crm/opportunities/${x.r.renewalOppId}`}>
             {say("ren.started")}</a>)}
         {crm.canWork && open && (<>
-          <button type="button" className={s.btn}
+          <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => crm.act({ type: "crm-renewal-close",
               id: x.r.id, verdict: "renewed", by: me, on: today })}>
             {say("ren.renewed")}</button>
-          <button type="button" className={s.btn}
+          <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => crm.act({ type: "crm-renewal-close",
               id: x.r.id, verdict: "lost", by: me, on: today })}>
             {say("ren.lost")}</button></>)}
