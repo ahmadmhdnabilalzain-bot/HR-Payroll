@@ -255,6 +255,7 @@ export const home = {
   modeAuditWhy: "Pay has gone; the record to check comes first.",
   paysIn: { one: "in {count} day", other: "in {count} days" },
   fixAll: "All {count}",
+  extraAll: "All",
   teamFigure: "Leave requests to decide",
   factMyRequests: "Your requests open",
   factPayday: "Next pay day",

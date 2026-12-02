@@ -1,4 +1,7 @@
-/** The words of the extra Home, Me and Time screens (English only). */
+/** The words of the extra Home, Me and Time screens (English only,
+ * except the "All" filter label, which is keyed: ALL_LABEL). */
+export const ALL_LABEL = "home.extraAll" as const;
+
 export const X = {
   cover: {
     title: "Decision cover",
@@ -33,7 +36,6 @@ export const X = {
     overlap: "There is already cover for some of those days. Take it back " +
       "first.",
     empty: "No one who decides to show.",
-    all: "All",
     open: "To sign off",
     active: "In place",
   },
@@ -72,7 +74,6 @@ export const X = {
       "the company.",
     badAmount: "Enter the amount as a number, for example 120 or 120.50.",
     chooseKind: "Choose",
-    all: "All",
     open: "Waiting",
     closed: "Decided",
     teamTitle: "Claims waiting for you",
@@ -145,7 +146,6 @@ export const X = {
     person: "Person",
     deptTitle: "Your department's goals",
     mine: "Mine",
-    all: "All",
     team: "My team",
     lede2: "Your goals, your department's and your team's for this year.",
     dept: "Department",
@@ -184,7 +184,6 @@ export const X = {
     suggestConfirm: "Confirm the job",
     suggestAgain: "Extend probation",
     note: "Note (optional)",
-    all: "All",
     needs: "To do",
     self: "Self-assessment done",
     notStarted: "Not started",

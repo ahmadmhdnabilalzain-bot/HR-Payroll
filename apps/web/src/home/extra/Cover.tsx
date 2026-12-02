@@ -8,10 +8,11 @@ import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { rangeText } from "../../people/words";
 import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
-import { fill, X } from "./words";
+import { ALL_LABEL, fill, X } from "./words";
 
 const W = X.cover;
 
@@ -26,6 +27,7 @@ const TONE: Record<Now, Tone> = { none: "plain", waiting: "warn",
  * HR and the General manager see everyone; a manager sees their own.
  */
 export function Cover() {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const mask = useMaskText();
   const toast = useToast();
@@ -68,7 +70,7 @@ export function Cover() {
         rowKey={(r) => r.approverId}
         searchText={(r) => `${r.name} ${r.title}`}
         segments={[
-          { id: "all", label: W.all, match: () => true },
+          { id: "all", label: t(ALL_LABEL), match: () => true },
           { id: "open", label: W.open, match: (r) =>
             nowOf(reqOf(r.approverId)) === "waiting" },
           { id: "on", label: W.active, match: (r) =>

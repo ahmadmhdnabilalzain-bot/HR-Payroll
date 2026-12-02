@@ -4,7 +4,8 @@ import { personFor } from "../../demo/time-off";
 import { Status } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import { FilterList } from "../../ui/templates";
-import { X } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { ALL_LABEL, X } from "./words";
 
 const W = X.kpi;
 const TONE = { done: "ok", "on-track": "plain", "at-risk": "warn" } as const;
@@ -15,6 +16,7 @@ const TONE = { done: "ok", "on-track": "plain", "at-risk": "warn" } as const;
  * are set in the KPI library and the appraisal cycle.
  */
 export function MyKpis() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const me = personFor(data, state.role);
   const dept = data.people.person(me)?.departmentId ?? "";
@@ -33,7 +35,7 @@ export function MyKpis() {
       g.employeeId !== me }] : []),
     { id: "dept", label: W.dept, match: (g: GoalView) =>
       g.kind === "department" },
-    { id: "all", label: W.all, match: () => true },
+    { id: "all", label: t(ALL_LABEL), match: () => true },
   ];
   return (
     <FilterList title={W.title} lede={isMgr ? W.lede2 : W.lede}

@@ -14,7 +14,8 @@ import b from "../../ui/button.module.css";
 import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
-import { fill, X } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { ALL_LABEL, fill, X } from "./words";
 
 const W = X.grow;
 const SCORES = ["attendance", "quality", "teamwork", "learning"] as const;
@@ -29,6 +30,7 @@ const TONE = (r: ReviewView): Tone => r.cycle.closed ? "ok"
  * stay with the appraisal cycle: nothing is rated here.
  */
 export function TeamReviews() {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const [form, setForm] = useState<ProbationEvaluationView | null>(null);
@@ -59,7 +61,7 @@ export function TeamReviews() {
         searchText={(r) => `${r.name} ${r.title}`}
         rowHref={(r) => hrefOf("people", "appraisal", r.id)}
         segments={[
-          { id: "all", label: W.all, match: () => true },
+          { id: "all", label: t(ALL_LABEL), match: () => true },
           { id: "todo", label: W.needs, match: (r) =>
             r.selfSent && !r.managerSent },
         ]}

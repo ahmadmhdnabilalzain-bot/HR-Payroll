@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (1 of 7)
+STATUS: IN PROGRESS (2 of 7)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -18,6 +18,17 @@ Branch: claude/walkfix-9b-arabic (from claude/walkfix-9-arabic, 38309b5).
 Board words and tiles already read K.* through tr(); the board stayed English
 only where the components used B.* constants and the seed's English status line.
 
+## Step 2: "All" label and the Arabic chip templates (done)
+
+| File | Change |
+|---|---|
+| home/extra/words.ts | `all` removed from X.cover, X.claim, X.kpi, X.grow; exported ALL_LABEL = "home.extraAll" |
+| home/extra/Cover.tsx, MyExpenses.tsx, MyKpis.tsx, TeamReviews.tsx | filter "All" label is t(ALL_LABEL); useLocale added. The segment id stays "all" |
+| i18n/en/home.ts | extraAll: "All" |
+| i18n/ar/home.ts | extraAll: "الكل"; fixAll "الكل {count}" (was "الكل ({count})", the English form is "All {count}"); decAll "كل الأولويات: {count}" (was "كل الأولويات ({count})") |
+
+Arabic only: the other words in X remain English (out of scope for this step).
+
 ## Checks (step 1)
 
 | Check | Exit |
@@ -29,3 +40,12 @@ only where the components used B.* constants and the seed's English status line.
 | apps/web vitest: home-board, home-inbox, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n (7 files, 75 tests) | 0 |
 | apps/web vitest: tenant-words-follow (4 tests) | 0 |
 | packages/demo-data vitest: wp10 (15 tests) | 0 |
+
+## Checks (step 2)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| apps/web vitest: home-board, home-inbox, home-links, setup-home, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n, tenant-words-follow, desk-render (11 files, 111 tests) | 0 |

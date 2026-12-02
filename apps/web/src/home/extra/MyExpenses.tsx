@@ -16,7 +16,7 @@ import { Money } from "../../ui/Money";
 import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
-import { fill, X } from "./words";
+import { ALL_LABEL, fill, X } from "./words";
 import { customRoute, customRouteText } from "../../workflow/asks-hook";
 
 const W = X.claim;
@@ -102,7 +102,7 @@ export function MyExpenses() {
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => r.title}
         segments={[
-          { id: "all", label: W.all, match: () => true },
+          { id: "all", label: t(ALL_LABEL), match: () => true },
           { id: "open", label: W.open, match: (r) => r.now === "waiting" },
           { id: "closed", label: W.closed, match: (r) =>
             r.now !== "waiting" },
