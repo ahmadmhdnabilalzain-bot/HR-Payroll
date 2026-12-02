@@ -1,3 +1,26 @@
+STATUS: NOT READY: the profile history row "Joined as ..." (3 people) is a
+list item the dead-click check flags; its siblings are links, it is not.
+
+- Commit: f4ddd5639 (branch claude/v2-books-hiring)
+- Kit: 690b2c0 merged (informational, container, flat StatTile)
+- typecheck (pnpm -r typecheck): exit 0
+- pnpm lines: exit 0
+- area unit tests (51 files matched by name): exit 0, 642 tests passed
+- Dead-click, area only (desktop; filter ledger, taxreturns, talent-verify,
+  people, postings, recruiting, journal, bankfeed; also matches leak-scan
+  variants): 130 passed, 2 failed (3 people, one row each).
+- Still failing: `#/people/emp-001`, `emp-002`, `emp-003`, the element is the
+  history row "Joined as ..." (a list item). Decision needed: make it a
+  row link to the person's employment record (stretched-link pattern), or
+  mark its list as information only. It sits in the profile's history, which
+  the profile session owns.
+- Changes in this round: `container` on Contact and Employment sections,
+  `informational` on Documents and Job and grade, `informational` on the
+  periods history card, the VAT and CT warnings cards, the recruiting hub
+  empty states, the referrals empty state and the recruiting report figures,
+  flat StatTile on the VAT and CT summaries. Profile.tsx was edited, which
+  the profile session may need to reconcile.
+
 # Visual v2 roll-out: books and hiring (1 Dec 2026)
 
 Branch `claude/v2-books-hiring` (merged with `claude/visual-v2-foundation`
