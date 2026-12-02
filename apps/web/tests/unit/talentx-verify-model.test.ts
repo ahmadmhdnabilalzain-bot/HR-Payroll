@@ -93,14 +93,16 @@ describe("verify rules", () => {
     let s = BGCHECK_INITIAL;
     const held = "ver-s5";
     expect(reduceBgCheck(s, { type: "verify-signoff", caseId: held,
-      verdict: "signed", st: st("hr") })).toBe(s);
+      verdict: "signed", reason: "", st: st("hr") })).toBe(s);
     s = run(s, { type: "verify-signoff", caseId: held,
-      verdict: "declined", st: st("gm") });
+      verdict: "declined", reason: "Records do not match",
+      st: st("gm") });
     expect(statusOf(caseOf(s, held))).toBe("results");
     s = run(s, { type: "verify-undo", caseId: held, st: st("gm") });
     expect(statusOf(caseOf(s, held))).toBe("flagged");
     s = run(s, { type: "verify-signoff", caseId: held, verdict: "signed",
-      st: st("gm") }, { type: "verify-close", caseId: held, st: st() });
+      reason: "", st: st("gm") }, { type: "verify-close", caseId: held,
+      st: st() });
     expect(statusOf(caseOf(s, held))).toBe("closed");
   });
 
@@ -213,7 +215,8 @@ describe("verify access, words, audit, registration", () => {
       { type: "verify-result", caseId: ID, check: "identity", st: st() },
       { type: "verify-decide", caseId: ID, verdict: "held",
         reason: "secret", st: st() },
-      { type: "verify-signoff", caseId: ID, verdict: "signed", st: st() },
+      { type: "verify-signoff", caseId: ID, verdict: "signed", reason: "",
+        st: st() },
       { type: "verify-close", caseId: ID, st: st() },
       { type: "verify-retention", months: 3, st: st() },
       { type: "verify-type-on", id: "x", on: false, st: st() },

@@ -39,6 +39,8 @@ export const EN2 = {
   "inv.secondPerson": "A different person signs off what you prepared " +
     "or sent.",
   "inv.signOff": "Sign off and issue", "inv.sendBack": "Send back to draft",
+  "inv.declineTitle": "Send this invoice back to draft",
+  "inv.declineSubmit": "Send back to draft",
   "inv.errReason": "Give a reason of a few words.",
   "inv.issued": "Issued: it has its number and is booked.",
   "inv.returned": "Sent back to draft with your reason.",

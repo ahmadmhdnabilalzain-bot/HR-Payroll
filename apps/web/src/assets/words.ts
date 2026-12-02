@@ -151,6 +151,10 @@ export const EN = {
   "run.waitingNote": "Nothing is posted yet. {who} prepared this run; a " +
     "different person signs it off, or {who} may take it back.",
   "run.declineWhy": "Reason, if you decline",
+  "run.declineTitle": "Decline this depreciation run",
+  "run.declineSubmit": "Decline the run",
+  "cat.declineTitle": "Decline this category change",
+  "cat.declineSubmit": "Decline the change",
   "run.notYours": "You prepared this run, so a colleague signs it off.",
   "run.posted": "The run was signed off and posted",
   "run.declined": "The run was declined",

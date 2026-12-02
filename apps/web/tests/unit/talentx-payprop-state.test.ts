@@ -57,7 +57,7 @@ describe("pay proposals: reducer", () => {
     let s = go(base, prepare(), sub);
     expect(statusOf(s.ppProposals[key])).toBe("waiting");
     s = go(s, { type: "payprop-decide", key, verdict: "signed",
-      stamp: stamp("gm") });
+      reason: "", stamp: stamp("gm") });
     expect(statusOf(s.ppProposals[key])).toBe("signed");
     s = go(s, { type: "payprop-book", key, stamp: stamp("hr") });
     expect(statusOf(s.ppProposals[key])).toBe("booked");
@@ -71,7 +71,7 @@ describe("pay proposals: reducer", () => {
   it("refuses out-of-order and wrong-seat steps unchanged", () => {
     const s = go(base, prepare());
     const decide: PayPropAction = { type: "payprop-decide", key,
-      verdict: "signed", stamp: stamp("gm") };
+      verdict: "signed", reason: "", stamp: stamp("gm") };
     expect(go(s, decide)).toBe(s);
     const sub: PayPropAction = { type: "payprop-submit", key,
       stamp: stamp("hr"), pool: 1_000_000n };
@@ -129,10 +129,10 @@ describe("pay proposals: reducer", () => {
       { type: "payprop-uncomment", key },
       { type: "payprop-submit", key, stamp: stamp("hr"), pool: 1n },
       { type: "payprop-unsubmit", key },
-      { type: "payprop-decide", key, verdict: "signed",
+      { type: "payprop-decide", key, verdict: "signed", reason: "",
         stamp: stamp("gm") },
       { type: "payprop-decide", key, verdict: "declined",
-        stamp: stamp("gm") },
+        reason: "Pay is above the band", stamp: stamp("gm") },
       { type: "payprop-undecide", key },
       { type: "payprop-book", key, stamp: stamp("hr") },
       { type: "payprop-unbook", key },

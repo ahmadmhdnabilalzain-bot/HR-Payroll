@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { creepRows, type Creep } from "./creep";
 import { addDaysIso } from "./source";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
 import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
@@ -64,7 +64,6 @@ function Row(p: { r: Creep }) {
   const act = useAct();
   const { t } = useLocale();
   const r = p.r;
-  const [reason, setReason] = useState("");
   const can = mayAct(c.viewer);
   const mgr = c.person(r.employeeId)?.approverId ?? c.viewer.me;
   return (
@@ -102,15 +101,13 @@ function Row(p: { r: Creep }) {
                 taskId }), t("swIntelOps.cmnReviewBooked"))}>
               {t("swIntelOps.crBookBtn")}</button>
           </div>
-          <label className={s.field}>
-            <span>{t("swIntelOps.cmnReason")}</span>
-            <input className={s.input} value={reason}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim() === ""} onClick={() => act.log({
-              kind: "cr-decline", employeeId: r.employeeId,
-              reason: reason.trim() }, t("swIntelOps.cmnPromptDeclined"))}>
-            {t("swIntelOps.cmnDecline")}</button>
+          <DeclineControl label={t("swIntelOps.cmnDecline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("swIntelOps.cmnDeclineTitle")}
+            submitLabel={t("swIntelOps.cmnDecline")}
+            onDecline={(reason) => act.log({ kind: "cr-decline",
+              employeeId: r.employeeId, reason },
+            t("swIntelOps.cmnPromptDeclined"))} />
         </div>)}
     </Card>
   );

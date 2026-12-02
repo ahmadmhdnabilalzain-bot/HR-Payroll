@@ -10,7 +10,7 @@ import {
 } from "../demo/approvals";
 import { reducedMotion, useFlip } from "../demo/motion";
 import { hrefOf, useRoute } from "../demo/route";
-import { useDemo, type Verdict } from "../demo/state";
+import { useDemo } from "../demo/state";
 import { formatDayMonth, formatList } from "../i18n/format";
 import { itemHref } from "../item/href";
 import type { MessageKey } from "../i18n/t";
@@ -24,6 +24,8 @@ import { waitingRows } from "./waiting";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { SignOffSheet } from "../ux/flow/SignOffSheet";
+import { DeclineLeave } from "../timeoff/DeclineLeave";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 
 export const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
@@ -127,11 +129,23 @@ function ApprovalRow(p: { a: Approval }) {
   const checker = `${ce.name[lang]}, ${ce.role[lang]}`;
   const blocked = isRun && !run.canDecide;
   const [confirming, setConfirming] = useState(false);
-  const decide = (verdict: Verdict) => (): void => {
-    if (isRun) run.decide(verdict);
-    else dispatch(decideAction(data, state.role, a, verdict));
-    toast.show(t("home.decided", { title: `${t(KIND[a.kind])} · ${who}` }),
+  const what = `${t(KIND[a.kind])} · ${who}`;
+  const notify = (): void => {
+    toast.show(t("home.decided", { title: what }),
       () => dispatch(undoAction(a)));
+  };
+  // The pay run goes through useRunApproval, the same decision API.
+  const approve = (): void => {
+    if (isRun) run.decide({ verdict: "approve" });
+    else dispatch(decideAction(data, state.role, a, { verdict: "approve" }));
+    notify();
+  };
+  // A decline is given its reason first (DeclineControl), for every kind.
+  const declineWith = (reason: string): void => {
+    if (isRun) run.decide({ verdict: "decline", reason });
+    else dispatch(decideAction(data, state.role, a, { verdict: "decline",
+      reason }));
+    notify();
   };
   const why = isRun && blocked && run.blockedBy.length > 0
     ? t("home.approveWaits", { names: formatList(run.blockedBy.map((id) =>
@@ -162,10 +176,18 @@ function ApprovalRow(p: { a: Approval }) {
           <span className={s.waitingFor}>{t("home.notSent")}</span>
         ) : mine ? (
           <div className={s.buttons}>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              disabled={blocked} onClick={decide("decline")}>
-              {t("home.decline")}
-            </button>
+            {a.kind === "leave" ? (
+              <DeclineLeave approvalId={a.id} name={who}
+                className={`${b.btn} ${b.secondary}`} />
+            ) : isRun && blocked ? (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                disabled>{t("home.decline")}</button>
+            ) : (
+              <DeclineControl label={t("home.decline")}
+                className={`${b.btn} ${b.secondary}`}
+                title={t("home.declineTitle", { what })}
+                submitLabel={t("home.decline")} onDecline={declineWith} />
+            )}
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={blocked} title={why}
               onClick={() => setConfirming(true)}>
@@ -183,11 +205,11 @@ function ApprovalRow(p: { a: Approval }) {
       </div>
       {mine && (
         <SignOffSheet open={confirming} a={a} count={waiting}
-          what={`${t(KIND[a.kind])} · ${who}`}
+          what={what}
           onClose={() => setConfirming(false)}
           onConfirm={() => {
             setConfirming(false);
-            decide("approve")();
+            approve();
           }} />
       )}
     </li>

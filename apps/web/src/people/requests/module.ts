@@ -22,7 +22,7 @@ export default defineModule({
         "appr-split-undo": true, "req-chain-step": true,
         "req-chain-undo": true, "req-new": true, "req-new-undo": true,
         "req-reply": true, "req-reply-undo": true, "req-step": true,
-        "req-undo": true, "req-withdraw": true,
+        "req-decline": true, "req-undo": true, "req-withdraw": true,
       },
       reduce: reduceRequests }),
   ],

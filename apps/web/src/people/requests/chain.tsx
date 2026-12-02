@@ -1,7 +1,7 @@
 import { STAGE_WORD, type Chain } from "../../demo/access-chain";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { RowDecision } from "../../ui/templates";
 import type { HistoryItem } from "../papers/History";
+import { RowDeclineDecision } from "./DeclineRow";
 import type { AccessRow } from "./model";
 import { stepBy } from "./model";
 import type { Requests } from "./useRequests";
@@ -11,8 +11,9 @@ import type { Requests } from "./useRequests";
  * line manager, HR, then IT, each a named person. Only the next signer
  * acts; every step is a store action with an undo and an audit entry.
  */
-export function signChain(p: Requests, r: AccessRow, ok: boolean): void {
-  const step = stepBy(p.data, p.state, ok ? "signed" : "declined");
+export function signChain(p: Requests, r: AccessRow, ok: boolean,
+  reason = ""): void {
+  const step = stepBy(p.data, p.state, ok ? "signed" : "declined", reason);
   p.dispatch({ type: "req-chain-step", id: r.id, step });
   p.toast.show(ok ? `Signed: ${r.roleLabel} for ` +
     `${p.nameOf(r.employeeId)}.` : "Access request declined.",
@@ -64,12 +65,12 @@ export function ChainDecision(props: { p: Requests; r: AccessRow }) {
   if (c === null) return null;
   const last = c.steps.at(-1);
   return (
-    <RowDecision open={c.status === "waiting"} mine={signsNext(p, c)}
+    <RowDeclineDecision open={c.status === "waiting"} mine={signsNext(p, c)}
       waitingFor={c.next === null ? undefined : p.nameOf(c.next.personId)}
       yes={{ label: t("swRequests.btnSign"),
         run: () => signChain(p, r, true) }}
-      no={{ label: t("swRequests.btnDecline"),
-        run: () => signChain(p, r, false) }}
+      declineLabel={t("swRequests.btnDecline")}
+      onDecline={(why) => signChain(p, r, false, why)}
       undo={last !== undefined && last.by === p.me
         ? () => p.dispatch({ type: "req-chain-undo", id: r.id })
         : undefined} />

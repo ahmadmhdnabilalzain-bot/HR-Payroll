@@ -72,8 +72,7 @@ const booked = (p: PayablesState, n: string, net: number): PayablesState => {
     description: "Item", net, vat: Math.round(net / 20), account: "6120",
     taxCode: "SR" }] }), by: A, on: DAY },
   { type: "pay-bill-submit", id, by: A, dupReason: "" },
-  { type: "pay-bill-decide", id, verdict: "sign-off", by: B, on: DAY,
-    reason: "" });
+  { type: "pay-bill-decide", id, verdict: "sign-off", by: B, on: DAY });
 };
 
 describe("bill totals", () => {
@@ -178,7 +177,7 @@ describe("batches", () => {
     p = run(p, { type: "pay-batch-create", billIds: [id], by: A, on: DAY });
     const b1 = world(p).batches.at(-1)!;
     p = run(p, { type: "pay-batch-decide", id: b1.id, verdict: "sign-off",
-      by: B, on: DAY, reason: "" },
+      by: B, on: DAY },
     { type: "pay-batch-paid", id: b1.id, by: A, on: DAY });
     expect(world(p).bills.find((x) => x.id === id)!.state).toBe("paid");
     // A second batch for the same bill is refused, and so is paying
@@ -203,10 +202,15 @@ describe("batches", () => {
       fc.record({ type: fc.constant("pay-batch-create" as const),
         billIds: fc.subarray(ids, { minLength: 1 }), by: who,
         on: fc.constant(DAY) }),
-      fc.record({ type: fc.constant("pay-batch-decide" as const),
-        id: fc.constantFrom("batch-1", "batch-2", "batch-3", "batch-s2"),
-        verdict: fc.constantFrom("sign-off" as const, "decline" as const),
-        by: who, on: fc.constant(DAY), reason: fc.constant("not right") }),
+      fc.oneof(
+        fc.record({ type: fc.constant("pay-batch-decide" as const),
+          id: fc.constantFrom("batch-1", "batch-2", "batch-3", "batch-s2"),
+          verdict: fc.constant("sign-off" as const), by: who,
+          on: fc.constant(DAY) }),
+        fc.record({ type: fc.constant("pay-batch-decide" as const),
+          id: fc.constantFrom("batch-1", "batch-2", "batch-3", "batch-s2"),
+          verdict: fc.constant("decline" as const), by: who,
+          on: fc.constant(DAY), reason: fc.constant("not right") })),
       fc.record({ type: fc.constant("pay-batch-paid" as const),
         id: fc.constantFrom("batch-1", "batch-2", "batch-3", "batch-s2",
           "batch-s1"), by: who, on: fc.constant(DAY) }),
@@ -217,9 +221,13 @@ describe("batches", () => {
       fc.record({ type: fc.constant("pay-acct-request" as const),
         supplierId: fc.constant("sup-1"), acct: fc.constant(bank(9)),
         reason: fc.constant("new letter"), by: who, on: fc.constant(DAY) }),
-      fc.record({ type: fc.constant("pay-acct-decide" as const),
-        id: fc.constant("chg-2"), verdict: fc.constantFrom("sign-off" as
-          const, "decline" as const), by: who, on: fc.constant(DAY) }));
+      fc.oneof(
+        fc.record({ type: fc.constant("pay-acct-decide" as const),
+          id: fc.constant("chg-2"), verdict: fc.constant("sign-off" as const),
+          by: who, on: fc.constant(DAY) }),
+        fc.record({ type: fc.constant("pay-acct-decide" as const),
+          id: fc.constant("chg-2"), verdict: fc.constant("decline" as const),
+          by: who, on: fc.constant(DAY), reason: fc.constant("not right") })));
     fc.assert(fc.property(fc.array(act, { maxLength: 40 }), (steps) => {
       let p = base;
       for (const a of steps) {
@@ -263,14 +271,14 @@ describe("the second person", () => {
         { type: "pay-bill-submit", id: "bill-1", by: A, dupReason: "" });
       const s1 = seat("hr", p);
       expect(reducePayables(s1, { type: "pay-bill-decide", id: "bill-1",
-        verdict: "sign-off", by: A, on: DAY, reason: "" })).toBe(s1);
+        verdict: "sign-off", by: A, on: DAY })).toBe(s1);
       p = step(p, { type: "pay-bill-decide", id: "bill-1", verdict:
-        "sign-off", by: B, on: DAY, reason: "" });
+        "sign-off", by: B, on: DAY });
       p = step(p, { type: "pay-batch-create", billIds: ["bill-1"], by: A,
         on: DAY });
       const s2 = seat("hr", p);
       expect(reducePayables(s2, { type: "pay-batch-decide", id: "batch-1",
-        verdict: "sign-off", by: A, on: DAY, reason: "" })).toBe(s2);
+        verdict: "sign-off", by: A, on: DAY })).toBe(s2);
     });
 
   it("only HR, the General manager and the finance seats may act", () => {
@@ -348,7 +356,7 @@ describe("the account statement", () => {
     p = run(p, { type: "pay-batch-create", billIds: ["bill-1"], by: A,
       on: DAY });
     return run(p, { type: "pay-batch-decide", id: "batch-1", verdict:
-      "sign-off", by: B, on: DAY, reason: "" },
+      "sign-off", by: B, on: DAY },
     { type: "pay-batch-paid", id: "batch-1", by: A, on: DAY });
   };
 

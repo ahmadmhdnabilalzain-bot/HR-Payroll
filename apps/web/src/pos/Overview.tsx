@@ -1,9 +1,10 @@
-import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
-import { Amt, Err, Page, Tabs } from "./Bits";
+import { Amt, Page, Tabs } from "./Bits";
 import { takingsExplain } from "./explain";
 import type { Signoff } from "./model";
 import { whySignoff } from "./plan";
@@ -75,20 +76,14 @@ export function Overview(p: { pos: Pos }) {
 function SignRow(p: { pos: Pos; x: Signoff }) {
   const { pos, x } = p;
   const { say, w } = pos;
-  const [note, setNote] = useState("");
-  const [err, setErr] = useState("");
   const ctx = { seat: pos.seat, log: pos.state.ledgerLog, host: pos.state };
   const why = x.status === "waiting" ? whySignoff(w, ctx, x.id, pos.me)
     : "not-waiting";
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    if (verdict === "decline" && note.trim().length < 3) {
-      setErr(say("why.need-reason"));
-      return;
-    }
-    setErr("");
-    pos.act({ type: "pos-signoff-decide", id: x.id, verdict, note,
-      by: pos.me, on: pos.today });
-  };
+  const signOff = (): void => pos.act({ type: "pos-signoff-decide",
+    id: x.id, verdict: "sign-off", by: pos.me, on: pos.today });
+  const declineWith = (reason: string): void => pos.act({ type:
+    "pos-signoff-decide", id: x.id, verdict: "decline", reason, by: pos.me,
+  on: pos.today });
   return (
     <li className={s.row}>
       <div className={s.rowMain}>
@@ -99,23 +94,22 @@ function SignRow(p: { pos: Pos; x: Signoff }) {
           x.requestedBy), day: pos.day(x.requestedOn) })}</span>
         {x.status !== "waiting" && <span className={s.muted}>
           {say(x.status === "signed" ? "so.signedBy" : "so.declinedBy",
-            { who: pos.who(x.by), day: pos.day(x.on) })}
-          {x.note !== "" ? `: ${x.note}` : ""}</span>}
+            { who: pos.who(x.by), day: pos.day(x.on) })}</span>}
+        {x.status === "declined" && <DeclineReason
+          reason={x.note === "" ? null : x.note} className={s.muted ?? ""} />}
       </div>
       {x.status === "waiting" && <div className={s.rowSide}>
-        {why === null ? <>
-          <label className={s.field}>{say("so.note")}
-            <input value={note}
-              onChange={(e) => setNote(e.target.value)} /></label>
-          <div className={s.actions}>
+        {why === null ? <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => decide("sign-off")}>{say("so.sign")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => decide("decline")}>{say("so.decline")}</button>
-          </div></> : <span className={s.muted}>
+              onClick={signOff}>{say("so.sign")}</button>
+            <DeclineControl label={say("so.decline")}
+              className={`${b.btn} ${b.quiet}`}
+              title={say("so.declineTitle")}
+              submitLabel={say("so.declineSubmit")}
+              onDecline={declineWith} />
+          </div> : <span className={s.muted}>
           {say(why === "own-signoff" ? "why.own-signoff"
             : "so.waitingFor")}</span>}
-        <Err text={err} />
       </div>}
     </li>
   );

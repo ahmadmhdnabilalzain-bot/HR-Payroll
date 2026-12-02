@@ -81,8 +81,12 @@ describe("drafts and their sign-off", () => {
     expect(list(bad)[0]!.state).toBe("sent");
     const ok = log(s, { idea: IDEA, kind: "bonus-signoff", ref: "b1" }, GM);
     expect(list(ok)[0]).toMatchObject({ state: "signed", deciderId: GM });
-    const no = log(s, { idea: IDEA, kind: "bonus-decline", ref: "b1" }, GM);
+    const no = log(s, { idea: IDEA, kind: "bonus-decline", ref: "b1",
+      note: "Budget is spent" }, GM);
     expect(list(no)[0]!.state).toBe("declined");
+    expect(list(no)[0]!.declineReason).toBe("Budget is spent");
+    const bare = log(s, { idea: IDEA, kind: "bonus-decline", ref: "b1" }, GM);
+    expect(list(bare)[0]!.state).toBe("sent");
   });
   it("a decision before it was sent counts for nothing", () => {
     let s = draft(start("gm"), HR);

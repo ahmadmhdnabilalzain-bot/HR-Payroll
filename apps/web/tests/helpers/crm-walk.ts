@@ -144,9 +144,9 @@ export function walk(s0: CrmHost, day0 = "2026-10-27"): Walked {
     tpl.quote.tiers));
   expect(q1).toMatchObject({ state: "waiting", needs: tier.role });
   expect(go(as(MGR, s), { type: "crm-quote-decide", id: quoteId,
-    verdict: "sign-off", reason: "", by: ME, on: day }).crm).toBe(s.crm);
+    verdict: "sign-off", by: ME, on: day }).crm).toBe(s.crm);
   s = as(HR, go(as(MGR, s), { type: "crm-quote-decide", id: quoteId,
-    verdict: "sign-off", reason: "", by: SECOND, on: day }));
+    verdict: "sign-off", by: SECOND, on: day }));
   expect(s.crm.quotes.at(-1)).toMatchObject({ state: "signed-off",
     decidedBy: SECOND });
   // 5. Sent (with what the template requires), nudged by ITS rule.

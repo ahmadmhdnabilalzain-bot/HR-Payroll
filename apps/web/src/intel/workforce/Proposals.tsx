@@ -3,6 +3,8 @@ import type { ProposalKind } from "../../demo/intel-state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Money } from "../../ui/Money";
 import { decidesProposals } from "./access";
 import { useMaskText } from "../../ui/mask";
@@ -45,12 +47,16 @@ export function Proposals(p: { kind: ProposalKind }) {
                     status: "signed-off", by: actor },
                   t("swIntelGov.propSignToast"))}>
                   {t("swIntelGov.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => run({ op: "decide", id: x.id,
-                    status: "declined", by: actor },
-                  t("swIntelGov.lawDeclineToast"))}>
-                  {t("swIntelGov.decline")}</button></>)}
+                <DeclineControl label={t("swIntelGov.decline")}
+                  className={`${b.btn} ${b.secondary}`}
+                  title={t("swIntelGov.propDeclineTitle")}
+                  submitLabel={t("swIntelGov.decline")}
+                  onDecline={(reason) => run({ op: "decide", id: x.id,
+                    status: "declined", by: actor, reason },
+                  t("swIntelGov.lawDeclineToast"))} /></>)}
             </span>
+            {x.status === "declined" && (
+              <DeclineReason reason={x.declineReason} />)}
           </li>))}
       </ul>
     </div>

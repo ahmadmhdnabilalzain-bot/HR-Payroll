@@ -42,7 +42,8 @@ export const warnAudit = (): AuditDef => audit<WarnAction>(TYPES,
         ? c.make("people.warning-booked", "people", sub,
           `${c.who} booked disciplinary case ${ref}.`)
         : c.make("people.warning-declined", "people", sub,
-          `${c.who} declined a suggested case, ${ref}.`);
+          `${c.who} declined a suggested case, ${ref}. A reason was ` +
+          "given.");
     }
     const k = c.s.warnCases.find((x) => x.id === a.id);
     if (k === undefined) return null;

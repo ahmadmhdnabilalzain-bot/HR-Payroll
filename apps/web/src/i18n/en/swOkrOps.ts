@@ -357,6 +357,8 @@ export const swOkrOps = {
   opsSwapDecides: "Decides: {name}.",
   opsSwapAgree: "Agree",
   opsSwapDecline: "Decline",
+  opsSwapDeclineTitle: "Decline this shift swap",
+  opsSwapDeclineSubmit: "Decline",
   opsSwapAgreedToast: "Swap agreed. The schedule shows it.",
   opsSwapDeclinedToast: "Swap declined.",
   opsSchedTitle: "Schedules",

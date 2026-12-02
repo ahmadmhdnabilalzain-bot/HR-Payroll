@@ -141,6 +141,8 @@ export interface Visit {
   assignee: string | null;
   by: string;
   at: number;
+  /** The reason the visit was declined with (a decline only). */
+  declineReason?: string;
 }
 
 export interface DeskSettings {

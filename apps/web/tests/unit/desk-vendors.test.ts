@@ -60,8 +60,11 @@ describe("outsourced vendor check", () => {
     expect(of(s, "vnd-guard").proposedTaskId).toBe("task-new-1");
     expect(of(s, "vnd-guard").answer).toBeNull();
     s = log(s, { idea: IDEA, kind: "vendor-answer", ref: "vnd-guard",
+      note: "The hours are not on the timesheet.",
       data: { answer: "declined" } });
     expect(of(s, "vnd-guard").answer).toBe("declined");
+    expect(of(s, "vnd-guard").answerNote).toBe(
+      "The hours are not on the timesheet.");
   });
   it("a figure proposed to finance does not move with later check-ins",
     () => {

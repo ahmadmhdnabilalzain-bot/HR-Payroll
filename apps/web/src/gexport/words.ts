@@ -119,6 +119,8 @@ export const WORDS = {
   "أُرسل للتوقيع. لا يتغير شيء حتى يوقّعه شخص ثانٍ."],
   "a.signOff": ["Sign off", "وقّع"],
   "a.decline": ["Decline", "ارفض"],
+  "a.declineTitle": ["Decline this account change", "رفض تغيير الحساب هذا"],
+  "a.declineSubmit": ["Decline the change", "ارفض التغيير"],
   "a.declineWhy": ["Why it is declined", "سبب الرفض"],
   "a.declineSend": ["Send", "أرسل"],
   "a.signed": ["Signed off. The mapping is in force.",

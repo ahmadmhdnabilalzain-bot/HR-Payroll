@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 
 /**
  * Intelligence features for pay (docs/specs/2026-11-29-intel-pay.md).
@@ -41,8 +42,9 @@ export type IpEvent = Base & (
   | { kind: "setting"; change: IpSettingChange }
   | { kind: "leaver"; employeeId: string; lastDay: string; reason: string }
   | { kind: "earmark"; amount: Fils; asOf: string }
-  | { kind: "earmark-decision"; earmarkSeq: number;
-    verdict: "signed" | "declined" }
+  | { kind: "earmark-decision"; earmarkSeq: number; verdict: "signed" }
+  | { kind: "earmark-decision"; earmarkSeq: number; verdict: "declined";
+    reason: string }
   | { kind: "wps-note"; profileId: string; text: string; source: string;
     check: { type: "iban-bank-id" | "routing-code";
       value: string } | null }
@@ -57,8 +59,9 @@ export type IpEvent = Base & (
   | { kind: "slider"; personId: string; choices: SliderChoices;
     takeFrom: "allowances" | "basic" }
   | { kind: "slider-agree"; sliderSeq: number; agreedOn: string }
-  | { kind: "slider-sign"; sliderSeq: number;
-    verdict: "signed" | "declined" }
+  | { kind: "slider-sign"; sliderSeq: number; verdict: "signed" }
+  | { kind: "slider-sign"; sliderSeq: number; verdict: "declined";
+    reason: string }
   | { kind: "dep-claim"; sponsorId: string; depId: string;
     allowance: "school" | "ticket";
     amount: Fils; note: string }
@@ -89,11 +92,25 @@ export const IP_INITIAL: IpSlice = { ipLog: [], nextIp: 1 };
 /** The seq the next logged event gets (for a toast's undo). */
 export const nextIpSeq = (s: IpSlice): number => s.nextIp;
 
+/**
+ * A decline of an earmark or a compensation proposal is refused without
+ * a valid reason (decline-reason.ts); it is stored trimmed.
+ */
+function declineChecked(e: IpDraftEvent): IpDraftEvent | null {
+  if (e.kind !== "earmark-decision" && e.kind !== "slider-sign") return e;
+  if (e.verdict !== "declined") return e;
+  return isDeclineReason(e.reason)
+    ? { ...e, reason: cleanReason(e.reason) } : null;
+}
+
 export function reduceIp<S extends IpSlice>(s: S, a: IpAction): S {
   switch (a.type) {
-    case "ip-log":
-      return { ...s, ipLog: [...s.ipLog, { ...a.event,
+    case "ip-log": {
+      const event = declineChecked(a.event);
+      if (event === null) return s;
+      return { ...s, ipLog: [...s.ipLog, { ...event,
         seq: s.nextIp } as IpEvent], nextIp: s.nextIp + 1 };
+    }
     case "ip-unlog":
       return s.ipLog.some((e) => e.seq === a.seq)
         ? { ...s, ipLog: s.ipLog.filter((e) => e.seq !== a.seq) } : s;

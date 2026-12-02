@@ -10,6 +10,8 @@
  * and `data` keys in its own folder, and this file is never edited to
  * add one.
  */
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
+
 export type DeskScalar = string | number | boolean;
 
 export interface DeskEntry {
@@ -45,14 +47,32 @@ export const DESK_INITIAL: DeskSlice = { desk: { log: [], next: 1 } };
  * reducer that runs twice (StrictMode) cannot fork the counter. */
 export function reduceDesk<S extends DeskSlice>(s: S, a: DeskAction): S {
   switch (a.type) {
-    case "desk-log": return { ...s, desk: { next: s.desk.next + 1,
-      log: [...s.desk.log, { ...a.entry, seq: s.desk.next }] } };
+    case "desk-log": {
+      const decline = isDeclineEntry(a.entry);
+      if (decline && !isDeclineReason(a.entry.note)) return s;
+      const entry = decline ? { ...a.entry,
+        note: cleanReason(a.entry.note) } : a.entry;
+      return { ...s, desk: { next: s.desk.next + 1,
+        log: [...s.desk.log, { ...entry, seq: s.desk.next }] } };
+    }
     case "desk-unlog": return { ...s, desk: { ...s.desk,
       log: s.desk.log.filter((e) => e.seq !== a.seq) } };
   }
 }
 
 export const isDeskAction = (t: string): boolean => t.startsWith("desk-");
+
+/**
+ * True when an entry declines something: its reason is then its note
+ * (decline-reason.ts), and the log refuses it without one. Named by idea
+ * and kind, so the one rule reaches every desk decline.
+ */
+export function isDeclineEntry(e: Pick<DeskDraft, "idea" | "kind" |
+  "data">): boolean {
+  return (e.idea === "desk-vendors" && e.kind === "vendor-answer" &&
+    e.data["answer"] === "declined") ||
+    (e.idea === "desk-cover" && e.kind === "cover-waive");
+}
 
 /** An idea's entries, oldest first, optionally of one kind. */
 export const entriesOf = (s: DeskSlice, idea: string, kind?: string)

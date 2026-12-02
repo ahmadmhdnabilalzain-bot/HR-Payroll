@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Role } from "../demo/state";
 import {
   type Assignment,
@@ -35,8 +36,9 @@ export type PtermsAction =
     terms: Terms; reason: string; by: string; on: Iso }
   | { type: "pt-terms-signoff"; id: string; by: string; on: Iso;
     role: Role }
+  /** A decline is recorded only with its reason (decline-reason.ts). */
   | { type: "pt-terms-decline"; id: string; by: string; on: Iso;
-    role: Role }
+    role: Role; reason: string }
   | { type: "pt-terms-takeback"; id: string; by: string; on: Iso }
   | { type: "pt-cat-save"; list: Category[]; by: string; on: Iso }
   | { type: "pt-cat-assign"; employeeId: string; categoryId: string;
@@ -54,14 +56,15 @@ export const PT_TYPES: Record<PtermsAction["type"], true> = {
   "pt-cat-undo": true };
 
 const decide = (s: PtermsSlice, id: string, status: "signed" | "declined",
-  by: string, on: Iso, role: Role): PtermsSlice => {
+  by: string, on: Iso, role: Role, why?: string): PtermsSlice => {
   const c = s.ptChanges.find((x) => x.id === id);
   // Only the General manager decides, never the one who proposed, and a
   // decided change stays as it was decided.
   if (c === undefined || c.status !== "proposed" || role !== "gm" ||
     c.proposedBy === by) return s;
   return { ...s, ptChanges: s.ptChanges.map((x) => x.id === id
-    ? { ...x, status, decidedBy: by, decidedOn: on } : x) };
+    ? { ...x, status, decidedBy: by, decidedOn: on,
+      ...(why === undefined ? {} : { declineReason: why }) } : x) };
 };
 
 export function reducePterms<S extends PtermsSlice>(s: S,
@@ -83,7 +86,9 @@ export function reducePterms<S extends PtermsSlice>(s: S,
     case "pt-terms-signoff":
       return { ...s, ...decide(s, a.id, "signed", a.by, a.on, a.role) };
     case "pt-terms-decline":
-      return { ...s, ...decide(s, a.id, "declined", a.by, a.on, a.role) };
+      if (!isDeclineReason(a.reason)) return s;
+      return { ...s, ...decide(s, a.id, "declined", a.by, a.on, a.role,
+        cleanReason(a.reason)) };
     case "pt-terms-takeback": {
       const c = s.ptChanges.find((x) => x.id === a.id);
       if (c === undefined || c.status !== "proposed") return s;

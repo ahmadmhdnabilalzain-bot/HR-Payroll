@@ -72,6 +72,8 @@ export const swFleetIt = {
   fnSignOff: "Sign off",
   fnSignedToast: "Signed off.",
   fnDecline: "Decline",
+  fnDeclineTitle: "Decline this fine request",
+  fnDeclineSubmit: "Decline the request",
   fnDeclinedToast: "Declined.",
   fnYours: "This fine is yours: someone else signs it off.",
   fnDispute: "Dispute this fine",

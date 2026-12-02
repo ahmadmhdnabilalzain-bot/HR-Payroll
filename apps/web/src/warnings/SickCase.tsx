@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isDeclineReason } from "../demo/decline-reason";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
@@ -87,7 +88,7 @@ function FindingForm(p: { c: WarnCase }) {
   const [note, setNote] = useState("");
   const noStatement = p.c.statement === null;
   const noReport = unpaid && !sickMayDecide(p.c, true) && !noStatement;
-  const ok = sickMayDecide(p.c, unpaid) && note.trim() !== "" &&
+  const ok = sickMayDecide(p.c, unpaid) && isDeclineReason(note) &&
     (!unpaid || days.length > 0);
   return (
     <div className={s.block}>

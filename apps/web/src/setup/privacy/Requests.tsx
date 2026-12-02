@@ -2,6 +2,8 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { Status, usePrivacyView, type PrivacyView } from "./common";
@@ -84,9 +86,10 @@ function Decide(p: { v: PrivacyView; id: string; who: string }) {
   const { t } = useLocale();
   const toast = useToast();
   const d = v.state.requestDecisions[p.id];
-  const record = (outcome: RequestOutcome): void => {
+  const record = (outcome: RequestOutcome, reason?: string): void => {
     v.dispatch({ type: "dsr-decide", id: p.id,
-      decision: { outcome, ...v.stamp() } });
+      decision: { outcome, ...v.stamp(), ...(reason === undefined ? {}
+        : { reason }) } });
     toast.show(t("swSetup.reqToast", { outcome: t(OUTCOME[outcome]),
       who: p.who }), () => v.dispatch({ type: "dsr-undo",
       id: p.id }));
@@ -106,9 +109,11 @@ function Decide(p: { v: PrivacyView; id: string; who: string }) {
   if (!v.canEdit) return null;
   return (
     <>
-      <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-        onClick={() => record("declined")}>
-        {t("swSetup.reqDecline")}</button>
+      <DeclineControl label={t("swSetup.reqDecline")}
+        title={t("swSetup.reqDecline")}
+        submitLabel={t("swSetup.reqDecline")}
+        className={`${b.btn} ${b.secondary} ${s.tap}`}
+        onDecline={(why) => record("declined", why)} />
       <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
         onClick={() => record("legal-duty")}>
         {t("swSetup.reqKeepLegal")}</button>
@@ -160,11 +165,14 @@ export function RequestRecord(props: { id: string }) {
           { label: t("swSetup.reqDaysToAnswer"),
             value: t("swSetup.reqDaysValue", { days: v.days }) }]} />) },
       { id: "log", label: t("swSetup.reqTabLog"), render: () => (
-        d === undefined ? <p>{t("swSetup.reqNoDecision")}</p> : (
+        d === undefined ? <p>{t("swSetup.reqNoDecision")}</p> : (<>
           <KeyValues items={[{ label: t("swSetup.shDecision"),
             value: t(OUTCOME[d.outcome]) },
             { label: t("swSetup.reqBy"),
-              value: v.stampText(d) }]} />)) },
+              value: v.stampText(d) }]} />
+          <DeclineReason reason={d.outcome === "declined"
+            ? d.reason ?? null : null} />
+        </>)) },
       ...(erasure && !chain ? [removalTab] : [])]} />
   );
 }

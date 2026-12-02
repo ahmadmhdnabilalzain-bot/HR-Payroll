@@ -143,12 +143,17 @@ describe("a person's terms", () => {
     expect(screen.getByTestId("pt-version-ptc-1").textContent)
       .toContain("Signed off");
   });
-  it("the GM can decline; the terms stay on the file", async () => {
-    page("gm", ["person", jose], { seed: [proposal] });
-    fireEvent.click(await screen.findByRole("button",
-      { name: "Decline" }));
-    expect(screen.getByTestId("probe").textContent).toBe("declined|0|0");
-  });
+  it("the GM can decline with a reason; the terms stay on the file",
+    async () => {
+      page("gm", ["person", jose], { seed: [proposal] });
+      fireEvent.click(await screen.findByRole("button",
+        { name: "Decline" }));
+      fireEvent.change(screen.getByRole("textbox", { name: "Reason" }),
+        { target: { value: "Hours do not fit the rota" } });
+      const submit = screen.getAllByRole("button", { name: "Decline" });
+      fireEvent.click(submit.at(-1)!);
+      expect(screen.getByTestId("probe").textContent).toBe("declined|0|0");
+    });
   it("the explain drawer opens from the terms", async () => {
     page("hr", ["person", jose], { seed: signed });
     fireEvent.click(await screen.findByRole("button",

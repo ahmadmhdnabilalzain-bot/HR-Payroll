@@ -61,6 +61,8 @@ export const W = {
   unsubmit: { en: "Take back from sign-off", ar: "سحب من التوقيع" },
   signOff: { en: "Sign off", ar: "توقيع" },
   decline: { en: "Decline", ar: "رفض" },
+  declineTitle: { en: "Decline this pay proposal",
+    ar: "رفض مقترح الأداء هذا" },
   undecide: { en: "Take back the decision", ar: "تراجع عن القرار" },
   book: { en: "Book as a revision proposal", ar: "حجز كمقترح مراجعة" },
   unbook: { en: "Take back the booking", ar: "تراجع عن الحجز" },

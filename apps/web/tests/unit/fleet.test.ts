@@ -270,9 +270,14 @@ describe("pay by company: a payable that needs a sign-off", () => {
   });
 
   it("lets the GM decline, and HR ask again", () => {
-    let n = log(ask(), "gm", { kind: "sign", fineId: "fine-001",
+    const refused = log(ask(), "gm", { kind: "sign", fineId: "fine-001",
       of: "payable", verdict: "decline" });
+    expect(fine(refused, "fine-001").payable?.state).toBe("waiting");
+    let n = log(ask(), "gm", { kind: "sign", fineId: "fine-001",
+      of: "payable", verdict: "decline", reason: "Not the company's cost" });
     expect(fine(n, "fine-001").payable?.state).toBe("declined");
+    expect(fine(n, "fine-001").payable?.declineReason).toBe(
+      "Not the company's cost");
     expect(fine(n, "fine-001").status).toBe("driver-notified");
     n = ask(n);
     expect(fine(n, "fine-001").payable?.state).toBe("waiting");

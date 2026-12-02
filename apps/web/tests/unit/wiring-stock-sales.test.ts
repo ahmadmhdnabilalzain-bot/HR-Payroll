@@ -38,7 +38,7 @@ function invoice(s: DemoState, n: number, desc: string, qty: number,
   let x = run(s, "hr", save(desc, qty));
   x = run(x, "hr", { type: "sal-inv-submit", id, by: hr, dupReason: "" });
   return sign ? run(x, "gm", { type: "sal-inv-decide", id, verdict:
-    "sign-off", by: gm, on: DAY, reason: "" }) : x;
+    "sign-off", by: gm, on: DAY }) : x;
 }
 
 beforeEach(() => adapter.install());
@@ -57,7 +57,7 @@ describe("ON: sign-off issues stock", () => {
     expect(onHand(s)).toBe(10);
     // a repeat of the same sign-off step is refused by sales: still one
     s = run(s, "gm", { type: "sal-inv-decide", id: "inv-1", verdict:
-      "sign-off", by: gm, on: DAY, reason: "" });
+      "sign-off", by: gm, on: DAY });
     expect(s.stock.moves.filter((m) => m.kind === "out")).toHaveLength(1);
     s = run(s, "gm", { type: "sal-inv-undo", id: "inv-1", by: gm });
     expect(value(s)).toBe(before);

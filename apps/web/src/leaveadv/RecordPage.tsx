@@ -5,6 +5,8 @@ import { whyNotSign, whyNotUndo, CHAINS } from "../payrun/flow/chain";
 import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { stateOf, type LeaveAdvance } from "./model";
@@ -33,7 +35,8 @@ function rowsOf(o: Adv, x: LeaveAdvance): ChainRow[] {
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => o.act({ type: "la-undo", id: x.id, by: o.me })}>
         {say("act.undo")}</button>) : declinedHere ? (
-      <p className={s.muted}>{x.declined?.reason}</p>) : undefined };
+      <DeclineReason reason={x.declined?.reason ?? null}
+        className={s.muted} />) : undefined };
   });
 }
 
@@ -44,7 +47,6 @@ export function AdvRecord(p: { id: string }) {
   const { say, state, me, seat } = o;
   const toast = useToast();
   const x = state.leaveAdv.items.find((y) => y.id === p.id);
-  const [reason, setReason] = useState("");
   const [ref, setRef] = useState("");
   if (x === undefined) {
     return (
@@ -113,15 +115,15 @@ export function AdvRecord(p: { id: string }) {
       </div>
       {mayStep && (
         <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
-            <input value={reason} maxLength={300}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim().length < 3} onClick={() => {
+          <DeclineControl label={say("act.decline")}
+            title={say("act.declineTitle")}
+            submitLabel={say("act.declineSubmit")}
+            className={`${b.btn} ${b.quiet}`}
+            onDecline={(reason) => {
               o.act({ type: "la-decline", id: x.id, by: me,
                 on: o.stamp(), reason });
               toast.show(say("toast.declined"));
-            }}>{say("act.decline")}</button>
+            }} />
         </div>)}
       {st === "waiting" && !mayStep && !own && o.work && why !== null &&
         why !== "done" && <p className={s.muted}>{say(`why.${why}`)}</p>}

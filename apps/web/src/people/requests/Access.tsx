@@ -2,18 +2,25 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import {
   FilterList,
   KeyValues,
   RecordTabs,
-  RowDecision,
 } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
 import { ChainDecision, chainHistory, chainLine, signChain, signsNext }
   from "./chain";
-import { accessIsOpen, accessRows, type AccessRow } from "./model";
+import { RowDeclineDecision } from "./DeclineRow";
+import {
+  accessIsOpen,
+  accessRows,
+  declineWhy,
+  type AccessRow,
+} from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
 import { ACCESS_STATUS, VERB, waitText } from "./words";
@@ -33,14 +40,14 @@ export function AccessQueue() {
       rowHref={(r) => hrefOf("people", "requests", "access", r.id)}
       avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
       rowActions={(r) => r.chain !== null ? <ChainDecision p={p} r={r} /> : (
-        <RowDecision open={accessIsOpen(r)} mine
+        <RowDeclineDecision open={accessIsOpen(r)} mine
           yes={{ label: t("swRequests.accGiveRole"),
             run: () => p.record(r.id, "granted",
               t("swRequests.accGivenMsg", { role: r.roleLabel,
                 name: p.nameOf(r.employeeId) }), r.step) }}
-          no={{ label: t("swRequests.btnDecline"),
-            run: () => p.record(r.id, "declined",
-              t("swRequests.accDeclinedMsg"), r.step) }}
+          declineLabel={t("swRequests.btnDecline")}
+          onDecline={(why) => p.record(r.id, "declined",
+            t("swRequests.accDeclinedMsg"), r.step, why)}
           undo={r.step === null ? undefined
             : () => p.dispatch({ type: "req-undo", id: r.id })} />
       )}
@@ -103,9 +110,11 @@ export function AccessRecord(props: { id: string }) {
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => signChain(p, r, true)}>
         {t("swRequests.btnSign")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => signChain(p, r, false)}>
-        {t("swRequests.btnDecline")}</button>
+      <DeclineControl label={t("swRequests.btnDecline")}
+        title={t("swRequests.btnDecline")}
+        submitLabel={t("swRequests.btnDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => signChain(p, r, false, why)} />
     </>
   ) : undefined) : accessIsOpen(r) ? (
     <>
@@ -113,10 +122,12 @@ export function AccessRecord(props: { id: string }) {
         onClick={() => set("granted", t("swRequests.accGivenMsg",
           { role: r.roleLabel, name: p.nameOf(r.employeeId) }))}>
         {t("swRequests.accGiveTheRole")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => set("declined",
-          t("swRequests.accDeclinedMsg"))}>
-        {t("swRequests.btnDecline")}</button>
+      <DeclineControl label={t("swRequests.btnDecline")}
+        title={t("swRequests.btnDecline")}
+        submitLabel={t("swRequests.btnDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => p.record(r.id, "declined",
+          t("swRequests.accDeclinedMsg"), r.step, why)} />
     </>
   ) : r.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -145,6 +156,8 @@ export function AccessRecord(props: { id: string }) {
               label: t("swRequests.accKvSigning"),
               value: chainLine(p, r.chain) }]),
           ]} />
+          <DeclineReason reason={declineWhy(r.chain === null ? r.step
+            : r.chain.steps.at(-1) ?? null)} />
           <a className={s.link} href={hrefOf("setup", "access", "who")}>
             {t("swRequests.accWhatAllows")}</a>
         </div>) },

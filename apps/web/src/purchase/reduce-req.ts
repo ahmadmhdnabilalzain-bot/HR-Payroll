@@ -1,6 +1,7 @@
 import { signOffRoute } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { mayRaise, seatOfState, signRole } from "./access";
-import { clean, numberOf, reasonOk, swap, withPurchase, type Host }
+import { clean, numberOf, swap, withPurchase, type Host }
   from "./helpers";
 import {
   centreOk,
@@ -38,8 +39,8 @@ export type ReqOnly =
   | { type: "pur-req-delete"; id: string; by: string }
   | { type: "pur-req-submit"; id: string; by: string; on: string }
   | { type: "pur-req-takeback"; id: string; by: string }
-  | { type: "pur-req-decide"; id: string; verdict: Signature["verdict"];
-    reason: string; by: string; on: string }
+  | { type: "pur-req-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "pur-req-undo"; id: string; by: string };
 
 export type ReqAction = ReqOnly | RfqAction;
@@ -133,11 +134,11 @@ export function reduceReq<S extends Host>(s: S, a: ReqAction): S {
     case "pur-req-decide": {
       const step = nextStep(r);
       if (step === null || !maySignReq(r, signRole(seat), a2.by)) return s;
-      if (a2.verdict !== "sign-off" && a2.verdict !== "decline") return s;
-      if (a2.verdict === "decline" && !reasonOk(a2.reason)) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (a2.verdict === "decline" && !isDeclineReason(a2.reason)) return s;
       const signs = [...r.signs, { role: step, by: a2.by, on: a2.on,
-        verdict: a2.verdict, reason: clean(String(a2.reason ?? ""),
-          300) }];
+        verdict: a2.verdict, reason: a2.verdict === "decline"
+          ? cleanReason(a2.reason) : "" }];
       return put((x) => ({ ...x, signs, state: a2.verdict === "decline"
         ? "declined" : signs.length === r.route.length ? "signed-off"
           : "waiting" }));

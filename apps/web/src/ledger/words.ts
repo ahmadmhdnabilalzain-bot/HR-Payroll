@@ -116,6 +116,8 @@ export const WORDS = {
   "draft.reason": ["Reason", "السبب"],
   "draft.sign": ["Sign off", "وقّع"],
   "draft.decline": ["Decline", "ارفض"],
+  "draft.declineTitle": ["Decline this manual journal", "رفض هذا القيد اليدوي"],
+  "draft.declineSubmit": ["Decline the journal", "ارفض القيد"],
   "draft.waitFor": ["Waiting for {name}", "بانتظار {name}"],
   "draft.why": ["Why are you declining?", "لماذا ترفض؟"],
   "draft.send": ["Decline with this reason", "ارفض بهذا السبب"],
@@ -389,6 +391,8 @@ export const WORDS = {
     "إقفاله."],
   "p.signOff": ["Sign off", "وقّع"],
   "p.decline": ["Decline", "ارفض"],
+  "p.declineTitle": ["Decline this period move", "رفض نقل هذه الفترة"],
+  "p.declineSubmit": ["Decline the period move", "ارفض نقل الفترة"],
   "p.declineWhy": ["Why are you declining?", "لماذا ترفض؟"],
   "p.final": ["Closed for good", "مقفل نهائيًا"],
   "block.run-unposted": ["Sign off the pay run first: it posts the " +

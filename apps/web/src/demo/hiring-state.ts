@@ -1,6 +1,7 @@
 import { whyNotExtras, type HireExtras } from "../hirepol/model";
 import type { RequestStatus, Urgency } from "./data/hiring-types";
 import type { MovesSlice, MoveStep } from "./moves-state";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -223,9 +224,18 @@ export function reduceHiring<S extends HiringSlice>(s: S,
       if (!has(s.budgetAsks, a.id)) return s;
       return { ...s, budgetAsks: s.budgetAsks.filter((x) => x.id !== a.id),
         budgetDecisions: without(s.budgetDecisions, a.id) };
-    case "budget-decide":
+    case "budget-decide": {
+      // A decline is recorded only with its reason (decline-reason.ts).
+      const { decision } = a;
+      if (decision.verdict === "declined") {
+        if (!isDeclineReason(decision.note)) return s;
+        return { ...s, budgetDecisions: { ...s.budgetDecisions,
+          [decision.askId]: { ...decision,
+            note: cleanReason(decision.note) } } };
+      }
       return { ...s, budgetDecisions: { ...s.budgetDecisions,
-        [a.decision.askId]: a.decision } };
+        [decision.askId]: decision } };
+    }
     case "budget-undecide":
       if (s.budgetDecisions[a.askId] === undefined) return s;
       return { ...s, budgetDecisions: without(s.budgetDecisions, a.askId) };

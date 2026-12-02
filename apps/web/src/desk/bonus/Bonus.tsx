@@ -7,6 +7,8 @@ import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Money } from "../../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../../ui/mask";
 import { addDaysIso, useDeskLite } from "../ctx";
@@ -181,6 +183,7 @@ function Card(p: { x: Branch; whole: boolean }) {
         ? t("swDesk.bonusMetaDecided", { state: t(STATE_KEY[x.state]),
           day: day(x.decidedOn), name: c.name(x.deciderId) })
         : ""].filter((z) => z !== "").join(" ")}</p>
+      <DeclineReason reason={x.declineReason} className={s.meta} />
       <p><Msg k="swDesk.bonusLine" nodes={{
         pool: <Money value={x.pool} size="sm" />,
         average: <Money value={x.average} size="sm" />,
@@ -218,10 +221,12 @@ function Card(p: { x: Branch; whole: boolean }) {
               onClick={() => act.log({ idea: IDEA, kind: "bonus-signoff",
                 ref: x.ref }, t("swDesk.bonusToastSign"))}>
               {t("swDesk.bonusSignBtn")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => act.log({ idea: IDEA, kind: "bonus-decline",
-                ref: x.ref }, t("swDesk.bonusToastDecline"))}>
-              {t("swDesk.bonusDeclineBtn")}</button>
+            <DeclineControl label={t("swDesk.bonusDeclineBtn")}
+              className={`${b.btn} ${b.secondary}`}
+              title={t("paydecline.deskBonusTitle")}
+              submitLabel={t("paydecline.submit")} onDecline={(reason) =>
+                act.log({ idea: IDEA, kind: "bonus-decline", ref: x.ref,
+                  note: reason }, t("swDesk.bonusToastDecline"))} />
           </>)}
         {x.state === "sent" && !maySign(c, x) && (
           <span className={s.meta}>{t("swDesk.bonusWaitingFor",

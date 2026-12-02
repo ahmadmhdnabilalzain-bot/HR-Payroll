@@ -1,6 +1,7 @@
 import { whyNotSign, whyNotUndo } from "../payrun/flow/chain";
 import { seatOfSession } from "../payrun/flow/model";
 import { clean } from "../payrun/flow/state";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import {
   MAX_REASON,
   blankSigns,
@@ -83,8 +84,10 @@ export function reduceLeaveAdv<S extends Host>(s: S, a: LeaveAdvAction): S {
     case "la-decline": {
       if (mine === undefined || stateOf(mine) !== "waiting") return s;
       const n = mine.signs.findIndex((x) => x === null);
-      const reason = clean(a.reason, MAX_REASON);
-      if (n < 0 || reason.length < 3 || a.by === mine.employeeId ||
+      // The one rule for a decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
+      const reason = cleanReason(a.reason);
+      if (n < 0 || a.by === mine.employeeId ||
         whyNotSign(mine.chain, mine.signs, n, a.by, seat) !== null) {
         return s;
       }

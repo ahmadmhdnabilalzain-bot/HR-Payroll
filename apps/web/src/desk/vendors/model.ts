@@ -43,6 +43,8 @@ export interface Standing {
   /** The task booked for finance, or null: nothing proposed yet. */
   proposedTaskId: string | null;
   answer: Answer | null;
+  /** The reason finance declined with, or "" (a decline only). */
+  answerNote: string;
 }
 
 /** Working days from a first day to a last: not a weekend, not a
@@ -100,7 +102,8 @@ export function standings(c: DeskCtx, s: DeskSlice): Standing[] {
       proposedTaskId: asked === null ? null : String(asked.data["taskId"]),
       answer: ans === null || asked === null || ans.seq < asked.seq
         ? null : (ans.data["answer"] === "declined" ? "declined"
-          : "signed-off") };
+          : "signed-off"),
+      answerNote: ans?.note ?? "" };
   });
 }
 

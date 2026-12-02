@@ -28,7 +28,7 @@ export function otherAudit(a: OtherAction, c: AuditCtx):
       `${who} ${p !== undefined && p.signs.filter((x) => x === null)
         .length === 1 ? "gave the final sign-off to" : "checked"} ${what}.`);
     case "op-decline": return make("pay.other-declined", "pay", subject,
-      `${who} declined ${what} with a reason.`);
+      `${who} declined ${what}. A reason was given.`);
     case "op-undo": return make("pay.other-step-undone", "pay", subject,
       `${who} took back their step on ${what}.`);
     case "op-paid": {

@@ -49,7 +49,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       ? "time.overtime-accepted" : "time.overtime-declined", "time",
     { kind: "approval", id: a.id, label: "Overtime" },
     `${who} ${a.verdict === "accept" ? "accepted" : "declined"} ` +
-      "overtime.");
+      "overtime." + (a.verdict === "decline" ? GIVEN : ""));
     case "request-leave": return make("time.leave-requested", "time",
       emp(a.draft.employeeId), `${nameOf(a.draft.employeeId)} asked ` +
       "for time off.");
@@ -92,6 +92,12 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       `details (${a.field}) so that a replacement can be sent.`);
     case "req-chain-step":
     case "req-chain-undo": return chainStep(a, s, d, make, who);
+    case "paper-decline": return make("people.paper-declined", "people",
+      { kind: "request", id: a.id, label: "Staff request" },
+      `${who} declined a staff request.` + GIVEN);
+    case "req-decline": return make("people.request-declined", "people",
+      { kind: "request", id: a.id, label: "Request" },
+      `${who} declined a request.` + GIVEN);
     case "req-new-undo": {
       const r = s.reqMade.find((x) => x.id === a.id);
       const line = r?.kind === "ticket" ? r.values["line"] : undefined;
@@ -153,7 +159,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       ? "time.swap-accepted" : "time.swap-declined", "time",
     { kind: "swap", id: a.id, label: "Shift swap" }, `${who} ` +
       `${a.verdict.verdict === "accept" ? "accepted" : "declined"} a ` +
-      "shift swap.");
+      "shift swap." + (a.verdict.verdict === "decline" ? GIVEN : ""));
     // Messages: only announcements and their acknowledgements leave a
     // line, and never their words. Private chats leave nothing at all,
     // not even who wrote to whom (privacy by design).
@@ -365,7 +371,7 @@ function hiring(a: HiringAct, s: DemoState, d: DemoData, make: Make,
       return make(`people.budget-${ok ? "signed-off" : "declined"}`,
         "people", bud(a.decision.askId, askTitle(a.decision.askId)),
         `${who} ${ok ? "signed off" : "declined"} a hiring budget change ` +
-        `for ${askTitle(a.decision.askId)}.`);
+        `for ${askTitle(a.decision.askId)}.` + (ok ? "" : GIVEN));
     }
     case "budget-undecide": return make("people.budget-decision-undone",
       "people", bud(a.askId, askTitle(a.askId)), `${who} took back the ` +
@@ -397,7 +403,9 @@ function bonus(a: Extract<Action, { type: `bonus-${string}` }>,
     }
   })();
   return make(`pay.${code}`, "pay", subject,
-    `${who} ${text} the bonus run: ${label}.`);
+    `${who} ${text} the bonus run: ${label}.` +
+    (a.type === "bonus-decide" && a.decision.verdict === "declined"
+      ? GIVEN : ""));
 }
 
 /** Commission statements: one entry per step and per undo. */
@@ -419,7 +427,9 @@ function commission(a: Extract<Action, { type: `commission-${string}` }>,
     }
   })();
   return make(`pay.${code}`, "pay", subject,
-    `${who} ${text} the sales commission statements.`);
+    `${who} ${text} the sales commission statements.` +
+    (a.type === "commission-decide" && a.decision.verdict === "declined"
+      ? GIVEN : ""));
 }
 
 /** A signature on an access request (or one taken back), naming the
@@ -443,7 +453,8 @@ who: string): AuditAddition | null {
   const ok = a.step.status === "signed";
   return make(ok ? "access.request-signed" : "access.request-declined",
     "access", subject, `${who} ${ok ? "signed" : "declined"} ${of} ` +
-    `access request for ${r.roleLabel}${stage} (${at}).`);
+    `access request for ${r.roleLabel}${stage} (${at}).` +
+    (ok ? "" : GIVEN));
 }
 
 const nameOfReq = (d: DemoData, id: string): string =>
@@ -496,8 +507,24 @@ function sessionItem(s: DemoState, id: string): {
   employeeId: grant.employeeId, name: null, label: "Leave grant" };
 }
 
+/** A leave decline says that a reason was given, never what it said. */
+function declinedLeave(id: string, s: DemoState, d: DemoData, make: Make,
+  who: string): AuditAddition {
+  const item = approvalItems(d, s).find((x) => x.id === id);
+  const forId = item?.employeeId ?? item?.makerId;
+  const forName = forId === undefined ? ""
+    : ` for ${d.employee(forId).name.en}`;
+  return make("leave.declined", "time",
+    { kind: "approval", id, label: "Time off request" },
+    `${who} declined time off${forName}. A reason was given.`);
+}
+
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
+  const declined = a.type === "decide" && a.verdict === "decline";
   const hire = s.newHires.find((x) => x.approvalId === a.id);
   if (hire !== undefined) {
     const subject = { kind: "approval", id: a.id,
@@ -510,18 +537,22 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
     const ok = a.verdict === "approve";
     return make(`people.hire-${ok ? "signed-off" : "declined"}`, "people",
       subject, `${who} ${ok ? "signed off" : "declined"} the new ` +
-      `employee record for ${hire.name}.`);
+      `employee record for ${hire.name}.` + (declined ? GIVEN : ""));
   }
   const item: Approval | undefined = approvalItems(d, s)
     .find((x) => x.id === a.id);
+  if (item?.kind === "leave" && declined) {
+    return declinedLeave(a.id, s, d, make, who);
+  }
   if (item !== undefined && isPayApproval(item.id)) {
     const ok = a.type === "decide" && a.verdict === "approve";
     return make(a.type === "undecide" ? "pay.request-decision-undone"
       : ok ? "pay.request-signed-off" : "pay.request-declined", "pay",
     { kind: "approval", id: a.id, label: item.title.en },
     a.type === "undecide" ? `${who} took back the decision on ` +
-      `${item.title.en}.` : `${who} ${ok ? "signed off" : "declined"} ` +
-      `${item.title.en}.`);
+      `${item.title.en}.` : `${who} ` +
+      `${ok ? "signed off" : "declined"} ${item.title.en}.` +
+      (declined ? GIVEN : ""));
   }
   const mine = sessionItem(s, a.id);
   const [code, yes, what, area] = mine?.words ?? (item === undefined
@@ -538,7 +569,7 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   const forName = mine?.name ?? (forId ? d.employee(forId).name.en : null);
   return make(`${code}.${ok ? "signed-off" : "declined"}`, area2, subject,
     `${who} ${ok ? yes : "declined"} ${what}` +
-    (forName ? ` for ${forName}.` : "."));
+    (forName ? ` for ${forName}.` : ".") + (declined ? GIVEN : ""));
 }
 
 function esign(e: Extract<Action, { type: "esign" }>["entry"],
@@ -631,11 +662,12 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
       const verb = { signed: "signed off", returned: "returned",
         declined: "declined", resent: "sent again",
         withdrawn: "withdrew", issued: "issued" }[m.verdict];
+      // A decline says a reason was given; its text is never copied.
+      const said = m.verdict === "declined" ? ". A reason was given"
+        : m.comment === null ? "" : `: ${m.comment}`;
       return make(`people.request-${m.verdict}`, "people",
         subj(m.askId), `${who} ${verb} step ${m.order} of a ` +
-        `request${pay(m.askId)}${markNote(ask(m.askId)?.wf)}${
-          m.comment === null ? ""
-          : `: ${m.comment}`}.`);
+        `request${pay(m.askId)}${markNote(ask(m.askId)?.wf)}${said}.`);
     }
     case "ask-unmark": return make("people.request-step-undone", "people",
       subj(a.askId), `${who} took back the last step on a request.`);

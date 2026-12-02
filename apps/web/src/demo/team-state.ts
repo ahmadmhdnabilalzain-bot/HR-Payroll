@@ -46,7 +46,7 @@ export interface TeamSlice {
 export type TeamAction =
   | { type: "team-probation-send"; draft: ProbationDraft }
   | { type: "team-probation-withdraw"; id: string }
-  | { type: "team-probation-decide"; id: string; byId: string; on: string;
+  | { type: "team-probation-call"; id: string; byId: string; on: string;
     call: ProbationCall }
   | { type: "team-probation-undo"; id: string }
   | { type: "team-remind"; cycleId: string; byId: string; on: string }
@@ -72,7 +72,7 @@ export function reduceTeam<S extends TeamSlice>(s: S, a: TeamAction): S {
       return r === undefined ? s : { ...s, probationRecords: {
         ...s.probationRecords, [a.id]: { ...r, withdrawn: true } } };
     }
-    case "team-probation-decide": {
+    case "team-probation-call": {
       const r = s.probationRecords[a.id];
       return r === undefined ? s : { ...s, probationRecords: {
         ...s.probationRecords, [a.id]: { ...r, verdict: { byId: a.byId,

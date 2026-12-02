@@ -4,6 +4,9 @@ import { catOf } from "./model";
 import type { AssetsAction } from "./state";
 import { assetOf, runOf, world } from "./world";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 /**
  * The audit line for each step in the asset register: who did what to
  * which asset, run or category. It names the asset's tag, the run's
@@ -45,7 +48,8 @@ export function assetsAudit(a: AssetsAction, c: AuditCtx):
     case "fa-run-decide": return make(a.verdict === "sign-off"
       ? "assets.run-signed-off" : "assets.run-declined", "pay", run(a.id),
     `${who} ${a.verdict === "sign-off" ? "signed off and posted"
-      : "declined"} the depreciation run for ${month(a.id)}.`);
+      : "declined"} the depreciation run for ${month(a.id)}.` +
+      (a.verdict === "decline" ? GIVEN : ""));
     case "fa-dispose": return make("assets.asset-disposed", "pay",
       asset(a.id), `${who} recorded the disposal of asset ` +
       `${assetOf(w, a.id)?.tag ?? ""} (${a.method}).`);
@@ -60,7 +64,8 @@ export function assetsAudit(a: AssetsAction, c: AuditCtx):
         : "assets.category-change-declined", "pay",
       cat(ch?.category ?? "computer"), `${who} ${a.verdict === "sign-off"
         ? "signed off" : "declined"} a change to ${ch === undefined ? "a"
-        : catOf(ch.category).en} category setting.`);
+        : catOf(ch.category).en} category setting.` +
+        (a.verdict === "decline" ? GIVEN : ""));
     }
     case "fa-cat-withdraw": {
       const ch = w.changes.find((x) => x.id === a.id);

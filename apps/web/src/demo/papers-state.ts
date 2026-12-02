@@ -1,4 +1,5 @@
 import type { LetterKind } from "./data/papers-types";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -15,6 +16,8 @@ export interface PaperStep {
   role: Role;
   /** ISO date: the demo's today. */
   on: string;
+  /** The reason a decline was given with (a decline only). */
+  reason?: string;
 }
 
 export interface NewRequest {
@@ -47,6 +50,8 @@ export type PapersAction =
   | { type: "paper-step"; id: string; step: PaperStep }
   | { type: "paper-undo"; id: string }
   | { type: "paper-remind"; id: string; by: string; role: Role; on: string }
+  /** A decline is recorded only with its reason (decline-reason.ts). */
+  | { type: "paper-decline"; id: string; step: PaperStep }
   | { type: "request-new"; draft: Omit<NewRequest, "id"> };
 
 export const PAPERS_INITIAL: PapersSlice = { steps: {},
@@ -64,6 +69,10 @@ export function reducePapers<S extends PapersSlice>(s: S, a: PapersAction)
     case "paper-remind":
       return { ...s, letterReminders: [...(s.letterReminders ?? []), {
         id: a.id, by: a.by, role: a.role, on: a.on }] };
+    case "paper-decline":
+      if (!isDeclineReason(a.step.reason)) return s;
+      return { ...s, steps: { ...s.steps, [a.id]: { ...a.step,
+        reason: cleanReason(a.step.reason) } } };
     case "paper-undo": {
       const { [a.id]: _gone, ...rest } = s.steps;
       return { ...s, steps: rest };

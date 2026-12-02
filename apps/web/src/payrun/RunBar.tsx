@@ -124,10 +124,11 @@ export function ApproveAction(p: { go: Go; acked?: boolean }) {
     <>
       <ApproveState go={p.go} acked={p.acked ?? true} ask={() => {
         if (checks.length > 0) setAsk(true);
-        else second.gate(() => decide("approve"));
+        else second.gate(() => decide({ verdict: "approve" }));
       }} anyChecks={checks.length > 0} />
       <SignAnyway open={ask} checks={checks} onClose={() => setAsk(false)}
-        onSign={() => after(() => second.gate(() => decide("approve")))}
+        onSign={() => after(() => second.gate(() =>
+          decide({ verdict: "approve" })))}
         onReview={() => after(() => p.go("fix"))} />
       {second.dialog}
     </>

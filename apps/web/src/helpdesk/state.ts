@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { nextTaskId } from "../demo/tasks-state";
 import type { GrantId } from "../nav/seats";
 import { deskAccess, mayManage, mayOpen, mayWork, seatOfState,
@@ -334,10 +335,14 @@ function visitSet(c: Cx, a: A<"hd-visit-set">): boolean {
   if (v === undefined || !mayWork(c.acc) || !isMinute(a.at) ||
     !["requested", "booked", "done", "declined"].includes(a.state) ||
     (a.state === "booked" && a.assignee === null)) return false;
+  // A decline is recorded only with its reason; another state keeps none.
+  if (a.state === "declined" && !isDeclineReason(a.reason)) return false;
   const t = ticketOf(c.w, v.ticketId);
   if (t === undefined || !mayTouch(c, t)) return false;
-  c.d.visits = put(c.d.visits, { ...v, state: a.state,
-    assignee: a.assignee });
+  const { declineReason: _was, ...rest } = v;
+  c.d.visits = put(c.d.visits, { ...rest, state: a.state,
+    assignee: a.assignee, ...(a.state === "declined" && isDeclineReason(
+      a.reason) ? { declineReason: cleanReason(a.reason) } : {}) });
   sys(c, t, a.by, a.at, `visit-${a.state}`, a.assignee ?? "");
   return true;
 }

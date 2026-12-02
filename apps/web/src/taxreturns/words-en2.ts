@@ -139,6 +139,8 @@ export const EN2: Readonly<Record<string, string>> = {
   "act.undo": "Take back my step",
   "act.decline": "Decline and send back",
   "act.declineWhy": "Why it goes back (the preparer reads this)",
+  "act.declineTitle": "Decline and send this back to the preparer",
+  "act.declineSubmit": "Decline and send back",
   "toast.prepare": "Sent for review.",
   "toast.review": "Reviewed and sent to the General manager.",
   "toast.sign": "Signed off. It is prepared for filing.",

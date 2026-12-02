@@ -1,7 +1,7 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
-import { reasonOk } from "./plan";
 import type { Contracts } from "./useContracts";
 import { contractOf, nextStep, senderOf } from "./world";
 import s from "./contracts.module.css";
@@ -54,7 +54,6 @@ function Act(p: { c: Contracts; id: string }) {
   const { say } = c;
   const toast = useToast();
   const [note, setNote] = useState("");
-  const [why, setWhy] = useState("");
   return (
     <section className={s.metaBox} aria-label={say("step.yourTurn")}>
       <h2 className={s.h2}>{say("step.yourTurn")}</h2>
@@ -67,15 +66,13 @@ function Act(p: { c: Contracts; id: string }) {
             by: c.me, on: c.today }); toast.show(say("step.signedDone"));
           setNote(""); }}>{say("step.signOff")}</button>
       </div>
-      <label className={s.field}>{say("step.declineReason")}
-        <input value={why} onChange={(e) => setWhy(e.target.value)} />
-      </label>
       <div className={s.actions}>
-        <button type="button" className={b.btn} disabled={!reasonOk(why)}
-          onClick={() => { c.act({ type: "con-decline", id: p.id,
+        <DeclineControl label={say("step.decline")}
+          title={say("step.declineTitle")} submitLabel={say("step.decline")}
+          className={`${b.btn}`}
+          onDecline={(why) => { c.act({ type: "con-decline", id: p.id,
             reason: why, by: c.me, on: c.today });
-          toast.show(say("step.declinedDone")); setWhy(""); }}>
-          {say("step.decline")}</button>
+          toast.show(say("step.declinedDone")); }} />
       </div>
     </section>
   );

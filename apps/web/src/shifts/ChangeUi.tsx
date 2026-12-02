@@ -4,6 +4,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import { DeclineReason } from "../ui/decline/DeclineReason";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { StatusPill } from "../ui/templates";
@@ -31,7 +33,6 @@ export function ChangeCard(p: { c: ChangeView; scope: Scope }) {
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
   const me = personFor(d, state.role);
-  const [why, setWhy] = useState("");
   const c = p.c;
   const open = c.decided === null;
   const may = open && mayDecide(d, p.scope, c);
@@ -53,8 +54,8 @@ export function ChangeCard(p: { c: ChangeView; scope: Scope }) {
         <StatusPill tone={open ? "warn" : "ok"}>{word}</StatusPill>
       </div>
       <span className={s.muted}>{c.reason}</span>
-      {c.decided?.verdict === "decline" && <span className={s.muted}>
-        {t("rot.declinedWhy", { why: c.decided.reason })}</span>}
+      <DeclineReason className={s.muted} reason={c.decided?.verdict ===
+        "decline" ? c.decided.reason : null} />
       {chk !== null && (
         <ul className={s.why} aria-label={t("rot.checks")}>
           {chk.blocks.map((x) => <li key={x}>{x}</li>)}
@@ -68,20 +69,18 @@ export function ChangeCard(p: { c: ChangeView; scope: Scope }) {
       {own && <span className={s.muted}>{t("rot.otherSigns")}</span>}
       {may && chk !== null && (
         <>
-          <label className={s.field}><span>{t("rot.declineWhy")}</span>
-            <input value={why} onChange={(e) => setWhy(e.target.value)} />
-          </label>
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={!chk.ok} onClick={() => act(signOffChangeOps(d, v,
                 new Ids(state.shifts.nextN), w(), t, c), changeAudit(d, t,
                 c, "signed-off"), t("rot.toastSigned"))}>
               {t("rot.signOff")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={why.trim() === ""} onClick={() => act(
-                declineChangeOps(d, new Ids(state.shifts.nextN), w(), t, c,
-                  why.trim()), changeAudit(d, t, c, "declined"),
-                t("rot.toastDeclined"))}>{t("rot.decline")}</button>
+            <DeclineControl label={t("rot.decline")}
+              title={t("rot.declineTitle")} submitLabel={t(
+                "rot.declineSubmit")} className={`${b.btn} ${b.quiet}`}
+              onDecline={(reason) => act(declineChangeOps(d, new Ids(
+                state.shifts.nextN), w(), t, c, reason),
+              changeAudit(d, t, c, "declined"), t("rot.toastDeclined"))} />
           </div>
         </>
       )}

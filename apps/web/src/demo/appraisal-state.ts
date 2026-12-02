@@ -5,6 +5,7 @@ import type {
   ApprSelfForm,
   ApprStageId,
 } from "./data/appraisal-rules";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 
 /**
  * Appraisals as people work in them during the demo: the forms, the
@@ -44,7 +45,9 @@ export type ApprDecision = "task" | "declined";
 export interface ApprProposalRec { key: string; decision: ApprDecision;
   byId: string; on: string;
   /** The task made for the sign-off, so an undo can take it back. */
-  taskId?: string }
+  taskId?: string;
+  /** The reason a proposal was declined with (a decline only). */
+  reason?: string }
 
 export interface AppraisalSlice {
   apprSelf: Record<string, ApprSelfEntry>;
@@ -97,6 +100,8 @@ export type AppraisalAction =
   | { type: "appr-weight"; cycleId: string; templateId: string;
     goalsWeight: number }
   | { type: "appr-proposal"; rec: ApprProposalRec }
+  /** A decline is recorded only with its reason (decline-reason.ts). */
+  | { type: "appr-proposal-decline"; rec: ApprProposalRec }
   | { type: "appr-proposal-undo"; key: string }
   | { type: "appr-auto"; on: boolean };
 
@@ -170,6 +175,10 @@ export function reduceAppraisal<S extends AppraisalSlice>(s: S,
         [a.templateId]: a.goalsWeight } } };
     case "appr-proposal": return { ...s, apprProposals: {
       ...s.apprProposals, [a.rec.key]: a.rec } };
+    case "appr-proposal-decline":
+      if (!isDeclineReason(a.rec.reason)) return s;
+      return { ...s, apprProposals: { ...s.apprProposals,
+        [a.rec.key]: { ...a.rec, reason: cleanReason(a.rec.reason) } } };
     case "appr-proposal-undo": return { ...s,
       apprProposals: without(s.apprProposals, a.key) };
     case "appr-auto": return { ...s, apprAuto: a.on };

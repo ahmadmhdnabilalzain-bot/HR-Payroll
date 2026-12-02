@@ -240,6 +240,11 @@ export function accessRows(d: DemoData, s: DemoState): AccessRow[] {
 // Who acted ------------------------------------------------------------
 
 /** A step made by the viewer's role, as the store records it. */
+/** The reason a request was declined with, or null (none, or not declined). */
+export function declineWhy(step: ReqStep | null): string | null {
+  return step?.status === "declined" && step.note !== "" ? step.note : null;
+}
+
 export function stepBy(d: DemoData, s: DemoState, status: string,
   note = ""): ReqStep {
   return { status, by: personFor(d, s.role), role: s.role,

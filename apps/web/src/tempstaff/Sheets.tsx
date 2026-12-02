@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { StatusPill } from "../ui/templates";
 import { addDays, mondayOf, weekDates } from "./dates";
 import { useTemp } from "./ctx";
@@ -20,7 +22,6 @@ const WORD = { submitted: "stWaiting", signed: "stSigned",
 /** Sign off, decline (with a reason) or take a sign-off back. */
 export function SheetActions(p: { sheet: Sheet }) {
   const { tx, state, on, by, dispatch, say } = useTemp();
-  const [reason, setReason] = useState("");
   const sh = p.sheet;
   if (!mayAct(state)) return null;
   if (sh.status === "signed") {
@@ -44,18 +45,16 @@ export function SheetActions(p: { sheet: Sheet }) {
             say("toastSigned");
           }}>{tx("signOff")}</button>
       </div>
-      <form className={s.row} onSubmit={(e) => {
-        e.preventDefault();
-        if (reason.trim() === "") return;
-        dispatch({ type: "tmp-sheet-decline", id: sh.id, reason, on, by });
-        say("toastDeclined");
-        setReason("");
-      }}>
-        <Field id={`dec-${sh.id}`} label={tx("declineReason")}
-          value={reason} onChange={setReason} />
-        <button type="submit" disabled={reason.trim() === ""}
-          className={`${b.btn} ${b.secondary}`}>{tx("decline")}</button>
-      </form>
+      <div className={s.row}>
+        <DeclineControl label={tx("decline")}
+          className={`${b.btn} ${b.secondary}`}
+          title={tx("declineTitle")} submitLabel={tx("declineSubmit")}
+          onDecline={(reason) => {
+            dispatch({ type: "tmp-sheet-decline", id: sh.id, reason, on,
+              by });
+            say("toastDeclined");
+          }} />
+      </div>
     </div>
   );
 }
@@ -173,8 +172,10 @@ export function Sheets() {
                 <span className={s.lineEnd}>{nameOfSite(x.siteId)}</span>
               </div>
               {x.status === "declined" && (
-                <p className={s.note}>{`${tx("declinedBecause")} ${x.reason}`}
-                </p>)}
+                <p className={s.note}>{tx("declinedBecause")}</p>)}
+              {x.status === "declined" && <DeclineReason
+                reason={x.reason === "" ? null : x.reason}
+                className={s.note ?? ""} />}
               <SheetActions sheet={x} />
             </li>))}
         </ul>)}

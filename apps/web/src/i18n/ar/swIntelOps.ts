@@ -19,6 +19,7 @@ export const swIntelOps: ArOf<typeof en> = {
   cmnNoneYet: "لا يوجد بعد.",
   cmnReason: "السبب، عند الرفض",
   cmnDeclined: "مرفوض: {reason}",
+  cmnDeclineTitle: "رفض طلب المراجعة هذا",
   cmnReviewBooked: "حُجزت المراجعة كمهمة.",
   cmnPromptDeclined: "رُفض التنبيه.",
   cmnWhereRead: "أين قرأته",

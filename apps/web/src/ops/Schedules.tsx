@@ -8,6 +8,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
 import { dayText, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { PageHead, StatusPill } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
@@ -94,6 +96,7 @@ function SwapList(p: { swaps: SwapView[] }) {
                 {x.reason || tr("swOkrOps.opsSwapNoReason")}{" "}
                 {tr("swOkrOps.opsSwapDecides",
                   { name: who.name(x.deciderId) })}</span>
+              <DeclineReason reason={x.declineReason} />
             </span>
             <span className={k.rowEnd}>
               <StatusChip tone={KIT[tone]}>{tr(w)}</StatusChip>
@@ -106,13 +109,16 @@ function SwapList(p: { swaps: SwapView[] }) {
                     toast.show(tr("swOkrOps.opsSwapAgreedToast"), () =>
                       dispatch({ type: "swap-undecide", id: x.id }));
                   }}>{tr("swOkrOps.opsSwapAgree")}</button>
-                  <button type="button" className={`${b.btn} ${b.quiet} ` +
-                    s.btn} onClick={() => {
-                    dispatch({ type: "swap-decide", id: x.id, verdict: {
-                      verdict: "decline", by: who.me, on } });
-                    toast.show(tr("swOkrOps.opsSwapDeclinedToast"), () =>
-                      dispatch({ type: "swap-undecide", id: x.id }));
-                  }}>{tr("swOkrOps.opsSwapDecline")}</button>
+                  <DeclineControl label={tr("swOkrOps.opsSwapDecline")}
+                    title={tr("swOkrOps.opsSwapDeclineTitle")}
+                    submitLabel={tr("swOkrOps.opsSwapDeclineSubmit")}
+                    className={`${b.btn} ${b.quiet} ${s.btn}`}
+                    onDecline={(reason) => {
+                      dispatch({ type: "swap-decide", id: x.id, verdict: {
+                        verdict: "decline", by: who.me, on, reason } });
+                      toast.show(tr("swOkrOps.opsSwapDeclinedToast"), () =>
+                        dispatch({ type: "swap-undecide", id: x.id }));
+                    }} />
                 </>
               )}
             </span>

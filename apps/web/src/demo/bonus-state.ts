@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -15,9 +16,9 @@ export interface BonusStamp {
   on: string;
 }
 
-export interface BonusDecision extends BonusStamp {
-  verdict: "signed" | "declined";
-}
+/** A sign-off, or a decline with the reason it is given with. */
+export type BonusDecision = BonusStamp & ({ verdict: "signed" }
+  | { verdict: "declined"; reason: string });
 
 /** The run's figures as they stood when it was prepared. */
 export interface BonusSnapshot {
@@ -91,9 +92,15 @@ export function reduceBonus<S extends BonusSlice>(s: S, a: BonusAction): S {
     case "bonus-unsend":
       return change(s, a.id, (r) => bonusStatus(r) !== "waiting" ? null
         : { ...r, sent: null });
-    case "bonus-decide":
+    case "bonus-decide": {
+      // The one rule for a decline: no valid reason, no decline.
+      const d = a.decision;
+      if (d.verdict === "declined" && !isDeclineReason(d.reason)) return s;
+      const decision: BonusDecision = d.verdict === "declined"
+        ? { ...d, reason: cleanReason(d.reason) } : d;
       return change(s, a.id, (r) => bonusStatus(r) !== "waiting" ? null
-        : { ...r, decision: a.decision });
+        : { ...r, decision });
+    }
     case "bonus-undecide":
       return change(s, a.id, (r) => r.decision === null ? null
         : { ...r, decision: null });

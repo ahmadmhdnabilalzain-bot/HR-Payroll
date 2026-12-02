@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { DEFAULT_VALID_DAYS, minutesOf, type Use } from "./earn";
 
 /**
@@ -141,9 +142,11 @@ export function reduceCompOff<S extends Host>(s: S, a: CompOffAction): S {
         by: a.by, on: a.on, verdict: "signed", reason: "" } })) });
     }
     case "co-decline": {
-      const reason = clean(a.reason);
+      // The one rule for a decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
+      const reason = cleanReason(a.reason);
       if (mine === undefined || stateOf(mine) !== "waiting" ||
-        !maySign(s, mine, a.by) || reason.length < 3) return s;
+        !maySign(s, mine, a.by)) return s;
       return put({ requests: swap(a.id, (r) => ({ ...r, decision: {
         by: a.by, on: a.on, verdict: "declined", reason } })) });
     }

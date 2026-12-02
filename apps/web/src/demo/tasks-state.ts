@@ -11,6 +11,7 @@
  * the list Home's Mark done already writes), so one fact is shown
  * everywhere. Contract: apps/web/DEMO.md, "Shared task list".
  */
+import { cleanReason, isDeclineReason } from "./decline-reason";
 
 /** What a task is about: a goal, a project, a letter, a message... */
 export type TaskLinkType = "goal" | "project" | "letter" | "message" |
@@ -65,11 +66,9 @@ export interface SwapAsk {
   on: string;
 }
 
-export interface SwapVerdict {
-  verdict: "accept" | "decline";
-  by: string;
-  on: string;
-}
+/** A decision on a swap. A decline is recorded only with its reason. */
+export type SwapVerdict = { verdict: "accept"; by: string; on: string }
+  | { verdict: "decline"; by: string; on: string; reason: string };
 
 export interface TasksSlice {
   /** Swaps asked for in the demo, newest first. */
@@ -149,9 +148,16 @@ export function reduceTasks<S extends WithDone>(s: S, a: TasksAction): S {
     case "swap-ask-undo":
       return { ...s, swapsMade: s.swapsMade.filter((x) => x.id !== a.id),
         swapDecided: without(s.swapDecided, a.id) };
-    case "swap-decide":
-      return { ...s, swapDecided: { ...s.swapDecided,
-        [a.id]: a.verdict } };
+    case "swap-decide": {
+      // The one rule for every decline: no valid reason, no decline.
+      const v = a.verdict;
+      if (v.verdict === "accept") {
+        return { ...s, swapDecided: { ...s.swapDecided, [a.id]: v } };
+      }
+      if (!isDeclineReason(v.reason)) return s;
+      return { ...s, swapDecided: { ...s.swapDecided, [a.id]: { ...v,
+        reason: cleanReason(v.reason) } } };
+    }
     case "swap-undecide":
       return { ...s, swapDecided: without(s.swapDecided, a.id) };
   }

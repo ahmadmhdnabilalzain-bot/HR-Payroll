@@ -3,6 +3,9 @@ import type { AuditAddition } from "../demo/audit-state";
 import type { SalesAction } from "./state";
 import { customerOf, invoiceOf, quoteOf, receiptOf, world } from "./world";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 type Subject = AuditAddition["subject"];
 
 /**
@@ -46,7 +49,8 @@ export function salesAudit(a: SalesAction, c: AuditCtx)
     case "sal-quote-decide": return make(a.verdict === "accept"
       ? "sales.quote-accepted" : "sales.quote-declined", "pay", quote(a.id),
     `${who} recorded that the customer ${a.verdict === "accept"
-      ? "accepted" : "declined"} quote ${qn(a.id)}.`);
+      ? "accepted" : "declined"} quote ${qn(a.id)}.` +
+      (a.verdict === "decline" ? GIVEN : ""));
     case "sal-quote-convert": return make("sales.quote-converted", "pay",
       quote(a.id), `${who} turned quote ${qn(a.id)} into a draft sales ` +
       "invoice.");
@@ -65,7 +69,8 @@ export function salesAudit(a: SalesAction, c: AuditCtx)
       ? "sales.invoice-issued" : "sales.invoice-returned", "pay", inv(a.id),
     a.verdict === "sign-off" ? `${who} signed off and issued ` +
       `${invName(a.id)}; it is booked.` : `${who} sent ${invName(a.id)} ` +
-      "back to draft with a reason.");
+      "back to draft with a reason." + (a.verdict === "decline" ? GIVEN
+        : ""));
     case "sal-inv-undo": return make("sales.invoice-issue-undone", "pay",
       inv(a.id), `${who} took back the issue of ${invName(a.id)}.`);
     case "sal-inv-void": return make("sales.invoice-voided", "pay",

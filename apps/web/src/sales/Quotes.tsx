@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { Amt, Back, Err, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -57,12 +58,17 @@ export function QuotePage(p: { sal: Sales; id: string }) {
   const work = mayWork(sal.seat) && mine;
   const c = customerOf(w, q.customerId);
   const inv = q.invoiceId === null ? undefined : invoiceOf(w, q.invoiceId);
-  const decide = (verdict: "accept" | "decline"): void => {
+  const accept = (): void => {
     if (!reasonOk(note)) { setErr(say("qt.errNote")); return; }
     setErr("");
-    sal.act({ type: "sal-quote-decide", id: q.id, verdict, note,
+    sal.act({ type: "sal-quote-decide", id: q.id, verdict: "accept", note,
       by: sal.me, on: sal.today });
-    toast.show(say(verdict === "accept" ? "qt.accepted" : "qt.declined"));
+    toast.show(say("qt.accepted"));
+  };
+  const declineWith = (reason: string): void => {
+    sal.act({ type: "sal-quote-decide", id: q.id, verdict: "decline",
+      reason, by: sal.me, on: sal.today });
+    toast.show(say("qt.declined"));
   };
   const convert = (): void => {
     const id = `inv-${sal.state.sales.next.invoice}`;
@@ -110,9 +116,12 @@ export function QuotePage(p: { sal: Sales; id: string }) {
           <Err text={err} />
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => decide("accept")}>{say("qt.accept")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => decide("decline")}>{say("qt.decline")}</button>
+              onClick={accept}>{say("qt.accept")}</button>
+            <DeclineControl label={say("qt.decline")}
+              className={`${b.btn} ${b.secondary}`}
+              title={say("qt.declineTitle")}
+              submitLabel={say("qt.declineSubmit")}
+              onDecline={declineWith} />
           </div>
         </div>)}
       {work && q.state === "accepted" && q.invoiceId === null && (

@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { LedgerEvent } from "../ledger/state";
 import { maySign, type Seat } from "./access";
 import { docNo, type Invoice, type Quote, type SalesState } from "./model";
@@ -50,12 +51,16 @@ export function reduceDocs(p: SalesState, a: SalesAction, seat: Seat,
     }
     case "sal-quote-decide": {
       const q = p.quotes.find((x) => x.id === a.id);
-      if (q === undefined || q.state !== "sent" || !reasonOk(a.note)) {
-        return p;
-      }
+      if (q === undefined || q.state !== "sent") return p;
+      // An accept keeps its note; a decline needs its reason (decline-
+      // reason.ts): no valid reason, no decline.
+      if (a.verdict === "accept" ? !reasonOk(a.note)
+        : !isDeclineReason(a.reason)) return p;
       return set({ quotes: swap(p.quotes, a.id, (x) => ({ ...x,
         state: a.verdict === "accept" ? "accepted" : "declined",
-        decidedBy: a.by, decidedOn: a.on, note: clean(a.note, 300) })) });
+        decidedBy: a.by, decidedOn: a.on,
+        note: a.verdict === "accept" ? clean(a.note, 300)
+          : cleanReason(a.reason) })) });
     }
     case "sal-quote-convert": {
       const q = p.quotes.find((x) => x.id === a.id);
@@ -136,10 +141,11 @@ function decide(p: SalesState, a: Extract<SalesAction,
   if (i === undefined || i.state !== "waiting" || !maySign(seat) ||
     a.by === i.by || a.by === i.submittedBy) return p;
   if (a.verdict === "decline") {
-    if (!reasonOk(a.reason)) return p;
+    // The one rule for every decline: no valid reason, no decline.
+    if (!isDeclineReason(a.reason)) return p;
     return { ...p, invoices: swap(p.invoices, a.id, (x) => ({ ...x,
       state: "draft", submittedBy: null,
-      returnReason: clean(a.reason, 300) })) };
+      returnReason: cleanReason(a.reason) })) };
   }
   if (whyNotDated(log, i.date) !== null) return p;
   const number = docNo("INV", SEED_INV_NUMBERS + p.next.invNo);

@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../../demo/decline-reason";
 import { seatOfSession } from "../flow/model";
 import { clean } from "../flow/state";
 import type { ChainId } from "../flow/chain";
@@ -39,7 +40,8 @@ export type PayCorrAction =
     signedOff: boolean; fileOut: boolean; known: string[] }
   | { type: "pc-sign"; id: string; by: string; on: string;
     code: boolean; signedOff: boolean; fileOut: boolean }
-  | { type: "pc-decline"; id: string; by: string; on: string }
+  | { type: "pc-decline"; id: string; by: string; on: string;
+    reason: string }
   | { type: "pc-void"; id: string; by: string; on: string };
 
 export const PAYCORR_TYPES = ["pc-create", "pc-sign", "pc-decline",
@@ -77,7 +79,7 @@ export function reducePayCorr<S extends Host>(s: S, a: PayCorrAction): S {
     const c: Correction = { id, run: a.run, status: "draft",
       reason: clean(a.reason, 500), chain: a.chain, signs,
       lines: lines.map((l, i) => ({ ...l, id: `${id}-l${i + 1}` })),
-      decidedBy: null, decidedOn: null, effects: [] };
+      decidedBy: null, decidedOn: null, declineReason: null, effects: [] };
     return swap(s, { items: [c, ...p.items], next: p.next + 1 });
   }
   const c = p.items.find((x) => x.id === a.id);
@@ -99,10 +101,13 @@ export function reducePayCorr<S extends Host>(s: S, a: PayCorrAction): S {
       effects: effectsOf(c) } : {}) };
     return swap(s, { items: put(p.items, next) });
   }
+  // The one rule for a decline: no valid reason, no decline.
+  if (a.type === "pc-decline" && !isDeclineReason(a.reason)) return s;
   const bad = a.type === "pc-decline" ? whyNotDecline(c, { seat })
     : whyNotVoid(c, { person: a.by, seat });
   if (bad !== null) return s;
   return swap(s, { items: put(p.items, { ...c, decidedBy: a.by,
     decidedOn: a.on, status: a.type === "pc-decline" ? "declined"
-      : "void" }) });
+      : "void", declineReason: a.type === "pc-decline"
+      ? cleanReason(a.reason) : c.declineReason }) });
 }

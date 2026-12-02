@@ -1,5 +1,6 @@
 import type { Fils } from "@payroll/engine";
 import type { Role } from "../demo/state";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 
 /**
  * Pay requests and decisions made during the demo (WP6). They live in
@@ -34,12 +35,10 @@ export type PayDraft = Omit<PayRequest, "id" | "approvalId" | "withdrawn">;
 
 export type FineChoice = "bank" | "recover";
 
-export interface FineDecision {
-  choice: FineChoice;
-  /** Employee id of the person who decided. */
-  by: string;
-  on: string;
-}
+/** Who decided, and when. "recover" declines the company paying the
+ * fine, so it is given with its reason (decline-reason.ts). */
+export type FineDecision = { by: string; on: string } & ({ choice: "bank" }
+  | { choice: "recover"; reason: string });
 
 /** Other dues HR adds to a final settlement by hand (notice pay, a
  * deduction agreed, a bonus owed): an amount and its reason. */
@@ -124,9 +123,15 @@ export function reducePay<S extends PaySlice>(s: S, a: PayAction): S {
     case "pay-restore":
       return { ...s, payRequests: s.payRequests.map((r) => r.id === a.id
         ? { ...r, withdrawn: a.type === "pay-withdraw" } : r) };
-    case "fine-decide":
+    case "fine-decide": {
+      // The one rule for a decline: no valid reason, no decline.
+      const d = a.decision;
+      if (d.choice === "recover" && !isDeclineReason(d.reason)) return s;
+      const decision: FineDecision = d.choice === "recover"
+        ? { ...d, reason: cleanReason(d.reason) } : d;
       return { ...s, fineDecisions: { ...s.fineDecisions,
-        [a.id]: a.decision } };
+        [a.id]: decision } };
+    }
     case "fine-undo": {
       const { [a.id]: _gone, ...rest } = s.fineDecisions;
       return { ...s, fineDecisions: rest };

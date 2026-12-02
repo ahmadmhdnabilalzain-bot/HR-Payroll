@@ -1,4 +1,5 @@
 import { mirrorFlags } from "../intel/workforce/flags";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import {
   FLAG_DEFAULTS,
   PROFILE_DEFAULTS,
@@ -49,6 +50,8 @@ export interface Proposal {
   by: string;
   on: string;
   decidedBy: string | null;
+  /** The reason it was declined with (decline-reason.ts), or null. */
+  declineReason: string | null;
 }
 
 export interface IntelState {
@@ -83,8 +86,9 @@ export type IntelOp =
   | { op: "delete"; draftId: string }
   | { op: "proposal"; kind: ProposalKind; title: string; summary: string;
     monthlyFils: bigint; by: string; on: string }
-  | { op: "decide"; id: string; status: "signed-off" | "declined";
-    by: string };
+  | { op: "decide"; id: string; status: "signed-off"; by: string }
+  | { op: "decide"; id: string; status: "declined"; by: string;
+    reason: string };
 
 export type IntelAction = { type: "intel" } & IntelOp;
 
@@ -170,15 +174,19 @@ export function reduceIntel<S extends IntelSlice>(s: S, a: IntelAction): S {
       const p: Proposal = { id: `prop-${String(i.nextProposal)}`,
         kind: a.kind, title: a.title, summary: a.summary,
         monthlyFils: a.monthlyFils, status: "open", by: a.by, on: a.on,
-        decidedBy: null };
+        decidedBy: null, declineReason: null };
       return put(s, { ...i, proposals: [...i.proposals, p],
         nextProposal: i.nextProposal + 1 });
     }
     case "decide": {
       const p = i.proposals.find((x) => x.id === a.id);
       if (p === undefined || p.status !== "open") return s;
+      // A decline is refused without a valid reason; it is stored trimmed.
+      if (a.status === "declined" && !isDeclineReason(a.reason)) return s;
+      const reason = a.status === "declined" ? cleanReason(a.reason) : null;
       return put(s, { ...i, proposals: i.proposals.map((x) => x.id === a.id
-        ? { ...x, status: a.status, decidedBy: a.by } : x) });
+        ? { ...x, status: a.status, decidedBy: a.by, declineReason: reason }
+        : x) });
     }
     default: {
       const next = reduceDraft(i, a);

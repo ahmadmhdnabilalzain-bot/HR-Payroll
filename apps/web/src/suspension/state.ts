@@ -9,6 +9,8 @@
  * default "no change") and is a figure only: it is never applied to a
  * pay run (see effect.ts).
  */
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
+
 export type Category = "investigation" | "conduct" | "safety" | "other";
 export const CATEGORIES: readonly Category[] = ["investigation",
   "conduct", "safety", "other"];
@@ -137,8 +139,8 @@ export function reduceSusp<S extends SuspSlice>(s: S, a: SuspAction): S {
         signedOn: a.on, events: add(c, "signed", a.on, a.by) }) as S;
     case "susp-decline":
       return change(s, a.id, (c) => c.status !== "open" ||
-        blank(a.reason) || a.by === c.employeeId ? null
-        : { ...c, status: "declined", reason: a.reason.trim(),
+        !isDeclineReason(a.reason) || a.by === c.employeeId ? null
+        : { ...c, status: "declined", reason: cleanReason(a.reason),
           events: add(c, "declined", a.on, a.by) }) as S;
     case "susp-takeback":
       return change(s, a.id, (c) => c.status !== "signed" ||

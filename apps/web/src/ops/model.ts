@@ -36,6 +36,8 @@ export interface SwapView extends SwapRow {
   /** Asked in this demo (can be withdrawn while waiting). */
   isNew: boolean;
   decidedBy: string | null;
+  /** Why it was declined, when it was (null otherwise). */
+  declineReason: string | null;
 }
 
 /** Seeded swaps and the ones asked here, with the decisions made. */
@@ -49,7 +51,8 @@ export function swapsOf(t: TimeData, s: Pick<DemoState, "swapsMade" |
     const state: SwapState = d !== undefined ? d.verdict === "accept"
       ? "accepted" : "declined" : x.status;
     return { ...x, state, isNew: x.id.startsWith("sw-new-"),
-      decidedBy: d?.by ?? null };
+      decidedBy: d?.by ?? null,
+      declineReason: d?.verdict === "decline" ? d.reason : null };
   });
 }
 

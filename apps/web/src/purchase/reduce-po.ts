@@ -1,5 +1,6 @@
 import { isValidIsoDate, signOffRoute, type RouteRule } from
   "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { isExpenseAccount } from "../payables/chart";
 import { isFils, type PayablesSlice } from "../payables/model";
 import { world } from "../payables/world";
@@ -66,8 +67,8 @@ export type PoAction =
   | { type: "pur-po-delete"; id: string; by: string }
   | { type: "pur-po-submit"; id: string; by: string; on: string }
   | { type: "pur-po-takeback"; id: string; by: string }
-  | { type: "pur-po-decide"; id: string; verdict: "sign-off" | "decline";
-    reason: string; by: string; on: string }
+  | { type: "pur-po-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "pur-po-undo"; id: string; by: string }
   | { type: "pur-po-send"; id: string; by: string; on: string }
   | { type: "pur-po-unsend"; id: string; by: string }
@@ -326,9 +327,10 @@ export function reducePo<S extends Host>(s: S, a: PoAction): S {
       a.by === o.submittedBy || o.signs.some((x) => x.by === a.by)) {
       return s;
     }
-    if (a.verdict === "decline" && !reasonOk(a.reason)) return s;
+    // The one rule for every decline: no valid reason, no decline.
+    if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
     const sign = { role: step, by: a.by, on: a.on, verdict: a.verdict,
-      reason: clean(a.reason, 300) };
+      reason: a.verdict === "decline" ? cleanReason(a.reason) : "" };
     return put(a.id, (x) => {
       const signs = [...x.signs, sign];
       return { ...x, signs, state: a.verdict === "decline" ? "draft"

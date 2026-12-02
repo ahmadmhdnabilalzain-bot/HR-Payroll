@@ -30,19 +30,21 @@ export function signOffClaimOps(d: DemoData, v: ShiftsView, ids: Ids,
       from: o.date, to: o.date, note: o.reason, by: w.by, on: w.on }) });
   }
   ops.push({ k: "put", f: "openDecided", key: c.id, v: { ...w,
-    employeeId: c.employeeId, verdict: "sign-off" } },
+    employeeId: c.employeeId, verdict: "sign-off", reason: "" } },
   tell(ids, c.employeeId, "Your claim is signed off",
     `${d.shifts.lib.dayWord(o.date)}, ${shiftWord(d, o.shiftId)}.`, w.on),
   ids.op());
   return ops;
 }
 
+/** Decline a claim with its reason (kept on the record and told). */
 export function declineClaimOps(d: DemoData, ids: Ids, w: Doer,
-  o: OpenView, c: ClaimView): Op[] {
+  o: OpenView, c: ClaimView, reason: string): Op[] {
   return [{ k: "put", f: "openDecided", key: c.id, v: { ...w,
-    employeeId: c.employeeId, verdict: "decline" } },
+    employeeId: c.employeeId, verdict: "decline", reason } },
   tell(ids, c.employeeId, "Your claim was declined",
-    `${d.shifts.lib.dayWord(o.date)}, ${shiftWord(d, o.shiftId)}.`, w.on),
+    `${d.shifts.lib.dayWord(o.date)}, ${shiftWord(d, o.shiftId)}. ${reason}`,
+    w.on),
   ids.op()];
 }
 
@@ -57,16 +59,17 @@ export function signOffSwapOps(d: DemoData, v: ShiftsView, ids: Ids,
   return [...editOps(d, v, ids, w, sw.fromId, sw.date, take(b)),
     ...editOps(d, v, ids, w, sw.toId, sw.date, take(a)),
     { k: "put", f: "swapDecided", key: sw.id, v: { ...w,
-      verdict: "sign-off" } },
+      verdict: "sign-off", reason: "" } },
     tell(ids, sw.fromId, "Your swap is signed off", word, w.on),
     tell(ids, sw.toId, "Your swap is signed off", word, w.on), ids.op()];
 }
 
+/** Decline a swap with its reason (kept on the record and told). */
 export function declineSwapOps(d: DemoData, ids: Ids, w: Doer,
-  sw: SwapView): Op[] {
-  const word = `${d.shifts.lib.dayWord(sw.date)}.`;
+  sw: SwapView, reason: string): Op[] {
+  const word = `${d.shifts.lib.dayWord(sw.date)}. ${reason}`;
   return [{ k: "put", f: "swapDecided", key: sw.id, v: { ...w,
-    verdict: "decline" } },
+    verdict: "decline", reason } },
   tell(ids, sw.fromId, "Your swap was declined", word, w.on),
   tell(ids, sw.toId, "Your swap was declined", word, w.on), ids.op()];
 }

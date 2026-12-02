@@ -6,6 +6,7 @@ import type {
   RoleKey,
   ShiftSettings,
 } from "./data/shifts-types";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -64,6 +65,8 @@ export interface Claim {
 export interface OpenVerdict extends Who {
   employeeId: string | null;
   verdict: "sign-off" | "decline";
+  /** Why, in the decider's words (needed to decline; "" to sign off). */
+  reason: string;
 }
 
 export interface SwapReq {
@@ -75,7 +78,11 @@ export interface SwapReq {
   on: string;
 }
 
-export interface SwapVerdict extends Who { verdict: "sign-off" | "decline" }
+export interface SwapVerdict extends Who {
+  verdict: "sign-off" | "decline";
+  /** Why, in the decider's words (needed to decline; "" to sign off). */
+  reason: string;
+}
 
 /** A rotation template the demo made or cloned: a named cycle. */
 export interface RotTpl {
@@ -284,9 +291,30 @@ export function invertOps(s: ShiftsState, ops: readonly Op[]): Op[] {
 
 interface WithShifts extends ShiftsSlice { }
 
+/** The records a decline is kept in (each has a verdict and a reason). */
+const DECLINE_MAPS: readonly string[] = ["changeDecided", "openDecided",
+  "swapDecided"];
+
+/** A decline put with no valid reason refuses the whole action. */
+function isDeclineWithoutReason(o: Op): boolean {
+  if (o.k !== "put" || !DECLINE_MAPS.includes(o.f)) return false;
+  const v = o.v as { verdict?: unknown; reason?: unknown } | null;
+  return v?.verdict === "decline" && !isDeclineReason(v.reason);
+}
+
+/** A decline put with its reason as it is stored (ends trimmed). */
+function cleanDecline(o: Op): Op {
+  if (o.k !== "put" || !DECLINE_MAPS.includes(o.f)) return o;
+  const v = o.v as { verdict?: unknown; reason?: string } | null;
+  if (v?.verdict !== "decline" || typeof v.reason !== "string") return o;
+  return { ...o, v: { ...v, reason: cleanReason(v.reason) } };
+}
+
+/** The one rule for every decline: no valid reason, no decline. */
 export function reduceShifts<S extends WithShifts>(s: S, a: ShiftsAction):
   S {
-  return { ...s, shifts: applyOps(s.shifts, a.ops) };
+  if (a.ops.some(isDeclineWithoutReason)) return s;
+  return { ...s, shifts: applyOps(s.shifts, a.ops.map(cleanDecline)) };
 }
 
 /** The key a published week is stored under. */

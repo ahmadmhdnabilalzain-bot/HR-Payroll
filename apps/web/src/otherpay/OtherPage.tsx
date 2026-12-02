@@ -8,6 +8,9 @@ import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
 import b from "../ui/button.module.css";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { useToast } from "../ui/Toast";
+import { useLocale } from "../i18n/LocaleProvider";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { fils } from "@payroll/engine";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { stateOf, type OtherPayment } from "./model";
@@ -36,7 +39,8 @@ function rowsOf(o: Other, x: OtherPayment): ChainRow[] {
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => o.act({ type: "op-undo", id: x.id, by: o.me })}>
         {say("act.undo")}</button>) : declinedHere ? (
-      <p className={s.muted}>{x.declined?.reason}</p>) : undefined };
+      <DeclineReason reason={x.declined?.reason ?? null}
+        className={s.muted} />) : undefined };
   });
 }
 
@@ -45,8 +49,8 @@ export function OtherPage(p: { o: Other; id: string }) {
   const { o } = p;
   const { say, state, me, seat, lang } = o;
   const toast = useToast();
+  const { t } = useLocale();
   const x = state.otherPay.items.find((y) => y.id === p.id);
-  const [reason, setReason] = useState("");
   const [ref, setRef] = useState("");
   if (x === undefined) {
     return (
@@ -128,15 +132,14 @@ export function OtherPage(p: { o: Other; id: string }) {
       </div>
       {mayStep && (
         <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
-            <input value={reason} maxLength={300}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim().length < 3} onClick={() => {
+          <DeclineControl label={say("act.decline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("paydecline.otherTitle")}
+            submitLabel={t("paydecline.submit")} onDecline={(reason) => {
               o.act({ type: "op-decline", id: x.id, by: me,
                 on: o.stamp(), reason });
               toast.show(say("toast.declined"));
-            }}>{say("act.decline")}</button>
+            }} />
         </div>
       )}
       {why !== null && st === "waiting" && (

@@ -4,11 +4,18 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { Card, SectionHeader } from "../../ui/kit";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
-import { changeIsOpen, changeRows, type ChangeRow } from "./model";
+import {
+  changeIsOpen,
+  changeRows,
+  declineWhy,
+  type ChangeRow,
+} from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
 import { CHANGE_STATUS, VERB, waitText } from "./words";
@@ -91,10 +98,12 @@ export function ChangeRecord(props: { id: string }) {
           onClick={() => set("proof", t("swRequests.chgProofMsg"))}>
           {t("swRequests.chgAskProof")}</button>
       )}
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => set("declined",
-          t("swRequests.chgDeclinedMsg"))}>
-        {t("swRequests.btnDecline")}</button>
+      <DeclineControl label={t("swRequests.btnDecline")}
+        title={t("swRequests.btnDecline")}
+        submitLabel={t("swRequests.btnDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => p.record(r.id, "declined",
+          t("swRequests.chgDeclinedMsg"), r.step, why)} />
     </>
   ) : r.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -132,6 +141,7 @@ export function ChangeRecord(props: { id: string }) {
                 label: t("swRequests.colNote"),
                 value: r.note }]),
             ]} />
+            <DeclineReason reason={declineWhy(r.step)} />
           </Card>
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),

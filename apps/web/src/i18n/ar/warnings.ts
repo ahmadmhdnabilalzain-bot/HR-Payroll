@@ -70,7 +70,7 @@ export const warnings: ArOf<typeof en> = {
   decideTitle: "القرار",
   actionsTitle: "حالة القضية",
   book: "فتح القضية",
-  declineLabel: "سبب الرفض",
+  declineTitle: "ارفض الحالة المقترحة",
   decline: "رفض",
   toastBooked: "فُتحت القضية. يستطيع الموظف الآن كتابة أقواله.",
   toastDeclined: "رُفض الاقتراح وحُفظ في السجل.",

@@ -97,7 +97,7 @@ describe("team actions", () => {
   it("send-decide-undo-and-withdraw", () => {
     let s = reduce(as("hr"), { type: "team-probation-send", draft });
     expect(s.probationRecords["prob-x"]?.verdict).toBeNull();
-    s = reduce(s, { type: "team-probation-decide", id: "prob-x", byId: "b",
+    s = reduce(s, { type: "team-probation-call", id: "prob-x", byId: "b",
       on: "2026-10-27", call: "confirm" });
     expect(s.probationRecords["prob-x"]?.verdict?.call).toBe("confirm");
     s = reduce(s, { type: "team-probation-undo", id: "prob-x" });
@@ -146,7 +146,7 @@ describe("team areas", () => {
       evaluationId: id, employeeId: "e", sentById: "a", checkerId: "b",
       sentOn: "2026-10-27", suggestion: "confirm", note: "",
       scores: { attendance: 3, quality: 3, teamwork: 3, learning: 3 } } });
-    s = reduce(s, { type: "team-probation-decide", id, byId: "b",
+    s = reduce(s, { type: "team-probation-call", id, byId: "b",
       on: "2026-10-27", call: "confirm" });
     const count = AREAS.find((a) => a.id === "people.probation")!.count!;
     expect(count({ data: d, state: s })).toBe(0);

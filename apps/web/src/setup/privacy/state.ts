@@ -6,6 +6,7 @@
  * Nothing is deleted and nothing is sent: a choice changes only what
  * the pages show.
  */
+import { cleanReason, isDeclineReason } from "../../demo/decline-reason";
 export interface PrivacyStamp {
   who: string;
   role: string;
@@ -27,6 +28,8 @@ export type RequestOutcome = "answered" | "legal-duty" | "declined";
 
 export interface RequestDecision extends PrivacyStamp {
   outcome: RequestOutcome;
+  /** Why it was declined: required for a decline, none otherwise. */
+  reason?: string;
 }
 
 export interface PrivacySlice {
@@ -59,9 +62,17 @@ export function reducePrivacy<S extends PrivacySlice>(s: S,
     case "privacy-undo":
       return { ...s, privacyEdits: s.privacyEdits.map((e) =>
         e.id === a.id ? { ...e, undone: true } : e) };
-    case "dsr-decide":
+    case "dsr-decide": {
+      // A decline is recorded only with its reason (decline-reason.ts).
+      const { decision } = a;
+      if (decision.outcome === "declined") {
+        if (!isDeclineReason(decision.reason)) return s;
+        return { ...s, requestDecisions: { ...s.requestDecisions,
+          [a.id]: { ...decision, reason: cleanReason(decision.reason) } } };
+      }
       return { ...s, requestDecisions: { ...s.requestDecisions,
-        [a.id]: a.decision } };
+        [a.id]: decision } };
+    }
     case "dsr-undo": {
       const { [a.id]: _gone, ...rest } = s.requestDecisions;
       return { ...s, requestDecisions: rest };

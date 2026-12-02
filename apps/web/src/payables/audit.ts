@@ -11,6 +11,9 @@ import { batchOf, billOf, supplierOf, world } from "./world";
  * state from before the action, so a step on something that already
  * exists reads its name from the state, and a new one from the action.
  */
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 export function payablesAudit(a: PayablesAction, c: AuditCtx):
   AuditAddition | null {
   const w = world(c.s.payables);
@@ -45,7 +48,7 @@ export function payablesAudit(a: PayablesAction, c: AuditCtx):
         : "pay.acct-change-declined", "pay", sup(ch?.supplierId ?? ""),
       `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} a ` +
         "payment account for " + (supplierOf(w, ch?.supplierId ?? "")?.name ??
-        "a supplier") + ".");
+        "a supplier") + "." + (a.verdict === "decline" ? GIVEN : ""));
     }
     case "pay-acct-undo": {
       const ch = w.changes.find((x) => x.id === a.id);
@@ -70,7 +73,8 @@ export function payablesAudit(a: PayablesAction, c: AuditCtx):
     case "pay-bill-decide": return make(a.verdict === "sign-off"
       ? "pay.bill-signed-off" : "pay.bill-declined", "pay", bill(a.id),
     `${who} ${a.verdict === "sign-off" ? "signed off and booked"
-      : "declined"} bill ${nameOfBill(a.id)}.`);
+      : "declined"} bill ${nameOfBill(a.id)}.` +
+      (a.verdict === "decline" ? GIVEN : ""));
     case "pay-bill-undo": return make("pay.bill-decision-undone", "pay",
       bill(a.id), `${who} took back the decision on bill ` +
       `${nameOfBill(a.id)}.`);
@@ -81,7 +85,8 @@ export function payablesAudit(a: PayablesAction, c: AuditCtx):
     case "pay-batch-decide": return make(a.verdict === "sign-off"
       ? "pay.batch-signed-off" : "pay.batch-declined", "pay", batch(a.id),
     `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} ` +
-      `payment batch ${batchOf(w, a.id)?.ref ?? ""}.`);
+      `payment batch ${batchOf(w, a.id)?.ref ?? ""}.` +
+      (a.verdict === "decline" ? GIVEN : ""));
     case "pay-batch-undo": return make("pay.batch-decision-undone", "pay",
       batch(a.id), `${who} took back the decision on payment batch ` +
       `${batchOf(w, a.id)?.ref ?? ""}.`);

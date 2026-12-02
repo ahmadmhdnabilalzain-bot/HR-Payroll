@@ -24,7 +24,8 @@ export default defineModule({
   slices: () => [
     slice<PapersAction>({ id: "papers", initial: PAPERS_INITIAL,
       types: {
-        "paper-step": true, "paper-undo": true, "request-new": true,
+        "paper-step": true, "paper-decline": true, "paper-undo": true,
+        "request-new": true,
         "paper-remind": true,
       },
       reduce: reducePapers }),

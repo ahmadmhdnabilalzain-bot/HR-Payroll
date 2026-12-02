@@ -4,6 +4,8 @@ import { Closed } from "../intel/workforce/parts";
 import { Nav } from "../intel/workforce/Nav";
 import s from "../intel/workforce/intel.module.css";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { PageHead } from "../ui/templates";
 import { dayText } from "../intel/workforce/dates";
 import { sitesOf, type PersonRec } from "./model";
@@ -147,10 +149,12 @@ function PendingRow(p: { x: Pending }) {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => e.run({ op: "signoff", id: x.id, by: e.actor,
               on: e.asOf }, "toast.signed")}>{e.say("pend.sign")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => e.run({ op: "decline", id: x.id, by: e.actor,
-              on: e.asOf }, "toast.declined")}>{e.say("pend.decline")}
-          </button></>)}
+          <DeclineControl label={e.say("pend.decline")}
+            title={e.say("pend.decline")} submitLabel={e.say("pend.decline")}
+            className={`${b.btn} ${b.secondary}`}
+            onDecline={(why) => e.run({ op: "decline", id: x.id,
+              by: e.actor, on: e.asOf, reason: why }, "toast.declined")} />
+          </>)}
         {mine && e.hr && (<>
           <span className={s.muted}>{e.say("pend.own")}</span>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -178,6 +182,8 @@ function History(p: { items: Pending[] }) {
                 : x.status === "declined" ? e.say("pend.declined",
                   { who: e.nameOf(x.decidedBy ?? "") })
                   : e.say("pend.withdrawn")}</span>
+            <DeclineReason className={s.muted} reason={x.status ===
+              "declined" ? x.declineReason ?? null : null} />
           </li>))}
       </ul>
     </details>

@@ -168,7 +168,7 @@ const GAPS = {
     "people", emp(c, a.draft.employeeId), `${c.who} sent a probation ` +
     `review of ${nm(c, a.draft.employeeId)} for a decision.`),
   "team-probation-withdraw": (a, c) => probation(a.id, "took back", c),
-  "team-probation-decide": (a, c) => c.make("people.probation-decided",
+  "team-probation-call": (a, c) => c.make("people.probation-decided",
     "people", probationSubject(a.id, c), `${c.who} ` +
     `${a.call === "confirm" ? "confirmed" : "extended"} the probation ` +
     `of ${probationName(a.id, c)}.`),
@@ -272,7 +272,8 @@ const GAPS = {
     sub("data-request", a.id, "Data request"), `${c.who} ` +
     `${a.decision.outcome === "answered" ? "answered"
       : a.decision.outcome === "declined" ? "declined"
-        : "closed, for a legal duty,"} a data request.`),
+        : "closed, for a legal duty,"} a data request.` +
+    (a.decision.outcome === "declined" ? " A reason was given." : "")),
   "dsr-undo": (a, c) => c.make("setup.data-request-undone", "setup",
     sub("data-request", a.id, "Data request"),
     `${c.who} took back the decision on a data request.`),

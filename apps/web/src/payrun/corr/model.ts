@@ -67,6 +67,8 @@ export interface Correction {
   signs: (CorrSign | null)[];
   decidedBy: string | null;
   decidedOn: string | null;
+  /** The reason a decline was given with; null for any other close. */
+  declineReason: string | null;
   effects: Effect[];
 }
 

@@ -143,6 +143,7 @@ export const home: ArOf<typeof en> = {
   },
   approve: "توقيع",
   decline: "رفض",
+  declineTitle: "رفض {what}",
   decided: "سُجّل القرار: {title}",
   requested: "طُلب في {date}",
   waitingFor: "بانتظار {name}",

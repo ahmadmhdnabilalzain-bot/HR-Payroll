@@ -528,7 +528,7 @@ describe("audit lines", () => {
       [drafted(), { type: "pur-po-submit", id: "po-1", by: MAKER,
         on: DAY }],
       [submitted(), { type: "pur-po-decide", id: "po-1",
-        verdict: "sign-off", reason: "", by: HEAD, on: DAY }],
+        verdict: "sign-off", by: HEAD, on: DAY }],
       [signedOff(), { type: "pur-po-send", id: "po-1", by: MAKER,
         on: DAY }],
       [sent(), { type: "pur-po-revise", id: "po-1", reason: "Price",

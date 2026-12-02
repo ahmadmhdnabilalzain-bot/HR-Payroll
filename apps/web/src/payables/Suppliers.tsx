@@ -4,6 +4,8 @@ import { cleanIban, ibanValid, maskIbanTail, sampleIban }
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { buttonClass } from "../ui/Button";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -190,11 +192,17 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
     setIban(""); setInst(""); setWhy("");
     toast.show(say("sup.changeSent"));
   };
-  const decide = (id: string, verdict: "sign-off" | "decline"): void => {
-    pay.act({ type: "pay-acct-decide", id, verdict, by: pay.me,
+  const undo = (id: string): void => pay.act({ type: "pay-acct-undo", id,
+    by: pay.me });
+  const signOff = (id: string): void => {
+    pay.act({ type: "pay-acct-decide", id, verdict: "sign-off", by: pay.me,
       on: pay.today });
-    toast.show(say(verdict === "sign-off" ? "sup.signed" : "sup.declined"),
-      () => pay.act({ type: "pay-acct-undo", id, by: pay.me }));
+    toast.show(say("sup.signed"), () => undo(id));
+  };
+  const declineWith = (id: string, reason: string): void => {
+    pay.act({ type: "pay-acct-decide", id, verdict: "decline", by: pay.me,
+      on: pay.today, reason });
+    toast.show(say("sup.declined"), () => undo(id));
   };
   const saveEdit = (): void => {
     if (f.name.trim() === "" || (f.trn !== "" && !/^\d{15}$/.test(f.trn))) {
@@ -259,11 +267,13 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
           {work && wait.by !== pay.me && (
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide(wait.id, "sign-off")}>
+                onClick={() => signOff(wait.id)}>
                 {say("act.signOff")}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => decide(wait.id, "decline")}>
-                {say("act.decline")}</button>
+              <DeclineControl label={say("act.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                title={say("sup.declineTitle")}
+                submitLabel={say("sup.declineSubmit")}
+                onDecline={(reason) => declineWith(wait.id, reason)} />
             </div>)}
           {wait.by === pay.me && <p className={s.muted}>
             {say("sup.notYours")}</p>}
@@ -306,6 +316,8 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
                 {say(c.state === "signed-off" ? "sup.decidedYes"
                   : "sup.decidedNo", { name: pay.who(c.decidedBy),
                   day: pay.day(c.decidedOn) })}</span>}
+              {c.declineReason !== "" && <DeclineReason
+                reason={c.declineReason} />}
             </div>
             <Status state={c.state} word={say(c.state === "waiting"
               ? "st.waiting" : c.state === "signed-off" ? "st.signedOff"

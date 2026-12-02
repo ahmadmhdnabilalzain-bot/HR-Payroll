@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { LedgerEvent } from "../ledger/state";
 import type { GrantId } from "../nav/seats";
 import {
@@ -59,9 +60,8 @@ export type PosAction =
   | ({ type: "pos-return" } & ReturnIn)
   | { type: "pos-signoff-ask"; kind: "line" | "sale"; pct: number;
     subject: string; by: string; on: string }
-  | { type: "pos-signoff-decide"; id: string;
-    verdict: "sign-off" | "decline"; note: string; by: string;
-    on: string }
+  | { type: "pos-signoff-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "pos-offline"; offline: boolean; by: string; day: string }
   | { type: "pos-sync"; by: string; on: string };
 
@@ -158,10 +158,12 @@ export function reducePos<S extends Host>(s: S, a: PosAction): S {
       if (whySignoff(w, ctx, a.id, a.by) !== null || !maySignOff(seat)) {
         return s;
       }
-      if (a.verdict === "decline" && !reasonOk(a.note)) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
       return set({ ...p, signoffs: p.signoffs.map((x) => x.id === a.id
         ? { ...x, status: a.verdict === "sign-off" ? "signed"
-          : "declined", by: a.by, on: a.on, note: clean(a.note, 300) }
+          : "declined", by: a.by, on: a.on,
+          note: a.verdict === "decline" ? cleanReason(a.reason) : "" }
         : x) });
     }
     case "pos-offline": {

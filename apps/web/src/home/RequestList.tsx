@@ -18,6 +18,7 @@ import { useToast } from "../ui/Toast";
 import type { ReactNode } from "react";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { lengthHalves } from "../timeoff/draft";
+import { DeclineLeave } from "../timeoff/DeclineLeave";
 import s from "./Self.module.css";
 
 const STATE: Record<RequestRow["state"], MessageKey> = {
@@ -63,11 +64,11 @@ export function RequestList(p: { title: string; rows: RequestRow[];
             const type = types.find((x) => x.id === r.leaveTypeId);
             const decide = r.state === "waiting" && r.approverId === me &&
               r.approvalId !== null;
-            const verdict = (v: "approve" | "decline") => (): void => {
+            const book = (): void => {
               dispatch({ type: "decide", id: r.approvalId ?? "",
-                verdict: v });
-              toast.show(t(v === "approve" ? "timeoff.bookedToast"
-                : "timeoff.declinedToast", { name: nameOf(r.employeeId) }),
+                verdict: "approve" });
+              toast.show(t("timeoff.bookedToast",
+                { name: nameOf(r.employeeId) }),
               () => dispatch({ type: "undecide", id: r.approvalId ?? "" }));
             };
             return (
@@ -89,6 +90,11 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                         dayVars(lengthHalves(type.rule, r), lang))
                       : t("timeoff.workingDays", dayVars(r.halves, lang))}
                   </span>
+                  {r.declineReason !== null && (
+                    <span className={s.meta} data-decline-reason="">
+                      {t("timeoff.reasonShown",
+                        { reason: r.declineReason })}</span>
+                  )}
                   {decide && <ReportsToLine id={r.employeeId}
                     links={false} />}
                   {decide && overlap(r) !== "" && (
@@ -98,11 +104,11 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                 </div>
                 {decide ? (
                   <div className={s.rowActions}>
-                    <button type="button" className={`${b.btn}
-                      ${b.secondary}`} onClick={verdict("decline")}>
-                      {t("timeoff.decline")}</button>
+                    <DeclineLeave approvalId={r.approvalId ?? ""}
+                      name={nameOf(r.employeeId)}
+                      className={`${b.btn} ${b.secondary}`} />
                     <button type="button" className={`${b.btn} ${b.primary}`}
-                      onClick={verdict("approve")}>
+                      onClick={book}>
                       {t("timeoff.approve")}</button>
                   </div>
                 ) : (

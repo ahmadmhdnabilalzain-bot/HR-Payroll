@@ -3,6 +3,9 @@ import type { DemoData } from "./data/types";
 import type { ProAction, ProCase } from "./pro-state";
 import type { DemoState } from "./state";
 
+/** The line's words when a decline was given a reason (never the text). */
+const GIVEN = " A reason was given.";
+
 type Make = (action: string, area: AuditAddition["area"],
   subject: AuditAddition["subject"], summary: string) => AuditAddition;
 
@@ -54,7 +57,8 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
       return r === undefined ? null : on(r.caseId, a.answer.outcome ===
         "sent" ? "request-sent" : "request-declined", (c) =>
         `${who} ${a.answer.outcome === "sent" ? "sent what was asked"
-          : "declined a request"} on ${c.ref}.`);
+          : "declined a request"} on ${c.ref}.` +
+        (a.answer.outcome === "declined" ? GIVEN : ""));
     }
     case "pro-unanswer": {
       const r = s.proRequests.find((x) => x.id === a.requestId);
@@ -68,7 +72,8 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
       return q === undefined ? null : on(q.caseId, a.decision.outcome ===
         "signed-off" ? "quote-signed-off" : "quote-declined", (c) =>
         `${who} ${a.decision.outcome === "signed-off" ? "signed off"
-          : "declined"} the ${q.kind} on ${c.ref}.`);
+          : "declined"} the ${q.kind} on ${c.ref}.` +
+        (a.decision.outcome === "declined" ? GIVEN : ""));
     }
     case "pro-undecide": {
       const q = s.proQuotes.find((x) => x.id === a.quoteId);
@@ -90,7 +95,8 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
       return q === undefined ? null : on(q.caseId, a.decision.outcome ===
         "signed-off" ? "finance-accepted" : "finance-declined", (c) =>
         `${who} ${a.decision.outcome === "signed-off" ? "accepted for " +
-          "Finance" : "declined for Finance"} the quotation on ${c.ref}.`,
+          "Finance" : "declined for Finance"} the quotation on ${c.ref}.` +
+        (a.decision.outcome === "declined" ? GIVEN : ""),
       "pay");
     }
     case "pro-fin-undecide": {

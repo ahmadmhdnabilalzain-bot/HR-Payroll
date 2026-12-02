@@ -2,12 +2,15 @@ import { Suspense, useState } from "react";
 import type { DayRow } from "../../demo/data/time-types";
 import type { TimeFix } from "../../demo/more-state";
 import { useDemo } from "../../demo/state";
+import { reasonOf } from "../../demo/decline-reason";
 import { personFor } from "../../demo/time-off";
 import { fill, X } from "../../home/extra/words";
 import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Card as KitCard, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
@@ -56,11 +59,17 @@ function Card() {
     l.date === d.date)?.minutes ?? 0;
   const pending = (d: DayRow): boolean => mine.some((f) =>
     f.date === d.date && nowOf(f) === "waiting");
-  const decide = (f: TimeFix, v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: f.approvalId, verdict: v });
-    toast.show(`${v === "approve" ? C.agreed : C.declined}: ${
-      nameOf(f.employeeId)}, ${dayText(f.date, "en")}`, () => dispatch(
-      { type: "undecide", id: f.approvalId }));
+  const agree = (f: TimeFix): void => {
+    dispatch({ type: "decide", id: f.approvalId, verdict: "approve" });
+    toast.show(`${C.agreed}: ${nameOf(f.employeeId)}, ${dayText(f.date,
+      "en")}`, () => dispatch({ type: "undecide", id: f.approvalId }));
+  };
+  // A decline is given with its reason, from the sheet.
+  const decline = (f: TimeFix) => (reason: string): void => {
+    dispatch({ type: "decide", id: f.approvalId, verdict: "decline",
+      reason });
+    toast.show(`${C.declined}: ${nameOf(f.employeeId)}, ${dayText(f.date,
+      "en")}`, () => dispatch({ type: "undecide", id: f.approvalId }));
   };
   const takeBack = (f: TimeFix): void => {
     dispatch({ type: "more-fix-withdraw", id: f.id });
@@ -129,6 +138,8 @@ function Card() {
               <span className={s.lineMain}>
                 <span>{dayText(f.date, "en")}: {partText(f)}</span>
                 <small>{f.reason}</small>
+                <DeclineReason reason={reasonOf(state.declineReasons,
+                  f.approvalId)} />
                 <Status tone={nowOf(f) === "agreed" ? "ok"
                   : nowOf(f) === "waiting" ? "warn" : "plain"}>
                   {wordOf(f)}</Status>
@@ -151,6 +162,8 @@ function Card() {
                   <span>{nameOf(f.employeeId)}, {dayText(f.date, "en")}:
                     {" "}{partText(f)}</span>
                   <small>{f.reason}</small>
+                  <DeclineReason reason={reasonOf(state.declineReasons,
+                    f.approvalId)} />
                   <Status tone={nowOf(f) === "agreed" ? "ok"
                     : nowOf(f) === "waiting" ? "warn" : "plain"}>
                     {nowOf(f) === "waiting" ? C.waitingYou
@@ -162,13 +175,14 @@ function Card() {
                     <button type="button"
                       className={`${b.btn} ${b.secondary} ${s.tall}`}
                       aria-label={`${C.agree}: ${nameOf(f.employeeId)}`}
-                      onClick={() => decide(f, "approve")}>{C.agree}
+                      onClick={() => agree(f)}>{C.agree}
                     </button>
-                    <button type="button"
+                    <DeclineControl label={C.decline}
+                      title={fill(C.declineTitle, { name: nameOf(
+                        f.employeeId) })}
+                      submitLabel={C.declineSubmit}
                       className={`${b.btn} ${b.quiet} ${s.tall}`}
-                      aria-label={`${C.decline}: ${nameOf(f.employeeId)}`}
-                      onClick={() => decide(f, "decline")}>{C.decline}
-                    </button>
+                      onDecline={decline(f)} />
                   </span>) : (
                   <button type="button"
                     className={`${b.btn} ${b.quiet} ${s.tall}`}

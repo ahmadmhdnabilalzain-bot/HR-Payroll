@@ -23,10 +23,12 @@ import {
   PageFoot,
   PageHead,
   RecordTabs,
-  RowDecision,
   type FormValues,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
+import { RowDeclineDecision } from "../RowDeclineDecision";
 import { SendNotice } from "../notice/SendNotice";
 import { BONUS_WORD, BonusState } from "./bonus-parts";
 import { PayoutMeter } from "./Meters";
@@ -55,18 +57,25 @@ function RowAct(p: { r: BonusRun }) {
         }}>{t("payfx.bonusSend")}</button>
     );
   }
-  const decide = (verdict: "signed" | "declined") => (): void => {
+  const sign = (): void => {
     dispatch({ type: "bonus-decide", id: p.r.id,
-      decision: { ...stamp, verdict } });
-    toast.show(t(verdict === "signed" ? "swPay.partsSignedOff"
-      : "swPay.partsDeclined"), () =>
+      decision: { ...stamp, verdict: "signed" } });
+    toast.show(t("swPay.partsSignedOff"), () =>
+      dispatch({ type: "bonus-undecide", id: p.r.id }));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "bonus-decide", id: p.r.id,
+      decision: { ...stamp, verdict: "declined", reason } });
+    toast.show(t("swPay.partsDeclined"), () =>
       dispatch({ type: "bonus-undecide", id: p.r.id }));
   };
   return (
-    <RowDecision open={st === "waiting"} mine={state.role === "gm"}
+    <RowDeclineDecision open={st === "waiting"} mine={state.role === "gm"}
       waitingFor={data.employee(mc.checkerId).name.en}
-      yes={{ label: t("payfx.bonusSignOff"), run: decide("signed") }}
-      no={{ label: t("payfx.bonusDecline"), run: decide("declined") }}
+      yes={{ label: t("payfx.bonusSignOff"), run: sign }}
+      decline={{ label: t("payfx.bonusDecline"),
+        submit: t("paydecline.submit"), title: t("paydecline.bonusTitle"),
+        onDecline: decline }}
       undo={state.role === "gm" ? () => dispatch({ type: "bonus-undecide",
         id: p.r.id }) : undefined} />
   );
@@ -215,12 +224,17 @@ function Run(p: { run: BonusRun }) {
     undo(t("swPay.bonSent", { who: mc.checker }), () =>
       dispatch({ type: "bonus-unsend", id: r.id }));
   };
-  const decide = (verdict: "signed" | "declined"): void => {
+  const sign = (): void => {
     dispatch({ type: "bonus-decide", id: r.id,
-      decision: { ...stamp, verdict } });
-    undo(t(verdict === "signed" ? "swPay.bonToastSigned"
-      : "swPay.bonToastDeclined"),
-    () => dispatch({ type: "bonus-undecide", id: r.id }));
+      decision: { ...stamp, verdict: "signed" } });
+    undo(t("swPay.bonToastSigned"),
+      () => dispatch({ type: "bonus-undecide", id: r.id }));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "bonus-decide", id: r.id,
+      decision: { ...stamp, verdict: "declined", reason } });
+    undo(t("swPay.bonToastDeclined"),
+      () => dispatch({ type: "bonus-undecide", id: r.id }));
   };
   const isHr = state.role === "hr";
   const isGm = state.role === "gm";
@@ -240,11 +254,12 @@ function Run(p: { run: BonusRun }) {
       {st === "waiting" && isGm && (
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("signed")}>
+            onClick={sign}>
             {t("swPay.partsSignOff")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => decide("declined")}>
-            {t("swPay.partsDecline")}</button>
+          <DeclineControl label={t("swPay.partsDecline")}
+            className={`${b.btn} ${b.secondary}`}
+            title={t("paydecline.bonusTitle")}
+            submitLabel={t("paydecline.submit")} onDecline={decline} />
         </>
       )}
       {st === "waiting" && isHr && (
@@ -289,6 +304,8 @@ function Run(p: { run: BonusRun }) {
       : st === "signed" ? t("swPay.bonNextSigned",
         { date: v.bonus.payDateText })
         : t("swPay.bonNextDeclined");
+  const reason = r.decision?.verdict === "declined"
+    ? r.decision.reason : null;
   const history = [
     { when: formatDate(r.created.on, lang), what: t("swPay.bonHistPrepared",
       { name: name(r.created.by) }) },
@@ -350,7 +367,9 @@ function Run(p: { run: BonusRun }) {
             <Money value={r.totals.net} size="lg" /></Explainable>) }]),
         { label: t("swPay.runPeople"), value: String(r.totals.count) },
       ]}
-      next={next} actions={actions} history={history}
+      next={next} history={history}
+      actions={<>{actions}<DeclineReason reason={reason}
+        className={s.muted} /></>}
       tabs={[
         { id: "people", label: t("swPay.bonPeopleN", { count: rows.length }),
           render: () => people },

@@ -352,6 +352,8 @@ export const swOkrOps: ArOf<typeof en> = {
   opsSwapDecides: "القرار لـ{name}.",
   opsSwapAgree: "اتفاق",
   opsSwapDecline: "رفض",
+  opsSwapDeclineTitle: "رفض تبديل الوردية هذا",
+  opsSwapDeclineSubmit: "رفض",
   opsSwapAgreedToast: "تم الاتفاق على التبديل. يظهر في الجدول.",
   opsSwapDeclinedToast: "تم رفض التبديل.",
   opsSchedTitle: "الجداول",

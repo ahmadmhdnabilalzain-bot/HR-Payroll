@@ -208,7 +208,8 @@ describe("days below the standard", () => {
     expect(flagNotes(d, { ...s, role: "employee" })).toEqual([]);
     const hr = personFor(d, "hr");
     const no = run(s, { type: "hrf-short-decide", employeeId: jose,
-      date: TODAY, status: "not-justified", by: hr, on: TODAY, role: "hr" });
+      date: TODAY, status: "not-justified", reason: "Bus had no shuttle",
+      by: hr, on: TODAY, role: "hr" });
     // Not justified: still flagged, no longer asked of HR.
     expect(flagsOf(personFlags(d, no), jose).map((f) => f.kind))
       .toContain("below-standard");
@@ -216,7 +217,8 @@ describe("days below the standard", () => {
     expect(flagNotes(d, { ...no, role: "employee" }).map((n) => n.id))
       .toEqual([`short-answer:${shortItemId(jose, TODAY)}:${jose}`]);
     const ok = run(s, { type: "hrf-short-decide", employeeId: jose,
-      date: TODAY, status: "justified", by: hr, on: TODAY, role: "hr" });
+      date: TODAY, status: "justified", reason: "", by: hr, on: TODAY,
+      role: "hr" });
     expect(flagsOf(personFlags(d, ok), jose).map((f) => f.kind))
       .not.toContain("below-standard");
     expect(shortDaysOf(d, ok).get(jose)).toBeUndefined();

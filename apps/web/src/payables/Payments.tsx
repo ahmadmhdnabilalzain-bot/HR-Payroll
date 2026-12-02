@@ -2,6 +2,8 @@ import { useState } from "react";
 import { maskIbanTail } from "../demo/data/governance";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, Status, Tabs } from "./Bits";
@@ -110,7 +112,6 @@ export function BatchPage(p: { pay: Pay; id: string }) {
   const { pay } = p;
   const { say, w, rec } = pay;
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const [date, setDate] = useState(pay.today);
   const [text, setText] = useState("");
   const [amt, setAmt] = useState("");
@@ -124,11 +125,17 @@ export function BatchPage(p: { pay: Pay; id: string }) {
   const sign = maySign(pay.seat) && batch.by !== pay.me;
   const stop = stoppedBy(w, batch);
   const confirmed = confirmedBatch(rec, batch.id);
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    pay.act({ type: "pay-batch-decide", id: batch.id, verdict, by: pay.me,
-      on: pay.today, reason });
-    toast.show(say(verdict === "sign-off" ? "pay.signed" : "pay.declined"),
-      () => pay.act({ type: "pay-batch-undo", id: batch.id, by: pay.me }));
+  const undo = (): void => pay.act({ type: "pay-batch-undo", id: batch.id,
+    by: pay.me });
+  const signOff = (): void => {
+    pay.act({ type: "pay-batch-decide", id: batch.id, verdict: "sign-off",
+      by: pay.me, on: pay.today });
+    toast.show(say("pay.signed"), undo);
+  };
+  const declineWith = (reason: string): void => {
+    pay.act({ type: "pay-batch-decide", id: batch.id, verdict: "decline",
+      by: pay.me, on: pay.today, reason });
+    toast.show(say("pay.declined"), undo);
   };
   const add = (): void => {
     const n = tryAmt(amt);
@@ -160,8 +167,8 @@ export function BatchPage(p: { pay: Pay; id: string }) {
           {" "}{pay.day(batch.on)}</li>
         {batch.decidedBy !== null && <li><strong>{say("bill.decidedBy")}
         </strong>{pay.who(batch.decidedBy)}, {pay.day(batch.decidedOn)}</li>}
-        {batch.decideReason !== "" && <li><strong>{say("bill.reason")}
-        </strong>{batch.decideReason}</li>}
+        {batch.decideReason !== "" && <li><DeclineReason
+          reason={batch.decideReason} /></li>}
         {batch.paidBy !== null && <li><strong>{say("pay.paidBy")}</strong>
           {pay.who(batch.paidBy)}, {pay.day(batch.paidOn)}</li>}
       </ul>
@@ -200,17 +207,15 @@ export function BatchPage(p: { pay: Pay; id: string }) {
             pay.who(batch.by) })}</p>
           {sign && (
             <>
-              <label className={s.field}>{say("bill.declineWhy")}
-                <input value={reason} onChange={(e) =>
-                  setReason(e.target.value)} /></label>
               <div className={s.actions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  disabled={stop !== null} onClick={() => decide("sign-off")}>
+                  disabled={stop !== null} onClick={signOff}>
                   {say("act.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  disabled={reason.trim().length < 3}
-                  onClick={() => decide("decline")}>{say("act.decline")}
-                </button>
+                <DeclineControl label={say("act.decline")}
+                  className={`${b.btn} ${b.quiet}`}
+                  title={say("pay.declineTitle")}
+                  submitLabel={say("pay.declineSubmit")}
+                  onDecline={declineWith} />
               </div>
             </>)}
           {batch.by === pay.me && <p className={s.muted}>

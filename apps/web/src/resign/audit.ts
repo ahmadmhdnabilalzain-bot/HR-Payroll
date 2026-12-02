@@ -4,6 +4,9 @@ import type { DemoState } from "../demo/state";
 import { dayLong, rowsOf, type Row } from "./model";
 import type { ResignAction } from "./state";
 
+/** The line's words when a decline was given a reason (never the text). */
+const GIVEN = " A reason was given.";
+
 type Make = (action: string, area: AuditAddition["area"],
   subject: AuditAddition["subject"], summary: string) => AuditAddition;
 
@@ -46,7 +49,7 @@ export function resignAudit(a: ResignAction, s: DemoState, d: DemoData,
     case "withdrawn": return make("people.resignation-withdrawn", "people",
       subject(r), `${r.name} withdrew the resignation.`);
     case "declined": return make("people.resignation-declined", "people",
-      subject(r), `${who} declined the resignation of ${r.name}.`);
+      subject(r), `${who} declined the resignation of ${r.name}.${GIVEN}`);
     case "signed": return step?.order === r.chain.length
       ? make("people.resignation-accepted", "people", subject(r),
         `${who} accepted the resignation of ${r.name}. The last ` +

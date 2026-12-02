@@ -45,20 +45,37 @@ export function mayDecide(d: DemoData, role: Role, a: Approval): boolean {
   return a.checkerId === me && a.makerId !== me;
 }
 
+/**
+ * A decision as a screen makes it: a sign-off, or a decline with the
+ * reason it is given with (decline-reason.ts). A decline has no other
+ * form, so no decline reaches the store without its reason.
+ */
+export type Decision = { verdict: "approve" }
+  | { verdict: "decline"; reason: string };
+
 /** The store action that records a decision (and the one to undo). */
 export function decideAction(d: DemoData, role: Role, a: Approval,
-  verdict: Verdict): Action {
+  decision: Decision): Action {
   if (a.id.startsWith(BONUS_AP)) {
-    return bonusDecideAction(d, role, a.id, verdict);
+    return bonusDecideAction(d, role, a.id, decision);
   }
   if (a.kind === "access") {
-    return { type: "req-chain-step", id: a.id, step: { status: verdict ===
-      "approve" ? "signed" : "declined", by: personFor(d, role), role,
-    on: d.requests.asOf, note: "" } };
+    return { type: "req-chain-step", id: a.id, step: { status: decision
+      .verdict === "approve" ? "signed" : "declined", by: personFor(d, role),
+    role, on: d.requests.asOf,
+    note: decision.verdict === "decline" ? decision.reason : "" } };
   }
-  return a.kind === "overtime" ? { type: "time-decide", id: a.id,
-    verdict: verdict === "approve" ? "accept" : "decline",
-    by: personFor(d, role) } : { type: "decide", id: a.id, verdict };
+  if (a.kind === "overtime") {
+    const by = personFor(d, role);
+    return decision.verdict === "approve"
+      ? { type: "time-decide", id: a.id, verdict: "accept", by }
+      : { type: "time-decide", id: a.id, verdict: "decline", by,
+        reason: decision.reason };
+  }
+  return decision.verdict === "approve"
+    ? { type: "decide", id: a.id, verdict: "approve" }
+    : { type: "decide", id: a.id, verdict: "decline",
+      reason: decision.reason };
 }
 
 export function undoAction(a: Approval): Action {

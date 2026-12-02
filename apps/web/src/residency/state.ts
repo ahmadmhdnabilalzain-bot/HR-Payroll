@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { clean } from "../payrun/flow/state";
 import { seatOfSession } from "../payrun/flow/model";
 import {
@@ -22,7 +23,7 @@ export type ResidencyAction =
   | { type: "res-propose"; value: ResidencyValue; note: string; by: string;
     on: string }
   | { type: "res-book"; by: string; on: string }
-  | { type: "res-decline"; by: string; on: string }
+  | { type: "res-decline"; by: string; on: string; reason: string }
   | { type: "res-withdraw"; by: string; on: string };
 
 export const RESIDENCY_ACTIONS = ["res-set", "res-propose", "res-book",
@@ -36,10 +37,12 @@ const same = (r: Residency, value: ResidencyValue, note: string): boolean =>
 
 function add<S extends Host>(s: S, p: Partial<Residency>, kind:
   ResidencyKind, value: ResidencyValue, note: string, by: string,
-  on: string): S {
+  on: string, reason?: string): S {
   const r = s.residency;
-  return { ...s, residency: { ...r, ...p, history: [...r.history,
-    { seq: r.seq, kind, value, note, by, on }], seq: r.seq + 1 } };
+  const line = reason === undefined ? { seq: r.seq, kind, value, note, by,
+    on } : { seq: r.seq, kind, value, note, by, on, reason };
+  return { ...s, residency: { ...r, ...p, history: [...r.history, line],
+    seq: r.seq + 1 } };
 }
 
 export function reduceResidency<S extends Host>(s: S, a: ResidencyAction)
@@ -74,9 +77,9 @@ export function reduceResidency<S extends Host>(s: S, a: ResidencyAction)
     }
     case "res-decline": {
       const p = r.pending;
-      if (seat !== "gm" || p === null) return s;
+      if (seat !== "gm" || p === null || !isDeclineReason(a.reason)) return s;
       return add(s, { pending: null }, "declined", p.value, p.note, a.by,
-        a.on);
+        a.on, cleanReason(a.reason));
     }
     case "res-withdraw": {
       const p = r.pending;

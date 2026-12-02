@@ -49,6 +49,8 @@ export const F = {
     taken: "Grant taken back",
     signedToast: "Grant signed off for {name}",
     declinedToast: "Grant declined for {name}",
+    declineTitle: "Decline the grant for {name}",
+    declineSubmit: "Decline",
     comp: "Comp-off days",
   },
   report: {

@@ -2,12 +2,15 @@ import { mayDecide } from "../demo/approvals";
 import { hrefOf } from "../demo/route";
 import { canSeePay } from "../demo/time-off";
 import type { ClaimRow, CrewRequest } from "../demo/data/time-types";
+import type { TimeDecision } from "../demo/time-state";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import { dayText, type Tone } from "../people/words";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import {
   FilterList,
@@ -24,22 +27,47 @@ import { hm } from "./words";
 
 const NOTE = "swShifts.otNote" as const;
 
-/** Accept, Decline and Undo for one item, with who and a plain result. */
+/** Accept, Decline and Undo for one item, with who and a plain result.
+ * A decline is given with its reason (the sheet asks for it). */
 function useDecide(id: string, text: string) {
   const { t } = useLocale();
   const { state, dispatch } = useDemo();
   const who = useWho();
   const toast = useToast();
   const made = state.timeDecided[id];
-  const put = (verdict: "accept" | "decline") => (): void => {
-    dispatch({ type: "time-decide", id, verdict, by: who.me });
-    const claim = text === "The claim";
-    toast.show(t(`timeoff.${verdict === "accept" ? "accepted" : "declined"}`
-      + (claim ? "Claim" : "Request") as "timeoff.acceptedClaim"),
-    () => dispatch({ type: "time-undo", id }));
+  const claim = text === "The claim";
+  const shown = (verdict: "accepted" | "declined") => t(
+    `timeoff.${verdict}${claim ? "Claim" : "Request"}` as
+    "timeoff.acceptedClaim");
+  const accept = (): void => {
+    dispatch({ type: "time-decide", id, verdict: "accept", by: who.me });
+    toast.show(shown("accepted"), () => dispatch({ type: "time-undo", id }));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "time-decide", id, verdict: "decline", by: who.me,
+      reason });
+    toast.show(shown("declined"), () => dispatch({ type: "time-undo", id }));
   };
   const undo = (): void => dispatch({ type: "time-undo", id });
-  return { made, put, undo, who };
+  return { made, accept, decline, undo, who };
+}
+
+/** The reason a claim or request was declined with, or null. */
+const reasonOf = (m: TimeDecision | undefined): string | null =>
+  m?.verdict === "decline" ? m.reason : null;
+
+/** The Decline sheet for one item, with the page's own verb. */
+function DeclineFor(q: { text: string; className: string;
+  onDecline(reason: string): void }) {
+  const { t } = useLocale();
+  const claim = q.text === "The claim";
+  return (
+    <DeclineControl label={t("swShifts.otDecline")}
+      title={t(claim ? "swShifts.otDeclineTitle"
+        : "swShifts.otDeclineCrewTitle")}
+      submitLabel={t("swShifts.otDeclineSubmit")} className={q.className}
+      onDecline={q.onDecline} />
+  );
 }
 
 function Buttons(q: { id: string; text: string; phase: Phase;
@@ -50,11 +78,10 @@ function Buttons(q: { id: string; text: string; phase: Phase;
   if (q.phase === "waiting" && q.allowed) {
     return (
       <span className={s.inline}>
-        <button type="button" className={`${b.btn} ${b.secondary} `
-          + s.rowBtn} onClick={d.put("decline")}>{t(
-          "swShifts.otDecline")}</button>
+        <DeclineFor text={q.text} onDecline={d.decline}
+          className={`${b.btn} ${b.secondary} ${s.rowBtn}`} />
         <button type="button" className={`${b.btn} ${fill} `
-          + s.rowBtn} onClick={d.put("accept")}>{t(
+          + s.rowBtn} onClick={d.accept}>{t(
           "swShifts.otAccept")}</button>
       </span>
     );
@@ -68,16 +95,27 @@ function Buttons(q: { id: string; text: string; phase: Phase;
   return null;
 }
 
-/** The decision on a claim's row: the same rule as its record. */
+/** The decision on a claim's row: the same rule as its record. The
+ * Decline sheet takes the place of the one-click button. */
 function RowButtons(q: { id: string; text: string; phase: Phase;
   allowed: boolean; decider: string }) {
   const { t } = useLocale();
   const d = useDecide(q.id, q.text);
+  if (q.phase === "waiting" && q.allowed) {
+    return (
+      <span className={s.inline}>
+        <DeclineFor text={q.text} onDecline={d.decline}
+          className={`${b.btn} ${b.secondary} ${s.rowBtn}`} />
+        <button type="button" className={`${b.btn} ${b.secondary} `
+          + s.rowBtn} onClick={d.accept}>{t(
+          "swShifts.otAccept")}</button>
+      </span>
+    );
+  }
   return (
     <RowDecision open={q.phase === "waiting"} mine={q.allowed}
       waitingFor={d.who.name(q.decider)}
-      yes={{ label: t("swShifts.otAccept"), run: d.put("accept") }}
-      no={{ label: t("swShifts.otDecline"), run: d.put("decline") }}
+      yes={{ label: t("swShifts.otAccept"), run: d.accept }}
       undo={d.made !== undefined && q.allowed ? d.undo : undefined} />
   );
 }
@@ -208,6 +246,7 @@ export function OvertimeRecord(q: { id: string }) {
               label: tr("swShifts.otDecision"),
               value: decidedLine(made, who, dayText(t.asOf, who.lang)) }]),
           ]} />
+          <DeclineReason reason={reasonOf(made)} className={s.note} />
           <p className={s.note}>{tr(NOTE)}</p>
         </>) },
       { id: "month", label: tr("swShifts.otTabTheirs"), render: () => (
@@ -315,6 +354,7 @@ export function CrewRecord(q: { id: string }) {
                 value: decidedLine(made, who, dayText(t.asOf,
                   who.lang)) }]),
             ]} />
+            <DeclineReason reason={reasonOf(made)} className={s.note} />
             <p className={s.note}>{tr(NOTE)}</p>
           </>) },
         { id: "people", label: tr("swShifts.otColPeople"), render: () => (

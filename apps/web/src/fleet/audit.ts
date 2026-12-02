@@ -70,7 +70,8 @@ export function fleetAudit(a: FleetAction, s: DemoState, d: DemoData,
       ? "time.fleet-signed-off" : "time.fleet-declined", "time",
     fine(e.fineId), `${who} ${e.verdict === "sign" ? "signed off"
       : "declined"} the ${e.of === "payable" ? "payment by the company"
-      : "recovery proposal"} for a fine.`);
+      : "recovery proposal"} for a fine.` +
+      (e.verdict === "decline" ? " A reason was given." : ""));
     case "recovered": return make("time.fleet-recovered", "time",
       fine(e.fineId), `${who} recorded the fine as recovered.`);
     case "dispute": return make("time.fleet-disputed", "time",

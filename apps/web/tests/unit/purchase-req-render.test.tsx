@@ -25,7 +25,7 @@ const SEED: [Role, PurchaseAction][] = [
       account: "6110", itemId: null }] }, by: "emp-028", on: DAY }],
   ["hr", { type: "pur-req-submit", id: "req-3", by: "emp-028", on: DAY }],
   ["manager", { type: "pur-req-decide", id: "req-3", verdict: "sign-off",
-    reason: "", by: "emp-001", on: DAY }],
+    by: "emp-001", on: DAY }],
   ["hr", { type: "pur-req-save", req: { id: "", title: "Desks",
     costCentre: "CC-110", neededBy: "2026-12-20", note: "",
     lines: [{ description: "Desk", qtyMilli: 2000, estUnitFils: 0,

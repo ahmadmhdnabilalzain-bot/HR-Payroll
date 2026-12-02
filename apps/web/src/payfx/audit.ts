@@ -48,7 +48,7 @@ export function payAudit(a: Action, c: AuditCtx): AuditAddition | null {
       return c.make("pay.fine-decided", "pay", { kind: "fine", id: a.id,
         label: "Traffic fine" }, a.decision.choice === "recover"
         ? `${c.who} chose to recover a traffic fine from the employee; ` +
-          "it is taken in the next pay run."
+          "it is taken in the next pay run. A reason was given."
         : `${c.who} chose that the company pays a traffic fine.`);
     case "fine-undo":
       return c.make("pay.fine-decision-undone", "pay", { kind: "fine",

@@ -67,10 +67,12 @@ describe("bonus run: create, review, sign off", () => {
       const id = s.bonusRuns[0]!.id;
       s = run(s, { type: "bonus-send", id, stamp });
       s = run(s, { type: "bonus-decide", id, decision: { ...stamp,
-        verdict: "declined" } });
+        verdict: "declined", reason: "Targets were not met" } });
       const text = s.auditAdded.map((e) => `${e.action} ${e.summary}`)
         .join("\n");
       expect(text).toMatch(/bonus-declined/);
+      expect(text).toMatch(/A reason was given\./);
+      expect(text).not.toMatch(/Targets were not met/);
       expect(text).not.toMatch(/approv|AED|\d{3}/i);
     });
 });
@@ -102,7 +104,7 @@ describe("commission statements", () => {
       prepared: stamp, totals: t });
     expect(commissionStatus(s.commissionMonths[m])).toBe("waiting");
     s = run(s, { type: "commission-decide", month: m, decision: { ...stamp,
-      role: "gm", verdict: "declined" } });
+      role: "gm", verdict: "declined", reason: "Targets were not met" } });
     expect(commissionStatus(s.commissionMonths[m])).toBe("declined");
     s = run(s, { type: "commission-prepare", month: m, prepared: stamp,
       totals: t });

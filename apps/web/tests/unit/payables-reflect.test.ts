@@ -119,7 +119,7 @@ describe("a bill travels from entry to the account statement", () => {
     expect(mine(w.s, "it", /^pay-/)).toEqual({ notes: [], tasks: [] });
     expect(waitingCount(d, as("hr", w.s))).toBe(4);
     w = go(w, "gm", { type: "pay-bill-decide", id: "bill-1", verdict:
-      "sign-off", by: gm, on, reason: "" });
+      "sign-off", by: gm, on });
     expect(world(w.s.payables).bills.at(-1)?.state).toBe("booked");
     expect(mine(w.s, "hr", /^pay-bill-done/).notes).toHaveLength(1);
     const ev = ledgerEvents(w.s.payables).find((e) =>
@@ -134,7 +134,7 @@ describe("a bill travels from entry to the account statement", () => {
       by: hr, on });
     expect(mine(w.s, "gm", /^pay-batch-/).tasks).toHaveLength(1);
     w = go(w, "gm", { type: "pay-batch-decide", id: "batch-1", verdict:
-      "sign-off", by: gm, on, reason: "" });
+      "sign-off", by: gm, on });
     w = go(w, "hr", { type: "pay-batch-paid", id: "batch-1", by: hr, on });
     expect(world(w.s.payables).bills.at(-1)?.state).toBe("paid");
     expect(ledgerEvents(w.s.payables).filter((e) =>
@@ -197,7 +197,7 @@ describe("a bill travels from entry to the account statement", () => {
     u = go(u, "hr", { type: "pay-bill-submit", id: "bill-1", by: hr,
       dupReason: "" });
     u = go(u, "gm", { type: "pay-bill-decide", id: "bill-1", verdict:
-      "sign-off", by: gm, on, reason: "" });
+      "sign-off", by: gm, on });
     const n = (x: Walk): number => ledgerEvents(x.s.payables)
       .filter((e) => e.kind === "bill-booked").length;
     expect(n(u)).toBe(5);

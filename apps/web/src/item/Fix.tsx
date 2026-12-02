@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { decideAction, mayDecide, undoAction, verdictOf }
   from "../demo/approvals";
 import type { GovStatus } from "../demo/data/expiry-types";
-import { useDemo, type Verdict } from "../demo/state";
+import { reasonOf } from "../demo/decline-reason";
+import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { ui } from "../kernel/ui";
@@ -13,6 +14,8 @@ import { useSaveIban } from "../home/useSaveIban";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
 import { RowDecision } from "../ui/templates/RowDecision";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import type { Fix, ItemModel } from "./types";
@@ -104,26 +107,43 @@ function TapFix(p: { f: Extract<Fix, { kind: "tap" }> }) {
 function DecideFix(p: { f: Extract<Fix, { kind: "decide" }> }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const a = p.f.approval;
   const v = verdictOf(state, a);
   const mine = !state.readOnly && mayDecide(data, state.role, a);
   const made = personFor(data, state.role) === a.checkerId;
-  const decide = (verdict: Verdict) => (): void => {
-    dispatch(decideAction(data, state.role, a, verdict));
+  const notify = (verdict: "approve" | "decline"): void => {
     toast.show(verdict === "approve" ? t("swMisc.itemSignedOff")
       : t("swMisc.itemDeclined"),
       () => dispatch(undoAction(a)));
   };
+  const approve = (): void => {
+    dispatch(decideAction(data, state.role, a, { verdict: "approve" }));
+    notify("approve");
+  };
+  // A decline asks why first (DeclineControl); the reason is kept.
+  const declineWith = (reason: string): void => {
+    dispatch(decideAction(data, state.role, a, { verdict: "decline",
+      reason }));
+    notify("decline");
+  };
   return (
     <div className={s.row}>
+      {v === undefined && mine && (
+        <DeclineControl label={t("swMisc.itemDecline")}
+          className={`${b.btn} ${b.secondary}`}
+          title={t("swMisc.itemDeclineTitle", { title: a.title[lang] })}
+          submitLabel={t("swMisc.itemDecline")} onDecline={declineWith} />
+      )}
       <RowDecision open={v === undefined} mine={mine}
         waitingFor={nameOf(data, a.checkerId)}
         yes={{ label: a.kind === "leave" ? t("swMisc.itemBook")
           : t("swMisc.itemSignOff"),
-          run: decide("approve") }}
-        no={{ label: t("swMisc.itemDecline"), run: decide("decline") }}
+          run: approve }}
         undo={made ? () => dispatch(undoAction(a)) : undefined} />
+      {v === "decline" && (
+        <DeclineReason reason={reasonOf(state.declineReasons, a.id)} />
+      )}
     </div>
   );
 }

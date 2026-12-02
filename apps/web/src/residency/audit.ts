@@ -27,7 +27,8 @@ export function residencyAudit(a: ResidencyAction, c: AuditCtx)
         `${p === null ? "" : `: ${p.value}`}.`);
     case "res-decline":
       return make("setup.residency-declined", "setup", subject,
-        `${who} declined the proposed data residency change.`);
+        `${who} declined the proposed data residency change. A reason ` +
+        "was given.");
     case "res-withdraw":
       return make("setup.residency-withdrawn", "setup", subject,
         `${who} withdrew the proposed data residency change.`);

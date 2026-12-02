@@ -35,7 +35,8 @@ export const ptermsAudit = (): AuditDef => audit<PtermsAction>(PT_TYPES,
         `${c.who} signed off the terms change ${of(a.id)}.`);
       case "pt-terms-decline": return c.make("people.terms-declined",
         "people", subject(a.id),
-        `${c.who} declined the terms change ${of(a.id)}.`);
+        `${c.who} declined the terms change ${of(a.id)}. A reason was ` +
+        "given.");
       case "pt-terms-takeback": return c.make("people.terms-taken-back",
         "people", subject(a.id),
         `${c.who} took back the terms change ${of(a.id)}.`);

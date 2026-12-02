@@ -152,6 +152,7 @@ export const EN = {
   "step.signedDone": "Signed off.",
   "step.declineReason": "Reason for declining",
   "step.decline": "Decline", "step.declinedDone": "Declined.",
+  "step.declineTitle": "Decline this step, with a reason",
   "step.reopen": "Reopen as a draft",
   "step.separate": "The person who sent this contract for review " +
     "cannot sign it off (a setting in Contract reminders).",

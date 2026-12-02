@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { whereOf } from "./where";
@@ -28,7 +30,6 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
   const { pay } = p;
   const { say, w, state } = pay;
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const [dupWhy, setDupWhy] = useState("");
   const bill = billOf(w, p.id);
   if (bill === undefined) {
@@ -62,11 +63,17 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
     toast.show(say("bill.sent"), () => pay.act({ type: "pay-bill-takeback",
       id: bill.id, by: pay.me }));
   };
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    pay.act({ type: "pay-bill-decide", id: bill.id, verdict, by: pay.me,
-      on: pay.today, reason });
-    toast.show(say(verdict === "sign-off" ? "bill.signed" : "bill.declined"),
-      () => pay.act({ type: "pay-bill-undo", id: bill.id, by: pay.me }));
+  const undo = (): void => pay.act({ type: "pay-bill-undo", id: bill.id,
+    by: pay.me });
+  const signOff = (): void => {
+    pay.act({ type: "pay-bill-decide", id: bill.id, verdict: "sign-off",
+      by: pay.me, on: pay.today });
+    toast.show(say("bill.signed"), undo);
+  };
+  const declineWith = (reason: string): void => {
+    pay.act({ type: "pay-bill-decide", id: bill.id, verdict: "decline",
+      by: pay.me, on: pay.today, reason });
+    toast.show(say("bill.declined"), undo);
   };
   const canSend = work && mine && bill.state === "draft" &&
     bill.by === pay.me;
@@ -93,8 +100,8 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
           {say("bill.fromReading")}</span></li>}
         {bill.decidedBy !== null && <li><strong>{say("bill.decidedBy")}
         </strong>{pay.who(bill.decidedBy)}, {pay.day(bill.decidedOn)}</li>}
-        {bill.decideReason !== "" && <li><strong>{say("bill.reason")}
-        </strong>{bill.decideReason}</li>}
+        {bill.decideReason !== "" && <li><DeclineReason
+          reason={bill.decideReason} /></li>}
         {bill.dupReason !== "" && <li><strong>{say("bill.dupReason")}
         </strong>{bill.dupReason}</li>}
       </ul>
@@ -155,17 +162,15 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
             pay.who(bill.submittedBy ?? bill.by) })}</p>
           {sign && (
             <>
-              <label className={s.field}>{say("bill.declineWhy")}
-                <input value={reason} onChange={(e) =>
-                  setReason(e.target.value)} /></label>
               <div className={s.actions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => decide("sign-off")}>
+                  onClick={signOff}>
                   {say("bill.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  disabled={reason.trim().length < 3}
-                  onClick={() => decide("decline")}>
-                  {say("act.decline")}</button>
+                <DeclineControl label={say("act.decline")}
+                  className={`${b.btn} ${b.quiet}`}
+                  title={say("bill.declineTitle")}
+                  submitLabel={say("bill.declineSubmit")}
+                  onDecline={declineWith} />
               </div>
             </>)}
           {bill.submittedBy === pay.me && (

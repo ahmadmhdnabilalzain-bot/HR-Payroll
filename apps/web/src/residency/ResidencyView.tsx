@@ -6,6 +6,8 @@ import type { ViewProps } from "../kernel/ui";
 import { seatOfSession } from "../payrun/flow/model";
 import { meOf, stampNow } from "../payrun/flow/view";
 import { Outside } from "../shell/Outside";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import h from "../people/hiring/hiring.module.css";
@@ -85,9 +87,11 @@ function Page() {
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={() => send({ type: "res-book", by: me,
                   on: stamp() }, "t.booked")}>{say("p.book")}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => send({ type: "res-decline", by: me,
-                  on: stamp() }, "t.declined")}>{say("p.decline")}</button>
+              <DeclineControl label={say("p.decline")}
+                title={say("p.declineTitle")} submitLabel={say("p.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                onDecline={(reason) => send({ type: "res-decline", by: me,
+                  on: stamp(), reason }, "t.declined")} />
             </>)}
             {seat === "hr" && (
               <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -152,7 +156,9 @@ function Page() {
               <li key={e.seq}>
                 {say(`h.${e.kind === "set" ? "set" : e.kind}` as
                   "h.set", { name: who(e.by), value: say(`v.${e.value}`) })}
-                {" "}{day(e.on)}</li>))}
+                {" "}{day(e.on)}
+                {e.kind === "declined" && <DeclineReason
+                  reason={e.reason ?? null} />}</li>))}
           </ol>)}
       </section>
     </div>

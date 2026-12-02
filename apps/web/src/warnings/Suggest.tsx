@@ -6,6 +6,7 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { composeLetter, ruleWord, rungWord } from "./letter";
@@ -21,7 +22,6 @@ export function SuggestActions(p: { g: Suggestion }) {
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const g = p.g;
   if (!mayAct(data, state, g.employeeId)) return null;
   const me = personFor(data, state.role);
@@ -41,20 +41,17 @@ export function SuggestActions(p: { g: Suggestion }) {
             location.hash = hrefOf("warnings", `warn-${state.warnSeq}`);
           }}>{t("warnings.book")}</button>
       </div>
-      <div className={s.field}>
-        <label className={s.label} htmlFor="warn-decline-why">
-          {t("warnings.declineLabel")}</label>
-        <input id="warn-decline-why" className={s.input} type="text"
-          value={reason} onChange={(e) => setReason(e.target.value)} />
-      </div>
       <div className={s.row}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={reason.trim() === ""} onClick={() => {
+        <DeclineControl label={t("warnings.decline")}
+          title={t("warnings.declineTitle")}
+          submitLabel={t("warnings.decline")}
+          className={`${b.btn} ${b.secondary}`}
+          onDecline={(reason) => {
             dispatch({ type: "warn-decline", reason, draft: draftOf(g, me,
               on, letter()) });
             toast.show(t("warnings.toastDeclined"));
             location.hash = hrefOf("warnings");
-          }}>{t("warnings.decline")}</button>
+          }} />
       </div>
     </div>
   );

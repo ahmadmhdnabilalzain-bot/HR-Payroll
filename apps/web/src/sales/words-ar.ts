@@ -94,6 +94,8 @@ export const AR1: Record<keyof typeof EN1, string> = {
   "qt.accept": "تسجيل: مقبول", "qt.decline": "تسجيل: مرفوض",
   "qt.errNote": "اذكر في كلمات قليلة كيف رد العميل.",
   "qt.accepted": "سُجّل كمقبول.", "qt.declined": "سُجّل كمرفوض.",
+  "qt.declineTitle": "سجّل هذا العرض كمرفوض",
+  "qt.declineSubmit": "تسجيل: مرفوض",
   "qt.answer": "الرد", "qt.recordedBy": "سجّله {who}، {day}",
   "qt.invoice": "الفاتورة", "qt.convert": "تحويل إلى مسودة فاتورة",
   "qt.converted": "أُنشئت مسودة فاتورة من عرض السعر.",

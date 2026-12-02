@@ -118,6 +118,7 @@ export const home = {
     other: "{count} decisions waiting" },
   approve: "Sign off",
   decline: "Decline",
+  declineTitle: "Decline {what}",
   decided: "Decision recorded: {title}",
   requested: "Requested {date}",
   waitingFor: "Waiting for {name}",

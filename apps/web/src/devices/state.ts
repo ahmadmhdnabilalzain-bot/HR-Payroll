@@ -2,6 +2,7 @@ import type {
   DeviceKind,
   NormalPunch,
 } from "@payroll/time-client/devices";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 
 /**
  * Attendance devices: the registry of readers and the punches they
@@ -98,9 +99,11 @@ export function reduceDevices<S extends DevSlice>(s: S, a: DevAction): S {
       return { ...s, devicePunches: list };
     }
     case "dev-decline":
+      // The one rule for every decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
       return { ...s, devicePunches: setPunch(s, a.id, (p) =>
         p.state !== "awaiting" ? p : { ...p, state: "declined",
-          declineReason: a.reason }) };
+          declineReason: cleanReason(a.reason) }) };
     case "dev-reopen":
       return { ...s, devicePunches: setPunch(s, a.id, (p) => ({ ...p,
         state: "awaiting", employeeId: null, how: null,

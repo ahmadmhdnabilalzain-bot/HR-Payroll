@@ -35,7 +35,7 @@ function issued(): SalesState {
   s = run(s, "hr", { type: "sal-inv-submit", id: "inv-1", by: hr,
     dupReason: "" });
   return run(s, "gm", { type: "sal-inv-decide", id: "inv-1",
-    verdict: "sign-off", by: gm, on: DAY, reason: "" });
+    verdict: "sign-off", by: gm, on: DAY });
 }
 
 describe("VAT is worked out, never typed", () => {
@@ -123,7 +123,7 @@ describe("an invoice gets its number only when it is issued", () => {
     s = run(s, "hr", { type: "sal-inv-submit", id: "inv-1", by: hr,
       dupReason: "" });
     const same = run(s, "hr", { type: "sal-inv-decide", id: "inv-1",
-      verdict: "sign-off", by: hr, on: DAY, reason: "" });
+      verdict: "sign-off", by: hr, on: DAY });
     expect(same).toBe(s);
   });
 
@@ -196,7 +196,7 @@ describe("quotes become invoices once", () => {
     s = run(s, "hr", { type: "sal-quote-send", id: "quote-1", by: hr,
       on: DAY });
     s = run(s, "hr", { type: "sal-quote-decide", id: "quote-1",
-      verdict: "decline", note: "Too dear", by: hr, on: DAY });
+      verdict: "decline", reason: "Too dear", by: hr, on: DAY });
     expect(run(s, "hr", { type: "sal-quote-convert", id: "quote-1",
       by: hr, on: DAY })).toBe(s);
   });

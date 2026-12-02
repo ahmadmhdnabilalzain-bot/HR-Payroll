@@ -78,6 +78,7 @@ export const resign = {
   accept: "Accept",
   signOff: "Sign off",
   decline: "Decline",
+  declineTitle: "Decline the resignation",
   withdraw: "Withdraw",
   acceptedToast: "Accepted: resignation of {name}",
   signedToast: "Signed off: resignation of {name}",

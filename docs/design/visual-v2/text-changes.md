@@ -91,3 +91,18 @@ home/board/words-ar.ts (REVIEWS_AR).
 Only the badge numbers move (no wording): HR Operations 7 → 6; General
 manager Operations 14 → 4; employee Operations 3 → 0 and Me 5 → 0. Home
 headline and HR's "Waiting for a decision" (4) are unchanged.
+## Leave decline reason (walk fix 1)
+Shown only after a manager or HR presses Decline on a leave request (the
+sheet), or on a request declined with a reason. No default-page line moves.
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Time off, Home (manager), My leave, person's Requests tab: Decline sheet | title | Decline {name}'s request | رفض طلب {name} | AR NEEDS NATIVE REVIEW |
+| same sheet | field label | Reason | السبب | AR NEEDS NATIVE REVIEW |
+| same sheet | hint | 3 to 200 characters. {name} will see this reason. | من 3 إلى 200 حرف. سيرى {name} هذا السبب. | AR NEEDS NATIVE REVIEW |
+| same sheet | error, too short | Use at least 3 characters. | اكتب 3 أحرف على الأقل. | AR NEEDS NATIVE REVIEW |
+| same sheet | error, too long | Use 200 characters or fewer. | اكتب 200 حرف أو أقل. | AR NEEDS NATIVE REVIEW |
+| same sheet | submit button | Decline request | رفض الطلب | AR NEEDS NATIVE REVIEW |
+| same sheet | cancel button | Cancel | إلغاء | AR NEEDS NATIVE REVIEW |
+| declined leave rows (Time off, Home, My leave, Requests tab) | reason line | Reason: {reason} | السبب: {reason} | AR NEEDS NATIVE REVIEW |
+| bell note to the employee | reason appended | Reason: {reason} | السبب: {reason} (note text is hard-coded in timeoff/notes.ts, as the rest of that note is) | AR NEEDS NATIVE REVIEW |

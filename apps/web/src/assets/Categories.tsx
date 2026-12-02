@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { accountLabel } from "./JournalTable";
 import { Method, Page, Status, Tabs } from "./Bits";
@@ -83,10 +84,13 @@ export function Categories(p: { a: Assets }) {
                 onClick={() => a.act({ type: "fa-cat-decide", id: c.id,
                   verdict: "sign-off", by: a.me, on: a.today })}>
                 {say("act.signOff")}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => a.act({ type: "fa-cat-decide", id: c.id,
-                  verdict: "decline", by: a.me, on: a.today })}>
-                {say("act.decline")}</button></>}
+              <DeclineControl label={say("act.decline")}
+                className={`${b.btn} ${b.quiet}`}
+                title={say("cat.declineTitle")}
+                submitLabel={say("cat.declineSubmit")}
+                onDecline={(reason) => a.act({ type: "fa-cat-decide",
+                  id: c.id, verdict: "decline", by: a.me, on: a.today,
+                  reason })} /></>}
             {c.by === a.me && <>
               <span className={s.muted}>{say("cat.notYours")}</span>
               <button type="button" className={`${b.btn} ${b.quiet}`}

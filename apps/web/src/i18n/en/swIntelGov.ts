@@ -63,6 +63,9 @@ export const swIntelGov = {
   // ---- governance/shared words ----
   signOff: "Sign off",
   decline: "Decline",
+  stepDeclineTitle: "Decline {who}'s step-up request",
+  lawDeclineTitle: "Decline this suggested change",
+  propDeclineTitle: "Decline this proposal",
   // ---- governance/LawPage ----
   lawTitle: "Law watch",
   lawLede: "Official sources for the handbook, and suggested changes to " +

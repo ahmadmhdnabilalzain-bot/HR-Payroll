@@ -4,6 +4,9 @@ import { accountOf } from "../ledger/accounts";
 import type { BudgetsAction } from "./state";
 import { budgetOf, world } from "./world";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 /**
  * The audit line for each step in Budgets: who did what to which
  * budget. Names and numbers only, never an amount. A refused step writes
@@ -37,7 +40,7 @@ export function budgetsAudit(a: BudgetsAction, c: AuditCtx):
     case "bud-decide": return make(a.verdict === "sign-off"
       ? "pay.budget-signed-off" : "pay.budget-declined", "pay", bud(a.id),
     `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} ` +
-      `${name(a.id)}.`);
+      `${name(a.id)}.` + (a.verdict === "decline" ? GIVEN : ""));
     case "bud-discard": return make("pay.budget-discarded", "pay",
       bud(a.id), `${who} discarded a draft of ${name(a.id)}.`);
     case "bud-reason": return make("pay.budget-reason-added", "pay",
@@ -50,7 +53,8 @@ export function budgetsAudit(a: BudgetsAction, c: AuditCtx):
         : "pay.budget-reason-declined", "pay",
       { kind: "budget", id: `${r?.year ?? ""}`, label: "Budget variance" },
       `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} a ` +
-        `reason for ${r?.cc ?? "a cost centre"}.`);
+        `reason for ${r?.cc ?? "a cost centre"}.` +
+        (a.verdict === "decline" ? GIVEN : ""));
     }
     case "bud-settings": return make("pay.budget-settings", "pay",
       { kind: "budget", id: "settings", label: "Budget variance rules" },

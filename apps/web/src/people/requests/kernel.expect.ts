@@ -2,5 +2,6 @@
 export default {
   reducers: [
     "req-withdraw",
+    "req-decline",
   ],
 };

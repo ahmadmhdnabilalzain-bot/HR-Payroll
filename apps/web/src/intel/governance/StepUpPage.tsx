@@ -21,6 +21,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { useMaskText } from "../../ui/mask";
 import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
@@ -102,6 +104,8 @@ function Row(p: { r: StepReq }) {
       <p className={s.muted}>{mask(what)} {t("swIntelGov.stepAsked", {
         who: name(r.makerId), date: formatDate(r.raisedOn, lang) })}{" "}
         {outsideApp(r.draft.channel) ? t("swIntelGov.stepOutside") : ""}</p>
+      {r.stage === "declined" && (
+        <DeclineReason reason={r.declineReason} />)}
       {r.effective !== null && (
         <p>{t("swIntelGov.stepApplies", {
           date: formatDate(r.effective.date, lang) })}{" "}
@@ -135,10 +139,14 @@ export function RequestActions(p: { requestId: string }) {
             onClick={() => run({ kind: "step-decide", requestId: r.id,
               verdict: "approve" }, t("swIntelGov.stepSignToast"))}>
             {t("swIntelGov.signOff")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => run({ kind: "step-decide", requestId: r.id,
-              verdict: "decline" }, t("swIntelGov.lawDeclineToast"))}>
-            {t("swIntelGov.decline")}</button>
+          <DeclineControl label={t("swIntelGov.decline")}
+            className={`${b.btn} ${b.secondary}`}
+            title={t("swIntelGov.stepDeclineTitle", { who: name(
+              r.draft.personId) })}
+            submitLabel={t("swIntelGov.decline")}
+            onDecline={(reason) => run({ kind: "step-decide",
+              requestId: r.id, verdict: "decline", reason },
+            t("swIntelGov.lawDeclineToast"))} />
         </div>
       );
     }

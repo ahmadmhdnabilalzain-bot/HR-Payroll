@@ -40,7 +40,7 @@ function invoice(s: DemoState, n: number, desc: string, qty: number,
   let x = run(s, "hr", save(desc, qty));
   x = run(x, "hr", { type: "sal-inv-submit", id, by: hr, dupReason: "" });
   return sign ? run(x, "gm", { type: "sal-inv-decide", id, verdict:
-    "sign-off", by: gm, on: DAY, reason: "" }) : x;
+    "sign-off", by: gm, on: DAY }) : x;
 }
 
 beforeEach(() => { adapter.install(); crmStock.install(); });

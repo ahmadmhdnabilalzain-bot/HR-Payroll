@@ -4,6 +4,9 @@ import { world } from "../payables/world";
 import { numberOf } from "./helpers";
 import type { ReqAction } from "./reduce-req";
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 /**
  * The audit line of each requisition and quote step: who did what to
  * which requisition (REQ-0001), request for quotes (RFQ-0001) or
@@ -44,7 +47,8 @@ export function reqAudit(a: ReqAction, c: AuditCtx):
     case "pur-req-decide": return make(a.verdict === "sign-off"
       ? "purchase.req-signed-off" : "purchase.req-declined", "pay",
     req(a.id), `${who} ${a.verdict === "sign-off" ? "signed off"
-      : "declined"} a step of requisition ${n(req(a.id))}.`);
+      : "declined"} a step of requisition ${n(req(a.id))}.` +
+      (a.verdict === "decline" ? GIVEN : ""));
     case "pur-req-undo": return make("purchase.req-decision-undone",
       "pay", req(a.id), `${who} took back their decision on requisition ` +
       `${n(req(a.id))}.`);

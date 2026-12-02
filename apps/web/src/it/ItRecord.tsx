@@ -11,6 +11,7 @@ import { MessageButton } from "../messages/MessageButton";
 import { NotFound } from "../people/papers/Outside";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { RecordTabs, Sheet } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useItActions } from "./actions";
@@ -27,7 +28,7 @@ import {
 } from "./model";
 import s from "../asks/asks.module.css";
 
-type Sh = "note" | "returned" | "declined" | null;
+type Sh = "note" | "returned" | null;
 
 /** Where the request is, as steps the requester can follow. */
 function Progress(p: { r: ItRow }) {
@@ -120,9 +121,11 @@ export function ItRecord(p: { id: string; back?: { label: string;
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => setSheet("returned")}>
         {tr("swFleetIt.irReturnComment")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => setSheet("declined")}>
-        {tr("swFleetIt.irDecline")}</button>
+      <DeclineControl label={tr("swFleetIt.irDecline")}
+        title={tr("swFleetIt.irDecline")}
+        submitLabel={tr("swFleetIt.irDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(reason) => act.sign(r, "declined", reason)} />
     </>
   ) : pr.state === "returned" && r.employeeId === me ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
@@ -134,7 +137,7 @@ export function ItRecord(p: { id: string; back?: { label: string;
       {tr("swFleetIt.irWithdraw")}</button>
   ) : undefined;
   const stop = (): void => {
-    if (sheet === "returned" || sheet === "declined") {
+    if (sheet === "returned") {
       act.sign(r, sheet, text.trim());
     } else if (sheet === "note") act.note(r, text.trim());
     setSheet(null);
@@ -210,8 +213,7 @@ export function ItRecord(p: { id: string; back?: { label: string;
         ]} />
       <Sheet open={sheet !== null} onClose={() => setSheet(null)}
         title={tr(sheet === "note" ? "swFleetIt.irAddNote"
-          : sheet === "returned" ? "swFleetIt.irReturnTitle"
-            : "swFleetIt.irDecline")}>
+          : "swFleetIt.irReturnTitle")}>
         <div className={s.form}>
           <label className={t.field}>{tr(sheet === "note"
             ? "swFleetIt.irNoteLabel" : "swFleetIt.irCommentLabel")}
@@ -222,8 +224,7 @@ export function ItRecord(p: { id: string; back?: { label: string;
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={text.trim() === ""} onClick={stop}>
               {tr(sheet === "note" ? "swFleetIt.irSaveNote"
-                : sheet === "returned" ? "swFleetIt.irReturn"
-                  : "swFleetIt.irDecline")}</button>
+                : "swFleetIt.irReturn")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setSheet(null)}>
               {tr("swFleetIt.irCancel")}</button>

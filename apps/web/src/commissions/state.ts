@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Role } from "../demo/state";
 
 /**
@@ -16,9 +17,9 @@ export interface AgentStamp {
   on: string;
 }
 
-export interface AgentDecision extends AgentStamp {
-  verdict: "signed" | "declined";
-}
+/** A sign-off, or a decline with the reason it is given with. */
+export type AgentDecision = AgentStamp & ({ verdict: "signed" }
+  | { verdict: "declined"; reason: string });
 
 export interface AgentMonth {
   prepared: AgentStamp;
@@ -91,9 +92,15 @@ export function reduceAgentCom<S extends AgentComSlice>(s: S,
       const { [a.month]: _gone, ...rest } = s.agentMonths;
       return { ...s, agentMonths: rest };
     }
-    case "agentcom-decide":
-      return at === undefined || at.decision !== null ? s
-        : put({ ...at, decision: a.decision });
+    case "agentcom-decide": {
+      // The one rule for a decline: no valid reason, no decline.
+      const d = a.decision;
+      if (d.verdict === "declined" && !isDeclineReason(d.reason)) return s;
+      if (at === undefined || at.decision !== null) return s;
+      const decision: AgentDecision = d.verdict === "declined"
+        ? { ...d, reason: cleanReason(d.reason) } : d;
+      return put({ ...at, decision });
+    }
     case "agentcom-undecide":
       return at === undefined || at.decision === null ||
         at.booked !== null ? s : put({ ...at, decision: null });

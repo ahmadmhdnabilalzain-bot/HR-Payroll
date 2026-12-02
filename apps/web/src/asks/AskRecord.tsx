@@ -9,6 +9,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { NotFound } from "../people/papers/Outside";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { RecordTabs, Sheet } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
@@ -46,7 +48,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const toast = useToast();
   const { t: tr } = useLocale();
   const goes = useGoesIntoText();
-  const [sheet, setSheet] = useState<"returned" | "declined" | null>(null);
+  const [sheet, setSheet] = useState<"returned" | null>(null);
   const [comment, setComment] = useState("");
   const [fresh, setFresh] = useState<string | null>(null);
   const [tab, setTab] = useState<string>("");
@@ -95,8 +97,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
       : comment.trim());
     setSheet(null);
     setComment("");
-    undo(sheet === "returned" ? "Returned with your comment."
-      : "Declined.");
+    undo("Returned with your comment.");
   };
   const printed = (): void =>
     dispatch({ type: "ask-print", askId: a.id, by: me, on });
@@ -130,9 +131,14 @@ export function AskRecord(p: { id: string; back?: { label: string;
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => setSheet("returned")}>
         {tr("swMisc.asksReturnWithComment")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => setSheet("declined")}>
-        {tr("swMisc.asksDecline")}</button>
+      <DeclineControl label={tr("swMisc.asksDecline")}
+        title={tr("swMisc.asksDecline")}
+        submitLabel={tr("swMisc.asksDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => {
+          mark("declined", mine!.order, why);
+          undo("Declined.");
+        }} />
     </>
   ) : pr.state === "ready" && letter && (issued ? (isMine || hrOrGm)
     : hrOrGm) ? (
@@ -192,8 +198,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
       : "Done: every step signed off. IT sets up the access.")
       : pr.state === "returned"
       ? `Returned: ${pr.last?.comment ?? "see the comment"}.`
-      : pr.state === "declined" ? `Declined${pr.last?.comment == null ? ""
-        : `: ${pr.last.comment}`}.` : "Withdrawn.";
+      : pr.state === "declined" ? "Declined." : "Withdrawn.";
   const stopped = pr.state === "returned" || pr.state === "declined"
     ? pr.last : null;
   const steps = a.wf !== undefined ? (
@@ -262,27 +267,28 @@ export function AskRecord(p: { id: string; back?: { label: string;
           { id: "steps", label: tr("swMisc.asksWhoSigns"), render: () => steps
             },
           { id: "history", label: tr("swMisc.asksHistory"), render: () => (
-            <ul className={s.mine}>
-              <li className={s.mineRow}><span>{tr("swMisc.asksSentBy", { name:
-                data.people.person(a.by)?.name.en ?? a.by })}</span>
-              <span className={s.muted}>{longDate(a.sentOn)}</span></li>
-              {pr.marks.map((m) => (
-                <li key={m.seq} className={s.mineRow}>
-                  <span>{VERB[m.verdict]} by {m.name}
-                    {m.order > 0 ? `, step ${m.order}` : ""}
-                    {m.comment === null ? "" : `: ${m.comment}`}</span>
-                  <span className={s.muted}>{longDate(m.on)}</span>
-                </li>))}
-            </ul>) },
+            <>
+              <DeclineReason reason={pr.state === "declined"
+                ? pr.last?.comment ?? null : null} />
+              <ul className={s.mine}>
+                <li className={s.mineRow}><span>{tr("swMisc.asksSentBy", { name:
+                  data.people.person(a.by)?.name.en ?? a.by })}</span>
+                <span className={s.muted}>{longDate(a.sentOn)}</span></li>
+                {pr.marks.map((m) => (
+                  <li key={m.seq} className={s.mineRow}>
+                    <span>{VERB[m.verdict]} by {m.name}
+                      {m.order > 0 ? `, step ${m.order}` : ""}
+                      {m.comment === null ? "" : `: ${m.comment}`}</span>
+                    <span className={s.muted}>{longDate(m.on)}</span>
+                  </li>))}
+              </ul>
+            </>) },
         ]} />
       <Sheet open={sheet !== null} onClose={() => setSheet(null)}
-        title={sheet === "returned" ? tr("swMisc.asksReturnWithAComment")
-          : tr("swMisc.asksDecline")}>
+        title={tr("swMisc.asksReturnWithAComment")}>
         <div className={s.form}>
-          <p className={s.muted}>{sheet === "returned"
-            ? tr("swMisc.asksReturnNote", { name:
-              data.people.person(a.employeeId)?.name.en ?? "" })
-            : tr("swMisc.asksDeclineNote")}</p>
+          <p className={s.muted}>{tr("swMisc.asksReturnNote", { name:
+            data.people.person(a.employeeId)?.name.en ?? "" })}</p>
           <label className={t.field}>{tr("swMisc.asksComment")}
             <textarea value={comment} rows={3}
               onChange={(e) => setComment(e.target.value)} />
@@ -290,8 +296,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={comment.trim() === ""} onClick={stop}>
-              {sheet === "returned" ? tr("swMisc.asksReturn")
-                : tr("swMisc.asksDecline")}</button>
+              {tr("swMisc.asksReturn")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setSheet(null)}>
               {tr("swMisc.asksCancel")}</button>
