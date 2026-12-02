@@ -37,7 +37,7 @@ export function Skills() {
             { label: W.tracked, value: data.talent.skills().length,
               icon: ListChecks }]
             .map((x) => (
-              <StatTile key={x.label} label={x.label} icon={x.icon}
+              <StatTile flat key={x.label} label={x.label} icon={x.icon}
                 value={<span className="tabular">{x.value}</span>} />))}
         </div>
       )} />

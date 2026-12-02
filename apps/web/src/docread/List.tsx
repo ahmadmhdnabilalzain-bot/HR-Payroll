@@ -110,7 +110,7 @@ export function List(p: { bundle?: string }) {
             </ul>
           </Card>
         </>)}
-      <Card pad="md">
+      <Card pad="md" container>
         <SectionHeader level={2} title={t("swRecon.listDrafts",
           { n: drafts.length })} />
         {drafts.length === 0 && <Empty compact

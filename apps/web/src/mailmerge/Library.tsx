@@ -59,7 +59,7 @@ export function Library() {
             {c === "all" ? t("mailmerge.allCategories")
               : CATEGORY_LABEL[c][lang]}</button>))}
       </div>
-      <KitCard as="section" labelledBy="mm-mine" pad="md">
+      <KitCard as="section" labelledBy="mm-mine" pad="md" container>
         <SectionHeader id="mm-mine" level={2}
           title={t("mailmerge.mine")} />
         {mine.length === 0 ? (state.mmTemplates.length === 0

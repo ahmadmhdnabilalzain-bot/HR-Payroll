@@ -49,7 +49,8 @@ export function RoutingPage() {
         [t("swIntelGov.routeNeedDecision"), todo]]} />
       <p className={s.note}>{t("swIntelGov.routeRule", { rule: ROUTE_RULE,
         sla })}</p>
-      <Block id="route-live" title={t("swIntelGov.routeLiveTitle")}>
+      <Block id="route-live" title={t("swIntelGov.routeLiveTitle")}
+        informational>
         <p className={s.muted}>{t("swIntelGov.routeLive", { n: live.length,
           state: needing === 0 ? t("swIntelGov.routeLiveNone")
             : t("swIntelGov.routeLiveSome", { n: needing }) })}</p>

@@ -150,12 +150,14 @@ export function SetupPage() {
             disabled={!edit} onClick={() => run({ kind: "mapping",
               attrs: map.attrs, groupSeats: map.groupSeats,
               winners: map.winners })}>{tk("directorySync.save")}</button>
-          <a className={`${b.btn} ${b.secondary}`}
+          {/* The run and log pages are walls while the switch is off, so
+              their links show only when the switch is on. */}
+          {setting.on && <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("directory-sync", "run")}>
-            {tk("directorySync.toRun")}</a>
-          <a className={`${b.btn} ${b.secondary}`}
+            {tk("directorySync.toRun")}</a>}
+          {setting.on && <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("directory-sync", "log")}>
-            {tk("directorySync.toLog")}</a>
+            {tk("directorySync.toLog")}</a>}
         </div>
       </section>
       {why !== null && <p className={l.alert} role="alert">
