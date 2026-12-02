@@ -1,11 +1,7 @@
-/* The decisions the next pay run carries (24ap): ink, paper, grey. */
+/* The decisions the next pay run carries (24ap). The block cards are kit
+ * Card; this file keeps only the rows, sums and notes inside them. */
 .block {
   margin-block-start: var(--space-6);
-}
-
-.title {
-  font-size: var(--text-lg);
-  font-weight: 600;
 }
 
 .lede {
@@ -19,8 +15,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 12px;
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-divider);
 }
 

@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import { SignedMoney } from "../payrun/Change";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { Sheet } from "../ui/templates";
 import type { BreakdownLine } from "./breakdown";
@@ -48,28 +49,30 @@ export function SeeChanged(p: { row: PersonRow; month: string }) {
             <Money value={r.prevNet} size="sm" />{" "}
             {t("swMisc.netInMonth", { month: p.month })}
           </p>
-          <ul className={s.list}>
-            {r.breakdown.map((l) => {
-              const rec = recordFor(l, r.id, t);
-              return (
-                <li key={`${l.kind}${l.words}`} className={s.item}>
-                  <span className={s.what}>
-                    <strong>{l.words}</strong>
-                    <span className={s.sub}>
-                      {l.before === 0n ? t("swMisc.netNew")
-                        : l.now === 0n ? t("swMisc.netNotPaid")
-                          : t(l.side === "earning" ? "swMisc.netWasPaid"
-                            : "swMisc.netWasTaken")}
+          <Card variant="flat" pad="sm" container>
+            <ul className={s.list}>
+              {r.breakdown.map((l) => {
+                const rec = recordFor(l, r.id, t);
+                return (
+                  <li key={`${l.kind}${l.words}`} className={s.item}>
+                    <span className={s.what}>
+                      <strong>{l.words}</strong>
+                      <span className={s.sub}>
+                        {l.before === 0n ? t("swMisc.netNew")
+                          : l.now === 0n ? t("swMisc.netNotPaid")
+                            : t(l.side === "earning" ? "swMisc.netWasPaid"
+                              : "swMisc.netWasTaken")}
+                      </span>
                     </span>
-                  </span>
-                  <SignedMoney value={l.effect} />
-                  {rec !== null && (
-                    <a className={s.link} href={rec.href}>{rec.label}</a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                    <SignedMoney value={l.effect} />
+                    {rec !== null && (
+                      <a className={s.link} href={rec.href}>{rec.label}</a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
           <p className={s.sub}>
             {t("swMisc.netTogether")}
           </p>
