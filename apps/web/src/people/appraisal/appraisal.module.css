@@ -104,8 +104,8 @@
 
 .step[data-state="now"] .dot {
   border-color: var(--color-accent);
-  background: var(--color-surface);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  background: var(--color-raised);
+  outline: 3px solid var(--color-accent-soft);
 }
 
 .stepName {
@@ -242,7 +242,7 @@ a.rowMain:focus-visible {
   min-block-size: 44px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
   font-variant-numeric: tabular-nums;
@@ -336,7 +336,7 @@ a.rowMain:focus-visible {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
 }
