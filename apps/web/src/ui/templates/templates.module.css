@@ -594,7 +594,13 @@
 
 /* The row's one link covers the row (::after); other links in the
  * cells sit above it, so no link is ever inside another link. */
+/* The face and the name sit side by side inside the link: the link is
+ * the flex box, so the gap between them holds (no overlap). */
 .rowOpen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
   color: inherit;
   text-decoration: none;
 }
