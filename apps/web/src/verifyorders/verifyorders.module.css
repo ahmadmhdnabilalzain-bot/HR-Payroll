@@ -28,6 +28,8 @@
 }
 
 .rowLink {
+  display: flex;
+  align-items: center;
   min-block-size: 44px;
   color: var(--color-ink);
   font-size: var(--text-base);

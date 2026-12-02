@@ -52,6 +52,7 @@
 /* A wide table scrolls inside its own region, never the page. */
 .scroll {
   max-inline-size: 100%;
+  margin-block-start: var(--space-3);
   overflow-x: auto;
 }
 
