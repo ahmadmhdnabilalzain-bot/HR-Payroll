@@ -895,6 +895,16 @@
 
 .fileFigure {
   line-height: 1.1;
+  min-inline-size: 0;
+}
+
+/* On a phone the hero figure would run past the card (the AED amount
+   with its fils is wider than the card text). The figure keeps every
+   digit; it steps down to the 22 px size the templates use for amounts. */
+@media (max-width: 600px) {
+  .fileFigure > span {
+    font-size: var(--text-xl);
+  }
 }
 
 .fileMeta {

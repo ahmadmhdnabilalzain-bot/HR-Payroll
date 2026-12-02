@@ -53,3 +53,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The one button in the page head. On a phone the head's action row
+ * is pulled up into the title's line box (a negative margin), so the
+ * button sat on the lede. This slot gives it its own room below. */
+.requestSlot {
+  display: flex;
+}
+
+@media (max-width: 600px) {
+  .requestSlot {
+    margin-block-end: var(--space-3);
+  }
+}

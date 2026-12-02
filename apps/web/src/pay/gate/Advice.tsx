@@ -3,7 +3,6 @@ import { useRunDetail } from "../../demo/useRunDetail";
 import { formatDate, formatList } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
-import { Card } from "../../ui/kit";
 import s from "./gate.module.css";
 import { ReportPage } from "../../ui/templates";
 import { useCellMoney as useMoney } from "./cell-money";
@@ -30,7 +29,7 @@ export function Advice() {
   });
   const heldCount = onHold.length;
   return (
-    <Card variant="flat" pad="none" className={s.tableCard}>
+    <div className={s.tableCard}>
     <ReportPage title={t("swPay.advTitle")}
       period={t("swPay.advPeriod", { file: f.fileName, bank: f.bank })}
       figure={{ label: t("swPay.advFigure", { count: f.people }),
@@ -47,6 +46,6 @@ export function Advice() {
         names: formatList(onHold, lang) }),
       t("swPay.advNoteBank")]
         .filter((x) => x !== "").join(" ")} />
-    </Card>
+    </div>
   );
 }

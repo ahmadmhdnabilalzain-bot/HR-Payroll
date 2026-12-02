@@ -58,10 +58,11 @@
   min-inline-size: 0;
 }
 
-/* A table scrolls inside its card; its header stays in view. */
+/* The list template draws its own page frame and card, so this wrapper
+   adds no card of its own: it must not draw a second full-width card
+   (that touched the screen edges). */
 .tableCard {
-  overflow: auto;
-  max-block-size: 70vh;
+  min-inline-size: 0;
 }
 
 .tableCard thead th {
