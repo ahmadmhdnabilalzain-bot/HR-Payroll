@@ -46,7 +46,7 @@ Every screen above rendered with no horizontal page overflow at 1440 and 390 and
    - a second ledger batch of 26 files, 400 tests, exit 0.
    - kernel-registry, leak-routes, arabic-shell, engage: 4 files, 73 tests, exit 0.
    - ui-conformance.test.ts and module-state.test.ts: exit 1 before the baseline line update. After it, the `ledger/PaidCard.tsx` failure is gone. What remains is not in my folders: `setup/migration/Fields.tsx` moved from `:31` to `:69` on the base branch, and its baseline row is stale. I did not touch setup, so this failure is inherited from the base commit and needs the setup owner.
-4. Preview server: `E2E_PORT=4291 node scripts/e2e-shard.mjs serve` built and served this checkout (exit 0). Playwright screenshots and overflow/console checks were run against that server; it was not stopped with `e2e-shard.mjs stop` before this report, so stop it at the next session start.
+4. Preview server: `E2E_PORT=4291 node scripts/e2e-shard.mjs serve` built and served this checkout (exit 0). Playwright screenshots and overflow/console checks were run against that server; it was stopped afterwards with `e2e-shard.mjs stop`.
 5. The e2e shards for these pages were not run (only the brief's own shard command was used for serving; no e2e spec was run).
 
 ## Commits (pushed to claude/finish-f12)
