@@ -12,3 +12,10 @@ Install: `pnpm install --frozen-lockfile` (succeeded)
 - Duration: 295.50s
 - Failures: none
 
+## Part 2 of 4 (shard 2/4)
+- Exit code: 0
+- Test files: 81 passed (81)
+- Tests: 660 passed, 0 failed, 25 skipped (685 total)
+- Duration: 260.48s
+- Failures: none
+
