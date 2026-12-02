@@ -101,7 +101,6 @@ function MapTable(p: { api: GexApi; say: Say }) {
   const { api, say } = p;
   const { lang } = useLocale();
   const toast = useToast();
-  const id = useId();
   const [open, setOpen] = useState<string | null>(null);
   const used = usedCodes(api);
   const waiting = waitingChanges(api.gex);
@@ -109,10 +108,11 @@ function MapTable(p: { api: GexApi; say: Say }) {
     used.has(a.code) || api.map.has(a.code));
   const [removing, setRemoving] = useState<string | null>(null);
   const [why, setWhy] = useState("");
+  // Not named by its title: the table below is the region with that name.
   return (
-    <Card as="section" labelledBy={id} container pad="md">
+    <Card as="section" container pad="md">
       <div className={x.stack}>
-        <SectionHeader id={id} title={say("a.map")} />
+        <SectionHeader title={say("a.map")} />
         <div className={x.scroll} role="region" tabIndex={0}
           aria-label={say("a.map")}>
           <table className={`${l.table} ${x.mapTable}`}>
