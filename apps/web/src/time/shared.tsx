@@ -6,7 +6,8 @@ import { personFor, visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { Lang } from "../i18n/types";
 import type { Tone } from "../people/words";
-import p from "../people/page.module.css";
+import { StatusChip } from "../ui/kit";
+import { kitTone } from "./more/kitTone";
 import { canDecideTime } from "./decisions";
 
 /** The Time data, loaded once as its own chunk (suspends on first use). */
@@ -42,7 +43,7 @@ export function useWho(): Who {
     canDecide: (id) => canDecideTime(data, state, id) };
 }
 
-/** A status: a word and a dot, never a pill (people/page.module.css). */
+/** A status: an icon and the word, on the kit's tinted chip. */
 export function Status(q: { tone: Tone; children: string }) {
-  return <span className={p.status} data-tone={q.tone}>{q.children}</span>;
+  return <StatusChip tone={kitTone(q.tone)}>{q.children}</StatusChip>;
 }
