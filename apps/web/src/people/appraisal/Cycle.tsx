@@ -5,7 +5,7 @@ import {
   apprShiftDates,
   type ApprCycleSpec,
 } from "../../demo/data/appraisal-rules";
-import { formatDate } from "../../i18n/format";
+import { formatDate, formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
@@ -35,6 +35,26 @@ const stageWord = (c: CycleView): string => c.stage === "draft"
     : APPR_STAGES.find((x) => x.id === c.stage)?.label ?? "";
 
 /** A copy of a cycle for next year: dates a year on, draft, no reviews. */
+
+/**
+ * The cycle lede in both languages. The numbers go in by placeholder so
+ * each language can put them where its own sentence needs them.
+ * NEEDS NATIVE REVIEW: the Arabic was written by Claude and has not
+ * been checked by a native speaker.
+ */
+const LEDE = {
+  draft: {
+    en: "A draft: nobody sees it until HR publishes it.",
+    ar: "مسودة: لا يراها أحد حتى تنشرها الموارد البشرية.",
+  },
+  progress: {
+    en: "{self} of {eligible} self reviews in, {manager} manager " +
+      "reviews sent to calibration.",
+    ar: "{self} من {eligible} تقييمات ذاتية مستلمة، و{manager} " +
+      "تقييمات من المديرين أُرسلت إلى المعايرة.",
+  },
+} as const;
+
 export function copyOf(from: ApprCycleSpec, taken: readonly string[])
   : ApprCycleSpec {
   const year = Number(from.periodEnd.slice(0, 4)) + 1;
@@ -126,9 +146,11 @@ export function Cycle(p: { cycleId?: string | undefined;
     .map((e) => ({ when: formatDate(e.on, lang), what: e.summary }));
   return (
     <RecordTabs title={c.spec.name} lede={c.stage === "draft"
-      ? "A draft: nobody sees it until HR publishes it."
-      : `${prog.selfSent} of ${prog.eligible} self reviews in, ` +
-        `${prog.managerSent} manager reviews sent to calibration.`}
+      ? LEDE.draft[lang]
+      : fill(LEDE.progress[lang], {
+        self: formatNumber(prog.selfSent, lang),
+        eligible: formatNumber(prog.eligible, lang),
+        manager: formatNumber(prog.managerSent, lang) })}
     status={{ word: stageWord(c), tone: "neutral" }}
     stats={[{ label: W.selfIn, value: `${prog.selfSent} of ${
       prog.eligible}` },

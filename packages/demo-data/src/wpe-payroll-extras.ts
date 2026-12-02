@@ -10,6 +10,7 @@ import {
 } from "@payroll/engine";
 import { AS_OF, isWorkingDay, workingDaysBetween } from "./calendar";
 import { displayDate, duration } from "./display";
+import type { Bilingual } from "./issue-fixes";
 import { demoLabel, isDemoLabelKey } from "./labels";
 import { pastRuns, payElements } from "./pay";
 import { payslipWithoutPension } from "./pension";
@@ -777,28 +778,40 @@ export interface CustomField {
   typeText: string;
   shownOn: string[];
   required: boolean;
-  help: string;
+  /** The note under the field. Arabic: NEEDS NATIVE REVIEW. */
+  help: Bilingual;
 }
 
 /** S08: the bank's extra fields (samples; no values in the demo). */
 export function customFields(): CustomField[] {
+  // NEEDS NATIVE REVIEW: the Arabic help notes below were written by
+  // Claude and have not been checked by a native speaker.
   const f = (id: string, label: string, typeText: string,
-    shownOn: string[], required: boolean, help: string): CustomField =>
+    shownOn: string[], required: boolean, help: Bilingual): CustomField =>
     ({ id, label, typeText, shownOn, required, help });
   return [
     f("cf-emergency", "Emergency contact", "Name and phone number",
-      ["Profile", "Joiner checklist"], true, "Asked for on the first day."),
+      ["Profile", "Joiner checklist"], true,
+      { en: "Asked for on the first day.",
+        ar: "يُطلب في اليوم الأول." }),
     f("cf-badge", "Staff badge number", "Text",
-      ["Profile", "Attendance"], false, "Matches the door badge."),
+      ["Profile", "Attendance"], false,
+      { en: "Matches the door badge.",
+        ar: "يطابق بطاقة دخول المبنى." }),
     f("cf-cost-centre", "Cost centre code", "Choice from a list",
       ["Profile", "Payroll journal view", "Reports"], false,
-      "For the finance team's own mapping."),
+      { en: "For the finance team's own mapping.",
+        ar: "للربط الخاص بفريق المالية." }),
     f("cf-insurance", "Health insurance card number", "Text",
-      ["Profile", "Documents"], false, "Shown masked on screen."),
+      ["Profile", "Documents"], false,
+      { en: "Shown masked on screen.",
+        ar: "يظهر مخفيًا جزئيًا على الشاشة." }),
     f("cf-language", "Languages spoken", "Several choices",
-      ["Profile", "Branch staffing"], false, "Helps plan branch cover."),
+      ["Profile", "Branch staffing"], false,
+      { en: "Helps plan branch cover.",
+        ar: "يساعد في تخطيط تغطية الفروع." }),
     f("cf-parking", "Parking bay", "Text", ["Profile"], false,
-      `${hqWord()} only.`),
+      { en: `${hqWord()} only.`, ar: "المقر الرئيسي فقط." }),
   ];
 }
 
