@@ -57,6 +57,7 @@ export function Logs(p: { info: ConnectorInfo }) {
           </div>)}
       </Card>
       <Card as="section" ariaLabel={say("e.title")} informational>
+        <SectionHeader title={say("e.title")} />
         {errors.length === 0 ? <p className={s.note}>{say("e.none")}</p>
           : <Problems list={errors.map((e) => e.problem)} />}
       </Card>
