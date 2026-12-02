@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { Card, KitIcon, SectionHeader } from "../../ui/kit";
 import { ChevronRight } from "../../ui/kit/icons";
@@ -62,6 +63,8 @@ interface RowView {
   help: string;
   value: string;
   editable: boolean;
+  /** A rule opens its own record (the same link the rule list uses). */
+  href: string | undefined;
 }
 
 const fmt = (n: number, unit: Edit["unit"]): string =>
@@ -124,10 +127,14 @@ export function RuleSettings(p: { spec: PageSpec }) {
         const status = r === null ? null : t(WORD_KEY[r.status]);
         const help = [i.help ?? r?.text, mine !== null
           ? t("swSetup.rsYourChoice") : status].filter(Boolean).join(" ");
+        const editable = actor.canEdit && i.edit !== undefined;
         return { key: i.key, label: i.label, help,
           value: mine === null || i.edit === undefined ? base
             : fmt(mine.value, i.edit.unit),
-          editable: actor.canEdit && i.edit !== undefined };
+          editable,
+          href: !editable && i.rule !== undefined
+            ? hrefOf("setup", "rules", "packs",
+              `${i.rule[0]}:${i.rule[1]}`) : undefined };
       }),
     }));
 
@@ -181,11 +188,14 @@ export function RuleSettings(p: { spec: PageSpec }) {
       <div className={s.grid}>
         {groups.map((g, gi) => {
           const titleId = `rule-group-${gi}`;
-          const canEdit = g.rows.some((x) => x.editable);
+          // A group holds a row that opens (a sheet or a rule record),
+          // or it is information only: no row in it has a control.
+          const pressable = g.rows.some((x) => x.editable
+            || x.href !== undefined);
           return (
             <Card key={g.title} as="section" labelledBy={titleId}
-              pad="none" className={s.card} container={canEdit}
-              informational={!canEdit}>
+              pad="none" className={s.card} container={pressable}
+              informational={!pressable}>
               <div className={s.head}>
                 <SectionHeader level={2} id={titleId} title={g.title} />
               </div>
@@ -196,7 +206,9 @@ export function RuleSettings(p: { spec: PageSpec }) {
                       setEdit(x);
                       setValue(x.value);
                       setError(null);
-                    } } : {})}>
+                    } } : x.href !== undefined ? { href: x.href }
+                      // A value with no page of its own: information.
+                      : { "data-static": "" })}>
                     <span className={s.text}>
                       <span>{maskNode(mask, x.label)}</span>
                       <small>{maskNode(mask, x.help)}</small>
