@@ -71,7 +71,7 @@ Tests: `tests/unit/walkfix8-expenses.test.tsx`: "New claim comes before the rece
 
 ## Checks (exit codes)
 
-- `pnpm -r typecheck > /tmp/tc.log 2>&1` exit=0 (run after the final code change to the web package; re-checked after the registry commit: web typecheck exit=0).
+- `pnpm -r typecheck > /tmp/tc.log 2>&1` exit=0 (run on the final code, after the registry commit: exit=0, rerun at the end).
 - `rm -rf apps/web/e2e-progress; pnpm lines` exit=0 (line length ok, max 80).
 - Full `tests/unit` (vitest, 613 files): the background run died before its summary (no exit line; no vitest process left). Not a pass. Not re-run in full.
 - Targeted unit files (254 files touched by name: requests, inbox, notices, expenses, audit, registry, i18n, docread, the three walkfix8 files), foreground: 3437 passed, 1 skipped, 2 failed in kernel-registry.test.ts (req-withdraw not declared). Fixed by `src/people/requests/kernel.expect.ts`; kernel-registry.test.ts then exit=0 (21/21). arabic-parity.test.ts failed on the Latin letters in the Arabic mobile hint; fixed (digits only); exit=0 (5/5).
