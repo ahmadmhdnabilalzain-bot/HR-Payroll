@@ -342,8 +342,8 @@ describe("seats", () => {
     expect(tempTasks(d, role(s, "hr"))).toHaveLength(1);
     expect(tempTasks(d, role(s, "it"))).toEqual([]);
     expect(tempTasks(d, role(s, "manager"))).toEqual([]);
-    s = send(s, { type: "tmp-sheet-decline", id: "ts-1", reason: "r",
-      ...st });
+    s = send(s, { type: "tmp-sheet-decline", id: "ts-1",
+      reason: "Friday is missing", ...st });
     expect(tempTasks(d, role(s, "hr"))).toEqual([]);
     expect(tempNotes(d, role(s, "manager"))).toHaveLength(1);
     expect(tempNotes(d, role(s, "hr"))).toEqual([]);

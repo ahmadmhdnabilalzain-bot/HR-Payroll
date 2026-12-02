@@ -309,10 +309,11 @@ describe("discounts by role", () => {
     w = go(w, "hr", { type: "pos-signoff-ask", kind: "sale", pct: 50,
       subject: "Whole sale", by: hr, on: DAY });
     const dec = { type: "pos-signoff-decide", id: "so-1", verdict:
-      "decline", note: "", by: gm, on: DAY } as const;
+      "decline", reason: "", by: gm, on: DAY } as const;
     expect(go(w, "gm", dec).s.pos).toBe(w.s.pos);
-    w = go(w, "gm", { ...dec, note: "Too deep for this order" });
+    w = go(w, "gm", { ...dec, reason: "Too deep for this order" });
     expect(w.s.pos.signoffs[0]!.status).toBe("declined");
+    expect(w.s.pos.signoffs[0]!.note).toBe("Too deep for this order");
     expect(w.trail.at(-1)).toBe("pos.discount-declined");
   });
 });
