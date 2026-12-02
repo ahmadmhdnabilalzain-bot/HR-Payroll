@@ -161,25 +161,32 @@ export function LowPage(p: { st: Stock }) {
       <SectionHeader title={say("reo.reqs")} />
       {reqs.length === 0 && <Empty compact title={say("reo.reqNone")} />}
       <ul className={s.rows}>
-        {reqs.map((q) => (
-          <Card as="li" key={q.id} className={s.reoReq}>
-            <div className={s.rowMain}>
-              <strong>{say("reo.req.line", { id: q.id,
-                day: st.day(q.date), lines: q.lines.map((x) => say(
-                  "reo.req.item", { code: w.items.find((i) =>
-                    i.id === x.itemId)?.code ?? "", n: st.num(x.qty),
-                  unit: unitOf(x.itemId) })).join(sep) })}</strong>
-              <span className={s.muted}>
-                {say(`reo.via.${q.via}` as const)}{", "}
-                {say(`reo.status.${q.status}` as const)}</span>
-            </div>
-            {st.canWork && q.status === "open" && <button type="button"
-              className={`${b.btn} ${b.quiet}`} onClick={() => {
-                st.act({ type: "stk-req-close", id: q.id, by: st.me,
-                  on: st.today });
-                toast.show(say("reo.closed"));
-              }}>{say("reo.close")}</button>}
-          </Card>))}
+        {reqs.map((q) => {
+          // The request names items that have their own page: its line
+          // opens the first one, the way the item rows above do.
+          const first = q.lines[0];
+          const line = <strong>{say("reo.req.line", { id: q.id,
+            day: st.day(q.date), lines: q.lines.map((x) => say(
+              "reo.req.item", { code: w.items.find((i) =>
+                i.id === x.itemId)?.code ?? "", n: st.num(x.qty),
+              unit: unitOf(x.itemId) })).join(sep) })}</strong>;
+          return (
+            <Card as="li" key={q.id} className={s.reoReq}>
+              <div className={s.rowMain}>
+                {first === undefined ? line : <a href={hrefOf("stock",
+                  "items", first.itemId)}>{line}</a>}
+                <span className={s.muted}>
+                  {say(`reo.via.${q.via}` as const)}{", "}
+                  {say(`reo.status.${q.status}` as const)}</span>
+              </div>
+              {st.canWork && q.status === "open" && <button type="button"
+                className={`${b.btn} ${b.quiet}`} onClick={() => {
+                  st.act({ type: "stk-req-close", id: q.id, by: st.me,
+                    on: st.today });
+                  toast.show(say("reo.closed"));
+                }}>{say("reo.close")}</button>}
+            </Card>);
+        })}
       </ul>
     </Page>
   );
