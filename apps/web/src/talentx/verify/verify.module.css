@@ -1,8 +1,14 @@
-/* Background checks: ink and grey only. */
+/* Background checks (Visual v2): the cards and chips come from the kit.
+   This file keeps only the rows, the filter chips and the forms. */
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
 .list,
 .plain {
   display: grid;
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -11,27 +17,54 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row:first-child {
+  border-block-start: 0;
+}
+
+.who {
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
 }
 
 .link {
   display: inline-flex;
   min-block-size: 44px;
   align-items: center;
-  color: inherit;
+  color: var(--color-text);
   font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+  }
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  align-items: center;
   margin-block: var(--space-3);
 }
 
@@ -39,39 +72,29 @@
   min-block-size: 44px;
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: inherit;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
 }
 
 .chip[aria-pressed="true"] {
-  border-color: currentcolor;
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 600;
 }
 
-.tag {
-  display: inline-flex;
-  min-block-size: 44px;
-  align-items: center;
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--color-surface-2);
+  }
 
-.block {
-  display: grid;
-  gap: var(--space-3);
-  margin-block-end: var(--space-5);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
+  .chip[aria-pressed="true"]:hover {
+    background: var(--color-accent-tint);
+  }
 }
 
 .muted {
@@ -101,9 +124,10 @@
   min-block-size: 44px;
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: inherit;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
   font-size: var(--text-base);
 }
 
@@ -122,11 +146,15 @@
   align-items: center;
 }
 
-.drives {
-  font-weight: 600;
+.link:focus-visible,
+.chip:focus-visible,
+.input:focus-visible,
+.check input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.demo {
+.drives {
   font-weight: 600;
 }
 
