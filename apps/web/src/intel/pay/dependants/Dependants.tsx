@@ -22,6 +22,7 @@ import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, Note, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
+import d from "./Dependants.module.css";
 
 /**
  * `#/intel-pay/dependants`: the register of dependants with their visa
@@ -120,7 +121,7 @@ function Body() {
             title={t("swIntelPay.depRegister")} />
           <div className={s.stack}>
           <div className={s.tableWrap}>
-            <table className={s.table}>
+            <table className={`${s.table} ${d.register}`}>
               <caption className="visually-hidden">
                 {t("swIntelPay.depCaption")}</caption>
               <thead><tr><th scope="col">{t("swIntelPay.depColDependant")}</th>
