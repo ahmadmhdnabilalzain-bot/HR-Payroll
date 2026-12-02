@@ -25,13 +25,13 @@ export function Catalogue() {
   const required = view.courses.filter((x) => x.mandatory).length;
   return (
     <FilterList<Course> title={t("learning.catalogueTitle")}
-      lede={t("learning.catalogueLede")} meta={<LearnNav />}
       rows={[...view.courses]} rowKey={(x) => x.id}
       searchText={(x) => `${x.title.en} ${x.title.ar} ${x.category.en} ` +
         x.provider} rowHref={(x) => lhref("course", x.id)}
       actions={canAssignAny(viewer) ? (
         <a className={`${b.btn} ${b.primary}`} href={lhref("assign")}>
           {t("learning.assign")}</a>) : undefined}
+      lede={t("learning.catalogueLede")} meta={<LearnNav />}
       summary={[{ label: t("learning.fig_courses"), value: (
         <Explainable explanation={catalogueFigure(c, false)}>
           {view.courses.length}</Explainable>) },
