@@ -3,7 +3,6 @@ import { chainFor, stepsFor, templatesOf } from "../../asks/model";
 import { ChainSteps, LetterView, type LetterDoc } from "../../asks/parts";
 import { DownloadPdf, PrintPdf } from "../../pdf";
 import { letterDocPdf } from "../../pdf/letter";
-import s from "../../asks/asks.module.css";
 import type {
   AskField,
   Audience,
@@ -18,10 +17,11 @@ import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
-import { FilterList, PageFoot, PageHead, StatusPill } from
-  "../../ui/templates";
+import { Card, StatusChip } from "../../ui/kit";
+import { FilterList, PageFoot, PageHead } from "../../ui/templates";
 import tf from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
+import c from "./signing.module.css";
 
 const LIST = hrefOf("setup", "request-templates");
 const FIELDS: AskField[] = ["purpose", "addressee", "embassy", "bank",
@@ -63,9 +63,9 @@ function TemplateList() {
           stepsFor(data, state, x.signing).map((r) =>
             data.signing.roleText[r.role]).join(t("swSetup.sgnThen")) },
         { key: "s", label: t("swSetup.shStatus"), render: (x) => (
-          <StatusPill tone={x.published ? "ok" : "neutral"}>
+          <StatusChip tone={x.published ? "positive" : "neutral"}>
             {x.published ? t("swSetup.shPublished")
-              : t("swSetup.shNotPublished")}</StatusPill>) },
+              : t("swSetup.shNotPublished")}</StatusChip>) },
       ]}
       actions={(
         <a className={`${b.btn} ${b.primary}`}
@@ -135,141 +135,155 @@ function TemplateEdit(p: { id: string }) {
   addressee: data.signing.addressee(choices),
   on: data.signing.asOf, chain: chain.steps, signed: [], draft: true };
   return (
-    <div className={s.page}>
+    <div className={c.page}>
       <PageHead title={isNew ? t("swSetup.tplNew") : d.name}
         back={{ label: t("swSetup.tplBack"), href: LIST }}
-        badge={<StatusPill tone={d.published ? "ok" : "neutral"} pill>
+        badge={<StatusChip tone={d.published ? "positive" : "neutral"}>
           {d.published ? t("swSetup.shPublished")
-            : t("swSetup.shNotPublished")}</StatusPill>} />
-      <div className={s.split}>
-        <section className={s.form} aria-label={t("swSetup.tplColTemplate")}>
-          <label className={tf.field}>{t("swSetup.shName")}
-            <input value={d.name} onChange={(e) =>
-              set({ name: e.target.value })} />
-          </label>
-          <label className={tf.field}>{t("swSetup.shKind")}
-            <select value={d.group} onChange={(e) =>
-              set({ group: e.target.value as RequestGroup })}>
-              {GROUPS.map((g) => (
-                <option key={g} value={g}>{data.signing.groupText[g]}
-                </option>))}
-            </select>
-          </label>
-          <label className={tf.field}>{t("swSetup.tplWho")}
-            <select value={d.signing} onChange={(e) =>
-              set({ signing: e.target.value as RequestTypeId })}>
-              {data.signing.table.filter((r) => r.group === "letters" ||
-                r.group === "access").map((r) => (
-                <option key={r.type} value={r.type}>{r.label}: {stepsFor(
-                  data, state, r.type).map((x) =>
-                  data.signing.roleText[x.role]).join(t("swSetup.sgnThen"))}
-                </option>))}
-            </select>
-          </label>
-          <label className={tf.field}>{t("swSetup.tplLetterhead")}
-            <select value={d.letterhead} onChange={(e) =>
-              set({ letterhead: e.target.value as Letterhead })}>
-              {(["head-office", "plain"] as const).map((x) => (
-                <option key={x} value={x}>{data.signing.letterheadText[x]}
-                </option>))}
-            </select>
-          </label>
-          <label className={tf.field}>{t("swSetup.tplAudience")}
-            <select value={d.audience} onChange={(e) =>
-              set({ audience: e.target.value as Audience })}>
-              {(["everyone", "confirmed"] as const).map((x) => (
-                <option key={x} value={x}>{data.signing.audienceText[x]}
-                </option>))}
-            </select>
-          </label>
-          <label className={tf.field}>{t("swSetup.tplReadyIn")}
-            <select value={d.turnaroundDays === null ? ""
-              : String(d.turnaroundDays)} onChange={(e) => set({
-              turnaroundDays: e.target.value === "" ? null
-                : Number(e.target.value) })}>
-              <option value="">{t("swSetup.tplAsChain")}</option>
-              {[1, 2, 3, 5].map((n) => (
-                <option key={n} value={String(n)}>
-                  {t("swSetup.sgnWorkingDays", { count: n })}</option>))}
-            </select>
-          </label>
-          <fieldset className={s.checks}>
-            <legend className={s.sectionTitle}>
-              {t("swSetup.tplStaffChoose")}</legend>
-            {FIELDS.map((f) => (
-              <label key={f} className={s.check}>
-                <input type="checkbox" checked={d.fields.includes(f)}
-                  onChange={(e) => set({ fields: e.target.checked
-                    ? [...d.fields, f] : d.fields.filter((x) => x !== f) })} />
-                {data.signing.fieldText[f]}
-              </label>))}
-            <label className={s.check}>
-              <input type="checkbox" checked={d.showsPay}
-                onChange={(e) => set({ showsPay: e.target.checked })} />
-              {t("swSetup.tplShowPay")}
+            : t("swSetup.shNotPublished")}</StatusChip>} />
+      <div className={c.grid}>
+        <Card as="section" ariaLabel={t("swSetup.tplColTemplate")} container
+          className={c.main}>
+          <div className={c.stack}>
+            <label className={tf.field}>{t("swSetup.shName")}
+              <input value={d.name} onChange={(e) =>
+                set({ name: e.target.value })} />
             </label>
-          </fieldset>
-          <label className={tf.field}>{t("swSetup.tplText")}
-            <textarea ref={body} className={s.body} value={d.body}
-              onChange={(e) => set({ body: e.target.value })} />
-            <small>{t("swSetup.tplBlankLine")}</small>
-          </label>
-          <div className={s.chips} aria-label={t("swSetup.tplInsert")}>
-            {data.signing.placeholders.filter((k) => k !== "salary" ||
-              d.showsPay).map((k) => (
-              <button key={k} type="button" className={s.chip}
-                onClick={() => insert(k)}>{`{${k}}`}</button>))}
+            <label className={tf.field}>{t("swSetup.shKind")}
+              <select value={d.group} onChange={(e) =>
+                set({ group: e.target.value as RequestGroup })}>
+                {GROUPS.map((g) => (
+                  <option key={g} value={g}>{data.signing.groupText[g]}
+                  </option>))}
+              </select>
+            </label>
+            <label className={tf.field}>{t("swSetup.tplWho")}
+              <select value={d.signing} onChange={(e) =>
+                set({ signing: e.target.value as RequestTypeId })}>
+                {data.signing.table.filter((r) => r.group === "letters" ||
+                  r.group === "access").map((r) => (
+                  <option key={r.type} value={r.type}>{r.label}: {stepsFor(
+                    data, state, r.type).map((x) =>
+                    data.signing.roleText[x.role]).join(t("swSetup.sgnThen"))}
+                  </option>))}
+              </select>
+            </label>
+            <label className={tf.field}>{t("swSetup.tplLetterhead")}
+              <select value={d.letterhead} onChange={(e) =>
+                set({ letterhead: e.target.value as Letterhead })}>
+                {(["head-office", "plain"] as const).map((x) => (
+                  <option key={x} value={x}>{data.signing.letterheadText[x]}
+                  </option>))}
+              </select>
+            </label>
+            <label className={tf.field}>{t("swSetup.tplAudience")}
+              <select value={d.audience} onChange={(e) =>
+                set({ audience: e.target.value as Audience })}>
+                {(["everyone", "confirmed"] as const).map((x) => (
+                  <option key={x} value={x}>{data.signing.audienceText[x]}
+                  </option>))}
+              </select>
+            </label>
+            <label className={tf.field}>{t("swSetup.tplReadyIn")}
+              <select value={d.turnaroundDays === null ? ""
+                : String(d.turnaroundDays)} onChange={(e) => set({
+                turnaroundDays: e.target.value === "" ? null
+                  : Number(e.target.value) })}>
+                <option value="">{t("swSetup.tplAsChain")}</option>
+                {[1, 2, 3, 5].map((n) => (
+                  <option key={n} value={String(n)}>
+                    {t("swSetup.sgnWorkingDays", { count: n })}</option>))}
+              </select>
+            </label>
+            <fieldset className={c.checks}>
+              <legend className={c.legend}>
+                {t("swSetup.tplStaffChoose")}</legend>
+              {FIELDS.map((f) => (
+                <label key={f} className={c.check}>
+                  <input type="checkbox" checked={d.fields.includes(f)}
+                    onChange={(e) => set({ fields: e.target.checked
+                      ? [...d.fields, f]
+                      : d.fields.filter((x) => x !== f) })} />
+                  {data.signing.fieldText[f]}
+                </label>))}
+              <label className={c.check}>
+                <input type="checkbox" checked={d.showsPay}
+                  onChange={(e) => set({ showsPay: e.target.checked })} />
+                {t("swSetup.tplShowPay")}
+              </label>
+            </fieldset>
+            <label className={tf.field}>{t("swSetup.tplText")}
+              <textarea ref={body} className={c.body} value={d.body}
+                onChange={(e) => set({ body: e.target.value })} />
+              <small>{t("swSetup.tplBlankLine")}</small>
+            </label>
+            <div className={c.chips} aria-label={t("swSetup.tplInsert")}>
+              {data.signing.placeholders.filter((k) => k !== "salary" ||
+                d.showsPay).map((k) => (
+                <button key={k} type="button" className={c.chip}
+                  onClick={() => insert(k)}>{`{${k}}`}</button>))}
+            </div>
+            {error !== null && (
+              <Card variant="tinted" tone="attention" pad="sm" informational>
+                <p className={c.note} role="alert">{error}</p>
+              </Card>)}
+            <div className={c.actions}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => { if (save(d, isNew
+                  ? t("swSetup.tplWhatCreated")
+                  : t("swSetup.tplWhatEdited")) && isNew) {
+                  navigate("setup", "request-templates", d.id);
+                } }}>{t("swSetup.shSave")}</button>
+              {!isNew && (
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={() => { const next = { ...d,
+                    published: !d.published };
+                  if (save(next, next.published
+                    ? t("swSetup.tplWhatPublished")
+                    : t("swSetup.tplWhatUnpublished"))) setD(next); }}>
+                  {d.published ? t("swSetup.tplUnpublish")
+                    : t("swSetup.tplPublish")}</button>)}
+              {!isNew && (
+                <button type="button" className={`${b.btn} ${b.quiet}`}
+                  onClick={() => { const copy = { ...d,
+                    id: `tpl-new-${state.nextAsk}`,
+                    name: t("swSetup.tplCopy", { name: d.name }),
+                    published: false };
+                  if (save(copy, t("swSetup.tplWhatDuplicated"))) {
+                    navigate("setup", "request-templates", copy.id);
+                  } }}>{t("swSetup.tplDuplicate")}</button>)}
+            </div>
           </div>
-          {error !== null && <p className={s.warn} role="alert">{error}</p>}
-          <div className={s.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => { if (save(d, isNew
-                ? t("swSetup.tplWhatCreated")
-                : t("swSetup.tplWhatEdited")) && isNew) {
-                navigate("setup", "request-templates", d.id);
-              } }}>{t("swSetup.shSave")}</button>
-            {!isNew && (
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                onClick={() => { const next = { ...d,
-                  published: !d.published };
-                if (save(next, next.published
-                  ? t("swSetup.tplWhatPublished")
-                  : t("swSetup.tplWhatUnpublished"))) setD(next); }}>
-                {d.published ? t("swSetup.tplUnpublish")
-                  : t("swSetup.tplPublish")}</button>)}
-            {!isNew && (
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => { const copy = { ...d,
-                  id: `tpl-new-${state.nextAsk}`,
-                  name: t("swSetup.tplCopy", { name: d.name }),
-                  published: false };
-                if (save(copy, t("swSetup.tplWhatDuplicated"))) {
-                  navigate("setup", "request-templates", copy.id);
-                } }}>{t("swSetup.tplDuplicate")}</button>)}
+        </Card>
+        <Card as="section" ariaLabel={t("swSetup.shPreview")} container
+          className={c.side}>
+          <div className={c.stack}>
+            <label className={tf.field}>{t("swSetup.tplPreviewFor")}
+              <select value={who} onChange={(e) => setWho(e.target.value)}>
+                {people.map((x) => (
+                  <option key={x.id} value={x.id}>{x.name.en}</option>))}
+              </select>
+            </label>
+            {d.group === "letters" && (
+              <>
+                <LetterView doc={preview} />
+                <div className={c.actions}>
+                  <DownloadPdf menu={false}
+                    label={t("swSetup.tplDownloadPdf")}
+                    doc={() => letterDocPdf(data, state.role, preview)} />
+                  <PrintPdf doc={() => letterDocPdf(data, state.role,
+                    preview)} className={`${b.btn} ${b.quiet}`} />
+                </div>
+              </>)}
+            <p className={c.route}>{data.signing.chainText(chain)}</p>
+            <ChainSteps chain={chain.steps} current={1} />
+            {chain.warnings.map((w) => (
+              <Card key={w} variant="tinted" tone="attention" pad="sm"
+                informational>
+                <p className={c.note}>{w}</p>
+              </Card>))}
           </div>
-        </section>
-        <section className={s.form} aria-label={t("swSetup.shPreview")}>
-          <label className={tf.field}>{t("swSetup.tplPreviewFor")}
-            <select value={who} onChange={(e) => setWho(e.target.value)}>
-              {people.map((x) => (
-                <option key={x.id} value={x.id}>{x.name.en}</option>))}
-            </select>
-          </label>
-          {d.group === "letters" && (
-            <>
-              <LetterView doc={preview} />
-              <div className={s.actions}>
-                <DownloadPdf menu={false} label={t("swSetup.tplDownloadPdf")}
-                  doc={() => letterDocPdf(data, state.role, preview)} />
-                <PrintPdf doc={() => letterDocPdf(data, state.role,
-                  preview)} className={`${b.btn} ${b.quiet}`} />
-              </div>
-            </>)}
-          <p className={s.route}>{data.signing.chainText(chain)}</p>
-          <ChainSteps chain={chain.steps} current={1} />
-          {chain.warnings.map((w) => (
-            <p key={w} className={s.warn}>{w}</p>))}
-        </section>
+        </Card>
       </div>
       <PageFoot />
     </div>
