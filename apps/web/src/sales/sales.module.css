@@ -81,20 +81,11 @@
   padding: 0;
   list-style: none;
 }
-.tile {
+/* Each overview figure is a kit StatTile (a link card); the list only
+ * lays the tiles out. */
+.tileItem {
   display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.tile a {
-  color: var(--color-text);
-}
-.tileNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
+  min-inline-size: 0;
 }
 .rows {
   list-style: none;
@@ -166,7 +157,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -236,20 +227,6 @@
 }
 .scroll {
   overflow-x: auto;
-}
-.pick {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  align-items: center;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.pick input {
-  inline-size: 20px;
-  block-size: 20px;
 }
 .where {
   display: grid;

@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { rowsOf } from "./model";
 import s from "./selpay.module.css";
@@ -16,13 +17,15 @@ export function SplitSlipNote(p: { employeeId: string }) {
     x.fits && x.state !== "waiting");
   if (r === undefined) return null;
   return (
-    <p className={s.note} data-testid="selpay-slip">
-      <strong>{t("selpay.slipLine")}</strong>{" "}
-      <span>{t("selpay.slipNow")}{" "}
-        <Money value={r.now} size="sm" tween={false} /></span>{" / "}
-      <span>{t(r.state === "released" ? "selpay.slipCarried"
-        : "selpay.slipLater")}{" "}
-      <Money value={r.held} size="sm" tween={false} /></span>
-    </p>
+    <Card variant="flat" pad="sm" informational>
+      <p className={s.note} data-testid="selpay-slip">
+        <strong>{t("selpay.slipLine")}</strong>{" "}
+        <span>{t("selpay.slipNow")}{" "}
+          <Money value={r.now} size="sm" tween={false} /></span>{" / "}
+        <span>{t(r.state === "released" ? "selpay.slipCarried"
+          : "selpay.slipLater")}{" "}
+        <Money value={r.held} size="sm" tween={false} /></span>
+      </p>
+    </Card>
   );
 }

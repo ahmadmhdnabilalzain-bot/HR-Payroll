@@ -61,7 +61,7 @@
 }
 
 .row + .row {
-  border-block-start: 1px solid var(--card-line);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .place {

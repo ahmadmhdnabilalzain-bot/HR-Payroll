@@ -1,6 +1,7 @@
 import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { rowsOf, totalsOf } from "./model";
 import s from "./selpay.module.css";
@@ -17,10 +18,12 @@ export function SplitRunNote() {
     r.state !== "waiting");
   if (rows.length === 0) return null;
   return (
-    <p className={s.note} data-testid="selpay-run-note">
-      {t("selpay.runNote", { n: rows.length })}{" "}
-      <Money value={totalsOf(rows).held} size="sm" tween={false} />{" "}
-      <a href={hrefOf("selpay")}>{t("selpay.runOpen")}</a>
-    </p>
+    <Card variant="flat" pad="sm" container>
+      <p className={s.note} data-testid="selpay-run-note">
+        {t("selpay.runNote", { n: rows.length })}{" "}
+        <Money value={totalsOf(rows).held} size="sm" tween={false} />{" "}
+        <a href={hrefOf("selpay")}>{t("selpay.runOpen")}</a>
+      </p>
+    </Card>
   );
 }

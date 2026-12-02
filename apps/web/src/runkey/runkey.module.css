@@ -50,9 +50,3 @@
 .list > .row + .row {
   border-block-start: 1px solid var(--color-divider);
 }
-
-/* The shared empty state carries a resting ring; inside these cards it
- * is hairline-flat like the rest of the page (Visual v2). */
-.card [data-compact] {
-  box-shadow: none;
-}
