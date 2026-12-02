@@ -16,7 +16,7 @@
   block-size: calc(100dvh - 89px);
   max-block-size: calc(100dvh - var(--bar-h, 57px));
   padding: var(--space-3) var(--space-2) var(--space-2);
-  border-inline-end: 1px solid var(--color-divider);
+  border-inline-end: var(--hw) solid var(--color-divider);
   background: var(--color-bg);
   overflow-x: hidden;
   overflow-y: auto;
@@ -122,6 +122,14 @@
   outline-offset: 3px;
 }
 
+/* Keyboard focus gets the hover change too (not on the current page,
+ * which keeps its accent tint). */
+.link:not([aria-current="page"]):focus-visible,
+.footBtn:focus-visible {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
 /* A count as a soft pill: a quiet surface, the figure in the text
  * colour. */
 .count {
@@ -188,7 +196,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-divider);
+  border-block-start: var(--hw) solid var(--color-divider);
 }
 
 .footBtn {
@@ -256,7 +264,7 @@
   padding-block: var(--space-3) var(--space-1);
   padding-inline: var(--space-3);
   color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-2xs);
   font-weight: 600;
   list-style: none;
 }
@@ -290,4 +298,13 @@
   font-size: var(--text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .fold,
+  .link,
+  .text {
+    transition: none;
+  }
 }

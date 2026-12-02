@@ -72,6 +72,7 @@ export const shell: ArOf<typeof en> = {
   panelNothing: "لا شيء بانتظار قرار هنا.",
   panelAreas: "انتقل إلى",
   groupMore: "المزيد",
+  groupMoreHidden: "المزيد: {count} مخفي",
   groupTabs: "في هذه المجموعة",
   phoneTools: "الإشعارات والعرض",
   outsideTitle: "هذه الصفحة خارج نطاق عرضك.",
