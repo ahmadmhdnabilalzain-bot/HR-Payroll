@@ -14,6 +14,7 @@ import { hasMessage } from "../../src/i18n/t";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import type { GrantId } from "../../src/nav/seats";
 import type { Role } from "../../src/demo/state";
+import type { DemoSource } from "../../src/demo/data/types";
 import { SignIn } from "../../src/shell/SignIn";
 import { RouteBoundary } from "../../src/shell/RouteBoundary";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
@@ -294,11 +295,52 @@ const NOT_TRANSLATED: readonly [RegExp, string][] = [
   [/\b[A-Za-z]+-\d+\b/g, "record codes such as PR-0001 and MT-0001"],
 ];
 
-/** The Latin words left in a screen's text, after the tokens above. */
-function latinLeft(text: string): string[] {
-  let rest = text;
-  for (const [token] of NOT_TRANSLATED) rest = rest.replace(token, " ");
-  return rest.match(/[A-Za-z]{3,}/g) ?? [];
+/**
+ * Every string the demo data holds: the seed objects the pages render
+ * (names, titles, subjects, labels). The view's own read functions are
+ * called with no arguments, so text they build from the seed is in the
+ * set too; a call that throws is not a read and is skipped.
+ */
+function seededStrings(source: DemoSource): Set<string> {
+  const out = new Set<string>();
+  const seen = new WeakSet<object>();
+  const walk = (v: unknown, depth: number): void => {
+    if (typeof v === "string") {
+      const t = v.trim();
+      if (t !== "") out.add(t);
+      return;
+    }
+    if (typeof v === "function") {
+      if (depth < 3) {
+        try { walk(v(), depth + 1); } catch { /* not a read */ }
+      }
+      return;
+    }
+    if (typeof v !== "object" || v === null || depth > 6 ||
+      seen.has(v)) return;
+    seen.add(v);
+    for (const x of Object.values(v)) walk(x, depth + 1);
+  };
+  walk(source.at({}), 0);
+  return out;
+}
+
+/**
+ * The Latin runs of three or more letters on the page. A visible text
+ * node that equals a seeded string is permitted (a seeded title, name
+ * or label); otherwise the named tokens are removed and what is left
+ * must have no Latin run.
+ */
+function latinLeft(nodes: readonly string[],
+  seeded: ReadonlySet<string>): string[] {
+  const found: string[] = [];
+  for (const node of nodes) {
+    if (seeded.has(node)) continue;
+    let rest = node;
+    for (const [token] of NOT_TRANSLATED) rest = rest.replace(token, " ");
+    found.push(...(rest.match(/[A-Za-z]{3,}/g) ?? []));
+  }
+  return found;
 }
 
 /** Signs in as a seat: a base role with its permission grants. */
@@ -324,26 +366,24 @@ const SEATS: readonly { seat: string; role: Role; grants: GrantId[] }[] = [
   { seat: "GM", role: "gm", grants: [] },
 ];
 
-/** The text a reader sees: a space where each element starts, so two
- * boxes side by side never read as one word ("Fatima" "Ketbi"). */
-function visibleText(root: Element): string {
-  let out = "";
-  const w = document.createTreeWalker(root,
-    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+/** The visible text nodes of a screen, each trimmed, none empty. */
+function visibleNodes(root: Element): string[] {
+  const out: string[] = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n !== null; n = w.nextNode()) {
-    if (n.nodeType === Node.ELEMENT_NODE) out += " ";
-    else out += n.textContent ?? "";
+    const t = (n.textContent ?? "").trim();
+    if (t !== "") out.push(t);
   }
   return out;
 }
 
-async function drawn(el: HTMLElement): Promise<string> {
+async function drawn(el: HTMLElement): Promise<string[]> {
   await waitFor(() => {
     const words = (el.textContent ?? "").replace(/Loading/g, "").trim();
     if (el.querySelector("[aria-busy=true]") !== null ||
       words.length < 20) throw new Error("still drawing");
   }, { timeout: 20000, interval: 25 });
-  return visibleText(el);
+  return visibleNodes(el);
 }
 
 describe("no English words on an Arabic page", () => {
@@ -351,6 +391,7 @@ describe("no English words on an Arabic page", () => {
     async ({ role, grants }) => {
       localStorage.setItem("prefs", JSON.stringify({ lang: "ar" }));
       const source = buildDemoSource();
+      const seeded = seededStrings(source);
       await loadSources();
       location.hash = "#/home";
       const View = VIEWS.home as ComponentType<ViewProps>;
@@ -362,16 +403,17 @@ describe("no English words on an Arabic page", () => {
             <RouteBoundary resetKey="home"><View rest={[]} />
             </RouteBoundary>
           </AsSeat></ToastProvider></DemoProvider></LocaleProvider>);
-      const text = await drawn(container);
+      const nodes = await drawn(container);
       errors.mockRestore();
       expect(document.documentElement.dir).toBe("rtl");
-      expect(latinLeft(text)).toEqual([]);
-      expect(text).toMatch(/[؀-ۿ]{3}/);
+      expect(latinLeft(nodes, seeded)).toEqual([]);
+      expect(nodes.join(" ")).toMatch(/[؀-ۿ]{3}/);
     }, 60000);
 
   it("Checks before pay has no Latin words", async () => {
     localStorage.setItem("prefs", JSON.stringify({ lang: "ar" }));
     const source = buildDemoSource();
+    const seeded = seededStrings(source);
     await loadSources();
     location.hash = "#/pay-run/gate";
     const route = parseHash("#/pay-run/gate");
@@ -386,32 +428,41 @@ describe("no English words on an Arabic page", () => {
             <View rest={route.rest} />
           </RouteBoundary>
         </AsSeat></ToastProvider></DemoProvider></LocaleProvider>);
-    const text = await drawn(container);
+    const nodes = await drawn(container);
     errors.mockRestore();
-    expect(latinLeft(text)).toEqual([]);
+    expect(latinLeft(nodes, seeded)).toEqual([]);
   }, 60000);
 
   it("the sign-in page has no Latin words", async () => {
     localStorage.setItem("prefs", JSON.stringify({ lang: "ar" }));
     localStorage.removeItem("signedIn");
     const source = buildDemoSource();
+    const seeded = seededStrings(source);
     await loadSources();
     const { container } = render(
       <LocaleProvider><DemoProvider source={source}>
         <ToastProvider>
           <SignIn onSignedIn={() => undefined} />
         </ToastProvider></DemoProvider></LocaleProvider>);
-    const text = await drawn(container);
-    expect(latinLeft(text)).toEqual([]);
+    const nodes = await drawn(container);
+    expect(latinLeft(nodes, seeded)).toEqual([]);
   }, 60000);
 });
 
 describe("the Latin check itself", () => {
+  const none = new Set<string>();
   it("lets the named tokens through and flags any other word", () => {
-    expect(latinLeft("AED 1,200 IBAN WPS MubinFlow PR-0001 MT-0001 " +
-      "a@b.ae")).toEqual([]);
-    expect(latinLeft("Demo: Pay run")).toEqual(["Demo", "Pay", "run"]);
-    expect(latinLeft("نص عربي مع Ok")).toEqual([]);
+    expect(latinLeft(["AED 1,200 IBAN WPS MubinFlow PR-0001 MT-0001 " +
+      "a@b.ae"], none)).toEqual([]);
+    expect(latinLeft(["Demo: Pay run"], none))
+      .toEqual(["Demo", "Pay", "run"]);
+    expect(latinLeft(["نص عربي مع Ok"], none)).toEqual([]);
+  });
+  it("permits a whole text node that is seeded, and only that", () => {
+    const seeded = new Set(["Priya Nair"]);
+    expect(latinLeft(["Priya Nair"], seeded)).toEqual([]);
+    expect(latinLeft(["Priya Nair, due"], seeded))
+      .toEqual(["Priya", "Nair", "due"]);
   });
 });
 

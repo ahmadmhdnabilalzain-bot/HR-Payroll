@@ -1,4 +1,4 @@
-STATUS: NOT DONE: step 6 K2 items are partly keyed and step 7 detector is red on 242 seeded English words (list above); the controller decides names and seed sentences
+STATUS: NOT DONE: the seeded-node detector fails on Arabic composites that mix Arabic templates with English names, dates and seeded labels; the named K2 items are not yet keyed (see Round 2)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -267,3 +267,41 @@ The golden files and e2e/golden were not touched or run.
 | pnpm lines | 0 (every step) |
 | arabic-shell: detector | 1 (red by design, see step 7) |
 | e2e arabic-rtl desktop, phone; phone-no-sideways phone | 0, 0, 0 |
+
+
+## Round 2 (controller decision, same branch)
+
+Detector rule now as briefed: the seeded set is built at test time from the
+demo data (source.at({}) walked, with the view's read functions called
+with no arguments). A visible text node passes when it equals a seeded
+string; otherwise the named tokens (AED, IBAN, WPS, MubinFlow, e-mail,
+letters-dash-digits) are removed and any Latin run of three or more letters
+fails. No hand-written word list was added. Self-tests cover both branches.
+tests/unit/arabic-shell.test.tsx: 19 pass, 6 fail (Home for five seats and
+Checks before pay). Sign-in passes. Typecheck and pnpm lines exit 0.
+
+What still fails, and why (not fixed in this round):
+- Composite nodes mixing an Arabic template with an English name or seeded
+  label, e.g. "Fatima Al Ketbi, Corporate banking", "Arjun Menon thanked Jose
+  Reyes for ownership", "طريقة الحساب: Department cost", "Payday for October
+  is planned for 30 Oct 2026". A whole-node rule cannot pass these while the
+  names have no Arabic forms and the dates are English. Decision needed:
+  Arabic forms for staff names (about 45), and Arabic date formatting in the
+  seeded sentences.
+- Interface English (K1) found by the detector and not yet keyed: "Department
+  cost", "Net pay, whole run", "Held out of the salary file", "People paid
+  this month", "Documents expiring soon", "Waiting for a decision" (in the
+  formula line), "Loan deduction", "Left", "Done: signed off", "Waiting for
+  you", "Recent recognition". Their sources are in several modules (desk/,
+  gratacc/, compoff/, crm/, sales/, meetings/, home/). "Log arrival" is the
+  clock word: not touched, as briefed.
+- Named K2 items NOT yet keyed: meeting names (meetings/model.ts SEED, "Weekly
+  team stand-up", "One-to-one: Arjun and Jose"); request and ticket titles and
+  change-field names (packages/demo-data/src/wpe-requests.ts CHANGE_FIELDS and
+  TICKETS); the visa task (wp10.ts); notice-001 title and text (wp10.ts, the
+  HomeNotice shape has no bilingual form); the shift label (clock.ts
+  clockShift label); HR reason codes (apps/web demo/data/pay.ts).
+  Done in round 1: the ten static issue titles (issue.* keys).
+
+Status stays NOT DONE until those K1 and named K2 items are keyed and the
+name and date decision is made.
