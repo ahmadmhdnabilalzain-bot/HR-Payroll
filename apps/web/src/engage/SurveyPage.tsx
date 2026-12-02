@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { canBuild, canReadResults } from "./access";
 import { membersOf, audienceText } from "./people";
 import { NotAvailable, Page, Pill, Problems, Strip } from "./parts";
@@ -69,12 +70,12 @@ function Questions(p: { row: SurveyRow; e: Engage }) {
       <h2 id="eg-qs" className={s.h2}>{say("sv.questions")}</h2>
       <ol className={s.list}>
         {p.row.def.questions.map((q) => (
-          <li key={q.id} className={s.card}>
+          <Card as="li" key={q.id} pad="md" informational className={s.card}>
             <span>{q.text}</span>
             <span className={s.meta}>{say(`kind.${q.kind}`)}
               {q.options.length > 0 ? `: ${q.options.join(", ")}` : ""}
             </span>
-          </li>))}
+          </Card>))}
       </ol>
     </section>
   );

@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { canSee } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { canModerate } from "./access";
 import { Pill, Problems } from "./parts";
@@ -41,9 +42,10 @@ export function KudoCard(p: { k: Kudo }) {
   return (
     // The post opens the thanked person's page when the viewer may see
     // it; otherwise it is a read-only post.
-    <LinkItem className={`${s.kudo} ${hid === undefined ? "" : s.kudoHidden}`}
-      data-kudo={p.k.id} data-static={open ? undefined : ""}
+    <LinkItem data-kudo={p.k.id} data-static={open ? undefined : ""}
       href={open ? hrefOf("people", p.k.to) : undefined}>
+      <Card container pad="md" className={s.kudo}
+        variant={hid === undefined ? "elevated" : "flat"}>
       <div className={s.cardHead}>
         <span>{who(p.k.from)} {say("kd.thanked")} {who(p.k.to)}</span>
         <Pill>{say(`cat.${p.k.category}`)}</Pill>
@@ -75,6 +77,7 @@ export function KudoCard(p: { k: Kudo }) {
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setAsking(true)}>{say("kd.hide")}</button>
         </div>))}
+      </Card>
     </LinkItem>
   );
 }

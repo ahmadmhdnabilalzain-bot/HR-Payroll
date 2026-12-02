@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { Card } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import b from "../ui/button.module.css";
 import { membersOf } from "./people";
@@ -32,8 +33,9 @@ export function MySurveys() {
             const href = todo ? hrefOf("engage", "answer", r.def.id)
               : canReadResults(viewer) ? surveyHref(r.def.id) : undefined;
             return (
-              <LinkItem key={r.def.id} className={s.card} href={href}
+              <LinkItem key={r.def.id} href={href}
                 data-static={href === undefined ? "" : undefined}>
+                <Card container pad="md" className={s.card}>
                 <div className={s.cardHead}>
                   <h2 className={s.cardTitle}>{r.def.title}</h2>
                   <Pill strong={r.phase === "open" && !done}>
@@ -50,6 +52,7 @@ export function MySurveys() {
                       href={hrefOf("engage", "answer", r.def.id)}>
                       {say("my.answer")}</a>
                   </div>)}
+                </Card>
               </LinkItem>);
           })}
         </ul>)}

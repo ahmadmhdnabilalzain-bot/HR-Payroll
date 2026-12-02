@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card, StatTile } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { useEngage } from "./useEngage";
 import s from "./engage.module.css";
@@ -25,9 +26,8 @@ export function Strip(p: { items: readonly [string, string | number][] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
-          <span className={s.statValue}>{value}</span>
-          <span className={s.statLabel}>{label}</span>
+        <li key={label}>
+          <StatTile flat label={label} value={value} />
         </li>))}
     </ul>
   );
@@ -42,8 +42,11 @@ export function Pill(p: { strong?: boolean; children: ReactNode }) {
 export function Problems(p: { list: readonly string[] }) {
   if (p.list.length === 0) return null;
   return (
-    <div className={s.warn} role="alert">
-      {p.list.map((t) => <p key={t}>{t}</p>)}
+    <div role="alert">
+      <Card variant="tinted" tone="critical" pad="sm" informational
+        className={s.warn}>
+        {p.list.map((t) => <p key={t}>{t}</p>)}
+      </Card>
     </div>
   );
 }

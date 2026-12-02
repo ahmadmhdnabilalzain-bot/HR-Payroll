@@ -1,4 +1,5 @@
 import { Explainable } from "../components/explain";
+import { Card } from "../ui/kit";
 import { explainFigure, type Basis } from "./explain";
 import { figureText } from "./figure";
 import type { GroupResult, QResult, SurveyResults } from "./results";
@@ -22,14 +23,18 @@ export function Results(p: { surveyId: string; qs: Question[];
     <section className={s.section} aria-labelledby="eg-results">
       <h2 id="eg-results" className={s.h2}>{say("res.title")}</h2>
       <p className={s.basis}>{say("res.rule", { n: r.min })}</p>
-      {!r.shown && <p className={s.warn} role="status">
-        {say("res.tooFew", { n: r.min, total: r.total })}</p>}
+      {!r.shown && <div role="status">
+        <Card variant="tinted" tone="attention" pad="sm" informational
+          className={s.warn}>
+          {say("res.tooFew", { n: r.min, total: r.total })}
+        </Card>
+      </div>}
       <ul className={s.list}>
         {p.qs.map((q, i) => (
-          <li key={q.id} className={s.card}>
+          <Card as="li" key={q.id} pad="md" container className={s.card}>
             <h3 className={s.cardTitle}>{`${String(i + 1)}. ${q.text}`}</h3>
             <Question e={e} surveyId={p.surveyId} q={q} r={r} />
-          </li>))}
+          </Card>))}
       </ul>
     </section>
   );
