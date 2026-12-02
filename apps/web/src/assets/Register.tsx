@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
-import { LinkItem } from "../ui/RowLink";
+import { Card, StatTile } from "../ui/kit";
+import { Landmark, ListChecks, TrendingDown, Wallet } from "../ui/kit/icons";
 import { Amt, Method, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import { sumWhy } from "./explain";
@@ -29,23 +30,20 @@ export function Register(p: { a: Assets }) {
   const tiles: [string, number, "cost" | "acc" | "nbv"][] = [
     [say("reg.cost"), t.cost, "cost"], [say("reg.acc"), t.acc, "acc"],
     [say("reg.nbv"), t.nbv, "nbv"]];
+  const icons = { cost: Wallet, acc: TrendingDown, nbv: Landmark };
   return (
     <Page title={say("reg.title")}>
       <Tabs at="register" say={say} />
       <p className={s.muted}>{say("reg.intro")}</p>
       <Method say={say} />
-      <ul className={s.tiles}>
+      <div className={s.tiles}>
         {tiles.map(([label, n, key]) => (
-          <li key={key} className={s.tile}>
-            <span>{label}</span>
-            <span className={s.tileNum}>
-              <Explainable explanation={why(key, label)}>
-                <Amt n={n} size="md" /></Explainable></span>
-          </li>))}
-        <LinkItem className={s.tile} href={hrefOf("assets", "report")}>
-          <span>{say("reg.count")}</span>
-          <span className={s.tileNum}>{t.count}</span></LinkItem>
-      </ul>
+          <StatTile key={key} flat label={label} icon={icons[key]}
+            value={<Explainable explanation={why(key, label)}>
+              <Amt n={n} size="md" /></Explainable>} />))}
+        <StatTile label={say("reg.count")} icon={ListChecks}
+          href={hrefOf("assets", "report")} value={t.count} />
+      </div>
       {mayWork(a.seat) && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("assets", "new")}>{say("reg.add")}</a></div>}
@@ -61,7 +59,7 @@ export function Register(p: { a: Assets }) {
         {rows.map((x) => {
           const st = standingOf(w, x);
           return (
-            <li key={x.id} className={s.row}>
+            <Card as="li" key={x.id} container className={s.row}>
               <div className={s.rowMain}>
                 <a href={hrefOf("assets", x.id)}><strong>{x.tag}</strong>
                   {" "}{x.description}</a>
@@ -76,7 +74,7 @@ export function Register(p: { a: Assets }) {
                 {st !== "disposed" && <span className={s.muted}>
                   {say("reg.nbvShort")} <Amt n={nbvOf(w, x)} /></span>}
               </div>
-            </li>);
+            </Card>);
         })}
       </ul>
     </Page>

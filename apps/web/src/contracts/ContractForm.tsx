@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import { tenantConfig } from "../tenant/tenant";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { AmountInput, crumb, Page, Rules, Tabs, WhyLine } from "./Bits";
 import { CLAUSES, TEMPLATES, templateForKind, templateOf } from "./clauses";
@@ -101,6 +102,7 @@ export function ContractForm(p: { c: Contracts; id: string;
         summary: say("form.summary"), items: [say("form.item1"),
           say("form.item2"), say("form.item3")],
         rules: ["x.r.term", "x.r.nopost"] })} />
+      <Card pad="lg">
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         save(); }}>
         <label className={s.field}>{say("form.titleEn")}
@@ -172,7 +174,7 @@ export function ContractForm(p: { c: Contracts; id: string;
         <label className={s.field}>{say("form.note")}
           <textarea value={f.note} onChange={(e) =>
             set({ note: e.target.value })} /></label>
-        <fieldset className={s.metaBox}>
+        <fieldset className={s.fieldset}>
           <legend>{say("form.clauses")}</legend>
           <p className={s.muted}>{say("lib.note")}</p>
           {CLAUSES.map((x) => (
@@ -183,12 +185,14 @@ export function ContractForm(p: { c: Contracts; id: string;
         </fieldset>
         <WhyLine why={touched ? why : null} say={say} />
         <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
+          <button type="submit" className={buttonClass("primary")}
             disabled={why !== null}>{say("form.save")}</button>
-          <a className={b.btn} href={hrefOf("contracts", "register")}>
+          <a className={buttonClass("secondary")}
+            href={hrefOf("contracts", "register")}>
             {say("form.cancel")}</a>
         </div>
       </form>
+      </Card>
     </Page>
   );
 }

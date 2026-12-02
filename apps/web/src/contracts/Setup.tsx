@@ -1,5 +1,6 @@
 import { useState } from "react";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Page, Rules, Tabs, WhyLine } from "./Bits";
 import { countExplain } from "./explain";
@@ -37,6 +38,7 @@ export function SetupPage(p: { c: Contracts }) {
           say("set.notice"), say("set.role")], rules: ["x.r.lead",
           "x.r.status"], inputs: [{ label: say("x.lead"), value:
             say("x.days", { n: settings.expiryLeadDays }) }] })} />
+      <Card pad="lg">
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         if (!ok) return;
         c.act({ type: "con-setting", settings: next, by: c.me,
@@ -62,10 +64,11 @@ export function SetupPage(p: { c: Contracts }) {
         <p className={s.muted}>{say("set.reminders")}</p>
         <WhyLine why={ok ? null : "lead"} say={say} />
         <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
+          <button type="submit" className={buttonClass("primary")}
             disabled={!ok}>{say("set.save")}</button>
         </div>
       </form>
+      </Card>
     </Page>
   );
 }

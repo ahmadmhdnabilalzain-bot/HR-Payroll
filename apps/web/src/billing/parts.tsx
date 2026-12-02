@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { StatusPill, type StatusTone } from "../ui/templates";
+import { StatusChip, type KitTone } from "../ui/kit";
 import type { ExCtx } from "./explain";
 import { hoursOf } from "./calc";
 import type { RoundingMode } from "./handoff";
@@ -84,14 +84,14 @@ export function SignedToggle(p: { value: boolean;
   );
 }
 
-const TONE: Record<ProjectStatus, StatusTone> = { active: "ok",
-  "on-hold": "warn", closed: "neutral" };
+const TONE: Record<ProjectStatus, KitTone> = { active: "positive",
+  "on-hold": "attention", closed: "neutral" };
 const KEY = { active: "billing.statusActive",
   "on-hold": "billing.statusHold", closed: "billing.statusClosed" } as const;
 
 export function ProjectStatusPill(p: { status: ProjectStatus }) {
   const { t } = useLocale();
-  return <StatusPill tone={TONE[p.status]}>{t(KEY[p.status])}</StatusPill>;
+  return <StatusChip tone={TONE[p.status]}>{t(KEY[p.status])}</StatusChip>;
 }
 
 const MODE = { "half-up": "billing.modeHalfUp",

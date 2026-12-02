@@ -1,6 +1,8 @@
 import { useState } from "react";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
+import { Block } from "./Bits";
 import { LINK_KINDS, type LinkKind } from "./model";
 import { documentsPort, linkText, portFor, type RecordPort }
   from "./ports";
@@ -26,7 +28,7 @@ function Picker(p: { c: Contracts; port: RecordPort; label: string;
           <input value={free} onChange={(e) => setFree(e.target.value)} />
         </label>
         <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
+          <button type="submit" className={buttonClass("primary")}
             disabled={free.trim() === ""}>{p.addLabel}</button>
         </div>
       </form>
@@ -39,11 +41,11 @@ function Picker(p: { c: Contracts; port: RecordPort; label: string;
         <input value={q} onChange={(e) => setQ(e.target.value)} /></label>
       {found.length === 0 && <p className={s.muted}>
         {c.say("pick.none")}</p>}
-      <ul className={s.rows}>
+      <ul className={s.list}>
         {found.map((x) => (
           <li key={x.id} className={s.row}>
             <div className={s.rowMain}><span>{x.label}</span></div>
-            <button type="button" className={b.btn}
+            <button type="button" className={buttonClass("secondary")}
               onClick={() => p.on(x.id, x.label)}>{p.addLabel}</button>
           </li>))}
       </ul>
@@ -67,7 +69,7 @@ export function Attachments(p: { c: Contracts; id: string }) {
       <p className={s.muted}>{say(port.present ? "doc.intro"
         : "doc.introFree")}</p>
       {rows.length === 0 && <p className={s.muted}>{say("doc.none")}</p>}
-      <ul className={s.rows}>
+      {rows.length > 0 && <Card pad="none"><ul className={s.list}>
         {rows.map((x) => {
           const href = port.present && x.docId !== ""
             ? port.href(x.docId) : null;
@@ -81,12 +83,13 @@ export function Attachments(p: { c: Contracts; id: string }) {
                 <span className={s.muted}>{say("doc.line", {
                   who: c.who(x.by), day: c.day(x.on) })}</span>
               </div>
-              {c.canWork && <button type="button" className={b.btn}
+              {c.canWork && <button type="button"
+                className={buttonClass("secondary")}
                 onClick={() => c.act({ type: "con-doc-remove", id: x.id,
                   by: c.me, on: c.today })}>{say("doc.remove")}</button>}
             </li>);
         })}
-      </ul>
+      </ul></Card>}
       {c.canWork && open && <Picker c={c} port={port}
         label={say("doc.search")} freeLabel={say("doc.free")}
         addLabel={say("doc.add")} on={(id, text) => {
@@ -114,12 +117,11 @@ export function Links(p: { c: Contracts; id: string }) {
         const rows = st.links.filter((x) => x.contractId === p.id &&
           x.kind === kind);
         return (
-          <section key={kind} className={s.metaBox}
-            aria-label={say(`lnk.${kind}` as WordKey)}>
-            <h2 className={s.h2}>{say(`lnk.${kind}` as WordKey)}</h2>
+          <Block key={kind} id={`lnk-${kind}`}
+            title={say(`lnk.${kind}` as WordKey)}>
             {rows.length === 0 && <p className={s.muted}>
               {say("lnk.none")}</p>}
-            <ul className={s.rows}>
+            <ul className={s.list}>
               {rows.map((x) => {
                 const href = port.present && x.refId !== ""
                   ? port.href(x.refId) : null;
@@ -132,7 +134,8 @@ export function Links(p: { c: Contracts; id: string }) {
                       <span className={s.muted}>{say(port.present
                         ? "lnk.picked" : "lnk.written")}</span>
                     </div>
-                    {c.canWork && <button type="button" className={b.btn}
+                    {c.canWork && <button type="button"
+                      className={buttonClass("secondary")}
                       onClick={() => c.act({ type: "con-link-remove",
                         id: x.id, by: c.me, on: c.today })}>
                       {say("lnk.remove")}</button>}
@@ -147,7 +150,7 @@ export function Links(p: { c: Contracts; id: string }) {
                   refId: id, text, by: c.me, on: c.today });
                 toast.show(say("lnk.added"));
               }} />}
-          </section>);
+          </Block>);
       })}
     </>
   );

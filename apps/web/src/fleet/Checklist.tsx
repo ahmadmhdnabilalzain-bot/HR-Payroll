@@ -4,7 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import t from "../ui/templates/templates.module.css";
-import s from "../asks/asks.module.css";
+import s from "./Fleet.module.css";
 
 /** A fresh checklist: nothing marked, a full tank, two keys. */
 export const blankSheet = (): Checklist => ({ condition: "good",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import {
   Amt,
@@ -38,7 +39,7 @@ export function OpenShift(p: { pos: Pos }) {
   };
   return (
     <div className={s.form}>
-      <h3 className={s.h3}>{say("sh.floatTitle")}</h3>
+      <SectionHeader level={3} title={say("sh.floatTitle")} />
       <p className={s.muted}>{say("sh.floatHelp")}</p>
       <CountForm say={say} value={count} onChange={setCount} />
       <Err text={err} />
@@ -57,25 +58,28 @@ export function ShiftList(p: { pos: Pos }) {
     <Page title={say("sh.title")}>
       <Tabs at="shifts" say={say} office={pos.canPrice} />
       <p className={s.muted}>{say("sh.intro")}</p>
-      {openShift(w) === undefined && <section>
-        <h2 className={s.h2}>{say("till.noShift")}</h2>
-        <OpenShift pos={pos} /></section>}
-      <ul className={s.rows}>
-        {rows.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("pos", "shifts", x.id)}>
-                <strong>{x.number}</strong></a>
-              <span>{pos.who(x.cashier)}</span>
-              <span className={s.muted}>{say("sh.opened",
-                { day: pos.day(x.openedOn) })}</span>
-            </div>
-            <div className={s.rowSide}>
-              <Status state={x.status} word={say(`ss.${x.status}`)} />
-              {x.status === "closed" && <Signed n={x.variance} />}
-            </div>
-          </li>))}
-      </ul>
+      {openShift(w) === undefined && <Card as="section" pad="md"
+        container>
+        <SectionHeader level={2} title={say("till.noShift")} />
+        <OpenShift pos={pos} /></Card>}
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {rows.map((x) => (
+            <li key={x.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("pos", "shifts", x.id)}>
+                  <strong>{x.number}</strong></a>
+                <span>{pos.who(x.cashier)}</span>
+                <span className={s.muted}>{say("sh.opened",
+                  { day: pos.day(x.openedOn) })}</span>
+              </div>
+              <div className={s.rowSide}>
+                <Status state={x.status} word={say(`ss.${x.status}`)} />
+                {x.status === "closed" && <Signed n={x.variance} />}
+              </div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -98,62 +102,66 @@ export function ShiftPage(p: { pos: Pos; id: string }) {
       <Tabs at="shifts" say={say} office={pos.canPrice} />
       <Back say={say} k="sh.back" rest={["shifts"]} />
       <p><Status state={sh.status} word={say(`ss.${sh.status}`)} /></p>
-      <ul className={s.where}>
-        <li><strong>{say("sh.cashier")}</strong>{pos.who(sh.cashier)}</li>
-        <li><strong>{say("sh.openedOn")}</strong>{pos.day(sh.openedOn)}</li>
-        {closed && <li><strong>{say("sh.closedOn")}</strong>
-          {pos.day(sh.closedOn)}, {pos.who(sh.closedBy)}</li>}
-        <li><strong>{say("sh.float")}</strong><Amt n={sh.float} /></li>
-        <li><strong>{say("sh.salesCount")}</strong>{pos.num(st.count)}</li>
-        <li><strong>{say("sh.returnsCount")}</strong>
-          {pos.num(st.returns)}</li>
-        <li><strong>{say("sh.net")}</strong><Amt n={st.net - st.retNet} />
-        </li>
-        <li><strong>{say("sh.vat")}</strong><Amt n={st.vat - st.retVat} />
-        </li>
-        <li><strong>{say("sh.cashSales")}</strong><Amt n={st.cashSales} />
-        </li>
-        <li><strong>{say("sh.cardSales")}</strong><Amt n={st.cardSales} />
-        </li>
-        <li><strong>{say("sh.cashRefunds")}</strong>
-          <Amt n={st.cashRefunds} /></li>
-        <li><strong>{say("sh.cardRefunds")}</strong>
-          <Amt n={st.cardRefunds} /></li>
-        <li><strong>{say("sh.expected")}</strong>
-          <Explainable explanation={expectedExplain(sh.id, sh.number,
-            sh.float, st, say)}><Amt n={closed ? sh.expected : st.expected} />
-          </Explainable></li>
-        {closed && <>
-          <li><strong>{say("sh.counted")}</strong><Amt n={sh.counted} />
+      <Card as="section" pad="md" container>
+        <ul className={s.where}>
+          <li><strong>{say("sh.cashier")}</strong>{pos.who(sh.cashier)}</li>
+          <li><strong>{say("sh.openedOn")}</strong>{pos.day(sh.openedOn)}</li>
+          {closed && <li><strong>{say("sh.closedOn")}</strong>
+            {pos.day(sh.closedOn)}, {pos.who(sh.closedBy)}</li>}
+          <li><strong>{say("sh.float")}</strong><Amt n={sh.float} /></li>
+          <li><strong>{say("sh.salesCount")}</strong>{pos.num(st.count)}</li>
+          <li><strong>{say("sh.returnsCount")}</strong>
+            {pos.num(st.returns)}</li>
+          <li><strong>{say("sh.net")}</strong><Amt n={st.net - st.retNet} />
           </li>
-          <li><strong>{say("sh.variance")}</strong>
-            <Explainable explanation={varianceExplain(sh.id, sh.number,
-              sh.counted, sh.expected, say)}>
-              <Signed n={sh.variance} /></Explainable></li>
-          {sh.reason !== "" && <li><strong>{say("sh.reason")}</strong>
-            {sh.reason}</li>}
-        </>}
-      </ul>
-      <p className={s.honest}>{say(closed ? "sh.lockedNote"
-        : "sh.openNote")}</p>
+          <li><strong>{say("sh.vat")}</strong><Amt n={st.vat - st.retVat} />
+          </li>
+          <li><strong>{say("sh.cashSales")}</strong><Amt n={st.cashSales} />
+          </li>
+          <li><strong>{say("sh.cardSales")}</strong><Amt n={st.cardSales} />
+          </li>
+          <li><strong>{say("sh.cashRefunds")}</strong>
+            <Amt n={st.cashRefunds} /></li>
+          <li><strong>{say("sh.cardRefunds")}</strong>
+            <Amt n={st.cardRefunds} /></li>
+          <li><strong>{say("sh.expected")}</strong>
+            <Explainable explanation={expectedExplain(sh.id, sh.number,
+              sh.float, st, say)}><Amt n={closed ? sh.expected : st.expected} />
+            </Explainable></li>
+          {closed && <>
+            <li><strong>{say("sh.counted")}</strong><Amt n={sh.counted} />
+            </li>
+            <li><strong>{say("sh.variance")}</strong>
+              <Explainable explanation={varianceExplain(sh.id, sh.number,
+                sh.counted, sh.expected, say)}>
+                <Signed n={sh.variance} /></Explainable></li>
+            {sh.reason !== "" && <li><strong>{say("sh.reason")}</strong>
+              {sh.reason}</li>}
+          </>}
+        </ul>
+        <p className={s.honest}>{say(closed ? "sh.lockedNote"
+          : "sh.openNote")}</p>
+      </Card>
       {!closed && pos.canWork && <CloseShift pos={pos} id={sh.id} />}
-      <h2 className={s.h2}>{say("sh.salesOf")}</h2>
+      <SectionHeader level={2} title={say("sh.salesOf")} />
       {sales.length === 0 && <p className={s.muted}>{say("sh.noSales")}</p>}
-      <ul className={s.rows}>
-        {sales.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("pos", "sales", x.id)}>
-                <strong>{x.number}</strong></a>
-              <span className={s.muted}>{pos.day(x.date)}</span>
-            </div>
-            <div className={s.rowSide}>
-              {x.void !== null && <Status state="void"
-                word={say("sa.void")} />}
-              <Amt n={x.total} />
-            </div>
-          </li>))}
-      </ul>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {sales.map((x) => (
+            <li key={x.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("pos", "sales", x.id)}>
+                  <strong>{x.number}</strong></a>
+                <span className={s.muted}>{pos.day(x.date)}</span>
+              </div>
+              <div className={s.rowSide}>
+                {x.void !== null && <Status state="void"
+                  word={say("sa.void")} />}
+                <Amt n={x.total} />
+              </div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -182,8 +190,8 @@ function CloseShift(p: { pos: Pos; id: string }) {
       reason, by: pos.me, on: pos.today });
   };
   return (
-    <section className={s.form} aria-labelledby="close">
-      <h2 id="close" className={s.h2}>{say("sh.closeTitle")}</h2>
+    <Card as="section" pad="md" container labelledBy="close">
+      <SectionHeader id="close" level={2} title={say("sh.closeTitle")} />
       <p className={s.muted}>{say("sh.closeHelp", { n: DENOMS.length })}</p>
       <CountForm say={say} value={count} onChange={setCount} />
       <ul className={s.where}>
@@ -201,6 +209,6 @@ function CloseShift(p: { pos: Pos; id: string }) {
       <Err text={err} />
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={close}>{say("sh.close")}</button>
-    </section>
+    </Card>
   );
 }
