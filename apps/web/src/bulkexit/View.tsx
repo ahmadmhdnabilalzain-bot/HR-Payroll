@@ -1,4 +1,5 @@
 import type { ViewProps } from "../kernel/ui";
+import { Card } from "../ui/kit";
 import { BatchPage } from "./BatchPage";
 import { Page } from "./bits";
 import { ImportPage } from "./Import";
@@ -15,7 +16,9 @@ export function BulkExitView(p: ViewProps) {
   if (!o.allowed) {
     return (
       <Page title={o.say("na.title")}>
-        <p className={s.note}>{o.say("na.body")}</p>
+        <Card informational pad="md">
+          <p className={s.note}>{o.say("na.body")}</p>
+        </Card>
       </Page>
     );
   }
