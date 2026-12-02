@@ -104,11 +104,11 @@ export function RollFace(p: { face: Face; value: number | bigint;
       )}
       {run?.kind === "swap" && (
         <span className={s.ghostFace} data-roll-old="" aria-hidden="true">
-          <FaceView face={run.old} slots={null} />
+          <FaceView face={run.old} slots={null} live />
         </span>
       )}
       <FaceView face={p.face} slots={now} up={run?.kind === "roll" &&
-        run.up} fresh={run?.kind === "swap"} />
+        run.up} fresh={run?.kind === "swap"} live={run !== null} />
     </>
   );
 }
@@ -143,8 +143,12 @@ function startSwap(el: Element): Animation[] {
 
 /** The sign and currency, then the digits (fils smaller). */
 function FaceView(p: { face: Face; slots: Slot[] | null; up?: boolean;
-  fresh?: boolean }) {
+  fresh?: boolean;
+  /** Rolling or swapping: the roll dims the figure, so its muted parts
+   * (currency, fils) take the text colour (see Money.module.css). */
+  live?: boolean }) {
   const f = p.face;
+  const tint = p.live === true ? ` ${s.live}` : "";
   const at = f.fracAt ?? f.digits.length;
   const chars = p.slots ?? [...f.digits].map((c) => ({ to: c }));
   const draw = (list: Slot[], from: number): ReactNode =>
@@ -156,7 +160,7 @@ function FaceView(p: { face: Face; slots: Slot[] | null; up?: boolean;
   return (
     <>
       {lead && (
-        <span aria-hidden="true" className={s.lead} {...mark}>
+        <span aria-hidden="true" className={`${s.lead}${tint}`} {...mark}>
           {f.sign !== undefined && f.sign !== "" && (
             <span className={s.sign}>{f.sign}</span>
           )}
@@ -167,7 +171,9 @@ function FaceView(p: { face: Face; slots: Slot[] | null; up?: boolean;
         <span className={s.settled}>
           {draw(chars.slice(0, at), 0)}
           {at < chars.length && (
-            <span className={s.frac}>{draw(chars.slice(at), at)}</span>
+            <span className={`${s.frac}${tint}`}>
+              {draw(chars.slice(at), at)}
+            </span>
           )}
         </span>
       </span>

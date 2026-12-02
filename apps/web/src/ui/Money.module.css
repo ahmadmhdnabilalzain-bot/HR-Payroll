@@ -24,6 +24,16 @@
   color: var(--color-text-muted);
 }
 
+/* A figure that rolls or swaps (ui/Rolling.tsx) is dimmed to the roll's
+ * floor opacity (0.7). Muted text at that opacity falls to about 3.0 to
+ * 4.3:1 in the themes, under the 4.5:1 floor; the text colour stays
+ * above 6:1 there. So the currency and fils take the text colour while
+ * the figure is live, and settle back to muted after. */
+.live .cur,
+.frac.live {
+  color: var(--color-text);
+}
+
 .frac {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -131,12 +141,16 @@
   pointer-events: none;
 }
 
-.settled {
+.settled,
+.cur,
+.frac {
   transition: color var(--dur-base) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .settled {
+  .settled,
+  .cur,
+  .frac {
     transition: none;
   }
 
