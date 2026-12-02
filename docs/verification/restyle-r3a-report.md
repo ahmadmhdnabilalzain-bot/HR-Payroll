@@ -1,4 +1,4 @@
-STATUS: NOT DONE: no-dead-clicks self-tests, the desktop e2e pass and the ui-conformance rows were not run, and one webhook e2e test fails on a pre-existing assertion (see below).
+STATUS: NOT DONE: the full no-dead-clicks desktop run did not finish (killed at its 50-minute limit after about 240 tests); its failures are in pages outside this folder set (see below); the ui-conformance rows were not run; one webhook e2e test fails on a pre-existing assertion (see below).
 
 ## Screens (owned folders: setup/security, setup/access hook pages, feature-switch)
 
@@ -41,7 +41,11 @@ None.
 c4-webhooks.spec.ts:63 expects a secret matching /^whsec_demo_hook-n\d+$/. The generator (hookSign.ts newWebhookSecret) returns 32 random bytes, hex encoded, by design. hookSign.ts has zero diff against the base commit a8cfc09f. The test was not changed. Confirming it fails on the base commit needs a separate base build and was not run.
 
 ## Not done
-- no-dead-clicks self-tests (desktop), phone-no-sideways on desktop, no-dead-bell / dashboards / home walks.
+- no-dead-clicks desktop: partial run only. The run was killed at its 50-minute limit after about 240 tests, so the rest of the suite is unchecked.
+  - Failing groups seen: dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice (hr, gm), intel (hr, gm), leaveadv+loanask+mailmerge+me (hr, gm), parttime+payables+payelements (hr), payables+payelements+payhist (gm), people 1/2 and 2/2 (hr, gm).
+  - The one message read: "#/docread | tile | Drafts (0) ... " is an empty-state card that the check reports as dead. It is in docread, outside this folder set.
+  - The other groups' messages were not captured (the run was killed before its summary). None of the owned screens (feature-switches, setup/security, webhook pages) appears in the failing groups.
+- phone-no-sideways on desktop, no-dead-bell / dashboards / home walks: not run.
 - ui-conformance baseline and docs/verification/ui-conformance.latest.json rows: not changed (no measured run).
 - Screenshots of hook signed check and receiver (access/HookSigned.tsx) not taken.
 
