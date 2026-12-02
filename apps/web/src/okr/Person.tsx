@@ -1,7 +1,8 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Empty, PageHead } from "../ui/templates";
-import { Card, StatTile } from "../ui/kit";
+import tpl from "../ui/templates/templates.module.css";
+import { Avatar, Card, StatTile } from "../ui/kit";
 import { CalendarCheck, ListChecks, Target, TriangleAlert }
   from "../ui/kit/icons";
 import { NotAvailable } from "./NotAvailable";
@@ -30,11 +31,13 @@ export function Person(p: { id: string | "me" }) {
   const krs = objs.flatMap((o) => o.krs);
   const t = tally(objs, krs);
   return (
-    <section className={s.page} aria-labelledby="per-h">
+    <section className={tpl.page} aria-labelledby="per-h">
       <PageHead id="per-h"
         state={{ word: mine ? tr("swOkrOps.okrCisMine")
           : tr("swW2C.perReadOnly") }}
         title={mine ? tr("swOkrOps.okrPerMine") : who.name.en}
+        face={mine ? undefined
+          : <Avatar id={id} name={who.name.en} size={40} />}
         lede={mine ? tr("swOkrOps.okrPerLede") : `${who.role.en}, ${
           who.department.en}.`}
         back={{ label: tr("swOkrOps.okrObjectives"), href: okrHref() }}
@@ -62,7 +65,7 @@ export function Person(p: { id: string | "me" }) {
       </ul>
       {objs.length === 0 ? (
         mine ? <Empty compact title={tr("swOkrOps.okrPerNone")} />
-          : <Card pad="md"><p className={s.muted}>
+          : <Card pad="md" informational><p className={s.muted}>
             {tr("swOkrOps.okrPerHidden")}</p></Card>
       ) : (
         <ul className={s.list}>
