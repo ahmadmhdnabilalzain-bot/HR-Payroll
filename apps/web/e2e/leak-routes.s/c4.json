@@ -8,9 +8,5 @@
   "#/setup/access/sso",
   "#/setup/connections/events",
   "#/setup/connections/hooks/new"
- ],
- "it": [
-  "#/setup/connections/events",
-  "#/setup/connections/hooks/new"
  ]
 }
