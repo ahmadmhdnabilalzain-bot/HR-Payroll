@@ -6,31 +6,52 @@
   gap: var(--space-5);
 }
 
+/* The tab strip (Visual v2, as the record tabs): text tabs on a hairline,
+   the current one carries a 2 px accent underline. It never wraps: on a
+   phone the row scrolls sideways inside itself. */
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  flex-wrap: nowrap;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   list-style: none;
+  border-block-end: 1px solid var(--color-divider);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 
 .tab {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-block-size: 44px;
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-control);
+  padding-inline: var(--space-3);
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .tab[aria-current="page"] {
-  background: var(--color-surface-secondary);
+  border-block-end-color: var(--color-accent);
   color: var(--color-text);
-  border: 1px solid var(--color-divider-strong);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--color-text);
+  }
 }
 
 .bar {
@@ -146,8 +167,15 @@ button.cell {
   cursor: pointer;
 }
 
-button.cell:hover {
-  border: 1px solid var(--color-divider-strong);
+button.cell:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  button.cell:hover {
+    box-shadow: inset 0 0 0 1px var(--color-divider-strong);
+  }
 }
 
 .cell[data-kind="off"],
@@ -219,6 +247,28 @@ button.cell:hover {
 
 .item:last-child {
   box-shadow: none;
+}
+
+/* A plain list of rows inside a card: 44 px rows on hairlines, no box. */
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.rows > li:first-child {
+  border-block-start: 0;
 }
 
 .itemHead {

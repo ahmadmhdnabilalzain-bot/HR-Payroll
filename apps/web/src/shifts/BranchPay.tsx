@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
@@ -49,8 +50,9 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
       actions={state.role === "manager" ? undefined : (
         <DownloadDoc doc={() => payDoc(d, v, signedWords)}
           filename="pay-run-by-branch-2026-10.pdf" />)}>
-      <section className={s.section} aria-labelledby="cal-h">
-        <h2 className={s.h2} id="cal-h">{t("swShifts.bpCalHead")}</h2>
+      <Card as="section" labelledBy="cal-h" informational>
+        <SectionHeader level={2} id="cal-h"
+          title={t("swShifts.bpCalHead")} />
         <div className={s.scroll}><table className={s.grid}>
           <caption className="visually-hidden">{t(
             "swShifts.bpCalCaption")}</caption>
@@ -78,9 +80,10 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
           </tbody>
         </table></div>
         <p className={s.muted}>{t("swShifts.bpCalNote")}</p>
-      </section>
-      <section className={s.section} aria-labelledby="sum-h">
-        <h2 className={s.h2} id="sum-h">{t("swShifts.bpRunHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="sum-h">
+        <SectionHeader level={2} id="sum-h"
+          title={t("swShifts.bpRunHead")} />
         <div className={s.scroll} role="region" tabIndex={0}
           aria-label={t("swShifts.bpRunAria")}><table
           className={s.grid}>
@@ -157,11 +160,11 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
               tween={false} /></td><td /></tr></tfoot>
           )}
         </table></div>
-      </section>
+      </Card>
       {state.role !== "manager" && (
-        <section className={s.section} aria-labelledby="tie-h">
-          <h2 className={s.h2} id="tie-h">{t("swShifts.bpTieHead")}
-          </h2>
+        <Card as="section" labelledBy="tie-h" informational>
+          <SectionHeader level={2} id="tie-h"
+            title={t("swShifts.bpTieHead")} />
           <dl className={s.tie}>
             {f.tie.map((x) => (
               <div key={x.id} style={{ display: "contents" }}>
@@ -174,11 +177,12 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
               </div>
             ))}
           </dl>
-        </section>
+        </Card>
       )}
       {mayCons && (
-        <section className={s.panel} aria-labelledby="con-h">
-          <h2 className={s.h2} id="con-h">{t("swShifts.bpConHead")}</h2>
+        <Card as="section" labelledBy="con-h">
+          <SectionHeader level={2} id="con-h"
+            title={t("swShifts.bpConHead")} />
           {sh.consolidated !== null ? (
             <>
               <p>{t(Object.keys(sh.consolidated.reasons).length > 0
@@ -215,7 +219,7 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                 {t("swShifts.bpConBtn")}</button></div>
             </>
           )}
-        </section>
+        </Card>
       )}
       {state.role !== "manager" && <FileSplit />}
       {state.role !== "manager" && <Loans where={p.where} scope={p.scope} />}

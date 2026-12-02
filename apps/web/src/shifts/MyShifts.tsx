@@ -64,7 +64,8 @@ export function MyShifts() {
         lede={t("swShifts.msLede")} />
       <div className={css.grid}>
       {mine.length > 0 && (
-        <Card as="section" className={css.full} labelledBy="mys-n">
+        <Card as="section" className={css.full} labelledBy="mys-n"
+          informational>
           <SectionHeader level={2} id="mys-n" title={t("swShifts.msNews")} />
           <ul className={css.rows}>{mine.slice(0, 5).map((n) => (
             <li key={n.id} className={css.row}><strong>{n.title}</strong>
