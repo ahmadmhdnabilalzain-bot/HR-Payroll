@@ -7,6 +7,7 @@ import { Outside } from "../shell/Outside";
 import { StatusChip, type KitTone } from "../ui/kit";
 import { FilterList, ReportPage } from "../ui/templates";
 import type { ViewProps } from "../views";
+import s from "./regulated-roles.module.css";
 import { registerDoc } from "./docs";
 import { RoleList } from "./RoleList";
 import {
@@ -64,7 +65,8 @@ function Register() {
         : { id: r.holderId, name: holderName(data, r) }}
       columns={[
         { key: "role", label: t("swMisc.rrColRole"), render: (r: RoleRow) => (
-          <span>{r.label}<small>{holderName(data, r)}</small></span>) },
+          <span className={s.cell}>{r.label}
+            <small>{holderName(data, r)}</small></span>) },
         { key: "ref", label: t("swMisc.rrReference"), render: (r) =>
           r.record?.reference ?? t("swMisc.rrNone") },
         { key: "end", label: t("swMisc.rrEndsOn"), render: (r) =>
