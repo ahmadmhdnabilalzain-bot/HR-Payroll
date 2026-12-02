@@ -44,11 +44,13 @@ export function Readiness(p: { api: EinvApi }) {
     <Frame api={api} at="" title={say("r.title")} lede={say("r.lede")}>
       <ul className={x.tiles}>
         {/* Counts of all and of clean invoices: no list page holds
-            them, so these two are information only. */}
-        <li><StatTile flat icon={FileText} label={say("r.invoices")}
-          value={checked.docs.length} /></li>
-        <li><StatTile flat icon={CheckCircle2} tone="positive"
-          label={say("r.clean")} value={checked.clean} /></li>
+            them, so these two are information only (data-static on
+            the item, as the tile is inside a list of linked tiles). */}
+        <li data-static=""><StatTile flat icon={FileText}
+          label={say("r.invoices")} value={checked.docs.length} /></li>
+        <li data-static=""><StatTile flat icon={CheckCircle2}
+          tone="positive" label={say("r.clean")} value={checked.clean} />
+        </li>
         {/* The invoices with something to fix have their own list. */}
         <li><StatTile href={hrefOf("einvoice", "checks")}
           icon={TriangleAlert} tone="attention" label={say("r.failing")}
