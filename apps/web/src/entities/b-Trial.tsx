@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Drawer } from "../ui/Drawer";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import type { Fx } from "./b-use";
 import { ForeignMoney } from "./ForeignMoney";
 import { GROUP_CHART } from "./data";
@@ -17,8 +18,8 @@ export function Trial(p: { fx: Fx; js: GJournal[]; base: Ccy }) {
   const dr = sum(rows.map((r) => r.debit));
   const cr = sum(rows.map((r) => r.credit));
   return (
-    <section aria-label={say("b.led.trial")}>
-      <h2 className={s.h2}>{say("b.led.trial")}</h2>
+    <Card as="section" container ariaLabel={say("b.led.trial")} pad="md">
+      <SectionHeader level={2} title={say("b.led.trial")} />
       <div className={s.scroll}>
         <table className={s.table}>
           <caption className="visually-hidden">{say("b.led.trial")}
@@ -63,6 +64,6 @@ export function Trial(p: { fx: Fx; js: GJournal[]; base: Ccy }) {
             <ForeignMoney minor={cr} ccy={p.base} /></li>
         </ol>
       </Drawer>
-    </section>
+    </Card>
   );
 }

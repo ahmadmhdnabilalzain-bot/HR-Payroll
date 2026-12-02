@@ -8,6 +8,7 @@ import { ENTITIES, GROUP_EMPLOYEES, entityOf } from "./data";
 import { placeOf } from "./pay";
 import { whyNotMove } from "./state";
 import { CURRENCIES, MAIN_ENTITY } from "./types";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./moves.module.css";
 
 /** Record a move: HR and the General manager. Append only. */
@@ -25,7 +26,13 @@ export function MoveForm(p: { c: C }) {
     transport: "" });
   const [msg, setMsg] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  if (!c.office) return <p className={s.honest}>{say("c.f.readOnly")}</p>;
+  if (!c.office) {
+    return (
+      <Card as="div" variant="tinted" tone="info" pad="sm" informational>
+        <p className={s.line}>{say("c.f.readOnly")}</p>
+      </Card>
+    );
+  }
   const centres = entityOf(to)?.costCentres ?? [];
   const centre = centres.some((x) => x.code === cc) ? cc
     : centres[0]?.code ?? "";
@@ -56,8 +63,8 @@ export function MoveForm(p: { c: C }) {
   };
   const people = c.data.people.people().filter((x) => x.status !== "left");
   return (
-    <section className={s.panel} aria-labelledby="c-form">
-      <h2 className={s.h2} id="c-form">{say("c.f.title")}</h2>
+    <Card as="section" container pad="md" labelledBy="c-form">
+      <SectionHeader level={2} id="c-form" title={say("c.f.title")} />
       <p className={s.muted}>{say("c.f.undo")}</p>
       <div className={s.grid2}>
         <label className={s.field}>{say("c.f.person")}
@@ -115,6 +122,6 @@ export function MoveForm(p: { c: C }) {
       {done && <p role="status" className={s.muted}>{say("c.f.done")}</p>}
       <p><button type="button" className={`${b.btn} ${b.primary}`}
         onClick={submit}>{say("c.f.submit")}</button></p>
-    </section>
+    </Card>
   );
 }

@@ -8,6 +8,7 @@ import { ENTITIES } from "./data";
 import { SCOPED_SEATS } from "./state";
 import { useWords } from "./words";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./overview.module.css";
 
 /** What turning Group view on adds: label key, then route. */
@@ -38,51 +39,57 @@ export function SetupSwitch() {
       <PageHead title={say("a.sw.title")} />
       <p>{say("a.sw.what")}</p>
       <p className={s.note}>{say("a.sw.default")}</p>
-      <div className={s.row}>
-        <p role="status" className={s.state} data-on={on}>
-          {say(on ? "a.sw.isOn" : "a.sw.isOff")}
-        </p>
-        {may ? (
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            aria-pressed={on} data-testid="group-view-switch"
-            onClick={() => dispatch({ type: "ent-view", on: !on,
-              by: meOf(data, state) })}>
-            {say(on ? "a.sw.turnOff" : "a.sw.turnOn")}
-          </button>
-        ) : <p className={s.note}>{say("a.sw.readOnly")}</p>}
-      </div>
-      <p className={s.note}>{say("a.sw.palette")}</p>
+      <Card as="div" container pad="md">
+        <div className={s.row}>
+          <p role="status" className={s.state} data-on={on}>
+            {say(on ? "a.sw.isOn" : "a.sw.isOff")}
+          </p>
+          {may ? (
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              aria-pressed={on} data-testid="group-view-switch"
+              onClick={() => dispatch({ type: "ent-view", on: !on,
+                by: meOf(data, state) })}>
+              {say(on ? "a.sw.turnOff" : "a.sw.turnOn")}
+            </button>
+          ) : <p className={s.note}>{say("a.sw.readOnly")}</p>}
+        </div>
+        <p className={s.note}>{say("a.sw.palette")}</p>
+      </Card>
       {on && may && (
-        <fieldset className={s.row}>
-          <legend>{say("a.sw.scopeTitle")}</legend>
-          <p className={s.note}>{say("a.sw.scopeNote")}</p>
-          {SCOPED_SEATS.map((seat) => (
-            <label key={seat}>
-              {say("a.sw.scopeSeat", { seat: say(`a.sw.seat.${seat}`) })}{" "}
-              <select data-testid={`scope-${seat}`}
-                value={state.entities.scopes[seat] ?? ""}
-                onChange={(ev) => dispatch({ type: "ent-scope", seat,
-                  entityId: ev.target.value === "" ? null
-                    : ev.target.value, by: meOf(data, state) })}>
-                <option value="">{say("a.sw.scopeNone")}</option>
-                {ENTITIES.map((e) => (
-                  <option key={e.id} value={e.id}>{e.name[lang]}</option>))}
-              </select>
-            </label>))}
-        </fieldset>)}
+        <Card as="div" container pad="md">
+          <fieldset className={s.row}>
+            <legend>{say("a.sw.scopeTitle")}</legend>
+            <p className={s.note}>{say("a.sw.scopeNote")}</p>
+            {SCOPED_SEATS.map((seat) => (
+              <label key={seat}>
+                {say("a.sw.scopeSeat", { seat: say(`a.sw.seat.${seat}`) })}{" "}
+                <select data-testid={`scope-${seat}`}
+                  value={state.entities.scopes[seat] ?? ""}
+                  onChange={(ev) => dispatch({ type: "ent-scope", seat,
+                    entityId: ev.target.value === "" ? null
+                      : ev.target.value, by: meOf(data, state) })}>
+                  <option value="">{say("a.sw.scopeNone")}</option>
+                  {ENTITIES.map((e) => (
+                    <option key={e.id} value={e.id}>{e.name[lang]}</option>))}
+                </select>
+              </label>))}
+          </fieldset>
+        </Card>)}
       {on ? (
-        <nav aria-label={say("a.sw.adds")}>
-          <h2>{say("a.sw.adds")}</h2>
-          <ul className={s.links}>
-            {GROUP_PAGES.map(([k, rest]) => (
-              <li key={k}>
-                <a className={s.link} href={hrefOf("entities", ...rest)}>
-                  {say(k)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <Card as="div" container pad="md">
+          <nav aria-label={say("a.sw.adds")}>
+            <SectionHeader level={2} title={say("a.sw.adds")} />
+            <ul className={s.links}>
+              {GROUP_PAGES.map(([k, rest]) => (
+                <li key={k}>
+                  <a className={s.link} href={hrefOf("entities", ...rest)}>
+                    {say(k)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Card>
       ) : <p className={s.note}>{say("a.sw.offList")}</p>}
     </section>
   );

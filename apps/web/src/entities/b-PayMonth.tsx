@@ -11,6 +11,7 @@ import { entityNow } from "./pay";
 import { whyNotPost } from "./state";
 import { GROUP_MONTH } from "./data";
 import { MAIN_ENTITY } from "./types";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./fx.module.css";
 
 /** `#/entities/pay`: one entity's month of pay, in each person's paid
@@ -36,10 +37,13 @@ export function PayMonth() {
       </div>
       {entity === undefined || id === MAIN_ENTITY ? null :
         "missing" in pay ? (
-          <p role="status" className={s.honest}>{say("b.pay.missing",
-            { ccy: pay.missing, date: day(pay.date) })}{" "}
-            <a href={hrefOf("entities", "rates")}>
-              {say("b.pay.addRate")}</a></p>
+          <Card as="div" variant="tinted" tone="attention" pad="sm"
+            container>
+            <p role="status" className={s.line}>{say("b.pay.missing",
+              { ccy: pay.missing, date: day(pay.date) })}{" "}
+              <a href={hrefOf("entities", "rates")}>
+                {say("b.pay.addRate")}</a></p>
+          </Card>
         ) : <>
           <p className={s.muted}>{say("b.pay.dates", {
             cut: day(pay.cutOff), pay: day(pay.payDate),
@@ -50,15 +54,16 @@ export function PayMonth() {
             onDone={() => setEditing(null)} />}
         </>}
       {posted !== undefined ? (
-        <section aria-label={say("b.pay.posted")}>
-          <h2 className={s.h2}>{say("b.pay.posted")}</h2>
+        <Card as="section" container ariaLabel={say("b.pay.posted")}
+          pad="md">
+          <SectionHeader level={2} title={say("b.pay.posted")} />
           <p className={s.muted}>{say("b.pay.postedBy",
             { id: posted.id, who: fx.name(posted.by),
               on: day(posted.on) })}</p>
           <ul>{posted.journals.map((j) => (
             <li key={j.id}><a className={s.link}
               href={hrefOf("entities", "ledger", id)}>{j.id}</a></li>))}</ul>
-        </section>
+        </Card>
       ) : access.money && (
         <p>
           <button type="button" className={`${b.btn} ${b.primary}`}

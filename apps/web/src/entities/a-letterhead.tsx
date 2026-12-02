@@ -4,6 +4,7 @@ import { meOf, stampNow } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { draftOf, readDraft, type Draft } from "./a-profile";
 import { accessOf } from "./access";
+import { Card, SectionHeader } from "../ui/kit";
 import type { Entity, Letterhead } from "./types";
 import { useWords, type Say } from "./words";
 import s from "./overview.module.css";
@@ -52,11 +53,15 @@ export function ProfileForm(p: { e: Entity }) {
           by: meOf(data, state), on: stampNow(data) });
         setSaved(true);
       }}>
-        <h2>{say("a.pf.calendar")}</h2>
-        <p className={s.note}>{say("a.pf.calendarNote")}</p>
-        <div className={s.row}>{CALENDAR.map(input)}</div>
-        <h2>{say("a.pf.letterhead")}</h2>
-        <div className={s.fields}>{LETTER.map(input)}</div>
+        <Card as="div" container pad="md">
+          <SectionHeader level={2} title={say("a.pf.calendar")} />
+          <p className={s.note}>{say("a.pf.calendarNote")}</p>
+          <div className={s.row}>{CALENDAR.map(input)}</div>
+        </Card>
+        <Card as="div" container pad="md">
+          <SectionHeader level={2} title={say("a.pf.letterhead")} />
+          <div className={s.fields}>{LETTER.map(input)}</div>
+        </Card>
         {!r.ok && <p role="alert">{say(r.why)}</p>}
         {may ? (
           <div className={s.row}>
@@ -86,9 +91,10 @@ function Preview(p: { l: Letterhead; say: Say }) {
     </div>
   );
   return (
-    <section className={s.page} aria-label={p.say("a.pf.preview")}>
-      <h2>{p.say("a.pf.preview")}</h2>
+    <Card as="section" informational ariaLabel={p.say("a.pf.preview")}
+      pad="md">
+      <SectionHeader level={2} title={p.say("a.pf.preview")} />
       <div className={s.papers}>{side("en")}{side("ar")}</div>
-    </section>
+    </Card>
   );
 }

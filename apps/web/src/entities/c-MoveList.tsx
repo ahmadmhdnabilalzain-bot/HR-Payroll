@@ -2,6 +2,7 @@ import { hrefOf } from "../demo/route";
 import { EntityChip, PersonLink } from "./c-bits";
 import { moveStatus, newestFirst } from "./c-moves";
 import type { C } from "./c-use";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import s from "./moves.module.css";
 
 /** Recorded moves, newest first; every name and chip is a link. */
@@ -10,8 +11,8 @@ export function MoveList(p: { c: C }) {
   const { say } = c;
   const moves = newestFirst(c.e.moves);
   return (
-    <section aria-labelledby="c-list">
-      <h2 className={s.h2} id="c-list">{say("c.m.list")}</h2>
+    <Card as="section" container pad="md" labelledBy="c-list">
+      <SectionHeader level={2} id="c-list" title={say("c.m.list")} />
       {moves.length === 0 ? <p className={s.muted}>{say("c.m.empty")}</p> : (
         <ul className={s.cards} aria-label={say("c.m.list")}>
           {moves.map((m) => {
@@ -20,9 +21,10 @@ export function MoveList(p: { c: C }) {
               <li key={m.id} className={s.card}>
                 <div className={s.cardHead}>
                   <strong><PersonLink id={m.personId} c={c} /></strong>
-                  <span className={s.chip} data-status={st}>
+                  <StatusChip quiet
+                    tone={st === "scheduled" ? "info" : "positive"}>
                     {say(st === "scheduled" ? "c.m.sched" : "c.m.done")}
-                  </span>
+                  </StatusChip>
                 </div>
                 <div className={s.chips}>
                   <EntityChip id={m.from} c={c} />
@@ -43,6 +45,6 @@ export function MoveList(p: { c: C }) {
           })}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

@@ -9,6 +9,7 @@ import type { C } from "./c-use";
 import { ENTITIES } from "./data";
 import { whyNotRecharge, type RechargeInput } from "./ic";
 import { CURRENCIES, isCcy, type Ccy } from "./types";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./moves.module.css";
 
 /** Post a recharge between two entities as a pair of journals. */
@@ -23,7 +24,13 @@ export function RechargeForm(p: { c: C }) {
   const [memo, setMemo] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  if (!c.money) return <p className={s.honest}>{say("c.r.noMoney")}</p>;
+  if (!c.money) {
+    return (
+      <Card as="div" variant="tinted" tone="info" pad="sm" informational>
+        <p className={s.line}>{say("c.r.noMoney")}</p>
+      </Card>
+    );
+  }
   const minor = parseMinor(amount);
   const input: RechargeInput = { from, to, date, ccy,
     amount: minor ?? 0n, memo };
@@ -56,8 +63,8 @@ export function RechargeForm(p: { c: C }) {
           {c.entity(x.id)}</option>)}
       </select></label>);
   return (
-    <section className={s.panel} aria-labelledby="c-rform">
-      <h2 className={s.h2} id="c-rform">{say("c.p.title")}</h2>
+    <Card as="section" container pad="md" labelledBy="c-rform">
+      <SectionHeader level={2} id="c-rform" title={say("c.p.title")} />
       <div className={s.grid2}>
         {ents(from, setFrom, say("c.p.from"))}
         {ents(to, setTo, say("c.p.to"))}
@@ -80,6 +87,6 @@ export function RechargeForm(p: { c: C }) {
       {done && <p role="status" className={s.muted}>{say("c.p.done")}</p>}
       <p><button type="button" className={`${b.btn} ${b.primary}`}
         onClick={submit}>{say("c.p.submit")}</button></p>
-    </section>
+    </Card>
   );
 }

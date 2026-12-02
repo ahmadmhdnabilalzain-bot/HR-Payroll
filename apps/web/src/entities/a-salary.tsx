@@ -7,6 +7,7 @@ import { NoRate } from "./money";
 import { entityNow, entityPay } from "./pay";
 import { MAIN_ENTITY } from "./types";
 import { useWords } from "./words";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./overview.module.css";
 
 /**
@@ -40,8 +41,9 @@ export function SalaryCard(p: { id: string }) {
     }
   }
   return (
-    <section className={s.card} aria-label={say("a.sf.title")}>
-      <h2>{say("a.sf.title")}</h2>
+    <Card as="section" informational ariaLabel={say("a.sf.title")}
+      pad="md">
+      <SectionHeader level={2} title={say("a.sf.title")} />
       <p>{say("a.sf.built", { est: e.wpsEstablishment })}</p>
       <dl className={s.facts}>
         <dt>{say("a.sf.month")}</dt>
@@ -52,6 +54,6 @@ export function SalaryCard(p: { id: string }) {
           : <ForeignMoney minor={total} ccy={e.baseCcy} />}</dd>
       </dl>
       <p className={s.note}>{say("a.sf.note")}</p>
-    </section>
+    </Card>
   );
 }
