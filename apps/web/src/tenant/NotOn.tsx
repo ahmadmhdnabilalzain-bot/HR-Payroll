@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 
@@ -15,10 +16,12 @@ export function NotOn(p: { title: string }) {
     <div className={t.page}>
       <PageHead title={tr("swMisc.tenantNotOn", { title: p.title })}
         lede={tr("swMisc.tenantNotOnLede")} />
-      <p>
-        <a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-          {tr("swMisc.tenantGoHome")}</a>
-      </p>
+      <Card container pad="md">
+        <p>
+          <a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
+            {tr("swMisc.tenantGoHome")}</a>
+        </p>
+      </Card>
     </div>
   );
 }
