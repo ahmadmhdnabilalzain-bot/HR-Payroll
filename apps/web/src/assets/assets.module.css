@@ -1,45 +1,25 @@
-/* Fixed assets: ink, paper and greys. Type and space from tokens. */
+/* Fixed assets (Visual v2): the kit draws the cards and chips. This
+   file keeps only the layout that is specific to these records. */
 .wrap {
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: var(--space-5) var(--page-pad) var(--space-8);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 @media (max-width: 600px) {
   .wrap {
     padding-inline: var(--space-4);
   }
 }
-.h1 {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.h2 {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
 .muted {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
-.note {
+.noteText {
   margin: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-}
-.honest {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--color-divider-strong);
-  border-radius: var(--radius-control);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -47,6 +27,7 @@
   margin: 0;
   font-weight: 600;
   font-size: var(--text-sm);
+  color: var(--color-critical);
 }
 .tabs {
   display: flex;
@@ -61,38 +42,28 @@
   align-items: center;
   min-block-size: 44px;
   padding-inline: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-pill);
+  background: var(--color-surface);
   font-size: var(--text-sm);
   color: var(--color-text);
   text-decoration: none;
 }
 .tabs a[aria-current="page"] {
-  background: var(--color-text);
-  color: var(--color-bg);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .tabs a:hover {
+    background: var(--color-accent-tint);
+  }
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tile {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.tile a {
-  color: var(--color-text);
-}
-.tileNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
 }
 .rows {
   list-style: none;
@@ -105,10 +76,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  align-items: start;
 }
 .rowMain {
   display: grid;
@@ -122,95 +90,11 @@
   justify-items: end;
   align-content: start;
 }
-.rowActions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.rowMain a,
+.where a {
+  display: inline-flex;
   align-items: center;
-}
-.status {
-  align-self: start;
-  padding: 2px var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-.status[data-state="posted"],
-.status[data-state="disposed"],
-.status[data-state="booked"],
-.status[data-state="signed-off"],
-.status[data-state="paid"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.status[data-state="declined"] {
-  border-style: dashed;
-}
-.status[data-state="waiting"] {
-  border-color: var(--color-text);
-}
-.form {
-  display: grid;
-  gap: var(--space-3);
-  max-inline-size: 640px;
-}
-.field {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
-}
-.field input,
-.field select,
-.field textarea {
   min-block-size: 44px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  inline-size: 100%;
-  box-sizing: border-box;
-}
-.field textarea {
-  padding-block: var(--space-2);
-  min-block-size: 88px;
-}
-.grid2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-@media (max-width: 600px) {
-  .grid2 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.lineBox {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-}
-.lineGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-@media (max-width: 720px) {
-  .lineGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.checks {
-  margin: 0;
-  padding-inline-start: var(--space-5);
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
 }
 .actions {
   display: flex;
@@ -239,20 +123,6 @@
 .scroll {
   overflow-x: auto;
 }
-.pick {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  align-items: center;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.pick input {
-  inline-size: 20px;
-  block-size: 20px;
-}
 .where {
   display: grid;
   gap: var(--space-2);
@@ -267,21 +137,41 @@
   gap: var(--space-2);
   align-items: baseline;
 }
-.strong {
-  font-weight: 600;
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 640px;
 }
-.rowMain a,
-.where a,
-.crumb a {
-  display: inline-flex;
-  align-items: center;
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+.field input,
+.field select,
+.field textarea {
   min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (max-width: 600px) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .total td,
 .total th {
   font-weight: 600;
   border-block-start: 2px solid var(--color-text);
-}
-.dim {
-  color: var(--color-text-muted);
 }

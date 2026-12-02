@@ -1,11 +1,13 @@
 import { fils } from "@payroll/engine";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { PageHead, type Crumb } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { isFils, type Fils } from "./model";
 import type { Say, WordKey } from "./words";
 import s from "./assets.module.css";
@@ -83,15 +85,51 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+const TONE: Record<string, KitTone> = { posted: "positive",
+  booked: "positive", "signed-off": "positive", paid: "positive",
+  inuse: "positive", waiting: "attention", open: "info",
+  declined: "critical", disposed: "neutral", full: "neutral",
+  withdrawn: "neutral" };
+
+/** A state as an icon and its word (the word is the state). */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.word}
+  </StatusChip>;
+}
+
+/** A titled block: a Card with its SectionHeader. Set `informational`
+ * when nothing in it opens anything; a block holding links or buttons
+ * is a `container`. */
+export function Block(p: { title: string; children: ReactNode;
+  level?: 2 | 3; informational?: boolean; container?: boolean;
+  variant?: "elevated" | "flat" }) {
+  const id = useId();
+  return (
+    <Card as="section" labelledBy={id} pad="md"
+      variant={p.variant ?? "elevated"}
+      informational={p.informational === true}
+      container={p.container === true}>
+      <SectionHeader id={id} level={p.level ?? 2} title={p.title} />
+      {p.children}
+    </Card>
+  );
+}
+
+/** A note: a flat card that informs. `linked` when it holds a link. */
+export function Note(p: { children: ReactNode; linked?: boolean }) {
+  return (
+    <Card variant="flat" pad="sm" informational={p.linked !== true}
+      container={p.linked === true}>
+      <p className={s.noteText}>{p.children}</p>
+    </Card>
+  );
 }
 
 /** The method line every page carries, so it is never in doubt. */
 export function Method(p: { say: Say }) {
   return (
-    <p className={s.honest}><strong>{p.say("method.name")}</strong>{" "}
+    <Note><strong>{p.say("method.name")}</strong>{" "}
       {p.say("method.formula")} {p.say("method.rounding")}{" "}
-      {p.say("method.start")}</p>
+      {p.say("method.start")}</Note>
   );
 }

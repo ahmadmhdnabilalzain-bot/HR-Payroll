@@ -2,7 +2,10 @@ import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, Page, plainAmt, tryAmt, Tabs } from "./Bits";
+import {
+  AmountInput, Amt, Note, Page, plainAmt, tryAmt, Tabs,
+} from "./Bits";
+import { Card } from "../ui/kit";
 import {
   CAT_IDS,
   catName,
@@ -108,7 +111,7 @@ export function AssetForm(p: { a: Assets; id: string }) {
       <Tabs at="register" say={say} />
       <p className={s.muted}>{say(existing === undefined ? "form.addNote"
         : locked ? "form.lockedNote" : "form.editNote")}</p>
-      <div className={s.form}>
+      <Card container pad="md"><div className={s.form}>
         <div className={s.grid2}>
           <label className={s.field}>{say("form.tag")}
             <input value={f.tag} readOnly={locked}
@@ -148,13 +151,13 @@ export function AssetForm(p: { a: Assets; id: string }) {
         <label className={s.field}>{say("form.supplier")}
           <input value={f.supplier}
             onChange={(e) => set("supplier", e.target.value)} /></label>
-        {m !== null && !locked && <p className={s.note}>
+        {m !== null && !locked && <Note>
           {say("form.preview", { n: input!.life })} <Amt n={m.each} />
           {m.last !== m.each && <> {say("form.previewLast")}
             {" "}<Amt n={m.last} /></>}
-        </p>}
-        {existing === undefined && <p className={s.honest}>
-          {say("form.postNote")}</p>}
+        </Note>}
+        {existing === undefined && <Note>
+          {say("form.postNote")}</Note>}
         {err !== "" && <p className={s.error} role="alert">{err}</p>}
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -164,7 +167,7 @@ export function AssetForm(p: { a: Assets; id: string }) {
             existing === undefined ? "register" : existing.id)}>
             {say("cancel")}</a>
         </div>
-      </div>
+      </div></Card>
     </Page>
   );
 }

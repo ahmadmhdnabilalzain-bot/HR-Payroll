@@ -3,7 +3,7 @@ import { Explainable } from "../components/explain/Explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, Method, Page, Status, Tabs } from "./Bits";
+import { Amt, Block, Method, Note, Page, Status, Tabs } from "./Bits";
 import { JournalTable } from "./JournalTable";
 import { maySign, mayWork } from "./access";
 import { runSumWhy } from "./explain";
@@ -14,6 +14,7 @@ import type { Assets } from "./useAssets";
 import { assetOf, firstUnposted, runFor, runMonths, runOf }
   from "./world";
 import { Empty } from "../ui/templates";
+import { Card } from "../ui/kit";
 import s from "./assets.module.css";
 
 /** `#/assets/run`: the months to run, and every run so far. */
@@ -40,7 +41,7 @@ export function RunList(p: { a: Assets }) {
           const why = r !== undefined ? null : runWhy(state, m, a.today);
           const label = a.month(m);
           return (
-            <li key={m} className={s.row}>
+            <Card as="li" key={m} container pad="md" className={s.row}>
               <div className={s.rowMain}>
                 <strong>{label}</strong>{" "}
                 {r === undefined && <span className={s.muted}>
@@ -65,14 +66,14 @@ export function RunList(p: { a: Assets }) {
                     disabled={why !== null} onClick={() => prep(m)}>
                     {say("run.run", { month: label })}</button>)}
               </div>
-            </li>);
+            </Card>);
         })}
       </ul>
-      <h2 className={s.h2}>{say("run.all")}</h2>
+      <Block title={say("run.all")} container>
       {w.runs.length === 0 && <Empty compact title={say("run.none")} />}
       <ul className={s.rows}>
         {w.runs.map((r) => (
-          <li key={r.id} className={s.row}>
+          <Card as="li" key={r.id} container pad="md" className={s.row}>
             <div className={s.rowMain}>
               <a href={hrefOf("assets", "run", r.id)}>
                 <strong>{a.month(r.month)}</strong></a>
@@ -81,8 +82,9 @@ export function RunList(p: { a: Assets }) {
             <div className={s.rowSide}>
               <Status state={r.state} word={say(`rs.${r.state}`)} />
               <Amt n={r.total} /></div>
-          </li>))}
+          </Card>))}
       </ul>
+      </Block>
     </Page>
   );
 }
@@ -114,6 +116,7 @@ export function RunPage(p: { a: Assets; id: string }) {
         {say("run.back")}</a></p>
       <div className={s.actions}>
         <Status state={r.state} word={say(`rs.${r.state}`)} /></div>
+      <Card container pad="md">
       <ul className={s.where}>
         <li><strong>{say("run.preparedBy")}</strong>{a.who(r.by)}, {a.day(
           r.on)}</li>
@@ -128,6 +131,8 @@ export function RunPage(p: { a: Assets; id: string }) {
               n: l.amount })), r.total)}><Amt n={r.total} /></Explainable>
         </li>
       </ul>
+      </Card>
+      <Card container pad="md">
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("run.asset")}</th>
@@ -155,11 +160,12 @@ export function RunPage(p: { a: Assets; id: string }) {
           </tfoot>
         </table>
       </div>
+      </Card>
       <JournalTable a={a} id={jid} title={say("run.journal")}
         lines={runJournal(r.lines)} />
       {r.state === "waiting" && (
-        <div className={s.form}>
-          <p className={s.note}>{say("run.waitingNote", {
+        <Card container pad="md"><div className={s.form}>
+          <p className={s.noteText}>{say("run.waitingNote", {
             who: a.who(r.by) })}</p>
           {sign && <label className={s.field}>{say("run.declineWhy")}
             <input value={reason}
@@ -179,9 +185,9 @@ export function RunPage(p: { a: Assets; id: string }) {
                 onClick={() => a.act({ type: "fa-run-withdraw", id: r.id,
                   by: a.me })}>{say("act.takeBack")}</button></>}
           </div>
-        </div>)}
-      {r.state === "posted" && <p className={s.honest}>
-        {say(reversed ? "run.reversed" : "run.postedNote")}</p>}
+        </div></Card>)}
+      {r.state === "posted" && <Note>
+        {say(reversed ? "run.reversed" : "run.postedNote")}</Note>}
     </Page>
   );
 }
