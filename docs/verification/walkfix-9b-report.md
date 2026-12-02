@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (7 of 7; step 6 partly done, step 7 red)
+STATUS: NOT DONE: step 6 K2 items are partly keyed and step 7 detector is red on 242 seeded English words (list above); the controller decides names and seed sentences
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -212,3 +212,58 @@ the parameter, not the rendered sentence. Not changed here; see "Left".
 | packages/demo-data vitest: 22 files touching issuesOf / roster / fullNameAr | 0 (294 tests) |
 | apps/web vitest: home-board, home-inbox, arabic-audit, arabic-parity, arabic-surfaces, i18n, hrflags, figures, payroll-extras, tenant-words-follow (10 files, 104 tests) | 0 |
 | apps/web vitest: tests/unit/arabic-shell.test.tsx | 1 (7 new detector tests fail; 17 existing pass) |
+
+## E2E (own port 4190, built from this commit)
+
+| Spec | Project | Exit |
+|---|---|---|
+| e2e/arabic-rtl.spec.ts | desktop | 0 (17 passed) |
+| e2e/arabic-rtl.spec.ts | phone | 0 (17 passed) |
+| e2e/phone-no-sideways.spec.ts | phone | 0 (24 passed) |
+
+Run with `node scripts/e2e-shard.mjs serve` (E2E_PORT=4190, E2E_BASE_URL set
+to it), then `npx playwright test ... --trace off --workers=1`.
+The golden files and e2e/golden were not touched or run.
+
+## Arabic default-page lines that change (this branch)
+
+- Home, manager: team status lines ("At work since {time}", "On leave",
+  "Away, unpaid day", "No record today") now keyed; Arabic shows Arabic.
+- Home, GM: "Nudge HR" button and nudge toast, and the HR-fixing line:
+  keyed (Arabic entries added).
+- Home, HR and GM: "All {count}" chip (Arabic "الكل {count}") and
+  "All {count} priorities" (Arabic "كل الأولويات: {count}").
+- Home, Fix list: ten issue titles now Arabic (issue.* keys).
+- Filter lists (Cover, My expenses, My KPIs, Team reviews): "All" label
+  Arabic ("الكل").
+- My requests: "Letter", "Expense claim", letter kinds and statuses Arabic.
+- Checks before pay: "People not paid in full", "Pay matches each contract",
+  "Salary holds" labels; contract and not-full detail sentences Arabic.
+- People named Jose Reyes, James Whitfield and Vikram Rao: Arabic names.
+- Not changed: English texts (the English golden walk reads the same words).
+
+## Left (to finish step 6 and pass step 7)
+
+1. K2 from the brief still English: meeting names; request and ticket
+   titles and threads; change-field names (CHANGE_FIELDS); visa task;
+   notice-001 title and text; shift label "Head office"; HR reason codes
+   (demo/data/pay.ts); document and salary-file issue titles.
+2. Persons' names without Arabic forms (about 45 staff). Decision needed.
+3. Seeded sentences the detector finds (issue reasons, ticket threads, notice
+   bodies, pension and gratuity notes). Decision needed on how far to key the
+   seed text.
+4. tests/unit/payroll-extras.test.ts asserts the parameter, not the rendered
+   sentence (weaker than before; from part one).
+5. "UAE" in seeded sentences: not on the permitted list; decision needed.
+6. Clock words (clock/useClock.tsx, clock/Bars.tsx) not touched, as briefed.
+
+## Final checks
+
+| Check | Result |
+|---|---|
+| pnpm install --frozen-lockfile | 0 (step 1) |
+| pnpm -r typecheck | 0 (every step) |
+| rm -rf apps/web/e2e-progress | 0 (every step) |
+| pnpm lines | 0 (every step) |
+| arabic-shell: detector | 1 (red by design, see step 7) |
+| e2e arabic-rtl desktop, phone; phone-no-sideways phone | 0, 0, 0 |
