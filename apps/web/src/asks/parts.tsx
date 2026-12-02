@@ -83,6 +83,9 @@ export function LetterView(p: { doc: LetterDoc; fresh?: string | null }) {
         <p key={i}>{para.map((seg, j) => seg.kind === "text"
           ? <span key={j}>{seg.text}</span>
           : seg.key === "salary" ? <span key={j}>{salary}</span>
+            : seg.key === "purpose" && !d.choices.purpose ? (
+              <span key={j} className={s.muted}>
+                {t("swMisc.asksPickPurpose")}</span>)
             : <span key={j}>{values[seg.key]}</span>)}</p>
       ))}
     </Paper>

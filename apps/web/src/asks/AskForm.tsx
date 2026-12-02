@@ -12,9 +12,9 @@ import { useToast } from "../ui/Toast";
 import { routeText } from "./Catalogue";
 import {
   chainFor,
-  firstChoices,
   mayRequest,
   maySeePay,
+  noChoices,
   templateById,
 } from "./model";
 import { LetterPreview } from "../ux/flow/LetterPreview";
@@ -22,6 +22,22 @@ import { ChainSteps, type LetterDoc } from "./parts";
 import s from "./asks.module.css";
 
 const LIST = hrefOf("me", "ask");
+
+/** The neutral first line of each drop-down (never a real choice). */
+function pickKey(f: AskField): "swMisc.asksPickPurpose"
+  | "swMisc.asksPickEmbassy" | "swMisc.asksPickBank"
+  | "swMisc.asksPickAddressee" | "swMisc.asksPickSystem"
+  | "swMisc.asksPickLevel" | "swMisc.asksPickOne" {
+  switch (f) {
+    case "purpose": return "swMisc.asksPickPurpose";
+    case "embassy": return "swMisc.asksPickEmbassy";
+    case "bank": return "swMisc.asksPickBank";
+    case "addressee": return "swMisc.asksPickAddressee";
+    case "system": return "swMisc.asksPickSystem";
+    case "level": return "swMisc.asksPickLevel";
+    default: return "swMisc.asksPickOne";
+  }
+}
 
 /**
  * One request type's form: the requester's own record, prefilled and
@@ -36,7 +52,7 @@ export function AskForm(p: { templateId: string }) {
   const me = personFor(data, state.role);
   const tpl = templateById(data, state, p.templateId);
   const [choices, setChoices] = useState<Partial<Record<AskField,
-    string>>>(() => tpl === null ? {} : firstChoices(data, tpl));
+    string>>>(() => noChoices());
   if (tpl === null || !mayRequest(data, tpl, me)) {
     return <NotFound what="request" back={tr("swMisc.asksRequestSomething")}
       href={LIST} />;
@@ -45,8 +61,10 @@ export function AskForm(p: { templateId: string }) {
   const chain = chainFor(data, state, tpl.signing, me);
   const addressee = data.signing.addressee(choices);
   const pay = tpl.showsPay && maySeePay(data, state.role, me);
+  const missing = tpl.fields.filter((f) => !choices[f]);
+  const ready = chain.steps.length > 0 && missing.length === 0;
   const send = (): void => {
-    if (chain.steps.length === 0) return;
+    if (!ready) return;
     dispatch({ type: "ask-new", draft: { templateId: tpl.id,
       name: tpl.name, body: tpl.body, letterhead: tpl.letterhead,
       showsPay: tpl.showsPay, type: tpl.signing, employeeId: me, choices,
@@ -100,11 +118,14 @@ export function AskForm(p: { templateId: string }) {
                 {data.signing.fieldText[f]}
                 <select value={choices[f] ?? ""} onChange={(e) =>
                   setChoices((c) => ({ ...c, [f]: e.target.value }))}>
+                  <option value="" disabled>{tr(pickKey(f))}</option>
                   {data.signing.options(f, tpl.signing).map((o) => (
                     <option key={o} value={o}>{o}</option>))}
                 </select>
               </label>
             ))}
+            {missing.length > 0 && (
+              <p className={s.muted}>{tr("swMisc.asksChooseFirst")}</p>)}
           </section>
           <section className={s.form} aria-labelledby="ask-route">
             <h2 id="ask-route"
@@ -118,7 +139,7 @@ export function AskForm(p: { templateId: string }) {
           <div className={s.actions}>
             {tpl.signing === "access" && (
               <button type="button" className={`${b.btn} ${b.primary}`}
-                disabled={chain.steps.length === 0} onClick={send}>
+                disabled={!ready} onClick={send}>
                 {tr("swMisc.asksSendTo",
                   { name: chain.steps[0]?.name ?? "HR" })}</button>)}
             <a className={`${b.btn} ${b.quiet}`}
@@ -127,15 +148,19 @@ export function AskForm(p: { templateId: string }) {
         </div>
         {tpl.signing !== "access" ? (
           <LetterPreview doc={preview} onSend={send}
-            canSend={chain.steps.length > 0}
+            canSend={ready}
             sendLabel={tr("swMisc.asksSendTo",
               { name: chain.steps[0]?.name ?? "HR" })} />
         ) : (
           <section aria-label={tr("swMisc.asksSummary")} className={s.form}>
             <h2 className={s.sectionTitle}>{tr("swMisc.asksItSetsUp")}</h2>
-            <p>{tr("swMisc.asksItLine", { level: choices.level ?? "",
-              system: choices.system ?? "",
-              purpose: (choices.purpose ?? "").toLowerCase() })}</p>
+            {missing.length > 0 ? (
+              <p>{tr("swMisc.asksChooseFirst")}</p>
+            ) : (
+              <p>{tr("swMisc.asksItLine", { level: choices.level ?? "",
+                system: choices.system ?? "",
+                purpose: (choices.purpose ?? "").toLowerCase() })}</p>
+            )}
             <p className={s.muted}>{tr("swMisc.asksItAfterSignoff")}</p>
           </section>
         )}

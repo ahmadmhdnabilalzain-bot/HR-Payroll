@@ -88,7 +88,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
           href={hrefOf("me", "tasks")}>{t("inbox.myTasks")}</a>
       </nav>
       <RequestSheet open={asking} onClose={() => setAsking(false)}
-        onSent={() => undefined} from={[20, 21]} />
+        onSent={() => undefined} />
       <RequestList title={t("home.myRequests")} rows={mine}
         empty={t("timeoff.requestsEmpty")} />
       <OtherRequests />
