@@ -3,6 +3,7 @@ import { hrefOf, type Route } from "../../demo/route";
 import { useDemo, type Section } from "../../demo/state";
 import { mayOpen } from "../../nav/registry";
 import { seatOf } from "../../nav/seats";
+import { Card } from "../../ui/kit";
 import { Icon } from "../../ui/Icon";
 import { SHOW_PILL } from "./bus";
 import { isChord } from "./focus";
@@ -62,41 +63,43 @@ export function ContextPill(p: { route: Route }) {
   return (
     <div className={s.pill} data-testid="context-pill">
       {open && (
-        <section className={s.card} aria-label={say("pill.title")}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.stopPropagation();
-              close();
-            }
-          }}>
-          <div className={s.head}>
-            <p className={s.context}>{say("pill.context", { page })}</p>
-            <button type="button" className={s.btn}
-              aria-label={say("pill.dismiss")} title={say("pill.dismiss")}
-              data-testid="pill-dismiss" onClick={() => {
-                dispatch({ type: "ux-pill", off: true });
-                setOpen(false);
-              }}>
-              <Icon name="x" size={16} />
-            </button>
-          </div>
-          <ul className={s.list}>
-            {actions.map((a, i) => (
-              <li key={a.label}>
-                <a ref={i === 0 ? first : undefined} className={s.act}
-                  href={hrefOf(a.route.section as Section,
-                    ...a.route.rest)} aria-describedby="pill-why"
-                  onClick={() => setOpen(false)}>
-                  {say(a.label)}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className={s.why} id="pill-why">
-            {say("pill.why", { rule: say(`rule.${rule.id}`) })}
-          </p>
-          <p className={s.note}>{say("pill.note")}</p>
-        </section>
+        <div className={s.card} onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            close();
+          }
+        }}>
+          <Card as="section" pad="none" container className={s.panel}
+            ariaLabel={say("pill.title")}>
+            <div className={s.head}>
+              <p className={s.context}>{say("pill.context", { page })}</p>
+              <button type="button" className={s.btn}
+                aria-label={say("pill.dismiss")} title={say("pill.dismiss")}
+                data-testid="pill-dismiss" onClick={() => {
+                  dispatch({ type: "ux-pill", off: true });
+                  setOpen(false);
+                }}>
+                <Icon name="x" size={16} />
+              </button>
+            </div>
+            <ul className={s.list}>
+              {actions.map((a, i) => (
+                <li key={a.label}>
+                  <a ref={i === 0 ? first : undefined} className={s.act}
+                    href={hrefOf(a.route.section as Section,
+                      ...a.route.rest)} aria-describedby="pill-why"
+                    onClick={() => setOpen(false)}>
+                    {say(a.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className={s.why} id="pill-why">
+              {say("pill.why", { rule: say(`rule.${rule.id}`) })}
+            </p>
+            <p className={s.note}>{say("pill.note")}</p>
+          </Card>
+        </div>
       )}
       <button type="button" ref={fab} className={s.fab}
         aria-expanded={open} aria-label={say("pill.open")}
