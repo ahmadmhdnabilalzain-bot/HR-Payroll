@@ -3,7 +3,7 @@ import { userById } from "../auth/accounts";
 import type { Via } from "../auth/session";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
-import type { Enter, ReqCtx } from "../http/context";
+import type { AfterRollback, Enter, ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 
 const NO_ENTER: Enter = () => {
@@ -13,6 +13,11 @@ const NO_ENTER: Enter = () => {
 /** Channel actors write no outside files; refusing keeps rollback safe. */
 const NO_UNDO = () => {
   throw new Error("an actor context registers no undo");
+};
+
+/** Channel actors have no second transaction after a rollback. */
+const NO_AFTER: AfterRollback = () => {
+  throw new Error("an actor context writes no record after a rollback");
 };
 
 /**
@@ -37,7 +42,8 @@ export async function actorCtx<B = unknown>(tx: Db, deps: HandlerDeps,
     session: { tokenHash: "", userId, mfa: false, via,
       expiresAt: deps.now().toISOString() },
     tenant: { companyId, role: m.role, employeeId: m.employee_id },
-    tx, enter: NO_ENTER, onFailure: NO_UNDO, params: {}, query: {},
+    tx, enter: NO_ENTER, onFailure: NO_UNDO, afterRollback: NO_AFTER,
+    params: {}, query: {},
     headers: {},
     body: body as B };
 }

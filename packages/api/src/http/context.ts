@@ -49,6 +49,13 @@ export type { HandlerDeps };
 export type Enter = <T>(ctx: TenantCtx, fn: (tx: Db) => Promise<T>) =>
   Promise<T>;
 
+/**
+ * Writes in a fresh transaction for the request's company and user,
+ * after the request's own transaction has rolled back (see
+ * ReqCtx.afterRollback).
+ */
+export type AfterRollback = (fn: (tx: Db) => Promise<unknown>) => void;
+
 export interface ReqCtx<B = any, Q = any, P = any, H = any> {
   deps: HandlerDeps;
   requestId: string;
@@ -91,6 +98,17 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
    * blob written); it runs only if the request fails (rollback).
    */
   onFailure: (undo: Cleanup) => void;
+  /**
+   * Writes a record that a refused request must still leave, such as a
+   * refusal's audit line. Registered now, it runs only if the request
+   * fails, after the rollback, in its own transaction for this request's
+   * company and user (the same row-level scope as the request). A
+   * failure there is logged, not raised, so the refusal still answers.
+   * Use it for a record of the refusal only, never for a write that a
+   * success depends on, and never to reach a wider scope. Tenant routes
+   * only; public and user-only routes have no company scope.
+   */
+  afterRollback: AfterRollback;
 }
 
 /** Overrides the route's declared success status (e.g. a 200 replay). */
@@ -162,6 +180,10 @@ const NO_TX: Db = new Proxy({} as Db, {
 
 const NO_ENTER: Enter = () => {
   throw new Error("only public routes open transactions");
+};
+
+const NO_AFTER_ROLLBACK: AfterRollback = () => {
+  throw new Error("afterRollback needs a tenant route");
 };
 
 function respond(c: Context<Env>, def: RouteDef, out: unknown) {
@@ -268,14 +290,34 @@ async function runCleanups(c: Context<Env>, deps: AppDeps) {
   }
 }
 
-function base(c: Context<Env>, deps: AppDeps, v: Validated) {
-  const { db: _db, ...handlerDeps } = deps;
+/**
+ * The handler's context. `scope` is the tenant scope of a tenant route
+ * (its company and user); public and user-only routes pass none.
+ */
+function base(c: Context<Env>, deps: AppDeps, v: Validated,
+  scope: TenantCtx | null = null) {
+  const { db, ...handlerDeps } = deps;
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
+  const afterRollback = scope === null ? NO_AFTER_ROLLBACK
+    : rollbackWriter(db, onFailure, scope);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
+    afterRollback,
     clientIp: clientIpOf(c, deps.trustProxyHops ?? 0),
     address: clientAddressOf(c, deps.trustProxyHops ?? 0),
     supportSeatId: c.get("supportSeatId") ?? null,
     ...v, rawHeader: (name: string) => c.req.header(name) };
+}
+
+/**
+ * The afterRollback of a tenant route: a cleanup that writes in one
+ * transaction for `scope`. It rides on the cleanup list, so it runs
+ * after the rollback and is skipped when the request succeeds.
+ */
+function rollbackWriter(db: Db, onFailure: (undo: Cleanup) => void,
+  scope: TenantCtx): AfterRollback {
+  return (fn) => onFailure(async () => {
+    await withTenant(db, scope, fn);
+  });
 }
 
 async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
@@ -358,8 +400,8 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
       checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
       await checkSsoEnforced(tx, companyId, tenant.role, auth.session);
       v ??= await validate(c, def);
-      return fn({ ...base(c, deps, v), ...auth, tenant, tx,
-        enter: NO_ENTER });
+      return fn({ ...base(c, deps, v, { companyId: tenant.companyId,
+        userId: auth.user.id }), ...auth, tenant, tx, enter: NO_ENTER });
     });
   const out = await step(handler);
   if (!(out instanceof RenderThen)) return out;
@@ -406,8 +448,9 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
         employeeId: null, apiScopes: k.scopes };
       checkRole(def, tenant);
       const v = await validate(c, def);
-      return handler({ ...base(c, deps, v), user: k.user,
-        session: k.session, tenant, tx, enter: NO_ENTER });
+      return handler({ ...base(c, deps, v, { companyId: k.companyId,
+        userId: k.user.id }), user: k.user, session: k.session, tenant,
+        tx, enter: NO_ENTER });
     });
 }
 

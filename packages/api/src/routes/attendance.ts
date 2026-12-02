@@ -18,8 +18,6 @@ import { inScope, viewerScope } from "../people/redact";
 import { clockFacts } from "../time/clock-geofence";
 import { audit, nowIso } from "../time/ctx";
 import { timeAudit } from "../audit/time-audit";
-import { withTenant } from "../db/tenant";
-import type { Db } from "../db/db";
 
 const co = (ctx: ReqCtx) => ctx.tenant!.companyId;
 
@@ -58,7 +56,7 @@ async function fix(ctx: ReqCtx<AttendanceCorrection, unknown,
   return correctAttendance(ctx, ctx.params.id, ctx.body);
 }
 
-async function inNow(ctx: ReqCtx<ClockBody | undefined>, db: Db) {
+async function inNow(ctx: ReqCtx<ClockBody | undefined>) {
   const t = ctx.tenant!;
   if (t.employeeId === null) throw new ApiError("NO_EMPLOYEE_LINK");
   let facts;
@@ -71,12 +69,9 @@ async function inNow(ctx: ReqCtx<ClockBody | undefined>, db: Db) {
       const { companyId, employeeId } = t;
       const userId = ctx.user!.id;
       const at = nowIso(ctx);
-      ctx.onFailure(async () => {
-        await withTenant(db, { companyId, userId }, (tx) =>
-          timeAudit(tx, { companyId, at, actorUserId: userId,
-            action: "clock.refused-outside-site", entityType: "employee",
-            entityId: employeeId, data: {} }));
-      });
+      ctx.afterRollback((tx) => timeAudit(tx, { companyId, at,
+        actorUserId: userId, action: "clock.refused-outside-site",
+        entityType: "employee", entityId: employeeId, data: {} }));
     }
     throw e;
   }
@@ -93,7 +88,7 @@ async function inNow(ctx: ReqCtx<ClockBody | undefined>, db: Db) {
 }
 
 export function registerAttendanceRoutes(app: App, deps: AppDeps): void {
-  register(app, deps, "clockIn", (ctx) => inNow(ctx, deps.db));
+  register(app, deps, "clockIn", inNow);
   register(app, deps, "clockOut", async (ctx) => toRecord(await clockOut(
     ctx.tx, ctx.tenant!, ctx.deps.now())));
   register(app, deps, "listAttendance", list);
