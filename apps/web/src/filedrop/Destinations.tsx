@@ -3,8 +3,10 @@ import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
+import c from "./filedrop.module.css";
 import {
   PROBLEM_KEY,
   say,
@@ -53,62 +55,67 @@ export function Destinations() {
   return (
     <div className={t.page}>
       <PageHead title={say(lang, "ui.title")} lede={say(lang, "ui.demo")} />
-      <section aria-labelledby="fd-dest">
-        <h2 id="fd-dest">{say(lang, "dest.title")}</h2>
+      <Card as="section" labelledBy="fd-dest" informational>
+        <SectionHeader level={2} id="fd-dest"
+          title={say(lang, "dest.title")} />
         {state.filedrop.destinations.length === 0 ? (
           <Empty compact title={say(lang, "dest.none")} />
         ) : (
-          <ul className={t.list} aria-labelledby="fd-dest">
+          <ul className={c.list} aria-labelledby="fd-dest">
             {state.filedrop.destinations.map((d) => (
-              <li key={d.id} className={t.row} data-dest={d.id}>
+              <li key={d.id} className={c.row} data-dest={d.id}>
                 <span>{d.name}</span>
                 <span>{d.host}</span>
                 <span>{d.path}</span>
-                <span>{say(lang, "dest.keyStored")}</span>
+                <StatusChip tone="positive" quiet>
+                  {say(lang, "dest.keyStored")}</StatusChip>
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </Card>
       {may && (
-        <form onSubmit={save} className={t.form}
-          aria-labelledby="fd-add">
-          <h2 id="fd-add">{say(lang, "dest.add")}</h2>
-          <label className={t.field}>
-            <span>{say(lang, "dest.name")}</span>
-            <input value={name} maxLength={60}
-              onChange={(e) => setName(e.target.value)} />
-          </label>
-          <label className={t.field}>
-            <span>{say(lang, "dest.host")}</span>
-            <input value={host} dir="ltr"
-              onChange={(e) => setHost(e.target.value)} />
-          </label>
-          <label className={t.field}>
-            <span>{say(lang, "dest.path")}</span>
-            <input value={path} dir="ltr"
-              onChange={(e) => setPath(e.target.value)} />
-          </label>
-          <label className={t.field}>
-            <span>{say(lang, "dest.key")}</span>
-            <input type="password" value={key} autoComplete="off"
-              onChange={(e) => setKey(e.target.value)} />
-          </label>
-          {problems.length > 0 && (
-            <ul className={t.error}>
-              {problems.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          )}
-          {!nameOk && name !== "" && (
-            <p className={t.error}>{say(lang, "problem.name")}</p>
-          )}
-          <div className={t.formActions}>
-            <Button type="submit" variant="primary" disabled={!canSave}>
-              {say(lang, "dest.add")}</Button>
-          </div>
-        </form>
+        <Card as="section" labelledBy="fd-add" container>
+          <form onSubmit={save} className={t.form}
+            aria-labelledby="fd-add">
+            <SectionHeader level={2} id="fd-add"
+              title={say(lang, "dest.add")} />
+            <label className={t.field}>
+              <span>{say(lang, "dest.name")}</span>
+              <input value={name} maxLength={60}
+                onChange={(e) => setName(e.target.value)} />
+            </label>
+            <label className={t.field}>
+              <span>{say(lang, "dest.host")}</span>
+              <input value={host} dir="ltr"
+                onChange={(e) => setHost(e.target.value)} />
+            </label>
+            <label className={t.field}>
+              <span>{say(lang, "dest.path")}</span>
+              <input value={path} dir="ltr"
+                onChange={(e) => setPath(e.target.value)} />
+            </label>
+            <label className={t.field}>
+              <span>{say(lang, "dest.key")}</span>
+              <input type="password" value={key} autoComplete="off"
+                onChange={(e) => setKey(e.target.value)} />
+            </label>
+            {problems.length > 0 && (
+              <ul className={t.error}>
+                {problems.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            )}
+            {!nameOk && name !== "" && (
+              <p className={t.error}>{say(lang, "problem.name")}</p>
+            )}
+            <div className={t.formActions}>
+              <Button type="submit" variant="primary" disabled={!canSave}>
+                {say(lang, "dest.add")}</Button>
+            </div>
+          </form>
+        </Card>
       )}
-      {!may && <p className={t.note}>{say(lang, "ui.onlyHr")}</p>}
+      {!may && <p className={c.note}>{say(lang, "ui.onlyHr")}</p>}
     </div>
   );
 }

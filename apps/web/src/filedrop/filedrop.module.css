@@ -1,0 +1,79 @@
+/*
+ * Filedrop screens (Visual v2). Rows, the table region and the
+ * tap-sized checkbox labels. Colour, type and space come from the
+ * tokens only; type sizes are the kit's 12, 13, 15, 17, 22, 28, 56.
+ */
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row:first-child {
+  border-block-start: 0;
+}
+
+.row > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.statusLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A wide table scrolls inside its own region, never the page. */
+.scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* A checkbox or radio with its words: the whole label is the target. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}

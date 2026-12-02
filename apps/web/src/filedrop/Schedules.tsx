@@ -3,8 +3,10 @@ import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
+import c from "./filedrop.module.css";
 import type { FailAt } from "./model";
 import {
   MAY_EDIT,
@@ -25,7 +27,7 @@ export function Schedules() {
       <PageHead title={say(lang, "sched.title")}
         lede={say(lang, "sched.lede")} />
       {state.filedrop.destinations.length === 0 && (
-        <p className={t.note}>{say(lang, "sched.noDest")}</p>
+        <p className={c.note}>{say(lang, "sched.noDest")}</p>
       )}
       {REPORTS.map((r) => <ReportRow key={r} report={r} />)}
     </div>
@@ -62,10 +64,14 @@ function ReportRow(p: { report: ReportKind }) {
     report: p.report, failAt, by, role: state.role,
     at: data.people.asOf });
   return (
-    <section className={t.block} aria-labelledby={id}>
-      <h2 id={id}>{say(lang, REPORT[p.report].title)}</h2>
-      <p className={t.note}>{saved.on ? say(lang, "state.on")
-        : say(lang, "state.off")}</p>
+    <Card as="section" labelledBy={id} container>
+      <SectionHeader level={2} id={id}
+        title={say(lang, REPORT[p.report].title)} />
+      <div className={c.statusLine}>
+        <StatusChip tone={saved.on ? "positive" : "neutral"} quiet>
+          {saved.on ? say(lang, "state.on") : say(lang, "state.off")}
+        </StatusChip>
+      </div>
       <label className={t.field}>
         <span>{say(lang, "sched.destination")}</span>
         <select disabled={!may} value={draft.destinationId ?? ""}
@@ -97,13 +103,13 @@ function ReportRow(p: { report: ReportKind }) {
           </select>
         </label>
       )}
-      <label className={t.field}>
+      <label className={c.check}>
         <input type="checkbox" disabled={!may || draft.destinationId === null}
           checked={draft.on}
           onChange={(e) => setDraft({ ...draft, on: e.target.checked })} />
         <span>{say(lang, "sched.on")}</span>
       </label>
-      <div className={t.formActions}>
+      <div className={`${t.formActions} ${c.actions}`}>
         <Button variant="secondary" disabled={!may} onClick={save}>
           {say(lang, "sched.save")}</Button>
         <label className={t.field}>
@@ -119,6 +125,6 @@ function ReportRow(p: { report: ReportKind }) {
           saved.destinationId === null} onClick={send}>
           {say(lang, "sched.sendNow")}</Button>
       </div>
-    </section>
+    </Card>
   );
 }
