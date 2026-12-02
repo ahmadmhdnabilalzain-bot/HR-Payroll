@@ -66,12 +66,19 @@ function Body(p: { id: string; own: boolean; title: string }) {
   }
   const t = pos.entitlement.terms;
   const bal = pos.balance;
+  const value = (v: typeof bal.available, ex?: Explanation) => (
+    <Explainable explanation={ex}>
+      <Money value={v} size="lg" />
+    </Explainable>);
   const fig = (label: string, v: typeof bal.available,
     ex?: Explanation) => (
-    <StatTile label={label} value={
-      <Explainable explanation={ex}>
-        <Money value={v} size="lg" />
-      </Explainable>} />);
+    <StatTile label={label} value={value(v, ex)} />);
+  // Claims figures: the claims queue opens for managers, HR and the GM
+  // only, and the person's own claims are listed below. For every seat
+  // these two figures only inform (flat), so they never offer a link
+  // the viewer is refused.
+  const info = (label: string, v: typeof bal.available) => (
+    <StatTile flat label={label} value={value(v)} />);
   return (
     <div className={tp.page}>
       <PageHead title={p.title} lede={lede} />
@@ -80,8 +87,8 @@ function Body(p: { id: string; own: boolean; title: string }) {
           availableExplain(w, name, p.id, pos))}
         {fig(w("accrued"), bal.accrual.accrued,
           accruedExplain(w, name, p.id, pos))}
-        {fig(w("claimed"), bal.claimed)}
-        {fig(w("pending"), bal.pending)}
+        {info(w("claimed"), bal.claimed)}
+        {info(w("pending"), bal.pending)}
         {t.forfeitAfterMonths !== null && fig(w("forfeited"),
           bal.forfeited)}
         {bal.cashInLieu !== null && fig(w("cashInLieu"),
