@@ -1,58 +1,3 @@
-/* Balances: three quiet columns, annual leave leads. */
-.balances {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-.balance {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  /* The card opens My leave: room for the hover and the focus ring. */
-  margin: calc(-1 * var(--space-2));
-  padding: var(--space-2);
-  border-radius: var(--radius-control);
-}
-
-.balanceName {
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-  font-weight: 500;
-}
-
-.balanceBig {
-  font-size: var(--text-3xl);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.balanceMid {
-  font-size: var(--text-xl);
-  line-height: 1.3;
-}
-
-.balanceNote {
-  max-inline-size: 42ch;
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-}
-
-/* Requests: one inset grouped list. */
-.requests {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%,
-      transparent),
-    0 8px 24px color-mix(in srgb, var(--color-shadow) 6%, transparent);
-  list-style: none;
-}
-
 .request {
   position: relative;
   display: flex;
@@ -60,7 +5,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
-  padding: 14px var(--space-4);
+  padding: var(--space-3) var(--space-4);
 }
 
 .request + .request::before {
@@ -97,28 +42,6 @@
   }
 }
 
-/* Status: a neutral word; only the 8 px dot carries the colour. */
-.request .reqStatus[data-tone] {
-  color: var(--color-text-muted);
-  font-weight: 400;
-}
-
-.request .reqStatus[data-tone="warn"]::before {
-  background: var(--color-warning);
-}
-
-.request .reqStatus[data-tone="done"]::before {
-  background: var(--color-success);
-}
-
-.request .reqStatus[data-tone="danger"]::before {
-  background: var(--color-danger);
-}
-
-.request .reqStatus[data-tone="neutral"]::before {
-  background: var(--color-text-faint);
-}
-
 .needs {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
@@ -127,7 +50,7 @@
 .reqMain {
   display: grid;
   flex: 1 1 360px;
-  gap: 2px;
+  gap: var(--space-1);
   min-inline-size: 0;
 }
 
@@ -135,7 +58,7 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  margin-block: -10px -6px;
+  margin-block: calc(-1 * var(--space-2));
   color: var(--color-text);
   font-weight: 500;
   text-decoration: none;
@@ -241,18 +164,6 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
 .form {
   display: grid;
   align-content: start;
@@ -301,6 +212,11 @@
   color: var(--color-text);
 }
 
+.close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
 .field {
   display: grid;
   gap: var(--space-2);
@@ -333,51 +249,6 @@
 
 .input:focus-visible {
   border-color: var(--color-accent);
-}
-
-.segments {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: calc(var(--radius-control) + 4px);
-  background: var(--color-surface-2);
-}
-
-.segment {
-  position: relative;
-  display: grid;
-}
-
-.segment input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.segment span {
-  display: grid;
-  place-items: center;
-  min-block-size: 44px;
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-  font-weight: 500;
-  text-align: center;
-  transition: background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease;
-}
-
-.segment input:checked + span {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-divider);
-}
-
-.segment input:focus-visible + span {
   outline: 2px solid var(--color-focus);
   outline-offset: 1px;
 }
@@ -593,14 +464,14 @@
 
 .cell[data-start="true"]::before {
   inset-inline-start: 3px;
-  border-start-start-radius: 6px;
-  border-end-start-radius: 6px;
+  border-start-start-radius: var(--radius-control);
+  border-end-start-radius: var(--radius-control);
 }
 
 .cell[data-end="true"]::before {
   inset-inline-end: 3px;
-  border-start-end-radius: 6px;
-  border-end-end-radius: 6px;
+  border-start-end-radius: var(--radius-control);
+  border-end-end-radius: var(--radius-control);
 }
 
 .cell[data-on="waiting"][data-start="true"]::before {
@@ -655,7 +526,7 @@
 .offItem {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2px var(--space-3);
+  gap: var(--space-1) var(--space-3);
   padding-block: var(--space-3);
   border-block-end: 1px solid var(--color-divider);
 }
@@ -692,15 +563,6 @@
 }
 
 @media (max-width: 760px) {
-  .balances {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);
-  }
-
-  .balance[data-main] {
-    grid-column: 1 / -1;
-  }
-
   .sheet {
     inset-block: auto 0;
     inset-inline: 0;
