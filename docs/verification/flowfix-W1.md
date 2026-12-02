@@ -51,3 +51,10 @@ Failing runs from: origin/claude/run6-s2, docs/verification/runs6/s2.md.
 - No figure, guard or masking rule was changed.
 - Product text is unchanged; no new strings were added.
 - `apps/web/src/ui` was not edited.
+
+## Rerun after the base moved (controller note)
+
+- Merged origin/claude/design-joined-c (c495ec1b, the released line) into the branch. No conflicts. `pnpm install --frozen-lockfile` ran; the preview server was rebuilt.
+- No failing test was fixed by the merge alone. The same results as before:
+  - PASS: docread picture (desktop, exit 0); exit-files desktop (exit 0); recruiting "HR runs a candidate" (desktop and phone, exit 0); recruiting "axe violations" (desktop and phone, exit 0).
+  - FAIL, same causes as above: exit-files phone ("All N" chip in the phone filter sheet); papers desktop and phone (the "Demo: switch to" button is never reached because the row click opens the document viewer; nested-link rule in src/ui); esign-d5 phone ("To sign" chip); expiry-papers phone ("Labour cards" chip).
