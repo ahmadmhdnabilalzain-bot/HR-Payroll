@@ -6,10 +6,12 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import { dayCountText } from "../../people/words";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { useDeskLite } from "../ctx";
-import { Basis, Page, Pill } from "../ui";
+import { Basis, Page } from "../ui";
 import s from "../desk.module.css";
+import m from "./Paste.module.css";
 import { checkDraft, parseLeave, type Verdict } from "./model";
 
 const EXAMPLES = ["Annual leave 3 to 7 December",
@@ -64,25 +66,27 @@ export function Paste(_p: { rest: string[] }) {
           ? { word: t("swW2F.pasteNotReady"), tone: "warning" }
           : { word: t("swW2F.pasteReady") }}
       lede={t("swDesk.pasteLede")}>
-      <form className={s.form} onSubmit={(e) => {
-        e.preventDefault();
-        send();
-      }}>
-        <label className={s.field}>{t("swDesk.pasteYourWords")}
-          <textarea className={s.input} rows={3} value={text}
-            maxLength={400} onChange={(e) => setText(e.target.value)} />
-        </label>
-        <div className={s.actions} aria-label={t("swDesk.pasteExamples")}>
-          {EXAMPLES.map((x) => (
-            <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setText(x)}>{x}</button>))}
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}>
+          <label className={s.field}>{t("swDesk.pasteYourWords")}
+            <textarea className={s.input} rows={3} value={text}
+              maxLength={400} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <div className={m.actions} aria-label={t("swDesk.pasteExamples")}>
+            {EXAMPLES.map((x) => (
+              <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setText(x)}>{x}</button>))}
+          </div>
+        </form>
+      </Card>
       {parsed !== null && v !== null && (
-        <section className={s.section} aria-label={t("swDesk.pasteUnderstood")}>
-          <h2 className={s.h2}>{t("swDesk.pasteUnderstood")}</h2>
-          <div className={s.tableWrap}>
-            <table className={s.table}>
+        <Card as="section" ariaLabel={t("swDesk.pasteUnderstood")}>
+          <SectionHeader title={t("swDesk.pasteUnderstood")} />
+          <div className={m.wrap}>
+            <table className={m.facts}>
               <tbody>
                 <tr><th scope="row">{t("swDesk.pasteLeaveType")}</th>
                   <td>{v.typeName}{parsed.typeAssumed
@@ -100,14 +104,14 @@ export function Paste(_p: { rest: string[] }) {
             </table>
           </div>
           <Result v={v} lang={lang} t={t} />
-          <div className={s.actions}>
+          <div className={m.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={v.why !== null || c.viewer.readOnly}
               onClick={send}>{t("swDesk.pasteSend")}</button>
             <a className={`${b.btn} ${b.secondary}`}
               href={hrefOf("me", "leave")}>{t("swDesk.pasteOpenForm")}</a>
           </div>
-        </section>)}
+        </Card>)}
       <Basis>{t("swDesk.pasteBasis")}</Basis>
     </Page>
   );
@@ -117,8 +121,8 @@ function Result(p: { v: Verdict; lang: "en" | "ar";
   t: ReturnType<typeof useLocale>["t"] }) {
   const { v, t, lang } = p;
   if (v.why === null) {
-    return <p role="status"><Pill strong>{t("swDesk.pasteReady")}</Pill>
-      {" "}{t("swDesk.pastePasses")}</p>;
+    return <p role="status"><StatusChip tone="positive">
+      {t("swDesk.pasteReady")}</StatusChip>{" "}{t("swDesk.pastePasses")}</p>;
   }
   const ownKey = OWN_KEY[v.why];
   const text = ownKey !== undefined ? t(ownKey, {
