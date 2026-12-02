@@ -34,8 +34,10 @@ export const AREAS: readonly Area[] = [
     ["access", "review"], "S24 recertify audit sign off"),
   area("setup.keys", "connections", "API keys", "LF",
     ["connections", "keys"], "S30 api token integration"),
-  area("setup.hooks", "connections", "Webhooks", "LF",
-    ["connections", "hooks"], "S31 events delivery"),
+  // The webhook pages are for HR and the General manager only (see
+  // setup/access/hookGate.ts), so the area is not listed for other seats.
+  { ...area("setup.hooks", "connections", "Webhooks", "LF",
+    ["connections", "hooks"], "S31 events delivery"), roles: ["hr", "gm"] },
   // NEEDS NATIVE REVIEW: the Arabic labels of the C4 webhook pages are new.
   // Both sit behind the Webhooks switch (feature-switch/mirror.ts).
   { id: "setup.hook-events", section: "setup", group: "connections",
