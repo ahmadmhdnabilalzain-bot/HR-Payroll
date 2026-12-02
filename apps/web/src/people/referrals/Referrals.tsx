@@ -9,7 +9,7 @@ import { actorOf } from "../../setup/rules/actor";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
-import { StatTile, StatusChip } from "../../ui/kit";
+import { Avatar, StatTile, StatusChip } from "../../ui/kit";
 import { Clock, HandCoins, Wallet } from "../../ui/kit/icons";
 import type { KitTone } from "../../ui/kit/tone";
 import { FilterList, type StatusTone } from "../../ui/templates";
@@ -78,10 +78,10 @@ export function Referrals() {
               value={<Explainable explanation={outstandingExplain(rows)}>
                 <Money value={sum.outstanding} size="md" tween={false} />
               </Explainable>} />
-            <StatTile icon={Wallet} tone="positive"
+            <StatTile flat icon={Wallet} tone="positive"
               label={t("swPeopleRest.refMarkedPayable")}
               value={<Money value={sum.marked} size="md" tween={false} />} />
-            <StatTile icon={Clock} tone="info"
+            <StatTile flat icon={Clock} tone="info"
               label={t("swPeopleRest.refNotYetPayable")}
               value={<Money value={sum.notYet} size="md" tween={false} />} />
           </div>
@@ -104,9 +104,12 @@ export function Referrals() {
       ]}
       columns={[
         { key: "n", label: t("swPeopleRest.waitColPerson"), render: (r) => (
-          <span className={s.person}>
-            <span>{r.candidateName}</span>
-            <small>{r.roleText}</small>
+          <span className={s.who}>
+            <Avatar id={r.id} name={r.candidateName} size={32} />
+            <span className={s.person}>
+              <span>{r.candidateName}</span>
+              <small>{r.roleText}</small>
+            </span>
           </span>) },
         { key: "k", label: t("swPeopleRest.waitColType"), render: (r) => (
           <span className={s.person}>

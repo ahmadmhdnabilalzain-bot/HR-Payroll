@@ -25,6 +25,13 @@
   font-size: var(--text-sm);
 }
 
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
 .person {
   display: grid;
   gap: 2px;
