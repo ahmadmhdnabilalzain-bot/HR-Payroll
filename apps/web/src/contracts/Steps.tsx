@@ -1,6 +1,8 @@
 import { useState } from "react";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Avatar, Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
+import { Block, Chip } from "./Bits";
 import { reasonOk } from "./plan";
 import type { Contracts } from "./useContracts";
 import { contractOf, nextStep, senderOf } from "./world";
@@ -27,8 +29,7 @@ function SendForm(p: { c: Contracts; id: string }) {
     toast.show(say("step.sentDone"));
   };
   return (
-    <section className={s.metaBox} aria-label={say("step.sendTitle")}>
-      <h2 className={s.h2}>{say("step.sendTitle")}</h2>
+    <Block id="step-send" title={say("step.sendTitle")}>
       <p className={s.muted}>{say("step.sendBody")}</p>
       <label className={s.check}>
         <input type="checkbox" checked={useFirst} onChange={(e) =>
@@ -42,10 +43,10 @@ function SendForm(p: { c: Contracts; id: string }) {
           {who.map((x) => <option key={x.id} value={x.id}>{x.name}
           </option>)}</select></label>
       <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
+        <button type="button" className={buttonClass("primary")}
           onClick={send}>{say("step.send")}</button>
       </div>
-    </section>
+    </Block>
   );
 }
 
@@ -56,13 +57,12 @@ function Act(p: { c: Contracts; id: string }) {
   const [note, setNote] = useState("");
   const [why, setWhy] = useState("");
   return (
-    <section className={s.metaBox} aria-label={say("step.yourTurn")}>
-      <h2 className={s.h2}>{say("step.yourTurn")}</h2>
+    <Block id="step-act" title={say("step.yourTurn")}>
       <label className={s.field}>{say("step.note")}
         <input value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
+        <button type="button" className={buttonClass("primary")}
           onClick={() => { c.act({ type: "con-signoff", id: p.id, note,
             by: c.me, on: c.today }); toast.show(say("step.signedDone"));
           setNote(""); }}>{say("step.signOff")}</button>
@@ -71,13 +71,14 @@ function Act(p: { c: Contracts; id: string }) {
         <input value={why} onChange={(e) => setWhy(e.target.value)} />
       </label>
       <div className={s.actions}>
-        <button type="button" className={b.btn} disabled={!reasonOk(why)}
+        <button type="button" className={buttonClass("secondary")}
+          disabled={!reasonOk(why)}
           onClick={() => { c.act({ type: "con-decline", id: p.id,
             reason: why, by: c.me, on: c.today });
           toast.show(say("step.declinedDone")); setWhy(""); }}>
           {say("step.decline")}</button>
       </div>
-    </section>
+    </Block>
   );
 }
 
@@ -97,21 +98,26 @@ export function Steps(p: { c: Contracts; id: string }) {
       <p className={s.muted}>{say("step.intro")}</p>
       {k.steps.length === 0 && <p className={s.muted}>
         {say("step.none")}</p>}
-      <ol className={s.steps}>
+      <Card pad="none">
+      <ol className={s.list}>
         {k.steps.map((x, n) => (
           <li key={n} className={s.step} data-state={x.state}>
+            <Avatar id={x.personId} name={c.who(x.personId)} size={32} />
+            <div className={s.rowMain}>
             <strong>{say(x.role === "signatory" ? "step.roleFinal"
               : "step.roleReview", { n: n + 1 })}</strong>
             <span>{c.who(x.personId)}</span>
-            <span className={s.muted}>{x.state === "waiting"
+            {x.note !== "" && <span>{x.note}</span>}
+            </div>
+            <Chip state={x.state} label={x.state === "waiting"
               ? say(n === i ? "step.waitingNow" : "step.waitingLater")
               : say(x.state === "signed-off" ? "step.signedOn"
-                : "step.declinedOn", { day: c.day(x.on) })}</span>
-            {x.note !== "" && <span>{x.note}</span>}
+                : "step.declinedOn", { day: c.day(x.on) })} />
           </li>))}
       </ol>
+      </Card>
       {k.stored === "declined" && c.canWork && <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
+        <button type="button" className={buttonClass("primary")}
           onClick={() => c.act({ type: "con-reopen", id: k.id, by: c.me,
             on: c.today })}>{say("step.reopen")}</button></div>}
       {k.stored === "draft" && c.canWork && <SendForm c={c} id={k.id} />}
