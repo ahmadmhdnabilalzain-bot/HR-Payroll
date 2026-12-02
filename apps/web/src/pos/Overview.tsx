@@ -78,9 +78,9 @@ export function Overview(p: { pos: Pos }) {
         <SectionHeader level={2} title={say("ov.signTitle")} />
       </div>
       {w.signoffs.length === 0 && (
-        <div className={s.flatEmpty}>
+        <Card as="div" pad="md" variant="flat" informational>
           <Empty compact title={say("ov.signNone")} />
-        </div>)}
+        </Card>)}
       <Card as="div" pad="none" container>
         <ul className={s.rows}>
           {[...w.signoffs].reverse().map((x) => (

@@ -124,9 +124,9 @@
   inline-size: 100%;
   min-block-size: 88px;
   padding: var(--space-3);
-  border: 1px solid var(--card-line);
+  border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   text-align: start;
@@ -176,7 +176,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   box-sizing: border-box;
@@ -281,7 +281,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -391,7 +391,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -405,9 +405,4 @@
 .wrap button:not([data-explain-src]),
 .wrap a[class*="btn"] {
   min-block-size: 44px;
-}
-
-/* An empty state sits flat on its hairline, with no resting shadow. */
-.flatEmpty > div {
-  box-shadow: none;
 }
