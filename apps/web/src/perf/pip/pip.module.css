@@ -1,27 +1,20 @@
-/* Performance improvement plans: the layout only. Colours, spacing and
- * type come from the shared tokens (theme/tokens.css). */
+/* Performance improvement plans: the layout only. Cards, chips and
+ * avatars come from ui/kit; colour, spacing and type come from the
+ * shared tokens (theme/tokens.css). */
 .block {
   display: grid;
   gap: var(--space-4);
 }
 
-.section {
+.stack {
   display: grid;
   gap: var(--space-3);
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-border);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
 }
 
 .muted {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 
 .text {
@@ -29,20 +22,10 @@
   max-inline-size: 66ch;
 }
 
-.list {
-  display: grid;
-  gap: var(--space-3);
+.state {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .row {
@@ -53,10 +36,59 @@
   justify-content: space-between;
 }
 
-.state {
+/* A list of rows with a hairline between them; each row is at least
+ * 44 px tall so it can be pressed. */
+.list {
+  display: grid;
   margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-1);
+  align-content: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--card-line);
+}
+
+/* A row of the plans list: the person's face, the words, the chip. */
+.item.listRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding-inline: var(--space-5);
+}
+
+.body {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.log {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+
+.log > li {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.log > li + li {
+  border-block-start: 1px solid var(--card-line);
 }
 
 .form {
@@ -67,7 +99,25 @@
 .field {
   display: grid;
   gap: var(--space-1);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
+}
+
+.field input,
+.field select,
+.field textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-base);
+}
+
+.field textarea {
+  padding-block: var(--space-2);
 }
 
 .checks {
@@ -81,7 +131,7 @@
   gap: var(--space-2);
   align-items: center;
   min-block-size: 44px;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 
 .acts {
@@ -89,13 +139,4 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
-}
-
-.log {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-sm);
 }
