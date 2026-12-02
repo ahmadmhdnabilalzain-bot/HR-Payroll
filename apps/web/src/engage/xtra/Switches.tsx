@@ -3,6 +3,7 @@ import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { NotAvailable } from "../parts";
@@ -38,31 +39,37 @@ export function XtraSwitches() {
         {XTRA_IDS.map((id) => {
           const on = state.xtraOn[id];
           return (
-            <li key={id} className={s.card} data-feature={id}>
-              <h2 className={s.h2}>{pick(XTRA_TITLE[id], lang)}</h2>
-              <p className={s.muted}>{pick(XTRA_WHAT[id], lang)}</p>
-              <p className={s.meta}>{pick(on ? XTRA_W.on : XTRA_W.off,
-                lang)}</p>
-              {may && (
-                <div className={s.actions}>
-                  <button type="button" className={`${b.btn} ${b.primary}`}
-                    onClick={() => flip(id, !on)}>
-                    {pick(on ? XTRA_W.turnOff : XTRA_W.turnOn, lang)}
-                  </button>
-                </div>
-              )}
+            <li key={id} data-feature={id}>
+              <Card as="div" variant="flat" pad="md"
+                informational={!may} container={may}>
+                <SectionHeader title={pick(XTRA_TITLE[id], lang)} />
+                <p className={s.muted}>{pick(XTRA_WHAT[id], lang)}</p>
+                <p className={s.meta}>{pick(on ? XTRA_W.on : XTRA_W.off,
+                  lang)}</p>
+                {may && (
+                  <div className={s.actions}>
+                    <button type="button"
+                      className={`${b.btn} ${b.primary}`}
+                      onClick={() => flip(id, !on)}>
+                      {pick(on ? XTRA_W.turnOff : XTRA_W.turnOn, lang)}
+                    </button>
+                  </div>
+                )}
+              </Card>
             </li>
           );
         })}
       </ul>
-      <section className={s.section} aria-labelledby="xtra-log">
-        <h2 id="xtra-log" className={s.h2}>{pick(XTRA_W.log, lang)}</h2>
+      <Card as="section" labelledBy="xtra-log" pad="md">
+        <SectionHeader id="xtra-log" title={pick(XTRA_W.log, lang)} />
         {state.xtraLog.length === 0
           ? <Empty title={pick(XTRA_W.noLog, lang)} />
           : (
             <ul className={s.list}>
               {state.xtraLog.map((e) => (
-                <li key={e.id} className={s.card} data-edit={e.id}>
+                <li key={e.id} data-edit={e.id}>
+                <Card as="div" variant="flat" pad="md"
+                  informational={!may} container={may}>
                   <span>{pick(XTRA_TITLE[e.feature], lang)}{" — "}
                     {pick(e.on ? XTRA_W.on : XTRA_W.off, lang)}</span>
                   <span className={s.meta}>{name(e.by)}, {e.role}, {" "}
@@ -76,9 +83,10 @@ export function XtraSwitches() {
                           "xtra-switch-undo", id: e.id, by,
                           role: state.role, at: data.people.asOf })}>
                         {pick(XTRA_W.undo, lang)}</button>)}
+                </Card>
                 </li>))}
             </ul>)}
-      </section>
+      </Card>
     </div>
   );
 }
