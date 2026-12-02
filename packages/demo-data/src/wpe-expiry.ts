@@ -53,13 +53,14 @@ export const EXPIRY_BUCKETS: readonly Exclude<ExpiryBucket, "later">[] =
   ["expired", "30", "60", "90"];
 
 export const BUCKET_WORD: Record<ExpiryBucket, string> = {
-  expired: "Expired", "30": "Within 30 days", "60": "Within 60 days",
-  "90": "Within 90 days", later: "Later" };
+  expired: "Expired", "30": "Next 30 days", "60": "31 to 60 days",
+  "90": "61 to 90 days", later: "Later" };
 
 /**
- * The one rule: under 0 has expired; 0 to 30 is the 30-day bucket, 31
- * to 60 the 60-day one, 61 to 90 the 90-day one. A surface that says
- * "within 30 days" counts Expired and 30 days together.
+ * The one rule, and the bands never overlap: under 0 has expired; 0 to
+ * 30 days is "Next 30 days" (it includes a paper that ends today, and
+ * never an expired one); 31 to 60 days; 61 to 90 days; anything later
+ * is not listed. Every surface reads its band from here.
  */
 export function bucketOf(daysLeft: number): ExpiryBucket {
   if (daysLeft < 0) return "expired";
@@ -67,6 +68,30 @@ export function bucketOf(daysLeft: number): ExpiryBucket {
   if (daysLeft <= 60) return "60";
   return daysLeft <= 90 ? "90" : "later";
 }
+
+/**
+ * A view over the bands, for a total: "due-30" is Expired and Next 30
+ * days; "due-60" is Expired, Next 30 days and 31 to 60 days. A single
+ * band key is one band. Home's figures and the list's band links use
+ * these keys, so a figure and the rows it opens always agree.
+ */
+export type ExpiryBand = "expired" | "30" | "60" | "90" | "due-30" |
+  "due-60";
+
+export const BAND_BUCKETS: Readonly<Record<ExpiryBand,
+  readonly Exclude<ExpiryBucket, "later">[]>> = {
+  expired: ["expired"], "30": ["30"], "60": ["60"], "90": ["90"],
+  "due-30": ["expired", "30"], "due-60": ["expired", "30", "60"] };
+
+/** The number a band shows: the sum of the named bands it covers. */
+export function bandCount(c: BucketCounts, band: ExpiryBand): number {
+  return BAND_BUCKETS[band].reduce((n, b) => n + c[b], 0);
+}
+
+/** Whether a row belongs to the band (a row in `later` never does). */
+export const inBand = (band: ExpiryBand, r: { bucket: ExpiryBucket })
+  : boolean => (BAND_BUCKETS[band] as readonly ExpiryBucket[])
+    .includes(r.bucket);
 
 export interface ExpiryRow {
   id: string;

@@ -9,6 +9,12 @@ import { formatMonthName, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { usePay } from "../pay/load";
+import {
+  bandHref,
+  bandTotal,
+  expiryCounts,
+  inBandRows,
+} from "../people/expiry/model";
 import { queueRows, requestIsOpen } from "../people/papers/model";
 import { Sparkline } from "../reports/dash/Sparkline";
 import { Money } from "../ui/Money";
@@ -58,13 +64,13 @@ function Explained() {
   const list = useListExplain();
   const { scope } = useRunDetail();
   const { data, state } = useDemo();
-  const docs = data.documents().filter((d) => d.daysLeft <= SOON);
+  const docs = inBandRows(data, "due-30", data.expiry.feed());
   const asks = openAsks(data, state);
   // The GM's board has no staff requests: the tile counts decisions.
   const gm = state.role === "gm";
   return (
     <Strip whys={{
-      docs: live.docsExplain(data, docs, "Documents expiring, 30 days",
+      docs: live.bandExplain(docs, "Expired or due in 30 days",
         `ends within ${SOON} days or has already ended`, scope),
       asks: gm ? handlingWhy(list, hrHandling(data, state), scope, t)
         : list.listExplain({ id: "home:requests-open",
@@ -102,11 +108,11 @@ function Strip(p: { whys: Whys }) {
   const run = useRunDetail();
   const h = data.headline();
   const today = data.board.today();
-  const docs = data.documents();
-  const in30 = docs.filter((d) => d.daysLeft <= SOON).length;
-  const in60 = docs.filter((d) => d.daysLeft <= 60).length;
+  // The papers the list counts (people's and the company's), by band.
+  const bands = expiryCounts(data).byBucket;
+  const papers = data.expiry.feed();
   const ahead = Array.from({ length: WEEKS }, (_, w) =>
-    docs.filter((d) => d.daysLeft >= w * 7 && d.daysLeft < w * 7 + 7)
+    papers.filter((d) => d.daysLeft >= w * 7 && d.daysLeft < w * 7 + 7)
       .length);
   const gm = state.role === "gm";
   const handling = hrHandling(data, state);
@@ -131,9 +137,10 @@ function Strip(p: { whys: Whys }) {
         why: run.explain["run:held"],
         sub: t("home.kpiHeldSub", { count: h.headcount - h.sifPeople }),
         line: null },
-      { id: "docs", href: tiles.find((x) => x.id === "documents")?.href ??
-        hrefOf("people"), label: t("home.kpiDocs"), value: n(in30),
-        why: p.whys.docs, sub: t("home.kpiDocsSub", { n: n(in60) }),
+      { id: "docs", href: bandHref("due-30"), label: t("home.kpiDocs"),
+        value: n(bandTotal(data, "due-30")), why: p.whys.docs,
+        sub: t("home.kpiDocsSub", { expired: n(bands.expired),
+          next: n(bands["30"]) }),
         line: ahead.some((x) => x > 0)
           ? <Sparkline series={ahead} /> : null },
       gm ? { id: "handling", href: handling.href,

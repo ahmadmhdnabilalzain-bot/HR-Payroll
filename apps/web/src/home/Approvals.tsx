@@ -25,7 +25,7 @@ import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { SignOffSheet } from "../ux/flow/SignOffSheet";
 
-const KIND: Record<ApprovalKind, MessageKey> = {
+export const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
   "pay-run": "home.kindPayRun", overtime: "home.kindOvertime",
   access: "home.kindAccess",

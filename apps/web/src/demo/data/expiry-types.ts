@@ -1,5 +1,6 @@
 import type {
   BucketCounts,
+  ExpiryBand,
   ExpiryBucket,
   ExpiryCounts,
   ExpiryKind,
@@ -23,6 +24,7 @@ import type {
  */
 export type {
   BucketCounts,
+  ExpiryBand,
   ExpiryBucket,
   ExpiryCounts,
   ExpiryKind,
@@ -44,6 +46,10 @@ export interface ExpiryData {
   feed(): ExpiryRow[];
   count(rows: readonly ExpiryRow[]): ExpiryCounts;
   bucketOf(daysLeft: number): ExpiryBucket;
+  /** The sum of the bands a band key covers (Home's figures use it). */
+  bandCount(c: BucketCounts, band: ExpiryBand): number;
+  /** Whether a feed row is in the band. */
+  inBand(band: ExpiryBand, r: { bucket: ExpiryBucket }): boolean;
   kinds: readonly ExpiryKind[];
   kindWord: Record<ExpiryKind, string>;
   bucketWord: Record<ExpiryBucket, string>;

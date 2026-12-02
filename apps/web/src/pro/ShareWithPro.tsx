@@ -47,7 +47,8 @@ function suggestedNote(row: ExpiryView, gaps: string[]): string {
  * assigned. Nothing is sent: the note says so.
  */
 export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
-  onClosed?(): void }) {
+  /** The row's person (or paper): names the buttons "... for <name>". */
+  who?: string; onClosed?(): void }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const { t } = useLocale();
@@ -59,16 +60,21 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
   const [note, setNote] = useState<string | null>(null);
   const [deadline, setDeadline] = useState<string | null>(null);
   const [sentId, setSentId] = useState<string | null>(null);
+  // With `who`, a button's name carries the person: "Share with PRO for X".
+  const named = (what: string): string | undefined => p.who === undefined
+    ? undefined : t("swPeopleRest.expAriaFor", { what, name: p.who });
   if (state.role !== "hr") return null;
   if (active !== undefined && sentId === null) {
     return <a className={`${b.btn} ${b.quiet}`}
-      href={caseHref(active.case.id)}>
+      href={caseHref(active.case.id)}
+      aria-label={named(t("swProMeDocs.proShareOpenCase"))}>
       {t("swProMeDocs.proShareOpenCase")}</a>;
   }
   if (assigned === null) {
     return (
       <span className={s.row}>
-        <button type="button" className={`${b.btn} ${b.quiet}`} disabled>
+        <button type="button" className={`${b.btn} ${b.quiet}`} disabled
+          aria-label={named(t("swProMeDocs.proShareTitle"))}>
           {t("swProMeDocs.proShareTitle")}</button>
         <a className={s.meta} href={hrefOf("setup", "pro")}>
           {t("swProMeDocs.proShareNoPro")}</a>
@@ -106,6 +112,7 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
   return (
     <>
       <button type="button" className={`${b.btn} ${b.quiet}`}
+        aria-label={named(t("swProMeDocs.proShareTitle"))}
         onClick={() => setOpen(true)}>
         {t("swProMeDocs.proShareTitle")}</button>
       <Sheet open={open} title={t("swProMeDocs.proShareTitle")}

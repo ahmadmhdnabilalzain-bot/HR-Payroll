@@ -207,6 +207,8 @@ export const swPeopleRest: ArOf<typeof en> = {
   expStartRenewal: "بدء التجديد",
   expHrStartedRenewal: "بدأت الموارد البشرية التجديد",
   expUploadRenewal: "رفع التجديد",
+  // A row's button names the person (or the paper): "Start renewal for X".
+  expAriaFor: "{what} لـ{name}",
   expTitleHr: "مستندات قاربت الانتهاء",
   expTitleMine: "أوراقي",
   expLedeHr:
@@ -222,10 +224,13 @@ export const swPeopleRest: ArOf<typeof en> = {
   expEmptyMine: "لا أوراق بتاريخ انتهاء مسجلة.",
   expCountsAria: "الأعداد",
   expExpired: "منتهية",
-  exp30: "30 يومًا",
-  exp60: "60 يومًا",
-  exp90: "90 يومًا",
+  exp30: "خلال 30 يومًا",
+  exp60: "من 31 إلى 60 يومًا",
+  exp90: "من 61 إلى 90 يومًا",
   expLater: "لاحقًا",
+  expBandDue30: "منتهية وخلال 30 يومًا",
+  expBandDue60: "منتهية، وخلال 30 يومًا، ومن 31 إلى 60 يومًا",
+  expBandLede: "عرض: {band}.",
   expGmLede: "تجدد الموارد البشرية التأشيرات وبطاقات العمل والهويات والتأمين.",
   expHrHandling: "تتولى الموارد البشرية:",
   // ---- ExpiryRecord ----

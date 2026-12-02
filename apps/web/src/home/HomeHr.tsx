@@ -130,7 +130,7 @@ export function HomeHr() {
 function column(id: ColumnId, onAll: () => void,
   mode: ReturnType<typeof homeMode>) {
   if (id === "decide") {
-    return <Decisions key={id} onAll={onAll} mode={mode} />;
+    return <Decisions key={id} mode={mode} />;
   }
   if (id === "fix") {
     return <Fixes key={id} onAll={onAll} mode={mode} />;

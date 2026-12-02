@@ -1,4 +1,3 @@
-import { mayDecide } from "../demo/approvals";
 import { isBlocking, openIssues } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -10,16 +9,14 @@ import {
 } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
-import { gmBoard, hrBoard } from "./board/tiles";
-import { titleIn } from "./inbox/lang";
 import { areaHref } from "./inbox/model";
 import { payStage } from "./payStage";
 import { Digest, type DigestLine } from "./today/Digest";
-import { byMode, daysToPay, type HomeMode } from "./today/mode";
+import { daysToPay, type HomeMode } from "./today/mode";
+import { priorityLists } from "./priorities";
 import { ModeLine } from "./today/ModeLine";
 import { Priorities, TOP, type PriorityRow } from "./today/Priorities";
 import { Provenance } from "./today/Provenance";
-import { waitingRows } from "./waiting";
 import s from "./today/List.module.css";
 import { useRunApproval } from "../demo/actions";
 
@@ -29,36 +26,17 @@ import { useRunApproval } from "../demo/actions";
  * decides; Open otherwise). "All N priorities" opens the rest of Home;
  * past four, "N more" opens the decisions page.
  */
-export function Decisions(p: { onAll(): void; mode: HomeMode }) {
+export function Decisions(p: { mode: HomeMode }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
-  const waiting = waitingRows(data, state);
-  const tiles = state.role === "gm" ? gmBoard(data, state)
-    : hrBoard(data, state);
-  const decide = t("home.decDecide");
-  const rows: PriorityRow[] = [
-    ...byMode(waiting.approvals, p.mode).map((a): PriorityRow => {
-      const mine = mayDecide(data, state.role, a);
-      return { key: a.id, what: a.title[lang],
-        who: `${data.employee(a.employeeId ?? a.makerId).name[lang]}, ` +
-          formatDayMonth(a.requestedOn, lang),
-        href: itemHref("decision", a.id),
-        verb: mine ? decide : t("home.decOpen"),
-        hint: mine ? "D" : undefined,
-        person: { id: a.employeeId ?? a.makerId,
-          name: data.employee(a.employeeId ?? a.makerId).name[lang] },
-        tone: mine ? "accent" : "info" };
-    }),
-    ...waiting.tasks.map((x): PriorityRow => ({ key: x.id,
-      what: titleIn(x, lang), who: x.detail, href: x.href, verb: decide,
-      hint: "D" })),
-  ];
-  const more = waiting.total - TOP;
+  const lists = priorityLists(data, state, p.mode, t, lang);
+  const more = lists.decisions.length - TOP;
   return (
     <Priorities id="dec-title" title={t("home.decTitle")}
-      count={waiting.total} rows={rows} empty={t("home.decNone")}
-      all={{ label: t("home.decAll", { count: tiles.length }),
-        href: "#all-priorities", onOpen: p.onAll }}
+      count={lists.decisions.length} rows={lists.decisions}
+      empty={t("home.decNone")}
+      all={{ label: t("home.decAll", { count: lists.items.length }),
+        href: hrefOf("home", "priorities") }}
       note={more > 0 && (
         <p className={s.note}>
           <a className={s.all} href={hrefOf("home", "decisions")}>

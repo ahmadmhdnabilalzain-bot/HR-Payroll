@@ -1,5 +1,7 @@
 import { daysBetween } from "@payroll/engine";
 import type {
+  ExpiryBand,
+  ExpiryBucket,
   ExpiryCounts,
   ExpiryKind,
   ExpiryRow,
@@ -173,6 +175,32 @@ export const expiryCounts = (d: DemoData): ExpiryCounts =>
 /** "Within 30 days" on Home and the panels: Expired plus 30 days. */
 export const urgentCount = (c: ExpiryCounts): number =>
   c.byBucket.expired + c.byBucket["30"];
+
+/**
+ * The bands, one definition: Home's figures and the list's rows both
+ * come from the feed through these (the count is the sum of the named
+ * bands it covers; see demo-data wpe-expiry.ts).
+ */
+export const BANDS: readonly ExpiryBand[] = ["expired", "30", "60", "90",
+  "due-30", "due-60"];
+
+/** The number a band shows, from the feed's own counts. */
+export const bandTotal = (d: DemoData, band: ExpiryBand): number =>
+  d.expiry.bandCount(expiryCounts(d).byBucket, band);
+
+/** The rows in a band, in the order given. */
+export function inBandRows<T extends { bucket: ExpiryBucket }>(
+  d: DemoData, band: ExpiryBand, rows: readonly T[]): T[] {
+  return rows.filter((r) => d.expiry.inBand(band, r));
+}
+
+/** The route segment a band's list opens on. */
+export const bandHref = (band: ExpiryBand): string =>
+  hrefOf("people", "papers", "expiring", "band", band);
+
+/** A band from a route segment, or undefined when it names none. */
+export const bandOfRoute = (s: string | undefined): ExpiryBand | undefined =>
+  BANDS.find((b) => b === s);
 
 /** The tabs of the Documents expiring screen. */
 export const TABS: readonly { id: string; label: string;

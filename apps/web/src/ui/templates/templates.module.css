@@ -657,7 +657,7 @@ li + li > .row::before {
  * their own (the same width in the header). */
 .actRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
+  grid-template-columns: minmax(0, 1fr) var(--acts-w, 216px);
   align-items: center;
 }
 

@@ -516,7 +516,7 @@
  },
  "suspense": [
   "home/HomeHr.tsx:93",
-  "home/Kpis.tsx:49",
+  "home/Kpis.tsx:55",
   "home/PayRunHero.tsx:119",
   "home/PeopleStrip.tsx:44",
   "home/seat/SeatBoards.tsx:91",
