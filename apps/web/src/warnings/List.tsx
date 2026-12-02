@@ -61,7 +61,8 @@ export function WarningsList() {
         </ul>
         </Card>
       </Card>
-      <Card as="section" labelledBy="wl-sugg" pad="md" className={s.block}>
+      <Card as="section" labelledBy="wl-sugg" pad="md" className={s.block}
+        informational={suggestions.length === 0}>
         <SectionHeader level={2} id="wl-sugg"
           title={t("warnings.suggestedTitle")} />
         {suggestions.length === 0 ? (
