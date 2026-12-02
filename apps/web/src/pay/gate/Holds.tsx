@@ -93,35 +93,38 @@ export function Holds() {
         empty={t("swPay.holdEmpty")} />
       </div>
       {state.salaryHolds.length > 0 && (
-        <Card variant="flat" as="section" labelledBy="held-now">
-          <SectionHeader level={2} id="held-now"
-            title={t("swPay.holdNow")} />
-          <ul className={s.list}>
-            {state.salaryHolds.map((h) => {
-              const name = data.employee(h.employeeId).name.en;
-              return (
-                <li key={h.employeeId} className={s.listRow}>
-                  <span>
-                    <strong>{name}</strong>
-                    <span className={s.muted}>
-                      {hr ? ` ${reasonText(t, h.reason)}.` : ""}{" "}
-                      {t("swPay.holdBySentence", { who: whoIs(data, h.by),
-                        date: dayMonth(h.on, lang) })}</span>
-                  </span>
-                  <SendNotice kind="held-salary" subject={name}
-                    href={hrefOf("pay-run", "gate", "holds")} />
-                  {!issued && (
-                    <button type="button"
-                      className={`${b.btn} ${b.secondary}`}
-                      aria-label={t("swPay.holdReleaseAria", { name })}
-                      onClick={() => release(h)}>
-                      {t("swPay.holdRelease")}</button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </Card>
+        // On a phone the last card clears the bottom tab bar.
+        <div className={s.heldFoot}>
+          <Card variant="flat" as="section" labelledBy="held-now">
+            <SectionHeader level={2} id="held-now"
+              title={t("swPay.holdNow")} />
+            <ul className={s.list}>
+              {state.salaryHolds.map((h) => {
+                const name = data.employee(h.employeeId).name.en;
+                return (
+                  <li key={h.employeeId} className={s.listRow}>
+                    <span>
+                      <strong>{name}</strong>
+                      <span className={s.muted}>
+                        {hr ? ` ${reasonText(t, h.reason)}.` : ""}{" "}
+                        {t("swPay.holdBySentence", { who: whoIs(data, h.by),
+                          date: dayMonth(h.on, lang) })}</span>
+                    </span>
+                    <SendNotice kind="held-salary" subject={name}
+                      href={hrefOf("pay-run", "gate", "holds")} />
+                    {!issued && (
+                      <button type="button"
+                        className={`${b.btn} ${b.secondary}`}
+                        aria-label={t("swPay.holdReleaseAria", { name })}
+                        onClick={() => release(h)}>
+                        {t("swPay.holdRelease")}</button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
+        </div>
       )}
       <HoldSheet open={open} onClose={() => setOpen(false)}
         people={d.people.filter((p) => !held.has(p.id))

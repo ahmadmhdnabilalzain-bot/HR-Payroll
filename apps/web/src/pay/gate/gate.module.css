@@ -16,6 +16,18 @@
   }
 }
 
+/* The salary holds card on a phone: its buttons clear the bottom tab bar
+ * (the bar is --phone-nav-h tall and covers the page's last 61 px). */
+.heldFoot {
+  padding-block-end: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .heldFoot {
+    padding-block-end: calc(var(--phone-nav-h, 61px) + var(--space-8));
+  }
+}
+
 /* What-if: the change to try, inside its card. */
 .tryCard {
   display: grid;
