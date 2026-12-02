@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
-import { askRows, waitingFor, type AskRow, type AskNow }
+import { askDeclineWhy, askRows, waitingFor, type AskRow, type AskNow }
   from "../../demo/files-state";
 import { useDemo } from "../../demo/state";
 import { Outside } from "../../people/team/common";
 import { useActor, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Card, StatusChip } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
@@ -142,11 +144,17 @@ function EncashRecord(p: { row: AskRow }) {
     x.employeeId === row.employeeId);
   const [word, tone] = WORD[row.now];
   const mayAct = waitingFor([row], state.role) > 0;
-  const step = (verdict: "signed-off" | "declined"): void => {
+  const stage = state.role === "gm" ? "gm" : "hr";
+  const signOff = (): void => {
     dispatch({ type: "files", op: { op: "ask-step", id: row.id,
-      step: { ...me.who, stage: state.role === "gm" ? "gm" : "hr",
-        verdict } } });
-    toast.show(verdict === "declined" ? W.no : W.done, () => dispatch({
+      step: { ...me.who, stage, verdict: "signed-off" } } });
+    toast.show(W.done, () => dispatch({
+      type: "files", op: { op: "ask-unstep", id: row.id } }));
+  };
+  const decline = (why: string): void => {
+    dispatch({ type: "files", op: { op: "ask-decline", id: row.id,
+      step: { ...me.who, stage, reason: why } } });
+    toast.show(W.no, () => dispatch({
       type: "files", op: { op: "ask-unstep", id: row.id } }));
   };
   const last = row.steps[row.steps.length - 1];
@@ -163,10 +171,11 @@ function EncashRecord(p: { row: AskRow }) {
       actions={mayAct ? (
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => step("signed-off")}>
+            onClick={signOff}>
             {state.role === "hr" ? W.signHr : W.signGm}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => step("declined")}>{W.decline}</button>
+          <DeclineControl label={W.decline} title={W.decline}
+            submitLabel={W.decline} className={`${b.btn} ${b.quiet}`}
+            onDecline={decline} />
         </>) : mayUndo ? (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => { dispatch({ type: "files", op: { op: "ask-unstep",
@@ -179,7 +188,7 @@ function EncashRecord(p: { row: AskRow }) {
           const line = (s: typeof hr): string => s === undefined ? W.notYet
             : `${s.verdict === "declined" ? W.declined : W.signedOff} by ${
               names.by(s.by, s.on)}`;
-          return (
+          return (<>
             <KeyValues items={[
               { label: W.requested, value: `${names.by(row.raisedBy,
                 row.raisedOn)}` },
@@ -187,7 +196,9 @@ function EncashRecord(p: { row: AskRow }) {
               { label: W.gmStep, value: line(gm) },
               { label: W.status, value: <StatusChip tone={kitTone(tone)}>
                 {word}</StatusChip> },
-            ]} />);
+            ]} />
+            <DeclineReason reason={askDeclineWhy(row)} />
+          </>);
         } },
         { id: "working", label: W.workings, render: () => (
           <div className={f.panel}>

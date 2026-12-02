@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { askRows, waitingFor, type AskNow, type AskRow }
+import { askDeclineWhy, askRows, waitingFor, type AskNow, type AskRow }
   from "../../demo/files-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -7,6 +7,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useActor, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Card, StatusChip } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
@@ -47,11 +49,17 @@ export function Corrections() {
   const gm = data.people.personas().gmId;
   const people = data.people.people().filter((x) => x.status !== "left" &&
     x.status !== "joining");
-  const step = (a: AskRow, verdict: "signed-off" | "declined"): void => {
+  const undo = (a: AskRow) => () => dispatch({ type: "files",
+    op: { op: "ask-unstep", id: a.id } });
+  const signOff = (a: AskRow): void => {
     dispatch({ type: "files", op: { op: "ask-step", id: a.id,
-      step: { ...me.who, stage: "gm", verdict } } });
-    toast.show(verdict === "declined" ? W.no : W.done, () => dispatch({
-      type: "files", op: { op: "ask-unstep", id: a.id } }));
+      step: { ...me.who, stage: "gm", verdict: "signed-off" } } });
+    toast.show(W.done, undo(a));
+  };
+  const decline = (a: AskRow, why: string): void => {
+    dispatch({ type: "files", op: { op: "ask-decline", id: a.id,
+      step: { ...me.who, stage: "gm", reason: why } } });
+    toast.show(W.no, undo(a));
   };
   const word = (l: Line): [string, "ok" | "warn" | "open" | "plain"] =>
     l.now === "to-check" ? [W.toCheck, "warn"]
@@ -84,18 +92,22 @@ export function Corrections() {
               l.employeeId)} size="sm" /> },
           { key: "s", label: W.status, render: (l) => {
             const [text, tone] = word(l);
-            return <StatusChip tone={kitTone(tone)}>{text}</StatusChip>;
+            return (<>
+              <StatusChip tone={kitTone(tone)}>{text}</StatusChip>
+              <DeclineReason className={f.hint} reason={l.ask === null
+                ? null : askDeclineWhy(l.ask)} />
+            </>);
           } },
           { key: "a", label: t("swShifts.tmAction"),
             render: (l) => l.ask !== null
             ? (waitingFor([l.ask], state.role) > 0 ? (
               <span className={f.row}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => step(l.ask!, "signed-off")}>
+                  onClick={() => signOff(l.ask!)}>
                   {W.signOff}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => step(l.ask!, "declined")}>
-                  {W.decline}</button>
+                <DeclineControl label={W.decline} title={W.decline}
+                  submitLabel={W.decline} className={`${b.btn} ${b.quiet}`}
+                  onDecline={(why) => decline(l.ask!, why)} />
               </span>) : l.now === "waiting-gm" || l.now === "waiting-hr"
                 ? <span className={f.row}>{`Waiting for ${names.name(
                   l.now === "waiting-gm" ? gm : hr)}`}</span> : null)

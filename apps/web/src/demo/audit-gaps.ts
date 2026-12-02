@@ -328,13 +328,14 @@ function files(op: Op, c: AuditCtx): AuditAddition | null {
       emp(c, op.draft.employeeId), `${nm(c, op.draft.employeeId)} sent a ` +
       `request ${op.draft.kind === "encash" ? "to cash out leave"
         : "to correct a time record"}.`);
-    case "ask-step": {
-      const ok = op.step.verdict === "signed-off";
-      return c.make(ok ? "people.request-signed-off"
-        : "people.request-declined", "people", sub("request", op.id,
-        "Request"), `${who} ${ok ? "signed off" : "declined"} a request ` +
-        `as ${op.step.stage === "hr" ? "HR" : "the General manager"}.`);
-    }
+    case "ask-step": return c.make("people.request-signed-off", "people",
+      sub("request", op.id, "Request"), `${who} signed off a request as ` +
+      `${op.step.stage === "hr" ? "HR" : "the General manager"}.`);
+    // The reason is never copied: the line says one was given.
+    case "ask-decline": return c.make("people.request-declined", "people",
+      sub("request", op.id, "Request"), `${who} declined a request as ` +
+      `${op.step.stage === "hr" ? "HR" : "the General manager"}. A reason ` +
+      "was given.");
     case "ask-unstep": return c.make("people.request-step-undone",
       "people", sub("request", op.id, "Request"),
       `${who} took back a step on a request.`);

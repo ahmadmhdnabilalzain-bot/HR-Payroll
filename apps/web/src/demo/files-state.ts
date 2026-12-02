@@ -1,4 +1,5 @@
 import type { AskSeed } from "./data/files-types";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 
 /**
@@ -19,7 +20,9 @@ export interface SigStep extends Who { typed: string }
 export interface Ask extends Who { id: string; kind: "encash" | "correction";
   employeeId: string; values: Record<string, string> }
 export interface AskStep extends Who { stage: "hr" | "gm";
-  verdict: "signed-off" | "declined" }
+  verdict: "signed-off" | "declined";
+  /** Set only on a decline: the reason, as decline-reason.ts keeps it. */
+  reason?: string }
 export interface Upload extends Who { employeeId: string; docType: string;
   version: number; fileName: string; bytes: number; note: string }
 export interface ClockEvent extends Who { id: string; employeeId: string;
@@ -49,7 +52,11 @@ export type FilesOp =
   | { op: "sign"; docId: string; step: SigStep }
   | { op: "unsign"; docId: string }
   | { op: "ask-new"; draft: Omit<Ask, "id"> }
-  | { op: "ask-step"; id: string; step: AskStep }
+  | { op: "ask-step"; id: string;
+    step: Who & { stage: "hr" | "gm"; verdict: "signed-off" } }
+  /** A decline. The reason rule lives here: it is refused without one. */
+  | { op: "ask-decline"; id: string;
+    step: Who & { stage: "hr" | "gm"; reason: string } }
   | { op: "ask-unstep"; id: string }
   | { op: "upload"; file: Upload }
   | { op: "unupload"; employeeId: string; docType: string;
@@ -64,6 +71,11 @@ export const FILES_INITIAL: FilesSlice = { exitPlans: [], exitForms: {},
 function without<T>(r: Record<string, T>, key: string): Record<string, T> {
   const { [key]: _gone, ...rest } = r;
   return rest;
+}
+
+function addStep<S extends FilesSlice>(s: S, id: string, step: AskStep): S {
+  return { ...s, askSteps: { ...s.askSteps,
+    [id]: [...(s.askSteps[id] ?? []), step] } };
 }
 
 export function reduceFiles<S extends FilesSlice>(s: S, a: FilesOp): S {
@@ -86,8 +98,13 @@ export function reduceFiles<S extends FilesSlice>(s: S, a: FilesOp): S {
     case "unsign": return { ...s, signed: without(s.signed, a.docId) };
     case "ask-new": return { ...s, nextFile: s.nextFile + 1,
       asks: [{ ...a.draft, id: `ask-new-${s.nextFile}` }, ...s.asks] };
-    case "ask-step": return { ...s, askSteps: { ...s.askSteps,
-      [a.id]: [...(s.askSteps[a.id] ?? []), a.step] } };
+    case "ask-step": return addStep(s, a.id, a.step);
+    case "ask-decline": {
+      // A decline is recorded only with its reason, kept trimmed.
+      if (!isDeclineReason(a.step.reason)) return s;
+      return addStep(s, a.id, { ...a.step, verdict: "declined",
+        reason: cleanReason(a.step.reason) });
+    }
     case "ask-unstep": return { ...s, askSteps: { ...s.askSteps,
       [a.id]: (s.askSteps[a.id] ?? []).slice(0, -1) } };
     case "upload": return { ...s, uploads: [...s.uploads, a.file] };
@@ -113,7 +130,7 @@ export interface AskRow {
   raisedOn: string;
   /** Steps taken: the sample's own, then those made in the demo. */
   steps: { stage: "hr" | "gm"; verdict: "signed-off" | "declined";
-    by: string; role: Role | null; on: string }[];
+    by: string; role: Role | null; on: string; reason: string | null }[];
   now: AskNow;
   isNew: boolean;
 }
@@ -125,19 +142,29 @@ export function askNow(steps: { stage: string; verdict: string }[])
   return steps.some((x) => x.stage === "hr") ? "waiting-gm" : "waiting-hr";
 }
 
+/** The reason a request was declined with, or null when it has none. */
+export function askDeclineWhy(row: AskRow): string | null {
+  return row.steps.find((x) => x.verdict === "declined")?.reason ?? null;
+}
+
+const demoStep = (t: AskStep): AskRow["steps"][number] => ({ stage: t.stage,
+  verdict: t.verdict, by: t.by, role: t.role, on: t.on,
+  reason: t.reason ?? null });
+
 /** Every request: the sample's and the demo's, newest first. */
 export function askRows(seeds: readonly AskSeed[], s: FilesSlice,
   kind: Ask["kind"]): AskRow[] {
   const made = s.asks.filter((x) => x.kind === kind).map((x): AskRow => {
-    const steps = (s.askSteps[x.id] ?? []).map((t) => ({ ...t }));
+    const steps = (s.askSteps[x.id] ?? []).map(demoStep);
     return { id: x.id, kind: x.kind, employeeId: x.employeeId,
       values: x.values, raisedBy: x.by, raisedOn: x.on,
       steps, now: askNow(steps), isNew: true };
   });
   const base = seeds.filter((x) => x.kind === kind).map((x): AskRow => {
-    const steps = [...x.steps.map((t) => ({ stage: t.stage,
-      verdict: "signed-off" as const, by: t.by, role: null, on: t.on.iso })),
-    ...(s.askSteps[x.id] ?? []).map((t) => ({ ...t }))];
+    const steps = [...x.steps.map((t): AskRow["steps"][number] => ({
+      stage: t.stage, verdict: "signed-off", by: t.by, role: null,
+      on: t.on.iso, reason: null })),
+    ...(s.askSteps[x.id] ?? []).map(demoStep)];
     return { id: x.id, kind: x.kind, employeeId: x.employeeId,
       values: x.values, raisedBy: x.raisedBy, raisedOn: x.raisedOn.iso,
       steps, now: askNow(steps), isNew: false };
