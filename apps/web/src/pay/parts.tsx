@@ -10,7 +10,7 @@ import type { MessageKey, T } from "../i18n/t";
 import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
 import { useMakerChecker } from "../demo/makerChecker";
-import { Status, type Tone } from "../ui/Status";
+import { Card, StatusChip, type KitTone } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Loading as Skeleton, PageHead, RowDecision }
   from "../ui/templates";
@@ -18,8 +18,15 @@ import { dayMonth, requestState, type RequestState, whoIs } from "./derive";
 import type { PayRequest } from "./pay-state";
 import s from "./pay.module.css";
 
-export type { Tone };
-export { Status };
+export type Tone = "neutral" | "done" | "check" | "bad";
+
+const KIT_TONE: Record<Tone, KitTone> = { neutral: "neutral",
+  done: "positive", check: "attention", bad: "critical" };
+
+/** A status: the icon and the word, on the kit's tint (Visual v2). */
+export function Status(p: { tone: Tone; children: ReactNode }) {
+  return <StatusChip tone={KIT_TONE[p.tone]}>{p.children}</StatusChip>;
+}
 
 export const REQUEST_WORD: Record<RequestState, MessageKey> = {
   waiting: "swPay.partsWaiting", agreed: "swPay.partsSignedOff",
@@ -86,35 +93,37 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
   };
   return (
     <section className={s.section} aria-label={t("swPay.partsDecision")}>
-      <ol className={s.chain}>
-        <li className={s.chainItem} data-state="done">
-          <span className={s.node} aria-hidden="true">
-            <Icon name="check" size={14} />
-          </span>
-          <div>
-            <p className={s.chainLabel}>{t("swPay.partsPrepared")}</p>
-            <p className={s.chainWho}>{whoIs(data, p.r.makerId)}</p>
-            <p className={s.chainLabel}>
-              {dayMonth(p.r.requestedOn, lang)}</p>
-          </div>
-        </li>
-        <li className={s.chainItem} data-state={st === "agreed" ? "done"
-          : st === "declined" ? "bad" : "now"}>
-          <span className={s.node} aria-hidden="true">
-            {st === "agreed" ? <Icon name="check" size={14} />
-              : st === "declined" ? <Icon name="x" size={14} /> : null}
-          </span>
-          <div>
-            <p className={s.chainLabel}>{t("swPay.partsDecision")}</p>
-            <p className={s.chainWho}>
-              {st === "waiting"
-                ? t("swPay.partsWaitingFor", { who: checker })
-                : st === "withdrawn" ? t("swPay.partsWithdrawnBefore")
-                  : decidedLine(t, st, checker, today)}
-            </p>
-          </div>
-        </li>
-      </ol>
+      <Card variant="flat" pad="md">
+        <ol className={s.chain}>
+          <li className={s.chainItem} data-state="done">
+            <span className={s.node} aria-hidden="true">
+              <Icon name="check" size={14} />
+            </span>
+            <div>
+              <p className={s.chainLabel}>{t("swPay.partsPrepared")}</p>
+              <p className={s.chainWho}>{whoIs(data, p.r.makerId)}</p>
+              <p className={s.chainLabel}>
+                {dayMonth(p.r.requestedOn, lang)}</p>
+            </div>
+          </li>
+          <li className={s.chainItem} data-state={st === "agreed" ? "done"
+            : st === "declined" ? "bad" : "now"}>
+            <span className={s.node} aria-hidden="true">
+              {st === "agreed" ? <Icon name="check" size={14} />
+                : st === "declined" ? <Icon name="x" size={14} /> : null}
+            </span>
+            <div>
+              <p className={s.chainLabel}>{t("swPay.partsDecision")}</p>
+              <p className={s.chainWho}>
+                {st === "waiting"
+                  ? t("swPay.partsWaitingFor", { who: checker })
+                  : st === "withdrawn" ? t("swPay.partsWithdrawnBefore")
+                    : decidedLine(t, st, checker, today)}
+              </p>
+            </div>
+          </li>
+        </ol>
+      </Card>
       <GoesIntoLine />
       {st === "waiting" && isChecker && (
         <div className={s.decide}>

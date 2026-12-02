@@ -44,9 +44,7 @@
   display: grid;
   gap: var(--space-3);
   margin: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: 0;
   list-style: none;
 }
 
@@ -104,10 +102,7 @@
 .list {
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   list-style: none;
-  overflow: hidden;
 }
 
 .row {

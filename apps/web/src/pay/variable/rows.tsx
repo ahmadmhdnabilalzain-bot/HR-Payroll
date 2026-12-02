@@ -2,12 +2,17 @@ import type { ReactNode } from "react";
 import { fils, type Fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
-import { Avatar } from "../../ui/kit";
+import { Avatar, Card } from "../../ui/kit";
 import v from "./variable.module.css";
 
-/** The list template's panel, for rows that sit inside a tab. */
+/** The list template's panel, for rows that sit inside a tab: a kit
+ * card whose rows sit on hairlines. */
 export function VarList(p: { label: string; children: ReactNode }) {
-  return <ul className={v.list} aria-label={p.label}>{p.children}</ul>;
+  return (
+    <Card variant="flat" pad="none" container>
+      <ul className={v.list} aria-label={p.label}>{p.children}</ul>
+    </Card>
+  );
 }
 
 /** One row: a monogram for a person, the text (a name or label, then

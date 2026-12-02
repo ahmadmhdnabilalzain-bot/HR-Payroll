@@ -51,11 +51,6 @@
 .card {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
 }
 .switchRow {
   display: flex;
@@ -69,10 +64,6 @@
   margin: 0;
   padding: 0;
   display: grid;
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
 }
 .row {
   display: grid;
