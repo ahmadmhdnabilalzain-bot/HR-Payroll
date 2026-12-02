@@ -18,6 +18,8 @@ regenerates it); the golden diff is listed under "Golden".
 | Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
 | Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
 | Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
+| People, header (HR, GM; every tab) | new action "Record a leaver": links to the existing Resignations flow (no new flow) | Record a leaver | تسجيل موظف مغادر | AR NEEDS NATIVE REVIEW |
+| Person record, More actions (HR, GM; person still employed) | new item "End employment": opens the existing flow with that person chosen | End employment | إنهاء الخدمة | AR NEEDS NATIVE REVIEW |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,

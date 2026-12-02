@@ -29,7 +29,7 @@ export function Moves(p: ViewProps) {
     case "leavers": return <Leavers id={id} />;
     case "offers": return <Offers id={id} />;
     case "transfers": return <Transfers />;
-    case "end": return <Endings />;
+    case "end": return <Endings preId={id} />;
     case "board": return <Board />;
     case "referrals": return <ReferralsPage />;
     case "requisitions": return <Requisitions />;

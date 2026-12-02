@@ -28,6 +28,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Footnote } from "../components/explain";
 import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
+import { canBeEnded, mayStartExit } from "./moves/exitAccess";
 import { Money } from "../ui/Money";
 import { useMaskText } from "../ui/mask";
 import { openItemsOf, severityOf } from "./attention";
@@ -253,6 +254,9 @@ function Actions(q: { person: Person }) {
         { label: t("people.copyEmail"), onSelect: copy },
         ...(pay ? [{ label: t("people.seeTimeOff"),
           onSelect: () => navigate("time-off") }] : []),
+        ...(mayStartExit(state.role, state.readOnly === true) &&
+          canBeEnded(x.status) ? [{ label: t("people.endEmployment"),
+          onSelect: () => navigate("people", "moves", "end", x.id) }] : []),
       ]} />
     </div>
   );
