@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { StatTile } from "../ui/kit";
 import type { ViewProps } from "../kernel/ui";
 import { Aging } from "./Aging";
 import { Page, Tabs } from "./Bits";
@@ -37,10 +38,9 @@ function Overview(p: { sal: Sales }) {
       <p className={s.muted}>{say("ov.intro")}</p>
       <ul className={s.tiles}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("sales", ...rest)}>{label}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{note}</span>
+          <li key={label} className={s.tileItem}>
+            <StatTile href={hrefOf("sales", ...rest)} label={label}
+              value={n} sub={note} />
           </li>))}
       </ul>
       <h2 className={s.h2}>{say("ov.steps")}</h2>
