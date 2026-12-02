@@ -2,6 +2,7 @@ import { resolveExpenseMap, type Fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { KeyValues } from "../ui/templates";
 import { useAcct } from "./bits";
@@ -34,7 +35,8 @@ export function ClaimAccount(p: { claimId: string; label: string;
   const status = p.earlier === true ? say("cl.earlier") : p.signedOff
     ? say("cl.posted") : say("cl.waiting");
   return (
-    <section className={s.card} aria-label={say("cl.title")}>
+    <Card as="section" ariaLabel={say("cl.title")} pad="lg">
+    <div className={s.stack}>
       <h2 className={s.h2}>{say("cl.title")}</h2>
       <KeyValues items={[
         { label: say("cl.category"), value: categoryName(code, lang) ??
@@ -53,6 +55,7 @@ export function ClaimAccount(p: { claimId: string; label: string;
       <p className={s.note}>{say("cl.confirm")}{" "}
         <a className={s.link} href={hrefOf("ledger", "expense-map")}>
           {say("cl.map")}</a></p>
-    </section>
+    </div>
+    </Card>
   );
 }

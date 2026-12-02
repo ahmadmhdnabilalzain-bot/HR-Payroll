@@ -71,7 +71,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block-start: 1px solid var(--card-line);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .item {
@@ -80,7 +80,7 @@
   min-inline-size: 0;
   padding-block: var(--space-3);
   padding-inline: var(--space-5);
-  border-block-end: 1px solid var(--card-line);
+  border-block-end: 1px solid var(--color-divider);
 }
 
 .item:last-child {
@@ -103,7 +103,7 @@
 
 .rowLi {
   min-inline-size: 0;
-  border-block-end: 1px solid var(--card-line);
+  border-block-end: 1px solid var(--color-divider);
 }
 
 .rowLi:last-child {
@@ -181,7 +181,7 @@
 .table td {
   padding-block: var(--space-3);
   padding-inline: var(--space-3);
-  border-block-end: 1px solid var(--card-line);
+  border-block-end: 1px solid var(--color-divider);
   text-align: start;
   font-weight: 400;
   vertical-align: top;

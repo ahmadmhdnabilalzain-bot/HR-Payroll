@@ -37,7 +37,7 @@
 .navLink[aria-current="page"] {
   border-color: var(--color-text);
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-bg);
 }
 
 .navLink:focus-visible,
@@ -57,13 +57,10 @@
   list-style: none;
 }
 
-.stat {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+/* A figure in the strip sits in a kit flat Card: its value and label stack. */
+.statValue,
+.statLabel {
+  display: block;
 }
 
 .statValue {
@@ -127,10 +124,8 @@
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding: var(--space-2) 0;
+  border-block-end: 1px solid var(--color-divider);
   font-size: var(--text-md);
 }
 
@@ -169,10 +164,6 @@
   display: grid;
   gap: var(--space-4);
   max-inline-size: 640px;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .field {
@@ -191,7 +182,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-md);
@@ -203,7 +194,7 @@
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-md);
