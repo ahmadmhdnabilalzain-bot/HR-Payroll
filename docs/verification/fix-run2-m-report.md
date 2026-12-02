@@ -1,4 +1,4 @@
-STATUS: NOT DONE: work in progress (group A being written)
+STATUS: NOT DONE: work in progress (group B being written)
 
 # Fix run 2 (m): three groups of failing browser tests
 
@@ -85,3 +85,52 @@ Not changed: `switch-off-keeps-the-default-clock-in-story` and
   reason and register tests), 2 passed.
 - After the fix, desktop and phone (no `--project`): exit 0, 10 passed. The
   twice-in-a-row runs are in the final section.
+
+## Group B: `e2e/b7-finance-switch.spec.ts` (shard `b7-finance`)
+
+### Cause (evidence first)
+
+The app is right; the test's locator is too broad.
+
+- The failing line was the first check of "off by default": Setup home must
+  show no "Demo connector" text (`b7-finance-switch.spec.ts`, the Setup check
+  before the change). Playwright matched three elements, all on the Setup
+  home, all case-insensitive substrings of "demo connectors":
+  1. `setup.feature-switches`: "Projects, forecast and demo connectors: on or
+     off" (`src/setup/home/summary.ts:115`, added in `91530bab`). This is the
+     Feature switches entry itself.
+  2. `setup.directory-sync`: "Directory sync: mapping and rules, Demo connectors"
+     (`summary.ts:151`, added in `9d3b0ca3`, B8).
+  3. `setup.notice-channels`: "Chat and messaging notices, Demo connectors"
+     (`summary.ts:154`, added in `9d3b0ca3`, B8).
+- Directory sync and chat notices are switched off by default. Their Setup
+  rows must stay listed while off: `src/feature-switch/mirror.ts` says a B8
+  feature's Setup entry "stays listed while the feature is off" because the
+  switch is there. Hiding them would hide the switch, so that is not a leak.
+- The accounting connectors (the feature this spec is about) show no demo
+  connector on Setup: their rows read "Accounting connectors, off until
+  switched on" (`summary.ts:132`) and "Accounting and ERP layouts: map, demo
+  run, check" (`summary.ts:108`). Neither contains "Demo connector". The base
+  Named connectors page (`#/setup/connectors`) has no demo connector either.
+- The B7 spec (`4a46824c`) and the B8 and B10 Setup rows (`9d3b0ca3`,
+  `91530bab`) came from separate branches. Their merges put the rows on
+  the Setup page that the spec checks; the spec was never run against them.
+
+Decision: narrow the locator to the two accounting rows. No app change.
+
+### What changed (test only: `apps/web/e2e/b7-finance-switch.spec.ts`)
+
+- Lines 43-52 (the "off by default" test), the Setup-home check.
+  - Old: `expect(page.getByText("Demo connector")).toHaveCount(0)` on the whole
+    Setup page (received 3).
+  - New: the Setup list items whose text starts "Accounting connectors" or
+    "Named connectors" (expect 2), and no "Demo connector" inside them.
+  - The three other checks in the test are unchanged: the connectors page
+    (`#/setup/connectors`) and the route checks.
+
+### Exit codes (group B)
+
+- Before the fix, desktop: `npx playwright test e2e/b7-finance-switch.spec.ts
+  --project=desktop --workers=1 --trace off`: exit 1, 1 failed
+  (`toHaveCount(0)` expected 0, received 3, at the Setup check), 2 passed.
+- After the fix, desktop and phone: exit 0, 6 passed.
