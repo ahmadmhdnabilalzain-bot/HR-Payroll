@@ -29,11 +29,6 @@ const OWN_PAGE = ["accountant", "auditor_readonly", "branch_manager",
 
 export const ALLOW: readonly Allow[] = [
   // A person's own "ask" lists: clear until the person asks.
-  { key: "#/me/clock",
-    seats: [...OWN_PAGE.filter((s) => s !== "office_admin" &&
-      s !== "branch_manager"), "employee"],
-    why: "The clock card for a person who has not logged attendance yet " +
-      "today; it fills with the first log." },
   { key: "#/me/report-incident", seats: [...OWN_PAGE, "employee"],
     why: "A person who has reported no incident: all clear is the good " +
       "state, and the button starts a report." },
