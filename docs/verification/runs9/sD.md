@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shards setup, ui-conformance and intel still running (pos and security-platform done)
+STATUS: INCOMPLETE: shards ui-conformance and intel still running (pos, security-platform and setup done)
 
 Runner: sD
 Commit tested: af584af8f6d9a4339d307953dcc635f0e39a0503 (fetched from claude/design-joined-c; checked out detached)
@@ -32,3 +32,9 @@ Task: shards pos, security-platform, setup, ui-conformance, intel (in that order
 ### Skipped (2, phone project)
 - `e2e/residency.spec.ts:50` residency-GM-books-a-proposal
 - `e2e/second-step.spec.ts:9` second-step-setting-and-pay-run-sign-off
+
+## setup
+- Command: `node scripts/e2e-shard.mjs setup` (detached, polled to completion)
+- Exit code: 0
+- Counts: passed 34, failed 0, skipped 0, did not run 0
+- Duration: 162s (shard reports 2.7m)
