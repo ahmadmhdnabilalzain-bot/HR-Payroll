@@ -5,6 +5,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { FilterList } from "../ui/templates";
 import { useAct, useLabour } from "./act";
@@ -78,8 +79,9 @@ export function CrewCard(p: { id: string }) {
       <Strip items={[[t("swRecon.labPeople"), x.members.length],
         [t("swRecon.labPapersEndedLabel"), x.needing],
         [t("swRecon.labNotYetBooked"), x.toBook.length]]} />
-      <section className={s.section} aria-labelledby="crew-people">
-        <h2 className={s.h2} id="crew-people">{t("swRecon.labPeople")}</h2>
+      <Card as="section" labelledBy="crew-people" pad="md">
+        <SectionHeader level={2} id="crew-people"
+          title={t("swRecon.labPeople")} />
         <div className={s.tableWrap}>
           <table className={s.table}
             aria-label={t("swRecon.labPeopleIn", { name: x.name })}>
@@ -95,9 +97,10 @@ export function CrewCard(p: { id: string }) {
             </tbody>
           </table>
         </div>
-      </section>
-      <section className={s.section} aria-labelledby="crew-papers">
-        <h2 className={s.h2} id="crew-papers">{t("swRecon.labPapers")}</h2>
+      </Card>
+      <Card as="section" labelledBy="crew-papers" pad="md">
+        <SectionHeader level={2} id="crew-papers"
+          title={t("swRecon.labPapers")} />
         <div className={s.tableWrap}>
           <table className={s.table}
             aria-label={t("swRecon.labPapersOf", { name: x.name })}>
@@ -129,7 +132,7 @@ export function CrewCard(p: { id: string }) {
             href={itemHref("labour", `crew.${x.id}`)}>
             {t("swRecon.labOpenRecord")}</a>
         </div>
-      </section>
+      </Card>
       <Basis>{LABOUR_BASIS}</Basis>
     </Page>
   );
