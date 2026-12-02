@@ -35,6 +35,12 @@
     border-color var(--d-hover) var(--ease);
 }
 
+.crumbs a:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius-control);
+}
+
 @media (hover: hover) {
   .crumbs a:hover {
     border-color: var(--color-text);
@@ -65,10 +71,12 @@
   gap: var(--space-2) var(--space-4);
 }
 
+/* The title in the ink token at the template size (28, 22 on phones). */
 .title {
   margin: 0;
+  color: var(--color-ink);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.28px;
   line-height: var(--text-title-lh);
 }
