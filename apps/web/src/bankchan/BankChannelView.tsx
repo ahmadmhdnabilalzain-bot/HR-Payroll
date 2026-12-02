@@ -32,13 +32,15 @@ import {
 } from "./match";
 import { mayUse, sendOf } from "./state";
 import { BankChannelRefused } from "./Refused";
+import { STATUS_MODULE, statusOn } from "./gate";
 import { StatusPage } from "./status/StatusPage";
-import { enabled, moduleTitle } from "../tenant/modules";
+import { moduleTitle } from "../tenant/modules";
 import { NotOn } from "../tenant/NotOn";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import m from "./bankchan.module.css";
 import { featureOn } from "../feature-switch/mirror";
+import s from "../payables/payables.module.css";
 
 /**
  * `#/bankchan/...`: the bank channel under Pay. The salary file (sent
@@ -50,10 +52,6 @@ const TABS: [WordKey, string[]][] = [["tab.salary", []],
   ["tab.layouts", ["layouts"]]];
 
 /** The status tab belongs to the bank-status module: off means no tab. */
-const STATUS_MODULE = "bank-status";
-/** The status tab needs its module and the "bank-direct" Setup switch. */
-const statusOn = (): boolean => enabled(STATUS_MODULE) &&
-  featureOn("bank-direct");
 const tabsOn = (k: string): boolean => k !== "tab.status" ||
   statusOn();
 
@@ -329,7 +327,7 @@ export function BankChannelView(p: ViewProps) {
   const say = useWords();
   const { state } = useDemo();
   const [a, id] = p.rest;
-  if (!mayUse(state)) return <BankChannelRefused />;
+  if (!mayUse(state)) return <BankChannelRefused rest={p.rest} />;
   if (a === "status" && !statusOn()) {
     return <NotOn title={moduleTitle(STATUS_MODULE)} />;
   }

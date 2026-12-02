@@ -87,7 +87,7 @@ test("Hide amounts masks the page; IT sees no pay; inbox stays at 4",
 
     await asRole(page, /IT manager/);
     await go(page, "#/bankchan/supplier/batch-s2");
-    await expect(heading(page, "Not available")).toBeVisible();
+    await expect(heading(page, /^This page is for HR$/)).toBeVisible();
     expect(findMoney(await page.locator("main").innerText())).toEqual([]);
     await expect(page.locator("main")).not.toContainText("PB-0002");
   });

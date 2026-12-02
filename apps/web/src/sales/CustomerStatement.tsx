@@ -59,7 +59,8 @@ export function CustomerStatement(p: { sal: Sales; id: string }) {
       rowHref={(k) => {
         const r = rows[k];
         return r === undefined ? undefined : hrefOf("sales",
-          r.kind === "receipt" ? "receipts" : "invoices", r.id);
+          r.kind === "invoice" || r.kind === "credit" ? "invoices"
+            : "receipts", r.id);
       }} />
   );
 }

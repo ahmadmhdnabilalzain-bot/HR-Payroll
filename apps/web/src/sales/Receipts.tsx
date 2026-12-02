@@ -48,8 +48,10 @@ export function ReceiptList(p: { sal: Sales }) {
                     ref: r.reference })}</span>
                 </div>
                 <div className={s.rowSide}>
-                  <Status state={ok ? "paid" : "waiting"}
-                    word={say(ok ? "rc.onStmt" : "rc.notOnStmt")} />
+                  {r.reversal !== null ? <Status state="void"
+                    word={say("rc.reversed")} /> : <Status
+                    state={ok ? "paid" : "waiting"}
+                    word={say(ok ? "rc.onStmt" : "rc.notOnStmt")} />}
                   <Amt n={receiptTotal(r)} />
                 </div>
               </li>);
@@ -98,7 +100,7 @@ export function ReceiptForm(p: { sal: Sales; pre: string | undefined }) {
     sal.act({ type: "sal-rcpt-add", date, method, reference: ref, allocs,
       by: sal.me, on: sal.today });
     toast.show(say("rc.added"), () => sal.act({ type: "sal-rcpt-undo", id,
-      by: sal.me }));
+      by: sal.me, date: sal.today, on: sal.today }));
     navigate("sales", "receipts", id);
   };
   return (
@@ -163,7 +165,8 @@ export function ReceiptPage(p: { sal: Sales; id: string }) {
   const ok = confirmed(match, r.id);
   const mine = sal.state.sales.receipts.some((x) => x.id === r.id) &&
     r.by === sal.me && mayWork(sal.seat);
-  const lock = sal.lockWhy(r.date);
+  // A reversal is dated today, so today's month must be open.
+  const lock = sal.lockWhy(sal.today);
   return (
     <Page title={say("rc.heading", { no: r.ref })}>
       <Tabs at="receipts" say={say} />
@@ -191,12 +194,15 @@ export function ReceiptPage(p: { sal: Sales; id: string }) {
             </li>);
         })}
       </ul>
-      {mine && (lock !== "" ? <p className={s.muted}>{lock}</p> :
-        <div className={s.actions}>
+      {r.reversal !== null && <p className={s.muted}>{say("rc.reversedNote",
+        { day: sal.day(r.reversal.date), who: sal.who(r.reversal.by) })}</p>}
+      {mine && r.reversal === null && (lock !== "" ? <p className={s.muted}>
+        {lock}</p> : <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => { sal.act({ type: "sal-rcpt-undo", id: r.id,
-              by: sal.me }); toast.show(say("rc.undone"));
-            navigate("sales", "receipts"); }}>{say("rc.takeBack")}</button>
+              by: sal.me, date: sal.today, on: sal.today });
+            toast.show(say("rc.undone")); navigate("sales", "receipts"); }}>
+            {say("rc.takeBack")}</button>
         </div>)}
     </Page>
   );

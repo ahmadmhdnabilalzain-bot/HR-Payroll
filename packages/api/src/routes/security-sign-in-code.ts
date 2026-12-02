@@ -159,13 +159,14 @@ function decoyAnswer(deps: HandlerDeps, companyId: string):
 /**
  * Whether any company has the switch on. This is the first read of a
  * public send and check: with none on, both answer at once, the same way
- * for every caller. Only the existence of an enabled row is read.
+ * for every caller. The answer comes from sign_in_code_on_anywhere() (a
+ * SECURITY DEFINER function, migration 2147): it returns only that boolean,
+ * never a company id.
  */
 async function signInOnAnywhere(enter: Enter): Promise<boolean> {
   return enter({ companyId: null, userId: null }, async (tx) => {
     const rows = await tx.query<{ on: boolean }>(
-      `SELECT EXISTS (SELECT 1 FROM security_sign_in_code_settings
-         WHERE enabled) AS on`);
+      "SELECT sign_in_code_on_anywhere() AS on");
     return rows[0]?.on === true;
   });
 }

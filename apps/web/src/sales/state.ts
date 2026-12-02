@@ -41,10 +41,13 @@ export type SalesAction =
   | { type: "sal-inv-undo"; id: string; by: string }
   | { type: "sal-inv-void"; id: string; reason: string; date: string;
     by: string; on: string }
+  | { type: "sal-cn-decide"; id: string; verdict: "sign-off" | "decline";
+    reason: string; by: string; on: string }
   | { type: "sal-void-undo"; id: string; by: string }
   | { type: "sal-rcpt-add"; date: string; method: Method;
     reference: string; allocs: Alloc[]; by: string; on: string }
-  | { type: "sal-rcpt-undo"; id: string; by: string }
+  | { type: "sal-rcpt-undo"; id: string; by: string; date: string;
+    on: string }
   | { type: "sal-stmt-add"; date: string; text: string; amount: number;
     by: string };
 
@@ -52,7 +55,8 @@ export const SALES_TYPES = ["sal-customer-add", "sal-customer-edit",
   "sal-quote-save", "sal-quote-send", "sal-quote-decide",
   "sal-quote-convert", "sal-inv-save", "sal-inv-submit",
   "sal-inv-takeback", "sal-inv-decide", "sal-inv-undo", "sal-inv-void",
-  "sal-void-undo", "sal-rcpt-add", "sal-rcpt-undo", "sal-stmt-add"] as const;
+  "sal-cn-decide", "sal-void-undo", "sal-rcpt-add", "sal-rcpt-undo",
+  "sal-stmt-add"] as const;
 
 /** What the reducer reads besides its own slice. */
 export type Host = SalesSlice & { role: Seat["role"];
@@ -64,7 +68,7 @@ export function reduceSales<S extends Host>(s: S, a: SalesAction): S {
   const seat = seatOfState(s);
   if (!mayWork(seat)) return s;
   const next = reduceDocs(s.sales, a, seat, s.ledgerLog) ??
-    reduceMoney(s.sales, a, s.ledgerLog);
+    reduceMoney(s.sales, a, seat, s.ledgerLog);
   return next === null || next === s.sales ? s : { ...s, sales: next };
 }
 
