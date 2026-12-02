@@ -18,6 +18,13 @@ const W = X.cover;
 type Now = "none" | "waiting" | "in-place" | "declined";
 const TONE: Record<Now, KitTone> = { none: "neutral", waiting: "attention",
   "in-place": "positive", declined: "neutral" };
+/**
+ * The status's tone under the names the page has always used, on a
+ * plain wrapper: the kit chip keeps its own tone for the look, and the
+ * wrapper keeps the page's tone name for the browser tests.
+ */
+const LEGACY_TONE: Record<Now, "ok" | "warn" | "plain"> = { none: "plain",
+  waiting: "warn", "in-place": "ok", declined: "plain" };
 
 /**
  * H10, Approval cover: who decides leave and claims while an approver
@@ -100,10 +107,12 @@ export function Cover() {
                 <span className={e.name}>
                   <span>{nameOf(q.coverId)}, {rangeText(q.from, q.to,
                     "en")}</span>
-                  <StatusChip tone={TONE[now]} quiet>{now === "waiting"
-                    ? fill(W.waiting, { who: nameOf(q.checkerId) })
-                    : now === "in-place" ? W.inPlace : W.declined}
-                  </StatusChip>
+                  <span data-tone={LEGACY_TONE[now]}>
+                    <StatusChip tone={TONE[now]} quiet>{now === "waiting"
+                      ? fill(W.waiting, { who: nameOf(q.checkerId) })
+                      : now === "in-place" ? W.inPlace : W.declined}
+                    </StatusChip>
+                  </span>
                   <span className={e.sub}>{fill(W.by, { who: nameOf(
                     q.makerId), date: rangeText(q.requestedOn,
                     q.requestedOn, "en") })}</span>
