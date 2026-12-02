@@ -30,7 +30,7 @@ No branch was left NOT MERGED. No guard, refusal, money or figure logic was chan
 |---|---|---|
 | `pnpm -r typecheck` | 0 | all packages pass |
 | `pnpm lines` | 0 | `line length ok (max 80)` |
-| `pnpm vitest run` on the 196 unit test files that import the touched folders (people, desk, intel, reports, setup, insights, time, okr, learning, benchmarks, leaveadv, compoff, timeoff, midmonth) | 0 (5 batches) | 196 of 196 files passed; 2,463 tests passed (588, 479, 585, 478, 341) |
+| `pnpm vitest run` on the 196 unit test files that import the touched folders (people, desk, intel, reports, setup, insights, time, okr, learning, benchmarks, leaveadv, compoff, timeoff, midmonth) | 0 (5 batches) | 196 of 196 files passed; 2,471 tests passed (588, 479, 585, 478, 341) |
 | `pnpm vitest run` on `tests/unit/desk-render-midday`, `desk-render-residence`, `desk-render-safety` (touched by the merge) | 0 | 3 of 3 files passed; 19 tests passed |
 
 Failing tests: none.
