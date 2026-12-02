@@ -1,15 +1,20 @@
-import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { RowChevron, RowLink } from "../../ui/RowLink";
+import {
+  Card, KitIcon, StatTile, StatusChip,
+} from "../../ui/kit";
+import {
+  CalendarDays, ChevronRight, Clock, ListChecks, UserPlus,
+} from "../../ui/kit/icons";
 import { useDesk } from "../ctx";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
-import { itemHref } from "../../item/href";
 import { deskItemId } from "../define";
+import { Basis, Page, useDo } from "../ui";
+import css from "./Landing.module.css";
 import { planDoc } from "./doc";
 import { hiresOf, IDEA, mayAct, planOf, progressWord, STATE_WORD,
   visibleHires, type Plan } from "./model";
@@ -49,17 +54,22 @@ export function Landing(p: { rest: string[] }) {
           (n, x) => n + x.overdue, 0)) }), tone: "warning" }
         : { word: t("swW2F.landingOnTrack") }}
       lede={t("swDesk.landingLede")}>
-      <Strip items={[[t("swDesk.landingStatNew"), plans.length],
-        [t("swDesk.landingStatLate"), plans.reduce((n, x) =>
-          n + x.overdue, 0)],
-        [t("swDesk.landingStatWeek"), plans.reduce((n, x) =>
-          n + x.soon, 0)]]} />
+      <div className={css.totals}>
+        <StatTile flat icon={UserPlus} label={t("swDesk.landingStatNew")}
+          value={plans.length} />
+        <StatTile flat icon={Clock} tone="attention"
+          label={t("swDesk.landingStatLate")}
+          value={plans.reduce((n, x) => n + x.overdue, 0)} />
+        <StatTile flat icon={CalendarDays}
+          label={t("swDesk.landingStatWeek")}
+          value={plans.reduce((n, x) => n + x.soon, 0)} />
+      </div>
       {plans.length === 0 ? (
-        <p className={s.muted}>{c.viewer.role === "employee"
+        <p className={css.muted}>{c.viewer.role === "employee"
           ? t("swDesk.landingEmptyEmployee")
           : t("swDesk.landingEmptyOther")}</p>
       ) : (
-        <ul className={s.list} aria-label={t("swDesk.landingStatNew")}>
+        <ul className={css.list} aria-label={t("swDesk.landingStatNew")}>
           {plans.map((x) => <Row key={x.hire.key} plan={x}
             today={c.asOf} />)}
         </ul>)}
@@ -74,23 +84,25 @@ function Row(p: { plan: Plan; today: string }) {
   const next = p.plan.next;
   return (
     <li>
-      <RowLink href={hrefOf("desk", "landing", h.key)} className={s.card}>
-        <span className={s.cardHead}>
-          <span className={s.cardTitle}>{h.name}</span>
-          <Pill strong={p.plan.overdue > 0}>
+      <Card href={hrefOf("desk", "landing", h.key)} className={css.row}>
+        <div className={css.rowHead}>
+          <span className={css.name}>{h.name}</span>
+          <StatusChip tone={p.plan.overdue > 0 ? "attention" : "neutral"}>
             {h.personId === null ? t("swDesk.landingNotStarted")
               : t("swDesk.landingStarted")}
-          </Pill>
-        </span>
-        <span className={s.meta}>{t("swDesk.landingRowMeta", { role: h.role,
+          </StatusChip>
+        </div>
+        <span className={css.meta}>{t("swDesk.landingRowMeta", { role: h.role,
           day: formatDate(h.startOn, "en"),
           progress: progressWord(p.plan) })}</span>
         {next !== null && (
-          <span className={s.meta}>{t("swDesk.landingNext",
+          <span className={css.meta}>{t("swDesk.landingNext",
             { title: next.step.title,
               day: formatDate(next.dueOn, "en") })}</span>)}
-        <RowChevron />
-      </RowLink>
+        <span className={css.chevron}>
+          <KitIcon icon={ChevronRight} flip size={18} />
+        </span>
+      </Card>
     </li>
   );
 }
@@ -114,53 +126,64 @@ function PlanPage(p: { plan: Plan }) {
       href: hrefOf("desk", "landing") }}
     actions={<DownloadDoc filename={`first-weeks-${h.key}`}
       doc={() => planDoc(p.plan, c.asOf)} />}>
-      <Strip items={[[t("swDesk.landingStatDone"), p.plan.done],
-        [t("swDesk.landingStatLate2"), p.plan.overdue],
-        [t("swDesk.landingStatWeek"), p.plan.soon]]} />
-      <ol className={s.steps} aria-label={t("swDesk.landingSteps")}>
-        {p.plan.rows.map((r, i) => {
-          const can = mayAct(c.viewer, h, r.step.owner);
-          return (
-            <li key={r.step.id} className={s.step}>
-              <span className={`${s.stepMark} ${r.state === "done"
-                ? s.stepDone : ""}`} aria-hidden="true">
-                {r.state === "done" ? "✓" : String(i + 1)}</span>
-              <div className={s.stepBody}>
-                <p className={s.stepTitle}>{r.step.title}</p>
-                <p className={s.meta}>{t("swDesk.landingStepMeta", {
-                  owner: r.ownerWord,
-                  day: day(r.dueOn), note: r.step.note })}</p>
-              </div>
-              <div className={s.stepSide}>
-                <Pill strong={r.state === "overdue"}>
-                  {STATE_WORD[r.state]}</Pill>
-                {r.state !== "done" && can && (
-                  <div className={s.actions}>
-                    <button type="button" className={`${b.btn} ${b.quiet}`}
-                      onClick={() => act.log({ idea: IDEA, kind:
-                        "step-done", ref: h.key, data: { stepId:
-                          r.step.id } }, t("swDesk.landingToastDone"))}>
-                      {t("swDesk.landingMarkDone")}</button>
-                    {r.taskId === null && r.step.owner !== "hire" && (
+      <div className={css.totals}>
+        <StatTile flat icon={ListChecks}
+          label={t("swDesk.landingStatDone")} value={p.plan.done} />
+        <StatTile flat icon={Clock} tone="attention"
+          label={t("swDesk.landingStatLate2")} value={p.plan.overdue} />
+        <StatTile flat icon={CalendarDays}
+          label={t("swDesk.landingStatWeek")} value={p.plan.soon} />
+      </div>
+      <Card container>
+        <ol className={css.steps} aria-label={t("swDesk.landingSteps")}>
+          {p.plan.rows.map((r, i) => {
+            const can = mayAct(c.viewer, h, r.step.owner);
+            const tone = r.state === "done" ? "positive"
+              : r.state === "overdue" ? "attention"
+                : r.state === "soon" ? "info" : "neutral";
+            return (
+              <li key={r.step.id} className={css.step}>
+                <span className={`${css.mark} ${r.state === "done"
+                  ? css.stepDone : ""}`} aria-hidden="true">
+                  {r.state === "done" ? "✓" : String(i + 1)}</span>
+                <div className={css.body}>
+                  <p className={css.title}>{r.step.title}</p>
+                  <p className={css.meta}>{t("swDesk.landingStepMeta", {
+                    owner: r.ownerWord,
+                    day: day(r.dueOn), note: r.step.note })}</p>
+                </div>
+                <div className={css.side}>
+                  <StatusChip tone={tone}>{STATE_WORD[r.state]}
+                  </StatusChip>
+                  {r.state !== "done" && can && (
+                    <div className={css.actions}>
                       <button type="button"
-                        className={`${b.btn} ${b.secondary}`}
-                        onClick={() => act.book({
-                          title: `${r.step.title}: ${h.name}`,
-                          assigneeId: r.assigneeId, dueDate: r.dueOn,
-                        note: r.step.note },
-                        { idea: IDEA, kind: "step-book", ref: h.key,
-                          data: { stepId: r.step.id } },
-                        t("swDesk.landingToastBook"))}>
-                        {t("swDesk.landingBookTask")}</button>)}
-                  </div>)}
-                {r.taskId !== null && r.state !== "done" && (
-                  <span className={s.meta}>
-                    {t("swDesk.landingTaskBooked")}</span>)}
-              </div>
-            </li>);
-        })}
-      </ol>
-      <p className={s.meta}>
+                        className={`${b.btn} ${b.quiet}`}
+                        onClick={() => act.log({ idea: IDEA, kind:
+                          "step-done", ref: h.key, data: { stepId:
+                            r.step.id } }, t("swDesk.landingToastDone"))}>
+                        {t("swDesk.landingMarkDone")}</button>
+                      {r.taskId === null && r.step.owner !== "hire" && (
+                        <button type="button"
+                          className={`${b.btn} ${b.secondary}`}
+                          onClick={() => act.book({
+                            title: `${r.step.title}: ${h.name}`,
+                            assigneeId: r.assigneeId, dueDate: r.dueOn,
+                          note: r.step.note },
+                          { idea: IDEA, kind: "step-book", ref: h.key,
+                            data: { stepId: r.step.id } },
+                          t("swDesk.landingToastBook"))}>
+                          {t("swDesk.landingBookTask")}</button>)}
+                    </div>)}
+                  {r.taskId !== null && r.state !== "done" && (
+                    <span className={css.meta}>
+                      {t("swDesk.landingTaskBooked")}</span>)}
+                </div>
+              </li>);
+          })}
+        </ol>
+      </Card>
+      <p className={css.meta}>
         <a href={itemHref("desk", deskItemId("landing", h.key))}>
           {t("swDesk.landingOpenRecord")}</a>
       </p>
