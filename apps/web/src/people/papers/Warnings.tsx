@@ -3,6 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { History, type HistoryItem } from "./History";
 import { warningRows, type WarningRow } from "./model";
 import { NotFound } from "./Outside";
@@ -96,17 +97,19 @@ export function WarningRecord(props: { id: string }) {
       tabs={[
         { id: "reason", label: t("swRequests.colReason"), render: () => (
           <div className={s.block}>
-            <p>{w.reason}</p>
-            <KeyValues items={[
-              { label: t("swRequests.colPerson"),
-                value: <a className={s.link}
-                href={hrefOf("people", w.employeeId)}>
-                {p.nameOf(w.employeeId)}</a> },
-              { label: t("swRequests.warnKvDates"), value: w.evidence
-                .map((e) => p.when(e)).join(", ") },
-              { label: t("swRequests.warnKvDeduction"),
-                value: w.deductionNote },
-            ]} />
+            <Card pad="md" container>
+              <p>{w.reason}</p>
+              <KeyValues items={[
+                { label: t("swRequests.colPerson"),
+                  value: <a className={s.link}
+                  href={hrefOf("people", w.employeeId)}>
+                  {p.nameOf(w.employeeId)}</a> },
+                { label: t("swRequests.warnKvDates"), value: w.evidence
+                  .map((e) => p.when(e)).join(", ") },
+                { label: t("swRequests.warnKvDeduction"),
+                  value: w.deductionNote },
+              ]} />
+            </Card>
           </div>) },
         { id: "history", label: t("swRequests.tabHistory"),
           render: () => <History items={historyOf(p, w, t)} /> },
