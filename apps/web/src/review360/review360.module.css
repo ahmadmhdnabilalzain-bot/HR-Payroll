@@ -354,7 +354,13 @@
 
   .cell {
     min-block-size: 96px;
-    padding: var(--space-2);
+    padding: var(--space-1);
+  }
+
+  /* Three columns stay, with less gutter, so the words of a cell fit
+   * inside its box on a 390 px phone. */
+  .grid {
+    gap: var(--space-1);
   }
 
   .gridWrap {

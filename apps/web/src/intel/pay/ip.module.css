@@ -123,10 +123,14 @@
   white-space: nowrap;
 }
 
+/* Also used on a fieldset (radio groups): drop the browser's box. */
 .field {
   display: grid;
   gap: var(--space-1);
   min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .field label,
