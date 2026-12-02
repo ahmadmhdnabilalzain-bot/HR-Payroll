@@ -6,6 +6,7 @@ import { printPdf } from "../pdf/make";
 import { withViewer } from "../pdf/DownloadPdf";
 import { amountsHidden } from "../ui/mask";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { MoreMenu, PageHead, StatusPill } from "../ui/templates";
 import { mayOriginal } from "./access";
 import { Replace, Share } from "./Actions";
@@ -44,11 +45,11 @@ function Gone(p: { title: string; why: string }) {
     <section aria-labelledby="doc-h" className={s.wrap}>
       <PageHead id="doc-h" title={p.title} back={{
         label: t("swProMeDocs.docDocuments"), href: FINDER }} />
-      <div className={s.denied}>
-        <p>{p.why}</p>
+      <Card container pad="lg">
+        <p className={s.muted}>{p.why}</p>
         <a className={`${b.btn} ${b.secondary}`} href={FINDER}>
           {t("swProMeDocs.docPageGo")}</a>
-      </div>
+      </Card>
     </section>
   );
 }
@@ -63,10 +64,11 @@ function Denied(p: { title: string; viewer: Who }) {
       className={s.wrap}>
       <PageHead id="doc-h" title={p.title} back={{
         label: t("swProMeDocs.docDocuments"), href: FINDER }} />
-      <div className={s.denied}>
-        <h2>{t("swProMeDocs.docPageDeniedTitle")}</h2>
-        <p>{t("swProMeDocs.docPageDeniedOne")}</p>
-        <p>{t("swProMeDocs.docPageDeniedTwo")}</p>
+      <Card as="section" labelledBy="doc-denied" container pad="lg">
+        <SectionHeader level={2} id="doc-denied"
+          title={t("swProMeDocs.docPageDeniedTitle")} />
+        <p className={s.muted}>{t("swProMeDocs.docPageDeniedOne")}</p>
+        <p className={s.muted}>{t("swProMeDocs.docPageDeniedTwo")}</p>
         <div className={s.row}>
           {p.viewer.id !== hr && (
             <a className={`${b.btn} ${b.primary}`}
@@ -75,7 +77,7 @@ function Denied(p: { title: string; viewer: Who }) {
           <a className={`${b.btn} ${b.secondary}`} href={FINDER}>
             {t("swProMeDocs.docPageOpenable")}</a>
         </div>
-      </div>
+      </Card>
     </section>
   );
 }
@@ -156,13 +158,14 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
               : t("swProMeDocs.docValid")}</StatusPill>} />
       <div className={s.page}>
         {p.grant.grant.pages.length === 0 ? (
-          <div className={s.denied}>
-            <h2>{t("swProMeDocs.docPageFileTitle")}</h2>
-            <p>{t("swProMeDocs.docPageFileNote")}</p>
+          <Card as="section" labelledBy="doc-file" container pad="lg">
+            <SectionHeader level={2} id="doc-file"
+              title={t("swProMeDocs.docPageFileTitle")} />
+            <p className={s.muted}>{t("swProMeDocs.docPageFileNote")}</p>
             <a className={`${b.btn} ${b.primary}`} href={p.grant.grant.url}
               target="_blank" rel="noopener noreferrer">
               {t("swProMeDocs.docPageOpenFile")}</a>
-          </div>
+          </Card>
         ) : (
           <Viewer pages={p.grant.grant.pages} title={doc.title}
             startPage={page} tools={<MoreMenu
