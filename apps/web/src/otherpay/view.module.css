@@ -1,0 +1,198 @@
+/* Other payments (Visual v2): the list and the screens under it. The
+ * blocks are kit Cards and SectionHeaders; this sheet lays out their
+ * contents. Tokens only, logical properties, 44 px targets. */
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.honest {
+  margin: 0;
+  max-inline-size: 72ch;
+  font-size: var(--text-sm);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.gap {
+  margin-block-start: var(--space-3);
+}
+
+/* The head of a card that holds a list: its title and line, indented
+ * like the rows. */
+.head {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .head {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.list > .row:first-child {
+  border-block-start: 0;
+}
+
+.rowMain {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowSide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: end;
+  align-items: center;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+}
+
+.itemLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 640px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  padding-block: var(--space-2);
+  min-block-size: 88px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-block-start: var(--space-3);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--space-4);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.where dt,
+.where dd {
+  margin: 0;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.where dt:first-child,
+.where dd:first-of-type {
+  border-block-start: 0;
+}
+
+.where dt {
+  color: var(--color-text-muted);
+}
+
+.where dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowSide {
+    justify-content: start;
+  }
+
+  .where {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .where dd {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+}
+
+.itemLink:focus-visible,
+.rowMain a:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}

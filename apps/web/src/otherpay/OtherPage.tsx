@@ -10,6 +10,8 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { useToast } from "../ui/Toast";
 import { fils } from "@payroll/engine";
 import { Amt, NotPayroll, Page, Status } from "./bits";
+import { Card, SectionHeader } from "../ui/kit";
+import v from "./view.module.css";
 import { stateOf, type OtherPayment } from "./model";
 import type { Other } from "./useOther";
 import s from "./otherpay.module.css";
@@ -36,7 +38,7 @@ function rowsOf(o: Other, x: OtherPayment): ChainRow[] {
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => o.act({ type: "op-undo", id: x.id, by: o.me })}>
         {say("act.undo")}</button>) : declinedHere ? (
-      <p className={s.muted}>{x.declined?.reason}</p>) : undefined };
+      <p className={v.muted}>{x.declined?.reason}</p>) : undefined };
   });
 }
 
@@ -67,10 +69,13 @@ export function OtherPage(p: { o: Other; id: string }) {
       up={say("list.title")} state={{ word: say(`st.${st}`),
         tone: st === "declined" ? "danger" : st === "paid" ? "success"
           : st === "waiting" ? "warning" : "neutral" }}>
-      <p className={s.rowActions}>
-        <NotPayroll say={say} /> <Status state={st} say={say} /></p>
-      <p className={s.honest}>{say("page.not")}</p>
-      <dl className={s.where}>
+      <Card pad="md" informational>
+        <p className={v.rowActions}>
+          <NotPayroll say={say} /> <Status state={st} say={say} /></p>
+        <p className={v.honest}>{say("page.not")}</p>
+      </Card>
+      <Card pad="md" informational>
+      <dl className={v.where}>
         <dt>{say("page.payee")}</dt><dd>{o.payee(x.payee)}</dd>
         <dt>{say("page.amount")}</dt><dd><Amt n={x.amount} /></dd>
         <dt>{say("page.note")}</dt><dd>{x.note}</dd>
@@ -91,6 +96,7 @@ export function OtherPage(p: { o: Other; id: string }) {
           </>
         )}
       </dl>
+      </Card>
       <DownloadDoc menu={false} label={say("page.pdf")}
         doc={() => ({ kind: "statement",
           title: `${x.id}: ${say(`type.${x.type}`)}, ${say("not.payroll")}`,
@@ -100,11 +106,13 @@ export function OtherPage(p: { o: Other; id: string }) {
             [say("page.amount"), { fils: fils(BigInt(x.amount)) }],
             [say("page.note"), x.note],
             [say("not.payroll"), say(`st.${st}`)]] }] })} />
-      <h2 className={s.h2}>{say("page.chain")}</h2>
-      <ChainList label={say("page.chain")} rows={rowsOf(o, x)} />
+      <Card as="section" labelledBy="ot-chain" pad="md" container>
+        <SectionHeader level={2} id="ot-chain" title={say("page.chain")} />
+        <ChainList label={say("page.chain")} rows={rowsOf(o, x)} />
+      </Card>
       <p><a className={buttonClass("quiet")}
         href={itemHref("other-payment", x.id)}>{say("page.item")}</a></p>
-      <div className={s.actions}>
+      <div className={v.actions}>
         {st === "draft" && seat === "hr" && (
           <>
             <button type="button" className={`${b.btn} ${b.primary}`}
@@ -127,8 +135,9 @@ export function OtherPage(p: { o: Other; id: string }) {
         )}
       </div>
       {mayStep && (
-        <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
+        <Card pad="md" container>
+        <div className={v.form}>
+          <label className={v.field}>{say("act.declineWhy")}
             <input value={reason} maxLength={300}
               onChange={(e) => setReason(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -138,13 +147,15 @@ export function OtherPage(p: { o: Other; id: string }) {
               toast.show(say("toast.declined"));
             }}>{say("act.decline")}</button>
         </div>
+        </Card>
       )}
       {why !== null && st === "waiting" && (
-        <p className={s.muted}>{say(`why.${why}`)}</p>)}
+        <p className={v.muted}>{say(`why.${why}`)}</p>)}
       {st === "signed-off" && (seat === "hr" || seat === "finance") && (
-        <div className={s.form}>
-          <p className={s.muted}>{say("page.payNote")}</p>
-          <label className={s.field}>{say("page.ref")}
+        <Card pad="md" container>
+        <div className={v.form}>
+          <p className={v.muted}>{say("page.payNote")}</p>
+          <label className={v.field}>{say("page.ref")}
             <input value={ref} maxLength={80} dir="ltr"
               onChange={(e) => setRef(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -154,9 +165,10 @@ export function OtherPage(p: { o: Other; id: string }) {
               toast.show(say("toast.paid"));
             }}>{say("act.paid")}</button>
         </div>
+        </Card>
       )}
       {o.names && (st === "signed-off" || st === "paid") && (
-        <p className={s.muted}>
+        <p className={v.muted}>
           <a href={hrefOf("ledger", "journals")}>{say("page.ledger")}</a>
         </p>)}
       <p><a href={hrefOf("otherpay")}>{say("page.back")}</a></p>
