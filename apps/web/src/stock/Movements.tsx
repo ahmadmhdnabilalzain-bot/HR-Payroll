@@ -4,6 +4,7 @@ import b from "../ui/button.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { useLedger } from "../ledger/sources";
+import { Card, StatusChip } from "../ui/kit";
 import { Amt, Method, Page, Tabs, WhyLine } from "./Bits";
 import type { Item, Movement } from "./model";
 import { planMove } from "./plan";
@@ -79,40 +80,42 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
           : hrefOf("stock", "items", item.id);
         const rowHref = p.showItem ? href : undefined;
         return (
-          <LinkItem key={m.id} href={rowHref} className={s.row}>
-            <div className={s.rowMain}>
-              <strong>{kindWord(st, m)}</strong>
-              <span className={s.muted}>{say("mv.when", {
-                day: st.day(m.date), id: idWord(m) })}</span>
-              {p.showItem && item !== undefined && (
-                <a href={href}>{item.code} {st.nameOf(item)}</a>)}
-              <span className={s.muted}>{say("loc.at", { place: at })}
-              </span>
-              {m.po !== null && <span>{say("loc.po", { no: m.po.no })}
-              </span>}
-              {m.ref !== "" && <span>{dataText(st.lang, m.ref)}</span>}
-              {m.note !== "" && <span>{dataText(st.lang, m.note)}</span>}
-              {m.voids !== null && <span className={s.muted}>
-                {say("mv.counters", { id: m.voids.toUpperCase() })}</span>}
-              {back !== undefined && <span className={s.flag}>
-                {say("mv.takenBack", { id: back.id.toUpperCase() })}
-              </span>}
-            </div>
-            <div className={s.rowSide}>
-              <span>{m.dir === 1 ? "+" : "−"}{st.num(m.qty)}{" "}
-                {item === undefined ? "" : st.unitOf(item.unit)}</span>
-              <Amt n={m.value} />
-              {j !== undefined ? (
-                <a className={s.link} href={hrefOf("ledger", "journals",
-                  j.id)}>{say("mv.journal", { n: j.number })}</a>
-              ) : m.xfer !== null ? <a className={s.link} href={hrefOf(
-                "stock", "transfers", m.xfer)}>{say("loc.xferLink", {
-                id: m.xfer.toUpperCase() })}</a>
-                : <span className={s.muted}>{isSeed(m.id)
-                  ? say("mv.history") : say("mv.noJournal")}</span>}
-            </div>
-            {canVoid && <div className={s.rowActions}>
-              <VoidBox st={st} m={m} /></div>}
+          <LinkItem key={m.id} href={rowHref}>
+            <Card container className={s.rowBlock}>
+              <div className={s.rowMain}>
+                <strong>{kindWord(st, m)}</strong>
+                <span className={s.muted}>{say("mv.when", {
+                  day: st.day(m.date), id: idWord(m) })}</span>
+                {p.showItem && item !== undefined && (
+                  <a href={href}>{item.code} {st.nameOf(item)}</a>)}
+                <span className={s.muted}>{say("loc.at", { place: at })}
+                </span>
+                {m.po !== null && <span>{say("loc.po", { no: m.po.no })}
+                </span>}
+                {m.ref !== "" && <span>{dataText(st.lang, m.ref)}</span>}
+                {m.note !== "" && <span>{dataText(st.lang, m.note)}</span>}
+                {m.voids !== null && <span className={s.muted}>
+                  {say("mv.counters", { id: m.voids.toUpperCase() })}</span>}
+                {back !== undefined && <StatusChip tone="neutral">
+                  {say("mv.takenBack", { id: back.id.toUpperCase() })}
+                </StatusChip>}
+              </div>
+              <div className={s.rowSide}>
+                <span>{m.dir === 1 ? "+" : "−"}{st.num(m.qty)}{" "}
+                  {item === undefined ? "" : st.unitOf(item.unit)}</span>
+                <Amt n={m.value} />
+                {j !== undefined ? (
+                  <a className={s.link} href={hrefOf("ledger", "journals",
+                    j.id)}>{say("mv.journal", { n: j.number })}</a>
+                ) : m.xfer !== null ? <a className={s.link} href={hrefOf(
+                  "stock", "transfers", m.xfer)}>{say("loc.xferLink", {
+                  id: m.xfer.toUpperCase() })}</a>
+                  : <span className={s.muted}>{isSeed(m.id)
+                    ? say("mv.history") : say("mv.noJournal")}</span>}
+              </div>
+              {canVoid && <div className={s.rowActions}>
+                <VoidBox st={st} m={m} /></div>}
+            </Card>
           </LinkItem>);
       })}
     </ul>
@@ -133,7 +136,9 @@ export function MovementsPage(p: { st: Stock }) {
       <Tabs at="movements" say={say} />
       <Method say={say} />
       <p className={s.muted}>{say("mv.intro")}</p>
-      <p className={s.honest}>{say("mv.inNote")}</p>
+      <Card variant="flat" informational>
+        <p className={s.methodText}>{say("mv.inNote")}</p>
+      </Card>
       {st.canWork && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "movements", "new")}>{say("mv.add")}</a>

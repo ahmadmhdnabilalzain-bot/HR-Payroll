@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { Loading } from "../ui/templates";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Amt, Method, Page, Tabs } from "./Bits";
 import { ByPlacePage } from "./ByPlace";
 import { CountsPage } from "./Counts";
@@ -52,24 +53,29 @@ function Overview(p: { st: Stock }) {
       <Tabs at="" say={say} />
       <Method say={say} />
       <p className={s.muted}>{say("ov.intro")}</p>
-      <ul className={s.tiles}>
+      <ul className={s.statGrid}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("stock", ...rest)}>{label}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{note}</span>
+          <li key={label}>
+            <StatTile label={label} value={n} sub={note}
+              href={hrefOf("stock", ...rest)} />
           </li>))}
       </ul>
-      <h2 className={s.h2}>{say("ov.setting")}</h2>
-      <p className={s.note}>{say("ov.settingBody", { rounding:
-        say("method.rounding") })}</p>
-      <p className={s.muted}>{say("ov.settingNote")}</p>
-      <h2 className={s.h2}>{say("ov.steps")}</h2>
-      <ol className={s.checks}>
-        {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5"] as const)
-          .map((k) => <li key={k}>{say(k)}</li>)}
-      </ol>
-      <p className={s.honest}>{say("ov.honest")}</p>
+      <Card as="section" labelledBy="stock-ov-setting">
+        <SectionHeader id="stock-ov-setting" title={say("ov.setting")} />
+        <p className={s.blockText}>{say("ov.settingBody", { rounding:
+          say("method.rounding") })}</p>
+        <p className={s.muted}>{say("ov.settingNote")}</p>
+      </Card>
+      <Card as="section" labelledBy="stock-ov-steps">
+        <SectionHeader id="stock-ov-steps" title={say("ov.steps")} />
+        <ol className={s.checks}>
+          {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5"] as const)
+            .map((k) => <li key={k}>{say(k)}</li>)}
+        </ol>
+      </Card>
+      <Card variant="flat" informational>
+        <p className={s.methodText}>{say("ov.honest")}</p>
+      </Card>
     </Page>
   );
 }
