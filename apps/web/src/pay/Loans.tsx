@@ -63,6 +63,14 @@ function rowsOf(t: T, loans: LoanView[], reqs: PayRequest[]): Row[] {
     instalment: l.instalment }))];
 }
 
+/** A row's state: a request's, or a loan's own. */
+function RowState(p: { r: Row }) {
+  const { t } = useLocale();
+  return p.r.req !== null ? <RequestStatus r={p.r.req} />
+    : <Status tone={TONE[p.r.loan!.status]}>
+      {statusWord(t, p.r.loan!)}</Status>;
+}
+
 /** R30: every loan and advance, with new ones sent for a decision. */
 export function Loans() {
   const { data, state, dispatch } = useDemo();
@@ -125,7 +133,9 @@ export function Loans() {
             r.loan?.status === "closed" },
         ]}
         columns={[
-          { key: "who", label: t("swPay.shPerson"), render: (r) => r.name },
+          { key: "who", label: t("swPay.shPerson"), render: (r) => (
+            <>{r.name}<span className="visually-hidden"> {t(KIND[r.kind])},
+              {" "}{r.ref}, <RowState r={r} /></span></>) },
           { key: "kind", label: t("swPay.loanColKind"), render: (r) => (
             <span>{t(KIND[r.kind])} <span className={s.muted}>{r.ref}</span>
             </span>) },
@@ -136,10 +146,8 @@ export function Loans() {
               : <Money value={r.instalment} size="sm" /> },
           { key: "bal", label: t("swPay.shBalance"), end: true, render: (r) =>
             <Money value={r.balance} size="sm" /> },
-          { key: "st", label: t("swPay.shStatus"), render: (r) => r.req !== null
-            ? <RequestStatus r={r.req} />
-            : <Status tone={TONE[r.loan!.status]}>
-              {statusWord(t, r.loan!)}</Status> },
+          { key: "st", label: t("swPay.shStatus"), render: (r) =>
+            <RowState r={r} /> },
         ]}
         empty={t("swPay.loanEmpty")}
         actions={(

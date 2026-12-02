@@ -116,7 +116,9 @@ export function Expenses() {
       avatar={(x) => ({ id: x.employeeId, name: x.name })}
       rowActions={(x) => x.ask === null ? <ClaimActions x={x} /> : null}
       columns={[
-        { key: "who", label: t("swPay.shPerson"), render: (x) => x.name },
+        { key: "who", label: t("swPay.shPerson"), render: (x) => (
+          <>{x.name}<span className="visually-hidden"> <RowStatus x={x} />
+          </span></>) },
         { key: "what", label: t("swPay.expColClaim"), render: (x) => x.title },
         { key: "on", label: t("swPay.shDate"), render: (x) => x.date },
         { key: "amt", label: t("swPay.shAmount"), end: true, render: (x) =>

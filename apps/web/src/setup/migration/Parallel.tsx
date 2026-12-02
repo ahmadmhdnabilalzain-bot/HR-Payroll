@@ -118,8 +118,7 @@ export function ParallelRun() {
         <div className={s.cardHead}>
           <SectionHeader level={2} id="parallel-table" title={title} />
         </div>
-        <div className={s.scroll} role="region" tabIndex={0}
-          aria-label={title}>
+        <div className={s.scroll} tabIndex={0}>
           <table className={s.table}>
             <thead>
               <tr>{cols.map((c) => (
