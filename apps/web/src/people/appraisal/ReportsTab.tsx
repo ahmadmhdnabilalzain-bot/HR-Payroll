@@ -7,6 +7,7 @@ import { type CycleView, type ReviewView } from "./model";
 import { downloadRows, type ExportFormat } from "./exportRows";
 import { completionBy, progressOf, spreadBy } from "./progress";
 import { W } from "./words";
+import { Panel } from "./pieces";
 import s from "./appraisal.module.css";
 
 interface Report { id: string; title: string; columns: string[];
@@ -67,8 +68,7 @@ export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
           label={t("swPeopleRest.reportsDownloadAll")} />
       </div>
       {list.map((r) => (
-        <section key={r.id} className={s.block} aria-label={r.title}>
-          <h2 className={s.blockTitle}>{r.title}</h2>
+        <Panel key={r.id} title={r.title}>
           <div style={{ overflowX: "auto" }} tabIndex={0} role="region"
             aria-label={`${r.title}: table`}>
             <table>
@@ -92,7 +92,7 @@ export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
               aria-label={`${W.excel}: ${r.title}`}
               onClick={() => file(r, "excel")}>{W.excel}</button>
           </div>
-        </section>))}
+        </Panel>))}
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import { useDemo } from "../../demo/state";
 import { FilterList } from "../../ui/templates";
-import { Status } from "../team/common";
-import { talentHref } from "./common";
+import { Chip, talentHref } from "./common";
 import { Survey } from "./Survey";
 import { fill, T } from "./words";
 
@@ -34,8 +33,8 @@ export function Surveys(p: { rest: string[] }) {
           fill(W.window, { from: x.opensOn.display,
             to: x.closesOn.display }) },
         { key: "s", label: W.status, render: (x) => (
-          <Status tone={x.status === "closed" ? "ok" : "open"}>
-            {x.status === "closed" ? W.closed : W.scheduled}</Status>) },
+          <Chip tone={x.status === "closed" ? "ok" : "open"}>
+            {x.status === "closed" ? W.closed : W.scheduled}</Chip>) },
         { key: "r", label: W.response, render: (x) => x.display.response },
       ]}
       empty={W.empty} />

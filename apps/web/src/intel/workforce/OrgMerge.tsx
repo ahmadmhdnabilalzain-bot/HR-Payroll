@@ -11,6 +11,7 @@ import { Nav } from "./Nav";
 import { Closed, href } from "./parts";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /** `#/intel/merge[/<draft>]`: HR's private structure drafts. */
 export function OrgMerge(p: { draftId?: string | undefined }) {
@@ -54,22 +55,25 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
         lede={t("swIntelGov.omLede")} />
       <Nav current="merge" />
       <p className={s.note}>{t("swIntelGov.omPrivate")}</p>
-      <form className={`${s.card} ${s.form}`}
-        aria-label={t("swIntelGov.omStart")}
-        onSubmit={(e) => { e.preventDefault(); start(); }}>
-        <h2 className={s.cardTitle}>{t("swIntelGov.omStart")}</h2>
-        <label className={s.field}><span>{t("swIntelGov.omName")}</span>
-          <input className={s.input} value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t("swIntelGov.omExample")} />
-        </label>
-        <div className={s.row}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}>
-            {t("swIntelGov.omFromLive")}</button>
-        </div>
-      </form>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelGov.omYours")}</h2>
+      <Card as="section" labelledBy="om-start">
+        <form className={s.form} aria-label={t("swIntelGov.omStart")}
+          onSubmit={(e) => { e.preventDefault(); start(); }}>
+          <SectionHeader level={2} id="om-start"
+            title={t("swIntelGov.omStart")} />
+          <label className={s.field}><span>{t("swIntelGov.omName")}</span>
+            <input className={s.input} value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t("swIntelGov.omExample")} />
+          </label>
+          <div className={s.row}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}>
+              {t("swIntelGov.omFromLive")}</button>
+          </div>
+        </form>
+      </Card>
+      <Card as="section" labelledBy="om-yours">
+        <SectionHeader level={2} id="om-yours"
+          title={t("swIntelGov.omYours")} />
         {intel.drafts.length === 0 ? (
           <p className={s.muted}>{t("swIntelGov.lawNoDrafts")}</p>) : (
           <ul className={s.list}>
@@ -81,7 +85,7 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
                 </span>
               </li>))}
           </ul>)}
-      </div>
+      </Card>
     </section>
   );
 }
@@ -117,13 +121,15 @@ export function SharedDrafts(p: { draftId?: string | undefined }) {
         <DraftBoard draft={draft} mode={totals ? "totals" : "read"} />
       ) : shared.length === 0 ? (
         <p className={s.muted}>{t("swIntelGov.omNothing")}</p>) : (
-        <ul className={s.list}>
-          {shared.map((d) => (
-            <li key={d.id} className={s.item}>
-              <a href={hrefOf("intel", "merge-shared", d.id)}>{d.name}</a>
-              <span className={s.mark}>{t("swIntelGov.omReadOnly")}</span>
-            </li>))}
-        </ul>)}
+        <Card pad="none">
+          <ul className={s.list}>
+            {shared.map((d) => (
+              <li key={d.id} className={s.item}>
+                <a href={hrefOf("intel", "merge-shared", d.id)}>{d.name}</a>
+                <span className={s.mark}>{t("swIntelGov.omReadOnly")}</span>
+              </li>))}
+          </ul>
+        </Card>)}
     </section>
   );
 }

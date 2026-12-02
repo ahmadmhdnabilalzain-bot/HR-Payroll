@@ -8,6 +8,13 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { Card, StatTile } from "../../ui/kit";
+import {
+  FileText,
+  HandCoins,
+  Landmark,
+  Wallet,
+} from "../../ui/kit/icons";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import {
@@ -81,42 +88,51 @@ export function BudgetList() {
         summary={[]}
         meta={(
           <div className={h.stack}>
-          <dl className={h.figures} aria-label={t("swHiring.budFiguresLabel")}>
-            <div><dt>{t("swHiring.budFirstYearBudget")}</dt><dd>
-              <Explainable explanation={ex.total(
-                t("swHiring.budFirstYearBudget"),
-                line((r) => r.cost.firstYear))}>
-                <Money value={tot.firstYear} size="md" tween={false} />
-              </Explainable></dd></div>
-            <div><dt>{t("swHiring.budCommitted")}</dt><dd>
-              <Explainable explanation={ex.total(
-                t("swHiring.budCommitted"),
-                line((r) => r.committed?.amount ?? 0n))}>
-                <Money value={tot.committed} size="md" tween={false} />
-              </Explainable></dd></div>
-            <div><dt>{t("swHiring.budOffered")}</dt><dd>
-              <Explainable explanation={ex.total(
-                t("swHiring.budOffered"),
-                line((r) => r.offered?.amount ?? 0n))}>
-                <Money value={tot.offered} size="md" tween={false} />
-              </Explainable></dd></div>
-            <div><dt>{t("swHiring.budLeft")}</dt><dd>
-              <Explainable explanation={ex.total(
-                t("swHiring.budLeft"),
-                line((r) => r.left))}>
-                <Money value={tot.left} size="md" tween={false} />
-              </Explainable></dd></div>
-          </dl>
-          <div className={h.meterBlock}>
-            <BudgetMeter size="md" label={t("swHiring.budAllShown")}
-              firstYear={tot.firstYear} committed={tot.committed}
-              offered={tot.offered} />
-            <MeterKey />
+          <div className={h.tiles} role="group"
+            aria-label={t("swHiring.budFiguresLabel")}>
+            <StatTile icon={Wallet} label={t("swHiring.budFirstYearBudget")}
+              value={(
+                <Explainable explanation={ex.total(
+                  t("swHiring.budFirstYearBudget"),
+                  line((r) => r.cost.firstYear))}>
+                  <Money value={tot.firstYear} size="md" tween={false} />
+                </Explainable>)} />
+            <StatTile icon={HandCoins} label={t("swHiring.budCommitted")}
+              value={(
+                <Explainable explanation={ex.total(
+                  t("swHiring.budCommitted"),
+                  line((r) => r.committed?.amount ?? 0n))}>
+                  <Money value={tot.committed} size="md" tween={false} />
+                </Explainable>)} />
+            <StatTile icon={FileText} label={t("swHiring.budOffered")}
+              value={(
+                <Explainable explanation={ex.total(
+                  t("swHiring.budOffered"),
+                  line((r) => r.offered?.amount ?? 0n))}>
+                  <Money value={tot.offered} size="md" tween={false} />
+                </Explainable>)} />
+            <StatTile icon={Landmark} label={t("swHiring.budLeft")}
+              value={(
+                <Explainable explanation={ex.total(
+                  t("swHiring.budLeft"),
+                  line((r) => r.left))}>
+                  <Money value={tot.left} size="md" tween={false} />
+                </Explainable>)} />
           </div>
-          <details className={h.basis}>
-            <summary>{t("swHiring.budBasis")}</summary>
-            <p className={h.quiet}>{data.hiring.budgetBasis}</p>
-          </details>
+          <Card pad="md">
+            <div className={h.stack}>
+              <div className={h.meterBlock}>
+                <BudgetMeter size="md" label={t("swHiring.budAllShown")}
+                  firstYear={tot.firstYear} committed={tot.committed}
+                  offered={tot.offered} />
+                <MeterKey />
+              </div>
+              <details className={h.basis}>
+                <summary>{t("swHiring.budBasis")}</summary>
+                <p className={h.quiet}>{data.hiring.budgetBasis}</p>
+              </details>
+            </div>
+          </Card>
           </div>
         )}
         segments={[{ id: "all", label: t("swHiring.gAll"),
@@ -186,6 +202,7 @@ export function CostTables(p: { cost: PositionCost; title: string }) {
   const { t } = useLocale();
   return (
     <div className={h.stack}>
+      <Card pad="none">
       <div className={h.tableWrap} tabIndex={0} role="region"
         aria-label={t("swHiring.gMonthFull")}>
         <table className={h.table}>
@@ -207,6 +224,8 @@ export function CostTables(p: { cost: PositionCost; title: string }) {
           </tbody>
         </table>
       </div>
+      </Card>
+      <Card pad="none">
       <div className={h.tableWrap} tabIndex={0} role="region"
         aria-label={t("swHiring.budYearRegion")}>
         <table className={h.table}>
@@ -230,6 +249,7 @@ export function CostTables(p: { cost: PositionCost; title: string }) {
           </tbody>
         </table>
       </div>
+      </Card>
     </div>
   );
 }
@@ -353,15 +373,18 @@ export function BudgetRecord(p: { id: string }) {
         tabs={[
           { id: "budget", label: t("swHiring.budTabBudget"), render: () => (
             <div className={h.stack}>
-              <div className={h.meterBlock}>
-                <BudgetMeter size="md" label={r.title}
-                  firstYear={r.cost.firstYear}
-                  committed={(r.committed?.amount ?? 0n) as
-                    BudgetRow["left"]}
-                  offered={(r.offered?.amount ?? 0n) as
-                    BudgetRow["left"]} />
-                <MeterKey />
-              </div>
+              <Card pad="md">
+                <div className={h.meterBlock}>
+                  <BudgetMeter size="md" label={r.title}
+                    firstYear={r.cost.firstYear}
+                    committed={(r.committed?.amount ?? 0n) as
+                      BudgetRow["left"]}
+                    offered={(r.offered?.amount ?? 0n) as
+                      BudgetRow["left"]} />
+                  <MeterKey />
+                </div>
+              </Card>
+              <Card pad="md">
               <KeyValues items={[
                 { label: t("swHiring.gDepartment"), value: r.departmentText },
                 { label: t("swHiring.budColOwner"), value: r.ownerName },
@@ -385,6 +408,7 @@ export function BudgetRecord(p: { id: string }) {
                     data.hiring.statusText[req.status].toLowerCase()}</a> },
               ]} />
               <p className={h.quiet}>{r.note}</p>
+              </Card>
             </div>
           ) },
           { id: "months", label: t("swHiring.budTabMonths"), render: () => (

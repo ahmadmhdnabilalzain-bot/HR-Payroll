@@ -31,6 +31,7 @@ import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useFirstReveal } from "../ui/firstReveal";
+import { Card } from "../ui/kit";
 import { seatOf } from "../nav/seats";
 import { pensionFoot, PensionSlip } from "../pension/SlipLines";
 import { usePensionRow } from "../pension/use";
@@ -223,7 +224,8 @@ function Months(q: { slip: PayslipView; past: boolean }) {
     current: false }))];
   const max = rows.reduce((m, x) => (x.netFils > m ? x.netFils : m), 1n);
   return (
-    <section className={s.months} aria-labelledby="slip-months">
+    <Card as="section" labelledBy="slip-months" pad="md"
+      className={s.months}>
       <h2 id="slip-months" className={s.monthsTitle}>
         {t("people.slipMonths")}</h2>
       <ol className={s.monthList}>
@@ -240,7 +242,7 @@ function Months(q: { slip: PayslipView; past: boolean }) {
           </LinkItem>
         ))}
       </ol>
-    </section>
+    </Card>
   );
 }
 

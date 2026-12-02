@@ -3,10 +3,9 @@ import type { CandidateStage } from "../demo/data/moves-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import { Avatar } from "../ui/Avatar";
 import b from "../ui/button.module.css";
-import {
-  Avatar, Card, SectionHeader, StatusChip,
-} from "../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead, Sheet } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candScore, FORWARD, STAGE_KEY, stageAge } from "./cand";
@@ -16,8 +15,8 @@ import { AddCandidate } from "./panels/AddCandidate";
 import { reqByKey } from "./reqs";
 import { scoreText } from "./score";
 import { useRec } from "./useRec";
-import h from "./hiring-pages.module.css";
 import s from "./recruiting.module.css";
+import m from "./Board.module.css";
 
 const COLS: CandidateStage[] = ["applied", "screening", "interview",
   "offer", "hired"];
@@ -84,62 +83,53 @@ export function Board(p: { reqKey?: string | undefined }) {
             "swRecruiting.boardOrderByScore")}</label>
         )}
       </div>
-      <div className={h.grid}>
-        {byScore && (
-          <Card as="div" variant="flat" pad="sm" className={h.full}>
-            <p className={s.quiet}>{t("swRecruiting.boardScoreNote")}</p>
-          </Card>
-        )}
-        <Card as="div" pad="sm" className={h.full}>
-          <div className={h.boardScroll}>
-            {COLS.map((stage) => {
-              const rule = data.recruiting.stageRules.find((r) =>
-                r.stage === stage)!;
-              const here = order(all.filter((c) => c.stageNow === stage));
-              const id = `board-col-${stage}`;
-              return (
-                <div key={stage} className={h.col} data-over={over === stage}
-                  role="group" aria-label={`${rule.label}, ${here.length}`}
-                  onDragOver={(e) => { if (hr) { e.preventDefault();
-                    setOver(stage); } }} onDragLeave={() => setOver(null)}
-                  onDrop={(e) => drop(stage, e.dataTransfer.getData(
-                    "text/plain"))}>
-                  <Card as="section" labelledBy={id} variant="tinted" pad="sm"
-                    className={h.colCard}>
-                    <SectionHeader id={id} level={2} title={rule.label}
-                      count={here.length} />
-                    <span className={s.colMeta}>{rule.ownerText}{rule.days > 0
-                      ? t("swRecruiting.boardTarget", { days: rule.days })
-                      : ""}</span>
-                    {here.map((c) => (
-                      <Tile key={c.id} c={c} byScore={byScore} sees={sees}
-                        hr={hr} onMove={move} />))}
-                    {here.length === 0 && <span className={s.quiet}>{t(
-                      "swRecruiting.boardNobody")}</span>}
-                  </Card>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-        {closed.length > 0 && (
-          <Card as="section" labelledBy="board-closed" pad="md"
-            className={h.full}>
-            <SectionHeader id="board-closed" title={t(
-              "swRecruiting.boardClosed", { n: closed.length })} />
-            <ul className={h.list}>
-              {closed.map((c) => (
-                <li key={c.id} className={h.listRow}>
-                  <Avatar id={c.id} name={c.name} size={32} />
-                  <a className={h.rowLink} href={itemHref("rec-candidate",
-                    c.id)}>{c.name}</a>
-                  <StatusChip tone="neutral" quiet>{t(STAGE_KEY[
-                    c.stageNow])}</StatusChip>
-                </li>))}
-            </ul>
-          </Card>
-        )}
+      {byScore && (
+        <p className={s.note}>{t("swRecruiting.boardScoreNote")}</p>
+      )}
+      <div className={m.board}>
+        {COLS.map((stage) => {
+          const rule = data.recruiting.stageRules.find((r) =>
+            r.stage === stage)!;
+          const here = order(all.filter((c) => c.stageNow === stage));
+          const id = `board-col-${stage}`;
+          return (
+            <div key={stage} className={m.col} data-over={over === stage}
+              role="group" aria-label={`${rule.label}, ${here.length}`}
+              onDragOver={(e) => { if (hr) { e.preventDefault();
+                setOver(stage); } }} onDragLeave={() => setOver(null)}
+              onDrop={(e) => drop(stage, e.dataTransfer.getData(
+                "text/plain"))}>
+              <Card as="section" labelledBy={id} pad="sm" variant="flat">
+                <SectionHeader id={id} level={2} title={rule.label}
+                  count={here.length} />
+                <span className={m.colMeta}>{rule.ownerText}{rule.days > 0
+                  ? t("swRecruiting.boardTarget", { days: rule.days })
+                  : ""}</span>
+                {here.map((c) => (
+                  <Item key={c.id} c={c} byScore={byScore} sees={sees}
+                    hr={hr} onMove={move} />))}
+                {here.length === 0 && <span className={s.quiet}>{t(
+                  "swRecruiting.boardNobody")}</span>}
+              </Card>
+            </div>
+          );
+        })}
       </div>
+      {closed.length > 0 && (
+        <Card as="section" labelledBy="board-closed" pad="md">
+          <SectionHeader level={2} id="board-closed" title={t(
+            "swRecruiting.boardClosed", { n: closed.length })} />
+          <ul className={m.rows}>
+            {closed.map((c) => (
+              <li key={c.id} className={m.row}>
+                <Avatar id={c.id} name={c.name} size={32} />
+                <a href={itemHref("rec-candidate", c.id)}>{c.name}</a>
+                <StatusChip tone="neutral" quiet>{t(STAGE_KEY[
+                  c.stageNow])}</StatusChip>
+              </li>))}
+          </ul>
+        </Card>
+      )}
       <Sheet open={adding} title={t("swRecruiting.boardAdd")}
         onClose={() => setAdding(false)}>
         <AddCandidate {...(p.reqKey === undefined ? {}
@@ -149,7 +139,7 @@ export function Board(p: { reqKey?: string | undefined }) {
   );
 }
 
-function Tile(p: { c: CandView; byScore: boolean; sees: boolean;
+function Item(p: { c: CandView; byScore: boolean; sees: boolean;
   hr: boolean; onMove(c: CandView, to: CandidateStage): void }) {
   const { data, state } = useDemo();
   const { t } = useLocale();
@@ -159,42 +149,38 @@ function Tile(p: { c: CandView; byScore: boolean; sees: boolean;
   const score = p.sees ? candScore(data, state, c) : null;
   const req = reqByKey(data, state, c.requisitionId);
   return (
-    <div className={h.drag} draggable={p.hr && next !== undefined}
+    <div className={m.item} draggable={p.hr && next !== undefined}
       onDragStart={(e) => e.dataTransfer.setData("text/plain", c.id)}>
-      <Card as="div" variant="flat" pad="sm">
-        <div className={h.tileHead}>
-          <Avatar id={c.id} name={c.name} size={32} />
-          <a className={h.tileName} href={itemHref("rec-candidate", c.id)}>
-            {c.name}</a>
+      <Avatar id={c.id} name={c.name} size={32} />
+      <div className={m.body}>
+      <a className={m.name} href={itemHref("rec-candidate", c.id)}>
+        {c.name}</a>
+      <span className={s.quiet}>{req?.title ?? ""}{c.source === "Referral"
+        ? t("swRecruiting.boardReferral") : ""}</span>
+      {c.stageNow !== "hired" && (age.late ? (
+        <StatusChip tone="critical" quiet>{t(
+          "swRecruiting.boardInStageLate", { count: age.days })}
+        </StatusChip>) : (
+        <span className={s.quiet}>{t("swRecruiting.boardInStage",
+          { count: age.days })}</span>))}
+      {score !== null && (p.byScore || score.score !== null) && (
+        <span className={s.quiet}>{t("swRecruiting.boardScore", {
+          score: scoreText(score), count: score.cards })}</span>)}
+      {p.hr && !isClosed(c) && (
+        <div className={s.row}>
+          {next !== undefined && (
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => p.onMove(c, next)}>{t(
+                "swRecruiting.boardMoveTo", { stage: t(STAGE_KEY[next]) })}
+              <span className="visually-hidden">,
+                {" "}{c.name}</span></button>)}
+          {c.stageNow === "interview" && (
+            <a className={`${b.btn} ${b.secondary}`} href={itemHref(
+              "rec-candidate", c.id)}>{t(
+              "swRecruiting.boardOfferOrDecide")}</a>)}
         </div>
-        <div className={h.tileBody}>
-          <span className={s.quiet}>{req?.title ?? ""}{c.source ===
-            "Referral" ? t("swRecruiting.boardReferral") : ""}</span>
-          {c.stageNow !== "hired" && (age.late ? (
-            <StatusChip tone="critical" quiet>{t(
-              "swRecruiting.boardInStageLate", { count: age.days })}
-            </StatusChip>) : (
-            <span className={s.quiet}>{t("swRecruiting.boardInStage",
-              { count: age.days })}</span>))}
-          {score !== null && (p.byScore || score.score !== null) && (
-            <span className={s.quiet}>{t("swRecruiting.boardScore", {
-              score: scoreText(score), count: score.cards })}</span>)}
-        </div>
-        {p.hr && !isClosed(c) && (
-          <div className={s.row}>
-            {next !== undefined && (
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                onClick={() => p.onMove(c, next)}>{t(
-                  "swRecruiting.boardMoveTo", { stage: t(STAGE_KEY[next]) })}
-                <span className="visually-hidden">,
-                  {" "}{c.name}</span></button>)}
-            {c.stageNow === "interview" && (
-              <a className={`${b.btn} ${b.secondary}`} href={itemHref(
-                "rec-candidate", c.id)}>{t(
-                "swRecruiting.boardOfferOrDecide")}</a>)}
-          </div>
-        )}
-      </Card>
+      )}
+      </div>
     </div>
   );
 }

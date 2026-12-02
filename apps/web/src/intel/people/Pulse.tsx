@@ -11,6 +11,7 @@ import {
 } from "./data";
 import { addDays } from "@payroll/engine";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canReadGroups, mayAnswerPulse } from "./access";
 import { Bar, css as s, dayText, NotAvailable, Notice } from "./parts";
@@ -70,8 +71,8 @@ function Ask(p: { i: Intel; week: string }) {
   const friday = isPulseDay(i.today, weekday, i.is.settings.pulseWeekday);
   const nextFriday = addDays(week, 4);
   return (
-    <div className={s.card}>
-      <h2 className={s.cardTitle}>{PULSE_QUESTION}</h2>
+    <Card as="section" labelledBy="pu-ask">
+      <SectionHeader level={2} id="pu-ask" title={PULSE_QUESTION} />
       {done ? <p role="status">{t("swIntelPeople.pulseThanks")}</p>
         : !friday ? (
         <>
@@ -107,7 +108,7 @@ function Ask(p: { i: Intel; week: string }) {
         className={`${b.btn} ${b.secondary}`}
         onClick={() => i.do({ type: "demo-day", day: null })}>
         {t("swIntelPeople.demoBack")}</button>}
-    </div>
+    </Card>
   );
 }
 
@@ -139,21 +140,23 @@ function Results(p: { i: Intel }) {
         {t("swIntelPeople.pulseNoAnswers")}</p>}
       {/* Information only, by design (data-static): a group's answers
         * never lead to who gave them, so the card opens nothing. */}
-      {rows.map((g) => (
-        <div key={g.group} className={s.card} data-static="">
-          <h3 className={s.cardTitle}>{g.group}</h3>
-          {g.hidden || g.counts === null || g.n === null ? (
-            <p className={s.muted}>{g.why === "small"
-              ? t("swIntelPeople.pulseFewer", { min })
-              : t("swIntelPeople.pulseHeldBack")}</p>) : (
-            <>
-              {PULSE_SCALE.map((x) => (
-                <Bar key={x.value} label={x.label}
-                  value={g.counts?.[String(x.value)] ?? 0} of={g.n ?? 0}
-                  text={`${g.counts?.[String(x.value)] ?? 0}`} />))}
-              <p className={s.muted}>
-                {t("swIntelPeople.pulseAnswers", { count: g.n })}</p>
-            </>)}
+      {rows.map((g, n) => (
+        <div key={g.group} data-static="">
+        <Card as="section" labelledBy={`pu-g-${n}`}>
+            <SectionHeader level={3} id={`pu-g-${n}`} title={g.group} />
+            {g.hidden || g.counts === null || g.n === null ? (
+              <p className={s.muted}>{g.why === "small"
+                ? t("swIntelPeople.pulseFewer", { min })
+                : t("swIntelPeople.pulseHeldBack")}</p>) : (
+              <>
+                {PULSE_SCALE.map((x) => (
+                  <Bar key={x.value} label={x.label}
+                    value={g.counts?.[String(x.value)] ?? 0} of={g.n ?? 0}
+                    text={`${g.counts?.[String(x.value)] ?? 0}`} />))}
+                <p className={s.muted}>
+                  {t("swIntelPeople.pulseAnswers", { count: g.n })}</p>
+              </>)}
+          </Card>
         </div>))}
       <Notice title={t("swIntelPeople.pulseWhyTitle")}>
         {t("swIntelPeople.pulseWhyBody", { min })}</Notice>

@@ -9,7 +9,7 @@ import { Sheet } from "../../ui/templates";
 import { shortDay, useMe } from "../team/common";
 import { fill } from "../team/words";
 import { type CycleView, type ReviewView } from "./model";
-import { RatingPicker, SpreadChart, ratingWords } from "./pieces";
+import { Panel, RatingPicker, SpreadChart, ratingWords } from "./pieces";
 import { flagsOf, spreadBy } from "./progress";
 import { freshId } from "./record";
 import { W } from "./words";
@@ -65,8 +65,7 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
       {c.stage === "draft" || c.stage === "self" || c.stage === "manager"
         ? <p className={s.muted}>{W.noCal} {t("swPeopleRest.calRatingsSoFar",
           { n: rated.length })}</p> : null}
-      <section className={s.block} aria-label={W.spread}>
-        <h2 className={s.blockTitle}>{W.spread}</h2>
+      <Panel title={W.spread}>
         <div className={s.actions} role="group"
           aria-label={t("swPeopleRest.calGroupBy")}>
           {(["all", "department", "grade"] as const).map((k) => (
@@ -85,9 +84,8 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
             </div>))}
           {groups.length === 0 && <p>{t("swPeopleRest.calNoRatings")}</p>}
         </div>
-      </section>
-      <section className={s.block} aria-label={W.flags}>
-        <h2 className={s.blockTitle}>{W.flags}</h2>
+      </Panel>
+      <Panel title={W.flags}>
         {flags.length === 0 ? <p>{W.flagsNone}</p> : (
           <ul className={s.rows}>
             {rows.filter((r) => flagsOn(r.id).length > 0).map((r) => (
@@ -106,10 +104,8 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
                       setReason(""); }}>{W.move}</button>)}
               </li>))}
           </ul>)}
-      </section>
-      <section className={s.block}
-        aria-label={t("swPeopleRest.calRatingsTitle")}>
-        <h2 className={s.blockTitle}>{t("swPeopleRest.calRatingsTitle")}</h2>
+      </Panel>
+      <Panel title={t("swPeopleRest.calRatingsTitle")}>
         <ul className={s.rows}>
           {rated.map((r) => (
             <li key={r.id} className={s.row}>
@@ -132,11 +128,9 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
           {rated.length === 0 && <li className={s.row}>{t(
             "swPeopleRest.calNoRatings")}</li>}
         </ul>
-      </section>
+      </Panel>
       {moves.length > 0 && (
-        <section className={s.block}
-          aria-label={t("swPeopleRest.calMovesTitle")}>
-          <h2 className={s.blockTitle}>{t("swPeopleRest.calMovesTitle")}</h2>
+        <Panel title={t("swPeopleRest.calMovesTitle")}>
           <ul className={s.rows}>
             {moves.map((m) => (
               <li key={m.id} className={s.row}>
@@ -153,9 +147,8 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
                       id: m.id })}>{W.moveUndo}</button>)}
               </li>))}
           </ul>
-        </section>)}
-      <section className={s.block} aria-label={t("swPeopleRest.calLockTitle")}>
-        <h2 className={s.blockTitle}>{t("swPeopleRest.calLockTitle")}</h2>
+        </Panel>)}
+      <Panel title={t("swPeopleRest.calLockTitle")}>
         {c.locked && !c.closed && <p>{W.lockLede}</p>}
         {signed !== undefined && <p>{fill(W.signedBy, { name:
           nameOf(signed.byId), date: shortDay(signed.on) })}</p>}
@@ -190,7 +183,7 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
             : W.signNeedLock}</p>)}
         {state.role === "hr" && c.stage === "calibration" &&
           <p className={s.muted}>{W.lockWhy}</p>}
-      </section>
+      </Panel>
       <Sheet open={moving !== null} onClose={() => setMoving(null)}
         title={moving === null ? "" : fill(W.moveTitle,
           { name: moving.name })}>

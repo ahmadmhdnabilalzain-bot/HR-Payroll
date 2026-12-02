@@ -63,7 +63,7 @@ export function PeopleRows(p: {
                   followHref(hrefOf("people", x.id));
                 } else p.onChoose(x.id);
               }}>
-              <Avatar id={x.id} name={x.name.en} />
+              <Avatar id={x.id} name={x.name.en} size={32} />
               <span className={s.who}>
                 <span className={s.name}>
                   <span className={s.nameText}>{x.name[lang]}</span>

@@ -4,6 +4,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { Money } from "../../ui/Money";
+import { Card } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { G } from "./org-words";
 import { RoleSheet } from "./RoleSheet";
@@ -42,7 +43,7 @@ export function GradesView(p: { setup?: boolean }) {
         </p>
       )}
       {!pay && <p className={s.muted}>{w.noPay}</p>}
-      <section aria-labelledby="ladder-title">
+      <Card as="section" labelledBy="ladder-title" pad="md">
         <h2 id="ladder-title" className={s.h3}>{w.ladder}</h2>
         <ol className={s.ladder} reversed>
           {[...ladder].reverse().map((g) => (
@@ -83,8 +84,8 @@ export function GradesView(p: { setup?: boolean }) {
             </li>
           ))}
         </ol>
-      </section>
-      <section aria-labelledby="start-title">
+      </Card>
+      <Card as="section" labelledBy="start-title" pad="md">
         <h2 id="start-title" className={s.h3}>{w.starting}</h2>
         <ul className={s.table}>
           {data.grades.starting().map((x) => (
@@ -98,7 +99,7 @@ export function GradesView(p: { setup?: boolean }) {
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
       <p className={s.links}>
         <a href={hrefOf("people", "team",
           "org")}>{t("swPeopleRest.gradesOrgChart")}</a>

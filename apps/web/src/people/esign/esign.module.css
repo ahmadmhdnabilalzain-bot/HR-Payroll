@@ -346,12 +346,11 @@
   max-inline-size: 760px;
 }
 
+/* The paper rows sit inside a Card: the Card gives the edge. */
 .papers {
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-panel);
 }
 
 .paper {

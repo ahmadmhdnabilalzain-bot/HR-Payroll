@@ -30,6 +30,11 @@ import {
 import s from "./expiry.module.css";
 import { hrefOf } from "../../demo/route";
 import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
+import { Card } from "../../ui/kit";
+import {
+  CalendarCheck, CalendarDays, Clock, OctagonAlert, TriangleAlert,
+} from "../../ui/kit/icons";
+import { CountTiles, type CountItem } from "./CountTiles";
 
 const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
   "60": "neutral", "90": "neutral", later: "done" };
@@ -130,57 +135,64 @@ export function Expiring() {
   const c = expiryCounts(data);
   return (
     <>
-    <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
-        : "swPeopleRest.expTitleMine")}
-      lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
-      rows={rows} rowKey={(r) => r.id}
-      searchText={(r) => `${r.holderName} ${r.display.kind}`}
-      searchPlaceholder={t("swPeopleRest.expSearch")}
-      segments={TABS.filter((tab) => hr || (tab.id !== "licences" &&
-        tab.id !== "vehicles")).map((tab) =>
-        ({ id: tab.id, label: tab.label, match: (r: ExpiryView) =>
-          inTab(tab.id, r) }))}
-      meta={hr ? <Counts expired={c.byBucket.expired}
-        d30={c.byBucket["30"]} d60={c.byBucket["60"]}
-        d90={c.byBucket["90"]} later={later} /> : undefined}
-      rowHref={(r) => itemHref("expiry", r.id)}
-      avatar={(r) => r.employeeId === null ? undefined
-        : { id: r.employeeId, name: r.holderName }}
-      columns={[
-        { key: "who", label: t(hr ? "swPeopleRest.expColHolder"
-          : "swPeopleRest.expColPaper"), render: (r) => hr
-          ? <span>{r.holderName}<span className={s.meta}>
-            {" "}· {kindName(r)}</span></span> : kindName(r) },
-        { key: "on", label: t("swPeopleRest.expColEnds"), render: (r) => (
-          <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
-            {" "}· {r.display.when}</span></span>) },
-        { key: "b", label: t("swPeopleRest.expColStatus"), render: (r) => (
-          <span><BucketPill row={r} />{isHr(seatOf(state)) &&
-            <WithProLine row={r} />}</span>) },
-      ]}
-      rowActions={(r) => <><OpenPaper row={r} />
-        <RowAction row={r} /></>}
-      empty={t(hr ? "swPeopleRest.expEmptyHr"
-        : "swPeopleRest.expEmptyMine")} />
+    <Card pad="sm">
+      <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
+          : "swPeopleRest.expTitleMine")}
+        lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
+        rows={rows} rowKey={(r) => r.id}
+        searchText={(r) => `${r.holderName} ${r.display.kind}`}
+        searchPlaceholder={t("swPeopleRest.expSearch")}
+        segments={TABS.filter((tab) => hr || (tab.id !== "licences" &&
+          tab.id !== "vehicles")).map((tab) =>
+          ({ id: tab.id, label: tab.label, match: (r: ExpiryView) =>
+            inTab(tab.id, r) }))}
+        meta={hr ? <Counts expired={c.byBucket.expired}
+          d30={c.byBucket["30"]} d60={c.byBucket["60"]}
+          d90={c.byBucket["90"]} later={later} /> : undefined}
+        rowHref={(r) => itemHref("expiry", r.id)}
+        avatar={(r) => r.employeeId === null ? undefined
+          : { id: r.employeeId, name: r.holderName }}
+        columns={[
+          { key: "who", label: t(hr ? "swPeopleRest.expColHolder"
+            : "swPeopleRest.expColPaper"), render: (r) => hr
+            ? <span>{r.holderName}<span className={s.meta}>
+              {" "}· {kindName(r)}</span></span> : kindName(r) },
+          { key: "on", label: t("swPeopleRest.expColEnds"), render: (r) => (
+            <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
+              {" "}· {r.display.when}</span></span>) },
+          { key: "b", label: t("swPeopleRest.expColStatus"), render: (r) => (
+            <span><BucketPill row={r} />{isHr(seatOf(state)) &&
+              <WithProLine row={r} />}</span>) },
+        ]}
+        rowActions={(r) => <><OpenPaper row={r} />
+          <RowAction row={r} /></>}
+        empty={t(hr ? "swPeopleRest.expEmptyHr"
+          : "swPeopleRest.expEmptyMine")} />
+    </Card>
     <OpsRenewals />
     </>
   );
 }
 
-/** Expired / 30 / 60 / 90 days: the feed's counts, one line. */
+/** Expired / 30 / 60 / 90 days: the feed's counts, one tile each. */
 function Counts(p: { expired: number; d30: number; d60: number;
   d90: number; later: number }) {
   const { t } = useLocale();
-  return (
-    <ul className={s.counts} aria-label={t("swPeopleRest.expCountsAria")}>
-      <li>{t("swPeopleRest.expExpired")} <strong>{p.expired}</strong></li>
-      <li>{t("swPeopleRest.exp30")} <strong>{p.d30}</strong></li>
-      <li>{t("swPeopleRest.exp60")} <strong>{p.d60}</strong></li>
-      <li>{t("swPeopleRest.exp90")} <strong>{p.d90}</strong></li>
-      {p.later > 0 && <li>{t(
-        "swPeopleRest.expLater")} <strong>{p.later}</strong></li>}
-    </ul>
-  );
+  const items: CountItem[] = [
+    { label: t("swPeopleRest.expExpired"), value: p.expired,
+      icon: OctagonAlert, tone: "critical" },
+    { label: t("swPeopleRest.exp30"), value: p.d30,
+      icon: TriangleAlert, tone: "attention" },
+    { label: t("swPeopleRest.exp60"), value: p.d60,
+      icon: CalendarDays, tone: "info" },
+    { label: t("swPeopleRest.exp90"), value: p.d90,
+      icon: CalendarCheck, tone: "accent" },
+  ];
+  if (p.later > 0) {
+    items.push({ label: t("swPeopleRest.expLater"), value: p.later,
+      icon: Clock, tone: "neutral" });
+  }
+  return <CountTiles label={t("swPeopleRest.expCountsAria")} items={items} />;
 }
 
 /** The GM is not bothered with each paper: one line, HR handles it. */

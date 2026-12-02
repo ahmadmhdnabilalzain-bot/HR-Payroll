@@ -8,6 +8,7 @@ import { checkClash } from "./clash";
 import { briefFor, heldList, managerOf, mayBrief, privateNotes, sharedView }
   from "./oneone";
 import { addDaysIso, clashRulesOf, type Ctx } from "./source";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, NotAvailable, Page, Pill, useAct, useOps }
   from "./ui";
@@ -36,13 +37,15 @@ export function OneOnOnePage(p: { id?: string }) {
           : t("swW2B.ooNothingToPrepare") }}
       lede={t("swIntelOps.ooLede")}>
       {reports.length > 0 && (
-        <section className={s.section} aria-labelledby="oo-team">
-          <h2 className={s.h2} id="oo-team">{t("swIntelOps.ooTeam")}</h2>
+        <Card as="section" labelledBy="oo-team">
+          <SectionHeader level={2} id="oo-team"
+            title={t("swIntelOps.ooTeam")} />
           <ul className={s.list}>
             {reports.map((r) => {
               const v = sharedView(c, c.viewer.me, r.id);
               return (
-                <li key={r.id} className={s.card}>
+                <Card as="li" variant="flat" pad="md"
+  className={s.stack} key={r.id}>
                   <div className={s.cardHead}>
                     <h3 className={s.cardTitle}>{r.name.en}</h3>
                     <span className={s.meta}>{v.date === null
@@ -55,10 +58,10 @@ export function OneOnOnePage(p: { id?: string }) {
                     href={hrefOf("intel", "one-on-one", r.id)}>
                     {t("swIntelOps.ooPrepare")}</a>
                   <ScheduleOneOne personId={r.id} />
-                </li>);
+                </Card>);
             })}
           </ul>
-        </section>)}
+        </Card>)}
       {mine !== null && <Mine managerId={mine} />}
       {office && <Held />}
       <Basis>{t("swIntelOps.ooBasis")}</Basis>
@@ -71,8 +74,9 @@ function Held() {
   const { t } = useLocale();
   const rows = heldList(c);
   return (
-    <section className={s.section} aria-labelledby="oo-held">
-      <h2 className={s.h2} id="oo-held">{t("swIntelOps.ooHeldTitle")}</h2>
+    <Card as="section" labelledBy="oo-held">
+      <SectionHeader level={2} id="oo-held"
+        title={t("swIntelOps.ooHeldTitle")} />
       <p className={s.muted}>{t("swIntelOps.ooHeldNote")}</p>
       <ul className={s.list}>
         {rows.map((m) => (
@@ -84,7 +88,7 @@ function Held() {
         {rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.cmnNoneYet")}</li>)}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -92,10 +96,11 @@ function Mine(p: { managerId: string }) {
   const c = useOps();
   const { t } = useLocale();
   return (
-    <section className={s.section} aria-labelledby="oo-mine">
-      <h2 className={s.h2} id="oo-mine">{t("swIntelOps.ooWithManager")}</h2>
+    <Card as="section" labelledBy="oo-mine">
+      <SectionHeader level={2} id="oo-mine"
+        title={t("swIntelOps.ooWithManager")} />
       <Shared c={c} managerId={p.managerId} employeeId={c.viewer.me} />
-    </section>
+    </Card>
   );
 }
 
@@ -179,8 +184,8 @@ function Brief(p: { id: string }) {
       lede={t("swIntelOps.ooBriefLede")}
       back={{ label: t("swIntelOps.ooTitle"),
         href: hrefOf("intel", "one-on-one") }}>
-      <section className={s.section} aria-labelledby="br-when">
-        <h2 className={s.h2} id="br-when">{t("swIntelOps.cmnDate")}</h2>
+      <Card as="section" labelledBy="br-when">
+        <SectionHeader level={2} id="br-when" title={t("swIntelOps.cmnDate")} />
         <div className={s.row}>
           <label className={s.field}><span>{t("swIntelOps.cmnDate")}</span>
             <input type="date" className={s.input} value={date}
@@ -195,11 +200,13 @@ function Brief(p: { id: string }) {
             {t("swIntelOps.ooSaveDate")}</button>
         </div>
         <ClashNotes warnings={warn} name={c.name} />
-      </section>
-      <section className={s.section} aria-labelledby="br-brief">
-        <h2 className={s.h2} id="br-brief">{t("swIntelOps.ooBriefHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="br-brief">
+        <SectionHeader level={2} id="br-brief"
+          title={t("swIntelOps.ooBriefHead")} />
         <ul className={s.list}>
-          <li className={s.card}><h3 className={s.groupTitle}>
+          <Card as="li" variant="flat" pad="md"
+  className={s.stack}><h3 className={s.groupTitle}>
             {t("swIntelOps.ooGoals")}</h3>
           <ul>{brief.goals.map((g) => (
             <li key={g.title}>{t("swIntelOps.ooGoalLine", { title: g.title,
@@ -209,8 +216,9 @@ function Brief(p: { id: string }) {
               status: k.status, days: String(k.daysSince) })}</li>))}
           {brief.goals.length + brief.krs.length === 0 && (
             <li className={s.muted}>{t("swIntelOps.ooNoGoals")}</li>)}</ul>
-          </li>
-          <li className={s.card}><h3 className={s.groupTitle}>
+          </Card>
+          <Card as="li" variant="flat" pad="md"
+  className={s.stack}><h3 className={s.groupTitle}>
             {t("swIntelOps.ooTasks")}</h3>
             <p className={s.meta}>{t("swIntelOps.ooTasksOpen",
               { n: String(brief.tasks.open) })}</p>
@@ -220,8 +228,9 @@ function Brief(p: { id: string }) {
             {brief.tasks.soon.map((k) => (
               <li key={k.title}>{t("swIntelOps.ooDueSoon",
                 { title: k.title, due: k.due })}</li>))}</ul>
-          </li>
-          <li className={s.card}><h3 className={s.groupTitle}>
+          </Card>
+          <Card as="li" variant="flat" pad="md"
+  className={s.stack}><h3 className={s.groupTitle}>
             {t("swIntelOps.ooLeave")}</h3>
           <p className={s.meta}>{[brief.leave.availableDays === null
             ? t("swIntelOps.ooLeaveNoBalance")
@@ -231,8 +240,9 @@ function Brief(p: { id: string }) {
             : t("swIntelOps.ooLeaveNext", { date: brief.leave.nextBooked }),
           brief.leave.waiting > 0 ? t("swIntelOps.ooLeaveWaiting",
             { n: String(brief.leave.waiting) }) : ""]
-            .filter((x) => x !== "").join(" ")}</p></li>
-          <li className={s.card}><h3 className={s.groupTitle}>
+            .filter((x) => x !== "").join(" ")}</p></Card>
+          <Card as="li" variant="flat" pad="md"
+  className={s.stack}><h3 className={s.groupTitle}>
             {t("swIntelOps.ooRecognition")}</h3>
           <ul>{brief.recognition.map((r) => (
             <li key={r.text}>{r.text} <span className={s.meta}>
@@ -240,8 +250,9 @@ function Brief(p: { id: string }) {
                 { from: r.from, on: r.on })}</span></li>))}
           {brief.recognition.length === 0 && (
             <li className={s.muted}>{t("swIntelOps.ooNoneRecorded")}</li>)}
-          </ul></li>
-          <li className={s.card}><h3 className={s.groupTitle}>
+          </ul></Card>
+          <Card as="li" variant="flat" pad="md"
+  className={s.stack}><h3 className={s.groupTitle}>
             {t("swIntelOps.ooLastMeeting")}</h3>
           {brief.lastMeeting === null ? (
             <p className={s.muted}>{t("swIntelOps.ooNoEarlier")}</p>) : (
@@ -251,17 +262,20 @@ function Brief(p: { id: string }) {
               <ul>{brief.lastMeeting.open.map((q) => (
                 <li key={q}>{t("swIntelOps.ooStillOpen",
                   { question: q })}</li>))}</ul>
-            </>)}</li>
+            </>)}</Card>
         </ul>
         <Basis>{t("swIntelOps.ooReadFrom",
           { list: brief.basis.join(", ") })}</Basis>
-      </section>
-      <section className={s.section} aria-labelledby="br-notes">
-        <h2 className={s.h2} id="br-notes">{t("swIntelOps.ooNotes")}</h2>
+      </Card>
+      <Card as="section" labelledBy="br-notes">
+        <SectionHeader level={2} id="br-notes"
+          title={t("swIntelOps.ooNotes")} />
         <p className={s.muted}>{t("swIntelOps.ooNotesNote")}</p>
         <ul className={s.list} aria-label={t("swIntelOps.ooNotesAria")}>
-          {notes.map((n) => <li key={`${String(n.seq)}${n.text}`}
-            className={s.card}>{n.text}</li>)}
+          {notes.map((n) => (
+            <Card as="li" variant="flat" pad="md"
+  className={s.stack}
+              key={`${String(n.seq)}${n.text}`}>{n.text}</Card>))}
           {notes.length === 0 && (
             <li className={s.muted}>{t("swIntelOps.cmnNoneYet")}</li>)}
         </ul>
@@ -277,10 +291,10 @@ function Brief(p: { id: string }) {
               setNote("");
             }}>{t("swIntelOps.ooSaveNote")}</button>
         </div>
-      </section>
-      <section className={s.section} aria-labelledby="br-shared">
-        <h2 className={s.h2} id="br-shared">
-          {t("swIntelOps.ooSharedWith", { name: c.name(p.id) })}</h2>
+      </Card>
+      <Card as="section" labelledBy="br-shared">
+        <SectionHeader level={2} id="br-shared"
+          title={t("swIntelOps.ooSharedWith", { name: c.name(p.id) })} />
         <Shared c={c} managerId={me} employeeId={p.id} />
         <div className={s.form}>
           <label className={s.field}>
@@ -314,7 +328,7 @@ function Brief(p: { id: string }) {
           onClick={() => act.log({ kind: "oo-held", meetingId: v.id },
             t("swIntelOps.ooMarkedHeld"))}>
           {t("swIntelOps.ooMarkHeld")}</button>
-      </section>
+      </Card>
     </Page>
   );
 }

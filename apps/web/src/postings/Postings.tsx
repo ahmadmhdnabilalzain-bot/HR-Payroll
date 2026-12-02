@@ -27,22 +27,19 @@ export function Postings() {
         back={{ label: t("postings.back"), href: hubHref() }} />
       {!mayAct(state) && <p className={s.note}>{t("postings.readOnly")}</p>}
       <Card as="section" labelledBy="pst-boards" pad="md">
-        <SectionHeader id="pst-boards" title={t("postings.boardsHead")} />
-        <div className={s.block}>
-          <ul className={s.explain}>
-            {BOARDS.map((bd) => <li key={bd.id}><strong>{bd.name[lang]}
-            </strong>. {t("postings.kindDemo")}</li>)}
-          </ul>
-          <p className={s.quiet}>{t("postings.buildRule")}</p>
-          <p className={s.quiet}>{t("postings.careerNote")}{" "}
-            <a className={s.link} href={careersHref()}>
-              {t("postings.careerLink")}</a></p>
-        </div>
+        <SectionHeader level={2} id="pst-boards"
+          title={t("postings.boardsHead")} />
+        <ul className={s.explain}>
+          {BOARDS.map((bd) => <li key={bd.id}><strong>{bd.name[lang]}
+          </strong>. {t("postings.kindDemo")}</li>)}
+        </ul>
+        <p className={s.quiet}>{t("postings.buildRule")}</p>
+        <p className={s.quiet}>{t("postings.careerNote")}{" "}
+          <a className={s.link} href={careersHref()}>
+            {t("postings.careerLink")}</a></p>
       </Card>
-      <Card pad="md">
-        {reqs.length === 0 ? <p className={s.quiet}>{t("postings.empty")}</p>
-          : <PostingRows reqs={reqs} />}
-      </Card>
+      {reqs.length === 0 ? <p className={s.quiet}>{t("postings.empty")}</p>
+        : <PostingRows reqs={reqs} />}
     </section>
   );
 }

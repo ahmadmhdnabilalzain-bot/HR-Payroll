@@ -14,17 +14,6 @@
   }
 }
 
-.section {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
 .muted {
   margin: 0;
   overflow-wrap: anywhere;
@@ -53,26 +42,6 @@
   list-style: none;
 }
 
-.stat {
-  display: grid;
-  gap: 2px;
-  min-inline-size: 140px;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.statN {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.statL {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
 
 .list {
   display: grid;

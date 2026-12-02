@@ -1,32 +1,21 @@
-/* P22 referral and agency ledger: the totals above the list. Tokens
- * only, logical properties, ink and grey. */
+/* P22 referral and agency ledger: the totals above the list, as stat
+ * tiles. Tokens only, logical properties. */
 .meta {
   display: grid;
   gap: var(--space-3);
 }
 
 .totals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  margin: 0;
-}
-
-.totals > div {
   display: grid;
-  gap: var(--space-1);
-}
-
-.totals dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.totals dd {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
   margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .terms {
@@ -45,4 +34,10 @@
 .person small {
   color: var(--color-text-muted);
   font-size: var(--text-xs);
+}
+
+/* The page loads its screen lazily: a centred line while it arrives. */
+.loading {
+  padding: var(--space-7) var(--page-pad);
+  color: var(--color-text-muted);
 }

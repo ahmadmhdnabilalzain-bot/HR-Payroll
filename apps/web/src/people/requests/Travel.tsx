@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import {
   ApprovalForm,
   FilterList,
@@ -36,6 +37,7 @@ export function Travel() {
         lede={t("swRequests.trLede")}
         rows={rows} rowKey={(r) => r.id}
         searchText={(r) => `${p.nameOf(r.employeeId)} ${r.title}`}
+        avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
         rowHref={(r) => hrefOf("people", "requests", "travel", r.id)}
         segments={[
           { id: "todo", label: t("swRequests.trSegToBook"),
@@ -109,6 +111,7 @@ export function Entitlements() {
       lede={p.data.requests.ticketBasis}
       rows={rows} rowKey={(r) => r.employeeId}
       searchText={(r) => r.name}
+      avatar={(r) => ({ id: r.employeeId, name: r.name })}
       segments={[
         { id: "soon", label: t("swRequests.trSegDueSoon"),
           match: (r) => r.status === "soon" },
@@ -203,22 +206,26 @@ export function TravelRecord(props: { id: string }) {
     tabs={[
       { id: "trip", label: t("swRequests.trColTrip"), render: () => (
         <div className={s.block}>
-          <KeyValues items={[
-            { label: t("swRequests.trColTraveller"),
-              value: <a className={s.link}
-              href={hrefOf("people", r.employeeId)}>
-              {p.nameOf(r.employeeId)}</a> },
-            { label: t("swRequests.trKvTo"),
-              value: countryName(r.homeCountry, p.lang) },
-            { label: t("swRequests.colCabin"), value: r.cabin },
-            { label: t("swRequests.colAssignedTo"),
-              value: p.nameOf(r.assignedTo) },
-            ...(r.note === "" ? [] : [{
-              label: t("swRequests.colNote"),
-              value: r.note }]),
-          ]} />
-          <a className={s.link} href={ENT}>
-            {t("swRequests.trSeeEntitlements")}</a>
+          <Card as="section" labelledBy="trip-title" pad="md">
+            <SectionHeader id="trip-title" level={3}
+              title={t("swRequests.trColTrip")} />
+            <KeyValues items={[
+              { label: t("swRequests.trColTraveller"),
+                value: <a className={s.link}
+                href={hrefOf("people", r.employeeId)}>
+                {p.nameOf(r.employeeId)}</a> },
+              { label: t("swRequests.trKvTo"),
+                value: countryName(r.homeCountry, p.lang) },
+              { label: t("swRequests.colCabin"), value: r.cabin },
+              { label: t("swRequests.colAssignedTo"),
+                value: p.nameOf(r.assignedTo) },
+              ...(r.note === "" ? [] : [{
+                label: t("swRequests.colNote"),
+                value: r.note }]),
+            ]} />
+            <a className={s.link} href={ENT}>
+              {t("swRequests.trSeeEntitlements")}</a>
+          </Card>
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),
         render: () => <History items={historyOf(p, r, t)} /> },

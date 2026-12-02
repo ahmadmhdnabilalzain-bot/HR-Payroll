@@ -195,9 +195,10 @@ export function CompensationScreen() {
                 { fils: x.pool }]) } }] })}
         actions={<>{primary}<SheetToggle on={false}
           onChange={setSheet} /></>} />
-      <Card as="section" pad="md" className={s.block}>
-        <SectionHeader level={3} title={t("swReports.cpPoolsCaption",
-          { step: money(m.step) })} />
+      <div className={s.wrap}>
+        <Card as="section" pad="md" labelledBy="cp-pools">
+        <SectionHeader level={3} id="cp-pools" title={t(
+          "swReports.cpPoolsCaption", { step: money(m.step) })} />
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.cpPools")}>
         <table className={s.pools}>
@@ -234,8 +235,9 @@ export function CompensationScreen() {
           </tbody>
         </table>
         </div>
+        </Card>
         <p className={s.basis}>{maskText(m.basis)}</p>
-      </Card>
+      </div>
       {hasNotes && (
       <Card as="section" pad="md" className={s.block}>
         <div className={s.notes}>

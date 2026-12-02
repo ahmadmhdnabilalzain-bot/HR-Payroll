@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
@@ -24,6 +25,7 @@ export function Changes() {
       lede={t("swRequests.chgLede")}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.field} ${p.nameOf(r.employeeId)}`}
+      avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
       rowHref={(r) => hrefOf("people", "requests", "changes", r.id)}
       segments={[
         { id: "todo", label: t("swRequests.segToDo"),
@@ -112,20 +114,24 @@ export function ChangeRecord(props: { id: string }) {
       { id: "change", label: t("swRequests.chgColChange"),
         render: () => (
         <div className={s.block}>
-          <KeyValues items={[
-            { label: t("swRequests.colPerson"),
-              value: <a className={s.link}
-              href={hrefOf("people", r.employeeId)}>
-              {p.nameOf(r.employeeId)}</a> },
-            { label: t("swRequests.chgKvOnFile"), value: r.current },
-            { label: t("swRequests.chgColNew"), value: r.proposed },
-            { label: t("swRequests.chgKvProof"), value: r.proof },
-            { label: t("swRequests.colAssignedTo"),
-              value: p.nameOf(r.assignedTo) },
-            ...(r.note === "" ? [] : [{
-              label: t("swRequests.colNote"),
-              value: r.note }]),
-          ]} />
+          <Card as="section" labelledBy="chg-title" pad="md">
+            <SectionHeader id="chg-title" level={3}
+              title={t("swRequests.chgColChange")} />
+            <KeyValues items={[
+              { label: t("swRequests.colPerson"),
+                value: <a className={s.link}
+                  href={hrefOf("people", r.employeeId)}>
+                  {p.nameOf(r.employeeId)}</a> },
+              { label: t("swRequests.chgKvOnFile"), value: r.current },
+              { label: t("swRequests.chgColNew"), value: r.proposed },
+              { label: t("swRequests.chgKvProof"), value: r.proof },
+              { label: t("swRequests.colAssignedTo"),
+                value: p.nameOf(r.assignedTo) },
+              ...(r.note === "" ? [] : [{
+                label: t("swRequests.colNote"),
+                value: r.note }]),
+            ]} />
+          </Card>
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),
         render: () => <History items={historyOf(p, r, t)} /> },

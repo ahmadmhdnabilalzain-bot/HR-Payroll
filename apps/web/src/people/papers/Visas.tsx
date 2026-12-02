@@ -3,6 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { visaRows, type VisaRow } from "./model";
 import { NotFound } from "./Outside";
 import s from "./papers.module.css";
@@ -18,31 +19,33 @@ export function Visas() {
   const { t } = useLocale();
   const rows = visaRows(p.data, p.state);
   return (
-    <FilterList title={t("swRequests.visaTitle")}
-      lede={t("swRequests.visaLede")}
-      rows={rows} rowKey={(v) => v.id}
-      searchText={(v) => `${v.kind} ${p.nameOf(v.employeeId)}`}
-      rowHref={(v) => hrefOf("people", "papers", "visas", v.id)}
-      segments={[
-        { id: "open", label: t("swRequests.visaSegOpen"), match: (v) =>
-          v.status !== "completed" },
-        { id: "done", label: t("swRequests.wordDone"), match: (v) =>
-          v.status === "completed" },
-        { id: "all", label: t("swRequests.segAll"), match: () => true },
-      ]}
-      columns={[
-        { key: "k", label: t("swRequests.visaColCase"), render: (v) => (
-          <Stack main={v.kind} sub={p.nameOf(v.employeeId)} />) },
-        { key: "e", label: t("swRequests.visaColExpires"), render: (v) =>
-          v.expiresOn === null ? "" : p.when(v.expiresOn) },
-        { key: "n", label: t("swRequests.visaColNext"), render: (v) =>
-          v.next === null ? t("swRequests.wordNone") : v.next.label },
-        { key: "s", label: t("swRequests.colStatus"), render: (v) => {
-          const [word, tone] = VISA_STATUS[v.status];
-          return <Status word={word} tone={tone} />;
-        } },
-      ]}
-      empty={t("swRequests.visaEmpty")} />
+    <Card pad="sm">
+      <FilterList title={t("swRequests.visaTitle")}
+        lede={t("swRequests.visaLede")}
+        rows={rows} rowKey={(v) => v.id}
+        searchText={(v) => `${v.kind} ${p.nameOf(v.employeeId)}`}
+        rowHref={(v) => hrefOf("people", "papers", "visas", v.id)}
+        segments={[
+          { id: "open", label: t("swRequests.visaSegOpen"), match: (v) =>
+            v.status !== "completed" },
+          { id: "done", label: t("swRequests.wordDone"), match: (v) =>
+            v.status === "completed" },
+          { id: "all", label: t("swRequests.segAll"), match: () => true },
+        ]}
+        columns={[
+          { key: "k", label: t("swRequests.visaColCase"), render: (v) => (
+            <Stack main={v.kind} sub={p.nameOf(v.employeeId)} />) },
+          { key: "e", label: t("swRequests.visaColExpires"), render: (v) =>
+            v.expiresOn === null ? "" : p.when(v.expiresOn) },
+          { key: "n", label: t("swRequests.visaColNext"), render: (v) =>
+            v.next === null ? t("swRequests.wordNone") : v.next.label },
+          { key: "s", label: t("swRequests.colStatus"), render: (v) => {
+            const [word, tone] = VISA_STATUS[v.status];
+            return <Status word={word} tone={tone} />;
+          } },
+        ]}
+        empty={t("swRequests.visaEmpty")} />
+    </Card>
   );
 }
 
@@ -92,7 +95,7 @@ export function VisaRecord(props: { id: string }) {
       actions={actions}
       tabs={[
         { id: "steps", label: t("swRequests.visaTabSteps"), render: () => (
-          <ol className={s.steps}>
+          <Card pad="md"><ol className={s.steps}>
             {v.stages.map((g) => (
               <li key={g.index}>
                 <span className={s.dot} aria-hidden="true"
@@ -102,7 +105,7 @@ export function VisaRecord(props: { id: string }) {
                 <span className={s.stepWhen}>{stageWhen(p, g, t)}</span>
               </li>
             ))}
-          </ol>) },
+          </ol></Card>) },
         { id: "details", label: t("swRequests.tabDetails"), render: () => (
           <div className={s.block}>
             <KeyValues items={[

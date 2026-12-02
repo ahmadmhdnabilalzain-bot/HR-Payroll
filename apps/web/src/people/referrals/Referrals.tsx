@@ -9,7 +9,10 @@ import { actorOf } from "../../setup/rules/actor";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
-import { FilterList, StatusPill, type StatusTone } from "../../ui/templates";
+import { StatTile, StatusChip } from "../../ui/kit";
+import { Clock, HandCoins, Wallet } from "../../ui/kit/icons";
+import type { KitTone } from "../../ui/kit/tone";
+import { FilterList, type StatusTone } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { outstandingExplain } from "./explain";
 import { useReferrals } from "./load";
@@ -17,6 +20,8 @@ import s from "./referrals.module.css";
 
 const TONE: Record<ReferralRow["stage"], StatusTone> = {
   payable: "ok", probation: "neutral", open: "neutral", closed: "neutral" };
+const KIT: Record<StatusTone, KitTone> = { ok: "positive", done: "positive",
+  warn: "attention", stop: "critical", neutral: "neutral" };
 
 /** P22: bonuses and fees owed for hires, and where each one stands. */
 export function Referrals() {
@@ -66,22 +71,20 @@ export function Referrals() {
       crumbs={[{ label: t("swPeopleRest.refCrumbPeople"), href: "#/people" }]}
       meta={(
         <div className={s.meta}>
-          <dl className={s.totals} aria-label={t("swPeopleRest.refTotalsAria")}>
-            <div>
-              <dt>{t("swPeopleRest.refOutstanding")}</dt>
-              <dd><Explainable explanation={outstandingExplain(rows)}>
+          <div className={s.totals} role="group"
+            aria-label={t("swPeopleRest.refTotalsAria")}>
+            <StatTile icon={HandCoins}
+              label={t("swPeopleRest.refOutstanding")}
+              value={<Explainable explanation={outstandingExplain(rows)}>
                 <Money value={sum.outstanding} size="md" tween={false} />
-              </Explainable></dd>
-            </div>
-            <div>
-              <dt>{t("swPeopleRest.refMarkedPayable")}</dt>
-              <dd><Money value={sum.marked} size="md" tween={false} /></dd>
-            </div>
-            <div>
-              <dt>{t("swPeopleRest.refNotYetPayable")}</dt>
-              <dd><Money value={sum.notYet} size="md" tween={false} /></dd>
-            </div>
-          </dl>
+              </Explainable>} />
+            <StatTile icon={Wallet} tone="positive"
+              label={t("swPeopleRest.refMarkedPayable")}
+              value={<Money value={sum.marked} size="md" tween={false} />} />
+            <StatTile icon={Clock} tone="info"
+              label={t("swPeopleRest.refNotYetPayable")}
+              value={<Money value={sum.notYet} size="md" tween={false} />} />
+          </div>
           <p className={s.terms}>{mask(REFERRAL_TERMS)}</p>
         </div>
       )}
@@ -114,7 +117,7 @@ export function Referrals() {
           const w = word(r);
           return (
             <span className={s.person}>
-              <StatusPill tone={w.tone}>{w.text}</StatusPill>
+              <StatusChip tone={KIT[w.tone]}>{w.text}</StatusChip>
               {w.sub !== "" && <small>{w.sub}</small>}
             </span>);
         } },

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useGranted } from "../../nav/useGranted";
 import { hrefOf } from "../../demo/route";
 import type { SafetyMark } from "../../demo/safety-state";
@@ -5,7 +6,18 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
+import { StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
+import type { Tone } from "../papers/words";
 import { dayText } from "../words";
+
+const CHIP: Record<Tone, KitTone> = { ok: "positive", warn: "attention",
+  info: "info", quiet: "neutral", danger: "critical" };
+
+/** A status: an icon, the word and a tint (never colour alone). */
+export function Chip(p: { tone: Tone; children: ReactNode }) {
+  return <StatusChip tone={CHIP[p.tone]}>{p.children}</StatusChip>;
+}
 
 export const safetyHref = (...rest: string[]): string =>
   hrefOf("people", "safety", ...rest);
