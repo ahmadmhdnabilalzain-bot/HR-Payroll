@@ -2,13 +2,15 @@
   padding: 0 var(--page-pad) var(--space-7);
 }
 
+/* The disclaimer is a kit Card (tinted info); this sets its width. */
 .disclaimer {
   margin: 0 0 var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  font-size: var(--text-md);
   max-inline-size: 72ch;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-md);
 }
 
 .who {
@@ -17,32 +19,17 @@
   font-size: var(--text-sm);
 }
 
-.h2 {
-  margin: 0 0 var(--space-3);
-  font-size: var(--text-lg);
+.block {
+  margin: 0 0 var(--space-5);
 }
 
 .counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-3);
-  margin: 0 0 var(--space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.count {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  font-size: var(--text-sm);
-}
-
-.num {
-  font-size: var(--text-xl);
 }
 
 .tap {
