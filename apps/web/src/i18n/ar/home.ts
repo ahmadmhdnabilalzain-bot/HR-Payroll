@@ -473,6 +473,10 @@ export const home: ArOf<typeof en> = {
   boardHrFixing: "الموارد البشرية تصحّح البيانات البنكية لـ{names} منذ " +
     "{date}. الخطوة التالية: تذكير الموارد البشرية.",
   boardHrFixingRow: "الموارد البشرية تصحّح: {name}، منذ {date}.",
+  boardNudge: "تذكير الموارد البشرية",
+  boardTeamAway: "غائب، يوم بدون أجر",
+  boardTeamNoRecord: "لا سجل اليوم",
+  boardNudged: "أُرسل تذكير إلى {name}، {role}: {what}",
   boardHrHandling: "الموارد البشرية تتابع {n}: {docs} مستندات تنتهي، " +
     "{gov} معاملات حكومية، {found} فحوص شذوذ",
   boardPaysLine: "الصرف في {date}، {when}",

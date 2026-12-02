@@ -613,6 +613,8 @@ export interface TeamTodayRow {
   name: string;
   title: string;
   status: DayStatus | "no-record";
+  /** Clock-in time (HH:MM) when present today, else null. */
+  clockTime: string | null;
   statusText: string;
 }
 
@@ -627,8 +629,10 @@ export function teamToday(c: DemoCompany, managerId: string)
       : day.status === "present" ? `At work since ` +
         (day.clockIn ?? "").slice(11, 16)
       : day.status === "leave" ? "On leave" : "Away, unpaid day";
+    const clockTime = day?.status === "present"
+      ? (day.clockIn ?? "").slice(11, 16) : null;
     return { employeeId: p.employeeId, name: p.name, title: p.title,
-      status, statusText: text };
+      status, clockTime, statusText: text };
   });
 }
 

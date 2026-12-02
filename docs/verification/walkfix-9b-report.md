@@ -1,0 +1,31 @@
+STATUS: IN PROGRESS (1 of 7)
+
+# WALKFIX-9b: Arabic on Home, Checks and sign-in
+
+Branch: claude/walkfix-9b-arabic (from claude/walkfix-9-arabic, 38309b5).
+
+## Step 1: Home boards (done)
+
+| File | Change |
+|---|---|
+| home/board/HomeBoard.tsx | reads useLocale; titles via t(K.boardCompanyTitle), t(K.boardTeamTitle) |
+| home/board/words.ts | English `B` constant removed; K.nudge, K.nudged, K.hrFixingRow, K.teamAway, K.teamNoRecord |
+| home/IssueRow.tsx | nudge, nudged, hrFixingRow via t(K.*); fill import removed |
+| i18n/en|ar/home.ts | boardNudge, boardNudged, boardTeamAway, boardTeamNoRecord |
+| home/inbox/team-today.ts | statusLine(): status line keyed for rows the clock does not decide (English text unchanged) |
+| packages/demo-data/src/wp10.ts | TeamTodayRow gets clockTime (HH:MM or null); seed statusText kept |
+
+Board words and tiles already read K.* through tr(); the board stayed English
+only where the components used B.* constants and the seed's English status line.
+
+## Checks (step 1)
+
+| Check | Exit |
+|---|---|
+| pnpm install --frozen-lockfile | 0 |
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 ("line length ok (max 80)") |
+| apps/web vitest: home-board, home-inbox, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n (7 files, 75 tests) | 0 |
+| apps/web vitest: tenant-words-follow (4 tests) | 0 |
+| packages/demo-data vitest: wp10 (15 tests) | 0 |

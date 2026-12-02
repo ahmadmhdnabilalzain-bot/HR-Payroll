@@ -163,20 +163,12 @@ export const K = {
   readyToRate: "home.boardReadyToRate",
   noReviewsDue: "home.boardNoReviewsDue",
   myReviewWorst: "home.boardMyReviewWorst",
+  nudge: "home.boardNudge",
+  nudged: "home.boardNudged",
+  hrFixingRow: "home.boardHrFixingRow",
+  teamAway: "home.boardTeamAway",
+  teamNoRecord: "home.boardTeamNoRecord",
 } as const satisfies Record<string, MessageKey>;
-
-/**
- * The two titles HomeBoard.tsx passes (as keys, which Board looks up),
- * and three English strings IssueRow.tsx still reads. Move the last
- * three to K when IssueRow.tsx is in scope.
- */
-export const B = {
-  companyTitle: "home.boardCompanyTitle" as MessageKey,
-  teamBoardTitle: "home.boardTeamTitle" as MessageKey,
-  nudge: "Nudge HR",
-  nudged: "Nudge sent to {name}, {role}: {what}",
-  hrFixingRow: "HR is fixing: {name}, since {date}.",
-};
 
 export const STATUS_KEY: Record<TileStatus, MessageKey> = {
   action: "home.boardStatusAction",

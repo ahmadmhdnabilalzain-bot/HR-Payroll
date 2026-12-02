@@ -428,6 +428,10 @@ export const home = {
   boardHrFixing: "HR is fixing bank details for {names}, since {date}. " +
     "Next step: nudge HR.",
   boardHrFixingRow: "HR is fixing: {name}, since {date}.",
+  boardNudge: "Nudge HR",
+  boardTeamAway: "Away, unpaid day",
+  boardTeamNoRecord: "No record today",
+  boardNudged: "Nudge sent to {name}, {role}: {what}",
   boardHrHandling: "HR is handling {n}: {docs} documents expiring, {gov} " +
     "government cases, {found} anomaly checks",
   boardPaysLine: "Pays {date}, {when}",

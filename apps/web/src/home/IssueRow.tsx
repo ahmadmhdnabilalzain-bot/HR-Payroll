@@ -7,7 +7,7 @@ import { useDemo, type Resolution } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { B, fill } from "./board/words";
+import { K } from "./board/words";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { isBlocking } from "../demo/derive";
@@ -100,7 +100,7 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
   const hrFixing = state.role === "gm" && i.employeeId !== null &&
     i.kind === "issue";
   const hr = data.employee(data.people.personas().hrId);
-  const nudge = (): void => toast.show(fill(B.nudged,
+  const nudge = (): void => toast.show(t(K.nudged,
     { name: hr.name[lang], role: hr.role[lang], what: i.title[lang] }));
   return (
     <li className={s.item} data-key={i.id} ref={row} tabIndex={-1}
@@ -119,7 +119,7 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
         </p>
         <p className={s.reason}>{mask(i.reason[lang])}</p>
         {hrFixing && (
-          <p className={s.reason}>{fill(B.hrFixingRow, { name:
+          <p className={s.reason}>{t(K.hrFixingRow, { name:
             hr.name[lang], date: formatDayMonth(data.payCalendar().asOf,
             lang) })}</p>
         )}
@@ -131,7 +131,7 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
       {hrFixing && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={nudge}>{B.nudge}</button>
+            onClick={nudge}>{t(K.nudge)}</button>
         </div>
       )}
       {canAct && !editing && !flying && (

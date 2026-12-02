@@ -8,7 +8,8 @@ import {
   managerBoard,
   needsToday,
 } from "./tiles";
-import { B } from "./words";
+import { K } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
 
 /**
  * The role's priority board on Home. HR: every daily job, with the
@@ -18,9 +19,12 @@ import { B } from "./words";
  * board read-only, for someone who watches the whole status.
  */
 export function HomeBoard(p: { variant?: "company" }) {
+  // The board's words follow the chosen language: the locale hook
+  // re-renders the board when the language changes.
+  const { t } = useLocale();
   const { data, state } = useDemo();
   if (p.variant === "company") {
-    return <Board id="company-board" title={B.companyTitle}
+    return <Board id="company-board" title={t(K.boardCompanyTitle)}
       tiles={companyBoard(data, state)}
       handling={hrHandling(data, state)} />;
   }
@@ -34,7 +38,7 @@ export function HomeBoard(p: { variant?: "company" }) {
       handling={hrHandling(data, state)} />;
   }
   if (state.role === "manager") {
-    return <Board id="team-board" title={B.teamBoardTitle}
+    return <Board id="team-board" title={t(K.boardTeamTitle)}
       tiles={managerBoard(data, state)} />;
   }
   return null;
