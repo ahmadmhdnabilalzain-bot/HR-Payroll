@@ -69,7 +69,7 @@ function Act(p: { c: Contracts; id: string }) {
       <div className={s.actions}>
         <DeclineControl label={say("step.decline")}
           title={say("step.declineTitle")} submitLabel={say("step.decline")}
-          className={b.btn}
+          className={`${b.btn}`}
           onDecline={(why) => { c.act({ type: "con-decline", id: p.id,
             reason: why, by: c.me, on: c.today });
           toast.show(say("step.declinedDone")); }} />

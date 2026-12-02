@@ -116,7 +116,8 @@ describe("corrections, bonus, loans and fines in the next run", () => {
   it("a declined or withdrawn request changes nothing", () => {
     let s = send(INITIAL, "correction", payable[1]!, 5000n, null);
     s = reduce(as(s, "gm"), { type: "decide", id:
-      s.payRequests[0]!.approvalId, verdict: "decline" });
+      s.payRequests[0]!.approvalId, verdict: "decline",
+      reason: "Not in the plan" });
     expect(itemsOf(s)).toEqual([]);
     s = send(INITIAL, "correction", payable[1]!, 5000n, null);
     s = reduce(s, { type: "pay-withdraw", id: s.payRequests[0]!.id });
@@ -167,7 +168,8 @@ describe("corrections, bonus, loans and fines in the next run", () => {
   it("a recovered fine is taken as a violation deduction, capped", () => {
     const f = fx.ctx.fines[0]!;
     const s = reduce(INITIAL, { type: "fine-decide", id: f.id,
-      decision: { choice: "recover", by: id("hr"), on: "2026-10-27" } });
+      decision: { choice: "recover", reason: "Driver accepted it",
+        by: id("hr"), on: "2026-10-27" } });
     const n = fx.nextRun(itemsOf(s));
     const p = n.people.find((q) => q.employeeId === f.employeeId)!;
     const line = p.lines[0]!;
@@ -254,7 +256,8 @@ describe("a request reaches the General manager", () => {
     expect(auditFor({ type: "pay-withdraw", id: sent.payRequests[0]!.id },
       sent, d)!.action).toBe("pay.request-withdrawn");
     expect(auditFor({ type: "fine-decide", id: "f", decision: {
-      choice: "recover", by: id("hr"), on: "2026-10-27" } }, hr, d)!
+      choice: "recover", reason: "Driver accepted it", by: id("hr"),
+      on: "2026-10-27" } }, hr, d)!
       .action).toBe("pay.fine-decided");
   });
 

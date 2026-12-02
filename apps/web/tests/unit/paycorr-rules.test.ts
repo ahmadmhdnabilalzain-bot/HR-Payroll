@@ -131,14 +131,15 @@ describe("pay corrections: the reducer", () => {
     expect(only(void1).status).toBe("void");
     expect(void1.auditAdded.at(-1)?.action).toBe("pay-correction.voided");
     expect(go(asGm(void1), { type: "pc-decline", id: "pcorr-1", by: gm,
-      on })).toEqual(asGm(void1));
+      on, reason: "Wrong rate" })).toEqual(asGm(void1));
     const no = go(asGm(s), { type: "pc-decline", id: "pcorr-1", by: gm,
-      on });
+      on, reason: "Wrong rate" });
     expect(only(no).status).toBe("declined");
     expect(no.auditAdded.at(-1)?.action).toBe("pay-correction.declined");
     // The employee seat does neither.
     expect(go({ ...s, role: "employee" }, { type: "pc-decline",
-      id: "pcorr-1", by: p1!, on })).toEqual({ ...s, role: "employee" });
+      id: "pcorr-1", by: p1!, on, reason: "Wrong rate" }))
+      .toEqual({ ...s, role: "employee" });
   });
 
   it("changes nothing of the run, its figures or its file", () => {

@@ -1,3 +1,4 @@
+import { isDeclineReason } from "../demo/decline-reason";
 import type { MessageKey, Vars } from "../i18n/t";
 import {
   canAddCert, canAssignAny, canAssignCompany, canDecide, canManage,

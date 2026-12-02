@@ -53,7 +53,8 @@ describe("one approvals source with each role's decide rights", () => {
   it("deciding crew overtime from Home is the Time page's decision", () => {
     const d = src.at({});
     const crew = d.crewApprovals()[0]!;
-    const s1 = reduce(as("gm"), decideAction(d, "gm", crew, "approve"));
+    const s1 = reduce(as("gm"), decideAction(d, "gm", crew,
+      { verdict: "approve" }));
     expect(s1.timeDecided[crew.id]?.verdict).toBe("accept");
     expect(kinds(s1)).toEqual(["expense"]);
     const s2 = reduce(s1, undoAction(crew));

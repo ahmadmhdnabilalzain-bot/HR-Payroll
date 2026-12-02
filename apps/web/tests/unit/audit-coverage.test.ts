@@ -165,7 +165,8 @@ describe("the lines that were missing", () => {
 
   it("a traffic fine decision says recover or company pays", () => {
     const a = run(as("hr"), { type: "fine-decide", id: "fine-1",
-      decision: { choice: "recover", by: hr, on: "2026-10-27" } });
+      decision: { choice: "recover", reason: "Driver accepted it", by: hr,
+        on: "2026-10-27" } });
     expect(last(a)).toMatch(/^Fatima Al Ketbi chose to recover/);
     const b = run(as("hr"), { type: "fine-decide", id: "fine-1",
       decision: { choice: "bank", by: hr, on: "2026-10-27" } });

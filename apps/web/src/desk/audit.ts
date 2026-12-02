@@ -1,7 +1,7 @@
 import type { AuditAddition } from "../demo/audit-state";
 import type { Make } from "../kernel/define";
 import type { DemoState } from "../demo/state";
-import type { DeskAction, DeskEntry } from "./log";
+import { isDeclineEntry, type DeskAction, type DeskEntry } from "./log";
 import { pageById } from "./pages";
 
 /**
@@ -28,5 +28,6 @@ export function deskAudit(a: DeskAction, s: DemoState, make: Make,
   return a.type === "desk-unlog"
     ? make("people.desk-step-undone", "people", subject,
       `${who} took back a step on ${page.title}: ${verb}.`)
-    : make("people.desk-step", "people", subject, `${who} ${verb}.`);
+    : make("people.desk-step", "people", subject, `${who} ${verb}.` +
+      (isDeclineEntry(e) ? " A reason was given." : ""));
 }

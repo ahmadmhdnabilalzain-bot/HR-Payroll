@@ -1,13 +1,34 @@
 import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
+import { buildDemoSource } from "../../src/demo/data/adapter";
+import { runApprovalId } from "../../src/demo/derive";
+import { AGENT_MONTH } from "../../src/commissions/source";
+import { buildVariableSource } from "../../src/pay/variable/source";
+import { financeHolder } from "../../src/payrun/flow/view";
 import { sampleIban } from "../../src/demo/data/governance";
 import type { PayAcct } from "../../src/payables/model";
 import { splitEvenly } from "../../src/budgets/calc";
 import { DEFAULT_SETTINGS } from "../../src/budgets/model";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { personFor } from "../../src/demo/time-off";
+import type { Draft } from "../../src/docread/docread-state";
 import { COMPOFF_INITIAL } from "../../src/compoff/state";
 import type { PartRequest } from "../../src/partleave/state";
+import {
+  bulkRunWaiting,
+  contractSent,
+  GM as WALK_GM,
+  HR as WALK_HR,
+  payPropWaiting,
+  proQuoted,
+  proSignedByHr,
+  PROBE_DAY,
+  residencyPending,
+  sickStatement,
+  suspensionOpen,
+  verifyReady,
+  warnDraft,
+} from "./decline-probe-setup";
 
 const LEAVE_HR = personFor(buildDemoData(), "hr");
 const LEAVE_EMP = personFor(buildDemoData(), "employee");
@@ -70,6 +91,23 @@ const paySupplierBill = (): Action[] => [
   on: PAY_DAY },
   { type: "pay-bill-submit", id: "bill-1", by: PAY_MAKER, dupReason: "" },
 ];
+
+
+// Pay-side probe setup (walkfix 14): one demo source and the people the
+// pay declines are made by. Read-only; each probe builds its own state.
+const PAYDEC_D = buildDemoSource().at({});
+const PAYDEC_KNOWN = PAYDEC_D.employees().map((e) => e.id);
+const PAYDEC_P1 = PAYDEC_KNOWN[0]!;
+const PAYDEC_EMP = personFor(PAYDEC_D, "employee");
+const PAYDEC_HR = personFor(PAYDEC_D, "hr");
+const PAYDEC_GM = personFor(PAYDEC_D, "gm");
+const PAYDEC_FIN = financeHolder(PAYDEC_D);
+const PAYDEC_RUN = runApprovalId(PAYDEC_D)!;
+const PAYDEC_ON = "2026-10-27T10:05:00+04:00";
+const PAYDEC_STAMP = { by: PAYDEC_HR, role: "hr" as const, on: "2026-10-27" };
+const PAYDEC_AS_HR: DemoState = { ...INITIAL, role: "hr", meId: null,
+  seatGrants: [] };
+const PAYDEC_FINE_ID = "fine-1";
 
 export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   // The generic decision (an approval, a claim or a request in any
@@ -157,7 +195,7 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
       { type: "bud-new", year: 2027, by: PAY_MAKER, on: PAY_DAY },
       { type: "bud-cc-save", id: "bud-1", cc: "Finance", by: PAY_MAKER,
         rows: [{ account: "6120", months: [...splitEvenly(1_200_000)] }] },
-      { type: "bud-submit", id: "bud-1", by: PAY_MAKER })), role: "gm" }),
+      { type: "bud-submit", id: "bud-1", by: PAY_MAKER }), role: "gm" }),
     decline: (reason) => ({ type: "bud-decide", id: "bud-1",
       verdict: "decline", by: PAY_CHECKER, on: PAY_DAY, reason }),
   },
@@ -197,6 +235,179 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
       ...COMPOFF_INITIAL.compOff, requests: [WAITING_COMP_OFF] } }),
     decline: (reason) => ({ type: "co-decline", id: "CO-0001",
       by: LEAVE_HR, on: LEAVE_ON, reason }),
+  },
+  // Pay side (walkfix 14). Each start() is one pending item; each
+  // decline is the action the screen dispatches, with the reason given.
+  "bonus-decide": {
+    start: () => {
+      const v = buildVariableSource();
+      const created = reduce(INITIAL, { type: "bonus-new", draft: {
+        planId: v.bonus.id, label: v.bonus.label, scope: "all",
+        ids: v.bonus.rows.map((r) => r.employeeId), created: PAYDEC_STAMP,
+        totals: { count: v.bonus.rows.length,
+          gross: v.totalsOf(v.bonus.rows.map((r) => r.employeeId)).gross,
+          net: v.totalsOf(v.bonus.rows.map((r) => r.employeeId)).net } } });
+      return reduce(created, { type: "bonus-send", id: "bonus-run-1",
+        stamp: PAYDEC_STAMP });
+    },
+    decline: (reason) => ({ type: "bonus-decide", id: "bonus-run-1",
+      decision: { ...PAYDEC_STAMP, role: "gm", verdict: "declined", reason } }),
+  },
+  "commission-decide": {
+    start: () => {
+      const v = buildVariableSource();
+      return reduce(INITIAL, { type: "commission-prepare",
+        month: v.commission.month, prepared: PAYDEC_STAMP,
+        totals: { count: v.commissionTotals.count,
+          commission: v.commissionTotals.commission,
+          net: v.commissionTotals.net } });
+    },
+    decline: (reason) => ({ type: "commission-decide",
+      month: buildVariableSource().commission.month,
+      decision: { ...PAYDEC_STAMP, role: "gm", verdict: "declined", reason } }),
+  },
+  "agentcom-decide": {
+    start: () => reduce(INITIAL, { type: "agentcom-prepare",
+      month: AGENT_MONTH, prepared: PAYDEC_STAMP }),
+    decline: (reason) => ({ type: "agentcom-decide", month: AGENT_MONTH,
+      decision: { ...PAYDEC_STAMP, role: "gm", verdict: "declined", reason } }),
+  },
+  // "recover" declines the company paying the fine; "bank" is the approve
+  // and takes no reason.
+  "fine-decide": {
+    start: () => INITIAL,
+    decline: (reason) => ({ type: "fine-decide", id: PAYDEC_FINE_ID,
+      decision: { choice: "recover", reason, by: PAYDEC_HR, on: PAYDEC_ON } }),
+  },
+  "pc-decline": {
+    start: () => {
+      const s = reduce(PAYDEC_AS_HR, { type: "pc-create", run: PAYDEC_RUN,
+        chain: "hr-finance-gm", by: PAYDEC_HR, on: PAYDEC_ON,
+        reason: "Overtime at the wrong rate",
+        lines: [{ employee: PAYDEC_P1, kind: "overtime", dir: "owed-to-person",
+          fils: 12000, onFile: false, note: "" }], signedOff: true,
+        fileOut: false, known: PAYDEC_KNOWN });
+      return { ...s, role: "gm", meId: null, seatGrants: [] };
+    },
+    decline: (reason) => ({ type: "pc-decline", id: "pcorr-1", by: PAYDEC_GM,
+      on: PAYDEC_ON, reason }),
+  },
+  "op-decline": {
+    start: () => {
+      const saved = reduce(PAYDEC_AS_HR, { type: "op-save", id: "", by: PAYDEC_HR,
+        on: PAYDEC_ON, input: { type: "bonus", payee: PAYDEC_P1, amount: 1_500_000,
+          note: "Q3 delivery bonus", runMonth: null, line: null,
+          rect: null } });
+      const sent = reduce(saved, { type: "op-send", id: "OP-0001",
+        by: PAYDEC_HR, on: PAYDEC_ON });
+      return { ...sent, role: "employee", meId: PAYDEC_FIN,
+        seatGrants: ["finance_officer"] };
+    },
+    decline: (reason) => ({ type: "op-decline", id: "OP-0001", by: PAYDEC_FIN,
+      on: PAYDEC_ON, reason }),
+  },
+  "lr-decline": {
+    start: () => {
+      const sent = reduce({ ...INITIAL, role: "employee", meId: null,
+        seatGrants: [] }, { type: "lr-send", input: { employeeId: PAYDEC_EMP,
+          amount: 1_000_000, months: 4, reason: "Car repair" },
+        accrued: 4_000_000, openLoan: false, nextRun: "2026-11",
+        by: PAYDEC_EMP, on: PAYDEC_ON });
+      return { ...sent, role: "hr", meId: null, seatGrants: [] };
+    },
+    decline: (reason) => ({ type: "lr-decline", id: "LR-0001", by: PAYDEC_HR,
+      on: PAYDEC_ON, reason }),
+  },
+  // Walk fix 14: the one-click declines that now give a reason.
+  "pro-decide": {
+    start: proQuoted,
+    decline: (reason) => ({ type: "pro-decide", decision: { quoteId:
+      proQuoted().proQuotes[0]!.id, outcome: "declined", by: WALK_HR,
+      role: "hr", on: PROBE_DAY, reason } }),
+  },
+  "pro-fin-decide": {
+    start: proSignedByHr,
+    decline: (reason) => ({ type: "pro-fin-decide", decision: { quoteId:
+      proSignedByHr().proQuotes[0]!.id, outcome: "declined", by: WALK_GM,
+      role: "gm", on: PROBE_DAY, reason } }),
+  },
+  "payprop-decide": {
+    start: () => payPropWaiting().s,
+    decline: (reason) => ({ type: "payprop-decide", key: payPropWaiting()
+      .key, verdict: "declined", reason, stamp: { by: WALK_GM, role: "gm",
+      on: PROBE_DAY } }),
+  },
+  "verify-decide": {
+    start: () => verifyReady().s,
+    decline: (reason) => ({ type: "verify-decide", caseId: verifyReady().id,
+      verdict: "held", reason, st: { by: WALK_HR, role: "hr",
+      on: PROBE_DAY } }),
+  },
+  "res-decline": {
+    start: residencyPending,
+    decline: (reason) => ({ type: "res-decline", by: WALK_GM,
+      on: PROBE_DAY, reason }),
+  },
+  "warn-decline": {
+    start: () => warnDraft().s,
+    decline: (reason) => ({ type: "warn-decline", draft: warnDraft().draft,
+      reason }),
+  },
+  "warn-sick-decide": {
+    start: () => sickStatement().s,
+    decline: (reason) => ({ type: "warn-sick-decide", id: sickStatement()
+      .id, unpaid: false, days: [], note: reason, on: PROBE_DAY,
+      by: WALK_HR }),
+  },
+  "susp-decline": {
+    start: suspensionOpen,
+    decline: (reason) => ({ type: "susp-decline", id: "susp-1", reason,
+      on: PROBE_DAY, by: WALK_GM }),
+  },
+  "con-decline": {
+    start: contractSent,
+    decline: (reason) => ({ type: "con-decline", id: "con-11", reason,
+      by: WALK_HR, on: PROBE_DAY }),
+  },
+  "bx-run-decline": {
+    start: bulkRunWaiting,
+    decline: (reason) => ({ type: "bx-run-decline", id: "RS-0001",
+      by: WALK_GM, on: PROBE_DAY, reason }),
+  },
+  // Selling: quotes and sales invoices (sales).
+  "sal-quote-decide": {
+    start: () => after({ type: "sal-quote-save", by: PAY_MAKER,
+      on: PAY_DAY, doc: { id: "", customerId: "cust-s1", date: PAY_DAY,
+        lines: [{ description: "Work", qty: 2, unitPrice: 100_000,
+          taxCode: "SR" }] } },
+    { type: "sal-quote-send", id: "quote-1", by: PAY_MAKER, on: PAY_DAY }),
+    decline: (reason) => ({ type: "sal-quote-decide", id: "quote-1",
+      verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
+  },
+  "sal-inv-decide": {
+    start: () => ({ ...after({ type: "sal-inv-save", by: PAY_MAKER,
+      on: PAY_DAY, doc: { id: "", customerId: "cust-s1", date: PAY_DAY,
+        lines: [{ description: "Work", qty: 2, unitPrice: 100_000,
+          taxCode: "SR" }] } },
+    { type: "sal-inv-submit", id: "inv-1", by: PAY_MAKER, dupReason: "" }),
+    role: "gm" }),
+    decline: (reason) => ({ type: "sal-inv-decide", id: "inv-1",
+      verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
+  },
+  // Customers: a quotation signed off by a sales manager (crm).
+  "crm-quote-decide": {
+    start: () => after({ type: "crm-opp-save", by: PAY_MAKER, on: PAY_DAY,
+      opp: { id: "", name: "Cafe cards", companyId: null, contactId: null,
+        offerType: "card", value: 500_000, closeBy: "2026-12-01",
+        values: {}, note: "", termMonths: null } },
+    { type: "crm-quote-save", by: PAY_MAKER, on: PAY_DAY, quote: { id: "",
+      oppId: "opp-0001", validUntil: "", note: "", lines: [{
+        offerType: "card", description: "Card set-up", qtyMilli: 1000,
+        unit: 100_000, discountBp: 0 }] } },
+    { type: "crm-quote-submit", id: "quote-0001", by: PAY_MAKER,
+      on: PAY_DAY }),
+    decline: (reason) => ({ type: "crm-quote-decide", id: "quote-0001",
+      verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
 };
 
