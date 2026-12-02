@@ -69,7 +69,11 @@ function stateOf(log: readonly OpsEvent[], capId: string): Last {
 }
 
 /** The last word on one capability, as the list reads it. */
-interface Last { state: RiskState; taskId: string | null; reason: string | null }
+interface Last {
+  state: RiskState;
+  taskId: string | null;
+  reason: string | null;
+}
 
 /** Everyone's open work, to pick the lighter successor. */
 const load = (c: Ctx, id: string): number => c.tasks.filter((t) =>
