@@ -1,6 +1,7 @@
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Actions } from "./Actions";
@@ -30,10 +31,10 @@ export function Detail(p: { id: string }) {
   return (
     <div className={tp.page}>
       <PageHead title={row.s.name} crumbs={crumbs} lede={f.report(row)}
-        badge={<span className={s.status}>{say(`status.${row.status}`)}
-        </span>}
+        badge={<StatusChip tone={row.status === "active" ? "positive"
+          : "neutral"}>{say(`status.${row.status}`)}</StatusChip>}
         actions={<Actions row={row} sched={sched} />} />
-      <section className={s.card}>
+      <Card as="section" container>
         <p className={s.note}>{f.freq(row.s)}. {say("col.next")}: {
           row.next === null ? say("next.paused") : f.when(row.next)}.</p>
         <p className={s.note}>{say("col.recipients")}: {
@@ -41,14 +42,14 @@ export function Detail(p: { id: string }) {
           say(`fmt.${row.s.format}`)}. {say("col.owner")}: {
           f.owner(row.s.ownerId)}. {say("detail.created", { date:
           formatDate(row.s.createdOn, f.lang) })}.</p>
-        <h2 className={s.h2}>{say("detail.runs")}</h2>
+        <SectionHeader level={2} title={say("detail.runs")} />
         {runs.length > 0 && (
           <p className={s.note}>
             <Explainable explanation={runsExplain(f.lang, row.s.id,
               row.s.name, runs, f.freq(row.s))}>
               {say("runs.cell", { queued: row.queued,
                 failed: row.failed })}</Explainable></p>)}
-      </section>
+      </Card>
       <RunTable runs={runs} />
     </div>
   );
