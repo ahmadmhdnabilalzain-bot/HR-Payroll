@@ -60,18 +60,33 @@ export function LearnNav() {
 }
 
 export interface Fig { label: string; value: string | number;
-  explain?: Explanation | undefined }
+  explain?: Explanation | undefined;
+  /** The page that holds the people or rows the figure counts. */
+  href?: string | undefined }
 
-/** A row of figures, each opening its working in the explain drawer. */
+/**
+ * A row of figures. A figure with `href` opens the page behind it (the
+ * whole figure is the link); a figure with `explain` opens its working
+ * in the explain drawer. A figure with neither only informs.
+ */
 export function Strip(p: { items: readonly Fig[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map((f) => (
         <Card as="li" key={f.label} variant="flat" pad="sm">
-          <Explainable explanation={f.explain}>
-            <span className={`${s.statValue} tabular`}>{f.value}</span>
-          </Explainable>
-          <span className={s.statLabel}>{f.label}</span>
+          {f.href !== undefined ? (
+            <a className={s.figLink} href={f.href}>
+              <span className={`${s.statValue} tabular`}>{f.value}</span>
+              <span className={s.statLabel}>{f.label}</span>
+            </a>
+          ) : (
+            <>
+              <Explainable explanation={f.explain}>
+                <span className={`${s.statValue} tabular`}>{f.value}</span>
+              </Explainable>
+              <span className={s.statLabel}>{f.label}</span>
+            </>
+          )}
         </Card>))}
     </ul>
   );

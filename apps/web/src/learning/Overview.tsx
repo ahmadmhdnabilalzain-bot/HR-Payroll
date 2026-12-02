@@ -37,7 +37,8 @@ export function Overview() {
           {t("learning.assign")}</a>) : undefined} />
       <LearnNav />
       <Strip items={[
-        { label: t("learning.fig_people"), value: ids.size },
+        { label: t("learning.fig_people"), value: ids.size,
+          href: lhref("reports") },
         { label: t("learning.fig_total"), value: x.total,
           explain: enrolFigure(c, "total", rows) },
         { label: t("learning.fig_rate"), value: `${String(x.rate)}%`,

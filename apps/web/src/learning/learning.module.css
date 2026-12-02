@@ -63,6 +63,26 @@
   display: block;
 }
 
+/* A figure that opens its page (Fig.href): the whole figure is the link. */
+.figLink {
+  display: block;
+  min-block-size: 44px;
+  border-radius: var(--radius-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+.figLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .figLink:hover .statLabel {
+    text-decoration: underline;
+  }
+}
+
 .statValue {
   font-size: var(--text-3xl);
   font-weight: 500;
