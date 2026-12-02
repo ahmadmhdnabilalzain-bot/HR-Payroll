@@ -30,12 +30,21 @@ const roleAs = async (page: Page, name: string | RegExp): Promise<void> => {
 const clock = (page: Page) => page.getByRole("button",
   { name: "Log arrival", exact: true }).first();
 
-/** First use: the notice, agree, then the sheet is open. */
+/**
+ * First use: the notice (a dialog headed "Before you log attendance", with
+ * its lead sentence), then continue with the photo (the default capture
+ * mode is photo and location), so the sheet is open.
+ */
 async function clockIn(page: Page): Promise<void> {
   await clock(page).click();
   const notice = page.getByRole("dialog");
-  await expect(notice.getByText(/Provisional wording/)).toBeVisible();
-  await notice.getByRole("button", { name: "Agree and continue" }).click();
+  await expect(notice.getByRole("heading",
+    { name: "Before you log attendance", exact: true })).toBeVisible();
+  await expect(notice.getByText(
+    "Logging arrival records the time, and your location is read once.",
+    { exact: true })).toBeVisible();
+  await notice.getByRole("button",
+    { name: "Continue with the photo", exact: true }).click();
 }
 
 const takePhoto = (sheet: Locator) => sheet
