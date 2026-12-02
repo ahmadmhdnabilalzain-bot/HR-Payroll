@@ -1,4 +1,3 @@
-import { Labelled } from "../Labelled";
 import { useId, type ReactNode } from "react";
 import type { PdfDoc } from "../../pdf";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -18,15 +17,19 @@ import { Card, SectionHeader, StatTile } from "../../ui/kit";
  * says on the page, and on the printout, that it is not an authority
  * filing. Read only: nothing here can be changed.
  */
+/**
+ * One named region. The card is the only landmark and is named by its
+ * own heading; a second wrapper with the same name would be a duplicate
+ * landmark (axe landmark-unique).
+ */
 function Section(p: { title: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Labelled label={p.title}>
-      <Card as="section" pad="md" labelledBy={id} className={s.card}
-        informational>
+    <Card as="section" pad="md" labelledBy={id} className={s.card}
+      informational>
       <SectionHeader level={2} id={id} title={p.title} />
       <div className={s.cardBody}>{p.children}</div>
-    </Card></Labelled>
+    </Card>
   );
 }
 
