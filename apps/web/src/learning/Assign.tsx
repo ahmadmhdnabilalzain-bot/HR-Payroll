@@ -11,6 +11,7 @@ import { NotOpen } from "./NotOpen";
 import { useLearning } from "./store";
 import { leads, newPairs, targetsOf } from "./targets";
 import type { Scope } from "./types";
+import { Card } from "../ui/kit";
 import s from "./learning.module.css";
 
 /**
@@ -60,6 +61,7 @@ export function Assign(p: { kind?: string | undefined;
         lede={t("learning.assignLede")}
         back={{ label: t("learning.title"), href: lhref() }} />
       <LearnNav />
+      <Card variant="flat" pad="md">
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); go(); }}>
         <div className={s.field}>
           <label className={s.label} htmlFor="as-what">
@@ -122,6 +124,7 @@ export function Assign(p: { kind?: string | undefined;
             {t("learning.assignDo")}</button>
         </div>
       </form>
+      </Card>
       <PageFoot />
     </section>
   );

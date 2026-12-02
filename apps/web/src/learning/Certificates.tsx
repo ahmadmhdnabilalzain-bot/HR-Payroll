@@ -12,6 +12,7 @@ import { certFigure } from "./explain";
 import { NotOpen } from "./NotOpen";
 import { expiringCerts } from "./select";
 import { useLearning } from "./store";
+import { Card } from "../ui/kit";
 import s from "./learning.module.css";
 
 function CertForm() {
@@ -40,6 +41,7 @@ function CertForm() {
     setTitle(""); setIssued(""); setExpires(""); setFile(""); setCourse("");
   };
   return (
+    <Card variant="flat" pad="md">
     <form className={s.form} aria-label={t("learning.certAdd")}
       onSubmit={(e) => { e.preventDefault(); save(); }}>
       {who.length > 1 && (
@@ -90,6 +92,7 @@ function CertForm() {
           {t("learning.certSave")}</button>
       </div>
     </form>
+    </Card>
   );
 }
 

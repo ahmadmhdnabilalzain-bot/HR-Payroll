@@ -5,6 +5,7 @@ import { useLearnDo } from "./actions";
 import { ProofPicker, Refusal } from "./bits";
 import { checkClaim, type Problem } from "./check";
 import { useLearning } from "./store";
+import { Card } from "../ui/kit";
 import s from "./learning.module.css";
 
 /**
@@ -37,6 +38,7 @@ export function CompleteForm(p: { courseId: string; onDone(): void }) {
     p.onDone();
   };
   return (
+    <Card variant="flat" pad="md">
     <form className={s.form} aria-label={t("learning.completeFor",
       { course: course.title[lang] })}
     onSubmit={(e) => { e.preventDefault(); send(); }}>
@@ -72,5 +74,6 @@ export function CompleteForm(p: { courseId: string; onDone(): void }) {
           onClick={p.onDone}>{t("learning.cancel")}</button>
       </div>
     </form>
+    </Card>
   );
 }

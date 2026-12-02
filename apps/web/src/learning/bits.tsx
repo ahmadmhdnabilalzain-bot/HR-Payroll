@@ -4,6 +4,7 @@ import { hrefOf, useRoute } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { StatusPill, type StatusTone } from "../ui/templates";
 import type { Ctx as ExplainCtx } from "./explain";
 import type { Problem } from "./check";
@@ -66,12 +67,12 @@ export function Strip(p: { items: readonly Fig[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map((f) => (
-        <li key={f.label} className={s.stat}>
+        <Card as="li" key={f.label} variant="flat" pad="sm">
           <Explainable explanation={f.explain}>
             <span className={`${s.statValue} tabular`}>{f.value}</span>
           </Explainable>
           <span className={s.statLabel}>{f.label}</span>
-        </li>))}
+        </Card>))}
     </ul>
   );
 }
@@ -131,9 +132,9 @@ export function ProofPicker(p: { name: string; onName(n: string): void;
 export function Section(p: { id: string; title: string;
   children: ReactNode }) {
   return (
-    <section className={s.block} aria-labelledby={p.id}>
-      <h2 className={s.h2} id={p.id}>{p.title}</h2>
+    <Card as="section" labelledBy={p.id} pad="md">
+      <SectionHeader level={2} id={p.id} title={p.title} />
       {p.children}
-    </section>
+    </Card>
   );
 }
