@@ -36,3 +36,15 @@ No spec, helper, unit test, golden file, allow-list or baseline was edited. No f
 
 1. ops-bb4: the spec or the team-status rule (see row 3).
 2. sweep-people: the spec's tone name and phone filter chips (see row 7).
+
+## Re-run after merging the base (c495ec1b)
+
+The controller reported that claude/design-joined-c moved (merge of the released line). I merged origin/claude/design-joined-c into claude/flowfix-w6 (merge commit eb025278; no conflicts) and served the new build on port 4311.
+
+- asks-bb1 salary certificate (desktop): PASS (exit 0)
+- audit-room inspection pack (desktop, phone): PASS (exit 0)
+- pension-journal and pension-extras, whole files (desktop, phone): 14 passed in the earlier run; on the merged build the named failing titles PASS (exit 0)
+- ops-bb4 ops-attendance-today-board (desktop, phone): still FAIL, exit 1; same cause as row 3
+- sweep-people cover (desktop, phone): still FAIL, exit 1; same causes as row 7
+
+No test that passed before the merge now fails on the merged build as far as these runs show. No other spec was re-run on the merged build. The status remains NOT DONE for the two tests above.
