@@ -64,15 +64,19 @@ export function LeaveFor() {
         fields={[
           { key: "who", label: W.person, kind: "select", required: true,
             options: people.map((x) => ({ value: x.id,
-              label: x.name[lang] })), initial: people[0]?.id ?? "" },
+              label: x.name[lang] })), pick: t("fixPick.recordPerson"),
+            initial: "" },
           { key: "type", label: W.type, kind: "select", required: true,
             options: types.map((x) => ({ value: x.id, label: x.name[lang] })),
-            initial: "lt-annual" },
-          { key: "from", label: W.from, kind: "date", required: true },
-          { key: "to", label: W.to, kind: "date", required: true },
+            pick: t("fixPick.recordType"), initial: "" },
+          { key: "from", label: W.from, kind: "date", required: true,
+            pick: t("fixPick.recordFrom"), initial: "" },
+          { key: "to", label: W.to, kind: "date", required: true,
+            pick: t("fixPick.recordTo"), initial: "" },
           { key: "reason", label: W.reason, kind: "select", required: true,
             options: reasons.map((x) => ({ value: x.key,
-              label: x.text[lang] })), initial: reasons[0]?.key ?? "" },
+              label: x.text[lang] })), pick: t("fixPick.recordReason"),
+            initial: "" },
         ]}
         onSubmit={(v) => {
           const from = v["from"] ?? "";
@@ -82,7 +86,7 @@ export function LeaveFor() {
           const who = v["who"] ?? "";
           const count = data.people.countDays(from, to);
           if (count.halves === 0) return W.noDays;
-          const type = (v["type"] ?? "lt-annual") as "lt-annual";
+          const type = (v["type"] ?? "") as "lt-annual";
           const kind = types.find((t) => t.id === type);
           if (kind !== undefined && !mayTake(kind, data.people.person(who))) {
             return W.notFor(kind.name[lang], names.name(who),

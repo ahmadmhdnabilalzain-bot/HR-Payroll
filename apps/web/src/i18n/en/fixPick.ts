@@ -14,6 +14,28 @@ export const fixPick = {
   // ---- me/MyAccess (access or role change) ----
   accessRole: "Choose a role",
   accessWhy: "Write why you need it",
+  // ---- time/more/LeaveFor (HR records leave) ----
+  recordPerson: "Choose the person",
+  recordType: "Choose the leave type",
+  recordFrom: "Choose the first day",
+  recordTo: "Choose the last day",
+  recordReason: "Choose a reason",
+  // ---- time/more/Encash (leave encashment) ----
+  encashPerson: "Choose a person",
+  encashDays: "Write the days to turn into pay",
+  // ---- people/requests/Splits (approval split) ----
+  splitSecond: "Choose the second approver",
+  // ---- people/requests/Travel (travel ticket) ----
+  travelWho: "Choose who travels",
+  travelDepart: "Choose the leaving day",
+  travelBack: "Choose the return day",
+  // ---- shifts/ChangeUi (shift change) ----
+  shiftPerson: "Choose a person",
+  // ---- compoff/Forms (HR work record) ----
+  workPerson: "Choose the person",
+  workDate: "Choose the day",
+  workIn: "Choose the clock-in time",
+  workOut: "Choose the clock-out time",
 } as const;
 
 declare module "../types" {

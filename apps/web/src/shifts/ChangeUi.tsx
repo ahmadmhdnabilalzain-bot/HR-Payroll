@@ -104,7 +104,8 @@ export function ChangeAsk(p: { people: readonly Person[] }) {
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
   const me = personFor(d, state.role);
-  const [who, setWho] = useState(p.people[0]?.id ?? "");
+  const [who, setWho] = useState(p.people.length === 1 ?
+    (p.people[0]?.id ?? "") : "");
   const [date, setDate] = useState("");
   const [to, setTo] = useState("");
   const [reason, setReason] = useState("");
@@ -134,6 +135,7 @@ export function ChangeAsk(p: { people: readonly Person[] }) {
           <select value={who} aria-label={t("rot.fFor")}
             onChange={(e) => { setWho(e.target.value);
             setDate(""); }}>
+            <option value="" disabled>{t("fixPick.shiftPerson")}</option>
             {p.people.map((x) => <option key={x.id} value={x.id}>{x.name}
             </option>)}</select></label>
       )}

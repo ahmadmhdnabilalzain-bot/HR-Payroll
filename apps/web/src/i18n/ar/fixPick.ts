@@ -14,6 +14,28 @@ export const fixPick: ArOf<typeof en> = {
   // ---- me/MyAccess (access or role change) ----
   accessRole: "اختر الدور",
   accessWhy: "اكتب سبب الحاجة إليه",
+  // ---- time/more/LeaveFor (HR records leave) ----
+  recordPerson: "اختر الشخص",
+  recordType: "اختر نوع الإجازة",
+  recordFrom: "اختر أول يوم",
+  recordTo: "اختر آخر يوم",
+  recordReason: "اختر السبب",
+  // ---- time/more/Encash (leave encashment) ----
+  encashPerson: "اختر شخصًا",
+  encashDays: "اكتب عدد الأيام المراد تحويلها إلى راتب",
+  // ---- people/requests/Splits (approval split) ----
+  splitSecond: "اختر المراجع الثاني",
+  // ---- people/requests/Travel (travel ticket) ----
+  travelWho: "اختر من يسافر",
+  travelDepart: "اختر يوم المغادرة",
+  travelBack: "اختر يوم العودة",
+  // ---- shifts/ChangeUi (shift change) ----
+  shiftPerson: "اختر شخصًا",
+  // ---- compoff/Forms (HR work record) ----
+  workPerson: "اختر الشخص",
+  workDate: "اختر اليوم",
+  workIn: "اختر وقت الحضور",
+  workOut: "اختر وقت الانصراف",
 };
 
 declare module "../types" {

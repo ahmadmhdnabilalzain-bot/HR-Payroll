@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { askRows, waitingFor, type AskRow, type AskNow }
   from "../../demo/files-state";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Outside } from "../../people/team/common";
 import { useActor, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
@@ -84,6 +85,7 @@ export function Encash(p: { rest: string[] }) {
 }
 
 function Ask(p: { open: boolean; onClose(): void }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = useActor();
@@ -101,9 +103,9 @@ function Ask(p: { open: boolean; onClose(): void }) {
         { key: "who", label: W.person, kind: "select", required: true,
           options: can.map((x) => ({ value: x.employeeId,
             label: `${x.name}, ${W.left(x.availableDays)}` })),
-          initial: can[0]?.employeeId ?? "" },
+          pick: t("fixPick.encashPerson"), initial: "" },
         { key: "days", label: W.days, kind: "number", required: true,
-          help: W.daysHelp, initial: "1" },
+          help: W.daysHelp, pick: t("fixPick.encashDays"), initial: "" },
       ]}
       onSubmit={(v) => {
         const who = v["who"] ?? "";

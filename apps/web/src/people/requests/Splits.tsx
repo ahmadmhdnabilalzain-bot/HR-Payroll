@@ -196,7 +196,7 @@ export function SplitRecord(props: { id: string }) {
             kind: "select",
             required: true, options: people.map((x) => ({ value: x.id,
               label: `${x.name[p.lang]}, ${x.role[p.lang]}` })),
-            initial: people[0]?.id ?? "" },
+            pick: t("fixPick.splitSecond"), initial: "" },
           { key: "reason", label: t("swRequests.colWhy"),
             kind: "textarea" },
         ]}

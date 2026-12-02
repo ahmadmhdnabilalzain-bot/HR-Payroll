@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { kindOf, minutesOf } from "./earn";
@@ -70,16 +71,32 @@ export function WorkForm() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const today = data.people.asOf;
+  const { t } = useLocale();
   const people = data.people.people().filter((x) => x.leftOn === null);
-  const [who, setWho] = useState(people[0]?.id ?? "");
+  const [who, setWho] = useState("");
   const [date, setDate] = useState("");
-  const [inTime, setIn] = useState("08:00");
-  const [outTime, setOut] = useState("16:00");
+  const [inTime, setIn] = useState("");
+  const [outTime, setOut] = useState("");
   const [err, setErr] = useState("");
+  const [tried, setTried] = useState(false);
+  /* Nothing is pre-chosen: Send stays off until each field is picked. */
+  const unset = {
+    who: who === "" ? t("fixPick.workPerson") : "",
+    date: date === "" ? t("fixPick.workDate") : "",
+    inTime: inTime === "" ? t("fixPick.workIn") : "",
+    outTime: outTime === "" ? t("fixPick.workOut") : "",
+  };
+  const ready = Object.values(unset).every((m) => m === "");
+  const beside = (m: string): ReactNode => tried && m !== ""
+    ? <p role="alert" className={s.alert}>{m}</p> : null;
   return (
-    <form className={s.form} aria-label={say("work.title")}
+    <form className={s.form} aria-label={say("work.title")} noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        if (!ready) {
+          setTried(true);
+          return;
+        }
         const rest = kindOf(date, data.people.holidayOn(date)) !== null;
         const have = workOf(data, state).some((w) =>
           w.employeeId === who && w.date === date);
@@ -92,23 +109,34 @@ export function WorkForm() {
           outTime, by: personFor(data, state.role), on: today });
         toast.show(say("toast.added"));
         setDate("");
+        setTried(false);
       }}>
       <label className={s.field}>{say("work.person")}
-        <select value={who} onChange={(e) => setWho(e.target.value)}>
+        <select value={who} aria-invalid={tried && who === "" || undefined}
+          onChange={(e) => setWho(e.target.value)}>
+          <option value="" disabled>{t("fixPick.workPerson")}</option>
           {people.map((x) => <option key={x.id} value={x.id}>
             {x.name.en}</option>)}
         </select></label>
+      {beside(unset.who)}
       <label className={s.field}>{say("work.date")}
         <input type="date" value={date} max={today}
+          aria-invalid={tried && date === "" || undefined}
           onChange={(e) => setDate(e.target.value)} /></label>
+      {beside(unset.date)}
       <label className={s.field}>{say("work.in")}
         <input type="time" value={inTime}
+          aria-invalid={tried && inTime === "" || undefined}
           onChange={(e) => setIn(e.target.value)} /></label>
+      {beside(unset.inTime)}
       <label className={s.field}>{say("work.out")}
         <input type="time" value={outTime}
+          aria-invalid={tried && outTime === "" || undefined}
           onChange={(e) => setOut(e.target.value)} /></label>
+      {beside(unset.outTime)}
       {err !== "" && <p role="alert" className={s.alert}>{say(err)}</p>}
-      <button type="submit" className={`${b.btn} ${b.secondary}`}>
+      <button type="submit" className={`${b.btn} ${b.secondary}`}
+        aria-disabled={!ready || undefined}>
         {say("work.add")}</button>
     </form>
   );
