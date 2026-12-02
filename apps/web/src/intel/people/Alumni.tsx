@@ -41,7 +41,7 @@ export function AlumniPage() {
         [t("swIntelPeople.alumniStatWithdrawn"),
           i.is.alumni.length - listed.length],
         [t("swIntelPeople.alumniStatMatches"), hits.length]]} />
-      <Card as="section" labelledBy="al-matches">
+      <Card as="section" labelledBy="al-matches" informational>
         <SectionHeader level={2} id="al-matches"
           title={t("swIntelPeople.alumniMatchesHead")} />
         {hits.length === 0 ? <Empty compact
@@ -57,7 +57,7 @@ export function AlumniPage() {
               </li>))}
           </ul>)}
       </Card>
-      <Card as="section" labelledBy="al-list">
+      <Card as="section" labelledBy="al-list" container>
         <SectionHeader level={2} id="al-list"
           title={t("swIntelPeople.alumniListHead")} />
         <div className={s.tableWrap}>

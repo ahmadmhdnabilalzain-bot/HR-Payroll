@@ -128,7 +128,7 @@ function Results(p: { i: Intel }) {
   return (
     <div className={s.section}>
       <div className={s.cardHead}>
-        <h2 className={s.h2}>{t("swIntelPeople.pulseResultsHead")}</h2>
+        <SectionHeader level={2} title={t("swIntelPeople.pulseResultsHead")} />
         <label className={s.field}>{t("swIntelPeople.pulseWeekOf")}
           <select className={s.input} value={week}
             onChange={(e) => setPick(e.target.value)}>
@@ -138,26 +138,25 @@ function Results(p: { i: Intel }) {
       </div>
       {rows.length === 0 && <p className={s.muted}>
         {t("swIntelPeople.pulseNoAnswers")}</p>}
-      {/* Information only, by design (data-static): a group's answers
+      {/* Information only, by design (informational): a group's answers
         * never lead to who gave them, so the card opens nothing. */}
       {rows.map((g, n) => (
-        <div key={g.group} data-static="">
-        <Card as="section" labelledBy={`pu-g-${n}`}>
-            <SectionHeader level={3} id={`pu-g-${n}`} title={g.group} />
-            {g.hidden || g.counts === null || g.n === null ? (
-              <p className={s.muted}>{g.why === "small"
-                ? t("swIntelPeople.pulseFewer", { min })
-                : t("swIntelPeople.pulseHeldBack")}</p>) : (
-              <>
-                {PULSE_SCALE.map((x) => (
-                  <Bar key={x.value} label={x.label}
-                    value={g.counts?.[String(x.value)] ?? 0} of={g.n ?? 0}
-                    text={`${g.counts?.[String(x.value)] ?? 0}`} />))}
-                <p className={s.muted}>
-                  {t("swIntelPeople.pulseAnswers", { count: g.n })}</p>
-              </>)}
-          </Card>
-        </div>))}
+        <Card key={g.group} as="section" labelledBy={`pu-g-${n}`}
+          informational>
+          <SectionHeader level={3} id={`pu-g-${n}`} title={g.group} />
+          {g.hidden || g.counts === null || g.n === null ? (
+            <p className={s.muted}>{g.why === "small"
+              ? t("swIntelPeople.pulseFewer", { min })
+              : t("swIntelPeople.pulseHeldBack")}</p>) : (
+            <>
+              {PULSE_SCALE.map((x) => (
+                <Bar key={x.value} label={x.label}
+                  value={g.counts?.[String(x.value)] ?? 0} of={g.n ?? 0}
+                  text={`${g.counts?.[String(x.value)] ?? 0}`} />))}
+              <p className={s.muted}>
+                {t("swIntelPeople.pulseAnswers", { count: g.n })}</p>
+            </>)}
+        </Card>))}
       <Notice title={t("swIntelPeople.pulseWhyTitle")}>
         {t("swIntelPeople.pulseWhyBody", { min })}</Notice>
     </div>

@@ -3,6 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { commutingEmissions, headCounts, payParity } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canEsg } from "./access";
 import { esgDoc } from "./docs";
@@ -50,8 +51,9 @@ export function EsgPage() {
           : t("swIntelPeople.esgNotComputed")]]} />
       <Notice title={t("swIntelPeople.esgStatusTitle")}>
         {t("swIntelPeople.esgStatusBody")}</Notice>
+      <Card informational>
       <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.esgParityHead")}</h2>
+        <SectionHeader level={2} title={t("swIntelPeople.esgParityHead")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -77,8 +79,10 @@ export function EsgPage() {
             { list: parity.left.join(", ") })}`
           : ""}</p>
       </div>
+      </Card>
+      <Card informational>
       <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.esgDiversityHead")}</h2>
+        <SectionHeader level={2} title={t("swIntelPeople.esgDiversityHead")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -100,8 +104,10 @@ export function EsgPage() {
         <p className={s.muted}>
           {t("swIntelPeople.esgCountsNote", { min })}</p>
       </div>
+      </Card>
+      <Card container>
       <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.esgCommuteHead")}</h2>
+        <SectionHeader level={2} title={t("swIntelPeople.esgCommuteHead")} />
         {em.computed ? (
           <p className={s.body}>{t("swIntelPeople.esgCommuteAbout", {
             tonnes: em.tonnes ?? "", people: em.people,
@@ -117,6 +123,7 @@ export function EsgPage() {
             source: em.factor.source })}</p>)}
         <Entries i={i} edit={edit} />
       </div>
+      </Card>
     </section>
   );
 }
@@ -128,8 +135,9 @@ function Entries(p: { i: Intel; edit: boolean }) {
   const [kg, setKg] = useState(f.kgPerKm === null ? "" : String(f.kgPerKm));
   const [src, setSrc] = useState(f.source);
   return (
-    <div className={s.card}>
-      <h3 className={s.cardTitle}>{t("swIntelPeople.esgEntriesHead")}</h3>
+    <Card variant="flat" container>
+      <div className={s.section}>
+      <SectionHeader level={3} title={t("swIntelPeople.esgEntriesHead")} />
       <p className={s.muted}>{t("swIntelPeople.esgEntriesLede")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -190,6 +198,7 @@ function Entries(p: { i: Intel; edit: boolean }) {
           </tbody>
         </table>
       </div>
-    </div>
+      </div>
+    </Card>
   );
 }
