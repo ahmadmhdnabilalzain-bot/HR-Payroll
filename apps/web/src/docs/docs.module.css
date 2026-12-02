@@ -55,7 +55,6 @@
   cursor: pointer;
 }
 
-.tool:hover:not(:disabled) { background: var(--color-surface-2); }
 .tool:disabled { color: var(--color-disabled-text); cursor: not-allowed; }
 .tool:focus-visible { outline: 2px solid var(--color-focus);
   outline-offset: 2px; }
@@ -107,21 +106,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   min-inline-size: 0;
-}
-
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.card h2 {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
 }
 
 .summary {
@@ -192,19 +176,6 @@
   font-size: var(--text-md);
 }
 
-.denied {
-  display: grid;
-  gap: var(--space-3);
-  max-inline-size: 560px;
-  padding: var(--space-5);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.denied h2 { margin: 0; font-size: var(--text-lg); }
-.denied p { margin: 0; color: var(--color-text-muted); }
-
 .open {
   color: inherit;
   text-decoration: underline;
@@ -212,7 +183,10 @@
   text-decoration-color: var(--color-grey-500);
 }
 
-.open:hover { text-decoration-color: currentColor; }
+@media (hover: hover) {
+  .tool:hover:not(:disabled) { background: var(--color-surface-2); }
+  .open:hover { text-decoration-color: currentColor; }
+}
 .open:focus-visible { outline: 2px solid var(--color-focus);
   outline-offset: 2px; border-radius: 2px; }
 
