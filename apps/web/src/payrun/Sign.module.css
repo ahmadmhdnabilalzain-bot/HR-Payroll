@@ -22,7 +22,7 @@
 
 .block {
   padding-block-start: var(--space-4);
-  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider-strong);
 }
 
 .blockHead {
@@ -77,7 +77,7 @@
 }
 
 .total {
-  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider-strong);
   font-weight: 600;
 }
 
@@ -195,7 +195,7 @@
   display: grid;
   gap: var(--space-3);
   padding-block-start: var(--space-4);
-  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider-strong);
 }
 
 @media (max-width: 1000px) {
