@@ -5,6 +5,8 @@ import { nextTaskId } from "../../demo/tasks-state";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { useToast } from "../../ui/Toast";
 import { useMe } from "../team/common";
 import { fill } from "../team/words";
@@ -50,9 +52,9 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
       dispatch({ type: "appr-proposal-undo", key: x.key });
     });
   };
-  const decline = (x: Candidate): void => {
-    dispatch({ type: "appr-proposal", rec: { key: x.key,
-      decision: "declined", byId: me.id, on: day } });
+  const decline = (x: Candidate, reason: string): void => {
+    dispatch({ type: "appr-proposal-decline", rec: { key: x.key,
+      decision: "declined", byId: me.id, on: day, reason } });
     toast.show(W.declined, () => dispatch({ type: "appr-proposal-undo",
       key: x.key }));
   };
@@ -95,15 +97,15 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
                           disabled={!ready} aria-label={`${W.toTask}: ${
                             x.review.name}, ${W.kind[k]}`}
                           onClick={() => make(x)}>{W.toTask}</button>
-                        <button type="button"
+                        <DeclineControl label={W.decline}
+                          title={W.decline} submitLabel={W.decline}
                           className={`${b.btn} ${b.quiet}`}
-                          aria-label={`${W.decline}: ${x.review.name}, ${
-                            W.kind[k]}`}
-                          onClick={() => decline(x)}>{W.decline}</button>
+                          onDecline={(why) => decline(x, why)} />
                       </span>) : (
                       <span className={s.rowActions}>
                         <span>{rec.decision === "task" ? W.taskDone
                           : W.declinedWord}</span>
+                        <DeclineReason reason={rec.reason ?? null} />
                         <button type="button"
                           className={`${b.btn} ${b.quiet}`}
                           onClick={() => undo(x.key, rec.taskId)}>

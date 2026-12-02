@@ -9,6 +9,7 @@ import { isValidIsoDate } from "@payroll/engine";
 import { billOf, world } from "../payables/world";
 import type { PayablesSlice } from "../payables/model";
 import type { Role } from "./state";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 
 /**
  * The PRO desk: what is done during the demo when HR shares a paper
@@ -73,6 +74,8 @@ export interface ProAnswer {
   note: string;
   /** The file HR sent (a name only), or null when declined. */
   fileName: string | null;
+  /** A decline's reason (decline-reason.ts); none on a sent answer. */
+  reason?: string;
 }
 
 export interface ProQuote {
@@ -213,6 +216,18 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
 export const proIdOf = (s: ProSlice, prefix: string): string =>
   `${prefix}-${s.nextPro}`;
 
+/** A decline needs a valid reason; a sign-off carries none. */
+const decisionOk = (d: ProDecision): boolean =>
+  d.outcome === "signed-off" || isDeclineReason(d.reason);
+const keptDecision = (d: ProDecision): ProDecision =>
+  d.outcome === "signed-off" ? { ...d, reason: "" }
+    : { ...d, reason: cleanReason(d.reason) };
+const answerOk = (a: ProAnswer): boolean =>
+  a.outcome === "sent" || isDeclineReason(a.reason);
+const keptAnswer = (a: ProAnswer): ProAnswer =>
+  a.outcome === "sent" ? a
+    : { ...a, reason: cleanReason(a.reason ?? "") };
+
 const isClosed = (s: ProSlice, caseId: string): boolean =>
   s.proMoves.some((m) => m.caseId === caseId && m.step === "closed");
 
@@ -321,8 +336,9 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
     case "pro-answer": {
       const r = s.proRequests.find((x) => x.id === a.answer.requestId);
       return r === undefined || !open(s, r.caseId) ||
-        s.proAnswers[r.id] !== undefined ? s
-        : { ...s, proAnswers: { ...s.proAnswers, [r.id]: a.answer } };
+        s.proAnswers[r.id] !== undefined || !answerOk(a.answer) ? s
+        : { ...s, proAnswers: { ...s.proAnswers, [r.id]: keptAnswer(
+          a.answer) } };
     }
     case "pro-unanswer":
       return s.proAnswers[a.requestId] === undefined ? s
@@ -346,9 +362,10 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
     case "pro-decide": {
       const caseId = caseOfQuote(s, a.decision.quoteId);
       return caseId === undefined || !open(s, caseId) ||
-        s.proDecisions[a.decision.quoteId] !== undefined ? s
+        s.proDecisions[a.decision.quoteId] !== undefined ||
+        !decisionOk(a.decision) ? s
         : { ...s, proDecisions: { ...s.proDecisions,
-          [a.decision.quoteId]: a.decision } };
+          [a.decision.quoteId]: keptDecision(a.decision) } };
     }
     case "pro-undecide": {
       const caseId = caseOfQuote(s, a.quoteId);
@@ -394,9 +411,10 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       const hr = s.proDecisions[d.quoteId];
       return caseId === undefined || !open(s, caseId) ||
         q?.kind !== "quotation" || hr?.outcome !== "signed-off" ||
-        hr.by === d.by || s.proFinance[d.quoteId] !== undefined ? s
+        hr.by === d.by || s.proFinance[d.quoteId] !== undefined ||
+        !decisionOk(d) ? s
         : { ...s, nextPro: next, proFinance: { ...s.proFinance,
-          [d.quoteId]: { ...d, n: s.nextPro } } };
+          [d.quoteId]: { ...keptDecision(d), n: s.nextPro } } };
     }
     case "pro-fin-undecide": {
       const caseId = caseOfQuote(s, a.quoteId);

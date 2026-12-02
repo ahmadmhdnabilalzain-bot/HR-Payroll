@@ -7,6 +7,7 @@ import type {
   RequestTypeId,
   SignStepRule,
 } from "./data/signing-types";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Role } from "./state";
 import { codePrefix } from "../tenant/workforce";
 import type { WfRoute } from "../workflow/types";
@@ -110,9 +111,17 @@ export function reduceAsks<S extends AsksSlice>(s: S, a: AsksAction): S {
         reference: `${codePrefix()}-REQ-2026-${String(500 + n)
           .padStart(4, "0")}` },
       ...s.catAsks], nextAsk: n + 1 };
-    case "ask-mark":
+    case "ask-mark": {
+      // A decline is recorded only with its reason, kept as the comment.
+      if (a.mark.verdict === "declined") {
+        if (!isDeclineReason(a.mark.comment)) return s;
+        return { ...s, askMarks: [...s.askMarks, { ...a.mark,
+          comment: cleanReason(a.mark.comment), seq: n }],
+        nextAsk: n + 1 };
+      }
       return { ...s, askMarks: [...s.askMarks, { ...a.mark, seq: n }],
         nextAsk: n + 1 };
+    }
     case "ask-unmark": {
       const last = [...s.askMarks].reverse().find((m) =>
         m.askId === a.askId);

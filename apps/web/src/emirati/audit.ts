@@ -26,7 +26,7 @@ export function emiratiAudit(): AuditDef {
         "Emirati record.");
       case "decline": return c.make("people.emirati-change-declined",
         "people", rec(a.id), `${c.who} declined a change to an Emirati ` +
-        "record.");
+        "record. A reason was given.");
       case "withdraw": return c.make("people.emirati-change-withdrawn",
         "people", rec(a.id), `${c.who} took back a change to an Emirati ` +
         "record.");

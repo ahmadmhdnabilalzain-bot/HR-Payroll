@@ -5,13 +5,17 @@ import { useSwitchRole } from "../demo/actions";
 import { personOf } from "../demo/derive";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { reasonOf } from "../demo/decline-reason";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
+import { RowDeclineDecision } from "./RowDeclineDecision";
 import type { MessageKey, T } from "../i18n/t";
 import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
 import { useMakerChecker } from "../demo/makerChecker";
 import { Status, type Tone } from "../ui/Status";
 import { useToast } from "../ui/Toast";
-import { Loading as Skeleton, PageHead, RowDecision }
+import { Loading as Skeleton, PageHead }
   from "../ui/templates";
 import { dayMonth, requestState, type RequestState, whoIs } from "./derive";
 import type { PayRequest } from "./pay-state";
@@ -77,10 +81,15 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
   const gmDecides = p.r.checkerId === data.runPeople().checkerId;
   const today = dayMonth(data.payCalendar().asOf, lang);
   const checker = whoIs(data, p.r.checkerId);
-  const decide = (v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: p.r.approvalId, verdict: v });
-    toast.show(t(v === "approve" ? "swPay.partsToastSignedOff"
-      : "swPay.partsToastDeclined", { what: p.what }),
+  const signOff = (): void => {
+    dispatch({ type: "decide", id: p.r.approvalId, verdict: "approve" });
+    toast.show(t("swPay.partsToastSignedOff", { what: p.what }),
+      () => dispatch({ type: "undecide", id: p.r.approvalId }));
+  };
+  const declineWith = (reason: string): void => {
+    dispatch({ type: "decide", id: p.r.approvalId, verdict: "decline",
+      reason });
+    toast.show(t("swPay.partsToastDeclined", { what: p.what }),
       () => dispatch({ type: "undecide", id: p.r.approvalId }));
   };
   return (
@@ -115,15 +124,18 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
         </li>
       </ol>
       <GoesIntoLine />
+      <DeclineReason reason={reasonOf(state.declineReasons,
+        p.r.approvalId)} className={s.muted} />
       {st === "waiting" && isChecker && (
         <div className={s.decide}>
           <p>{t("swPay.partsYouDecide")}</p>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("approve")}>
+            onClick={signOff}>
             {t("swPay.partsSignOff")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => decide("decline")}>
-            {t("swPay.partsDecline")}</button>
+          <DeclineControl label={t("swPay.partsDecline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("paydecline.partTitle", { what: p.what })}
+            submitLabel={t("paydecline.submit")} onDecline={declineWith} />
         </div>
       )}
       {st === "waiting" && !isChecker && (
@@ -172,17 +184,25 @@ export function RequestRow(p: { r: PayRequest | null; what: string }) {
   const st = requestState(state, r);
   if (st === "withdrawn") return null;
   const mine = personOf(data, state.role) === r.checkerId;
-  const decide = (v: "approve" | "decline") => (): void => {
-    dispatch({ type: "decide", id: r.approvalId, verdict: v });
-    toast.show(t(v === "approve" ? "swPay.partsToastSignedOff"
-      : "swPay.partsToastDeclined", { what: p.what }),
+  const signOff = (): void => {
+    dispatch({ type: "decide", id: r.approvalId, verdict: "approve" });
+    toast.show(t("swPay.partsToastSignedOff", { what: p.what }),
+      () => dispatch({ type: "undecide", id: r.approvalId }));
+  };
+  const declineWith = (reason: string): void => {
+    dispatch({ type: "decide", id: r.approvalId, verdict: "decline",
+      reason });
+    toast.show(t("swPay.partsToastDeclined", { what: p.what }),
       () => dispatch({ type: "undecide", id: r.approvalId }));
   };
   return (
-    <RowDecision open={st === "waiting"} mine={mine}
+    <RowDeclineDecision open={st === "waiting"} mine={mine}
       waitingFor={data.employee(r.checkerId).name.en}
-      yes={{ label: t("swPay.partsSignOff"), run: decide("approve") }}
-      no={{ label: t("swPay.partsDecline"), run: decide("decline") }}
+      yes={{ label: t("swPay.partsSignOff"), run: signOff }}
+      decline={{ label: t("swPay.partsDecline"),
+        submit: t("paydecline.submit"),
+        title: t("paydecline.partTitle", { what: p.what }),
+        onDecline: declineWith }}
       undo={mine ? () => dispatch({ type: "undecide",
         id: r.approvalId }) : undefined} />
   );

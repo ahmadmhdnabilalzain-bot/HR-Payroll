@@ -25,6 +25,7 @@ export const flagsAudit = (): AuditDef => audit<FlagsAction>(TYPES,
       case "hrf-short-decide": return c.make("time.short-decided", "time",
         emp(a.employeeId), `${c.who} marked ${a.date} of ` +
         `${name(a.employeeId)} as ${a.status === "justified"
-          ? "justified" : "not justified"} (below the standard hours).`);
+          ? "justified" : "not justified"} (below the standard hours).` +
+        (a.status === "not-justified" ? " A reason was given." : ""));
     }
   });

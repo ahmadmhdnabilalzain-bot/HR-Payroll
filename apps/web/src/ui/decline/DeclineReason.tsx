@@ -6,7 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
  * reason (a seeded decline has none, and none is invented).
  */
 export function DeclineReason(p: { reason: string | null;
-  className?: string }) {
+  className?: string | undefined }) {
   const { t } = useLocale();
   if (p.reason === null) return null;
   return (

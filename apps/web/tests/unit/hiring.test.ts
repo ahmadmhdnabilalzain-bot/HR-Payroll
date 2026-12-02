@@ -321,7 +321,7 @@ describe("audit and figures", () => {
       { type: "hiring-message", message: { requestId: "hreq-006",
         text: "AED 9,000 is fine", ...who("gm") } },
       { type: "budget-decide", decision: { askId: "bask-001",
-        verdict: "declined", note: "No", ...who("gm") } }];
+        verdict: "declined", note: "No budget this year", ...who("gm") } }];
     const lines = acts.map((a) => auditFor(a, s, d)!);
     expect(lines.map((l) => l.action)).toEqual([
       "people.hiring-request-raised", "people.hiring-signed-off",

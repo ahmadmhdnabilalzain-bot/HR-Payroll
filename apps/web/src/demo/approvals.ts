@@ -66,9 +66,11 @@ export function decideAction(d: DemoData, role: Role, a: Approval,
     note: decision.verdict === "decline" ? decision.reason : "" } };
   }
   if (a.kind === "overtime") {
-    return { type: "time-decide", id: a.id,
-      verdict: decision.verdict === "approve" ? "accept" : "decline",
-      by: personFor(d, role) };
+    const by = personFor(d, role);
+    return decision.verdict === "approve"
+      ? { type: "time-decide", id: a.id, verdict: "accept", by }
+      : { type: "time-decide", id: a.id, verdict: "decline", by,
+        reason: decision.reason };
   }
   return decision.verdict === "approve"
     ? { type: "decide", id: a.id, verdict: "approve" }

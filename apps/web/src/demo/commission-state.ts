@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import type { Fils } from "@payroll/engine";
 import type { Role } from "./state";
 
@@ -15,9 +16,9 @@ export interface CommissionStamp {
   on: string;
 }
 
-export interface CommissionDecision extends CommissionStamp {
-  verdict: "signed" | "declined";
-}
+/** A sign-off, or a decline with the reason it is given with. */
+export type CommissionDecision = CommissionStamp & ({ verdict: "signed" }
+  | { verdict: "declined"; reason: string });
 
 /** The month's figures as they stood when HR prepared it. */
 export interface CommissionSnapshot {
@@ -67,10 +68,16 @@ export function reduceCommission<S extends CommissionSlice>(s: S,
       const { [a.month]: _gone, ...rest } = s.commissionMonths;
       return { ...s, commissionMonths: rest };
     }
-    case "commission-decide":
-      return at === undefined || at.decision !== null ? s
-        : { ...s, commissionMonths: { ...s.commissionMonths,
-          [a.month]: { ...at, decision: a.decision } } };
+    case "commission-decide": {
+      // The one rule for a decline: no valid reason, no decline.
+      const d = a.decision;
+      if (d.verdict === "declined" && !isDeclineReason(d.reason)) return s;
+      if (at === undefined || at.decision !== null) return s;
+      const decision: CommissionDecision = d.verdict === "declined"
+        ? { ...d, reason: cleanReason(d.reason) } : d;
+      return { ...s, commissionMonths: { ...s.commissionMonths,
+        [a.month]: { ...at, decision } } };
+    }
     case "commission-undecide":
       return at === undefined || at.decision === null ? s
         : { ...s, commissionMonths: { ...s.commissionMonths,

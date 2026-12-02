@@ -7,6 +7,9 @@ import { useLocale } from "../../../i18n/LocaleProvider";
 import { Money } from "../../../ui/Money";
 import { useMaskText } from "../../../ui/mask";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
+import b from "../../../ui/button.module.css";
+import { DeclineControl } from "../../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../../ui/decline/DeclineReason";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign, seesPerson } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, useDay }
@@ -327,16 +330,22 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
               <span>{mask(t("swIntelPay.liabProposal", {
                 amount: formatAed(m.amount), date: day(m.asOf) }))
               }: {word}</span>
+              {d !== undefined && d.verdict === "declined" && (
+                <DeclineReason reason={d.reason} />)}
               <span className={s.actions}>
                 {d === undefined && canSign(viewer) ? (<>
                   <Btn kind="primary" label={t("swIntelPay.liabSignOff")}
                     onClick={() => ip.step(
                     { kind: "earmark-decision", earmarkSeq: m.seq,
                       verdict: "signed" }, "Signed off. No money moved")} />
-                  <Btn label={t("swIntelPay.liabDecline")}
-                    onClick={() => ip.step(
+                  <DeclineControl label={t("swIntelPay.liabDecline")}
+                    className={`${b.btn} ${b.secondary}`}
+                    title={t("swIntelPay.liabDeclineTitle")}
+                    submitLabel={t("swIntelPay.liabDecline")}
+                    onDecline={(reason) => ip.step(
                     { kind: "earmark-decision", earmarkSeq: m.seq,
-                      verdict: "declined" }, "Declined")} /></>) : null}
+                      verdict: "declined", reason }, "Declined")} /></>)
+                  : null}
                 {d !== undefined && canSign(viewer) ? (
                   <Btn label={t("swIntelPay.liabTakeBack")}
                     onClick={() => ip.undo(d.seq)} />) : null}

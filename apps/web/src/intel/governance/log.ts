@@ -1,5 +1,6 @@
 import type { ChangeNote, FraudOutcome, StepChannel, StepKind }
   from "../../demo/data/governance-types";
+import { cleanReason, isDeclineReason } from "../../demo/decline-reason";
 
 /**
  * Governance during the demo (spec 0). One append-only log of what
@@ -34,7 +35,9 @@ export type GovEvent = Base & (
   | { kind: "fraud-resolve"; findingId: string; outcome: FraudOutcome;
     note: string }
   | { kind: "step-raise"; draft: StepDraft }
-  | { kind: "step-decide"; requestId: string; verdict: "approve" | "decline" }
+  | { kind: "step-decide"; requestId: string; verdict: "approve" }
+  | { kind: "step-decide"; requestId: string; verdict: "decline";
+    reason: string }
   | { kind: "step-confirm"; requestId: string }
   | { kind: "dispatch"; siteId: string; employeeId: string;
     acknowledged: boolean }
@@ -48,8 +51,9 @@ export type GovEvent = Base & (
   | { kind: "law-check"; sourceId: string }
   | { kind: "law-draft"; note: ChangeNote; sectionId: string;
     newText: string }
-  | { kind: "law-signoff"; draftSeq: number; verdict: "approve" |
-    "decline" });
+  | { kind: "law-signoff"; draftSeq: number; verdict: "approve" }
+  | { kind: "law-signoff"; draftSeq: number; verdict: "decline";
+    reason: string });
 
 type Drop<E> = E extends GovEvent ? Omit<E, "seq"> : never;
 export type GovDraftEvent = Drop<GovEvent>;
@@ -92,11 +96,26 @@ function dependants(log: readonly GovEvent[], e: GovEvent): number[] {
   return [];
 }
 
+/**
+ * A decline of a step-up request or a law draft is refused without a
+ * valid reason (decline-reason.ts). It is stored trimmed. Anything else
+ * is stored as it comes.
+ */
+function declineChecked(e: GovDraftEvent): GovDraftEvent | null {
+  if (e.kind !== "step-decide" && e.kind !== "law-signoff") return e;
+  if (e.verdict !== "decline") return e;
+  return isDeclineReason(e.reason)
+    ? { ...e, reason: cleanReason(e.reason) } : null;
+}
+
 export function reduceGov<S extends GovSlice>(s: S, a: GovAction): S {
   switch (a.type) {
-    case "gov-log":
-      return { ...s, govLog: [...s.govLog, { ...a.event,
+    case "gov-log": {
+      const event = declineChecked(a.event);
+      if (event === null) return s;
+      return { ...s, govLog: [...s.govLog, { ...event,
         seq: s.nextGov } as GovEvent], nextGov: s.nextGov + 1 };
+    }
     case "gov-unlog": {
       const e = s.govLog.find((x) => x.seq === a.seq);
       if (e === undefined || !UNDOABLE.includes(e.kind)) return s;

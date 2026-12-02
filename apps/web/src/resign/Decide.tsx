@@ -2,6 +2,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { canWithdraw } from "./flow";
 import type { Row } from "./model";
@@ -27,9 +28,9 @@ export function Decide(p: { row: Row }) {
     canWithdraw(pr);
   if (step === null && !mayWithdraw) return null;
   const make = (verdict: "signed" | "declined" | "withdrawn",
-    order: number, said: string): void => {
+    order: number, said: string, comment = ""): void => {
     dispatch({ type: "resign-mark", mark: { target: r.id, order, verdict,
-      by: me, on: data.people.asOf, comment: "" } });
+      by: me, on: data.people.asOf, comment } });
     toast.show(said, () => dispatch({ type: "resign-unmark",
       target: r.id }));
   };
@@ -43,10 +44,12 @@ export function Decide(p: { row: Row }) {
               : t("resign.signedToast", { name: r.name }))}>
             {step.verb === "accept" ? t("resign.accept")
               : t("resign.signOff")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => make("declined", step.order,
-              t("resign.declinedToast", { name: r.name }))}>
-            {t("resign.decline")}</button>
+          <DeclineControl label={t("resign.decline")}
+            title={t("resign.declineTitle")}
+            submitLabel={t("resign.decline")}
+            className={`${b.btn} ${b.secondary}`}
+            onDecline={(reason) => make("declined", step.order,
+              t("resign.declinedToast", { name: r.name }), reason)} />
         </>
       )}
       {mayWithdraw && (

@@ -4,6 +4,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { shortDaysOf } from "./flags";
@@ -22,9 +24,10 @@ export function ShortFix(p: { employeeId: string; date: string }) {
     return <p className={s.muted}>{t("flags.hrDecides")}</p>;
   }
   const note = state.shortNotes[shortKey(p.employeeId, p.date)];
-  const answer = (status: "justified" | "not-justified"): void => {
+  const answer = (status: "justified" | "not-justified",
+    reason: string): void => {
     dispatch({ type: "hrf-short-decide", employeeId: p.employeeId,
-      date: p.date, status, by: personFor(data, state.role),
+      date: p.date, status, reason, by: personFor(data, state.role),
       on: data.people.asOf, role: state.role });
     toast.show(t(status === "justified" ? "flags.markedJustified"
       : "flags.markedNot"));
@@ -37,13 +40,17 @@ export function ShortFix(p: { employeeId: string; date: string }) {
       {note?.fileName != null && (
         <p className={s.muted}>{t("flags.fileSent", {
           name: note.fileName })}</p>)}
+      <DeclineReason reason={note?.decision?.status === "not-justified"
+        ? note.decision.reason : null} />
       <div className={s.stack}>
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => answer("justified")}>
+          onClick={() => answer("justified", "")}>
           {t("flags.justified")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => answer("not-justified")}>
-          {t("flags.notJustified")}</button>
+        <DeclineControl label={t("flags.notJustified")}
+          title={t("flags.notJustifiedTitle")}
+          submitLabel={t("flags.notJustifiedSubmit")}
+          className={`${b.btn} ${b.secondary}`}
+          onDecline={(reason) => answer("not-justified", reason)} />
       </div>
       <p className={s.muted}>{t("flags.policyNote")}</p>
     </div>
@@ -115,6 +122,8 @@ export function HoursBelow() {
                     {t(note.decision === null ? "flags.waitingHr"
                       : "flags.hrAnswered")}</a>)}
               </div>
+              <DeclineReason className={s.muted} reason={note?.decision
+                ?.status === "not-justified" ? note.decision.reason : null} />
               {open === r.date && (
                 <WriteForm employeeId={me} date={r.date}
                   onDone={() => setOpen(null)} />)}

@@ -65,6 +65,9 @@ export const swIntelGov: ArOf<typeof en> = {
   // ---- governance/shared words ----
   signOff: "توقيع",
   decline: "رفض",
+  stepDeclineTitle: "رفض طلب التحقق الإضافي لـ {who}",
+  lawDeclineTitle: "رفض هذا التغيير المقترح",
+  propDeclineTitle: "رفض هذا المقترح",
   // ---- governance/LawPage ----
   lawTitle: "متابعة الأنظمة",
   lawLede: "مصادر رسمية للدليل، وتعديلات مقترحة على السياسات المكتوبة " +

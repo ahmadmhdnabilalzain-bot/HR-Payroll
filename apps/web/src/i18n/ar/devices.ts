@@ -128,7 +128,6 @@ export const devices: ArOf<typeof en> = {
   choose: "اختر شخصًا",
   suggested: "من يحملون هذه الشارة: {names}.",
   declineTitle: "رفض هذه البصمة",
-  reason: "السبب",
   reasonHint: "يُحفظ مع البصمة.",
   confirmMatch: "مطابقة البصمة",
   confirmDecline: "رفض البصمة",

@@ -30,14 +30,15 @@ export type SalesAction =
     by: string }
   | { type: "sal-quote-save"; doc: DocInput; by: string; on: string }
   | { type: "sal-quote-send"; id: string; by: string; on: string }
-  | { type: "sal-quote-decide"; id: string; verdict: "accept" | "decline";
-    note: string; by: string; on: string }
+  | { type: "sal-quote-decide"; id: string; by: string; on: string }
+    & ({ verdict: "accept"; note: string }
+      | { verdict: "decline"; reason: string })
   | { type: "sal-quote-convert"; id: string; by: string; on: string }
   | { type: "sal-inv-save"; doc: DocInput; by: string; on: string }
   | { type: "sal-inv-submit"; id: string; by: string; dupReason: string }
   | { type: "sal-inv-takeback"; id: string; by: string }
-  | { type: "sal-inv-decide"; id: string; verdict: "sign-off" | "decline";
-    by: string; on: string; reason: string }
+  | { type: "sal-inv-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "sal-inv-undo"; id: string; by: string }
   | { type: "sal-inv-void"; id: string; reason: string; date: string;
     by: string; on: string }

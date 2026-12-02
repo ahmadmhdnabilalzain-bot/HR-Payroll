@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { explainFor, rowOf } from "./actualData";
@@ -89,6 +90,8 @@ export function ReasonPage(p: { bud: Bud; cc: string; account: string }) {
               <strong>{h.text}</strong>
               <span className={s.muted}>{say("rsn.by", { name: bud.who(h.by),
                 day: bud.day(h.on), period: h.period })}</span>
+              <DeclineReason reason={h.declineReason === "" ? null
+                : h.declineReason} className={s.muted ?? ""} />
             </div>
             <div className={s.rowSide}>
               <Status state={h.state === "given" ? "signed-off" : h.state}

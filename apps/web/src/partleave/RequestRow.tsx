@@ -4,6 +4,8 @@ import { useDemo } from "../demo/state";
 import { canSeePay, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { StatusPill, type StatusTone } from "../ui/templates";
@@ -36,11 +38,15 @@ export function RequestRow(p: { r: PartRequest }) {
   const pay = canSeePay(data, state, r.employeeId) ? payEffectOf(r)
     : null;
   const basic = basicOfCompany(r.employeeId);
-  const act = (type: "pl-signoff" | "pl-book" | "pl-decline" |
-    "pl-withdraw", word: "signoff" | "book" | "decline" | "withdraw")
-    : void => {
+  const act = (type: "pl-signoff" | "pl-book" | "pl-withdraw",
+    word: "signoff" | "book" | "withdraw"): void => {
     dispatch({ type, id: r.id, by: me, on });
     toast.show(say(`toast.${word}`));
+  };
+  // A decline is given with its reason, from the sheet.
+  const decline = (reason: string): void => {
+    dispatch({ type: "pl-decline", id: r.id, by: me, on, reason });
+    toast.show(say("toast.decline"));
   };
   const canSign = r.status === "raised" && r.employeeId !== me &&
     state.role !== "employee";
@@ -89,6 +95,7 @@ export function RequestRow(p: { r: PartRequest }) {
         name: name(r.declined.by), date: r.declined.on })}`}
       {r.withdrawn !== null && ` ${say("stamp.withdrawn", {
         date: r.withdrawn.on })}`}</p>
+      <DeclineReason reason={r.declined?.reason ?? null} />
       {!state.readOnly && (
         <div className={s.stack}>
           {canSign && <button type="button"
@@ -99,10 +106,11 @@ export function RequestRow(p: { r: PartRequest }) {
             className={`${b.btn} ${b.primary}`}
             onClick={() => act("pl-book", "book")}>
             {say("act.book")}</button>}
-          {canDecline && <button type="button"
+          {canDecline && <DeclineControl label={say("act.decline")}
+            title={say("act.declineTitle")}
+            submitLabel={say("act.declineSubmit")}
             className={`${b.btn} ${b.secondary}`}
-            onClick={() => act("pl-decline", "decline")}>
-            {say("act.decline")}</button>}
+            onDecline={decline} />}
           {canWithdraw && <button type="button"
             className={`${b.btn} ${b.quiet}`}
             onClick={() => act("pl-withdraw", "withdraw")}>

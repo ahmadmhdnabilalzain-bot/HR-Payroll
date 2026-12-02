@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { mayDecide, mayRun, reviewDue } from "./model";
 import type { Suspension } from "./state";
@@ -125,8 +126,9 @@ export function CaseActions(p: { k: Suspension }) {
               toast.show(x("toastSigned"));
             }}>{x("signOff")}</button>
         </div>
-        <Written id="susp-decline" label={x("declineLabel")}
-          button={x("decline")} onSend={(reason) => {
+        <DeclineControl label={x("decline")} title={x("declineTitle")}
+          submitLabel={x("decline")} className={`${b.btn} ${b.secondary}`}
+          onDecline={(reason) => {
             dispatch({ type: "susp-decline", id: k.id, reason, on,
               by: me });
             toast.show(x("toastDeclined"));

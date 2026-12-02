@@ -6,6 +6,9 @@ import { Card, SectionHeader, StatTile } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import b from "../../ui/button.module.css";
 import { nextStep } from "../flow/chain";
 import { ChainList, type ChainRow } from "../flow/ChainList";
@@ -94,6 +97,7 @@ export function CorrPage(p: { id: string }) {
   const api = useCorr();
   const { say, who, v, signedOff, fileOut, find } = api;
   const toast = useToast();
+  const { t: tp } = useLocale();
   const [code, setCode] = useState("");
   const [refused, setRefused] = useState<Why | null>(null);
   const c = find(p.id);
@@ -127,10 +131,14 @@ export function CorrPage(p: { id: string }) {
       toast.show(asked ? say("toast.signedOff") : say("toast.signed"));
     }
   };
-  const closeBy = (type: "pc-decline" | "pc-void"): void => {
-    api.act({ type, id: c.id, by: v.me, on: api.stamp() });
-    toast.show(type === "pc-decline" ? say("toast.declined")
-      : say("toast.voided"));
+  const voidIt = (): void => {
+    api.act({ type: "pc-void", id: c.id, by: v.me, on: api.stamp() });
+    toast.show(say("toast.voided"));
+  };
+  const declineWith = (reason: string): void => {
+    api.act({ type: "pc-decline", id: c.id, by: v.me, on: api.stamp(),
+      reason });
+    toast.show(say("toast.declined"));
   };
   const nextWho = step === null ? "" : seatsOf(c)[step] === "finance"
     ? who(financeHolder(api.data)) : seatsOf(c)[step] === "gm"
@@ -154,6 +162,7 @@ export function CorrPage(p: { id: string }) {
           className={f.card}>
           <SectionHeader id="corr-reason" title={say("page.reason")} />
           <p>{c.reason}</p>
+          <DeclineReason reason={c.declineReason} />
           <div className={f.figures}>
             <StatTile label={say("total.to")}
               value={<Money value={fils(BigInt(t.toPeople))} size="lg" />} />
@@ -177,14 +186,15 @@ export function CorrPage(p: { id: string }) {
                   onClick={sign}>{asked ? say("act.signOff")
                     : say("act.sign")}</button>)}
               {whyNotDecline(c, { seat: v.seat }) === null && (
-                <button type="button"
+                <DeclineControl label={say("act.decline")}
                   className={`${b.btn} ${b.secondary} ${b.large}`}
-                  onClick={() => closeBy("pc-decline")}>
-                  {say("act.decline")}</button>)}
+                  title={tp("paydecline.correctionTitle")}
+                  submitLabel={tp("paydecline.submit")}
+                  onDecline={declineWith} />)}
               {whyNotVoid(c, { person: v.me, seat: v.seat }) === null && (
                 <button type="button"
                   className={`${b.btn} ${b.quiet} ${b.large}`}
-                  onClick={() => closeBy("pc-void")}>
+                  onClick={voidIt}>
                   {say("act.void")}</button>)}
             </div>)}
           {hint !== null && (

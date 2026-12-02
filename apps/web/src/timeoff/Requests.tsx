@@ -1,7 +1,7 @@
 import type { LeaveTypeId } from "../demo/data/people-types";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { hrefOf } from "../demo/route";
-import { useDemo, type Verdict } from "../demo/state";
+import { useDemo } from "../demo/state";
 import {
   personFor,
   requestRows,
@@ -116,12 +116,13 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
   const [said, tone] = statusOf(r, demo, t, lang);
   const status = q.mine ? t("timeoff.waitingForYou") : said;
   const name = who?.name[lang] ?? "";
-  const decide = (verdict: Verdict) => (): void => {
+  // Only a sign-off is one click here; a decline asks for its reason in
+  // DeclineLeave.
+  const approve = (): void => {
     if (r.approvalId === null) return;
     const id = r.approvalId;
-    dispatch({ type: "decide", id, verdict });
-    toast.show(t(verdict === "approve" ? "timeoff.bookedToast"
-      : "timeoff.declinedToast", { name }),
+    dispatch({ type: "decide", id, verdict: "approve" });
+    toast.show(t("timeoff.bookedToast", { name }),
     () => dispatch({ type: "undecide", id }));
   };
   const withdraw = (): void => {
@@ -185,7 +186,7 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
                 className={`${b.btn} ${b.secondary} ${p.tall}`} />
             )}
             <button type="button" className={`${b.btn} ${b.primary} ${p.tall}`}
-              onClick={decide("approve")}>{t("timeoff.approve")}</button>
+              onClick={approve}>{t("timeoff.approve")}</button>
           </div>
         )}
         {own && r.isNew && r.state === "waiting" && (

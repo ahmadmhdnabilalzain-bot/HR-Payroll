@@ -28,7 +28,7 @@ export type BgCheckAction =
   | { type: "verify-decide"; caseId: string; verdict: "cleared" | "held";
     reason: string; st: St }
   | { type: "verify-signoff"; caseId: string;
-    verdict: "signed" | "declined"; st: St }
+    verdict: "signed" | "declined"; reason: string; st: St }
   | { type: "verify-close"; caseId: string; st: St }
   | { type: "verify-retention"; months: number; st: St }
   | { type: "verify-type-on"; id: string; on: boolean; st: St }
@@ -60,7 +60,7 @@ function opOf(a: BgCheckAction, seq: number): { caseId: string; op: Op } {
     case "verify-decide": return { caseId: a.caseId, op: { k: "decide",
       verdict: a.verdict, reason: a.reason } };
     case "verify-signoff": return { caseId: a.caseId, op: { k: "signoff",
-      verdict: a.verdict } };
+      verdict: a.verdict, reason: a.reason } };
     case "verify-close": return { caseId: a.caseId, op: { k: "close" } };
     case "verify-retention": return { caseId: SETTINGS_CASE,
       op: { k: "retention", months: a.months } };

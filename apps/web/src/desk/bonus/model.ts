@@ -1,4 +1,5 @@
 import { fils, type Fils } from "@payroll/engine";
+import { isDeclineReason } from "../../demo/decline-reason";
 import { isOffice, type DeskCtx, type Viewer } from "../ctx";
 import { BONUS_POOL } from "../data";
 import { entriesOf, type DeskEntry, type DeskSlice } from "../log";
@@ -39,6 +40,8 @@ export interface Branch {
   sentTaskId: string | null;
   deciderId: string | null;
   decidedOn: string | null;
+  /** The reason a decline was given with, or null. */
+  declineReason: string | null;
   shares: Share[];
   byDept: DeptShare[];
   largest: Fils;
@@ -111,10 +114,12 @@ export function branchesOf(c: DeskCtx, s: DeskSlice, basicOf: BasicOf)
     const probation = e.data["probation"] !== false;
     const pool = fils(BigInt(Math.round(Number(e.data["pool"]))));
     const sent = last("bonus-send", e.ref);
+    // A decline counts only with its reason (decline-reason.ts).
     const decide = (kind: string): DeskEntry | undefined => {
       const x = last(kind, e.ref);
       return x !== undefined && sent !== undefined && x.seq > sent.seq &&
-        x.by === signerOf(c, e.by) ? x : undefined;
+        x.by === signerOf(c, e.by) && (kind !== "bonus-decline" ||
+        isDeclineReason(x.note)) ? x : undefined;
     };
     const yes = decide("bonus-signoff");
     const no = decide("bonus-decline");
@@ -127,6 +132,7 @@ export function branchesOf(c: DeskCtx, s: DeskSlice, basicOf: BasicOf)
         : "sent") : verdict === yes ? "signed" : "declined",
       sentTaskId: sent === undefined ? null : String(sent.data["taskId"]),
       deciderId: verdict?.by ?? null, decidedOn: verdict?.on ?? null,
+      declineReason: no !== undefined && verdict === no ? no.note : null,
       shares, ...summary(shares) };
   }).reverse();
 }
@@ -139,7 +145,7 @@ export function baselineOf(c: DeskCtx, basicOf: BasicOf): Branch {
   return { ref: "baseline", name: "The entered pool, shared equally",
     rule: "equal", probation: true, pool, makerId: "", madeOn: "",
     state: "draft", sentTaskId: null, deciderId: null, decidedOn: null,
-    shares, ...summary(shares) };
+    declineReason: null, shares, ...summary(shares) };
 }
 
 export const branchOf = (list: readonly Branch[], ref: string)

@@ -317,6 +317,8 @@ export const swIntelPay = {
   liabProposal: "Proposal to earmark {amount} as at {date}",
   liabSignOff: "Sign off",
   liabDecline: "Decline",
+  liabDeclineTitle: "Decline this earmark proposal",
+  slDeclineTitle: "Decline this compensation proposal",
   liabTakeBack: "Take back the decision",
   liabWithdraw: "Withdraw",
   liabPropose: "Propose an earmark",

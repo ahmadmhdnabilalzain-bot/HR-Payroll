@@ -37,6 +37,8 @@ export const AR2: Record<keyof typeof EN2, string> = {
   "inv.notYours": "هذه المسودة لشخص آخر؛ هو من يرسلها.",
   "inv.secondPerson": "يوقّع شخص آخر على ما أعددته أو أرسلته.",
   "inv.signOff": "التوقيع والإصدار", "inv.sendBack": "إعادة إلى المسودة",
+  "inv.declineTitle": "أعِد هذه الفاتورة إلى المسودة",
+  "inv.declineSubmit": "أعِدها بهذا السبب",
   "inv.errReason": "اذكر سبباً في كلمات قليلة.",
   "inv.issued": "صدرت: أخذت رقمها وسُجلت.",
   "inv.returned": "أعيدت إلى المسودة مع سببك.",

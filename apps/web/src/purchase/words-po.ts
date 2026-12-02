@@ -78,6 +78,8 @@ export const EN_PO = {
   "po.notYoursToSign": "You made or sent this order, or signed an " +
     "earlier step, so someone else signs it.",
   "po.declineWhy": "Reason (needed to decline)",
+  "po.declineTitle": "Decline this purchase order",
+  "po.declineSubmit": "Decline the order",
   "po.reasonFor": "Reason (needed to revise, close or cancel)",
   "po.cancelWhy": "Reason (needed to cancel)",
   "po.reasonNote": "Revising keeps this version in the history and " +
@@ -332,6 +334,8 @@ export const AR_PO: Record<keyof typeof EN_PO, string> = {
   "po.notYoursToSign": "أنت أعددت هذا الأمر أو أرسلته أو وقّعت خطوة " +
     "سابقة، لذا يوقّعه شخص آخر.",
   "po.declineWhy": "السبب (مطلوب للرفض)",
+  "po.declineTitle": "رفض أمر الشراء هذا",
+  "po.declineSubmit": "ارفض أمر الشراء",
   "po.reasonFor": "السبب (مطلوب للتعديل أو الإغلاق أو الإلغاء)",
   "po.cancelWhy": "السبب (مطلوب للإلغاء)",
   "po.reasonNote": "التعديل يحفظ هذا الإصدار في السجل ويبدأ مسودة " +

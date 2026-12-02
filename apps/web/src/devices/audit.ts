@@ -46,7 +46,7 @@ export const devAudit = (): AuditDef => audit<DevAction>(TYPES, (a, c) => {
       const p = punch(a.id);
       return c.make("time.device-punch-declined", "time",
         { kind: "device-punch", id: a.id, label: p?.deviceCode ?? a.id },
-        `${c.who} declined a device punch.`);
+        `${c.who} declined a device punch. A reason was given.`);
     }
     case "dev-reopen": {
       const p = punch(a.id);

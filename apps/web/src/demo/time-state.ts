@@ -4,12 +4,16 @@
  * Each carries who did it; undo removes it. Lives in the one demo
  * store (state.tsx), appended like leave-state.ts.
  */
+import { cleanReason, isDeclineReason } from "./decline-reason";
+
 export type TimeVerdict = "accept" | "decline";
 
 export interface TimeDecision {
   verdict: TimeVerdict;
   /** The person who decided (their role and the date are shown). */
   by: string;
+  /** The reason a decline was given with; null for an accept. */
+  reason: string | null;
 }
 
 export interface TimeSlice {
@@ -20,7 +24,9 @@ export interface TimeSlice {
 }
 
 export type TimeAction =
-  | { type: "time-decide"; id: string; verdict: TimeVerdict; by: string }
+  | { type: "time-decide"; id: string; verdict: "accept"; by: string }
+  | { type: "time-decide"; id: string; verdict: "decline"; by: string;
+    reason: string }
   | { type: "time-undo"; id: string }
   | { type: "punch-match"; id: string; employeeId: string }
   | { type: "punch-unmatch"; id: string };
@@ -35,9 +41,14 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
 
 export function reduceTime<S extends TimeSlice>(s: S, a: TimeAction): S {
   switch (a.type) {
-    case "time-decide":
-      return { ...s, timeDecided: { ...s.timeDecided,
-        [a.id]: { verdict: a.verdict, by: a.by } } };
+    case "time-decide": {
+      // The one rule for a decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
+      const made: TimeDecision = a.verdict === "accept"
+        ? { verdict: "accept", by: a.by, reason: null }
+        : { verdict: "decline", by: a.by, reason: cleanReason(a.reason) };
+      return { ...s, timeDecided: { ...s.timeDecided, [a.id]: made } };
+    }
     case "time-undo":
       return { ...s, timeDecided: without(s.timeDecided, a.id) };
     case "punch-match":

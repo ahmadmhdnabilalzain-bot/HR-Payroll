@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Scope } from "./types";
 
 /**
@@ -45,9 +46,18 @@ export const LEARN_INITIAL: LearnSlice = { learnLog: [], nextLearn: 1 };
 
 export function reduceLearn<S extends LearnSlice>(s: S, a: LearnAction): S {
   switch (a.type) {
-    case "learn-log":
-      return { ...s, learnLog: [...s.learnLog, { ...a.event,
+    case "learn-log": {
+      // A decline needs its reason (decline-reason.ts); it is kept trimmed.
+      const ev = a.event;
+      if (ev.kind === "decide" && ev.decision === "decline") {
+        if (!isDeclineReason(ev.note)) return s;
+        return { ...s, learnLog: [...s.learnLog, { ...ev,
+          note: cleanReason(ev.note), seq: s.nextLearn } as LearnEvent],
+        nextLearn: s.nextLearn + 1 };
+      }
+      return { ...s, learnLog: [...s.learnLog, { ...ev,
         seq: s.nextLearn } as LearnEvent], nextLearn: s.nextLearn + 1 };
+    }
     case "learn-unlog":
       return s.learnLog.some((e) => e.seq === a.seq)
         ? { ...s, learnLog: s.learnLog.filter((e) => e.seq !== a.seq) }

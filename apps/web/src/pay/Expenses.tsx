@@ -12,11 +12,14 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
+import { reasonOf } from "../demo/decline-reason";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
+import { RowDeclineDecision } from "./RowDeclineDecision";
 import {
   FilterList,
   KeyValues,
   RecordTabs,
-  RowDecision,
 } from "../ui/templates";
 import { askHref, askRows, type AskRow } from "../asks/model";
 import { ClaimAccount } from "../ledger/ClaimAccount";
@@ -60,17 +63,24 @@ function ClaimActions(p: { x: ExpenseView }) {
   const a = useApproval(p.x);
   if (a === undefined) return null;
   const mine = mayDecide(data, state.role, a);
-  const decide = (v: "approve" | "decline") => (): void => {
-    dispatch({ type: "decide", id: a.id, verdict: v });
-    toast.show(t(v === "approve" ? "swPay.expToastSigned"
-      : "swPay.expToastDeclined"),
+  const signOff = (): void => {
+    dispatch({ type: "decide", id: a.id, verdict: "approve" });
+    toast.show(t("swPay.expToastSigned"),
+      () => dispatch({ type: "undecide", id: a.id }));
+  };
+  const declineWith = (reason: string): void => {
+    dispatch({ type: "decide", id: a.id, verdict: "decline", reason });
+    toast.show(t("swPay.expToastDeclined"),
       () => dispatch({ type: "undecide", id: a.id }));
   };
   return (
-    <RowDecision open={state.decided[a.id] === undefined} mine={mine}
+    <RowDeclineDecision open={state.decided[a.id] === undefined} mine={mine}
       waitingFor={data.employee(a.checkerId).name.en}
-      yes={{ label: t("swPay.partsSignOff"), run: decide("approve") }}
-      no={{ label: t("swPay.partsDecline"), run: decide("decline") }}
+      yes={{ label: t("swPay.partsSignOff"), run: signOff }}
+      decline={{ label: t("swPay.partsDecline"),
+        submit: t("paydecline.submit"),
+        title: t("paydecline.claimTitle", { name: p.x.name }),
+        onDecline: declineWith }}
       undo={mine ? () => dispatch({ type: "undecide", id: a.id })
         : undefined} />
   );
@@ -149,13 +159,20 @@ function ClaimPage(p: { x: ExpenseView }) {
   const verdict = a === undefined ? undefined : state.decided[a.id];
   const isChecker = a !== undefined &&
     personOf(data, state.role) === a.checkerId;
-  const decide = (v: "approve" | "decline"): void => {
+  const signOff = (): void => {
     if (a === undefined) return;
-    dispatch({ type: "decide", id: a.id, verdict: v });
-    toast.show(t(v === "approve" ? "swPay.expToastSigned"
-      : "swPay.expToastDeclined"),
+    dispatch({ type: "decide", id: a.id, verdict: "approve" });
+    toast.show(t("swPay.expToastSigned"),
       () => dispatch({ type: "undecide", id: a.id }));
   };
+  const declineWith = (reason: string): void => {
+    if (a === undefined) return;
+    dispatch({ type: "decide", id: a.id, verdict: "decline", reason });
+    toast.show(t("swPay.expToastDeclined"),
+      () => dispatch({ type: "undecide", id: a.id }));
+  };
+  const declined = a === undefined ? null
+    : reasonOf(state.declineReasons, a.id);
   return (
     <RecordTabs title={x.name} lede={`${x.title}, ${x.date}`}
       avatar={{ id: x.employeeId, name: x.name }}
@@ -170,14 +187,17 @@ function ClaimPage(p: { x: ExpenseView }) {
       back={{ label: t("swPay.expTitle"), href: LIST }}
       actions={a !== undefined && verdict === undefined && isChecker ? (
         <>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => decide("decline")}>
-            {t("swPay.partsDecline")}</button>
+          <DeclineControl label={t("swPay.partsDecline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("paydecline.claimTitle", { name: x.name })}
+            submitLabel={t("paydecline.submit")} onDecline={declineWith} />
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("approve")}>
+            onClick={signOff}>
             {t("swPay.partsSignOff")}</button>
         </>
-      ) : undefined}
+      ) : declined === null ? undefined : (
+        <DeclineReason reason={declined} className={s.muted} />
+      )}
       stats={[
         { label: t("swPay.shAmount"),
           value: <Money value={x.amount} size="lg" /> },

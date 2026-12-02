@@ -4,6 +4,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useMakerChecker } from "../demo/makerChecker";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import type { StatusTone } from "../ui/templates";
 import { AGENT_MONTH, AGENT_MONTH_TEXT } from "./source";
@@ -28,7 +29,7 @@ export const STATUS_TONE: Record<AgentStatus, StatusTone> = {
 
 export function useMonth() {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const mc = useMakerChecker();
   const month = state.agentMonths[AGENT_MONTH];
@@ -47,11 +48,16 @@ export function useMonth() {
       `${mc.checker} can now sign them off`, () => dispatch({
       type: "agentcom-unprepare", month: AGENT_MONTH }));
   };
-  const decide = (verdict: "signed" | "declined"): void => {
+  const sign = (): void => {
     dispatch({ type: "agentcom-decide", month: AGENT_MONTH,
-      decision: { ...stamp, verdict } });
-    toast.show(verdict === "signed" ? "Signed off. HR can book them"
-      : "Declined. HR can prepare them again", () => dispatch({
+      decision: { ...stamp, verdict: "signed" } });
+    toast.show("Signed off. HR can book them", () => dispatch({
+      type: "agentcom-undecide", month: AGENT_MONTH }));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "agentcom-decide", month: AGENT_MONTH,
+      decision: { ...stamp, verdict: "declined", reason } });
+    toast.show("Declined. HR can prepare them again", () => dispatch({
       type: "agentcom-undecide", month: AGENT_MONTH }));
   };
   const book = (): void => {
@@ -74,8 +80,10 @@ export function useMonth() {
             () => dispatch({ type: "agentcom-unbook",
               month: AGENT_MONTH })) : null)
     : gm ? (status === "waiting" ? (
-      <>{btn("primary", "Sign off", () => decide("signed"))}
-        {btn("secondary", "Decline", () => decide("declined"))}</>)
+      <>{btn("primary", "Sign off", sign)}
+        <DeclineControl label="Decline" className={`${b.btn} ${b.secondary}`}
+          title={t("paydecline.agentTitle")}
+          submitLabel={t("paydecline.submit")} onDecline={decline} /></>)
       : status === "signed" || status === "declined"
         ? btn("secondary", "Take back the decision", () => dispatch({
           type: "agentcom-undecide", month: AGENT_MONTH })) : null)
@@ -89,5 +97,7 @@ export function useMonth() {
       (month.booked === null ? "" : `; booked by ${
         who(month.booked.by)} on ${formatDate(month.booked.on, lang)}`) +
       ".";
-  return { month, status, actions, line };
+  const reason = month?.decision?.verdict === "declined"
+    ? month.decision.reason : null;
+  return { month, status, actions, line, reason };
 }

@@ -23,6 +23,8 @@ export interface ResidencyEntry {
   note: string;
   by: string;
   on: string;
+  /** A decline's reason (decline-reason.ts); absent on other lines. */
+  reason?: string;
 }
 
 export interface Proposal {

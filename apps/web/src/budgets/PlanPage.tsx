@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { mayWork, maySign } from "./access";
@@ -79,24 +81,26 @@ function Decide(p: { bud: Bud; v: BudgetView }) {
   const { bud, v } = p;
   const { say } = bud;
   const toast = useToast();
-  const [why, setWhy] = useState("");
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    bud.act({ type: "bud-decide", id: v.id, verdict, by: bud.me,
-      on: bud.today, reason: why });
-    toast.show(say(verdict === "sign-off" ? "act.signedOff"
-      : "act.declined"));
+  const signOff = (): void => {
+    bud.act({ type: "bud-decide", id: v.id, verdict: "sign-off",
+      by: bud.me, on: bud.today });
+    toast.show(say("act.signedOff"));
+  };
+  const declineWith = (reason: string): void => {
+    bud.act({ type: "bud-decide", id: v.id, verdict: "decline",
+      by: bud.me, on: bud.today, reason });
+    toast.show(say("act.declined"));
   };
   return (
     <div className={s.form}>
-      <label className={s.field}>{say("act.declineWhy")}
-        <textarea value={why} onChange={(e) => setWhy(e.target.value)} />
-      </label>
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => decide("sign-off")}>{say("act.signOff")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={why.trim().length < 3}
-          onClick={() => decide("decline")}>{say("act.decline")}</button>
+          onClick={signOff}>{say("act.signOff")}</button>
+        <DeclineControl label={say("act.decline")}
+          className={`${b.btn} ${b.secondary}`}
+          title={say("act.declineTitle")}
+          submitLabel={say("act.declineSubmit")}
+          onDecline={declineWith} />
       </div>
     </div>
   );
@@ -183,8 +187,8 @@ export function PlanPage(p: { bud: Bud; id: string }) {
         ` ${say(v.state === "declined" ? "plan.declinedBy"
           : "plan.signedBy", { name: bud.who(v.decidedBy),
           day: bud.day(v.decidedOn) })}`}</p>
-      {v.decideReason !== "" && <p className={s.note}>{say("plan.reason",
-        { text: v.decideReason })}</p>}
+      <DeclineReason reason={v.decideReason === "" ? null
+        : v.decideReason} className={s.note ?? ""} />
       {v.state === "superseded" && <p className={s.honest}>
         {say("plan.superseded")}</p>}
       {v.state === "signed-off" && <p className={s.honest}>

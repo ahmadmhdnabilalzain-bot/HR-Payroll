@@ -54,7 +54,7 @@ export const warnings = {
   decideTitle: "Decide",
   actionsTitle: "Where it stands",
   book: "Book the case",
-  declineLabel: "Reason for declining",
+  declineTitle: "Decline this suggested case",
   decline: "Decline",
   toastBooked: "Case booked. The person can now write a statement.",
   toastDeclined: "Suggestion declined and kept in the history.",

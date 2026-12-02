@@ -1,4 +1,5 @@
 import type { EmiratiGroup, Tri } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 
 /**
  * Emirati records during the demo (LEDGER 24bt): what HR records per
@@ -36,6 +37,8 @@ export interface Pending {
   status: PendingStatus;
   decidedBy: string | null;
   decidedOn: string | null;
+  /** The reason a change was declined with (a decline only). */
+  declineReason?: string;
 }
 
 export interface NafisPeriod {
@@ -92,7 +95,8 @@ export type EmiratiOp =
   | { op: "propose"; personId: string; patch: CountPatch; reason: string;
     by: string; on: string }
   | { op: "signoff"; id: string; by: string; on: string }
-  | { op: "decline"; id: string; by: string; on: string }
+  /** A decline is recorded only with its reason (decline-reason.ts). */
+  | { op: "decline"; id: string; by: string; on: string; reason: string }
   | { op: "withdraw"; id: string; by: string }
   | { op: "note"; personId: string; note: string }
   | { op: "nafis"; personId: string;
@@ -113,13 +117,14 @@ export const EMPTY_NAFIS: NafisRecord = { enrolled: "unknown",
 const hasKeys = (p: CountPatch): boolean => Object.keys(p).length > 0;
 
 function decide(e: EmiratiState, id: string, by: string, on: string,
-  status: "signed-off" | "declined"): EmiratiState {
+  status: "signed-off" | "declined", why?: string): EmiratiState {
   const p = e.pending.find((x) => x.id === id);
   if (p === undefined || p.status !== "open") return e;
   // The second person: the one who proposed cannot sign it off.
   if (status === "signed-off" && p.by === by) return e;
   const pending = e.pending.map((x) => x.id === id
-    ? { ...x, status, decidedBy: by, decidedOn: on } : x);
+    ? { ...x, status, decidedBy: by, decidedOn: on,
+      ...(why === undefined ? {} : { declineReason: why }) } : x);
   const applied = status === "signed-off"
     ? { ...e.applied, [p.personId]: { ...e.applied[p.personId],
       ...p.patch } } : e.applied;
@@ -146,7 +151,10 @@ export function reduceEmirati<S extends EmiratiSlice>(s: S,
         nextPending: e.nextPending + 1 });
     }
     case "signoff": return put(decide(e, a.id, a.by, a.on, "signed-off"));
-    case "decline": return put(decide(e, a.id, a.by, a.on, "declined"));
+    case "decline":
+      if (!isDeclineReason(a.reason)) return s;
+      return put(decide(e, a.id, a.by, a.on, "declined",
+        cleanReason(a.reason)));
     case "withdraw": return put({ ...e, pending: e.pending.map((x) =>
       x.id === a.id && x.status === "open" && x.by === a.by
         ? { ...x, status: "withdrawn" as const } : x) });

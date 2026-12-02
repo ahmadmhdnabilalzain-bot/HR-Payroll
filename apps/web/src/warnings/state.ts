@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { SEED_CASES, SEED_NEXT } from "./seed";
 
 /**
@@ -249,12 +250,12 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
     case "warn-decline": {
       const d = a.draft;
       if (d.evidence.length === 0 || overlaps(s.warnCases, d)) return s;
-      if (a.type === "warn-decline" && blank(a.reason)) return s;
+      if (a.type === "warn-decline" && !isDeclineReason(a.reason)) return s;
       const declined = a.type === "warn-decline";
       const c: WarnCase = { ...d, id: `warn-${s.warnSeq}`,
         reference: referenceOf(d.bookedOn, s.warnSeq),
         status: declined ? "declined" : "booked", edited: false,
-        reason: declined ? a.reason.trim() : "", statement: null,
+        reason: declined ? cleanReason(a.reason) : "", statement: null,
         issuedOn: null, grievance: null, outcome: null,
         events: [{ kind: declined ? "declined" : "booked",
           on: d.bookedOn, by: d.bookedBy }] };
@@ -321,11 +322,12 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
       return change(s, a.id, (c) => {
         const days = [...new Set(a.days)].filter((x) =>
           c.evidence.includes(x)).sort();
+        // The finding's note is its reason: the decline-reason rule.
         if (c.sick === undefined || c.sick.finding !== null ||
-          !sickMayDecide(c, a.unpaid) || blank(a.note) ||
+          !sickMayDecide(c, a.unpaid) || !isDeclineReason(a.note) ||
           (a.unpaid && days.length === 0)) return null;
         return { ...c, sick: { ...c.sick, finding: { unpaid: a.unpaid,
-          days: a.unpaid ? days : [], note: a.note.trim(), on: a.on,
+          days: a.unpaid ? days : [], note: cleanReason(a.note), on: a.on,
           by: a.by } }, events: add(c, "finding", a.on, a.by) };
       }) as S;
     case "warn-settings": {

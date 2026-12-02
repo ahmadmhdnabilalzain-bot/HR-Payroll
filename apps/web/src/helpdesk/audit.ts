@@ -62,7 +62,8 @@ export function deskAudit(a: DeskAction, c: AuditCtx): AuditAddition | null {
       `${ref(a.id)}.`);
     case "hd-visit-set": return make("helpdesk.visit-set", "pay",
       sub("helpdesk-visit", a.id, "A site visit"),
-      `${who} set a site visit to ${a.state}.`);
+      `${who} set a site visit to ${a.state}.` +
+      (a.state === "declined" ? " A reason was given." : ""));
     case "hd-canned-save": return make("helpdesk.canned-saved", "setup",
       desk, `${who} saved a canned reply.`);
     case "hd-canned-remove": return make("helpdesk.canned-removed",

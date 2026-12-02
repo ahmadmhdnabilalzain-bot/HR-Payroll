@@ -125,8 +125,11 @@ function line(op: RecOp, s: DemoState, m: M, cand: Sub, iv: Sub,
       ? "was sent an automatic feedback reminder." : "sent a feedback " +
         `reminder on interview ${op.interviewId}.`);
     case "decide": return m(`candidate-${op.verdict}`, cand(op.candId),
-      `recorded a decision on candidate ${op.candId}: ${op.verdict}, ` +
-      `${op.reason}. A message was prepared, not sent.`);
+      op.verdict === "decline" ? `recorded a decision on candidate ` +
+        `${op.candId}: declined. A reason was given. A message was ` +
+        "prepared, not sent."
+        : `recorded a decision on candidate ${op.candId}: ${op.verdict}, ` +
+        `${op.reason}. A message was prepared, not sent.`);
     case "message": return m("candidate-message", cand(op.candId),
       `prepared a ${op.message} message for candidate ${op.candId}. It ` +
       "was not sent.");

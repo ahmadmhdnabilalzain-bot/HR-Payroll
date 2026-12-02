@@ -70,6 +70,8 @@ export const flags = {
   fileSent: "File sent with it: {name}",
   justified: "Justified",
   notJustified: "Not justified",
+  notJustifiedTitle: "Mark this day not justified",
+  notJustifiedSubmit: "Mark not justified",
   policyNote: "Justified clears the flag with no effect on pay. Not " +
     "justified counts as the company's policy says; until a policy is " +
     "set it costs nothing.",

@@ -73,6 +73,8 @@ export const flags: ArOf<typeof en> = {
   fileSent: "الملف المرفق: {name}",
   justified: "مبرَّر",
   notJustified: "غير مبرَّر",
+  notJustifiedTitle: "سجّل هذا اليوم غير مبرَّر",
+  notJustifiedSubmit: "سجّل غير مبرَّر",
   policyNote: "المبرَّر يزيل العلامة دون أثر على الراتب. غير المبرَّر " +
     "يُحتسب بحسب سياسة الشركة، وما لم تُحدَّد سياسة فلا كلفة له.",
   reasonLabel: "لماذا عملت أقل في {date}؟",

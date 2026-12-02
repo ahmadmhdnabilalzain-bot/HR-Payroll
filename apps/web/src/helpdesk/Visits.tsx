@@ -1,5 +1,7 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { deskHref, Empty, Field, Page, Tabs } from "./bits";
 import type { Visit, VisitState } from "./model";
 import type { Desk } from "./useDesk";
@@ -17,9 +19,11 @@ function Row(p: { desk: Desk; v: Visit }) {
   const [who, setWho] = useState(v.assignee ?? "");
   const [err, setErr] = useState(false);
   const t = ticketOf(desk.w, v.ticketId);
-  const set = (state: VisitState, assignee: string | null): void =>
+  const set = (state: VisitState, assignee: string | null,
+    reason?: string): void =>
     desk.act({ type: "hd-visit-set", id: v.id, state, assignee,
-      by: desk.me, at: desk.now });
+      by: desk.me, at: desk.now, ...(reason === undefined ? {}
+        : { reason }) });
   const open = v.state === "requested" || v.state === "booked";
   const confirm = (): void => {
     if (who === "") { setErr(true); return; }
@@ -41,6 +45,8 @@ function Row(p: { desk: Desk; v: Visit }) {
           ? say("vis.nobody") : say("vis.assignee",
             { name: desk.who(v.assignee) })}</span>
         {v.note === "" ? null : <span className={s.muted}>{v.note}</span>}
+        <DeclineReason reason={v.state === "declined"
+          ? v.declineReason ?? null : null} />
         {booking ? <div className={s.actions}>
           <Field label={say("vis.who", { site: v.site })}>
             <select value={who} onChange={(e) => setWho(e.target.value)}>
@@ -68,10 +74,10 @@ function Row(p: { desk: Desk; v: Visit }) {
             aria-label={say("vis.doneFor", { site: v.site })}
             onClick={() => set("done", v.assignee)}>
             {say("vis.done")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            aria-label={say("vis.declineFor", { site: v.site })}
-            onClick={() => set("declined", v.assignee)}>
-            {say("vis.decline")}</button>
+          <DeclineControl label={say("vis.decline")}
+            title={say("vis.decline")} submitLabel={say("vis.decline")}
+            className={`${b.btn} ${b.quiet}`}
+            onDecline={(why) => set("declined", v.assignee, why)} />
         </> : null}
       </div>
     </li>

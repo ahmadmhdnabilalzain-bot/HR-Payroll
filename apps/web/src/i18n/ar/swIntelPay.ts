@@ -312,6 +312,8 @@ export const swIntelPay: ArOf<typeof en> = {
   liabProposal: "اقتراح بتخصيص {amount} كما في {date}",
   liabSignOff: "توقيع",
   liabDecline: "رفض",
+  liabDeclineTitle: "رفض مقترح التخصيص هذا",
+  slDeclineTitle: "رفض مقترح التعويض هذا",
   liabTakeBack: "سحب القرار",
   liabWithdraw: "سحب",
   liabPropose: "اقتراح تخصيص",

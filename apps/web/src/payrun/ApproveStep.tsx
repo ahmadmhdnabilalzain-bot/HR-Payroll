@@ -18,6 +18,8 @@ import { financeRow } from "./flow/rows";
 import { useRunFlow } from "./flow/useRunFlow";
 import { decisionTime, demoClockIso, nowMs } from "./model";
 import { useDecide } from "./useDecide";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import type { Go } from "./PayRun";
 import g from "./Sign.module.css";
 import s from "./PayRun.module.css";
@@ -188,14 +190,19 @@ export function ApproveStep(p: { go: Go }) {
           <a className={`${b.btn} ${b.quiet}`} href="#/home">
             {t("payrun.saveLeave")}
           </a>
-          {waiting && a.isChecker && (
+          {waiting && a.isChecker && (a.canDecide ? (
+            <DeclineControl label={t("payrun.declineBtn")}
+              className={`${b.btn} ${b.danger}`}
+              title={t("paydecline.runTitle")}
+              submitLabel={t("paydecline.submit")} onDecline={(reason) =>
+                decide({ verdict: "decline", reason })} />
+          ) : (
             <button type="button" className={`${b.btn} ${b.danger}`}
-              disabled={!a.canDecide} onClick={() => decide("decline")}>
-              {t("payrun.declineBtn")}
-            </button>
-          )}
+              disabled>{t("payrun.declineBtn")}</button>
+          ))}
         </div>
         <p className={g.sideText}>{t("payrun.signNote")}</p>
+        <DeclineReason reason={a.declineReason} className={g.sideText} />
       </aside>
     </div>
   );

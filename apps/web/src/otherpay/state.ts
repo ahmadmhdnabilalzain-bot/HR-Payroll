@@ -1,6 +1,7 @@
 import { whyNotSign, whyNotUndo } from "../payrun/flow/chain";
 import { bonusStatus, type BonusSlice } from "../demo/bonus-state";
 import { clean } from "../payrun/flow/state";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import {
   rejectedLines,
   seatOfSession,
@@ -104,8 +105,10 @@ export function reduceOther<S extends Host>(s: S, a: OtherAction): S {
     case "op-decline": {
       if (mine === undefined || stateOf(mine) !== "waiting") return s;
       const n = mine.signs.findIndex((x) => x === null);
-      const reason = clean(a.reason, MAX_NOTE);
-      if (n < 1 || reason.length < 3 || whyNotSign(mine.chain, mine.signs,
+      // The one rule for a decline: no valid reason, no decline.
+      if (!isDeclineReason(a.reason)) return s;
+      const reason = cleanReason(a.reason);
+      if (n < 1 || whyNotSign(mine.chain, mine.signs,
         n, a.by, seat) !== null) return s;
       return put(s, swap(items, a.id, (x) => ({ ...x, declined: { by: a.by,
         on: a.on, reason, step: n } })));

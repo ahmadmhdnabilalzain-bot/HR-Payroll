@@ -3,6 +3,8 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import {
   ApprovalForm,
   FilterList,
@@ -13,7 +15,12 @@ import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
 import { countryName } from "../words";
-import { travelIsOpen, travelRows, type TravelRow } from "./model";
+import {
+  declineWhy,
+  travelIsOpen,
+  travelRows,
+  type TravelRow,
+} from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
 import { TRAVEL_STATUS, VERB, waitText } from "./words";
@@ -168,10 +175,12 @@ export function TravelRecord(props: { id: string }) {
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => set("booked", t("swRequests.trBookedMsg"))}>
         {t("swRequests.trMarkBooked")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => set("declined",
-          t("swRequests.trDeclinedMsg"))}>
-        {t("swRequests.btnDecline")}</button>
+      <DeclineControl label={t("swRequests.btnDecline")}
+        title={t("swRequests.btnDecline")}
+        submitLabel={t("swRequests.btnDecline")}
+        className={`${b.btn} ${b.quiet}`}
+        onDecline={(why) => p.record(r.id, "declined",
+          t("swRequests.trDeclinedMsg"), r.step, why)} />
     </>
   ) : r.status === "booked" ? (
     <>
@@ -219,6 +228,7 @@ export function TravelRecord(props: { id: string }) {
           ]} />
           <a className={s.link} href={ENT}>
             {t("swRequests.trSeeEntitlements")}</a>
+          <DeclineReason reason={declineWhy(r.step)} />
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),
         render: () => <History items={historyOf(p, r, t)} /> },

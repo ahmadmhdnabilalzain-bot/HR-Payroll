@@ -110,6 +110,10 @@ export function appraisalAudit(a: AppraisalAction, s: DemoState,
         label: "Proposal after an appraisal" }, `${who} ` +
       `${a.rec.decision === "task" ? "turned a proposal into a task for " +
         "sign-off" : "declined a proposal"}.`);
+    case "appr-proposal-decline": return make("people.appraisal-proposal-declined",
+      "people", { kind: "appraisal-proposal", id: a.rec.key,
+        label: "Proposal after an appraisal" }, `${who} declined a ` +
+      "proposal. A reason was given.");
     case "appr-proposal-undo": return make("people.appraisal-proposal-undone",
       "people", { kind: "appraisal-proposal", id: a.key,
         label: "Proposal after an appraisal" }, `${who} undid a ` +

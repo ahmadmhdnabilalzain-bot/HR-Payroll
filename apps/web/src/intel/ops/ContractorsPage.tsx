@@ -1,7 +1,7 @@
-import { useState } from "react";
 import type { Fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
 import { Money } from "../../ui/Money";
 import { mayAct } from "./access";
 import { contractorRows, PROMPT_AT, type ContractorRow } from "./contractors";
@@ -42,7 +42,6 @@ function Row(p: { r: ContractorRow }) {
   const act = useAct();
   const { t } = useLocale();
   const r = p.r;
-  const [reason, setReason] = useState("");
   const can = mayAct(c.viewer);
   return (
     <li className={s.card}>
@@ -89,15 +88,13 @@ function Row(p: { r: ContractorRow }) {
               contractorId: r.id, taskId }),
             t("swIntelOps.cmnReviewBooked"))}>
             {t("swIntelOps.ctPromptBtn")}</button>
-          <label className={s.field}>
-            <span>{t("swIntelOps.cmnReason")}</span>
-            <input className={s.input} value={reason}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim() === ""} onClick={() => act.log({
-              kind: "ct-decline", contractorId: r.id,
-              reason: reason.trim() }, t("swIntelOps.cmnPromptDeclined"))}>
-            {t("swIntelOps.cmnDecline")}</button>
+          <DeclineControl label={t("swIntelOps.cmnDecline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("swIntelOps.cmnDeclineTitle")}
+            submitLabel={t("swIntelOps.cmnDecline")}
+            onDecline={(reason) => act.log({ kind: "ct-decline",
+              contractorId: r.id, reason },
+            t("swIntelOps.cmnPromptDeclined"))} />
         </div>)}
     </li>
   );

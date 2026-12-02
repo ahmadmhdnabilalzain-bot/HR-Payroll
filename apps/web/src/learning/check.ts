@@ -75,7 +75,7 @@ export function checkDecide(v: Viewer, view: LearnView, personId: string,
   }
   if (personId === v.me) return no("learning.errOwnClaim");
   if (!canDecide(v, personId)) return no("learning.errNotAllowed");
-  if (decision === "decline" && note.trim() === "") {
+  if (decision === "decline" && !isDeclineReason(note)) {
     return no("learning.errReason");
   }
   return null;

@@ -9,6 +9,9 @@ import { useToast } from "../ui/Toast";
 import { Amt, Page, Status } from "./bits";
 import { stateOf, type LoanAsk } from "./model";
 import { useLoan, type Loan } from "./useLoan";
+import { useLocale } from "../i18n/LocaleProvider";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import s from "../otherpay/otherpay.module.css";
 
 function rowsOf(o: Loan, x: LoanAsk): ChainRow[] {
@@ -33,7 +36,8 @@ function rowsOf(o: Loan, x: LoanAsk): ChainRow[] {
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => o.act({ type: "lr-undo", id: x.id, by: o.me })}>
         {say("act.undo")}</button>) : declinedHere ? (
-      <p className={s.muted}>{x.declined?.reason}</p>) : undefined };
+      <DeclineReason reason={x.declined?.reason ?? null}
+        className={s.muted} />) : undefined };
   });
 }
 
@@ -42,7 +46,7 @@ function Steps(p: { o: Loan; x: LoanAsk }) {
   const { o, x } = p;
   const { say, me, seat } = o;
   const toast = useToast();
-  const [reason, setReason] = useState("");
+  const { t } = useLocale();
   const [ref, setRef] = useState("");
   const st = stateOf(x);
   const n = x.signs.findIndex((y) => y === null);
@@ -69,15 +73,14 @@ function Steps(p: { o: Loan; x: LoanAsk }) {
       </div>
       {why === null && (
         <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
-            <input value={reason} maxLength={300}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim().length < 3} onClick={() => {
+          <DeclineControl label={say("act.decline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={t("paydecline.loanTitle")}
+            submitLabel={t("paydecline.submit")} onDecline={(reason) => {
               o.act({ type: "lr-decline", id: x.id, by: me,
                 on: o.stamp(), reason });
               toast.show(say("toast.declined"));
-            }}>{say("act.decline")}</button>
+            }} />
         </div>)}
       {st === "waiting" && why !== null && why !== "done" &&
         (o.work || own) && <p className={s.muted}>{say(`why.${why}`)}</p>}

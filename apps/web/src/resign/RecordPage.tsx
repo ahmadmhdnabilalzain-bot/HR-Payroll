@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { KeyValues, RecordTabs, type StatusTone } from "../ui/templates";
 import { Decide } from "./Decide";
 import { LeaverTab, NoticeTab, SettleTab, settlementHref } from "./Leaving";
@@ -107,6 +108,8 @@ export function ResignRecord(p: { id: string; tab?: string }) {
                   <span className={s.mark} aria-hidden="true">{c.order}</span>
                   <span className={s.stepBody}>
                     <span className={s.stepName}>{nm(c.personId)}</span>
+                    {stop && <DeclineReason reason={
+                      pr.last?.comment ? pr.last.comment : null} />}
                     <span className={s.muted}>
                       {c.verb === "accept" ? t("resign.stepAccept")
                         : t("resign.stepSignOff")}

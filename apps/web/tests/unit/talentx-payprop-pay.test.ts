@@ -22,7 +22,8 @@ describe("pay proposals never change pay", () => {
       rating: 3, basic: who.basic, bp: 200, reason: "", stamp: stamp("hr") },
     { type: "payprop-submit", key, stamp: stamp("hr"),
       pool: 99_999_999n },
-    { type: "payprop-decide", key, verdict: "signed", stamp: stamp("gm") },
+    { type: "payprop-decide", key, verdict: "signed", reason: "",
+      stamp: stamp("gm") },
     { type: "payprop-book", key, stamp: stamp("hr") },
   ] as Action[];
 

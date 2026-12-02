@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { reasonOf } from "../../demo/decline-reason";
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
@@ -7,6 +8,8 @@ import { Stack } from "../../people/papers/Status";
 import type { Tone } from "../../people/papers/words";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Card, StatusChip } from "../../ui/kit";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -69,11 +72,17 @@ export function Grants() {
   const word = (r: Row): string => r.now === "waiting"
     ? fill(W.waitingFor, { name: nameOf(r.checkerId) })
     : r.now === "signed" ? W.signedOff : W.declined;
-  const decide = (r: Row, v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: r.approvalId!, verdict: v });
-    toast.show(fill(v === "approve" ? W.signedToast : W.declinedToast,
-      { name: r.name }),
-    () => dispatch({ type: "undecide", id: r.approvalId! }));
+  const sign = (r: Row): void => {
+    dispatch({ type: "decide", id: r.approvalId!, verdict: "approve" });
+    toast.show(fill(W.signedToast, { name: r.name }),
+      () => dispatch({ type: "undecide", id: r.approvalId! }));
+  };
+  // A decline is given with its reason, from the sheet.
+  const decline = (r: Row) => (reason: string): void => {
+    dispatch({ type: "decide", id: r.approvalId!, verdict: "decline",
+      reason });
+    toast.show(fill(W.declinedToast, { name: r.name }),
+      () => dispatch({ type: "undecide", id: r.approvalId! }));
   };
   const takeBack = (r: Row): void => {
     dispatch({ type: "finish-grant-withdraw", id: r.grantId! });
@@ -107,7 +116,11 @@ export function Grants() {
             <Stack main={r.name} sub={r.title} />) },
           { key: "d", label: W.days, render: (r) => String(r.days) },
           { key: "w", label: W.why, render: (r) => (
-            <Stack main={r.reason} sub={r.by} />) },
+            <>
+              <Stack main={r.reason} sub={r.by} />
+              <DeclineReason reason={r.approvalId === null ? null
+                : reasonOf(state.declineReasons, r.approvalId)} />
+            </>) },
           { key: "s", label: W.status, render: (r) => (
             <StatusChip tone={kitTone(TONE[r.now])}>{word(r)}</StatusChip>) },
           { key: "x", label: "", end: true, render: (r) => {
@@ -115,10 +128,12 @@ export function Grants() {
             if (r.now === "waiting") {
               return r.checkerId === me ? (
                 <span className={s.btnRow}>
-                  {btn(W.signOff, r.name, "secondary",
-                    () => decide(r, "approve"))}
-                  {btn(W.decline, r.name, "quiet",
-                    () => decide(r, "decline"))}
+                  {btn(W.signOff, r.name, "secondary", () => sign(r))}
+                  <DeclineControl label={W.decline}
+                    title={fill(W.declineTitle, { name: r.name })}
+                    submitLabel={W.declineSubmit}
+                    className={`${b.btn} ${b.quiet} ${s.tall}`}
+                    onDecline={decline(r)} />
                 </span>) : r.makerId === me
                 ? btn(W.takeBack, r.name, "quiet", () => takeBack(r))
                 : null;

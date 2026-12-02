@@ -2,6 +2,9 @@ import type { AuditAddition } from "../../demo/audit-state";
 import type { AuditCtx } from "../../kernel/define";
 import type { PayPropAction } from "./state";
 
+/** The line's words when a decline was given a reason (never the text). */
+const GIVEN = " A reason was given.";
+
 /**
  * The audit line for every step on performance pay proposals: who did
  * what. Never an amount, a percent or a person's name (the subject id
@@ -44,7 +47,7 @@ export function payPropAudit(a: PayPropAction, c: AuditCtx)
     case "payprop-decide":
       return make(a.verdict === "signed" ? "signed" : "declined",
         a.verdict === "signed" ? "signed off a pay proposal."
-          : "declined a pay proposal.");
+          : "declined a pay proposal." + GIVEN);
     case "payprop-undecide":
       return make("decision-undone", "took back a decision.");
     case "payprop-book":

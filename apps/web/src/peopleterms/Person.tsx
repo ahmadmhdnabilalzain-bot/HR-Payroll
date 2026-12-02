@@ -5,6 +5,8 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Empty, StatusPill, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { mayEdit, mayOpenPerson, maySign, seatOf } from "./access";
@@ -124,11 +126,15 @@ function Line(p: { c: TermsChange }) {
   const nm = (id: string): string => data.people.person(id)?.name[lang]
     ?? id;
   const [word, tone] = ST[c.status];
-  const act = (type: "pt-terms-signoff" | "pt-terms-decline", k: WordKey)
-    : void => {
-    dispatch({ type, id: c.id, by: me, on: data.people.asOf,
-      role: state.role });
-    toast.show(w(k));
+  const act = (): void => {
+    dispatch({ type: "pt-terms-signoff", id: c.id, by: me,
+      on: data.people.asOf, role: state.role });
+    toast.show(w("signedToast"));
+  };
+  const decline = (reason: string): void => {
+    dispatch({ type: "pt-terms-decline", id: c.id, by: me,
+      on: data.people.asOf, role: state.role, reason });
+    toast.show(w("declinedToast"));
   };
   return (
     <li className={s.line} data-testid={`pt-version-${c.id}`}>
@@ -141,17 +147,19 @@ function Line(p: { c: TermsChange }) {
           <span className={s.lineEnd}>{w("decidedBy", { status: w(word),
             name: nm(c.decidedBy), date: formatDate(c.decidedOn, lang)
           })}</span>)}
+        <DeclineReason reason={c.status === "declined"
+          ? c.declineReason ?? null : null} />
       </span>
       <StatusPill tone={tone}>{w(word)}</StatusPill>
       {c.status === "proposed" && (
         <span className={s.row}>
           {maySign(state) && c.proposedBy !== me && <>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => act("pt-terms-signoff", "signedToast")}>
-              {w("signOff")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => act("pt-terms-decline", "declinedToast")}>
-              {w("decline")}</button></>}
+              onClick={act}>{w("signOff")}</button>
+            <DeclineControl label={w("decline")} title={w("decline")}
+              submitLabel={w("decline")}
+              className={`${b.btn} ${b.secondary}`}
+              onDecline={decline} /></>}
           {mayEdit(state) && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {

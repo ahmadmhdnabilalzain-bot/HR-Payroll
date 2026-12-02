@@ -13,7 +13,7 @@ export default definePage({
   verbs: { "bonus-draft": "saved a bonus pool draft",
     "bonus-send": "sent a bonus pool draft for sign-off",
     "bonus-signoff": "signed off a bonus pool draft",
-    "bonus-decline": "declined a bonus pool draft",
+    "bonus-decline": "declined a bonus pool draft. A reason was given.",
     "bonus-discard": "discarded a bonus pool draft" },
   subject: () => ({ kind: "bonus", label: "Bonus pool draft" }),
   item: (c, ref, v) => bonusItem(c, ref, v),

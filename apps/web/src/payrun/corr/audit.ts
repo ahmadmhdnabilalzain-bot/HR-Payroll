@@ -59,7 +59,7 @@ export function payCorrAudit(a: PayCorrAction, c: AuditCtx):
   if (x.status !== "draft") return null;
   return a.type === "pc-decline"
     ? seat === null ? null : make("pay-correction.declined", "pay", sub,
-      `${who} declined a pay correction.`)
+      `${who} declined a pay correction. A reason was given.`)
     : x.signs[0]?.by === a.by || seat === "gm"
       ? make("pay-correction.voided", "pay", sub,
         `${who} voided a draft pay correction.`) : null;

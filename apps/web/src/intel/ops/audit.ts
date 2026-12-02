@@ -58,7 +58,7 @@ export function opsAudit(a: OpsAction, s: DemoState, d: DemoData,
       `${who} booked a role review.`);
     case "cr-decline": return make("people.role-review-declined", "people",
       sub("employee", e.employeeId, nm(e.employeeId)),
-      `${who} declined a role review prompt.`);
+      `${who} declined a role review prompt. A reason was given.`);
     case "oo-plan": return make("people.one-on-one-dated", "people",
       sub("employee", e.employeeId, nm(e.employeeId)),
       `${who} set a one-to-one date.`);
@@ -97,6 +97,6 @@ export function opsAudit(a: OpsAction, s: DemoState, d: DemoData,
       `${who} booked a review of a contractor arrangement.`);
     case "ct-decline": return make("people.contractor-review-declined",
       "people", sub("contractor", e.contractorId, "A contractor"),
-      `${who} declined a contractor review prompt.`);
+      `${who} declined a contractor review prompt. A reason was given.`);
   }
 }

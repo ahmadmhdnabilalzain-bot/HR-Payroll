@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Explainable, ExplainLink } from "../components/explain/Explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { accountLabel } from "../payables/chart";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
@@ -198,7 +199,6 @@ export function ReqPage(p: { pur: Pur; id: string }) {
   const { pur } = p;
   const { say } = pur;
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const r = pur.p.requisitions.find((x) => x.id === p.id);
   if (r === undefined) {
     return <Page title={say("req.title")}>
@@ -224,12 +224,13 @@ export function ReqPage(p: { pur: Pur; id: string }) {
     pur.act(a);
     toast.show(msg, undo === undefined ? undefined : () => pur.act(undo));
   };
-  const decide = (verdict: "sign-off" | "decline"): void => {
-    act({ type: "pur-req-decide", id: r.id, verdict, reason, by: pur.me,
-      on: pur.today }, say(verdict === "sign-off" ? "req.signed"
-      : "req.declined"), { type: "pur-req-undo", id: r.id, by: pur.me });
-    setReason("");
-  };
+  const undo = { type: "pur-req-undo", id: r.id, by: pur.me } as const;
+  const signOff = (): void => act({ type: "pur-req-decide", id: r.id,
+    verdict: "sign-off", by: pur.me, on: pur.today }, say("req.signed"),
+  undo);
+  const declineWith = (reason: string): void => act({ type:
+    "pur-req-decide", id: r.id, verdict: "decline", reason, by: pur.me,
+  on: pur.today }, say("req.declined"), undo);
   const why = step === null ? null : mine || r.submittedBy === pur.me
     ? say("req.ownNote") : r.signs.some((x) => x.by === pur.me)
       ? say("req.earlierNote") : pur.signRole !== step
@@ -305,17 +306,15 @@ export function ReqPage(p: { pur: Pur; id: string }) {
           {why !== null && <p className={s.muted}>{why}</p>}
           {sign && (
             <>
-              <label className={s.field}>{say("req.declineWhy")}
-                <input value={reason} onChange={(e) =>
-                  setReason(e.target.value)} /></label>
               <div className={s.actions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => decide("sign-off")}>
+                  onClick={signOff}>
                   {say("act.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  disabled={reason.trim().length < 3}
-                  onClick={() => decide("decline")}>
-                  {say("act.decline")}</button>
+                <DeclineControl label={say("act.decline")}
+                  className={`${b.btn} ${b.quiet}`}
+                  title={say("req.declineTitle")}
+                  submitLabel={say("req.declineSubmit")}
+                  onDecline={declineWith} />
               </div>
             </>)}
           {r.submittedBy === pur.me && r.signs.length === 0 && (

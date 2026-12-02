@@ -48,7 +48,7 @@ export function govAudit(a: GovAction, s: DemoState, d: DemoData,
     case "step-decide": return make(e.verdict === "approve"
       ? "pay.step-up-signed-off" : "pay.step-up-declined", "pay", sub,
     `${who} ${e.verdict === "approve" ? "signed off" : "declined"} a ` +
-      "step-up request.");
+      "step-up request." + (e.verdict === "decline" ? GIVEN : ""));
     case "step-confirm": return make("pay.step-up-confirmed", "pay", sub,
       `${who} confirmed a step-up request on a second device (demo ` +
       "code).");
@@ -78,9 +78,13 @@ export function govAudit(a: GovAction, s: DemoState, d: DemoData,
     case "law-signoff": return make(e.verdict === "approve"
       ? "setup.law-draft-signed-off" : "setup.law-draft-declined", "setup",
     sub, `${who} ${e.verdict === "approve" ? "signed off" : "declined"} ` +
-      `a suggested change to ${sub.label}.`);
+      `a suggested change to ${sub.label}.` +
+      (e.verdict === "decline" ? GIVEN : ""));
   }
 }
+
+/** A decline's line says a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
 
 const WORD: Record<GovEvent["kind"], string> = {
   "fraud-resolve": "payroll check", "step-raise": "step-up request",

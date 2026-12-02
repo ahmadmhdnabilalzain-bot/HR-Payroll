@@ -5,6 +5,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { StatusPill } from "../ui/templates";
@@ -33,6 +35,9 @@ import s from "./shifts.module.css";
 const nameOf = (d: DemoData, id: string): string => d.shifts.people.find(
   (x) => x.id === id)?.name ?? id;
 
+/** Every decline's audit line says a reason was given, never what. */
+const GIVEN = " A reason was given.";
+
 /** One open shift, its claims and bids, and the manager's sign off. */
 export function OpenCard(p: { o: OpenView; scope: Scope }) {
   const { t } = useLocale();
@@ -46,8 +51,8 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
   const sub = (word: string) => audit(`time.open-shift-${word}`,
     `{who} ${word === "signed-off" ? "signed off" : "declined"} a claim ` +
     `for ${d.shifts.branch(o.branchId).name}, ${d.shifts.lib.dayWord(
-      o.date)}.`, "shift", o.id, `Open shift, ${d.shifts.lib.dayWord(
-      o.date)}`, "shift-claim");
+      o.date)}.${word === "declined" ? GIVEN : ""}`, "shift", o.id,
+    `Open shift, ${d.shifts.lib.dayWord(o.date)}`, "shift-claim");
   return (
     <li className={s.item}>
       <div className={s.itemHead}>
@@ -79,6 +84,8 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
               {chk.blocks.length === 0 && chk.cost > 0n && p.scope.sawCost
                 && <>{t("swShifts.osExtraPay")} <Money value={chk.cost}
                   size="sm" tween={false} />. </>}
+              {c.decided?.verdict === "decline" && <DeclineReason
+                reason={c.decided.reason} />}
               {done ? <em>{c.decided!.verdict === "sign-off"
                 ? t("swShifts.osDoneSigned") : t("swShifts.osDoneDeclined")}
               </em> : o.filledBy !== null
@@ -90,11 +97,13 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
                         doer(d, state.role, me), o, c), sub("signed-off"),
                       `${nameOf(d, c.employeeId)} is on the shift.`)}>
                     {t("swShifts.osSignOff")}</button>
-                  <button type="button" className={`${b.btn} ${b.quiet}`}
-                    onClick={() => act(declineClaimOps(d,
+                  <DeclineControl label={t("swShifts.osDecline")}
+                    title={t("swShifts.osClaimDeclineTitle")}
+                    submitLabel={t("swShifts.osDeclineSubmit")}
+                    className={`${b.btn} ${b.quiet}`}
+                    onDecline={(reason) => act(declineClaimOps(d,
                       new Ids(state.shifts.nextN), doer(d, state.role, me),
-                      o, c), sub("declined"), "Claim declined.")}>
-                    {t("swShifts.osDecline")}</button>
+                      o, c, reason), sub("declined"), "Claim declined.")} />
                 </span>
               )}
             </li>
@@ -128,7 +137,8 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
   const chk = swapCheck(d, v, w.fromId, w.toId, w.date);
   const sub = (word: string) => audit(`time.swap-${word}`, `{who} ` +
     `${word === "signed-off" ? "signed off" : "declined"} a swap on ` +
-    `${d.shifts.lib.dayWord(w.date)}.`, "shift", w.id,
+    `${d.shifts.lib.dayWord(w.date)}.${word === "declined" ? GIVEN : ""}`,
+  "shift", w.id,
   `Swap, ${d.shifts.lib.dayWord(w.date)}`, "shift-swap");
   return (
     <li className={s.item}>
@@ -144,6 +154,8 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
         </StatusPill>
       </div>
       <span className={s.muted}>{w.reason}</span>
+      <DeclineReason reason={w.decided?.verdict === "decline"
+        ? w.decided.reason : null} />
       {w.decided === null && (
         <ul className={s.why}>
           {chk.blocks.map((x) => <li key={x}>{x}</li>)}
@@ -159,11 +171,13 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
               new Ids(state.shifts.nextN), doer(d, state.role, me), w),
             sub("signed-off"), "Swap signed off.")}>{t(
               "swShifts.osSignOff")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => act(declineSwapOps(d, new Ids(
-              state.shifts.nextN), doer(d, state.role, me), w),
-            sub("declined"), "Swap declined.")}>{t(
-              "swShifts.osDecline")}</button>
+          <DeclineControl label={t("swShifts.osDecline")}
+            title={t("swShifts.osSwapDeclineTitle")}
+            submitLabel={t("swShifts.osDeclineSubmit")}
+            className={`${b.btn} ${b.quiet}`}
+            onDecline={(reason) => act(declineSwapOps(d, new Ids(
+              state.shifts.nextN), doer(d, state.role, me), w, reason),
+            sub("declined"), "Swap declined.")} />
         </div>
       )}
     </li>

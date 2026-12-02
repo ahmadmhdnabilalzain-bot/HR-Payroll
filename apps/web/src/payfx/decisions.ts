@@ -75,9 +75,11 @@ export function bonusVerdict(s: DemoState, id: string): Verdict | undefined {
 export function bonusDecideAction(d: DemoData, role: Role, id: string,
   decision: { verdict: "approve" } | { verdict: "decline"; reason: string }):
   Action {
+  const stamp = { by: personFor(d, role), role, on: d.payCalendar().asOf };
   return { type: "bonus-decide", id: id.slice(BONUS_AP.length),
-    decision: { by: personFor(d, role), role, on: d.payCalendar().asOf,
-      verdict: decision.verdict === "approve" ? "signed" : "declined" } };
+    decision: decision.verdict === "approve"
+      ? { ...stamp, verdict: "signed" }
+      : { ...stamp, verdict: "declined", reason: decision.reason } };
 }
 
 /** Where an item's record lives (approvalHref for these ids). */

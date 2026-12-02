@@ -1,11 +1,14 @@
 import { useState } from "react";
 import type { CoverRow } from "../../demo/data/more-types";
 import type { CoverReq } from "../../demo/more-state";
+import { reasonOf } from "../../demo/decline-reason";
 import { useDemo } from "../../demo/state";
 import { useMaskText } from "../../ui/mask";
 import { personFor } from "../../demo/time-off";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { rangeText } from "../../people/words";
@@ -49,12 +52,18 @@ export function Cover() {
     return v === undefined ? "waiting" : v === "approve" ? "in-place"
       : "declined";
   };
-  const decide = (r: CoverReq, v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: r.approvalId, verdict: v });
-    toast.show(v === "approve" ? fill(W.agreed, { cover: nameOf(r.coverId),
-      name: nameOf(r.approverId) }) : fill(W.declinedToast,
-      { name: nameOf(r.approverId) }),
+  const agree = (r: CoverReq): void => {
+    dispatch({ type: "decide", id: r.approvalId, verdict: "approve" });
+    toast.show(fill(W.agreed, { cover: nameOf(r.coverId),
+      name: nameOf(r.approverId) }),
     () => dispatch({ type: "undecide", id: r.approvalId }));
+  };
+  // A decline is given with its reason, from the sheet.
+  const decline = (r: CoverReq) => (reason: string): void => {
+    dispatch({ type: "decide", id: r.approvalId, verdict: "decline",
+      reason });
+    toast.show(fill(W.declinedToast, { name: nameOf(r.approverId) }),
+      () => dispatch({ type: "undecide", id: r.approvalId }));
   };
   const takeBack = (r: CoverReq): void => {
     dispatch({ type: "more-cover-withdraw", id: r.id });
@@ -98,6 +107,8 @@ export function Cover() {
                 <Status tone={TONE[now]}>{now === "waiting"
                   ? fill(W.waiting, { who: nameOf(q.checkerId) })
                   : now === "in-place" ? W.inPlace : W.declined}</Status>
+                <DeclineReason reason={reasonOf(state.declineReasons,
+                  q.approvalId)} />
                 <span className={s.sub}>{fill(W.by, { who: nameOf(
                   q.makerId), date: rangeText(q.requestedOn,
                   q.requestedOn, "en") })}</span>
@@ -118,13 +129,13 @@ export function Cover() {
                   <button type="button"
                     className={`${b.btn} ${b.secondary} ${s.tall}`}
                     aria-label={`${W.agree}: ${r.name}`}
-                    onClick={() => decide(q, "approve")}>{W.agree}
+                    onClick={() => agree(q)}>{W.agree}
                   </button>
-                  <button type="button"
+                  <DeclineControl label={W.decline}
+                    title={fill(W.declineTitle, { name: r.name })}
+                    submitLabel={W.declineSubmit}
                     className={`${b.btn} ${b.quiet} ${s.tall}`}
-                    aria-label={`${W.decline}: ${r.name}`}
-                    onClick={() => decide(q, "decline")}>{W.decline}
-                  </button>
+                    onDecline={decline(q)} />
                 </span>) : (
                 <button type="button"
                   className={`${b.btn} ${b.quiet} ${s.tall}`}

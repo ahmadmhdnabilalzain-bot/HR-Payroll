@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { maySign, stateOf, type CoRequest } from "./state";
 import { daysWord, useWords } from "./words";
@@ -23,8 +23,6 @@ export function RequestList(p: { items: readonly CoRequest[];
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = personFor(data, state.role);
-  const [why, setWhy] = useState<Record<string, string>>({});
-  const [bad, setBad] = useState("");
   const nameOf = (id: string): string => data.people.person(id)?.name.en
     ?? id;
   const on = data.people.asOf;
@@ -63,24 +61,15 @@ export function RequestList(p: { items: readonly CoRequest[];
                     dispatch({ type: "co-sign", id: r.id, by: me, on });
                     toast.show(say("toast.signed"));
                   }}>{say("act.signOff")}</button>
-                <input aria-label={`${say("act.declineWhy")}: ${r.id}`}
-                  placeholder={say("act.declineWhy")}
-                  value={why[r.id] ?? ""} maxLength={200}
-                  onChange={(e) => setWhy({ ...why,
-                    [r.id]: e.target.value })} />
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  aria-label={`${say("act.decline")}: ${r.id}`}
-                  onClick={() => {
-                    const reason = why[r.id] ?? "";
-                    if (reason.trim().length < 3) {
-                      setBad(r.id);
-                      return;
-                    }
-                    setBad("");
+                <DeclineControl label={say("act.decline")}
+                  title={say("act.declineTitle")}
+                  submitLabel={say("act.declineSubmit")}
+                  className={`${b.btn} ${b.secondary}`}
+                  onDecline={(reason) => {
                     dispatch({ type: "co-decline", id: r.id, by: me, on,
                       reason });
                     toast.show(say("toast.declined"));
-                  }}>{say("act.decline")}</button>
+                  }} />
               </>)}
               {st === "waiting" && r.employeeId === me && (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -99,8 +88,6 @@ export function RequestList(p: { items: readonly CoRequest[];
                     toast.show(say("toast.undone"));
                   }}>{say("act.undo")}</button>)}
             </span>
-            {bad === r.id && <p role="alert" className={s.alert}>
-              {say("form.short")}</p>}
           </li>);
       })}
     </ul>

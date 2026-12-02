@@ -220,7 +220,8 @@ describe("payment, the statement and the invoice", () => {
     expect(moneyOf(s, "pc-1").match!.diffQuote).toBe(1000n);
     const first = s.proQuotes.find((q) => q.kind === "invoice")!;
     s = run(s, { type: "pro-decide", decision: { quoteId: first.id,
-      outcome: "declined", by: hr, role: "hr", on: asOf, reason: "no" } });
+      outcome: "declined", by: hr, role: "hr", on: asOf,
+      reason: "Invoice is a duplicate" } });
     s = run(s, quoteOf("invoice", 16000n, null, "pc-1", "i2.pdf"));
     expect(moneyOf(s, "pc-1").match!.flags).toContain("duplicate");
   });

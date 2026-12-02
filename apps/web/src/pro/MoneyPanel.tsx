@@ -9,6 +9,8 @@ import { mayView, mayWork, seatOfState } from "../payables/access";
 import { sayIn as sayPay, type WordKey as PayKey } from "../payables/words";
 import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
+import { DeclineReason } from "../ui/decline/DeclineReason";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { Facts } from "./Bits";
@@ -56,7 +58,6 @@ export function FinancePanel(p: { c: CaseView }) {
   const toast = useToast();
   const say = useProWords();
   const { lang } = useLocale();
-  const [reason, setReason] = useState("");
   const { c } = p;
   const mo = c.money;
   if (!c.quotes.some((q) => q.kind === "quotation")) return null;
@@ -65,11 +66,10 @@ export function FinancePanel(p: { c: CaseView }) {
   const q = mo.accepted;
   const fin = q === null ? undefined : state.proFinance[q.id];
   const may = mayView(seatOfState(state)) && state.role !== "hr";
-  const decide = (outcome: "signed-off" | "declined"): void => {
+  const decide = (outcome: "signed-off" | "declined", reason = ""): void => {
     if (q === null) return;
     dispatch({ type: "pro-fin-decide", decision: { quoteId: q.id, outcome,
-      by: me, role: state.role, on: data.expiry.asOf,
-      reason: reason.trim() } });
+      by: me, role: state.role, on: data.expiry.asOf, reason } });
     toast.show(say(outcome === "signed-off" ? "fin.toast" : "fin.toastNo"),
       () => dispatch({ type: "pro-fin-undecide", quoteId: q.id }));
   };
@@ -85,6 +85,9 @@ export function FinancePanel(p: { c: CaseView }) {
           <p className={s.line}>{say(fin.outcome === "signed-off"
             ? "fin.done" : "fin.declined", { who: name(fin.by),
             day: day(fin.on) })}</p>
+          {fin.outcome === "declined" && (
+            <DeclineReason reason={fin.reason} />
+          )}
           {may && mo.handoff === null && (
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -100,18 +103,15 @@ export function FinancePanel(p: { c: CaseView }) {
         : mo.hr?.by === me ? <p className={s.meta}>{say("fin.sameHr")}</p>
           : (
             <>
-              <div className={s.field}>
-                <label htmlFor="fin-why">{say("fin.reason")}</label>
-                <input id="fin-why" value={reason}
-                  onChange={(e) => setReason(e.target.value)} />
-              </div>
               <span className={s.row}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
                   onClick={() => decide("signed-off")}>
                   {say("fin.accept")}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => decide("declined")}>
-                  {say("fin.decline")}</button>
+                <DeclineControl label={say("fin.decline")}
+                  title={say("dec.finTitle")}
+                  submitLabel={say("fin.decline")}
+                  className={`${b.btn} ${b.quiet}`}
+                  onDecline={(why) => decide("declined", why)} />
               </span>
             </>
           ))}
