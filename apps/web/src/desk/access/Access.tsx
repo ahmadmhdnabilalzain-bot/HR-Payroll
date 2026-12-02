@@ -6,10 +6,14 @@ import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import {
+  Avatar, Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { Clock, ListChecks, LogOut } from "../../ui/kit/icons";
 import { useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page, useDo } from "../ui";
+import s from "./Access.module.css";
 import { accessDoc } from "./doc";
 import { IDEA, leaversOf, reviewTask, type Leaver } from "./model";
 
@@ -36,22 +40,28 @@ export function Access(p: { rest: string[] }) {
         href: hrefOf("desk", "access") } })}
       actions={<DownloadDoc filename="access-review"
         doc={() => accessDoc(all, c.asOf)} />}>
-      <Strip items={[[t("swDesk.accessStatLeaving"), all.length],
-        [t("swDesk.accessStatOpen"), all.reduce((n, x) => n + x.open, 0)],
-        [t("swDesk.accessStatLate"), all.filter((x) =>
-          x.late).length]]} />
+      <div className={s.totals}>
+        <StatTile flat icon={LogOut}
+          label={t("swDesk.accessStatLeaving")} value={all.length} />
+        <StatTile flat icon={ListChecks}
+          label={t("swDesk.accessStatOpen")}
+          value={all.reduce((n, x) => n + x.open, 0)} />
+        <StatTile flat icon={Clock} tone="attention"
+          label={t("swDesk.accessStatLate")}
+          value={all.filter((x) => x.late).length} />
+      </div>
       {shown.length === 0 ? (
         <p className={s.muted}>{t("swDesk.accessEmpty")}</p>
       ) : (
         <ul className={s.list} aria-label={t("swDesk.accessListLabel")}>
-          {shown.map((x) => <Card key={x.employeeId} x={x} />)}
+          {shown.map((x) => <LeaverCard key={x.employeeId} x={x} />)}
         </ul>)}
       <Basis>{t("swDesk.accessBasis")}</Basis>
     </Page>
   );
 }
 
-function Card(p: { x: Leaver }) {
+function LeaverCard(p: { x: Leaver }) {
   const { x } = p;
   const { t } = useLocale();
   const c = useDeskLite();
@@ -60,28 +70,34 @@ function Card(p: { x: Leaver }) {
   const day = (iso: string): string => formatDate(iso, "en");
   const open = x.systems.filter((y) => y.state === "open");
   const task = reviewTask(x, c.asOf);
+  const tone = x.open === 0 ? "positive"
+    : x.late ? "attention" : "neutral";
+  const word = x.open === 0 ? t("swDesk.accessPillClosed")
+    : x.late ? t("swDesk.accessPillLate")
+      : t("swDesk.accessPillOpen");
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{it ? x.name : (
-          <a href={itemHref("desk", deskItemId("access", x.employeeId))}>
-            {x.name}</a>)}</h2>
-        <Pill strong={x.late}>{x.open === 0 ? t("swDesk.accessPillClosed")
-          : x.late ? t("swDesk.accessPillLate")
-            : t("swDesk.accessPillOpen")}</Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader
+        title={(
+          <span className={s.who}>
+            <Avatar id={x.employeeId} name={x.name} size={32} />
+            {it ? x.name : (
+              <a href={itemHref("desk", deskItemId("access",
+                x.employeeId))}>{x.name}</a>)}
+          </span>)}
+        action={<StatusChip tone={tone}>{word}</StatusChip>} />
       <p className={s.meta}>{t(x.stage === "leaving"
         ? "swDesk.accessMetaLeaving" : "swDesk.accessMetaLeft",
       { role: x.role, day: day(x.lastDay) })}</p>
-      <ul className={s.choices} aria-label={t("swDesk.accessSystemsFor",
+      <ul className={s.systems} aria-label={t("swDesk.accessSystemsFor",
         { name: x.name })}>
         {x.systems.map((y) => (
-          <li key={y.system.id} className={s.check}>
-            <span>{y.system.name}
-              <span className={s.meta}> {y.system.owner}</span></span>
+          <li key={y.system.id} className={s.row}>
+            <span className={s.name}>{y.system.name}
+              <span className={s.owner}> {y.system.owner}</span></span>
             {y.state === "closed" ? (
-              <Pill strong>{t("swDesk.accessClosedOn",
-                { day: day(y.closedOn!) })}</Pill>
+              <StatusChip tone="positive">{t("swDesk.accessClosedOn",
+                { day: day(y.closedOn!) })}</StatusChip>
             ) : (
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => act.log({ idea: IDEA, kind: "access-close",
@@ -111,8 +127,9 @@ function Card(p: { x: Leaver }) {
                 ref: x.employeeId }, t("swDesk.accessToastBooked"))}>
               {t("swDesk.accessBookBtn")}</button>)}
           {x.reviewTaskId !== null && (
-            <Pill>{t("swDesk.accessBookedPill")}</Pill>)}
+            <StatusChip tone="info">
+              {t("swDesk.accessBookedPill")}</StatusChip>)}
         </div>)}
-    </li>
+    </Card>
   );
 }
