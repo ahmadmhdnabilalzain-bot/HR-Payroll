@@ -1,0 +1,46 @@
+/*
+ * The interview video block (Visual v2). The reminder chain is a
+ * dated list; each row is a tap-sized line. Colour, type and space
+ * come from the tokens only.
+ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.quiet {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.chain {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-1);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.chain li:first-child {
+  border-block-start: 0;
+}
+
+.chain li > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
