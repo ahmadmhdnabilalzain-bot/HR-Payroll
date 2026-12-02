@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Button } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { mayScore, rightsOf } from "./access";
 import { CardsSummary } from "./blocks";
 import { CRITERIA, RATINGS, validLink, type Slot } from "./model";
@@ -45,31 +46,34 @@ function SlotCard(p: { slot: Slot }) {
   const mayFile = mayScore(data, state, slot) && mine === undefined;
   const slotSeq = seqOf(slot.id);
   const cand2 = cand === undefined ? slot.candidateId : cand.name;
+  const to = `#/talent-assess/candidate/${slot.candidateId}`;
   return (
-    <li className={s.card} data-slot={slot.id}>
-      <div className={s.head}>
-        <h2 className={s.h2}>
-          <a href={`#/talent-assess/candidate/${slot.candidateId}`}>
-            {cand2}</a></h2>
-        <span className={s.text}>{whenText(slot.startsAt, lang, say)}</span>
-      </div>
-      <p className={s.muted}>{say("int.panel", { names:
-        slot.panelIds.map(nameOf).join(", ") })}</p>
-      <MeetingLink slot={slot} say={say} />
-      {edit && <LinkForm slot={slot} />}
-      <h3 className={s.h3}>{say("card.title")}</h3>
-      <CardsSummary sum={row.summary} say={say} lang={lang}
-        nameOf={nameOf} />
-      {mine !== undefined && <p className={s.muted}>{say("card.once")}</p>}
-      {mayFile && <CardForm slot={slot} />}
-      {mine !== undefined && seqOf(mine.id) !== null &&
-        a.canUndo(seqOf(mine.id)!) && (
-        <Button variant="quiet" size="s"
-          onClick={() => a.takeBack(seqOf(mine.id)!)}>
-          {say("undo.last")}</Button>)}
-      {slotSeq !== null && a.canUndo(slotSeq) && (
-        <Button variant="quiet" size="s" onClick={() => a.takeBack(slotSeq)}>
-          {say("undo.last")}</Button>)}
+    <li data-slot={slot.id}>
+      <Card container pad="md">
+        <div className={s.stack}>
+          <SectionHeader title={<a href={to}>{cand2}</a>}
+            sub={whenText(slot.startsAt, lang, say)} />
+          <p className={s.muted}>{say("int.panel", { names:
+            slot.panelIds.map(nameOf).join(", ") })}</p>
+          <MeetingLink slot={slot} say={say} />
+          {edit && <LinkForm slot={slot} />}
+          <SectionHeader level={3} title={say("card.title")} />
+          <CardsSummary sum={row.summary} say={say} lang={lang}
+            nameOf={nameOf} />
+          {mine !== undefined && <p className={s.muted}>
+            {say("card.once")}</p>}
+          {mayFile && <CardForm slot={slot} />}
+          {mine !== undefined && seqOf(mine.id) !== null &&
+            a.canUndo(seqOf(mine.id)!) && (
+            <Button variant="quiet" size="s"
+              onClick={() => a.takeBack(seqOf(mine.id)!)}>
+              {say("undo.last")}</Button>)}
+          {slotSeq !== null && a.canUndo(slotSeq) && (
+            <Button variant="quiet" size="s"
+              onClick={() => a.takeBack(slotSeq)}>
+              {say("undo.last")}</Button>)}
+        </div>
+      </Card>
     </li>
   );
 }
@@ -108,29 +112,31 @@ function CardForm(p: { slot: Slot }) {
     setErr(!ok);
   };
   return (
-    <div className={s.card}>
-      {CRITERIA.map((k) => (
-        <div key={k.id} className={s.row}>
-          <label className={s.field}>
-            {say("card.rate", { criterion: k[lang] })}
-            <select className={s.select} value={ratings[k.id] ?? ""}
-              onChange={(e) => setRatings({ ...ratings,
-                [k.id]: Number(e.target.value) })}>
-              <option value="" disabled>-</option>
-              {RATINGS.map((n) => <option key={n} value={n}>{n}</option>)}
-            </select></label>
-          <label className={s.field}>
-            {say("card.note", { criterion: k[lang] })}
-            <input className={`${s.input} ${s.wide}`} value={notes[k.id] ??
-              ""} onChange={(e) => setNotes({ ...notes,
-              [k.id]: e.target.value })} /></label>
-        </div>))}
-      <div className={s.row}>
-        <Button variant="primary" onClick={submit}>
-          {say("card.submit")}</Button>
-        {err && <p className={s.error} role="alert">{say("card.bad")}</p>}
+    <Card variant="flat" container pad="md">
+      <div className={s.stack}>
+        {CRITERIA.map((k) => (
+          <div key={k.id} className={s.row}>
+            <label className={s.field}>
+              {say("card.rate", { criterion: k[lang] })}
+              <select className={s.select} value={ratings[k.id] ?? ""}
+                onChange={(e) => setRatings({ ...ratings,
+                  [k.id]: Number(e.target.value) })}>
+                <option value="" disabled>-</option>
+                {RATINGS.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select></label>
+            <label className={s.field}>
+              {say("card.note", { criterion: k[lang] })}
+              <input className={`${s.input} ${s.wide}`} value={notes[k.id] ??
+                ""} onChange={(e) => setNotes({ ...notes,
+                [k.id]: e.target.value })} /></label>
+          </div>))}
+        <div className={s.row}>
+          <Button variant="primary" onClick={submit}>
+            {say("card.submit")}</Button>
+          {err && <p className={s.error} role="alert">{say("card.bad")}</p>}
+        </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -154,40 +160,42 @@ function AddSlot() {
     }
   };
   return (
-    <section className={s.card} aria-label={say("add.title")}>
-      <h2 className={s.h2}>{say("add.title")}</h2>
-      <div className={s.row}>
-        <label className={s.field}>{say("add.cand")}
-          <select className={s.select} value={cand}
-            onChange={(e) => setCand(e.target.value)}>
-            <option value="" disabled>-</option>
-            {cands.map((c) => <option key={c.id} value={c.id}>
-              {c.name}</option>)}
-          </select></label>
-        <label className={s.field}>{say("add.date")}
-          <input className={s.input} type="date" value={date}
-            onChange={(e) => setDate(e.target.value)} /></label>
-        <label className={s.field}>{say("add.time")}
-          <input className={s.input} type="time" value={time}
-            onChange={(e) => setTime(e.target.value)} /></label>
-        <label className={s.field}>{say("link.field")}
-          <input className={`${s.input} ${s.wide}`} value={link} dir="ltr"
-            inputMode="url" onChange={(e) => setLink(e.target.value)} />
-        </label>
+    <Card as="section" ariaLabel={say("add.title")} container pad="md">
+      <div className={s.stack}>
+        <SectionHeader title={say("add.title")} />
+        <div className={s.row}>
+          <label className={s.field}>{say("add.cand")}
+            <select className={s.select} value={cand}
+              onChange={(e) => setCand(e.target.value)}>
+              <option value="" disabled>-</option>
+              {cands.map((c) => <option key={c.id} value={c.id}>
+                {c.name}</option>)}
+            </select></label>
+          <label className={s.field}>{say("add.date")}
+            <input className={s.input} type="date" value={date}
+              onChange={(e) => setDate(e.target.value)} /></label>
+          <label className={s.field}>{say("add.time")}
+            <input className={s.input} type="time" value={time}
+              onChange={(e) => setTime(e.target.value)} /></label>
+          <label className={s.field}>{say("link.field")}
+            <input className={`${s.input} ${s.wide}`} value={link} dir="ltr"
+              inputMode="url" onChange={(e) => setLink(e.target.value)} />
+          </label>
+        </div>
+        <fieldset className={s.panel}>
+          <legend className={s.muted}>{say("add.panel")}</legend>
+          {data.employees().map((e) => (
+            <label key={e.id} className={s.choice}>
+              <input type="checkbox" checked={panel.includes(e.id)}
+                onChange={(ev) => setPanel(ev.target.checked
+                  ? [...panel, e.id] : panel.filter((x) => x !== e.id))} />
+              {nameOf(e.id)}</label>))}
+        </fieldset>
+        <div className={s.row}>
+          <Button variant="primary" onClick={add}>{say("add.go")}</Button>
+          {err && <p className={s.error} role="alert">{say("add.bad")}</p>}
+        </div>
       </div>
-      <fieldset className={s.panel}>
-        <legend className={s.muted}>{say("add.panel")}</legend>
-        {data.employees().map((e) => (
-          <label key={e.id} className={s.choice}>
-            <input type="checkbox" checked={panel.includes(e.id)}
-              onChange={(ev) => setPanel(ev.target.checked
-                ? [...panel, e.id] : panel.filter((x) => x !== e.id))} />
-            {nameOf(e.id)}</label>))}
-      </fieldset>
-      <div className={s.row}>
-        <Button variant="primary" onClick={add}>{say("add.go")}</Button>
-        {err && <p className={s.error} role="alert">{say("add.bad")}</p>}
-      </div>
-    </section>
+    </Card>
   );
 }

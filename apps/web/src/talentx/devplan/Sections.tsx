@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { ACTION_STATUSES, ACTION_TYPES, CHECK_STATUSES, GOAL_STATUSES,
   LEVELS, type Plan } from "./model";
 import type { DevApi } from "./use";
@@ -47,14 +48,15 @@ export function GoalsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
               </li>))}
           </ul>)}
       {edit && (
-        <div className={s.form}>
+        <Card variant="flat" pad="md" container
+          className={s.form}>
           <Text label={say("goalTitle")} value={title} onChange={setTitle} />
           <Text label={say("measure")} value={measure}
             onChange={setMeasure} />
           <Text label={say("target")} value={target} onChange={setTarget}
             type="date" />
           <Button variant="primary" onClick={add}>{say("addGoal")}</Button>
-        </div>)}
+        </Card>)}
     </Section>
   );
 }
@@ -85,14 +87,15 @@ export function SkillsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
             </li>))}
         </ul>)}
       {edit && free.length > 0 && (
-        <div className={s.form}>
+        <Card variant="flat" pad="md" container
+          className={s.form}>
           <Choice label={say("skill")} value={pick} onChange={setSkill}
             options={free.map((x) => [x.id, x.name] as const)} />
           <Choice label={say("targetLevel")} value={level}
             onChange={setLevel} options={pairs(LEVELS, (n) =>
               say("level", { n }))} />
           <Button variant="primary" onClick={add}>{say("addSkill")}</Button>
-        </div>)}
+        </Card>)}
     </Section>
   );
 }
@@ -138,7 +141,8 @@ export function ActionsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
             </li>))}
         </ul>)}
       {edit && (
-        <div className={s.form}>
+        <Card variant="flat" pad="md" container
+          className={s.form}>
           <Choice label={say("actType")} value={type} onChange={setType}
             options={pairs(ACTION_TYPES, typeWord)} />
           <Text label={say("actTitle")} value={title} onChange={setTitle} />
@@ -149,7 +153,7 @@ export function ActionsSection(p: { o: DevApi; plan: Plan; edit: boolean }) {
           <Text label={say("due")} value={due} onChange={setDue}
             type="date" />
           <Button variant="primary" onClick={add}>{say("addAction")}</Button>
-        </div>)}
+        </Card>)}
     </Section>
   );
 }
@@ -189,7 +193,8 @@ export function ChecksSection(p: { o: DevApi; plan: Plan; edit: boolean;
             </li>))}
         </ul>)}
       {edit && locked && (
-        <div className={s.form}>
+        <Card variant="flat" pad="md" container
+          className={s.form}>
           <Field label={say("note")}>
             <textarea value={note} onChange={(e) => setNote(e.target.value)}
               rows={3} />
@@ -200,7 +205,7 @@ export function ChecksSection(p: { o: DevApi; plan: Plan; edit: boolean;
             blank={say("anyGoal")}
             options={plan.goals.map((g) => [g.id, g.title] as const)} />
           <Button variant="primary" onClick={add}>{say("addCheck")}</Button>
-        </div>)}
+        </Card>)}
     </Section>
   );
 }

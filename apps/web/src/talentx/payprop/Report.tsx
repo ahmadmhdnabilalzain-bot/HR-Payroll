@@ -41,6 +41,7 @@ export function PayPropReport() {
         { fils: fils(sum(b.rows.map((x) => x.basic))) },
         { fils: fils(sum(b.rows.map((x) => x.increment))) }]}
       note={say("sources")} csvName={`pay-proposals-${cycleId}`}
+      framed={true}
       crumbs={[{ label: say("title"),
         href: "#/talent-payprop/proposals" }]} />
   );

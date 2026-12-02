@@ -66,3 +66,67 @@
   justify-content: space-between;
   font-size: var(--text-sm);
 }
+
+/*
+ * Visual v2: the kit's Card, IconChip, SectionHeader and StatusChip
+ * carry the box, icon, title and status. These rules only lay out the
+ * parts of a switch row and of the change log. The rules above stay for
+ * the sibling switch screens that still read them.
+ */
+.kitHead {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.kitTitle {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.kitWhat {
+  max-inline-size: 60ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.kitFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--space-4);
+}
+
+.kitActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.kitLog {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kitLogRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  border-block-start: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+}
+
+.kitLogRow:first-child {
+  border-block-start: 0;
+}

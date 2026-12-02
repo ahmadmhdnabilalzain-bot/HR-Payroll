@@ -1,6 +1,7 @@
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { STAGE_LABEL } from "../../recruiting/cand";
 import { CardsSummary, ScoreView } from "./blocks";
 import { useAssess, MeetingLink, whenText } from "./parts";
@@ -22,37 +23,39 @@ export function Results() {
     <div className={t.page}>
       <PageHead title={say("res.title")} lede={say("res.lede")} />
       {rows.length === 0 ? <GuideEmpty a="res" /> : (
-        <div className={s.tableScroll}>
-        <table className={s.table}>
-          <thead><tr>
-            <th scope="col">{say("res.cand")}</th>
-            <th scope="col">{say("res.interviews")}</th>
-            <th scope="col">{say("res.avg")}</th>
-            <th scope="col">{say("res.assess")}</th>
-            <th scope="col"><span hidden>{say("res.open")}</span></th>
-          </tr></thead>
-          <tbody>
-            {rows.map(({ cand, b }) => {
-              const avgs = b.slots.flatMap((x) => x.summary.average === null
-                ? [] : [x.summary.average]);
-              const sc = b.assessments.flatMap((x) => x.score === null
-                ? [] : [x.score]);
-              return (
-                <tr key={cand.id} data-cand={cand.id}>
-                  <td>{cand.name}</td>
-                  <td>{b.slots.length}</td>
-                  <td>{avgs.length === 0 ? say("res.dash")
-                    : Math.round((avgs.reduce((p, c) => p + c, 0) /
-                      avgs.length) * 10) / 10}</td>
-                  <td>{sc.length === 0 ? say("res.dash")
-                    : sc.map((x) => `${x.percent}%`).join(", ")}</td>
-                  <td><a className={s.link} href={candidateHref(cand.id)}>
-                    {say("res.open")}</a></td>
-                </tr>);
-            })}
-          </tbody>
-        </table>
-        </div>)}
+        <Card container pad="none">
+          <div className={s.tableScroll}>
+          <table className={s.table}>
+            <thead><tr>
+              <th scope="col">{say("res.cand")}</th>
+              <th scope="col">{say("res.interviews")}</th>
+              <th scope="col">{say("res.avg")}</th>
+              <th scope="col">{say("res.assess")}</th>
+              <th scope="col"><span hidden>{say("res.open")}</span></th>
+            </tr></thead>
+            <tbody>
+              {rows.map(({ cand, b }) => {
+                const avgs = b.slots.flatMap((x) => x.summary.average === null
+                  ? [] : [x.summary.average]);
+                const sc = b.assessments.flatMap((x) => x.score === null
+                  ? [] : [x.score]);
+                return (
+                  <tr key={cand.id} data-cand={cand.id}>
+                    <td>{cand.name}</td>
+                    <td>{b.slots.length}</td>
+                    <td>{avgs.length === 0 ? say("res.dash")
+                      : Math.round((avgs.reduce((p, c) => p + c, 0) /
+                        avgs.length) * 10) / 10}</td>
+                    <td>{sc.length === 0 ? say("res.dash")
+                      : sc.map((x) => `${x.percent}%`).join(", ")}</td>
+                    <td><a className={s.link} href={candidateHref(cand.id)}>
+                      {say("res.open")}</a></td>
+                  </tr>);
+              })}
+            </tbody>
+          </table>
+          </div>
+        </Card>)}
     </div>
   );
 }
@@ -75,40 +78,57 @@ export function CandidateResults(p: { id: string }) {
       <p className={s.text}>{say("cand.stage",
         { stage: STAGE_LABEL[c.stageNow] })}</p>
       {v.rights.private ? (
-        <section className={s.card} aria-label={say("cand.private")}>
-          <p className={s.muted}>{say("cand.private")}</p>
-          <p className={s.text}>{say("cand.nat",
-            { value: c.nationality })}</p>
-          <p className={s.text}>{say("cand.contact",
-            { value: `${c.email}, ${c.phone}` })}</p>
-          <p className={s.text}>{say("cand.expect")}: <Money
-            value={c.expectation} size="sm" /></p>
-        </section>) : null}
-      <h2 className={s.h2}>{say("cand.slots")}</h2>
-      {b.slots.length === 0 ? <p className={s.muted}>{say("int.empty")}</p>
-        : (
-        <ul className={s.list}>
-          {b.slots.map((r) => (
-            <li key={r.slot.id} className={s.card}>
-              <span className={s.text}>{whenText(r.slot.startsAt, lang,
-                say)}</span>
-              <p className={s.muted}>{say("int.panel", { names:
-                r.slot.panelIds.map(nameOf).join(", ") })}</p>
-              <MeetingLink slot={r.slot} say={say} />
-              <CardsSummary sum={r.summary} say={say} lang={lang}
-                nameOf={nameOf} />
-            </li>))}
-        </ul>)}
-      <h2 className={s.h2}>{say("cand.assessments")}</h2>
-      {b.assessments.length === 0 ? <p className={s.muted}>
-        {say("score.none")}</p> : (
-        <ul className={s.list}>
-          {b.assessments.map((r) => (
-            <li key={r.assignId} className={s.card}>
-              <h3 className={s.h3}>{r.setTitle}</h3>
-              <ScoreView score={r.score} mark={b.passMark} say={say} />
-            </li>))}
-        </ul>)}
+        <Card as="section" ariaLabel={say("cand.private")} informational
+          pad="md">
+          <div className={s.stack}>
+            <SectionHeader level={2} title={say("cand.private")} />
+            <p className={s.text}>{say("cand.nat",
+              { value: c.nationality })}</p>
+            <p className={s.text}>{say("cand.contact",
+              { value: `${c.email}, ${c.phone}` })}</p>
+            <p className={s.text}>{say("cand.expect")}: <Money
+              value={c.expectation} size="sm" /></p>
+          </div>
+        </Card>) : null}
+      <Card as="section" labelledBy="cand-slots" container pad="md">
+        <div className={s.stack}>
+          <SectionHeader id="cand-slots" title={say("cand.slots")} />
+          {b.slots.length === 0 ? <p className={s.muted}>
+            {say("int.empty")}</p> : (
+            <ul className={s.list}>
+              {b.slots.map((r) => (
+                <Card as="li" key={r.slot.id} variant="flat" container
+                  pad="sm">
+                  <div className={s.stack}>
+                    <span className={s.text}>{whenText(r.slot.startsAt, lang,
+                      say)}</span>
+                    <p className={s.muted}>{say("int.panel", { names:
+                      r.slot.panelIds.map(nameOf).join(", ") })}</p>
+                    <MeetingLink slot={r.slot} say={say} />
+                    <CardsSummary sum={r.summary} say={say} lang={lang}
+                      nameOf={nameOf} />
+                  </div>
+                </Card>))}
+            </ul>)}
+        </div>
+      </Card>
+      <Card as="section" labelledBy="cand-assess" container pad="md">
+        <div className={s.stack}>
+          <SectionHeader id="cand-assess" title={say("cand.assessments")} />
+          {b.assessments.length === 0 ? <p className={s.muted}>
+            {say("score.none")}</p> : (
+            <ul className={s.list}>
+              {b.assessments.map((r) => (
+                <Card as="li" key={r.assignId} variant="flat" container
+                  pad="sm">
+                  <div className={s.stack}>
+                    <SectionHeader level={3} title={r.setTitle} />
+                    <ScoreView score={r.score} mark={b.passMark} say={say} />
+                  </div>
+                </Card>))}
+            </ul>)}
+        </div>
+      </Card>
     </div>
   );
 }

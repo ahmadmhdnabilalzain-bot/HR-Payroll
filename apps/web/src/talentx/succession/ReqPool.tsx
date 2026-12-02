@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
+import { Card, SectionHeader } from "../../ui/kit";
 import { reqByKey } from "../../recruiting/reqs";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { skillWord } from "../../postings/words";
@@ -46,8 +47,9 @@ function PoolPanel(p: { reqKey: string }) {
   const groups = o.view.pools.map((pool) => ({ pool,
     fits: rankPool(need, pool, members) })).filter((g) => g.fits.length > 0);
   return (
-    <section className={s.section} aria-labelledby="sx-reqpool">
-      <h2 id="sx-reqpool" className={s.h2}>{o.say("reqPool")}</h2>
+    <Card as="section" labelledBy="sx-reqpool" container pad="md"
+      className={s.section}>
+      <SectionHeader id="sx-reqpool" title={o.say("reqPool")} />
       <p className={s.muted}>{o.say("reqPoolLede")}</p>
       {groups.length === 0 ? <p className={s.muted}>{o.say("reqPoolNone")}
         </p> : (
@@ -73,6 +75,6 @@ function PoolPanel(p: { reqKey: string }) {
         title={o.say("why")} lede={o.say("reqPoolLede")}>
         <p className={s.muted}>{o.say("reqRule")}</p>
       </Drawer>
-    </section>
+    </Card>
   );
 }
