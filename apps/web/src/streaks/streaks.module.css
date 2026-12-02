@@ -1,4 +1,6 @@
-/* Attendance streaks: ink, paper and grey only. Type and space tokens. */
+/* Attendance streaks (Visual v2): the kit's Card, SectionHeader,
+ * StatTile, StatusChip and IconChip do the surfaces and titles. Tokens
+ * only; logical properties; no hover styling here. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7,23 +9,10 @@
   padding-block-end: var(--space-6);
 }
 
-.block {
+.stack {
   display: grid;
   gap: var(--space-3);
   min-inline-size: 0;
-  padding-block: var(--space-3);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.h3 {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 .muted {
@@ -37,31 +26,37 @@
   font-size: var(--text-sm);
 }
 
+.state {
+  margin: 0;
+}
+
 .figs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-5);
-}
-
-.fig {
   display: grid;
-  gap: var(--space-1);
-  justify-items: start;
-}
-
-.figNum {
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  line-height: 1.1;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }
 
 .badges,
 .list {
   display: grid;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.badges {
+  gap: var(--space-2);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}
+
+.badge > span {
+  min-inline-size: 0;
 }
 
 .row {
@@ -70,6 +65,11 @@
   align-items: center;
   gap: var(--space-3);
   min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--card-line);
 }
 
 .place {
@@ -81,16 +81,4 @@
 .name {
   flex: 1 1 12ch;
   font-size: var(--text-md);
-}
-
-.state {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.card {
-  display: grid;
-  gap: var(--space-3);
-  min-inline-size: 0;
 }
