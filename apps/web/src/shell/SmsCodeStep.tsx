@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import { isDemoBuild } from "../config";
 import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import {
   DEMO_PHONE,
   checkDemoCode,
@@ -121,46 +122,48 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
   const live = st.phase === "sent" && !st.spent;
 
   return (
-    <section aria-labelledby="sms-step-title" className={s.step}>
-      <h2 id="sms-step-title" className={s.title}>
-        {say("stepTitle")}</h2>
-      <p className={s.lede}>{say("stepLede")}</p>
-      <div className={s.row}>
-        <button type="button" className={buttonClass("secondary")}
-          disabled={!canSend(st)} onClick={send}>{sendLabel}</button>
-        {st.sentTo !== null && (
-          <p className={s.muted}>{say("sentTo", { to: st.sentTo })}</p>)}
+    <Card as="section" labelledBy="sms-step-title" pad="lg">
+      <div className={s.step}>
+        <h2 id="sms-step-title" className={s.title}>
+          {say("stepTitle")}</h2>
+        <p className={s.lede}>{say("stepLede")}</p>
+        <div className={s.row}>
+          <button type="button" className={buttonClass("secondary")}
+            disabled={!canSend(st)} onClick={send}>{sendLabel}</button>
+          {st.sentTo !== null && (
+            <p className={s.muted}>{say("sentTo", { to: st.sentTo })}</p>)}
+        </div>
+        <div role="group" aria-label={say("stepTitle")} className={s.boxes}>
+          {st.digits.map((d, i) => (
+            <input key={i} ref={(el) => { boxes.current[i] = el; }}
+              className={s.box} inputMode="numeric" type="text"
+              autoComplete={i === 0 ? "one-time-code" : "off"}
+              aria-label={say("digit", { n: i + 1 })} value={d}
+              disabled={!live} onChange={typeAt(i)} onKeyDown={keyAt(i)}
+              onPaste={pasteAt} />
+          ))}
+        </div>
+        <p role="status" aria-live="polite" className={s.feedback}>
+          {feedback}</p>
+        <div className={s.row}>
+          <button type="button" className={buttonClass("primary")}
+            disabled={!canCheck(st)} onClick={check}>
+            {say("check")}</button>
+          <button type="button" className={buttonClass("quiet")}
+            onClick={p.onBack}>{say("back")}</button>
+        </div>
+        {st.sentTo !== null && demo && (
+          <aside aria-labelledby="sms-demo-head" className={s.demo}
+            data-demo="">
+            <h3 id="sms-demo-head" className={s.demoHead}>
+              {say("demoHead")}</h3>
+            <p className={s.muted}>{say("demoNote")}</p>
+            {code !== null && (
+              <p className={s.code}>{say("demoCode", { to: DEMO_PHONE,
+                code })}</p>)}
+          </aside>
+        )}
       </div>
-      <div role="group" aria-label={say("stepTitle")} className={s.boxes}>
-        {st.digits.map((d, i) => (
-          <input key={i} ref={(el) => { boxes.current[i] = el; }}
-            className={s.box} inputMode="numeric" type="text"
-            autoComplete={i === 0 ? "one-time-code" : "off"}
-            aria-label={say("digit", { n: i + 1 })} value={d}
-            disabled={!live} onChange={typeAt(i)} onKeyDown={keyAt(i)}
-            onPaste={pasteAt} />
-        ))}
-      </div>
-      <p role="status" aria-live="polite" className={s.feedback}>
-        {feedback}</p>
-      <div className={s.row}>
-        <button type="button" className={buttonClass("primary")}
-          disabled={!canCheck(st)} onClick={check}>
-          {say("check")}</button>
-        <button type="button" className={buttonClass("quiet")}
-          onClick={p.onBack}>{say("back")}</button>
-      </div>
-      {st.sentTo !== null && demo && (
-        <aside aria-labelledby="sms-demo-head" className={s.demo}
-          data-demo="">
-          <h3 id="sms-demo-head" className={s.demoHead}>
-            {say("demoHead")}</h3>
-          <p className={s.muted}>{say("demoNote")}</p>
-          {code !== null && (
-            <p className={s.code}>{say("demoCode", { to: DEMO_PHONE,
-              code })}</p>)}
-        </aside>
-      )}
-    </section>
+    </Card>
   );
 }

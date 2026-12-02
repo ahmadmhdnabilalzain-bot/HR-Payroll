@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import type { EnCatalog } from "../i18n/en";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card } from "../ui/kit";
 import type { GateOutcome } from "./sign-in-policy";
 import {
   DEMO_UAEPASS_ID,
@@ -44,7 +45,8 @@ export function UaePassSignIn(p: { data: DemoData; locked: boolean;
     }
   };
   return (
-    <section className={s.wrap} aria-label={say("buttonLabel")}>
+    <Card as="section" ariaLabel={say("buttonLabel")} pad="md"
+      className={s.wrap}>
       <Button variant="secondary" size="l"
         aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         {say("buttonLabel")}
@@ -64,6 +66,6 @@ export function UaePassSignIn(p: { data: DemoData; locked: boolean;
           </div>
         </div>
       )}
-    </section>
+    </Card>
   );
 }
