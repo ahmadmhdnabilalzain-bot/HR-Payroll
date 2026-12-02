@@ -143,6 +143,10 @@
   min-block-size: var(--btn-s, 32px);
   padding-inline: var(--space-2);
   color: var(--color-text-muted);
+  /* No colour fade here: a quiet word that turns from disabled (the
+   * faint disabled ink) to enabled must read as its enabled ink at once,
+   * not pass through the disabled ink while the fade runs. */
+  transition: text-decoration-color var(--d-hover, 120ms) var(--ease);
   text-decoration: underline;
   text-decoration-thickness: var(--hw, 1px);
   text-underline-offset: 4px;
