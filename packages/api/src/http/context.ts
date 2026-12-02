@@ -379,14 +379,17 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     }
     const { db: _db, ...handlerDeps } = deps;
     const who = { companyId, userId: auth.user.id };
+    // The request limit comes first: a caller over it is refused here,
+    // before the network list can count or audit anything.
+    const cls = limitClassOf(def, c.req.query("format") === "csv");
+    const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
+      requestLimitsOf(handlerDeps)[cls]);
+    if (over !== null) return over;
     // Sign-in network list (off by default): one read, then a refusal.
     const notOnList = await ipRefusalFor(tx, handlerDeps, who,
       clientAddressOf(c, deps.trustProxyHops ?? 0));
     if (notOnList !== null) return notOnList;
-    const cls = limitClassOf(def, c.req.query("format") === "csv");
-    const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
-      requestLimitsOf(handlerDeps)[cls]);
-    if (over !== null || gate === undefined) return over;
+    if (gate === undefined) return null;
     return gate(tx, handlerDeps, who);
   });
   if (refusal !== null) throw refusal;

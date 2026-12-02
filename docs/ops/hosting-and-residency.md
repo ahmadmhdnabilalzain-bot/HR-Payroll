@@ -27,6 +27,10 @@ or staff records into it.
   otherwise.
 - A reverse proxy that ends TLS, with `TRUST_PROXY_HOPS` set to the
   number of proxies in front of the API.
+  The API must be reachable only through that trusted proxy: if a client
+  can reach it directly, a client-written `X-Forwarded-For` passes the
+  sign-in network list. `TRUST_PROXY_HOPS` must equal the real number of
+  proxies in front of the API.
 - A private directory for encrypted receipt files (`RECEIPTS_DIR`,
   absolute path).
 - Secrets set by the deployment: `PAYROLL_MASTER_KEY`, the database

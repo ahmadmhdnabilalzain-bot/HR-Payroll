@@ -14,6 +14,7 @@ import { UNKNOWN_IP } from "../http/client-ip";
 import { ApiError } from "../http/errors";
 import { membershipsOf, toUser, userById, type UserRow } from "./accounts";
 import { hashPassword, verifyPassword } from "./password";
+import { signInNetworkGate } from "../security/sign-in-network";
 import { createSession } from "./session";
 import { base32Decode, totpStep } from "./totp";
 
@@ -195,6 +196,8 @@ type Outcome =
 /** Where a sign-in came from, for throttling and security events. */
 export interface Net {
   ip: string;
+  /** The address the sign-in network list reads (null: unreadable). */
+  address: string | null;
   requestId: string;
 }
 
@@ -276,6 +279,11 @@ export async function signedIn(tx: Db, deps: HandlerDeps, userId: string,
 export async function login(enter: Enter, deps: HandlerDeps,
   b: LoginRequest, net: Net): Promise<LoginResponse> {
   const out = await verifyCredentials(enter, deps, b, net);
+  // Only now, with the password right: a wrong password gets the same
+  // answer from any address.
+  const refused = await signInNetworkGate(enter, deps, out.userId,
+    net.address);
+  if (refused !== null) throw refused;
   return enter({ companyId: null, userId: out.userId },
     (tx) => signedIn(tx, deps, out.userId, out.mfa));
 }

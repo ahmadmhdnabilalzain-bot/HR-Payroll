@@ -5,6 +5,7 @@ import {
   type IpAllowListView,
 } from "@payroll/contract";
 import { hrAudit } from "../audit/hr-audit";
+import { refusalAudited } from "../http/auth-throttle";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "../http/errors";
@@ -64,9 +65,12 @@ export async function ipRefusalFor(tx: Db, deps: HandlerDeps,
   const list = await loadIpAllowList(tx, who.companyId);
   if (!list.enabled) return null;
   if (ipGateDecision(list, address).allowed) return null;
-  await hrAudit(tx, { companyId: who.companyId,
-    at: deps.now().toISOString(), actorUserId: who.userId,
-    action: "security.ip-refused", entityType: "security-ip",
-    entityId: null, data: {} });
+  // One row per (user, address) per hour; the rest are only counted.
+  if (await refusalAudited(tx, deps, who.userId, address)) {
+    await hrAudit(tx, { companyId: who.companyId,
+      at: deps.now().toISOString(), actorUserId: who.userId,
+      action: "security.ip-refused", entityType: "security-ip",
+      entityId: null, data: {} });
+  }
   return new ApiError("IP_NOT_ALLOWED", IP_NOT_ALLOWED_MESSAGE);
 }

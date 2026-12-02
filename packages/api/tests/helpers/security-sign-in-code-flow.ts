@@ -1,13 +1,12 @@
 import { withTenant } from "../../src/db/tenant";
-import { signInDemoOutbox } from "../../src/routes/security-sign-in-code";
-import { issueCode } from "../../src/security/otp";
+import { issueCode, RESEND_WAIT_MS } from "../../src/security/otp";
 import {
   loadSignInChallenges,
   signInHandle,
 } from "../../src/security/sign-in-code-store";
 import { itSeat } from "./conformance-monitor";
 import { mfaToken, type Hitter } from "./api-flow";
-import { PASSWORD, type makeApp } from "./test-app";
+import { call, PASSWORD, type makeApp } from "./test-app";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
 
@@ -20,6 +19,11 @@ export async function seedSignInChallenge(ctx: Ctx, companyId: string,
   userId: string): Promise<{ handle: string; code: string }> {
   const { code, challenge } = issueCode(ctx.clock.now.getTime());
   await withTenant(ctx.deps.db, { companyId, userId: null }, async (tx) => {
+    // A send only happens with the company's switch on, so the switch is
+    // on here too: a check with it off is refused before it reads anything.
+    await tx.query(`INSERT INTO security_sign_in_code_settings
+        (company_id, enabled) VALUES ($1, true)
+       ON CONFLICT (company_id) DO UPDATE SET enabled = true`, [companyId]);
     const store = await loadSignInChallenges(tx, companyId, { userId });
     store.put({ ...challenge, userId });
     await store.save(tx);
@@ -45,14 +49,65 @@ export async function securitySignInCodeFlow(ctx: Ctx, hit: Hitter):
   const it = await itSeat(ctx, hit, owner, c, "it-sign-in-flow@example.com");
   const phone = "+971501000201";
   await hit("putSignInPhone", it, c, { id: userId }, { phone });
+  // The account holder confirms the number from their own session, through
+  // the recorded calls, so the whole-API walk sees both routes succeed.
+  await confirmOwnPhone(ctx, hit, owner, c, phone);
+  // The confirmation text counts toward the resend wait, as it would for a
+  // person: they wait it out before asking for a sign-in code, or the send
+  // is answered as held and nothing is texted.
+  ctx.clock.advance(RESEND_WAIT_MS + 1_000);
   await hit("getSignInCodeSettings", owner, c);
   await hit("putSignInCodeSettings", it, c, {}, { enabled: false });
   // Refused while the switch is off: nothing is sent.
   await hit("sendSignInCode", null, null, {}, { userId });
   await hit("putSignInCodeSettings", it, c, {}, { enabled: true });
   const sent = await hit("sendSignInCode", null, null, {}, { userId });
-  const code = signInDemoOutbox.lastCodeFor(phone);
+  const code = ctx.sms.lastCodeFor(phone);
   if (code === null) throw new Error("no sign-in text in the outbox");
   await hit("verifySignInCode", null, null, {}, { challengeId:
     sent.body.challengeId, code });
+  // IT clears the number once the person has signed in: the code method
+  // is then off for them until IT proposes a number and they confirm it.
+  await hit("clearSignInPhone", it, c, { id: userId });
+}
+
+/**
+ * The account holder confirms a number IT proposed: their own signed-in
+ * session asks for a code, and the code from the test connector confirms
+ * the number. Until this runs, a proposed number is not a sign-in factor.
+ */
+export async function confirmSignInPhone(ctx: Ctx, token: string,
+  companyId: string, phone: string): Promise<void> {
+  const asked = await call(ctx.app, token, companyId, "POST",
+    "/v1/me/sign-in-phone/code");
+  if (asked.status !== 200) {
+    throw new Error(`confirm asked: ${asked.status} ${asked.text}`);
+  }
+  const code = ctx.sms.lastCodeFor(phone);
+  if (code === null) throw new Error("no confirmation text in the outbox");
+  const done = await call(ctx.app, token, companyId, "POST",
+    "/v1/me/sign-in-phone/confirm", { challengeId: asked.body.challengeId,
+      code });
+  if (done.status !== 200) {
+    throw new Error(`confirm: ${done.status} ${done.text}`);
+  }
+}
+
+/**
+ * The same confirmation as confirmSignInPhone, through the recorder, so
+ * the calls are counted as happy-path calls for their routes.
+ */
+async function confirmOwnPhone(ctx: Ctx, hit: Hitter, token: string,
+  companyId: string, phone: string): Promise<void> {
+  const asked = await hit("sendSignInPhoneCode", token, companyId);
+  if (asked.status !== 200) {
+    throw new Error(`confirm asked: ${asked.status} ${asked.text}`);
+  }
+  const code = ctx.sms.lastCodeFor(phone);
+  if (code === null) throw new Error("no confirmation text in the outbox");
+  const done = await hit("confirmSignInPhone", token, companyId, {},
+    { challengeId: asked.body.challengeId, code });
+  if (done.status !== 200) {
+    throw new Error(`confirm: ${done.status} ${done.text}`);
+  }
 }

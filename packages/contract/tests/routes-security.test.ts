@@ -2,16 +2,21 @@ import { describe, expect, it } from "vitest";
 import { ROUTES, SECURITY_ROUTES } from "../src/index";
 
 describe("SECURITY_ROUTES (B1 security controls)", () => {
-  it("has exactly 13 routes: 2 public sign-in code, 11 tenant", () => {
-    expect(SECURITY_ROUTES.length).toBe(13);
+  // 15 before the IT clear route (clearSignInPhone) was added: +1.
+  it("has exactly 16 routes: 2 public sign-in code, 14 tenant", () => {
+    expect(SECURITY_ROUTES.length).toBe(16);
     expect(SECURITY_ROUTES.filter((r) => r.auth === "public").length)
       .toBe(2);
     expect(SECURITY_ROUTES.filter((r) => r.auth === "tenant").length)
-      .toBe(11);
+      .toBe(14);
   });
-  it("the API has 538 routes: the prior 525 plus these 13", () => {
-    expect(ROUTES.length).toBe(538);
-  });
+  // The total was 538 before the sign-in phone routes. Three were added on
+  // this branch: sendSignInPhoneCode and confirmSignInPhone (a person
+  // confirms their own number) and clearSignInPhone (IT clears it). 538 + 3.
+  it("the API has 541 routes: the prior 538 plus three sign-in phone routes",
+    () => {
+      expect(ROUTES.length).toBe(541);
+    });
   it("no security route is an MFA route (switches, not step-up)", () => {
     expect(SECURITY_ROUTES.filter((r) => r.mfa).length).toBe(0);
   });

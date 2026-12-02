@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { seedSignInChallenge } from "./helpers/security-sign-in-code-flow";
+import {
+  confirmSignInPhone,
+  seedSignInChallenge,
+} from "./helpers/security-sign-in-code-flow";
 import { withTenant } from "../src/db/tenant";
-import { signInDemoOutbox } from "../src/routes/security-sign-in-code";
 import { member, seedCompany } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
 
@@ -73,6 +75,8 @@ describe("sending a code: many addresses cannot stop a real user", () => {
       { enabled: true });
     await call(ctx.app, it.token, s.companyId, "PUT",
       `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    await confirmSignInPhone(ctx, s.owner.token, s.companyId, phone);
+    ctx.clock.advance(31_000);
     const known = { userId: s.owner.userId };
     await ask(ctx, "192.0.2.51", known);
     // Past the 30-second resend wait, so only the cap can hold a text.
@@ -82,8 +86,9 @@ describe("sending a code: many addresses cannot stop a real user", () => {
     const third = await ask(ctx, "192.0.2.53", known);
     expect(third.status, third.text).toBe(200);
     expect(Object.keys(third.body).sort()).toEqual(ANSWER);
-    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
-      .toHaveLength(3);
+    // The confirmation text, then the three sends.
+    expect(ctx.sms.outbox().filter((m: { to: string }) => m.to === phone))
+      .toHaveLength(4);
   });
 
   it("a known and an unknown account get the same answer shape once " +
@@ -119,12 +124,15 @@ describe("sending a code: many addresses cannot stop a real user", () => {
       { enabled: true });
     await call(ctx.app, it.token, s.companyId, "PUT",
       `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    await confirmSignInPhone(ctx, s.owner.token, s.companyId, phone);
+    ctx.clock.advance(31_000);
     await ask(ctx, "192.0.2.61", { userId: s.owner.userId });
     ctx.clock.advance(31_000);
     const byEmail = await ask(ctx, "192.0.2.62", { email: s.owner.email });
     expect(byEmail.status).toBe(200);
-    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
-      .toHaveLength(2);
+    expect(ctx.sms.outbox().filter((m: { to: string }) => m.to === phone))
+      // The confirmation text, then the two sends.
+      .toHaveLength(3);
   });
 });
 

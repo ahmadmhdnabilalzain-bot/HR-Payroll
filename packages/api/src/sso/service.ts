@@ -11,6 +11,7 @@ import type { Enter, ReqCtx } from "../http/context";
 import { gateIp, ipFailed, pairCleared, pairHeld } from
   "../http/auth-throttle";
 import { ApiError } from "../http/errors";
+import { signInNetworkGate } from "../security/sign-in-network";
 import { inviteAccept, linkIdentity, loginUser } from "./accounts";
 import { IdTokenError, ISSUER_OK, verifyIdToken } from "./id-token";
 import { identityFromClaims, orgOf, type Identity } from "./identity";
@@ -96,7 +97,7 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
   p: SsoProvider, org: string | null): Promise<LoginResponse> {
   await gateIp(ctx.enter, ctx.deps, ctx.clientIp, "auth");
-  const out = await ctx.enter({ companyId: null, userId }, async (tx) => {
+  const proof = await ctx.enter({ companyId: null, userId }, async (tx) => {
     // Locked, so parallel callbacks for one user count one by one.
     const u = (await lockUser(tx, { id: userId }))!;
     // A locked or service account gets the same answer as no link.
@@ -121,10 +122,16 @@ async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
       }
       await pairCleared(inTx, u.email, ctx.clientIp);
     }
-    return signedIn(tx, ctx.deps, userId, mfa, `sso:${p}`, org);
+    return { mfa };
   });
-  if (out === null) throw new ApiError("INVALID_CREDENTIALS");
-  return out;
+  if (proof === null) throw new ApiError("INVALID_CREDENTIALS");
+  // The identity proof is accepted; the network list decides next. No
+  // session exists until it passes.
+  const refused = await signInNetworkGate(ctx.enter, ctx.deps, userId,
+    ctx.address);
+  if (refused !== null) throw refused;
+  return ctx.enter({ companyId: null, userId }, (tx) =>
+    signedIn(tx, ctx.deps, userId, proof.mfa, `sso:${p}`, org));
 }
 
 /** POST /v1/auth/sso/{provider}/callback (public). */

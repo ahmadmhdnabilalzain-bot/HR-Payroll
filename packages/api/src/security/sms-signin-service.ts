@@ -21,6 +21,12 @@ import { SMS_SIGNIN_ERRORS, type SmsSignInError } from "./sms-signin-errors";
 /** A challenge, plus the user it was issued to. Still no plaintext. */
 export interface StoredChallenge extends Challenge {
   userId: string;
+  /**
+   * What the code is for. Absent for a sign-in code. A confirmation code
+   * (sent to a number the account holder must confirm) is "confirm", and
+   * the public sign-in check refuses it, so it cannot be used to sign in.
+   */
+  purpose?: "confirm";
 }
 
 /**
@@ -66,6 +72,8 @@ export interface SendRequest {
   phone: string;
   /** The company switch. Off means nothing is sent. */
   enabledForCompany: boolean;
+  /** "confirm" for a code that confirms a number (see StoredChallenge). */
+  purpose?: "confirm";
 }
 
 export type SendCode = SmsSignInError | "SMS_CODE_RESEND_SOON";
@@ -128,7 +136,8 @@ export async function sendSmsCode(
   const { code, challenge } = issueCode(deps.now, deps.random);
   // Reserve the slot before the await: a second request now sees this
   // challenge in the resend check instead of racing past it.
-  const stored: StoredChallenge = { ...challenge, userId: req.userId };
+  const stored: StoredChallenge = { ...challenge, userId: req.userId,
+    ...(req.purpose === undefined ? {} : { purpose: req.purpose }) };
   deps.store.put(stored);
   try {
     await deps.connector.send(req.phone, messageFor(code));

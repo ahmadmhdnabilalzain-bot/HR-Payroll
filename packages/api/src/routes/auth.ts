@@ -163,7 +163,7 @@ export function registerAuthRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "signup", signup);
   register(app, deps, "login", (ctx: ReqCtx<LoginRequest>) =>
     login(ctx.enter, ctx.deps, ctx.body, { ip: ctx.clientIp,
-      requestId: ctx.requestId }));
+      address: ctx.address, requestId: ctx.requestId }));
   register(app, deps, "logout", async (ctx) => {
     await expireSession(ctx.tx, ctx.session!.tokenHash, ctx.deps.now());
     return null;

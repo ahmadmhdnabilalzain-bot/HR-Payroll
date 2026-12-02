@@ -42,6 +42,12 @@ export interface AuthLimits {
   codeSendAlertPerAccountPerHour: number;
   /** Sign-in code checks per address per hour (right or wrong). */
   codeCheckPerIpPerHour: number;
+  /**
+   * Wrong sign-in codes for one person per hour, across every challenge
+   * of theirs. At the limit the person gets no new challenge for the rest
+   * of the hour, and a security alert is logged. See `codeHeld`.
+   */
+  codeWrongPerPersonPerHour: number;
   /** Attempts per (account, address) before a delay starts. */
   freeAttempts: number;
   /** First delay; doubles with each further attempt, up to the cap. */
@@ -62,6 +68,7 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
   codeSendPerPairPerHour: 3,
   codeSendAlertPerAccountPerHour: 5,
   codeCheckPerIpPerHour: 30,
+  codeWrongPerPersonPerHour: 15,
   freeAttempts: 5,
   baseDelayMs: 60_000,
   maxDelayMs: 15 * 60_000,
@@ -408,4 +415,70 @@ export async function accountFailed(enter: Enter, deps: HandlerDeps,
     deps.log({ requestId, event: "auth.account-under-attack", userId,
       failures: n });
   }
+}
+
+/**
+ * Counts one wrong sign-in code against a person, whichever challenge it
+ * was for. The per-code limit (five wrong, then locked) stops guessing at
+ * one challenge; this one stops it across challenges, which the 30-second
+ * resend wait would otherwise allow. The alert is logged once, when the
+ * count reaches the limit. Runs in the caller's transaction, so the count
+ * commits with the wrong answer.
+ */
+export async function wrongCodeCounted(tx: Db, deps: HandlerDeps,
+  userId: string): Promise<void> {
+  const now = deps.now().getTime();
+  const l = limitsOf(deps);
+  const max = l.codeWrongPerPersonPerHour;
+  const w = await claim(tx, "code-wrong", userId,
+    { start: now, span: HOUR, n: 0, max, until: 0 },
+    (s) => now - s.start >= HOUR,
+    () => room(tx, "code-wrong", now, l.maxKeys, true));
+  if (w === null) return;
+  await bump(tx, "code-wrong", userId, w.n + 1);
+  if (w.n + 1 === max) {
+    deps.log({ event: "auth.account-under-attack", scope: "sign-in-code",
+      userId, failures: max });
+  }
+}
+
+/**
+ * True while a person has used up their wrong-code count this hour: no
+ * new sign-in challenge is issued to them. This disables the code method
+ * for that person only. Passwords, SSO and the other sign-in methods are
+ * not affected, so a stranger who exhausts the count cannot lock the
+ * person out of signing in. (The cost: a stranger who can trigger a
+ * challenge for someone can switch off that person's code method for an
+ * hour. That is accepted; the alternative lets a stranger lock them out.)
+ */
+export async function codeHeld(tx: Db, deps: HandlerDeps,
+  userId: string): Promise<boolean> {
+  const now = deps.now().getTime();
+  const w = await lock(tx, "code-wrong", userId, false);
+  return w !== undefined && now - w.start < HOUR &&
+    w.n >= limitsOf(deps).codeWrongPerPersonPerHour;
+}
+
+/**
+ * Whether this refusal of the sign-in network list may write an audit row.
+ * One row per (user, address) per hour: the first refusal in the window is
+ * audited, and the rest are only counted, so an outsider cannot add rows
+ * without limit. Null address (unreadable) shares one key per user. Runs
+ * in the request's transaction, so the count commits with the refusal.
+ */
+export async function refusalAudited(tx: Db, deps: HandlerDeps,
+  userId: string, address: string | null): Promise<boolean> {
+  const now = deps.now().getTime();
+  const l = limitsOf(deps);
+  const key = digest(`${userId}|${address ?? "none"}`);
+  const w = await claim(tx, "ip-refuse", key,
+    { start: now, span: HOUR, n: 0, max: 1, until: 0 },
+    (s) => now - s.start >= HOUR,
+    () => room(tx, "ip-refuse", now, l.maxKeys, true));
+  // No room for a new key: fail closed, so the refusal is audited rather
+  // than silently dropped. The request limit still bounds how often that
+  // can happen for one caller.
+  if (w === null) return true;
+  await bump(tx, "ip-refuse", key, w.n + 1);
+  return w.n === 0;
 }

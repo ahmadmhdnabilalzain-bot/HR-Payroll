@@ -8,11 +8,14 @@ import {
 import { DemoSmsConnector } from "../src/security/sms-connector";
 import type { Db } from "../src/db/db";
 import { verifySmsCode } from "../src/security/sms-signin-service";
-import { seedSignInChallenge } from "./helpers/security-sign-in-code-flow";
-import { signInDemoOutbox } from "../src/routes/security-sign-in-code";
+import {
+  confirmSignInPhone,
+  seedSignInChallenge,
+} from "./helpers/security-sign-in-code-flow";
 import { parseSignInHandle } from "../src/security/sign-in-code-store";
 import { member, seedCompany, type Seeded } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
+import { captureSql } from "./helpers/sql-spy";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
 
@@ -190,7 +193,8 @@ describe("what is kept and returned", () => {
     const verified = rows.filter((r) =>
       r.action === "security.sign-in-code-verified");
     expect(verified.map((r) => (r.data as { status: string }).status))
-      .toEqual(["wrong", "ok", "wrong"]);
+      // Wrong guesses are logged, not audited: only the accepted check is.
+      .toEqual(["ok"]);
     const all = [...texts, JSON.stringify(rows)].join("\n");
     expect(all).not.toContain(code);
     expect(all).not.toContain(challengeIdOf(ctx, handle));
@@ -205,22 +209,6 @@ function challengeIdOf(ctx: Ctx, handle: string): string {
 }
 
 /** Records the SQL each transaction runs, from now on (for the lock tests). */
-function captureSql(ctx: Ctx): string[] {
-  const db = ctx.deps.db;
-  const log: string[] = [];
-  const real = db.transaction.bind(db);
-  db.transaction = <T>(fn: (tx: Db) => Promise<T>) => real((tx) =>
-    fn({
-      query: (sql, params) => {
-        log.push(sql);
-        return tx.query(sql, params);
-      },
-      exec: (sql) => tx.exec(sql),
-      transaction: (f) => tx.transaction(f),
-      close: () => tx.close(),
-    }));
-  return log;
-}
 
 const SEND = "/v1/auth/sign-in-code";
 const ANSWER = ["challengeId", "expiresInSeconds", "resendAfterSeconds"];
@@ -244,6 +232,9 @@ describe("asking for a code: one answer for every refusal", () => {
       const phone = "+971501000401";
       await call(ctx.app, it.token, s.companyId, "PUT",
         `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+      // A proposed number is no factor until the owner confirms it.
+      await confirmSignInPhone(ctx, s.owner.token, s.companyId, phone);
+      ctx.clock.advance(31_000);
       const sent = await call(ctx.app, null, null, "POST", SEND,
         { userId: s.owner.userId });
       for (const r of [off, nobody, byEmail, noPhone, sent]) {
@@ -253,12 +244,11 @@ describe("asking for a code: one answer for every refusal", () => {
         expect(r.body.expiresInSeconds).toBe(300);
         expect(r.text).not.toContain("sentTo");
       }
-      // Each refusal with a company is audited, with its code only.
+      // A refusal is logged, not audited: a caller who is not signed in
+      // writes no row, so the audit log holds none of these refusals.
       const refused = (await auditRows(ctx, s.companyId)).filter((x) =>
-        x.action === "security.sign-in-code-refused").map((x) =>
-        (x.data as { status: string }).status);
-      expect(refused).toEqual(["sms-signin-off", "sms-signin-off",
-        "sms-signin-no-phone"]);
+        x.action === "security.sign-in-code-refused");
+      expect(refused).toEqual([]);
       // The refused handles were never stored: verify reads them as wrong.
       for (const r of [off, nobody, byEmail, noPhone]) {
         const v = await verify(ctx, r.body.challengeId, "123456");
@@ -312,6 +302,8 @@ describe("the send lock", () => {
     const phone = "+971501000501";
     await call(ctx.app, it.token, s.companyId, "PUT",
       `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    await confirmSignInPhone(ctx, s.owner.token, s.companyId, phone);
+    ctx.clock.advance(31_000);
     const sql = captureSql(ctx);
     const first = await call(ctx.app, null, null, "POST", SEND,
       { userId: s.owner.userId });
@@ -328,8 +320,9 @@ describe("the send lock", () => {
       { userId: s.owner.userId });
     expect(second.status).toBe(200);
     expect(second.body.challengeId).not.toBe(first.body.challengeId);
-    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
-      .toHaveLength(1);
+    expect(ctx.sms.outbox().filter((m: { to: string }) => m.to === phone))
+      // The confirmation text, then the one send; the second is not texted.
+      .toHaveLength(2);
   });
 });
 
@@ -385,17 +378,22 @@ describe("sending a code to a phone on file", () => {
     expect(put.body).toEqual({ userId: s.owner.userId,
       maskedPhone: "*".repeat(9) + "301" });
     expect(put.text).not.toContain(phone);
+    // Not a factor yet: the owner confirms the number first.
+    await confirmSignInPhone(ctx, s.owner.token, s.companyId, phone);
+    ctx.clock.advance(31_000);
 
     const r = await call(ctx.app, null, null, "POST", SEND,
       { userId: s.owner.userId });
     expect(r.status, r.text).toBe(200);
     expect(Object.keys(r.body).sort()).toEqual(ANSWER);
 
-    const texts = signInDemoOutbox.outbox().filter((m) => m.to === phone);
-    expect(texts).toHaveLength(1);
-    const code = signInDemoOutbox.lastCodeFor(phone);
+    const texts = ctx.sms.outbox().filter(
+      (m: { to: string }) => m.to === phone);
+    // The confirmation text, then the sign-in text.
+    expect(texts).toHaveLength(2);
+    const code = ctx.sms.lastCodeFor(phone);
     if (code === null) throw new Error("no code texted");
-    expect(texts[0]!.text).toContain(code);
+    expect(texts[1]!.text).toContain(code);
     expect(r.text).not.toContain(code);
     expect(r.text).not.toContain(phone);
 

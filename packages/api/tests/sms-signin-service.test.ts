@@ -7,7 +7,7 @@ import {
   sendSmsCode,
   verifySmsCode,
 } from "../src/security/sms-signin-service";
-import { DemoSmsConnector } from "../src/security/sms-connector";
+import { RecordingSmsConnector } from "./helpers/sms-outbox";
 import { type Random } from "../src/security/otp";
 
 const USER = "user-41";
@@ -26,7 +26,7 @@ function seeded(seed: number): Random {
 
 function harness() {
   const store: ChallengeStore = createMemoryChallengeStore();
-  const connector = new DemoSmsConnector();
+  const connector = new RecordingSmsConnector();
   const random = seeded(42);
   const at = (now: number): SignInDeps => ({ store, connector, now, random });
   return { store, connector, at };

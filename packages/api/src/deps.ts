@@ -1,4 +1,5 @@
 import { randomBytes as nodeRandomBytes, randomUUID } from "node:crypto";
+import { DemoSmsConnector, type SmsConnector } from "./security/sms-connector";
 import type { GrantHolders } from "./approvals/subjects";
 import { notConfiguredPorts } from "./channels/not-configured";
 import type { ChannelPorts } from "./channels/ports";
@@ -53,6 +54,8 @@ export interface AppDeps {
   grantHolders?: GrantHolders;
   /** Sign-in throttling (default: the production limits). */
   authLimits?: AuthLimits;
+  /** Where sign-in texts go. The demo keeps none (security/sms-connector). */
+  signInConnector: SmsConnector;
   /** Per-user and per-company request limits (default: production). */
   requestLimits?: RequestLimits;
   /**
@@ -127,6 +130,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
     authLimits: PRODUCTION_AUTH_LIMITS,
+    signInConnector: new DemoSmsConnector(),
     requestLimits: PRODUCTION_REQUEST_LIMITS,
     trustProxyHops: extra.trustProxyHops ?? 0,
     signupEnabled: extra.signupEnabled ?? false,

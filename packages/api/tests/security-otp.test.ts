@@ -12,7 +12,7 @@ import {
   verifyCode,
   type Random,
 } from "../src/security/otp";
-import { DemoSmsConnector } from "../src/security/sms-connector";
+import { RecordingSmsConnector } from "./helpers/sms-outbox";
 
 const T0 = 1_700_000_000_000;
 
@@ -165,9 +165,9 @@ describe("timing-safe compare", () => {
   });
 });
 
-describe("DemoSmsConnector", () => {
+describe("RecordingSmsConnector", () => {
   it("keeps the outbox and finds the last code sent to a number", async () => {
-    const demo = new DemoSmsConnector();
+    const demo = new RecordingSmsConnector();
     await demo.send("+971501234123", "Code 111111 is your code.");
     await demo.send("+971509999999", "Code 222222 is your code.");
     await demo.send("+971501234123", "Code 000123 is your code.");
