@@ -25,7 +25,10 @@ const KIND = { in: "swMisc.clockKindIn", out: "swMisc.clockKindOut",
   "break-end": "swMisc.clockKindBreakEnd" } as const satisfies
   Record<string, MessageKey>;
 
-/** Demo-only controls: the network, the demo clock, the agreement. */
+/**
+ * Demo-only controls: the network, the demo clock, the agreement. Boxed
+ * and labelled "demo only", apart from the real controls above.
+ */
 function DemoControls() {
   const { data, state, dispatch } = useDemo();
   const { t } = useLocale();
@@ -37,6 +40,7 @@ function DemoControls() {
     <details className={s.demo}>
       <summary>{t("swMisc.clockDemoControls")}</summary>
       <div className={s.demoBody}>
+        <p className={s.muted}>{t("swMisc.clockDemoNote")}</p>
         <label className={s.field}>{t("swMisc.clockDemoClock")}
           <select value={state.clockNow} onChange={(e) => dispatch({
             type: "clock-now", time: e.target.value })}>

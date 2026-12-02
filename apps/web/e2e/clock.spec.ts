@@ -34,8 +34,9 @@ const clock = (page: Page) => page.getByRole("button",
 async function clockIn(page: Page, agree = true): Promise<void> {
   await clock(page).click();
   const notice = page.getByRole("dialog");
-  await expect(notice.getByText(/Provisional wording/)).toBeVisible();
-  await notice.getByRole("button", { name: agree ? "Agree and continue"
+  await expect(notice.getByText(/Logging arrival records the time/))
+    .toBeVisible();
+  await notice.getByRole("button", { name: agree ? "Continue with the photo"
     : "Continue without the photo" }).click();
 }
 
@@ -184,4 +185,58 @@ test("my-attendance-month-words-marks-and-a-fix", async ({ page }) => {
     .click();
   await expect(page.getByRole("dialog")
     .getByText(/engine's day sheet/)).toBeVisible();
+});
+
+test("notice-focus-disclosure-and-escape-logs-nothing", async ({ page }) => {
+  await go(page, "#/");
+  await roleAs(page, /Employee/);
+  await hop(page, "#/me/clock");
+  await clock(page).focus();
+  await page.keyboard.press("Enter");
+  const notice = page.getByRole("dialog");
+  await expect(notice.getByRole("button", { name: "Continue with the photo" }))
+    .toBeFocused();
+  await expect(notice.getByText(/Provisional wording/)).toHaveCount(0);
+  const how = notice.getByRole("button", { name: "How this is used" });
+  await expect(how).toHaveAttribute("aria-expanded", "false");
+  await how.click();
+  await expect(how).toHaveAttribute("aria-expanded", "true");
+  await expect(notice.getByText("Photos are deleted after 90 days."))
+    .toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(notice).toBeHidden();
+  await expect(page.getByText("You have not logged attendance today."))
+    .toBeVisible();
+  await expect(clock(page)).toBeFocused();
+});
+
+test("notice-buttons-fit-a-phone-with-the-disclosure-closed",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await go(page, "#/");
+    await roleAs(page, /Employee/);
+    await hop(page, "#/me/clock");
+    await clock(page).click();
+    const notice = page.getByRole("dialog");
+    await expect(notice.getByRole("button", { name: "How this is used" }))
+      .toBeVisible();
+    for (const name of ["Continue with the photo",
+      "Continue without the photo", "How this is used"]) {
+      const box = await notice.getByRole("button", { name }).boundingBox();
+      expect(box, name).not.toBeNull();
+      expect(box!.height, name).toBeGreaterThanOrEqual(44);
+      expect(box!.y + box!.height, name).toBeLessThanOrEqual(844);
+      expect(box!.x, name).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width, name).toBeLessThanOrEqual(390);
+    }
+  });
+
+test("counsel-note-on-setup-for-hr-and-not-for-the-gm", async ({ page }) => {
+  await go(page, "#/");
+  await roleAs(page, /^HR manager/);
+  await hop(page, "#/setup/structure/devices");
+  await expect(page.getByText(/Questions for counsel:/)).toBeVisible();
+  await roleAs(page, /^General manager/);
+  await hop(page, "#/setup/structure/devices");
+  await expect(page.getByText(/Questions for counsel:/)).toHaveCount(0);
 });

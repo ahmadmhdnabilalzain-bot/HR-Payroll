@@ -71,9 +71,13 @@
   padding-block-start: var(--space-1);
 }
 
+/* Demo-only controls: a dashed box on a tinted surface, so they never read
+   as the real controls above them. */
 .demo {
-  border-block-start: 1px dashed var(--color-divider-strong);
-  padding-block-start: var(--space-2);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  padding: var(--space-2);
   font-size: var(--text-sm);
 }
 
@@ -89,6 +93,39 @@
   display: grid;
   gap: var(--space-2);
   padding-block-start: var(--space-2);
+}
+
+/* The first-use notice: the lead, the photo choice, the disclosure. */
+.lead {
+  margin: 0;
+}
+
+.wide {
+  inline-size: 100%;
+  min-block-size: 48px;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.how {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.how[hidden] {
+  display: none;
 }
 
 .field {
