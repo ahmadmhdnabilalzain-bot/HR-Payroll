@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shards security-controls and people-core still running
+STATUS: INCOMPLETE: shard people-core still running
 
 # Run 10 — runner p
 
@@ -8,8 +8,9 @@ Shards run one after another with `node scripts/e2e-shard.mjs <name>` from apps/
 
 | Shard | Exit | Passed | Failed | Skipped | Not run | Duration |
 |---|---|---|---|---|---|---|
-| contracts | 0 | 14 | 0 | 0 | 0 | 54s (run 62s) |
+| contracts | 0 | 14 | 0 | 0 | 0 | 54s |
+| security-controls | 0 | 10 | 0 | 0 | 0 | 52s |
 
 ## Failed tests
 
-None in contracts.
+None.
