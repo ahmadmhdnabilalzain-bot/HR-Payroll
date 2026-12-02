@@ -13,6 +13,7 @@ import {
   type Run,
 } from "./model";
 import { buildRun, runDate } from "./run";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import {
   cleanTag,
   decideWhy,
@@ -31,14 +32,14 @@ export type AssetsAction =
     figures: AssetInput | null; by: string; on: string }
   | { type: "fa-run-prepare"; month: string; by: string; on: string }
   | { type: "fa-run-withdraw"; id: string; by: string }
-  | { type: "fa-run-decide"; id: string; verdict: "sign-off" | "decline";
-    by: string; on: string; reason: string }
+  | { type: "fa-run-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "fa-dispose"; id: string; date: string; proceeds: Fils;
     method: Method; by: string; on: string }
   | { type: "fa-cat-ask"; category: CatId; life: number;
     residualPct: number; reason: string; by: string; on: string }
-  | { type: "fa-cat-decide"; id: string; verdict: "sign-off" | "decline";
-    by: string; on: string }
+  | { type: "fa-cat-decide"; id: string; by: string; on: string }
+    & ({ verdict: "sign-off" } | { verdict: "decline"; reason: string })
   | { type: "fa-cat-withdraw"; id: string; by: string };
 
 export const ASSETS_TYPES = ["fa-asset-add", "fa-asset-edit",
@@ -116,13 +117,12 @@ export function reduceAssets<S extends Host>(s: S, a: AssetsAction): S {
       const r = p.runs.find((x) => x.id === a.id);
       if (r === undefined || !maySign(seat) ||
         decideWhy(s, a.id, a.by, r.date) !== null) return s;
-      if (a.verdict === "decline" && clean(a.reason, 300).length < 3) {
-        return s;
-      }
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
       return set({ runs: swap(p.runs, a.id, (x) => ({ ...x,
         state: a.verdict === "sign-off" ? "posted" : "declined",
         decidedBy: a.by, decidedOn: a.on,
-        reason: clean(a.reason, 300) })) });
+        reason: a.verdict === "decline" ? cleanReason(a.reason) : "" })) });
     }
     case "fa-dispose": {
       if (whyNotDispose(s, a.id, a.date, a.proceeds, a.method,
@@ -140,16 +140,21 @@ export function reduceAssets<S extends Host>(s: S, a: AssetsAction): S {
       return set({ changes: [...p.changes, { id: `chg-${p.next.change}`,
         category: a.category, life: a.life, residualPct: a.residualPct,
         reason: clean(a.reason, 300), by: a.by, on: a.on,
-        state: "waiting", decidedBy: null, decidedOn: null }],
+        state: "waiting", decidedBy: null, decidedOn: null,
+        declineReason: "" }],
       next: { ...p.next, change: p.next.change + 1 } });
     }
     case "fa-cat-decide": {
       const c = p.changes.find((x) => x.id === a.id);
       if (c === undefined || c.state !== "waiting" || c.by === a.by ||
         !maySign(seat)) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline" && !isDeclineReason(a.reason)) return s;
       return set({ changes: swap(p.changes, a.id, (x) => ({ ...x,
         state: a.verdict === "sign-off" ? "signed-off" : "declined",
-        decidedBy: a.by, decidedOn: a.on })) });
+        decidedBy: a.by, decidedOn: a.on,
+        declineReason: a.verdict === "decline"
+          ? cleanReason(a.reason) : "" })) });
     }
     case "fa-cat-withdraw": {
       const c = p.changes.find((x) => x.id === a.id);

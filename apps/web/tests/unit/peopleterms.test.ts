@@ -133,8 +133,9 @@ describe("terms are versions, in force only after sign-off", () => {
     () => {
       const s = run(as("hr"), propose());
       const dec = run(s, { type: "pt-terms-decline", id: "ptc-1", by: gm,
-        on: TODAY, role: "gm" });
+        on: TODAY, role: "gm", reason: "Hours do not fit the rota" });
       expect(dec.ptChanges[0]?.status).toBe("declined");
+      expect(dec.ptChanges[0]?.declineReason).toBe("Hours do not fit the rota");
       expect(run(dec, { type: "pt-terms-signoff", id: "ptc-1", by: gm,
         on: TODAY, role: "gm" })).toEqual(dec);
       const back = run(s, { type: "pt-terms-takeback", id: "ptc-1",
@@ -245,7 +246,7 @@ describe("audit: a line for every action, no words, no amounts", () => {
     { type: "pt-terms-signoff", id: "ptc-1", by: gm, on: TODAY,
       role: "gm" },
     { type: "pt-terms-decline", id: "ptc-1", by: gm, on: TODAY,
-      role: "gm" },
+      role: "gm", reason: "SECRET WORDS" },
     { type: "pt-terms-takeback", id: "ptc-1", by: hr, on: TODAY },
     { type: "pt-cat-save", list: [...DEFAULT_CATEGORIES], by: hr,
       on: TODAY },

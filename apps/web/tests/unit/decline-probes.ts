@@ -8,6 +8,7 @@ import { financeHolder } from "../../src/payrun/flow/view";
 import { sampleIban } from "../../src/demo/data/governance";
 import type { PayAcct } from "../../src/payables/model";
 import { splitEvenly } from "../../src/budgets/calc";
+import { vatView } from "../../src/taxreturns/vat";
 import { DEFAULT_SETTINGS } from "../../src/budgets/model";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { personFor } from "../../src/demo/time-off";
@@ -108,6 +109,12 @@ const PAYDEC_STAMP = { by: PAYDEC_HR, role: "hr" as const, on: "2026-10-27" };
 const PAYDEC_AS_HR: DemoState = { ...INITIAL, role: "hr", meId: null,
   seatGrants: [] };
 const PAYDEC_FINE_ID = "fine-1";
+
+const TAX_DATA = buildDemoData();
+const TAX_DAY = TAX_DATA.payCalendar().asOf;
+/** A tax-return action, as the taxreturns module takes it. */
+const taxAct = (by: string, a: object): Action =>
+  ({ ...a, asOf: TAX_DAY, by, on: `${TAX_DAY}T10:00:00+04:00` }) as Action;
 
 export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   // The generic decision (an approval, a claim or a request in any
@@ -416,6 +423,90 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     role: "gm" }),
     decline: (reason) => ({ type: "pos-signoff-decide", id: "so-1",
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
+  },
+  // Walk fix 14 (people, hiring, requests, HR): the declines that now
+  // give a reason. Each start() is one pending item; each decline is the
+  // action the screen dispatches, with the reason given.
+  // The hiring budget change the General manager declines (seeded
+  // pending change bask-001).
+  "budget-decide": {
+    start: () => ({ ...INITIAL, role: "gm" }),
+    decline: (reason) => ({ type: "budget-decide", decision: {
+      askId: "bask-001", verdict: "declined", note: reason, by: "emp-001",
+      role: "gm", on: "2026-10-27" } }),
+  },
+  // A part-time terms change HR proposed, which the General manager
+  // declines.
+  "pt-terms-decline": {
+    start: () => reduce(INITIAL, { type: "pt-terms-propose",
+      employeeId: "emp-002", effectiveOn: "2026-12-01", terms: {
+        probationMonths: 3, contractNoticeDays: 60, probationEndDate: null,
+        normalHoursPerDay: 9, shiftWorker: true },
+      reason: "Shift pattern agreed", by: "emp-hr", on: "2026-10-27" }),
+    decline: (reason) => ({ type: "pt-terms-decline", id: "ptc-1",
+      by: "emp-001", on: "2026-10-27", role: "gm", reason }),
+  },
+  // A draft read from a document, which the General manager declines.
+  "docread-decide": {
+    start: () => ({ ...INITIAL, role: "gm", drafts: [{ id: "dd-1",
+      readingId: "r-1", target: "payable", subject: null, values: {},
+      lines: [], state: "draft", by: "emp-1", role: "hr",
+      on: "2026-10-27", decidedBy: null, decidedOn: null, reason: "",
+      ref: null } satisfies Draft] }),
+    decline: (reason) => ({ type: "docread-decide", draftId: "dd-1",
+      verdict: "decline", by: "emp-2", on: "2026-10-27", reason }),
+  },
+  // A data subject request the privacy office declines.
+  "dsr-decide": {
+    start: () => ({ ...INITIAL, role: "hr" }),
+    decline: (reason) => ({ type: "dsr-decide", id: "dsr-1", decision: {
+      outcome: "declined", who: "HR", role: "hr", on: "2026-10-27",
+      reason } }),
+  },
+  // A request declined on the requests screens (travel, profile, access
+  // and help desk), recorded with its reason as the step's note.
+  "req-decline": {
+    start: () => ({ ...INITIAL, role: "hr" }),
+    decline: (reason) => ({ type: "req-decline", id: "tv-001", step: {
+      status: "declined", by: "emp-hr", role: "hr", on: "2026-10-27",
+      note: reason } }),
+  },
+  // A staff paper request declined by HR.
+  "paper-decline": {
+    start: () => ({ ...INITIAL, role: "hr" }),
+    decline: (reason) => ({ type: "paper-decline", id: "rq-001", step: {
+      status: "declined", by: "emp-hr", role: "hr", on: "2026-10-27",
+      reason } }),
+  },
+  // An appraisal proposal declined after the cycle.
+  "appr-proposal-decline": {
+    start: () => ({ ...INITIAL, role: "hr" }),
+    decline: (reason) => ({ type: "appr-proposal-decline", rec: {
+      key: "cyc-1|emp-002", decision: "declined", byId: "emp-hr",
+      on: "2026-10-27", reason } }),
+  },
+  // Tax returns: a VAT return settled by HR, sent back by finance.
+  "tax-decline": {
+    start: () => {
+      const hr = personFor(TAX_DATA, "hr");
+      let s: DemoState = { ...INITIAL, role: "hr", meId: null,
+        seatGrants: [] };
+      const purchases = vatView(s.payables, s.taxReturns, TAX_DAY, s)
+        .docs.filter((x) => x.direction === "purchase");
+      for (const doc of purchases) {
+        s = reduce(s, taxAct(hr, { type: "tax-claim", docId: doc.id,
+          claim: "full" }));
+      }
+      for (const box of ["2", "6", "7"] as const) {
+        s = reduce(s, taxAct(hr, { type: "tax-portal", box,
+          entry: { kind: "none" } }));
+      }
+      s = reduce(s, taxAct(hr, { type: "tax-step", ret: "vat" }));
+      return { ...s, role: "employee", meId: financeHolder(TAX_DATA),
+        seatGrants: ["finance_officer"] };
+    },
+    decline: (reason) => taxAct(financeHolder(TAX_DATA),
+      { type: "tax-decline", ret: "vat", reason }),
   },
 };
 

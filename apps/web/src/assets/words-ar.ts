@@ -137,6 +137,10 @@ export const AR: Record<WordKey, string> = {
   "run.waitingNote": "لم يُرحَّل شيء بعد. أعدّ {who} هذا التشغيل؛ يوقّع " +
     "عليه شخص آخر، أو يتراجع عنه {who}.",
   "run.declineWhy": "السبب إن رفضت",
+  "run.declineTitle": "رفض تشغيل الإهلاك هذا",
+  "run.declineSubmit": "ارفض التشغيل",
+  "cat.declineTitle": "رفض تغيير هذه الفئة",
+  "cat.declineSubmit": "ارفض التغيير",
   "run.notYours": "أنت أعددت هذا التشغيل، فيوقّع عليه زميل.",
   "run.posted": "تم التوقيع على التشغيل وترحيله",
   "run.declined": "تم رفض التشغيل",

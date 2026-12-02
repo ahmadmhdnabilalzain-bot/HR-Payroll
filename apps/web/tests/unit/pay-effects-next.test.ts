@@ -273,7 +273,8 @@ describe("a request reaches the General manager", () => {
     const item = decisionsFor(d, gm).find((a) => a.id ===
       "bonus-ap:bonus-run-1")!;
     expect(item).toBeDefined();
-    const done = reduce(gm, decideAction(d, "gm", item, { verdict: "approve" }));
+    const done = reduce(gm, decideAction(d, "gm", item,
+      { verdict: "approve" }));
     expect(done.bonusRuns[0]!.decision?.verdict).toBe("signed");
     expect(decisionsFor(d, done).length).toBe(decisionsFor(d, gm).length - 1);
   });
