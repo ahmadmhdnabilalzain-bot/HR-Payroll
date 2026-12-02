@@ -98,52 +98,56 @@ export function RegisterRecord(q: { id: string }) {
       ]}
       tabs={[
         { id: "days", label: tr("swShifts.rgTabDays"), render: () => (
-          <ul className={s.dayList} aria-label={tr("swShifts.rgTabDays")}>
-            <li className={`${s.dayRow} ${s.dayHead}`} aria-hidden="true">
-              <span>{tr("swShifts.rgHDay")}</span>
-              <span>{tr("swShifts.rgHStatus")}</span>
-              <span className={s.num}>{tr("swShifts.rgHIn")}</span>
-              <span className={s.num}>{tr("swShifts.rgHOut")}</span>
-              <span className={s.num}>{tr("swShifts.rgColWorked")}</span>
-            </li>
-            {days.map((d) => {
-              const fix = fixes.find((f) => f.date === d.date);
-              return (
-              <li key={d.date} className={s.dayRow}>
-                <span>{dayText(d.date, who.lang)}</span>
-                {fix === undefined
-                  ? <Status tone={DAY[d.state][1]}>{tr(DAY[d.state][0])}
-                  </Status>
-                  : <Status tone="ok">{tr("swShifts.rgFixed")}</Status>}
-                <span className={s.num}>{fix !== undefined &&
-                  fix.part !== "absent" && fix.part !== "out"
-                  ? fix.clockIn : d.clockIn ?? "–"}</span>
-                <span className={s.num}>{fix !== undefined &&
-                  fix.part !== "absent" && fix.part !== "in"
-                  ? fix.clockOut : d.clockOut ?? "–"}</span>
-                <span className={s.num}>{hm(d.workedMinutes)}</span>
+          <Card pad="none" container>
+            <ul className={s.dayList} aria-label={tr("swShifts.rgTabDays")}>
+              <li className={`${s.dayRow} ${s.dayHead}`} aria-hidden="true">
+                <span>{tr("swShifts.rgHDay")}</span>
+                <span>{tr("swShifts.rgHStatus")}</span>
+                <span className={s.num}>{tr("swShifts.rgHIn")}</span>
+                <span className={s.num}>{tr("swShifts.rgHOut")}</span>
+                <span className={s.num}>{tr("swShifts.rgColWorked")}</span>
               </li>
-              );
-            })}
-          </ul>) },
+              {days.map((d) => {
+                const fix = fixes.find((f) => f.date === d.date);
+                return (
+                <li key={d.date} className={s.dayRow}>
+                  <span>{dayText(d.date, who.lang)}</span>
+                  {fix === undefined
+                    ? <Status tone={DAY[d.state][1]}>{tr(DAY[d.state][0])}
+                    </Status>
+                    : <Status tone="ok">{tr("swShifts.rgFixed")}</Status>}
+                  <span className={s.num}>{fix !== undefined &&
+                    fix.part !== "absent" && fix.part !== "out"
+                    ? fix.clockIn : d.clockIn ?? "–"}</span>
+                  <span className={s.num}>{fix !== undefined &&
+                    fix.part !== "absent" && fix.part !== "in"
+                    ? fix.clockOut : d.clockOut ?? "–"}</span>
+                  <span className={s.num}>{hm(d.workedMinutes)}</span>
+                </li>
+                );
+              })}
+            </ul>
+          </Card>) },
         ...(fixes.length === 0 ? [] : [{ id: "fixes",
           label: tr("swShifts.rgFixesTab", { n: fixes.length }),
           render: () => (
           <div className={s.picker}>
             <p className={s.note}>{tr("swShifts.rgFixesNote")}</p>
-            <ul className={s.dayList}
-              aria-label={tr("swShifts.rgFixesAria")}>
-              {fixes.map((f) => (
-                <li key={f.id} className={s.dayRow}>
-                  <span>{dayText(f.date, who.lang)}</span>
-                  <Status tone="ok">{tr("swShifts.rgAgreed")}</Status>
-                  <span className={s.num}>{f.part === "absent"
-                    ? tr("swShifts.rgAbsentDay") : tr("swShifts.rgRange", {
-                      from: f.clockIn, to: f.clockOut })}
-                  </span>
-                  <span>{f.reason}</span>
-                </li>))}
-            </ul>
+            <Card pad="none" container>
+              <ul className={s.dayList}
+                aria-label={tr("swShifts.rgFixesAria")}>
+                {fixes.map((f) => (
+                  <li key={f.id} className={s.dayRow}>
+                    <span>{dayText(f.date, who.lang)}</span>
+                    <Status tone="ok">{tr("swShifts.rgAgreed")}</Status>
+                    <span className={s.num}>{f.part === "absent"
+                      ? tr("swShifts.rgAbsentDay") : tr("swShifts.rgRange", {
+                        from: f.clockIn, to: f.clockOut })}
+                    </span>
+                    <span>{f.reason}</span>
+                  </li>))}
+              </ul>
+            </Card>
           </div>) }]),
         ...deviceTabs,
         ...readerTabs,
@@ -155,26 +159,28 @@ export function RegisterRecord(q: { id: string }) {
             {sheet.late.length === 0 && sheet.unpaidDays === 0 ? (
               <p className={s.muted}>{tr("swShifts.rgNoLate")}</p>
             ) : (
-              <ul className={s.dayList}
-                aria-label={tr("swShifts.rgLateTab")}>
-                {sheet.late.map((l) => (
-                  <li key={l.date} className={s.dayRow}>
-                    <span>{dayText(l.date, who.lang)}</span>
-                    <Status tone="warn">{tr("swShifts.rgLateStatus")}</Status>
-                    <span className={s.num}>{tr("swShifts.rgMinutes", {
-                      count: l.minutes })}</span>
-                  </li>
-                ))}
-                {days.filter((d) => d.state === "absent-unpaid").map((d) => (
-                  <li key={d.date} className={s.dayRow}>
-                    <span>{dayText(d.date, who.lang)}</span>
-                    <Status tone="danger">{tr("swShifts.rgAbsentUnpaid")}
-                    </Status>
-                    <span className={s.num}>{tr("swShifts.rgDayNotPaid")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <Card pad="none" container>
+                <ul className={s.dayList}
+                  aria-label={tr("swShifts.rgLateTab")}>
+                  {sheet.late.map((l) => (
+                    <li key={l.date} className={s.dayRow}>
+                      <span>{dayText(l.date, who.lang)}</span>
+                      <Status tone="warn">{tr("swShifts.rgLateStatus")}</Status>
+                      <span className={s.num}>{tr("swShifts.rgMinutes", {
+                        count: l.minutes })}</span>
+                    </li>
+                  ))}
+                  {days.filter((d) => d.state === "absent-unpaid").map((d) => (
+                    <li key={d.date} className={s.dayRow}>
+                      <span>{dayText(d.date, who.lang)}</span>
+                      <Status tone="danger">{tr("swShifts.rgAbsentUnpaid")}
+                      </Status>
+                      <span className={s.num}>{tr("swShifts.rgDayNotPaid")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
             )}
           </div>) },
       ]} />

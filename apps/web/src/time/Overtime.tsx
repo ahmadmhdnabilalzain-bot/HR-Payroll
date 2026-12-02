@@ -216,17 +216,19 @@ export function OvertimeRecord(q: { id: string }) {
           <p className={s.note}>{tr(NOTE)}</p>
         </>) },
       { id: "month", label: tr("swShifts.otTabTheirs"), render: () => (
-        <ul className={s.dayList} aria-label={tr("swShifts.otTabTheirs")}>
-          {mine.map((x) => (
-            <li key={x.id} className={s.dayRow}>
-              <a href={hrefOf("time-off", "overtime", x.id)}>
-                {dayText(x.date, who.lang)}</a>
-              <span>{timeOf(x, tr)}</span>
-              {pay && <span className={s.num}>
-                <Money value={x.value} size="sm" /></span>}
-            </li>
-          ))}
-        </ul>) },
+        <Card pad="none" container>
+          <ul className={s.dayList} aria-label={tr("swShifts.otTabTheirs")}>
+            {mine.map((x) => (
+              <li key={x.id} className={s.dayRow}>
+                <a href={hrefOf("time-off", "overtime", x.id)}>
+                  {dayText(x.date, who.lang)}</a>
+                <span>{timeOf(x, tr)}</span>
+                {pay && <span className={s.num}>
+                  <Money value={x.value} size="sm" /></span>}
+              </li>
+            ))}
+          </ul>
+        </Card>) },
     ]} />
     </Card>
   );
@@ -327,16 +329,18 @@ export function CrewRecord(q: { id: string }) {
             <p className={s.note}>{tr(NOTE)}</p>
           </>) },
         { id: "people", label: tr("swShifts.otColPeople"), render: () => (
-          <ul className={s.dayList} aria-label={tr("swShifts.otColPeople")}>
-            {c.people.map((id) => (
-              <li key={id} className={s.dayRow}>
-                <a className={s.tapLink}
-                  href={hrefOf("people", id)}>{who.name(id)}</a>
-                <span>{who.jobOf(id)}</span>
-                <span className={s.num}>{hm(c.minutesEach)}</span>
-              </li>
-            ))}
-          </ul>) },
+          <Card pad="none" container>
+            <ul className={s.dayList} aria-label={tr("swShifts.otColPeople")}>
+              {c.people.map((id) => (
+                <li key={id} className={s.dayRow}>
+                  <a className={s.tapLink}
+                    href={hrefOf("people", id)}>{who.name(id)}</a>
+                  <span>{who.jobOf(id)}</span>
+                  <span className={s.num}>{hm(c.minutesEach)}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>) },
       ]} />
     </Card>
   );

@@ -170,11 +170,13 @@ export function Roster() {
           {t.shifts.map((x) => (
             <LinkItem key={x.id} className={s.shiftCard}
               href={plan} label={`${x.label}, ${x.hours}`}>
-              <strong><span className={s.keyCell}>{letters.get(x.id)}
-              </span>{x.label}</strong>
-              <span>{x.hours}</span>
-              <span className={s.muted}>{tr("swShifts.trBreak", {
-                text: x.breakText })}</span>
+              <Card variant="flat" pad="md" className={s.shiftBody}>
+                <strong><span className={s.keyCell}>{letters.get(x.id)}
+                </span>{x.label}</strong>
+                <span>{x.hours}</span>
+                <span className={s.muted}>{tr("swShifts.trBreak", {
+                  text: x.breakText })}</span>
+              </Card>
             </LinkItem>
           ))}
         </ul>
