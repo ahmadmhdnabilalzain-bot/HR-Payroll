@@ -3,7 +3,8 @@ import { isoValid } from "@payroll/engine/crm";
 import type { CrmActivity, CrmRecordKind } from "../api/contract";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Empty, Page } from "./bits";
+import { Empty, Face, Page } from "./bits";
+import { Card, StatusChip } from "../ui/kit";
 import { crmHref } from "./pipe-util";
 import type { Crm } from "./useCrm";
 import s from "./crm-pipeline.module.css";
@@ -184,12 +185,14 @@ export function ActivityList(p: { crm: Crm }) {
         <p className={s.muted} role="status">{say("act.count",
           { n: rows.length })}</p>
         {rows.length === 0 && <Empty text={say("act.none")} />}
+        <Card as="section" pad="none" ariaLabel={say("act.title")}>
         <ul className={s.rows}>
           {rows.map((a) => {
             const isLate = overdue(a, crm.today);
             const today = a.doneOn === null && a.due === crm.today;
             return (
               <li key={a.id} className={s.row}>
+                <Face id={a.owner} name={crm.who(a.owner)} />
                 <div className={s.rowMain}>
                   <strong>{a.subject}</strong>
                   <span className={s.muted}>{say(`act.k.${a.kind}`)}
@@ -199,10 +202,10 @@ export function ActivityList(p: { crm: Crm }) {
                     { date: crm.day(a.doneOn) }) : a.due === null
                     ? <bdi>{say("act.noDue")}</bdi> : say("act.due",
                       { date: crm.day(a.due) })}
-                  {isLate && <> <span className={s.tag}>
-                    {say("act.overdueTag")}</span></>}
-                  {today && <> <span className={s.tag}>
-                    {say("act.todayTag")}</span></>}</span>
+                  {isLate && <> <StatusChip tone="attention">
+                    {say("act.overdueTag")}</StatusChip></>}
+                  {today && <> <StatusChip tone="info">
+                    {say("act.todayTag")}</StatusChip></>}</span>
                   <a href={recordHref(a.recordKind, a.recordId)}>
                     {say("act.on", { record: recordName(crm, a.recordKind,
                       a.recordId) })}</a>
@@ -224,6 +227,7 @@ export function ActivityList(p: { crm: Crm }) {
               </li>);
           })}
         </ul>
+        </Card>
       </div>
     </Page>
   );

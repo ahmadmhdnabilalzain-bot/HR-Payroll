@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Amt, Back, Err, Page, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -24,29 +25,31 @@ export function CustomerList(p: { sal: Sales }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("sales", "customers", "new")}>{say("cus.add")}</a>
       </div>}
-      <ul className={s.rows}>
-        {w.customers.map((c) => {
-          const open = openOf(w, c.id);
-          return (
-            <li key={c.id} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={hrefOf("sales", "customers", c.id)}>
-                  <strong>{c.name}</strong></a>
-                <span className={s.muted}>{say("cus.terms", { n: c.terms })}
-                </span>
-                <dl className={s.fact}>
-                  <dd className={s.muted}>{c.trn === "" ? say("cus.noTrn")
-                    : say("cus.trnShown", { trn: fmtTrn(c.trn) })}</dd>
-                </dl>
-              </div>
-              <div className={s.rowSide}>
-                <span className={s.muted}>{say("cus.openCount",
-                  { n: open.length })}</span>
-                <Amt n={open.reduce((a, i) => a + i.owed, 0)} />
-              </div>
-            </li>);
-        })}
-      </ul>
+      <Card as="section" pad="none" container ariaLabel={say("cus.title")}>
+        <ul className={s.rows}>
+          {w.customers.map((c) => {
+            const open = openOf(w, c.id);
+            return (
+              <li key={c.id} className={s.row}>
+                <div className={s.rowMain}>
+                  <a href={hrefOf("sales", "customers", c.id)}>
+                    <strong>{c.name}</strong></a>
+                  <span className={s.muted}>{say("cus.terms", { n: c.terms })}
+                  </span>
+                  <dl className={s.fact}>
+                    <dd className={s.muted}>{c.trn === "" ? say("cus.noTrn")
+                      : say("cus.trnShown", { trn: fmtTrn(c.trn) })}</dd>
+                  </dl>
+                </div>
+                <div className={s.rowSide}>
+                  <span className={s.muted}>{say("cus.openCount",
+                    { n: open.length })}</span>
+                  <Amt n={open.reduce((a, i) => a + i.owed, 0)} />
+                </div>
+              </li>);
+          })}
+        </ul>
+      </Card>
     </Page>
   );
 }

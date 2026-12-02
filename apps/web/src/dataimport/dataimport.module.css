@@ -82,10 +82,16 @@
   align-items: center;
 }
 
+/* The four headline figures: 2 by 2 on a phone, 4 across on desktop. */
 .cards {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.tile {
+  display: grid;
+  min-inline-size: 0;
 }
 
 .card {

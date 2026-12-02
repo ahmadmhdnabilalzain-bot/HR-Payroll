@@ -1,6 +1,7 @@
 /*
- * Fleet lists (Visual v2): each list sits in a kit Card. The list
- * scrolls inside the card and its column head stays put while it does.
+ * Fleet lists (Visual v2): the list's own kit card (FilterList) is the
+ * surface; the page title sits outside it. The list scrolls inside the
+ * card and its column head stays put while it does.
  */
 .frame {
   min-inline-size: 0;

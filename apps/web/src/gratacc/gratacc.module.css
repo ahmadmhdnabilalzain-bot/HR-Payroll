@@ -1,0 +1,72 @@
+/* Gratuity liability report (Visual v2): the report chrome comes from
+ * ReportPage (framed). These are the range form, the posting setting
+ * and the notes inside it. Tokens only, logical properties. */
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 640px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.honest {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.post {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 600px) {
+  .grid2,
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

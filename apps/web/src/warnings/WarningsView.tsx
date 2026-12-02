@@ -1,6 +1,7 @@
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { CasePage } from "./CasePage";
@@ -33,7 +34,9 @@ export function WarningsView(p: ViewProps) {
     return (
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={t("warnings.title")} />
-        <p className={s.note} role="status">{t("warnings.outside")}</p>
+        <Card informational pad="md">
+          <p className={s.notice} role="status">{t("warnings.outside")}</p>
+        </Card>
         <PageFoot />
       </section>
     );

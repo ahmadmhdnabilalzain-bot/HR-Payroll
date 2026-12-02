@@ -2,23 +2,21 @@ import { useMemo, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
-import { Icon } from "../ui/Icon";
-import { StatusPill } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
 import { flagsOf, personFlags, type PersonFlag, type PersonFlags }
   from "./flags";
 import { payPolicyOf } from "./state";
 import s from "./flags.module.css";
 
 /**
- * A red flag (24bk): the stop tone, an icon, a bold word. The word
+ * A red flag (24bk): the critical tone, an icon, a bold word. The word
  * says what is wrong, so the state never rests on colour alone.
  */
 export function RedFlag(p: { children: ReactNode; big?: boolean }) {
   return (
-    <span className={`${s.flag} ${p.big === true ? s.big : ""}`}
-      data-flag="red">
-      <Icon name="alert" size={p.big === true ? 18 : 14} />
-      <StatusPill tone="stop">{p.children}</StatusPill>
+    <span className={s.flag} data-flag="red">
+      <StatusChip tone="critical" size={p.big === true ? "md" : "sm"}>
+        {p.children}</StatusChip>
     </span>
   );
 }

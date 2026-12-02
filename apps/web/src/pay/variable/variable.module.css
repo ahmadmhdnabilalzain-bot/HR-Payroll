@@ -1,16 +1,11 @@
 /* Bonus run and commission statement: rows and meters (Visual v2:
  * every block is a card on the kit's surface, rows sit on hairlines). */
 
-/* A card: the kit's edge and lift, a hairline between rows. */
+/* The rows of a kit card: a hairline between rows, no surface. */
 .list {
   margin: 0;
   padding: 0;
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--elev-1);
   list-style: none;
-  overflow: clip;
 }
 
 .list > li {

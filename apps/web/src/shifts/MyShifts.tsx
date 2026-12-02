@@ -64,7 +64,8 @@ export function MyShifts() {
         lede={t("swShifts.msLede")} />
       <div className={css.grid}>
       {mine.length > 0 && (
-        <Card as="section" className={css.full} labelledBy="mys-n">
+        <Card as="section" className={css.full} labelledBy="mys-n"
+          informational>
           <SectionHeader level={2} id="mys-n" title={t("swShifts.msNews")} />
           <ul className={css.rows}>{mine.slice(0, 5).map((n) => (
             <li key={n.id} className={css.row}><strong>{n.title}</strong>
@@ -90,7 +91,7 @@ export function MyShifts() {
                     <li key={x} className={css.row}>
                       <div className={css.rowHead}>
                       <strong>{d.shifts.lib.dayWord(x)}</strong>
-                      <span><CellFace d={d} cell={c}
+                      <span className={css.inline}><CellFace d={d} cell={c}
                         here={person.branchId} /></span>
                     </div></li>
                   );

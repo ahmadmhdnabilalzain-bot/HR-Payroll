@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { deskHref, Empty, Field, lineOf, Page, StatusPill } from "./bits";
 import type { Message } from "./model";
 import { Suggested, SurveyBox } from "./ticket-extra";
@@ -26,28 +27,34 @@ export function MyRequests(p: { desk: Desk }) {
         {say("my.ask")}</a>}>
       <p className={s.muted}>{say("my.intro")}</p>
       {rows.length === 0 ? <Empty text={say("my.empty")} /> : (
-        <ul className={s.list}>
-          {rows.map((t) => (
-            <li key={t.id} className={s.item}>
-              <span className={s.itemMain}>
-                <a className={x.tap} href={deskHref("my", t.id)}>
-                  {t.ref} · {t.subject}</a>
-                <span className={s.when}>{desk.queueName(t.queueId)} ·{" "}
-                  {ageText(desk, t.createdAt)}</span>
-              </span>
-              <StatusPill status={t.status} />
-            </li>))}
-        </ul>)}
-      {rows.length > 0 ? null : <>
-        <h2 className={s.h2}>{say("my.where")}</h2>
-        <ul className={s.list}>
-          {desk.w.queues.filter((q) => q.kind === "staff").map((q) => (
-            <li key={q.id} className={s.item}>
-              {desk.access === "read" ? q.name[desk.lang]
-                : <a className={x.tap} href={deskHref("my", "new")}>
-                  {q.name[desk.lang]}</a>}
-            </li>))}
-        </ul></>}
+        <Card as="section" labelledBy="my-requests" pad="md">
+          <SectionHeader level={2} id="my-requests" title={say("my.title")}
+            count={rows.length} />
+          <ul className={s.list}>
+            {rows.map((t) => (
+              <li key={t.id} className={s.item}>
+                <span className={s.itemMain}>
+                  <a className={x.tap} href={deskHref("my", t.id)}>
+                    {t.ref} · {t.subject}</a>
+                  <span className={s.when}>{desk.queueName(t.queueId)} ·{" "}
+                    {ageText(desk, t.createdAt)}</span>
+                </span>
+                <StatusPill status={t.status} />
+              </li>))}
+          </ul>
+        </Card>)}
+      {rows.length > 0 ? null : (
+        <Card as="section" labelledBy="my-where" pad="md">
+          <SectionHeader level={2} id="my-where" title={say("my.where")} />
+          <ul className={s.list}>
+            {desk.w.queues.filter((q) => q.kind === "staff").map((q) => (
+              <li key={q.id} className={s.item}>
+                {desk.access === "read" ? q.name[desk.lang]
+                  : <a className={x.tap} href={deskHref("my", "new")}>
+                    {q.name[desk.lang]}</a>}
+              </li>))}
+          </ul>
+        </Card>)}
     </Page>
   );
 }
@@ -84,7 +91,7 @@ export function MyForm(p: { desk: Desk }) {
   return (
     <Page title={say("my.new.title")}>
       <p className={s.honest}>{say("my.new.honest")}</p>
-      <div className={s.form}>
+      <Card container pad="md" className={s.form}>
         <Field label={say("my.new.to")}>
           <select value={queue} onChange={(e) => setQueue(e.target.value)}>
             {queues.map((q) => <option key={q.id} value={q.id}>
@@ -110,7 +117,7 @@ export function MyForm(p: { desk: Desk }) {
             <a className={x.tap} href={deskHref("my", last.id)}>
               {last.ref}</a></p>
           : <p className={s.error} role="alert">{say("my.new.fail")}</p>}
-      </div>
+      </Card>
     </Page>
   );
 }

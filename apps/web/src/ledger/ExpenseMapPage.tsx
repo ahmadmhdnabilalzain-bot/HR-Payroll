@@ -5,9 +5,8 @@ import {
 } from "@payroll/engine";
 import { useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { categoryName, claimCategories } from "./claims";
@@ -55,9 +54,9 @@ function Row(p: RowProps) {
       <td>{say(`em.route.${e.route}` as WordKey)}</td>
       <td>{say(changed ? "em.source.company" : "em.source.design")}</td>
       <td>
-        <Status tone={p.waiting ? "check" : changed ? "done" : "neutral"}>
-          {say(p.waiting ? "em.state.waiting" : changed
-            ? "em.state.changed" : "em.state.default")}</Status>
+        <StatusChip tone={p.waiting ? "attention" : changed ? "positive"
+          : "neutral"}>{say(p.waiting ? "em.state.waiting" : changed
+            ? "em.state.changed" : "em.state.default")}</StatusChip>
       </td>
       <td>
         {p.env.canAct && (
@@ -105,7 +104,7 @@ export function ExpenseMapPage() {
           ? { word: say("state.waiting", { n: asks.length }),
             tone: "warning" }
           : { word: say("state.upToDate"), tone: "success" }} />
-      <Card as="section" pad="md" className={m.body}
+      <Card as="section" pad="md" className={m.body} container
         ariaLabel={say("em.title")}>
         <p className={s.note}>{say("em.vatNote")}</p>
         <div className={s.tableWrap}>
@@ -134,7 +133,7 @@ export function ExpenseMapPage() {
         {!env.canAct && <p className={s.note}>{say("em.readOnly")}</p>}
       </Card>
       <ClaimsToLedger env={env} />
-      <Card as="section" pad="md" className={m.body}
+      <Card as="section" pad="md" className={m.body} container
         ariaLabel={say("em.fallback.title")}>
         <SectionHeader title={say("em.fallback.title")} />
         <p className={s.note}>{say("em.fallback.text")}</p>
@@ -149,7 +148,7 @@ export function ExpenseMapPage() {
           </li>
         </ul>
       </Card>
-      <Card as="section" pad="md" className={m.body} informational
+      <Card as="section" pad="md" className={m.body} container
         ariaLabel={say("em.unmapped.title")}>
         <SectionHeader title={say("em.unmapped.title")} />
         {own.length === 0 ? (

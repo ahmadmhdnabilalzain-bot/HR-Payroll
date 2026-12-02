@@ -1,7 +1,8 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import h from "../people/hiring/hiring.module.css";
+import hp from "./hirepol.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { libraryOf, whyNotTemplate, type LibEntry } from "./model";
 import { useHirePol, type HirePolApi } from "./useHirePol";
 
@@ -30,26 +31,26 @@ function Row(p: { o: HirePolApi; e: LibEntry }) {
   return (
     <li>
       <details>
-        <summary className={h.tplHead}>
+        <summary className={hp.tplHead}>
           {e.title}{e.edited ? ` (${say("tpl.edited")})` : ""}
           {e.kind === "custom" ? ` (${say("tpl.yours")})` : ""}</summary>
-        <div className={h.stack}>
-          <label className={h.field}><span>{say("tpl.text")}</span>
+        <div className={hp.stack}>
+          <label className={hp.field}><span>{say("tpl.text")}</span>
             <textarea rows={8} value={text} readOnly={!hr}
               onChange={(x) => setText(x.target.value)} /></label>
-          <label className={h.field}><span>{say("tpl.must")}</span>
+          <label className={hp.field}><span>{say("tpl.must")}</span>
             <textarea value={must} readOnly={!hr}
               onChange={(x) => setMust(x.target.value)} />
             <small>{say("tpl.oneLine")}</small></label>
-          <label className={h.field}><span>{say("tpl.nice")}</span>
+          <label className={hp.field}><span>{say("tpl.nice")}</span>
             <textarea value={nice} readOnly={!hr}
               onChange={(x) => setNice(x.target.value)} /></label>
-          <label className={h.field}><span>{say("tpl.years")}</span>
+          <label className={hp.field}><span>{say("tpl.years")}</span>
             <input type="number" min={0} max={40} value={years}
               readOnly={!hr} onChange={(x) => setYears(x.target.value)} />
           </label>
           {hr && (
-            <div className={h.actions}>
+            <div className={hp.actions}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 disabled={bad !== null} onClick={() => {
                   o.act({ type: "hp-tpl-save", id: e.id, edit: edit(),
@@ -86,7 +87,7 @@ function Add(p: { o: HirePolApi }) {
     niceToHave: [] as string[], yearsMin: 2 };
   const bad = whyNotTemplate({ ...edit, title, baseJobKey: base }, roles);
   return (
-    <form className={h.stack} onSubmit={(e) => {
+    <form className={hp.stack} onSubmit={(e) => {
       e.preventDefault();
       if (bad !== null) return;
       o.act({ type: "hp-tpl-add", title, baseJobKey: base, edit,
@@ -95,19 +96,19 @@ function Add(p: { o: HirePolApi }) {
       setTitle("");
       setText("");
     }}>
-      <h3>{say("tpl.add")}</h3>
-      <label className={h.field}><span>{say("tpl.addTitle")}</span>
+      <h3 className={hp.subhead}>{say("tpl.add")}</h3>
+      <label className={hp.field}><span>{say("tpl.addTitle")}</span>
         <input value={title} maxLength={60}
           onChange={(e) => setTitle(e.target.value)} /></label>
-      <label className={h.field}><span>{say("tpl.addBase")}</span>
+      <label className={hp.field}><span>{say("tpl.addBase")}</span>
         <select value={base} onChange={(e) => setBase(e.target.value)}>
           {roles.map((r) => <option key={r.jobKey} value={r.jobKey}>
             {r.title}</option>)}
         </select><small>{say("tpl.addBaseHelp")}</small></label>
-      <label className={h.field}><span>{say("tpl.text")}</span>
+      <label className={hp.field}><span>{say("tpl.text")}</span>
         <textarea rows={5} value={text}
           onChange={(e) => setText(e.target.value)} /></label>
-      <div className={h.actions}>
+      <div className={hp.actions}>
         <button type="submit" className={`${b.btn} ${b.secondary}`}
           disabled={bad !== null}>{say("tpl.addGo")}</button>
       </div>
@@ -121,14 +122,16 @@ export function Templates() {
   const { say, data, pol } = o;
   const lib = libraryOf(data, pol);
   return (
-    <section className={h.group} aria-labelledby="tpl-title">
-      <h2 id="tpl-title" className={h.section}>{say("tpl.title")}</h2>
-      <p className={h.quiet}>{say("tpl.sub")}</p>
-      {o.seat !== "hr" && <p className={h.quiet}>{say("tpl.hrOnly")}</p>}
-      <ul className={h.rows} aria-label={say("tpl.title")}>
-        {lib.map((e) => <Row key={`${e.id}:${e.edited}`} o={o} e={e} />)}
-      </ul>
-      {o.seat === "hr" && <Add o={o} />}
-    </section>
+    <Card as="section" labelledBy="tpl-title" pad="md" container>
+      <div className={hp.stack}>
+        <SectionHeader level={2} id="tpl-title" title={say("tpl.title")} />
+        <p className={hp.quiet}>{say("tpl.sub")}</p>
+        {o.seat !== "hr" && <p className={hp.quiet}>{say("tpl.hrOnly")}</p>}
+        <ul className={hp.rows} aria-label={say("tpl.title")}>
+          {lib.map((e) => <Row key={`${e.id}:${e.edited}`} o={o} e={e} />)}
+        </ul>
+        {o.seat === "hr" && <Add o={o} />}
+      </div>
+    </Card>
   );
 }

@@ -3,6 +3,8 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import { Empty, PageFoot, PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import type { ViewProps } from "../../kernel/ui";
@@ -12,11 +14,15 @@ import { pendingDecisions } from "./pending";
 import { checkTarget, demoWebhook, intentOf } from "./webhook";
 import { hasText, useT, type TextKey } from "./text";
 import type { CardSettings } from "./state";
+import type { DeliveryState } from "../port";
 import s from "./chatcards.module.css";
 
 const KIND_KEY: Record<CardKind, TextKey> = { leave: "kLeave",
   expense: "kExpense", "pay-run": "kPayRun", hiring: "kHiring",
   document: "kDocument" };
+
+const POST_TONE: Record<DeliveryState, KitTone> = { queued: "neutral",
+  delivered: "positive", failed: "critical" };
 
 const SAMPLE: PendingDecision = { id: "sample", kind: "leave",
   requester: { en: "Sample person", ar: "شخص نموذجي" },
@@ -62,9 +68,11 @@ export function ChatCards(_p: ViewProps) {
   const [pick, setPick] = useState("");
   if (state.role !== "hr" && state.role !== "gm" && state.role !== "it") {
     return (
-      <section className={`${s.page} ${s.frame}`}>
+      <section className={s.page}>
         <PageHead title={t("title")} />
-        <p className={s.muted} role="status">{t("outside")}</p>
+        <Card informational pad="md">
+          <p className={s.muted} role="status">{t("outside")}</p>
+        </Card>
         <PageFoot />
       </section>
     );
@@ -111,19 +119,18 @@ export function ChatCards(_p: ViewProps) {
   const card = buildCard(set.tool, shown === SAMPLE ? SAMPLE : shown, lang);
   const text = (k: string): string => hasText(k) ? t(k) : k;
   return (
-    <section className={`${s.page} ${s.frame}`}
-      aria-labelledby="cc-h">
+    <section className={s.page} aria-labelledby="cc-h">
       <PageHead id="cc-h" title={t("title")}
         lede={t("lede") + (may ? "" : ` ${t("readOnly")}`)} />
       <p className={s.muted}>{t("demoNote")}</p>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("setting")}</h2>
+      <Card as="section" labelledBy="cc-setting" pad="md" container
+        className={s.block}>
+        <SectionHeader id="cc-setting" level={2} title={t("setting")} />
         <label className={s.check}>
           <input type="checkbox" checked={set.on} disabled={!may}
             onChange={(e) => save({ ...set, on: e.target.checked })} />
           {t("on")}</label>
-        <fieldset className={s.block} style={{ border: 0, padding: 0,
-          margin: 0 }}>
+        <fieldset className={s.fields}>
           <legend className={s.label}>{t("tool")}</legend>
           <div className={s.row}>
             {TOOLS.map((x) => (
@@ -149,8 +156,7 @@ export function ChatCards(_p: ViewProps) {
           {err !== null && <p className={s.error} role="alert">
             {text(err)}</p>}
         </div>
-        <fieldset className={s.block} style={{ border: 0, padding: 0,
-          margin: 0 }}>
+        <fieldset className={s.fields}>
           <legend className={s.label}>{t("kinds")}</legend>
           <div className={s.row}>
             {KINDS.map((k) => (
@@ -163,9 +169,10 @@ export function ChatCards(_p: ViewProps) {
                 {t(KIND_KEY[k])}</label>))}
           </div>
         </fieldset>
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("previewTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="cc-preview" pad="md" container
+        className={s.block}>
+        <SectionHeader id="cc-preview" level={2} title={t("previewTitle")} />
         {pending.length > 1 && <div className={s.row}>
           <label className={s.label} htmlFor="cc-pick">
             {t("previewWith")}</label>
@@ -191,17 +198,18 @@ export function ChatCards(_p: ViewProps) {
           {chosen === null ? t("noDecision") : t("demoNote2")}</p>
         {json && <pre className={s.json} data-testid="card-json"
           tabIndex={0}>{JSON.stringify(card, null, 2)}</pre>}
-      </div>
-      <div className={s.block}>
+      </Card>
+      <Card pad="md" container>
         <div className={s.row}>
           <button type="button" disabled={!may || !set.on}
             className={`${b.btn} ${b.primary} ${s.tap}`}
             onClick={() => post(null)}>{t("postTest")}</button>
           {(!set.on) && <span className={s.muted}>{t("switchOn")}</span>}
         </div>
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("waiting")}</h2>
+      </Card>
+      <Card as="section" labelledBy="cc-waiting" pad="md" container
+        className={s.block}>
+        <SectionHeader id="cc-waiting" level={2} title={t("waiting")} />
         {pending.length === 0 && <p className={s.muted}>
           {t("noneWaiting")}</p>}
         {pending.map((d) => {
@@ -222,9 +230,10 @@ export function ChatCards(_p: ViewProps) {
               </div>
             </div>);
         })}
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("log")}</h2>
+      </Card>
+      <Card as="section" labelledBy="cc-log" pad="md" informational
+        className={s.block}>
+        <SectionHeader id="cc-log" level={2} title={t("log")} />
         {nc.posts.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
           <div className={s.scroll} tabIndex={0} role="region"
             aria-label={t("log")}>
@@ -242,8 +251,8 @@ export function ChatCards(_p: ViewProps) {
                       : t(KIND_KEY[p.kind])}</td>
                     <td>{t(p.tool)}</td>
                     <td>{p.target}</td>
-                    <td><span className={s.dot} data-state={p.state}
-                      aria-hidden="true" />{t(p.state)}
+                    <td><StatusChip tone={POST_TONE[p.state]} quiet>
+                      {t(p.state)}</StatusChip>
                       {p.reason !== "" && <><br />
                         <span className={s.muted}>{text(p.reason)}</span>
                       </>}</td>
@@ -252,7 +261,7 @@ export function ChatCards(_p: ViewProps) {
               </tbody>
             </table>
           </div>)}
-      </div>
+      </Card>
       <PageFoot />
     </section>
   );

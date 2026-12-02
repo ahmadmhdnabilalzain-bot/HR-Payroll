@@ -1,0 +1,146 @@
+/*
+ * Operational stock screens (Items, ItemPage, Locations, Receipts,
+ * Reservations, Transfers, Counts, MoveForm). The surfaces are kit
+ * Cards; these rules only lay out what sits inside them.
+ */
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+/* A whole-row link (LinkItem) keeps its press feel on the li; the
+ * Card inside draws the surface. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rowItem {
+  min-block-size: 44px;
+}
+
+.rowBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+}
+
+.rowMain {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowSide {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  align-content: start;
+}
+
+.rowActions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.noteText {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.facts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+/* Figures: four in a row on a laptop, two by two on a phone. */
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.figs3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 600px) {
+  .figs3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Places in the tree: each level steps in from the one above. */
+.locRow[data-depth="1"] {
+  margin-inline-start: var(--space-5);
+}
+
+.locRow[data-depth="2"] {
+  margin-inline-start: calc(var(--space-5) * 2);
+}
+
+.locRow[data-depth="3"] {
+  margin-inline-start: calc(var(--space-5) * 3);
+}
+
+/* Item categories: filter chips. The pressed one takes the accent. */
+.catChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.catChip {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.catChip[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  border-color: var(--color-accent-line);
+}
+
+@media (hover: hover) {
+  .catChip:hover:not([aria-pressed="true"]) {
+    background: var(--color-surface-2);
+  }
+}
+
+/* A count line: one item, its figures and its entry. */
+.lineStack {
+  display: grid;
+  gap: var(--space-3);
+}

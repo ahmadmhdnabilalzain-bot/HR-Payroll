@@ -5,12 +5,15 @@ import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
 import { PageHead } from "../ui/templates";
 import type { HeaderState } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { isFils } from "../payrun/flow/model";
 import type { OtherState } from "./model";
 import type { Say } from "./words";
 import s from "./otherpay.module.css";
+import v from "./view.module.css";
 
 /** An amount: always through <Money/>, so Hide amounts masks it. */
 export function Amt(p: { n: number }) {
@@ -36,7 +39,7 @@ export function AmountInput(p: { label: string; value: string;
   const { state } = useDemo();
   const hidden = amountsHidden(state);
   return (
-    <label className={s.field}>{p.label}
+    <label className={v.field}>{p.label}
       <input value={hidden ? MONEY_MASK : p.value}
         readOnly={hidden || p.readOnly === true} inputMode="decimal"
         dir="ltr" onChange={(e) => p.onChange(e.target.value)} /></label>
@@ -59,11 +62,15 @@ export function Page(p: { title: string; children: ReactNode;
 
 /** The label that goes on every screen and export of these payments. */
 export function NotPayroll(p: { say: Say }) {
-  return <span className={s.status} data-state="not-payroll">
-    {p.say("not.payroll")}</span>;
+  return <StatusChip tone="neutral">{p.say("not.payroll")}</StatusChip>;
 }
 
+/** A state as a status chip: the word and its icon, never colour alone. */
+const TONE: Record<OtherState, KitTone> = { draft: "neutral",
+  waiting: "attention", "signed-off": "info", paid: "positive",
+  declined: "critical" };
+
 export function Status(p: { state: OtherState; say: Say }) {
-  return <span className={s.status} data-state={p.state}>
-    {p.say(`st.${p.state}`)}</span>;
+  return <StatusChip tone={TONE[p.state]}>
+    {p.say(`st.${p.state}`)}</StatusChip>;
 }

@@ -166,7 +166,7 @@ export function TeamToday(p: { rest: string[] }) {
                 <p className={k.muted}>{tr("swOkrOps.opsTeamOutLine",
                   { today: names(out), tomorrow: names(tomorrow) })}</p>
               </Card>
-              <Card as="section" pad="md" className={k.half}>
+              <Card as="section" pad="md" className={k.half} container>
                 <SectionHeader level={3}
                   title={tr("swOkrOps.opsTeamDeadlines")}
                   count={week.length} />
@@ -183,7 +183,7 @@ export function TeamToday(p: { rest: string[] }) {
                   ))}
                 </ul>
               </Card>
-              <Card as="section" pad="md" className={k.half}>
+              <Card as="section" pad="md" className={k.half} container>
                 <SectionHeader level={3}
                   title={tr("swOkrOps.opsTeamWaitingMe")}
                   count={waiting} />
@@ -198,19 +198,20 @@ export function TeamToday(p: { rest: string[] }) {
               <div className={a.depts}
                 aria-label={tr("swOkrOps.opsTeamByDept")}>
                 {roll.map((x) => (
-                  <button key={x.id} type="button"
-                    className={a.deptCard}
-                    aria-pressed={d.dept === x.id}
-                    onClick={() => d.setDept(d.dept === x.id ? "all"
-                      : x.id)}>
-                    <span><span className={a.deptLine}>{x.name}</span>
-                      <span className={`${k.muted} ${a.deptLine}`}>
-                        {tr("swOkrOps.opsTeamInOf",
-                          { in: x.inNow, total: x.people })}</span></span>
-                    <span className={k.muted}>
-                      {tr("swOkrOps.opsTeamOverdueDue",
-                        { overdue: x.overdue, today: x.dueToday })}</span>
-                  </button>
+                  <Card key={x.id} pad="md" container>
+                    <button type="button" className={a.deptBtn}
+                      aria-pressed={d.dept === x.id}
+                      onClick={() => d.setDept(d.dept === x.id ? "all"
+                        : x.id)}>
+                      <span><span className={a.deptLine}>{x.name}</span>
+                        <span className={`${k.muted} ${a.deptLine}`}>
+                          {tr("swOkrOps.opsTeamInOf",
+                            { in: x.inNow, total: x.people })}</span></span>
+                      <span className={k.muted}>
+                        {tr("swOkrOps.opsTeamOverdueDue",
+                          { overdue: x.overdue, today: x.dueToday })}</span>
+                    </button>
+                  </Card>
                 ))}
               </div>
             )}

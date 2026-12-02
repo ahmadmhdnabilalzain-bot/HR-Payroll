@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, StatusChip, type KitTone } from "../ui/kit";
 import { deskHref, Empty, Field, Page, Tabs } from "./bits";
 import type { Visit, VisitState } from "./model";
 import type { Desk } from "./useDesk";
@@ -9,6 +10,9 @@ import s from "./helpdesk.module.css";
 
 const STATES: readonly VisitState[] = ["requested", "booked", "done",
   "declined"];
+
+const STATE_TONE: Record<VisitState, KitTone> = { requested: "attention",
+  booked: "info", done: "positive", declined: "neutral" };
 
 function Row(p: { desk: Desk; v: Visit }) {
   const { desk, v } = p;
@@ -28,7 +32,7 @@ function Row(p: { desk: Desk; v: Visit }) {
     setErr(false);
   };
   return (
-    <li className={s.item}>
+    <Card as="li" container variant="flat" pad="md">
       <div className={s.itemMain}>
         <strong>{v.site}</strong>
         <span className={s.when}>{say("vis.window", { from:
@@ -58,8 +62,8 @@ function Row(p: { desk: Desk; v: Visit }) {
         </div> : null}
       </div>
       <div className={s.actions}>
-        <span className={s.pill}>
-          {say(`vis.state.${v.state}` as WordKey)}</span>
+        <StatusChip tone={STATE_TONE[v.state]}>
+          {say(`vis.state.${v.state}` as WordKey)}</StatusChip>
         {desk.canWork && open && !booking ? <>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-label={say("vis.bookFor", { site: v.site })}
@@ -74,7 +78,7 @@ function Row(p: { desk: Desk; v: Visit }) {
             {say("vis.decline")}</button>
         </> : null}
       </div>
-    </li>
+    </Card>
   );
 }
 
@@ -95,7 +99,9 @@ export function VisitList(p: { desk: Desk }) {
     <Page title={say("vis.title")}>
       <Tabs at="visits" />
       <p className={s.muted}>{say("vis.intro")}</p>
-      <p className={s.honest}>{say("vis.records")}</p>
+      <Card variant="flat" pad="sm" informational>
+        <p className={s.muted}>{say("vis.records")}</p>
+      </Card>
       {desk.canWork ? null : <p className={s.muted}>
         {say("vis.readOnly")}</p>}
       <ul className={s.chips} aria-label={say("vis.filter")}>

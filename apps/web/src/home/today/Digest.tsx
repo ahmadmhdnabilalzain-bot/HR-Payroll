@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Card } from "../../ui/kit/Card";
+import { SectionHeader } from "../../ui/kit/SectionHeader";
 import s from "./List.module.css";
 
 /** One dated line of the digest. */
@@ -21,10 +23,8 @@ export function Digest(p: { id: string; title: string;
   lines: readonly DigestLine[]; foot?: ReactNode }) {
   const lines = [...p.lines].sort((a, b) => a.on.localeCompare(b.on));
   return (
-    <section className={s.col} aria-labelledby={p.id}>
-      <header className={s.head}>
-        <h2 id={p.id} className={s.title}>{p.title}</h2>
-      </header>
+    <Card as="section" labelledBy={p.id} pad="md" container className={s.col}>
+      <SectionHeader id={p.id} title={p.title} />
       <ul className={`${s.rows} ${s.railList}`}>
         {lines.map((r) => (
           <li key={r.key} className={`${s.row} ${s.railRow}`}>
@@ -41,6 +41,6 @@ export function Digest(p: { id: string; title: string;
         ))}
       </ul>
       {p.foot}
-    </section>
+    </Card>
   );
 }

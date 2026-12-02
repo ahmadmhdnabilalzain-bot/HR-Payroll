@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { RowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Amt, AttachmentsPanel, ActivitiesPanel, Page, Tabs,
   TimelinePanel } from "./bits";
 import { mayEdit } from "./access";
+import { Face } from "./bits";
 import { crmHref, emailOk, phoneOk, Problems, Row } from "./leads-bits";
 import type { Crm } from "./useCrm";
 import s from "./crm-leads.module.css";
@@ -63,10 +65,12 @@ export function ContactList(p: { crm: Crm }) {
       {shown.length === 0 ? (
         <p className={s.note}>{say(w.contacts.length === 0 ? "con.empty"
           : "con.noMatch")}</p>) : (
+        <Card as="section" pad="none" ariaLabel={say("con.title")}>
         <ul className={s.rows}>
           {shown.map((x) => (
             <li key={x.id}>
               <RowLink href={crmHref("contacts", x.id)} className={s.row}>
+                <Face id={x.id} name={x.name} />
                 <span className={s.rowMain}>
                   <strong>{x.name}</strong>
                   <span className={s.muted}>{x.title === "" ? say("con.noTitle")
@@ -79,7 +83,8 @@ export function ContactList(p: { crm: Crm }) {
                 <span className={s.muted}>{crm.who(x.owner)}</span>
               </RowLink>
             </li>))}
-        </ul>)}
+        </ul>
+        </Card>)}
     </Page>
   );
 }

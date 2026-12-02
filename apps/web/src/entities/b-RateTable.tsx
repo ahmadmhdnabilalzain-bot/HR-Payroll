@@ -1,10 +1,17 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
-import { rateStatus } from "./b-fx";
+import { rateStatus, type RateStatus } from "./b-fx";
 import type { Fx } from "./b-use";
 import { rateText } from "./money";
 import type { RateRow } from "./types";
+import { Card, StatusChip, type KitTone } from "../ui/kit";
 import s from "./fx.module.css";
+
+/** The tone of each rate status: the word says it, the tone helps. */
+const TONE: Record<RateStatus, KitTone> = {
+  force: "positive", later: "info", superseded: "neutral",
+  voided: "neutral",
+};
 
 /** One row's actions: Void with a reason (money seats), or the reason
  * the row was voided (everyone else reads it). */
@@ -50,37 +57,39 @@ export function RateTable(p: { fx: Fx; rows: RateRow[];
   all: RateRow[] }) {
   const { say, day, name, today } = p.fx;
   return (
-    <div className={s.scroll}>
-      <table className={s.table}>
-        <caption className="visually-hidden">{say("b.rate.table")}</caption>
-        <thead><tr>
-          <th scope="col">{say("b.rate.ccy")}</th>
-          <th scope="col">{say("b.rate.date")}</th>
-          <th scope="col">{say("b.rate.valueCol")}</th>
-          <th scope="col">{say("b.rate.source")}</th>
-          <th scope="col">{say("b.rate.by")}</th>
-          <th scope="col">{say("b.rate.status")}</th>
-          <th scope="col">{say("b.rate.action")}</th>
-        </tr></thead>
-        <tbody>
-          {p.rows.map((r) => {
-            const st = rateStatus(p.all, r, today);
-            return (
-              <tr key={r.id} data-rate={r.id}>
-                <td>{r.ccy}<span className={s.sub}>{r.id}</span></td>
-                <td>{day(r.date)}</td>
-                <td dir="ltr" className={st === "voided" ? s.void : ""}>
-                  {rateText(r.rateMicro)}</td>
-                <td>{r.source}</td>
-                <td>{r.sample ? say("b.rate.sample") : say("b.rate.byOn",
-                  { who: name(r.by), on: day(r.on) })}</td>
-                <td><span className={s.chip}>{say(`b.rate.st.${st}`)}
-                </span></td>
-                <td><VoidCell fx={p.fx} row={r} /></td>
-              </tr>);
-          })}
-        </tbody>
-      </table>
-    </div>
+    <Card as="div" container pad="sm">
+      <div className={s.scroll}>
+        <table className={s.table}>
+          <caption className="visually-hidden">{say("b.rate.table")}</caption>
+          <thead><tr>
+            <th scope="col">{say("b.rate.ccy")}</th>
+            <th scope="col">{say("b.rate.date")}</th>
+            <th scope="col">{say("b.rate.valueCol")}</th>
+            <th scope="col">{say("b.rate.source")}</th>
+            <th scope="col">{say("b.rate.by")}</th>
+            <th scope="col">{say("b.rate.status")}</th>
+            <th scope="col">{say("b.rate.action")}</th>
+          </tr></thead>
+          <tbody>
+            {p.rows.map((r) => {
+              const st = rateStatus(p.all, r, today);
+              return (
+                <tr key={r.id} data-rate={r.id}>
+                  <td>{r.ccy}<span className={s.sub}>{r.id}</span></td>
+                  <td>{day(r.date)}</td>
+                  <td dir="ltr" className={st === "voided" ? s.void : ""}>
+                    {rateText(r.rateMicro)}</td>
+                  <td>{r.source}</td>
+                  <td>{r.sample ? say("b.rate.sample") : say("b.rate.byOn",
+                    { who: name(r.by), on: day(r.on) })}</td>
+                  <td><StatusChip tone={TONE[st]} quiet>
+                    {say(`b.rate.st.${st}`)}</StatusChip></td>
+                  <td><VoidCell fx={p.fx} row={r} /></td>
+                </tr>);
+            })}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }

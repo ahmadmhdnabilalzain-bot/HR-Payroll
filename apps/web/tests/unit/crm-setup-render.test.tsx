@@ -15,6 +15,9 @@ vi.mock("../../src/crm/bits", () => ({
   Page: (p: { title: string; children: ReactNode }) =>
     <div><h1>{p.title}</h1>{p.children}</div>,
   Amt: (p: { n: number }) => <span>{(p.n / 100).toFixed(2)}</span>,
+  Empty: (p: { text: string }) => <p>{p.text}</p>,
+  Panel: (p: { title: string; children: ReactNode }) => (
+    <section><h3>{p.title}</h3>{p.children}</section>),
   AmountInput: (p: { label: string; value: string;
     onChange: (v: string) => void }) => (
     <label>{p.label}<input value={p.value}

@@ -1,6 +1,6 @@
 import { accountOf } from "../ledger/accounts";
 import { hrefOf } from "../demo/route";
-import { Amt } from "./Bits";
+import { Amt, Block } from "./Bits";
 import type { JLineIn } from "./run";
 import type { Assets } from "./useAssets";
 import s from "./assets.module.css";
@@ -17,8 +17,7 @@ export function JournalTable(p: { a: Assets; id: string; title: string;
   const { a } = p;
   const { say } = a;
   return (
-    <>
-      <h3 className={s.h2}>{p.title}</h3>
+    <Block title={p.title} level={3} container variant="flat">
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("jr.account")}</th>
@@ -37,7 +36,7 @@ export function JournalTable(p: { a: Assets; id: string; title: string;
       </div>
       <p className={s.muted}><a href={hrefOf("ledger", "journals", p.id)}>
         {say("jr.open")}</a></p>
-    </>
+    </Block>
   );
 }
 

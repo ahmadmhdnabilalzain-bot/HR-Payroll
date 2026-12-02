@@ -8,7 +8,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import { OpenDocument } from "../docs/OpenDocument";
 import { FilterList } from "../ui/templates";
-import i from "../home/inbox/inbox.module.css";
+import { StatusChip } from "../ui/kit";
 import { MyCommission } from "./MyCommission";
 
 interface SlipRow {
@@ -42,11 +42,11 @@ export function MyPayslips() {
           { key: "m", label: t("me.colMonth"),
             render: (x) => formatMonth(x.month, lang) },
           { key: "s", label: t("me.colStatus"), render: (x) => (
-            <span className={i.status} data-tone={x.held ? "bad"
-              : x.current ? "warn" : "good"}>
+            <StatusChip tone={x.held ? "critical" : x.current
+              ? "attention" : "positive"}>
               {x.held ? t("me.held") : x.current
                 ? t("me.thisMonth", { date: payday }) : t("me.paid")}
-            </span>) },
+            </StatusChip>) },
           { key: "n", label: t("me.colNet"), end: true,
             render: (x) => <Money value={x.netFils} size="sm" /> }]}
         rowActions={(x) => x.current ? <OpenDocument kind="payslip"

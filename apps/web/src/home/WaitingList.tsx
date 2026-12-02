@@ -8,6 +8,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { followHref } from "../ui/RowLink";
 import s from "./WaitingList.module.css";
 
@@ -62,8 +64,9 @@ export function WaitingList() {
   const rows = [...decide, ...fix].slice(0, ROWS);
   if (rows.length === 0) return null;
   return (
-    <section className={s.box} aria-labelledby="waiting-you">
-      <h2 id="waiting-you" className={s.title}>{t("home.waitingYou")}</h2>
+    <Card as="section" labelledBy="waiting-you" pad="md" container
+      className={s.box}>
+      <SectionHeader id="waiting-you" title={t("home.waitingYou")} />
       <ul className={s.list}>
         {rows.map((r) => (
           <li key={r.key}>
@@ -79,6 +82,6 @@ export function WaitingList() {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

@@ -9,15 +9,15 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { rangeText } from "../../people/words";
-import { Status, type Tone } from "../../people/team/common";
-import s from "../../people/team/team.module.css";
+import { Avatar, Card, StatusChip, type KitTone } from "../../ui/kit";
+import e from "./extra.module.css";
 import { fill, X } from "./words";
 
 const W = X.cover;
 
 type Now = "none" | "waiting" | "in-place" | "declined";
-const TONE: Record<Now, Tone> = { none: "plain", waiting: "warn",
-  "in-place": "ok", declined: "plain" };
+const TONE: Record<Now, KitTone> = { none: "neutral", waiting: "attention",
+  "in-place": "positive", declined: "neutral" };
 
 /**
  * H10, Approval cover: who decides leave and claims while an approver
@@ -76,31 +76,38 @@ export function Cover() {
         ]}
         columns={[
           { key: "a", label: W.approver, render: (r) => (
-            <span className={s.name}>
-              <span>{r.name}</span>
-              <span className={s.sub}>{mask(r.decides)}</span>
-              {r.away !== null && (
-                <span className={s.sub}>{fill(W.away, { range: rangeText(
-                  r.away.from.iso, r.away.to.iso, "en") })}</span>)}
+            <span className={e.who}>
+              <Avatar id={r.approverId} name={r.name} size={32} />
+              <span className={e.name}>
+                <span>{r.name}</span>
+                <span className={e.sub}>{mask(r.decides)}</span>
+                {r.away !== null && (
+                  <span className={e.sub}>{fill(W.away, { range: rangeText(
+                    r.away.from.iso, r.away.to.iso, "en") })}</span>)}
+              </span>
             </span>) },
           { key: "c", label: W.cover, render: (r) => {
             const q = reqOf(r.approverId);
             const now = nowOf(q);
             return q === undefined ? (
-              <span className={s.name}>
+              <span className={e.name}>
                 <span>{W.none}</span>
-                <span className={s.sub}>{fill(W.suggested,
+                <span className={e.sub}>{fill(W.suggested,
                   { name: r.suggested.name })}</span>
               </span>) : (
-              <span className={s.name}>
-                <span>{nameOf(q.coverId)}, {rangeText(q.from, q.to,
-                  "en")}</span>
-                <Status tone={TONE[now]}>{now === "waiting"
-                  ? fill(W.waiting, { who: nameOf(q.checkerId) })
-                  : now === "in-place" ? W.inPlace : W.declined}</Status>
-                <span className={s.sub}>{fill(W.by, { who: nameOf(
-                  q.makerId), date: rangeText(q.requestedOn,
-                  q.requestedOn, "en") })}</span>
+              <span className={e.who}>
+                <Avatar id={q.coverId} name={nameOf(q.coverId)} size={32} />
+                <span className={e.name}>
+                  <span>{nameOf(q.coverId)}, {rangeText(q.from, q.to,
+                    "en")}</span>
+                  <StatusChip tone={TONE[now]} quiet>{now === "waiting"
+                    ? fill(W.waiting, { who: nameOf(q.checkerId) })
+                    : now === "in-place" ? W.inPlace : W.declined}
+                  </StatusChip>
+                  <span className={e.sub}>{fill(W.by, { who: nameOf(
+                    q.makerId), date: rangeText(q.requestedOn,
+                    q.requestedOn, "en") })}</span>
+                </span>
               </span>);
           } },
           { key: "x", label: "", end: true, render: (r) => {
@@ -108,41 +115,41 @@ export function Cover() {
             const now = nowOf(q);
             const set = (label: string) => (
               <button type="button"
-                className={`${b.btn} ${b.secondary} ${s.tall}`}
+                className={`${b.btn} ${b.secondary} ${e.tap}`}
                 aria-label={`${label}: ${r.name}`}
                 onClick={() => setTarget(r)}>{label}</button>);
             if (q === undefined || now === "declined") return set(W.set);
             if (now === "waiting") {
               return q.checkerId === me ? (
-                <span className={s.btnRow}>
+                <span className={e.actions}>
                   <button type="button"
-                    className={`${b.btn} ${b.secondary} ${s.tall}`}
+                    className={`${b.btn} ${b.secondary} ${e.tap}`}
                     aria-label={`${W.agree}: ${r.name}`}
                     onClick={() => decide(q, "approve")}>{W.agree}
                   </button>
                   <button type="button"
-                    className={`${b.btn} ${b.quiet} ${s.tall}`}
+                    className={`${b.btn} ${b.quiet} ${e.tap}`}
                     aria-label={`${W.decline}: ${r.name}`}
                     onClick={() => decide(q, "decline")}>{W.decline}
                   </button>
                 </span>) : (
                 <button type="button"
-                  className={`${b.btn} ${b.quiet} ${s.tall}`}
+                  className={`${b.btn} ${b.quiet} ${e.tap}`}
                   aria-label={`${W.takeBack}: ${r.name}`}
                   onClick={() => takeBack(q)}>{W.takeBack}</button>);
             }
             return q.checkerId === me ? (
               <button type="button"
-                className={`${b.btn} ${b.quiet} ${s.tall}`}
+                className={`${b.btn} ${b.quiet} ${e.tap}`}
                 aria-label={`${W.undo}: ${r.name}`}
                 onClick={() => dispatch({ type: "undecide",
                   id: q.approvalId })}>{W.undo}</button>) : set(W.change);
           } },
         ]}
         empty={W.empty} />
-      <section className={s.after}>
-        <p className={s.note}>{data.more.coverPayRunNote}</p>
-      </section>
+      <Card as="section" informational pad="md" className={e.after}>
+        <p className={e.note}>{data.more.coverPayRunNote}</p>
+      </Card>
       {target !== null && (
         <ApprovalForm open title={fill(W.form, { name: target.name })}
           maker={nameOf(me)} checker={nameOf(checkerFor())}

@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
+import { Card } from "../ui/kit";
 import { KeyValues, RecordTabs, type StatusTone } from "../ui/templates";
 import { Decide } from "./Decide";
 import {
@@ -45,7 +46,9 @@ export function ResignRecord(p: { id: string; tab?: string }) {
   if (r === undefined) {
     return (
       <section className={`${s.page} ${s.frame}`}>
-        <p className={s.note} role="status">{t("resign.notFound")}</p>
+        <Card informational pad="md">
+          <p role="status">{t("resign.notFound")}</p>
+        </Card>
         <p><a href={back.href}>{back.label}</a></p>
       </section>
     );
@@ -99,39 +102,42 @@ export function ResignRecord(p: { id: string; tab?: string }) {
                 ? t("resign.noReason") : r.reason },
               { label: t("resign.recordedBy"), value: nm(r.by) }]} />
           ) : (
-            <div className={s.block}>
+            <Card informational pad="md" className={s.block}>
               <pre className={s.letter} data-testid="resign-sent-letter">
                 {r.letter}</pre>
               <p className={s.muted}>{r.edited ? t("resign.letterEdited")
                 : t("resign.letterPrepared")}</p>
-            </div>
+            </Card>
           ) },
         { id: "chain", label: t("resign.whoSigns"), render: () => (
-          <ol className={s.steps}>
-            {r.chain.map((c) => {
-              const m = pr.signed.find((x) => x.order === c.order);
-              const now = pr.current?.order === c.order;
-              const stop = pr.phase === "declined" && pr.last?.order ===
-                c.order;
-              return (
-                <li key={c.order} className={s.step}
-                  data-state={m !== undefined ? "done" : stop ? "stop"
-                    : now ? "now" : "next"}>
-                  <span className={s.mark} aria-hidden="true">{c.order}</span>
-                  <span className={s.stepBody}>
-                    <span className={s.stepName}>{nm(c.personId)}</span>
-                    <span className={s.muted}>
-                      {c.verb === "accept" ? t("resign.stepAccept")
-                        : t("resign.stepSignOff")}
-                      {m !== undefined ? ` · ${day(m.on)}` : stop
-                        ? ` · ${t("resign.declined")}` : now
-                          ? ` · ${t("resign.waitingNow")}` : ""}
+          <Card informational pad="md">
+            <ol className={s.steps}>
+              {r.chain.map((c) => {
+                const m = pr.signed.find((x) => x.order === c.order);
+                const now = pr.current?.order === c.order;
+                const stop = pr.phase === "declined" && pr.last?.order ===
+                  c.order;
+                return (
+                  <li key={c.order} className={s.step}
+                    data-state={m !== undefined ? "done" : stop ? "stop"
+                      : now ? "now" : "next"}>
+                    <span className={s.mark} aria-hidden="true">
+                      {c.order}</span>
+                    <span className={s.stepBody}>
+                      <span className={s.stepName}>{nm(c.personId)}</span>
+                      <span className={s.muted}>
+                        {c.verb === "accept" ? t("resign.stepAccept")
+                          : t("resign.stepSignOff")}
+                        {m !== undefined ? ` · ${day(m.on)}` : stop
+                          ? ` · ${t("resign.declined")}` : now
+                            ? ` · ${t("resign.waitingNow")}` : ""}
+                      </span>
                     </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+                  </li>
+                );
+              })}
+            </ol>
+          </Card>
         ) },
         { id: "notice", label: W.changeTitle, render: () =>
           <NoticeTab row={r} /> },

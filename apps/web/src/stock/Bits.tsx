@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { Card } from "../ui/kit";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
 import { ROUNDING } from "./rules";
@@ -77,9 +78,11 @@ export function Tabs(p: { at: string; say: Say }) {
 /** The valuation method, on every Stock screen and report. */
 export function Method(p: { say: Say }) {
   return (
-    <p className={s.honest} data-method="average">
-      {p.say("method.line", { rounding: p.say("method.rounding") })}
-    </p>
+    <Card variant="flat" informational>
+      <p className={s.methodText} data-method="average">
+        {p.say("method.line", { rounding: p.say("method.rounding") })}
+      </p>
+    </Card>
   );
 }
 

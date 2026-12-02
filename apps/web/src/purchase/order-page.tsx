@@ -7,6 +7,7 @@ import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { lineNet, rollOf, type Roll } from "./derive";
 import type { Order } from "./model";
 import { orderExplain } from "./order-explain";
@@ -88,8 +89,9 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
           {say(`po.rc.${roll.receiving}`)}{pur.pay !== null &&
             `, ${say(`po.bl.${roll.billing}`)}`}</span>}
       </div>
-      {pur.pay === null && roll.live && <p className={s.note}>
-        {say("po.closedAtReceiptNote")}</p>}
+      {pur.pay === null && roll.live && <Card variant="tinted" tone="info">
+        <p>{say("po.closedAtReceiptNote")}</p></Card>}
+      <Card variant="flat" container>
       <ul className={s.where}>
         <li><strong>{say("po.supplier")}</strong>{sup === undefined ? "-"
           : <a href={hrefOf("payables", "suppliers", sup.id)}>
@@ -110,7 +112,9 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
             : "po.cancelledOn")}</strong>{say("po.whenWhy", {
             date: pur.day(o.closedOn), reason: o.closeReason })}</li>}
       </ul>
-      <h2 className={s.h2}>{say("po.form.lines")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-lines" container>
+      <SectionHeader id="po-lines" title={say("po.form.lines")} />
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("po.col.line")}</th>
@@ -135,6 +139,8 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
           </tbody>
         </table>
       </div>
+      </Card>
+      <Card variant="flat" container>
       <ul className={s.where}>
         <li><strong>{say("po.net")}</strong><Amt n={roll.amounts.net} /></li>
         <li><strong>{say("po.vat")}</strong><Amt n={roll.amounts.vat} />
@@ -144,20 +150,26 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
           <ExplainLink explanation={orderExplain(o, say, "total")}>
             {say("po.ex.why")}</ExplainLink></li>
       </ul>
-      <h2 className={s.h2}>{say("po.terms")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-terms" container>
+      <SectionHeader id="po-terms" title={say("po.terms")} />
       <TermsView pur={pur} terms={o.terms} />
-      <h2 className={s.h2}>{say("po.route")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-route" container>
+      <SectionHeader id="po-route" title={say("po.route")} />
       <RouteView pur={pur} o={o} />
-      <h2 className={s.h2}>{say("po.steps")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-steps" container>
+      <SectionHeader id="po-steps" title={say("po.steps")} />
       <div className={s.form}>
         {o.state === "draft" && maker && buy && (<>
-          {route !== null && route.length === 0 && <p className={s.note}>
-            {say("po.noRoute")}</p>}
+          {route !== null && route.length === 0 && <Card variant="tinted"
+            tone="attention"><p>{say("po.noRoute")}</p></Card>}
           {route !== null && route.length > 0 && <p className={s.muted}>
             {say("po.routeWillBe", { steps: route.map((r) =>
               say(`po.role.${r}` as WordKey)).join(", ") })}</p>}
-          {o.terms.deliveryDate === "" && <p className={s.note}>
-            {say("po.needDelivery")}</p>}
+          {o.terms.deliveryDate === "" && <Card variant="tinted"
+            tone="attention"><p>{say("po.needDelivery")}</p></Card>}
           <div className={s.actions}>
             <a className={`${b.btn} ${b.secondary}`}
               href={hrefOf("purchase", "orders", o.id, "edit")}>
@@ -172,8 +184,9 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
               () => navigate("purchase", "orders"))}>
               {say("po.act.delete")}</button>}
           </div></>)}
-        {o.state === "waiting" && <p className={s.note}>{step === null ? ""
-          : say("po.waitingNote", { role: say(`po.role.${step}`) })}</p>}
+        {o.state === "waiting" && <Card variant="tinted" tone="info"><p>
+          {step === null ? "" : say("po.waitingNote", { role: say(
+            `po.role.${step}`) })}</p></Card>}
         {o.state === "waiting" && o.submittedBy === me &&
           o.signs.length === 0 && <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -200,8 +213,8 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
             onClick={() => run({ type: "pur-po-undo", id: o.id, by: me },
               "po.t.undone")}>{say("act.takeBackDecision")}</button></div>}
         {live && buy && (<>
-          {o.state === "signed-off" && <p className={s.note}>
-            {say("po.sendNote")}</p>}
+          {o.state === "signed-off" && <Card variant="tinted" tone="info">
+            <p>{say("po.sendNote")}</p></Card>}
           {reasonBox("po.reasonFor")}
           <div className={s.actions}>
             {o.state === "signed-off" && <button type="button"
@@ -251,9 +264,13 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
         </div>
         <p className={s.muted}>{say("po.pdfNote")}</p>
       </div>
-      <h2 className={s.h2}>{say("po.versions")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-versions" container>
+      <SectionHeader id="po-versions" title={say("po.versions")} />
       <Versions pur={pur} o={o} />
-      <h2 className={s.h2}>{say("po.where")}</h2>
+      </Card>
+      <Card as="section" labelledBy="po-where" container>
+      <SectionHeader id="po-where" title={say("po.where")} />
       <ul className={s.where}>
         <li>{say("po.w.list")} <a href={hrefOf("purchase", "orders")}>
           {say("tab.orders")}</a></li>
@@ -273,6 +290,7 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
         })}
         <li>{say("po.w.audit")}</li>
       </ul>
+      </Card>
     </Page>
   );
 }

@@ -11,7 +11,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Page, useAcct } from "../../ledger/bits";
+import { useAcct } from "../../ledger/bits";
 import { maySee } from "../../ledger/LedgerView";
 import { useSay as useLedgerSay, whyWord } from "../../ledger/words";
 import { Card, SectionHeader, StatusChip } from "../../ui/kit";
@@ -20,6 +20,7 @@ import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { Empty, Loading, PageFoot, PageHead } from "../../ui/templates";
+import tpl from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { NewRecurring } from "./NewRecurring";
@@ -29,7 +30,6 @@ import { recurExplain, recurTotal } from "./explain";
 import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
 import { useSay, whyKey, type Say } from "./words";
-import s from "../../ledger/ledger.module.css";
 import css from "./recurring-page.module.css";
 
 const TONE: Record<RecurState["status"], KitTone> = {
@@ -185,10 +185,11 @@ function List() {
       { n: plan.make.length }));
   };
   return (
-    <Page>
+    <div className={tpl.page}>
       <PageHead title={say("title")} lede={say("lede")} />
       <div className={css.grid}>
         <Card as="section" labelledBy="recurring-title" pad="md"
+          container
           ariaLabel={say("title")} className={css.block}>
           <SectionHeader id="recurring-title" level={2}
             title={say("title")} />
@@ -208,7 +209,7 @@ function List() {
             {due.length === 0 ? <Empty compact title={say("nothingDue")} />
               : <p className={css.note} role="status">{say("dueCount",
                 { n: due.length })}</p>}
-            {notes.map((n) => (<p key={n} className={s.alert}
+            {notes.map((n) => (<p key={n} className={css.alert}
               role="alert">{n}</p>))}
             {states.length === 0 ? <Empty compact title={say("none")} /> : (
               <ul className={css.list}>
@@ -220,7 +221,7 @@ function List() {
         </Card>
       </div>
       <PageFoot />
-    </Page>
+    </div>
   );
 }
 

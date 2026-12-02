@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader } from "../ui/kit";
 import { Amt, AmountInput, NotPayroll, Page, Status } from "./bits";
 import { balanceExplain } from "./explain";
 import {
@@ -77,8 +78,9 @@ function RecordPay(p: { o: Bulk }) {
     setWho("");
   };
   return (
-    <section className={s.form} aria-labelledby="rs-record">
-      <h2 id="rs-record" className={s.h2}>{o.say("rs.record")}</h2>
+    <Card as="section" labelledBy="rs-record" pad="md">
+      <SectionHeader level={2} id="rs-record" title={o.say("rs.record")} />
+      <div className={s.form}>
       <p className={s.muted}>{o.say("rs.recordSub")}</p>
       <label className={s.field}>{o.say("rs.who")}
         <select value={who} onChange={(e) => setWho(e.target.value)}>
@@ -97,7 +99,8 @@ function RecordPay(p: { o: Bulk }) {
         {o.say(why)}</p>}
       <p><button type="button" className={`${b.btn} ${b.primary}`}
         onClick={save}>{o.say("rs.save")}</button></p>
-    </section>
+      </div>
+    </Card>
   );
 }
 
@@ -107,10 +110,12 @@ function Payments(p: { o: Bulk }) {
   const b2 = o.state.bulkExit;
   const list = b2.payments.filter((x) => x.undone === null);
   return (
-    <>
-      <h2 className={s.h2}>{o.say("rs.payments")}</h2>
+    <Card as="section" labelledBy="rs-payments" pad="md">
+      <SectionHeader level={2} id="rs-payments"
+        title={o.say("rs.payments")} />
       {list.length === 0 ? <p className={s.muted}>
         {o.say("rs.noPayments")}</p> : (
+        <Card container pad="none" variant="flat">
         <ul className={s.rows}>
           {list.map((x) => (
             <li key={x.id} className={s.row}>
@@ -133,8 +138,9 @@ function Payments(p: { o: Bulk }) {
                     }}>{o.say("rs.undoPay")}</button>)}
               </span>
             </li>))}
-        </ul>)}
-    </>
+        </ul>
+        </Card>)}
+    </Card>
   );
 }
 
@@ -153,8 +159,8 @@ function Owed(p: { o: Bulk }) {
     setPick([]);
   };
   return (
-    <>
-      <h2 className={s.h2}>{o.say("rs.owed")}</h2>
+    <Card as="section" labelledBy="rs-owed" pad="md">
+      <SectionHeader level={2} id="rs-owed" title={o.say("rs.owed")} />
       {owed.length === 0 ? <p className={s.muted}>{o.say("rs.noOwed")}</p>
         : (
         <div className={s.scroll}>
@@ -194,7 +200,7 @@ function Owed(p: { o: Bulk }) {
             <span className={s.muted}>{o.say("rs.makeNone")}</span>}
           <NotPayroll say={o.say} />
         </p>)}
-    </>
+    </Card>
   );
 }
 
@@ -205,9 +211,10 @@ function Unpaid(p: { o: Bulk }) {
     runOf(o.state.bulkExit, l.employeeId) === undefined);
   if (none.length === 0) return null;
   return (
-    <>
-      <h2 className={s.h2}>{o.say("rs.unpaid")}</h2>
+    <Card as="section" labelledBy="rs-unpaid" pad="md">
+      <SectionHeader level={2} id="rs-unpaid" title={o.say("rs.unpaid")} />
       <p className={s.muted}>{o.say("rs.unpaidSub")}</p>
+      <Card container pad="none" variant="flat">
       <ul className={s.rows}>
         {none.map((l) => (
           <li key={l.employeeId} className={s.row}>
@@ -220,7 +227,8 @@ function Unpaid(p: { o: Bulk }) {
             <span className={s.rowSide}><Amt n={l.due} /></span>
           </li>))}
       </ul>
-    </>
+      </Card>
+    </Card>
   );
 }
 
@@ -228,10 +236,11 @@ function Runs(p: { o: Bulk }) {
   const { o } = p;
   const list = [...o.state.bulkExit.runs].reverse();
   return (
-    <>
-      <h2 className={s.h2}>{o.say("rs.runs")}</h2>
+    <Card as="section" labelledBy="rs-runs" pad="md">
+      <SectionHeader level={2} id="rs-runs" title={o.say("rs.runs")} />
       {list.length === 0 ? <p className={s.muted}>{o.say("rs.noRuns")}</p>
         : (
+        <Card container pad="none" variant="flat">
         <ul className={s.rows}>
           {list.map((r) => (
             <li key={r.id} className={s.row}>
@@ -247,8 +256,9 @@ function Runs(p: { o: Bulk }) {
                 <NotPayroll say={o.say} />
               </span>
             </li>))}
-        </ul>)}
-    </>
+        </ul>
+        </Card>)}
+    </Card>
   );
 }
 
@@ -258,7 +268,9 @@ export function ResettlePage(p: { o: Bulk }) {
   return (
     <Page title={o.say("rs.title")}>
       <p className={s.actions}><NotPayroll say={o.say} /></p>
-      <p className={s.honest}>{o.say("rs.honest")}</p>
+      <Card informational pad="md">
+        <p className={s.note}>{o.say("rs.honest")}</p>
+      </Card>
       <Owed o={o} />
       <Runs o={o} />
       {o.hr ? <RecordPay o={o} />

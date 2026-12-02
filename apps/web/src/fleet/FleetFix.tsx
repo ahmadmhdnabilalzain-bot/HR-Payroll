@@ -7,7 +7,7 @@ import { useWorld } from "./actions";
 import { FineActions } from "./FineActions";
 import { allReminders } from "./reminders";
 import { VehicleActions } from "./VehicleActions";
-import s from "../asks/asks.module.css";
+import s from "./Fleet.module.css";
 
 /**
  * The item page's fix block for the fleet types: the fine's decision,

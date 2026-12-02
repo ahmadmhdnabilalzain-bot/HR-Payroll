@@ -9,7 +9,7 @@ import { Commitments, Performance } from "./Reports";
 import { RfqForm, RfqList, RfqPage } from "./Rfqs";
 import { SettingsPage } from "./SettingsPage";
 import { usePur } from "./usePur";
-import s from "../payables/payables.module.css";
+import { Card } from "../ui/kit";
 
 /**
  * `#/purchase/...`: the one view of the module; it guards the seat.
@@ -23,7 +23,8 @@ export function PurchaseView(p: ViewProps) {
   const [a, b, c, d] = p.rest;
   if (!pur.allowed) {
     return <Page title={pur.say("na.title")}>
-      <p className={s.muted}>{pur.say("na.body")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{pur.say("na.body")}</p></Card></Page>;
   }
   if (a === "requisitions") {
     if (b === "new") return <ReqForm pur={pur} id="" />;

@@ -3,6 +3,7 @@ import type { ReconPeriod } from "../demo/data/recon-types";
 import { useDemo } from "../demo/state";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { mayPrepare, useRecon, useWho } from "./model";
@@ -30,9 +31,10 @@ export function LoadStep(p: { period: ReconPeriod }) {
   if (r.locked) return null;
   if (r.loaded !== null) {
     return (
-      <section className={s.card} aria-label={t("swRecon.loadStatement")}>
+      <Card container as="section" pad="md"
+          ariaLabel={t("swRecon.loadStatement")}>
         <div className={s.cardHead}>
-          <h2 className={s.h2}>{t("swRecon.loadStatement")}</h2>
+          <SectionHeader level={2} title={t("swRecon.loadStatement")} />
           {mayPrepare(state) && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {
@@ -48,12 +50,12 @@ export function LoadStep(p: { period: ReconPeriod }) {
           n: formatNumber(r.statement.lines.length, lang),
           who: data.employee(r.loaded.by).name.en })}</p>
         <FeedLink />
-      </section>
+      </Card>
     );
   }
   return (
-    <section className={s.card} aria-label={t("swRecon.loadTitle")}>
-      <h2 className={s.h2}>{t("swRecon.loadTitle")}</h2>
+    <Card container as="section" pad="md" ariaLabel={t("swRecon.loadTitle")}>
+      <SectionHeader level={2} title={t("swRecon.loadTitle")} />
       <p className={s.note}>
         {t("swRecon.loadLede", { bank: payrollBank() })}</p>
       <ul className={s.files}>
@@ -87,6 +89,6 @@ export function LoadStep(p: { period: ReconPeriod }) {
       ) : (
         <p className={s.note}>{t("swRecon.loadHr")}</p>
       )}
-    </section>
+    </Card>
   );
 }

@@ -3,11 +3,13 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { Guide, StatusPill, type StatusTone } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
+import { Guide } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { EVERYONE, type Audience } from "./audience";
 import { Frame } from "./IntranetView";
-import { AudiencePicker, useAudienceText } from "./Shared";
+import { AudiencePicker, Notice, useAudienceText } from "./Shared";
 import { canWrite, manageNews, meOf, newsState, receiptOf, seesAll, today,
   type NewsState } from "./model";
 import { Rich } from "./Rich";
@@ -15,9 +17,9 @@ import { newsProblem, type NewsDraft } from "./state";
 import { useSay, type WordKey } from "./words";
 import s from "./intranet.module.css";
 
-const ST: Record<NewsState, [WordKey, StatusTone]> = {
-  draft: ["stDraft", "neutral"], scheduled: ["stScheduled", "warn"],
-  live: ["stLive", "ok"], expired: ["stExpired", "done"],
+const ST: Record<NewsState, [WordKey, KitTone]> = {
+  draft: ["stDraft", "neutral"], scheduled: ["stScheduled", "attention"],
+  live: ["stLive", "positive"], expired: ["stExpired", "neutral"],
   unpublished: ["stUnpublished", "neutral"] };
 
 const PROBLEM: Record<string, WordKey> = Object.fromEntries([
@@ -29,7 +31,7 @@ function Outside() {
   const { say } = useSay();
   return (
     <Frame id="net-h" title={say("manageTitle")} tab="manage">
-      <p className={s.note} role="status">{say("outsideManage")}</p>
+      <Notice live>{say("outsideManage")}</Notice>
     </Frame>);
 }
 
@@ -46,26 +48,27 @@ export function Manage() {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("intranet", "manage", "new")}>{say("newNews")}</a>
       ) : undefined}>
-      {!canWrite(state.role) && <p className={s.note}>
-        {say("readOnly")}</p>}
+      {!canWrite(state.role) && <Notice>{say("readOnly")}</Notice>}
       {items.length === 0 ? (
         <Guide title={say("manageNone")} why={say("manageWhy")}
           steps={[say("manageS1"), say("manageS2"), say("manageS3")]} />
       ) : (
-        <ul className={s.list} data-testid="net-manage">
-          {items.map((n) => {
-            const [word, tone] = ST[newsState(n, day)];
-            const r = receiptOf(data, n);
-            return (
-              <li key={n.id} className={s.line}>
-                <a href={hrefOf("intranet", "manage", n.id)}>{n.title}</a>
-                <span className={s.lineEnd}>
-                  {formatDate(n.publishOn, lang)} ·{" "}
-                  {say("readsLine", { read: r.read, of: r.of })}</span>
-                <StatusPill tone={tone}>{say(word)}</StatusPill>
-              </li>);
-          })}
-        </ul>)}
+        <Card as="section" container pad="sm">
+          <ul className={s.list} data-testid="net-manage">
+            {items.map((n) => {
+              const [word, tone] = ST[newsState(n, day)];
+              const r = receiptOf(data, n);
+              return (
+                <li key={n.id} className={s.line}>
+                  <a href={hrefOf("intranet", "manage", n.id)}>{n.title}</a>
+                  <span className={s.lineEnd}>
+                    {formatDate(n.publishOn, lang)} ·{" "}
+                    {say("readsLine", { read: r.read, of: r.of })}</span>
+                  <StatusChip tone={tone}>{say(word)}</StatusChip>
+                </li>);
+            })}
+          </ul>
+        </Card>)}
     </Frame>
   );
 }
@@ -91,7 +94,7 @@ export function NewsEdit(p: { id: string | null }) {
   if (p.id !== null && item === undefined) {
     return (
       <Frame id="net-h" title={say("manageTitle")} tab="manage">
-        <p className={s.note} role="status">{say("notFound")}</p>
+        <Notice live>{say("notFound")}</Notice>
       </Frame>);
   }
   const me = meOf(data, state);
@@ -117,7 +120,7 @@ export function NewsEdit(p: { id: string | null }) {
           navigate("intranet", "manage", `news-${state.netSeq}`);
         }
       }}>
-        {!hr && <p className={s.note}>{say("readOnly")}</p>}
+        {!hr && <Notice>{say("readOnly")}</Notice>}
         <div className={s.field}>
           <label className={s.label} htmlFor="net-title">
             {say("fTitle")}</label>
@@ -181,12 +184,14 @@ export function NewsEdit(p: { id: string | null }) {
                 }}>{say("unpublish")}</button>)}
           </div>)}
       </form>
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("preview")}</h2>
-        <p className={s.muted}>{say("to", { who: audText(d.audience) })}
-          {` · ${formatDate(d.publishOn || on, lang)}`}</p>
-        <Rich body={d.body} testId="net-preview" />
-      </div>
+      <Card as="section" container labelledBy="net-prev">
+        <div className={s.block}>
+          <SectionHeader id="net-prev" title={say("preview")} />
+          <p className={s.muted}>{say("to", { who: audText(d.audience) })}
+            {` · ${formatDate(d.publishOn || on, lang)}`}</p>
+          <Rich body={d.body} testId="net-preview" />
+        </div>
+      </Card>
     </Frame>
   );
 }

@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { formatNumber } from "../i18n/format";
+import { Card, StatusChip } from "../ui/kit";
 import { Guide } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { useFmt } from "./bits";
@@ -22,9 +23,10 @@ export function RunTable(p: { runs: readonly RunEntry[] }) {
         way={{ label: say("detail.back"), href: hrefOf("schedule") }} />);
   }
   return (
-    <div className={tp.tableScroll} role="region" tabIndex={0}
-      aria-label={say("log.title")}>
-      <table className={tp.table}>
+    <Card pad="none">
+      <div className={tp.tableScroll} role="region" tabIndex={0}
+        aria-label={say("log.title")}>
+        <table className={tp.table}>
         <thead>
           <tr>{(["at", "schedule", "report", "outcome", "recipients",
             "format", "size", "delivery"] as const).map((k) => (
@@ -43,7 +45,8 @@ export function RunTable(p: { runs: readonly RunEntry[] }) {
               <td data-label={say("col.report")}>
                 {areaTitle(r.areaId, lang)}</td>
               <td data-label={say("col.outcome")}>
-                <span className={s.status}>{say(`out.${r.outcome}`)}</span>
+                <StatusChip tone={r.outcome === "failed" ? "critical"
+                  : "info"}>{say(`out.${r.outcome}`)}</StatusChip>
                 {r.reason !== "" && <span className={s.note}>
                   {` ${r.reason}`}</span>}
               </td>
@@ -62,7 +65,8 @@ export function RunTable(p: { runs: readonly RunEntry[] }) {
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+        </table>
+      </div>
+    </Card>
   );
 }

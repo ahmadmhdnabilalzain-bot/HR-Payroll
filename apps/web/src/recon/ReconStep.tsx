@@ -1,9 +1,8 @@
 import { seatOf } from "../nav/seats";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Icon } from "../ui/Icon";
-import { RowLink } from "../ui/RowLink";
-import { Status } from "../ui/Status";
+import { Card, KitIcon, StatusChip } from "../ui/kit";
+import { ChevronRight } from "../ui/kit/icons";
 import { CURRENT, maySee, periodHref, statusWord, useRecon } from "./model";
 import s from "./recon.module.css";
 import { payrollBank, salaryFile } from "../tenant/say";
@@ -20,17 +19,18 @@ export function ReconStep() {
   const r = useRecon(CURRENT);
   if (!maySee(seatOf(state))) return null;
   return (
-    <RowLink href={periodHref(CURRENT)} className={s.card}>
+    <Card href={periodHref(CURRENT)} variant="flat" pad="md"
+      className={s.linkRow}>
       <span className={s.cardHead}>
         <span className={s.itemMain}>
-          <span className={s.h2}>{t("swRecon.stepNext")}</span>
+          <span className={s.itemTitle}>{t("swRecon.stepNext")}</span>
           <span className={s.itemSub}>{t("swRecon.stepCheck",
             { bank: payrollBank(), file: salaryFile() })}</span>
         </span>
-        <Status tone={r.status === "signed" ? "done" : "neutral"}>
-          {statusWord(r.status, r.result.counts.open)}</Status>
-        <Icon name="chevronEnd" size={20} />
+        <StatusChip tone={r.status === "signed" ? "positive" : "neutral"}>
+          {statusWord(r.status, r.result.counts.open)}</StatusChip>
+        <KitIcon icon={ChevronRight} size={20} />
       </span>
-    </RowLink>
+    </Card>
   );
 }

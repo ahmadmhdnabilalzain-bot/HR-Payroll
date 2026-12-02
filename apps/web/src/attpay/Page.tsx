@@ -14,6 +14,7 @@ import { attendanceExplain } from "../payfx/attendance-explain";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { attPolicyOf, GRACE_MAX } from "./state";
@@ -61,39 +62,43 @@ export function AttendancePay(_p: ViewProps) {
         e.preventDefault();
         save();
       }}>
-        <fieldset className={s.form}>
-          <legend><strong>{t("attpay.shortLegend")}</strong></legend>
-          {(["flag", "deduct-minutes"] as const).map((k) => (
-            <label key={k} className={s.choice} data-on={shortDay === k}>
-              <span><input type="radio" name="short-day" value={k}
-                checked={shortDay === k} disabled={!may}
-                onChange={() => setShortDay(k)} />{" "}
-              <strong>{t(k === "flag" ? "attpay.shortFlag"
-                : "attpay.shortDeduct")}</strong></span>
-              <span className={s.muted}>{t(k === "flag"
-                ? "attpay.shortFlagDoes" : "attpay.shortDeductDoes")}</span>
-            </label>))}
-          <label className={s.field}>
-            <strong>{t("attpay.grace")}</strong>
-            <input type="number" min={0} max={GRACE_MAX} step={1}
-              inputMode="numeric" value={grace} disabled={!may}
-              onChange={(e) => setGrace(e.target.value)} />
-            <span className={s.muted}>{t("attpay.graceHelp")}</span>
-          </label>
-        </fieldset>
-        <fieldset className={s.form}>
-          <legend><strong>{t("attpay.extraLegend")}</strong></legend>
-          {(["flag", "pay"] as const).map((k) => (
-            <label key={k} className={s.choice} data-on={extra === k}>
-              <span><input type="radio" name="extra-hours" value={k}
-                checked={extra === k} disabled={!may}
-                onChange={() => setExtra(k)} />{" "}
-              <strong>{t(k === "flag" ? "attpay.extraFlag"
-                : "attpay.extraPay")}</strong></span>
-              <span className={s.muted}>{t(k === "flag"
-                ? "attpay.extraFlagDoes" : "attpay.extraPayDoes")}</span>
-            </label>))}
-        </fieldset>
+        <Card pad="md" container className={s.kind}>
+          <fieldset className={s.fieldset}>
+            <legend className={s.legend}>{t("attpay.shortLegend")}</legend>
+            {(["flag", "deduct-minutes"] as const).map((k) => (
+              <label key={k} className={s.choice} data-on={shortDay === k}>
+                <span><input type="radio" name="short-day" value={k}
+                  checked={shortDay === k} disabled={!may}
+                  onChange={() => setShortDay(k)} />{" "}
+                <strong>{t(k === "flag" ? "attpay.shortFlag"
+                  : "attpay.shortDeduct")}</strong></span>
+                <span className={s.muted}>{t(k === "flag"
+                  ? "attpay.shortFlagDoes" : "attpay.shortDeductDoes")}</span>
+              </label>))}
+            <label className={s.field}>
+              <strong>{t("attpay.grace")}</strong>
+              <input type="number" min={0} max={GRACE_MAX} step={1}
+                inputMode="numeric" value={grace} disabled={!may}
+                onChange={(e) => setGrace(e.target.value)} />
+              <span className={s.muted}>{t("attpay.graceHelp")}</span>
+            </label>
+          </fieldset>
+        </Card>
+        <Card pad="md" container className={s.kind}>
+          <fieldset className={s.fieldset}>
+            <legend className={s.legend}>{t("attpay.extraLegend")}</legend>
+            {(["flag", "pay"] as const).map((k) => (
+              <label key={k} className={s.choice} data-on={extra === k}>
+                <span><input type="radio" name="extra-hours" value={k}
+                  checked={extra === k} disabled={!may}
+                  onChange={() => setExtra(k)} />{" "}
+                <strong>{t(k === "flag" ? "attpay.extraFlag"
+                  : "attpay.extraPay")}</strong></span>
+                <span className={s.muted}>{t(k === "flag"
+                  ? "attpay.extraFlagDoes" : "attpay.extraPayDoes")}</span>
+              </label>))}
+          </fieldset>
+        </Card>
         {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
           {t("attpay.save")}</button>}
       </form>
@@ -121,57 +126,60 @@ function Rows(p: { run: AttRun }) {
   const policy = attPolicyOf(state);
   const { run } = p;
   return (
-    <section aria-labelledby="attpay-list" data-testid="attpay-list">
-      <h2 id="attpay-list" className={s.title}>
-        {t("attpay.listTitle", { month: run.month })}</h2>
-      {run.rows.length === 0 ? (
-        <p className={s.muted}>{t("attpay.listNone")}</p>
-      ) : (
-        <>
-          <div className={s.list}>
-            <div className={`${s.row} ${s.head}`} aria-hidden="true">
-              <span>{t("attpay.colPerson")}</span>
-              <span>{t("attpay.colShort")}</span>
-              <span>{t("attpay.colExtra")}</span>
-              <span className={s.end}>{t("attpay.colChange")}</span>
+    <Card as="section" labelledBy="attpay-list" pad="md" container
+      className={s.listCard}>
+      <div data-testid="attpay-list" className={s.listBody}>
+        <SectionHeader id="attpay-list" level={2}
+          title={t("attpay.listTitle", { month: run.month })} />
+        {run.rows.length === 0 ? (
+          <p className={s.muted}>{t("attpay.listNone")}</p>
+        ) : (
+          <>
+            <div className={s.list}>
+              <div className={`${s.row} ${s.head}`} aria-hidden="true">
+                <span>{t("attpay.colPerson")}</span>
+                <span>{t("attpay.colShort")}</span>
+                <span>{t("attpay.colExtra")}</span>
+                <span className={s.end}>{t("attpay.colChange")}</span>
+              </div>
+              {run.rows.map((r) => {
+                const name = data.employee(r.employeeId).name;
+                const moved = r.netAfter !== r.netBefore;
+                return (
+                  <div key={r.employeeId} className={s.row}
+                    data-testid={`attpay-row-${r.employeeId}`}>
+                    <a className={s.who}
+                      href={hrefOf("people", r.employeeId)}>{name[lang]}</a>
+                    <span>{hm(r.plan.shortMinutes)}</span>
+                    <span>{hm(r.plan.extraMinutes)}</span>
+                    <span className={s.end}>
+                      <Explainable explanation={attendanceExplain(r,
+                        name.en, policy, run.scope)}>
+                        <Money value={fils(r.netAfter - r.netBefore)} size="sm"
+                          tween={false} />
+                      </Explainable>
+                    </span>
+                    {!moved && <span className={s.wide}>
+                      {t("attpay.flagOnly")}</span>}
+                    {r.shortDeferred > 0n && (
+                      <span className={s.wide}>{t("attpay.deferred")}{" "}
+                        <Money value={r.shortDeferred} size="sm"
+                          tween={false} /></span>)}
+                  </div>
+                );
+              })}
             </div>
-            {run.rows.map((r) => {
-              const name = data.employee(r.employeeId).name;
-              const moved = r.netAfter !== r.netBefore;
-              return (
-                <div key={r.employeeId} className={s.row}
-                  data-testid={`attpay-row-${r.employeeId}`}>
-                  <a className={s.who}
-                    href={hrefOf("people", r.employeeId)}>{name[lang]}</a>
-                  <span>{hm(r.plan.shortMinutes)}</span>
-                  <span>{hm(r.plan.extraMinutes)}</span>
-                  <span className={s.end}>
-                    <Explainable explanation={attendanceExplain(r,
-                      name.en, policy, run.scope)}>
-                      <Money value={fils(r.netAfter - r.netBefore)} size="sm"
-                        tween={false} />
-                    </Explainable>
-                  </span>
-                  {!moved && <span className={s.wide}>
-                    {t("attpay.flagOnly")}</span>}
-                  {r.shortDeferred > 0n && (
-                    <span className={s.wide}>{t("attpay.deferred")}{" "}
-                      <Money value={r.shortDeferred} size="sm"
-                        tween={false} /></span>)}
-                </div>
-              );
-            })}
-          </div>
-          <dl className={s.sums}>
-            <div><dt>{t("attpay.sumBefore")}</dt>
-              <dd><Money value={run.netBefore} size="md" tween={false} />
-              </dd></div>
-            <div><dt>{t("attpay.sumAfter")}</dt>
-              <dd><Money value={run.netAfter} size="md" tween={false} />
-              </dd></div>
-          </dl>
-        </>
-      )}
-    </section>
+            <div className={s.sums}>
+              <StatTile flat label={t("attpay.sumBefore")}
+                value={<Money value={run.netBefore} size="md"
+                  tween={false} />} />
+              <StatTile flat label={t("attpay.sumAfter")}
+                value={<Money value={run.netAfter} size="md"
+                  tween={false} />} />
+            </div>
+          </>
+        )}
+      </div>
+    </Card>
   );
 }

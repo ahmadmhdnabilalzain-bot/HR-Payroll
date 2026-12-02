@@ -64,7 +64,7 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
         {notes.length === 0
           ? <p className={pg.empty}>{t("inbox.notesEmpty")}</p>
           : (
-            <Card pad="md">
+            <Card pad="md" container>
               <ul className={pg.notes}>
                 {notes.map((x) => (
                   <li key={x.id} data-unread={x.unread}

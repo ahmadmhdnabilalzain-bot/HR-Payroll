@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   PAYROLL_PACKS,
   type LeaveBandSpan,
@@ -9,8 +9,10 @@ import { personFor, visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { mayRecord } from "./actions";
 import { DEFAULTS, type DayPolicyKey } from "./classify";
 import { balancesOf, KIND_WORD, type BalanceRow } from "./rules";
@@ -65,21 +67,28 @@ function Row(p: { r: BalanceRow }) {
 export function BalanceTable(p: { employeeId: string }) {
   const { t } = useLocale();
   const { data, state } = useDemo();
+  const captionId = useId();
   const rows = balancesOf(data, state, p.employeeId);
   return (
-    <table className={s.table}>
-      <caption className={s.caption}>{t("absence.balancesCaption",
-        { year: data.people.asOf.slice(0, 4) })}</caption>
-      <thead><tr>
-        <th scope="col">{t("absence.colType")}</th>
-        <th scope="col">{t("absence.colRule")}</th>
-        <th scope="col">{t("absence.colUsed")}</th>
-        <th scope="col">{t("absence.colLeft")}</th>
-        <th scope="col">{t("absence.colNext")}</th>
-        <th scope="col">{t("absence.colWhose")}</th>
-      </tr></thead>
-      <tbody>{rows.map((r) => <Row key={r.kind} r={r} />)}</tbody>
-    </table>
+    <Card informational pad="md">
+      <div className={s.scroll} role="region" tabIndex={0}
+        aria-labelledby={captionId}>
+        <table className={s.table}>
+          <caption id={captionId} className={s.caption}>
+            {t("absence.balancesCaption",
+              { year: data.people.asOf.slice(0, 4) })}</caption>
+          <thead><tr>
+            <th scope="col">{t("absence.colType")}</th>
+            <th scope="col">{t("absence.colRule")}</th>
+            <th scope="col">{t("absence.colUsed")}</th>
+            <th scope="col">{t("absence.colLeft")}</th>
+            <th scope="col">{t("absence.colNext")}</th>
+            <th scope="col">{t("absence.colWhose")}</th>
+          </tr></thead>
+          <tbody>{rows.map((r) => <Row key={r.kind} r={r} />)}</tbody>
+        </table>
+      </div>
+    </Card>
   );
 }
 
@@ -138,9 +147,8 @@ function Policy() {
   };
   const last = state.absencePolicy.at(-1);
   return (
-    <section className={s.block} aria-labelledby="policy-title">
-      <h2 id="policy-title" className={s.title}>
-        {t("absence.policyTitle")}</h2>
+    <Card as="section" labelledBy="policy-title" pad="md" container>
+      <SectionHeader id="policy-title" title={t("absence.policyTitle")} />
       <p className={s.lede}>{t("absence.policyLede")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -163,7 +171,7 @@ function Policy() {
         : t("absence.policyVersion", { n: last.version,
           name: data.people.person(last.by)?.name.en ?? last.by,
           date: last.on })}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -175,7 +183,7 @@ export function Balances() {
   const me = personFor(data, state.role);
   const [who, setWho] = useState(ids.includes(me) ? me : ids[0] ?? me);
   return (
-    <div className={s.page}>
+    <div className={tp.page}>
       <PageHead title={t("absence.balancesTitle")}
         lede={t("absence.balancesLede")} />
       <label className={s.field}>{t("absence.person")}

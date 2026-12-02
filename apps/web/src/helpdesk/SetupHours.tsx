@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain";
+import { Card, SectionHeader } from "../ui/kit";
 import { span } from "./bits";
 import type { DeskSettings } from "./model";
 import { hoursExplain } from "./setup-explain";
@@ -39,8 +40,9 @@ export function SetupHours(p: { desk: Desk }) {
     settings: draft, by: desk.me, at: desk.now });
   const hours = Math.round(len / 6) / 10;
   return (
-    <section className={c.section} id="hours" aria-labelledby="set-h">
-      <h2 className={s.h2} id="set-h">{say("set.h")}</h2>
+    <div className={c.section} id="hours">
+    <Card as="section" labelledBy="set-h" pad="md">
+      <SectionHeader level={2} id="set-h" title={say("set.h")} />
       <p className={s.muted}>{say("set.h.intro")}</p>
       <fieldset className={c.group}>
         <legend>{say("set.h.days")}</legend>
@@ -59,7 +61,7 @@ export function SetupHours(p: { desk: Desk }) {
           onChange={setWarn} />
       </div>
       <Problems title={say("set.problems")} lines={lines} />
-      {lines.length > 0 ? null : <div className={s.panel}>
+      {lines.length > 0 ? null : <Card container variant="flat" pad="md">
         <Explainable explanation={hoursExplain(desk, draft, "len")}>
           {say("set.h.perDay", { h: hours })}</Explainable>
         <Explainable explanation={hoursExplain(desk, draft, "warn")}>
@@ -78,11 +80,12 @@ export function SetupHours(p: { desk: Desk }) {
                   days: Math.round((t.resolveMin * 10) / len) / 10 })}
             </Explainable>);
         })}
-      </div>}
+      </Card>}
       <div className={s.actions}>
         <Btn primary disabled={lines.length > 0} onClick={save}>
           {say("set.h.save")}</Btn>
       </div>
-    </section>
+    </Card>
+    </div>
   );
 }

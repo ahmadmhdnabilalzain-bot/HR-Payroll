@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Amt, AmountInput, Back, Err, Page, Status, Tabs } from "./Bits";
 import { CATEGORIES, TAX_CODES, type ProductFields } from "./model";
@@ -29,24 +30,27 @@ export function ProductList(p: { pos: Pos }) {
       <label className={s.field}>{say("till.search")}
         <input type="search" value={text}
           onChange={(e) => setText(e.target.value)} /></label>
-      <ul className={s.rows}>
-        {rows.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("pos", "products", x.id)}>
-                <strong>{pos.nameOf(x)}</strong></a>
-              <span className={s.muted}>{x.sku} · {fmtBarcode(x.barcode)} ·{" "}
-                {pos.catOf(x)}</span>
-              {x.stockCode !== "" && <span className={s.muted}>
-                {say("pr.linked", { code: x.stockCode })}</span>}
-            </div>
-            <div className={s.rowSide}>
-              <Status state={x.active ? "on" : "off"}
-                word={say(x.active ? "pr.on" : "pr.off")} />
-              <span><Amt n={x.unitPrice} /> {x.vat}</span>
-            </div>
-          </li>))}
-      </ul>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {rows.map((x) => (
+            <li key={x.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("pos", "products", x.id)}>
+                  <strong>{pos.nameOf(x)}</strong></a>
+                <span className={s.muted}>
+                  {x.sku} · {fmtBarcode(x.barcode)} ·{" "}
+                  {pos.catOf(x)}</span>
+                {x.stockCode !== "" && <span className={s.muted}>
+                  {say("pr.linked", { code: x.stockCode })}</span>}
+              </div>
+              <div className={s.rowSide}>
+                <Status state={x.active ? "on" : "off"}
+                  word={say(x.active ? "pr.on" : "pr.off")} />
+                <span><Amt n={x.unitPrice} /> {x.vat}</span>
+              </div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -98,6 +102,7 @@ export function ProductForm(p: { pos: Pos; id: string }) {
     <Page title={say(p.id === "" ? "pr.new" : "pr.edit")}>
       <Tabs at="products" say={say} office={pos.canPrice} />
       <Back say={say} k="pr.back" rest={["products"]} />
+      <Card as="div" pad="md" container>
       <div className={s.form}>
         <div className={s.grid2}>
           <label className={s.field}>{say("pr.sku")}
@@ -141,6 +146,7 @@ export function ProductForm(p: { pos: Pos; id: string }) {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={save}>{say("pr.save")}</button>
       </div>
+      </Card>
     </Page>
   );
 }

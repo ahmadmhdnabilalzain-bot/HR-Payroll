@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { dayMonth } from "../pay/derive";
 import { mayPrepare, useRecon } from "./model";
@@ -21,8 +22,9 @@ export function Rules(p: { period: ReconPeriod }) {
   const rules = state.recon.rules;
   const may = mayPrepare(state);
   return (
-    <section className={s.stack} aria-label={t("swRecon.rulesLabel")}>
-      <h2 className={s.h2}>{t("swRecon.rulesTitle")}</h2>
+    <Card container as="section" pad="md" ariaLabel={t("swRecon.rulesLabel")}
+      className={s.stack}>
+      <SectionHeader level={2} title={t("swRecon.rulesTitle")} />
       {rules.length === 0 ? (
         <p className={s.note}>{t("swRecon.rulesNone")}</p>
       ) : (
@@ -62,6 +64,6 @@ export function Rules(p: { period: ReconPeriod }) {
           {data.recon.toleranceRules.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </details>
-    </section>
+    </Card>
   );
 }

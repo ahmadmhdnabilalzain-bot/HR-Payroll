@@ -13,6 +13,7 @@ import { useRunDetail } from "../demo/useRunDetail";
 import { formatDayMonth, formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
+import { Card } from "../ui/kit/Card";
 import { NetTrend } from "./NetTrend";
 import { useRunApproval } from "../demo/actions";
 import type { Issue } from "../demo/data/types";
@@ -66,7 +67,7 @@ export function PayRunHero(p: { mode: HomeMode }) {
       data-card=""
       data-hero-first={first}>
       <div className={s.top}>
-        <div className={s.lead}>
+        <Card pad="lg" container className={s.lead}>
           <StatusSentence />
           <div className={s.netCard}>
             {/* One figure, its one action beside it (Fitts: the button
@@ -114,7 +115,7 @@ export function PayRunHero(p: { mode: HomeMode }) {
             held={h.heldNetFils} />
           <p className={s.caveat}>{t("home.netNote", {
             count: run.people.filter((x) => x.national).length })}</p>
-        </div>
+        </Card>
         {!phone && (
           <Suspense fallback={<div className={nt.placeholder} />}>
             <NetTrend />

@@ -2,7 +2,9 @@ import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { Avatar, Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { availableExplain } from "./explain";
 import { atPositionOf, atVisible } from "./logic";
 import { Guard, useDay } from "./Parts";
@@ -23,16 +25,20 @@ export function Register() {
   });
   return (
     <Guard title={w("regTitle")}>
-      <div className={s.frame}>
+      <div className={tp.page}>
         <PageHead title={w("regTitle")} lede={w("regLede")} />
         {rows.length === 0 ? <p className={s.muted}>{w("noPeople")}</p>
           : <ul className={s.list}>{rows.map((r) => (
-            <li key={r.id} className={s.row}>
-              <span className={s.cell}>
-                <a className={s.name}
-                  href={hrefOf("airticket", "person", r.id)}>
-                  {r.person.name.en}</a>
-                <span className={s.muted}>{r.pos.terms.route}</span>
+            <Card as="li" key={r.id} pad="md" container
+              className={s.row}>
+              <span className={s.person}>
+                <Avatar id={r.id} name={r.person.name.en} size={32} />
+                <span className={s.cell}>
+                  <a className={s.name}
+                    href={hrefOf("airticket", "person", r.id)}>
+                    {r.person.name.en}</a>
+                  <span className={s.muted}>{r.pos.terms.route}</span>
+                </span>
               </span>
               <span className={s.cell}>
                 <span className={s.label}>{w("colBalance")}</span>
@@ -45,7 +51,7 @@ export function Register() {
                 <span className={s.label}>{w("colNext")}</span>
                 <span>{day(r.pos.nextDue)}</span>
               </span>
-            </li>))}</ul>}
+            </Card>))}</ul>}
       </div>
     </Guard>
   );

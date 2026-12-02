@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CrmTemplate, type CrmTemplateEdits } from "../api/contract";
-import { Empty as Nothing } from "../ui/templates";
-import { Amt, Page } from "./bits";
+import { Amt, Empty, Page, Panel } from "./bits";
+import { Card, StatusChip } from "../ui/kit";
 import { FieldsEditor } from "./SetupFields";
 import { RulesEditor } from "./SetupRules";
 import { StagesEditor } from "./SetupStages";
@@ -18,8 +18,7 @@ function Preview(p: { crm: Crm }) {
   const tiers = tpl.quote.tiers;
   const role = (r: "sales_manager" | "gm") => say(`set.role.${r}`);
   return (
-    <section className={s.panel} aria-labelledby="set-prev">
-      <h2 className={s.h2} id="set-prev">{say("set.prev")}</h2>
+    <Panel title={say("set.prev")}>
       <h3 className={s.h3}>{say("set.prev.board")}</h3>
       <ol className={s.board}>
         {tpl.stages.map((st) => (
@@ -37,7 +36,7 @@ function Preview(p: { crm: Crm }) {
       <p className={s.muted}>{say("set.used", {
         lead: crm.word("lead"), opp: crm.word("opportunity"),
         quote: crm.word("quote"), renewal: crm.word("renewal") })}</p>
-    </section>
+    </Panel>
   );
 }
 
@@ -48,9 +47,8 @@ function Orphans(p: { crm: Crm }) {
   const known = new Set(crm.tpl.stages.map((x) => x.id));
   const lost = crm.w.opps.filter((o) => !known.has(o.stage));
   return (
-    <section className={s.panel} aria-labelledby="set-orph">
-      <h2 className={s.h2} id="set-orph">{say("set.orphans")}</h2>
-      {lost.length === 0 ? <Nothing compact title={say("set.orphansNone")} />
+    <Panel title={say("set.orphans")}>
+      {lost.length === 0 ? <Empty text={say("set.orphansNone")} />
         : (
           <>
             <p className={s.muted}>{say("set.orphansBody")}</p>
@@ -62,7 +60,7 @@ function Orphans(p: { crm: Crm }) {
                   </a></li>))}
             </ul>
           </>)}
-    </section>
+    </Panel>
   );
 }
 
@@ -76,19 +74,17 @@ function Cards(p: { crm: Crm }) {
   const force = crm.state.crm.settings.templateId;
   const swap = all.find((t) => t.id === pending);
   return (
-    <section className={s.stack} aria-labelledby="set-choose">
-      <h2 className={s.h2} id="set-choose">{say("set.choose")}</h2>
+    <Panel title={say("set.choose")}>
       <ul className={s.cards}>
         {all.map((t) => {
           const name = crm.label(t.name);
           return (
             // The one in force has no action; others have a "Use" button.
-            <li key={t.id} className={s.card}
-              data-static={!crm.canManage || t.id === force ? "" : undefined}
-              data-force={t.id === force ? "true" : "false"}>
+            <Card key={t.id} as="li" variant="flat" pad="md"
+              informational={!crm.canManage || t.id === force}>
               <h3 className={s.h3}>{name}</h3>
               {t.id !== force ? null
-                : <span className={s.badge}>{say("set.inForce")}</span>}
+                : <StatusChip tone="accent">{say("set.inForce")}</StatusChip>}
               <p className={s.muted}>{crm.label(t.description)}</p>
               <p className={s.muted}>{say("set.stagesN",
                 { n: t.stages.length })}</p>
@@ -99,7 +95,7 @@ function Cards(p: { crm: Crm }) {
                 <Btn aria={say("set.useFor", { name })}
                   onClick={() => { setDone(""); setPending(t.id); }}>
                   {say("set.use")}</Btn>)}
-            </li>);
+            </Card>);
         })}
       </ul>
       {swap === undefined ? null : (
@@ -117,7 +113,7 @@ function Cards(p: { crm: Crm }) {
           </div>
         </div>)}
       {done === "" ? null : <p className={s.ok} role="status">{done}</p>}
-    </section>
+    </Panel>
   );
 }
 
@@ -159,8 +155,7 @@ function AddFromData(p: { crm: Crm }) {
       name: { en: "My template", ar: "قالبي" } }, null, 2));
   };
   return (
-    <section className={s.panel} aria-labelledby="set-add">
-      <h2 className={s.h2} id="set-add">{say("set.add")}</h2>
+    <Panel title={say("set.add")}>
       <p className={s.muted}>{say("set.add.help")}</p>
       <label className={s.field}>{say("set.add.box")}
         <textarea className={s.input} value={text} dir="ltr" rows={10}
@@ -185,7 +180,7 @@ function AddFromData(p: { crm: Crm }) {
           setText("");
         }}>{say("set.add.go")}</Btn>
       </div>
-    </section>
+    </Panel>
   );
 }
 

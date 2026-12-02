@@ -15,7 +15,9 @@ import { waitingFor } from "./work";
 import { buttonClass } from "../ui/Button";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./otherpay.module.css";
+import v from "./view.module.css";
 
 /**
  * The bonus runs, commission statements and leaver settlements keep
@@ -37,20 +39,22 @@ function Elsewhere(p: { o: Other }) {
       say("els.leaveAdv", { n: state.leaveAdv.items.length })],
   ];
   return (
-    <>
-      <h2 className={s.h2}>{say("els.title")}</h2>
-      <p className={s.muted}>{say("els.sub")}</p>
-      <ul className={s.rows}>
+    <Card as="section" labelledBy="ot-elsewhere" pad="none" container>
+      <div className={v.head}>
+        <SectionHeader level={2} id="ot-elsewhere" title={say("els.title")} />
+        <p className={v.muted}>{say("els.sub")}</p>
+      </div>
+      <ul className={v.list}>
         {rows.map(([label, href, note]) => (
-          <li key={label} className={s.row}>
-            <span className={s.rowMain}>
+          <li key={label} className={v.row}>
+            <span className={v.rowMain}>
               <a href={href}>{label}</a>
-              <span className={s.muted}>{note}</span>
+              <span className={v.muted}>{note}</span>
             </span>
-            <span className={s.rowSide}><NotPayroll say={say} /></span>
+            <span className={v.rowSide}><NotPayroll say={say} /></span>
           </li>))}
       </ul>
-    </>
+    </Card>
   );
 }
 
@@ -58,29 +62,32 @@ function Elsewhere(p: { o: Other }) {
 function EarlierList(p: { o: Other }) {
   const { say } = p.o;
   return (
-    <>
-      <h2 className={s.h2}>{say("earlier.title")}</h2>
-      <p className={s.muted}>{say("earlier.sub")}</p>
-      <ul className={s.rows}>
+    <Card as="section" labelledBy="ot-earlier" pad="none" container>
+      <div className={v.head}>
+        <SectionHeader level={2} id="ot-earlier"
+          title={say("earlier.title")} />
+        <p className={v.muted}>{say("earlier.sub")}</p>
+      </div>
+      <ul className={v.list}>
         {EARLIER.map((x) => (
-          <li key={x.id} className={s.row}>
-            <span className={s.rowMain}>
+          <li key={x.id} className={v.row}>
+            <span className={v.rowMain}>
               <span>{say(`type.${x.type}`)}: {say(x.note)}</span>
-              <span className={s.muted}>{p.o.payee(x.payee)}</span>
-              <span className={s.muted}>{x.state === "paid"
+              <span className={v.muted}>{p.o.payee(x.payee)}</span>
+              <span className={v.muted}>{x.state === "paid"
                 ? say("earlier.paid", { date: p.o.day(x.on),
                   ref: x.ref ?? "" })
                 : say("earlier.declined", { date: p.o.day(x.on),
                   why: say(x.why ?? "earlier.w6") })}</span>
             </span>
-            <span className={s.rowSide}>
+            <span className={v.rowSide}>
               <Amt n={x.amount} />
               <Status state={x.state} say={say} />
               <NotPayroll say={say} />
             </span>
           </li>))}
       </ul>
-    </>
+    </Card>
   );
 }
 
@@ -92,17 +99,17 @@ function RunLine(p: { o: Other; row: BonusRunRow }) {
   const [ref, setRef] = useState("");
   const mayPay = (seat === "hr" || seat === "finance") && row.paid === null;
   return (
-    <li className={s.row}>
-      <span className={s.rowMain}>
+    <li className={v.row}>
+      <span className={v.rowMain}>
         <a href={hrefOf("pay-run", "bonus", row.id)}>
           {say("type.bonus")}: {row.label}</a>
         {row.paid !== null && (
-          <span className={s.muted}>{say("page.paidBy", {
+          <span className={v.muted}>{say("page.paidBy", {
             name: o.who(row.paid.by), date: o.day(row.paid.on),
             ref: row.paid.ref })}</span>)}
         {mayPay && (
-          <span className={s.form}>
-            <label className={s.field}>{say("page.ref")}
+          <span className={v.form}>
+            <label className={v.field}>{say("page.ref")}
               <input value={ref} maxLength={80} dir="ltr"
                 onChange={(e) => setRef(e.target.value)} /></label>
             <button type="button" className={`${b.btn} ${b.primary}`}
@@ -113,7 +120,7 @@ function RunLine(p: { o: Other; row: BonusRunRow }) {
               }}>{say("act.paid")}</button>
           </span>)}
       </span>
-      <span className={s.rowSide}>
+      <span className={v.rowSide}>
         <Amt n={Number(row.net)} />
         <Status state={row.paid === null ? "signed-off" : "paid"}
           say={say} />
@@ -136,36 +143,42 @@ function List(p: { o: Other }) {
       actions={seat === "hr" ? (
         <a className={buttonClass("primary")}
           href={hrefOf("otherpay", "new")}>{say("act.new")}</a>) : undefined}>
-      <p className={s.honest}>{say("list.honest")}</p>
+      <Card pad="md" informational>
+        <p className={v.honest}>{say("list.honest")}</p>
+      </Card>
       {runs.length > 0 && (
-        <ul className={s.rows}>
-          {runs.map((r) => <RunLine key={r.id} o={o} row={r} />)}
-        </ul>)}
+        <Card pad="none" container>
+          <ul className={v.list}>
+            {runs.map((r) => <RunLine key={r.id} o={o} row={r} />)}
+          </ul>
+        </Card>)}
       {items.length === 0 && runs.length === 0
         ? <Empty title={say("list.none")} />
         : items.length === 0 ? null : (
-        <ul className={s.rows}>
+        <Card pad="none" container>
+          <ul className={v.list}>
           {items.map((x) => (
-            <li key={x.id} className={s.row}>
-              <span className={s.rowMain}>
+            <li key={x.id} className={v.row}>
+              <span className={v.rowMain}>
                 <a href={hrefOf("otherpay", x.id)}>
                   {x.id}: {say(`type.${x.type}`)}</a>
-                <span className={s.muted}>{o.payee(x.payee)}</span>
-                <a className={s.itemLink}
+                <span className={v.muted}>{o.payee(x.payee)}</span>
+                <a className={v.itemLink}
                   href={itemHref("other-payment", x.id)}>
                   {say("page.item")}</a>
-                <span className={s.muted}>
+                <span className={v.muted}>
                   {waitingSeat(x) === null ? "" : say("list.waits",
                     { who: say(`seat.${waitingSeat(x) ?? "hr"}`) })}
                   {mine.has(x.id) ? ` ${say("list.you")}` : ""}</span>
               </span>
-              <span className={s.rowSide}>
+              <span className={v.rowSide}>
                 <Amt n={x.amount} />
                 <Status state={stateOf(x)} say={say} />
                 <NotPayroll say={say} />
               </span>
             </li>))}
-        </ul>
+          </ul>
+        </Card>
       )}
       <EarlierList o={o} />
       {o.names && <Elsewhere o={o} />}

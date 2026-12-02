@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { otherHalf, postOf } from "./b-fx";
 import type { Fx } from "./b-use";
+import { Card } from "../ui/kit";
 import { ForeignMoney } from "./ForeignMoney";
 import { GROUP_CHART } from "./data";
 import { rateText } from "./money";
@@ -53,8 +54,8 @@ export function Journal(p: { fx: Fx; j: GJournal; base: Ccy }) {
   const { fx, j } = p;
   const pair = otherHalf(fx.es, j);
   return (
-    <article className={s.jrn} id={j.id} aria-label={j.id}>
-      <header>
+    <Card as="article" variant="flat" container ariaLabel={j.id} pad="md">
+      <header id={j.id} className={s.head}>
         <strong>{j.id}</strong> · {fx.day(j.date)}
         <span className={s.sub}>{memoOf(fx, j)}</span>
         {pair !== null && <a className={s.link}
@@ -74,6 +75,6 @@ export function Journal(p: { fx: Fx; j: GJournal; base: Ccy }) {
             <Line key={i} fx={fx} j={j} l={l} base={p.base} />))}</tbody>
         </table>
       </div>
-    </article>
+    </Card>
   );
 }

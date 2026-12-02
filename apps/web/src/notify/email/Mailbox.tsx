@@ -8,6 +8,7 @@ import { isEssential, unsubscribeOffered, type EmailKind }
 import { linkOf } from "./channel";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { digestHidden, noticesOn } from "../gate";
 import s from "./email.module.css";
 
@@ -47,9 +48,11 @@ export function Mailbox() {
             const req = isEssential(kind);
             const off = own && pref.optIn[kind] === false;
             return (
-              <li key={e.seq} className={s.mail} lang={L}
-                dir={L === "ar" ? "rtl" : "ltr"}>
-                <p className={s.muted}>{e.reference} · {COPY.mailTo[lang]}:{" "}
+              <Card key={e.seq} as="li" pad="md" container>
+                <div className={s.mail} lang={L}
+                  dir={L === "ar" ? "rtl" : "ltr"}>
+                <p className={s.muted}>
+                  {e.reference} · {COPY.mailTo[lang]}:{" "}
                   <span dir="ltr">{e.to}</span></p>
                 <p className={s.subject}>{r.prepared.subject[L]}</p>
                 <p className={s.body}>{r.prepared.body[L]}</p>
@@ -58,7 +61,8 @@ export function Mailbox() {
                   <a href={linkOf(e.kind, e.params)}>
                     {tl("noticesDemo.openLink")}</a></p>
                 {req ? (
-                  <p className={s.muted}>{tl("noticesDemo.requiredNote")}
+                  <p className={s.muted}>
+                    {tl("noticesDemo.requiredNote")}
                   </p>
                 ) : (
                   <p className={s.muted}>
@@ -76,7 +80,8 @@ export function Mailbox() {
                   </p>
                 )}
                 </>)}
-              </li>
+                </div>
+              </Card>
             );
           })}
         </ul>

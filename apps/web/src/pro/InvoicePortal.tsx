@@ -7,6 +7,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { portalHash, type CaseView } from "./model";
@@ -73,7 +74,7 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
     paid === null);
   return (
     <>
-      <div className={s.block}>
+      <Card informational className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
         <PageHeader crumbs={[{ label: say("pp.desk") }]}
           title={say("p.inv.title")}
@@ -82,9 +83,10 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
         <p className={s.line}>{say("p.onlyCase")}</p>
         <a className={`${b.btn} ${b.secondary}`}
           href={portalHash(p.token)}>{say("p.inv.back")}</a>
-      </div>
-      <section className={s.section} aria-label={say("p.inv.quoted")}>
-        <h2>{say("p.inv.quoted")}</h2>
+      </Card>
+      <Card as="section" informational className={s.section}
+        ariaLabel={say("p.inv.quoted")}>
+        <SectionHeader title={say("p.inv.quoted")} />
         {m.accepted === null ? <p className={s.meta}>{say("p.inv.locked")}
         </p> : (
           <dl className={s.kv}>
@@ -104,9 +106,10 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
             )}
           </dl>
         )}
-      </section>
-      <section className={s.section} aria-label={say("p.inv.shown")}>
-        <h2>{say("p.inv.shown")}</h2>
+      </Card>
+      <Card as="section" informational className={s.section}
+        ariaLabel={say("p.inv.shown")}>
+        <SectionHeader title={say("p.inv.shown")} />
         {invoices.length === 0 && <p className={s.meta}>
           {say("p.inv.none")}</p>}
         <ul className={s.list}>
@@ -134,10 +137,11 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
             )}
           </div>
         )}
-      </section>
+      </Card>
       {!c.closed && (
-        <section className={s.section} aria-label={say("p.inv.title")}>
-          <h2>{say("p.inv.title")}</h2>
+        <Card as="section" className={s.section}
+          ariaLabel={say("p.inv.title")}>
+          <SectionHeader title={say("p.inv.title")} />
           {!m.invoiceReady ? <p className={s.meta}>{say("p.inv.locked")}
           </p> : invoices.some((q) => q.decision === null) ? (
             <p className={s.meta} role="status">{say("p.inv.waiting")}</p>
@@ -187,9 +191,11 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
               </span>
             </div>
           )}
-        </section>
+        </Card>
       )}
-      <p className={s.note}>{data.pro.note}</p>
+      <Card informational pad="sm">
+        <p className={s.meta}>{data.pro.note}</p>
+      </Card>
     </>
   );
 }

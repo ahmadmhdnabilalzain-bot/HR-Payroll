@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
-import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Guard, SubNav } from "./Bits";
@@ -26,27 +26,31 @@ function Week() {
     setText("");
   };
   return (
-    <section className={h.group} aria-labelledby="pt-week">
-      <h2 id="pt-week" className={h.section}>{say("weekTitle")}</h2>
-      <p className={h.quiet}>{say("weekLede")}</p>
-      <p className={s.line} data-week="">
-        {pt.fullTimeHours === null ? say("weekNone")
-          : say("weekNow", { hours: pt.fullTimeHours })}</p>
-      <label className={h.field}>
-        <span>{say("weekLabel")}</span>
-        <input inputMode="decimal" value={text} disabled={!o.may}
-          onChange={(e) => setText(e.target.value)} />
-        {bad && <small role="alert">{say("weekBad")}</small>}
-      </label>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={!o.may} onClick={save}>{say("weekSave")}</button>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          disabled={!o.may || pt.fullTimeHours === null}
-          onClick={() => o.run({ op: "week", hours: null },
-            "weekCleared")}>{say("weekClear")}</button>
+    <Card as="section" labelledBy="pt-week" pad="md">
+      <SectionHeader level={2} id="pt-week" title={say("weekTitle")} />
+      <div className={s.shown}>
+        <p className={s.quiet}>{say("weekLede")}</p>
+        <p className={s.line} data-week="">
+          {pt.fullTimeHours === null ? say("weekNone")
+            : say("weekNow", { hours: pt.fullTimeHours })}</p>
+        <div className={s.form}>
+          <label className={s.field}>
+            <span>{say("weekLabel")}</span>
+            <input inputMode="decimal" value={text} disabled={!o.may}
+              onChange={(e) => setText(e.target.value)} />
+            {bad && <small role="alert">{say("weekBad")}</small>}
+          </label>
+        </div>
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            disabled={!o.may} onClick={save}>{say("weekSave")}</button>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            disabled={!o.may || pt.fullTimeHours === null}
+            onClick={() => o.run({ op: "week", hours: null },
+              "weekCleared")}>{say("weekClear")}</button>
+        </div>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -60,10 +64,14 @@ export function PartTimePage() {
         <PageHead title={say("ptTitle")} lede={say("ptLede")} />
         <SubNav here="hours" />
         <Week />
-        {emps.length === 0 ? <p className={h.quiet}>{say("noPeople")}</p>
-          : (
-            <div className={h.tableWrap}>
-              <table className={h.table} data-people="">
+        {emps.length === 0 ? (
+          <Card pad="md" informational>
+            <p className={s.quiet}>{say("noPeople")}</p>
+          </Card>
+        ) : (
+          <Card container pad="none">
+            <div className={s.tableWrap}>
+              <table className={s.table} data-people="">
                 <caption className="visually-hidden">{say("ptTitle")}
                 </caption>
                 <thead><tr>
@@ -93,7 +101,9 @@ export function PartTimePage() {
                   })}
                 </tbody>
               </table>
-            </div>)}
+            </div>
+          </Card>
+        )}
       </div>
     </Guard>
   );

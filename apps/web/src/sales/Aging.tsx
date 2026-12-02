@@ -42,7 +42,7 @@ export function Aging(p: { sal: Sales }) {
       today, say);
   };
   return (
-    <ReportPage id="sales-aging-title" title={say("ag.title")}
+    <ReportPage framed id="sales-aging-title" title={say("ag.title")}
       period={say("st.asOf", { day: sal.day(today) })}
       figure={{ label: say("ag.figure"), value: <Money
         value={fils(BigInt(tot.total))} size="hero" tween={false} />,

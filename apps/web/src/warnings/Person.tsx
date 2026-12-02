@@ -4,8 +4,10 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Card, StatusChip } from "../ui/kit";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { TONE } from "./CasePage";
+import { KIT_TONE } from "./chip";
 import { rungWord, ruleWord } from "./letter";
 import { groundKey } from "./SickRaise";
 import { sickT } from "./sickWords";
@@ -30,7 +32,9 @@ export function PersonWarnings(p: { employeeId: string }) {
     return (
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={t("warnings.myTitle")} />
-        <p className={s.note} role="status">{t("warnings.outside")}</p>
+        <Card informational pad="md">
+          <p className={s.notice} role="status">{t("warnings.outside")}</p>
+        </Card>
         <p className={s.muted}>{t("shell.outsideHelp")}</p>
         <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
           {t("shell.outsideBack")}</a></p>
@@ -50,9 +54,10 @@ export function PersonWarnings(p: { employeeId: string }) {
         <div data-testid="warn-person-none">
           <Empty compact title={t("warnings.personNone")} /></div>
       ) : (
-        <ul className={s.list} data-testid="warn-person-list">
+        <Card container pad="none">
+        <ul className={s.cardList} data-testid="warn-person-list">
           {rows.map((k) => (
-            <li key={k.id} className={s.line}>
+            <li key={k.id} className={s.cardRow}>
               <a href={hrefOf("warnings", k.id)}>{k.reference}</a>
               <span className={s.lineEnd}>
                 {`${k.sick === undefined
@@ -60,10 +65,11 @@ export function PersonWarnings(p: { employeeId: string }) {
                   : sickT(lang)("listLine", { ground: sickT(lang)(
                     groundKey(k.sick.ground)) })} · ${
                   formatDate(k.bookedOn, lang)}`}</span>
-              <StatusPill tone={TONE[k.status]}>
-                {t(STATUS_KEY[k.status])}</StatusPill>
+              <StatusChip tone={KIT_TONE[TONE[k.status]]}>
+                {t(STATUS_KEY[k.status])}</StatusChip>
             </li>))}
-        </ul>)}
+        </ul>
+        </Card>)}
       {hrView && <p className={s.muted}>
         <a href={hrefOf("absence", "person", p.employeeId)}>
           {t("warnings.openAbsence")}</a></p>}

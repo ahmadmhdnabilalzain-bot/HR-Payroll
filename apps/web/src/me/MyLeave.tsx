@@ -10,6 +10,8 @@ import { OtherRequests } from "../home/OtherRequests";
 import { RequestList } from "../home/RequestList";
 import s from "../home/Self.module.css";
 import { Footnote } from "../components/explain";
+import { Card, SectionHeader } from "../ui/kit";
+import m from "./mine.module.css";
 
 /** E03: the viewer's annual leave left, Request leave, and their leave. */
 export function MyLeave() {
@@ -24,16 +26,21 @@ export function MyLeave() {
   return (
     <div className={s.page}>
       <PageHead title={t("me.leaveTitle")} lede={t("me.leaveLede")} />
-      <section className={s.card} aria-labelledby="me-leave-left">
-        <h2 id="me-leave-left" className={s.label}>{t("home.leaveLeft")}</h2>
-        <p className={s.big}>
-          {balance === null ? t("timeoff.notJoined")
-            : t("timeoff.annualLeft",
-              dayCountVars(balance.availableDays, lang))}
-        </p>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
-      </section>
+      <Card as="section" labelledBy="me-leave-left" pad="md" container>
+        <div className={m.stack}>
+          <SectionHeader level={2} id="me-leave-left"
+            title={t("home.leaveLeft")} />
+          <p className={m.figure}>
+            {balance === null ? t("timeoff.notJoined")
+              : t("timeoff.annualLeft",
+                dayCountVars(balance.availableDays, lang))}
+          </p>
+          <div className={m.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
+          </div>
+        </div>
+      </Card>
       <RequestSheet open={asking} onClose={() => setAsking(false)}
         onSent={() => undefined} from={[20, 21]} />
       <RequestList title={t("me.upcoming")} rows={mine}

@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useLedger } from "../ledger/sources";
 import { accountLines } from "../ledger/derive";
 import { Money } from "../ui/Money";
+import { StatTile, StatusChip } from "../ui/kit";
 import { ReportPage, type Cell } from "../ui/templates";
 import { Method, Tabs } from "./Bits";
 import { placeAvgExplanation, placeQtyExplanation,
@@ -56,15 +57,15 @@ export function ValuationPage(p: { st: Stock }) {
         <div className={s.metaBox}>
           <Tabs at="valuation" say={say} />
           <Method say={say} />
-          <div className={s.bridge} role="group"
+          <div className={s.bridgeGrid} role="group"
             aria-label={say("val.bridge")}>
             {bridge.map(([label, n]) => (
-              <div key={label}><span>{label}</span>
-                <Money value={fils(BigInt(n))} size="sm" tween={false} />
-              </div>))}
-            <span className={s.muted}>{say(tie.agrees ? "val.agrees"
-              : "val.differs")}</span>
+              <StatTile key={label} flat label={label} value={
+                <Money value={fils(BigInt(n))} size="sm" tween={false} />} />
+            ))}
           </div>
+          <StatusChip tone={tie.agrees ? "positive" : "attention"}>
+            {say(tie.agrees ? "val.agrees" : "val.differs")}</StatusChip>
         </div>)}
       columns={[{ label: say("val.item") }, { label: say("rep.loc") },
         { label: say("val.unit") },

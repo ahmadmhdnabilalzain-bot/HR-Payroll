@@ -3,6 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { EXPENSE_ACCOUNTS, TAX_CODE_NAMES } from "../payables/chart";
 import { newKey } from "../payables/util";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, plainAmt, Tabs, tryAmt } from
   "./Bits";
@@ -143,10 +144,11 @@ function Form(p: { pur: Pur; base: Order | undefined;
       <Tabs at="orders" say={say} />
       {crumb(pur, "po.back", ["orders"])}
       <p className={s.muted}>{say("po.form.intro")}</p>
-      {p.fromWord !== null && <p className={s.note}>{p.fromWord === "gone"
-        ? say("po.form.fromGone") : p.fromWord}</p>}
-      <form className={s.form} onSubmit={(e) => { e.preventDefault();
-        save(); }}>
+      {p.fromWord !== null && <Card variant="tinted" tone="info">
+        <p>{p.fromWord === "gone" ? say("po.form.fromGone")
+          : p.fromWord}</p></Card>}
+      <Card container><form className={s.form} onSubmit={(e) => {
+        e.preventDefault(); save(); }}>
         <div className={s.grid2}>
           <label className={s.field}>{say("po.supplier")}
             <select value={f.supplierId} disabled={lockSup}
@@ -167,11 +169,11 @@ function Form(p: { pur: Pur; base: Order | undefined;
         {lockSup ? <p className={s.muted}>{say("po.form.lockedSupplier")}</p>
           : <p className={s.muted}><a href={hrefOf("payables", "suppliers",
             "new")}>{say("po.form.addSupplier")}</a></p>}
-        <h2 className={s.h2}>{say("po.form.lines")}</h2>
+        <SectionHeader title={say("po.form.lines")} />
         {lines.map((l, i) => {
           const min = floor[l.id] ?? 0;
           return (
-            <div key={l.key} className={s.lineBox}>
+            <Card key={l.key} variant="flat" container>
               <div className={s.lineGrid}>
                 <label className={s.field}>{say("po.form.desc",
                   { n: i + 1 })}
@@ -214,13 +216,14 @@ function Form(p: { pur: Pur; base: Order | undefined;
                     onClick={() => setLines(lines.filter((x) =>
                       x.key !== l.key))}>{say("po.form.removeLine")}</button>
                 </div>)}
-            </div>);
+            </Card>);
         })}
         {lines.length < MAX_LINES && <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setLines([...lines, blank()])}>
             {say("po.form.addLine")}</button></div>}
-        <h2 className={s.h2}>{say("po.terms")}</h2>
+        <Card as="section" labelledBy="pof-terms" container>
+        <SectionHeader id="pof-terms" title={say("po.terms")} />
         <div className={s.grid2}>
           <label className={s.field}>{say("po.form.payDays")}
             <input value={f.payDays} inputMode="numeric" dir="ltr"
@@ -236,11 +239,13 @@ function Form(p: { pur: Pur; base: Order | undefined;
             <textarea value={f.notes} onChange={(e) =>
               setF({ ...f, notes: e.target.value })} /></label>
         </div>
-        {totals !== null && <ul className={s.where}>
+        </Card>
+        {totals !== null && <Card variant="flat" informational>
+        <ul className={s.where}>
           <li><strong>{say("po.net")}</strong><Amt n={totals.net} /></li>
           <li><strong>{say("po.vat")}</strong><Amt n={totals.vat} /></li>
           <li><strong>{say("po.gross")}</strong><Amt n={totals.gross} /></li>
-        </ul>}
+        </ul></Card>}
         <p className={s.muted}>{say("po.totalsNote")}</p>
         {problems.length > 0 && <ul className={s.error} role="alert">
           {problems.map(([k, v], i) => <li key={i}>{say(k, v)}</li>)}</ul>}
@@ -251,7 +256,7 @@ function Form(p: { pur: Pur; base: Order | undefined;
             ? hrefOf("purchase", "orders")
             : hrefOf("purchase", "orders", base.id)}>{say("cancel")}</a>
         </div>
-      </form>
+      </form></Card>
     </Page>
   );
 }

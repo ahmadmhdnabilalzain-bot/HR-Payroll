@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Explainable, type Explanation } from "../components/explain";
+import { Card, SectionHeader } from "../ui/kit";
 import { deskHref, span } from "./bits";
 import { pct } from "./report-data";
 import { why, type Why } from "./report-explain";
@@ -70,8 +71,8 @@ export function TicketLink(p: { desk: Desk; id: string }) {
 export function Grid(p: { title: string; head: string[];
   rows: ReactNode[][] }) {
   return (
-    <section aria-label={p.title} className={s.block}>
-      <h2 className={h.h2}>{p.title}</h2>
+    <Card as="section" ariaLabel={p.title} pad="md">
+      <SectionHeader level={2} title={p.title} />
       <div className={h.scroll} role="region" tabIndex={0}
         aria-label={p.title}>
         <table className={h.table}>
@@ -84,6 +85,6 @@ export function Grid(p: { title: string; head: string[];
             ))}</tr>))}</tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }

@@ -8,15 +8,15 @@ import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { StatusPill } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
 import t from "../ui/templates/templates.module.css";
 import { useFleetActions, useWorld } from "./actions";
 import { blankSheet, ChecklistForm, ChecklistView } from "./Checklist";
 import { carCosts } from "./costs";
 import { historyOfCar, vehicleById } from "./model";
 import { Slot, SLOT } from "./Slot";
-import { dayWord, kmText, momentWord } from "./words";
-import s from "../asks/asks.module.css";
+import { dayWord, KIT, kmText, momentWord } from "./words";
+import s from "./Fleet.module.css";
 
 const amountOf = (text: string): Fils | null => {
   try { return parseAmountInput(text); } catch { return null; }
@@ -47,9 +47,10 @@ export function VehicleActions(p: { id: string }) {
         <div className={s.factRow}><dt>{tr("swFleetIt.vaPlate")}</dt>
           <dd>{data.fleet.plateText(v.plate)}</dd></div>
         <div className={s.factRow}><dt>{tr("swFleetIt.vaStatus")}</dt>
-          <dd><StatusPill tone={
+          <dd><StatusChip tone={KIT[
           v.status === "in-service" ? "ok" : v.status === "workshop"
-            ? "warn" : "done"}>{data.fleet.statusText[v.status]}</StatusPill>
+            ? "warn" : "done"]}>{data.fleet.statusText[v.status]}
+          </StatusChip>
           {" "}{tr("swFleetIt.vaSince", {
             date: dayWord(v.statusSince) })}</dd></div>
         <div className={s.factRow}><dt>{tr("swFleetIt.vaHeldBy")}</dt>
@@ -93,7 +94,7 @@ export function VehicleActions(p: { id: string }) {
       {h !== null && !office && h.employeeId === personFor(data,
         state.role) && <HandIn id={v.id} />}
       <h2 className={s.sectionTitle}>{tr("swFleetIt.vaWhoHeldH")}</h2>
-      <table className={s.table}>
+      <div className={s.scroll}><table className={s.table}>
         <thead><tr><th>{tr("swFleetIt.vaColPerson")}</th>
           <th>{tr("swFleetIt.vaColFrom")}</th>
           <th>{tr("swFleetIt.vaColTo")}</th>
@@ -106,7 +107,7 @@ export function VehicleActions(p: { id: string }) {
                 : momentWord(a.to)}</td>
               <td>{data.fleet.useText[a.use]}</td></tr>))}
         </tbody>
-      </table>
+      </table></div>
       {(office ? hist : hist.filter((a) => h?.id === a.id)).slice(0, 2)
         .map((a) => (
           <div key={a.id} className={s.split}>

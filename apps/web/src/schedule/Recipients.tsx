@@ -2,6 +2,7 @@ import type { Ctx } from "./rules";
 import { ROLE_RECIPIENTS, type Recipient } from "./model";
 import { useFmt } from "./bits";
 import { useDemo } from "../demo/state";
+import { Card } from "../ui/kit";
 import s from "./schedule.module.css";
 
 const same = (a: Recipient, b: Recipient): boolean => a.kind === b.kind &&
@@ -32,20 +33,24 @@ export function Recipients(p: { ctx: Ctx; value: readonly Recipient[];
   return (
     <>
       {office && (
-        <fieldset className={s.card}>
-          <legend>{f.say("f.roles")}</legend>
+        <Card as="section">
+          <fieldset className={s.reset}>
+            <legend className={s.legend}>{f.say("f.roles")}</legend>
+            <div className={s.checks}>
+              {ROLE_RECIPIENTS.map((role) => box({ kind: "role", role },
+                f.role(role), `r-${role}`))}
+            </div>
+          </fieldset>
+        </Card>)}
+      <Card as="section">
+        <fieldset className={s.reset}>
+          <legend className={s.legend}>{f.say("f.people")}</legend>
           <div className={s.checks}>
-            {ROLE_RECIPIENTS.map((role) => box({ kind: "role", role },
-              f.role(role), `r-${role}`))}
+            {people.map((x) => box({ kind: "person", id: x.id },
+              x.name[f.lang], x.id))}
           </div>
-        </fieldset>)}
-      <fieldset className={s.card}>
-        <legend>{f.say("f.people")}</legend>
-        <div className={s.checks}>
-          {people.map((x) => box({ kind: "person", id: x.id },
-            x.name[f.lang], x.id))}
-        </div>
-      </fieldset>
+        </fieldset>
+      </Card>
     </>
   );
 }

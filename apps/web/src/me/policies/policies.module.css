@@ -1,4 +1,7 @@
-/* Ask about a policy: only what the shared styles do not give. */
+/*
+ * The policies pages and the walkthrough: only what the kit and the
+ * shared styles do not give. The kit Card carries the surface.
+ */
 .ask {
   display: flex;
   flex-wrap: wrap;
@@ -22,10 +25,9 @@
 
 .quote {
   margin: 0;
-  padding: var(--space-4);
-  border: var(--hw, 1px) solid var(--color-border);
-  background: var(--color-surface);
-  border-radius: var(--radius-control);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-accent-line);
+  font-size: var(--text-md);
   line-height: 1.55;
 }
 
@@ -34,7 +36,7 @@
   align-items: center;
   min-block-size: 44px;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-underline-offset: 3px;
 }
 
@@ -75,24 +77,14 @@
 }
 
 .section {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   scroll-margin-block-start: calc(var(--space-6) * 2);
+  border-radius: var(--radius-card);
   outline: 2px solid transparent;
   transition: outline-color var(--dur-base, 200ms) var(--ease-out);
 }
 
 .section[data-cited="true"] {
-  outline-color: var(--color-text);
-}
-
-.section h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
+  outline-color: var(--color-accent);
 }
 
 .section p {
@@ -118,8 +110,6 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-3);
 }
 
 .row {
@@ -128,9 +118,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .row a {

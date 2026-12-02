@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { CHAIN_IDS, isChainId } from "../payrun/flow/chain";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Amt, AmountInput, tryAmt } from "./bits";
 import { whyNotPolicy, type LoanPolicy } from "./model";
 import { useLoan } from "./useLoan";
-import s from "../otherpay/otherpay.module.css";
+import s from "./loanask.module.css";
 
 const fmt = (n: number): string => n === 0 ? "0"
   : (n / 100).toFixed(2).replace(/\.00$/, "");
@@ -33,8 +34,8 @@ export function LoanPolicyPanel() {
   const bad = next === null ? "bad-amount" : whyNotPolicy(next);
   const last = o.state.loanAsk.log.at(-1);
   return (
-    <section aria-labelledby="lr-pol">
-      <h2 id="lr-pol" className={s.h2}>{say("pol.title")}</h2>
+    <Card as="section" labelledBy="lr-pol" container pad="md">
+      <SectionHeader level={2} id="lr-pol" title={say("pol.title")} />
       <p className={s.muted}>{say("pol.sub")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -59,7 +60,7 @@ export function LoanPolicyPanel() {
         <label className={s.field}>{say("pol.months")}
           <input inputMode="numeric" value={months} readOnly={!gm}
             onChange={(e) => setMonths(e.target.value)} /></label>
-        <label className={s.field}>
+        <label className={s.check}>
           <span><input type="checkbox" checked={loan} disabled={!gm}
             onChange={(e) => setLoan(e.target.checked)} />{" "}
           {say("pol.loan")}</span></label>
@@ -73,6 +74,6 @@ export function LoanPolicyPanel() {
         {last !== undefined && <p className={s.muted}>{say("pol.log",
           { name: o.who(last.by), date: o.day(last.on) })}</p>}
       </form>
-    </section>
+    </Card>
   );
 }

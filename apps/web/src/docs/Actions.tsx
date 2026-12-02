@@ -9,6 +9,7 @@ import { mayReplace, mayShare, recipients } from "./access";
 import { longDate } from "./facts";
 import type { DocRecord, Viewer } from "./types";
 import s from "./docs.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 
 /** Replace with a new version (demo: the file is not kept, only its
  * name and size, like the Files screen). Undo takes it back. */
@@ -41,8 +42,10 @@ export function Replace(p: { doc: DocRecord; viewer: Viewer }) {
     setError("");
   };
   return (
-    <section className={s.card} aria-label={t("swProMeDocs.docActReplaceBtn")}>
-      <h2>{t("swProMeDocs.docActNewVersionTitle")}</h2>
+    <Card as="section" ariaLabel={t("swProMeDocs.docActReplaceBtn")}
+        container>
+      <SectionHeader level={2}
+        title={t("swProMeDocs.docActNewVersionTitle")} />
       {!open ? (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => setOpen(true)}>
@@ -76,7 +79,7 @@ export function Replace(p: { doc: DocRecord; viewer: Viewer }) {
           <p className={s.muted}>{t("swProMeDocs.docActDemo")}</p>
         </form>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -116,8 +119,10 @@ export function Share(p: { doc: DocRecord; viewer: Viewer }) {
     setTo("");
   };
   return (
-    <section className={s.card} aria-label={t("swProMeDocs.docActShareAria")}>
-      <h2>{t("swProMeDocs.docActShareTitle")}</h2>
+    <Card as="section" ariaLabel={t("swProMeDocs.docActShareAria")}
+        container>
+      <SectionHeader level={2}
+        title={t("swProMeDocs.docActShareTitle")} />
       <div className={s.field}>
         <label htmlFor="doc-to">{t("swProMeDocs.docActColleague")}</label>
         <select id="doc-to" value={to}
@@ -134,6 +139,6 @@ export function Share(p: { doc: DocRecord; viewer: Viewer }) {
         disabled={to === ""} onClick={send}>
         {t("swProMeDocs.docActSendBtn")}</button>
       <p className={s.muted}>{t("swProMeDocs.docActShareNote")}</p>
-    </section>
+    </Card>
   );
 }

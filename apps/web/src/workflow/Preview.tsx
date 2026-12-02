@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
+import { Card, SectionHeader } from "../ui/kit";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { directoryOf } from "./asks-hook";
 import { ruleLines, skipText, whoText } from "./describe";
@@ -34,8 +35,8 @@ export function Preview(p: { type: string; steps: StepDef[] }) {
     req, o.today, directoryOf(o.data, o.lang));
   const skipped = r.route.steps.filter((s) => s.skipped !== null);
   return (
-    <section className={w.group} aria-labelledby="wf-prev">
-      <h2 id="wf-prev" className={w.section}>{say("prev.title")}</h2>
+    <Card as="section" labelledBy="wf-prev" pad="md" className={w.block}>
+      <SectionHeader level={2} id="wf-prev" title={say("prev.title")} />
       <div className={w.pair}>
         <label className={w.field}><span>{say("prev.who")}</span>
           <select value={who} onChange={(e) => { setWho(e.target.value);
@@ -75,7 +76,7 @@ export function Preview(p: { type: string; steps: StepDef[] }) {
           <ul className={w.rule}>
             {ruleLines(p.steps, words).map((l) => <li key={l}>{l}</li>)}
           </ul>)}
-    </section>
+    </Card>
   );
 }
 

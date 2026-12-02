@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
 import { CellView, ReportPage, type Cell, Empty } from "../ui/templates";
-import { Amt, Method, Tabs } from "./Bits";
+import { Amt, Block, Method, Note, Tabs } from "./Bits";
 import { pdfSections, reportOf } from "./report";
 import type { Assets } from "./useAssets";
 import s from "./assets.module.css";
@@ -14,8 +14,8 @@ function Grid(p: { title: string; columns: string[]; rows: Cell[][];
   const cell = (c: Cell, j: number) => (
     <CellView c={c} money={isMoney(j)} />);
   return (
-    <>
-      <h2 className={s.h2}>{p.title}</h2>
+    <Block title={p.title} container={p.href !== undefined}
+      informational={p.href === undefined}>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr>{p.columns.map((c, j) => (
@@ -36,7 +36,7 @@ function Grid(p: { title: string; columns: string[]; rows: Cell[][];
                 {cell(c, j)}</td>))}</tr></tfoot>)}
         </table>
       </div>
-    </>
+    </Block>
   );
 }
 
@@ -58,20 +58,22 @@ export function AssetReport(p: { a: Assets }) {
         rows={m.main.rows} total={m.main.total} explain={m.explain}
         note={say("rep.note")} csvName={`asset-register-${a.today}.csv`}
         pdf={{ sections: pdfSections(m, say), landscape: true }}
-        meta={<Tabs at="report" say={say} />} />
+        meta={<Tabs at="report" say={say} />} framed />
       <div className={s.wrap}>
         <Method say={say} />
-        {m.unrun.months > 0 && <p className={s.note}>
+        {m.unrun.months > 0 && <Note linked>
           {say("rep.unrun", { n: m.unrun.months })}{" "}
           <Amt n={m.unrun.amount} />{" "}
-          <a href={hrefOf("assets", "run")}>{say("tab.run")}</a></p>}
+          <a href={hrefOf("assets", "run")}>{say("tab.run")}</a></Note>}
         <Grid title={say("rep.byAsset")} columns={m.assets.columns}
           rows={m.assets.rows} total={m.assets.total} from={3} to={6}
           href={(r) => hrefOf("assets", ids[r]!)} />
         <Grid title={say("rep.disposals")} columns={m.disposals.columns}
           rows={m.disposals.rows} from={3} />
         {m.disposals.rows.length === 0 && (
-          <Empty compact title={say("rep.noDisposals")} />)}
+          <div className={s.flatEmpty}>
+            <Empty compact title={say("rep.noDisposals")} />
+          </div>)}
         <Grid title={say("rep.agree")} columns={m.agree.columns}
           rows={m.agree.rows} total={m.agree.total} from={1} />
         <p className={s.muted}>{say("rep.agreeNote")}</p>

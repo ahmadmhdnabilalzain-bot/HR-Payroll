@@ -1,4 +1,49 @@
-/* The messaging channel: what the ledger css leaves out. */
+/* The messaging channel (Visual v2): the page column, the card body,
+ * forms, lists, a table that scrolls in its own region, the phone
+ * preview and the choices. Tokens only, logical properties. */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-8);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-inline-size: 72ch;
+}
+
+.alert {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.legend {
+  padding: 0;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
 
 .fieldset {
   display: grid;
@@ -31,14 +76,122 @@
   min-inline-size: 0;
 }
 
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.field label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.input,
+.select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
 .row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 260px));
   gap: var(--space-4);
 }
 
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .scroll {
+  min-inline-size: 0;
   overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: top;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm);
+}
+
+.person {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  min-inline-size: 0;
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.itemMain {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: baseline;
+  margin: 0;
+}
+
+.sums dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sums dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
 .phone {
@@ -93,10 +246,4 @@
 .drawerBody {
   display: grid;
   gap: var(--space-3);
-}
-
-@media (max-width: 600px) {
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

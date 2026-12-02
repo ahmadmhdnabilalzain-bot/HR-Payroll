@@ -5,7 +5,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
-import { Guide, PageHead, StatusPill } from "../ui/templates";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
+import { PageHead } from "../ui/templates";
 import { buildDraft } from "./calc";
 import { draftExplain } from "./explain";
 import type { InvoiceDraftHandoff } from "./handoff";
@@ -18,8 +19,8 @@ import s from "./billing.module.css";
 
 const F = (n: number) => fils(BigInt(n));
 
-const TONE = { draft: "warn", "handed-over": "done",
-  withdrawn: "neutral" } as const;
+const TONE: Record<InvoiceDraftHandoff["status"], KitTone> = {
+  draft: "attention", "handed-over": "positive", withdrawn: "neutral" };
 const WORD = { draft: "billing.statusDraft",
   "handed-over": "billing.statusHanded",
   withdrawn: "billing.statusWithdrawn" } as const;
@@ -36,13 +37,14 @@ function DraftRecord(p: { d: InvoiceDraftHandoff; onSaid(m: string): void }) {
   const c = { t, name, project: nm.project, period: d.period,
     signedOnly: d.signedOffOnly };
   return (
-    <li className={s.record} data-draft={d.id} data-status={d.status}>
+    <li data-draft={d.id} data-status={d.status}>
+      <Card variant="flat" pad="md" container className={s.recordCard}>
       <div className={s.recordHead}>
         <span className={s.who}>{d.id}
           <span className={s.sub}>{nm.client}, {nm.project},
             {" "}{d.period}</span></span>
-        <StatusPill tone={TONE[d.status]}>{t(WORD[d.status])}
-        </StatusPill>
+        <StatusChip tone={TONE[d.status]}>{t(WORD[d.status])}
+        </StatusChip>
       </div>
       <ul className={s.lines} aria-label={t("billing.linesFor",
         { id: d.id })}>
@@ -89,6 +91,7 @@ function DraftRecord(p: { d: InvoiceDraftHandoff; onSaid(m: string): void }) {
               p.onSaid(t("billing.withdrawnDone", { id: d.id }));
             }}>{t("billing.withdraw")}</button>
         </div>)}
+      </Card>
     </li>
   );
 }
@@ -118,9 +121,10 @@ export function Drafts(p: { period: string }) {
       {!mayDraft(state) && <p className={s.quiet}>
         {t("billing.readOnly")}</p>}
       {seesAll(state.role) && mayDraft(state) && (
-        <section className={s.block} aria-labelledby="bill-ready">
-          <h2 id="bill-ready" className={s.title}>
-            {t("billing.readyTitle")} ({ready.length})</h2>
+        <Card as="section" labelledBy="bill-ready" container
+          className={s.block}>
+          <SectionHeader level={2} id="bill-ready"
+            title={t("billing.readyTitle")} count={`(${ready.length})`} />
           {ready.length === 0 ? <p className={s.quiet}>
             {t("billing.readyNone")}</p> : (
             <ul className={s.list}>
@@ -143,22 +147,32 @@ export function Drafts(p: { period: string }) {
               ))}
             </ul>
           )}
-        </section>)}
-      <section className={s.block} aria-labelledby="bill-recs">
-        <h2 id="bill-recs" className={s.title}>
-          {t("billing.draftsListTitle")} ({state.billDrafts.length})</h2>
+        </Card>)}
+      <Card as="section" labelledBy="bill-recs" container
+        className={s.block}>
+        <SectionHeader level={2} id="bill-recs"
+          title={t("billing.draftsListTitle")}
+          count={`(${state.billDrafts.length})`} />
         {state.billDrafts.length === 0 ? (
-          <Guide title={t("billing.draftsNone")}
-            why={t("billing.draftsNoneWhy")}
-            steps={[t("billing.draftsNoneS1"), t("billing.draftsNoneS2"),
-              t("billing.draftsNoneS3")]} />) : (
+          <Card as="section" labelledBy="bill-none" informational
+            variant="flat" pad="md">
+            <SectionHeader level={3} id="bill-none"
+              title={t("billing.draftsNone")} />
+            <p className={s.quiet}>{t("billing.draftsNoneWhy")}</p>
+            <h4 className={s.how}>{t("tpl.guideHow")}</h4>
+            <ol className={s.steps}>
+              <li>{t("billing.draftsNoneS1")}</li>
+              <li>{t("billing.draftsNoneS2")}</li>
+              <li>{t("billing.draftsNoneS3")}</li>
+            </ol>
+          </Card>) : (
           <ul className={s.stack}>
             {state.billDrafts.map((d) => (
               <DraftRecord key={d.id} d={d} onSaid={setSaid} />))}
           </ul>)}
         <p className={s.quiet}>{t("billing.taxNote")}</p>
         <p className={s.status} role="status">{said}</p>
-      </section>
+      </Card>
     </div>
   );
 }

@@ -22,6 +22,8 @@ import { useToast } from "../ui/Toast";
 import s from "./Side.module.css";
 import { waitingRows } from "./waiting";
 import { Avatar } from "../ui/Avatar";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { SignOffSheet } from "../ux/flow/SignOffSheet";
 
@@ -52,13 +54,10 @@ export function Approvals() {
     return () => cancelAnimationFrame(id);
   }, [asked]);
   return (
-    <section className={`${s.panel} ${s.decisions}`}
-      aria-labelledby="approvals-title">
-      <header className={s.head}>
-        <h2 id="approvals-title" className={s.title}>
-          {t("home.approvalsTitle")}
-        </h2>
-      </header>
+    <Card as="section" labelledBy="approvals-title" pad="md" container
+      className={`${s.panel} ${s.decisions}`}>
+      <SectionHeader id="approvals-title"
+        title={t("home.approvalsTitle")} />
       {list.length === 0 ? (
         <p className={s.empty}>{t("home.approvalsEmpty")}</p>
       ) : (
@@ -66,7 +65,7 @@ export function Approvals() {
           {list.map((a) => <ApprovalRow key={a.id} a={a} />)}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
 

@@ -50,6 +50,7 @@ export function TrialPage() {
         money(tb.totals.credit), "", ""]}
       note={say("t.note")}
       csvName="trial-balance-2026-10.csv"
+      framed
       rowHref={(r) => {
         const row = tb.rows[r];
         return row?.accountCode == null ? undefined

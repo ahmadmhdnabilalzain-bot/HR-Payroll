@@ -11,6 +11,7 @@ import { useRunDetail } from "../demo/useRunDetail";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
+import { Card as KitCard } from "../ui/kit/Card";
 import { showDecisions } from "./Approvals";
 import s from "./PeopleStrip.module.css";
 
@@ -93,8 +94,8 @@ function Card(p: { href: string; label: string; value: number;
   /** Said instead of a 0 when there is nothing to count. */
   none?: string | undefined }) {
   return (
-    <li>
-      <div className={s.card} data-card-box="">
+    <li data-card-box="">
+      <KitCard container pad="md" className={s.card}>
         <span className={s.head}>
           {p.none !== undefined && p.value === 0
             ? <span className={s.none}>{p.none}</span>
@@ -110,7 +111,7 @@ function Card(p: { href: string; label: string; value: number;
             {p.label}</a>
         </span>
         {p.children}
-      </div>
+      </KitCard>
     </li>
   );
 }

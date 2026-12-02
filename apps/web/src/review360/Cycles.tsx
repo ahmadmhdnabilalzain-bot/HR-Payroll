@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { mayRun } from "./access";
 import { OpenCycle } from "./OpenCycle";
@@ -25,6 +26,7 @@ export function Cycles() {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpening(true)}>{w.openCycle}</button>)
           : undefined} />
+      <Card container pad="none">
       <ul className={s.rows} aria-label={w.cycles}>
         {seen.map(({ c, subjects }) => {
           const got = subjects.reduce((n, v) => n + v.answers.length, 0);
@@ -46,6 +48,7 @@ export function Cycles() {
             </li>);
         })}
       </ul>
+      </Card>
       {seen.length === 0 && (<>
         <Empty compact title={w.none} why={w.cyclesWhy} />
         <p className={s.muted}>{w.cyclesHow}</p>

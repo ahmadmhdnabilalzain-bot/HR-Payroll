@@ -5,7 +5,8 @@ import { Explainable } from "../components/explain";
 import b from "../ui/button.module.css";
 import { Sheet } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { Amt, Page, StagePill, Tabs } from "./bits";
+import { Amt, Figures, Page, StagePill, Tabs } from "./bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { companyName, crmHref, forecastExplain } from "./pipe-util";
 import { moveCheck } from "./state";
 import type { Crm } from "./useCrm";
@@ -179,26 +180,28 @@ function Board(p: { crm: Crm; opps: CrmOpportunity[]; mover:
         const row = f.byStage.find((x) => x.stage === st.id);
         const name = crm.label(st.label);
         return (
-          <section key={st.id} className={s.col} role="group"
-            aria-label={say("pipe.stageGroup", { stage: name,
+          <Card key={st.id} as="section" pad="md"
+            ariaLabel={say("pipe.stageGroup", { stage: name,
               n: here.length })}>
-            <div className={s.colHead}>
-              <h2>{name}</h2>
-              <span>{say("pipe.colCount", { n: here.length })}</span>
-              <span>{say("pipe.chance", { n: st.probability })}</span>
-              <span>{say("pipe.colValue", { amt: "" })}
-                <Amt n={row?.value ?? 0} /></span>
-              {st.kind === "open" && (
-                <span>{say("pipe.colWeighted", { amt: "" })}
-                  <Explainable explanation={forecastExplain(crm, here,
-                    `crm-forecast:stage:${st.id}`, name)}>
-                    <Amt n={row?.weighted ?? 0} /></Explainable></span>)}
-            </div>
+            <SectionHeader level={2} title={name}
+              count={say("pipe.colCount", { n: here.length })}
+              sub={<span className={s.colFacts}>
+                <span>{say("pipe.chance", { n: st.probability })}</span>
+                <span>{say("pipe.colValue", { amt: "" })}
+                  <Amt n={row?.value ?? 0} /></span>
+                {st.kind === "open" && (
+                  <span>{say("pipe.colWeighted", { amt: "" })}
+                    <Explainable explanation={forecastExplain(crm, here,
+                      `crm-forecast:stage:${st.id}`, name)}>
+                      <Amt n={row?.weighted ?? 0} /></Explainable></span>)}
+              </span>} />
             {here.length === 0 && <p className={s.muted}>
               {say("pipe.colEmpty")}</p>}
             {here.map((o) => (
-              <article key={o.id} className={s.card}>
-                <a href={crmHref("opportunities", o.id)}>{o.name}</a>
+              <Card key={o.id} as="article" variant="flat" pad="sm"
+                className={s.oppCard}>
+                <a className={s.oppLink}
+                  href={crmHref("opportunities", o.id)}>{o.name}</a>
                 <span>{companyName(crm, o.companyId) === ""
                   ? say("pipe.noCompany") : say("pipe.company",
                     { name: companyName(crm, o.companyId) })}</span>
@@ -210,8 +213,8 @@ function Board(p: { crm: Crm; opps: CrmOpportunity[]; mover:
                 <span>{say("pipe.chance", { n: st.probability })}</span>
                 {crm.canWork && <MoveTo crm={crm} opp={o}
                   onMove={mover.request} />}
-              </article>))}
-          </section>);
+              </Card>))}
+          </Card>);
       })}
     </div>
   );
@@ -373,14 +376,15 @@ export function PipelineView(p: { crm: Crm; mode?: "board" | "list";
               {say("pipe.tabList")}</a></li>
           </ul>
         </nav>
-        <dl className={s.totals} aria-label={say("pipe.totals")}>
-          <div><dt>{say("pipe.openValue")}</dt>
-            <dd><Amt n={f.openValue} /></dd></div>
-          <div><dt>{say("pipe.weighted")}</dt>
-            <dd><Explainable explanation={forecastExplain(crm, openOpps,
-              "crm-forecast:board", say("pipe.ex.board"))}>
-              <Amt n={f.weighted} /></Explainable></dd></div>
-        </dl>
+        <div role="group" aria-label={say("pipe.totals")}>
+          <Figures items={[
+            { key: "open", label: say("pipe.openValue"),
+              value: <Amt n={f.openValue} /> },
+            { key: "weighted", label: say("pipe.weighted"),
+              value: <Explainable explanation={forecastExplain(crm,
+                openOpps, "crm-forecast:board", say("pipe.ex.board"))}>
+                <Amt n={f.weighted} /></Explainable> }]} />
+        </div>
         {mover.ui}
         {list ? <ListView crm={crm} opps={opps} mover={mover} />
           : <Board crm={crm} opps={opps} mover={mover} />}

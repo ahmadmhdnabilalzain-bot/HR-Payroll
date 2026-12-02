@@ -1,28 +1,13 @@
-/* The trend as a chart card: title row, chart, legend. */
+/* The trend as a chart card (a kit Card): title row, chart, legend. The
+ * grid is on the card's own attribute, which beats the Card's block. */
 .trend {
+  min-inline-size: 0;
+}
+
+.trend[data-variant] {
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  min-inline-size: 0;
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
-}
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-}
-
-.title {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: 500;
 }
 
 .figure {

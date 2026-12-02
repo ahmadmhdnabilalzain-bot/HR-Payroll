@@ -4,6 +4,8 @@ import { hrefOf, navigate } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import b from "../../ui/button.module.css";
+import { Card, IconChip, SectionHeader } from "../../ui/kit";
+import { ListChecks } from "../../ui/kit/icons";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -80,9 +82,11 @@ export function Scan() {
   return (
     <div className={a.page}>
       <PageHead title={say("sc.title")} lede={say("sc.lede")} />
-      <p className={a.how}><strong>{say("sc.limit")}</strong>{" "}
-        {say("sc.how")}{" "}
-        <a href={hrefOf("assist", "rules")}>{say("sc.rulesLink")}</a></p>
+      <Card container pad="md">
+        <p className={a.how}><strong>{say("sc.limit")}</strong>{" "}
+          {say("sc.how")}{" "}
+          <a href={hrefOf("assist", "rules")}>{say("sc.rulesLink")}</a></p>
+      </Card>
       <ScanInput text={text} onText={setText} onRead={doRead} note={note}
         onNote={setNote} onClear={() => {
           setText("");
@@ -91,33 +95,44 @@ export function Scan() {
           setForm(null);
         }} />
       {read !== null && form !== null && checked !== null && (
-        <section className={a.card} aria-labelledby="scan-review">
-          <h2 id="scan-review" className={a.h}>{say("sc.review")}</h2>
-          <p className={a.muted}>{say("sc.readOf",
-            { found: readCount(read.parsed) })}</p>
-          <ScanFields read={read.parsed} from={read.from} form={form}
-            kinds={data.more.expenseKinds} onChange={(k: FieldName, v) =>
-              setForm({ ...form, [k]: v })} />
-          {dup !== null && (
-            <div className={s.warn} role="alert">
-              <strong>{say("dup.title")}</strong>
-              <span>{say(`dup.${dup.level}` as ScanKey)}</span>
-              <a href={dup.href}>{say("dup.open")}</a>
-              {strong(dup) && (
-                <label>{say("dup.reason")}
-                  <input className={s.control} value={reason} dir="auto"
-                    onChange={(e) => setReason(e.target.value)} /></label>)}
-            </div>)}
-          {need.length > 0 && <p className={s.note} role="status">
-            {say("sc.needs", { what: need.join(lang === "ar" ? "، "
-              : ", ") })}</p>}
-          <p className={a.muted}>{say("sc.saveHelp")}</p>
-          <div className={a.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={checked.errors.length > 0 || mustReason}
-              onClick={save}>{say("sc.save")}</button>
+        <Card as="section" labelledBy="scan-review" container pad="md">
+          <div className={s.body}>
+            <SectionHeader id="scan-review" title={(
+              <span className={a.titleRow}>
+                <IconChip icon={ListChecks} size={28} />
+                {say("sc.review")}
+              </span>)} />
+            <p className={a.muted}>{say("sc.readOf",
+              { found: readCount(read.parsed) })}</p>
+            <ScanFields read={read.parsed} from={read.from} form={form}
+              kinds={data.more.expenseKinds} onChange={(k: FieldName, v) =>
+                setForm({ ...form, [k]: v })} />
+            {dup !== null && (
+              <div role="alert">
+                <Card variant="tinted" tone="attention" pad="md" container>
+                  <div className={`${s.body} ${s.dup}`}>
+                    <strong>{say("dup.title")}</strong>
+                    <span>{say(`dup.${dup.level}` as ScanKey)}</span>
+                    <a href={dup.href}>{say("dup.open")}</a>
+                    {strong(dup) && (
+                      <label>{say("dup.reason")}
+                        <input className={s.control} value={reason}
+                          dir="auto" onChange={(e) =>
+                            setReason(e.target.value)} /></label>)}
+                  </div>
+                </Card>
+              </div>)}
+            {need.length > 0 && <p className={s.note} role="status">
+              {say("sc.needs", { what: need.join(lang === "ar" ? "، "
+                : ", ") })}</p>}
+            <p className={a.muted}>{say("sc.saveHelp")}</p>
+            <div className={a.actions}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={checked.errors.length > 0 || mustReason}
+                onClick={save}>{say("sc.save")}</button>
+            </div>
           </div>
-        </section>)}
+        </Card>)}
     </div>
   );
 }

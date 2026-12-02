@@ -1,3 +1,4 @@
+import { Card, SectionHeader } from "../ui/kit";
 import { deskHref } from "./bits";
 import { BarRow, Fig, Grid, shareText, splitText, type Built }
   from "./report-bits";
@@ -43,12 +44,12 @@ export function buildBacklog(desk: Desk, f: Filter): Built {
         href={deskHref("tickets", "queue", l.key)}>{l.label}</a>,
       fig(l.key, l.label, l.ids, say("rep.c.open")),
       ...l.parts.map((p, i) => fig(l.key, l.label, p, say(BK[i]!)))])} />
-    <section aria-label={say("rep.bl.ages")} className={s.block}>
-      <h2 className={h.h2}>{say("rep.bl.ages")}</h2>
+    <Card as="section" ariaLabel={say("rep.bl.ages")} pad="md">
+      <SectionHeader level={2} title={say("rep.bl.ages")} />
       <ul className={s.bars}>{b.buckets.map((p, i) => (
         <BarRow key={BK[i]} label={say(BK[i]!)} n={p.length} max={max}
           fig={fig("age", say("rep.total"), p, say(BK[i]!))} />))}</ul>
-    </section>
+    </Card>
     <Grid title={flow.title} head={flow.columns} rows={days.map((d) => [
       d.day, fig(d.day, d.day, d.created, say("rep.c.created")),
       fig(d.day, d.day, d.resolved, say("rep.c.resolved"))])} />

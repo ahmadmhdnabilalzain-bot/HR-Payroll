@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { DownloadData } from "../ui/DownloadData";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { FilterList, PageHead } from "../ui/templates";
 import { useOptionalToast } from "../ui/Toast";
 import {
@@ -26,17 +27,23 @@ function Summary() {
   return (
     <div className={s.page}>
       <PageHead title={w("title")} lede={w("lede")} />
-      <p className={s.disclaimer} role="note">{DISCLAIMER[lang]}</p>
+      <Card variant="tinted" tone="info" informational pad="md"
+        className={s.disclaimer}>
+        <p role="note" className={s.note}>{DISCLAIMER[lang]}</p>
+      </Card>
       <p className={s.who}>{w("who")}</p>
-      <h2 className={s.h2}>{w("countsTitle")}</h2>
-      <ul className={s.counts}>
-        {STATUSES.map((st) => (
-          <li key={st} className={s.count} data-status={st}>
-            <span className={s.num}>{counts[st]}</span>
-            <span>{STATUS_LABEL[st][lang]}</span>
-          </li>
-        ))}
-      </ul>
+      <Card as="section" labelledBy="sr-counts" pad="md" informational
+        className={s.block}>
+        <SectionHeader level={2} id="sr-counts" title={w("countsTitle")} />
+        <ul className={s.counts}>
+          {STATUSES.map((st) => (
+            <li key={st} data-status={st}>
+              <StatTile flat label={STATUS_LABEL[st][lang]}
+                value={counts[st]} />
+            </li>
+          ))}
+        </ul>
+      </Card>
       <a className={`${b.btn} ${b.secondary} ${s.tap}`} href={listHref()}>
         {w("open")}
       </a>

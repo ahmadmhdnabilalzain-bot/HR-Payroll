@@ -6,13 +6,13 @@ import { PageHead } from "../ui/templates";
 import type { C } from "./c-use";
 import s from "./moves.module.css";
 
-/** The page frame of both screens. */
+/** The head of both screens; the blocks below sit in the page grid. */
 export function Page(p: { title: string; children: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <>
       <PageHead title={p.title} />
       {p.children}
-    </div>
+    </>
   );
 }
 

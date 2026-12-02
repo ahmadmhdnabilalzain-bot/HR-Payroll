@@ -6,30 +6,14 @@
   padding: 0;
   list-style: none;
 }
-.card {
-  display: grid;
-  gap: var(--space-1);
-  min-block-size: 44px;
-  padding: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-}
-@media (hover: hover) {
-  .card:hover {
-    border-color: var(--color-text);
-  }
-}
-.card:focus-visible {
-  border-color: var(--color-text);
-}
 .name {
+  display: block;
   font-size: 17px;
   font-weight: 600;
 }
 .q {
+  display: block;
+  margin-block-start: var(--space-1);
   font-size: 15px;
   color: var(--color-text-muted);
 }
@@ -52,10 +36,6 @@
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
-}
-.block {
-  display: grid;
-  gap: var(--space-2);
 }
 .bars {
   display: grid;
@@ -83,21 +63,8 @@
   text-decoration: underline;
 }
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
   margin: 0;
-  font-size: var(--text-sm);
-}
-.fact {
-  display: grid;
-  gap: var(--space-1);
-}
-.factNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-.how {
-  display: grid;
-  gap: var(--space-2);
 }

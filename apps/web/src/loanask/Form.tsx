@@ -9,6 +9,8 @@ import { requestState } from "../pay/derive";
 import { usePay } from "../pay/load";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { Gift } from "../ui/kit/icons";
 import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -17,7 +19,7 @@ import { limitExplain } from "./explain";
 import { isOpen, limitOf, whyNotRequest } from "./model";
 import { idOf } from "./state";
 import { useLoan } from "./useLoan";
-import s from "../otherpay/otherpay.module.css";
+import s from "./loanask.module.css";
 
 /**
  * Ask for a loan from the portal. The limit is worked out before the
@@ -76,12 +78,18 @@ export function LoanForm() {
     say("form.maxMonths", { n: policy.maxMonths })];
   return (
     <Page title={say("form.title")}>
-      <p className={s.honest}>{say("form.lede")}</p>
-      <section aria-labelledby="lr-lim">
-        <h2 id="lr-lim" className={s.h2}>{say("form.limits")}</h2>
-        <p>{accrued === null ? say("form.notAccrued", { why: why() }) : (
-          <>{say("form.accrued", { amount: "" })}
-            <Money value={fils(BigInt(accrued))} size="sm" /></>)}</p>
+      <Card informational pad="md">
+        <p className={s.lede}>{say("form.lede")}</p>
+      </Card>
+      <Card as="section" labelledBy="lr-lim" pad="md">
+        <SectionHeader level={2} id="lr-lim" title={say("form.limits")} />
+        {accrued === null ? (
+          <p className={s.body}>{say("form.notAccrued", { why: why() })}</p>
+        ) : (
+          <StatTile flat icon={Gift}
+            label={say("form.accrued", { amount: "" })}
+            value={<Money value={fils(BigInt(accrued))} size="md" />} />
+        )}
         <ul className={s.rows}>
           {lines.map((x) => <li key={x} className={s.row}>{mask(x)}</li>)}
         </ul>
@@ -90,28 +98,30 @@ export function LoanForm() {
             limit: lim.limit, basis: lim.basis, date: o.day(today),
             name: o.who(me), say })}>{say("form.explain")}</ExplainLink>
         </p>
-      </section>
-      <form className={s.form} noValidate onSubmit={(e) => {
-        e.preventDefault();
-        send();
-      }}>
-        <AmountInput label={say("form.amount")} value={amount}
-          onChange={setAmount} />
-        <label className={s.field}>{say("form.months")}
-          <input inputMode="numeric" value={months}
-            onChange={(e) => setMonths(e.target.value)} /></label>
-        <p className={s.muted}>{say("form.recoverFrom",
-          { month: formatMonth(nextRun, o.lang) })}</p>
-        <label className={s.field}>{say("form.reason")}
-          <textarea value={reason} maxLength={300}
-            onChange={(e) => setReason(e.target.value)} /></label>
-        {problem !== "" && <p className={s.error} role="alert">{problem}
-        </p>}
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}>
-            {say("form.send")}</button>
-        </div>
-      </form>
+      </Card>
+      <Card container pad="md">
+        <form className={s.form} noValidate onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}>
+          <AmountInput label={say("form.amount")} value={amount}
+            onChange={setAmount} />
+          <label className={s.field}>{say("form.months")}
+            <input inputMode="numeric" value={months}
+              onChange={(e) => setMonths(e.target.value)} /></label>
+          <p className={s.muted}>{say("form.recoverFrom",
+            { month: formatMonth(nextRun, o.lang) })}</p>
+          <label className={s.field}>{say("form.reason")}
+            <textarea value={reason} maxLength={300}
+              onChange={(e) => setReason(e.target.value)} /></label>
+          {problem !== "" && <p className={s.error} role="alert">{problem}
+          </p>}
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}>
+              {say("form.send")}</button>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }

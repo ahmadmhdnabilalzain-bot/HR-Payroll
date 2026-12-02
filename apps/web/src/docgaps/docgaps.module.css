@@ -1,4 +1,4 @@
-/* Missing documents (DOC-022): ink, paper and grey only. */
+/* Missing documents (DOC-022): kit cards hold the blocks; tokens only. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -15,17 +15,17 @@
 .block {
   display: grid;
   gap: var(--space-3);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
+  min-inline-size: 0;
 }
 
 .muted {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.notice {
+  margin: 0;
   font-size: var(--text-sm);
 }
 
@@ -58,15 +58,6 @@
   align-items: center;
 }
 
-.note {
-  margin: 0;
-  padding: var(--space-3);
-  border: var(--hw, 1px) solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-  font-size: var(--text-sm);
-}
-
 .list {
   display: grid;
   gap: var(--space-2);
@@ -82,25 +73,22 @@
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding: var(--space-2) 0;
+  border-block-end: 1px solid var(--color-border);
   font-size: var(--text-md);
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: inherit;
 }
 
 .lineEnd {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-}
-
-.check {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  min-block-size: 44px;
-  font-size: var(--text-md);
-  font-weight: 600;
 }
 
 .area {
@@ -118,7 +106,8 @@
 }
 
 .input:focus-visible,
-.area:focus-visible {
+.area:focus-visible,
+.who:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -150,9 +139,6 @@
 .form {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
 }
 
 .item {

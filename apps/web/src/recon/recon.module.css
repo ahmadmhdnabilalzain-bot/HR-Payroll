@@ -1,5 +1,8 @@
-/* Bank reconciliation: the few pieces the templates leave to us. */
-
+/*
+ * Bank reconciliation (Visual v2): the page grid, the period tabs, the
+ * exception filter, the rows of lists and the tie-out figures. The
+ * surfaces are kit Cards; colours, type and space come from tokens.
+ */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7,6 +10,7 @@
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: var(--space-5) var(--page-pad) var(--space-8);
+  min-inline-size: 0;
 }
 
 .periods {
@@ -15,13 +19,16 @@
   gap: var(--space-2);
 }
 
+/* The period and filter chips: a tint marks the chosen one, with a
+ * line and the word, never a filled dark pill. */
 .chip {
   min-block-size: 44px;
   padding-inline: var(--space-4);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
+  font: inherit;
   font-size: var(--text-sm);
   text-decoration: none;
   display: inline-flex;
@@ -31,20 +38,16 @@
 
 .chip[aria-pressed="true"],
 .chip[aria-current="page"] {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
 }
 
-.card {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
-  min-inline-size: 0;
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--color-surface-2);
+  }
 }
 
 /* Summary and Tie side by side on a desktop, one card under the other
@@ -53,6 +56,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
+  min-inline-size: 0;
 }
 
 @media (min-width: 900px) {
@@ -69,9 +73,10 @@
   justify-content: space-between;
 }
 
-.h2 {
-  font-size: var(--text-lg);
-  font-weight: 600;
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
 }
 
 .figures {
@@ -93,6 +98,7 @@
 }
 
 .note {
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   max-inline-size: 72ch;
@@ -113,6 +119,7 @@
   list-style: none;
 }
 
+/* A file to pick: a 44 px row with the name and its size. */
 .file {
   display: flex;
   flex-wrap: wrap;
@@ -121,9 +128,9 @@
   justify-content: space-between;
   min-block-size: 56px;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-divider-strong);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-control);
-  background: transparent;
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   text-align: start;
@@ -132,7 +139,15 @@
 }
 
 .file[aria-pressed="true"] {
-  border: 2px solid var(--color-accent);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-accent-line);
+}
+
+@media (hover: hover) {
+  .file:hover {
+    background: var(--color-surface);
+  }
 }
 
 .mono {
@@ -143,15 +158,8 @@
 .list {
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
   list-style: none;
-  overflow: hidden;
-}
-
-/* A list inside a card sits on the card, not on a second surface. */
-.stack > .list {
-  background: transparent;
+  min-inline-size: 0;
 }
 
 .item {
@@ -160,11 +168,12 @@
   gap: var(--space-4);
   align-items: center;
   min-block-size: 44px;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) 0;
+  border-block-start: 1px solid var(--color-divider);
 }
 
-.item + .item {
-  border-block-start: 1px solid var(--color-divider);
+.list > li:first-child {
+  border-block-start: 0;
 }
 
 .itemMain {
@@ -183,24 +192,15 @@
   font-size: var(--text-sm);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
+.acts > * {
   white-space: nowrap;
 }
 
-.dot {
-  flex: none;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
+.scroll {
+  overflow: auto;
+  max-block-size: 60vh;
+  min-inline-size: 0;
 }
-
-.dot[data-tone="done"] { background: var(--color-success); }
-.dot[data-tone="check"] { background: var(--color-warning); }
-.dot[data-tone="bad"] { background: var(--color-danger); }
 
 .two {
   inline-size: 100%;
@@ -218,7 +218,17 @@
 
 .two th {
   color: var(--color-text-muted);
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.two thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface);
+}
+
+.end {
+  text-align: end;
 }
 
 .two .end {
@@ -229,29 +239,10 @@
   cursor: pointer;
 }
 
-.scroll {
-  overflow: auto;
-  max-block-size: 60vh;
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-
-/* The table's header stays in view while its rows scroll. */
-.scroll thead th {
-  position: sticky;
-  inset-block-start: 0;
-  background: var(--color-surface-2);
-}
-
-.stack {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
-  min-inline-size: 0;
+@media (hover: hover) {
+  .two tbody tr[data-rowlink]:hover {
+    background: var(--color-surface-2);
+  }
 }
 
 .draft {
@@ -285,14 +276,6 @@
   .item > :nth-child(3) {
     grid-column: 1 / -1;
   }
-
-  .card {
-    padding: var(--space-4);
-  }
-
-  .figures dd {
-    font-size: var(--text-lg);
-  }
 }
 
 /* "What the figures are made of": label and amount, totals ruled. */
@@ -319,4 +302,65 @@
 .tieFig {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* A plain link row (the next step) that is the whole card. */
+.linkRow {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* The record page: the content, and beside it (on a desktop) the
+ * figures, the next step and the history. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.hist {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hist li {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+}
+
+.hist small {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
 }

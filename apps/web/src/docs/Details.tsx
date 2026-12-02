@@ -10,6 +10,7 @@ import { longDate } from "./facts";
 import { numberFor } from "./port";
 import type { DocRecord, Viewer } from "./types";
 import s from "./docs.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 
 /** What the file says against what is on record: the flags. */
 export function Flags(p: { doc: DocRecord }) {
@@ -78,14 +79,18 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
       on: data.expiry.asOf } });
   return (
     <>
-      <section className={s.card} aria-label={t("swProMeDocs.docDetReadTitle")}>
-        <h2>{t("swProMeDocs.docDetReadTitle")}</h2>
+      <Card as="section" ariaLabel={t("swProMeDocs.docDetReadTitle")}
+        informational>
+        <SectionHeader level={2}
+          title={t("swProMeDocs.docDetReadTitle")} />
         <p className={s.summary}>{mask(d.summary)}</p>
         <p className={s.muted}>{t("swProMeDocs.docDetReadNote")}</p>
-      </section>
+      </Card>
       <Flags doc={d} />
-      <section className={s.card} aria-label={t("swProMeDocs.docDetDetails")}>
-        <h2>{t("swProMeDocs.docDetDetails")}</h2>
+      <Card as="section" ariaLabel={t("swProMeDocs.docDetDetails")}
+        container>
+        <SectionHeader level={2}
+          title={t("swProMeDocs.docDetDetails")} />
         <dl className={s.kv}>
           <div><dt>{t("swProMeDocs.docDetType")}</dt><dd>{d.title}</dd></div>
           <div><dt>{t("swProMeDocs.docDetHolder")}</dt><dd>{d.holderId === null
@@ -131,9 +136,11 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
                   <li key={o}>{o}</li>)}</ul>)}</dd></div>
           )}
         </dl>
-      </section>
-      <section className={s.card} aria-label={t("swProMeDocs.docDetVersions")}>
-        <h2>{t("swProMeDocs.docDetVersions")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={t("swProMeDocs.docDetVersions")}
+        informational>
+        <SectionHeader level={2}
+          title={t("swProMeDocs.docDetVersions")} />
         <ol className={s.list}>
           {[...d.versions].reverse().map((v) => (
             <li key={v.version}>
@@ -147,16 +154,17 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
             </li>
           ))}
         </ol>
-      </section>
+      </Card>
       {d.linked.length > 0 && (
-        <section className={s.card}
-          aria-label={t("swProMeDocs.docDetLinkedAria")}>
-          <h2>{t("swProMeDocs.docDetLinked")}</h2>
+        <Card as="section" ariaLabel={t("swProMeDocs.docDetLinkedAria")}
+        container>
+        <SectionHeader level={2}
+          title={t("swProMeDocs.docDetLinked")} />
           <ul className={s.list}>
             {d.linked.map((l) => (
               <li key={l.href}><a href={l.href}>{l.label}</a></li>))}
           </ul>
-        </section>
+        </Card>
       )}
     </>
   );

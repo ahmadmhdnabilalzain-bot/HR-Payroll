@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Method, Page, Tabs, WhyLine }
   from "./Bits";
@@ -14,6 +15,7 @@ import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import { tryAmt, tryQty } from "./util";
 import s from "./stock.module.css";
+import o from "./stock-ops-blocks.module.css";
 import type { WordKey } from "./words";
 
 const KINDS = ["in", "out", "adjust"] as const;
@@ -84,76 +86,82 @@ export function MoveForm(p: { st: Stock; itemId?: string; kind?: string;
           </button>))}
       </div>
       <p className={s.muted}>{say(`form.about.${kind}` as WordKey)}</p>
-      <form className={s.form} onSubmit={(e) => { e.preventDefault();
-        save(); }}>
-        <label className={s.field}>{say("form.item")}
-          <select value={f.itemId} onChange={(e) =>
-            set({ itemId: e.target.value })}>
-            {w.items.map((i) => <option key={i.id} value={i.id}>
-              {i.code} {st.nameOf(i)}</option>)}
-          </select></label>
-        <label className={s.field}>{say("loc.formLoc")}
-          <select value={f.locId} onChange={(e) =>
-            set({ locId: e.target.value })}>
-            {w.places.map((x) => <option key={x.id} value={x.id}>
-              {placeLabel(x, st.lang)}</option>)}
-          </select></label>
-        <p className={s.muted}>{say("form.onHand", { n: st.num(pos.qty),
-          unit })}{" "}{say("loc.formFree", { n: st.num(freeQty(w, f.itemId,
-          st.today, f.locId)), unit })}</p>
-        {useRes && <p className={s.note}>{say("loc.formRes", { ref:
-          dataText(st.lang, held.ref), n: st.num(held.qty) })}</p>}
-        <label className={s.field}>{say("form.date")}
-          <input type="date" value={f.date} max={st.today} dir="ltr"
-            onChange={(e) => set({ date: e.target.value })} /></label>
-        {kind === "in" && <label className={s.field}>{say("form.source")}
-          <select value={f.source} onChange={(e) =>
-            set({ source: e.target.value as InSource })}>
-            {IN_SOURCES.map((x) => <option key={x} value={x}>
-              {say(`mv.r.${x}` as WordKey)}</option>)}
-          </select></label>}
-        {kind === "out" && <label className={s.field}>{say("form.outWhy")}
-          <select value={f.outWhy} onChange={(e) =>
-            set({ outWhy: e.target.value as OutReason })}>
-            {OUT_REASONS.map((x) => <option key={x} value={x}>
-              {say(`mv.r.${x}` as WordKey)}</option>)}
-          </select></label>}
-        {kind === "adjust" && <label className={s.field}>
-          {say("form.adjWhy")}
-          <select value={f.adjWhy} onChange={(e) =>
-            set({ adjWhy: e.target.value as AdjustReason })}>
-            {ADJUST_REASONS.map((x) => <option key={x} value={x}>
-              {say(`mv.r.${x}` as WordKey)}</option>)}
-          </select></label>}
-        <label className={s.field}>{say("form.qty")}
-          <input value={f.qty} inputMode="numeric" dir="ltr"
-            onChange={(e) => set({ qty: e.target.value })} /></label>
-        {(kind === "in" || (kind === "adjust" && f.adjWhy === "count-up"))
-          && <AmountInput label={say(kind === "in" ? "form.cost"
-            : "form.costOpt")} value={f.cost} placeholder="0.00"
-            onChange={(v) => set({ cost: v })} />}
-        {kind !== "adjust" && <label className={s.field}>
-          {say(kind === "in" ? "form.refIn" : "form.refOut")}
-          <input value={f.ref} onChange={(e) =>
-            set({ ref: e.target.value })} /></label>}
-        {kind === "adjust" && <label className={s.field}>
-          {say("form.note")}
-          <input value={f.note} onChange={(e) =>
-            set({ note: e.target.value })} /></label>}
-        {plan.ok && <p className={s.note}>{say(`form.cost.${kind}` as
-          WordKey)} <Amt n={plan.move.value} />
-        {" "}{say("form.after", { n: st.num(pos.qty + plan.move.dir *
-          plan.move.qty), unit })}
-        {pos.qty > 0 && <span className={s.muted}> {say("form.avgNow")}{" "}
-          <Amt n={avgCost(pos)} /></span>}</p>}
-        <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={!plan.ok}>{say("form.save")}</button>
-          <a className={`${b.btn} ${b.quiet}`}
-            href={hrefOf("stock", "movements")}>{say("cancel")}</a>
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => { e.preventDefault();
+          save(); }}>
+          <label className={s.field}>{say("form.item")}
+            <select value={f.itemId} onChange={(e) =>
+              set({ itemId: e.target.value })}>
+              {w.items.map((i) => <option key={i.id} value={i.id}>
+                {i.code} {st.nameOf(i)}</option>)}
+            </select></label>
+          <label className={s.field}>{say("loc.formLoc")}
+            <select value={f.locId} onChange={(e) =>
+              set({ locId: e.target.value })}>
+              {w.places.map((x) => <option key={x.id} value={x.id}>
+                {placeLabel(x, st.lang)}</option>)}
+            </select></label>
+          <p className={s.muted}>{say("form.onHand", { n: st.num(pos.qty),
+            unit })}{" "}{say("loc.formFree", { n: st.num(freeQty(w, f.itemId,
+            st.today, f.locId)), unit })}</p>
+          {useRes && <Card variant="tinted" informational tone="info" pad="sm">
+            <p className={o.noteText}>{say("loc.formRes", { ref:
+              dataText(st.lang, held.ref), n: st.num(held.qty) })}</p>
+          </Card>}
+          <label className={s.field}>{say("form.date")}
+            <input type="date" value={f.date} max={st.today} dir="ltr"
+              onChange={(e) => set({ date: e.target.value })} /></label>
+          {kind === "in" && <label className={s.field}>{say("form.source")}
+            <select value={f.source} onChange={(e) =>
+              set({ source: e.target.value as InSource })}>
+              {IN_SOURCES.map((x) => <option key={x} value={x}>
+                {say(`mv.r.${x}` as WordKey)}</option>)}
+            </select></label>}
+          {kind === "out" && <label className={s.field}>{say("form.outWhy")}
+            <select value={f.outWhy} onChange={(e) =>
+              set({ outWhy: e.target.value as OutReason })}>
+              {OUT_REASONS.map((x) => <option key={x} value={x}>
+                {say(`mv.r.${x}` as WordKey)}</option>)}
+            </select></label>}
+          {kind === "adjust" && <label className={s.field}>
+            {say("form.adjWhy")}
+            <select value={f.adjWhy} onChange={(e) =>
+              set({ adjWhy: e.target.value as AdjustReason })}>
+              {ADJUST_REASONS.map((x) => <option key={x} value={x}>
+                {say(`mv.r.${x}` as WordKey)}</option>)}
+            </select></label>}
+          <label className={s.field}>{say("form.qty")}
+            <input value={f.qty} inputMode="numeric" dir="ltr"
+              onChange={(e) => set({ qty: e.target.value })} /></label>
+          {(kind === "in" || (kind === "adjust" && f.adjWhy === "count-up"))
+            && <AmountInput label={say(kind === "in" ? "form.cost"
+              : "form.costOpt")} value={f.cost} placeholder="0.00"
+              onChange={(v) => set({ cost: v })} />}
+          {kind !== "adjust" && <label className={s.field}>
+            {say(kind === "in" ? "form.refIn" : "form.refOut")}
+            <input value={f.ref} onChange={(e) =>
+              set({ ref: e.target.value })} /></label>}
+          {kind === "adjust" && <label className={s.field}>
+            {say("form.note")}
+            <input value={f.note} onChange={(e) =>
+              set({ note: e.target.value })} /></label>}
+          {plan.ok && <Card variant="tinted" informational tone="info" pad="sm">
+            <p className={o.noteText}>{say(`form.cost.${kind}` as
+              WordKey)} <Amt n={plan.move.value} />
+            {" "}{say("form.after", { n: st.num(pos.qty + plan.move.dir *
+              plan.move.qty), unit })}
+            {pos.qty > 0 && <span className={s.muted}> {say("form.avgNow")}{" "}
+              <Amt n={avgCost(pos)} /></span>}</p>
+          </Card>}
+          <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={!plan.ok}>{say("form.save")}</button>
+            <a className={`${b.btn} ${b.quiet}`}
+              href={hrefOf("stock", "movements")}>{say("cancel")}</a>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }

@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Sheet, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { templateText, type LetterVars } from "./letter";
@@ -37,7 +38,9 @@ export function ResignForm() {
     return (
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={t("resign.formTitle")} back={back} />
-        <p className={s.note} role="status">{t("resign.noticeNoRecord")}</p>
+        <Card informational pad="md">
+          <p role="status">{t("resign.noticeNoRecord")}</p>
+        </Card>
         <PageFoot />
       </section>
     );
@@ -47,8 +50,9 @@ export function ResignForm() {
     return (
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={t("resign.formTitle")} back={back} />
-        <p className={s.note} role="status">
-          {block ?? (notice.ok ? "" : notice.text)}</p>
+        <Card informational pad="md">
+          <p role="status">{block ?? (notice.ok ? "" : notice.text)}</p>
+        </Card>
         {block !== null && own !== undefined && (
           <p><a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("resign", own.id)}>{t("resign.openRecord")}</a></p>
@@ -88,8 +92,8 @@ export function ResignForm() {
         lede={t("resign.formLede")} back={back} />
       <div className={s.split}>
         <div className={s.page}>
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("resign.noticeTitle")}</h2>
+          <Card informational pad="md" className={s.block}>
+            <SectionHeader level={2} title={t("resign.noticeTitle")} />
             <dl className={s.facts}>
               <dt>{t("resign.noticePeriod")}</dt>
               <dd>{t("resign.days", { count: notice.noticeDays })}</dd>
@@ -100,7 +104,7 @@ export function ResignForm() {
             </dl>
             <p className={s.muted}>{t("resign.noticeSource",
               { days: notice.contractDays })}</p>
-          </div>
+          </Card>
           <div className={s.field}>
             <label className={s.label} htmlFor="rs-reason">
               {t("resign.reasonLabel")}</label>
@@ -109,8 +113,8 @@ export function ResignForm() {
               onChange={(e) => setReason(e.target.value)} />
             <p className={s.muted}>{t("resign.reasonHelp")}</p>
           </div>
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("resign.letterTitle")}</h2>
+          <Card container pad="md" className={s.block}>
+            <SectionHeader level={2} title={t("resign.letterTitle")} />
             {editing ? (
               <textarea className={s.letterEdit} value={letter}
                 aria-label={t("resign.letterLabel")}
@@ -137,18 +141,20 @@ export function ResignForm() {
                 onClick={() => { setTyped(null); setEditing(false); }}>
                 {t("resign.reset")}</button>
             </div>
-          </div>
+          </Card>
         </div>
-        <aside className={s.block} aria-label={t("resign.whoSigns")}>
-          <h2 className={s.h2}>{t("resign.whoSigns")}</h2>
-          <p className={s.muted}>{chain.length === 1
-            ? t("resign.routeOne", { name: nameOf(last.personId) })
-            : t("resign.routeLine", { first: nameOf(first.personId),
-              last: nameOf(last.personId) })}</p>
-          <div className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => setConfirm(true)}>{t("resign.send")}</button>
-          </div>
+        <aside aria-label={t("resign.whoSigns")}>
+          <Card container pad="md" className={s.block}>
+            <SectionHeader level={2} title={t("resign.whoSigns")} />
+            <p className={s.muted}>{chain.length === 1
+              ? t("resign.routeOne", { name: nameOf(last.personId) })
+              : t("resign.routeLine", { first: nameOf(first.personId),
+                last: nameOf(last.personId) })}</p>
+            <div className={s.row}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => setConfirm(true)}>{t("resign.send")}</button>
+            </div>
+          </Card>
         </aside>
       </div>
       <Sheet open={confirm} title={t("resign.confirmTitle")}

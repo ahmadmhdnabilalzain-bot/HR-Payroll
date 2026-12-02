@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
+import { Block, Chip } from "./Bits";
 import { isIso } from "./dates";
 import type { Obligation } from "./model";
 import type { Contracts } from "./useContracts";
@@ -30,9 +32,9 @@ export function ObRow(p: { c: Contracts; o: Obligation;
           day: c.day(o.dueOn) })}</span>
       </div>
       <div className={s.rowSide}>
-        <span className={s.status} data-state={stt}>
-          {say(`ob.${stt}` as WordKey)}</span>
-        {c.canWork && open && <button type="button" className={b.btn}
+        <Chip state={stt} label={say(`ob.${stt}` as WordKey)} />
+        {c.canWork && open && <button type="button"
+          className={buttonClass("secondary")}
           onClick={() => c.act({ type: o.done ? "con-ob-reopen"
             : "con-ob-done", id: o.id, by: c.me, on: c.today })}>
           {say(o.done ? "ob.reopen" : "ob.markDone")}</button>}
@@ -58,17 +60,19 @@ export function ObPanel(p: { c: Contracts; id: string }) {
     <>
       <p className={s.muted}>{say("ob.intro")}</p>
       {rows.length === 0 && <p className={s.muted}>{say("ob.none")}</p>}
-      <ul className={s.rows}>
-        {rows.map((o) => <ObRow key={o.id} c={c} o={o}
-          withContract={false} />)}
-      </ul>
+      <Card pad="none">
+        <ul className={s.list}>
+          {rows.map((o) => <ObRow key={o.id} c={c} o={o}
+            withContract={false} />)}
+        </ul>
+      </Card>
       {c.canWork && open && (
+        <Block id="ob-add" title={say("ob.addTitle")}>
         <form className={s.form} onSubmit={(e) => { e.preventDefault();
           if (!ok) return;
           c.act({ type: "con-ob-add", contractId: k.id, title,
             ownerId: owner, dueOn: due, by: c.me, on: c.today });
           toast.show(say("ob.added")); setTitle(""); }}>
-          <h2 className={s.h2}>{say("ob.addTitle")}</h2>
           <label className={s.field}>{say("ob.what")}
             <input value={title} onChange={(e) =>
               setTitle(e.target.value)} /></label>
@@ -84,10 +88,11 @@ export function ObPanel(p: { c: Contracts; id: string }) {
                 setDue(e.target.value)} /></label>
           </div>
           <div className={s.actions}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}
+            <button type="submit" className={buttonClass("primary")}
               disabled={!ok}>{say("ob.add")}</button>
           </div>
-        </form>)}
+        </form>
+        </Block>)}
     </>
   );
 }

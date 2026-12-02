@@ -1,3 +1,4 @@
+import { Card } from "../ui/kit";
 import { deskHref, Page, Tabs } from "./bits";
 import { SetupCanned } from "./SetupCanned";
 import { SetupHours } from "./SetupHours";
@@ -25,7 +26,9 @@ export function SetupPage(p: { desk: Desk }) {
   return (
     <Page title={say("set.title")}>
       <Tabs at="setup" />
-      <p className={s.honest}>{say("core.honest")}</p>
+      <Card variant="flat" pad="sm" informational>
+        <p className={s.muted}>{say("core.honest")}</p>
+      </Card>
       <nav aria-label={say("set.toc")}>
         <ul className={c.toc}>
           {SECTIONS.map(([id, k]) => <li key={id}>

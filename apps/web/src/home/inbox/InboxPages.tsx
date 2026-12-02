@@ -5,7 +5,7 @@ import { textIn } from "./lang";
 import { useMaskText } from "../../ui/mask";
 import { FilterList, RecordTabs } from "../../ui/templates";
 import { saveView, savedView } from "../../ui/templates/listMotion";
-import { Card, StatusChip } from "../../ui/kit";
+import { Avatar, Card, StatusChip } from "../../ui/kit";
 import { useState } from "react";
 import b from "../../ui/button.module.css";
 import {
@@ -90,9 +90,13 @@ export function NoticesPage() {
             <span className={pg.what}>{x.title}</span>
             <span className={pg.meta}>{mask(x.body)}</span>
           </span>) },
-        { key: "posted", label: t("inbox.colPosted"), render: (x) =>
-          t("inbox.postedBy", { name: x.postedBy.name,
-            date: x.postedOn.display }) },
+        { key: "posted", label: t("inbox.colPosted"), render: (x) => (
+          <span className={pg.posted}>
+            <Avatar id={x.postedBy.employeeId} name={x.postedBy.name}
+              size={24} />
+            {t("inbox.postedBy", { name: x.postedBy.name,
+              date: x.postedOn.display })}
+          </span>) },
         { key: "for", label: t("inbox.colAudience"),
           render: (x) => x.pinned ? `${x.audienceText} · ` +
             t("inbox.pinned") : x.audienceText }]}
@@ -126,7 +130,7 @@ export function NoticePage(p: { id: string }) {
         ? `${x.audienceText} · ${t("inbox.pinned")}` : x.audienceText }]}
       tabs={[{ id: "notice", label: t("inbox.colNotice"),
         render: () => (
-          <Card pad="md">
+          <Card pad="md" informational>
             <p className={pg.bodyText}>{mask(x.body)}</p>
             {x.related !== null && (
               <p><a className={`${b.btn} ${b.quiet}`}

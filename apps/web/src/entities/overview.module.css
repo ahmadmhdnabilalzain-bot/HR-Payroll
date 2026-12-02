@@ -1,60 +1,66 @@
-/* The group's own screens (overview, profile, switch, top-bar entity
- * switcher): ink, paper and grey; tokens only; 44 px targets. */
+/* The group's own screens (overview, profile, setup, letterhead): the
+ * kit's cards hold the blocks; these rules cover the rows, facts and
+ * figures inside them. Tokens only; 44 px targets. */
 .page { display: grid;
-  grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 
-.note { color: var(--color-text-muted); font-size: var(--text-sm); }
+.note { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
 
 .row { display: flex; flex-wrap: wrap; gap: var(--space-3);
   align-items: center; }
 
 .link {
   display: inline-flex; align-items: center; min-block-size: 44px;
-  padding-inline: var(--space-2); color: inherit;
+  padding-inline: var(--space-3); color: var(--color-accent-text);
+  border-radius: var(--radius-pill);
 }
 
 .links, .picker { list-style: none; margin: 0; padding: 0; display: flex;
   flex-wrap: wrap; gap: var(--space-2); }
+.links { display: grid; gap: 0; }
+.links > li { border-block-start: 1px solid var(--color-divider); }
+.links .link { min-block-size: 44px; padding-inline: 0; }
+.picker .link { background: var(--color-surface-2); color: var(--color-text); }
+.picker .link[aria-current="page"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
 
 .chip {
-  display: inline-block; padding: 2px 8px; font-size: var(--text-xs);
-  border: 1px solid var(--color-border); border-radius: 999px;
+  display: inline-block; padding: 2px var(--space-2);
+  font-size: var(--text-xs);
+  background: var(--color-surface-2); border-radius: var(--radius-pill);
 }
 
 .state { margin: 0; font-weight: 600; min-block-size: 44px;
   display: inline-flex; align-items: center; }
 
-.scroll { overflow-x: auto; }
+.scroll { overflow-x: auto; max-inline-size: 100%; }
 
-.table { width: 100%; border-collapse: collapse; }
+.table { inline-size: 100%; border-collapse: collapse; }
 .table th, .table td {
   text-align: start; padding: var(--space-2); vertical-align: middle;
   border-block-end: 1px solid var(--color-divider);
   font-size: var(--text-sm);
 }
 .table tfoot th, .table tfoot td { font-weight: 600; }
-.num { text-align: end !important; }
+.num { text-align: end; }
 
 .fig { display: inline-flex; flex-wrap: wrap; gap: var(--space-2);
   align-items: center; justify-content: flex-end; }
 .explain { min-inline-size: 44px; font-size: var(--text-sm); }
 
-.card {
-  display: grid; gap: var(--space-3); padding: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control); background: var(--color-surface);
-}
-
-.facts { display: grid; grid-template-columns: max-content 1fr;
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--space-2) var(--space-4); margin: 0; }
 .facts dt { color: var(--color-text-muted); font-size: var(--text-sm); }
-.facts dd { margin: 0; }
+.facts dd { margin: 0; font-size: var(--text-sm); }
 
 .fields { display: grid; gap: var(--space-3);
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .field { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
 .input {
-  min-block-size: 44px; box-sizing: border-box; padding-inline: 10px;
+  min-block-size: 44px; box-sizing: border-box; padding-inline: var(--space-3);
   font: inherit; color: var(--color-text); background: var(--color-surface);
   border: 1px solid var(--color-border); border-radius: var(--radius-control);
 }
@@ -66,13 +72,13 @@
 .paper {
   display: grid; gap: var(--space-1); padding: var(--space-4);
   background: var(--color-surface); color: var(--color-text);
-  border: 1px solid var(--color-divider-strong);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
   font-size: var(--text-sm);
 }
 .paper hr {
-  border: 0; border-block-start: 1px solid var(--color-divider-strong);
+  border: 0; border-block-start: 1px solid var(--color-divider);
   inline-size: 100%; margin: var(--space-2) 0; }
-
 
 /* The top bar's switcher: a slim row under the bar. */
 .switcher { position: relative; display: flex; justify-content: flex-end;

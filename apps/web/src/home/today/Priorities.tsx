@@ -2,6 +2,8 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Avatar } from "../../ui/Avatar";
+import { Card } from "../../ui/kit/Card";
+import { SectionHeader } from "../../ui/kit/SectionHeader";
 import type { KitTone } from "../../ui/kit/tone";
 import s from "./List.module.css";
 
@@ -40,19 +42,16 @@ export interface AllLink {
 export function Priorities(p: { id: string; title: string; count: number;
   rows: readonly PriorityRow[]; all?: AllLink | undefined; empty: string;
   note?: ReactNode; foot?: ReactNode;
-  /** A line under the title (the event mode), inside the card header. */
+  /** A line under the title (the event mode). */
   lead?: ReactNode }) {
   const { lang } = useLocale();
   return (
-    <section className={s.col} aria-labelledby={p.id}>
-      <header className={s.head}>
-        <h2 id={p.id} className={s.title}>
-          {p.title}
-          <span className={s.count}>{formatNumber(p.count, lang)}</span>
-        </h2>
-        {p.all !== undefined && <All all={p.all} />}
-        {p.lead}
-      </header>
+    <Card as="section" labelledBy={p.id} pad="md" container className={s.col}>
+      <SectionHeader id={p.id} title={<>{p.title}
+        <span className={s.count}>{formatNumber(p.count, lang)}</span>
+      </>} action={p.all === undefined ? undefined
+        : <All all={p.all} />} />
+      {p.lead}
       {p.rows.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
         <ul className={s.rows}>
           {p.rows.slice(0, TOP).map((r) => <Row key={r.key} r={r} />)}
@@ -60,7 +59,7 @@ export function Priorities(p: { id: string; title: string; count: number;
       )}
       {p.note}
       {p.foot}
-    </section>
+    </Card>
   );
 }
 

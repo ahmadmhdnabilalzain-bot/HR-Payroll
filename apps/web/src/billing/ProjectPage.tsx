@@ -5,6 +5,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { Banknote, Clock, Target } from "../ui/kit/icons";
 import { PageHead } from "../ui/templates";
 import { billable, buildDraft, hoursOf, usedMinutes } from "./calc";
 import { monthOf } from "./dates";
@@ -63,30 +65,27 @@ export function ProjectPage(p: { id: string; period: string }) {
           hrefFor={(m) => projectHref(pj.id, m)} />} />
       <SignedToggle value={signedOnly} onChange={setSignedOnly} />
       <div className={s.tiles}>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{t("billing.tileHours")}</span>
-          <span className={s.tileValue}>
-            <Explainable explanation={hoursExplain(pj, shown, c)}>
-              {hours(shown.billableMinutes)}</Explainable></span>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={Clock} label={t("billing.tileHours")}
+            value={<Explainable explanation={hoursExplain(pj, shown, c)}>
+              {hours(shown.billableMinutes)}</Explainable>} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{t("billing.tileValue")}</span>
-          <span className={s.tileValue}>
-            <Explainable explanation={valueExplain(pj, shown, c)}>
-              <Money value={F(shown.totalFils)} /></Explainable></span>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={Banknote} label={t("billing.tileValue")}
+            value={<Explainable explanation={valueExplain(pj, shown, c)}>
+              <Money value={F(shown.totalFils)} /></Explainable>} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{t("billing.colBudget")}</span>
-          <span className={s.tileValue}>
-            <Explainable explanation={budgetExplain(pj, perPerson, c)}>
-              {t(used > pj.budgetMinutes ? "billing.budgetOver"
-                : "billing.budgetOf", { used: hoursOf(used),
-                budget: hoursOf(pj.budgetMinutes) })}</Explainable></span>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={Target} label={t("billing.colBudget")}
+            value={<Explainable explanation={budgetExplain(pj, perPerson,
+              c)}>{t(used > pj.budgetMinutes ? "billing.budgetOver"
+              : "billing.budgetOf", { used: hoursOf(used),
+              budget: hoursOf(pj.budgetMinutes) })}</Explainable>} />
         </div>
       </div>
-      <section className={s.block} aria-labelledby="bill-by">
-        <h2 id="bill-by" className={s.title}>
-          {t("billing.byPersonTitle")}</h2>
+      <Card as="section" labelledBy="bill-by" container className={s.block}>
+        <SectionHeader level={2} id="bill-by"
+          title={t("billing.byPersonTitle")} />
         <p className={s.quiet}>{t("billing.rounding",
           { mode: t(modeKey(pj.rounding)) })}</p>
         {shown.lines.length === 0 ? <p className={s.quiet}>
@@ -136,12 +135,12 @@ export function ProjectPage(p: { id: string; period: string }) {
               }}>{t("billing.makeDraft")}</button>
           </div>))}
         <p className={s.status} role="status">{said}</p>
-      </section>
-      <section className={s.block} aria-labelledby="bill-ent">
-        <h2 id="bill-ent" className={s.title}>
-          {t("billing.entriesTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="bill-ent" container className={s.block}>
+        <SectionHeader level={2} id="bill-ent"
+          title={t("billing.entriesTitle")} />
         <Entries entries={month} by="person" />
-      </section>
+      </Card>
       <LogForm defaultProject={pj.id} />
       <a className={`${b.btn} ${b.quiet}`}
         href={draftsHref(p.period)}>{t("billing.draftsTitle")}</a>

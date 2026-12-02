@@ -93,7 +93,7 @@ export function Thread(p: { conv: Conversation | null;
           <span>{t("swRecon.msgTitle")}</span>
         </a>
         {other !== null ? (
-          <Avatar id={other} name={title} size="md" />
+          <Avatar id={other} name={title} size={40} />
         ) : (
           <span className={m.glyph} aria-hidden="true">
             <Icon name={conv?.kind === "announcements" ? "bell"

@@ -8,7 +8,7 @@ import { Money } from "../ui/Money";
 import { RowChevron } from "../ui/RowLink";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { Status } from "../ui/Status";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { dayMonth } from "../pay/derive";
 import {
   acceptProposal,
@@ -46,7 +46,8 @@ function Row(p: { e: ReconException; period: ReconPeriod }) {
       <Money value={e.difference} size="sm" signed />
       <span className={s.acts}>
         {done !== null ? (
-          <Status tone="done">{data.recon.resolutionWord[done.kind]}</Status>
+          <StatusChip tone="positive">
+            {data.recon.resolutionWord[done.kind]}</StatusChip>
         ) : may && bulkable(e) ? (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => {
@@ -58,7 +59,7 @@ function Row(p: { e: ReconException; period: ReconPeriod }) {
                   ids: [e.id] }));
             }}>{e.proposal.label}</button>
         ) : (
-          <Status tone="check">{e.proposal.label}</Status>
+          <StatusChip tone="attention">{e.proposal.label}</StatusChip>
         )}
         <RowChevron />
       </span>
@@ -87,9 +88,10 @@ export function Exceptions(p: { period: ReconPeriod }) {
   const may = mayPrepare(state) && !r.locked;
   if (r.loaded === null) return null;
   return (
-    <section className={s.stack} aria-label={t("swRecon.excTitle")}>
+    <Card container as="section" pad="md" ariaLabel={t("swRecon.excTitle")}
+      className={s.stack}>
       <div className={s.cardHead}>
-        <h2 className={s.h2}>{t("swRecon.excTitle")}</h2>
+        <SectionHeader level={2} title={t("swRecon.excTitle")} />
         {may && bulk.length > 0 && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => {
@@ -124,6 +126,6 @@ export function Exceptions(p: { period: ReconPeriod }) {
           {shown.map((e) => <Row key={e.id} e={e} period={p.period} />)}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

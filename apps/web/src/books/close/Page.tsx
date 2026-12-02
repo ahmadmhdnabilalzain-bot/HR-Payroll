@@ -11,7 +11,6 @@ import { count, money } from "../../components/explain/types";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Page } from "../../ledger/bits";
 import { trialOf } from "../../ledger/derive";
 import {
   CLOSED_BEFORE,
@@ -28,6 +27,7 @@ import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { Loading, PageFoot, PageHead } from "../../ui/templates";
+import tpl from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { evidenceOf, explainStep, factsOf } from "./facts";
@@ -39,7 +39,6 @@ import {
 } from "./model";
 import { historyOf, whyNotClose } from "./rules";
 import { useSay, whyWord, type Say, type WordKey } from "./words";
-import s from "../../ledger/ledger.module.css";
 import g from "./close-page.module.css";
 
 const monthName = (p: string, lang: "en" | "ar"): string =>
@@ -59,11 +58,11 @@ function List(p: { say: Say }) {
   const { say } = p;
   const status = statusesOf(bk.api.s.ledgerLog);
   return (
-    <Page>
+    <div className={tpl.page}>
       <PageHead title={say("title")} lede={say("lede")}
         crumbs={[{ label: say("crumb"), href: hrefOf("books", "close") }]} />
       <div className={g.grid}>
-        <Card as="section" labelledBy="close-months" pad="md"
+        <Card as="section" labelledBy="close-months" pad="md" container
           ariaLabel={say("months")}>
           <SectionHeader id="close-months" title={say("months")} />
           <ul className={g.rows}>
@@ -74,10 +73,10 @@ function List(p: { say: Say }) {
               return (
                 <li key={m} className={g.row}>
                   <span className={g.main}>
-                    <a className={s.link}
+                    <a className={g.link}
                       href={hrefOf("books", "close", m)}>
                       {monthName(m, lang)}</a>
-                    <span className={s.note}>{before ? say("month.before")
+                    <span className={g.note}>{before ? say("month.before")
                       : say("month.progress", { done, all: c.steps.length })}
                     </span>
                   </span>
@@ -90,7 +89,7 @@ function List(p: { say: Say }) {
         </Card>
       </div>
       <PageFoot />
-    </Page>
+    </div>
   );
 }
 
@@ -122,27 +121,27 @@ function Carry(p: { bk: BooksApi; period: string; say: Say }) {
       value: count(roll.reset.length, String(roll.reset.length)) }],
     notComputed: [say("x.not")], scope: say("x.scope") };
   return (
-    <Card as="section" labelledBy="close-carry" pad="md"
+    <Card as="section" labelledBy="close-carry" pad="md" container
       ariaLabel={say("carry.title", { month })}>
       <SectionHeader id="close-carry" title={say("carry.title", { month })} />
-      <p className={s.note}>{say("carry.lede", { month })}</p>
-      {lines.length === 0 ? <p className={s.note}>{say("carry.none")}</p>
+      <p className={g.note}>{say("carry.lede", { month })}</p>
+      {lines.length === 0 ? <p className={g.note}>{say("carry.none")}</p>
         : (
           <div className={g.tiles}>
-            <StatTile className={g.tile} icon={Wallet}
+            <StatTile icon={Wallet}
               label={say("carry.result")} value={
                 <Explainable explanation={explain}>
                   <Money value={fils(roll.resultCarry)} tween={false} />
                 </Explainable>} />
-            <StatTile className={g.tile} icon={TrendingUp}
+            <StatTile flat icon={TrendingUp}
               label={say("carry.debits")} value={
                 <Money value={fils(trial.debit)} tween={false} />} />
-            <StatTile className={g.tile} icon={TrendingDown}
+            <StatTile flat icon={TrendingDown}
               label={say("carry.credits")} value={
                 <Money value={fils(trial.credit)} tween={false} />} />
           </div>)}
       {lines.length > 0 && (
-        <p className={s.note} role={roll.closingBalanced ? undefined
+        <p className={g.note} role={roll.closingBalanced ? undefined
           : "alert"}>{roll.closingBalanced && trial.balanced
           ? say("carry.ok") : say("carry.bad")} {say("carry.reset",
           { n: roll.reset.length })}</p>)}
@@ -203,7 +202,7 @@ function Detail(p: { period: string; say: Say }) {
   };
   const history = historyOf(log, period);
   return (
-    <Page>
+    <div className={tpl.page}>
       <PageHead title={say("title") + ": " + month} lede={say("lede")}
         badge={<StatusChip tone={status === "closed" ? "positive"
           : "attention"}>
@@ -212,11 +211,11 @@ function Detail(p: { period: string; say: Say }) {
           href: hrefOf("books", "close") }]} />
       <div className={g.grid}>
         {before ? (
-          <Card pad="md" variant="flat">
-            <p className={s.note}>{say("month.before")}</p>
+          <Card pad="md" variant="flat" informational>
+            <p className={g.note}>{say("month.before")}</p>
           </Card>
         ) : (
-          <Card as="section" labelledBy="close-steps" pad="md"
+          <Card as="section" labelledBy="close-steps" pad="md" container
             ariaLabel={say("col.step")}>
             <h2 id="close-steps" className={g.srOnly}>{say("col.step")}</h2>
             <ol className={g.rows}>
@@ -236,27 +235,27 @@ function Detail(p: { period: string; say: Say }) {
                 return (
                   <li key={row.id} className={g.row}>
                     <span className={g.main}>
-                      <span className={s.link}>
+                      <span className={g.name}>
                         {say(`step.${row.id}` as WordKey)}</span>
-                      <span className={s.note}>{say("owner.is", {
+                      <span className={g.note}>{say("owner.is", {
                         owner: say(`owner.${row.owner}` as WordKey) })}.{" "}
                       {say(fact.key, fact.vars)}</span>
                       {row.tick !== null && (
-                        <span className={s.note}>{say("ticked", {
+                        <span className={g.note}>{say("ticked", {
                           name: nameOf(bk, row.tick.by),
                           date: formatDate(row.tick.on, lang) })}</span>)}
-                      <span className={s.acts}>
+                      <span className={g.acts}>
                         <ExplainLink explanation={explain}>
                           {say("x.open")}
                         </ExplainLink>
                         {fact.links.map((l) => (
-                          <a key={l.href} className={s.link}
+                          <a key={l.href} className={g.link}
                             href={l.href}>{say(l.label)}</a>))}
                       </span>
                       {can && why !== null && row.tick === null && (
-                        <span className={s.note}>{say(whyWord(why))}</span>)}
+                        <span className={g.note}>{say(whyWord(why))}</span>)}
                     </span>
-                    <span className={s.acts}>
+                    <span className={g.acts}>
                       <StatusChip tone={TONE[row.status]}>
                         {say(`state.${row.status}` as WordKey)}</StatusChip>
                       {can && (row.tick === null
@@ -272,25 +271,25 @@ function Detail(p: { period: string; say: Say }) {
                   </li>);
               })}
             </ol>
-            {!api.canAct && <p className={s.note}>{say("readOnly")}</p>}
+            {!api.canAct && <p className={g.note}>{say("readOnly")}</p>}
           </Card>)}
         {!before && <Carry bk={bk} period={period} say={say} />}
         {!before && (
-          <Card as="section" labelledBy="close-ask" pad="md"
+          <Card as="section" labelledBy="close-ask" pad="md" container
             ariaLabel={say("ask.title")}>
             <SectionHeader id="close-ask" title={say("ask.title")} />
-            {status === "closed" && <p className={s.note}>
+            {status === "closed" && <p className={g.note}>
               {say("ask.final")}</p>}
-            {status === "open" && <p className={s.note}>
+            {status === "open" && <p className={g.note}>
               {say("ask.soft.first")}</p>}
             {waiting !== undefined && (
-              <p className={s.note}>{say("ask.waiting", { reason:
+              <p className={g.note}>{say("ask.waiting", { reason:
                 waiting.reason, name: nameOf(bk, waiting.by) })}{" "}
-              <a className={s.link} href={hrefOf("ledger", "periods")}>
+              <a className={g.link} href={hrefOf("ledger", "periods")}>
                 {say("ask.decide")}</a></p>)}
             {api.canAct && waiting === undefined && status !== "closed" &&
               form === null && (
-              <div className={s.acts}>
+              <div className={g.acts}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
                   onClick={() => setForm("ask")}>
                   {say(status === "open" ? "ask.soft" : "ask.hard")}
@@ -302,11 +301,11 @@ function Detail(p: { period: string; say: Say }) {
                     {say("reopen.title")}</button>)}
               </div>)}
             {form !== null && (
-              <div className={s.field}>
+              <div className={g.field}>
                 <label htmlFor="close-reason">{say("ask.reason")}</label>
-                <textarea id="close-reason" className={s.area} value={reason}
+                <textarea id="close-reason" className={g.area} value={reason}
                   onChange={(e) => setReason(e.target.value)} />
-                <div className={s.acts}>
+                <div className={g.acts}>
                   <button type="button" className={`${b.btn} ${b.primary}`}
                     disabled={(form === "ask" ? askWhy : reopenWhy) !== null}
                     onClick={() => send(form)}>
@@ -317,20 +316,20 @@ function Detail(p: { period: string; say: Say }) {
                     {say("cancel")}</button>
                 </div>
                 {(form === "ask" ? askWhy : reopenWhy) !== null && (
-                  <p className={s.alert} role="alert">{say(whyWord(
+                  <p className={g.alert} role="alert">{say(whyWord(
                     (form === "ask" ? askWhy : reopenWhy) ?? ""))}</p>)}
               </div>)}
           </Card>)}
-        <Card as="section" labelledBy="close-history" pad="md"
+        <Card as="section" labelledBy="close-history" pad="md" container
           ariaLabel={say("history")}>
           <SectionHeader id="close-history" title={say("history")} />
-          {history.length === 0 ? <p className={s.note}>
+          {history.length === 0 ? <p className={g.note}>
             {say("history.none")}</p> : (
             <ul className={g.rows}>
               {history.map((e) => (
                 <li key={e.seq} className={g.row}>
                   <span className={g.main}>
-                    <span className={s.link}>{e.kind === "close-ask"
+                    <span className={g.name}>{e.kind === "close-ask"
                       ? say("h.ask", { name: nameOf(bk, e.by),
                         to: say(`status.${e.to}` as WordKey),
                         date: formatDate(e.on, lang), reason: e.reason })
@@ -342,18 +341,18 @@ function Detail(p: { period: string; say: Say }) {
                           text: e.kind === "close-note" ? e.text : "" })}
                     </span>
                     {e.kind === "close-ask" && (
-                      <span className={s.note}>{say("h.snapshot", {
+                      <span className={g.note}>{say("h.snapshot", {
                         n: e.snapshot.length, all: CLOSE_STEPS.length })}
                       </span>)}
                   </span>
                 </li>))}
             </ul>)}
           {api.canAct && !before && (
-            <div className={s.field}>
+            <div className={g.field}>
               <label htmlFor="close-note">{say("note.label")}</label>
-              <textarea id="close-note" className={s.area} value={note}
+              <textarea id="close-note" className={g.area} value={note}
                 onChange={(e) => setNote(e.target.value)} />
-              <div className={s.acts}>
+              <div className={g.acts}>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   disabled={note.trim() === ""}
                   onClick={() => {
@@ -365,7 +364,7 @@ function Detail(p: { period: string; say: Say }) {
         </Card>
       </div>
       <PageFoot />
-    </Page>
+    </div>
   );
 }
 

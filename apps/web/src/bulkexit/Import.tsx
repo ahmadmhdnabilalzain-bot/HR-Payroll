@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader } from "../ui/kit";
 import { Amt, Page, Status } from "./bits";
 import { rowExplain } from "./explain";
 import { factsFor } from "./facts";
@@ -87,15 +88,21 @@ function Result(p: { o: Bulk; r: SettleImport; onBook: () => void }) {
     <>
       <p role="status">{o.say("imp.read", { n: r.read,
         ok: r.rows.length, bad })}</p>
-      {r.problems.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.problems")}</h2>
-        <ul className={s.problems} role="alert">
-          {r.problems.map((x, i) =>
-            <li key={i}>{problemText(x, o.say)}</li>)}
-        </ul></>)}
-      {r.rows.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.preview")}</h2>
-        <RowsTable o={o} rows={r.rows} /></>)}
+      {r.problems.length > 0 && (
+        <Card as="section" labelledBy="imp-problems" pad="md">
+          <SectionHeader level={2} id="imp-problems"
+            title={o.say("imp.problems")} />
+          <ul className={s.problems} role="alert">
+            {r.problems.map((x, i) =>
+              <li key={i}>{problemText(x, o.say)}</li>)}
+          </ul>
+        </Card>)}
+      {r.rows.length > 0 && (
+        <Card as="section" labelledBy="imp-preview" pad="md">
+          <SectionHeader level={2} id="imp-preview"
+            title={o.say("imp.preview")} />
+          <RowsTable o={o} rows={r.rows} />
+        </Card>)}
       {o.hr ? (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -114,10 +121,12 @@ function Batches(p: { o: Bulk }) {
   const { o } = p;
   const list = [...o.state.bulkExit.batches].reverse();
   return (
-    <>
-      <h2 className={s.h2}>{o.say("imp.batches")}</h2>
+    <Card as="section" labelledBy="imp-batches" pad="md">
+      <SectionHeader level={2} id="imp-batches"
+        title={o.say("imp.batches")} />
       {list.length === 0 ? <p className={s.muted}>
         {o.say("imp.noBatches")}</p> : (
+        <Card container pad="none" variant="flat">
         <ul className={s.rows}>
           {list.map((x) => (
             <li key={x.id} className={s.row}>
@@ -133,8 +142,9 @@ function Batches(p: { o: Bulk }) {
                   say={o.say} />
               </span>
             </li>))}
-        </ul>)}
-    </>
+        </ul>
+        </Card>)}
+    </Card>
   );
 }
 
@@ -158,9 +168,12 @@ export function ImportPage(p: { o: Bulk }) {
   };
   return (
     <Page title={o.say("imp.title")}>
-      <p className={s.honest}>{o.say("imp.honest")}</p>
+      <Card informational pad="md">
+        <p className={s.note}>{o.say("imp.honest")}</p>
+      </Card>
       <p className={s.muted}>{o.say("imp.cols", {
         routes: EXIT_ROUTES.join(", ") })}</p>
+      <Card pad="md">
       <div className={s.form}>
         <label className={s.field}>{o.say("imp.text")}
           <textarea className={s.textarea} value={text} dir="ltr"
@@ -193,6 +206,7 @@ export function ImportPage(p: { o: Bulk }) {
               {o.say("imp.clear")}</button>)}
         </div>
       </div>
+      </Card>
       {res !== null && <Result o={o} r={res} onBook={book} />}
       <Batches o={o} />
       <p><a href="#/bulkexit/resettle">{o.say("imp.toResettle")}</a></p>

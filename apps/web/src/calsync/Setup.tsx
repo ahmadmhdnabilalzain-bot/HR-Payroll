@@ -8,6 +8,7 @@ import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { RowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { COMPANY, settingOf, type SyncItem } from "./state";
 import { demoSeed, everyoneOf, planSync } from "./sync";
@@ -18,6 +19,9 @@ const DIRS: readonly CalsyncDirection[] = ["out", "in", "both"];
 const KIND: Record<SyncItem["kind"], WordKey> = { create: "kind.create",
   update: "kind.update", delete: "kind.delete", forget: "kind.forget",
   import: "kind.import", flag: "kind.flag" };
+const KIND_TONE: Record<SyncItem["kind"], KitTone> = { create: "positive",
+  update: "info", delete: "critical", forget: "neutral", import: "info",
+  flag: "attention" };
 
 /**
  * `#/calsync`: Setup, Calendar sync (HR and the General manager). It
@@ -65,41 +69,45 @@ export function CalsyncSetup() {
   return (
     <div className={s.frame}>
       <PageHead title={w("title")} lede={w("lede")} />
-      <p className={s.privacy}><strong>{w("privacy.title")}.</strong>{" "}
-        {w("privacy.body")}</p>
-      <form className={s.form} onSubmit={(e) => {
-        e.preventDefault();
-        dispatch({ type: "cal-settings", by: me, on: asOf, enabled: on,
-          direction: dir });
-        toast.show(w("saved"));
-      }}>
-        <label className={s.choice} data-on={on}>
-          <span><input type="checkbox" checked={on} disabled={!may}
-            onChange={(e) => setOn(e.target.checked)} />{" "}
-          <strong>{w("on.label")}</strong></span>
-          <span className={s.muted}>{w("on.help")}</span>
-        </label>
-        <fieldset className={s.form}>
-          <legend><strong>{w("dir.title")}</strong></legend>
-          {DIRS.map((k) => (
-            <label key={k} className={s.choice} data-on={dir === k}>
-              <span><input type="radio" name="cal-dir" value={k}
-                checked={dir === k} disabled={!may}
-                onChange={() => setDir(k)} />{" "}
-              <strong>{w(`dir.${k}`)}</strong></span>
-              <span className={s.muted}>{w(`dir.${k}Help`)}</span>
-            </label>))}
-        </fieldset>
-        {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {w("save")}</button>}
-        <p className={s.muted}>{c.versions.length === 0
-          ? w("noVersion") : w("version", { n: c.versions.length,
-            on: c.versions.at(-1)?.on ?? "" })}</p>
-      </form>
-      <section className={s.form} aria-labelledby="cal-conn">
-        <h2 id="cal-conn" className={s.title}>{w("conn.title")}</h2>
+      <Card variant="tinted" tone="info" pad="md" informational>
+        <p className={s.privacy}><strong>{w("privacy.title")}.</strong>{" "}
+          {w("privacy.body")}</p>
+      </Card>
+      <Card pad="md" container>
+        <form className={s.form} onSubmit={(e) => {
+          e.preventDefault();
+          dispatch({ type: "cal-settings", by: me, on: asOf,
+            enabled: on, direction: dir });
+          toast.show(w("saved"));
+        }}>
+          <label className={s.choice} data-on={on}>
+            <span><input type="checkbox" checked={on} disabled={!may}
+              onChange={(e) => setOn(e.target.checked)} />{" "}
+            <strong>{w("on.label")}</strong></span>
+            <span className={s.muted}>{w("on.help")}</span>
+          </label>
+          <fieldset className={s.form}>
+            <legend><strong>{w("dir.title")}</strong></legend>
+            {DIRS.map((k) => (
+              <label key={k} className={s.choice} data-on={dir === k}>
+                <span><input type="radio" name="cal-dir" value={k}
+                  checked={dir === k} disabled={!may}
+                  onChange={() => setDir(k)} />{" "}
+                <strong>{w(`dir.${k}`)}</strong></span>
+                <span className={s.muted}>{w(`dir.${k}Help`)}</span>
+              </label>))}
+          </fieldset>
+          {may && <button type="submit"
+            className={`${b.btn} ${b.primary}`}>{w("save")}</button>}
+          <p className={s.muted}>{c.versions.length === 0
+            ? w("noVersion") : w("version", { n: c.versions.length,
+              on: c.versions.at(-1)?.on ?? "" })}</p>
+        </form>
+      </Card>
+      <Card as="section" labelledBy="cal-conn" pad="md" container>
+        <SectionHeader level={2} id="cal-conn" title={w("conn.title")} />
         <div className={s.cards}>
-          <div className={s.card}>
+          <Card variant="flat" pad="md" container>
             <strong>{w("conn.demo")}</strong>
             <span className={s.muted}>{w("conn.demoHelp")}</span>
             <span>{keys.length === 0 ? w("conn.none")
@@ -129,22 +137,22 @@ export function CalsyncSetup() {
                     on: asOf });
                   toast.show(w("conn.gone"));
                 }}>{w("conn.disconnect", { who: name(k) })}</button>))}
-          </div>
+          </Card>
           {(["google", "outlook"] as const).map((k) => (
             // Needs the client's own account to connect: information only.
-            <div key={k} className={s.card} data-off="true" data-static="">
+            <Card key={k} variant="flat" pad="md" informational>
               <strong>{w(`conn.${k}`)}</strong>
               <span>{w("conn.notConnected")}</span>
-            </div>))}
+            </Card>))}
         </div>
-      </section>
-      <section className={s.form} aria-labelledby="cal-sync">
-        <h2 id="cal-sync" className={s.title}>{w("sync.title")}</h2>
+      </Card>
+      <Card as="section" labelledBy="cal-sync" pad="md" container>
+        <SectionHeader level={2} id="cal-sync" title={w("sync.title")} />
         {may && <button type="button" disabled={!ready}
           className={`${b.btn} ${b.primary}`} onClick={sync}>
           {w("sync.now")}</button>}
         {!ready && <p className={s.muted}>{w("sync.needOn")}</p>}
-        <h3 className={s.title}>{w("demo.title")}</h3>
+        <SectionHeader level={3} title={w("demo.title")} />
         <p className={s.muted}>{w("demo.help")}</p>
         {first === undefined ? <Empty compact title={w("demo.none")} />
           : may && (
@@ -154,9 +162,9 @@ export function CalsyncSetup() {
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => change("delete")}>{w("demo.delete")}</button>
             </div>)}
-      </section>
-      <section className={s.form} aria-labelledby="cal-log">
-        <h2 id="cal-log" className={s.title}>{w("log.title")}</h2>
+      </Card>
+      <Card as="section" labelledBy="cal-log" pad="md" container>
+        <SectionHeader level={2} id="cal-log" title={w("log.title")} />
         {c.log.length === 0 ? <Empty compact title={w("log.none")} />
           : [...c.log].reverse().map((r, i) => (
             <div key={r.id} className={s.form}>
@@ -170,15 +178,16 @@ export function CalsyncSetup() {
                   <li key={j}>
                     <RowLink className={s.row} onActivate={() => setOpen(it)}
                       label={`${w("log.why")}: ${name(it.personId)}`}>
-                      <span><span className={s.kind}>{w(KIND[it.kind])}
-                      </span>{" "}{name(it.personId)}{", "}
+                      <span><StatusChip tone={KIND_TONE[it.kind]} quiet>
+                      {w(KIND[it.kind])}</StatusChip>{" "}
+                      {name(it.personId)}{", "}
                       {w("dates", { start: it.start, end: it.end })}</span>
                       <span className={s.muted}>{w("log.why")}</span>
                     </RowLink>
                   </li>))}
               </ul>
             </div>))}
-      </section>
+      </Card>
       <Drawer open={open !== null} onClose={() => setOpen(null)}
         title={w("log.whyTitle")}>
         {open !== null && <>

@@ -16,7 +16,6 @@ import { checkExplain, figureExplain } from "./explain";
 import { countsOf, dueOf, runIntegrity, runsOf } from "./model";
 import { whyNotIntegrity } from "./rules";
 import { checkWord, useSay, whyWord, type Say } from "./words";
-import s from "../../ledger/ledger.module.css";
 import ip from "./integrity-page.module.css";
 
 const FREQ: readonly IntegrityFrequency[] = ["off", "daily", "weekly",
@@ -79,28 +78,29 @@ function Body() {
         explanation: figureExplain(r, period, say) }}
       chart={(
         <>
-          <Card as="section" ariaLabel={say("run")} pad="md"
+          <Card as="section" ariaLabel={say("run")} pad="md" container
             className={ip.body}>
-            <p className={s.note}>{say("lede")}</p>
-            <p className={s.note}>{say("checked", {
+            <p className={ip.note}>{say("lede")}</p>
+            <p className={ip.note}>{say("checked", {
               n: formatNumber(r.checked, lang) })}</p>
             {runs[0] === undefined ? <Empty compact title={say("ran.none")} />
-              : <p className={s.note}>{say("ran.last", { date: date(runs[0].on),
+              : <p className={ip.note}>{say("ran.last", {
+                date: date(runs[0].on),
                 result: result(runs[0].ok, runs[0].findings) })}</p>}
-            <div className={s.acts}>
+            <div className={ip.acts}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 disabled={!mayAct} onClick={run}>{say("run")}</button>
             </div>
           </Card>
           <Findings r={r} links={links} say={say} num={num} />
           <Card as="section" ariaLabel={say("schedule.title")} pad="md"
-            className={ip.body}>
+            container className={ip.body}>
             <SectionHeader title={say("schedule.title")} />
-            {due.due && <p className={s.alert} role="status">
+            {due.due && <p className={ip.alert} role="status">
               {say("schedule.due")}</p>}
-            <div className={s.field}>
+            <div className={ip.field}>
               <label htmlFor="integrity-freq">{say("schedule.label")}</label>
-              <select id="integrity-freq" className={s.select}
+              <select id="integrity-freq" className={ip.select}
                 value={due.frequency} disabled={!mayAct}
                 onChange={(e) => send({ kind: "integrity-schedule",
                   frequency: e.target.value as IntegrityFrequency })}>
@@ -108,18 +108,18 @@ function Body() {
                   {say(`schedule.${f}`)}</option>)}
               </select>
             </div>
-            {due.nextDue !== null && <p className={s.note}>
+            {due.nextDue !== null && <p className={ip.note}>
               {say("schedule.next", { date: date(due.nextDue) })}</p>}
-            <p className={s.note}>{say("schedule.demo")}</p>
+            <p className={ip.note}>{say("schedule.demo")}</p>
           </Card>
           <Card as="section" ariaLabel={say("history.title")} pad="md"
             informational className={ip.body}>
             <SectionHeader title={say("history.title")} />
             {runs.length === 0
               ? <Empty compact title={say("history.none")} /> : (
-              <ul className={s.list}>
+              <ul className={ip.list}>
                 {runs.map((x) => (
-                  <li key={x.seq} className={s.item}>
+                  <li key={x.seq} className={ip.item}>
                     {say("history.row", { date: date(x.on),
                       period: x.period, result: result(x.ok, x.findings),
                       n: formatNumber(x.checked, lang) })}</li>
@@ -153,23 +153,24 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
   const { r, links, say, num } = p;
   return (
     <Card as="section" ariaLabel={say("findings.title")} pad="md"
-      informational={r.findings.length === 0} className={ip.body}>
+      informational={r.findings.length === 0} container
+      className={ip.body}>
       <SectionHeader title={say("findings.title")} />
       {r.findings.length === 0
         ? <Empty compact title={say("findings.none")} /> : (
-        <ul className={s.list}>
+        <ul className={ip.list}>
           {links.map((x) => {
             const what = say("finding.row", { check: say(checkWord(
               x.f.code)), ref: x.f.ref === "trial"
               ? say("finding.trial") : x.f.ref });
             return (
-              <li key={x.key} className={s.item}>
+              <li key={x.key} className={ip.item}>
                 {x.id === null ? <span>{what}</span> : (
                   <RowLink href={hrefOf("ledger", "journals", x.id)}
                     label={`${what}, ${say("finding.open",
                       { n: num(x.id) })}`}>
-                    <span className={s.link}>{what}</span>{" "}
-                    <span className={s.note}>{num(x.id)}</span>
+                    <span className={ip.link}>{what}</span>{" "}
+                    <span className={ip.note}>{num(x.id)}</span>
                   </RowLink>
                 )}
               </li>

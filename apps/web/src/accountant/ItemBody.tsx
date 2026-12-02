@@ -8,9 +8,11 @@ import { statusesOf } from "../ledger/periods";
 import { useLedger } from "../ledger/sources";
 import { useSay as useLedgerSay } from "../ledger/words";
 import { Money } from "../ui/Money";
-import { KeyValues, PageHead, ReportPage } from "../ui/templates";
+import { Card } from "../ui/kit";
+import { PageHead, ReportPage } from "../ui/templates";
 import { plainJournals, reportOf } from "./choices";
 import { journalExplanation, periodExplanation } from "./explain";
+import { Facts } from "./Facts";
 import type { Share } from "./model";
 import { useWork } from "./useWork";
 import s from "./accountant.module.css";
@@ -40,13 +42,14 @@ function JournalItem(p: { j: Journal }) {
         j, acct, say), value: <Money value={fils(j.total)} size="lg"
         tween={false} /> }}
       chart={(
-        <section className={s.card} aria-label={say("i.status")}>
-          <KeyValues items={[{ label: say("i.status"),
+        <Card as="section" pad="md" informational
+          ariaLabel={say("i.status")}>
+          <Facts items={[{ label: say("i.status"),
             value: say("i.posted") },
           { label: say("i.period"), value: j.period },
           { label: say("i.source"), value: lsay(sourceWord(j.source)) },
           { label: say("i.entry"), value: w.date(j.postingDate) }]} />
-        </section>)}
+        </Card>)}
       columns={[{ label: say("col.account") },
         { label: say("col.debit"), end: true, money: true },
         { label: say("col.credit"), end: true, money: true }]}
@@ -74,10 +77,11 @@ function PeriodItem(p: { period: string }) {
         ? undefined : periodExplanation(p.period, title, js, say),
       value: <Money value={fils(total)} size="lg" tween={false} /> }}
       chart={(
-        <section className={s.card} aria-label={say("i.periodState")}>
-          <KeyValues items={[{ label: say("i.periodState"),
+        <Card as="section" pad="md" informational
+          ariaLabel={say("i.periodState")}>
+          <Facts items={[{ label: say("i.periodState"),
             value: say(`i.${st}`) }]} />
-        </section>)}
+        </Card>)}
       columns={[{ label: say("col.journal") }, { label: say("col.source") },
         { label: say("col.amount"), end: true, money: true }]}
       rows={js.map((j) => [j.number, lsay(sourceWord(j.source)),
@@ -93,10 +97,12 @@ function ReportItem(p: { refId: string }) {
   const say = useWork().say;
   const r = reportOf(p.refId);
   return (
-    <div className={s.card}>
+    <div className={s.stack}>
       <PageHead title={r?.label[lang] ?? p.refId} />
-      <p className={s.note}>{r?.line[lang] ?? ""}</p>
-      <p className={s.note}>{say("i.reportNote")}</p>
+      <Card pad="md" informational>
+        <p className={s.note}>{r?.line[lang] ?? ""}</p>
+        <p className={s.note}>{say("i.reportNote")}</p>
+      </Card>
     </div>
   );
 }

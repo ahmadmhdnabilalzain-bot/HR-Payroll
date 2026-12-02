@@ -1,6 +1,7 @@
 import type { ReconPeriod, ReconRow } from "../demo/data/recon-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useRowLink } from "../ui/RowLink";
 import { dayMonth } from "../pay/derive";
@@ -52,8 +53,9 @@ export function TwoColumn(p: { period: ReconPeriod }) {
   const fromFeed = useFromFeed(p.period);
   if (r.loaded === null) return null;
   return (
-    <section className={s.stack} aria-label={t("swRecon.twoTitle")}>
-      <h2 className={s.h2}>{t("swRecon.twoTitle")}</h2>
+    <Card container as="section" pad="md" ariaLabel={t("swRecon.twoTitle")}
+      className={s.stack}>
+      <SectionHeader level={2} title={t("swRecon.twoTitle")} />
       <div className={s.scroll}>
         <table className={s.two}>
           <thead>
@@ -74,6 +76,6 @@ export function TwoColumn(p: { period: ReconPeriod }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
