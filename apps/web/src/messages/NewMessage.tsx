@@ -4,6 +4,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
+import { buttonClass } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { directoryFor, inScope, matchesEntry, type Scope }
   from "../entities/directory";
@@ -94,7 +95,7 @@ export function NewMessage() {
                 <label className={m.pick} data-left={left}>
                   <input type="checkbox" checked={on} disabled={left}
                     onChange={() => toggle(x.id)} />
-                  <Avatar id={x.id} name={x.name.en} size="sm" />
+                  <Avatar id={x.id} name={x.name.en} size={32} />
                   <span className={m.rowMain}>
                     <span className={m.rowTop}>
                       <span className={m.rowTitle}>{x.name.en}</span>
@@ -117,7 +118,7 @@ export function NewMessage() {
               <label className={m.pick}>
                 <input type="checkbox" checked={picked.includes(e.id)}
                   onChange={() => toggle(e.id)} />
-                <Avatar id={e.id} name={e.name.en} size="sm" />
+                <Avatar id={e.id} name={e.name.en} size={32} />
                 <span className={m.rowMain}>
                   <span className={m.rowTop}>
                     <span className={m.rowTitle}>{e.name.en}</span>
@@ -140,7 +141,7 @@ export function NewMessage() {
         <span className={m.muted} role="status">{picked.length === 0
           ? t("swRecon.msgNonePicked") : picked.map((x) =>
             nameOf(data, x)).join(", ")}</span>
-        <button type="button" className={m.linkBtn}
+        <button type="button" className={buttonClass("primary")}
           disabled={picked.length === 0} onClick={start}>
           {picked.length > 1 ? t("swRecon.msgStartGroup")
             : t("swRecon.msgOpenChat")}</button>
