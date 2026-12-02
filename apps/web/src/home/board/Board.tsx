@@ -1,8 +1,10 @@
 import type { MouseEvent } from "react";
 import { useMaskText } from "../../ui/mask";
 import { useFirstReveal } from "../../ui/firstReveal";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { hasMessage, type T } from "../../i18n/t";
 import type { Chip, HrHandling, Tile } from "./tiles";
-import { B, STATUS_WORD } from "./words";
+import { K, STATUS_KEY } from "./words";
 import s from "./Board.module.css";
 
 /**
@@ -12,20 +14,24 @@ import s from "./Board.module.css";
  * alone), the count, the single worst item named (it opens that item),
  * and a link to the filtered list. Read-only: every action happens on
  * the screen it opens. Amounts in any line follow "Hide amounts".
+ * A `title` that is a message key is looked up in the chosen language.
  */
 export function Board(p: { id: string; title?: string; tiles: Tile[];
   chips?: Chip[]; handling?: HrHandling | null }) {
+  const { t: say } = useLocale();
   const mask = useMaskText();
   const first = useFirstReveal(`board-${p.id}`);
   const head = `${p.id}-title`;
+  const title = p.title === undefined ? say(K.boardTitle)
+    : hasMessage(p.title) ? say(p.title) : p.title;
   return (
     <section className={s.board} aria-labelledby={head}
       data-first={first}>
       <header className={s.head}>
-        <h2 id={head} className={s.title}>{p.title ?? B.boardTitle}</h2>
-        <p className={s.lede}>{B.boardLede}</p>
+        <h2 id={head} className={s.title}>{title}</h2>
+        <p className={s.lede}>{say(K.boardLede)}</p>
       </header>
-      {p.chips !== undefined && <Chips chips={p.chips} />}
+      {p.chips !== undefined && <Chips chips={p.chips} say={say} />}
       {p.handling != null && p.handling.count > 0 && (
         <p className={s.handling}>
           {p.handling.href === null ? p.handling.text : (
@@ -33,11 +39,11 @@ export function Board(p: { id: string; title?: string; tiles: Tile[];
           )}
         </p>
       )}
-      <ul className={s.grid} aria-label={p.title ?? B.boardTitle}>
+      <ul className={s.grid} aria-label={title}>
         {p.tiles.map((t, i) => (
           <li key={t.id} className={s.cell}
             style={{ "--i": Math.min(i, 8) } as object}>
-            <TileCard tile={t} mask={mask} />
+            <TileCard tile={t} mask={mask} say={say} />
           </li>
         ))}
       </ul>
@@ -45,12 +51,12 @@ export function Board(p: { id: string; title?: string; tiles: Tile[];
   );
 }
 
-function Chips(p: { chips: Chip[] }) {
+function Chips(p: { chips: Chip[]; say: T }) {
   return (
-    <div className={s.chips} role="group" aria-label={B.needsToday}>
-      <span className={s.chipsLabel}>{B.needsToday}</span>
+    <div className={s.chips} role="group" aria-label={p.say(K.needsToday)}>
+      <span className={s.chipsLabel}>{p.say(K.needsToday)}</span>
       {p.chips.length === 0 ? (
-        <span className={s.chipsNone}>{B.needsNone}</span>
+        <span className={s.chipsNone}>{p.say(K.needsNone)}</span>
       ) : (
         <ul className={s.chipList}>
           {p.chips.map((c) => (
@@ -86,7 +92,8 @@ function toAnchor(id: string) {
   };
 }
 
-function TileCard(p: { tile: Tile; mask: (t: string) => string }) {
+function TileCard(p: { tile: Tile; mask: (t: string) => string;
+  say: T }) {
   const t = p.tile;
   const main = t.href ?? (t.anchor === undefined ? null : `#/home`);
   const onMain = t.anchor === undefined ? undefined : toAnchor(t.anchor);
@@ -101,7 +108,7 @@ function TileCard(p: { tile: Tile; mask: (t: string) => string }) {
         </h3>
         <span className={s.status} data-status={t.status}>
           <span className={s.shape} aria-hidden="true" />
-          {STATUS_WORD[t.status]}
+          {p.say(STATUS_KEY[t.status])}
         </span>
       </div>
       <p className={s.figure}>
@@ -120,7 +127,7 @@ function TileCard(p: { tile: Tile; mask: (t: string) => string }) {
       )}
       {main !== null && t.link !== "" && (
         <a className={s.more} href={main} onClick={onMain}
-          aria-label={`${t.link}: ${t.title}`}>
+          aria-label={p.say(K.tileLabel, { link: t.link, title: t.title })}>
           {t.link}
         </a>
       )}

@@ -404,6 +404,27 @@ export const swPay = {
   chkResult: "Result",
   chkFound: "What it found",
   chkEmpty: "Nothing stops pay. Choose All to see every check.",
+  gateLabelBank: "Bank details for everyone paid",
+  gateLabelVariance: "Changes over the usual limit",
+  gateLabelCorrections: "Open pay corrections",
+  gateDetailBankAll: "All {count} IBANs pass their check.",
+  gateDetailBankBlocked: "{names}: IBAN missing or mistyped.",
+  gateDetailNoneMoved: "No one's net pay moved more than {limit}.",
+  gateDetailReasons: {
+    one: "{count} person over {pct}% or new; each has a reason.",
+    other: "{count} people over {pct}% or new; each has a reason.",
+  },
+  gateDetailNoReason: "{names}: over {pct}% with no reason.",
+  gateDetailNoneWaiting: "None waiting. {booked} signed off earlier are " +
+    "paid in {nextRun}.",
+  gateDetailWaiting: "{count} waiting for a decision.",
+  gateDetailContractsOk: "All {count} payslips match their contract and " +
+    "grade band.",
+  gateDetailHoldsNone: "No salary is held.",
+  gateDetailHoldsSome: {
+    one: "{count} person held by choice, marked do not pay.",
+    other: "{count} people held by choice, marked do not pay.",
+  },
   // ---- gate/Holds.tsx ----
   holdWhyAway: "Not at work and not in touch",
   holdWhyDocs: "Waiting for documents to be returned",

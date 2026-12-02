@@ -1,4 +1,5 @@
 import { useResignWord } from "../resign/Status";
+import { mayStartExit } from "./moves/exitAccess";
 import { useMemo, useState } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
@@ -68,6 +69,10 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
         {state.role === "hr" && (
           <a className={`${b.btn} ${b.primary}`}
             href={hrefOf("people", "more")}>{t("people.addEmployee")}</a>)}
+        {mayStartExit(state.role, state.readOnly === true) && (
+          <a className={`${b.btn} ${b.secondary}`}
+            href={hrefOf("people", "moves", "end")}>
+            {t("people.recordLeaver")}</a>)}
       </>}
       rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name[lang]} ${x.name.en} ${x.role[lang]} ` +

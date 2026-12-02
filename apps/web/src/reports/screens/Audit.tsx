@@ -61,8 +61,10 @@ export function Audit() {
   // A support seat sees no Pay-group rows, and no row whose words name
   // pay or a bank account (security review, B3). The chain is still
   // checked on every entry: this only hides rows from the screen.
-  const visible = state.supportId === null ? trail.rows
-    : trail.rows.filter((r) => !isPayRow(r));
+  // The chain is kept oldest first; the newest line is shown first.
+  const newest = [...trail.rows].reverse();
+  const visible = state.supportId === null ? newest
+    : newest.filter((r) => !isPayRow(r));
   // Amounts in entry text are masked for display only; the chain is
   // checked on the entries as written.
   const rows: AuditView[] = [...shown, ...visible.map((r) => ({ ...r,

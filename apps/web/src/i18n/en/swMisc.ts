@@ -139,6 +139,11 @@ export const swMisc = {
   clockKindOut: "Out",
   clockKindBreakStart: "Break starts",
   clockKindBreakEnd: "Break ends",
+  clockShiftToday: "Your shift today: {label}, {hours}.",
+  clockInAt: "In at {time}.",
+  clockWorkedSoFar: "Worked so far: {time}.",
+  clockLate: "Late: {count} min.",
+  clockEarlyOut: "Early out: {count} min.",
   // ---- clock/ClockLog ----
   clockModeOff: "Off",
   clockModePhoto: "Photo when attendance is logged",
@@ -395,6 +400,7 @@ export const swMisc = {
   // ---- home ----
   homeClaimReady: "A claim is ready from a document.",
   homeOpenClaim: "Open the claim",
+  homeFromReceipt: "Start from a receipt",
   homeExpenseClaim: "Expense claim",
   seatAuditTrail: "Audit trail",
   seatEntries: "{count} entries",

@@ -91,6 +91,12 @@ export const resign: ArOf<typeof en> = {
   withdrawnToast: "سُحبت الاستقالة",
   stWaiting: "بانتظار {name}",
   stAccepted: "مقبولة",
+  // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed.
+  settleWhenAccept: "تُحسب التسوية النهائية بعد أن يقبل {who} الاستقالة.",
+  settleWhenSignOff: "تُحسب التسوية النهائية بعد أن يوقّع {who} على الاستقالة.",
+  roleHr: "الموارد البشرية",
+  roleGm: "المدير العام",
+  estimateLabel: "تقدير، وليس نهائيًا",
   stDeclined: "رفضها {name}",
   stWithdrawn: "مسحوبة",
   step: "الخطوة {n} من {of}",

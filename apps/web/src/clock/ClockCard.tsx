@@ -74,8 +74,9 @@ export function ClockCard() {
   const sh = v.shift;
   if (!checksInInApp(data, c.me)) {
     return (
-      <Card as="section" labelledBy="clock-title" pad="md" informational>
-        <div className={s.stack} data-testid="office-attendance">
+      <Card as="section" labelledBy="clock-title" pad="md" informational
+        data-testid="office-attendance">
+        <div className={s.stack}>
           <SectionHeader level={2} id="clock-title"
             title={t("swMisc.clockYourAttendance")} />
           <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
@@ -92,46 +93,50 @@ export function ClockCard() {
             <StatusChip tone="attention">
               {t("swMisc.clockWaitingCount", { count: waiting })}
             </StatusChip>) : undefined} />
-        {v.phase === "not-in"
-          ? <Empty compact title={t(STATUS[v.phase]!)} />
-          : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
-        <p className={s.muted}>
-          {sh === null || !sh.working ? t("swMisc.clockNoShift")
-            : `Your shift today: ${sh.label}, ${sh.hours}.`}
-          {v.inMinute !== null && ` In at ${hhmmOf(v.inMinute)}.`}
-          {v.phase !== "not-in" && ` Worked so far: ${hm(workedMinutes(
+      {v.phase === "not-in"
+        ? <Empty compact title={t(STATUS[v.phase]!)} />
+        : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
+      <p className={s.muted}>
+        {sh === null || !sh.working ? t("swMisc.clockNoShift")
+          : t("swMisc.clockShiftToday", { label: sh.label,
+            hours: sh.hours })}
+        {v.inMinute !== null && ` ${t("swMisc.clockInAt", {
+          time: hhmmOf(v.inMinute) })}`}
+        {v.phase !== "not-in" && ` ${t("swMisc.clockWorkedSoFar", {
+          time: hm(workedMinutes(
             v.events.map((e) => ({ kind: e.kind, minute: e.minute })),
-            now))}.`}
-          {v.flags.lateMinutes > 0 && ` Late: ${v.flags.lateMinutes} min.`}
-          {v.flags.earlyMinutes > 0 &&
-            ` Early out: ${v.flags.earlyMinutes} min.`}
-        </p>
-        <div className={s.row}>
-          {c.kinds.map((k, i) => (
-            <button key={k} type="button" className={`${b.btn} ${
-              i === 0 ? b.primary : b.secondary} ${s.tall}`}
-            onClick={() => c.begin(k)}>{t(ACTION_WORD[k])}</button>))}
-          {c.undo !== null && (
-            <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-              onClick={c.takeBack}>
-              {t("swMisc.clockUndo", { seconds: c.undo.seconds })}</button>)}
-        </div>
-        {v.overtime !== null && (
-          <p className={s.note}>{t("swMisc.clockOvertimeNote",
-            { minutes: v.overtime.entry.minutes })}</p>)}
-        {v.events.length > 0 && (
-          <ul className={s.events} aria-label={t("swMisc.clockTodayEvents")}>
-            {v.events.map((e) => (
-              <li key={e.id}><span>{t(KIND[e.kind])} {hhmmOf(e.minute)}
-                {e.placeName !== null ? `, at ${e.placeName}` : ""}
-                {e.away ? t("swMisc.clockAway") : ""}
-                {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
-              {e.queued && <StatusChip tone="attention" quiet>
-                {t("swMisc.clockWaitingToSend")}</StatusChip>}
-              </li>))}
-          </ul>)}
-        <DemoControls />
-        {c.sheets}
+            now)) })}`}
+        {v.flags.lateMinutes > 0 && ` ${t("swMisc.clockLate", {
+          count: v.flags.lateMinutes })}`}
+        {v.flags.earlyMinutes > 0 && ` ${t("swMisc.clockEarlyOut", {
+          count: v.flags.earlyMinutes })}`}
+      </p>
+      <div className={s.row}>
+        {c.kinds.map((k, i) => (
+          <button key={k} type="button" className={`${b.btn} ${
+            i === 0 ? b.primary : b.secondary} ${s.tall}`}
+          onClick={() => c.begin(k)}>{t(ACTION_WORD[k])}</button>))}
+        {c.undo !== null && (
+          <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
+            onClick={c.takeBack}>
+            {t("swMisc.clockUndo", { seconds: c.undo.seconds })}</button>)}
+      </div>
+      {v.overtime !== null && (
+        <p className={s.note}>{t("swMisc.clockOvertimeNote",
+          { minutes: v.overtime.entry.minutes })}</p>)}
+      {v.events.length > 0 && (
+        <ul className={s.events} aria-label={t("swMisc.clockTodayEvents")}>
+          {v.events.map((e) => (
+            <li key={e.id}><span>{t(KIND[e.kind])} {hhmmOf(e.minute)}
+              {e.placeName !== null ? `, at ${e.placeName}` : ""}
+              {e.away ? t("swMisc.clockAway") : ""}
+              {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
+            {e.queued && <StatusChip tone="attention" quiet>
+              {t("swMisc.clockWaitingToSend")}</StatusChip>}
+            </li>))}
+        </ul>)}
+      <DemoControls />
+      {c.sheets}
       </div>
     </Card>
   );

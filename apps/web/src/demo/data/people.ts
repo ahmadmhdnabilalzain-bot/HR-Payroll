@@ -1,6 +1,8 @@
 import {
   accruedHalves,
+  addDays,
   balanceHalves,
+  daysBetween,
   fils,
   type Payslip,
 } from "@payroll/engine";
@@ -11,6 +13,8 @@ import {
   explainPayslipLine,
   isDemoLabelKey,
   holidays,
+  isHoliday,
+  isWorkingDay,
   PENSION_NOT_COMPUTED,
   pastMonthSlips,
   payslipByEmployee,
@@ -27,6 +31,7 @@ import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
 import type {
   AnnualBalance,
+  SkippedDays,
   LeaveRequestView,
   LeaveTypeId,
   LeaveUse,
@@ -241,6 +246,29 @@ function balanceOf(c: DemoCompany, employeeId: string, uses: LeaveUse[])
     availableDays: b.availableHalves / 2, basis: null };
 }
 
+/**
+ * Why the days of a span are not working days: the rest days (Saturday
+ * and Sunday) and the sample public holidays by name, each name once.
+ * Uses the same rule as countDays, so the two always agree.
+ */
+export function skippedDays(startDate: string, endDate: string):
+  SkippedDays {
+  const out: SkippedDays = { rest: 0, holidays: [] };
+  if (endDate < startDate) return out;
+  const n = daysBetween(startDate, endDate) + 1;
+  for (let i = 0; i < n; i++) {
+    const d = addDays(startDate, i);
+    if (!isWorkingDay(d)) out.rest += 1;
+    else if (isHoliday(d)) {
+      const name = holidayOn(d);
+      if (name !== null && !out.holidays.includes(name)) {
+        out.holidays.push(name);
+      }
+    }
+  }
+  return out;
+}
+
 /** The sample public holiday a date falls in, or null. */
 export function holidayOn(iso: string): string | null {
   return holidays().find((h) => iso >= h.from && iso <= h.to)?.name ?? null;
@@ -290,6 +318,7 @@ export function adaptPeople(c: DemoCompany): PeopleData {
     leaveApprovalTitle: label("approval.leave"),
     annualBalance: (id, uses) => balanceOf(c, id, uses),
     countDays,
+    skippedDays,
     holidayOn,
     approverOf: (id) => approverIn(c.employees, id),
   };

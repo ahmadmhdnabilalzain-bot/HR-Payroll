@@ -5,42 +5,56 @@ import type {
   TravelStatus,
 } from "./model";
 import type { Tone } from "../papers/words";
+import type { MessageKey, T } from "../../i18n/t";
 
 /**
- * The requests screens' own words (English; Arabic stays hidden until a
- * native speaker has read it). A status says who did what and when and
- * makes no claim about a rule or an outside body.
+ * The requests screens' own words, as message keys (swRequests and the
+ * shared home and swRecon keys). A status says who did what and when and
+ * makes no claim about a rule or an outside body. Render with t(key).
  */
 export type { Tone };
 export { ROLE_WORD } from "../papers/words";
 
-export const CHANGE_STATUS: Record<ChangeStatus, [string, Tone]> = {
-  open: ["Waiting", "warn"], proof: ["Proof asked", "info"],
-  done: ["Record updated", "ok"], declined: ["Declined", "quiet"],
+export const CHANGE_STATUS: Record<ChangeStatus, [MessageKey, Tone]> = {
+  open: ["swRequests.colWaiting", "warn"],
+  proof: ["swRequests.wordProofAsked", "info"],
+  done: ["swRequests.wordRecordUpdated", "ok"],
+  declined: ["swRequests.wordDeclined", "quiet"],
+  withdrawn: ["swRequests.wordWithdrawn", "quiet"],
 };
 
-export const TRAVEL_STATUS: Record<TravelStatus, [string, Tone]> = {
-  open: ["To book", "warn"], booked: ["Booked", "info"],
-  done: ["Travelled", "ok"], declined: ["Declined", "quiet"],
+export const TRAVEL_STATUS: Record<TravelStatus, [MessageKey, Tone]> = {
+  open: ["swRequests.trSegToBook", "warn"],
+  booked: ["swRequests.trBooked", "info"],
+  done: ["swRequests.trTravelled", "ok"],
+  declined: ["swRequests.wordDeclined", "quiet"],
 };
 
-export const TICKET_STATUS: Record<TicketStatus, [string, Tone]> = {
-  open: ["Needs a reply", "warn"], waiting: ["Waiting for the person",
-    "info"], solved: ["Solved", "ok"],
+export const TICKET_STATUS: Record<TicketStatus, [MessageKey, Tone]> = {
+  open: ["swRequests.hdSegNeedsReply", "warn"],
+  waiting: ["swRequests.hdSegWaitingPerson", "info"],
+  solved: ["swRequests.hdSolved", "ok"],
 };
 
-export const ACCESS_STATUS: Record<AccessStatus, [string, Tone]> = {
-  open: ["Waiting", "warn"], granted: ["Given", "ok"],
-  declined: ["Declined", "quiet"],
+export const ACCESS_STATUS: Record<AccessStatus, [MessageKey, Tone]> = {
+  open: ["swRequests.colWaiting", "warn"],
+  granted: ["swRequests.accHistGiven", "ok"],
+  declined: ["swRequests.wordDeclined", "quiet"],
 };
 
 /** What a step is called in a history line ("Declined by ..."). */
-export const VERB: Record<string, string> = { done: "Record updated",
-  proof: "Proof asked", declined: "Declined", booked: "Booked",
-  granted: "Given", solved: "Marked solved", open: "Reopened" };
+export const VERB: Record<string, MessageKey> = {
+  done: "swRequests.wordRecordUpdated",
+  proof: "swRequests.wordProofAsked",
+  declined: "swRequests.wordDeclined",
+  booked: "swRequests.trBooked",
+  granted: "swRequests.accHistGiven",
+  solved: "swRequests.vbMarkedSolved",
+  open: "swRequests.hdReopened",
+};
 
-/** "Today", "1 day", "3 days". */
-export function waitText(days: number): string {
-  if (days <= 0) return "Today";
-  return days === 1 ? "1 day" : `${String(days)} days`;
+/** "Today", "1 day", "3 days", in the viewer's language. */
+export function waitText(days: number, t: T): string {
+  if (days <= 0) return t("home.today");
+  return t("swRequests.waitDays", { count: days });
 }

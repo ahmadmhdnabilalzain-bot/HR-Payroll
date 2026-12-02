@@ -74,7 +74,8 @@ export function papersOf(c: Ctx, ids: readonly string[] | null,
 }
 
 export function requestsOpen(c: Ctx): Answer {
-  const open = myRequestItems(c.d, c.s, c.me).filter((x) => x.open);
+  const open = myRequestItems(c.d, c.s, c.me, createT(c.lang))
+    .filter((x) => x.open);
   return { ruleId: "own.requests-open", steps: [say(c.lang,
     "step.requests")], lines: [text(open.length === 0
     ? say(c.lang, "ans.requestsNone")
@@ -85,7 +86,7 @@ export function requestsOpen(c: Ctx): Answer {
 }
 
 export function expenseClaims(c: Ctx): Answer {
-  const all = myRequestItems(c.d, c.s, c.me).filter((x) =>
+  const all = myRequestItems(c.d, c.s, c.me, createT(c.lang)).filter((x) =>
     x.kind === "Expense claim");
   const open = all.filter((x) => x.open).length;
   return { ruleId: "own.expense-claims", steps: [say(c.lang,

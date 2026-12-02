@@ -63,15 +63,17 @@ interface Row {
  * withdrawn. Resignations employees sent and HR accepted are listed
  * here too, in the same words, and open their own record.
  */
-export function Endings() {
+export function Endings(p: { preId?: string | undefined } = {}) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
   const { t } = useLocale();
-  const [open, setOpen] = useState(false);
   const made = rowsOf(data, state);
   const staff = data.people.people().filter((x) => x.status === "active" ||
     x.status === "probation");
+  // A person's record opens the form with that person already chosen.
+  const preId = staff.find((x) => x.id === p.preId)?.id ?? "";
+  const [open, setOpen] = useState(preId !== "");
   const gm = data.people.person(data.people.personas().gmId);
   const rows: Row[] = [
     ...state.newEndings.map((n): Row => {
@@ -108,6 +110,8 @@ export function Endings() {
                   : "warn"}>{r.res === undefined
                 ? t("swHiring.gWaitingFor", { name: gm?.name.en ?? "" })
                 : statusText(data, r.res, t)}</Dot>
+              {r.res === undefined && (
+                <span>{t("swHiring.gSettleWhen")}</span>)}
               {r.res !== undefined && <Decide row={r.res} />}
               {(r.res === undefined || r.res.progress.marks.length === 0) &&
                 (
@@ -133,6 +137,7 @@ export function Endings() {
         fields={[
           { key: "who", label: t("swHiring.gPerson"), kind: "select",
             required: true,
+            initial: preId,
             options: [{ value: "", label: t("swHiring.gChoosePerson") },
               ...staff.map((x) => ({ value: x.id, label: x.name.en }))] },
           { key: "last", label: t("swHiring.gLastDay"), kind: "date",

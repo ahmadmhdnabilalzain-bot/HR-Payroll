@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { mayStartExit } from "./moves/exitAccess";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -100,11 +101,17 @@ export function PeopleWorkspace() {
     <>
     <div className={s.head}>
       <PageHead id="ws-title" title={title}
-        actions={state.role === "hr" ? (
-          <a className={`${b.btn} ${b.primary}`}
-            href={hrefOf("people", "more")}>
-            {t("people.addEmployee")}
-          </a>) : undefined} />
+        actions={<>
+          {state.role === "hr" && (
+            <a className={`${b.btn} ${b.primary}`}
+              href={hrefOf("people", "more")}>
+              {t("people.addEmployee")}
+            </a>)}
+          {mayStartExit(state.role, state.readOnly === true) && (
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("people", "moves", "end")}>
+              {t("people.recordLeaver")}</a>)}
+        </>} />
     </div>
     <div className={s.page} data-drawer={hist && cur !== null ? "open"
       : undefined}>

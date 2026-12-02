@@ -30,7 +30,7 @@ describe("WP16 pre-pay gate (R15)", () => {
   it("agrees with Home: only bank details stop pay at first", () => {
     const g = gateAt(INITIAL);
     expect(g.filter((c) => !c.pass).map((c) => c.id)).toEqual(["iban"]);
-    expect(g.find((c) => c.id === "iban")!.detail)
+    expect(String(g.find((c) => c.id === "iban")!.detailParams?.names))
       .toMatch(/Priya Nair and Juma Al Zaabi/);
   });
   it("passes once both IBANs are entered", () => {

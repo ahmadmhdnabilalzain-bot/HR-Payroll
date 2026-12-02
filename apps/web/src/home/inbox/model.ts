@@ -6,6 +6,7 @@ import type {
 import type { DemoData } from "../../demo/data/types";
 import { approvalBlockedBy, runApprovalId } from "../../demo/derive";
 import { hrefOf } from "../../demo/route";
+import type { MessageKey } from "../../i18n/t";
 import type { DemoState, Section } from "../../demo/state";
 import { approvalHref, approvalItems } from "../../demo/approvals";
 import { canSee, personFor } from "../../demo/time-off";
@@ -46,8 +47,17 @@ export interface InboxNote extends HomeNotification {
   via: string | null;
 }
 
-export interface InboxNoticeRow extends HomeNotice {
+/** A page a notice names, shown as its own link inside the notice. */
+export interface NoticeRelated {
   href: string;
+  label: MessageKey;
+}
+
+export interface InboxNoticeRow extends HomeNotice {
+  /** The notice's own page: its title opens this. */
+  href: string;
+  /** The related page, as a separate named link; null when none. */
+  related: NoticeRelated | null;
 }
 
 /** Decisions and bank details have their own rows on every Home. */
@@ -317,24 +327,34 @@ export const unreadCount = (d: DemoData, s: DemoState): number =>
 export function inboxNotices(d: DemoData, s: DemoState): InboxNoticeRow[] {
   const c = { data: d, state: s };
   return d.home.notices(s.role).map((n) => ({ ...n,
-    href: noticeHref(n.target, c) ?? hrefOf("home", "notices", n.id) }));
+    href: hrefOf("home", "notices", n.id),
+    related: noticeRelated(n.target, c) }));
 }
 
-/** A notice's related page for the role, or null (its own page). */
-function noticeHref(target: string | null, c: NavCtx): string | null {
+/** A notice's related page for the role, with the words that name it. */
+function noticeRelated(target: string | null, c: NavCtx)
+  : NoticeRelated | null {
   const r = c.state.role;
   if (target === null) return null;
+  const link = (href: string | null, label: MessageKey)
+    : NoticeRelated | null => href === null ? null : { href, label };
   const [head, id = "", more] = target.split("/");
   if (head === "people" && id === "growth") {
-    if (OFFICE.has(r)) return hrefOf("people", "growth", "appraisals",
-      more ?? "");
-    return r === "manager" ? hrefOf("me", "team-reviews")
-      : r === "employee" ? hrefOf("me", "appraisal") : null;
+    if (OFFICE.has(r)) return link(hrefOf("people", "growth", "appraisals",
+      more ?? ""), "inbox.openAppraisals");
+    if (r === "manager") return link(hrefOf("me", "team-reviews"),
+      "inbox.openTeamReviews");
+    return r === "employee" ? link(hrefOf("me", "appraisal"),
+      "inbox.openMyAppraisal") : null;
   }
-  if (head === "people") return personHref(c, id);
+  if (head === "people") return link(personHref(c, id), "inbox.openPerson");
   if ((target === "pay/this-month" || target === "pay/fix")
     && !OFFICE.has(r)) {
-    return r === "it" ? null : hrefOf("me", "payslips");
+    return link(r === "it" ? null : hrefOf("me", "payslips"),
+      "inbox.openPayslips");
   }
-  return targetHref(target, c);
+  if (target === "me/payslips") {
+    return link(targetHref(target, c), "inbox.openPayslips");
+  }
+  return link(targetHref(target, c), "inbox.openRelated");
 }
