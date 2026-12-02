@@ -7,19 +7,25 @@ import {
 } from "../../src/people/hiring/requestGaps";
 
 describe("request form: the required choices", () => {
-  it("nothing chosen: role, grade and reason are all missing, in order",
+  it("nothing chosen: role, grade, reason and start are all missing, in order",
     () => {
-      expect(missingFields({ jobKey: "", grade: NOT_GRADE, reason: "" }))
-        .toEqual(["role", "grade", "reason"]);
+      expect(missingFields({ jobKey: "", grade: NOT_GRADE, reason: "",
+        startIso: "" })).toEqual(["role", "grade", "reason", "start"]);
     });
 
   it("only the chosen fields are not missing", () => {
-    expect(missingFields({ jobKey: "teller", grade: 1, reason: "" }))
-      .toEqual(["reason"]);
-    expect(missingFields({ jobKey: "teller", grade: 1, reason: "new" }))
-      .toEqual([]);
-    expect(missingFields({ jobKey: "", grade: 2, reason: "replacement" }))
-      .toEqual(["role"]);
+    const on = "2026-12-29";
+    expect(missingFields({ jobKey: "teller", grade: 1, reason: "",
+      startIso: on })).toEqual(["reason"]);
+    expect(missingFields({ jobKey: "teller", grade: 1, reason: "new",
+      startIso: on })).toEqual([]);
+    expect(missingFields({ jobKey: "", grade: 2, reason: "replacement",
+      startIso: on })).toEqual(["role"]);
+  });
+
+  it("a start date nobody chose is missing, whatever else is chosen", () => {
+    expect(missingFields({ jobKey: "teller", grade: 1, reason: "new",
+      startIso: "" })).toEqual(["start"]);
   });
 
   it("a grade the role allows stays chosen; another role's is cleared",

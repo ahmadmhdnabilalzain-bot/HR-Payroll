@@ -6,6 +6,7 @@ import type { ArOf } from "../types";
 export const swPeopleRest: ArOf<typeof en> = {
   // ---- DateField ----
   dateFieldPrevMonth: "الشهر السابق",
+  dateFieldEmpty: "اختر تاريخًا",
   dateFieldNextMonth: "الشهر التالي",
   // ---- Profile ----
   profileViewOverview: "نظرة عامة",

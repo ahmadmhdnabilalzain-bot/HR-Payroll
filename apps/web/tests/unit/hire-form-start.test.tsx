@@ -58,6 +58,21 @@ const choose = (picker: RegExp, option: string) => {
 };
 const openDialogs = () => document.querySelectorAll("dialog[open]");
 const raised = () => screen.getByTestId("raised").textContent;
+/** The start the old default pre-filled: the cost the test pins. */
+const START = d.hiring.addDays(d.hiring.asOf, 69);
+/** Picks the target start: opens the date field, steps to the month of
+ * `iso` and picks its day from the grid. */
+const pickStart = (iso: string) => {
+  fireEvent.click(screen.getByRole("button", { name: /^Target start date:/ }));
+  const day = () => document.querySelector<HTMLButtonElement>(
+    `[data-iso="${iso}"]`);
+  for (let i = 0; i < 12 && day() === null; i++) {
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+  }
+  const cell = day();
+  if (cell === null) throw new Error(`no day ${iso} in the date field`);
+  fireEvent.click(cell);
+};
 
 describe("Request a hire: the form opens with nothing chosen", () => {
   it("Role, Grade and Reason show a neutral placeholder", () => {
@@ -68,6 +83,12 @@ describe("Request a hire: the form opens with nothing chosen", () => {
       .not.toBeNull();
     expect(screen.getByRole("button", { name: "Reason: Choose a reason" }))
       .not.toBeNull();
+  });
+
+  it("the start date starts empty: nothing is pre-filled", () => {
+    page();
+    expect(screen.getByRole("button", {
+      name: "Target start date: Choose a date" })).not.toBeNull();
   });
 
   it("Position and number of people keep their defaults", () => {
@@ -96,6 +117,8 @@ describe("Request a hire: the form opens with nothing chosen", () => {
       choose(/^Grade:/, "Grade 1");
       expect(sendButton().getAttribute("aria-disabled")).toBe("true");
       choose(/^Reason:/, "A new role");
+      expect(sendButton().getAttribute("aria-disabled")).toBe("true");
+      pickStart(START);
       expect(sendButton().getAttribute("aria-disabled")).toBe("false");
     });
 
@@ -118,6 +141,8 @@ describe("Request a hire: missing fields are said on send", () => {
       expect(screen.getByText("Choose a role before sending.")).not.toBeNull();
       expect(screen.getByText("Choose a grade before sending.")).not.toBeNull();
       expect(screen.getByText("Choose a reason before sending."))
+        .not.toBeNull();
+      expect(screen.getByText("Choose a start date before sending."))
         .not.toBeNull();
       expect(openDialogs()).toHaveLength(0);
       expect(raised()).toBe("0");
@@ -149,6 +174,7 @@ describe("Request a hire: the confirmation before anything is sent", () => {
       choose(/^Role:/, "Archive clerk");
       choose(/^Grade:/, "Grade 1");
       choose(/^Reason:/, "A new role");
+      pickStart(START);
       fireEvent.click(sendButton());
 
       const dialog = openDialogs()[0] as HTMLElement;
@@ -160,6 +186,8 @@ describe("Request a hire: the confirmation before anything is sent", () => {
       expect(dialog.textContent).toContain("Grade 1");
       expect(dialog.textContent).toContain("1 person");
       expect(dialog.textContent).toContain("A new role");
+      expect(dialog.textContent).toContain(hireCost(d, INITIAL, { grade: 1,
+        startIso: START, headcount: 1, budgetId: null }).cost.startText);
       expect(dialog.textContent).toContain("82,132.27");
       expect(raised()).toBe("0");
 
@@ -178,13 +206,17 @@ describe("Request a hire: the confirmation before anything is sent", () => {
 describe("Request a hire: the cost is the same as before", () => {
   it("Archive clerk at grade 1 costs AED 82,132.27 for the first year",
     () => {
-      const start = d.hiring.addDays(d.hiring.asOf, 69);
-      const cost = hireCost(d, INITIAL, { grade: 1, startIso: start,
+      const cost = hireCost(d, INITIAL, { grade: 1, startIso: START,
         headcount: 1, budgetId: null });
       expect(cost.firstYear).toBe(8213227n);
       const { container } = page();
       choose(/^Role:/, "Archive clerk");
       choose(/^Grade:/, "Grade 1");
+      // No figure until a start date is chosen: a cost is for a start day.
+      expect(screen.getByText("Choose a start date to see the cost"))
+        .not.toBeNull();
+      expect(screen.queryByText(/First-year cost/)).toBeNull();
+      pickStart(START);
       expect(screen.getAllByText(/First-year cost/).length).toBeGreaterThan(0);
       expect(container.textContent).toContain("82,132.27");
     });

@@ -119,3 +119,17 @@ made. No default-page line moves.
 | Screen | Change | EN | AR | Status |
 | --- | --- | --- | --- | --- |
 | Any letter PDF with an amount (salary certificate and other letters), download and print | refusal message (new) | Show amounts first, then download or print this letter. | أظهر المبالغ أولًا، ثم نزّل هذا الخطاب أو اطبعه. | AR NEEDS NATIVE REVIEW |
+
+## Walkfix 18: Request a hire starts with no start date
+The start date is empty until the manager picks one, and is required (the
+same missing-field line as role, grade and reason). Headcount 1 and the
+hiring manager's own name stay as sensible defaults. The cost figure waits
+for a start day. A budgeted position still brings its own planned start.
+Default-page text: none (the form is not on the golden walk).
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Request a hire, Target start date | empty field says "Choose a date" (was a broken date) | Choose a date | اختر تاريخًا | AR NEEDS NATIVE REVIEW |
+| Request a hire, Send | missing start date line | Choose a start date before sending. | اختر تاريخ البدء قبل الإرسال. | AR NEEDS NATIVE REVIEW |
+| Request a hire, cost summary | waits for a start date | Choose a start date to see the cost | اختر تاريخ البدء لرؤية التكلفة | AR NEEDS NATIVE REVIEW |
+| Request a hire, confirmation | start row (reuses "Target start date") | Target start date | تاريخ البدء المستهدف | existing words |

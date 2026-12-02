@@ -3,10 +3,10 @@ import type { ReasonChoice } from "../../demo/hiring-state";
 /**
  * The choices a "Request a hire" form cannot go without. A manager
  * picks each one: the form opens with none of them made, so a request
- * is never sent for a role, grade or reason nobody chose. Pure, so the
- * rules are tested without the page.
+ * is never sent for a role, grade, reason or start date nobody chose.
+ * Pure, so the rules are tested without the page.
  */
-export type RequiredField = "role" | "grade" | "reason";
+export type RequiredField = "role" | "grade" | "reason" | "start";
 
 /** Grade 0 is "not chosen"; real grades start at 1. */
 export const NOT_GRADE = 0;
@@ -15,6 +15,8 @@ export interface Chosen {
   jobKey: string;
   grade: number;
   reason: ReasonChoice;
+  /** ISO date; "" when no start date is chosen yet. */
+  startIso: string;
 }
 
 /** The required fields not yet chosen, in the order the form shows them. */
@@ -23,6 +25,7 @@ export function missingFields(x: Chosen): RequiredField[] {
   if (x.jobKey === "") out.push("role");
   if (x.grade === NOT_GRADE) out.push("grade");
   if (x.reason === "") out.push("reason");
+  if (x.startIso === "") out.push("start");
   return out;
 }
 

@@ -56,6 +56,7 @@ const GAP_WORD = {
   role: "swHiring.rfMissingRole",
   grade: "swHiring.rfMissingGrade",
   reason: "swHiring.rfMissingReason",
+  start: "swHiring.rfMissingStart",
 } as const;
 
 /** A saved draft, or the form's start: role, grade and reason are not
@@ -113,8 +114,10 @@ export function RequestForm(p: { budgetId: string | null }) {
       departmentId: dept0, jobKey: job0,
       grade: pick0?.grade ?? NOT_GRADE,
       reason: "", replacesName: "", headcount: 1,
+      // No start date until the manager picks one; a budgeted position's
+      // own planned start is the one it comes with.
       startIso: pick0 !== null && pick0.startIso > asOf ? pick0.startIso
-        : data.hiring.addDays(asOf, 69), urgency: "normal",
+        : "", urgency: "normal",
       timeToFillDays: 45,
       jobDescription: job0 === "" ? ""
         : data.hiring.jobDescription(job0, dept0),
@@ -149,7 +152,7 @@ export function RequestForm(p: { budgetId: string | null }) {
   const role = allRoles.find((r) => r.jobKey === jobKey) ?? null;
   const band = grade === NOT_GRADE ? null : data.hiring.band(grade);
   const floor = band === null ? 0 : Number(band.min);
-  const gaps = missingFields({ jobKey, grade, reason });
+  const gaps = missingFields({ jobKey, grade, reason, startIso: start });
   const gapOf = (f: RequiredField): string | undefined =>
     attempted && gaps.includes(f) ? `hf-gap-${f}` : undefined;
   const gapText = (f: RequiredField) => attempted &&
@@ -225,9 +228,13 @@ export function RequestForm(p: { budgetId: string | null }) {
     if (x.startIso > asOf) setStart(x.startIso);
     retemplate(x.jobKey, x.departmentId);
   };
-  const soon = data.hiring.tooSoon(start, Number(ttf));
-  /** Priced only once a role and a grade are chosen: no figure before. */
-  const priced = !gaps.includes("role") && !gaps.includes("grade");
+  const soon = start !== "" && data.hiring.tooSoon(start, Number(ttf));
+  /** Priced only once a role, a grade and a start date are chosen: no
+   * figure before (a cost is for a start day). */
+  const priced = !gaps.includes("role") && !gaps.includes("grade") &&
+    !gaps.includes("start");
+  const needCost = gaps.includes("role") || gaps.includes("grade")
+    ? t("swHiring.rfNeedCost") : t("swHiring.rfNeedStart");
   const cost = priced ? hireCost(data, state, { grade, startIso: start,
     headcount, budgetId }) : null;
 
@@ -413,9 +420,12 @@ export function RequestForm(p: { budgetId: string | null }) {
                 value={start}
                 min={data.hiring.addDays(asOf, 1)}
                 max={data.hiring.lastStart} today={asOf}
-                onChange={setStart} describedBy="hf-start" />
+                onChange={setStart}
+                describedBy={[ "hf-start", gapOf("start") ?? "" ]
+                  .filter((x) => x !== "").join(" ")} />
               <small id="hf-start">{t("swHiring.rfStartHint",
                 { date: data.hiring.dateText(asOf) })}</small>
+              {gapText("start")}
             </div>
             <label className={h.field}>
               <span>{t("swHiring.gDaysToFind")}</span>
@@ -516,7 +526,7 @@ export function RequestForm(p: { budgetId: string | null }) {
           )}
         </form>
         <CostSummary cost={cost} title={role?.title ?? ""} staff={staff}
-          locked={locked} />
+          locked={locked} needCost={needCost} />
       </div>
       <div className={h.bar} role="group" aria-label={t("swHiring.rfActions")}>
         <p className={h.barText}>
@@ -543,8 +553,8 @@ export function RequestForm(p: { budgetId: string | null }) {
       {cost !== null && reason !== "" && (
         <RequestConfirm open={confirming} title={role?.title ?? ""}
           grade={grade} people={cost.headcount} reason={reason}
-          firstYear={cost.firstYear} onBack={() => setConfirming(false)}
-          onSend={send} />
+          start={cost.cost.startText} firstYear={cost.firstYear}
+          onBack={() => setConfirming(false)} onSend={send} />
       )}
     </div>
   );
@@ -557,7 +567,7 @@ export function RequestForm(p: { budgetId: string | null }) {
  * their own request, not the company's budget.
  */
 function CostSummary(p: { cost: HireCost | null; title: string;
-  staff: boolean; locked: boolean }) {
+  staff: boolean; locked: boolean; needCost: string }) {
   const { data } = useDemo();
   const { t } = useLocale();
   if (p.cost === null) {
@@ -565,8 +575,7 @@ function CostSummary(p: { cost: HireCost | null; title: string;
       <aside className={h.summary} aria-labelledby="hf-sum">
         <h2 id="hf-sum" className={h.summaryTitle}>
           {t("swHiring.rfSumTitle")}</h2>
-        <p className={h.summaryLede} role="status">
-          {t("swHiring.rfNeedCost")}</p>
+        <p className={h.summaryLede} role="status">{p.needCost}</p>
         <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
           : t("swHiring.rfCostedFree")}</p>
       </aside>

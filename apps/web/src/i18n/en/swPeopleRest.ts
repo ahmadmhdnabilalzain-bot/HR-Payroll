@@ -2,6 +2,7 @@
 export const swPeopleRest = {
   // ---- DateField ----
   dateFieldPrevMonth: "Previous month",
+  dateFieldEmpty: "Choose a date",
   dateFieldNextMonth: "Next month",
   // ---- Profile ----
   profileViewOverview: "Overview",

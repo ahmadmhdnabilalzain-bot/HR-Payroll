@@ -13,7 +13,8 @@ import h from "./hiring.module.css";
  */
 export function RequestConfirm(p: { open: boolean; title: string;
   grade: number; people: number; reason: Exclude<ReasonChoice, "">;
-  firstYear: Fils; onBack(): void; onSend(): void }) {
+  /** The start day, as the cost summary words it. */
+  start: string; firstYear: Fils; onBack(): void; onSend(): void }) {
   const { t } = useLocale();
   return (
     <Sheet open={p.open} title={t("swHiring.rfConfirmTitle")}
@@ -32,6 +33,10 @@ export function RequestConfirm(p: { open: boolean; title: string;
           <div>
             <dt>{t("swHiring.rfHowMany")}</dt>
             <dd>{t("swHiring.gPeople", { count: p.people })}</dd>
+          </div>
+          <div>
+            <dt>{t("swHiring.rfTargetStart")}</dt>
+            <dd>{p.start}</dd>
           </div>
           <div>
             <dt>{t("swHiring.gReason")}</dt>

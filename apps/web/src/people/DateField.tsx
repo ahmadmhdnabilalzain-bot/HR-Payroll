@@ -43,7 +43,10 @@ export function DateField(p: { label: string; value: string; min: string;
   describedBy?: string }) {
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
-  const [at, setAt] = useState(p.value);
+  // Nothing chosen yet: the grid opens on the demo's today.
+  const [at, setAt] = useState(p.value === "" ? p.today : p.value);
+  const shown = p.value === "" ? t("swPeopleRest.dateFieldEmpty")
+    : longDate(p.value);
   const box = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -94,14 +97,14 @@ export function DateField(p: { label: string; value: string; min: string;
     <div className={s.box} ref={box}>
       <button ref={btn} type="button" className={s.button}
         aria-haspopup="dialog" aria-expanded={open}
-        aria-label={`${p.label}: ${longDate(p.value)}`}
+        aria-label={`${p.label}: ${shown}`}
         aria-describedby={p.describedBy}
         onClick={() => {
-          setAt(p.value);
+          setAt(p.value === "" ? p.today : p.value);
           opening.current = !open;
           setOpen(!open);
         }}>
-        <span className={s.value}>{longDate(p.value)}</span>
+        <span className={s.value}>{shown}</span>
         <Icon name="calendar" size={16} />
       </button>
       {open && (
