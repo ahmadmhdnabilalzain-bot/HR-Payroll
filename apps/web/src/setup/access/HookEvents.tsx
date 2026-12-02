@@ -1,12 +1,13 @@
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card } from "../../ui/kit";
 import { useMaskText } from "../../ui/mask";
 import { FilterList } from "../../ui/templates";
 import type { AccessData } from "./data";
 import { EVENT_INFO, examplePayload, serverTypeOf } from "./hookEvents";
 import type { HookRow } from "./hookList";
-import s from "./access.module.css";
+import m from "./hookAccess.module.css";
 
 /** Which endpoints send an event type (demo names map to server ones). */
 export function sentBy(hooks: readonly HookRow[], type: string): string[] {
@@ -41,19 +42,22 @@ export function HookEvents(p: { d: AccessData }) {
               : names.join(", ");
           } }]}
         empty={t("webhookDemo.evSentNone")} />
-      <ul className={s.panel}>
-        {EVENT_INFO.map((e) => (
-          <li key={e.type} className={s.item}>
-            <span className={s.itemMain}>
-              <span>{t(e.name)}</span>
-              <small>{t("webhookDemo.evPreviewNote")}</small>
-              <pre className={s.mono} dir="ltr">
-                {mask(examplePayload(e, at))}
-              </pre>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <Card informational pad="none">
+        <ul className={m.list}>
+          {EVENT_INFO.map((e) => (
+            <li key={e.type} className={m.row}>
+              <span className={m.main}>
+                <span>{t(e.name)}</span>
+                <small className={m.note}>
+                  {t("webhookDemo.evPreviewNote")}</small>
+                <pre className={m.pre} dir="ltr">
+                  {mask(examplePayload(e, at))}
+                </pre>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
     </>
   );
 }

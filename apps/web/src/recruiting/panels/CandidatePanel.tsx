@@ -3,6 +3,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { candScore, FORWARD, STAGE_KEY, stageAge } from "../cand";
 import { candViews, intViews, nameOf, type CandView } from "../log";
@@ -20,7 +21,7 @@ import { PortalLink } from "./PortalLink";
 import { SOURCE_KEY } from "./AddCandidate";
 import { Scheduler } from "./Scheduler";
 import { Tabs } from "./Tabs";
-import s from "../recruiting.module.css";
+import s from "./CandidatePanel.module.css";
 import { theEmployer } from "../../tenant/say";
 import { noteText, sourceText } from "../../jobboards/connectors";
 
@@ -40,7 +41,11 @@ export function CandidatePanel(p: { id: string }) {
   }
   const rights = rightsFor(data, state, c);
   if (!rights.open) {
-    return <p className={s.warn}>{t("swRecruiting.cpNotYours")}</p>;
+    return (
+      <Card variant="tinted" tone="attention" pad="md" informational>
+        <p className={s.body}>{t("swRecruiting.cpNotYours")}</p>
+      </Card>
+    );
   }
   const tabs = [
     { id: "profile", label: t("swRecruiting.cpTabProfile"), body: <Profile c={c}
@@ -80,49 +85,54 @@ function Profile(p: { c: CandView; rights: Rights }) {
   };
   return (
     <div className={s.panel}>
-      <dl className={s.facts}>
-        <dt>{t("swRecruiting.cpRole")}</dt><dd>{req === null
-          ? c.requisitionId
-          : <a href={itemHref("rec-requisition", req.key)}>{t(
-            "swRecruiting.cpRoleGrade", { title: req.title,
-              grade: req.grade })}</a>}</dd>
-        <dt>{t("swRecruiting.cpStage")}</dt><dd>{t(STAGE_KEY[c.stageNow])}{
-          age.owner === "" ? "" : t("swRecruiting.cpWith",
-            { owner: age.owner })}. {t("swRecruiting.cpDaysInStage",
-          { count: age.days })}{age.target > 0 ? t("swRecruiting.cpTarget",
-          { n: age.target }) : ""}.{age.late && <span className={s.late}>
-          {" "}{t("swRecruiting.cpLate")}</span>}</dd>
-        <dt>{t("swRecruiting.cpApplied")}</dt><dd>{t(
-          "swRecruiting.cpAppliedThrough", { date: formatDate(c.appliedIso,
-            lang), source: (SOURCE_KEY[c.source] === undefined
-            ? sourceText(c.source, lang)
-            : t(SOURCE_KEY[c.source]!)).toLowerCase() })}{rights.contact
-          && c.referrerId !== null ? t("swRecruiting.cpReferredBy",
-            { name: nameOf(data, c.referrerId) }) : ""}</dd>
-        <dt>{t("swRecruiting.cpCv")}</dt><dd>{c.cvFile === "" ? t(
-          "swRecruiting.cpNoCv") : c.cvFile}
-          <span className={s.quiet}> {t("swRecruiting.cpCvNote")}</span></dd>
-        <dt>{t("swRecruiting.cpDocuments")}</dt><dd>{[...c.documents,
-          ...c.extraDocs].join(", ") || t("swRecruiting.cpNone")}</dd>
-        {rights.contact && (<><dt>{t("swRecruiting.cpContact")}</dt><dd>{
-          c.email}, {c.phone}</dd></>)}
-        {rights.nationality && (<><dt>{t("swRecruiting.cpNationality")}</dt>
-          <dd>{c.nationality}{c.uaeNational ? t(
-            "swRecruiting.cpUaeNational") : ""}
-          <span className={s.quiet}> {t("swRecruiting.cpNatNote",
-            { employer: theEmployer() })}</span>
-        </dd></>)}
-        {rights.expectation && (<><dt>{t("swRecruiting.cpPayAsked")}</dt><dd>
-          {c.expectation === 0n ? t("swRecruiting.cpNotGiven") : <><Money
-            value={c.expectation} size="sm" /> {t(
-            "swRecruiting.cpAMonthBasic")}</>}
-          {band !== null && !band.ok && (
-            <span className={s.late}> {t(
-              "swRecruiting.cpOutsideBand")}</span>)}
-        </dd></>)}
-      </dl>
-      {c.note !== "" && rights.contact && <p>{noteText(c.note,
-        lang)}</p>}
+      <Card pad="md" container>
+        <dl className={s.facts}>
+          <dt>{t("swRecruiting.cpRole")}</dt><dd>{req === null
+            ? c.requisitionId
+            : <a href={itemHref("rec-requisition", req.key)}>{t(
+              "swRecruiting.cpRoleGrade", { title: req.title,
+                grade: req.grade })}</a>}</dd>
+          <dt>{t("swRecruiting.cpStage")}</dt><dd>{t(STAGE_KEY[c.stageNow])}{
+            age.owner === "" ? "" : t("swRecruiting.cpWith",
+              { owner: age.owner })}. {t("swRecruiting.cpDaysInStage",
+            { count: age.days })}{age.target > 0 ? t("swRecruiting.cpTarget",
+            { n: age.target }) : ""}.{age.late && <span className={s.late}>
+            {" "}{t("swRecruiting.cpLate")}</span>}</dd>
+          <dt>{t("swRecruiting.cpApplied")}</dt><dd>{t(
+            "swRecruiting.cpAppliedThrough", { date: formatDate(c.appliedIso,
+              lang), source: (SOURCE_KEY[c.source] === undefined
+              ? sourceText(c.source, lang)
+              : t(SOURCE_KEY[c.source]!)).toLowerCase() })}{rights.contact
+            && c.referrerId !== null ? t("swRecruiting.cpReferredBy",
+              { name: nameOf(data, c.referrerId) }) : ""}</dd>
+          <dt>{t("swRecruiting.cpCv")}</dt><dd>{c.cvFile === "" ? t(
+            "swRecruiting.cpNoCv") : c.cvFile}
+            <span className={s.quiet}> {t("swRecruiting.cpCvNote")}</span></dd>
+          <dt>{t("swRecruiting.cpDocuments")}</dt><dd>{[...c.documents,
+            ...c.extraDocs].join(", ") || t("swRecruiting.cpNone")}</dd>
+          {rights.contact && (<><dt>{t("swRecruiting.cpContact")}</dt><dd>{
+            c.email}, {c.phone}</dd></>)}
+          {rights.nationality && (<><dt>{t("swRecruiting.cpNationality")}</dt>
+            <dd>{c.nationality}{c.uaeNational ? t(
+              "swRecruiting.cpUaeNational") : ""}
+            <span className={s.quiet}> {t("swRecruiting.cpNatNote",
+              { employer: theEmployer() })}</span>
+          </dd></>)}
+          {rights.expectation && (<><dt>{t("swRecruiting.cpPayAsked")}</dt><dd>
+            {c.expectation === 0n ? t("swRecruiting.cpNotGiven") : <><Money
+              value={c.expectation} size="sm" /> {t(
+              "swRecruiting.cpAMonthBasic")}</>}
+            {band !== null && !band.ok && (
+              <span className={s.late}> {t(
+                "swRecruiting.cpOutsideBand")}</span>)}
+          </dd></>)}
+        </dl>
+      </Card>
+      {c.note !== "" && rights.contact && (
+        <Card pad="md" informational>
+          <p className={s.body}>{noteText(c.note, lang)}</p>
+        </Card>
+      )}
       <CandTagSection c={c} />
       {rights.edit && (c.stageNow === "applied" ||
         c.stageNow === "screening" || c.stageNow === "interview") && (
@@ -137,11 +147,12 @@ function Profile(p: { c: CandView; rights: Rights }) {
             "swRecruiting.cpWithdrew")}</button>
         </div>
       )}
-      <div className={s.group}>
-        <h3 className={s.h3}>{t("swRecruiting.cpNotes")}</h3>
+      <Card as="section" container pad="md"
+        ariaLabel={t("swRecruiting.cpNotes")}>
+        <SectionHeader level={3} title={t("swRecruiting.cpNotes")} />
         {c.notes.length === 0 ? <p className={s.quiet}>{t(
           "swRecruiting.cpNoNotes")}</p>
-          : <ul className={s.chain}>{c.notes.map((n) => (
+          : <ul className={s.list}>{c.notes.map((n) => (
             <li key={n.seq}><span>{n.text}</span><span className={s.quiet}>
               {nameOf(data, n.by)}, {formatDate(n.on, lang)}</span></li>
           ))}</ul>}
@@ -158,7 +169,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
                 "swRecruiting.cpSaveNote")}</button>
           </form>
         )}
-      </div>
+      </Card>
       <PortalLink c={c} />
       {rights.edit && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
@@ -191,29 +202,33 @@ function Interviews(p: { c: CandView; rights: Rights }) {
     <div className={s.panel}>
       {ivs.length === 0 ? <p className={s.quiet}>{t(
         "swRecruiting.cpNoInterview")}</p> : (
-        <ul className={s.chain}>
-          {ivs.map((i) => (
-            <li key={i.id}>
-              <a href={itemHref("rec-interview", i.id)}>{i.stageName}</a>
-              <span>{formatDate(i.iso, lang)}, {i.time}</span>
-              <span className={s.quiet}>{i.status === "booked"
-                ? t("swRecruiting.ivWordBooked") : i.status === "held"
-                  ? t("swRecruiting.cpWaitingCards",
-                    { count: i.missing.length }) : i.status === "done"
-                    ? t("swRecruiting.ivWordDone")
-                    : t("swRecruiting.ivWordCancelled")}</span>
-            </li>
-          ))}
-        </ul>
+        <Card pad="md" container>
+          <ul className={s.list}>
+            {ivs.map((i) => (
+              <li key={i.id}>
+                <a href={itemHref("rec-interview", i.id)}>{i.stageName}</a>
+                <span>{formatDate(i.iso, lang)}, {i.time}</span>
+                <span className={s.quiet}>{i.status === "booked"
+                  ? t("swRecruiting.ivWordBooked") : i.status === "held"
+                    ? t("swRecruiting.cpWaitingCards",
+                      { count: i.missing.length }) : i.status === "done"
+                      ? t("swRecruiting.ivWordDone")
+                      : t("swRecruiting.ivWordCancelled")}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
       {score !== null && (
-        <div className={s.group}>
-          <h3 className={s.h3}>{t("swRecruiting.cpWeighted")}</h3>
-          <p><strong>{score.score === null ? t("swRecruiting.cpNoScore")
+        <Card as="section" pad="md" informational
+          ariaLabel={t("swRecruiting.cpWeighted")}>
+          <SectionHeader level={3} title={t("swRecruiting.cpWeighted")} />
+          <p><strong className={s.score}>{score.score === null
+            ? t("swRecruiting.cpNoScore")
             : t("swRecruiting.cpScoreOf5", {
               score: score.score.toFixed(1) })}</strong></p>
           <p className={s.quiet}>{score.text}</p>
-        </div>
+        </Card>
       )}
       {rights.edit && req !== null && c.stageNow !== "rejected" &&
         c.stageNow !== "withdrawn" && c.stageNow !== "hired" && (
@@ -248,33 +263,36 @@ function Book(p: { c: CandView }) {
     setSlot(null);
   };
   return (
-    <div className={s.group}>
-      <h3 className={s.h3}>{t("swRecruiting.cpBook")}</h3>
-      <label className={s.field}>{t("swRecruiting.cpRound")}
-        <select value={stage} onChange={(e) => { setStage(e.target.value);
-          setOff([]); setSlot(null); }}>
-          {stages.map((x) => <option key={x.name}>{x.name}</option>)}
-        </select></label>
-      <fieldset className={s.field}>
-        <legend>{t("swRecruiting.cpPanel")}</legend>
+    <Card as="section" container pad="md"
+      ariaLabel={t("swRecruiting.cpBook")}>
+      <SectionHeader level={3} title={t("swRecruiting.cpBook")} />
+      <div className={s.form}>
+        <label className={s.field}>{t("swRecruiting.cpRound")}
+          <select value={stage} onChange={(e) => { setStage(e.target.value);
+            setOff([]); setSlot(null); }}>
+            {stages.map((x) => <option key={x.name}>{x.name}</option>)}
+          </select></label>
+        <fieldset className={s.fieldset}>
+          <legend>{t("swRecruiting.cpPanel")}</legend>
+          <div className={s.checks}>
+            {chosen.panel.map((m) => (
+              <label key={m.id}><input type="checkbox"
+                checked={!off.includes(m.id)} onChange={() => {
+                  setSlot(null);
+                  setOff(off.includes(m.id) ? off.filter((x) => x !== m.id)
+                    : [...off, m.id]); }} /> {m.name}</label>
+            ))}
+          </div>
+        </fieldset>
+        {panel.length > 0 && <Scheduler panelIds={panel} picked={slot}
+          onPick={setSlot} />}
         <div className={s.row}>
-          {chosen.panel.map((m) => (
-            <label key={m.id}><input type="checkbox"
-              checked={!off.includes(m.id)} onChange={() => {
-                setSlot(null);
-                setOff(off.includes(m.id) ? off.filter((x) => x !== m.id)
-                  : [...off, m.id]); }} /> {m.name}</label>
-          ))}
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            disabled={slot === null || panel.length === 0} onClick={book}>
+            {t("swRecruiting.cpBookBtn")}</button>
         </div>
-      </fieldset>
-      {panel.length > 0 && <Scheduler panelIds={panel} picked={slot}
-        onPick={setSlot} />}
-      <div className={s.row}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          disabled={slot === null || panel.length === 0} onClick={book}>
-          {t("swRecruiting.cpBookBtn")}</button>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -286,16 +304,18 @@ function DataTab(p: { c: CandView }) {
   const [why, setWhy] = useState("");
   return (
     <div className={s.panel}>
-      <dl className={s.facts}>
-        <dt>{t("swRecruiting.cpWhyHolds", { employer: theEmployer() })}
-        </dt><dd>{c.consentNote}</dd>
-        <dt>{t("swRecruiting.cpKeptUntil")}</dt><dd>{formatDate(
-          c.keepUntilIso, lang)}
-          <span className={s.quiet}> {t("swRecruiting.cpRetentionNote",
-            { employer: theEmployer() })}</span></dd>
-        <dt>{t("swRecruiting.cpPool")}</dt><dd>{c.poolNow
-          ? t("swRecruiting.cpInPool") : t("swRecruiting.cpNotInPool")}</dd>
-      </dl>
+      <Card pad="md" informational>
+        <dl className={s.facts}>
+          <dt>{t("swRecruiting.cpWhyHolds", { employer: theEmployer() })}
+          </dt><dd>{c.consentNote}</dd>
+          <dt>{t("swRecruiting.cpKeptUntil")}</dt><dd>{formatDate(
+            c.keepUntilIso, lang)}
+            <span className={s.quiet}> {t("swRecruiting.cpRetentionNote",
+              { employer: theEmployer() })}</span></dd>
+          <dt>{t("swRecruiting.cpPool")}</dt><dd>{c.poolNow
+            ? t("swRecruiting.cpInPool") : t("swRecruiting.cpNotInPool")}</dd>
+        </dl>
+      </Card>
       <CandRetention c={c} />
       <div className={s.row}>
         {c.poolNow ? (
@@ -314,8 +334,9 @@ function DataTab(p: { c: CandView }) {
         )}
       </div>
       <p className={s.quiet}>{t("swRecruiting.cpPoolNote")}</p>
-      <div className={s.group}>
-        <h3 className={s.h3}>{t("swRecruiting.cpEraseTitle")}</h3>
+      <Card as="section" container pad="md"
+        ariaLabel={t("swRecruiting.cpEraseTitle")}>
+        <SectionHeader level={3} title={t("swRecruiting.cpEraseTitle")} />
         <label className={s.field}>{t("swRecruiting.cpEraseReason")}
           <select value={why} onChange={(e) => setWhy(e.target.value)}>
             <option value="">{t("swRecruiting.cpChoose")}</option>
@@ -335,7 +356,7 @@ function DataTab(p: { c: CandView }) {
             }}>{t("swRecruiting.cpEraseBtn")}</button>
         </div>
         <p className={s.quiet}>{t("swRecruiting.cpEraseNote")}</p>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { targetOf, type PartyKind } from "@payroll/engine";
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
+import { Banner } from "./Banner";
 import type { ConnectorInfo, LoggedProblem } from "./model";
 import { checkParties, sampleFile } from "./run";
 import { useConn } from "./useConn";
@@ -55,11 +57,11 @@ export function ImportPanel(p: { info: ConnectorInfo }) {
     api.add(r.step);
   };
   return (
-    <section className={l.card} aria-label={say("d.import")}>
-      <h2 className={l.h2}>{say("d.import")}</h2>
-      <p className={l.note}>{say("d.importLede", { name: info.name })}</p>
+    <Card as="section" ariaLabel={say("d.import")}>
+      <SectionHeader title={say("d.import")} />
+      <p className={s.note}>{say("d.importLede", { name: info.name })}</p>
       <fieldset className={s.fieldset}>
-        <legend className={l.h2}>{say("d.import")}</legend>
+        <legend className={s.legend}>{say("d.import")}</legend>
         {KINDS.map((k) => (
           <label key={k} className={s.choice}>
             <input type="radio" name={`cn-kind-${info.id}`}
@@ -71,15 +73,15 @@ export function ImportPanel(p: { info: ConnectorInfo }) {
             <span>{say(`d.kind.${k}` as WordKey)}</span>
           </label>))}
       </fieldset>
-      <p className={l.note}>{say("d.columns", { cols })}</p>
+      <p className={s.note}>{say("d.columns", { cols })}</p>
       <div className={l.field}>
         <label htmlFor={`cn-paste-${info.id}`}>{say("d.paste")}</label>
         <textarea id={`cn-paste-${info.id}`} className={`${l.input} ${
           s.paste}`} value={text} spellCheck={false}
           onChange={(e) => setText(e.target.value)} />
       </div>
-      <p className={l.note}>{say("d.sampleNote")}</p>
-      <div className={l.acts}>
+      <p className={s.note}>{say("d.sampleNote")}</p>
+      <div className={s.acts}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => {
             setText(sampleFile(info.id, kind, false));
@@ -94,14 +96,14 @@ export function ImportPanel(p: { info: ConnectorInfo }) {
           disabled={!api.mayAct} onClick={check}>{say("d.check")}</button>
       </div>
       {out !== null && (out.problems.length === 0
-        ? <p role="status" className={l.note}>{say("d.checkOk",
-          { n: out.rows })}</p>
+        ? <Banner tone="positive" role="status">{say("d.checkOk",
+          { n: out.rows })}</Banner>
         : (
           <div role="status">
-            <p className={l.alert}>{say("d.checkBad",
-              { n: out.problems.length })}</p>
+            <Banner tone="attention">{say("d.checkBad",
+              { n: out.problems.length })}</Banner>
             <Problems list={out.problems} />
           </div>))}
-    </section>
+    </Card>
   );
 }

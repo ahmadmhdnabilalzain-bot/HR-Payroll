@@ -1,0 +1,57 @@
+/* Time switches (B6): layout only. The kit draws the cards, chips and
+ * icon chips; type and space come from the tokens. */
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text {
+  display: grid;
+  flex: 1 1 200px;
+  gap: var(--space-2);
+  justify-items: start;
+  min-inline-size: 0;
+  max-inline-size: 60ch;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.h3 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.muted,
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sub {
+  margin-block-start: var(--space-3);
+}

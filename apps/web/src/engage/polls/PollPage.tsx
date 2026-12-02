@@ -2,7 +2,8 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import b from "../../ui/button.module.css";
-import { Bar, Page, Pill, Problems, Strip } from "../parts";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
+import { Bar, Page, Problems } from "../parts";
 import { staffOf } from "../people";
 import s from "../engage.module.css";
 import { canSeeResults, choiceValid, pollPhase, pollResults } from "./model";
@@ -41,12 +42,18 @@ export function PollPage(p: { id: string }) {
       from: formatDate(def.opensOn, lang), to: formatDate(def.closesOn, lang),
     })} back={{ label: say("pl.allPolls"), href: hrefOf("engage", "polls") }}
     actions={<Manage x={x} def={def} phase={phase} />}>
-      <Strip items={[[say("pl.status"), say(PHASE_WORD[phase])],
-        [say("pl.bd.kind"), say(KIND_WORD[def.kind])],
-        [say("pl.asked"), asked.length],
-        [say("pl.in"), voters.length],
-        [say("pl.opens"), formatDate(def.opensOn, lang)],
-        [say("pl.closes"), formatDate(def.closesOn, lang)]]} />
+      <ul className={s.strip}>
+        <li><StatTile flat label={say("pl.status")}
+          value={say(PHASE_WORD[phase])} /></li>
+        <li><StatTile flat label={say("pl.bd.kind")}
+          value={say(KIND_WORD[def.kind])} /></li>
+        <li><StatTile flat label={say("pl.asked")} value={asked.length} /></li>
+        <li><StatTile flat label={say("pl.in")} value={voters.length} /></li>
+        <li><StatTile flat label={say("pl.opens")}
+          value={formatDate(def.opensOn, lang)} /></li>
+        <li><StatTile flat label={say("pl.closes")}
+          value={formatDate(def.closesOn, lang)} /></li>
+      </ul>
       <p className={s.basis}>{def.anonymous ? say("pl.anonNote")
         : say("pl.namedNote")}</p>
       <Notice x={x} def={def} phase={phase} voted={voted}
@@ -54,35 +61,41 @@ export function PollPage(p: { id: string }) {
       {phase === "open" && eligible && !voted && x.canVote &&
         <VoteForm def={def} x={x} />}
       {shows ? (
-        <section className={s.section} aria-labelledby="pl-res">
-          <h2 id="pl-res" className={s.h2}>{say("pl.results")}</h2>
-          {res.counts === null ? (
-            <p className={s.meta}>{say("pl.resultsAt",
-              { n: res.min, total: res.total })}</p>
-          ) : (
-            <ul className={s.list}>
-              {res.counts.map((c) => (
-                <li key={c.option}>
-                  <Bar label={c.option} value={c.n} of={res.total}
-                    text={say("pl.count", { n: c.n, total: res.total })} />
-                </li>))}
-            </ul>)}
-        </section>
+        <Card as="section" labelledBy="pl-res" pad="md">
+          <div className={s.section}>
+            <SectionHeader id="pl-res" title={say("pl.results")} />
+            {res.counts === null ? (
+              <p className={s.meta}>{say("pl.resultsAt",
+                { n: res.min, total: res.total })}</p>
+            ) : (
+              <ul className={s.list}>
+                {res.counts.map((c) => (
+                  <li key={c.option}>
+                    <Bar label={c.option} value={c.n} of={res.total}
+                      text={say("pl.count", {
+                        n: c.n, total: res.total })} />
+                  </li>))}
+              </ul>)}
+          </div>
+        </Card>
       ) : <p className={s.basis}>{say("pl.resultsPrivate")}</p>}
       {!def.anonymous && x.hr && phase === "closed" && (
-        <section className={s.section} aria-labelledby="pl-who">
-          <h2 id="pl-who" className={s.h2}>{say("pl.whoVoted")}</h2>
-          <p className={s.meta}>{say("pl.whoNote")}</p>
-          <ul className={s.list}>
-            {asked.map((m) => {
-              const did = voters.includes(m.id);
-              return (
-                <li key={m.id}>{x.nameOf(m.id)}{" "}
-                  <Pill strong={did}>{did ? say("pl.did")
-                    : say("pl.notYet")}</Pill></li>);
-            })}
-          </ul>
-        </section>
+        <Card as="section" labelledBy="pl-who" pad="md">
+          <div className={s.section}>
+            <SectionHeader id="pl-who" title={say("pl.whoVoted")} />
+            <p className={s.meta}>{say("pl.whoNote")}</p>
+            <ul className={s.list}>
+              {asked.map((m) => {
+                const did = voters.includes(m.id);
+                return (
+                  <li key={m.id}>{x.nameOf(m.id)}{" "}
+                    <StatusChip tone={did ? "attention" : "neutral"}>
+                      {did ? say("pl.did") : say("pl.notYet")}
+                    </StatusChip></li>);
+              })}
+            </ul>
+          </div>
+        </Card>
       )}
     </Page>
   );
@@ -129,35 +142,37 @@ function VoteForm(p: { def: Poll; x: PollsCtx }) {
       choice: [...pick].sort(), today: x.today }, "pl.toast.voted");
   };
   return (
-    <section className={s.section} aria-labelledby="pl-vote">
-      <h2 id="pl-vote" className={s.h2}>{say("pl.options")}</h2>
-      <p className={s.meta}>{say(KIND_WORD[def.kind])}</p>
-      {def.kind === "single" ? (
-        <div className={s.scale} role="group" aria-label={def.question}>
-          {def.options.map((o) => {
-            const on = pick.includes(o);
-            return (
-              <button key={o} type="button" aria-pressed={on}
-                className={`${b.btn} ${on ? b.primary : b.secondary}`}
-                onClick={() => toggle(o)}>{o}</button>);
-          })}
+    <Card as="section" labelledBy="pl-vote" pad="md">
+      <div className={s.section}>
+        <SectionHeader id="pl-vote" title={say("pl.options")} />
+        <p className={s.meta}>{say(KIND_WORD[def.kind])}</p>
+        {def.kind === "single" ? (
+          <div className={s.scale} role="group" aria-label={def.question}>
+            {def.options.map((o) => {
+              const on = pick.includes(o);
+              return (
+                <button key={o} type="button" aria-pressed={on}
+                  className={`${b.btn} ${on ? b.primary : b.secondary}`}
+                  onClick={() => toggle(o)}>{o}</button>);
+            })}
+          </div>
+        ) : (
+          <div className={s.form}>
+            {def.options.map((o) => (
+              <label key={o} className={s.check}>
+                <input type="checkbox" checked={pick.includes(o)}
+                  onChange={() => toggle(o)} />
+                <span>{o}</span>
+              </label>))}
+          </div>
+        )}
+        <Problems list={bad} />
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={send}>{say("pl.vote")}</button>
         </div>
-      ) : (
-        <div className={s.form}>
-          {def.options.map((o) => (
-            <label key={o} className={s.check}>
-              <input type="checkbox" checked={pick.includes(o)}
-                onChange={() => toggle(o)} />
-              <span>{o}</span>
-            </label>))}
-        </div>
-      )}
-      <Problems list={bad} />
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={send}>{say("pl.vote")}</button>
       </div>
-    </section>
+    </Card>
   );
 }
 

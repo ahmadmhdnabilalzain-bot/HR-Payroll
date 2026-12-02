@@ -14,6 +14,7 @@ import { FeatureRow } from "../feature-switch/FeatureRow";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
@@ -103,147 +104,165 @@ export function SetupPage() {
     <Page>
       <PageHead title={t("noticeChannels.title")}
         lede={t("noticeChannels.lede")} />
-      <section className={l.card} aria-label={t("noticeChannels.switchTitle")}>
-        <h2 className={l.h2}>{t("noticeChannels.switchTitle")}</h2>
-        <ul className={l.list}>
-          <FeatureRow feature="notice-channels" />
-        </ul>
-        <p className={l.note}>{t("noticeChannels.demoLine")}</p>
-        <p className={l.note}>{t("noticeChannels.hrCannot")}</p>
-        {error !== null && <p className={l.alert} role="alert">
-          {t(whyKey(error))}</p>}
-      </section>
-      {!o.on ? <p className={l.note}>{t("noticeChannels.off")}</p> : (
+      <Card as="section" ariaLabel={t("noticeChannels.switchTitle")}
+        container>
+        <SectionHeader title={t("noticeChannels.switchTitle")} />
+        <div className={x.body}>
+          <ul className={l.list}>
+            <FeatureRow feature="notice-channels" />
+          </ul>
+          <p className={l.note}>{t("noticeChannels.demoLine")}</p>
+          <p className={l.note}>{t("noticeChannels.hrCannot")}</p>
+          {error !== null && <p className={l.alert} role="alert">
+            {t(whyKey(error))}</p>}
+        </div>
+      </Card>
+      {!o.on ? (
+        <Card informational>
+          <p className={l.note}>{t("noticeChannels.off")}</p>
+        </Card>
+      ) : (
         <>
-          <section className={l.card}
-            aria-label={t("noticeChannels.connectors")}>
-            <h2 className={l.h2}>{t("noticeChannels.connectors")}</h2>
-            <ul className={l.list}>
+          <Card as="section" ariaLabel={t("noticeChannels.connectors")}
+            informational>
+            <SectionHeader title={t("noticeChannels.connectors")} />
+            <ul className={`${l.list} ${x.body}`}>
               {NC_CHANNEL_IDS.map((c) => (
-                <li key={c} className={l.item}>
+                <li key={c} className={`${l.item} ${x.line}`}>
                   <span className={l.itemMain}>
                     <span>{t(chKey(c))}</span>
                     <span className={l.note}>{t(helpKey(c))}</span>
                   </span>
                 </li>))}
             </ul>
-          </section>
-          <section className={l.card} aria-label={t("noticeChannels.routing")}>
-            <h2 className={l.h2}>{t("noticeChannels.routing")}</h2>
-            <p className={l.note}>{t("noticeChannels.routingHelp")}</p>
-            <fieldset className={x.fieldset}>
-              <legend className={l.note}>{t("noticeChannels.routeTo")}</legend>
-              {NC_KINDS.map((k) => (
-                <div key={k} className={l.field}>
-                  <label htmlFor={`nc-r-${k}`}>{t(kindKey(k))}</label>
-                  <select id={`nc-r-${k}`} className={l.select}
-                    value={routes[k]} onChange={(e) => setRoutes({ ...routes,
-                      [k]: e.target.value as NcChannelId })}>
-                    {NC_CHANNEL_IDS.filter((c) => acceptsKind(c, k))
-                      .map((c) => <option key={c} value={c}>
-                        {t(chKey(c))}</option>)}
-                  </select>
-                </div>))}
-            </fieldset>
-            <h3 className={x.h3}>{t("noticeChannels.quiet")}</h3>
-            <p className={l.note}>{t("noticeChannels.quietHelp")}</p>
-            <div className={x.row}>
-              <div className={l.field}>
-                <label htmlFor="nc-q-from">
-                  {t("noticeChannels.quietFrom")}</label>
-                <select id="nc-q-from" className={l.select} value={quiet.from}
-                  onChange={(e) => setQuiet({ ...quiet,
-                    from: e.target.value })}>
-                  {TIMES.map((h) => <option key={h} value={h}>{h}</option>)}
-                </select>
-              </div>
-              <div className={l.field}>
-                <label htmlFor="nc-q-to">{t("noticeChannels.quietTo")}</label>
-                <select id="nc-q-to" className={l.select} value={quiet.to}
-                  onChange={(e) => setQuiet({ ...quiet,
-                    to: e.target.value })}>
-                  {TIMES.map((h) => <option key={h} value={h}>{h}</option>)}
-                </select>
-              </div>
-            </div>
-            <div className={l.acts}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={saveRouting}>{t("noticeChannels.save")}</button>
-            </div>
-          </section>
-          <section className={l.card} aria-label={t("noticeChannels.send")}>
-            <h2 className={l.h2}>{t("noticeChannels.send")}</h2>
-            <p className={l.note}>{t("noticeChannels.sendHelp")}</p>
-            {people.length === 0 ? <Empty compact
-              title={t("noticeChannels.nobody")} /> : (
-              <>
-                <div className={x.row}>
-                  <div className={l.field}>
-                    <label htmlFor="nc-kind">{t("noticeChannels.kind")}</label>
-                    <select id="nc-kind" className={l.select} value={kind}
-                      onChange={(e) => setKind(e.target.value as NcKind)}>
-                      {sendable.map((k) => <option key={k} value={k}>
-                        {t(kindKey(k))}</option>)}
+          </Card>
+          <Card as="section" ariaLabel={t("noticeChannels.routing")}
+            container>
+            <SectionHeader title={t("noticeChannels.routing")} />
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.routingHelp")}</p>
+              <fieldset className={x.fieldset}>
+                <legend className={l.note}>
+                  {t("noticeChannels.routeTo")}</legend>
+                {NC_KINDS.map((k) => (
+                  <div key={k} className={l.field}>
+                    <label htmlFor={`nc-r-${k}`}>{t(kindKey(k))}</label>
+                    <select id={`nc-r-${k}`} className={l.select}
+                      value={routes[k]} onChange={(e) => setRoutes({ ...routes,
+                        [k]: e.target.value as NcChannelId })}>
+                      {NC_CHANNEL_IDS.filter((c) => acceptsKind(c, k))
+                        .map((c) => <option key={c} value={c}>
+                          {t(chKey(c))}</option>)}
                     </select>
-                  </div>
-                  <div className={l.field}>
-                    <label htmlFor="nc-to">{t("noticeChannels.to")}</label>
-                    <select id="nc-to" className={l.select}
-                      value={who?.employee ?? ""}
-                      onChange={(e) => setTo(e.target.value)}>
-                      {people.map((c) => <option key={c.employee}
-                        value={c.employee}>{o.who(c.employee)}</option>)}
-                    </select>
-                  </div>
-                </div>
-                <p className={l.note}>{t("noticeChannels.viaChannel",
-                  { channel: t(chKey(via)) })}</p>
-                <div className={l.acts}>
-                  <button type="button" className={`${b.btn} ${b.primary}`}
-                    onClick={sendNotice}>{t("noticeChannels.queue")}</button>
-                </div>
-              </>)}
-          </section>
-          <section className={l.card} aria-label={t("noticeChannels.askSign")}>
-            <h2 className={l.h2}>{t("noticeChannels.askSign")}</h2>
-            <p className={l.note}>{t("noticeChannels.askSignHelp")}</p>
-            {item === undefined ? <Empty compact
-              title={t("noticeChannels.noWaiting")} /> : (
-              <>
+                  </div>))}
+              </fieldset>
+              <h3 className={x.h3}>{t("noticeChannels.quiet")}</h3>
+              <p className={l.note}>{t("noticeChannels.quietHelp")}</p>
+              <div className={x.row}>
                 <div className={l.field}>
-                  <label htmlFor="nc-item">{t("noticeChannels.request")}</label>
-                  <select id="nc-item" className={l.select} value={item.id}
-                    onChange={(e) => setItemId(e.target.value)}>
-                    {waiting.map((it) => <option key={it.id} value={it.id}>
-                      {it.id}</option>)}
+                  <label htmlFor="nc-q-from">
+                    {t("noticeChannels.quietFrom")}</label>
+                  <select id="nc-q-from" className={l.select}
+                    value={quiet.from} onChange={(e) => setQuiet({ ...quiet,
+                      from: e.target.value })}>
+                    {TIMES.map((h) => <option key={h} value={h}>{h}</option>)}
                   </select>
                 </div>
-                <p className={l.note} data-testid="nc-next">
-                  {t("noticeChannels.nextSigner", { name: holder === null
-                    ? "-" : o.who(holder), seat: seat === null ? "-"
-                    : t(seatKey(seat)) })}</p>
-                {!holderOn && <p className={l.note}>
-                  {t("noticeChannels.notOn", { channel: t(chKey(reqVia)) })}
-                </p>}
-                <div className={l.acts}>
-                  <button type="button" className={`${b.btn} ${b.primary}`}
-                    disabled={!holderOn}
-                    onClick={() => askSign("signoff-request")}>
-                    {t("noticeChannels.askSend")}</button>
-                  <button type="button" className={`${b.btn} ${b.secondary}`}
-                    disabled={!holderOn}
-                    onClick={() => askSign("signoff-reminder")}>
-                    {t("noticeChannels.reminderSend")}</button>
+                <div className={l.field}>
+                  <label htmlFor="nc-q-to">{t("noticeChannels.quietTo")}</label>
+                  <select id="nc-q-to" className={l.select} value={quiet.to}
+                    onChange={(e) => setQuiet({ ...quiet,
+                      to: e.target.value })}>
+                    {TIMES.map((h) => <option key={h} value={h}>{h}</option>)}
+                  </select>
                 </div>
-              </>)}
-          </section>
-          <section className={l.card} aria-label={t("noticeChannels.openLog")}>
+              </div>
+              <div className={l.acts}>
+                <button type="button" className={`${b.btn} ${b.primary}`}
+                  onClick={saveRouting}>{t("noticeChannels.save")}</button>
+              </div>
+            </div>
+          </Card>
+          <Card as="section" ariaLabel={t("noticeChannels.send")} container>
+            <SectionHeader title={t("noticeChannels.send")} />
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.sendHelp")}</p>
+              {people.length === 0 ? <Empty compact
+                title={t("noticeChannels.nobody")} /> : (
+                <>
+                  <div className={x.row}>
+                    <div className={l.field}>
+                      <label htmlFor="nc-kind">
+                        {t("noticeChannels.kind")}</label>
+                      <select id="nc-kind" className={l.select} value={kind}
+                        onChange={(e) => setKind(e.target.value as NcKind)}>
+                        {sendable.map((k) => <option key={k} value={k}>
+                          {t(kindKey(k))}</option>)}
+                      </select>
+                    </div>
+                    <div className={l.field}>
+                      <label htmlFor="nc-to">{t("noticeChannels.to")}</label>
+                      <select id="nc-to" className={l.select}
+                        value={who?.employee ?? ""}
+                        onChange={(e) => setTo(e.target.value)}>
+                        {people.map((c) => <option key={c.employee}
+                          value={c.employee}>{o.who(c.employee)}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                  <p className={l.note}>{t("noticeChannels.viaChannel",
+                    { channel: t(chKey(via)) })}</p>
+                  <div className={l.acts}>
+                    <button type="button" className={`${b.btn} ${b.primary}`}
+                      onClick={sendNotice}>{t("noticeChannels.queue")}</button>
+                  </div>
+                </>)}
+            </div>
+          </Card>
+          <Card as="section" ariaLabel={t("noticeChannels.askSign")}
+            container>
+            <SectionHeader title={t("noticeChannels.askSign")} />
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.askSignHelp")}</p>
+              {item === undefined ? <Empty compact
+                title={t("noticeChannels.noWaiting")} /> : (
+                <>
+                  <div className={l.field}>
+                    <label htmlFor="nc-item">
+                      {t("noticeChannels.request")}</label>
+                    <select id="nc-item" className={l.select} value={item.id}
+                      onChange={(e) => setItemId(e.target.value)}>
+                      {waiting.map((it) => <option key={it.id} value={it.id}>
+                        {it.id}</option>)}
+                    </select>
+                  </div>
+                  <p className={l.note} data-testid="nc-next">
+                    {t("noticeChannels.nextSigner", { name: holder === null
+                      ? "-" : o.who(holder), seat: seat === null ? "-"
+                      : t(seatKey(seat)) })}</p>
+                  {!holderOn && <p className={l.note}>
+                    {t("noticeChannels.notOn", { channel: t(chKey(reqVia)) })}
+                  </p>}
+                  <div className={l.acts}>
+                    <button type="button" className={`${b.btn} ${b.primary}`}
+                      disabled={!holderOn}
+                      onClick={() => askSign("signoff-request")}>
+                      {t("noticeChannels.askSend")}</button>
+                    <button type="button" className={`${b.btn} ${b.secondary}`}
+                      disabled={!holderOn}
+                      onClick={() => askSign("signoff-reminder")}>
+                      {t("noticeChannels.reminderSend")}</button>
+                  </div>
+                </>)}
+            </div>
+          </Card>
+          <Card as="section" ariaLabel={t("noticeChannels.openLog")} container>
             <div className={l.acts}>
               <a className={`${b.btn} ${b.secondary}`}
                 href={hrefOf("notice-channels", "log")}>
                 {t("noticeChannels.openLog")}</a>
             </div>
-          </section>
+          </Card>
         </>)}
       <PageFoot />
     </Page>

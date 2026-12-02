@@ -1,9 +1,6 @@
-/* Continuous feedback screens. Tokens only; logical properties. */
-.h2 {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin-block: var(--space-5) var(--space-3);
-}
+/* Continuous feedback screens (Visual v2). The surfaces are the kit's
+   Card; this file keeps only the rows, the forms and the links. Tokens
+   only; logical properties; 44 px targets. */
 
 .list {
   list-style: none;
@@ -14,12 +11,16 @@
 }
 
 .item {
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
   display: grid;
   gap: var(--space-2);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .meta {
@@ -44,6 +45,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  margin: 0;
   font-size: var(--text-sm);
 }
 
@@ -70,7 +72,7 @@
 }
 
 .why {
-  margin-block: var(--space-3);
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -148,17 +150,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-}
-
-.row {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.row:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }
 
 @media (hover: hover) {

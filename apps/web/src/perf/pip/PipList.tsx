@@ -4,15 +4,24 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Avatar, Card, StatusChip, type KitTone } from "../../ui/kit";
 import { LinkItem } from "../../ui/RowLink";
 import { Empty, PageHead, Sheet } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { isIsoDay } from "./schedule";
 import { mayOpen, seesPlan } from "./rules";
-import { pipStatus, type PipPlan } from "./state";
+import { pipStatus, type PipPlan, type PipStatus } from "./state";
 import s from "./pip.module.css";
 import { lineManagerOf, useWho } from "./view";
 import { pick, STATUS, SUPPORT, W } from "./words";
+
+/** The chip tone of each plan status: a word and a shape, never colour
+ * alone. Shared with the plan's page and the employee's panel. */
+export const STATUS_TONE: Record<PipStatus, KitTone> = {
+  open: "info",
+  "awaiting-signoff": "attention",
+  signed: "positive",
+};
 
 /** `#/perf-pip`: the plans the seat may see, and HR's or a manager's
  * way to open one. */
@@ -34,9 +43,11 @@ export function PipList() {
         <Empty compact title={pick(W.none, lang)}
           why={pick(W.noneWhy, lang)} />
       ) : (
-        <ul className={s.list} aria-label={pick(W.title, lang)}>
-          {rows.map((p) => <PlanRow key={p.id} plan={p} />)}
-        </ul>
+        <Card pad="none" container>
+          <ul className={s.list} aria-label={pick(W.title, lang)}>
+            {rows.map((p) => <PlanRow key={p.id} plan={p} />)}
+          </ul>
+        </Card>
       )}
       <Sheet open={opening} title={pick(W.open, lang)}
         onClose={() => setOpening(false)}>
@@ -51,16 +62,18 @@ function PlanRow(p: { plan: PipPlan }) {
   const { lang } = useLocale();
   const { plan } = p;
   const emp = data.employee(plan.employeeId).name[lang];
+  const status = pipStatus(plan);
   return (
-    <LinkItem className={s.item} href={hrefOf("perf-pip",
-      String(plan.id))}>
-      <span className={s.row}>
+    <LinkItem className={`${s.item} ${s.listRow}`}
+      href={hrefOf("perf-pip", String(plan.id))}>
+      <Avatar id={plan.employeeId} name={emp} size={32} />
+      <span className={s.body}>
         <strong>{emp}</strong>
-        <span className={s.state}>{pick(STATUS[pipStatus(plan)], lang)}
-        </span>
+        <span className={s.muted}>{pick(W.started, lang)}:{" "}
+          {formatDate(plan.startOn, lang)}</span>
       </span>
-      <span className={s.muted}>{pick(W.started, lang)}:{" "}
-        {formatDate(plan.startOn, lang)}</span>
+      <StatusChip tone={STATUS_TONE[status]}>
+        {pick(STATUS[status], lang)}</StatusChip>
     </LinkItem>
   );
 }

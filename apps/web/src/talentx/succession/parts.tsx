@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../../ui/kit";
 import { Empty } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { POINTS, READINESS, strengthOf, type Bench, type Counts,
@@ -21,10 +22,21 @@ export const riskWord = (say: Say, r: Risk): string =>
 export const benchWord = (say: Say, b: Bench): string =>
   say(`b_${b}` as WKey);
 
+const BENCH_TONE: Record<Bench, KitTone> = { gap: "critical",
+  thin: "attention", covered: "info", strong: "positive" };
+const READY_TONE: Record<Readiness, KitTone> = { now: "positive",
+  soon: "info", later: "neutral", emergency: "critical" };
+
 export function BenchPill(p: { level: Bench }) {
   const say = useSay();
-  return <span className={`${s.pill} ${s[p.level]}`}>
-    {benchWord(say, p.level)}</span>;
+  return <StatusChip tone={BENCH_TONE[p.level]}>
+    {benchWord(say, p.level)}</StatusChip>;
+}
+
+/** A readiness band as a status chip; its word is the band's name. */
+export function ReadyChip(p: { say: Say; r: Readiness; ext: boolean }) {
+  return <StatusChip tone={READY_TONE[p.r]}>
+    {readWord(p.say, p.r, p.ext)}</StatusChip>;
 }
 
 export function Field(p: { label: string; value: string;
@@ -64,7 +76,7 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
       lede={say("dLede")}>
       {st !== null && p.counts !== undefined && (
         <section className={s.section} lang={lang}>
-          <h3 className={s.h2}>{p.roleTitle ?? say("dCounts")}</h3>
+          <SectionHeader level={3} title={p.roleTitle ?? say("dCounts")} />
           <ul className={s.drawerList}>
             {READINESS.map((r) => (
               <li key={r}>{readWord(say, r, ext)}: {say("dPoints", {
@@ -76,7 +88,7 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
             level: benchWord(say, st.level) })}</p>
         </section>)}
       <section className={s.section}>
-        <h3 className={s.h2}>{say("dRules")}</h3>
+        <SectionHeader level={3} title={say("dRules")} />
         <ul className={s.drawerList}>
           <li>{say("dGap")}</li><li>{say("dThin")}</li>
           <li>{say("dCovered")}</li><li>{say("dStrong")}</li>
@@ -115,8 +127,9 @@ export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {
   const { say, state, name, day, undo, edit } = p.o;
   const rows = state.succEvents.slice(0, p.limit ?? 6);
   return (
-    <section className={s.section} aria-labelledby="sx-steps">
-      <h2 id="sx-steps" className={s.h2}>{say("steps")}</h2>
+    <Card as="section" labelledBy="sx-steps" container pad="md"
+      className={s.section}>
+      <SectionHeader id="sx-steps" title={say("steps")} />
       {rows.length === 0 ? <Empty compact title={say("noSteps")} /> : (
         <ul className={s.list}>
           {rows.map((e) => (
@@ -129,6 +142,6 @@ export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {
                   {say("undo")}</Button>)}
             </li>))}
         </ul>)}
-    </section>
+    </Card>
   );
 }

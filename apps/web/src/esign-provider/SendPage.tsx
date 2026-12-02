@@ -7,6 +7,7 @@ import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Card } from "../ui/kit";
 import { canSee, OffPage, useEp } from "./Parts";
 import { latestSend } from "./model";
 import { planSend } from "./state";
@@ -51,7 +52,7 @@ export function SendPage() {
               const choice = pick[doc.id] ?? "provider";
               const last = latestSend(log, doc.id);
               return (
-                <li key={doc.id} className={css.card}>
+                <Card as="li" key={doc.id} pad="md" container>
                   <div className={css.grow}>
                     <strong>{doc.title}</strong>
                     <span className={css.muted}>{doc.subjectName}</span>
@@ -82,7 +83,7 @@ export function SendPage() {
                         href={hrefOf("me", "sign")}>
                         {t("esignProvider.openBuiltIn")}</a>)}
                   </div>
-                </li>);
+                </Card>);
             })}
           </ul>)}
       <PageFoot />

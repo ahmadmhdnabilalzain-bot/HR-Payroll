@@ -3,6 +3,7 @@ import type { Explanation } from "../components/explain/types";
 import { useLocale } from "../i18n/LocaleProvider";
 import s from "../people/Payslip.module.css";
 import { dayText } from "../people/words";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import type { Fils } from "@payroll/engine";
 import { DEWS_NATIONAL_REASON, DEWS_UNCONFIRMED_REASON }
@@ -68,8 +69,8 @@ export function PensionSlip(p: { row: PensionRow | null }) {
       ex={pensionExplain(k, o, who, say)} />;
   return (
     <section aria-labelledby="slip-pension" data-pension-slip="">
-      <h2 id="slip-pension" className={s.groupTitle}>
-        {say("slip.title")}</h2>
+      <Card variant="flat" container pad="md">
+      <SectionHeader level={2} id="slip-pension" title={say("slip.title")} />
       <p className={s.none}>{say("slip.lede")}</p>
       <dl className={s.lines}>
         {o.status === "computed" && <>
@@ -95,6 +96,7 @@ export function PensionSlip(p: { row: PensionRow | null }) {
       {d.status === "computed" && <p className={s.none}>{say("slip.due",
         { date: dayText(d.result.dueBy, lang) })}</p>}
       <p className={s.none}>{say("slip.employerNote")}</p>
+      </Card>
     </section>
   );
 }

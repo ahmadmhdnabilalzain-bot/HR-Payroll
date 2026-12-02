@@ -1,7 +1,8 @@
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, StatTile } from "../ui/kit";
 import { Money } from "../ui/Money";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { filsOf } from "./amount";
 import { benefitReport, yearOf } from "./catalogue";
 import s from "./benefits.module.css";
@@ -25,40 +26,40 @@ export function ReportPage() {
     <div>
       <PageHead title={w("reportTitle")} lede={w("reportLede",
         { year })} />
-      {rep.rows.length === 0 ? <p className={s.meta}>{w("noItems")}</p> : (
+      {rep.rows.length === 0 ? <Empty title={w("noItems")} /> : (
         <>
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th scope="col">{w("colName")}</th>
-                <th scope="col">{w("colEligible")}</th>
-                <th scope="col">{w("colRequested")}</th>
-                <th scope="col">{w("colSigned")}</th>
-                <th scope="col">{w("colCost")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rep.rows.map((r) => (
-                <tr key={r.code}>
-                  <td>{lang === "ar" ? r.nameAr : r.name}</td>
-                  <td>{r.eligible}</td>
-                  <td>{r.requested}</td>
-                  <td>{r.signed}</td>
-                  <td>{r.hasValue ? <Money value={filsOf(r.costFils)}
-                    size="md" /> : w("noValue")}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">{w("total")}</th>
-                <td />
-                <td />
-                <td />
-                <td><Money value={filsOf(rep.totalFils)} size="md" /></td>
-              </tr>
-            </tfoot>
-          </table>
+          <div className={s.stats}>
+            <StatTile flat label={w("total")}
+              value={<Money value={filsOf(rep.totalFils)} size="md" />} />
+          </div>
+          <Card as="section" informational pad="md">
+            <div className={s.scroll} role="region" tabIndex={0}
+              aria-label={w("reportTitle")}>
+              <table className={s.table}>
+                <thead>
+                  <tr>
+                    <th scope="col">{w("colName")}</th>
+                    <th scope="col">{w("colEligible")}</th>
+                    <th scope="col">{w("colRequested")}</th>
+                    <th scope="col">{w("colSigned")}</th>
+                    <th scope="col">{w("colCost")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rep.rows.map((r) => (
+                    <tr key={r.code}>
+                      <td>{lang === "ar" ? r.nameAr : r.name}</td>
+                      <td>{r.eligible}</td>
+                      <td>{r.requested}</td>
+                      <td>{r.signed}</td>
+                      <td>{r.hasValue ? <Money value={filsOf(r.costFils)}
+                        size="md" /> : w("noValue")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
           <p className={s.meta}>{w("whyFigure", { year })}</p>
         </>
       )}

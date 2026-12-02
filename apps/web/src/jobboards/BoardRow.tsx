@@ -5,7 +5,8 @@ import type { ReqView } from "../recruiting/reqs";
 import { AmountInput } from "../ui/AmountInput";
 import { Button } from "../ui/Button";
 import { Money } from "../ui/Money";
-import { StatusPill, type StatusTone } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { arrivalCount, connectorIndex, sourceOf, type Connector }
   from "./connectors";
 import { movedOn, receivedBatches, statusOf, type BoardStatus }
@@ -15,8 +16,8 @@ import { candidateRows, fill, costFromInput, useJb } from "./shared";
 import { FAIL, pick, STATUS_KEY, W } from "./words";
 import c from "./jobboards.module.css";
 
-const TONE: Record<BoardStatus, StatusTone> = { "not-published": "neutral",
-  published: "ok", closed: "done", refused: "stop" };
+const TONE: Record<BoardStatus, KitTone> = { "not-published": "neutral",
+  published: "positive", closed: "neutral", refused: "critical" };
 
 /** One Demo connector's row for one position: its status, its steps and
  * its cost. Every step is one dispatch; an undo takes back the latest. */
@@ -60,12 +61,12 @@ export function BoardRow(p: { r: ReqView; conn: Connector; may: boolean }) {
       fill(pick(W.didCost, lang), vars));
   };
   return (
-    <li className={c.card} data-board={p.conn.id}>
-      <div className={c.row}>
+    <li className={c.item} data-board={p.conn.id}>
+      <div className={c.itemHead}>
         <strong>{name}</strong>
         <span className={c.tag}>{pick(W.demo, lang)}</span>
-        <StatusPill tone={TONE[v.status]}>
-          {pick(W[STATUS_KEY[v.status]], lang)}</StatusPill>
+        <StatusChip tone={TONE[v.status]}>
+          {pick(W[STATUS_KEY[v.status]], lang)}</StatusChip>
       </div>
       <p className={c.quiet}>{detail}</p>
       <p className={c.quiet}>
@@ -73,7 +74,7 @@ export function BoardRow(p: { r: ReqView; conn: Connector; may: boolean }) {
           W.onPipeline, lang), { n: onPipeline })}
       </p>
       {p.may && v.status === "published" && (
-        <div className={c.row}>
+        <div className={c.actions}>
           <Button variant="secondary" onClick={() => send({ kind: "update",
             reqKey: p.r.key, connectorId: p.conn.id, outcome: outcome() },
           fill(pick(W.didUpdate, lang), vars))}>{pick(W.update, lang)}</Button>
@@ -87,7 +88,7 @@ export function BoardRow(p: { r: ReqView; conn: Connector; may: boolean }) {
         </div>
       )}
       {p.may && v.latestSeq !== null && (
-        <div className={c.row}>
+        <div className={c.actions}>
           <Button variant="quiet" disabled={blocked}
             onClick={() => send({ kind: "undo", of: v.latestSeq ?? 0 },
               fill(pick(W.didUndo, lang), vars))}>
@@ -102,8 +103,9 @@ export function BoardRow(p: { r: ReqView; conn: Connector; may: boolean }) {
           <p className={c.quiet}>{pick(W.costNote, lang)}</p>
           <Button variant="secondary" onClick={saveCost}>
             {pick(W.saveCost, lang)}</Button>
-          {bad && <p role="alert" className={c.note}>
-            {pick(W.costBad, lang)}</p>}
+          {bad && <p role="alert">
+            <StatusChip tone="critical">{pick(W.costBad, lang)}</StatusChip>
+          </p>}
         </div>
       )}
       {v.cost !== null && (

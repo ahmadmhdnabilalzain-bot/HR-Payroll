@@ -6,6 +6,8 @@ import { RUN } from "../ledger/sources";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { amountsHidden } from "../ui/mask";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { Banner } from "./Banner";
 import { fileExplain } from "./explain";
 import {
   sentKey,
@@ -95,9 +97,9 @@ function PreviewRun(p: { info: ConnectorInfo }) {
       perJournal: made.perJournal, debit: made.debit,
       credit: made.credit, records: made.records, sample: made.sample });
   return (
-    <section className={l.card} aria-label={say("d.run.on")}>
-      <h2 className={l.h2}>{say("d.run.on")}</h2>
-      <p className={l.note}>{say("d.runLede.on")}</p>
+    <Card as="section" ariaLabel={say("d.run.on")}>
+      <SectionHeader title={say("d.run.on")} />
+      <p className={s.note}>{say("d.runLede.on")}</p>
       <div className={s.row}>
         <div className={l.field}>
           <label htmlFor="cn-from">{say("d.from")}</label>
@@ -110,16 +112,17 @@ function PreviewRun(p: { info: ConnectorInfo }) {
             onChange={(e) => changed(() => setTo(e.target.value))} />
         </div>
       </div>
-      {!dates && <p className={l.alert} role="alert">
-        {say("d.badDates")}</p>}
-      {hidden ? <p className={l.alert} role="alert">{say("d.hidden")}</p>
+      {!dates && <Banner tone="attention" role="alert">
+        {say("d.badDates")}</Banner>}
+      {hidden ? <Banner tone="attention" role="alert">{say("d.hidden")}
+        </Banner>
         : dates && books.length === 0
-          ? <p className={l.note}>{say("d.sample")}</p> : null}
-      {!hidden && stop !== null && <p className={l.alert} role="alert">
-        {refusal(say, stop)}</p>}
-      {!hidden && refused !== null && <p className={l.alert} role="alert">
-        {say(whyWord(refused))}</p>}
-      <div className={l.acts}>
+          ? <p className={s.note}>{say("d.sample")}</p> : null}
+      {!hidden && stop !== null && <Banner tone="attention" role="alert">
+        {refusal(say, stop)}</Banner>}
+      {!hidden && refused !== null && <Banner tone="attention"
+        role="alert">{say(whyWord(refused))}</Banner>}
+      <div className={s.acts}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={hidden || !dates} onClick={preview}>
           {say("d.runBtn.on")}</button>
@@ -132,13 +135,13 @@ function PreviewRun(p: { info: ConnectorInfo }) {
             disabled={!api.mayAct || sentBefore} onClick={send}>
             {say("d.sendBtn")}</button>)}
       </div>
-      <p className={l.note}>{say("d.sendNote")}</p>
+      <p className={s.note}>{say("d.sendNote")}</p>
       {made !== null && !hidden && (
         <div role="status">
-          <p className={l.note}>{sentBefore
+          <p className={s.note}>{sentBefore
             ? say("d.sent", { file: made.file, records: made.records })
             : say("d.done.on", { file: made.file, records: made.records })}</p>
-          <h3 className={l.h2}>{say("d.lines")}</h3>
+          <SectionHeader level={3} title={say("d.lines")} />
           <div className={s.scroll} role="region" tabIndex={0}
             aria-label={say("d.lines")}>
             <table className={l.table}>
@@ -160,21 +163,20 @@ function PreviewRun(p: { info: ConnectorInfo }) {
               </tbody>
             </table>
           </div>
-          <h3 className={l.h2}>{say("d.result")}</h3>
-          <dl className={l.sums}>
-            <div><dt>{say("d.journals")}</dt><dd>{made.journals}</dd></div>
-            <div><dt>{say("d.records")}</dt><dd>{made.records}</dd></div>
-            <div><dt>{say("d.debits")}</dt>
-              <dd><Money value={fils(made.debit)} tween={false} /></dd></div>
-            <div><dt>{say("d.credits")}</dt>
-              <dd><Money value={fils(made.credit)} tween={false} /></dd>
-            </div>
-          </dl>
-          <p className={l.note}>{say("d.ties")}</p>
-          <p className={l.note}>{say("d.booksTie")}</p>
+          <SectionHeader level={3} title={say("d.result")} />
+          <div className={s.stats}>
+            <StatTile flat label={say("d.journals")} value={made.journals} />
+            <StatTile flat label={say("d.records")} value={made.records} />
+            <StatTile flat label={say("d.debits")}
+              value={<Money value={fils(made.debit)} tween={false} />} />
+            <StatTile flat label={say("d.credits")}
+              value={<Money value={fils(made.credit)} tween={false} />} />
+          </div>
+          <p className={s.note}>{say("d.ties")}</p>
+          <p className={s.note}>{say("d.booksTie")}</p>
           <ExplainLink explanation={explain}>{say("x.link")}</ExplainLink>
         </div>)}
-    </section>
+    </Card>
   );
 }
 
@@ -212,9 +214,9 @@ function DemoRun(p: { info: ConnectorInfo }) {
       perJournal: made.perJournal, debit: made.debit,
       credit: made.credit, records: made.records, sample: made.sample });
   return (
-    <section className={l.card} aria-label={say("d.run")}>
-      <h2 className={l.h2}>{say("d.run")}</h2>
-      <p className={l.note}>{say("d.runLede")}</p>
+    <Card as="section" ariaLabel={say("d.run")}>
+      <SectionHeader title={say("d.run")} />
+      <p className={s.note}>{say("d.runLede")}</p>
       <div className={s.row}>
         <div className={l.field}>
           <label htmlFor="cn-from">{say("d.from")}</label>
@@ -227,14 +229,15 @@ function DemoRun(p: { info: ConnectorInfo }) {
             onChange={(e) => setTo(e.target.value)} />
         </div>
       </div>
-      {!dates && <p className={l.alert} role="alert">
-        {say("d.badDates")}</p>}
-      {hidden ? <p className={l.alert} role="alert">{say("d.hidden")}</p>
+      {!dates && <Banner tone="attention" role="alert">
+        {say("d.badDates")}</Banner>}
+      {hidden ? <Banner tone="attention" role="alert">{say("d.hidden")}
+        </Banner>
         : dates && books.length === 0
-          ? <p className={l.note}>{say("d.sample")}</p> : null}
-      {!hidden && stop !== null && <p className={l.alert} role="alert">
-        {refusal(say, stop)}</p>}
-      <div className={l.acts}>
+          ? <p className={s.note}>{say("d.sample")}</p> : null}
+      {!hidden && stop !== null && <Banner tone="attention" role="alert">
+        {refusal(say, stop)}</Banner>}
+      <div className={s.acts}>
         <button type="button" className={`${b.btn} ${b.primary}`}
           disabled={hidden || !dates || !api.mayAct} onClick={run}>
           {say("d.runBtn")}</button>
@@ -245,21 +248,20 @@ function DemoRun(p: { info: ConnectorInfo }) {
       </div>
       {made !== null && !hidden && (
         <div role="status">
-          <p className={l.note}>{say("d.done", { file: made.file,
+          <p className={s.note}>{say("d.done", { file: made.file,
             records: made.records })}</p>
-          <h3 className={l.h2}>{say("d.result")}</h3>
-          <dl className={l.sums}>
-            <div><dt>{say("d.journals")}</dt><dd>{made.journals}</dd></div>
-            <div><dt>{say("d.records")}</dt><dd>{made.records}</dd></div>
-            <div><dt>{say("d.debits")}</dt>
-              <dd><Money value={fils(made.debit)} tween={false} /></dd></div>
-            <div><dt>{say("d.credits")}</dt>
-              <dd><Money value={fils(made.credit)} tween={false} /></dd>
-            </div>
-          </dl>
-          <p className={l.note}>{say("d.ties")}</p>
+          <SectionHeader level={3} title={say("d.result")} />
+          <div className={s.stats}>
+            <StatTile flat label={say("d.journals")} value={made.journals} />
+            <StatTile flat label={say("d.records")} value={made.records} />
+            <StatTile flat label={say("d.debits")}
+              value={<Money value={fils(made.debit)} tween={false} />} />
+            <StatTile flat label={say("d.credits")}
+              value={<Money value={fils(made.credit)} tween={false} />} />
+          </div>
+          <p className={s.note}>{say("d.ties")}</p>
           <ExplainLink explanation={explain}>{say("x.link")}</ExplainLink>
         </div>)}
-    </section>
+    </Card>
   );
 }

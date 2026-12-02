@@ -2,11 +2,19 @@ import { type FormEvent, useState } from "react";
 import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { Button } from "../ui/Button";
+import {
+  Card,
+  type KitTone,
+  ProgressBar,
+  SectionHeader,
+  StatusChip,
+} from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { docName, kindWord, stateWord } from "./labels";
 import { joinerName, openJoinerPack, standardTemplate } from "./joiner";
 import {
   checkPersonal,
+  type DocState,
   type JoinerView,
   type PersonalDetails,
   ibanLast4,
@@ -14,6 +22,10 @@ import {
 } from "./model";
 import { type WordKey, useW } from "./words";
 import s from "./board.module.css";
+
+/** The mark and tint of each paper's state; the word says it too. */
+const DOC_TONE: Record<DocState, KitTone> = { missing: "attention",
+  uploaded: "info", verified: "positive", rejected: "critical" };
 
 /**
  * `#/preboarding/join/<token>`: the joiner's private page. It opens
@@ -35,7 +47,7 @@ export function Joiner({ token }: { token: string }) {
 function Refused() {
   const w = useW();
   return (
-    <div className={s.frame}>
+    <div className={s.page}>
       <PageHead title={w("refusedTitle")} lede={w("refusedBody")} />
     </div>
   );
@@ -46,23 +58,35 @@ function JoinerPage({ id, view }: { id: string; view: JoinerView }) {
   const { data, state, dispatch } = useDemo();
   const on = data.people.asOf;
   const ro = state.readOnly;
+  const progressText = w("progress", { done: view.progress.done,
+    of: view.progress.required });
+  const signText = w("signs", { done: view.signedDocIds.length,
+    of: view.signDocIds.length });
   return (
-    <div className={s.frame}>
+    <div className={s.page}>
       <PageHead title={w("joinWelcome", { name: view.joinerName })}
         lede={w("joinStart", { date: view.startDate })} />
-      <p className={s.muted}>
-        {w("progress", { done: view.progress.done,
-          of: view.progress.required })} · {w("signs",
-          { done: view.signedDocIds.length, of: view.signDocIds.length })}
-      </p>
-      <p className={s.muted}>{w("why", { what: w("whyJoiner") })}</p>
-      <section className={s.frame}>
-        <h2>{w("docsTitle")}</h2>
+      <Card informational pad="md">
+        <div className={s.bars}>
+          <ProgressBar label={progressText} max={view.progress.required}
+            value={view.progress.done} />
+          <ProgressBar label={signText} max={view.signDocIds.length}
+            value={view.signedDocIds.length} />
+        </div>
+        <p className={s.muted}>
+          {progressText} · {signText}
+        </p>
+        <p className={s.muted}>{w("why", { what: w("whyJoiner") })}</p>
+      </Card>
+      <Card as="section" labelledBy="joiner-docs" pad="md" container>
+        <SectionHeader level={2} id="joiner-docs" title={w("docsTitle")} />
         <p className={s.muted}>{w("docsLede")}</p>
         <ul className={s.list}>
           {view.docs.map((d) => (
-            <li key={d.kind} className={s.item}>
-              <span>{kindWord(w, d.kind)}: {stateWord(w, d.state)}</span>
+            <li key={d.kind} className={s.doc}>
+              <span>{kindWord(w, d.kind)}: <StatusChip
+                tone={DOC_TONE[d.state]}>{stateWord(w, d.state)}
+              </StatusChip></span>
               {d.reason !== null && <span className={s.muted}>
                 {d.reason}</span>}
               {d.state !== "verified" && (
@@ -80,28 +104,29 @@ function JoinerPage({ id, view }: { id: string; view: JoinerView }) {
           ))}
         </ul>
         <p className={s.muted}>{w("demoNothing")}</p>
-      </section>
+      </Card>
       <PersonalForm id={id} personal={view.personal} />
       <SignForm id={id} view={view} />
-      <section className={s.frame}>
-        <h2>{w("dayOneTitle")}</h2>
+      <Card as="section" labelledBy="joiner-dayone" pad="md" informational>
+        <SectionHeader level={2} id="joiner-dayone"
+          title={w("dayOneTitle")} />
         <p>{w("startOn", { date: view.startDate })}</p>
-        <h3>{w("bringTitle")}</h3>
+        <SectionHeader level={3} title={w("bringTitle")} />
         <p className={s.muted}>{w("bringLine")}</p>
         <ul className={s.list}>
           {view.docs.map((d) => <li key={d.kind}>
             {kindWord(w, d.kind)}</li>)}
         </ul>
-        <h3>{w("contactTitle")}</h3>
+        <SectionHeader level={3} title={w("contactTitle")} />
         <p>{w("contactLine", { name: view.contact.name,
           role: view.contact.role })}</p>
-        <h3>{w("planTitle")}</h3>
+        <SectionHeader level={3} title={w("planTitle")} />
         <ul className={s.list}>
           {view.plan.map((p) => <li key={`${p.day}-${p.title}`}>
             {w("day", { n: p.day })}: {w("planLine",
               { title: p.title, where: p.where })}</li>)}
         </ul>
-      </section>
+      </Card>
     </div>
   );
 }
@@ -167,9 +192,9 @@ function PersonalForm({ id, personal }: { id: string;
     setForm({ ...form, iban: "" });
   };
   return (
-    <section className={s.frame}>
-      <h2>{w("personal")}</h2>
-      <form onSubmit={submit} className={s.frame}>
+    <Card as="section" labelledBy="joiner-personal" pad="md" container>
+      <SectionHeader level={2} id="joiner-personal" title={w("personal")} />
+      <form onSubmit={submit} className={s.form}>
         {FIELDS.map(({ key, word }) => (
           <label key={key} className={s.field}>{w(word)}
             <input value={form[key]} className={s.hit}
@@ -185,7 +210,7 @@ function PersonalForm({ id, personal }: { id: string;
       {personal !== null && <p className={s.muted}>
         {w("ibanSaved", { last4: personal.ibanLast4 })}</p>}
       {err !== null && <p role="alert">{err}</p>}
-    </section>
+    </Card>
   );
 }
 
@@ -203,8 +228,8 @@ function SignForm({ id, view }: { id: string; view: JoinerView }) {
     dispatch({ type: "pre-sign", id, docId, on: data.people.asOf });
   };
   return (
-    <section className={s.frame}>
-      <h2>{w("signTitle")}</h2>
+    <Card as="section" labelledBy="joiner-sign" pad="md" container>
+      <SectionHeader level={2} id="joiner-sign" title={w("signTitle")} />
       <p className={s.muted}>{w("signLede")}</p>
       <label className={s.field}>{w("signTyped")}
         <input value={typed} className={s.hit}
@@ -214,9 +239,10 @@ function SignForm({ id, view }: { id: string; view: JoinerView }) {
         {view.signDocIds.map((docId) => {
           const done = view.signedDocIds.includes(docId);
           return (
-            <li key={docId} className={s.row}>
-              <span>{docName(w, docId)}: {w(done ? "signed"
-                : "notSigned")}</span>
+            <li key={docId} className={s.doc}>
+              <span>{docName(w, docId)}: <StatusChip
+                tone={done ? "positive" : "attention"}>
+                {w(done ? "signed" : "notSigned")}</StatusChip></span>
               {!done && (
                 <Button disabled={state.readOnly}
                   onClick={() => sign(docId)}>
@@ -229,6 +255,6 @@ function SignForm({ id, view }: { id: string; view: JoinerView }) {
         })}
       </ul>
       {err !== null && <p role="alert">{err}</p>}
-    </section>
+    </Card>
   );
 }

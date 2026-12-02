@@ -1,5 +1,5 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
-import s from "../recruiting.module.css";
+import s from "./Tabs.module.css";
 
 export interface TabSpec { id: string; label: string; body: ReactNode }
 

@@ -1,10 +1,10 @@
 import { DIR_CONNECTOR_LABELS, type DirEvent } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
-import { Page } from "../ledger/bits";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
-import l from "../ledger/ledger.module.css";
+import c from "./sync.module.css";
 import { runRef } from "./model";
 import { useDir, type DirUse } from "./useDir";
 
@@ -44,47 +44,51 @@ export function LogPage() {
   if (!o.see) return <Outside />;
   const rows = [...state.dirLog].reverse();
   return (
-    <Page>
+    <div className={c.page}>
       <PageHead title={tk("directorySync.logTitle")}
         lede={tk("directorySync.logLede")} />
       {!o.now.setting.on ? (
-        <section className={l.card}>
-          <p className={l.note}>{tk("directorySync.offLine")}</p>
-          <div className={l.acts}>
+        <Card as="section" container>
+          <p className={c.note}>{tk("directorySync.offLine")}</p>
+          <div className={c.acts}>
             <a className={`${b.btn} ${b.secondary}`}
               href={hrefOf("directory-sync", "setup")}>
               {tk("directorySync.toSetup")}</a>
           </div>
-        </section>
+        </Card>
       ) : (
-        <section className={l.card} aria-label={tk("directorySync.logTitle")}>
+        <Card as="section" informational
+          ariaLabel={tk("directorySync.logTitle")}>
           {rows.length === 0 ? <Empty compact
             title={tk("directorySync.logNone")} /> : (
-            <table className={l.table} data-testid="dir-log">
-              <thead><tr>
-                <th scope="col">{tk("directorySync.colLine")}</th>
-                <th scope="col">{tk("directorySync.colWhen")}</th>
-                <th scope="col">{tk("directorySync.colWho")}</th>
-                <th scope="col">{tk("directorySync.colRole")}</th>
-                <th scope="col">{tk("directorySync.colWhat")}</th>
-                <th scope="col">{tk("directorySync.colDetail")}</th>
-              </tr></thead>
-              <tbody>{rows.map((e) => {
-                const d = describe(o, e);
-                return (
-                  <tr key={e.seq}>
-                    <td className={l.mono}>{e.seq}</td>
-                    <td>{o.day(e.at)} {o.time(e.at)}</td>
-                    <td>{name(e.by)}</td>
-                    <td>{tk(`directorySync.role.${e.role}`)}</td>
-                    <td>{d.what}</td>
-                    <td>{d.detail}</td>
-                  </tr>);
-              })}</tbody>
-            </table>)}
-        </section>
+            <div className={c.scroll}>
+              <table className={`${c.table} ${c.wide}`}
+                data-testid="dir-log">
+                <thead><tr>
+                  <th scope="col">{tk("directorySync.colLine")}</th>
+                  <th scope="col">{tk("directorySync.colWhen")}</th>
+                  <th scope="col">{tk("directorySync.colWho")}</th>
+                  <th scope="col">{tk("directorySync.colRole")}</th>
+                  <th scope="col">{tk("directorySync.colWhat")}</th>
+                  <th scope="col">{tk("directorySync.colDetail")}</th>
+                </tr></thead>
+                <tbody>{rows.map((e) => {
+                  const d = describe(o, e);
+                  return (
+                    <tr key={e.seq}>
+                      <td className={c.mono}>{e.seq}</td>
+                      <td>{o.day(e.at)} {o.time(e.at)}</td>
+                      <td>{name(e.by)}</td>
+                      <td>{tk(`directorySync.role.${e.role}`)}</td>
+                      <td>{d.what}</td>
+                      <td>{d.detail}</td>
+                    </tr>);
+                })}</tbody>
+              </table>
+            </div>)}
+        </Card>
       )}
       <PageFoot />
-    </Page>
+    </div>
   );
 }

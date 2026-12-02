@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
 import { Empty, PageHead } from "../../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit/index";
 import tp from "../../ui/templates/templates.module.css";
 import { PROVIDER_LABEL } from "./model";
 import { eventsOf, undoable, useVerify } from "./view";
@@ -24,16 +25,17 @@ export function VerifySettings() {
     <div className={tp.page}>
       <PageHead title={say("set.title")} lede={say("set.lede")} />
       {!v.rights.edit && <p className={s.muted}>{say("set.readOnly")}</p>}
-      <section className={s.block} aria-labelledby="vs-types">
-        <h2 id="vs-types" className={s.h2}>{say("set.types")}</h2>
+      <Card as="section" labelledBy="vs-types" pad="md" container>
+        <div className={s.stack}>
+        <SectionHeader id="vs-types" title={say("set.types")} />
         <p className={s.muted}>{say("set.typesHelp")}</p>
         <ul className={s.list}>
           {fold.settings.types.map((t) => (
             <li key={t.id} className={s.row}>
               <span>{t.label[v.lang]}</span>
               <span className={s.actions}>
-                <span className={s.muted}>{say(t.on ? "set.on"
-                  : "set.off")}</span>
+                <StatusChip tone={t.on ? "positive" : "neutral"}>{say(t.on
+                  ? "set.on" : "set.off")}</StatusChip>
                 {v.rights.edit && <Button variant="secondary"
                   onClick={() => v.act({ type: "verify-type-on", id: t.id,
                     on: !t.on, st: v.stamp() })}>
@@ -59,9 +61,11 @@ export function VerifySettings() {
             </div>
           </form>
         )}
-      </section>
-      <section className={s.block} aria-labelledby="vs-keep">
-        <h2 id="vs-keep" className={s.h2}>{say("set.keep")}</h2>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="vs-keep" pad="md" container>
+        <div className={s.stack}>
+        <SectionHeader id="vs-keep" title={say("set.keep")} />
         <p className={s.text}>{say("set.keepNow", {
           n: fold.settings.retentionMonths })}</p>
         <p className={s.muted}>{say("set.keepHelp")}</p>
@@ -83,27 +87,33 @@ export function VerifySettings() {
             </div>
           </form>
         )}
-      </section>
-      <section className={s.block} aria-labelledby="vs-prov">
-        <h2 id="vs-prov" className={s.h2}>{say("provider")}</h2>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="vs-prov" pad="md" informational>
+        <div className={s.stack}>
+        <SectionHeader id="vs-prov" title={say("provider")} />
         <p className={s.text}>{PROVIDER_LABEL}</p>
         <p className={s.muted}>{say("set.providerHelp")}</p>
-      </section>
-      <section className={s.block} aria-labelledby="vs-log">
-        <h2 id="vs-log" className={s.h2}>{say("set.log")}</h2>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="vs-log" pad="md" container>
+        <div className={s.stack}>
+        <SectionHeader id="vs-log" title={say("set.log")} />
         {log.length === 0 ? <Empty compact title={say("set.logNone")} />
           : (
             <ul className={s.plain}>
-              {log.map((e) => <li key={e.seq} className={s.text}>
-                {say("hist.line", { date: v.day(e.on), name: v.who(e.by),
-                  what: say(`h.${e.op.k}`) })}</li>)}
+              {log.map((e) => <li key={e.seq} className={s.row}>
+                <span className={s.text}>{say("hist.line", {
+                  date: v.day(e.on), name: v.who(e.by),
+                  what: say(`h.${e.op.k}`) })}</span></li>)}
             </ul>
           )}
         {undo !== null && <div className={s.actions}>
           <Button variant="quiet" onClick={() => v.act({
             type: "verify-undo", caseId: SETTINGS_CASE, st: v.stamp() })}>
             {say("undo")}</Button></div>}
-      </section>
+        </div>
+      </Card>
     </div>
   );
 }

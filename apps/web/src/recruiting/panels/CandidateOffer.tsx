@@ -4,6 +4,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import type { Rights } from "../access";
@@ -12,7 +13,7 @@ import { bandCheck, offerSteps, offerViews, OFFER_KEY, suggestSteps }
   from "../offers";
 import { reqByKey } from "../reqs";
 import { useRec } from "../useRec";
-import s from "../recruiting.module.css";
+import k from "./CandidateOffer.module.css";
 
 /**
  * The Offer tab: the offers this candidate already has, and, for HR, a
@@ -32,23 +33,36 @@ export function CandidateOffer(p: { c: CandView; rights: Rights }) {
   const live = offers.some((o) => o.state !== "declined" &&
     o.state !== "stopped");
   return (
-    <div className={s.panel}>
-      {offers.map((o) => (
-        <p key={o.id}><a href={itemHref("rec-offer", o.id)}>{t(
-          "swRecruiting.coOfferLink", { number: o.number })}</a>: {t(
-          OFFER_KEY[o.state])}, <Money value={o.gross} size="sm" /> {t(
-          "swRecruiting.coAMonth")}</p>
-      ))}
-      {offers.length === 0 && <p className={s.quiet}>{t(
-        "swRecruiting.coNone")}</p>}
+    <div className={k.panel}>
+      {offers.length > 0 && (
+        <Card container pad="md">
+          <div className={k.stack}>
+            {offers.map((o) => (
+              <p key={o.id}><a href={itemHref("rec-offer", o.id)}>{t(
+                "swRecruiting.coOfferLink", { number: o.number })}</a>: {t(
+                OFFER_KEY[o.state])}, <Money value={o.gross} size="sm" /> {t(
+                "swRecruiting.coAMonth")}</p>
+            ))}
+          </div>
+        </Card>
+      )}
+      {offers.length === 0 && (
+        <Card informational pad="md">
+          <p className={k.quiet}>{t("swRecruiting.coNone")}</p>
+        </Card>
+      )}
       {p.rights.edit && !live && c.stageNow === "interview" && (
         <Prepare c={c} />
       )}
       {p.rights.edit && !live && c.stageNow !== "interview" && (
-        <p className={s.quiet}>{t("swRecruiting.coNeedInterview")}</p>
+        <Card informational pad="md">
+          <p className={k.quiet}>{t("swRecruiting.coNeedInterview")}</p>
+        </Card>
       )}
-      <p className={s.quiet}>{mask(t("swRecruiting.coGmSigns", {
-        amount: formatAed(data.recruiting.defaults.gmAboveGross) }))}</p>
+      <Card informational pad="md">
+        <p className={k.quiet}>{mask(t("swRecruiting.coGmSigns", {
+          amount: formatAed(data.recruiting.defaults.gmAboveGross) }))}</p>
+      </Card>
     </div>
   );
 }
@@ -87,53 +101,55 @@ function Prepare(p: { c: CandView }) {
     t("swRecruiting.coPrepared"));
   };
   return (
-    <form className={s.group} onSubmit={(e) => { e.preventDefault();
-      if (ok) prepare(); }} aria-labelledby="po-h">
-      <h3 id="po-h" className={s.h3}>{t("swRecruiting.coPrepareTitle")}
-      </h3>
-      <p className={s.quiet}>{t("swRecruiting.coPrefilled", { grade })}</p>
-      <div className={s.grid2}>
-        <label className={s.field}>{t("swRecruiting.coStep")}
-          <select value={steps} onChange={(e) => setSteps(Number(
-            e.target.value))}>
-            {Array.from({ length: data.hiring.maxSteps + 1 }, (_x, n) => (
-              <option key={n} value={n}>{data.hiring.stepText(grade, n)}
-              </option>))}
-          </select></label>
-        <label className={s.field}>{t("swRecruiting.coStart")}
-          <input type="date" value={start} min={data.hiring.addDays(
-            data.hiring.asOf, 1)} onChange={(e) => setStart(
-            e.target.value)} /></label>
-        <label className={s.field}>{t("swRecruiting.coProbMonths")}
-          <input type="number" min={0} max={6} value={months}
-            onChange={(e) => setMonths(Number(e.target.value))} /></label>
-        <label className={s.field}>{t("swRecruiting.coNoticeDays")}
-          <input type="number" min={1} value={notice}
-            onChange={(e) => setNotice(Number(e.target.value))} /></label>
-      </div>
-      <dl className={s.facts}>
-        <dt>{t("swRecruiting.coBasic")}</dt><dd><Money value={cost.basic}
-          size="sm" /> {t("swRecruiting.coAMonth")}</dd>
-        <dt>{t("swRecruiting.coTotal")}</dt><dd><Money value={cost.monthly}
-          size="sm" /> {t("swRecruiting.coAMonth")}</dd>
-        <dt>{t("swRecruiting.coAsked")}</dt><dd><Money
-          value={p.c.expectation} size="sm" />
-          {" "}{t("swRecruiting.coBasicWord")}</dd>
-        <dt>{t("swRecruiting.coProbEnds")}</dt><dd>{prob.endIso === null
-          ? t("swRecruiting.coNoProb") : formatDate(prob.endIso, lang)}</dd>
-        <dt>{t("swRecruiting.coWhoSigns")}</dt><dd>{data.signing.chainText(
-          chain)}</dd>
-      </dl>
-      <p className={band.ok ? s.quiet : s.warn}>{mask(band.text)}</p>
-      {nErr !== null && <p className={s.warn}>{nErr}</p>}
-      {months > 6 && <p className={s.warn}>{t(
-        "swRecruiting.coProbMax")}</p>}
-      {tooSoon && <p className={s.warn}>{t(
-        "swRecruiting.coStartAfter")}</p>}
-      <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!ok}>{t("swRecruiting.coPrepare")}</button>
-      </div>
-    </form>
+    <Card container pad="md">
+      <form className={k.stack} onSubmit={(e) => { e.preventDefault();
+        if (ok) prepare(); }} aria-labelledby="po-h">
+        <SectionHeader level={3} id="po-h"
+          title={t("swRecruiting.coPrepareTitle")} />
+        <p className={k.quiet}>{t("swRecruiting.coPrefilled", { grade })}</p>
+        <div className={k.grid2}>
+          <label className={k.field}>{t("swRecruiting.coStep")}
+            <select value={steps} onChange={(e) => setSteps(Number(
+              e.target.value))}>
+              {Array.from({ length: data.hiring.maxSteps + 1 }, (_x, n) => (
+                <option key={n} value={n}>{data.hiring.stepText(grade, n)}
+                </option>))}
+            </select></label>
+          <label className={k.field}>{t("swRecruiting.coStart")}
+            <input type="date" value={start} min={data.hiring.addDays(
+              data.hiring.asOf, 1)} onChange={(e) => setStart(
+              e.target.value)} /></label>
+          <label className={k.field}>{t("swRecruiting.coProbMonths")}
+            <input type="number" min={0} max={6} value={months}
+              onChange={(e) => setMonths(Number(e.target.value))} /></label>
+          <label className={k.field}>{t("swRecruiting.coNoticeDays")}
+            <input type="number" min={1} value={notice}
+              onChange={(e) => setNotice(Number(e.target.value))} /></label>
+        </div>
+        <dl className={k.facts}>
+          <dt>{t("swRecruiting.coBasic")}</dt><dd><Money value={cost.basic}
+            size="sm" /> {t("swRecruiting.coAMonth")}</dd>
+          <dt>{t("swRecruiting.coTotal")}</dt><dd><Money value={cost.monthly}
+            size="sm" /> {t("swRecruiting.coAMonth")}</dd>
+          <dt>{t("swRecruiting.coAsked")}</dt><dd><Money
+            value={p.c.expectation} size="sm" />
+            {" "}{t("swRecruiting.coBasicWord")}</dd>
+          <dt>{t("swRecruiting.coProbEnds")}</dt><dd>{prob.endIso === null
+            ? t("swRecruiting.coNoProb") : formatDate(prob.endIso, lang)}</dd>
+          <dt>{t("swRecruiting.coWhoSigns")}</dt><dd>{data.signing.chainText(
+            chain)}</dd>
+        </dl>
+        <p className={band.ok ? k.quiet : k.warn}>{mask(band.text)}</p>
+        {nErr !== null && <p className={k.warn}>{nErr}</p>}
+        {months > 6 && <p className={k.warn}>{t(
+          "swRecruiting.coProbMax")}</p>}
+        {tooSoon && <p className={k.warn}>{t(
+          "swRecruiting.coStartAfter")}</p>}
+        <div className={k.row}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}
+            disabled={!ok}>{t("swRecruiting.coPrepare")}</button>
+        </div>
+      </form>
+    </Card>
   );
 }

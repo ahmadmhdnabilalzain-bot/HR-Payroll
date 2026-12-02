@@ -3,9 +3,10 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import s from "../../talentx/assess/assess.module.css";
+import css from "./values.module.css";
 import type { Pair } from "../switches/words";
 import { ValueCard } from "./List";
 import { nameBlank, type ValueDef } from "./state";
@@ -61,14 +62,14 @@ export function Manage() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.manage, lang)} lede={pick(W.lede, lang)} />
-      {!may && <p className={s.muted}>{pick(W.readOnly, lang)}</p>}
+      {!may && <p className={css.muted}>{pick(W.readOnly, lang)}</p>}
       {state.perfValues.length === 0 ? (
         <Empty title={pick(W.empty, lang)} why={pick(W.emptyWhy, lang)} />
       ) : (
-        <ul className={s.list} aria-label={pick(W.manage, lang)}>
+        <ul className={css.list} aria-label={pick(W.manage, lang)}>
           {state.perfValues.map((v) => (
             <ValueCard key={v.id} v={v} actions={may && (
-              <div className={s.row}>
+              <div className={css.row}>
                 <Button variant="quiet" onClick={() => open(v)}>
                   {pick(W.edit, lang)}</Button>
                 <Button variant="quiet" onClick={() => remove(v)}>
@@ -78,52 +79,52 @@ export function Manage() {
         </ul>
       )}
       {may && state.perfValues.length > 0 && (
-        <p className={s.muted}>{pick(W.removeNote, lang)}</p>
+        <p className={css.muted}>{pick(W.removeNote, lang)}</p>
       )}
       {may && draft === null && (
         <Button variant="primary" onClick={() => open(null)}>
           {pick(W.add, lang)}</Button>
       )}
       {may && draft !== null && (
-        <section className={s.card} aria-labelledby="val-form">
-          <h2 id="val-form" className={s.h2}>
+        <Card as="section" pad="md" labelledBy="val-form" container>
+          <h2 id="val-form" className={css.h2}>
             {pick(draft.id === null ? W.formAdd : W.formEdit, lang)}</h2>
-          <div className={s.row}>
-            <label className={s.field}>{pick(W.nameEn, lang)}
-              <input className={`${s.input} ${s.wide}`}
+          <div className={css.row}>
+            <label className={css.field}>{pick(W.nameEn, lang)}
+              <input className={`${css.input} ${css.wide}`}
                 value={draft.name.en} onChange={(e) => patch((d) => ({
                   ...d, name: { ...d.name, en: e.target.value } }))} />
             </label>
-            <label className={s.field}>{pick(W.nameAr, lang)}
-              <input className={`${s.input} ${s.wide}`} dir="rtl"
+            <label className={css.field}>{pick(W.nameAr, lang)}
+              <input className={`${css.input} ${css.wide}`} dir="rtl"
                 value={draft.name.ar} onChange={(e) => patch((d) => ({
                   ...d, name: { ...d.name, ar: e.target.value } }))} />
             </label>
           </div>
-          <div className={s.row}>
-            <label className={s.field}>{pick(W.descEn, lang)}
-              <input className={`${s.input} ${s.wide}`}
+          <div className={css.row}>
+            <label className={css.field}>{pick(W.descEn, lang)}
+              <input className={`${css.input} ${css.wide}`}
                 value={draft.description.en} onChange={(e) => patch((d) => ({
                   ...d, description: { ...d.description,
                     en: e.target.value } }))} />
             </label>
-            <label className={s.field}>{pick(W.descAr, lang)}
-              <input className={`${s.input} ${s.wide}`} dir="rtl"
+            <label className={css.field}>{pick(W.descAr, lang)}
+              <input className={`${css.input} ${css.wide}`} dir="rtl"
                 value={draft.description.ar} onChange={(e) => patch((d) => ({
                   ...d, description: { ...d.description,
                     ar: e.target.value } }))} />
             </label>
           </div>
           {draft.behaviours.map((b, i) => (
-            <div className={s.row} key={i}>
-              <label className={s.field}>{pick(W.behEn, lang)}
-                <input className={`${s.input} ${s.wide}`} value={b.en}
+            <div className={css.row} key={i}>
+              <label className={css.field}>{pick(W.behEn, lang)}
+                <input className={`${css.input} ${css.wide}`} value={b.en}
                   onChange={(e) => patch((d) => ({ ...d,
                     behaviours: d.behaviours.map((x, j) => j === i
                       ? { ...x, en: e.target.value } : x) }))} />
               </label>
-              <label className={s.field}>{pick(W.behAr, lang)}
-                <input className={`${s.input} ${s.wide}`} dir="rtl"
+              <label className={css.field}>{pick(W.behAr, lang)}
+                <input className={`${css.input} ${css.wide}`} dir="rtl"
                   value={b.ar} onChange={(e) => patch((d) => ({ ...d,
                     behaviours: d.behaviours.map((x, j) => j === i
                       ? { ...x, ar: e.target.value } : x) }))} />
@@ -133,7 +134,7 @@ export function Manage() {
                 {pick(W.removeBehaviour, lang)}</Button>
             </div>
           ))}
-          <div className={s.row}>
+          <div className={css.row}>
             <Button variant="secondary" onClick={() => patch((d) => ({ ...d,
               behaviours: [...d.behaviours, { en: "", ar: "" }] }))}>
               {pick(W.addBehaviour, lang)}</Button>
@@ -142,9 +143,9 @@ export function Manage() {
             <Button variant="quiet" onClick={() => { setDraft(null);
               setBad(false); }}>{pick(W.cancel, lang)}</Button>
           </div>
-          {bad && <p className={s.error} role="alert">
+          {bad && <p className={css.error} role="alert">
             {pick(W.nameNeeded, lang)}</p>}
-        </section>
+        </Card>
       )}
     </div>
   );

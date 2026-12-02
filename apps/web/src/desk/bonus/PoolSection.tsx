@@ -3,13 +3,16 @@ import { adjustEnvelope, fils, type PoolGroup, type PoolRule }
 import { useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
-import b from "../../ui/button.module.css";
+import { buttonClass } from "../../ui/Button";
 import { Money } from "../../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../../ui/mask";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import { Empty } from "../../ui/templates";
+import tpl from "../../ui/templates/templates.module.css";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { WhyButton, WhyDrawer } from "../focus/Why";
 import type { Line } from "../focus/model";
-import { Pill, useDo } from "../ui";
+import { useDo } from "../ui";
 import { BONUS_POOL } from "../data";
 import s from "../desk.module.css";
 import { basicOfCompany } from "./basic";
@@ -18,7 +21,9 @@ import { signerOf } from "./model";
 import { POOL_GROUPS, POOL_PERIODS, POOL_RULES, filsInput, handoffOf,
   poolAmount, poolDraftsOf, poolMayAdjust, poolMaySign, typedFils,
   type PoolDraft, type PoolEnvelope, type PoolLine } from "./pool";
+import { STATE_TONE } from "./tone";
 import { useWords, type Say } from "./words";
+import m from "./Bonus.module.css";
 
 const STATE_KEY = { draft: "p.stDraft", sent: "p.stSent",
   signed: "p.stSigned", declined: "p.stDeclined" } as const;
@@ -41,17 +46,18 @@ export function PoolSection() {
   const { state } = useDemo();
   const drafts = poolDraftsOf(c, state, basicOfCompany);
   return (
-    <section aria-label={say("p.head")}>
-      <h2 className={s.cardTitle}>{say("p.head")}</h2>
-      <p className={s.meta}>{say("p.lede")}</p>
+    <Card as="section" container ariaLabel={say("p.head")}>
+      <SectionHeader level={2} title={say("p.head")} />
+      <p className={m.meta}>{say("p.lede")}</p>
       {!c.viewer.readOnly && <PoolForm />}
       {drafts.length === 0 ? (
-        <p className={s.meta}>{say("p.empty")}. {say("p.emptyWhy")}</p>
+        <Empty compact title={`${say("p.empty")}.`}
+          why={say("p.emptyWhy")} />
       ) : (
-        <ul className={s.list}>
+        <ul className={m.stack}>
           {drafts.map((d) => <PoolCard key={d.ref} d={d} />)}
         </ul>)}
-    </section>
+    </Card>
   );
 }
 
@@ -71,7 +77,7 @@ function PoolForm() {
   const bad = name.trim() === "" ? "p.errName"
     : amt === null ? "p.errPool" : null;
   return (
-    <form className={s.form} onSubmit={(e) => {
+    <form className={m.form} onSubmit={(e) => {
       e.preventDefault();
       setTried(true);
       if (bad !== null || hidden || amt === null) return;
@@ -81,7 +87,7 @@ function PoolForm() {
       say("p.toastSaved"));
       setName("");
     }}>
-      <div className={s.row}>
+      <div className={m.fields}>
         <label className={s.field}>{say("p.name")}
           <input className={s.input} value={name} maxLength={40}
             onChange={(e) => setName(e.target.value)} /></label>
@@ -108,9 +114,9 @@ function PoolForm() {
             value={hidden ? MONEY_MASK : pool} readOnly={hidden}
             onChange={(e) => setPool(e.target.value)} /></label>
       </div>
-      {tried && bad !== null && <p className={s.meta}>{say(bad)}</p>}
-      <div className={s.actions}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
+      {tried && bad !== null && <p className={m.meta}>{say(bad)}</p>}
+      <div className={m.actions}>
+        <button type="submit" className={buttonClass("primary")}
           disabled={c.viewer.readOnly || hidden}>
           {say("p.save")}</button>
       </div>
@@ -143,12 +149,13 @@ function PoolCard(p: { d: PoolDraft }) {
   const decided = d.decidedOn !== null && d.deciderId !== null;
   const handed = handoffOf(d) !== null;
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{name}</h3>
-        <Pill strong={d.state === "signed"}>{say(STATE_KEY[d.state])}</Pill>
+    <Card as="li" variant="flat" container>
+      <div className={m.head}>
+        <SectionHeader level={3} title={name} />
+        <StatusChip tone={STATE_TONE[d.state]}>
+          {say(STATE_KEY[d.state])}</StatusChip>
       </div>
-      <p className={s.meta}>{[say("p.meta", { period: say(`period.${
+      <p className={m.meta}>{[say("p.meta", { period: say(`period.${
         d.period}`), rule: say(RULE_KEY[d.rule]), by: say(BY_KEY[d.by]),
       day: shownOn(d.madeOn), name: c.name(d.makerId) }),
       decided ? say("p.metaDecided", { state: say(STATE_KEY[d.state]),
@@ -157,8 +164,8 @@ function PoolCard(p: { d: PoolDraft }) {
       <p>{say("p.pool")}: <Money value={d.pool} size="md" />{" "}
         <WhyButton say={say} fig={say("p.pool")} onOpen={() => setOpen({
           fig: say("p.pool"), lines: poolWhy(d) })} /></p>
-      <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("p.envelopes")}>
+      <div className={tpl.tableScroll}>
+        <table className={tpl.table} aria-label={say("p.envelopes")}>
           <thead><tr><th>{say("p.colEnvelope")}</th>
             <th>{say("p.colPeople")}</th>
             <th>{say("p.colAmount")}</th><th /></tr></thead>
@@ -166,16 +173,16 @@ function PoolCard(p: { d: PoolDraft }) {
             {d.envelopes.map((e) => (
               <tr key={e.group}>
                 <td>{labelOf(e.group)}
-                  {e.adjusted && <span className={s.meta}>{" "}
+                  {e.adjusted && <span className={m.meta}>{" "}
                     {say("p.adjustedBy")}</span>}</td>
-                <td>{e.people}</td>
-                <td><Money value={e.amount} size="sm" /></td>
+                <td data-end="true">{e.people}</td>
+                <td data-end="true"><Money value={e.amount} size="sm" /></td>
                 <td>
                   <WhyButton say={say} fig={labelOf(e.group)} onOpen={() =>
                     setOpen({ fig: labelOf(e.group),
                       lines: envelopeWhy(d, e, labelOf(e.group)) })} />
                   {poolMayAdjust(c, d) && !hidden && (
-                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                    <button type="button" className={buttonClass("quiet")}
                       onClick={() => setAdjusting(adjusting === e.group
                         ? null : e.group)}>{say("p.adjust")}</button>)}
                 </td>
@@ -186,8 +193,8 @@ function PoolCard(p: { d: PoolDraft }) {
       {adjusting !== null && !hidden && (
         <AdjustForm d={d} group={adjusting} label={labelOf(adjusting)}
           onDone={() => setAdjusting(null)} />)}
-      <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("p.colPerson")}>
+      <div className={tpl.tableScroll}>
+        <table className={tpl.table} aria-label={say("p.colPerson")}>
           <thead><tr><th>{say("p.colPerson")}</th>
             <th>{say("p.colEnvelope")}</th>
             <th>{say("p.colMeasure")}</th>
@@ -198,7 +205,7 @@ function PoolCard(p: { d: PoolDraft }) {
                 <td>{x.name}</td>
                 <td>{labelOf(x.group)}</td>
                 <td>{measureOf(d, x, say)}</td>
-                <td><Money value={x.amount} size="sm" /></td>
+                <td data-end="true"><Money value={x.amount} size="sm" /></td>
                 <td><WhyButton say={say} fig={x.name} onOpen={() => setOpen({
                   fig: x.name,
                   lines: personWhy(d, x, labelOf(x.group)) })} /></td>
@@ -206,35 +213,35 @@ function PoolCard(p: { d: PoolDraft }) {
           </tbody>
         </table>
       </div>
-      {handed && <p className={s.meta}>{say("p.handed")}</p>}
-      <div className={s.actions}>
+      {handed && <p className={m.meta}>{say("p.handed")}</p>}
+      <div className={m.actions}>
         {d.state === "draft" && mine && (
           <>
-            <button type="button" className={`${b.btn} ${b.primary}`}
+            <button type="button" className={buttonClass("primary")}
               onClick={() => act.book(task, { idea: IDEA,
                 kind: "bonus-pool-send", ref: d.ref },
               say("p.toastSent"))}>{say("p.send")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
+            <button type="button" className={buttonClass("quiet")}
               onClick={() => act.log({ idea: IDEA,
                 kind: "bonus-pool-discard", ref: d.ref },
               say("p.toastDiscard"))}>{say("p.discard")}</button>
           </>)}
         {d.state === "sent" && poolMaySign(c, d) && (
           <>
-            <button type="button" className={`${b.btn} ${b.primary}`}
+            <button type="button" className={buttonClass("primary")}
               onClick={() => act.log({ idea: IDEA, kind: "bonus-pool-signoff",
                 ref: d.ref }, say("p.toastSign"))}>{say("p.sign")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
+            <button type="button" className={buttonClass("secondary")}
               onClick={() => act.log({ idea: IDEA,
                 kind: "bonus-pool-decline", ref: d.ref },
               say("p.toastDecline"))}>{say("p.decline")}</button>
           </>)}
         {d.state === "sent" && !poolMaySign(c, d) && (
-          <span className={s.meta}>{say("p.waiting", { name: c.name(
+          <span className={m.meta}>{say("p.waiting", { name: c.name(
             signer) })}</span>)}
       </div>
       <WhyDrawer say={say} open={open} onClose={() => setOpen(null)} />
-    </li>
+    </Card>
   );
 }
 
@@ -282,10 +289,10 @@ function AdjustForm(p: { d: PoolDraft; group: string; label: string;
     p.onDone();
   };
   return (
-    <form className={s.form} onSubmit={(e) => { e.preventDefault(); save(); }}
+    <form className={m.form} onSubmit={(e) => { e.preventDefault(); save(); }}
       aria-label={say("p.adjust")}>
-      <p className={s.meta}>{p.label}. {say("p.adjustHint")}</p>
-      <div className={s.row}>
+      <p className={m.meta}>{p.label}. {say("p.adjustHint")}</p>
+      <div className={m.fields}>
         {rows.map((x) => (
           <label key={x.employeeId} className={s.field}>{x.name}
             <input className={s.input} inputMode="decimal" dir="ltr"
@@ -294,11 +301,11 @@ function AdjustForm(p: { d: PoolDraft; group: string; label: string;
               onChange={(e) => setVals({ ...vals,
                 [x.employeeId]: e.target.value })} /></label>))}
       </div>
-      {err !== null && <p className={s.meta}>{say(err)}</p>}
-      <div className={s.actions}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
+      {err !== null && <p className={m.meta}>{say(err)}</p>}
+      <div className={m.actions}>
+        <button type="submit" className={buttonClass("primary")}
           disabled={c.viewer.readOnly || hidden}>{say("p.adjustSave")}</button>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
+        <button type="button" className={buttonClass("quiet")}
           onClick={p.onDone}>{say("p.adjustCancel")}</button>
       </div>
     </form>

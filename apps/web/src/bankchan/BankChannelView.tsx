@@ -1,5 +1,6 @@
 import { PageHead } from "../ui/templates";
-import { useState } from "react";
+import tpl from "../ui/templates/templates.module.css";
+import { useId, useState } from "react";
 import { DEFAULT_LAYOUT, LAYOUTS, layoutOf } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -18,6 +19,7 @@ import {
 import { rejectedOpen, type FileLine } from "../payrun/flow/model";
 import { useRunFlow } from "../payrun/flow/useRunFlow";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import {
   batchSent,
@@ -35,7 +37,7 @@ import { enabled, moduleTitle } from "../tenant/modules";
 import { NotOn } from "../tenant/NotOn";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
-import s from "../payables/payables.module.css";
+import m from "./bankchan.module.css";
 import { featureOn } from "../feature-switch/mirror";
 
 /**
@@ -59,7 +61,7 @@ function Tabs(p: { at: string; say: Say }) {
   const shown = TABS.filter(([k]) => tabsOn(k));
   return (
     <nav aria-label={p.say("tab.label")}>
-      <ul className={s.tabs}>{shown.map(([k, rest]) => (
+      <ul className={m.tabs}>{shown.map(([k, rest]) => (
         <li key={k}><a href={hrefOf("bankchan", ...rest)}
           aria-current={(rest[0] ?? "") === p.at ? "page" : undefined}>
           {p.say(k)}</a></li>))}
@@ -69,8 +71,12 @@ function Tabs(p: { at: string; say: Say }) {
 }
 
 function Badge(p: { say: Say }) {
-  return <p className={s.honest} role="note"><strong>{p.say("badge")}
-  </strong> {p.say("badgeSub")}</p>;
+  return (
+    <Card variant="tinted" tone="info" pad="md" informational>
+      <p className={m.notice} role="note"><strong>{p.say("badge")}
+      </strong> {p.say("badgeSub")}</p>
+    </Card>
+  );
 }
 
 /** The layout and the demo's rule, then the send. */
@@ -83,24 +89,24 @@ function SendForm(p: { sent: readonly NamedLine[];
   const [extra, setExtra] = useState(false);
   const [short, setShort] = useState(false);
   return (
-    <div className={s.form}>
-      <label className={s.field}>{say("form.layout")}
+    <div className={m.form}>
+      <label className={m.field}>{say("form.layout")}
         <select value={layout} onChange={(e) => setLayout(e.target.value)}>
           {LAYOUTS.map((l) => <option key={l.id} value={l.id}>{l.name}
           </option>)}</select></label>
-      <label className={s.field}>{say("form.reject")}
+      <label className={m.field}>{say("form.reject")}
         <input value={reject} dir="ltr" inputMode="numeric" maxLength={80}
           onChange={(e) => setReject(e.target.value)} /></label>
-      <label className={s.field}>{say("form.drop")}
+      <label className={m.field}>{say("form.drop")}
         <input value={drop} dir="ltr" inputMode="numeric" maxLength={80}
           onChange={(e) => setDrop(e.target.value)} /></label>
-      <label className={s.field}><span><input type="checkbox"
+      <label className={m.check}><span><input type="checkbox"
         checked={extra} onChange={(e) => setExtra(e.target.checked)} />
       {" "}{say("form.extra")}</span></label>
-      <label className={s.field}><span><input type="checkbox"
+      <label className={m.check}><span><input type="checkbox"
         checked={short} onChange={(e) => setShort(e.target.checked)} />
       {" "}{say("form.short")}</span></label>
-      <div className={s.actions}>
+      <div className={m.actions}>
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => p.onSend(layout, { rejectLines: parseLines(reject,
             p.sent), dropLines: parseLines(drop, p.sent), extra,
@@ -125,51 +131,64 @@ function Salary() {
   const hr = v.seat === "hr";
   const open = rejectedOpen(f, closeCtx(state, v.me).others);
   if (f.file === null) {
-    return <><p className={s.note}>{say("sal.notIssued")}</p>
-      <p><a href={hrefOf("pay-run", "pay")}>{say("sal.openPay")}</a></p></>;
+    return (
+      <Card pad="md">
+        <div className={m.stack}>
+          <p className={m.note}>{say("sal.notIssued")}</p>
+          <p><a href={hrefOf("pay-run", "pay")}>{say("sal.openPay")}</a></p>
+        </div>
+      </Card>
+    );
   }
   return (
     <>
-      <p className={s.muted}>{say("sal.file", { name: f.file.name,
-        n: sent.length })}</p>
-      {f.submit === null && (hr ? <SendForm sent={sent} onSend={(layout,
-        rule) => {
-        act({ type: "rf-submit", by: v.me, on: api.stamp(), via: "demo",
-          ref: demoRefOf(f.file?.name ?? ""), demo: demoSendFor(known,
-            { ...rule, layout }) });
-        toast.show(say("toast.sent"));
-      }} /> : <p className={s.muted}>{say("sal.hrSends")}</p>)}
-      {f.submit !== null && f.submit.via !== "demo" && (
-        <p className={s.note}>{say("sal.other", { via: api.say(
-          `via.${f.submit.via}`) })} <a href={hrefOf("pay-run", "pay")}>
-          {say("sal.openPay")}</a></p>)}
-      {d !== undefined && d.layout === undefined && (
-        <p className={s.note}>{say("sal.oldSend")} <a href={hrefOf(
-          "pay-run", "pay")}>{say("sal.openPay")}</a></p>)}
+      <Card pad="md">
+        <div className={m.stack}>
+          <p className={m.muted}>{say("sal.file", { name: f.file.name,
+            n: sent.length })}</p>
+          {f.submit === null && (hr ? <SendForm sent={sent} onSend={(layout,
+            rule) => {
+            act({ type: "rf-submit", by: v.me, on: api.stamp(), via: "demo",
+              ref: demoRefOf(f.file?.name ?? ""), demo: demoSendFor(known,
+                { ...rule, layout }) });
+            toast.show(say("toast.sent"));
+          }} /> : <p className={m.muted}>{say("sal.hrSends")}</p>)}
+          {f.submit !== null && f.submit.via !== "demo" && (
+            <p className={m.note}>{say("sal.other", { via: api.say(
+              `via.${f.submit.via}`) })} <a href={hrefOf("pay-run", "pay")}>
+              {say("sal.openPay")}</a></p>)}
+          {d !== undefined && d.layout === undefined && (
+            <p className={m.note}>{say("sal.oldSend")} <a href={hrefOf(
+              "pay-run", "pay")}>{say("sal.openPay")}</a></p>)}
+          {d?.layout !== undefined && (
+            <>
+              <p>{say("sal.sent", { layout: layoutOf(d.layout)?.name ??
+                d.layout, ref: f.submit?.ref ?? "" })}</p>
+              {report === null && <p role="alert">{say("sum.failed")}</p>}
+              {f.result === null && hr && report !== null && (
+                <div className={m.actions}>
+                  <button type="button" className={`${b.btn} ${b.primary}`}
+                    onClick={() => {
+                      act({ type: "rf-result", by: v.me, on: api.stamp(),
+                        lines: matchedResultLines(known, report),
+                        source: "demo" });
+                      toast.show(say("toast.read"));
+                    }}>{say("form.read")}</button></div>)}
+              <p className={m.muted}>{say("sal.readNote")}</p>
+            </>)}
+        </div>
+      </Card>
+      {d?.layout !== undefined && f.result !== null && report !== null && (
+        <ResultSummary report={report} layout={d.layout}
+          subject={SALARY_BATCH} />)}
       {d?.layout !== undefined && (
-        <>
-          <p>{say("sal.sent", { layout: layoutOf(d.layout)?.name ??
-            d.layout, ref: f.submit?.ref ?? "" })}</p>
-          {report === null && <p role="alert">{say("sum.failed")}</p>}
-          {f.result === null && hr && report !== null && (
-            <div className={s.actions}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => {
-                  act({ type: "rf-result", by: v.me, on: api.stamp(),
-                    lines: matchedResultLines(known, report),
-                    source: "demo" });
-                  toast.show(say("toast.read"));
-                }}>{say("form.read")}</button></div>)}
-          <p className={s.muted}>{say("sal.readNote")}</p>
-          {f.result !== null && report !== null && (
-            <ResultSummary report={report} layout={d.layout}
-              subject={SALARY_BATCH} />)}
-          <StatusTable report={f.result === null ? null : report}
-            sent={sent} title="res.titleSal" />
-          {f.result !== null && open.length > 0 && (
-            <p role="status">{say("rect.open", { n: open.length })}{" "}
-              <a href={hrefOf("otherpay", "new")}>{say("rect.go")}</a></p>)}
-        </>)}
+        <StatusTable report={f.result === null ? null : report}
+          sent={sent} title="res.titleSal" />)}
+      {d?.layout !== undefined && f.result !== null && open.length > 0 && (
+        <Card pad="md">
+          <p role="status">{say("rect.open", { n: open.length })}{" "}
+            <a href={hrefOf("otherpay", "new")}>{say("rect.go")}</a></p>
+        </Card>)}
     </>
   );
 }
@@ -182,24 +201,28 @@ function SupplierList() {
     sendOf(state.bankChan, x.id) !== undefined);
   return (
     <>
-      <p className={s.muted}>{say("sup.intro")}</p>
-      {list.length === 0 && <p className={s.muted}>{say("sup.none")}</p>}
-      <ul className={s.rows}>{list.map((x) => {
-        const sd = sendOf(state.bankChan, x.id);
-        return (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("bankchan", "supplier", x.id)}>
-                <strong>{say("sup.batch", { ref: x.ref })}</strong></a>
-              <span className={s.muted}>{say("sup.count",
-                { n: x.billIds.length })}</span>
-            </div>
-            <span className={s.status} data-state={sd === undefined
-              ? "waiting" : "signed-off"}>{say(sd === undefined
-                ? "sup.notSent" : sd.read === null ? "sup.sentWait"
-                  : "sup.read")}</span>
-          </li>);
-      })}</ul>
+      <p className={m.muted}>{say("sup.intro")}</p>
+      {list.length === 0 && <p className={m.muted}>{say("sup.none")}</p>}
+      {list.length > 0 && (
+        <Card pad="md">
+          <ul className={m.rows}>{list.map((x) => {
+            const sd = sendOf(state.bankChan, x.id);
+            return (
+              <li key={x.id} className={m.row}>
+                <div className={m.rowMain}>
+                  <a href={hrefOf("bankchan", "supplier", x.id)}>
+                    <strong>{say("sup.batch", { ref: x.ref })}</strong></a>
+                  <span className={m.muted}>{say("sup.count",
+                    { n: x.billIds.length })}</span>
+                </div>
+                <StatusChip tone={sd === undefined ? "neutral"
+                  : sd.read === null ? "info" : "positive"}>
+                  {say(sd === undefined ? "sup.notSent"
+                    : sd.read === null ? "sup.sentWait" : "sup.read")}
+                </StatusChip>
+              </li>);
+          })}</ul>
+        </Card>)}
     </>
   );
 }
@@ -209,9 +232,10 @@ function SupplierBatch(p: { id: string }) {
   const { state, data, dispatch } = useDemo();
   const api = useRunFlow();
   const toast = useToast();
+  const head = useId();
   const w = world(state.payables);
   const batch = batchOf(w, p.id);
-  const back = <p className={s.muted}><a href={hrefOf("bankchan",
+  const back = <p className={m.muted}><a href={hrefOf("bankchan",
     "supplier")}>{say("sup.back")}</a></p>;
   if (batch === undefined) return <>{back}<p>{say("sup.gone")}</p></>;
   const sd = sendOf(state.bankChan, batch.id);
@@ -224,33 +248,38 @@ function SupplierBatch(p: { id: string }) {
   return (
     <>
       {back}
-      <h2 className={s.h2}>{say("sup.batch", { ref: batch.ref })}</h2>
-      {sd === undefined && (ready ? <SendForm sent={sent}
-        onSend={(layout, rule) => {
-          dispatch({ type: "bc-send", batch: batch.id, layout, rule,
-            by: api.v.me, on: api.stamp() });
-          toast.show(say("toast.sent"));
-        }} /> : <p className={s.note}>{say("sup.notReady")}</p>)}
-      {sd !== undefined && (
-        <>
-          <p>{say("sal.sent", { layout: layoutOf(sd.layout)?.name ??
-            sd.layout, ref: sd.ref })}</p>
-          {report === null && <p role="alert">{say("sum.failed")}</p>}
-          {sd.read === null && report !== null && (
-            <div className={s.actions}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => {
-                  dispatch({ type: "bc-read", batch: batch.id, by: api.v.me,
-                    on: api.stamp() });
-                  toast.show(say("toast.read"));
-                }}>{say("form.read")}</button></div>)}
-          {sd.read !== null && report !== null && (
-            <ResultSummary report={report} layout={sd.layout}
-              subject={batch.ref} />)}
-        </>)}
+      <Card as="section" pad="md" labelledBy={head}>
+        <div className={m.stack}>
+          <SectionHeader level={2} id={head}
+            title={say("sup.batch", { ref: batch.ref })} />
+          {sd === undefined && (ready ? <SendForm sent={sent}
+            onSend={(layout, rule) => {
+              dispatch({ type: "bc-send", batch: batch.id, layout, rule,
+                by: api.v.me, on: api.stamp() });
+              toast.show(say("toast.sent"));
+            }} /> : <p className={m.note}>{say("sup.notReady")}</p>)}
+          {sd !== undefined && (
+            <>
+              <p>{say("sal.sent", { layout: layoutOf(sd.layout)?.name ??
+                sd.layout, ref: sd.ref })}</p>
+              {report === null && <p role="alert">{say("sum.failed")}</p>}
+              {sd.read === null && report !== null && (
+                <div className={m.actions}>
+                  <button type="button" className={`${b.btn} ${b.primary}`}
+                    onClick={() => {
+                      dispatch({ type: "bc-read", batch: batch.id,
+                        by: api.v.me, on: api.stamp() });
+                      toast.show(say("toast.read"));
+                    }}>{say("form.read")}</button></div>)}
+            </>)}
+        </div>
+      </Card>
+      {sd !== undefined && sd.read !== null && report !== null && (
+        <ResultSummary report={report} layout={sd.layout}
+          subject={batch.ref} />)}
       <StatusTable report={sd?.read == null ? null : report} sent={sent}
         title="res.title" />
-      {batch.state === "paid" ? <p className={s.muted}>{say(
+      {batch.state === "paid" ? <p className={m.muted}>{say(
         "sup.paidElse")}</p> : sd?.read != null && (
         <p><a href={hrefOf("payables", "payments", batch.id)}>{say(
           "sup.markPaid")}</a></p>)}
@@ -262,12 +291,12 @@ function Layouts() {
   const say = useWords();
   return (
     <>
-      <p className={s.muted}>{say("lay.intro")}</p>
+      <p className={m.muted}>{say("lay.intro")}</p>
       {LAYOUTS.map((l) => (
-        <section key={l.id} aria-labelledby={`lay-${l.id}`}
-          className={s.form}>
-          <h2 id={`lay-${l.id}`} className={s.h2}>{l.name}</h2>
-          <ul className={s.where}>
+        <Card key={l.id} as="section" pad="md" labelledBy={`lay-${l.id}`}>
+          <div className={m.stack}>
+          <SectionHeader level={2} id={`lay-${l.id}`} title={l.name} />
+          <ul className={m.where}>
             <li><strong>{say("lay.sep")}</strong>{l.separator === ""
               ? say("lay.fixed") : <code>{l.separator}</code>}</li>
             <li><strong>{say("lay.date")}</strong><code>{l.dateFormat}
@@ -275,8 +304,8 @@ function Layouts() {
             <li><strong>{say("lay.amount")}</strong>{say(l.amountFormat ===
               "fils" ? "lay.fils" : "lay.decimal")}</li>
           </ul>
-          <div className={s.scroll}>
-            <table className={s.table}>
+          <div className={m.scroll}>
+            <table className={m.table}>
               <thead><tr><th>{say("lay.field")}</th>
                 <th>{say("lay.header")}</th><th>{say("lay.payment")}</th>
                 <th>{say("lay.result")}</th><th>{say("lay.footer")}</th>
@@ -290,7 +319,8 @@ function Layouts() {
               </tbody>
             </table>
           </div>
-        </section>))}
+          </div>
+        </Card>))}
     </>
   );
 }
@@ -306,17 +336,17 @@ export function BankChannelView(p: ViewProps) {
   const at = a === "supplier" || a === "layouts" || a === "status" ? a
     : "";
   return (
-    <div className={s.wrap}>
+    <div className={tpl.page}>
       <PageHead title={say("title")} />
       <Tabs at={at} say={say} />
-      <p className={s.muted}>{say("intro")}</p>
+      <p className={m.muted}>{say("intro")}</p>
       <Badge say={say} />
       {at === "" && <Salary />}
       {at === "supplier" && (id === undefined ? <SupplierList />
         : <SupplierBatch id={id} />)}
       {at === "layouts" && <Layouts />}
       {at === "status" && <StatusPage />}
-      <p className={s.muted}><a href={hrefOf("reports", "audit")}>
+      <p className={m.muted}><a href={hrefOf("reports", "audit")}>
         {say("audit.see")}</a></p>
     </div>
   );

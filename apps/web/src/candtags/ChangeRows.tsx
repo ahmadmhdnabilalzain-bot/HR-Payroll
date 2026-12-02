@@ -3,7 +3,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { nameOf } from "../recruiting/log";
 import b from "../ui/button.module.css";
-import s from "../recruiting/recruiting.module.css";
+import ct from "./candtags.module.css";
 import { undoable, type Stamp, type TagEntry } from "./entries";
 import { sayIn, type Say } from "./words";
 
@@ -17,16 +17,18 @@ export function ChangeRows(p: { log: readonly TagEntry[];
   const say = sayIn(lang);
   const shown = [...p.entries].reverse().slice(0, 6);
   if (shown.length === 0) {
-    return <p className={s.quiet}>{say("changes.none")}</p>;
+    return <p className={ct.quiet}>{say("changes.none")}</p>;
   }
   return (
-    <ul className={s.chain}>
+    <ul className={ct.list}>
       {shown.map((e) => (
-        <li key={e.id}>
-          <span>{textOf(e, p.log, say)}{e.undone ? ` (${say("entry.undone")})`
-            : ""}</span>
-          <span className={s.quiet}>{nameOf(data, e.by)}, {formatDate(e.at,
-            lang)}</span>
+        <li key={e.id} className={ct.item}>
+          <span className={ct.itemText}>
+            <span>{textOf(e, p.log, say)}{e.undone
+              ? ` (${say("entry.undone")})` : ""}</span>
+            <span className={ct.quiet}>{nameOf(data, e.by)}, {formatDate(
+              e.at, lang)}</span>
+          </span>
           {p.canUndo && !e.undone && undoable(p.log, e.id, p.who) !== null
             && (
             <button type="button" className={`${b.btn} ${b.quiet}`}

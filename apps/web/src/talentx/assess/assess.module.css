@@ -1,4 +1,6 @@
-/* Interviews and assessments: ink, paper and grey only. */
+/* Interviews and assessments: ink, paper and grey only. The blocks
+   themselves are Card and SectionHeader from ui/kit; these classes are
+   the stack inside a block, the controls and the text sizes. */
 .list {
   display: grid;
   gap: var(--space-4);
@@ -7,20 +9,20 @@
   list-style: none;
 }
 
+/* One column of content inside a kit Card. */
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+/* Legacy box, still used by the perf value pages (outside this folder). */
 .card {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-}
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: baseline;
-  justify-content: space-between;
 }
 
 .h2 {
@@ -55,6 +57,11 @@
   text-decoration: underline;
 }
 
+.link:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -74,11 +81,17 @@
   min-inline-size: 0;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--color-surface, transparent);
   color: inherit;
   font: inherit;
   font-size: 15px;
+}
+
+.input:focus-visible,
+.select:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .wide {
@@ -102,7 +115,7 @@
   padding: var(--space-2);
   overflow: auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
 }
 
 .error {
@@ -143,7 +156,7 @@
   gap: var(--space-2);
   padding: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
 }
 
 .whyList {

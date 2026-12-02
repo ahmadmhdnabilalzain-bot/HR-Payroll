@@ -2,7 +2,8 @@ import { SSO_DEMO_CLIENT_ID, SSO_DEMO_ISSUER } from "../demo/data/sso-demo";
 import { signInStaff, type SignedIn } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { decide, demoToken, idpAccounts, newSsoNonce } from "./flow";
 import { ACCOUNT_KEY, REASON_KEY } from "./labels";
 import type { SsoOrigin } from "./state";
@@ -46,53 +47,60 @@ export function DemoIdp(p: { origin: SsoOrigin;
     }
   };
   return (
-    <section className={s.idp} aria-labelledby="sso-idp-title">
-      <h3 id="sso-idp-title" className={s.idpTitle}>
-        {t("sso.idpTitle")}</h3>
-      <p className={s.muted}>{t("sso.idpLede")}</p>
-      {result === null ? (
-        <>
-          <ul className={s.accounts}>
-            {accounts.map((a) => (
-              <li key={a.id}>
-                <button type="button" className={s.account}
-                  aria-pressed={flow.account === a.id}
-                  onClick={() => dispatch({ type: "sso-pick",
-                    account: a.id })}>
-                  <span>{t(ACCOUNT_KEY[a.id])}</span>
-                  <small dir="ltr">{a.email}</small>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
-              disabled={picked === undefined} onClick={back}>
-              {t("sso.idpReturn")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
-              onClick={() => dispatch({ type: "sso-cancel" })}>
-              {t("sso.idpCancel")}</button>
-          </div>
-        </>
-      ) : (
-        <>
-          <p role="status" className={s.status}>
-            {result.ok ? t("sso.resultOk")
-              : t("sso.resultRefused", { reason: result.reason === null
-                ? "" : t(REASON_KEY[result.reason]) })}</p>
-          {p.origin === "setup" && <p className={s.muted}>
-            {t("sso.testNote")}</p>}
-          <div className={s.row}>
-            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={() => dispatch({ type: "sso-start",
-                origin: p.origin, nonce: newSsoNonce() })}>
-              {t("sso.again")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
-              onClick={() => dispatch({ type: "sso-cancel" })}>
-              {t("sso.close")}</button>
-          </div>
-        </>
-      )}
-    </section>
+    <Card as="section" variant="flat" container pad="md"
+      labelledBy="sso-idp-title">
+      <div className={s.body}>
+        <SectionHeader level={3} id="sso-idp-title"
+          title={t("sso.idpTitle")} />
+        <p className={s.muted}>{t("sso.idpLede")}</p>
+        {result === null ? (
+          <>
+            <ul className={s.accounts}>
+              {accounts.map((a) => (
+                <li key={a.id}>
+                  <button type="button" className={s.account}
+                    aria-pressed={flow.account === a.id}
+                    onClick={() => dispatch({ type: "sso-pick",
+                      account: a.id })}>
+                    <span>{t(ACCOUNT_KEY[a.id])}</span>
+                    <small dir="ltr" className={s.accountMail}>
+                      {a.email}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className={s.row}>
+              <Button variant="primary" disabled={picked === undefined}
+                onClick={back}>{t("sso.idpReturn")}</Button>
+              <Button variant="quiet"
+                onClick={() => dispatch({ type: "sso-cancel" })}>
+                {t("sso.idpCancel")}</Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <Card as="div" variant="tinted"
+              tone={result.ok ? "positive" : "critical"} pad="sm"
+              informational>
+              <p role="status" className={s.status}>
+                {result.ok ? t("sso.resultOk")
+                  : t("sso.resultRefused", { reason: result.reason === null
+                    ? "" : t(REASON_KEY[result.reason]) })}</p>
+            </Card>
+            {p.origin === "setup" && <p className={s.muted}>
+              {t("sso.testNote")}</p>}
+            <div className={s.row}>
+              <Button variant="secondary"
+                onClick={() => dispatch({ type: "sso-start",
+                  origin: p.origin, nonce: newSsoNonce() })}>
+                {t("sso.again")}</Button>
+              <Button variant="quiet"
+                onClick={() => dispatch({ type: "sso-cancel" })}>
+                {t("sso.close")}</Button>
+            </div>
+          </>
+        )}
+      </div>
+    </Card>
   );
 }

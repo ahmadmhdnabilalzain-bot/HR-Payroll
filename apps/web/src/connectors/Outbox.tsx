@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader } from "../ui/kit";
 import { infoOf, outboxOf } from "./model";
 import { useConn } from "./useConn";
 import { useSay, type WordKey } from "./words";
@@ -19,10 +20,10 @@ export function Outbox() {
   const { lang } = useLocale();
   const sends = outboxOf(api.conn);
   return (
-    <section className={l.card} aria-label={say("o.title")}>
-      <h2 className={l.h2}>{say("o.title")}</h2>
-      <p className={l.note} role="note">{say("o.lede")}</p>
-      {sends.length === 0 ? <p className={l.note}>{say("o.none")}</p> : (
+    <Card as="section" ariaLabel={say("o.title")} informational>
+      <SectionHeader title={say("o.title")} />
+      <p className={s.note} role="note">{say("o.lede")}</p>
+      {sends.length === 0 ? <p className={s.note}>{say("o.none")}</p> : (
         <div className={s.scroll} role="region" tabIndex={0}
           aria-label={say("o.title")}>
           <table className={l.table}>
@@ -49,6 +50,6 @@ export function Outbox() {
             </tbody>
           </table>
         </div>)}
-    </section>
+    </Card>
   );
 }

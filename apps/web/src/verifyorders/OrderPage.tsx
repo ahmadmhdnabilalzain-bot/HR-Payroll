@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import type { ReactNode } from "react";
 import { Button } from "../ui/Button";
-import { PageHead, StatusPill } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
+import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
+import { Status } from "./Status";
 import { allReceived, CHECK_IDS, daysBefore, DOC_STEPS, lastStep,
   READY_AFTER_DAYS, statusOf, type CheckId, type DocRow,
   type DocStep, type Order } from "./model";
+import vs from "./verifyorders.module.css";
 import { TONE, type V } from "./view";
 
 const nextStep = (r: DocRow): DocStep | null =>
@@ -20,6 +24,23 @@ function stageOf(v: V, r: DocRow): string {
   return `${v.say(`docs.${done}`)}, ${at === null ? "" : v.day(at.on)}`;
 }
 
+/**
+ * One block of the order page. `ctl` says whether it holds a control
+ * (a form or a button): then it is a container, else information only.
+ */
+function Sec(p: { label: string; ctl: boolean; title?: boolean;
+  children: ReactNode }) {
+  return (
+    <Card as="section" ariaLabel={p.label} container={p.ctl}
+      informational={!p.ctl}>
+      {p.title === false ? null : (
+        <SectionHeader level={2} title={p.label} />
+      )}
+      {p.children}
+    </Card>
+  );
+}
+
 function ChecksForm({ v, o }: { v: V; o: Order }) {
   const [picked, setPicked] = useState<CheckId[]>([]);
   return (
@@ -32,7 +53,7 @@ function ChecksForm({ v, o }: { v: V; o: Order }) {
       <fieldset className={tp.field}>
         <legend>{v.say("checks.pick")}</legend>
         {CHECK_IDS.map((c) => (
-          <label key={c}>
+          <label key={c} className={vs.check}>
             <input type="checkbox" checked={picked.includes(c)}
               onChange={(e) => setPicked(e.target.checked
                 ? [...picked, c] : picked.filter((x) => x !== c))} />
@@ -93,12 +114,12 @@ function DecideForm({ v, o }: { v: V; o: Order }) {
     }}>
       <fieldset className={tp.field}>
         <legend>{v.say("decide.title")}</legend>
-        <label>
+        <label className={vs.check}>
           <input type="radio" name="verdict" checked={verdict === "clear"}
             onChange={() => setVerdict("clear")} />
           {v.say("decide.clear")}
         </label>
-        <label>
+        <label className={vs.check}>
           <input type="radio" name="verdict" checked={verdict === "hold"}
             onChange={() => setVerdict("hold")} />
           {v.say("decide.hold")}
@@ -131,79 +152,78 @@ export function OrderPage({ v, id }: { v: V; id: string }) {
   const st = statusOf(o, v.asOf);
   const open = o.decision === null;
   const undo = lastStep(v.log, o.id);
+  const checksDone = o.checks.length > 0;
   return (
     <div className={tp.page}>
       <PageHead title={v.name(o.subject)} lede={say("order.lede")}
-        back={back} badge={<StatusPill tone={TONE[st]}>
-          {say(`status.${st}`)}</StatusPill>}
+        back={back} badge={<Status tone={TONE[st]}>
+          {say(`status.${st}`)}</Status>}
         meta={<span>{say("provider", { name: say("providerName") })}
           {" · "}{say("order.opened", { name: v.who(o.opened.by),
             date: v.day(o.opened.on) })}</span>} />
-      <section aria-label={say("consent.title")}>
-        <h2>{say("consent.title")}</h2>
+      <Sec label={say("consent.title")} ctl={o.consent === null && open}>
         {o.consent === null ? (open && <ConsentForm v={v} o={o} />) : (
           <p>{say("consent.done", { name: v.who(o.consent.by),
             date: v.day(o.consent.date), note: o.consent.note })}</p>
         )}
-      </section>
+      </Sec>
       {o.consent !== null && (
-        <section aria-label={say("checks.title")}>
-          <h2>{say("checks.title")}</h2>
+        <Sec label={say("checks.title")} ctl={!checksDone && open}>
           {o.checks.length === 0 ? (open && <ChecksForm v={v} o={o} />) : (
             <p>{say("checks.saved", { list: o.checks.map((c) =>
               say(`check.${c}`)).join(", ") })}</p>
           )}
-        </section>
+        </Sec>
       )}
       {o.docs.length > 0 && (
-        <section aria-label={say("docs.title")}>
-          <h2>{say("docs.title")}</h2>
-          <table className={tp.table}>
-            <thead><tr><th>{say("docs.name")}</th><th>{say("status.title")}
-              </th><th /></tr></thead>
-            <tbody>
-              {o.docs.map((r) => {
-                const next = nextStep(r);
-                return (
-                  <tr key={r.id}>
-                    <td>{say(`doc.${r.id}`)}</td>
-                    <td>{stageOf(v, r)}</td>
-                    <td>{open && o.sent === null && next !== null && (
-                      <Button variant="secondary"
-                        onClick={() => v.act({ type: "verifyorders-doc",
-                          orderId: o.id, check: r.id, step: next,
-                          st: v.stamp() })}>
-                        {say(`step.${next}`)}</Button>)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
+        <Sec label={say("docs.title")} ctl={open && o.sent === null}>
+          <div className={vs.scroll}>
+            <table className={tp.table}>
+              <thead><tr><th>{say("docs.name")}</th><th>{say("status.title")}
+                </th><th /></tr></thead>
+              <tbody>
+                {o.docs.map((r) => {
+                  const next = nextStep(r);
+                  return (
+                    <tr key={r.id}>
+                      <td>{say(`doc.${r.id}`)}</td>
+                      <td>{stageOf(v, r)}</td>
+                      <td>{open && o.sent === null && next !== null && (
+                        <Button variant="secondary"
+                          onClick={() => v.act({ type: "verifyorders-doc",
+                            orderId: o.id, check: r.id, step: next,
+                            st: v.stamp() })}>
+                          {say(`step.${next}`)}</Button>)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Sec>
       )}
-      {o.checks.length > 0 && open && o.sent === null && (
-        <section aria-label={say("send.title")}>
-          <h2>{say("send.title")}</h2>
-          <Button variant="primary" disabled={!allReceived(o)}
-            onClick={() => v.act({ type: "verifyorders-send", orderId: o.id,
-              st: v.stamp() })}>{say("send.go")}</Button>
-          {!allReceived(o) && <p>{say("send.need")}</p>}
-        </section>
+      {checksDone && open && o.sent === null && (
+        <Sec label={say("send.title")} ctl>
+          <div className={vs.actions}>
+            <Button variant="primary" disabled={!allReceived(o)}
+              onClick={() => v.act({ type: "verifyorders-send", orderId: o.id,
+                st: v.stamp() })}>{say("send.go")}</Button>
+          </div>
+          {!allReceived(o) && <p className={vs.note}>{say("send.need")}</p>}
+        </Sec>
       )}
       {o.sent !== null && (
-        <section aria-label={say("status.title")}>
-          <h2>{say("status.title")}</h2>
+        <Sec label={say("status.title")} ctl={false}>
           <p>{say("send.done", { name: v.who(o.sent.by),
             date: v.day(o.sent.on) })}</p>
           <p>{say("status.sentOn", { date: v.day(o.sent.on),
             ready: v.day(daysBefore(o.sent.on, -READY_AFTER_DAYS)) })}</p>
-          <p><StatusPill tone={TONE[st]}>{say(`status.${st}`)}</StatusPill>
-          </p>
-        </section>
+          <p><Status tone={TONE[st]}>{say(`status.${st}`)}</Status></p>
+        </Sec>
       )}
       {o.sent !== null && (
-        <section aria-label={say("result.title")}>
-          <h2>{say("result.title")}</h2>
+        <Sec label={say("result.title")}
+          ctl={o.collected === null && st === "ready" && open}>
           {o.collected === null ? (
             st === "ready" && open ? (
               <Button variant="primary"
@@ -213,9 +233,9 @@ export function OrderPage({ v, id }: { v: V; id: string }) {
             ) : <p>{say("result.wait")}</p>
           ) : (
             <>
-              <ul className={tp.list}>
+              <ul className={vs.list}>
                 {o.collected.rows.map((r) => (
-                  <li key={r.check} className={tp.row}>
+                  <li key={r.check} className={vs.row}>
                     {say(`check.${r.check}`)}: {say(`outcome.${r.outcome}`)}
                   </li>
                 ))}
@@ -224,30 +244,28 @@ export function OrderPage({ v, id }: { v: V; id: string }) {
                 date: v.day(o.collected.on) })}</p>
             </>
           )}
-        </section>
+        </Sec>
       )}
       {o.collected !== null && open && (
-        <section aria-label={say("decide.title")}>
-          <h2>{say("decide.title")}</h2>
+        <Sec label={say("decide.title")} ctl>
           <DecideForm v={v} o={o} />
-        </section>
+        </Sec>
       )}
       {o.decision !== null && (
-        <section aria-label={say("decide.title")}>
-          <h2>{say("decide.title")}</h2>
+        <Sec label={say("decide.title")} ctl={false}>
           <p>{say("decide.done", { name: v.who(o.decision.by),
             date: v.day(o.decision.on), verdict: say(o.decision.verdict ===
               "clear" ? "decide.clear" : "decide.hold") })}</p>
           {o.decision.reason !== "" && <p>{o.decision.reason}</p>}
-        </section>
+        </Sec>
       )}
-      <section aria-label={say("undo.go")}>
+      <Sec label={say("undo.go")} ctl={undo !== null} title={false}>
         {undo === null ? <p>{say("undo.none")}</p> : (
           <Button variant="quiet" onClick={() => v.act({
             type: "verifyorders-undo", orderId: o.id, st: v.stamp() })}>
             {say("undo.go")}</Button>
         )}
-      </section>
+      </Sec>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { buttonClass } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import s from "./UaePassSetup.module.css";
 
@@ -19,18 +20,20 @@ export function UaePassSetup() {
     <main className={s.page}>
       <PageHead title={t("secUaePass.setupTitle")}
         lede={t("secUaePass.setupLede")} />
-      <section className={s.card}>
-        <p className={s.note}>{t("secUaePass.demoNote")}</p>
-        <p className={s.status} aria-live="polite">
-          {t("secUaePass.featureStatus", { state: t(on
-            ? "secUaePass.on" : "secUaePass.off") })}</p>
-        <p className={s.note}>{t("secUaePass.featureHelp")}</p>
-        <p>
-          <a className={buttonClass("secondary")}
-            href={hrefOf("feature-switches")}>
-            {t("secUaePass.featureLink")}</a>
-        </p>
-      </section>
+      <Card as="section" container>
+        <div className={s.stack}>
+          <p className={s.note}>{t("secUaePass.demoNote")}</p>
+          <p className={s.status} aria-live="polite">
+            {t("secUaePass.featureStatus", { state: t(on
+              ? "secUaePass.on" : "secUaePass.off") })}</p>
+          <p className={s.note}>{t("secUaePass.featureHelp")}</p>
+          <p>
+            <a className={buttonClass("secondary")}
+              href={hrefOf("feature-switches")}>
+              {t("secUaePass.featureLink")}</a>
+          </p>
+        </div>
+      </Card>
     </main>
   );
 }

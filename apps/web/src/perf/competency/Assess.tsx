@@ -3,9 +3,10 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { Empty, PageFoot, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import s from "../../people/talent/talent.module.css";
+import css from "./competency.module.css";
 import { Outside } from "../../shell/Outside";
 import { latestOfKind, type PersonGapRow, personGaps } from "./selectors";
 import { type Assessment, type CompetencyAction, type Level, LEVELS,
@@ -31,16 +32,22 @@ export function Assess() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.title, lang)} lede={pick(W.ledeAssess, lang)} />
-      <p className={s.note}>{pick(state.role === "manager" ? W.managerOnly
+      <p className={css.note}>{pick(state.role === "manager" ? W.managerOnly
         : W.youOnly, lang)}</p>
       {state.role === "manager" && reports.length === 0 && (
         <Empty compact title={pick(W.noTeam, lang)} />)}
-      {people.map((id) => (
-        <section key={id} aria-labelledby={`as-${id}`}>
-          <h2 id={`as-${id}`}>{data.employee(id).name[lang]}
-            {id === me ? ` (${pick(W.you, lang)})` : ""}</h2>
-          <AssessTable id={id} me={me} rows={personGaps(cs, id)} />
-        </section>))}
+      {people.map((id) => {
+        const name = data.employee(id).name[lang];
+        return (
+          <Card key={id} as="section" labelledBy={`as-${id}`} container>
+            <SectionHeader level={2} id={`as-${id}`} title={
+              <span className={css.who}>
+                <Avatar id={id} name={name} size={40} />
+                {name}{id === me ? ` (${pick(W.you, lang)})` : ""}
+              </span>} />
+            <AssessTable id={id} me={me} rows={personGaps(cs, id)} />
+          </Card>);
+      })}
       <PageFoot />
     </div>
   );
@@ -49,9 +56,9 @@ export function Assess() {
 function AssessTable(p: { id: string; me: string; rows: PersonGapRow[] }) {
   const { lang } = useLocale();
   return (
-    <div className={`${s.scroll} ${s.reflow}`} role="region" tabIndex={0}
+    <div className={`${css.scroll} ${css.reflow}`} role="region" tabIndex={0}
       aria-label={p.id}>
-      <table className={s.table}>
+      <table className={css.table}>
         <thead>
           <tr>
             <th scope="col">{pick(W.competency, lang)}</th>
@@ -113,8 +120,9 @@ function Record(p: { id: string; cid: string; kind: Assessment["kind"];
   const why = refusal(cs, act);
   const label = pick(W.pick, lang);
   return (
-    <span className={s.tools}>
-      <label><span className="visually-hidden">{label}</span>
+    <span className={css.tools}>
+      <label className={css.field}>
+        <span className="visually-hidden">{label}</span>
         <select value={level} onChange={(e) => setLevel(
           Number(e.target.value) as Level)}>
           {LEVELS.map((x) => <option key={x} value={x}>{x}</option>)}

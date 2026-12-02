@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import s from "../intel/workforce/intel.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import {
   RATE_ROWS,
@@ -22,7 +23,8 @@ export function RateTable() {
   const open = openRows();
   return (
     <section data-rate-table="" aria-labelledby="rate-title">
-      <h3 id="rate-title">{say("rate.title")}</h3>
+      <Card container pad="md">
+      <SectionHeader level={3} id="rate-title" title={say("rate.title")} />
       <p>{say("rate.lede")}</p>
       <p data-rate-open="">{say("rate.open", { n: open })}</p>
       <div className={s.tableWrap}>
@@ -40,6 +42,7 @@ export function RateTable() {
           </tbody>
         </table>
       </div>
+      </Card>
     </section>
   );
 }
@@ -77,8 +80,9 @@ function RateLine({ row, say }: { row: RateRow; say: Say }) {
       <td className={s.num}>
         {valueOf(row, say)}
         <br />
-        <span>{say(open ? "rate.status.open" : "rate.status.confirmed")}
-        </span>
+        <StatusChip tone={open ? "attention" : "positive"} quiet>
+          {say(open ? "rate.status.open" : "rate.status.confirmed")}
+        </StatusChip>
       </td>
     </tr>
   );

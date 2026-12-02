@@ -1,6 +1,8 @@
 import type { DemoFix } from "../demo/clock-state";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, IconChip, SectionHeader, StatusChip } from "../ui/kit";
+import { MapPin } from "../ui/kit/icons";
 import { PageHead } from "../ui/templates";
 import s from "./clock.module.css";
 
@@ -26,35 +28,46 @@ export function WorkSites() {
     <div className={s.page}>
       <PageHead title={t("geofence.sitesTitle")}
         lede={t("geofence.sitesLede")} />
-      <section className={s.card} aria-labelledby="geo-state">
-        <h2 id="geo-state" className={s.title}>{t("geofence.stateTitle")}</h2>
-        <p className={s.note} role="status">{on
-          ? t("geofence.sitesOn") : t("geofence.sitesOff")}</p>
-        <p className={s.muted}>{t("geofence.privacy")}</p>
-        <label className={s.field}>{t("geofence.demoLocation")}
-          <select value={geo.demoFix} onChange={(e) => dispatch({
-            type: "geo-demo-fix", demoFix: e.target.value as DemoFix })}>
-            {FIXES.map(([v, l]) => (
-              <option key={v} value={v}>{t(l)}</option>))}
-          </select></label>
-        <p className={s.muted}>{t("geofence.refuseNote")}</p>
-      </section>
-      <section className={s.stack} aria-labelledby="geo-sites">
-        <h2 id="geo-sites" className={s.title}>{t("geofence.sitesHeading")}
-        </h2>
-        <ul className={s.events}>
-          {data.clock.places.map((p) => (
-            <li key={p.id}>
-              <span className={s.stack}>
-                <strong>{p.name}</strong>
-                <span className={s.muted}>{t("geofence.centre",
-                  { lat: p.lat, lng: p.lng })}. {t("geofence.radius",
-                  { metres: p.radiusM })}.
-                </span>
-              </span>
-            </li>))}
-        </ul>
-      </section>
+      <Card as="section" labelledBy="geo-state">
+        <div className={s.stack}>
+          <SectionHeader level={2} id="geo-state"
+            title={t("geofence.stateTitle")} />
+          <p role="status">
+            <StatusChip tone={on ? "positive" : "neutral"}>{on
+              ? t("geofence.sitesOn") : t("geofence.sitesOff")}</StatusChip>
+          </p>
+          <p className={s.muted}>{t("geofence.privacy")}</p>
+          <label className={s.field}>{t("geofence.demoLocation")}
+            <select value={geo.demoFix} onChange={(e) => dispatch({
+              type: "geo-demo-fix", demoFix: e.target.value as DemoFix })}>
+              {FIXES.map(([v, l]) => (
+                <option key={v} value={v}>{t(l)}</option>))}
+            </select></label>
+          <p className={s.muted}>{t("geofence.refuseNote")}</p>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="geo-sites">
+        <div className={s.stack}>
+          <SectionHeader level={2} id="geo-sites"
+            title={t("geofence.sitesHeading")} />
+          <div className={s.stack} role="list">
+            {data.clock.places.map((p) => (
+              <div key={p.id} role="listitem">
+                <Card informational>
+                  <div className={s.row}>
+                    <IconChip icon={MapPin} tone="accent" size={36} />
+                    <span className={s.stack}>
+                      <strong>{p.name}</strong>
+                      <span className={s.muted}>{t("geofence.centre",
+                        { lat: p.lat, lng: p.lng })}. {t("geofence.radius",
+                        { metres: p.radiusM })}.</span>
+                    </span>
+                  </div>
+                </Card>
+              </div>))}
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }

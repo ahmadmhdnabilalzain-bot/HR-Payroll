@@ -1,9 +1,9 @@
 import { Page } from "../ledger/bits";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import type { Connector } from "./connector";
 import { Notice } from "./ListPage";
 import { useDc } from "./useDc";
-import l from "../ledger/ledger.module.css";
 import s from "./demo-connectors.module.css";
 
 /**
@@ -20,12 +20,12 @@ export function MapPage(p: { connector: Connector }) {
     <Page>
       <PageHead title={say("m.title")} lede={say("m.lede")}
         back={{ label: name, href: `#/demo-connectors/${c.id}` }} />
-      <section className={l.card} aria-label={say("m.title")}>
+      <Card as="section" ariaLabel={say("m.title")} pad="md">
         <Notice />
-        {!dc.mayAct && <p className={l.note}>{say("m.readOnly")}</p>}
+        {!dc.mayAct && <p className={s.note}>{say("m.readOnly")}</p>}
         <div className={s.scroll} role="region" tabIndex={0}
           aria-label={say("m.title")}>
-          <table className={l.table}>
+          <table className={s.table}>
             <thead><tr>
               <th scope="col">{say("m.from")}</th>
               <th scope="col">{say("m.to")}</th>
@@ -56,8 +56,8 @@ export function MapPage(p: { connector: Connector }) {
             </tbody>
           </table>
         </div>
-        <p className={l.note}>{say("m.offNote")}</p>
-      </section>
+        <p className={s.note}>{say("m.offNote")}</p>
+      </Card>
       <PageFoot />
     </Page>
   );

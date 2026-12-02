@@ -1,5 +1,6 @@
 import { FeatureRow } from "../feature-switch/FeatureRow";
 import { Outside } from "../shell/Outside";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { canSee, useEp } from "./Parts";
 import css from "./esignProvider.module.css";
@@ -17,9 +18,9 @@ export function SetupPage() {
     <div className={css.page}>
       <PageHead title={t("esignProvider.setupTitle")}
         lede={t("esignProvider.setupLede")} />
-      <section className={css.card}
-        aria-label={t("esignProvider.registryTitle")}>
-        <h2 className={css.h2}>{t("esignProvider.registryTitle")}</h2>
+      <Card as="section" informational pad="md"
+        ariaLabel={t("esignProvider.registryTitle")}>
+        <SectionHeader level={2} title={t("esignProvider.registryTitle")} />
         <p className={css.note}>{t("esignProvider.registryLede")}</p>
         <ul className={css.list}>
           <li className={css.item}>
@@ -31,10 +32,12 @@ export function SetupPage() {
             </div>
           </li>
         </ul>
-      </section>
-      <ul className={css.list}>
-        <FeatureRow feature="esign-provider" />
-      </ul>
+      </Card>
+      <Card container pad="md">
+        <ul className={css.list}>
+          <FeatureRow feature="esign-provider" />
+        </ul>
+      </Card>
       <PageFoot />
     </div>
   );

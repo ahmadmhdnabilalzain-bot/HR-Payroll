@@ -3,7 +3,8 @@ import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useWho } from "../time/shared";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { todayOf } from "./model";
 import s from "./clock.module.css";
@@ -32,26 +33,30 @@ export function GeofenceReview() {
         lede={t("geofence.reviewLede")} />
       {rows.length === 0 ? <p className={s.muted} role="status">
         {t("geofence.reviewNone")}</p> : (
-        <ul className={s.events}>
+        <div className={s.stack} role="list">
           {rows.map((e) => (
-            <li key={e.id} data-testid="geo-review-row">
-              <span className={s.stack}>
-                <strong>{data.employee(e.employeeId).name[lang]}</strong>
-                <span className={s.muted}>{hhmmOf(e.minute)}{" "}
-                  {e.placeName !== null
-                    ? t("geofence.outsideWord", { site: e.placeName })
-                    : ""}</span>
-              </span>
-              <span className={s.row}>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => review(e, "looks-right")}>
-                  {t("geofence.looksRight")}</button>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => review(e, "query")}>
-                  {t("geofence.query")}</button>
-              </span>
-            </li>))}
-        </ul>)}
+            <div key={e.id} role="listitem" data-testid="geo-review-row">
+              <Card container>
+                <div className={s.stack}>
+                  <span className={s.stack}>
+                    <strong>{data.employee(e.employeeId).name[lang]}</strong>
+                    <span className={s.muted}>{hhmmOf(e.minute)}{" "}
+                      {e.placeName !== null
+                        ? t("geofence.outsideWord", { site: e.placeName })
+                        : ""}</span>
+                  </span>
+                  <span className={s.row}>
+                    <Button variant="secondary"
+                      onClick={() => review(e, "looks-right")}>
+                      {t("geofence.looksRight")}</Button>
+                    <Button variant="secondary"
+                      onClick={() => review(e, "query")}>
+                      {t("geofence.query")}</Button>
+                  </span>
+                </div>
+              </Card>
+            </div>))}
+        </div>)}
     </div>
   );
 }

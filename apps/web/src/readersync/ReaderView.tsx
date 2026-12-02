@@ -2,6 +2,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { isOn, mayOpen } from "./model";
@@ -19,12 +20,14 @@ function Wall() {
     <section className={`${s.page} ${s.frame}`} data-testid="rs-off">
       <PageHead title={t("readersync.offTitle")}
         lede={t("readersync.offBody")} />
-      {r.act ? (
-        <p className={s.row}><button type="button"
-          className={`${b.btn} ${b.primary}`}
-          onClick={() => r.switchTo(true)}>
-          {t("readersync.switchOn")}</button></p>)
-        : <p className={s.muted}>{t("readersync.readOnly")}</p>}
+      {/* A card that holds the switch; read-only it only informs. */}
+      <Card container={r.act} informational={!r.act}>
+        {r.act ? (
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => r.switchTo(true)}>
+            {t("readersync.switchOn")}</button>)
+          : <p className={s.muted}>{t("readersync.readOnly")}</p>}
+      </Card>
       <PageFoot />
     </section>
   );

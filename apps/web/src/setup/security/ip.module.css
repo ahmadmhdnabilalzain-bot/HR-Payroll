@@ -1,7 +1,25 @@
+/* Sign-in networks (Visual v2). The kit cards hold each block; what is
+   left here is the list rows, the switch, the form and the notes.
+   Colours, radii and spacing come from tokens only. */
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+/* On phone the fixed tab bar covers the foot of the page: leave room
+   so the last control can scroll clear of it. */
+@media (max-width: 760px) {
+  .stack {
+    padding-block-end: calc(var(--space-8) +
+      env(safe-area-inset-bottom));
+  }
+}
+
 .form {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
 }
 
 .field {
@@ -15,31 +33,29 @@
   min-block-size: 44px;
   min-inline-size: 0;
   inline-size: 100%;
-  padding: 0 var(--space-3);
+  padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
 }
 
 .input:focus-visible,
-.switch:focus-visible,
-.button:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.switch:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
-.switch,
-.button {
+.switch {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-block-size: 44px;
   min-inline-size: 44px;
-  padding: 0 var(--space-3);
+  padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -58,6 +74,33 @@
   gap: var(--space-3);
 }
 
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--card-line);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .mono {
   direction: ltr;
   unicode-bidi: isolate;
@@ -65,11 +108,13 @@
 }
 
 .badge {
-  padding: 2px var(--space-2);
-  border-radius: 999px;
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
   background: var(--color-surface-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .alert {
@@ -85,8 +130,11 @@
 }
 
 @media (hover: hover) {
-  .switch:hover,
-  .button:hover {
+  .switch:hover {
     background: var(--color-surface-2);
+  }
+
+  .switch[aria-checked="true"]:hover {
+    background: var(--color-accent-hover);
   }
 }

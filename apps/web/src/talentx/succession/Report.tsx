@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { benchByDept, impactOf, roleRows } from "./model";
 import { BenchDrawer, benchWord, DeptBenchList, href, readWord, riskWord }
@@ -77,13 +78,15 @@ export function Report() {
           {say("repExplain")}</Button>} />
       {ext && (
         <>
-          <section className={s.section} aria-labelledby="sx-rdept">
-            <h2 id="sx-rdept" className={s.h2}>{say("deptBench")}</h2>
+          <Card as="section" labelledBy="sx-rdept" informational pad="md"
+            className={s.section}>
+            <SectionHeader id="sx-rdept" title={say("deptBench")} />
             <p className={s.muted}>{say("deptLede")}</p>
             <DeptBenchList rows={depts} />
-          </section>
-          <section className={s.section} aria-labelledby="sx-rdev">
-            <h2 id="sx-rdev" className={s.h2}>{say("devActions")}</h2>
+          </Card>
+          <Card as="section" labelledBy="sx-rdev" container pad="md"
+            className={s.section}>
+            <SectionHeader id="sx-rdev" title={say("devActions")} />
             {succ.length === 0 ? <p className={s.muted}>
               {say("devNone")}</p> : (
               <ul className={s.list}>
@@ -100,7 +103,7 @@ export function Report() {
                     </span>
                   </li>))}
               </ul>)}
-          </section>
+          </Card>
         </>)}
       <BenchDrawer open={open} onClose={() => setOpen(false)} />
     </>

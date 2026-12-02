@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import { Card, SectionHeader, type KitTone } from "../../ui/kit";
 import { useRowLink } from "../../ui/RowLink";
-import { STAGE_TONE } from "./tone";
 import { type Stage } from "./model";
 import s from "./devplan.module.css";
 
@@ -40,13 +40,29 @@ export function Text(p: { label: string; value: string;
       onChange={(e) => p.onChange(e.target.value)} /></Field>;
 }
 
-export function Tag(p: { stage: Stage; children: ReactNode }) {
-  return <span className={`${s.pill} ${s[STAGE_TONE[p.stage]] ?? ""}`}>
-    {p.children}</span>;
-}
+/**
+ * The tone of each stage's status chip: a word always comes with it,
+ * so the tone is never the only signal.
+ */
+export const STAGE_KIT: Record<Stage, KitTone> = {
+  draft: "neutral",
+  "awaiting-employee": "attention",
+  "awaiting-manager": "attention",
+  signed: "positive",
+  "in-progress": "info",
+};
 
+/**
+ * A titled block of the plan: a kit card. It holds real controls (rows
+ * that open, forms), so it is a container, not informational.
+ */
 export function Section(p: { title: string; id: string;
   children: ReactNode }) {
-  return <section className={s.section} aria-labelledby={p.id}>
-    <h2 id={p.id} className={s.h2}>{p.title}</h2>{p.children}</section>;
+  return (
+    <Card as="section" labelledBy={p.id} pad="md" container
+      className={s.section}>
+      <SectionHeader id={p.id} title={p.title} />
+      {p.children}
+    </Card>
+  );
 }

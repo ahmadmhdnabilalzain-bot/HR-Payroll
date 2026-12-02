@@ -6,9 +6,9 @@ import { formatDate } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
-import s from "../talentx/switch/switch.module.css";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
 import { mayEditSettings, mayReadSettings } from "./access";
@@ -16,6 +16,7 @@ import { settingNow, settingRows } from "./log";
 import { isWholeDays } from "./window";
 import type { InternalRequest, InternalSetting } from "./state";
 import { fill, pick, W } from "./words";
+import s from "./InternalJobs.module.css";
 
 const label = (k: InternalSetting, lang: Lang): string =>
   pick(k === "windowDays" ? W.windowName : W.tellName, lang);
@@ -55,45 +56,53 @@ export function InternalSettings() {
       <PageHead title={pick(W.settingsTitle, lang)}
         lede={pick(W.settingsLede, lang)}
         back={{ label: pick(W.back, lang), href: hrefOf("internal-jobs") }} />
-      {!may && <p className={s.note}>{pick(W.readOnlyNote, lang)}</p>}
+      {!may && (
+        <div className={s.notice}>
+          <StatusChip tone="info">{pick(W.readOnlyNote, lang)}</StatusChip>
+        </div>
+      )}
       <ul className={s.list}>
-        <li className={s.row}>
-          <div className={s.text}>
-            <h2 className={s.h2}>{pick(W.windowLabel, lang)}</h2>
-            <p className={s.muted}>{pick(W.windowHelp, lang)}</p>
-            <p className={s.state}>{value("windowDays", days)}</p>
-          </div>
-          {may && (
-            <div className={s.actions}>
-              <label className={t.field}>{pick(W.windowLabel, lang)}
-                <input type="number" inputMode="numeric" min={0} max={60}
-                  step={1} value={draft} aria-invalid={bad}
-                  onChange={(e) => setDraft(e.target.value)} /></label>
-              {bad && <p role="alert" className={t.error}>
-                {pick(W.invalidDays, lang)}</p>}
-              <Button variant="primary" onClick={saveDays}>
-                {pick(W.save, lang)}</Button>
+        <Card as="li" container>
+          <div className={s.setting}>
+            <div className={s.setText}>
+              <SectionHeader level={2} title={pick(W.windowLabel, lang)} />
+              <p className={s.muted}>{pick(W.windowHelp, lang)}</p>
+              <p className={s.state}>{value("windowDays", days)}</p>
             </div>
-          )}
-        </li>
-        <li className={s.row}>
-          <div className={s.text}>
-            <h2 className={s.h2}>{pick(W.tellLabel, lang)}</h2>
-            <p className={s.muted}>{pick(W.tellHelp, lang)}</p>
-            <p className={s.state}>{value("tellManager", tell ? 1 : 0)}</p>
+            {may && (
+              <div className={s.setActs}>
+                <label className={t.field}>{pick(W.windowLabel, lang)}
+                  <input type="number" inputMode="numeric" min={0} max={60}
+                    step={1} value={draft} aria-invalid={bad}
+                    onChange={(e) => setDraft(e.target.value)} /></label>
+                {bad && <p role="alert" className={t.error}>
+                  {pick(W.invalidDays, lang)}</p>}
+                <Button variant="primary" onClick={saveDays}>
+                  {pick(W.save, lang)}</Button>
+              </div>
+            )}
           </div>
-          {may && (
-            <div className={s.actions}>
-              <Button variant={tell ? "secondary" : "primary"}
-                onClick={() => act({ kind: "setting", key: "tellManager",
-                  value: tell ? 0 : 1 })}>
-                {pick(tell ? W.turnOff : W.turnOn, lang)}</Button>
+        </Card>
+        <Card as="li" container>
+          <div className={s.setting}>
+            <div className={s.setText}>
+              <SectionHeader level={2} title={pick(W.tellLabel, lang)} />
+              <p className={s.muted}>{pick(W.tellHelp, lang)}</p>
+              <p className={s.state}>{value("tellManager", tell ? 1 : 0)}</p>
             </div>
-          )}
-        </li>
+            {may && (
+              <div className={s.setActs}>
+                <Button variant={tell ? "secondary" : "primary"}
+                  onClick={() => act({ kind: "setting", key: "tellManager",
+                    value: tell ? 0 : 1 })}>
+                  {pick(tell ? W.turnOff : W.turnOn, lang)}</Button>
+              </div>
+            )}
+          </div>
+        </Card>
       </ul>
-      <section aria-labelledby="ilog-h">
-        <h2 id="ilog-h" className={s.h2}>{pick(W.logTitle, lang)}</h2>
+      <Card as="section" labelledBy="ilog-h" container>
+        <SectionHeader level={2} id="ilog-h" title={pick(W.logTitle, lang)} />
         {logRows.length === 0 ? (
           <Empty compact title={pick(W.logNone, lang)} />
         ) : (
@@ -113,7 +122,7 @@ export function InternalSettings() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

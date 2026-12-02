@@ -6,7 +6,9 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
 import { Money } from "../../ui/Money";
-import { StatusPill, type StatusTone } from "../../ui/templates";
+import {
+  Card, SectionHeader, StatusChip, type KitTone,
+} from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { bpFromText, percentText, withinBand, type ProposalStatus }
   from "./model";
@@ -15,9 +17,9 @@ import type { Stamp } from "./state";
 import s from "./payprop.module.css";
 import { sayIn, type WordKey } from "./words";
 
-export const TONE: Record<ProposalStatus, StatusTone> = { open: "neutral",
-  draft: "neutral", waiting: "warn", signed: "done", declined: "neutral",
-  booked: "done" };
+export const TONE: Record<ProposalStatus, KitTone> = { open: "neutral",
+  draft: "neutral", waiting: "attention", signed: "positive",
+  declined: "neutral", booked: "positive" };
 
 /** The working behind one proposal's figures (shown in the drawer). */
 export function Working(p: { row: Row }) {
@@ -124,16 +126,18 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
   const editable = hr && live && (r.status === "open" || r.status ===
     "draft" || r.status === "declined");
   return (
-    <div>
-      <StatusPill tone={TONE[r.status]}>{say(`st.${r.status}` as WordKey)}
-      </StatusPill>
-      <section className={s.section}>
-        <h3 className={s.h2}>{say("explain")}</h3>
+    <div className={s.block}>
+      <StatusChip tone={TONE[r.status]}>{say(`st.${r.status}` as WordKey)}
+      </StatusChip>
+      <Card as="section" labelledBy="pp-explain" pad="md" variant="flat"
+        informational className={s.block}>
+        <SectionHeader level={3} id="pp-explain" title={say("explain")} />
         <Working row={r} />
         {r.over && <p className={s.flag}>{say("overHelp")}</p>}
-      </section>
-      <section className={s.section}>
-        <h3 className={s.h2}>{say("chain")}</h3>
+      </Card>
+      <Card as="section" labelledBy="pp-chain" pad="md" variant="flat"
+        container className={s.block}>
+        <SectionHeader level={3} id="pp-chain" title={say("chain")} />
         {chain.length === 0 ? <p className={s.note}>{say("ch.none")}</p> : (
           <ol className={s.list}>{chain.map((c) => <li key={c}>{c}</li>)}
           </ol>)}
@@ -157,10 +161,11 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
             </div>
           ) : step({ type: "payprop-uncomment", key }, null,
             "uncomment"))}
-      </section>
+      </Card>
       {editable && (
-        <section className={s.section}>
-          <h3 className={s.h2}>{say("adjust")}</h3>
+        <Card as="section" labelledBy="pp-adjust" pad="md" variant="flat"
+          container className={s.block}>
+          <SectionHeader level={3} id="pp-adjust" title={say("adjust")} />
           <div className={s.grid}>
             <label className={s.field}>{say("pctLabel")}
               <input className={s.input} inputMode="decimal" value={pct}
@@ -175,7 +180,7 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
           <div className={s.bits}>
             <Button variant="primary" onClick={save}>{say("save")}</Button>
           </div>
-        </section>)}
+        </Card>)}
       {live && (
         <div className={s.bits}>
           {hr && r.status === "draft" && (<>
@@ -206,11 +211,11 @@ export function Panel(p: { row: Row; board: Board; cycleId: string;
             key }, null, "unbook")}
         </div>)}
       {r.status === "booked" && (
-        <section className={s.section}>
+        <Card variant="flat" pad="md" container className={s.block}>
           <p>{say("handoff")}</p>
           <a className={s.link} href={hrefOf("pay-run", "revisions")}>
             {say("revisions")}</a>
-        </section>)}
+        </Card>)}
     </div>
   );
 }
