@@ -129,21 +129,15 @@
   padding: 0;
   border: 0;
   border-inline-start: 1px solid var(--color-divider-strong);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
-  box-shadow: var(--shadow-pop);
   animation: sheet-in var(--dur-slow) var(--ease-out);
 }
 
-/* The scrim is the sheet's own shadow: ::backdrop does not read
- * custom properties in older Safari. */
+/* The scrim is the backdrop (as in the shared sheet template); the
+ * sheet itself has no resting shadow, only its hairline edge. */
 .sheet::backdrop {
-  background: transparent;
-}
-
-.sheet[open] {
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-scrim) 30%,
-    transparent), var(--shadow-pop);
+  background: color-mix(in srgb, var(--color-scrim) 30%, transparent);
 }
 
 .sheet[data-leaving="true"] {
