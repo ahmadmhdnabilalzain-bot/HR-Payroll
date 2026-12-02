@@ -83,7 +83,7 @@
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   font-family: var(--font-sans);
   font-size: var(--text-md);
   line-height: 1.55;
@@ -138,7 +138,7 @@
   block-size: 140px;
   border: 1px dashed var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   touch-action: none;
   -webkit-touch-callout: none;
