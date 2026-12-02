@@ -18,6 +18,8 @@ import {
 } from "./model";
 import type { Other } from "./useOther";
 import s from "./otherpay.module.css";
+import v from "./view.module.css";
+import { Card } from "../ui/kit";
 
 const FIRST: OtherInput = { type: "bonus", payee: "", amount: 0,
   note: "", runMonth: null, line: null, rect: null };
@@ -83,9 +85,12 @@ export function OtherForm(p: { o: Other; id: string }) {
     <Page title={p.id === "" ? say("form.new") : say("form.edit")}
       up={say("list.title")}>
       <p><NotPayroll say={say} /></p>
-      <p className={s.honest}>{say("list.honest")}</p>
-      <div className={s.form}>
-        <label className={s.field}>{say("form.type")}
+      <Card pad="md" informational>
+        <p className={v.honest}>{say("list.honest")}</p>
+      </Card>
+      <Card pad="md" container>
+      <div className={v.form}>
+        <label className={v.field}>{say("form.type")}
           <select value={f.type} onChange={(e) => set({
             type: e.target.value as OtherType, rect: null, line: null })}>
             {OTHER_TYPES.map((t) => (
@@ -93,9 +98,9 @@ export function OtherForm(p: { o: Other; id: string }) {
           </select></label>
         {rect && (
           <>
-            <p className={s.muted}>{say("form.run", { month: formatMonth(
+            <p className={v.muted}>{say("form.run", { month: formatMonth(
               CURRENT, lang) })}</p>
-            <label className={s.field}>{say("form.rectWhy")}
+            <label className={v.field}>{say("form.rectWhy")}
               <select value={f.rect ?? ""} onChange={(e) => set({
                 rect: e.target.value === "" ? null
                   : e.target.value as Rect, line: null })}>
@@ -104,7 +109,7 @@ export function OtherForm(p: { o: Other; id: string }) {
                   <option key={r} value={r}>{say(`rect.${r}`)}</option>))}
               </select></label>
             {f.rect === "rejected-line" && (
-              <label className={s.field}>{say("form.line")}
+              <label className={v.field}>{say("form.line")}
                 <select value={f.line ?? ""}
                   onChange={(e) => pickLine(e.target.value)}>
                   <option value="">{say("form.choose")}</option>
@@ -115,7 +120,7 @@ export function OtherForm(p: { o: Other; id: string }) {
             )}
           </>
         )}
-        <label className={s.field}>{say("form.payee")}
+        <label className={v.field}>{say("form.payee")}
           <select value={f.payee} disabled={fixed}
             onChange={(e) => set({ payee: e.target.value })}>
             <option value="">{say("form.choose")}</option>
@@ -124,17 +129,18 @@ export function OtherForm(p: { o: Other; id: string }) {
           </select></label>
         <AmountInput label={say("form.amount")} value={text}
           readOnly={fixed} onChange={setText} />
-        <label className={s.field}>{say("form.note")}
+        <label className={v.field}>{say("form.note")}
           <textarea value={f.note} maxLength={300}
             onChange={(e) => set({ note: e.target.value })} /></label>
-        {msg !== null && <p className={s.error} role="alert">{msg}</p>}
-        <div className={s.actions}>
+        {msg !== null && <p className={v.error} role="alert">{msg}</p>}
+        <div className={v.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={save}>{say("act.save")}</button>
           <a className={`${b.btn} ${b.quiet}`}
             href={hrefOf("otherpay")}>{say("act.cancel")}</a>
         </div>
       </div>
+      </Card>
     </Page>
   );
 }

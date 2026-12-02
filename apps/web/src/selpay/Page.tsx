@@ -18,12 +18,23 @@ import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { Empty, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader, StatTile, StatusChip }
+  from "../ui/kit";
+import { Clock, HandCoins, Landmark, Wallet } from "../ui/kit/icons";
+import type { KitTone } from "../ui/kit/tone";
 import type { ViewProps } from "../views";
 import { eligible, rowsOf, totalsOf, type SelRow } from "./model";
 import { signOffOf, type SignOff } from "./state";
 import s from "./selpay.module.css";
 
 type Mode = "amount" | "percent";
+
+/** A row's status as a chip tone: the word says it, the tone helps. */
+function flagTone(r: SelRow): KitTone {
+  if (!r.fits) return "critical";
+  if (r.state === "released") return "positive";
+  return r.state === "waiting" ? "attention" : "info";
+}
 
 /** The split the form describes, or null while it is not valid. */
 function previewOf(net: Fils, mode: Mode, text: string): NetSplit | null {
@@ -82,6 +93,7 @@ function Body() {
     <div className={s.frame}>
       <PageHead title={t("selpay.title")} lede={t("selpay.lede")} />
       {!hr && <p className={s.muted}>{t("selpay.readOnly")}</p>}
+      <Card pad="md" container>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         dispatch({ type: "selpay-policy", by: me, on, signOff: sign });
@@ -105,25 +117,27 @@ function Body() {
       </form>
       <p className={s.muted}>{last === undefined ? t("selpay.noVersion")
         : t("selpay.version", { n: last.version, on: last.on })}</p>
-      <dl className={s.sums} data-testid="selpay-sums">
-        <div><dt>{t("selpay.sumFile")}</dt>
-          <dd><Money value={head.sifTotalFils} size="md" tween={false} />
-          </dd></div>
-        <div><dt>{t("selpay.sumHeld")}</dt>
-          <dd><Money value={sums.held} size="md" tween={false} /></dd></div>
-        <div><dt>{t("selpay.sumCarried")}</dt>
-          <dd><Money value={sums.carried} size="md" tween={false} /></dd>
-        </div>
-        {sums.waiting > 0n && <div><dt>{t("selpay.sumWaiting")}</dt>
-          <dd><Money value={sums.waiting} size="md" tween={false} /></dd>
-        </div>}
-      </dl>
+      </Card>
+      <div className={s.tiles} data-testid="selpay-sums">
+        <StatTile flat icon={Landmark} label={t("selpay.sumFile")}
+          value={<Money value={head.sifTotalFils} size="md"
+            tween={false} />} />
+        <StatTile flat icon={HandCoins} label={t("selpay.sumHeld")}
+          value={<Money value={sums.held} size="md" tween={false} />} />
+        <StatTile flat icon={Wallet} label={t("selpay.sumCarried")}
+          value={<Money value={sums.carried} size="md" tween={false} />} />
+        {sums.waiting > 0n && <StatTile flat icon={Clock}
+          label={t("selpay.sumWaiting")}
+          value={<Money value={sums.waiting} size="md" tween={false} />} />}
+      </div>
       {hr && <AddForm />}
-      <section aria-labelledby="selpay-list" data-testid="selpay-list">
-        <h2 id="selpay-list" className={s.title}>
-          {t("selpay.listTitle", { month })}</h2>
+      <section aria-labelledby="selpay-list" data-testid="selpay-list"
+        className={s.stack}>
+        <SectionHeader level={2} id="selpay-list"
+          title={t("selpay.listTitle", { month })} />
         <p className={s.muted}>{t("selpay.noAccount")}</p>
         {rows.length === 0 ? <Empty compact title={t("selpay.none")} /> : (
+          <Card pad="none" container>
           <div className={s.list}>
             <div className={`${s.row} ${s.head}`} aria-hidden="true">
               <span>{t("selpay.colPerson")}</span>
@@ -135,7 +149,9 @@ function Body() {
               <div key={r.employeeId} className={s.row}
                 data-testid={`selpay-row-${r.employeeId}`}
                 data-status={r.fits ? r.state : "nofit"}>
-                <span className={s.who}>{name(r)}</span>
+                <span className={s.who}>
+                  <Avatar id={r.employeeId} name={name(r)} size={32} />
+                  {name(r)}</span>
                 <span className={s.end}>
                   <Money value={r.net} size="sm" tween={false} /></span>
                 <span className={s.end}>
@@ -146,10 +162,11 @@ function Body() {
                 <span className={s.end}>
                   <Money value={r.held} size="sm" tween={false} /></span>
                 <span className={s.wide}>
-                  <span className={s.flag}>{t(!r.fits ? "selpay.stNoFit"
+                  <StatusChip tone={flagTone(r)}>{t(!r.fits
+                    ? "selpay.stNoFit"
                     : r.state === "released" ? "selpay.stReleased"
                       : r.state === "waiting" ? "selpay.stWaiting"
-                        : "selpay.stActive")}</span>{" "}
+                        : "selpay.stActive")}</StatusChip>{" "}
                   {t("selpay.setBy", { who: who(r.split.by),
                     on: day(r.split.on) })}
                   {r.split.signedBy !== null && r.split.signedOn !== null &&
@@ -199,7 +216,8 @@ function Body() {
                         {t("selpay.undo")}</button>)}
                   </span>)}
               </div>))}
-          </div>)}
+          </div>
+          </Card>)}
         <p className={s.note}>{t("selpay.fileNote")}{" "}
           {t("selpay.carryNote")}</p>
         <Carried rows={rows} />
@@ -237,8 +255,8 @@ function AddForm() {
     setReason("");
   };
   return (
-    <section aria-labelledby="selpay-add">
-      <h2 id="selpay-add" className={s.title}>{t("selpay.addTitle")}</h2>
+    <Card as="section" labelledBy="selpay-add" pad="md" container>
+      <SectionHeader level={2} id="selpay-add" title={t("selpay.addTitle")} />
       {ids.length === 0 ? <p className={s.muted}>{t("selpay.noOne")}</p> : (
         <form className={s.form} onSubmit={(e) => {
           e.preventDefault();
@@ -296,7 +314,7 @@ function AddForm() {
                 {t("selpay.setSplit")}</button>
             </>)}
         </form>)}
-    </section>
+    </Card>
   );
 }
 
@@ -306,17 +324,19 @@ function Carried(p: { rows: readonly SelRow[] }) {
   const out = p.rows.filter((r) => r.fits && r.state === "released");
   return (
     <div data-testid="selpay-carried">
-      <h3 className={s.title}>{t("selpay.carryTitle")}</h3>
-      {out.length === 0
-        ? <Empty compact title={t("selpay.carryNone")} /> : (
-          <ul className={s.sums}>
-            {out.map((r) => (
-              <li key={r.employeeId} style={{ display: "flex",
-                justifyContent: "space-between", gap: 12 }}>
-                <span>{r.name[lang]}</span>
-                <Money value={fils(r.held)} size="sm" tween={false} />
-              </li>))}
-          </ul>)}
+      <Card as="section" labelledBy="selpay-carry" pad="md" container>
+        <SectionHeader level={3} id="selpay-carry"
+          title={t("selpay.carryTitle")} />
+        {out.length === 0
+          ? <Empty compact title={t("selpay.carryNone")} /> : (
+            <ul className={s.carry}>
+              {out.map((r) => (
+                <li key={r.employeeId}>
+                  <span>{r.name[lang]}</span>
+                  <Money value={fils(r.held)} size="sm" tween={false} />
+                </li>))}
+            </ul>)}
+      </Card>
     </div>
   );
 }
