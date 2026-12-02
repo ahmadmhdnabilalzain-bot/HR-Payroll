@@ -41,10 +41,23 @@ None.
 c4-webhooks.spec.ts:63 expects a secret matching /^whsec_demo_hook-n\d+$/. The generator (hookSign.ts newWebhookSecret) returns 32 random bytes, hex encoded, by design. hookSign.ts has zero diff against the base commit a8cfc09f. The test was not changed. Confirming it fails on the base commit needs a separate base build and was not run.
 
 ## Not done
-- no-dead-clicks desktop: partial run only. The run was killed at its 50-minute limit after about 240 tests, so the rest of the suite is unchecked.
-  - Failing groups seen: dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice (hr, gm), intel (hr, gm), leaveadv+loanask+mailmerge+me (hr, gm), parttime+payables+payelements (hr), payables+payelements+payhist (gm), people 1/2 and 2/2 (hr, gm).
-  - The one message read: "#/docread | tile | Drafts (0) ... " is an empty-state card that the check reports as dead. It is in docread, outside this folder set.
-  - The other groups' messages were not captured (the run was killed before its summary). None of the owned screens (feature-switches, setup/security, webhook pages) appears in the failing groups.
+- no-dead-clicks desktop: partial run only; stopped on the controller's decision (no rest of the suite). About 240 of roughly 300 tests ran before the 50-minute limit.
+  Failing tests (all outside the owned folders), with base status:
+  1. hr: nothing that looks pressable is dead [dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice]. Message: "#/docread | tile | Drafts (0) ... empty-state card" reported dead. Base: not checked.
+  2. hr: every link on the role's pages opens a page [dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice]. Base: not checked.
+  3. hr: nothing that looks pressable is dead [intel]. Base: not checked.
+  4. hr: nothing that looks pressable is dead [leaveadv+loanask+mailmerge+me]. Base: not checked.
+  5. hr: nothing that looks pressable is dead [parttime+payables+payelements]. Base: not checked.
+  6. hr: nothing that looks pressable is dead [people 1/2]. Base: not checked.
+  7. hr: nothing that looks pressable is dead [people 2/2]. Base: not checked.
+  8. gm: nothing that looks pressable is dead [dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice]. Base: not checked.
+  9. gm: every link on the role's pages opens a page [dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice]. Base: not checked.
+  10. gm: nothing that looks pressable is dead [intel]. Base: not checked.
+  11. gm: nothing that looks pressable is dead [leaveadv+loanask+mailmerge+me]. Base: not checked.
+  12. gm: nothing that looks pressable is dead [payables+payelements+payhist]. Base: not checked.
+  13. gm: nothing that looks pressable is dead [people 1/2]. Base: not checked.
+  14. gm: nothing that looks pressable is dead [people 2/2]. Base: not checked.
+  The messages for items 3 to 14 were not captured (the run was killed before its summary). No owned screen (feature-switches, setup/security, webhook pages) is in a failing group.
 - phone-no-sideways on desktop, no-dead-bell / dashboards / home walks: not run.
 - ui-conformance baseline and docs/verification/ui-conformance.latest.json rows: not changed (no measured run).
 - Screenshots of hook signed check and receiver (access/HookSigned.tsx) not taken.
