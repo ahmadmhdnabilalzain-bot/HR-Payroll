@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shards security-platform, setup, ui-conformance and intel still running (pos done)
+STATUS: INCOMPLETE: shards setup, ui-conformance and intel still running (pos and security-platform done)
 
 Runner: sD
 Commit tested: af584af8f6d9a4339d307953dcc635f0e39a0503 (fetched from claude/design-joined-c; checked out detached)
@@ -22,3 +22,13 @@ Task: shards pos, security-platform, setup, ui-conformance, intel (in that order
 - `e2e/no-dead-w1b.spec.ts:45` intake: a scan from an unknown sender can be filed
 - `e2e/no-dead-w1b.spec.ts:58` my requests: an air ticket row opens its facts, not itself
 - `e2e/pos.spec.ts:201` pos: a manager signs off the cashier's discount (desktop)
+
+## security-platform
+- Command: `node scripts/e2e-shard.mjs security-platform` (detached, polled to completion)
+- Exit code: 0
+- Counts: passed 28, failed 0, skipped 2, did not run 0
+- Duration: 129s (shard reports 2.1m)
+
+### Skipped (2, phone project)
+- `e2e/residency.spec.ts:50` residency-GM-books-a-proposal
+- `e2e/second-step.spec.ts:9` second-step-setting-and-pay-run-sign-off
