@@ -1,16 +1,24 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import b from "../../ui/button.module.css";
+import { Card, KitIcon, SectionHeader } from "../../ui/kit";
+import { ChevronRight } from "../../ui/kit/icons";
+import { maskNode, useMaskText } from "../../ui/mask";
+import { LinkItem } from "../../ui/RowLink";
 import {
-  SettingsPage,
+  Empty,
+  PageFoot,
+  PageHead,
+  Sheet,
   type ChangeLogEntry,
-  type SettingsGroup,
 } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { actorOf } from "./actor";
 import type { T } from "../../i18n/t";
 import { packVersions, ruleOf } from "./data";
+import s from "./rules.module.css";
 import { WORD_KEY } from "./StatusWord";
 import { choiceOf } from "./state";
 
@@ -46,6 +54,15 @@ export interface PageSpec {
   groups: GroupSpec[];
 }
 
+/** One settings row as the page draws it. */
+interface RowView {
+  key: string;
+  label: string;
+  help: string;
+  value: string;
+  editable: boolean;
+}
+
 const fmt = (n: number, unit: Edit["unit"]): string =>
   unit === "%" ? `${n}%` : `${n} ${n === 1 ? unit.slice(0, -1) : unit}`;
 
@@ -78,31 +95,40 @@ export function limitError(n: number, e: Edit): string | null {
  * editable, only by HR, and never below what the law gives. A choice
  * is recorded with who, role and day and can be undone; it applies to
  * the coming pay months, so no October figure changes.
+ *
+ * Visual v2: one kit card per group, its title in a SectionHeader and
+ * 44 px rows; the change log is a card of its own.
  */
 export function RuleSettings(p: { spec: PageSpec }) {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const mask = useMaskText();
   const actor = actorOf(data, state);
   const items = useMemo(() => p.spec.groups.flatMap((g) => g.items),
     [p.spec]);
   const keys = new Set(items.map((i) => i.key));
+  const [edit, setEdit] = useState<RowView | null>(null);
+  const [value, setValue] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
-  const groups: SettingsGroup[] = p.spec.groups.map((g) => ({
-    title: g.title,
-    items: g.items.map((i) => {
-      const r = i.rule === undefined ? null : ruleOf(i.rule[0], i.rule[1]);
-      const mine = choiceOf(state.ruleEdits, i.key);
-      const base = i.value ?? r?.value ?? "";
-      const status = r === null ? null : t(WORD_KEY[r.status]);
-      const help = [i.help ?? r?.text, mine !== null
-        ? t("swSetup.rsYourChoice") : status].filter(Boolean).join(" ");
-      return { key: i.key, label: i.label, help,
-        value: mine === null || i.edit === undefined ? base
-          : fmt(mine.value, i.edit.unit),
-        editable: actor.canEdit && i.edit !== undefined };
-    }),
-  }));
+  const groups: { title: string; rows: RowView[] }[] = p.spec.groups.map(
+    (g) => ({
+      title: g.title,
+      rows: g.items.map((i) => {
+        const r = i.rule === undefined ? null
+          : ruleOf(i.rule[0], i.rule[1]);
+        const mine = choiceOf(state.ruleEdits, i.key);
+        const base = i.value ?? r?.value ?? "";
+        const status = r === null ? null : t(WORD_KEY[r.status]);
+        const help = [i.help ?? r?.text, mine !== null
+          ? t("swSetup.rsYourChoice") : status].filter(Boolean).join(" ");
+        return { key: i.key, label: i.label, help,
+          value: mine === null || i.edit === undefined ? base
+            : fmt(mine.value, i.edit.unit),
+          editable: actor.canEdit && i.edit !== undefined };
+      }),
+    }));
 
   const log: ChangeLogEntry[] = [
     ...state.ruleEdits.filter((e) => keys.has(e.key)).map((e) => ({
@@ -140,8 +166,98 @@ export function RuleSettings(p: { spec: PageSpec }) {
   const lede = actor.canEdit ? p.spec.lede
     : t("swSetup.rsReadOnly", { lede: p.spec.lede });
   return (
-    <SettingsPage title={p.spec.title} lede={lede} groups={groups}
-      log={log} {...(actor.canEdit ? { onSave } : {})} />
+    <div className={s.page}>
+      <PageHead title={p.spec.title} lede={lede}
+        state={{ word: t("tpl.stateSaved") }} />
+      <div className={s.grid}>
+        {groups.map((g, gi) => {
+          const titleId = `rule-group-${gi}`;
+          const canEdit = g.rows.some((x) => x.editable);
+          return (
+            <Card key={g.title} as="section" labelledBy={titleId}
+              pad="none" className={s.card} container={canEdit}
+              informational={!canEdit}>
+              <div className={s.head}>
+                <SectionHeader level={2} id={titleId} title={g.title} />
+              </div>
+              <ul className={s.list}>
+                {g.rows.map((x) => (
+                  <LinkItem key={x.key} className={s.row}
+                    {...(x.editable ? { onActivate: () => {
+                      setEdit(x);
+                      setValue(x.value);
+                      setError(null);
+                    } } : {})}>
+                    <span className={s.text}>
+                      <span>{maskNode(mask, x.label)}</span>
+                      <small>{maskNode(mask, x.help)}</small>
+                    </span>
+                    <span className={s.value}>
+                      {maskNode(mask, x.value)}
+                    </span>
+                    {x.editable && (
+                      <button type="button"
+                        className={`${b.btn} ${b.quiet} ${s.tap}`}
+                        onClick={() => {
+                          setEdit(x);
+                          setValue(x.value);
+                          setError(null);
+                        }}>{t("tpl.edit")}
+                        <KitIcon icon={ChevronRight} size={16} flip />
+                      </button>
+                    )}
+                  </LinkItem>
+                ))}
+              </ul>
+            </Card>
+          );
+        })}
+        <Card as="section" labelledBy="rule-log" pad="none"
+          className={s.card} informational>
+          <div className={s.head}>
+            <SectionHeader level={2} id="rule-log"
+              title={t("tpl.changes")} />
+          </div>
+          {log.length === 0 ? <Empty compact title={t("tpl.noChanges")} />
+            : (
+              <ul className={s.list}>
+                {log.map((x, i) => (
+                  <li key={i} className={s.row}>
+                    <span className={s.text}>
+                      <span>{x.what}</span><small>{x.who}</small>
+                    </span>
+                    <span className={s.value}>{x.when}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </Card>
+      </div>
+      <Sheet open={edit !== null} title={edit?.label ?? ""}
+        onClose={() => setEdit(null)}>
+        <form className={s.form} onSubmit={(e) => {
+          e.preventDefault();
+          if (edit === null) return;
+          const err = onSave(edit.key, value);
+          if (err === null) setEdit(null);
+          else setError(err);
+        }}>
+          <label className={s.field}>
+            <span>{edit?.label}</span>
+            <input value={value} onChange={(e) => setValue(e.target.value)} />
+            {edit?.help !== undefined && <small>{edit.help}</small>}
+          </label>
+          {error !== null && <p className={s.error} role="alert">{error}</p>}
+          <div className={s.formActions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}>
+              {t("tpl.save")}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => setEdit(null)}>{t("tpl.cancel")}</button>
+          </div>
+        </form>
+      </Sheet>
+      <PageFoot />
+    </div>
   );
 }
 
