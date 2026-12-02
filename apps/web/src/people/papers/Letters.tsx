@@ -16,7 +16,6 @@ import { History, type HistoryItem } from "./History";
 import { letterIsOpen, letterRows, type LetterRow } from "./model";
 import { NotFound } from "./Outside";
 import s from "./papers.module.css";
-import { OpenDocument } from "../../docs/OpenDocument";
 import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
 import { LETTER_KIND, LETTER_STATUS, VERB } from "./words";
@@ -125,8 +124,9 @@ export function Letters() {
         columns={[
           { key: "k", label: t("swRequests.letColLetter"),
             render: (l) => (
-            <Stack main={<OpenDocument kind="letter" subject={l.id}>
-              {LETTER_KIND[l.kind]}</OpenDocument>}
+            // The row itself is the one link (it opens the letter); a
+            // second link inside it would take the click instead.
+            <Stack main={LETTER_KIND[l.kind]}
               sub={p.nameOf(l.employeeId)} />) },
           { key: "f", label: t("swRequests.colPurpose"),
             render: (l) => l.purpose },
