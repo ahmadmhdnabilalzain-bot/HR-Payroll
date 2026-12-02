@@ -1,0 +1,5 @@
+/* A payee or policy with a small line under it: the line goes on its own
+ * row. Tokens only. */
+.cell small {
+  display: block;
+}

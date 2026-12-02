@@ -8,6 +8,7 @@ import { NotPayroll } from "./NotPayroll";
 import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
 import type { ViewProps } from "../views";
+import s from "./commissions.module.css";
 import { Clawbacks } from "./Clawbacks";
 import { listDoc } from "./docs";
 import { STATUS_TONE, STATUS_WORD, useMonth } from "./Month";
@@ -64,7 +65,7 @@ function Statements() {
       columns={[
         { key: "who", label: t("swMisc.comColPayee"), render: (x:
           AgentStatement) => (
-          <span>{x.payee.name}
+          <span className={s.cell}>{x.payee.name}
             <small>{KIND_WORD[x.payee.kind]}, {x.payee.reference}</small>
           </span>) },
         { key: "c", label: t("swMisc.comColCommission"), end: true,

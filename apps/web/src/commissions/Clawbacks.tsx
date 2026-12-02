@@ -6,6 +6,7 @@ import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { FilterList } from "../ui/templates";
 import { NotPayroll } from "./NotPayroll";
+import s from "./commissions.module.css";
 import {
   LINE_WORD,
   statements,
@@ -49,7 +50,8 @@ export function Clawbacks() {
       rowHref={(x) => itemHref("agent-statement", x.statement.payee.id)}
       columns={[
         { key: "p", label: t("swMisc.comColPolicy"), render: (x: Row) => (
-          <span>{x.ref}<small>{x.statement.payee.name}, {x.line}</small>
+          <span className={s.cell}>{x.ref}
+            <small>{x.statement.payee.name}, {x.line}</small>
           </span>) },
         { key: "d", label: t("swMisc.comColCancelled"), render: (x) =>
           t("swMisc.comCancelledDay", { date: formatDate(x.cancelledOn,
