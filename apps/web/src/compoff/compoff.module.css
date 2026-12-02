@@ -1,17 +1,15 @@
-/* Comp-off ledger: ink, paper, grey. Type tokens only. */
+/* Comp-off ledger (Visual v2): the kit's cards carry the surfaces; this
+ * file lays out the parts inside them. Type and space from tokens. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-6) var(--page-pad) var(--space-8);
 }
 
-.block {
-  margin-block-start: var(--space-6);
-}
-
+/* Drawer headings (the card titles are SectionHeader). */
 .title {
   font-size: var(--text-lg);
   font-weight: 600;
@@ -25,31 +23,12 @@
   font-size: var(--text-sm);
 }
 
+/* Headline figures: a row of flat stat tiles, two to a row on a phone. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: var(--space-3);
   margin: 0;
-}
-
-.tile {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-3) var(--space-4);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.tile dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.tile dd {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .table {
@@ -73,12 +52,28 @@
   font-size: var(--text-sm);
 }
 
+/* A person in a table: the tinted face, then the name as a link. */
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.avatar {
+  flex: none;
+}
+
+/* A list of requests inside its card: hairline rows, 44 px and up. */
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
 .item {
@@ -86,7 +81,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
   font-size: var(--text-sm);
 }
 
@@ -96,6 +92,7 @@
 
 .grow {
   flex: 1 1 240px;
+  min-inline-size: 0;
 }
 
 .who {
@@ -116,14 +113,25 @@
 
 .field {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   font-size: var(--text-sm);
 }
 
 .field input,
-.field select,
-.field textarea {
+.field select {
   min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
 }
 
 .alert {

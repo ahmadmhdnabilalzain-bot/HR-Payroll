@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { Forms } from "./Admin";
@@ -16,10 +17,13 @@ function PersonRow(p: { id: string }) {
   const { data, state } = useDemo();
   const l = ledgerFor(data, state, p.id);
   const href = hrefOf("compoff", "person", p.id);
+  const name = data.people.person(p.id)?.name.en ?? p.id;
   return (
     <tr>
-      <td><a href={href}>{data.people.person(p.id)?.name.en ?? p.id}</a>
-      </td>
+      <td><span className={s.person}>
+        <Avatar id={p.id} name={name} size={32} />
+        <a href={href}>{name}</a>
+      </span></td>
       <td>{daysWord(say, l.earned)}</td>
       <td>{daysWord(say, l.left)}</td>
       <td>{daysWord(say, l.held)}</td>
@@ -46,14 +50,15 @@ export function CompOffView(p: ViewProps) {
   return (
     <div className={s.page}>
       <PageHead title={say("page.title")} lede={say("page.lede")} />
-      <section className={s.block} aria-labelledby="co-wait">
-        <h2 id="co-wait" className={s.title}>
-          {say("rq.waitTitle")} ({waits.length})</h2>
-        {waits.length === 0 ? <Empty compact
-          title={say("rq.waitNone")} /> : <RequestList items={waits} showWho />}
-      </section>
-      <section className={s.block} aria-labelledby="co-team">
-        <h2 id="co-team" className={s.title}>{say("page.team")}</h2>
+      <Card as="section" container labelledBy="co-wait">
+        <SectionHeader level={2} id="co-wait"
+          title={`${say("rq.waitTitle")} (${waits.length})`} />
+        {waits.length === 0 ? <Empty compact art="done"
+          title={say("rq.waitNone")} />
+          : <RequestList items={waits} showWho />}
+      </Card>
+      <Card as="section" container labelledBy="co-team">
+        <SectionHeader level={2} id="co-team" title={say("page.team")} />
         {ids.length === 0 ? <p className={s.quiet}>{say("page.none")}</p>
           : (
             <div className={s.scroll} role="region" tabIndex={0}
@@ -69,7 +74,7 @@ export function CompOffView(p: ViewProps) {
               </tr></thead>
               <tbody>{ids.map((x) => <PersonRow key={x} id={x} />)}</tbody>
             </table></div>)}
-      </section>
+      </Card>
       {state.role === "hr" && !state.readOnly && <Forms />}
     </div>
   );
