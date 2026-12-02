@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard intel not yet run (shard time done)
+STATUS: COMPLETE
 
 # Runner c: browser test report
 
@@ -34,3 +34,15 @@ Walks: none in this shard (no seat/page address needed).
 | e2e/devices.spec.ts:104 | a bar with the safe-area padding passes | desktop |
 
 Logs: /tmp/time.log; script progress log: apps/web/e2e-progress/time.log
+
+## Shard: intel
+- Exit code: 0
+- Duration: 533s (8.9m run time per script; 539s wall clock)
+- Counts: passed 181, failed 0, skipped 41, did not run 0
+- Failed tests: none. Walks: none in this shard.
+- Log: /tmp/intel.log; script progress log: apps/web/e2e-progress/intel.log
+
+## Totals
+- Shards run: 2 (time, intel), each once.
+- passed 336, failed 7 (real), NOT RUN 4 (WebKit missing), skipped 65.
+- Result: shard time not passed (7 real failures + 4 WebKit not-run); shard intel passed.
