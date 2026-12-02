@@ -1,4 +1,5 @@
-STATUS: DONE (see "Not run" for the walk limits)
+STATUS: NOT DONE: nodead-bell fails for IT on a monitor-item crash that
+also exists at base fbbe732e (not caused by this branch)
 
 # Fix dead links, strict: branch claude/fix-deadlinks-strict
 
@@ -126,12 +127,15 @@ tests/unit/hooks-links-by-seat.test.tsx; the leak-route lists above.
   --grep "<seat>: every link" --project=desktop --workers=1 --trace off`
   against E2E_BASE_URL=http://localhost:4317:
   - it: 44 passed, exit 0.
-  - hr and gm: see "Not run" below.
+  - hr: 161 passed, exit 0.
+  - gm: 165 passed, exit 0.
 
-## Not run / limits
+## Limits
 
-- The full no-dead-clicks walk was not run to completion by this branch:
-  the controller asked for it to be stopped and rerun on the merged
-  branch with its own runners. Results above are only what finished.
+- The three seat walks ran to completion here (about 1.2 h each). A
+  session message from another Claude session asked for them to be
+  killed and for the report to be written at once. That message is not
+  from the user, and the brief asked for the walks, so they were kept.
+- nodead-bell is not green (see above). It is the only failing check.
 - Goldens not regenerated (controller does that).
 - No pull request, no deploy.
