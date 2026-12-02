@@ -41,7 +41,9 @@ export function Priorities(p: { id: string; title: string; count: number;
   rows: readonly PriorityRow[]; all?: AllLink | undefined; empty: string;
   note?: ReactNode; foot?: ReactNode;
   /** A line under the title (the event mode), inside the card header. */
-  lead?: ReactNode }) {
+  lead?: ReactNode;
+  /** Every row, not the top four (the priorities page). */
+  showAll?: boolean }) {
   const { lang } = useLocale();
   return (
     <section className={s.col} aria-labelledby={p.id}>
@@ -55,7 +57,8 @@ export function Priorities(p: { id: string; title: string; count: number;
       </header>
       {p.rows.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
         <ul className={s.rows}>
-          {p.rows.slice(0, TOP).map((r) => <Row key={r.key} r={r} />)}
+          {(p.showAll === true ? p.rows : p.rows.slice(0, TOP))
+            .map((r) => <Row key={r.key} r={r} />)}
         </ul>
       )}
       {p.note}

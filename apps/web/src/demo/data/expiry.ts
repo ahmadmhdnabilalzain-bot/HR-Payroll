@@ -19,6 +19,7 @@ import {
   waitingRow,
   type DemoCompany,
 } from "@payroll/demo-data";
+import { bandCount, inBand } from "@payroll/demo-data/expiry-bands";
 import {
   byDueDate,
   regulatedRoleRows,
@@ -51,6 +52,8 @@ export function adaptExpiry(c: DemoCompany): ExpiryData {
     feed: () => feed,
     count: countExpiries,
     bucketOf,
+    bandCount,
+    inBand,
     kinds: EXPIRY_KINDS,
     kindWord: EXPIRY_KIND_WORD,
     bucketWord: BUCKET_WORD,

@@ -13,6 +13,7 @@ import { VisaRecord, Visas } from "./Visas";
 import { WarningRecord, Warnings } from "./Warnings";
 import { hrefOf } from "../../demo/route";
 import { BB6_SCREENS, Bb6Screens } from "../expiry/Screens";
+import { bandOfRoute } from "../expiry/model";
 
 /**
  * People papers: `#/people/papers/<screen>[/<id>]`. HR and the
@@ -25,6 +26,11 @@ export function Papers(p: ViewProps) {
   const granted = useGranted();
   // bb6: these check the role themselves (the employee sees own papers).
   if (screen !== undefined && BB6_SCREENS.has(screen)) {
+    // `expiring/band/<band>`: the list opened on one band (Home's link).
+    if (screen === "expiring" && id === "band") {
+      return <Bb6Screens screen={screen} id={undefined}
+        band={bandOfRoute(p.rest[3])} />;
+    }
     return <Bb6Screens screen={screen} id={id} />;
   }
   if (!canWork(state) && !granted) return <Outside />;

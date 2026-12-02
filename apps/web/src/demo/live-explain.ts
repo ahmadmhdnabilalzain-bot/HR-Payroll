@@ -6,6 +6,7 @@ import {
 } from "../components/explain/sum";
 import { count, type Explanation } from "../components/explain/types";
 import { formatDayMonth } from "../i18n/format";
+import type { ExpiryRow } from "./data/expiry-types";
 import type {
   Approval,
   DemoData,
@@ -75,6 +76,21 @@ export function docsExplain(d: DemoData, list: DocumentExpiry[],
     resultLabel: "Documents", countText: docs,
     parts: list.map((x) => one(`${name(d, x.employeeId)}: ` +
       `${x.kind.en}, ${x.daysLeft < 0 ? "ended" : "ends"} ` +
+      formatDayMonth(x.expiresOn, "en"))), rules: [COUNT_RULE], scope });
+}
+
+/**
+ * The papers in a band, one line each: the same rows the Home figure
+ * sums and the list opens (people's papers and the company's own).
+ */
+export function bandExplain(list: readonly ExpiryRow[], title: string,
+  window: string, scope: string): Explanation {
+  return sumExplain({ id: `live:bands:${title}`, title,
+    subject: "Papers with an end date on the expiry list",
+    summary: `Each paper that ${window}, counted once.`,
+    resultLabel: "Documents", countText: docs,
+    parts: list.map((x) => one(`${x.holderName}: ${x.display.kind}, ` +
+      `${x.daysLeft < 0 ? "ended" : "ends"} ` +
       formatDayMonth(x.expiresOn, "en"))), rules: [COUNT_RULE], scope });
 }
 

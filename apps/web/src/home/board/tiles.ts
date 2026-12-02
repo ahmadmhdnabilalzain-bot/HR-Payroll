@@ -35,6 +35,11 @@ import { salaryFile } from "../../tenant/say";
 import { payStage } from "../payStage";
 import { signOffTasks } from "../waiting";
 import { renewalsStarted } from "../../people/expiry/session";
+import {
+  bandHref,
+  bandTotal,
+  expiryCounts,
+} from "../../people/expiry/model";
 import { areaHref } from "../inbox/model";
 import { teamTodayRows, teamWordEn } from "../inbox/team-today";
 import { isInOffice } from "../../clock/team-status";
@@ -171,40 +176,37 @@ export function documentItems(d: DemoData): DocItem[] {
 }
 
 /**
- * Expired, then 30, 60 and 90 days: the feed's own buckets (each paper
- * in one), the same words and numbers as Documents expiring.
+ * Home's "Expiring documents" card. Its figure is the sum of the named
+ * bands it shows (Expired, Next 30 days, 31 to 60 days), read from the
+ * same feed and bands as the Documents expiring list; its link opens
+ * the list on that total (`due-60`), so the rows match the figure.
  */
-export function documentBuckets(d: DemoData): { expired: number;
-  d30: number; d60: number; d90: number } {
-  const c = d.expiry.count(d.expiry.feed()).byBucket;
-  return { expired: c.expired, d30: c["30"], d60: c["60"], d90: c["90"] };
-}
-
 export function documentsTile(c: Ctx): Tile {
   const all = documentItems(c.d);
-  const k = documentBuckets(c.d);
-  const soon = all.filter((x) => x.daysLeft <= 60);
+  const k = expiryCounts(c.d).byBucket;
+  const due = bandTotal(c.d, "due-60");
   const worst = all[0];
   // A renewal started does not change a count (the paper still ends);
   // it shows as work in hand.
   const started = renewalsStarted(c.d, c.s).length;
+  const soon = all.filter((x) => x.daysLeft <= 60);
   const kinds = [...new Set(soon.map((x) => x.kind))].map((kind) =>
     `${kind} ${soon.filter((x) => x.kind === kind).length}`).join(" · ");
-  return { id: "documents", title: tr(K.documents), count: soon.length,
-    unit: tr(K.in60),
-    status: k.expired + k.d30 > 0 ? "action" : soon.length > 0 ? "watch"
+  return { id: "documents", title: tr(K.documents), count: due,
+    unit: tr(K.dueBy60),
+    status: k.expired + k["30"] > 0 ? "action" : due > 0 ? "watch"
       : "ok",
     worst: worst === undefined || worst.daysLeft > 60
       ? tr(K.noneExpiring)
       : tr(K.docWorst, { name: worst.name, kind: worst.kind,
         when: worst.daysLeft < 0 ? tr(K.expired) : daysWord(worst.daysLeft) }),
     worstHref: worst === undefined ? null : worst.employeeId === null
-      ? link(c, "people.expiring") : personHref(worst.employeeId),
-    facts: [tr(K.buckets, { e: k.expired, a: k.d30, b: k.d60,
-      c: k.d90 }), kinds, started === 0 ? "" : tr(K.renewalsStarted,
-      { n: started })].filter((x) => x !== ""),
-    href: link(c, "people.expiring"), link: tr(K.openDocuments),
-    due: soon.length === 0 ? null : worst!.daysLeft };
+      ? bandHref("due-60") : personHref(worst.employeeId),
+    facts: [tr(K.buckets, { e: k.expired, a: k["30"], b: k["60"] }),
+      kinds, started === 0 ? "" : tr(K.renewalsStarted,
+        { n: started })].filter((x) => x !== ""),
+    href: bandHref("due-60"), link: tr(K.openDocuments),
+    due: due === 0 ? null : worst!.daysLeft };
 }
 
 // Insurance ------------------------------------------------------------

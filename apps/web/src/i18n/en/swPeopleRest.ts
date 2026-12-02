@@ -198,6 +198,8 @@ export const swPeopleRest = {
   expStartRenewal: "Start renewal",
   expHrStartedRenewal: "HR started the renewal",
   expUploadRenewal: "Upload renewal",
+  // A row's button names the person (or the paper): "Start renewal for X".
+  expAriaFor: "{what} for {name}",
   expTitleHr: "Documents expiring",
   expTitleMine: "My papers",
   expLedeHr:
@@ -215,10 +217,13 @@ export const swPeopleRest = {
   expEmptyMine: "No papers with an end date on file.",
   expCountsAria: "Counts",
   expExpired: "Expired",
-  exp30: "30 days",
-  exp60: "60 days",
-  exp90: "90 days",
+  exp30: "Next 30 days",
+  exp60: "31 to 60 days",
+  exp90: "61 to 90 days",
   expLater: "Later",
+  expBandDue30: "Expired and next 30 days",
+  expBandDue60: "Expired, next 30 days and 31 to 60 days",
+  expBandLede: "Showing: {band}.",
   expGmLede: "HR renews visas, labour cards, IDs and cover.",
   expHrHandling: "HR is handling:",
   // ---- ExpiryRecord ----

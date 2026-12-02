@@ -3,7 +3,9 @@ import { seatOf } from "../../nav/seats";
 import { useDemo } from "../../demo/state";
 import { isDocKind } from "../../docs/kinds";
 import { OpenDocument } from "../../docs/OpenDocument";
+import { docHref } from "../../docs/href";
 import { personFor } from "../../demo/time-off";
+import type { MessageKey } from "../../i18n/t";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import {
@@ -19,6 +21,7 @@ import {
   expiryCounts,
   expiryFor,
   hrHandling,
+  inBandRows,
   inTab,
   isHr,
   seesAll,
@@ -27,6 +30,7 @@ import {
   TABS,
   type ExpiryView,
 } from "./model";
+import type { ExpiryBand, ExpiryBucket } from "../../demo/data/expiry-types";
 import s from "./expiry.module.css";
 import { hrefOf } from "../../demo/route";
 import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
@@ -39,10 +43,22 @@ import { CountTiles, type CountItem } from "./CountTiles";
 const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
   "60": "neutral", "90": "neutral", later: "done" };
 
-/** The bucket as a dot and a word ("Expired", "Within 30 days"). */
+/** The band's name, from the same words the counts line uses. */
+const BUCKET_KEY: Record<ExpiryBucket, MessageKey> = {
+  expired: "swPeopleRest.expExpired", "30": "swPeopleRest.exp30",
+  "60": "swPeopleRest.exp60", "90": "swPeopleRest.exp90",
+  later: "swPeopleRest.expLater" };
+const BAND_KEY: Record<ExpiryBand, MessageKey> = {
+  expired: "swPeopleRest.expExpired", "30": "swPeopleRest.exp30",
+  "60": "swPeopleRest.exp60", "90": "swPeopleRest.exp90",
+  "due-30": "swPeopleRest.expBandDue30",
+  "due-60": "swPeopleRest.expBandDue60" };
+
+/** The band as a dot and a word ("Expired", "Next 30 days"). */
 export function BucketPill(p: { row: ExpiryView }) {
+  const { t } = useLocale();
   return <StatusPill tone={TONE[p.row.bucket] ?? "neutral"}>
-    {p.row.display.bucket}</StatusPill>;
+    {t(BUCKET_KEY[p.row.bucket])}</StatusPill>;
 }
 
 /** The fictional file name an upload stands for (no bytes). */
@@ -79,12 +95,20 @@ const kindName = (r: ExpiryView) => isDocKind(r.kind)
   ? <OpenDocument kind={r.kind} subject={r.id} field="expiry">
     {r.display.kind}</OpenDocument> : r.display.kind;
 
+/** The person a row is about; a company's paper has none, so its name. */
+const forWho = (r: ExpiryView): string => r.employeeId === null
+  ? r.display.kind : r.holderName;
+
 /** Open the paper itself, at its end date (every row, every role). */
 function OpenPaper(p: { row: ExpiryView }) {
   const { t } = useLocale();
-  return isDocKind(p.row.kind) ? <OpenDocument kind={p.row.kind}
-    subject={p.row.id} field="expiry"
-      variant="button">{t("swPeopleRest.expOpen")}</OpenDocument> : null;
+  const r = p.row;
+  if (!isDocKind(r.kind)) return null;
+  const what = `${t("swPeopleRest.expOpen")} ${r.display.kind}`;
+  return <a className={`${b.btn} ${b.secondary}`}
+    href={docHref(r.kind, r.id, "expiry")} data-open-document=""
+    aria-label={t("swPeopleRest.expAriaFor", { what, name: forWho(r) })}
+  >{t("swPeopleRest.expOpen")}</a>;
 }
 
 /** The one action a row offers the viewer. */
@@ -93,16 +117,22 @@ export function RowAction(p: { row: ExpiryView }) {
   const { state } = useDemo();
   const a = useExpiryActions();
   const r = p.row;
+  const named = (what: string): string => t("swPeopleRest.expAriaFor",
+    { what, name: forWho(r) });
   if (isHr(seatOf(state))) {
     const first = r.renewalCase !== null
       ? <a className={`${b.btn} ${b.secondary}`} href={hrefOf("people",
-        "papers", "visas", r.renewalCase)}>{t("swPeopleRest.expOpenCase")}</a>
+        "papers", "visas", r.renewalCase)}
+        aria-label={named(t("swPeopleRest.expOpenCase"))}>{t(
+          "swPeopleRest.expOpenCase")}</a>
       : r.renewal !== null ? <span className={s.meta}>{t(
         "swPeopleRest.expRenewalStarted")}</span>
         : <button type="button" className={`${b.btn} ${b.secondary}`}
+          aria-label={named(t("swPeopleRest.expStartRenewal"))}
           onClick={() => a.start(r)}>{t(
             "swPeopleRest.expStartRenewal")}</button>;
-    return <span className={s.row}>{first}<ShareWithPro row={r} /></span>;
+    return <span className={s.row}>{first}<ShareWithPro row={r}
+      who={forWho(r)} /></span>;
   }
   if (r.employeeId !== a.me) return null;
   if (r.upload !== null) {
@@ -113,6 +143,7 @@ export function RowAction(p: { row: ExpiryView }) {
       {r.renewal !== null && <span className={s.meta}>{t(
         "swPeopleRest.expHrStartedRenewal")}</span>}
       <button type="button" className={`${b.btn} ${b.secondary}`}
+        aria-label={named(t("swPeopleRest.expUploadRenewal"))}
         onClick={() => a.upload(r)}>{t(
           "swPeopleRest.expUploadRenewal")}</button>
     </span>
@@ -124,21 +155,28 @@ export function RowAction(p: { row: ExpiryView }) {
  * tabs by kind, Expired / 30 / 60 / 90 days. HR works it; the GM sees
  * one line; anyone else sees their own papers with "Upload renewal".
  */
-export function Expiring() {
+export function Expiring(p: { band?: ExpiryBand | undefined } = {}) {
   const { data, state } = useDemo();
   const { lang, t } = useLocale();
   if (state.role === "gm") return <GmLine />;
   const hr = seesAll(seatOf(state));
   const all = expiryFor(data, state);
-  const rows = hr ? all.filter((r) => r.bucket !== "later") : all;
-  const later = all.length - rows.length;
+  const listed = hr ? all.filter((r) => r.bucket !== "later") : all;
+  const later = all.length - listed.length;
+  // A band opened from Home lists only its rows (the same bands the
+  // figure on Home sums; see model.ts `bandTotal`).
+  const rows = p.band === undefined ? listed
+    : inBandRows(data, p.band, listed);
   const c = expiryCounts(data);
+  const lede = p.band === undefined
+    ? t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")
+    : t("swPeopleRest.expBandLede", { band: t(BAND_KEY[p.band]) });
   return (
     <>
     <Card pad="sm">
       <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
           : "swPeopleRest.expTitleMine")}
-        lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
+        lede={lede}
         rows={rows} rowKey={(r) => r.id}
         searchText={(r) => `${r.holderName} ${r.display.kind}`}
         searchPlaceholder={t("swPeopleRest.expSearch")}
@@ -166,6 +204,7 @@ export function Expiring() {
         ]}
         rowActions={(r) => <><OpenPaper row={r} />
           <RowAction row={r} /></>}
+        actsWidth={400}
         empty={t(hr ? "swPeopleRest.expEmptyHr"
           : "swPeopleRest.expEmptyMine")} />
     </Card>

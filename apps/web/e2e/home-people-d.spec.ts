@@ -23,13 +23,15 @@ test("home: spine in five words, four facts, All priorities opens the rest",
     await expect(spine.getByText("Fix 2")).toBeVisible();
     const facts = page.getByRole("list", { name: "Key facts" });
     await expect(facts.getByRole("link")).toHaveCount(4);
-    await expect(page.locator("details#all-priorities"))
-      .not.toHaveAttribute("open", "");
+    // "All N priorities" opens the Priorities page: the decisions first,
+    // then every Home priority, each list counted by its own rows.
     await page.getByRole("link", { name: /^All \d+ priorities$/ }).click();
-    await expect(page.locator("details#all-priorities"))
-      .toHaveAttribute("open", "");
-    await expect(page.getByRole("region", { name: "Priorities" }))
-      .toBeVisible();
+    await expect(page).toHaveURL(/#\/home\/priorities$/);
+    const all = page.getByRole("region", { name: "All priorities" });
+    await expect(all).toBeVisible();
+    await expect(all.getByRole("listitem")).toHaveCount(13);
+    const dec = page.getByRole("region", { name: "Waiting for a decision" });
+    await expect(dec.getByRole("listitem")).toHaveCount(4);
   });
 
 test("home: hide amounts masks the held-pay fact", async ({ page }) => {

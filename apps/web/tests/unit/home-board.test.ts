@@ -59,7 +59,8 @@ describe("home priority board", () => {
     const docs = tile(hr, "documents");
     expect(docs.worst).toBe("Maria Santos: Passport, expired");
     expect(docs.facts[0]).toBe(
-      "Expired 4 · 30 days: 8 · 60 days: 6 · 90 days: 6");
+      "Expired 4 · Next 30 days 8 · 31 to 60 days 6");
+    expect(docs.count).toBe(18);
     expect(tile(hr, "today").count).toBe(d.board.today().present);
     expect(tile(hr, "compliance").facts[0]).toBe("2 stop pay, 6 to check");
     expect(tile(hr, "insurance").worst)
@@ -73,8 +74,9 @@ describe("home priority board", () => {
     // both read the expiry feed's buckets (people/expiry/model.ts).
     const c = expiryCounts(d).byBucket;
     const docs = tile(hr, "documents");
-    expect(docs.facts[0]).toBe(`Expired ${c.expired} · 30 days: ` +
-      `${c["30"]} · 60 days: ${c["60"]} · 90 days: ${c["90"]}`);
+    // Figure = the named bands it shows (no 90-day band in it).
+    expect(docs.facts[0]).toBe(`Expired ${c.expired} · Next 30 days ` +
+      `${c["30"]} · 31 to 60 days ${c["60"]}`);
     expect(docs.count).toBe(c.expired + c["30"] + c["60"]);
     expect(documentItems(d).length).toBe(expiryCounts(d).total);
   });

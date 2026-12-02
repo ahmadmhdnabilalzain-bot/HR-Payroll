@@ -1,3 +1,4 @@
+import { PrioritiesPage } from "./PrioritiesPage";
 import { useDemo } from "../demo/state";
 import type { ViewProps } from "../views";
 import { AccessToSign } from "../people/requests/ToSign";
@@ -30,6 +31,7 @@ export function Home(p: Partial<ViewProps>) {
     return id === undefined ? <NoticesPage /> : <NoticePage id={id} />;
   }
   if (page === "sign") return <AccessToSign />;
+  if (page === "priorities") return <PrioritiesPage />;
   if (state.role === "employee") {
     return <EmployeeHome above={<SeatBoards />} />;
   }

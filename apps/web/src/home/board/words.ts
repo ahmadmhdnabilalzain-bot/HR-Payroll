@@ -68,6 +68,7 @@ export const K = {
   openToday: "home.boardOpenToday",
   documents: "home.boardDocuments",
   in60: "home.boardIn60",
+  dueBy60: "home.boardDueBy60",
   noneExpiring: "home.boardNoneExpiring",
   docWorst: "home.boardDocWorst",
   buckets: "home.boardBuckets",
@@ -224,11 +225,10 @@ export const B = {
   openToday: "Open attendance today",
 
   documents: "Expiring documents",
-  in60: "in the next 60 days",
+  dueBy60: "expired, or due in 60 days",
   noneExpiring: "Nothing expires in the next 60 days",
   docWorst: "{name}: {kind}, {when}",
-  buckets: "Expired {e} · 30 days: {a} · 60 days: {b} · " +
-    "90 days: {c}",
+  buckets: "Expired {e} · Next 30 days {a} · 31 to 60 days {b}",
   openDocuments: "Open documents expiring",
 
   insurance: "Medical insurance",

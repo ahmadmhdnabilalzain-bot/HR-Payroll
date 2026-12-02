@@ -1,4 +1,5 @@
 import { seatOf } from "../../nav/seats";
+import type { ExpiryBand } from "../../demo/data/expiry-types";
 import { isHr } from "./model";
 import { useDemo } from "../../demo/state";
 import { hrefOf } from "../../demo/route";
@@ -19,11 +20,13 @@ export const BB6_SCREENS: ReadonlySet<string> = new Set(["expiring",
  * expiring opens for every role (anyone but HR and the GM sees their
  * own papers); the other two are HR's (the GM sees one line).
  */
-export function Bb6Screens(p: { screen: string; id: string | undefined }) {
+export function Bb6Screens(p: { screen: string; id: string | undefined;
+  band?: ExpiryBand | undefined }) {
   const { state } = useDemo();
   const staff = !isHr(seatOf(state)) && state.role !== "gm";
   if (p.screen === "expiring") {
-    return p.id === undefined ? <Expiring /> : <ExpiryRecord id={p.id} />;
+    return p.id === undefined ? <Expiring band={p.band} />
+      : <ExpiryRecord id={p.id} />;
   }
   if (staff) return <Outside />;
   if (p.screen === "gov-letters") {

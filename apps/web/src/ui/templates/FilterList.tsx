@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState, type ReactNode,
-  type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties,
+  type ReactNode, type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
 import { Card } from "../kit";
@@ -135,6 +135,8 @@ export function FilterList<T>(p: {
   avatar?(row: T): { id: string; name: string } | undefined;
   /** Buttons on the row (secondary only; one filled button a page). */
   rowActions?(row: T): ReactNode;
+  /** Desktop width of that column, in px (a row with three buttons). */
+  actsWidth?: number;
   /** The short-list band; by default the segments' counts. */
   summary?: ListSummary[];
   empty: string;
@@ -201,6 +203,8 @@ export function FilterList<T>(p: {
     : p.pdf === undefined ? p.actions : <>{p.actions}<DownloadPdf
       doc={() => p.pdf!(shown)} /><DownloadData
       source={() => p.pdf!(shown)} /></>;
+  const actsStyle = p.actsWidth === undefined ? undefined
+    : { "--acts-w": `${p.actsWidth}px` } as CSSProperties;
   return (
     <div className={s.page}>
       <PageHead id={titleId} title={p.title} lede={p.lede} state={p.state ?? {
@@ -305,7 +309,8 @@ export function FilterList<T>(p: {
           </div>
         ) : (
           <ul className={s.list} aria-label={p.title}
-            data-avatar={p.avatar !== undefined}>
+            data-avatar={p.avatar !== undefined}
+            style={actsStyle}>
             <li className={p.rowActions === undefined ? undefined
               : s.actRow} aria-hidden="true">
               <span className={s.listHead}>
