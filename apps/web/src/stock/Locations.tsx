@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Method, Page, Tabs, WhyLine } from "./Bits";
@@ -14,6 +15,7 @@ import { isSeedPlace, placeLabel, placeUsed, planPlace }
 import type { Stock } from "./useStock";
 import { freeQty, valuationByPlace, type PlaceRow } from "./world";
 import s from "./stock.module.css";
+import o from "./stock-ops-blocks.module.css";
 import type { WordKey } from "./words";
 
 const kindWord = (st: Stock, k: PlaceKind): string =>
@@ -50,24 +52,28 @@ function PlaceList(p: { st: Stock }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "locations", "new")}>{say("loc.add")}</a>
       </div>}
-      <ul className={s.rows} aria-label={say("loc.tree")}>
+      <ul className={o.list} aria-label={say("loc.tree")}>
         {treeOf(w.places).map(({ p: pl, depth }) => {
           const held = holdings(all, pl.id);
           const up = w.places.find((x) => x.id === pl.parent);
           return (
-            <LinkItem key={pl.id} className={`${s.row} ${s.locRow}`}
+            <LinkItem key={pl.id} className={`${o.rowItem} ${o.locRow}`}
               href={hrefOf("stock", "locations", pl.id)}
               data-depth={depth}>
-              <div className={s.rowMain}>
-                <strong>{placeLabel(pl, lang)}</strong>
-                <span className={s.muted}>{kindWord(st, pl.kind)}
-                  {up === undefined ? "" : ` · ${say("loc.inside",
-                    { place: up.code })}`}</span>
-              </div>
-              <div className={s.rowSide}>
-                <span>{say("loc.count", { n: st.num(held.length) })}</span>
-                <Amt n={held.reduce((n, r) => n + r.value, 0)} />
-              </div>
+              <Card container pad="sm">
+                <div className={o.rowBody}>
+                  <div className={o.rowMain}>
+                    <strong>{placeLabel(pl, lang)}</strong>
+                    <span className={s.muted}>{kindWord(st, pl.kind)}
+                      {up === undefined ? "" : ` · ${say("loc.inside",
+                        { place: up.code })}`}</span>
+                  </div>
+                  <div className={o.rowSide}>
+                    <span>{say("loc.count", { n: st.num(held.length) })}</span>
+                    <Amt n={held.reduce((n, r) => n + r.value, 0)} />
+                  </div>
+                </div>
+              </Card>
             </LinkItem>);
         })}
       </ul>
@@ -96,27 +102,21 @@ function PlacePage(p: { st: Stock; id: string }) {
       <Tabs at="locations" say={say} />
       <Method say={say} />
       {crumb(st, "loc.back", ["locations"])}
-      <ul className={s.where}>
-        <li><strong>{say("loc.f.kind")}</strong> {kindWord(st, pl.kind)}</li>
-        {pl.parent !== null && <li><strong>{say("loc.f.parent")}</strong>{" "}
-          <a href={hrefOf("stock", "locations", pl.parent)}>
-            {w.places.find((x) => x.id === pl.parent)?.code}</a></li>}
-      </ul>
-      <ul className={s.tiles}>
-        <li className={s.tile}>
-          <span>{say("loc.items")}</span>
-          <span className={s.tileNum}>{st.num(live.length)}</span>
-        </li>
-        <li className={s.tile}>
-          <span>{say("loc.total")}</span>
-          <span className={s.tileNum}>
-            <Explainable explanation={{ ...totalX,
-              id: `${totalX.id}:${pl.id}` }}><Amt n={total} />
-            </Explainable>
-          </span>
-          <span className={s.muted}>{say("loc.direct")}</span>
-        </li>
-      </ul>
+      <Card variant="flat" container>
+        <ul className={o.facts}>
+          <li><strong>{say("loc.f.kind")}</strong> {kindWord(st, pl.kind)}</li>
+          {pl.parent !== null && <li><strong>{say("loc.f.parent")}</strong>{" "}
+            <a href={hrefOf("stock", "locations", pl.parent)}>
+              {w.places.find((x) => x.id === pl.parent)?.code}</a></li>}
+        </ul>
+      </Card>
+      <div className={o.figs}>
+        <StatTile label={say("loc.items")} value={st.num(live.length)} />
+        <StatTile label={say("loc.total")} sub={say("loc.direct")} value={
+          <Explainable explanation={{ ...totalX,
+            id: `${totalX.id}:${pl.id}` }}><Amt n={total} />
+          </Explainable>} />
+      </div>
       {st.canWork && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`} href={moveHref(first)}>
           {say("loc.xferFrom")}</a>
@@ -125,21 +125,26 @@ function PlacePage(p: { st: Stock; id: string }) {
           href={hrefOf("stock", "locations", pl.id, "edit")}>
           {say("loc.edit")}</a>}
       </div>}
-      <h2 className={s.h2}>{say("loc.stockTitle")}</h2>
-      {rows.length === 0 && <p className={s.muted}>{say("loc.noStock")}</p>}
-      {rows.length > 0 && <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr>
-            <th>{say("loc.col.item")}</th><th className={s.num}>
-              {say("loc.col.qty")}</th><th className={s.num}>
-              {say("loc.col.avg")}</th><th className={s.num}>
-              {say("loc.col.value")}</th><th className={s.num}>
-              {say("loc.col.reserved")}</th><th className={s.num}>
-              {say("loc.col.free")}</th></tr></thead>
-          <tbody>
-            {rows.map((r) => <PlaceStockRow key={r.item.id} st={st} r={r} />)}
-          </tbody>
-        </table></div>}
+      <Card container>
+        <div className={o.stack}>
+          <SectionHeader level={2} title={say("loc.stockTitle")} />
+          {rows.length === 0 && <p className={s.muted}>{say("loc.noStock")}</p>}
+          {rows.length > 0 && <div className={s.scroll}>
+            <table className={s.table}>
+              <thead><tr>
+                <th>{say("loc.col.item")}</th><th className={s.num}>
+                  {say("loc.col.qty")}</th><th className={s.num}>
+                  {say("loc.col.avg")}</th><th className={s.num}>
+                  {say("loc.col.value")}</th><th className={s.num}>
+                  {say("loc.col.reserved")}</th><th className={s.num}>
+                  {say("loc.col.free")}</th></tr></thead>
+              <tbody>
+                {rows.map((r) => <PlaceStockRow key={r.item.id} st={st}
+                  r={r} />)}
+              </tbody>
+            </table></div>}
+        </div>
+      </Card>
     </Page>
   );
 }
@@ -213,41 +218,43 @@ function PlaceForm(p: { st: Stock; id: string }) {
     <Page title={say(p.id === "" ? "loc.add" : "loc.edit")}>
       <Tabs at="locations" say={say} />
       {crumb(st, "loc.back", ["locations"])}
-      <form className={s.form} onSubmit={(e) => { e.preventDefault();
-        save(); }}>
-        <label className={s.field}>{say("loc.f.code")}
-          <input value={f.code} dir="ltr" onChange={(e) =>
-            set({ code: e.target.value })} /></label>
-        <label className={s.field}>{say("loc.f.name")}
-          <input value={f.name} onChange={(e) =>
-            set({ name: e.target.value })} /></label>
-        <label className={s.field}>{say("loc.f.nameAr")}
-          <input value={f.nameAr} dir="rtl" onChange={(e) =>
-            set({ nameAr: e.target.value })} /></label>
-        <label className={s.field}>{say("loc.f.kind")}
-          <select value={f.kind} disabled={locked} onChange={(e) =>
-            set({ kind: e.target.value as PlaceKind, parent: null })}>
-            {PLACE_KINDS.map((k) => <option key={k} value={k}>
-              {kindWord(st, k)}</option>)}
-          </select></label>
-        {f.kind !== "warehouse" && <label className={s.field}>
-          {say("loc.f.parent")}
-          <select value={f.parent ?? ""} disabled={locked}
-            onChange={(e) => set({ parent: e.target.value === "" ? null
-              : e.target.value })}>
-            <option value="">{say("loc.pick")}</option>
-            {parents.map((x) => <option key={x.id} value={x.id}>
-              {placeLabel(x, lang)}</option>)}
-          </select></label>}
-        {locked && <p className={s.muted}>{say("loc.locked")}</p>}
-        <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={!plan.ok}>{say("loc.save")}</button>
-          <a className={`${b.btn} ${b.quiet}`}
-            href={hrefOf("stock", "locations")}>{say("cancel")}</a>
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => { e.preventDefault();
+          save(); }}>
+          <label className={s.field}>{say("loc.f.code")}
+            <input value={f.code} dir="ltr" onChange={(e) =>
+              set({ code: e.target.value })} /></label>
+          <label className={s.field}>{say("loc.f.name")}
+            <input value={f.name} onChange={(e) =>
+              set({ name: e.target.value })} /></label>
+          <label className={s.field}>{say("loc.f.nameAr")}
+            <input value={f.nameAr} dir="rtl" onChange={(e) =>
+              set({ nameAr: e.target.value })} /></label>
+          <label className={s.field}>{say("loc.f.kind")}
+            <select value={f.kind} disabled={locked} onChange={(e) =>
+              set({ kind: e.target.value as PlaceKind, parent: null })}>
+              {PLACE_KINDS.map((k) => <option key={k} value={k}>
+                {kindWord(st, k)}</option>)}
+            </select></label>
+          {f.kind !== "warehouse" && <label className={s.field}>
+            {say("loc.f.parent")}
+            <select value={f.parent ?? ""} disabled={locked}
+              onChange={(e) => set({ parent: e.target.value === "" ? null
+                : e.target.value })}>
+              <option value="">{say("loc.pick")}</option>
+              {parents.map((x) => <option key={x.id} value={x.id}>
+                {placeLabel(x, lang)}</option>)}
+            </select></label>}
+          {locked && <p className={s.muted}>{say("loc.locked")}</p>}
+          <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={!plan.ok}>{say("loc.save")}</button>
+            <a className={`${b.btn} ${b.quiet}`}
+              href={hrefOf("stock", "locations")}>{say("cancel")}</a>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }

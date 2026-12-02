@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile, StatusChip, type KitTone }
+  from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { crumb, Method, Page, Tabs, WhyLine } from "./Bits";
@@ -14,12 +16,18 @@ import type { Stock } from "./useStock";
 import { isLive, itemOf, placeOf, positionOf, reservedQty }
   from "./world";
 import s from "./stock.module.css";
+import o from "./stock-ops-blocks.module.css";
 import type { WordKey } from "./words";
 import { Empty } from "../ui/templates";
 
 const FILTERS = ["held", "expired", "used", "released", "all"] as const;
 type Filter = (typeof FILTERS)[number];
 type Shown = "held" | "expired" | "used" | "released";
+
+/** The tone of each state word: held is live, used is done, expired
+ * needs a look, released is closed. */
+const TONE: Record<Shown, KitTone> = { held: "accent", used: "positive",
+  expired: "attention", released: "neutral" };
 
 /** A hold as it is today: expired is derived, never stored. */
 const shownOf = (r: Reservation, today: string): Shown =>
@@ -36,7 +44,7 @@ function Facts(p: { st: Stock; r: Reservation }) {
   const item = itemOf(w, r.itemId);
   const state = shownOf(r, st.today);
   return (
-    <div className={s.rowMain}>
+    <div className={o.rowMain}>
       <strong>{item === undefined ? r.itemId
         : `${item.code} ${st.nameOf(item)}`}</strong>
       <span>{say("res.line", { n: st.num(r.qty), place:
@@ -45,8 +53,9 @@ function Facts(p: { st: Stock; r: Reservation }) {
       <span>{say("res.for", { ref: dataText(st.lang, r.ref) })}</span>
       <span className={s.muted}>{r.until === "" ? say("res.noExpiry")
         : say("res.until", { day: st.day(r.until) })}</span>
-      <span className={s.status} data-state={state}>
-        {say(`res.s.${state}` as WordKey)}</span>
+      <span>
+        <StatusChip tone={TONE[state]}>
+          {say(`res.s.${state}` as WordKey)}</StatusChip></span>
     </div>
   );
 }
@@ -80,26 +89,32 @@ function ResList(p: { st: Stock }) {
       <Tabs at="reservations" say={say} />
       <Method say={say} />
       <p className={s.muted}>{say("res.intro")}</p>
-      <p className={s.honest}>{say("res.rule")}</p>
+      <Card variant="flat" informational>
+        <p className={o.noteText}>{say("res.rule")}</p>
+      </Card>
       {st.canWork && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "reservations", "new")}>
           {say("res.new")}</a></div>}
-      <h2 className={s.h2}>{say("res.sumTitle")}</h2>
-      {sums.length === 0 && <Empty compact title={say("res.sumNone")} />}
-      <ul className={s.rows}>
-        {sums.map((x) => (
-          <li key={x.item.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("stock", "items", x.item.id)}>
-                <strong>{x.item.code}</strong> {st.nameOf(x.item)}</a>
-              <span className={s.muted}>{say("res.sumLine", {
-                n: st.num(x.held), free: st.num(Math.max(0, x.onHand -
-                  x.held)), onHand: st.num(x.onHand),
-                unit: st.unitOf(x.item.unit) })}</span>
-            </div>
-          </li>))}
-      </ul>
+      <Card container>
+        <div className={o.stack}>
+          <SectionHeader level={2} title={say("res.sumTitle")} />
+          {sums.length === 0 && <Empty compact title={say("res.sumNone")} />}
+          <ul className={o.list}>
+            {sums.map((x) => (
+              <Card as="li" container key={x.item.id} variant="flat" pad="sm">
+                <div className={o.rowMain}>
+                  <a href={hrefOf("stock", "items", x.item.id)}>
+                    <strong>{x.item.code}</strong> {st.nameOf(x.item)}</a>
+                  <span className={s.muted}>{say("res.sumLine", {
+                    n: st.num(x.held), free: st.num(Math.max(0, x.onHand -
+                      x.held)), onHand: st.num(x.onHand),
+                    unit: st.unitOf(x.item.unit) })}</span>
+                </div>
+              </Card>))}
+          </ul>
+        </div>
+      </Card>
       <div className={b.seg} role="group" aria-label={say("res.filter")}>
         {FILTERS.map((k) => (
           <button key={k} type="button" aria-pressed={f === k}
@@ -108,21 +123,25 @@ function ResList(p: { st: Stock }) {
           </button>))}
       </div>
       {rows.length === 0 && <Empty compact title={say("res.none")} />}
-      <ul className={s.rows}>
+      <ul className={o.list}>
         {rows.map((r) => {
           const live = isLive(r, st.today);
           return (
-            <LinkItem key={r.id} className={s.row}
+            <LinkItem key={r.id} className={o.rowItem}
               href={hrefOf("stock", "reservations", r.id)}>
-              <Facts st={st} r={r} />
-              {st.canWork && live && <div className={s.rowActions}>
-                <a className={`${b.btn} ${b.primary}`}
-                  aria-label={say("res.useLabel", { id:
-                    r.id.toUpperCase() })}
-                  href={hrefOf("stock", "movements", "new", r.itemId,
-                    "out", r.id)}>{say("res.use")}</a>
-                <ReleaseButton st={st} r={r} />
-              </div>}
+              <Card container pad="sm">
+                <div className={o.rowBody}>
+                  <Facts st={st} r={r} />
+                  {st.canWork && live && <div className={o.rowActions}>
+                    <a className={`${b.btn} ${b.primary}`}
+                      aria-label={say("res.useLabel", { id:
+                        r.id.toUpperCase() })}
+                      href={hrefOf("stock", "movements", "new", r.itemId,
+                        "out", r.id)}>{say("res.use")}</a>
+                    <ReleaseButton st={st} r={r} />
+                  </div>}
+                </div>
+              </Card>
             </LinkItem>);
         })}
       </ul>
@@ -152,44 +171,48 @@ function ResForm(p: { st: Stock; itemId?: string }) {
       <Tabs at="reservations" say={say} />
       <Method say={say} />
       {crumb(st, "res.back", ["reservations"])}
-      <form className={s.form} onSubmit={(e) => { e.preventDefault();
-        if (!plan.ok) return;
-        st.act(act);
-        toast.show(say("res.reserved"));
-        navigate("stock", "reservations"); }}>
-        <label className={s.field}>{say("res.f.item")}
-          <select value={f.itemId} onChange={(e) =>
-            set({ itemId: e.target.value })}>
-            {w.items.map((i) => <option key={i.id} value={i.id}>
-              {i.code} {st.nameOf(i)}</option>)}
-          </select></label>
-        <label className={s.field}>{say("res.f.place")}
-          <select value={f.locId} onChange={(e) =>
-            set({ locId: e.target.value })}>
-            {w.places.map((x) => <option key={x.id} value={x.id}>
-              {placeText(st, x)}</option>)}
-          </select></label>
-        <p className={s.note}>{say("res.f.free", { free: st.num(free),
-          unit, onHand: st.num(onHand), held: st.num(reservedQty(w,
-            f.itemId, st.today, f.locId)) })}</p>
-        <label className={s.field}>{say("res.f.qty")}
-          <input value={f.qty} inputMode="numeric" dir="ltr"
-            onChange={(e) => set({ qty: e.target.value })} /></label>
-        <label className={s.field}>{say("res.f.ref")}
-          <input value={f.ref} onChange={(e) =>
-            set({ ref: e.target.value })} /></label>
-        <label className={s.field}>{say("res.f.until")}
-          <input type="date" value={f.until} min={st.today} dir="ltr"
-            onChange={(e) => set({ until: e.target.value })} /></label>
-        <p className={s.muted}>{say("res.f.untilHint")}</p>
-        <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={!plan.ok}>{say("res.f.save")}</button>
-          <a className={`${b.btn} ${b.quiet}`}
-            href={hrefOf("stock", "reservations")}>{say("cancel")}</a>
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => { e.preventDefault();
+          if (!plan.ok) return;
+          st.act(act);
+          toast.show(say("res.reserved"));
+          navigate("stock", "reservations"); }}>
+          <label className={s.field}>{say("res.f.item")}
+            <select value={f.itemId} onChange={(e) =>
+              set({ itemId: e.target.value })}>
+              {w.items.map((i) => <option key={i.id} value={i.id}>
+                {i.code} {st.nameOf(i)}</option>)}
+            </select></label>
+          <label className={s.field}>{say("res.f.place")}
+            <select value={f.locId} onChange={(e) =>
+              set({ locId: e.target.value })}>
+              {w.places.map((x) => <option key={x.id} value={x.id}>
+                {placeText(st, x)}</option>)}
+            </select></label>
+          <Card variant="tinted" informational tone="neutral" pad="sm">
+            <p className={o.noteText}>{say("res.f.free", { free:
+              st.num(free), unit, onHand: st.num(onHand), held: st.num(
+                reservedQty(w, f.itemId, st.today, f.locId)) })}</p>
+          </Card>
+          <label className={s.field}>{say("res.f.qty")}
+            <input value={f.qty} inputMode="numeric" dir="ltr"
+              onChange={(e) => set({ qty: e.target.value })} /></label>
+          <label className={s.field}>{say("res.f.ref")}
+            <input value={f.ref} onChange={(e) =>
+              set({ ref: e.target.value })} /></label>
+          <label className={s.field}>{say("res.f.until")}
+            <input type="date" value={f.until} min={st.today} dir="ltr"
+              onChange={(e) => set({ until: e.target.value })} /></label>
+          <p className={s.muted}>{say("res.f.untilHint")}</p>
+          <WhyLine why={touched && !plan.ok ? plan.why : null} say={say} />
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={!plan.ok}>{say("res.f.save")}</button>
+            <a className={`${b.btn} ${b.quiet}`}
+              href={hrefOf("stock", "reservations")}>{say("cancel")}</a>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }
@@ -220,34 +243,41 @@ function ResDetail(p: { st: Stock; id: string }) {
       <Tabs at="reservations" say={say} />
       <Method say={say} />
       {crumb(st, "res.back", ["reservations"])}
-      <Facts st={st} r={r} />
-      <p className={s.note}>{say("res.d.what", { n: st.num(r.qty),
-        unit: st.unitOf(item.unit), item: `${item.code} ${st.nameOf(item)}`,
-        place })}</p>
-      <ul className={s.rows}>
-        <li className={s.row}><div className={s.rowMain}>
-          <span>{say("res.d.heldNow")}</span>
-          <strong><Explainable explanation={heldExplanation(say, named,
-            place, live)}>{st.num(held)}</Explainable></strong></div></li>
-        <li className={s.row}><div className={s.rowMain}>
-          <span>{say("res.d.freeNow")}</span>
-          <strong><Explainable explanation={freeExplanation(say, named,
-            place, onHand, live)}>{st.num(onHand - held)}
-          </Explainable></strong></div></li>
-      </ul>
-      <h2 className={s.h2}>{say("res.d.history")}</h2>
-      <ul className={s.checks}>
-        <li>{say("res.d.made", { day: st.day(r.date), who: st.who(r.by) })}
-        </li>
-        {r.status === "used" && <li>{say("res.d.used",
-          { day: st.day(r.closed) })}</li>}
-        {r.status === "released" && <li>{say("res.d.released",
-          { day: st.day(r.closed) })}</li>}
-        {state === "expired" && <li>{say("res.d.expired",
-          { day: st.day(r.until) })}</li>}
-      </ul>
-      {used !== undefined && <p><a className={s.link} href={hrefOf("stock",
-        "items", r.itemId)}>{say("res.d.usedIn")}</a></p>}
+      <Card informational>
+        <Facts st={st} r={r} />
+      </Card>
+      <Card variant="tinted" informational tone="neutral" pad="sm">
+        <p className={o.noteText}>{say("res.d.what", { n: st.num(r.qty),
+          unit: st.unitOf(item.unit), item: `${item.code} ${st.nameOf(item)}`,
+          place })}</p>
+      </Card>
+      <div className={o.figs}>
+        <StatTile label={say("res.d.heldNow")} value={
+          <Explainable explanation={heldExplanation(say, named, place,
+            live)}>{st.num(held)}</Explainable>} />
+        <StatTile label={say("res.d.freeNow")} value={
+          <Explainable explanation={freeExplanation(say, named, place,
+            onHand, live)}>{st.num(onHand - held)}
+          </Explainable>} />
+      </div>
+      <Card container>
+        <div className={o.stack}>
+          <SectionHeader level={2} title={say("res.d.history")} />
+          <ul className={s.checks}>
+            <li>{say("res.d.made", { day: st.day(r.date), who:
+              st.who(r.by) })}
+            </li>
+            {r.status === "used" && <li>{say("res.d.used",
+              { day: st.day(r.closed) })}</li>}
+            {r.status === "released" && <li>{say("res.d.released",
+              { day: st.day(r.closed) })}</li>}
+            {state === "expired" && <li>{say("res.d.expired",
+              { day: st.day(r.until) })}</li>}
+          </ul>
+          {used !== undefined && <p><a className={s.link} href={hrefOf(
+            "stock", "items", r.itemId)}>{say("res.d.usedIn")}</a></p>}
+        </div>
+      </Card>
       {st.canWork && state === "held" && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`} href={hrefOf("stock",
           "movements", "new", r.itemId, "out", r.id)}>{say("res.use")}</a>
