@@ -1,4 +1,4 @@
-STATUS: NOT DONE: api suite exits 1 on one pre-existing test (packages/api/tests/one-place.test.ts, also red on base 82ad6c99), and the real-Postgres migrate integration files are red in this sandbox (also red on base)
+STATUS: IN PROGRESS (integrator 6, 0 of 4)
 
 # Integration final log
 
