@@ -32,6 +32,7 @@ export const B = {
 
   today: "Today",
   ofAtWork: "of {n} at work",
+  ofIn: "of {n} in",
   everyoneIn: "Everyone is in",
   personIs: "{name}: {what}",
   dayWord: { present: "at work", late: "late", leave: "on leave",

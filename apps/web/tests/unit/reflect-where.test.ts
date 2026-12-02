@@ -20,7 +20,7 @@ import { agreedFixes, fixesFor, hiresFor }
 import { queueRows, requestIsOpen, requestRows, complianceRows }
   from "../../src/people/papers/model";
 import { sessionRecords } from "../../src/shell/records";
-import { liveRow, todayOf } from "../../src/clock/model";
+import { presenceRows } from "../../src/ops/model";
 
 const d = buildDemoData();
 const as = (role: Role, more: Partial<DemoState> = {}): DemoState =>
@@ -207,13 +207,14 @@ describe("expiry renewal, appraisal progress and the clock", () => {
     expect(tileCount(s1, "my-reviews")).toBe(before - 1);
   });
 
-  it("makes both Homes agree on whether Jose has checked in", () => {
+  it("makes the Home card and Attendance agree on whether Jose is in", () => {
+    // Was: Home "no-record" (No attendance logged yet) while the Attendance
+    // page showed him In at 08:03 from the register. Both now read the
+    // one team definition, so both say In at 08:03.
     const s = as("manager");
     const row = teamTodayRows(d, s).find((r) => r.employeeId === jose);
-    const live = liveRow(d, s, jose);
-    expect(live?.presence).toBe("not-yet");
-    expect(row?.status).toBe("no-record");
-    expect(todayOf(d)).toBeTruthy();
+    expect(row).toMatchObject({ status: "in", clockIn: "08:03" });
+    expect(presenceRows(d, s, [jose])[0]?.presence).toBe("present");
   });
 });
 

@@ -14,6 +14,7 @@ import {
   mondayOf,
   onShift,
   presenceRows,
+  rosterIds,
   scheduleRows,
   swapsOf,
   tasksOf,
@@ -26,13 +27,20 @@ const as = (role: Role, more: Partial<DemoState> = {}): DemoState =>
   ({ ...INITIAL, role, ...more });
 const seen = (role: Role) => new Set(visibleIds(d, as(role)));
 
+/** The rows the screens show for a role, from the one team definition. */
+const rowsOf = (role: Role) => presenceRows(d, as(role),
+  rosterIds(d, as(role), seen(role)));
+
 describe("attendance today (bb4)", () => {
-  const rows = presenceRows(t, seen("gm"));
+  const rows = rowsOf("gm");
   const count = (p: string) => rows.filter((r) => r.presence === p).length;
 
   it("counts present, late, absent, on leave and remote", () => {
+    // Was absent 1: emp-020 has no record and the day is not over at
+    // the demo clock (07:55), so he is Not recorded, not Absent.
     expect([count("present"), count("late"), count("absent"),
-      count("leave"), count("remote")]).toEqual([27, 2, 1, 0, 0]);
+      count("leave"), count("remote"), count("not-yet")])
+      .toEqual([27, 2, 0, 0, 0, 1]);
   });
 
   it("lists the exceptions with the decision they need", () => {
@@ -40,7 +48,6 @@ describe("attendance today (bb4)", () => {
     expect(x.map((e) => [e.kind, e.employeeId, e.page.join("/")]))
       .toEqual([
         ["late", "emp-012", "register/emp-012"],
-        ["absent", "emp-020", "register/emp-020"],
         ["late", "emp-025", "register/emp-025"],
         ["missing", null, "punches"],
         ["overtime", "emp-018", "overtime/ot-7"],
@@ -51,10 +58,11 @@ describe("attendance today (bb4)", () => {
       .toBe(false);
   });
 
-  it("a manager sees only their team", () => {
-    const mine = presenceRows(t, seen("manager")).map((r) => r.id);
-    expect(mine.sort()).toEqual(["emp-016", "emp-017", "emp-018",
-      "emp-019", "emp-020"]);
+  it("a manager sees only their direct reports, not themselves", () => {
+    // Was emp-016 to emp-020: the manager is not a member of the team.
+    const mine = rowsOf("manager").map((r) => r.id);
+    expect(mine.sort()).toEqual(["emp-017", "emp-018", "emp-019",
+      "emp-020"]);
   });
 });
 
@@ -88,7 +96,8 @@ describe("schedules (bb4)", () => {
 
 describe("team today (bb4)", () => {
   it("the GM sees everyone, overdue first, with the next deadline", () => {
-    const rows = teamToday(t, INITIAL, seen("gm"));
+    const rows = teamToday(t, d, as("gm"), rosterIds(d, as("gm"),
+      seen("gm")));
     expect(rows).toHaveLength(30);
     expect(rows[0]!.overdue).toBeGreaterThan(0);
     for (const r of rows) {
