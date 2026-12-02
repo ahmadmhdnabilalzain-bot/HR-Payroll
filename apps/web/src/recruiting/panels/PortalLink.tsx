@@ -10,8 +10,9 @@ import type { CandStatus, CandInterview } from "../../candidateportal/model";
 import { CAND_STATUS_KEY, useCandWords } from "../../candidateportal/words";
 import { digestOf } from "../../lib/secrets";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { intViews, type CandView } from "../log";
-import s from "../recruiting.module.css";
+import s from "./PortalLink.module.css";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -67,9 +68,9 @@ export function PortalLink({ c }: { c: CandView }) {
     setPaper("");
   };
   return (
-    <div className={s.group}>
-      <h3 className={s.h3}>{w("hrTitle")}</h3>
-      <p className={s.quiet}>{w("hrLede")}</p>
+    <Card as="section" container pad="md" ariaLabel={w("hrTitle")}>
+      <SectionHeader level={3} title={w("hrTitle")} />
+      <p className={s.lede}>{w("hrLede")}</p>
       {live === null ? (
         status === undefined ? <p className={s.quiet}>{w("hrNoView")}</p> : (
           <div className={s.row}>
@@ -79,13 +80,13 @@ export function PortalLink({ c }: { c: CandView }) {
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={ro || expiry === ""} onClick={create}>{w(
                 "hrCreate")}</button>
-            {err !== null && <span className={s.warn}>{w("hrBadDate")}
+            {err !== null && <span className={s.error}>{w("hrBadDate")}
             </span>}
           </div>
         )
       ) : (
         <div className={s.panel}>
-          <p>{w("hrLive", { date: live.expiresOn, status: w(
+          <p className={s.body}>{w("hrLive", { date: live.expiresOn, status: w(
             CAND_STATUS_KEY[live.record.status]) })}</p>
           {shown !== null && <p className={s.quiet}>{w("hrShown", {
             path: `#/candidate/${shown}` })}</p>}
@@ -113,6 +114,6 @@ export function PortalLink({ c }: { c: CandView }) {
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

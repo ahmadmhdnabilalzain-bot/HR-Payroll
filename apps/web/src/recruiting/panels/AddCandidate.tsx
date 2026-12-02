@@ -3,9 +3,10 @@ import { fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { reqViews } from "../reqs";
 import { useRec } from "../useRec";
-import s from "../recruiting.module.css";
+import s from "./AddCandidate.module.css";
 
 /** Countries a candidate may come from: a pick, never typed. */
 export const NATIONALITIES: readonly [string, MessageKey][] = [
@@ -62,52 +63,54 @@ export function AddCandidate(p: { reqKey?: string; onDone?: () => void }) {
     p.onDone?.();
   };
   return (
-    <form className={s.group} onSubmit={(e) => { e.preventDefault();
-      submit(); }} aria-labelledby="ac-h">
-      <h3 id="ac-h" className={s.h3}>{t("swRecruiting.addTitle")}</h3>
-      <div className={s.grid2}>
-        {p.reqKey === undefined && (
-          <label className={s.field}>{t("swRecruiting.addPosition")}
-            <select value={req} onChange={(e) => setReq(e.target.value)}>
-              {reqs.map((r) => <option key={r.key} value={r.key}>
-                {r.title}, {r.departmentText}</option>)}
+    <Card as="section" container pad="md" labelledBy="ac-h">
+      <form className={s.form} onSubmit={(e) => { e.preventDefault();
+        submit(); }} aria-labelledby="ac-h">
+        <SectionHeader id="ac-h" level={3} title={t("swRecruiting.addTitle")} />
+        <div className={s.grid2}>
+          {p.reqKey === undefined && (
+            <label className={s.field}>{t("swRecruiting.addPosition")}
+              <select value={req} onChange={(e) => setReq(e.target.value)}>
+                {reqs.map((r) => <option key={r.key} value={r.key}>
+                  {r.title}, {r.departmentText}</option>)}
+              </select></label>
+          )}
+          <label className={s.field}>{t("swRecruiting.addFullName")}
+            <input value={name} onChange={(e) => setName(e.target.value)}
+              autoComplete="off" /></label>
+          <label className={s.field}>{t("swRecruiting.addEmail")}
+            <input type="email" value={email} onChange={(e) =>
+              setEmail(e.target.value)} autoComplete="off" /></label>
+          <label className={s.field}>{t("swRecruiting.addPhone")}
+            <input type="tel" value={phone} onChange={(e) =>
+              setPhone(e.target.value)} autoComplete="off" /></label>
+          <label className={s.field}>{t("swRecruiting.addSource")}
+            <select value={source} onChange={(e) =>
+              setSource(e.target.value)}>
+              {SOURCES.map((x) => <option key={x} value={x}>{t(
+                SOURCE_KEY[x]!)}</option>)}
             </select></label>
-        )}
-        <label className={s.field}>{t("swRecruiting.addFullName")}
-          <input value={name} onChange={(e) => setName(e.target.value)}
-            autoComplete="off" /></label>
-        <label className={s.field}>{t("swRecruiting.addEmail")}
-          <input type="email" value={email} onChange={(e) =>
-            setEmail(e.target.value)} autoComplete="off" /></label>
-        <label className={s.field}>{t("swRecruiting.addPhone")}
-          <input type="tel" value={phone} onChange={(e) =>
-            setPhone(e.target.value)} autoComplete="off" /></label>
-        <label className={s.field}>{t("swRecruiting.addSource")}
-          <select value={source} onChange={(e) =>
-            setSource(e.target.value)}>
-            {SOURCES.map((x) => <option key={x} value={x}>{t(
-              SOURCE_KEY[x]!)}</option>)}
-          </select></label>
-        <label className={s.field}>{t("swRecruiting.addCvFile")}
-          <input value={cv} placeholder={t("swRecruiting.addCvPlaceholder")}
-            onChange={(e) => setCv(e.target.value)} /></label>
-        <label className={s.field}>{t("swRecruiting.addAsked")}
-          <input inputMode="decimal" value={ask} onChange={(e) =>
-            setAsk(e.target.value.replace(/[^\d.]/g, ""))} /></label>
-        <label className={s.field}>{t("swRecruiting.addNationality")}
-          <select value={nat} onChange={(e) => setNat(e.target.value)}>
-            {NATIONALITIES.map(([c, n]) => <option key={c} value={c}>
-              {t(n)}</option>)}
-          </select></label>
-      </div>
-      <label className={s.field}>{t("swRecruiting.addNote")}
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} />
-      </label>
-      <p className={s.quiet}>{t("swRecruiting.addDemoNote")}</p>
-      <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!ok}>{t("swRecruiting.addSubmit")}</button>
-      </div>
-    </form>
+          <label className={s.field}>{t("swRecruiting.addCvFile")}
+            <input value={cv} placeholder={t("swRecruiting.addCvPlaceholder")}
+              onChange={(e) => setCv(e.target.value)} /></label>
+          <label className={s.field}>{t("swRecruiting.addAsked")}
+            <input inputMode="decimal" value={ask} onChange={(e) =>
+              setAsk(e.target.value.replace(/[^\d.]/g, ""))} /></label>
+          <label className={s.field}>{t("swRecruiting.addNationality")}
+            <select value={nat} onChange={(e) => setNat(e.target.value)}>
+              {NATIONALITIES.map(([c, n]) => <option key={c} value={c}>
+                {t(n)}</option>)}
+            </select></label>
+        </div>
+        <label className={s.field}>{t("swRecruiting.addNote")}
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} />
+        </label>
+        <p className={s.quiet}>{t("swRecruiting.addDemoNote")}</p>
+        <div className={s.row}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}
+            disabled={!ok}>{t("swRecruiting.addSubmit")}</button>
+        </div>
+      </form>
+    </Card>
   );
 }
