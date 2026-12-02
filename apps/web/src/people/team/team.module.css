@@ -150,6 +150,15 @@ a.line:focus-visible {
   min-inline-size: 0;
 }
 
+/* A share bar (kit ProgressBar) with its figure beside it. */
+.barCell {
+  display: inline-grid;
+  grid-template-columns: 96px auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
 .track {
   position: relative;
   flex: 0 1 96px;

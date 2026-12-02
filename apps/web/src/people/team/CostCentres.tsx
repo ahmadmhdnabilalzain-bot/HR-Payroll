@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import type { CostCentreView } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
+import { StatTile } from "../../ui/kit";
 import { FilterList } from "../../ui/templates";
 import { W } from "./words";
 import s from "./team.module.css";
@@ -30,10 +31,9 @@ export function CostCentres() {
     n + BigInt(x.monthlyGross.value), 0n));
   return (
     <FilterList title={w.title} lede={w.lede} rows={rows}
-      actions={(
-        <span className={s.total}>
-          <span>{w.total}</span> <Money value={total} size="lg" />
-        </span>
+      meta={(
+        <StatTile flat label={w.total}
+          value={<Money value={total} size="lg" />} />
       )}
       rowKey={(r) => r.key}
       searchText={(r) => `${r.name} ${r.code}`}

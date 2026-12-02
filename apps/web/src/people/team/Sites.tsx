@@ -1,6 +1,6 @@
 import { useDemo } from "../../demo/state";
+import { Card, ProgressBar } from "../../ui/kit";
 import { RecordTabs } from "../../ui/templates";
-import { Progress } from "./common";
 import { fill, W } from "./words";
 import s from "./team.module.css";
 
@@ -25,7 +25,7 @@ export function Sites() {
         render: () => {
           const most = Math.max(1, ...x.byDepartment.map((d) => d.count));
           return (
-            <>
+            <Card as="div" container pad="none">
               <p className={s.note}>{x.text}</p>
               <ul className={s.group}>
                 {[...x.byDepartment].sort((a, b) => b.count - a.count)
@@ -35,13 +35,16 @@ export function Sites() {
                       <span className={s.lineMain}>
                         <span>{d.departmentText}</span>
                       </span>
-                      <Progress pct={d.count * 100 / most}
-                        label={String(d.count)} />
+                      <span className={s.barCell}>
+                        <ProgressBar label={String(d.count)} max={100}
+                          value={d.count * 100 / most} size="sm" />
+                        <span className="tabular">{String(d.count)}</span>
+                      </span>
                       <span />
                     </li>
                   ))}
               </ul>
-            </>
+            </Card>
           );
         } }))} />
   );
