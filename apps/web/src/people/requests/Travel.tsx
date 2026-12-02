@@ -12,8 +12,9 @@ import {
 } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { countryName } from "../words";
+import { KitStatus } from "./KitStatus";
 import { travelIsOpen, travelRows, type TravelRow } from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
@@ -56,7 +57,7 @@ export function Travel() {
             render: (r) => r.cabin },
           { key: "s", label: t("swRequests.colStatus"), render: (r) => {
             const [word, tone] = TRAVEL_STATUS[r.status];
-            return <Status word={word} tone={tone} />;
+            return <KitStatus word={word} tone={tone} />;
           } },
         ]}
         empty={t("swRequests.trEmpty")}
@@ -131,7 +132,7 @@ export function Entitlements() {
           r.dueOn === null ? t("swRequests.trNotIncluded")
             : p.when(r.dueOn.iso) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => (
-          <Status word={r.display.status} tone={r.status === "soon"
+          <KitStatus word={r.display.status} tone={r.status === "soon"
             ? "warn" : "quiet"} />) },
       ]}
       empty={t("swRequests.trEntEmpty")}

@@ -7,7 +7,8 @@ import { Card, SectionHeader } from "../../ui/kit";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
+import { KitStatus } from "./KitStatus";
 import { changeIsOpen, changeRows, type ChangeRow } from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
@@ -45,7 +46,7 @@ export function Changes() {
           r.waiting === null ? "" : waitText(r.waiting) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [word, tone] = CHANGE_STATUS[r.status];
-          return <Status word={word} tone={tone} />;
+          return <KitStatus word={word} tone={tone} />;
         } },
       ]}
       empty={t("swRequests.chgEmpty")} />

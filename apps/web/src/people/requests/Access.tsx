@@ -2,6 +2,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import {
   FilterList,
   KeyValues,
@@ -10,9 +11,10 @@ import {
 } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { ChainDecision, chainHistory, chainLine, signChain, signsNext }
   from "./chain";
+import { KitStatus } from "./KitStatus";
 import { accessIsOpen, accessRows, type AccessRow } from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
@@ -63,8 +65,8 @@ export function AccessQueue() {
           r.waiting === null ? "" : waitText(r.waiting) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [word, tone] = ACCESS_STATUS[r.status];
-          return r.chain === null ? <Status word={word} tone={tone} />
-            : <Stack main={<Status word={word} tone={tone} />}
+          return r.chain === null ? <KitStatus word={word} tone={tone} />
+            : <Stack main={<KitStatus word={word} tone={tone} />}
               sub={chainLine(p, r.chain)} />;
         } },
       ]}
@@ -134,17 +136,21 @@ export function AccessRecord(props: { id: string }) {
     tabs={[
       { id: "request", label: t("swRequests.colRequest"), render: () => (
         <div className={s.block}>
-          <KeyValues items={[
-            { label: t("swRequests.colPerson"),
-              value: p.nameOf(r.employeeId) },
-            { label: t("swRequests.accColRole"), value: r.roleLabel },
-            { label: t("swRequests.colWhy"), value: r.reason },
-            ...(r.chain === null ? [] : [{
-              label: t("swRequests.accKvSigning"),
-              value: chainLine(p, r.chain) }]),
-          ]} />
-          <a className={s.link} href={hrefOf("setup", "access", "who")}>
-            {t("swRequests.accWhatAllows")}</a>
+          <Card as="section" labelledBy="acc-request" pad="md">
+            <SectionHeader id="acc-request" level={3}
+              title={t("swRequests.colRequest")} />
+            <KeyValues items={[
+              { label: t("swRequests.colPerson"),
+                value: p.nameOf(r.employeeId) },
+              { label: t("swRequests.accColRole"), value: r.roleLabel },
+              { label: t("swRequests.colWhy"), value: r.reason },
+              ...(r.chain === null ? [] : [{
+                label: t("swRequests.accKvSigning"),
+                value: chainLine(p, r.chain) }]),
+            ]} />
+            <a className={s.link} href={hrefOf("setup", "access", "who")}>
+              {t("swRequests.accWhatAllows")}</a>
+          </Card>
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),
         render: () => <History items={historyOf(p, r, t)} /> },
