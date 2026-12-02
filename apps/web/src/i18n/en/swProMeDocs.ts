@@ -197,7 +197,26 @@ export const swProMeDocs = {
   meChangeBtn: "Ask for a change",
   meChangeWhat: "What should change",
   meChangeNewValue: "The new value",
-  meChangeHelp: "For a dependant: the name and the relationship.",
+  meChangeHintMobile: "The number in international form, for example " +
+    "+971 5x xxx xxxx.",
+  meChangeHintAddress: "The building, the area and the emirate.",
+  meChangeHintEmergency: "The name, the relationship and the number in " +
+    "international form.",
+  meChangeHintMarital: "The status as it stands, for example Married.",
+  meChangeHintName: "The name exactly as it is on your passport.",
+  meChangeHintDependant: "The dependant's name and the relationship.",
+  meChangeHintOther: "Say the new value in full.",
+  meChangeItemMobile: "your mobile number",
+  meChangeItemAddress: "your home address",
+  meChangeItemEmergency: "your emergency contact",
+  meChangeItemMarital: "your marital status",
+  meChangeItemName: "the spelling of your name",
+  meChangeItemDependant: "a dependant",
+  meChangeAlready: "A change to {item} is already waiting with HR, sent " +
+    "{date}.",
+  meChangeReplace: "Replace it",
+  meChangeReplaced: "The waiting request is withdrawn and the new one is " +
+    "sent to HR.",
   meChangeAnything: "Anything HR should know",
   meChangeSent: "Change sent to HR.",
   // ---- me/MyCommission.tsx ----

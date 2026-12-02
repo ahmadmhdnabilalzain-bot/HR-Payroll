@@ -51,6 +51,12 @@
   }
 }
 
+@media (max-width: 760px) {
+  .all {
+    min-block-size: 44px;
+  }
+}
+
 .rows {
   margin: 0;
   padding: 0;

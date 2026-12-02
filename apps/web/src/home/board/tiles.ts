@@ -40,8 +40,20 @@ import { teamTodayRows, teamWordEn } from "../inbox/team-today";
 import { isInOffice } from "../../clock/team-status";
 import { quietMoments } from "../../ux/people/support";
 import { leaveWaitingForMe, managerDecisions } from "./decisions";
-import { B, fill, plural } from "./words";
-import { wordsFor } from "./words-ar";
+import {
+  DAY_KEY,
+  K,
+  KIND_KEY,
+  LETTER_KEY,
+  MOMENT_KEY,
+  PHASE_KEY,
+  STAGE_KEY,
+  day,
+  lang,
+  tr,
+  trIn,
+  word,
+} from "./words";
 
 /**
  * The Home priority board: one tile per job HR does every day, each a
@@ -117,32 +129,29 @@ const link = (c: Ctx, id: string): string | null =>
   areaHref({ data: c.d, state: c.s }, id);
 const minOf = (xs: readonly number[]): number | null =>
   xs.length === 0 ? null : Math.min(...xs);
-const day = (iso: string): string => {
-  const [y, m, d] = iso.split("-").map(Number);
-  const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
-    "Sep", "Oct", "Nov", "Dec"][(m ?? 1) - 1];
-  return y === 2026 ? `${d} ${month}` : `${d} ${month} ${y}`;
-};
+/** "2 days", "1 day", in the chosen language. */
+const dayCount = (n: number): string => tr(K.daysLeft, { count: n });
 const daysWord = (n: number): string => n < 0
-  ? fill(B.agoDays, { n: plural(-n, "day", "days") })
-  : n === 0 ? B.todayWord : fill(B.inDays, { n: plural(n, "day", "days") });
+  ? tr(K.agoDays, { count: -n })
+  : n === 0 ? tr(K.todayWord) : tr(K.inDays, { count: n });
 
 // Today ----------------------------------------------------------------
 
 export function todayTile(c: Ctx): Tile {
   const a = c.d.board.today();
   const away = a.absent + a.noRecord;
-  const shifts = c.d.board.shifts().map((x) => fill(B.shiftLine,
+  const shifts = c.d.board.shifts().map((x) => tr(K.shiftLine,
     { label: x.label, hours: x.hours, n: x.people }));
   const first = a.out[0] ?? a.lateList[0];
-  return { id: "today", title: B.today, count: a.present,
-    unit: fill(B.ofAtWork, { n: a.total }),
+  return { id: "today", title: tr(K.today), count: a.present,
+    unit: tr(K.ofAtWork, { n: a.total }),
     status: away > 0 ? "action" : a.late + a.leave > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.everyoneIn
-      : fill(B.personIs, { name: first.name, what: B.dayWord[first.status] }),
-    facts: [fill(B.todaySplit, { late: a.late, leave: a.leave,
+    worst: first === undefined ? tr(K.everyoneIn)
+      : tr(K.personIs, { name: first.name,
+        what: word(DAY_KEY, first.status) ?? first.status }),
+    facts: [tr(K.todaySplit, { late: a.late, leave: a.leave,
       away }), ...shifts].slice(0, 3),
-    href: link(c, "time.today"), link: B.openToday, due: null };
+    href: link(c, "time.today"), link: tr(K.openToday), due: null };
 }
 
 // Expiring documents ---------------------------------------------------
@@ -181,19 +190,20 @@ export function documentsTile(c: Ctx): Tile {
   const started = renewalsStarted(c.d, c.s).length;
   const kinds = [...new Set(soon.map((x) => x.kind))].map((kind) =>
     `${kind} ${soon.filter((x) => x.kind === kind).length}`).join(" · ");
-  return { id: "documents", title: B.documents, count: soon.length,
-    unit: B.in60,
+  return { id: "documents", title: tr(K.documents), count: soon.length,
+    unit: tr(K.in60),
     status: k.expired + k.d30 > 0 ? "action" : soon.length > 0 ? "watch"
       : "ok",
-    worst: worst === undefined || worst.daysLeft > 60 ? B.noneExpiring
-      : fill(B.docWorst, { name: worst.name, kind: worst.kind,
-        when: worst.daysLeft < 0 ? B.expired : daysWord(worst.daysLeft) }),
+    worst: worst === undefined || worst.daysLeft > 60
+      ? tr(K.noneExpiring)
+      : tr(K.docWorst, { name: worst.name, kind: worst.kind,
+        when: worst.daysLeft < 0 ? tr(K.expired) : daysWord(worst.daysLeft) }),
     worstHref: worst === undefined ? null : worst.employeeId === null
       ? link(c, "people.expiring") : personHref(worst.employeeId),
-    facts: [fill(B.buckets, { e: k.expired, a: k.d30, b: k.d60,
-      c: k.d90 }), kinds, started === 0 ? "" : fill(B.renewalsStarted,
+    facts: [tr(K.buckets, { e: k.expired, a: k.d30, b: k.d60,
+      c: k.d90 }), kinds, started === 0 ? "" : tr(K.renewalsStarted,
       { n: started })].filter((x) => x !== ""),
-    href: link(c, "people.expiring"), link: B.openDocuments,
+    href: link(c, "people.expiring"), link: tr(K.openDocuments),
     due: soon.length === 0 ? null : worst!.daysLeft };
 }
 
@@ -211,17 +221,17 @@ export function insuranceTile(c: Ctx): Tile {
   const renewal = rows[0]?.renewalOn.iso ?? c.d.safety.asOf;
   const left = daysBetweenIso(c.d.safety.asOf, renewal);
   const first = lapsed[0] ?? pending[0];
-  return { id: "insurance", title: B.insurance,
-    count: lapsed.length + pending.length, unit: B.toSort,
+  return { id: "insurance", title: tr(K.insurance),
+    count: lapsed.length + pending.length, unit: tr(K.toSort),
     status: lapsed.length > 0 || left <= 30 ? "action"
       : pending.length > 0 || left <= 60 ? "watch" : "ok",
-    worst: first === undefined ? B.allCovered
-      : fill(B.personIs, { name: first.name, what: first.status === "ended"
-        ? B.coverLapsed : B.cardPending }),
+    worst: first === undefined ? tr(K.allCovered)
+      : tr(K.personIs, { name: first.name, what: first.status === "ended"
+        ? tr(K.coverLapsed) : tr(K.cardPending) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    facts: [fill(B.lapsedLine, { n: lapsed.length }),
-      fill(B.renewsLine, { date: day(renewal), when: daysWord(left) })],
-    href: link(c, "people.insurance"), link: B.openInsurance,
+    facts: [tr(K.lapsedLine, { n: lapsed.length }),
+      tr(K.renewsLine, { date: day(renewal), when: daysWord(left) })],
+    href: link(c, "people.insurance"), link: tr(K.openInsurance),
     due: lapsed.length > 0 ? -1 : left };
 }
 
@@ -237,17 +247,17 @@ export function governmentTile(c: Ctx): Tile {
   });
   const first = cases[0];
   const due = minOf(cases.flatMap((v) => v.daysLeft ?? []));
-  return { id: "government", title: B.government,
-    count: cases.length + iloe.length, unit: B.openItems,
+  return { id: "government", title: tr(K.government),
+    count: cases.length + iloe.length, unit: tr(K.openItems),
     status: due !== null && due <= 30 ? "action"
       : cases.length + iloe.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.noneOpen : fill(B.caseWorst,
+    worst: first === undefined ? tr(K.noneOpen) : tr(K.caseWorst,
       { name: nameOf(c.d, first.employeeId), kind: first.kind,
-        next: first.next?.label ?? B.nothingNext }),
+        next: first.next?.label ?? tr(K.nothingNext) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    facts: [fill(B.govSplit, { cases: cases.length, iloe: iloe.length }),
-      fill(B.incidentsLine, { n: incidents.length })],
-    href: link(c, "people.visas"), link: B.openVisas, due };
+    facts: [tr(K.govSplit, { cases: cases.length, iloe: iloe.length }),
+      tr(K.incidentsLine, { n: incidents.length })],
+    href: link(c, "people.visas"), link: tr(K.openVisas), due };
 }
 
 // Staff requests ---------------------------------------------------------
@@ -257,19 +267,19 @@ export function requestsTile(c: Ctx): Tile {
     .sort((a, b) => (b.waiting ?? 0) - (a.waiting ?? 0));
   const oldest = open[0];
   const byKind = [...new Set(open.map((r) => r.kind))].map((k) =>
-    `${B.kind[k] ?? k} ${open.filter((r) => r.kind === k).length}`);
+    `${word(KIND_KEY, k) ?? k} ${open.filter((r) => r.kind === k).length}`);
   const age = oldest?.waiting ?? 0;
-  return { id: "requests", title: B.requests, count: open.length,
-    unit: B.waitingHr,
+  return { id: "requests", title: tr(K.requests), count: open.length,
+    unit: tr(K.waitingHr),
     status: age > ANSWER_WITHIN ? "action" : open.length > 0 ? "watch"
       : "ok",
-    worst: oldest === undefined ? B.noneWaiting : fill(B.waitedWorst,
+    worst: oldest === undefined ? tr(K.noneWaiting) : tr(K.waitedWorst,
       { name: nameOf(c.d, oldest.employeeId), what: oldest.title,
-        n: plural(age, "day", "days") }),
+        n: dayCount(age) }),
     worstHref: oldest === undefined ? null : personHref(oldest.employeeId),
-    facts: [byKind.join(" · "), fill(B.target, { n: ANSWER_WITHIN })]
+    facts: [byKind.join(" · "), tr(K.target, { n: ANSWER_WITHIN })]
       .filter((x) => x !== ""),
-    href: link(c, "people.staff-requests"), link: B.openRequests,
+    href: link(c, "people.staff-requests"), link: tr(K.openRequests),
     due: oldest === undefined ? null : ANSWER_WITHIN - age };
 }
 
@@ -289,18 +299,18 @@ export function lettersTile(c: Ctx): Tile {
     .sort((a, b) => b.age - a.age);
   const oldest = open[0];
   const drafts = open.filter((x) => x.l.status === "draft").length;
-  return { id: "letters", title: B.letters, count: open.length,
-    unit: B.toSign,
+  return { id: "letters", title: tr(K.letters), count: open.length,
+    unit: tr(K.toSign),
     status: (oldest?.age ?? 0) > ANSWER_WITHIN ? "action"
       : open.length > 0 ? "watch" : "ok",
-    worst: oldest === undefined ? B.noneToSign : fill(B.letterWorst,
-      { kind: B.letterKind[oldest.l.kind], name: nameOf(c.d,
-        oldest.l.employeeId), n: plural(oldest.age, "day", "days") }),
+    worst: oldest === undefined ? tr(K.noneToSign) : tr(K.letterWorst,
+      { kind: word(LETTER_KEY, oldest.l.kind) ?? oldest.l.kind,
+        name: nameOf(c.d, oldest.l.employeeId), n: dayCount(oldest.age) }),
     worstHref: oldest === undefined ? null
       : personHref(oldest.l.employeeId),
-    facts: [fill(B.letterSplit, { drafts, pending: open.length - drafts }),
-      fill(B.signsLine, { name: nameOf(c.d, c.d.people.personas().gmId) })],
-    href: link(c, LETTERS_AREA), link: B.openLetters,
+    facts: [tr(K.letterSplit, { drafts, pending: open.length - drafts }),
+      tr(K.signsLine, { name: nameOf(c.d, c.d.people.personas().gmId) })],
+    href: link(c, LETTERS_AREA), link: tr(K.openLetters),
     due: oldest === undefined ? null : ANSWER_WITHIN - oldest.age };
 }
 
@@ -319,19 +329,19 @@ export function reviewsTile(c: Ctx): Tile {
   const decide = probation[0] === undefined ? null
     : daysBetweenIso(asOf, probation[0].decideBy.iso);
   const due = minOf([selfIn, decide].flatMap((x) => x ?? []));
-  return { id: "reviews", title: B.reviews, count: missing +
-    probation.length, unit: B.toCome,
+  return { id: "reviews", title: tr(K.reviews), count: missing +
+    probation.length, unit: tr(K.toCome),
     status: due !== null && due <= 7 ? "action"
       : due !== null && due <= 30 ? "watch" : "ok",
-    worst: cycle === undefined ? B.noCycle : fill(B.cycleWorst,
+    worst: cycle === undefined ? tr(K.noCycle) : tr(K.cycleWorst,
       { name: cycle.name, n: missing, total: cycle.eligible,
         date: day(cycle.selfDueOn.iso) }),
-    facts: [probation[0] === undefined ? B.noProbation
-      : fill(B.probationLine, { name: probation[0].employeeName,
+    facts: [probation[0] === undefined ? tr(K.noProbation)
+      : tr(K.probationLine, { name: probation[0].employeeName,
         date: day(probation[0].probationEnd.iso) }),
-    ...(cycle === undefined ? [] : [fill(B.managersLine,
+    ...(cycle === undefined ? [] : [tr(K.managersLine,
       { date: day(cycle.managerDueOn.iso) })])],
-    href: link(c, "people.appraisals"), link: B.openReviews, due };
+    href: link(c, "people.appraisals"), link: tr(K.openReviews), due };
 }
 
 // KPIs and goals ---------------------------------------------------------
@@ -345,14 +355,15 @@ export function kpisTile(c: Ctx): Tile {
   const done = sum((r) => r.goalsDone);
   const worst = [...rows].sort((a, b) => b.goalsAtRisk / b.goals -
     a.goalsAtRisk / a.goals)[0];
-  return { id: "kpis", title: B.kpis, count: risk, unit: B.atRisk,
+  return { id: "kpis", title: tr(K.kpis), count: risk, unit: tr(K.atRisk),
     status: risk * 3 > risk + track + done ? "action"
       : risk > 0 ? "watch" : "ok",
-    worst: worst === undefined || worst.goalsAtRisk === 0 ? B.allOnTrack
-      : fill(B.kpiWorst, { dept: worst.departmentText,
+    worst: worst === undefined || worst.goalsAtRisk === 0
+      ? tr(K.allOnTrack)
+      : tr(K.kpiWorst, { dept: worst.departmentText,
         n: worst.goalsAtRisk, total: worst.goals }),
-    facts: [fill(B.kpiSplit, { track, risk, done })],
-    href: link(c, "people.goals"), link: B.openGoals, due: null };
+    facts: [tr(K.kpiSplit, { track, risk, done })],
+    href: link(c, "people.goals"), link: tr(K.openGoals), due: null };
 }
 
 // Hiring -----------------------------------------------------------------
@@ -363,17 +374,17 @@ export function hiringTile(c: Ctx): Tile {
   const mine = c.s.role === "gm" ? n("with-gm").filter((r) =>
     !financeHolds(r, c.s.hirePol)) : n("with-hr");
   const first = mine[0];
-  return { id: "hiring", title: B.hiring, count: n("open").length,
-    unit: B.openPositions,
+  return { id: "hiring", title: tr(K.hiring), count: n("open").length,
+    unit: tr(K.openPositions),
     status: mine.length > 0 ? "action"
       : n("with-hr").length + n("with-gm").length + n("changes").length > 0
         ? "watch" : "ok",
-    worst: first === undefined ? B.noHiringWait : fill(B.hiringWorst,
+    worst: first === undefined ? tr(K.noHiringWait) : tr(K.hiringWorst,
       { title: first.title, dept: first.departmentText }),
     worstHref: first === undefined ? null : requestHref(first.id),
-    facts: [fill(B.hiringSplit, { hr: n("with-hr").length,
+    facts: [tr(K.hiringSplit, { hr: n("with-hr").length,
       gm: n("with-gm").length, hold: n("on-hold").length })],
-    href: link(c, "people.hiring-requests"), link: B.openHiring,
+    href: link(c, "people.hiring-requests"), link: tr(K.openHiring),
     due: null };
 }
 
@@ -398,17 +409,17 @@ export function leaveTile(c: Ctx): Tile {
     : daysBetweenIso(asOf, first.startDate);
   const week = outBetween(c, asOf, 7);
   const next = outBetween(c, addIso(asOf, 7), 7);
-  return { id: "leave", title: B.leave, count: waiting.length,
-    unit: B.toDecide,
+  return { id: "leave", title: tr(K.leave), count: waiting.length,
+    unit: tr(K.toDecide),
     status: starts !== null && starts <= 7 ? "action"
       : waiting.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.noLeaveWaits : fill(B.leaveWorst,
+    worst: first === undefined ? tr(K.noLeaveWaits) : tr(K.leaveWorst,
       { name: nameOf(c.d, first.employeeId), from: day(first.startDate),
         to: day(first.endDate), who: nameOf(c.d, first.approverId) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    facts: [fill(B.outWeek, { names: week.join(", ") || B.nobody }),
-      fill(B.outNext, { names: next.join(", ") || B.nobody })],
-    href: link(c, "time.requests"), link: B.openLeave, due: starts };
+    facts: [tr(K.outWeek, { names: week.join(", ") || tr(K.nobody) }),
+      tr(K.outNext, { names: next.join(", ") || tr(K.nobody) })],
+    href: link(c, "time.requests"), link: tr(K.openLeave), due: starts };
 }
 
 // People moments ---------------------------------------------------------
@@ -417,18 +428,19 @@ export function momentsTile(c: Ctx): Tile {
   const { week, next, note } = quietMoments(c.d, c.s,
     c.d.board.moments(), c.d.board.nextAnniversary());
   const first = week[0];
-  return { id: "moments", title: B.moments, count: week.length,
-    unit: B.thisWeek, status: "ok",
-    worst: first === undefined ? B.noMoments : fill(B.momentLine,
-      { name: first.name, what: B.momentKind[first.kind],
+  return { id: "moments", title: tr(K.moments), count: week.length,
+    unit: tr(K.thisWeek), status: "ok",
+    worst: first === undefined ? tr(K.noMoments) : tr(K.momentLine,
+      { name: first.name, what: word(MOMENT_KEY, first.kind) ?? first.kind,
         date: day(first.on.iso) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    facts: [...week.slice(1, 2).map((m) => fill(B.momentLine,
-      { name: m.name, what: B.momentKind[m.kind], date: day(m.on.iso) })),
-    ...(next === null ? [] : [fill(B.nextAnniversary, { name: next.name,
-      years: plural(next.years ?? 0, "year", "years"),
+    facts: [...week.slice(1, 2).map((m) => tr(K.momentLine,
+      { name: m.name, what: word(MOMENT_KEY, m.kind) ?? m.kind,
+        date: day(m.on.iso) })),
+    ...(next === null ? [] : [tr(K.nextAnniversary, { name: next.name,
+      years: tr(K.years, { count: next.years ?? 0 }),
       date: day(next.on.iso) })]), ...note],
-    href: link(c, "people.everyone"), link: B.openPeople, due: null };
+    href: link(c, "people.everyone"), link: tr(K.openPeople), due: null };
 }
 
 // Compliance headlines -----------------------------------------------------
@@ -439,15 +451,15 @@ export function complianceTile(c: Ctx): Tile {
   const first = rows[0];
   const approveIn = daysBetweenIso(c.d.payCalendar().asOf,
     c.d.payCalendar().approveBy);
-  return { id: "compliance", title: B.compliance, count: rows.length,
-    unit: B.areasToCheck,
+  return { id: "compliance", title: tr(K.compliance), count: rows.length,
+    unit: tr(K.areasToCheck),
     status: fig.blocking > 0 ? "action" : rows.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.nothingToCheck
+    worst: first === undefined ? tr(K.nothingToCheck)
       : `${first.area}: ${first.finding}`,
     worstHref: first === undefined ? null : hrefOf(...first.href),
-    facts: [fill(B.stopPay, { blocking: fig.blocking,
+    facts: [tr(K.stopPay, { blocking: fig.blocking,
       review: fig.toReview })],
-    href: link(c, "people.compliance"), link: B.openCompliance,
+    href: link(c, "people.compliance"), link: tr(K.openCompliance),
     due: fig.blocking > 0 ? approveIn : null };
 }
 
@@ -458,12 +470,12 @@ export function decisionsTile(c: Ctx): Tile {
   const tasks = signOffTasks(c.d, c.s);
   const first = open[0];
   const n = open.length + tasks.length;
-  return { id: "decisions", title: B.decisions, count: n,
-    unit: B.waitYou, status: n > 0 ? "action" : "ok",
+  return { id: "decisions", title: tr(K.decisions), count: n,
+    unit: tr(K.waitYou), status: n > 0 ? "action" : "ok",
     worst: first !== undefined ? first.title.en
-      : tasks[0]?.title ?? B.noDecisions,
+      : tasks[0]?.title ?? tr(K.noDecisions),
     facts: [], href: null, anchor: "approvals-title",
-    link: B.openDecisions,
+    link: tr(K.openDecisions),
     due: n > 0 ? 0 : null };
 }
 
@@ -486,14 +498,14 @@ export function teamTile(c: Ctx): Tile {
   }).filter((x) => x.total > 0).sort((a, b) =>
     a.in / a.total - b.in / b.total);
   const worst = depts[0];
-  return { id: "team", title: B.team, count: today.present,
-    unit: fill(B.ofAtWork, { n: today.total }),
+  return { id: "team", title: tr(K.team), count: today.present,
+    unit: tr(K.ofAtWork, { n: today.total }),
     status: today.absent + today.noRecord > 0 ? "action"
       : today.leave > 0 ? "watch" : "ok",
     worst: worst === undefined || worst.in === worst.total
-      ? B.everyTeamIn : fill(B.teamWorst, worst),
-    facts: depts.slice(-2).map((x) => fill(B.teamWorst, x)),
-    href: link(c, TEAM_BOARD_AREA), link: B.openTeam, due: null };
+      ? tr(K.everyTeamIn) : tr(K.teamWorst, worst),
+    facts: depts.slice(-2).map((x) => tr(K.teamWorst, x)),
+    href: link(c, TEAM_BOARD_AREA), link: tr(K.openTeam), due: null };
 }
 
 export function payrunTile(c: Ctx): Tile {
@@ -504,20 +516,21 @@ export function payrunTile(c: Ctx): Tile {
   const held = [...new Set([...c.d.heldIds(), ...c.d.badIbanIds()])]
     .filter((id) => c.s.ibans[id] === undefined);
   const hrFixing = c.s.role !== "hr" && held.length > 0;
-  return { id: "payrun", title: fill(B.payrun, { month: formatMonthName(
-    c.d.headline().runMonth, "en") }), count: fig.blocking,
-    unit: B.stopPayUnit,
+  return { id: "payrun", title: tr(K.payrun, { month: formatMonthName(
+    c.d.headline().runMonth, lang()) }), count: fig.blocking,
+    unit: tr(K.stopPayUnit),
     status: fig.blocking > 0 && !hrFixing ? "action"
       : fig.signedOff ? "ok" : "watch",
-    worst: hrFixing ? fill(B.hrFixing, { names: held.map((id) =>
+    worst: hrFixing ? tr(K.hrFixing, { names: held.map((id) =>
       nameOf(c.d, id)).join(", "), date: day(cal.asOf) })
       : fig.phase === "file" && payStage(c.s) !== "signed"
-        ? `Signed off: the ${salaryFile()} is ${payStage(c.s)}`
-        : B.phase[fig.phase] ?? "",
-    facts: [fill(B.stopPay, { blocking: fig.blocking,
-      review: fig.toReview }), fill(B.paysLine, { date: day(cal.payday),
+        ? tr(K.signedOffFile, { file: salaryFile(),
+          stage: tr(STAGE_KEY[payStage(c.s)]) })
+        : word(PHASE_KEY, fig.phase) ?? "",
+    facts: [tr(K.stopPay, { blocking: fig.blocking,
+      review: fig.toReview }), tr(K.paysLine, { date: day(cal.payday),
       when: daysWord(toPay) })],
-    href: link(c, "pay.run"), link: B.openPayrun,
+    href: link(c, "pay.run"), link: tr(K.openPayrun),
     due: fig.blocking > 0 ? daysBetweenIso(cal.asOf, cal.approveBy) : null };
 }
 
@@ -528,15 +541,15 @@ export function budgetTile(c: Ctx): Tile {
   const sum = (f: (x: typeof seats[number]) => number): number =>
     seats.reduce((n, x) => n + f(x), 0);
   const pending = rows.filter((r) => r.pending !== null).length;
-  return { id: "budget", title: B.budget, count: sum((x) => x.vacant),
-    unit: fill(B.vacantOf, { n: sum((x) => x.budgeted) }),
+  return { id: "budget", title: tr(K.budget), count: sum((x) => x.vacant),
+    unit: tr(K.vacantOf, { n: sum((x) => x.budgeted) }),
     status: pending > 0 ? "action" : "ok",
-    worst: pending > 0 ? fill(B.budgetAsks, { n: plural(pending,
-      "budget change", "budget changes") })
-      : fill(B.filledLine, { filled: sum((x) => x.filled),
+    worst: pending > 0 ? tr(K.budgetAsks, { count: pending })
+      : tr(K.filledLine, { filled: sum((x) => x.filled),
         total: sum((x) => x.budgeted) }),
-    facts: [fill(B.leftLine, { amount: formatMoney(t.left, "en") })],
-    href: link(c, "people.hiring-budget"), link: B.openBudget, due: null };
+    facts: [tr(K.leftLine, { amount: formatMoney(t.left, lang()) })],
+    href: link(c, "people.hiring-budget"), link: tr(K.openBudget),
+    due: null };
 }
 
 // Team manager -----------------------------------------------------------
@@ -545,23 +558,20 @@ export function myTeamTile(c: Ctx): Tile {
   const rows = teamTodayRows(c.d, c.s);
   const out = rows.filter((r) => !isInOffice(r.status));
   const first = out[0];
-  return { id: "my-team", title: B.myTeam,
+  return { id: "my-team", title: tr(K.myTeam),
     count: rows.length - out.length,
-    unit: fill(B.ofIn, { n: rows.length }),
+    unit: tr(K.ofIn, { n: rows.length }),
     status: out.some((r) => r.status !== "on-leave") ? "action"
       : out.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.everyoneIn
+    worst: first === undefined ? tr(K.everyoneIn)
       : `${first.name}: ${teamWordEn(first)}`, facts: [],
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    href: link(c, "time.today"), link: B.openToday, due: null };
+    href: link(c, "time.today"), link: tr(K.openToday), due: null };
 }
-
-/** Words of the manager's cards: the board's own, in the page language. */
-type Words = typeof B;
 
 /** Leave the manager decides: a request that waits for them is a decision
  * ("Needs action" at any date, never "Watch"). */
-export function myRequestsTile(c: Ctx, w: Words = B): Tile {
+export function myRequestsTile(c: Ctx, language: Lang = lang()): Tile {
   const me = personFor(c.d, "manager");
   const waiting = leaveRows(c.d, c.s).filter((r) => r.state === "waiting"
     && r.approverId === me)
@@ -570,19 +580,20 @@ export function myRequestsTile(c: Ctx, w: Words = B): Tile {
   const starts = first === undefined ? null
     : daysBetweenIso(c.d.people.asOf, first.startDate);
   const count = leaveWaitingForMe(c.d, c.s);
-  return { id: "my-requests", title: w.myRequests, count,
-    unit: w.toDecide,
+  return { id: "my-requests", title: trIn(language, K.myRequests), count,
+    unit: trIn(language, K.toDecide),
     status: count > 0 ? "action" : "ok",
-    worst: first === undefined ? w.noLeaveWaits : fill(w.myLeaveWorst,
+    worst: first === undefined ? trIn(language, K.noLeaveWaits)
+      : trIn(language, K.myLeaveWorst,
       { name: nameOf(c.d, first.employeeId), from: day(first.startDate),
         to: day(first.endDate) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
     facts: [], href: link(c, "requests.waiting") ?? link(c,
-      "time.requests"), link: w.openLeave, due: starts };
+      "time.requests"), link: trIn(language, K.openLeave), due: starts };
 }
 
 /** Overtime the manager decides: the team's claims and crew requests. */
-export function myOvertimeTile(c: Ctx, w: Words = B): Tile {
+export function myOvertimeTile(c: Ctx, language: Lang = lang()): Tile {
   const ds = managerDecisions(c.d, c.s);
   const count = ds.overtime + ds.crew;
   const t = peekTime();
@@ -590,20 +601,21 @@ export function myOvertimeTile(c: Ctx, w: Words = B): Tile {
   const first = claims[0];
   const firstClaims = first === undefined ? 0 : claims.filter((x) =>
     x.employeeId === first.employeeId).length;
-  return { id: "my-overtime", title: w.myOvertime, count,
-    unit: w.toDecide, status: count > 0 ? "action" : "ok",
-    worst: first === undefined ? w.noOvertime
-      : fill(w.overtimeWorst, { name: nameOf(c.d, first.employeeId),
+  return { id: "my-overtime", title: trIn(language, K.myOvertime), count,
+    unit: trIn(language, K.toDecide), status: count > 0 ? "action" : "ok",
+    worst: first === undefined ? trIn(language, K.noOvertime)
+      : trIn(language, K.overtimeWorst, { name: nameOf(c.d, first.employeeId),
         n: firstClaims }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
-    facts: [fill(w.overtimeSplit, { claims: ds.overtime,
+    facts: [trIn(language, K.overtimeSplit, { claims: ds.overtime,
       crew: ds.crew })],
-    href: link(c, "time.overtime"), link: w.openOvertime, due: null };
+    href: link(c, "time.overtime"),
+    link: trIn(language, K.openOvertime), due: null };
 }
 
 /** The team reviews the manager can rate now. Reviews not started yet are
  * the employee's to do: shown as waiting on them, never counted here. */
-export function myReviewsTile(c: Ctx, w: Words = B): Tile {
+export function myReviewsTile(c: Ctx, language: Lang = lang()): Tile {
   const me = personFor(c.d, "manager");
   const cycle = c.d.team.cycles().find((x) => x.status === "open");
   const team = cycle === undefined ? [] : reviewViews(c.d, c.s, cycle.id)
@@ -612,15 +624,17 @@ export function myReviewsTile(c: Ctx, w: Words = B): Tile {
   const notStarted = team.filter(waitingOnEmployee).length;
   const due = cycle === undefined ? null
     : daysBetweenIso(c.d.people.asOf, cycle.managerDueOn.iso);
-  return { id: "my-reviews", title: w.myReviews, count: ready,
-    unit: w.rateNow,
+  return { id: "my-reviews", title: trIn(language, K.myReviews), count: ready,
+    unit: trIn(language, K.rateNow),
     status: ready > 0 ? "action" : notStarted > 0 ? "watch" : "ok",
-    worst: cycle === undefined || team.length === 0 ? B.noReviewsDue
-      : fill(B.myReviewWorst, { name: cycle.name,
+    worst: cycle === undefined || team.length === 0
+      ? trIn(language, K.noReviewsDue)
+      : trIn(language, K.myReviewWorst, { name: cycle.name,
         date: day(cycle.managerDueOn.iso) }),
-    facts: notStarted > 0 ? [fill(w.reviewsWaitingOn, { n: notStarted })]
+    facts: notStarted > 0
+      ? [trIn(language, K.reviewsWaitingOn, { n: notStarted })]
       : [],
-    href: link(c, "me.team-reviews"), link: w.openReviews,
+    href: link(c, "me.team-reviews"), link: trIn(language, K.openReviews),
     due: team.length === 0 ? null : due };
 }
 
@@ -659,7 +673,7 @@ export function hrHandling(d: DemoData, s: DemoState): HrHandling {
   const gov = governmentTile(c);
   const found = figures(d, s).anomalies;
   const count = docs.count + gov.count + found;
-  return { count, text: fill(B.hrHandling, { n: count, docs: docs.count,
+  return { count, text: tr(K.hrHandling, { n: count, docs: docs.count,
     gov: gov.count, found }), href: link(c, "people.compliance"),
     parts: { docs: docs.count, gov: gov.count, found } };
 }
@@ -688,9 +702,8 @@ export function companyBoard(d: DemoData, s: DemoState): Tile[] {
 export function managerBoard(d: DemoData, s: DemoState,
   lang: Lang = "en"): Tile[] {
   const c = { d, s };
-  const w = wordsFor(lang);
-  return byPriority([myTeamTile(c), myRequestsTile(c, w),
-    myOvertimeTile(c, w), myReviewsTile(c, w),
+  return byPriority([myTeamTile(c), myRequestsTile(c, lang),
+    myOvertimeTile(c, lang), myReviewsTile(c, lang),
     ...moduleTiles(c, "manager", lang)]);
 }
 

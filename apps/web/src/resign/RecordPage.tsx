@@ -6,10 +6,22 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
 import { KeyValues, RecordTabs, type StatusTone } from "../ui/templates";
 import { Decide } from "./Decide";
-import { LeaverTab, NoticeTab, SettleTab, settlementHref } from "./Leaving";
+import {
+  EstimateTab,
+  LeaverTab,
+  NoticeTab,
+  SettleTab,
+  settlementHref,
+} from "./Leaving";
 import { useLife } from "./life-words";
 import { resignationPdf } from "./pdf";
-import { statusText, stepText, visibleRows, type Row } from "./model";
+import {
+  settleWhen,
+  statusText,
+  stepText,
+  visibleRows,
+  type Row,
+} from "./model";
 import b from "../ui/button.module.css";
 import s from "./resign.module.css";
 
@@ -61,7 +73,8 @@ export function ResignRecord(p: { id: string; tab?: string }) {
         ...(r.payBy === "" ? [] : [{ label: t("resign.payBy"),
           value: day(r.payBy) }])]}
       next={pr.phase === "waiting" ? `${stepText(r, t)}. ${t(
-        "resign.nextLine", { name: nm(pr.current!.personId) })}` :
+        "resign.nextLine", { name: nm(pr.current!.personId) })} ${settleWhen(
+        r, t)}` :
         statusText(data, r, t)}
       actions={(
         <>
@@ -126,6 +139,9 @@ export function ResignRecord(p: { id: string; tab?: string }) {
           { id: "leaving", label: W.tabLeaving, render: () =>
             <LeaverTab row={r} /> },
           { id: "settlement", label: W.tabSettlement, render: () =>
-            <SettleTab row={r} /> }])]} />
+            <SettleTab row={r} /> }]),
+        ...(pr.phase !== "waiting" ? [] : [
+          { id: "settlement", label: W.tabSettlement, render: () =>
+            <EstimateTab row={r} /> }])]} />
   );
 }

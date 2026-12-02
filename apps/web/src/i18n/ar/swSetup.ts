@@ -527,7 +527,9 @@ export const swSetup: ArOf<typeof en> = {
   rsYourChoice: "اختيار شركتك.",
   rsNotEditable: "غير قابل للتعديل.",
   rsAlready: "هذا هو الإعداد الحالي.",
-  rsToast: "{what}. يسري من شهر الرواتب القادم؛ ولا يتغير أكتوبر.",
+  rsToast: "{what}. يسري من شهر الرواتب القادم؛ ولا يتغير أكتوبر. " +
+    "حُفظ كالإصدار رقم {n}.",
+  rsSeeChange: "اطّلع على التغيير",
   rsReadOnly: "{lede} يمكنك قراءتها؛ ويغيّرها مدير الموارد البشرية.",
   rsRuleSet: "مجموعة القواعد",
   rsBaseline: "{name}: الإصدار {version} ساري",

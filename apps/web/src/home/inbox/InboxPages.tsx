@@ -7,6 +7,7 @@ import { FilterList, RecordTabs } from "../../ui/templates";
 import { saveView, savedView } from "../../ui/templates/listMotion";
 import { Card, StatusChip } from "../../ui/kit";
 import { useState } from "react";
+import b from "../../ui/button.module.css";
 import {
   inboxNotices, inboxTasks, type InboxTask, type TaskTone,
 } from "./model";
@@ -127,6 +128,10 @@ export function NoticePage(p: { id: string }) {
         render: () => (
           <Card pad="md">
             <p className={pg.bodyText}>{mask(x.body)}</p>
+            {x.related !== null && (
+              <p><a className={`${b.btn} ${b.quiet}`}
+                href={x.related.href}>{t(x.related.label)}</a></p>
+            )}
           </Card>) }]} />
   );
 }

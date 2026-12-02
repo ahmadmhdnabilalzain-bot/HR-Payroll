@@ -45,10 +45,10 @@ export function HelpDesk() {
         { key: "p", label: t("swRequests.hdColPriority"),
           render: (r) => r.priority },
         { key: "w", label: t("swRequests.colWaiting"), render: (r) =>
-          r.waiting === null ? "" : waitText(r.waiting) },
+          r.waiting === null ? "" : waitText(r.waiting, t) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
-          const [word, tone] = TICKET_STATUS[r.status];
-          return <Status word={word} tone={tone} />;
+          const [key, tone] = TICKET_STATUS[r.status];
+          return <Status word={t(key)} tone={tone} />;
         } },
       ]}
       empty={t("swRequests.hdEmpty")} />
@@ -64,7 +64,8 @@ export function TicketRecord(props: { id: string }) {
     return <NotFound what="request" back={tr("swRequests.hdTitle")}
       href={LIST} />;
   }
-  const [word] = TICKET_STATUS[t.status];
+  const [key] = TICKET_STATUS[t.status];
+  const word = tr(key);
   const solve = (): void => p.record(t.id, "solved",
     tr("swRequests.hdSolvedMsg"), t.step);
   return (

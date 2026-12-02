@@ -43,8 +43,8 @@ export function AccessToSign() {
         { key: "w", label: t("swRequests.colWhy"),
           render: (r) => r.reason },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
-          const [word, tone] = ACCESS_STATUS[r.status];
-          return <Stack main={<Status word={word} tone={tone} />}
+          const [key, tone] = ACCESS_STATUS[r.status];
+          return <Stack main={<Status word={t(key)} tone={tone} />}
             sub={r.chain === null ? "" : chainLine(p, r.chain)} />;
         } },
       ]}

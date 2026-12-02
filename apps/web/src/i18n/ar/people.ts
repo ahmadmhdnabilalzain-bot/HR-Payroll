@@ -66,6 +66,9 @@ export const people: ArOf<typeof en> = {
   eidShow: "إظهار",
   eidHide: "إخفاء",
   addEmployee: "إضافة موظف",
+  // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed.
+  endEmployment: "إنهاء الخدمة",
+  recordLeaver: "تسجيل موظف مغادر",
   eidNotYet: "غير مسجلة بعد",
   eidNote: "يظهر لمسؤول الموارد البشرية ويُسجَّل في سجل التدقيق. " +
     "يُخفى عند مغادرة الصفحة.",

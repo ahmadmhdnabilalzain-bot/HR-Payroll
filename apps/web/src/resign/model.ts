@@ -153,6 +153,18 @@ export function endOf(d: DemoData, s: DemoState, employeeId: string)
     word: r.progress.phase === "accepted" ? "accepted" : "submitted" };
 }
 
+/**
+ * What happens next for a resignation still waiting: the figure exists
+ * once the chain's last step is done. Read from the chain, not assumed.
+ */
+export function settleWhen(r: Pick<Row, "chain">, t: T): string {
+  const last = r.chain[r.chain.length - 1];
+  const who = last?.role === "gm" ? t("resign.roleGm") : t("resign.roleHr");
+  return last?.verb === "sign-off"
+    ? t("resign.settleWhenSignOff", { who })
+    : t("resign.settleWhenAccept", { who });
+}
+
 /** Where a row stands, in words. */
 export function statusText(d: DemoData, r: Row, t: T): string {
   const nm = (id: string) => d.people.person(id)?.name.en ?? id;

@@ -33,7 +33,8 @@ const madeOf = (s: DemoState, kind: ReqKind) =>
 
 // Profile changes ------------------------------------------------------
 
-export type ChangeStatus = "open" | "proof" | "done" | "declined";
+export type ChangeStatus = "open" | "proof" | "done" | "declined" |
+  "withdrawn";
 
 export interface ChangeRow extends Omit<ProfileChange, "base" | "raisedOn"
   | "display"> {

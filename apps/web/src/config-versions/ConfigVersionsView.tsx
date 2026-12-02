@@ -7,7 +7,6 @@ import {
 } from "@payroll/tenant";
 import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
-import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -15,7 +14,7 @@ import { FilterList, KeyValues, PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { C, say } from "./copy";
 import { plain } from "./plain";
-import { seedHistory } from "./seed";
+import { currentHistory } from "./history";
 import s from "./config-versions.module.css";
 
 const base = (...r: string[]): string => hrefOf("config-versions", ...r);
@@ -23,11 +22,8 @@ const prefix = (v: ConfigVersion): string => v.hash.slice(0, 10);
 
 function useHistory() {
   const { data, state } = useDemo();
-  const name = (r: "hr" | "gm"): string =>
-    data.people.person(personFor(data, r))?.name.en ?? r;
-  const hr = name("hr");
-  const gm = name("gm");
-  const history = useMemo(() => seedHistory(hr, gm), [hr, gm]);
+  const history = useMemo(() => currentHistory(data, state.ruleEdits),
+    [data, state.ruleEdits]);
   return { history, role: state.role, asOf: data.people.asOf };
 }
 
@@ -120,6 +116,8 @@ export function ConfigVersionsView(p: ViewProps) {
       <section className={s.block} aria-labelledby="cv-how">
         <h2 id="cv-how" className={s.h2}>{say(C.explain, lang)}</h2>
         <p>{say(C.explainBody, lang)}</p>
+        <p><a className={s.tap} href="#/reports/audit">{say(C.toAudit,
+          lang)}</a></p>
       </section>
       <p><a className={`${b.btn} ${b.secondary} ${s.tap}`}
         href={base()}>{say(C.back, lang)}</a></p>

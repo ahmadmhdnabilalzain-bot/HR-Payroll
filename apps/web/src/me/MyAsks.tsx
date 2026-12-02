@@ -17,7 +17,8 @@ const LIST = hrefOf("me", "hr-requests");
 /** The viewer's own requests of every kind, newest first. */
 function useItems() {
   const p = useRequests();
-  const items = myRequestItems(p.data, p.state, p.me);
+  const { t } = useLocale();
+  const items = myRequestItems(p.data, p.state, p.me, t);
   return { p, items };
 }
 
@@ -125,12 +126,12 @@ export function MyTicket(props: { id: string }) {
     return <NotFound what="request" back={t("swProMeDocs.meMyRequests")}
       href={LIST} />;
   }
-  const [word] = TICKET_STATUS[tk.status];
+  const [key] = TICKET_STATUS[tk.status];
   return (
     <RecordTabs title={tk.subject}
       lede={t("swProMeDocs.meAsksRequestLede", { id: tk.id })}
       back={{ label: t("swProMeDocs.meMyRequests"), href: LIST }}
-      stats={[{ label: t("swProMeDocs.meColStatus"), value: word },
+      stats={[{ label: t("swProMeDocs.meColStatus"), value: t(key) },
         { label: t("swProMeDocs.meAsksOpened"), value: p.when(tk.raisedOn) },
         { label: t("swProMeDocs.meTopic"), value: tk.category }]}
       tabs={[

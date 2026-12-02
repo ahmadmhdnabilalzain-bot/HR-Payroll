@@ -144,6 +144,11 @@ export const swMisc: ArOf<typeof en> = {
   clockKindOut: "خروج",
   clockKindBreakStart: "بداية الاستراحة",
   clockKindBreakEnd: "نهاية الاستراحة",
+  clockShiftToday: "ورديتك اليوم: {label}، {hours}.",
+  clockInAt: "سجّلت وصولك في {time}.",
+  clockWorkedSoFar: "ساعات العمل حتى الآن: {time}.",
+  clockLate: "تأخير: {count} دقيقة.",
+  clockEarlyOut: "انصراف مبكر: {count} دقيقة.",
   // ---- clock/ClockLog ----
   clockModeOff: "متوقف",
   clockModePhoto: "صورة عند تسجيل الحضور",
@@ -409,6 +414,7 @@ export const swMisc: ArOf<typeof en> = {
   // ---- home ----
   homeClaimReady: "مطالبة جاهزة من مستند.",
   homeOpenClaim: "فتح المطالبة",
+  homeFromReceipt: "البدء من إيصال",
   homeExpenseClaim: "مطالبة مصروفات",
   seatAuditTrail: "سجل التدقيق",
   seatEntries: "عدد القيود: {count}",

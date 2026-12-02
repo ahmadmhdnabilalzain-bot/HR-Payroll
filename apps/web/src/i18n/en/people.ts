@@ -58,6 +58,8 @@ export const people = {
   eidShow: "Show",
   eidHide: "Hide",
   addEmployee: "Add employee",
+  endEmployment: "End employment",
+  recordLeaver: "Record a leaver",
   eidNotYet: "Not on file yet",
   eidNote: "Shown to HR and written to the audit trail. It hides again " +
     "when you leave.",

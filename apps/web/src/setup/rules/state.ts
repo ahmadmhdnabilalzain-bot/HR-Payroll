@@ -2,10 +2,12 @@
  * Company choices made on the rule screens during the demo. They live
  * in the one demo store (demo/state.tsx) so a role switch keeps them;
  * a reload keeps it for the tab (demo/persist.ts). A choice is
- * recorded with who made
- * it, in which role, and on which day, and can be undone. It is the
- * company's own setting for the coming pay months: no figure already
- * in the October run changes.
+ * recorded with who made it, in which role, and on which day, and can
+ * be undone. It is the company's own setting for the coming pay months:
+ * no figure already in the October run changes.
+ *
+ * The configuration versions are NOT stored: they are read from these
+ * edits, in order (setup/record/record.ts `versionsOf`).
  */
 export interface RuleEdit {
   id: number;
@@ -20,6 +22,11 @@ export interface RuleEdit {
   /** ISO day of the demo. */
   on: string;
   undone: boolean;
+  /** The undo's place in the same counter as the ids (ordering). */
+  undoneSeq?: number;
+  /** Who undid it, and on which day. */
+  undoneBy?: string;
+  undoneOn?: string;
 }
 
 export interface RulesSlice {
@@ -29,7 +36,7 @@ export interface RulesSlice {
 
 export type RulesAction =
   | { type: "rule-edit"; edit: Omit<RuleEdit, "id" | "undone"> }
-  | { type: "rule-undo"; id: number };
+  | { type: "rule-undo"; id: number; who: string; on: string };
 
 export const RULES_INITIAL: RulesSlice = { ruleEdits: [], nextRuleEdit: 1 };
 
@@ -42,8 +49,10 @@ export function reduceRules<S extends RulesSlice>(s: S, a: RulesAction): S {
         nextRuleEdit: s.nextRuleEdit + 1 };
     }
     case "rule-undo":
-      return { ...s, ruleEdits: s.ruleEdits.map((e) =>
-        e.id === a.id ? { ...e, undone: true } : e) };
+      return { ...s, nextRuleEdit: s.nextRuleEdit + 1,
+        ruleEdits: s.ruleEdits.map((e) => e.id === a.id ? { ...e,
+          undone: true, undoneSeq: s.nextRuleEdit, undoneBy: a.who,
+          undoneOn: a.on } : e) };
   }
 }
 
