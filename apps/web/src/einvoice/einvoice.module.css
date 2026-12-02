@@ -1,5 +1,11 @@
-/* E-invoicing readiness: what the ledger css leaves out. */
+/*
+ * E-invoicing (Visual v2): what the kit does not give. Cards, section
+ * titles, figures and buttons come from ui/kit and ui/Button. Colours,
+ * type and space come from theme/tokens.css only.
+ */
 
+/* The three pages of the module: plain links, the current one in the
+ * accent tint (no filled pill, no underline used as a tab). */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -14,48 +20,87 @@
   align-items: center;
   min-block-size: 44px;
   padding-inline: var(--space-4);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--color-text);
-  text-decoration: none;
   font-size: var(--text-md);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .tabs a:hover {
+    background: var(--color-surface-2);
+  }
 }
 
 .tabs a[aria-current="page"] {
-  background: var(--color-surface-secondary);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 600;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+.tabs a:focus-visible,
+.filter:focus-visible,
+.input:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.honest,
+.alert,
+.result {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tile {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
-}
-
-.tileNum {
-  font-size: var(--text-xl, var(--text-lg));
+  font-size: var(--text-md);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
-.scroll {
-  overflow-x: auto;
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
 }
 
-.wide {
-  min-inline-size: 560px;
+.inset {
+  padding: var(--space-4);
 }
 
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Filter buttons: quiet buttons from the kit; the pressed one is
+ * tinted, not filled. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+.filters .filter[aria-pressed="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+/* The checks list: rows that are whole-row links. */
 .rows {
   display: grid;
   margin: 0;
@@ -68,7 +113,8 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto;
   gap: var(--space-4);
   align-items: start;
-  padding: var(--space-3);
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
   border-block-end: 1px solid var(--color-divider);
 }
 
@@ -86,29 +132,114 @@
   font-variant-numeric: tabular-nums;
 }
 
-.chip {
-  display: inline-block;
-  padding-inline: var(--space-2);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
+/* The headline counts: three across, one column on a phone. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiles > li {
+  min-inline-size: 0;
+}
+
+/* The export preview figures: a row of flat tiles. */
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Label and value pairs (invoice head, totals). */
+.sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.sums dt {
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.sums dd {
+  margin: 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
 }
 
-.filters button[aria-pressed="true"] {
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  min-inline-size: 560px;
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
   font-weight: 600;
-  background: var(--color-surface-secondary);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+/* A rule's plain description sits under its name, not beside it. */
+.table tbody th .note {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-weight: 400;
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
 }
 
 .hash {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: var(--text-xs);
   overflow-wrap: anywhere;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  font-size: var(--text-md);
+}
+
+.input {
+  inline-size: 100%;
+  max-inline-size: 48ch;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.input[readonly] {
+  background: var(--color-surface-2);
 }
 
 .choice {
@@ -134,35 +265,12 @@
   min-inline-size: 0;
 }
 
-.honest {
-  margin: 0;
-  padding: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.result {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
 .fieldsList {
   display: grid;
   gap: var(--space-1);
   margin: 0;
   padding-inline-start: var(--space-5);
   font-size: var(--text-sm);
-}
-
-.link {
-  min-block-size: 44px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-text);
-  font-weight: 600;
 }
 
 @media (max-width: 720px) {

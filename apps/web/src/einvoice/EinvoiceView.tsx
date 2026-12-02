@@ -1,6 +1,6 @@
 import type { ViewProps } from "../kernel/ui";
-import { Page } from "../ledger/bits";
 import { PageHead } from "../ui/templates";
+import t from "../ui/templates/templates.module.css";
 import { Checks } from "./Checks";
 import { ExportPage } from "./Export";
 import { InvoicePage } from "./InvoicePage";
@@ -12,8 +12,8 @@ export function EinvoiceView(p: ViewProps) {
   const api = useEinv();
   const [a, b] = p.rest;
   if (!api.allowed) {
-    return <Page><PageHead title={api.say("na.title")}
-      lede={api.say("na.body")} /></Page>;
+    return <div className={t.page}><PageHead title={api.say("na.title")}
+      lede={api.say("na.body")} /></div>;
   }
   if (a === "checks") return <Checks api={api} />;
   if (a === "export") return <ExportPage api={api} />;
