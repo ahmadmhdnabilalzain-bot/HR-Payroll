@@ -4,10 +4,18 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Empty } from "../../ui/templates";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import {
+  BarChart3, Building2, CalendarDays, ListChecks,
+} from "../../ui/kit/icons";
+import type { LucideIcon } from "../../ui/kit/icons";
 import { useDeskLite } from "../ctx";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import own from "./Building.module.css";
 import { demoBuilding } from "./demo-adapter";
 import { buildingDoc } from "./doc";
 import { Explain, type Why } from "./Explain";
@@ -34,10 +42,14 @@ export function Building(_p: { rest: string[] }) {
   const open = toLookAt(pic);
   const quiet = pic.rows.filter((r) => r.state !== null);
   const stat = (id: "zones" | "days" | "kwh" | "proposals",
-    value: number) => [say(`bld.s.${id}`), (
-    <>{id === "kwh" ? <KwhFig value={value} say={say} /> : value}{" "}
-      <WhyButton say={say} what={say(`bld.s.${id}`)}
-        onOpen={() => setWhy({ kind: "stat", id })} /></>)] as const;
+    value: number, icon: LucideIcon) => (
+    <li key={id}>
+      <StatTile icon={icon} label={say(`bld.s.${id}`)}
+        value={id === "kwh" ? <KwhFig value={value} say={say} />
+          : value}
+        sub={<WhyButton say={say} what={say(`bld.s.${id}`)}
+          onOpen={() => setWhy({ kind: "stat", id })} />} />
+    </li>);
   return (
     <Page id="building" title={say("bld.title")} lede={say("bld.lede")}
       state={open.length > 0
@@ -46,27 +58,30 @@ export function Building(_p: { rest: string[] }) {
         : { word: say("bld.stateNone"), tone: "success" }}
       actions={<DownloadDoc filename="building-energy"
         doc={() => buildingDoc(pic, port.label.en, c.asOf)} />}>
-      <section className={s.section} aria-label={say("bld.sourceHead")}>
-        <p className={s.muted}>{say("bld.reading", { label })}</p>
+      <Card as="section" informational ariaLabel={say("bld.sourceHead")}>
+        <p className={own.muted}>{say("bld.reading", { label })}</p>
         <PortNote adapter={port.adapter} />
-      </section>
-      <Strip items={[stat("zones", pic.rows.length),
-        stat("days", pic.days), stat("kwh", pic.totalKwh),
-        stat("proposals", open.length)]} />
+      </Card>
+      <ul className={own.totals}>
+        {stat("zones", pic.rows.length, Building2)}
+        {stat("days", pic.days, CalendarDays)}
+        {stat("kwh", pic.totalKwh, BarChart3)}
+        {stat("proposals", open.length, ListChecks)}
+      </ul>
       <ZoneTable pic={pic} say={say} onWhy={setWhy} />
-      <section className={s.section} aria-label={say("bld.propHead")}>
-        <h2 className={s.h2}>{say("bld.propHead")}</h2>
+      <Card as="section" container ariaLabel={say("bld.propHead")}>
+        <SectionHeader title={say("bld.propHead")} />
         {quiet.length === 0 ? (
           <Empty compact title={say("bld.emptyTitle")}
             why={say("bld.emptyWhy")} />
         ) : (
-          <ul className={s.list} aria-label={say("bld.propLabel")}>
+          <ul className={own.list} aria-label={say("bld.propLabel")}>
             {quiet.map((r) => (
               <Proposal key={r.zone.id} r={r} pic={pic} say={say}
                 onWhy={() => setWhy({ kind: "zone", zone: r.zone.id,
                   fig: "prop" })} />))}
           </ul>)}
-      </section>
+      </Card>
       <Setting pic={pic} say={say} onWhy={() =>
         setWhy({ kind: "stat", id: "setting" })} />
       <Basis>{say("bld.basis", { min: MIN_DAYS })}</Basis>
@@ -108,8 +123,9 @@ function KwhFig(p: { value: number; say: Say }) {
 function ZoneTable(p: { pic: Picture; say: Say; onWhy(w: Why): void }) {
   const { say, onWhy } = p;
   return (
-    <div className={s.tableWrap}>
-      <table className={s.table} aria-label={say("bld.tableLabel")}>
+    <Card container>
+      <div className={own.tableWrap}>
+      <table className={own.table} aria-label={say("bld.tableLabel")}>
         <thead><tr><th>{say("bld.col.zone")}</th>
           <th>{say("bld.col.avg")}</th><th>{say("bld.col.peak")}</th>
           <th>{say("bld.col.kwh")}</th><th>{say("bld.col.per")}</th>
@@ -130,7 +146,8 @@ function ZoneTable(p: { pic: Picture; say: Say; onWhy(w: Why): void }) {
             </tr>))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </Card>
   );
 }
 
@@ -147,15 +164,15 @@ function Proposal(p: { r: ZoneRow; pic: Picture; say: Say;
   const task = closeTask(r, p.pic.setting, c.asOf, sayEn);
   const word = r.state === "booked" ? "bld.booked"
     : r.state === "left" ? "bld.left" : "bld.look";
+  const tone = r.state === "to-look-at" ? "attention"
+    : r.state === "booked" ? "info" : "neutral";
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{r.zone.label}</h3>
-        <Pill strong={r.state === "to-look-at"}>{say(word)}</Pill>
-      </div>
-      <p>{say("bld.propose", { zone: r.zone.label, pct: p.pic.setting,
-        days })}</p>
-      <div className={s.actions}>
+    <Card as="li" variant="flat" container>
+      <SectionHeader level={3} title={r.zone.label}
+        action={<StatusChip tone={tone}>{say(word)}</StatusChip>} />
+      <p className={own.meta}>{say("bld.propose", { zone: r.zone.label,
+        pct: p.pic.setting, days })}</p>
+      <div className={own.actions}>
         <WhyButton say={say} what={`${r.zone.label}, ${say("bld.s.setting")}`}
           onOpen={p.onWhy} />
         {r.state === "to-look-at" && (
@@ -172,7 +189,7 @@ function Proposal(p: { r: ZoneRow; pic: Picture; say: Say;
               {say("bld.book")}</button>
           </>)}
       </div>
-    </li>
+    </Card>
   );
 }
 
@@ -181,8 +198,8 @@ function Setting(p: { pic: Picture; say: Say; onWhy(): void }) {
   const [draft, setDraft] = useState(String(p.pic.setting));
   const { say } = p;
   return (
-    <section className={s.section} aria-label={say("bld.setHead")}>
-      <h2 className={s.h2}>{say("bld.setHead")}</h2>
+    <Card as="section" container ariaLabel={say("bld.setHead")}>
+      <SectionHeader title={say("bld.setHead")} />
       <form className={s.row} onSubmit={(e) => {
         e.preventDefault();
         act.log({ idea: IDEA, kind: "bld-setting", ref: "setting",
@@ -197,9 +214,9 @@ function Setting(p: { pic: Picture; say: Say; onWhy(): void }) {
         <button type="submit" className={`${b.btn} ${b.secondary}`}>
           {say("bld.setSave")}</button>
       </form>
-      <p className={s.muted}>{say(p.pic.entered ? "bld.setSet"
+      <p className={own.muted}>{say(p.pic.entered ? "bld.setSet"
         : "bld.setStart")}</p>
       <WhyButton say={say} what={say("bld.s.setting")} onOpen={p.onWhy} />
-    </section>
+    </Card>
   );
 }
