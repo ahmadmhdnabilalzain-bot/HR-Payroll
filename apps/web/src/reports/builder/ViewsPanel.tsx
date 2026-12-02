@@ -1,4 +1,3 @@
-import { Labelled } from "../Labelled";
 import { useState } from "react";
 import type { Role } from "../../demo/state";
 import { useDemo } from "../../demo/state";
@@ -78,8 +77,7 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
   };
 
   return (
-    <Labelled label={w("title")}>
-      <Card as="section" labelledBy="rb-views-title" container>
+    <Card as="section" labelledBy="rb-views-title" container>
       <SectionHeader id="rb-views-title" level={2} title={w("title")} />
       <div className={s.saveRow}>
         <label className={s.field}>
@@ -133,6 +131,6 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
           );
         })}
       </ul>
-    </Card></Labelled>
+    </Card>
   );
 }

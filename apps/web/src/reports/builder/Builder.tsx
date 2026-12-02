@@ -347,7 +347,6 @@ function Inner(p: {
         </Card>
       </div>
       </Labelled>
-      <Labelled label={w("result")}>
         <Card as="section" labelledBy="rb-result" container>
         <SectionHeader id="rb-result" level={2} title={w("result")} />
         {hide && (
@@ -412,7 +411,7 @@ function Inner(p: {
           <p className={s.source}>{w("fromLine",
             { source: ds.source[lang] })}</p>
         </div>
-      </Card></Labelled>
+      </Card>
       <ViewsPanel def={def} dataset={ds}
         onLoad={(d) => {
           const next = datasetById(d.dataset);
