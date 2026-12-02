@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { useAcct } from "./bits";
@@ -15,8 +15,8 @@ import { modeOf } from "./sources";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "./ledger.module.css";
 
-const TONE = { before: "done", posted: "done", unposted: "check",
-  waiting: "check", declined: "neutral" } as const;
+const TONE = { before: "positive", posted: "positive",
+  unposted: "attention", waiting: "attention", declined: "neutral" } as const;
 
 /** Where one claim stands, with its journal or its reason. */
 function StateCell(p: { r: ClaimRow; env: MapEnv; say: Say }) {
@@ -28,7 +28,7 @@ function StateCell(p: { r: ClaimRow; env: MapEnv; say: Say }) {
     : say(`ctl.state.${r.state}` as WordKey);
   return (
     <>
-      <Status tone={TONE[r.state]}>{word}</Status>
+      <StatusChip tone={TONE[r.state]}>{word}</StatusChip>
       {r.decidedOn !== null && r.decidedBy !== null && (
         <span className={s.note}>{say("ctl.decided", {
           name: env.d.employee(r.decidedBy).name[lang],
@@ -59,8 +59,8 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
   const cats = new Set(rows.map((r) => r.category)).size;
   const accts = new Set(rows.map((r) => r.account)).size;
   return (
-    <section className={s.card} aria-label={say("ctl.title")}>
-      <h2 className={s.h2}>{say("ctl.title")}</h2>
+    <Card as="section" pad="md" container ariaLabel={say("ctl.title")}>
+      <SectionHeader level={2} title={say("ctl.title")} />
       <p className={s.note}>{say("ctl.lede")}{" "}
         {say("ctl.groups", { n: formatNumber(cats, lang),
           m: formatNumber(accts, lang) })}</p>
@@ -108,6 +108,6 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
         </table>
         </div>
       )}
-    </section>
+    </Card>
   );
 }

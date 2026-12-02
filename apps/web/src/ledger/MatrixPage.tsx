@@ -1,8 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../ui/Status";
-import { Card } from "../ui/kit";
+import { Card, StatusChip } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { matrixOf, type MatrixRow } from "./matrix";
@@ -17,14 +16,15 @@ function Standing(p: { row: MatrixRow; say: Say; standing:
   const { lang } = useLocale();
   const { row, say } = p;
   if (!row.live) {
-    return <Status tone="neutral">{say("wait.no-map")}</Status>;
+    return <StatusChip tone="neutral">{say("wait.no-map")}</StatusChip>;
   }
   const x = p.standing.find((r) => r.event === row.event);
   if (x === undefined) return null;
   return x.waiting === null
-    ? <Status tone="done">{say("next.posted",
-      { n: formatNumber(x.posted, lang) })}</Status>
-    : <Status tone="check">{say(`wait.${x.waiting}` as WordKey)}</Status>;
+    ? <StatusChip tone="positive">{say("next.posted",
+      { n: formatNumber(x.posted, lang) })}</StatusChip>
+    : <StatusChip tone="attention">{say(`wait.${x.waiting}` as
+      WordKey)}</StatusChip>;
 }
 
 /**
@@ -43,7 +43,7 @@ export function MatrixPage() {
         state={{ word: say("m.state", { n: rows.length }) }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
-      <Card as="section" pad="md" className={m.body}
+      <Card as="section" pad="md" className={m.body} informational
         ariaLabel={say("m.title")}>
         <table className={s.table}>
           <thead>

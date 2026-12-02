@@ -28,7 +28,8 @@ const NEXT: readonly { key: WordKey; event: string }[] = [
 function Block(p: { title: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Card as="section" labelledBy={id} pad="md" ariaLabel={p.title}>
+    <Card as="section" labelledBy={id} pad="md" ariaLabel={p.title}
+      container>
       <SectionHeader id={id} title={p.title} />
       {p.children}
     </Card>
