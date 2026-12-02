@@ -1,4 +1,5 @@
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import s from "./switch.module.css";
@@ -15,7 +16,9 @@ export function SwitchesRefused() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.title, lang)} />
-      <p className={s.note}>{pick(W.outside, lang)}</p>
+      <Card informational pad="md">
+        <p className={s.note}>{pick(W.outside, lang)}</p>
+      </Card>
     </div>
   );
 }

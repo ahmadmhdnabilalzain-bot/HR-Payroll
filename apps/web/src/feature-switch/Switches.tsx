@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { FeatureRow } from "./FeatureRow";
@@ -23,7 +24,11 @@ export function Switches() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.title, lang)} lede={pick(W.lede, lang)} />
-      {!may && <p className={s.note}>{pick(W.readOnly, lang)}</p>}
+      {!may && (
+        <Card informational pad="md">
+          <p className={s.note}>{pick(W.readOnly, lang)}</p>
+        </Card>
+      )}
       <ul className={s.list} aria-label={pick(W.title, lang)}>
         {FEATURE_IDS.map((id) => <FeatureRow key={id} feature={id} />)}
       </ul>
