@@ -107,20 +107,20 @@ export function ItHome() {
           <StatTile icon={Wrench} label={t("inbox.itConnections")}
             value={<Figure figure={formatNumber(failing.length, lang)}
               unit={`${fill(W.of, { n: o.hooks.length })} ${W.failing}`} />}
-            href={hrefOrNone(areaHref(c, "setup.hooks"))}
-            sub={(
-              <span className={it.hooks}>
-                {o.hooks.map((h) => (
-                  <span key={h.id} className={it.hook}>
-                    <StatusChip quiet tone={h.status === "failing"
-                      ? TONE.bad : TONE.good}>
-                      {h.status === "failing" ? t("inbox.hookFailing")
-                        : t("inbox.hookWorking")}</StatusChip>
-                    <span className={it.hookName}>{h.name}</span>
-                  </span>
-                ))}
+            href={hrefOrNone(areaHref(c, "setup.hooks"))} />
+          {/* The hooks sit outside the tile's link, as before, so the
+            link's name stays the label and the figure. */}
+          <span className={it.hooks}>
+            {o.hooks.map((h) => (
+              <span key={h.id} className={it.hook}>
+                <StatusChip quiet tone={h.status === "failing"
+                  ? TONE.bad : TONE.good}>
+                  {h.status === "failing" ? t("inbox.hookFailing")
+                    : t("inbox.hookWorking")}</StatusChip>
+                <span className={it.hookName}>{h.name}</span>
               </span>
-            )} />
+            ))}
+          </span>
         </li>
         <li className={it.tile}>
           <StatTile icon={ShieldCheck} label={W.reviewLabel}
