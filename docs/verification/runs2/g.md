@@ -13,3 +13,11 @@ Time limit note: the foreground tool caps a command at 600000 ms (10 min). Shard
 - failed tests: none
 - skipped: all 10 are phone-project tests that the specs skip by design with test.skip(info.project.name === "phone") ("role menu is an avatar", "role menu: laptop only"); they are not WebKit and not environment failures.
 - log: /tmp/payables.log (not committed)
+
+## einvoice
+- exit code: 0
+- counts: passed 9, failed 0, skipped 1, did not run 0
+- duration: 20 s (script), 19.0 s in Playwright
+- failed tests: none
+- skipped: 1, [phone] "Hide amounts stops the file and masks every figure" (in-spec skip for the phone project, by design)
+- log: /tmp/einvoice.log (not committed)
