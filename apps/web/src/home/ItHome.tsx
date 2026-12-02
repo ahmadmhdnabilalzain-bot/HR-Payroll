@@ -64,7 +64,9 @@ function Tile(p: { id: string; label: string; figure: string;
     </>
   );
   return (
-    <li className={it.tile}>
+    // A tile with no link only shows information (its seat may not open
+    // the page it names), so it is marked as information, not a control.
+    <li className={it.tile} data-static={p.href === null ? "" : undefined}>
       {p.href === null ? <div className={it.tileHead}>{body}</div> : (
         <a className={it.tileHead} href={p.href}>
           {body}
