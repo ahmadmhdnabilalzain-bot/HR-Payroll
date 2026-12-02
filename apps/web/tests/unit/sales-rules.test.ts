@@ -10,8 +10,9 @@ import { whyNotAllocs, whyNotCustomer, whyNotDoc }
 import { reduceSales, type SalesAction } from "../../src/sales/state";
 import { lineVats, rateSource, totalsOf } from "../../src/sales/vat";
 import { dueOf, invoiceOf, world } from "../../src/sales/world";
-import { postingsOf } from "../../src/sales/postings";
+import { postingsOf, salesOpening } from "../../src/sales/postings";
 import { cashAccount } from "../../src/ledger/accounts";
+import { addDays } from "@payroll/engine";
 import type { DocLine } from "../../src/sales/model";
 
 const d = buildDemoData();
@@ -407,3 +408,59 @@ describe("VAT that cannot be worked out stops the document", () => {
       verdict: "sign-off", by: gm, on: DAY, reason: "" })).toBe(waiting);
   });
 });
+
+describe("a credit note in the ageing", () => {
+  /** 1310 at a date, from the journals the ledger posts (demo and opening). */
+  const control = (s: SalesState, asOf: string): number => {
+    let n = 0n;
+    for (const j of [...postingsOf(s, "B"), ...salesOpening(s, "B")]) {
+      if (j.date > asOf) continue;
+      for (const l of j.lines) {
+        if (l.account === "1310") n += l.debit - l.credit;
+      }
+    }
+    return Number(n);
+  };
+  const dueAsOf = (s: SalesState): string =>
+    addDays(invoiceOf(world(s), "inv-1")!.dueDate, 10);
+
+  it("a waiting credit note leaves its invoice in its bucket; a signed-off "
+    + "one takes it out, and current never goes negative", () => {
+    const raised = run(issued(), "hr", { type: "sal-inv-void", id: "inv-1",
+      reason: "Wrong customer", date: DAY, by: hr, on: DAY });
+    const asOf = dueAsOf(raised);
+    const bucketOf1 = (x: SalesState): string | undefined =>
+      agedRows(world(x), asOf).flatMap((r) => r.items)
+        .find((i) => i.invoice.id === "inv-1")?.bucket;
+    expect(bucketOf1(raised)).toBe("d30");
+    const posted = run(raised, "gm", { type: "sal-cn-decide", id: "inv-1",
+      verdict: "sign-off", reason: "", by: gm, on: DAY });
+    expect(bucketOf1(posted)).toBeUndefined();
+    for (const x of [raised, posted]) {
+      const cur = agedTotals(agedRows(world(x), asOf)).by.current;
+      expect(cur).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("ageing equals the 1310 control through a receipt, its reversal and "
+    + "a signed-off credit note", () => {
+    let s = run(issued(), "hr", { type: "sal-rcpt-add", date: DAY,
+      method: "transfer", reference: "PAY-9001", allocs: [{ invoiceId:
+      "inv-1", amount: 1_000 }], by: hr, on: DAY });
+    const asOf = dueAsOf(s);
+    const check = (x: SalesState): void => {
+      const total = agedTotals(agedRows(world(x), asOf)).total;
+      expect(total).toBe(control(x, asOf));
+    };
+    check(s);
+    s = run(s, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+      date: DAY, on: DAY });
+    check(s);
+    s = run(s, "hr", { type: "sal-inv-void", id: "inv-1", reason:
+      "Wrong customer", date: DAY, by: hr, on: DAY });
+    s = run(s, "gm", { type: "sal-cn-decide", id: "inv-1", verdict:
+      "sign-off", reason: "", by: gm, on: DAY });
+    check(s);
+  });
+});
+
