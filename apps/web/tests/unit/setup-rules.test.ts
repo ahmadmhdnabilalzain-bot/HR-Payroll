@@ -61,7 +61,8 @@ describe("setup rules", () => {
     const s = reduceRules(RULES_INITIAL, { type: "rule-edit", edit: {
       key: "k", value: 3, what: "w", who: "a", role: "r", on: "2026-10-27" } });
     expect(choiceOf(s.ruleEdits, "k")?.value).toBe(3);
-    const u = reduceRules(s, { type: "rule-undo", id: 1 });
+    const u = reduceRules(s, { type: "rule-undo", id: 1, who: "a",
+      on: "2026-10-27" });
     expect(choiceOf(u.ruleEdits, "k")).toBeNull();
     expect(u.ruleEdits).toHaveLength(1);
   });

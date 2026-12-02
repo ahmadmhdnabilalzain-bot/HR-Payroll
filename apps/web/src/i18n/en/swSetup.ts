@@ -526,7 +526,8 @@ export const swSetup = {
   rsAlready: "That is already the setting.",
   rsToast:
     "{what}. It applies from the next pay month; October does " +
-    "not change.",
+    "not change. Saved as version {n}.",
+  rsSeeChange: "See the change",
   rsReadOnly: "{lede} You can read these; the HR manager changes them.",
   rsRuleSet: "Rule set",
   rsBaseline: "{name}: version {version} in force",

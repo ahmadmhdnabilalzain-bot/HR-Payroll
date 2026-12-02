@@ -12,7 +12,8 @@ import { actorOf } from "./actor";
 import type { T } from "../../i18n/t";
 import { packVersions, ruleOf } from "./data";
 import { WORD_KEY } from "./StatusWord";
-import { choiceOf } from "./state";
+import { choiceOf, type RuleEdit } from "./state";
+import { currentHistory } from "../../config-versions/history";
 
 /** A number a company may choose, held to what the law allows. */
 export interface Edit {
@@ -129,11 +130,19 @@ export function RuleSettings(p: { spec: PageSpec }) {
     if (was === fmt(n, edit.unit)) return t("swSetup.rsAlready");
     const what = `${item.label} set to ${fmt(n, edit.unit)}`;
     const nextId = state.nextRuleEdit;
+    const edit1: RuleEdit = { id: nextId, key, value: n, what,
+      who: actor.who, role: actor.role, on: actor.on, undone: false };
+    const before = currentHistory(data, state.ruleEdits);
+    const after = currentHistory(data, [edit1, ...state.ruleEdits]);
+    if (after.length === before.length) return t("swSetup.rsAlready");
+    const version = after[after.length - 1]!;
     dispatch({ type: "rule-edit", edit: { key, value: n, what,
       who: actor.who, role: actor.role, on: actor.on } });
-    toast.show(t("swSetup.rsToast", { what }),
-      () => dispatch({ type: "rule-undo",
-      id: nextId }));
+    toast.show(t("swSetup.rsToast", { what, n: version.number }),
+      () => dispatch({ type: "rule-undo", id: nextId, who: actor.who,
+        on: actor.on }),
+      { label: t("swSetup.rsSeeChange"),
+        href: `#/config-versions/${version.number}` });
     return null;
   };
 
