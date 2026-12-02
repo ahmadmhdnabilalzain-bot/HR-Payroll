@@ -9,9 +9,19 @@ import { MonthMeetings } from "../meetings/MonthMeetings";
 import { daysText, rangeText } from "../people/words";
 import { Icon } from "../ui/Icon";
 import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import b from "../ui/button.module.css";
 import p from "../people/page.module.css";
 import s from "./timeoff.module.css";
 import v from "./TimeOffV2.module.css";
+import {
+  addDays,
+  daysFrom,
+  groupByWeek,
+  isWeekend,
+  monthDays,
+  offIn,
+  shiftMonth,
+} from "./window";
 
 const TYPE: Record<LeaveTypeId, MessageKey> = {
   "lt-annual": "timeoff.annual", "lt-sick": "timeoff.sick",
@@ -20,84 +30,96 @@ const TYPE: Record<LeaveTypeId, MessageKey> = {
   "lt-study": "timeoff.study",
 };
 
-const pad = (n: number): string => String(n).padStart(2, "0");
-
-function monthDays(ym: string): string[] {
-  const [y, m] = ym.split("-").map(Number);
-  const n = new Date(Date.UTC(y ?? 0, m ?? 1, 0)).getUTCDate();
-  return Array.from({ length: n }, (_, i) => `${ym}-${pad(i + 1)}`);
-}
-
-function shift(ym: string, by: number): string {
-  const [y, m] = ym.split("-").map(Number);
-  const d = new Date(Date.UTC(y ?? 0, (m ?? 1) - 1 + by, 1));
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`;
-}
-
-const isWeekend = (iso: string): boolean => {
-  const [y, m, d] = iso.split("-").map(Number);
-  const w = new Date(Date.UTC(y ?? 0, (m ?? 1) - 1, d ?? 1)).getUTCDay();
-  return w === 0 || w === 6;
-};
-
-/** A rest day: the weekend or a sample public holiday (not counted). */
-type Rest = (iso: string) => boolean;
+/** The window shows this many weeks from today. */
+const WEEKS = 6;
 
 /** Booked and waiting time off overlapping a month, one row a person. */
 export function offInMonth(rows: RequestRow[], ym: string): RequestRow[] {
   const days = monthDays(ym);
-  const from = days[0] ?? "";
-  const to = days.at(-1) ?? "";
-  return rows.filter((r) => (r.state === "booked" || r.state === "waiting")
-    && r.startDate <= to && r.endDate >= from);
+  return offIn(rows, days[0] ?? "", days.at(-1) ?? "");
 }
 
+type View = "weeks" | "month";
+
 /**
- * Who is off, a month at a time: quiet bars on a day grid (booked
- * filled, waiting outlined), weekends shaded, today marked. On a
- * phone it becomes a plain list of names and dates.
+ * Who is off: by default the six weeks from today, one row a person,
+ * with quiet bars on a day grid (booked filled, waiting outlined),
+ * weekends and public holidays shaded, and today marked. A request that
+ * crosses a month end is one continuous bar. The month view stays as an
+ * option. On a phone it becomes a list by week; each request is listed
+ * once, under the week it starts in.
  */
 export function TeamCalendar() {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const today = data.people.asOf;
-  const weekend: Rest = (iso) => isWeekend(iso) ||
-    data.people.holidayOn(iso) !== null;
+  const holiday = (iso: string) => data.people.holidayOn(iso);
+  const rest = (iso: string) => isWeekend(iso) || holiday(iso) !== null;
   const ids = new Set(leaveIds(data, state));
   const all = requestRows(data, state).filter((r) => ids.has(r.employeeId));
-  // Opens on this month, or the next one with someone off (two ahead).
-  const [ym, setYm] = useState(() => [0, 1, 2].map((n) =>
-    shift(today.slice(0, 7), n)).find((m) => offInMonth(all, m).length > 0)
-    ?? today.slice(0, 7));
-  const rows = offInMonth(all, ym);
-  const days = monthDays(ym);
-  const month = formatMonth(ym, lang);
+  const [view, setView] = useState<View>("weeks");
+  const [from, setFrom] = useState(today);
+  const [ym, setYm] = useState(today.slice(0, 7));
+  const days = view === "weeks" ? daysFrom(from, WEEKS * 7)
+    : monthDays(ym);
+  const first = days[0] ?? today;
+  const last = days.at(-1) ?? today;
+  const label = view === "weeks" ? rangeText(first, last, lang)
+    : formatMonth(ym, lang);
+  const rows = offIn(all, first, last);
   const people = [...new Set(rows.map((r) => r.employeeId))];
+  const move = (by: number): void => {
+    if (view === "weeks") setFrom(addDays(from, by * 7));
+    else setYm(shiftMonth(ym, by));
+  };
+  const goToday = (): void => {
+    setFrom(today);
+    setYm(today.slice(0, 7));
+  };
+  const weeks = groupByWeek(rows, days);
   return (
     <Card as="section" labelledBy="cal-title" className={v.card}>
       <SectionHeader level={2} id="cal-title" title={t("timeoff.calendar")}
         action={(
           <span className={s.monthNav}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              aria-pressed={view === "weeks"}
+              onClick={() => setView("weeks")}>
+              {t("timeoff.viewWeeks")}
+            </button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              aria-pressed={view === "month"}
+              onClick={() => setView("month")}>
+              {t("timeoff.viewMonth")}
+            </button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={goToday}>
+              {t("timeoff.today")}
+            </button>
             <button type="button" className={s.navBtn}
-              aria-label={t("timeoff.prevMonth")}
-              onClick={() => setYm(shift(ym, -1))}>
+              aria-label={view === "weeks" ? t("timeoff.prevWeeks")
+                : t("timeoff.prevMonth")}
+              onClick={() => move(-1)}>
               <span className={s.flip}><Icon name="chevronEnd" size={18} />
               </span>
             </button>
-            <span className={s.month} aria-live="polite">{month}</span>
+            <span className={s.month} aria-live="polite">{label}</span>
             <button type="button" className={s.navBtn}
-              aria-label={t("timeoff.nextMonth")}
-              onClick={() => setYm(shift(ym, 1))}>
+              aria-label={view === "weeks" ? t("timeoff.nextWeeks")
+                : t("timeoff.nextMonth")}
+              onClick={() => move(1)}>
               <Icon name="chevronEnd" size={18} />
             </button>
           </span>
         )} />
       {people.length === 0 ? (
-        <p className={p.empty}>{t("timeoff.calendarEmpty", { month })}</p>
+        <p className={p.empty}>{view === "weeks"
+          ? t("timeoff.calendarEmptyWindow")
+          : t("timeoff.calendarEmpty", { month: label })}</p>
       ) : (
         <>
           <div className={v.scroll}>
-          <div className={s.grid} role="table" aria-label={month}
+          <div className={s.grid} role="table" aria-label={label}
             style={{ gridTemplateColumns:
               `minmax(160px, 220px) repeat(${days.length}, minmax(0, 1fr))` }}>
             <div role="row" className={s.gridRow}>
@@ -107,8 +129,8 @@ export function TeamCalendar() {
               </span>
               {days.map((d) => (
                 <span key={d} role="columnheader" className={s.dayHead}
-                  data-weekend={weekend(d)} data-today={d === today}
-                  title={data.people.holidayOn(d) ?? undefined}>
+                  data-weekend={rest(d)} data-today={d === today}
+                  title={holiday(d) ?? undefined}>
                   {Number(d.slice(8))}
                 </span>
               ))}
@@ -128,14 +150,15 @@ export function TeamCalendar() {
                   {days.map((d) => {
                     const r = mine.find((x) => x.startDate <= d &&
                       d <= x.endDate);
-                    const on = r !== undefined && !weekend(d);
+                    const on = r !== undefined && !rest(d);
                     return (
                       <span key={d} role="cell" className={s.cell}
-                        data-weekend={weekend(d)} data-today={d === today}
+                        data-weekend={rest(d)} data-today={d === today}
                         data-on={on ? r.state : undefined}
-                        data-start={on && (r.startDate === d ||
-                          weekend(prev(d)) || d.endsWith("-01"))}
-                        data-end={on && (r.endDate === d || weekend(next(d)))}>
+                        data-start={on && (r.startDate === d || d === first ||
+                          rest(addDays(d, -1)))}
+                        data-end={on && (r.endDate === d ||
+                          rest(addDays(d, 1)))}>
                         {on && <span className="visually-hidden">
                           {t(r.state === "booked" ? "timeoff.legendBooked"
                             : "timeoff.legendWaiting")}</span>}
@@ -148,20 +171,29 @@ export function TeamCalendar() {
           </div>
           </div>
           <ul className={s.offList}>
-            {rows.map((r) => (
-              <li key={r.id} className={s.offItem}>
-                <span className={s.offName}>
-                  {data.people.person(r.employeeId)?.name[lang]}
-                </span>
-                <span className={s.offWhen}>
-                  {t(TYPE[r.leaveTypeId])} · {rangeText(r.startDate,
-                    r.endDate, lang)} · {daysText(r.halves, t, lang)}
-                </span>
-                <StatusChip tone={r.state === "booked" ? "positive"
-                  : "attention"}>
-                  {t(r.state === "booked" ? "timeoff.legendBooked"
-                    : "timeoff.legendWaiting")}
-                </StatusChip>
+            {weeks.map((w) => (
+              <li key={w.weekStart} className={s.weekGroup}>
+                <p className={s.weekHead}>
+                  {rangeText(w.weekStart, addDays(w.weekStart, 6), lang)}
+                </p>
+                <ul className={s.weekItems}>
+                  {w.rows.map((r) => (
+                    <li key={r.id} className={s.offItem}>
+                      <span className={s.offName}>
+                        {data.people.person(r.employeeId)?.name[lang]}
+                      </span>
+                      <span className={s.offWhen}>
+                        {t(TYPE[r.leaveTypeId])} · {rangeText(r.startDate,
+                          r.endDate, lang)} · {daysText(r.halves, t, lang)}
+                      </span>
+                      <StatusChip tone={r.state === "booked" ? "positive"
+                        : "attention"}>
+                        {t(r.state === "booked" ? "timeoff.legendBooked"
+                          : "timeoff.legendWaiting")}
+                      </StatusChip>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -178,14 +210,4 @@ export function TeamCalendar() {
       <MonthMeetings days={days} visible={ids} />
     </Card>
   );
-}
-
-function prev(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return new Date(d.getTime() - 86400000).toISOString().slice(0, 10);
-}
-
-function next(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return new Date(d.getTime() + 86400000).toISOString().slice(0, 10);
 }

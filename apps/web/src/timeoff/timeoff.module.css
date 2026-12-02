@@ -683,6 +683,23 @@
   font-size: var(--text-md);
 }
 
+.weekGroup {
+  list-style: none;
+}
+
+.weekHead {
+  margin: 0;
+  padding-block: var(--space-3) var(--space-1);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.weekItems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .offItem > :last-child {
   grid-column: 2;
   grid-row: 1;
