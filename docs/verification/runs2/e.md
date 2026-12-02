@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard "switched" not yet run (sweeps done)
+STATUS: COMPLETE
 
 # Runner e: browser test report (run 2)
 
@@ -19,7 +19,12 @@ STATUS: INCOMPLETE: shard "switched" not yet run (sweeps done)
 
 ### switched (limit 30 min; command limit 45 min)
 
-- Pending
+- Exit code: 0
+- Counts: passed 48, failed 0, skipped 0, did not run 0 (desktop 24, phone 24)
+- Duration: 97 s (script reports 1.6 min of test time)
+- Log: /tmp/switched.log
+- Failed tests: none
+- Specs: b8-switches, directory-sync, esign-provider, notice-channels
 
 ## Notes
 
