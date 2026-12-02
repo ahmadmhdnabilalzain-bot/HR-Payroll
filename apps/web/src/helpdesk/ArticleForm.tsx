@@ -9,6 +9,7 @@ import { pad } from "./util";
 import type { WordKey } from "./words";
 import { articleOf } from "./world";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 
 /** New and edit form for a help article. Managers only. */
 export function ArticleForm(p: { desk: Desk; id?: string }) {
@@ -76,10 +77,11 @@ export function ArticleForm(p: { desk: Desk; id?: string }) {
             {AUDIENCES.map((a) => <option key={a} value={a}>
               {say(`kb.aud.${a}` as WordKey)}</option>)}
           </select></Field>
-        {tried && errors.length > 0 ? <div className={s.panel}
+        {tried && errors.length > 0 ? <Card pad="none" container>
+          <div className={s.panel}
           role="alert"><strong>{say("kb.err.head")}</strong>
           <ul className={s.steps}>{errors.map((e) => <li key={e}>{e}</li>)}
-          </ul></div> : null}
+          </ul></div></Card> : null}
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => save(false)}>{say("kb.save.draft")}</button>
@@ -89,10 +91,11 @@ export function ArticleForm(p: { desk: Desk; id?: string }) {
             href={deskHref("articles")}>{say("kb.cancel")}</a>
         </div>
       </form>
-      {saved === null ? null : <p role="status" className={s.panel}>
+      {saved === null ? null : <Card pad="none" container>
+        <p role="status" className={s.panel}>
         {say(saved.pub ? "kb.saved.published" : "kb.saved.draft")}{" "}
         <a className={s.rowLink} href={deskHref("articles", saved.id)}>
-          {say("kb.open")}</a></p>}
+          {say("kb.open")}</a></p></Card>}
     </Page>
   );
 }

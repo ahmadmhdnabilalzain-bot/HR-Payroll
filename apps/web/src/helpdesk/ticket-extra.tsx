@@ -7,6 +7,7 @@ import { suggestArticles } from "./rules";
 import { routedExplain, suggestExplain } from "./ticket-explain";
 import type { Desk } from "./useDesk";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 import x from "./tickets.module.css";
 
 /** Help articles that share words with the text, each with its why. */
@@ -16,7 +17,8 @@ export function Suggested(p: { desk: Desk; subject: string; body: string;
   const list = suggestArticles(p.subject, p.body, desk.w.articles, p.kind);
   if (list.length === 0 && p.title !== true) return null;
   return (
-    <section className={s.panel} aria-label={desk.say("tk.sg.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={desk.say("tk.sg.title")}>
       <h2 className={x.sub}>{desk.say("tk.sg.title")}</h2>
       {list.length === 0 ? <p className={s.muted}>{desk.say("tk.sg.none")}</p>
         : <ul className={s.list}>
@@ -29,7 +31,7 @@ export function Suggested(p: { desk: Desk; subject: string; body: string;
                 <span>{desk.say("tk.sg.why")}</span></Explainable>
             </li>))}
         </ul>}
-    </section>
+    </section></Card>
   );
 }
 
@@ -57,11 +59,12 @@ export function SurveyBox(p: { desk: Desk; t: Ticket; own: boolean }) {
   const may = own ? t.employeeId === desk.me && desk.access !== "read"
     : desk.canWork;
   if (sv.score !== null) return (
-    <section className={s.panel} aria-label={say("tk.sv.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={say("tk.sv.title")}>
       <h2 className={x.sub}>{say("tk.sv.title")}</h2>
       <p>{say("tk.sv.score", { n: sv.score })}</p>
       {sv.comment === "" ? null : <p className={s.muted}>{sv.comment}</p>}
-    </section>);
+    </section></Card>);
   if (!may) return null;
   const head = say(own ? "tk.sv.mine.title" : "tk.sv.rec.title");
   const go = (): void => {
@@ -71,7 +74,7 @@ export function SurveyBox(p: { desk: Desk; t: Ticket; own: boolean }) {
       by: desk.me, at: desk.now });
   };
   return (
-    <section className={s.panel} aria-label={head}>
+    <Card pad="none" container><section className={s.panel} aria-label={head}>
       <h2 className={x.sub}>{head}</h2>
       <p className={s.muted}>{say("tk.sv.ask")}</p>
       <div className={x.score} role="group" aria-label={say("tk.sv.ask")}>
@@ -87,6 +90,6 @@ export function SurveyBox(p: { desk: Desk; t: Ticket; own: boolean }) {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={go}>{say("tk.sv.go")}</button>
       </div>
-    </section>
+    </section></Card>
   );
 }

@@ -152,12 +152,14 @@ export function MyPage(p: { desk: Desk; id: string }) {
             data-kind={m.kind === "system" ? "system" : m.kind}>
             {m.kind === "system" ? <>{lineOf(desk, m)}{" "}
               <span className={s.when}>{desk.at(m.at)}</span></> : <>
+              <Card pad="none" informational className={s.bubble}>
               <strong>{say(m.kind === "reply" ? "my.msg.reply"
                 : "my.msg.mine")}</strong>
               <span className={s.when}>{m.kind === "reply"
                 ? desk.who(m.by) : desk.who(t.employeeId)} · {desk.at(m.at)}
               </span>
-              <span>{m.text}</span></>}
+              <span>{m.text}</span>
+              </Card></>}
           </li>))}
       </ol>
       {t.status === "closed" || desk.access === "read" ? null

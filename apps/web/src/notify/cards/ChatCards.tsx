@@ -35,7 +35,8 @@ function Mock(p: { tool: Tool; d: PendingDecision | null }) {
   const t = useT();
   const x = cardText(p.d, lang);
   return (
-    <div className={s.mock} data-tool={p.tool} data-testid="card-mock"
+    <Card pad="none" informational>
+      <div className={s.mock} data-tool={p.tool} data-testid="card-mock"
       role="group" aria-label={t("mockLabel", { tool:
         t(p.tool) })}>
       <p className={s.mockHead}>{x.header}</p>
@@ -49,7 +50,7 @@ function Mock(p: { tool: Tool; d: PendingDecision | null }) {
         <span className={s.mockBtn}>{x.decline}</span>
       </div>
       <p className={s.mockFoot}>{x.footer}</p>
-    </div>
+    </div></Card>
   );
 }
 

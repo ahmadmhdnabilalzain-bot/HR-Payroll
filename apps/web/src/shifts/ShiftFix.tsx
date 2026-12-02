@@ -8,6 +8,7 @@ import { buildView, scopeOf } from "./model";
 import { OpenCard, SwapCard } from "./OpenShifts";
 import { doer, editOps, Ids, rosterAudit } from "./ops";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 import { SuggestList } from "./Suggestions";
 
 /**
@@ -32,15 +33,18 @@ export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
   if (p.item === "shift-claim") {
     const o = v.opens.find((x) => x.id === p.id);
     return o === undefined ? null
-      : <ul className={s.list}><OpenCard o={o} scope={scope} /></ul>;
+      : <Card pad="none" container>
+        <ul className={s.list}><OpenCard o={o} scope={scope} /></ul></Card>;
   }
   if (p.item === "shift-swap") {
     const ch = v.changes.find((x) => x.id === p.id);
-    if (ch !== undefined) return <ul className={s.list}>
-      <ChangeCard c={ch} scope={scope} /></ul>;
+    if (ch !== undefined) return <Card pad="none" container>
+      <ul className={s.list}>
+      <ChangeCard c={ch} scope={scope} /></ul></Card>;
     const w = v.swaps.find((x) => x.id === p.id);
     return w === undefined ? null
-      : <ul className={s.list}><SwapCard w={w} scope={scope} /></ul>;
+      : <Card pad="none" container>
+        <ul className={s.list}><SwapCard w={w} scope={scope} /></ul></Card>;
   }
   const w = v.warnings.find((x) => x.id === p.id);
   if (w === undefined) return null;

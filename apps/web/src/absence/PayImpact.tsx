@@ -10,6 +10,7 @@ import { payImpact, type ImpactRow, type PayImpact, type Reason,
   type ReasonCode } from "./impact";
 import { loadAbsenceFx } from "./load";
 import s from "./absence.module.css";
+import { Card } from "../ui/kit";
 
 /** The notice, for the pay run before release (24bb). Suspends while
  * the engine chunk loads. HR and the General manager only: the pay
@@ -115,7 +116,7 @@ export function DecideFirst(p: { impact: PayImpact }) {
   const open = p.impact.decideFirst;
   if (open.length === 0) return null;
   return (
-    <div className={s.decide} role="status">
+    <Card pad="none" informational><div className={s.decide} role="status">
       <strong>{t("absence.decideFirst", { n: open.length })}</strong>
       <ul>
         {open.map((u) => (
@@ -124,7 +125,7 @@ export function DecideFirst(p: { impact: PayImpact }) {
               {data.people.person(u.employeeId)?.name.en}</a>
           </li>))}
       </ul>
-    </div>
+    </div></Card>
   );
 }
 

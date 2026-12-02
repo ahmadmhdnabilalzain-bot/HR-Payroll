@@ -15,6 +15,7 @@ import { extraExplanation } from "./explain";
 import { buildView } from "./model";
 import { doer, editOps, Ids, rosterAudit, shiftWord } from "./ops";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 /** What a placement does: new warnings, extra pay, new gaps. */
 export function PlacementNotes(p: { d: DemoData; pl: Placement;
@@ -94,7 +95,7 @@ export function SuggestList(p: { gap: Gap; mayAct: boolean }) {
     "Open shift made. People who can take it can claim it.");
   };
   return (
-    <div className={s.panel}>
+    <Card pad="none" container><div className={s.panel}>
       {options.length === 0 ? <p>{t("swShifts.sgNoOne")}</p> : (
         <ul className={s.list}>
           {options.map((o) => (
@@ -140,6 +141,6 @@ export function SuggestList(p: { gap: Gap; mayAct: boolean }) {
           </ul>
         </details>
       )}
-    </div>
+    </div></Card>
   );
 }

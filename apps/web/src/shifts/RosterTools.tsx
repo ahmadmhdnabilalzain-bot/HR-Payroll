@@ -11,6 +11,7 @@ import { autoPlanFor, buildView, cellFor, type ShiftsView } from "./model";
 import { doer, editOps, Ids, rosterAudit, shiftWord } from "./ops";
 import { PlacementNotes } from "./Suggestions";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 /** A cell's editor: pick a shift, see what it does, then put it. */
 export function EditCell(p: { id: string; date: string; branchId: string;
@@ -41,7 +42,7 @@ export function EditCell(p: { id: string; date: string; branchId: string;
     p.onClose();
   };
   return (
-    <div className={s.panel} role="group"
+    <Card pad="none" container><div className={s.panel} role="group"
       aria-label={t("swShifts.rtChangeAria")}>
       <div className={s.form}>
         <label className={s.field}>
@@ -61,7 +62,7 @@ export function EditCell(p: { id: string; date: string; branchId: string;
           onClick={p.onClose}>{t("swShifts.rtCancel")}</button>
       </div>
       {pl !== null && <PlacementNotes d={d} pl={pl} who={person.name} />}
-    </div>
+    </div></Card>
   );
 }
 
@@ -87,7 +88,8 @@ export function AutoPanel(p: { v: ShiftsView; branchId: string;
     p.onClose();
   };
   return (
-    <div className={s.panel} aria-label={t("swShifts.rtAutoAria")}>
+    <Card pad="none" container>
+      <div className={s.panel} aria-label={t("swShifts.rtAutoAria")}>
       <h2 className={s.h2}>{t("swShifts.rtAutoHead")}</h2>
       <p className={s.muted}>{t("swShifts.rtAutoHelp")}</p>
       {plan.steps.length === 0 ? <p>{t("swShifts.rtNoGap")}</p> : (
@@ -119,6 +121,6 @@ export function AutoPanel(p: { v: ShiftsView; branchId: string;
         <span className={s.muted}>{t("swShifts.rtExtraAdds")} <Money
           value={plan.cost} size="sm" /></span>
       </div>
-    </div>
+    </div></Card>
   );
 }

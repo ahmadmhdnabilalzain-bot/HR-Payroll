@@ -10,6 +10,7 @@ import { agoText, metricLine, pctText } from "./fmt";
 import type { Kr, Obj } from "./model";
 import type { KrStatus } from "./risk";
 import s from "./okr.module.css";
+import { Card } from "../ui/kit";
 
 export const WORD: Record<KrStatus, string> = { done: "Done",
   "on-track": "On track", "at-risk": "At risk", short: "Finished short" };
@@ -160,7 +161,7 @@ export function ObjectiveCard(p: { o: Obj; kids?: ReactNode;
   const name = useName();
   const o = p.o;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="none" container className={s.card}>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>
           <a href={objHref(o.id)}>{o.title}</a></h3>
@@ -183,6 +184,6 @@ export function ObjectiveCard(p: { o: Obj; kids?: ReactNode;
           {o.krs.map((k) => <KrRow key={k.id} k={k} />)}
         </ul>)}
       {p.kids}
-    </li>
+    </Card>
   );
 }

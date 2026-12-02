@@ -11,6 +11,7 @@ import { cycleProblem } from "./rotation";
 import { saveTplOps, tplAudit } from "./rotation-ops";
 import { templatesOf, type TplView } from "./rotation-templates";
 import s from "./shifts.module.css";
+import { Card as KitCard } from "../ui/kit";
 
 const PROBLEM = { short: "rot.pShort", long: "rot.pLong",
   "no-shift": "rot.pNoShift", "no-off": "rot.pNoOff",
@@ -97,7 +98,8 @@ function Editor(p: { seed: { name: string; note: string; days:
             onChange={(e) => resize(Math.min(28, Math.max(2,
               Number(e.target.value) || 2)))} /></label>
       </div>
-      <ul className={s.list} aria-label={t("rot.fDays")}>
+      <KitCard pad="none" container>
+        <ul className={s.list} aria-label={t("rot.fDays")}>
         {days.map((c, i) => (
           <li key={String(i)} className={s.row}>
             <label className={s.field}><span>{t("rot.dayN", { n: i + 1 })}
@@ -109,7 +111,7 @@ function Editor(p: { seed: { name: string; note: string; days:
                   {y.label}</option>)}</select></label>
           </li>
         ))}
-      </ul>
+      </ul></KitCard>
       {bad !== null && <p className={s.muted} role="status">{bad}</p>}
       <button type="button" className={`${b.btn} ${b.primary}`}
         disabled={bad !== null} onClick={save}>{t("rot.save")}</button>
@@ -136,11 +138,11 @@ export function RotationTemplates(p: { may: boolean }) {
     <section className={s.section} aria-labelledby="rtl-h">
       <h2 className={s.h2} id="rtl-h">{t("rot.libTitle")}</h2>
       <p className={s.muted}>{t("rot.libLede")}</p>
-      <ul className={s.list}>
+      <KitCard pad="none" container><ul className={s.list}>
         {tpls.map((x) => <Card key={x.id} x={x} may={p.may} onClone={clone}
           onRemove={(y) => act([{ k: "pull", f: "tpls", id: y.id }],
             tplAudit(t, "removed", y.name, y.id), t("rot.toastRemoved"))} />)}
-      </ul>
+      </ul></KitCard>
       <Editor key={n} seed={seed} may={p.may} onDone={() => {
         setSeed(blank);
         setN(n + 1);

@@ -19,6 +19,7 @@ import { planRotation, type Plan } from "./rotation-plan";
 import { templatesOf } from "./rotation-templates";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 const SKIP = { leave: "rot.skipLeave", away: "rot.skipAway",
   holiday: "rot.skipHoliday" } as const;
@@ -194,14 +195,15 @@ export function RotationPlan(p: { where: Where; scope: Scope }) {
         </div>
       ) : <p className={s.muted}>{t("rot.hrOnly")}</p>}
       {(state.shifts.rotRuns ?? []).length > 0 && (
-        <ul className={s.list} aria-label={t("rot.runsTitle")}>
+        <Card pad="none" container>
+          <ul className={s.list} aria-label={t("rot.runsTitle")}>
           {(state.shifts.rotRuns ?? []).slice(0, 5).map((r) => (
             <li key={r.id} className={s.item}>{t("rot.runLine", {
               name: tpls.find((x) => x.id === r.templateId)?.name ??
                 r.templateId, branch: d.shifts.branch(r.branchId).name,
               n: r.people.length, from: d.shifts.lib.dayWord(r.from),
               days: r.days })}</li>))}
-        </ul>
+        </ul></Card>
       )}
     </section>
   );
