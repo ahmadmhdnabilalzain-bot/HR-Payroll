@@ -42,7 +42,14 @@ test("off by default: rows exist, pages are not on, nothing is found",
     // The base connectors page is what Setup shows while it is off.
     await expect(page.getByText("Named connectors", { exact: true }))
       .toHaveCount(1);
-    await expect(page.getByText("Demo connector")).toHaveCount(0);
+    // Scoped to the accounting connectors' own Setup rows. The rows for
+    // Directory sync, Chat and messaging notices and the feature switches
+    // name their own demo connectors; they stay listed while off, because
+    // each one holds its switch.
+    const accounting = page.getByRole("listitem").filter({ hasText:
+      /^(Accounting connectors|Named connectors)/ });
+    await expect(accounting).toHaveCount(2);
+    await expect(accounting.getByText("Demo connector")).toHaveCount(0);
     await expect(page.getByText("Destinations", { exact: true }))
       .toHaveCount(0);
     await expect(page.getByText("Outgoing invoices", { exact: true }))

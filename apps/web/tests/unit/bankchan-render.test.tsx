@@ -138,11 +138,11 @@ describe("the Bank channel page", () => {
     expect(findMoney(container.textContent ?? "")).toEqual([]);
   });
 
-  it("gives IT the not-available page and no figure", async () => {
+  it("gives IT the standard seat refusal and no figure", async () => {
     const { container } = show(<BankChannelView rest={["supplier",
       "batch-s2"]} />, { role: "it" }, [sent]);
     await screen.findByRole("heading", { level: 1,
-      name: "Not available" });
+      name: "This page is for HR" });
     expect(findMoney(container.textContent ?? "")).toEqual([]);
     expect(container.textContent).not.toContain("PB-0002");
   });

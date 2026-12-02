@@ -50,6 +50,9 @@ async function pressAndCheck(page: Page, what: string, x: Locator)
   : Promise<string[]> {
   const href = await x.getAttribute("href");
   await x.scrollIntoViewIfNeeded();
+  // Wait until the row has stopped moving (the sheet slides in): the
+  // real click below goes to fixed coordinates and must not miss.
+  await x.click({ trial: true });
   const box = await x.boundingBox();
   if (href === null || box === null) return [`${what}: no link`];
   if (FRONT.test(href)) return [`${what}: ${href} is a front page`];

@@ -19,9 +19,6 @@ export const EN = {
     "institution is contacted. The result lines come from the demo's " +
     "own rule. A real channel is connected when the client's own " +
     "institution and its file template are known.",
-  "na.title": "Not available",
-  "na.body": "The bank channel is for HR and the General Manager. Your " +
-    "seat does not open it.",
   "tab.label": "Bank channel pages",
   "tab.salary": "Salary file", "tab.supplier": "Supplier batches",
   "tab.layouts": "File layouts",
@@ -162,9 +159,6 @@ export const AR: Record<WordKey, string> = {
   badgeSub: "هذا عرض تجريبي: لا يُرسل شيء إلى أحد ولا يُتصل بأي جهة. " +
     "أسطر النتيجة من قاعدة العرض نفسه. تُربط قناة حقيقية عندما تُعرف " +
     "جهة العميل ونموذج ملفها.",
-  "na.title": "غير متاح",
-  "na.body": "قناة الدفع البنكية لقسم الموارد البشرية والمدير العام. " +
-    "مقعدك لا يفتحها.",
   "tab.label": "صفحات قناة الدفع البنكية",
   "tab.salary": "ملف الرواتب", "tab.supplier": "دفعات الموردين",
   "tab.layouts": "تنسيقات الملفات",

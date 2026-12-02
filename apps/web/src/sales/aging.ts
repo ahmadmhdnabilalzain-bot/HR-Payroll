@@ -1,5 +1,5 @@
 import { daysBetween, isValidIsoDate } from "@payroll/engine";
-import type { Fils, InvoiceView, World } from "./model";
+import type { Fils, InvoiceView, Receipt, World } from "./model";
 
 /**
  * Aged receivables and customer statements, as at a date (the demo's
@@ -18,12 +18,15 @@ export function bucketOf(daysPast: number): Bucket {
   return "over90";
 }
 
-/** What was received against an invoice by a date. */
+/** What was received against an invoice by a date, less what a reversal
+ * took back by then (a reversal is dated on its own day). */
 export function receivedBy(w: World, invoiceId: string, asOf: string)
   : Fils {
-  return w.receipts.filter((r) => r.date <= asOf).reduce((a, r) => a +
-    r.allocs.filter((x) => x.invoiceId === invoiceId)
-      .reduce((n, x) => n + x.amount, 0), 0);
+  const paid = (r: Receipt): Fils => r.allocs
+    .filter((x) => x.invoiceId === invoiceId)
+    .reduce((n, x) => n + x.amount, 0);
+  return w.receipts.reduce((a, r) => a + (r.date <= asOf ? paid(r) : 0) -
+    (r.reversal !== null && r.reversal.date <= asOf ? paid(r) : 0), 0);
 }
 
 export interface AgedItem {
@@ -78,7 +81,7 @@ export function agedTotals(rows: readonly AgedRow[])
   return { by, total: rows.reduce((a, r) => a + r.total, 0) };
 }
 
-export type StmtKind = "invoice" | "credit" | "receipt";
+export type StmtKind = "invoice" | "credit" | "receipt" | "reversal";
 
 export interface StmtRow {
   date: string;
@@ -111,8 +114,13 @@ export function statementOf(w: World, customerId: string, asOf: string)
   for (const r of w.receipts.filter((x) => x.date <= asOf)) {
     const n = r.allocs.filter((x) => ids.has(x.invoiceId))
       .reduce((a, x) => a + x.amount, 0);
-    if (n > 0) raw.push({ date: r.date, kind: "receipt", doc: r.ref,
-      id: r.id, charged: 0, received: n });
+    if (n === 0) continue;
+    raw.push({ date: r.date, kind: "receipt", doc: r.ref, id: r.id,
+      charged: 0, received: n });
+    if (r.reversal !== null && r.reversal.date <= asOf) {
+      raw.push({ date: r.reversal.date, kind: "reversal", doc: r.ref,
+        id: r.id, charged: n, received: 0 });
+    }
   }
   raw.sort((a, b) => a.date.localeCompare(b.date));
   let balance = 0;

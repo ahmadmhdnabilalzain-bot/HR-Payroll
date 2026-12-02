@@ -26,16 +26,23 @@ export const dueOf = (i: Pick<Invoice, "date" | "terms">): string =>
 function viewOf(i: Invoice, s: SalesState, receipts: readonly Receipt[])
   : InvoiceView {
   const v = s.voids[i.id] ?? SEED_VOIDS[i.id] ?? null;
+  // Only a signed-off credit note (or a set-aside draft) is a void; one
+  // still waiting, or declined, leaves the invoice as it is.
+  const posted = v !== null && v.state === "done" ? v : null;
+  const pending = v !== null && v.state !== "done" && i.state === "issued"
+    ? v : null;
   const total = totalsOf(i.lines, i.date).total;
-  const received = receipts.reduce((a, r) => a + r.allocs
-    .filter((x) => x.invoiceId === i.id)
-    .reduce((n, x) => n + x.amount, 0), 0);
-  const shown: Shown = v !== null ? "void" : i.state !== "issued"
-    ? i.state : received >= total && total > 0 ? "paid"
-      : received > 0 ? "part-paid" : "issued";
-  return { ...i, void: v, shown, dueDate: dueOf(i), total, received,
-    owed: v !== null || i.state !== "issued" ? 0
-      : Math.max(0, total - received) };
+  // A reversed receipt no longer pays anything: the invoice owes it again.
+  const received = receipts.filter((r) => r.reversal === null)
+    .reduce((a, r) => a + r.allocs.filter((x) => x.invoiceId === i.id)
+      .reduce((n, x) => n + x.amount, 0), 0);
+  const shown: Shown = posted !== null ? "void" : i.state !== "issued"
+    ? i.state : pending?.state === "waiting" ? "cn-waiting"
+      : received >= total && total > 0 ? "paid"
+        : received > 0 ? "part-paid" : "issued";
+  return { ...i, void: posted, pendingVoid: pending, shown, dueDate:
+    dueOf(i), total, received, owed: posted !== null || i.state !== "issued"
+      ? 0 : Math.max(0, total - received) };
 }
 
 /**
@@ -68,9 +75,11 @@ export const receiptOf = (w: World, id: string): Receipt | undefined =>
 export const receiptTotal = (r: Pick<Receipt, "allocs">): number =>
   r.allocs.reduce((a, x) => a + x.amount, 0);
 
-/** Issued invoices of a customer with something still owed. */
+/** Issued invoices of a customer with something still owed. One with a
+ * credit note waiting for sign-off takes nothing until it is decided. */
 export const openOf = (w: World, customerId: string): InvoiceView[] =>
-  w.invoices.filter((i) => i.customerId === customerId && i.owed > 0);
+  w.invoices.filter((i) => i.customerId === customerId && i.owed > 0 &&
+    i.pendingVoid?.state !== "waiting");
 
 /**
  * The other invoices this one may repeat: the same customer, the same
