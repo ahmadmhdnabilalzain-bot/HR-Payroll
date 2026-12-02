@@ -1,8 +1,8 @@
-STATUS: NOT DONE: e2e checks and the targeted unit run still to be confirmed (see exit codes below)
+STATUS: NOT DONE: two e2e failures on pages I did not change are not yet shown to pre-date this branch (no base run); the full unit suite did not finish
 
 # Walk fixes 8 (employee small fixes), branch claude/walkfix-8-employee-small
 
-Commits: c1fb362 (A and B), 1fd8190 (C), e8738a3 (D), plus the report commit.
+Commits: c1fb362 (A and B, one commit: both live in one sheet), 1fd8190 (C), e8738a3 (D), a registry expectation commit (kernel.expect.ts for req-withdraw), plus the report commits. Push: origin/claude/walkfix-8-employee-small at the final commit (git ls-remote matches HEAD). The push printed a 'repository moved' notice from the remote; the branch update itself was accepted.
 
 ## A. Change of details: one waiting request per item
 
@@ -70,3 +70,17 @@ Tests: `tests/unit/walkfix8-expenses.test.tsx`: "New claim comes before the rece
 - Change sheet (not on default walk): removed "For a dependant: the name and the relationship."; added the hint and item strings above.
 
 ## Checks (exit codes)
+
+- `pnpm -r typecheck > /tmp/tc.log 2>&1` exit=0 (run after the final code change to the web package; re-checked after the registry commit: web typecheck exit=0).
+- `rm -rf apps/web/e2e-progress; pnpm lines` exit=0 (line length ok, max 80).
+- Full `tests/unit` (vitest, 613 files): the background run died before its summary (no exit line; no vitest process left). Not a pass. Not re-run in full.
+- Targeted unit files (254 files touched by name: requests, inbox, notices, expenses, audit, registry, i18n, docread, the three walkfix8 files), foreground: 3437 passed, 1 skipped, 2 failed in kernel-registry.test.ts (req-withdraw not declared). Fixed by `src/people/requests/kernel.expect.ts`; kernel-registry.test.ts then exit=0 (21/21). arabic-parity.test.ts failed on the Latin letters in the Arabic mobile hint; fixed (digits only); exit=0 (5/5).
+- e2e (preview on E2E_PORT=4290, `E2E_BASE_URL=http://localhost:4290`, one run at a time, --trace off):
+  - desktop, scenario-journeys + sweep-people + workflow-builder + red-flags: exit=0, 24 passed (includes J5 change of details, and the expense claim tests).
+  - desktop, docread + no-dead-bell + no-dead-clicks: no-dead-bell passed alone (9.1s; it timed out at 3 min inside the full run). docread's employee receipt test ran in the first desktop pass and passed (2.8s).
+  - desktop, no-dead-clicks payelements group: FAILS (8 failures in the hr/gm/najma/mirsal/elnilein variants): "#/payelements | tile | The next pay run The switch is off..." dead-click. Not on a page I changed; not yet run on the base commit.
+  - phone, scenario-journeys J5 passed; sweep-people expenses (3 tests) and axe My expenses passed; docread and workflow-builder were skipped on phone by their own tests; phone-no-sideways passed.
+  - phone, sweep-people 'cover: a manager asks, HR agrees' FAILS (locator 'To sign off' button not found, 30s timeout). Not a page I changed; not yet run on the base commit.
+- The e2e golden shards were not run and the golden files are untouched.
+
+Open items: (1) show the two e2e failures also fail on the base commit c85585e or fix them; (2) a full unit run; (3) Arabic for the 'withdrawn' word (words.ts is English-only); (4) the receipt entry inside the claim sheet was not built.
