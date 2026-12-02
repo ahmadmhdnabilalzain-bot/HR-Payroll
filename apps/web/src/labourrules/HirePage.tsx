@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { LABOUR_NOT_COMPUTED, isValidIsoDate } from "@payroll/engine";
 import b from "../ui/button.module.css";
+import h from "../people/hiring/hiring.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { BookControl, Guard, NotComputed, SubNav, Why } from "./Bits";
@@ -43,12 +45,12 @@ function Entry(p: { r: HireRow }) {
     ? r.entryOn : "");
   const [bad, setBad] = useState(false);
   return (
-    <div className={s.line} data-entry={r.entrySource}>
+    <div className={s.entry} data-entry={r.entrySource}>
       <p className={s.line}>{r.entrySource === "joining"
         ? say("entryStandIn", { date: o.day(r.entryOn) })
         : say("entryEntered", { date: o.day(r.entryOn) })}</p>
-      <label className={s.line}>
-        <span>{say("entryLabel")}</span>{" "}
+      <label className={h.field}>
+        <span>{say("entryLabel")}</span>
         <input type="date" value={val} disabled={!o.may}
           onChange={(e) => setVal(e.target.value)} />
       </label>
@@ -74,7 +76,7 @@ function Entry(p: { r: HireRow }) {
   );
 }
 
-function Card(p: { r: HireRow }) {
+function ReminderCard(p: { r: HireRow }) {
   const o = useLr();
   const { say, today } = o;
   const { r } = p;
@@ -84,30 +86,30 @@ function Card(p: { r: HireRow }) {
       "joining" ? say("entryStandIn", { date: o.day(r.entryOn) })
       : say("entryEntered", { date: o.day(r.entryOn) })] : [])];
   return (
-    <li className={s.card} data-reminder={r.kind}>
-      <div className={s.cardHead}>
-        <h2 className={s.name}>{r.name}</h2>
-        <span className={s.tag}>{what}</span>
+    <Card as="li" pad="md">
+      <div data-reminder={r.kind}>
+        <SectionHeader title={r.name} sub={
+          <StatusChip tone="neutral" quiet>{what}</StatusChip>} />
+        <p className={s.line}>{say("colDate")}: <strong>{o.day(r.date)}
+        </strong>{" "}<span className={s.muted}>
+          {r.date < today ? say("datePassed") : say("dateAhead")}</span></p>
+        <p className={s.line}>{sentence(o, r)}</p>
+        {r.kind === "work-permit-application" && <Entry r={r} />}
+        <p className={s.line}>{say("reminderLabel")}.{" "}
+          {say("srcLabel")}: <a href={r.sourceUrl} target="_blank"
+            rel="noreferrer">{say("openSource")}</a></p>
+        <div className={s.actions}>
+          <BookControl taskId={r.taskId} label={`${what}, ${r.name}`}
+            onBook={() => o.book({ kind: "hire-book", ref: r.ref,
+              title: say("taskHireTitle", { what, name: r.name }),
+              note: say("taskHireNote", { date: o.day(r.date),
+                what: sentence(o, r), source: r.sourceUrl }), due: r.date },
+            "booked")} />
+          <Why label={`${what}, ${r.name}`} title={say("exHireTitle")}
+            lines={lines} trace={r.trace} />
+        </div>
       </div>
-      <p className={s.line}>{say("colDate")}: <strong>{o.day(r.date)}
-      </strong>{" "}<span className={s.muted}>
-        {r.date < today ? say("datePassed") : say("dateAhead")}</span></p>
-      <p className={s.line}>{sentence(o, r)}</p>
-      {r.kind === "work-permit-application" && <Entry r={r} />}
-      <p className={s.line}>{say("reminderLabel")}.{" "}
-        {say("srcLabel")}: <a href={r.sourceUrl} target="_blank"
-          rel="noreferrer">{say("openSource")}</a></p>
-      <div className={s.actions}>
-        <BookControl taskId={r.taskId} label={`${what}, ${r.name}`}
-          onBook={() => o.book({ kind: "hire-book", ref: r.ref,
-            title: say("taskHireTitle", { what, name: r.name }),
-            note: say("taskHireNote", { date: o.day(r.date),
-              what: sentence(o, r), source: r.sourceUrl }), due: r.date },
-          "booked")} />
-        <Why label={`${what}, ${r.name}`} title={say("exHireTitle")}
-          lines={lines} trace={r.trace} />
-      </div>
-    </li>
+    </Card>
   );
 }
 
@@ -124,18 +126,18 @@ export function HirePage() {
         {rows.length === 0 ? <p className={s.line}>{say("hireNone")}</p> : (
           <ul className={s.list} aria-label={say("hireListLabel")}
             data-hire-list="">
-            {rows.map((r) => <Card key={r.ref} r={r} />)}
+            {rows.map((r) => <ReminderCard key={r.ref} r={r} />)}
           </ul>)}
-        <section className={s.block} aria-labelledby="lr-nc">
-          <h2 id="lr-nc" className={s.name}>{say("ncTitle")}</h2>
+        <Card as="section" informational labelledBy="lr-nc" pad="md">
+          <SectionHeader id="lr-nc" title={say("ncTitle")} />
           <p className={s.line}>{say("ncLede")}</p>
           <ul className={s.list} data-not-computed-list="">
             {HIRE_NOT_COMPUTED.map((k) => (
-              <li key={k} className={s.card} data-static="">
+              <Card as="li" key={k} variant="flat" informational pad="sm">
                 <NotComputed lead={labelOf(o, k)} why={reasonOf(o, k)} />
-              </li>))}
+              </Card>))}
           </ul>
-        </section>
+        </Card>
       </div>
     </Guard>
   );

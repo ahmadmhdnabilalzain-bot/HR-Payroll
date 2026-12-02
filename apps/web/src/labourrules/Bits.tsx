@@ -3,6 +3,7 @@ import type { RuleStatus, TraceLine } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { SectionHeader, StatusChip } from "../ui/kit";
 import { Drawer } from "../ui/Drawer";
 import { rulesUsed, type RuleRow } from "./model";
 import { useLr } from "./use";
@@ -26,7 +27,7 @@ export function RulesTable(p: { trace: readonly TraceLine[] }) {
   if (rows.length === 0) return <p className={s.line}>{o.say("exNoRules")}</p>;
   return (
     <section aria-label={o.say("exRules")}>
-      <h3 className={s.name}>{o.say("exRules")}</h3>
+      <SectionHeader level={3} title={o.say("exRules")} />
       <ul className={s.rules} data-rules="">
         {rows.map((r) => (
           <li key={r.key} className={s.rule} data-rule={r.key}>
@@ -113,7 +114,7 @@ export function BookControl(p: { taskId: string | null; label: string;
   if (p.taskId !== null) {
     return (
       <p className={s.actions} data-booked="">
-        <span className={s.tag}>{o.say("bookedTask")}</span>
+        <StatusChip tone="positive">{o.say("bookedTask")}</StatusChip>
         <a className={s.link} href={hrefOf("me", "tasks")}>
           {o.say("openTasks")}</a>
       </p>

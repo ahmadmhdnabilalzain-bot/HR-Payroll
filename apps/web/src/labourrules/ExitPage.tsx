@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { daysBetween, type IcpGraceCategory } from "@payroll/engine";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import h from "../people/hiring/hiring.module.css";
@@ -15,7 +16,7 @@ const CAT: Record<IcpGraceCategory, Key> = {
   "skilled-or-property-owner": "icpSkilled",
   "guarantor-or-host": "icpGuarantor", other: "icpOther" };
 
-function Card(p: { r: LeaverRow }) {
+function LeaverCard(p: { r: LeaverRow }) {
   const o = useLr();
   const { say } = o;
   const { r } = p;
@@ -27,33 +28,33 @@ function Card(p: { r: LeaverRow }) {
       fine: o.money(g.overstayFinePerDayFils) })]),
     say("exExit1"), say("exExit2")];
   return (
-    <li className={s.card} data-leaver={r.personId}>
-      <div className={s.cardHead}>
-        <h2 className={s.name}>{r.name}</h2>
-        <span className={s.tag}>{r.source === "left" ? say("srcLeft")
-          : say("srcRequest")}</span>
+    <Card as="li" pad="md">
+      <div data-leaver={r.personId}>
+        <SectionHeader title={r.name} sub={
+          <StatusChip tone="neutral" quiet>{r.source === "left"
+            ? say("srcLeft") : say("srcRequest")}</StatusChip>} />
+        <p className={s.line}>{say("endsOn", { date: o.day(r.endOn) })}</p>
+        <p className={s.line} data-dues="">{say("duesLine", { n,
+          date: o.day(v.duesDueDate) })}</p>
+        {g !== null && (
+          <p className={s.line} data-grace="">{say("graceLine", {
+            days: g.days, fine: o.money(g.overstayFinePerDayFils) })}</p>)}
+        <NotComputed lead={say("ncCancelWithinDays")}
+          why={reasonOf(o, "cancelWithinDays")} />
+        <p className={s.line}>{say("cancelAsap")}</p>
+        <p className={s.line}>{say("reminderLabel")}.</p>
+        <div className={s.actions}>
+          <BookControl taskId={r.taskId} label={r.name}
+            onBook={() => o.book({ kind: "exit-book", ref: r.ref,
+              title: say("taskExitTitle", { name: r.name }),
+              note: say("taskExitNote", { end: o.day(r.endOn),
+                date: o.day(v.duesDueDate) }), due: v.duesDueDate },
+            "booked")} />
+          <Why label={r.name} title={say("exExitTitle")} lines={lines}
+            trace={r.due.trace} />
+        </div>
       </div>
-      <p className={s.line}>{say("endsOn", { date: o.day(r.endOn) })}</p>
-      <p className={s.line} data-dues="">{say("duesLine", { n,
-        date: o.day(v.duesDueDate) })}</p>
-      {g !== null && (
-        <p className={s.line} data-grace="">{say("graceLine", {
-          days: g.days, fine: o.money(g.overstayFinePerDayFils) })}</p>)}
-      <NotComputed lead={say("ncCancelWithinDays")}
-        why={reasonOf(o, "cancelWithinDays")} />
-      <p className={s.line}>{say("cancelAsap")}</p>
-      <p className={s.line}>{say("reminderLabel")}.</p>
-      <div className={s.actions}>
-        <BookControl taskId={r.taskId} label={r.name}
-          onBook={() => o.book({ kind: "exit-book", ref: r.ref,
-            title: say("taskExitTitle", { name: r.name }),
-            note: say("taskExitNote", { end: o.day(r.endOn),
-              date: o.day(v.duesDueDate) }), due: v.duesDueDate },
-          "booked")} />
-        <Why label={r.name} title={say("exExitTitle")} lines={lines}
-          trace={r.due.trace} />
-      </div>
-    </li>
+    </Card>
   );
 }
 
@@ -79,7 +80,7 @@ export function ExitPage() {
         {rows.length === 0 ? <p className={s.line}>{say("exitNone")}</p> : (
           <ul className={s.list} aria-label={say("exitListLabel")}
             data-leaver-list="">
-            {rows.map((r) => <Card key={r.ref} r={r} />)}
+            {rows.map((r) => <LeaverCard key={r.ref} r={r} />)}
           </ul>)}
       </div>
     </Guard>
