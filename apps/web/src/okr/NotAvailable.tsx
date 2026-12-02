@@ -3,7 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { okrHref } from "./parts";
-import s from "./okr.module.css";
+import tpl from "../ui/templates/templates.module.css";
 
 /**
  * A page that does not exist, or that this person may not open. It
@@ -13,7 +13,7 @@ import s from "./okr.module.css";
 export function NotAvailable() {
   const { t } = useLocale();
   return (
-    <section className={s.page} aria-labelledby="okr-na">
+    <section className={tpl.page} aria-labelledby="okr-na">
       <PageHead id="okr-na" title={t("swOkrOps.okrNaTitle")}
         lede={t("swOkrOps.okrNaLede")}
         back={{ label: t("swOkrOps.okrHome"), href: hrefOf("home") }} />

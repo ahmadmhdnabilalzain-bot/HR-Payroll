@@ -1,10 +1,11 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { ListChecks, Target, TrendingUp, TriangleAlert }
   from "../ui/kit/icons";
 import { pctText, shortDay } from "./fmt";
-import { okrHref, objHref, useName } from "./parts";
+import { okrHref, objHref, PersonName } from "./parts";
 import { KrBar, KrItem, KrStatusChip } from "./Overview";
 import { atRisk } from "./select";
 import { useOkr } from "./store";
@@ -27,7 +28,6 @@ export function Dashboard() {
   const fresh = open.filter((k) => k.live || k.daysSince < 14).length;
   const depts = d.departments();
   const heads = d.okr.heads;
-  const name = useName();
   const rows = depts.map((dep) => {
     const objs = view.objs.filter((o) => o.departmentId === dep.id &&
       o.level === "department");
@@ -38,7 +38,7 @@ export function Dashboard() {
         weight: 1 }))), risk: atRisk(krs).length };
   });
   return (
-    <section className={s.page} aria-labelledby="dash-h">
+    <section className={tpl.page} aria-labelledby="dash-h">
       <PageHead id="dash-h"
         state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
         title={t("swOkrOps.okrDashTitle")}
@@ -63,7 +63,7 @@ export function Dashboard() {
             value={open.length === 0 ? t("swOkrOps.okrDashNone")
               : pctText(fresh / open.length)} icon={TrendingUp} /></li>
       </ul>
-      <Card as="section" labelledBy="dash-co" pad="md">
+      <Card as="section" labelledBy="dash-co" pad="md" container>
         <SectionHeader level={2} id="dash-co"
           title={t("swOkrOps.okrCompanyObjectives")} />
         <div className={s.tableWrap}>
@@ -79,7 +79,7 @@ export function Dashboard() {
               {company.map((o) => (
                 <tr key={o.id}>
                   <td><a href={objHref(o.id)}>{o.title}</a></td>
-                  <td>{name(o.ownerId)}</td>
+                  <td><PersonName id={o.ownerId} /></td>
                   <td><KrBar progress={o.progress} expected={o.expected}
                     label={o.title} /></td>
                   <td><KrBar progress={o.rolled}
@@ -90,7 +90,7 @@ export function Dashboard() {
           </table>
         </div>
       </Card>
-      <Card as="section" labelledBy="dash-dep" pad="md">
+      <Card as="section" labelledBy="dash-dep" pad="md" container>
         <SectionHeader level={2} id="dash-dep"
           title={t("swOkrOps.okrDepartments")} />
         <div className={s.tableWrap}>
@@ -107,7 +107,7 @@ export function Dashboard() {
               {rows.map((r) => (
                 <tr key={r.id}>
                   <td><a href={okrHref("department", r.id)}>{r.name}</a></td>
-                  <td>{name(heads[r.id] ?? "")}</td>
+                  <td><PersonName id={heads[r.id] ?? ""} /></td>
                   <td>{r.objs.length}</td>
                   <td><KrBar progress={r.progress} label={r.name} /></td>
                   <td>{r.risk}</td>
@@ -116,7 +116,7 @@ export function Dashboard() {
           </table>
         </div>
       </Card>
-      <Card as="section" labelledBy="dash-risk" pad="md">
+      <Card as="section" labelledBy="dash-risk" pad="md" container>
         <SectionHeader level={2} id="dash-risk"
           title={t("swOkrOps.okrDashRiskNow")} />
         {risky.length === 0 ? <p className={s.muted}>

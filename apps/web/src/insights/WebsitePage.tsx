@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatDayMonth, formatCount } from "../i18n/format";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import { Bars } from "./Bars";
 import { hrefOf } from "../demo/route";
 import { calcWebsite, type Slice } from "./calc";
@@ -34,8 +35,8 @@ export function WebsitePage(p: { params?: Params }) {
     ? say(`s.${k}` as WordKey) : k;
   const table = (title: WordKey, head: WordKey, kind: string,
     items: Slice[]) => (
-    <section className={l["card"]} aria-label={say(title)}>
-      <h2 className={l["h2"]}>{say(title)}</h2>
+    <Card as="section" ariaLabel={say(title)}>
+        <SectionHeader level={2} title={say(title)} />
       <div className={s["scroll"]} role="region" tabIndex={0}
         aria-label={say(title)}>
         <table className={l["table"]}>
@@ -52,7 +53,7 @@ export function WebsitePage(p: { params?: Params }) {
           ))}</tbody>
         </table>
       </div>
-    </section>);
+    </Card>);
   return (
     <div className={l["page"]}>
       <PageHead title={say("t.website")} lede={say("l.website")}

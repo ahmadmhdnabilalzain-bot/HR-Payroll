@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { hubOf, platformOf } from "./calc-hub";
 import { socialHubDoc } from "./docs-social-hub";
 import { explainHub } from "./explain-hub";
@@ -51,9 +52,9 @@ export function PlatformPage(p: { platform: Platform }) {
     return (
       <div className={l["page"]}>
         <PageHead title={name} lede={say("sh.lede")} />
-        <section className={l["card"]}>
-          <h2 className={l["h2"]}>{say("sh.offTitle",
-            { platform: name })}</h2>
+        <Card as="section">
+          <SectionHeader level={2} title={say("sh.offTitle",
+            { platform: name })} />
           <p className={l["note"]}>{say("sh.offNote")}</p>
           {canAct ? (
             <div className={l["acts"]}>
@@ -61,7 +62,7 @@ export function PlatformPage(p: { platform: Platform }) {
                 href={hrefOf("insights", "social", "connect", platform)}>
                 {say("sh.connect")}</a></div>)
             : <p className={l["note"]}>{say("sh.readonly")}</p>}
-        </section>
+        </Card>
         {back}
         <PageFoot />
       </div>);
@@ -72,8 +73,8 @@ export function PlatformPage(p: { platform: Platform }) {
   const posts = topPostsOf(mine, platform);
   const reading = platformReading(ph, hub, lang) ?? "";
   const postsCard = (
-    <section className={l["card"]} aria-label={say("sh.posts")}>
-      <h2 className={l["h2"]}>{say("sh.posts")}</h2>
+    <Card as="section" ariaLabel={say("sh.posts")}>
+        <SectionHeader level={2} title={say("sh.posts")} />
       {posts.length === 0
         ? <p className={l["note"]}>{say("sh.noTitles")}</p> : (
           <div className={s["scroll"]} role="region" tabIndex={0}
@@ -98,14 +99,15 @@ export function PlatformPage(p: { platform: Platform }) {
                   </td></tr>))}</tbody>
             </table>
           </div>)}
-    </section>);
+    </Card>);
   return (
     <div className={l["page"]}>
       <PageHead title={name} lede={reading}
         actions={<ReportButtons api={api} data="social"
           doc={() => socialHubDoc(own, factsOf(api), platform)} />} />
       {connected && soc.origin === "demo"
-        && <p className={s["badge"]} role="note">{say("sh.demoConn")}</p>}
+        && <p role="note"><StatusChip tone="info">{say("sh.demoConn")}
+        </StatusChip></p>}
       <SourceLine api={api} data={{ ...soc, rows: mine }} from={own.from}
         to={own.to} />
       <Dashboard api={api} hub={own} figs={ph} platform={platform}

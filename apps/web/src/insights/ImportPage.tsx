@@ -4,6 +4,7 @@ import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { LAYOUTS, parseSocial, parseWebsite, rejectionCsv, SAMPLE,
@@ -127,8 +128,8 @@ export function ImportPage() {
         <a href={hrefOf("insights", "website")}>{say("t.website")}</a></p>
       <p className={l["note"]}>{say("r.rule")}</p>
       {!canAct && <p className={l["note"]}>{say("r.readOnly")}</p>}
-      <section className={l["card"]} aria-label={say("i.demoH")}>
-        <h2 className={l["h2"]}>{say("i.demoH")}</h2>
+      <Card as="section" ariaLabel={say("i.demoH")}>
+        <SectionHeader level={2} title={say("i.demoH")} />
         <p className={l["note"]}>{say("i.demoText")}</p>
         <div className={l["acts"]}>
           {KINDS.map((k) => (
@@ -141,9 +142,9 @@ export function ImportPage() {
               onClick={() => clear(k)}>
               {say("i.clear", { kind: kindWord(k) })}</button>))}
         </div>
-      </section>
-      <section className={l["card"]} aria-label={say("i.csvH")}>
-        <h2 className={l["h2"]}>{say("i.csvH")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("i.csvH")}>
+        <SectionHeader level={2} title={say("i.csvH")} />
         <fieldset className={s["fieldset"]}>
           <legend className={l["label"]}>{say("i.kind")}</legend>
           {KINDS.map((k) => (
@@ -220,9 +221,9 @@ export function ImportPage() {
           </div>)}
         {refused !== null && (
           <p className={l["alert"]} role="alert">{refused}</p>)}
-      </section>
-      <section className={l["card"]} aria-label={say("i.layouts")}>
-        <h2 className={l["h2"]}>{say("i.layouts")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("i.layouts")}>
+        <SectionHeader level={2} title={say("i.layouts")} />
         <p className={l["note"]}>{say("i.layoutText")}</p>
         {KINDS.map((k) => (
           <div key={k} className={s["fieldset"]}>
@@ -241,10 +242,11 @@ export function ImportPage() {
                 {say("i.sample", { kind: kindWord(k) })}</button>
             </div>
           </div>))}
-      </section>
-      <section className={l["card"]} aria-label={say("i.logH")} data-static="">
-        <h2 className={l["h2"]}>{say("i.logH")}</h2>
-        {api.log.length === 0 ? <Empty compact title={say("i.logNone")} /> : (
+      </Card>
+      <Card as="section" informational ariaLabel={say("i.logH")}>
+        <SectionHeader level={2} title={say("i.logH")} />
+        {api.log.length === 0 ? <Empty compact art="documents"
+          title={say("i.logNone")} /> : (
           <div className={s["scroll"]} role="region" tabIndex={0}
             aria-label={say("i.logH")}>
             <table className={l["table"]}>
@@ -255,12 +257,14 @@ export function ImportPage() {
               </tr></thead>
               <tbody>{[...api.log].reverse().map((e) => (
                 <tr key={e.seq}><td>{formatDate(e.on, lang)}</td>
-                  <td>{api.who(e.by)}</td>
+                  <td><span className={s["person"]}>
+                    <Avatar id={e.by} name={api.who(e.by)} size={24} />
+                    {api.who(e.by)}</span></td>
                   <td>{say(`i.ev.${e.kind}` as WordKey)}</td>
                   <td>{detail(e)}</td></tr>))}</tbody>
             </table>
           </div>)}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

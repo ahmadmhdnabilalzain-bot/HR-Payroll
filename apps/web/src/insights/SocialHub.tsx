@@ -5,6 +5,7 @@ import { formatDayMonth, formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Bars } from "./Bars";
 import { hubOf, platformOf, type Hub, type PlatformHub } from "./calc-hub";
 import { hourText, socialHubDoc, splitCell } from "./docs-social-hub";
@@ -26,6 +27,10 @@ export const CARD_PLATFORMS: Platform[] = ["instagram", "facebook", "x",
   "tiktok", "snapchat", "youtube", "linkedin"];
 
 export type CardStatus = "connected" | "file" | "off";
+
+/** The tone of each platform status (the word says it, not the colour). */
+const STATUS_TONE: Record<CardStatus, KitTone> = { connected: "positive",
+  file: "info", off: "neutral" };
 
 /** Connected (a Demo connection), data from a file, or not connected. */
 export function statusOf(p: Platform, connected: readonly string[],
@@ -127,8 +132,8 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
             value={hub.mostEngaged === null ? say("sh.none")
               : say(`p.${hub.mostEngaged}` as WordKey)} />
         </div>)}
-      <section className={l["card"]} aria-label={say("sh.split")}>
-        <h2 className={l["h2"]}>{say("sh.split")}</h2>
+      <Card as="section" ariaLabel={say("sh.split")}>
+        <SectionHeader level={2} title={say("sh.split")} />
         <div className={s["scroll"]} role="region" tabIndex={0}
           aria-label={say("sh.split")}>
           <table className={l["table"]}>
@@ -145,7 +150,7 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
                   </td>))}</tr>))}</tbody>
           </table>
         </div>
-      </section>
+      </Card>
       <div className={s["kpis"]}>
         <Kpi label={say("sh.bestPost")} why={why("best-post")}
           value={figs.bestPost === null ? say("sh.none")
@@ -162,14 +167,14 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
           label: formatDayMonth(w.start, lang), value: w.reach,
           focus: i === hub.weeks.length - 1 }))} />
       {p.readings.length > 0 && (
-        <section className={l["card"]} aria-label={say("sh.readings")}>
-          <h2 className={l["h2"]}>{say("sh.readings")}</h2>
+        <Card as="section" ariaLabel={say("sh.readings")}>
+        <SectionHeader level={2} title={say("sh.readings")} />
           <ul className={c["readList"]}>{p.readings.map((r) => (
             <li key={r.id}>
               <Cell why={soc === null ? undefined : explainHub(
                 `reading:${r.id}`, rows, { source: factsOf(api).source,
                   lang })}>{r.text}</Cell></li>))}</ul>
-        </section>)}
+        </Card>)}
       {p.extra}
     </div>
   );
@@ -212,14 +217,12 @@ export function SocialHub() {
           const name = say(`p.${p}` as WordKey);
           const act = primaryOf(st, p);
           return (
-            <li key={p} className={c["card"]}>
-              <div className={c["cardTop"]}>
-                <h2 className={c["name"]}>{name}</h2>
-                <span className={c["status"]}>
+            <Card as="li" key={p} className={c["card"]}>
+              <SectionHeader level={2} title={name} action={
+                <StatusChip tone={STATUS_TONE[st]}>
                   {say(`sh.status.${st}` as WordKey)}
                   {st === "connected" && soc?.origin === "demo"
-                    ? ` · ${say("sh.demoConn")}` : ""}</span>
-              </div>
+                    ? ` · ${say("sh.demoConn")}` : ""}</StatusChip>} />
               {st !== "off" && ph !== null && (
                 <>
                   <div className={c["figs"]}>
@@ -248,7 +251,7 @@ export function SocialHub() {
                   {st === "connected" && (
                     <DisconnectButton api={api} platform={p} />)}
                 </div>)}
-            </li>);
+            </Card>);
         })}
       </ul>
       <p className={c["quiet"]}>

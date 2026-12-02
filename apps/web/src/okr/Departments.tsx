@@ -1,6 +1,7 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { Avatar, Card, StatTile } from "../ui/kit";
 import { CalendarCheck, ListChecks, Target, TriangleAlert }
   from "../ui/kit/icons";
@@ -18,7 +19,7 @@ export function Departments() {
   const { view, d } = useOkr();
   const name = useName();
   return (
-    <section className={s.page} aria-labelledby="deps-h">
+    <section className={tpl.page} aria-labelledby="deps-h">
       <PageHead id="deps-h"
         state={{ word: t("swW2C.depOpenAll") }}
         title={t("swOkrOps.okrDepsTitle")}
@@ -31,7 +32,8 @@ export function Departments() {
           const krs = objs.flatMap((o) => o.krs);
           const headId = d.okr.heads[dep.id] ?? "";
           return (
-            <Card as="li" key={dep.id} pad="md" className={s.half}>
+            <Card as="li" key={dep.id} pad="md" className={s.half}
+              container>
               <div className={s.objHead}>
                 {headId !== "" && (
                   <Avatar id={headId} name={name(headId)} size={40} />)}
@@ -62,7 +64,7 @@ export function Department(p: { id: string }) {
   const objs = inDepartment(view, dep.id);
   const tl = tally(objs, objs.flatMap((o) => o.krs));
   return (
-    <section className={s.page} aria-labelledby="dep-h">
+    <section className={tpl.page} aria-labelledby="dep-h">
       <PageHead id="dep-h" title={dep.name.en}
         lede={t("swOkrOps.okrDepLede")}
         back={{ label: t("swOkrOps.okrDepartments"),
@@ -72,16 +74,16 @@ export function Department(p: { id: string }) {
             href={okrHref("new")}>{t("swOkrOps.okrNewObjective")}</a>)} />
       <ul className={s.grid}>
         <li className={s.tile}>
-          <StatTile label={t("swOkrOps.okrObjectives")}
+          <StatTile flat label={t("swOkrOps.okrObjectives")}
             value={tl.objectives} icon={Target} /></li>
         <li className={s.tile}>
-          <StatTile label={t("swOkrOps.okrKeyResults")}
+          <StatTile flat label={t("swOkrOps.okrKeyResults")}
             value={tl.krs} icon={ListChecks} /></li>
         <li className={s.tile}>
-          <StatTile label={t("swOkrOps.okrAtRisk")}
+          <StatTile flat label={t("swOkrOps.okrAtRisk")}
             value={tl.atRisk} icon={TriangleAlert} tone="attention" /></li>
         <li className={s.tile}>
-          <StatTile label={t("swOkrOps.okrCheckInsDue")}
+          <StatTile flat label={t("swOkrOps.okrCheckInsDue")}
             value={tl.due} icon={CalendarCheck} /></li>
       </ul>
       <ul className={s.list}>
@@ -89,7 +91,7 @@ export function Department(p: { id: string }) {
           compact={o.level === "personal"} />)}
       </ul>
       {objs.length === 0 && (
-        <Card pad="md"><p className={s.muted}>
+        <Card pad="md" informational><p className={s.muted}>
           {t("swOkrOps.okrDepEmpty")}</p></Card>)}
     </section>
   );

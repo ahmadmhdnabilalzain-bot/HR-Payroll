@@ -2,8 +2,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useMaskText } from "../ui/mask";
 import { PageHead } from "../ui/templates";
-import { Avatar, Card, SectionHeader, StatTile, StatusChip }
-  from "../ui/kit";
+import tpl from "../ui/templates/templates.module.css";
+import { Avatar, Card, ProgressBar, SectionHeader, StatTile,
+  StatusChip } from "../ui/kit";
 import type { KitTone } from "../ui/kit";
 import { CalendarCheck, ListChecks, Target, TriangleAlert }
   from "../ui/kit/icons";
@@ -41,15 +42,14 @@ export function KrStatusChip(p: { status: KrStatus }) {
 export function KrBar(p: { progress: number; expected?: number | undefined;
   label?: string | undefined }) {
   const { t } = useLocale();
-  const at = Math.round(p.progress * 100);
   const text = p.expected === undefined ? pctText(p.progress)
     : t("swOkrOps.okrBarWithExpected", { pct: pctText(p.progress),
       expected: pctText(p.expected) });
+  const label = `${p.label ?? t("swOkrOps.okrProgress")}: ${text}`;
   return (
     <div className={s.barWrap}>
-      <div className={s.bar} role="img"
-        aria-label={`${p.label ?? t("swOkrOps.okrProgress")}: ${text}`}>
-        <span className={s.fill} style={{ inlineSize: `${at}%` }} />
+      <div className={s.barTrack}>
+        <ProgressBar label={label} max={1} value={p.progress} />
         {p.expected !== undefined && p.expected > 0 && p.expected < 1 && (
           <span className={s.tick}
             style={{ insetInlineStart: `${Math.round(p.expected * 100)}%` }}
@@ -101,7 +101,8 @@ export function ObjCard(p: { o: Obj; compact?: boolean | undefined;
   const name = useName();
   const o = p.o;
   return (
-    <Card as="li" pad="md" variant={p.flat === true ? "flat" : "elevated"}>
+    <Card as="li" pad="md" container
+      variant={p.flat === true ? "flat" : "elevated"}>
       <div className={s.objHead}>
         <Avatar id={o.ownerId} name={name(o.ownerId)} size={32} />
         <div className={s.rowBody}>
@@ -149,7 +150,7 @@ export function Overview(p: { cycleId?: string | undefined }) {
     department: tr("swOkrOps.okrDepsTitle"),
     personal: tr("swOkrOps.okrOvPersonal") };
   return (
-    <section className={s.page} aria-labelledby="okr-h">
+    <section className={tpl.page} aria-labelledby="okr-h">
       <PageHead id="okr-h"
         state={{ word: cycle.state === "open" ? tr("swW2C.ovOpen")
           : tr("swW2C.ovClosed") }}
@@ -191,7 +192,7 @@ export function Overview(p: { cycleId?: string | undefined }) {
         if (list.length === 0) return null;
         return (
           <Card as="section" key={level} labelledBy={`okr-${level}`}
-            pad="md">
+            pad="md" container>
             <SectionHeader level={2} id={`okr-${level}`}
               title={levelHead[level]} />
             <ul className={s.list}>
@@ -202,7 +203,7 @@ export function Overview(p: { cycleId?: string | undefined }) {
         );
       })}
       {objs.length === 0 && (
-        <Card pad="md"><p className={s.muted}>
+        <Card pad="md" informational><p className={s.muted}>
           {tr("swOkrOps.okrOvEmpty")}</p></Card>)}
     </section>
   );

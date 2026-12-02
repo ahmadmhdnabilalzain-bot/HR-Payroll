@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { CopySlide } from "../ui/templates/ChartKit";
 import t from "../ui/templates/templates.module.css";
 import { useInsightsSay } from "./useSayLang";
@@ -38,12 +39,13 @@ export function Bars(p: { points: BarPoint[]; label: string;
   const bar = Math.max(8, Math.min(48, slot * 0.56));
   const plot = H - TOP - BOTTOM;
   return (
+    <Card as="section" ariaLabel={p.label}>
     <figure className={t["chart"]} ref={host}>
-      <figcaption className={l["cardHead"]}>
-        <span className={l["h2"]}>{p.label}</span>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          aria-pressed={table} onClick={() => setTable(!table)}>
-          {say(table ? "f.chart" : "f.table")}</button>
+      <figcaption>
+        <SectionHeader level={2} title={p.label} action={
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            aria-pressed={table} onClick={() => setTable(!table)}>
+            {say(table ? "f.chart" : "f.table")}</button>} />
       </figcaption>
       {table ? (
         <div className={s["scroll"]} role="region" tabIndex={0}
@@ -88,6 +90,7 @@ export function Bars(p: { points: BarPoint[]; label: string;
       )}
       <CopySlide host={host} title={p.label} name="insights-chart" />
     </figure>
+    </Card>
   );
 }
 

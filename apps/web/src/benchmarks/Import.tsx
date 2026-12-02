@@ -1,7 +1,9 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
 import { parseSurvey, plan, type Parsed } from "./csv";
 import type { ImportMode } from "./model";
@@ -15,17 +17,21 @@ const SHOWN = 50;
 function Faults(p: { o: BmApi; r: Parsed }) {
   const { o, r } = p;
   return (
-    <div role="alert" className={s.card}>
-      <h2 className={s.h2}>{o.say("imp.faults", { n: r.errors.length })}</h2>
-      <ul className={s.errors}>
-        {r.errors.slice(0, SHOWN).map((e, i) => (
-          <li key={`${e.line}-${e.code}-${e.col}-${String(i)}`}>
-            {e.line > 0 ? o.say("imp.at", { line: e.line }) + " " : ""}
-            {o.say(`err.${e.code}`, { col: e.col })}</li>))}
-      </ul>
-      {r.errors.length > SHOWN && <p className={s.muted}>
-        {o.say("imp.more", { n: r.errors.length - SHOWN })}</p>}
-      <p className={s.muted}>{o.say("imp.nothing")}</p>
+    <div role="alert">
+      <Card variant="tinted" tone="critical" informational
+        className={s.block}>
+        <SectionHeader
+          title={o.say("imp.faults", { n: r.errors.length })} />
+        <ul className={s.errors}>
+          {r.errors.slice(0, SHOWN).map((e, i) => (
+            <li key={`${e.line}-${e.code}-${e.col}-${String(i)}`}>
+              {e.line > 0 ? o.say("imp.at", { line: e.line }) + " " : ""}
+              {o.say(`err.${e.code}`, { col: e.col })}</li>))}
+        </ul>
+        {r.errors.length > SHOWN && <p className={s.muted}>
+          {o.say("imp.more", { n: r.errors.length - SHOWN })}</p>}
+        <p className={s.muted}>{o.say("imp.nothing")}</p>
+      </Card>
     </div>
   );
 }
@@ -36,8 +42,8 @@ function Preview(p: { o: BmApi; r: Parsed; mode: ImportMode;
   const { o, r } = p;
   const pl = plan(o.bands, r.bands, p.mode);
   return (
-    <div className={s.card}>
-      <h2 className={s.h2}>{o.say("imp.preview")}</h2>
+    <Card container className={s.block}>
+      <SectionHeader title={o.say("imp.preview")} />
       <p className={s.muted}>{o.say(p.mode === "replace" ? "imp.planReplace"
         : "imp.planAppend", { n: r.bands.length, added: pl.added,
         updated: pl.updated, dropped: pl.dropped })}</p>
@@ -69,7 +75,7 @@ function Preview(p: { o: BmApi; r: Parsed; mode: ImportMode;
           onClick={p.onSave}>{o.say(p.mode === "replace" ? "imp.saveReplace"
             : "imp.saveAppend")}</button>
       </span>
-    </div>
+    </Card>
   );
 }
 
@@ -89,12 +95,14 @@ export function Import() {
     setR(null);
   };
   return (
-    <section className={s.page} aria-labelledby="bm-h">
+    <section className={tpl.page} aria-labelledby="bm-h">
       <PageHead id="bm-h" title={o.say("imp.title")}
         lede={o.say("imp.lede")} />
       <Tabs current="import" />
-      <p className={s.note}>{o.say("imp.format")}</p>
-      <div className={s.card}>
+      <Card informational pad="sm" variant="flat">
+        <p className={s.note}>{o.say("imp.format")}</p>
+      </Card>
+      <Card container className={s.block}>
         <label className={s.field}>
           <span>{o.say("imp.paste")}</span>
           <textarea className={s.paste} value={text} spellCheck={false}
@@ -117,7 +125,7 @@ export function Import() {
               asOf: o.seed.asOf }))}>{o.say("imp.check")}</button>
           <SampleButton o={o} />
         </span>
-      </div>
+      </Card>
       {r !== null && r.errors.length > 0 && <Faults o={o} r={r} />}
       {r !== null && r.errors.length === 0 && (
         <Preview o={o} r={r} mode={mode} onSave={save} />)}
