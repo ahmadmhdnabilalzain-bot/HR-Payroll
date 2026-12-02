@@ -8,9 +8,11 @@ import type { EnCatalog } from "../../i18n/en";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { stampNow } from "../../signoff/helpers";
 import a from "../../reports/inspection/audit.module.css";
-import b from "../../ui/button.module.css";
+import { Button } from "../../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import { KeyValues, RecordTabs, Sheet } from "../../ui/templates";
-import { Status, useActor, type Tone } from "../access/ui";
+import { useActor } from "../access/ui";
 
 type SupportKey = keyof EnCatalog["secSupport"];
 
@@ -33,8 +35,9 @@ const STATUS_KEY: Record<SupportSeatStatus, SupportKey> = {
   expired: "statusExpired", revoked: "statusRevoked",
 };
 
-const TONE: Record<SupportSeatStatus, Tone> = {
-  scheduled: "none", active: "ok", expired: "warn", revoked: "danger",
+const TONE: Record<SupportSeatStatus, KitTone> = {
+  scheduled: "neutral", active: "positive", expired: "attention",
+  revoked: "critical",
 };
 
 const ROUTE_KEY: Record<string, SupportKey> = {
@@ -143,10 +146,8 @@ function GrantSheet(p: { now: number; asOf: string; t: T; open: boolean;
         <p className={a.sub}>{t("payNever")}</p>
         {error !== null && <p className={a.error} role="alert">{error}</p>}
         <div className={a.formActions}>
-          <button type="submit" className={`${b.btn} ${b.primary} ${a.tap}`}>
-            {t("grantSubmit")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet} ${a.tap}`}
-            onClick={p.onClose}>{t("cancel")}</button>
+          <Button type="submit" variant="primary">{t("grantSubmit")}</Button>
+          <Button variant="quiet" onClick={p.onClose}>{t("cancel")}</Button>
         </div>
       </form>
     </Sheet>
@@ -158,9 +159,10 @@ function SeatCard(p: { seat: SupportSeat; now: number; t: T;
   const { seat, t } = p;
   const st = statusOf(seat, p.now);
   const live = st === "scheduled" || st === "active";
+  const revoke = p.canRevoke && live;
   return (
-    <section>
-      <p><Status tone={TONE[st]}>{t(STATUS_KEY[st])}</Status></p>
+    <Card as="section" pad="md" informational={!revoke} container={revoke}>
+      <p><StatusChip tone={TONE[st]}>{t(STATUS_KEY[st])}</StatusChip></p>
       <KeyValues items={[
         { label: t("labelWindow"), value: t("seatWindow", {
           from: uaeDate(seat.fromMs), to: uaeDate(seat.toMs - 1) }) },
@@ -169,11 +171,10 @@ function SeatCard(p: { seat: SupportSeat; now: number; t: T;
         { label: t("labelReason"), value: p.reason ?? "" },
         { label: t("labelGrantedBy"), value: seat.grantedBy },
       ]} />
-      {p.canRevoke && live && (
-        <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
-          onClick={p.onRevoke}>{t("revoke")}</button>
+      {revoke && (
+        <Button variant="secondary" onClick={p.onRevoke}>{t("revoke")}</Button>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -208,9 +209,8 @@ export function SupportAccess() {
           { label: t("statVisits"), value: visits.length },
         ]}
         actions={
-          <button type="button" className={`${b.btn} ${b.primary} ${a.tap}`}
-            disabled={!canGrant} onClick={() => setSheet(true)}>
-            {t("grantButton")}</button>
+          <Button variant="primary" disabled={!canGrant}
+            onClick={() => setSheet(true)}>{t("grantButton")}</Button>
         }
         tabs={[
           { id: "seats", label: t("tabSeats"), render: () => (
@@ -232,25 +232,26 @@ export function SupportAccess() {
           { id: "log", label: t("tabLog"), render: () => (
             <section>
               <p className={a.sub}>{t("logNote")}</p>
-              <section>
-                <h2 className={a.sectionTitle}>{t("trialTitle")}</h2>
+              <Card as="section" container labelledBy="support-trial-title">
+                <SectionHeader level={2} id="support-trial-title"
+                  title={t("trialTitle")} />
                 <p className={a.sub}>{t("trialNote")}</p>
                 <div className={a.stack}>
                   {TRIALS.map((x) => (
-                    <button key={x.key} type="button"
-                      className={`${b.btn} ${b.secondary} ${a.tap}`}
+                    <Button key={x.key} variant="secondary"
                       onClick={() => dispatch({ type: "support-visit",
                         seatId: lastSeat, scope: x.scope, route: x.route,
-                        now })}>{t(x.key)}</button>
+                        now })}>{t(x.key)}</Button>
                   ))}
                 </div>
-              </section>
+              </Card>
               {visits.length === 0 ? (
                 <p className={a.empty}>{t("noLog")}</p>
               ) : (
-                <ul className={a.panel} aria-label={t("tabLog")}>
+                <ul className={a.stack} aria-label={t("tabLog")}>
                   {[...visits].reverse().map((v, i) => (
-                    <li key={`${v.at}-${i}`} className={a.row}>
+                    <Card key={`${v.at}-${i}`} as="li" variant="flat"
+                      pad="sm" informational>
                       <span className={a.main}>
                         <span>{ROUTE_KEY[v.route] === undefined
                           ? v.route : t(ROUTE_KEY[v.route] as SupportKey)}
@@ -263,7 +264,7 @@ export function SupportAccess() {
                           : t("logRefused")} · {t("logSeat",
                           { id: v.seatId })} · {uaeStamp(v.at)}
                       </span>
-                    </li>
+                    </Card>
                   ))}
                 </ul>
               )}

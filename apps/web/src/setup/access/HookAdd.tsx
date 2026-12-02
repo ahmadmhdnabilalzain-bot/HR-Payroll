@@ -5,6 +5,7 @@ import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import type { AccessData } from "./data";
@@ -14,10 +15,10 @@ import { digestOf } from "../../lib/secrets";
 import { canAddHook } from "./hookList";
 import { urlProblem, type UrlProblem } from "./hookUrl";
 import { useActor } from "./ui";
-import s from "./access.module.css";
+import m from "./hookAccess.module.css";
 
-const BTN = `${b.btn} ${b.primary} ${s.tap}`;
-const BTN2 = `${b.btn} ${b.secondary} ${s.tap}`;
+const BTN = `${b.btn} ${b.primary}`;
+const BTN2 = `${b.btn} ${b.secondary}`;
 const MAX_EVENTS = 6;
 
 const URL_KEY: Record<UrlProblem, MessageKey> = {
@@ -88,72 +89,78 @@ export function HookAdd(p: { d: AccessData }) {
       <PageHead title={t("webhookDemo.addTitle")}
         back={{ label: t("swSetup.hooksTitle"),
           href: hrefOf("setup", "connections", "hooks") }} />
-      <section className={s.panel}>
-        <h2 className={s.blockTitle}>{t("webhookDemo.secretTitle")}</h2>
-        <p className={s.sub}>{t("webhookDemo.secretOnce")}</p>
-        <p className={s.mono} dir="ltr">{pending.secret}</p>
-        <button type="button" className={BTN2}
-          onClick={() => copy(pending.secret)}>
-          {copied ? t("webhookDemo.secretCopied")
-            : t("webhookDemo.secretCopy")}
-        </button>
-        <label className={s.item}>
-          <input type="checkbox" checked={saved}
-            onChange={(e) => setSaved(e.target.checked)} />
-          <span>{t("webhookDemo.secretSaved")}</span>
-        </label>
-        <button type="button" className={BTN} disabled={!saved}
-          onClick={() => confirm(pending)}>
-          {t("webhookDemo.secretDone")}
-        </button>
-      </section>
+      <Card as="section" labelledBy="hook-secret-title" container pad="md">
+        <SectionHeader level={2} id="hook-secret-title"
+          title={t("webhookDemo.secretTitle")} />
+        <div className={m.stack}>
+          <p className={m.sub}>{t("webhookDemo.secretOnce")}</p>
+          <p className={m.pre} dir="ltr">{pending.secret}</p>
+          <button type="button" className={BTN2}
+            onClick={() => copy(pending.secret)}>
+            {copied ? t("webhookDemo.secretCopied")
+              : t("webhookDemo.secretCopy")}
+          </button>
+          <label className={m.check}>
+            <input type="checkbox" checked={saved}
+              onChange={(e) => setSaved(e.target.checked)} />
+            <span>{t("webhookDemo.secretSaved")}</span>
+          </label>
+          <button type="button" className={BTN} disabled={!saved}
+            onClick={() => confirm(pending)}>
+            {t("webhookDemo.secretDone")}
+          </button>
+        </div>
+      </Card>
       </>
     );
   }
 
-  if (full) return <p className={s.sub}>{t("webhookDemo.addFull")}</p>;
+  if (full) return <p className={m.sub}>{t("webhookDemo.addFull")}</p>;
 
   return (
     <>
     <PageHead title={t("webhookDemo.addTitle")}
       back={{ label: t("swSetup.hooksTitle"),
         href: hrefOf("setup", "connections", "hooks") }} />
-    <form className={s.panel} onSubmit={(e) => { e.preventDefault();
-      submit(); }}>
-      <p className={s.sub}>{t("webhookDemo.addLede")}</p>
-      <label className={s.item}>
-        <span>{t("webhookDemo.addName")}</span>
-        <input type="text" value={name}
-          onChange={(e) => setName(e.target.value)} />
-      </label>
-      <label className={s.item}>
-        <span>{t("webhookDemo.addUrl")}</span>
-        <input type="url" dir="ltr" value={url}
-          onChange={(e) => setUrl(e.target.value)} />
-      </label>
-      <p className={s.sub}>{t("webhookDemo.addUrlRule")}</p>
-      <fieldset className={s.item}>
-        <legend>{t("webhookDemo.addEvents")}</legend>
-        <p className={s.sub}>{t("webhookDemo.addEventsRule")}</p>
-        {EVENT_INFO.filter((e) => e.type !== "ping").map((e) => {
-          const on = events.includes(e.type);
-          const off = !on && events.length >= MAX_EVENTS;
-          return (
-            <label key={e.type} className={s.item}>
-              <input type="checkbox" checked={on} disabled={off}
-                onChange={(ev) => setEvents(ev.target.checked
-                  ? [...events, e.type]
-                  : events.filter((x) => x !== e.type))} />
-              <span>{t(e.name)}</span>
-            </label>
-          );
-        })}
-      </fieldset>
-      {error !== null && <p role="alert">{t(error)}</p>}
-      <button type="submit" className={BTN}>
-        {t("webhookDemo.addSubmit")}
-      </button>
-    </form>
+    <Card container pad="md">
+      <form className={m.stack} onSubmit={(e) => { e.preventDefault();
+        submit(); }}>
+        <p className={m.sub}>{t("webhookDemo.addLede")}</p>
+        <label className={m.field}>
+          <span>{t("webhookDemo.addName")}</span>
+          <input type="text" value={name}
+            onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label className={m.field}>
+          <span>{t("webhookDemo.addUrl")}</span>
+          <input type="url" dir="ltr" value={url}
+            onChange={(e) => setUrl(e.target.value)} />
+        </label>
+        <p className={m.sub}>{t("webhookDemo.addUrlRule")}</p>
+        <fieldset className={m.fieldset}>
+          <legend className={m.legend}>{t("webhookDemo.addEvents")}</legend>
+          <p className={m.sub}>{t("webhookDemo.addEventsRule")}</p>
+          {EVENT_INFO.filter((e) => e.type !== "ping").map((e) => {
+            const on = events.includes(e.type);
+            const off = !on && events.length >= MAX_EVENTS;
+            return (
+              <label key={e.type} className={m.check}>
+                <input type="checkbox" checked={on} disabled={off}
+                  onChange={(ev) => setEvents(ev.target.checked
+                    ? [...events, e.type]
+                    : events.filter((x) => x !== e.type))} />
+                <span>{t(e.name)}</span>
+              </label>
+            );
+          })}
+        </fieldset>
+        {error !== null && <p className={m.error} role="alert">
+          {t(error)}</p>}
+        <button type="submit" className={BTN}>
+          {t("webhookDemo.addSubmit")}
+        </button>
+      </form>
+    </Card>
     </>
   );
 }

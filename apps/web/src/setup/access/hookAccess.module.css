@@ -1,0 +1,189 @@
+/* Webhook pages (Visual v2): the add form, the event list, the signed
+   check and the receiver. Cards, headers and status chips come from the
+   kit; this file only lays out the form fields and the code blocks.
+   Tokens only; hover is inside (hover: hover); targets are 44 px. */
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.stack > p {
+  margin: 0;
+}
+
+.sub {
+  margin: 0;
+  max-inline-size: 70ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  font-size: var(--text-md);
+}
+
+.field > span,
+.legend {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.field input:not([type="checkbox"]),
+.field select {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.check input:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+
+.check input {
+  accent-color: var(--color-accent);
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-critical);
+  font-size: var(--text-sm);
+}
+
+.pre {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-2);
+  padding-inline: var(--space-5);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.row:first-child {
+  border-block-start: 0;
+}
+
+.main {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.headers {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* On phone the fixed tab bar covers the foot of the page: leave room
+   so the form's submit button can scroll clear of it. */
+@media (max-width: 760px) {
+  .stack {
+    padding-block-end: calc(var(--space-8) +
+      env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .end {
+    justify-content: flex-start;
+  }
+}
