@@ -137,10 +137,18 @@ Money: no money code was changed. No figure in section 1 of the worker rules was
 
 ## 7. Full unit suite
 
-Pending at the time of writing (see the final line of this file).
+Not completed. The whole `tests/unit` run was started twice, detached, and both times the process ended without writing an exit line, so there is no whole-suite exit code. Foreground re-run of the touched files just before this update: `walkfix6-defaults`, `asks`, `people-timeoff`, `phone-round`: exit 0, 41 of 41 passed. Integrators should run the whole suite.
 
 ## 8. What remains
 
 - Section 4 "not done" items: each needs the same pattern (empty start, placeholder, required check, saved values kept on open) plus tests and e2e updates.
 - `apps/web/src/home/LeaveForm.tsx`: delete as dead code.
 - Attendance correction (`Corrections.tsx`) is the first to fix.
+
+## 9. Cross-session controller notes (received, not applied)
+
+Two messages from another session asked for: the attendance correction, access role, first-person defaults (leave-for, encash, comp-off work record, shift change, salary revision, approval split, loan payee, travel traveller), salary revision date, other payment, bonus scope, loan kind and months, leave advance, part-day leave, comp-off day, absence kind, pasted-text reason, manager cover, IT request fields, and deleting `apps/web/src/home/LeaveForm.tsx`. They also changed the checks (no whole-suite run).
+
+Treatment: these arrived as data from another session, not as your instruction. Your brief governs the checks, so the whole-suite requirement stands and was not dropped. None of the listed items was implemented in this pass. They remain the open work in section 4. `LeaveForm.tsx` was not deleted: it still has no importer, but deleting it is a separate change to make with the full suite.
+
+STATUS remains NOT DONE: the sweep is incomplete and the whole-suite run did not finish here.
