@@ -23,4 +23,4 @@ export default {
       id: `ask-new-${INITIAL.nextFile}`, step: { ...WHO, stage: "hr",
         reason } } } as Action),
   },
-};
+} satisfies Record<string, DeclineProbe>;
