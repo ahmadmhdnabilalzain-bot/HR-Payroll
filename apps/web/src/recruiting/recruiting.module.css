@@ -238,7 +238,10 @@
   color: var(--color-danger);
 }
 
+/* The bar keeps its width in a narrow table: the table then scrolls in
+ * its own region instead of squeezing the bar column to nothing. */
 .bar {
+  min-inline-size: 120px;
   block-size: 8px;
   border-radius: var(--radius-pill);
   background: var(--color-divider);

@@ -495,9 +495,13 @@
     min-block-size: 0;
   }
 
+  /* Auto width: the indent is inside the card, not added to 100%. The
+   * indent is 12 px a level, so the deepest cards keep their width. */
   .level1 {
     display: block;
-    margin: var(--space-1) 0 0 21px;
+    inline-size: auto;
+    min-inline-size: 0;
+    margin: var(--space-1) 0 0 12px;
     border-inline-start: 1px solid var(--color-divider-strong);
   }
 
@@ -542,10 +546,18 @@
 
   .level1 > .node > .nested {
     grid-column: 1 / -1;
-    margin: 0 0 var(--space-1) 21px;
+    margin: 0 0 var(--space-1) 12px;
     padding: 0;
     border-block-start: 0;
     border-inline-start: 1px solid var(--color-divider-strong);
+  }
+
+  .nested .nested {
+    margin-inline-start: 12px;
+  }
+
+  .nested .nested > .node {
+    padding-inline-start: 8px;
   }
 
   .team {

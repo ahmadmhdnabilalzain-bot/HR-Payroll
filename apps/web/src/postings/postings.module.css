@@ -50,8 +50,12 @@
   padding: var(--space-4) var(--space-5) 0;
 }
 
+/* The table keeps room for its columns: on a phone it scrolls inside
+ * its own region (.scroll) instead of squeezing words and cutting the
+ * action column. */
 .table {
   inline-size: 100%;
+  min-inline-size: 640px;
   border-collapse: collapse;
   font-size: var(--text-md);
 }
