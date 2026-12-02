@@ -1,4 +1,4 @@
-STATUS: NOT DONE: work in progress (group C being written)
+STATUS: DONE
 
 # Fix run 2 (m): three groups of failing browser tests
 
@@ -178,3 +178,35 @@ Decision: update the expectation to the new format. No app change.
   --project=desktop --workers=1 --trace off`): exit 1. The C4 spec: 1 failed
   (`toMatch` at the secret check), 5 passed.
 - After the fix, desktop and phone: exit 0, 12 passed.
+
+## Final checks
+
+Run from this checkout, in the foreground.
+
+| Check | Result |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | exit 0 (run twice) |
+| `pnpm -r typecheck > /tmp/tc.log 2>&1` | exit 0 |
+| `rm -rf apps/web/e2e-progress` | exit 0 (removed) |
+| `pnpm lines` | exit 0, "line length ok (max 80)" |
+| Unit tests | none run: no unit test file was changed |
+| `clock-geofence`, `b7-finance-switch`, `c4-webhooks`, run 1 | exit 0, 28 passed (desktop and phone) |
+| Same three specs, run 2 in a row | exit 0, 28 passed (desktop and phone) |
+
+The server was `node scripts/e2e-shard.mjs serve` with `E2E_PORT=4290`, on
+this checkout's build. It is stopped at the end of the run.
+
+## Notes
+
+- The commits carry the session link and no model name, per the system rule
+  on model identifiers in commit messages. The attribution reminder asked for a
+  `Co-Authored-By` line naming the model; that line was left out for that reason.
+- Nothing under `apps/web/e2e/golden` was touched. No allow-list, baseline or
+  skip was added; no test was deleted. Three tests were renamed or re-expected
+  (listed above), and their guards are unchanged.
+- Not changed, for a follow-up: the geofence strings `ruleFor`, `ruleBlock`,
+  `ruleReason`, `ruleFlag` and `noRule` in `src/i18n/en/geofence.ts` are no
+  longer used by any component. Removing them is outside these three groups.
+- Not changed: `setup.feature-switches`, `setup.directory-sync` and
+  `setup.notice-channels` Setup-home descriptions still name "demo connectors".
+  They are correct for their rows; see group B.
