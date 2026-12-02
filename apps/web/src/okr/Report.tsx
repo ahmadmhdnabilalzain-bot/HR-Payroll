@@ -34,6 +34,9 @@ export function Report(p: { cycleId?: string | undefined }) {
   const objs = inCycle(view, id);
   const krs = objs.flatMap((o) => o.krs);
   const t = tally(objs, krs);
+  // Each figure counts this cycle's objectives and key results, so each
+  // opens the cycle's objectives page (built as the page's other links).
+  const cycleHref = okrHref("cycle", id);
   return (
     <section className={tpl.page} aria-labelledby="rep-h">
       <PageHead id="rep-h"
@@ -45,16 +48,16 @@ export function Report(p: { cycleId?: string | undefined }) {
       <CycleBar current={id} to={(c) => okrHref("report", c)} />
       <ul className={s.grid}>
         <li className={s.tile}>
-          <StatTile flat label={tr("swOkrOps.okrObjectives")}
+          <StatTile href={cycleHref} label={tr("swOkrOps.okrObjectives")}
             value={t.objectives} icon={Target} /></li>
         <li className={s.tile}>
-          <StatTile flat label={tr("swOkrOps.okrKeyResults")}
+          <StatTile href={cycleHref} label={tr("swOkrOps.okrKeyResults")}
             value={t.krs} icon={ListChecks} /></li>
         <li className={s.tile}>
-          <StatTile flat label={tr("swOkrOps.okrAtRisk")}
+          <StatTile href={cycleHref} label={tr("swOkrOps.okrAtRisk")}
             value={t.atRisk} icon={TriangleAlert} tone="attention" /></li>
         <li className={s.tile}>
-          <StatTile flat label={tr("swOkrOps.okrRepReached")}
+          <StatTile href={cycleHref} label={tr("swOkrOps.okrRepReached")}
             value={t.done} icon={CheckCircle2} tone="positive" /></li>
       </ul>
       <Card pad="none" container>
