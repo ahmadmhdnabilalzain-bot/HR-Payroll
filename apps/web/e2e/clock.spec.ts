@@ -220,6 +220,9 @@ test("notice-buttons-fit-a-phone-with-the-disclosure-closed",
     const notice = page.getByRole("dialog");
     await expect(notice.getByRole("button", { name: "How this is used" }))
       .toBeVisible();
+    // The sheet slides in; measure only once it has settled on the screen.
+    await expect.poll(async () => (await notice.boundingBox())?.x)
+      .toBe(0);
     for (const name of ["Continue with the photo",
       "Continue without the photo", "How this is used"]) {
       const box = await notice.getByRole("button", { name }).boundingBox();
