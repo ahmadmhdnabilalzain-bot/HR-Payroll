@@ -5,13 +5,14 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey, T } from "../../i18n/t";
 import { FilterList } from "../../ui/templates";
-import { Card } from "../../ui/kit";
+import { Card, StatusChip, type KitTone } from "../../ui/kit";
 import type { PdfDoc } from "../../pdf";
 import b from "../../ui/button.module.css";
 import { AuditChanges } from "../../auditdiff/AuditChanges";
 import { useReportsSource } from "../load";
 import type { AuditCheck, AuditView } from "../types";
 import s from "../Audit.module.css";
+import own from "./screens.module.css";
 
 const GROUPS: [string, string[], MessageKey][] = [
   ["Pay", ["Pay"], "swReports.auGrpPay"],
@@ -69,7 +70,10 @@ export function Audit() {
     summary: mask(tampered && r.seq === TAMPER_AT
       ? t("swReports.auEditedSuffix", { summary: r.summary })
       : r.summary), subject: mask(r.subject) }))];
-  const tone = check === null ? "" : check.ok ? s.ok : s.broken;
+  // The chain's state as a status chip: a word and an icon, with the
+  // tone (never colour alone). An edited chain not yet checked is flagged.
+  const tone: KitTone = check === null ? (tampered ? "attention" : "neutral")
+    : check.ok ? "positive" : "critical";
   return (
     <>
     <FilterList<AuditView> title={t("swReports.shAuditTrail")}
@@ -103,9 +107,10 @@ export function Audit() {
       empty={t("swReports.auEmpty")}
       meta={(
         <div className={s.chain}>
-          <span className={`${s.status} ${tone}`} role="status">
-            <span className={s.dot} aria-hidden="true" />
-            {statusText(check, tampered, t)}
+          <span className={own.chainStatus} role="status">
+            <StatusChip tone={tone}>
+              {statusText(check, tampered, t)}
+            </StatusChip>
           </span>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "audit-tamper",
