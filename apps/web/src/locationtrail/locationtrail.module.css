@@ -1,6 +1,7 @@
-/* Continuous location punching: the work-from-home agent pages' look
- * (ink, paper and grey only; type and space tokens). Nothing here
- * animates. */
+/* Continuous location punching (Visual v2). The cards, headings,
+ * chips, figures and timelines come from the kit; this sheet keeps
+ * only the page frame and the few text and form rules the kit does
+ * not cover. Type and space tokens only; nothing here animates. */
 
 .page {
   display: grid;
@@ -17,24 +18,11 @@
   }
 }
 
-.card {
+/* The inside of a kit card: its heading, then its text, in one column. */
+.body {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
   min-inline-size: 0;
-}
-
-.note {
-  border: 2px solid var(--color-text);
-}
-
-.title {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
 }
 
 .text {
@@ -64,6 +52,31 @@
   color: inherit;
 }
 
+/* The indicator: its chip and its note on one line where there is room. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+/* Three or four headline figures, side by side on desktop. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+/* A list of kit cards (history): no bullets, a gap between cards. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
 .field {
   display: grid;
   gap: var(--space-1);
@@ -85,83 +98,4 @@
   .field input {
     font-size: var(--text-lg);
   }
-}
-
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--space-2);
-}
-
-.line {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--space-2);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-divider);
-  font-size: var(--text-md);
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 767px) {
-  .line {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .line > :last-child {
-    grid-column: 1 / -1;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-}
-
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: var(--space-2);
-  margin: 0;
-}
-
-.figures div {
-  display: grid;
-  gap: 2px;
-}
-
-.figures dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-}
-
-.figures dd {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-/* The indicator: ink on paper while points may be taken. */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-block-size: 44px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.on {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-.off {
-  background: var(--color-surface);
-  color: var(--color-text);
 }

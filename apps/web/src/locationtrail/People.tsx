@@ -2,6 +2,7 @@ import { ExplainLink } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
+import { Card } from "../ui/kit";
 import { FilterList, PageHead } from "../ui/templates";
 import { agreedExplain } from "./explain";
 import {
@@ -33,34 +34,36 @@ export function People() {
   const since = (r: PersonRow): string => r.since === null ? ""
     : ` (${timeText(r.since)}, ${formatDate(r.since.slice(0, 10), lang)})`;
   return (
-    <FilterList<PersonRow> title={t("locationtrail.peopleTitle")}
-      lede={t("locationtrail.peopleLede")}
-      meta={(
-        <div className={s.row}>
-          <span className={s.muted}>{t("locationtrail.agreedLabel")}:{" "}
-            {c.agreed}</span>
-          <ExplainLink explanation={agreedExplain(t, c)}>
-            {t("locationtrail.why")}</ExplainLink>
-          <a className={s.link} href={hrefOf("trail", "setup")}>
-            {t("locationtrail.toSetup")}</a>
-        </div>)}
-      rows={rows} rowKey={(r) => r.employeeId}
-      searchText={(r) => r.name}
-      rowHref={(r) => hrefOf("trail", "person", r.employeeId)}
-      segments={[
-        { id: "all", label: t("locationtrail.segAll"), match: () => true },
-        { id: "agreed", label: t("locationtrail.segAgreed"),
-          match: (r) => r.consent === "agreed" },
-      ]}
-      columns={[
-        { key: "p", label: t("locationtrail.colPerson"),
-          render: (r) => r.name },
-        { key: "c", label: t("locationtrail.colConsent"),
-          render: (r) => `${t(WORD[r.consent])}${since(r)}` },
-        { key: "n", label: t("locationtrail.colPoints"), end: true,
-          render: (r) => String(r.points) },
-      ]}
-      empty={t("locationtrail.peopleEmpty")} />
+    <Card pad="sm">
+      <FilterList<PersonRow> title={t("locationtrail.peopleTitle")}
+        lede={t("locationtrail.peopleLede")}
+        meta={(
+          <div className={s.row}>
+            <span className={s.muted}>{t("locationtrail.agreedLabel")}:{" "}
+              {c.agreed}</span>
+            <ExplainLink explanation={agreedExplain(t, c)}>
+              {t("locationtrail.why")}</ExplainLink>
+            <a className={s.link} href={hrefOf("trail", "setup")}>
+              {t("locationtrail.toSetup")}</a>
+          </div>)}
+        rows={rows} rowKey={(r) => r.employeeId}
+        searchText={(r) => r.name}
+        rowHref={(r) => hrefOf("trail", "person", r.employeeId)}
+        segments={[
+          { id: "all", label: t("locationtrail.segAll"), match: () => true },
+          { id: "agreed", label: t("locationtrail.segAgreed"),
+            match: (r) => r.consent === "agreed" },
+        ]}
+        columns={[
+          { key: "p", label: t("locationtrail.colPerson"),
+            render: (r) => r.name },
+          { key: "c", label: t("locationtrail.colConsent"),
+            render: (r) => `${t(WORD[r.consent])}${since(r)}` },
+          { key: "n", label: t("locationtrail.colPoints"), end: true,
+            render: (r) => String(r.points) },
+        ]}
+        empty={t("locationtrail.peopleEmpty")} />
+    </Card>
   );
 }
 
