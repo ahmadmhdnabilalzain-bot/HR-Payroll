@@ -1,9 +1,11 @@
 import { useState } from "react";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty } from "../../ui/templates/Empty";
 import type { DeskCtx } from "../ctx";
 import { useDo } from "../ui";
-import s from "../desk.module.css";
+import d from "../desk.module.css";
+import s from "./Focus.module.css";
 import { blocksOf, DAY_END, DAY_START, IDEA, whyNotBlock } from "./model";
 import { useWords } from "./words";
 
@@ -32,45 +34,44 @@ export function Blocks(p: { c: DeskCtx }) {
       data: { day, from, to } }, say("b.saidAdd"));
   };
   return (
-    <section className={s.section} aria-labelledby="focus-blocks">
-      <h2 className={s.h2} id="focus-blocks">{say("s.blocks")}</h2>
+    <Card as="section" labelledBy="focus-blocks">
+      <SectionHeader id="focus-blocks" title={say("s.blocks")} />
       {mine.length === 0 ? (
         <Empty compact title={say("b.emptyTitle")} why={say("b.emptyWhy")} />
       ) : (
         <ul className={s.list} aria-label={say("s.blocks")}>
           {mine.map((x) => (
-            <li key={x.id} className={s.card}>
-              <div className={s.cardHead}>
-                <span className={s.cardTitle}>{say("b.line", {
-                  day: say(`d.${String(x.day)}`), from: x.from,
-                  to: x.to })}</span>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
+            <Card as="li" variant="flat" container key={x.id}>
+              <SectionHeader level={3} title={say("b.line", {
+                day: say(`d.${String(x.day)}`), from: x.from,
+                to: x.to })}
+                action={<button type="button"
+                  className={`${b.btn} ${b.secondary}`}
                   onClick={() => act.log({ idea: IDEA, kind: "focus-drop",
                     ref: x.id }, say("b.saidDrop"))}>
-                  {say("b.remove")}</button>
-              </div>
-            </li>))}
+                  {say("b.remove")}</button>} />
+            </Card>))}
         </ul>)}
-      <div className={s.form}>
-        <div className={s.row}>
-          <label className={s.field}>{say("b.day")}
-            <select className={s.input} value={day}
+      <div className={d.form}>
+        <div className={d.row}>
+          <label className={d.field}>{say("b.day")}
+            <select className={d.input} value={day}
               onChange={(e) => setDay(Number(e.target.value))}>
-              {DAYS.map((d) => (
-                <option key={d} value={d}>{say(`d.${String(d)}`)}</option>))}
+              {DAYS.map((n) => (
+                <option key={n} value={n}>{say(`d.${String(n)}`)}</option>))}
             </select></label>
-          <label className={s.field}>{say("b.from")}
-            <input className={s.input} type="time" value={from}
+          <label className={d.field}>{say("b.from")}
+            <input className={d.input} type="time" value={from}
               onChange={(e) => setFrom(e.target.value)} /></label>
-          <label className={s.field}>{say("b.to")}
-            <input className={s.input} type="time" value={to}
+          <label className={d.field}>{say("b.to")}
+            <input className={d.input} type="time" value={to}
               onChange={(e) => setTo(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={add}>{say("b.add")}</button>
         </div>
-        {err !== "" && <p className={s.warn} role="alert">{err}</p>}
+        {err !== "" && <p className={d.warn} role="alert">{err}</p>}
         <p className={s.muted}>{say("b.note")}</p>
       </div>
-    </section>
+    </Card>
   );
 }
