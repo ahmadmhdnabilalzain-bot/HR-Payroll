@@ -1,10 +1,12 @@
 // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
-// native speaker. The pay side's decline sheet titles (ui/decline).
+// native speaker.
+/** The pay side's decline sheet titles (ui/decline). */
 import type { paydecline as en } from "../en/paydecline";
 import type { ArOf } from "../types";
 
 export const paydecline: ArOf<typeof en> = {
   submit: "ارفض",
+  declineLabel: "رفض",
   claimTitle: "لماذا ترفض مطالبة {name}؟",
   partTitle: "لماذا ترفض {what}؟",
   runTitle: "لماذا ترفض مسير الرواتب هذا؟",

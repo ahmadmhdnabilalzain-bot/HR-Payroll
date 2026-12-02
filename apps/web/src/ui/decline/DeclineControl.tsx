@@ -20,6 +20,9 @@ export function DeclineControl(p: {
   /** A note above the field, for example that one reason covers a batch. */
   note?: string | undefined;
   className: string;
+  /** The button's accessible name when its words alone are not enough
+   * (a row's button names the item it declines). */
+  ariaLabel?: string | undefined;
   onDecline(reason: string): void;
 }) {
   const [open, setOpen] = useState(false);
@@ -36,7 +39,8 @@ export function DeclineControl(p: {
   return (
     <span className={s.host} onClick={stop}>
       <button ref={button} type="button" className={p.className}
-        aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        aria-label={p.ariaLabel} aria-haspopup="dialog"
+        onClick={() => setOpen(true)}>
         {p.label}
       </button>
       <DeclineSheet open={open} title={p.title}

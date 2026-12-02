@@ -81,7 +81,8 @@ export function useMonth() {
               month: AGENT_MONTH })) : null)
     : gm ? (status === "waiting" ? (
       <>{btn("primary", "Sign off", sign)}
-        <DeclineControl label="Decline" className={`${b.btn} ${b.secondary}`}
+        <DeclineControl label={t("paydecline.declineLabel")}
+          className={`${b.btn} ${b.secondary}`}
           title={t("paydecline.agentTitle")}
           submitLabel={t("paydecline.submit")} onDecline={decline} /></>)
       : status === "signed" || status === "declined"

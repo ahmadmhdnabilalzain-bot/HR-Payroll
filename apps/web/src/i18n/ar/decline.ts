@@ -1,5 +1,6 @@
 // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
-// native speaker. The one decline sheet and its reason line (ui/decline).
+// native speaker.
+/** The one decline sheet and its reason line (ui/decline). */
 import type { decline as en } from "../en/decline";
 import type { ArOf } from "../types";
 

@@ -131,9 +131,9 @@ const TMP_DAY = TMP_DATA.people.asOf;
 const TMP_HR = TMP_DATA.people.personas().hrId;
 
 /** The ids the last probe start made: a probe's decline acts on them. */
-const made = { req: "", po: "", quote: "" };
+const made = { req: "", po: "" };
 
-export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
+const GENERIC_PROBES: Record<string, DeclineProbe> = {
   // The generic decision (an approval, a claim or a request in any
   // module that goes through `decided`).
   decide: {
@@ -426,26 +426,6 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     decline: (reason) => ({ type: "sal-inv-decide", id: "inv-1",
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
-  // Customers: a quotation signed off by a sales manager (crm).
-  "crm-quote-decide": {
-    start: () => {
-      const s = after({ type: "crm-opp-save", by: PAY_MAKER, on: PAY_DAY,
-        opp: { id: "", name: "Cafe cards", companyId: null, contactId: null,
-          offerType: "card", value: 500_000, closeBy: "2026-12-01",
-          values: {}, note: "", termMonths: null } },
-      { type: "crm-quote-save", by: PAY_MAKER, on: PAY_DAY, quote: { id: "",
-        oppId: "opp-0001", validUntil: "", note: "", lines: [{
-          offerType: "card", description: "Card set-up", qtyMilli: 1000,
-          unit: 60_000_000, discountBp: 0 }] } });
-      const id = s.crm.quotes.at(-1)?.id ?? "";
-      made.quote = id;
-      const sent = reduce(s, { type: "crm-quote-submit", id, by: PAY_MAKER,
-        on: PAY_DAY });
-      return { ...sent, role: "gm", seatGrants: [] };
-    },
-    decline: (reason) => ({ type: "crm-quote-decide", id: made.quote,
-      verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
-  },
   // The till: a discount a manager is asked to sign off (pos).
   "pos-signoff-decide": {
     start: () => ({ ...after({ type: "pos-signoff-ask", kind: "sale",
@@ -592,4 +572,17 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     decline: (reason) => ({ type: "tmp-sheet-decline", id: "ts-1", reason,
       on: TMP_DAY, by: TMP_HR } as Action),
   },
+};
+
+/**
+ * Each module's own probes sit in its own `<module>.decline-probes.ts`
+ * (a module that is removed takes its probes with it). They are merged
+ * here by glob, so this shared file names no module.
+ */
+const OWNED = import.meta.glob<{ default: Record<string, DeclineProbe> }>(
+  "./*.decline-probes.ts", { eager: true });
+
+export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
+  ...GENERIC_PROBES,
+  ...Object.assign({}, ...Object.values(OWNED).map((m) => m.default)),
 };

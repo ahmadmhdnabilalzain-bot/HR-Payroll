@@ -15,7 +15,7 @@ import { DECLINE_PROBES } from "./decline-probes";
 const VALID = "Team cover is needed that week.";
 const KEYS = ["pay-acct-decide", "pay-bill-decide", "pay-batch-decide",
   "pur-req-decide", "pur-po-decide", "bud-decide", "bud-reason-decide",
-  "sal-quote-decide", "sal-inv-decide", "crm-quote-decide",
+  "sal-quote-decide", "sal-inv-decide",
   "pos-signoff-decide", "tax-decline", "fa-cat-decide", "fa-run-decide",
   "at-claim-decline", "tmp-sheet-decline"] as const;
 

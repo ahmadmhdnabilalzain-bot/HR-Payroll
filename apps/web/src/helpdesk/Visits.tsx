@@ -75,6 +75,7 @@ function Row(p: { desk: Desk; v: Visit }) {
             onClick={() => set("done", v.assignee)}>
             {say("vis.done")}</button>
           <DeclineControl label={say("vis.decline")}
+            ariaLabel={say("vis.declineFor", { site: v.site })}
             title={say("vis.decline")} submitLabel={say("vis.decline")}
             className={`${b.btn} ${b.quiet}`}
             onDecline={(why) => set("declined", v.assignee, why)} />

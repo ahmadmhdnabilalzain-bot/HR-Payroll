@@ -3,6 +3,7 @@
  * own verb: a decline always asks why first (ui/decline). */
 export const paydecline = {
   submit: "Decline",
+  declineLabel: "Decline",
   claimTitle: "Why decline {name}'s claim?",
   partTitle: "Why decline {what}?",
   runTitle: "Why decline this pay run?",
