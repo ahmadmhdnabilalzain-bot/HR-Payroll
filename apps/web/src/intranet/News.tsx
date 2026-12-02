@@ -4,9 +4,10 @@ import { Guide } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { receiptExplain } from "./explain";
 import { Frame } from "./IntranetView";
-import { audienceText } from "./Shared";
+import { audienceText, Notice } from "./Shared";
 import {
   hasRead,
   mayRead,
@@ -37,19 +38,21 @@ export function NewsList() {
           <Guide title={say("newsNone")} why={say("newsWhy")}
             steps={[say("newsS1"), say("newsS2"), say("newsS3")]} /></div>
       ) : (
-        <ul className={s.list} data-testid="net-news">
-          {items.map((n) => (
-            <li key={n.id} className={s.line}>
-              <a href={hrefOf("intranet", "news", n.id)}>{n.title}</a>
-              <span className={s.lineEnd}>
-                {n.pinned && <span className={s.chip}>
-                  {say("pinned")}</span>}{" "}
-                {!hasRead(n, me) && <span className={s.chip}>
-                  {say("unread")}</span>}{" "}
-                {say("published", { day: formatDate(n.publishOn, lang) })}
-              </span>
-            </li>))}
-        </ul>)}
+        <Card as="section" container pad="sm">
+          <ul className={s.list} data-testid="net-news">
+            {items.map((n) => (
+              <li key={n.id} className={s.line}>
+                <a href={hrefOf("intranet", "news", n.id)}>{n.title}</a>
+                <span className={s.lineEnd}>
+                  {n.pinned && <StatusChip tone="accent">
+                    {say("pinned")}</StatusChip>}{" "}
+                  {!hasRead(n, me) && <StatusChip tone="info">
+                    {say("unread")}</StatusChip>}{" "}
+                  {say("published", { day: formatDate(n.publishOn, lang) })}
+                </span>
+              </li>))}
+          </ul>
+        </Card>)}
     </Frame>
   );
 }
@@ -61,28 +64,31 @@ function Receipt(p: { n: NewsItem }) {
   const r = receiptOf(data, p.n);
   const who = readers(data, state, p.n);
   return (
-    <div className={s.block}>
-      <p className={s.muted} data-testid="net-receipt">
-        <Explainable explanation={receiptExplain(say, p.n.id, r.of,
-          r.read)}>{say("readBy", { read: r.read, of: r.of })}
-        </Explainable></p>
-      {seesWho(state.role) && (
-        <>
-          <h2 className={s.h2}>{say("readerList")}</h2>
-          {who.length === 0 ? (
-            <p className={s.muted}>{say("readersNone")}</p>
-          ) : (
-            <ul className={s.list} data-testid="net-readers">
-              {who.map((x) => (
-                <li key={x.personId} className={s.line}>
-                  {data.people.person(x.personId)?.name[lang] ?? x.personId}
-                  <span className={s.lineEnd}>
-                    {formatDate(x.on, lang)}</span>
-                </li>))}
-            </ul>)}
-          <p className={s.muted}>{say("receiptsHr")}</p>
-        </>)}
-    </div>
+    <Card as="section" container labelledBy="net-rcpt">
+      <div className={s.block}>
+        <p className={s.muted} data-testid="net-receipt">
+          <Explainable explanation={receiptExplain(say, p.n.id, r.of,
+            r.read)}>{say("readBy", { read: r.read, of: r.of })}
+          </Explainable></p>
+        {seesWho(state.role) && (
+          <>
+            <SectionHeader id="net-rcpt" title={say("readerList")} />
+            {who.length === 0 ? (
+              <p className={s.muted}>{say("readersNone")}</p>
+            ) : (
+              <ul className={s.list} data-testid="net-readers">
+                {who.map((x) => (
+                  <li key={x.personId} className={s.line}>
+                    {data.people.person(x.personId)?.name[lang] ??
+                      x.personId}
+                    <span className={s.lineEnd}>
+                      {formatDate(x.on, lang)}</span>
+                  </li>))}
+              </ul>)}
+            <p className={s.muted}>{say("receiptsHr")}</p>
+          </>)}
+      </div>
+    </Card>
   );
 }
 
@@ -105,7 +111,7 @@ export function NewsItemPage(p: { id: string }) {
   if (n === undefined || !mayRead(data, state, n)) {
     return (
       <Frame id="net-h" title={say("title")} tab="news" back={back}>
-        <p className={s.note} role="status">{say("notFound")}</p>
+        <Notice live>{say("notFound")}</Notice>
       </Frame>);
   }
   return (
@@ -118,7 +124,9 @@ export function NewsItemPage(p: { id: string }) {
         {" · "}{say("to", { who: audienceText(say, lang, n.audience,
           peopleNow(data)) })}
       </p>
-      <Rich body={n.body} testId="net-body" />
+      <Card as="section" container>
+        <Rich body={n.body} testId="net-body" />
+      </Card>
       <Receipt n={n} />
     </Frame>
   );

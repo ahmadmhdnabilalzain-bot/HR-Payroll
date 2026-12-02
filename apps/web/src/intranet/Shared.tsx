@@ -1,9 +1,20 @@
+import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
+import { Card } from "../ui/kit";
 import { choicesOf, KINDS, type Audience, type AudienceKind }
   from "./audience";
 import { peopleNow } from "./model";
 import { useSay, type Say, type WordKey } from "./words";
 import s from "./intranet.module.css";
+
+/** A line of information (a note, a read-only reminder) in a tint. */
+export function Notice(p: { live?: boolean; children: ReactNode }) {
+  return (
+    <Card variant="tinted" tone="info" pad="sm" informational>
+      <p className={s.note}
+        role={p.live === true ? "status" : undefined}>{p.children}</p>
+    </Card>);
+}
 
 const KIND_WORD: Record<AudienceKind, WordKey> = { all: "audAll",
   department: "audDepartment", location: "audLocation", role: "audRole" };
