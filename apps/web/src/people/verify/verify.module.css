@@ -77,6 +77,22 @@
   white-space: nowrap;
 }
 
+/* The code as a link to its record: the code reads as text, the
+ * tap target is 44 px tall, and the underline comes on hover only. */
+.codeLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .codeLink:hover {
+    text-decoration: underline;
+  }
+}
+
 .person {
   display: flex;
   align-items: center;
