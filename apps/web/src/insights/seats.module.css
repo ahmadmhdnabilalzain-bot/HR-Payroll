@@ -4,6 +4,13 @@
   overflow-x: auto;
 }
 
+/* On a phone a table in the scroll region takes the width its cells need. */
+@media (max-width: 600px) {
+  .wrap > table {
+    min-inline-size: max-content;
+  }
+}
+
 .box {
   display: inline-flex;
   align-items: center;

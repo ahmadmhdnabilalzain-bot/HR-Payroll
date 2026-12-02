@@ -51,7 +51,7 @@ export function Focus(p: { rest: string[] }) {
   const fig = (id: FigureId, label: string, icon: LucideIcon) => (
     <StatTile flat key={id} icon={icon} informational={false}
       label={label} value={(
-        <>
+        <span className={s.figure}>
           <span>{id === "cost" ? pic.totalCost === null
             ? say("f.notComputed") : <Money value={pic.totalCost} size="md" />
             : id === "events" ? pic.events.length : id === "cuts"
@@ -59,7 +59,7 @@ export function Focus(p: { rest: string[] }) {
                 n + x.minutes, 0)}</span>
           <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig:
             label, lines: whyOf(id, pic, day) })} />
-        </>)} />
+        </span>)} />
   );
   return (
     <Page id="focus" title={say("t.title")} lede={say("t.lede")}

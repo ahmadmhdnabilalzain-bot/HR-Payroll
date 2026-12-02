@@ -40,13 +40,21 @@
   font-size: var(--text-sm);
 }
 
+/* On a phone the table takes the width its cells need and its region
+   scrolls, so no column is squeezed into broken words. */
+@media (max-width: 600px) {
+  .table {
+    min-inline-size: max-content;
+  }
+}
+
 .table th,
 .table td {
   padding-block: var(--space-2);
   padding-inline: var(--space-3);
   text-align: start;
   vertical-align: middle;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .table th {

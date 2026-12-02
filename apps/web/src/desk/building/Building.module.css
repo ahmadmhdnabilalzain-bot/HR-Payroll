@@ -51,6 +51,14 @@
   font-size: var(--text-md);
 }
 
+/* On a phone the table takes the width its cells need and its region
+   scrolls, so the "Why this figure" controls keep their room. */
+@media (max-width: 600px) {
+  .table {
+    min-inline-size: max-content;
+  }
+}
+
 .table th,
 .table td {
   min-block-size: 44px;
