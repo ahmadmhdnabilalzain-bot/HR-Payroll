@@ -5,6 +5,8 @@ import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { DownloadPdf } from "../pdf";
 import { RowChevron, RowLink } from "../ui/RowLink";
+import { Card, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { AttachmentsPanel, Amt, Page, Tabs, TimelinePanel } from "./bits";
 import { ConvertResult, QuoteActions, missingKinds } from "./QuoteActions";
@@ -24,9 +26,15 @@ const totalOf = (q: CrmQuote, pct: number): number =>
     qtyMilli: l.qtyMilli, unit: l.unit, discountBp: l.discountBp })), pct)
     .total;
 
+/** A quotation's state as a kit status: the word is the state. */
+const QUOTE_TONE: Record<CrmQuoteState, KitTone> = { draft: "neutral",
+  waiting: "attention", "signed-off": "info", sent: "info",
+  accepted: "positive", rejected: "critical", expired: "neutral",
+  converted: "accent", declined: "critical" };
+
 function Pill(p: { crm: Crm; state: CrmQuoteState }) {
-  return <span className={s.pill} data-state={p.state}>
-    {p.crm.say(`quo.st.${p.state}`)}</span>;
+  return <StatusChip tone={QUOTE_TONE[p.state]}>
+    {p.crm.say(`quo.st.${p.state}`)}</StatusChip>;
 }
 
 /** Can this viewer sign this quotation off right now? */
@@ -60,6 +68,7 @@ export function QuoteList(p: { crm: Crm }) {
       {rows.length === 0 ? (
         <p className={s.muted}>{filter === "mine" ? say("quo.mineNone")
           : say("quo.none")}</p>) : (
+        <Card as="section" pad="none" ariaLabel={crm.word("quotes")}>
         <ul className={s.rows}>
           {rows.map((q) => {
             const opp = w.opps.find((o) => o.id === q.oppId);
@@ -85,7 +94,8 @@ export function QuoteList(p: { crm: Crm }) {
                 </RowLink>
               </li>);
           })}
-        </ul>)}
+        </ul>
+        </Card>)}
     </Page>
   );
 }

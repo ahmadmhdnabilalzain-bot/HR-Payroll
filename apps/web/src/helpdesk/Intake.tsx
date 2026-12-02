@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { deskHref, Field, Page } from "./bits";
 import { MailIn } from "./intake-email";
 import { TicketPreview } from "./intake-preview";
@@ -49,9 +50,11 @@ function TicketForm(p: { desk: Desk; web: boolean }) {
   };
   const last = tickets.at(-1);
   return (
-    <div className={s.form}>
-      {web ? <p className={s.honest}>{say("intake.web.honest")}</p> : null}
-      {web ? <h2 className={s.h2}>{say("intake.web.head")}</h2> : null}
+    <Card container pad="md" className={s.form}>
+      {web ? <Card variant="flat" pad="sm" informational>
+        <p className={s.muted}>{say("intake.web.honest")}</p></Card> : null}
+      {web ? <SectionHeader level={2} title={say("intake.web.head")} />
+        : null}
       {web || !desk.canOpen("customer") ? null : (
         <Field label={say("intake.kind")}>
           <select value={kind} onChange={(e) => {
@@ -116,7 +119,7 @@ function TicketForm(p: { desk: Desk; web: boolean }) {
           <a className={x.tap} href={deskHref("tickets", last.id)}>
             {last.ref}</a></p>
         : <p className={s.error} role="alert">{say("intake.done.fail")}</p>}
-    </div>
+    </Card>
   );
 }
 
@@ -129,7 +132,9 @@ export function Intake(p: { desk: Desk }) {
     ? ["manual", "web", "email"] : ["manual"];
   return (
     <Page title={say("intake.title")}>
-      <p className={s.honest}>{say("core.honest")}</p>
+      <Card variant="flat" pad="sm" informational>
+        <p className={s.muted}>{say("core.honest")}</p>
+      </Card>
       <ul className={s.chips} aria-label={say("intake.channel")}>
         {modes.map((m) => (
           <li key={m}><button type="button" aria-pressed={mode === m}

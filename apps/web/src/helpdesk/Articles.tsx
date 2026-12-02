@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { deskHref, Empty, Field, Page, Tabs } from "./bits";
 import { AUDIENCES, matches, mayRead, pick } from "./kb-util";
 import type { Article, Audience } from "./model";
@@ -34,9 +35,9 @@ function Row(p: { desk: Desk; a: Article }) {
             { on: desk.day(a.updatedOn) })}</span>
       </div>
       <div className={s.actions}>
-        {a.published ? null
-          : <span className={s.pill}>{desk.say("kb.draft")}</span>}
-        <span className={s.pill}>{audName(desk, a.audience)}</span>
+        {a.published ? null : <StatusChip tone="neutral">
+          {desk.say("kb.draft")}</StatusChip>}
+        <span className={s.tag}>{audName(desk, a.audience)}</span>
       </div>
     </li>
   );
@@ -60,6 +61,7 @@ export function ArticleList(p: { desk: Desk }) {
         href={deskHref("articles", "new")}>{say("kb.new")}</a> : null}>
       <Tabs at="articles" />
       <p className={s.muted}>{say("kb.intro")}</p>
+      <Card container pad="md">
       <div className={s.grid2}>
         <Field label={say("kb.search")}>
           <input type="search" value={q}
@@ -72,11 +74,14 @@ export function ArticleList(p: { desk: Desk }) {
               {audName(desk, a)}</option>)}
           </select></Field>
       </div>
+      </Card>
+      <Card as="section" ariaLabel={say("kb.title")} pad="md">
       <p className={s.muted} role="status">
         {say("kb.count", { n: rows.length })}</p>
       {rows.length === 0 ? <Empty text={say("kb.none")} />
         : <ul className={s.list}>
           {rows.map((a) => <Row key={a.id} desk={desk} a={a} />)}</ul>}
+      </Card>
     </Page>
   );
 }
@@ -118,23 +123,23 @@ export function ArticlePage(p: { desk: Desk; id: string }) {
         <a className={s.rowLink} href={deskHref("articles")}>
           {say("kb.back")}</a></p>
       <div className={s.actions}>
-        {a.published ? null
-          : <span className={s.pill}>{say("kb.draft")}</span>}
-        <span className={s.pill}>{audName(desk, a.audience)}</span>
+        {a.published ? null : <StatusChip tone="neutral">
+          {say("kb.draft")}</StatusChip>}
+        <span className={s.tag}>{audName(desk, a.audience)}</span>
         <span className={s.muted}>{say("kb.updated",
           { on: desk.day(a.updatedOn) })} · {say("kb.views",
           { n: a.views })}</span>
       </div>
       {body.other ? <p className={s.honest}>{say("kb.other")}</p> : null}
-      <article className={s.panel}>
+      <Card as="article" pad="md">
         {body.text.split("\n").filter((l) => l.trim() !== "").map(
           (l, i) => <p key={i}>{l}</p>)}
-      </article>
+      </Card>
       {a.tags.length === 0 ? null : <p className={s.muted}>
         {say("kb.tags")}: {a.tags.join(", ")}</p>}
-      {a.published ? <section className={s.panel}
-        aria-label={say("kb.ask")}>
-        <strong>{say("kb.ask")}</strong>
+      {a.published ? <Card as="section" container pad="md"
+        ariaLabel={say("kb.ask")}>
+        <SectionHeader level={2} title={say("kb.ask")} />
         {voted ? <p role="status">{say("kb.thanks")}</p>
           : <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -143,7 +148,7 @@ export function ArticlePage(p: { desk: Desk; id: string }) {
               onClick={() => vote(false)}>{say("kb.no")}</button>
           </div>}
         <span className={s.muted}><Votes desk={desk} a={a} /></span>
-      </section> : null}
+      </Card> : null}
     </Page>
   );
 }

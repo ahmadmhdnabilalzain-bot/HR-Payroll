@@ -1,23 +1,18 @@
-/* CRM renewals and nudges: ink, paper and greys; tokens only. */
-.box {
-  margin: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  display: grid;
-  gap: var(--space-2);
-}
+
 .boxTitle {
   margin: 0;
   font-size: var(--text-md);
   font-weight: 600;
 }
+
+
 .muted {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+
 .demo {
   margin: 0;
   padding: var(--space-3);
@@ -27,6 +22,8 @@
   display: grid;
   gap: var(--space-2);
 }
+
+
 .msg {
   margin: 0;
   padding: var(--space-3);
@@ -35,39 +32,28 @@
   font-size: var(--text-sm);
   white-space: pre-wrap;
 }
-.counts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.count {
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  display: grid;
-  gap: var(--space-1);
-}
-.countN {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
+
+
 .filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+
 .field {
   display: grid;
   gap: var(--space-1);
   font-size: var(--text-sm);
 }
+
+
 .field select {
   min-block-size: 44px;
   font-size: var(--text-sm);
 }
+
+
 .list {
   margin: 0;
   padding: 0;
@@ -75,14 +61,17 @@
   display: grid;
   gap: var(--space-2);
 }
+
+
 .row {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
   font-size: var(--text-sm);
 }
+
+
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -90,64 +79,47 @@
   justify-content: space-between;
   gap: var(--space-2);
 }
+
+
 .name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
   font-weight: 600;
   font-size: var(--text-md);
   overflow-wrap: anywhere;
 }
+
+
 .facts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
   margin: 0;
 }
+
+
 .facts div {
   display: grid;
 }
+
+
 .facts dt {
   color: var(--color-text-muted);
 }
+
+
 .facts dd {
   margin: 0;
 }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 28px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-}
-.pill[data-st="overdue"],
-.pill[data-st="due"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.pill[data-st="closed"],
-.pill[data-st="not-due"] {
-  border-color: var(--color-divider-strong);
-  color: var(--color-text-muted);
-}
+
+
 .acts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.btn {
-  min-block-size: 44px;
-  padding-inline: var(--space-4);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-control);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-.btn[data-primary] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
+
+
 .link {
   display: inline-flex;
   align-items: center;
@@ -155,6 +127,8 @@
   font-size: var(--text-sm);
   color: var(--color-text);
 }
+
+
 .tasks {
   margin: 0;
   padding: 0;
@@ -162,6 +136,8 @@
   display: grid;
   gap: var(--space-2);
 }
+
+
 .tasks li {
   padding: var(--space-3);
   border: 1px solid var(--color-divider-strong);
@@ -172,4 +148,10 @@
   gap: var(--space-2) var(--space-4);
   align-items: center;
   justify-content: space-between;
+}
+
+.rule {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
 }

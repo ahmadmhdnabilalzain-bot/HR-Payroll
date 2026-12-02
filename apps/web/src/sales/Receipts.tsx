@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Back, Err, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -33,26 +34,28 @@ export function ReceiptList(p: { sal: Sales }) {
         <a className={`${b.btn} ${b.secondary}`} href={hrefOf("sales",
           "receipts", "statement")}>{say("sc.title")}</a>
       </div>
-      <ul className={s.rows}>
-        {[...w.receipts].reverse().map((r) => {
-          const ok = confirmed(match, r.id);
-          return (
-            <li key={r.id} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={hrefOf("sales", "receipts", r.id)}>
-                  <strong>{r.ref}</strong></a>
-                <span className={s.muted}>{say("rc.line", {
-                  day: sal.day(r.date), how: say(`m.${r.method}`),
-                  ref: r.reference })}</span>
-              </div>
-              <div className={s.rowSide}>
-                <Status state={ok ? "paid" : "waiting"}
-                  word={say(ok ? "rc.onStmt" : "rc.notOnStmt")} />
-                <Amt n={receiptTotal(r)} />
-              </div>
-            </li>);
-        })}
-      </ul>
+      <Card as="section" pad="none" container ariaLabel={say("rc.title")}>
+        <ul className={s.rows}>
+          {[...w.receipts].reverse().map((r) => {
+            const ok = confirmed(match, r.id);
+            return (
+              <li key={r.id} className={s.row}>
+                <div className={s.rowMain}>
+                  <a href={hrefOf("sales", "receipts", r.id)}>
+                    <strong>{r.ref}</strong></a>
+                  <span className={s.muted}>{say("rc.line", {
+                    day: sal.day(r.date), how: say(`m.${r.method}`),
+                    ref: r.reference })}</span>
+                </div>
+                <div className={s.rowSide}>
+                  <Status state={ok ? "paid" : "waiting"}
+                    word={say(ok ? "rc.onStmt" : "rc.notOnStmt")} />
+                  <Amt n={receiptTotal(r)} />
+                </div>
+              </li>);
+          })}
+        </ul>
+      </Card>
     </Page>
   );
 }

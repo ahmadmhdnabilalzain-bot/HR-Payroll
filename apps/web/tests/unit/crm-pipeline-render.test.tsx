@@ -96,7 +96,7 @@ describe("the board and the list: every seat, both languages", () => {
         const { container } = show(seat, lang, board);
         await screen.findByRole("heading", { level: 1 });
         const stages = last!.tpl.stages;
-        const cols = container.querySelectorAll("section[role=group]");
+        const cols = container.querySelectorAll("section[aria-label]");
         expect(cols.length).toBe(stages.length);
         const heads = [...container.querySelectorAll("section h2")]
           .map((h) => h.textContent);

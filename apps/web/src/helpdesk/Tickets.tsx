@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Avatar, Card } from "../ui/kit";
 import { DemoClock, deskHref, Empty, Field, Page, PriorityPill, SlaBadge,
   StatusPill } from "./bits";
 import { PRIORITIES, STATUSES, type Ticket } from "./model";
@@ -52,6 +53,7 @@ export function TicketList(p: { desk: Desk; queueId?: string }) {
             onClick={() => setQueue(q.id)}>{q.name[desk.lang]}</button></li>
         ))}
       </ul>
+      <Card container pad="md">
       <div className={s.grid2}>
         <Field label={say("tk.f.status")}>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -75,10 +77,13 @@ export function TicketList(p: { desk: Desk; queueId?: string }) {
           aria-pressed={late} onClick={() => setLate(!late)}>
           {say("tk.f.late")}</button>
       </div>
+      </Card>
+      <Card as="section" ariaLabel={say("tk.list.title")} pad="md">
       <p className={s.muted} role="status">
         {say("tk.list.count", { n: rows.length })}</p>
       {rows.length === 0 ? <Empty text={say("tk.list.empty")} /> : (
-        <div className={s.scroll}>
+        <div className={s.scroll} role="region" tabIndex={0}
+          aria-label={say("tk.list.title")}>
           <table className={`${s.table} ${x.wide}`}>
             <thead><tr>
               {(["ref", "subject", "requester", "queue", "status",
@@ -98,12 +103,15 @@ export function TicketList(p: { desk: Desk; queueId?: string }) {
                   <td><PriorityPill priority={t.priority} /></td>
                   <td><SlaBadge desk={desk} t={t} /></td>
                   <td>{t.assignee === null ? say("core.unassigned")
-                    : desk.who(t.assignee)}</td>
+                    : <span className={x.person}>
+                      <Avatar id={t.assignee} name={desk.who(t.assignee)}
+                        size={24} />{desk.who(t.assignee)}</span>}</td>
                   <td>{ageText(desk, t.createdAt)}</td>
                 </tr>))}
             </tbody>
           </table>
         </div>)}
+      </Card>
     </Page>
   );
 }
