@@ -18,6 +18,10 @@ regenerates it); the golden diff is listed under "Golden".
 | Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
 | Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
 | Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
+| Request a hire (form) | Role, Grade and Reason open with a placeholder instead of a pre-filled choice | Choose a role / Choose a grade / Choose a reason | اختر الدور الوظيفي / اختر الدرجة / اختر السبب | AR NEEDS NATIVE REVIEW |
+| Request a hire (form) | cost summary says what is needed until Role and Grade are chosen | Choose a role and a grade to see the cost | اختر الدور الوظيفي والدرجة لرؤية التكلفة | AR NEEDS NATIVE REVIEW |
+| Request a hire (form) | a missing required field is said beside it after sending is tried | Choose a role before sending. (and grade, reason) | اختر ... قبل الإرسال. | AR NEEDS NATIVE REVIEW |
+| Request a hire (form) | confirmation before sending | Send this request? / Check the details. The request goes on once it is sent. / Send request / Back | إرسال هذا الطلب؟ / راجع التفاصيل. يمضي الطلب بعد إرساله. / إرسال الطلب / رجوع | AR NEEDS NATIVE REVIEW |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,

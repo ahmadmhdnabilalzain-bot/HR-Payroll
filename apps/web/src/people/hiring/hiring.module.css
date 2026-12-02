@@ -767,3 +767,10 @@
   padding-block: 5px;
   cursor: pointer;
 }
+
+/* A required field not chosen yet: said in words beside the field. */
+.gapText {
+  color: var(--color-critical);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
