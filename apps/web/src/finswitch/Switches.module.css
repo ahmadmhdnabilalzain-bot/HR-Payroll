@@ -1,0 +1,89 @@
+/* Finance switches (Visual v2): the kit's card and row pattern. Tokens
+ * only; logical properties so the page mirrors in Arabic. */
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.list,
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One row per feature: icon, words, then the switch. Phone: the switch
+ * sits under the words; wide: it sits at the end of the row. */
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  min-block-size: 44px;
+  padding: var(--space-4) var(--space-5);
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  min-inline-size: 0;
+  max-inline-size: 60ch;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.what {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .actions {
+    grid-column: 3;
+  }
+}
+
+/* The change log: one hairline row each, with its undo. */
+.logRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+}
+
+.logRow + .logRow {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.logText {
+  min-inline-size: 0;
+  flex: 1 1 240px;
+}

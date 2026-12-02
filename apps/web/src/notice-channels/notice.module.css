@@ -1,4 +1,20 @@
-/* Chat and messaging notices: the layout the ledger css leaves out. */
+/* Chat and messaging notices: the layout the kit and ledger css leave
+ * out. Tokens only; the cards are kit Cards. */
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  margin-block-start: var(--space-4);
+}
+
+/* Connector cards side by side on a wide screen, one column on a phone. */
+.cols {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit,
+    minmax(min(100%, 340px), 1fr));
+}
 
 .fieldset {
   display: grid;
@@ -22,13 +38,12 @@
   flex: none;
   inline-size: 20px;
   block-size: 20px;
-  margin-block-start: 2px;
+  margin-block-start: var(--space-1);
 }
 
-.choiceText {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
+/* A list row: at least a 44 px tap target. */
+.line {
+  min-block-size: 44px;
 }
 
 .row {
@@ -41,18 +56,9 @@
   overflow-x: auto;
 }
 
-.switchRow {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  min-block-size: 44px;
-  font-size: var(--text-md);
-}
-
-.switchRow input {
-  inline-size: 44px;
-  block-size: 44px;
-  margin: 0;
+.scroll:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .h3 {
@@ -62,6 +68,7 @@
 }
 
 .state {
+  margin: 0;
   font-weight: 600;
 }
 
