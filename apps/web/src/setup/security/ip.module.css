@@ -8,6 +8,15 @@
   min-inline-size: 0;
 }
 
+/* On phone the fixed tab bar covers the foot of the page: leave room
+   so the last control can scroll clear of it. */
+@media (max-width: 760px) {
+  .stack {
+    padding-block-end: calc(var(--space-8) +
+      env(safe-area-inset-bottom));
+  }
+}
+
 .form {
   display: grid;
   gap: var(--space-3);

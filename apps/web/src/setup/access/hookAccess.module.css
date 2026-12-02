@@ -169,6 +169,15 @@
   gap: var(--space-3);
 }
 
+/* On phone the fixed tab bar covers the foot of the page: leave room
+   so the form's submit button can scroll clear of it. */
+@media (max-width: 760px) {
+  .stack {
+    padding-block-end: calc(var(--space-8) +
+      env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 640px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
