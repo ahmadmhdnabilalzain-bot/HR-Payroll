@@ -174,15 +174,17 @@
 }
 
 /* The persistent phone action: only on narrow screens. */
-/* Docked: a full-width strip on top of the bottom bar (one block with
- * it), not a floating button, so it never sits over page content at
- * rest; the page keeps room for it (.padded). */
+/* Docked: a full-width strip directly above the bottom bar, sized by the
+ * shared tokens (.shell in App.module.css), so it never overlaps the bar.
+ * The page keeps room for it (.padded). */
 .phone {
   position: fixed;
   inset-inline: 0;
-  inset-block-end: calc(65px + env(safe-area-inset-bottom));
+  inset-block-end: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
   z-index: 19;
   display: none;
+  box-sizing: border-box;
+  block-size: var(--phone-bar-h);
   padding: var(--space-2) var(--space-4);
   background: var(--color-surface);
   border-block-start: 1px solid var(--color-hairline);
@@ -327,9 +329,11 @@
   gap: var(--space-3);
 }
 
-/* Room under the page for the phone clock button. */
+/* Room under the page for the phone clock bar and the bottom bar, so the
+ * last line of the page can scroll fully above both. */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .padded {
-    padding-block-end: 132px;
+    padding-block-end: calc(var(--phone-bar-h) + var(--phone-nav-h) +
+      env(safe-area-inset-bottom));
   }
 }

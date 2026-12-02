@@ -18,6 +18,9 @@ regenerates it); the golden diff is listed under "Golden".
 | Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
 | Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
 | Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
+| Phone only: clock bar (Home, Me > Attendance, Me > Time card) | the one-tap button now shows the Arabic words for its action (same words as the card) | Log arrival, Log departure, Start break, End break (unchanged) | تسجيل الوصول، تسجيل الانصراف، بدء الاستراحة، إنهاء الاستراحة | AR NEEDS NATIVE REVIEW (existing words) |
+| Clock card (Home for employees, Me > Clock) | the card's action buttons use the same translated words | (unchanged) | the Arabic words above | AR NEEDS NATIVE REVIEW (existing words) |
+| Phone only: clock bar removed from every other page | the button no longer appears on other people's records, lists, forms, Setup or other pages (desktop unchanged) | removed | removed | - |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,
