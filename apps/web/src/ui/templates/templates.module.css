@@ -699,10 +699,15 @@ li + li > .row::before {
 
 /* A row with buttons: the row's link, then the buttons in a column of
  * their own (the same width in the header). */
+/* The action column is as wide as its buttons want (up to 384 px, at
+ * least 216 px): the same width on every row, so the buttons sit on
+ * one line beside their row. Narrower, they wrap inside their own
+ * column, and the row grows with them so each button stays level with
+ * its own row. */
 .actRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(216px, 384px);
+  align-items: stretch;
 }
 
 @media (hover: hover) {
@@ -724,6 +729,8 @@ li + li > .row::before {
 .rowActs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
   justify-content: flex-end;
   gap: var(--space-2);
   padding-inline-end: var(--space-4);
