@@ -518,7 +518,7 @@
   "item/ItemPage.tsx:121",
   "leaveadv/LeaveAdvView.tsx:16",
   "ledger/PaidCard.tsx:111",
-  "me/MyPayslips.tsx:56",
+  "me/MyPayslips.tsx:58",
   "people/moves/Settlement.tsx:33",
   "people/referrals/index.tsx:13",
   "reports/Reports.tsx:69",
@@ -526,6 +526,6 @@
   "reports/analysis/index.tsx:15",
   "setup/migration/Fields.tsx:69",
   "setup/migration/SetupMigration.tsx:33",
-  "time/extra/MyTimeCard.tsx:27"
+  "time/extra/MyTimeCard.tsx:28"
  ]
 }
