@@ -3,7 +3,6 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { maySee } from "../../ledger/LedgerView";
 import { Outside } from "../../shell/Outside";
-import { buttonClass } from "../../ui/Button";
 import { Loading, PageHead } from "../../ui/templates";
 import { CreditTab } from "./CreditTab";
 import { FilesTab } from "./FilesTab";
@@ -27,8 +26,8 @@ export function PayxPage(p: { rest: string[] }) {
         crumbs={[{ label: say("crumb"), href: hrefOf("books") }]} />
       <nav aria-label={say("tabs")} className={styles.tabs}>
         {TABS.map((id) => (
-          <a key={id} className={buttonClass(id === tab ? "primary"
-            : "quiet")} aria-current={id === tab ? "page" : undefined}
+          <a key={id} className={styles.tab}
+            aria-current={id === tab ? "page" : undefined}
             href={hrefOf("books", "payables", ...(id === "fx" ? [] : [id]))}>
             {say(`tab.${id}`)}</a>))}
       </nav>

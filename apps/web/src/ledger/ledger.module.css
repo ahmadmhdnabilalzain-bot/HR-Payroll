@@ -216,9 +216,13 @@
     min-inline-size: 0;
   }
 
+  /* The table keeps a readable width and scrolls inside its card: without
+   * the minimum, its cells share the phone width and break inside words
+   * ("CLM-S1", "pay-run"). */
   .table {
     display: block;
     overflow-x: auto;
+    min-inline-size: 36rem;
   }
 
   .lineRow {

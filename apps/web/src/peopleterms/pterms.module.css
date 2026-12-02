@@ -36,7 +36,21 @@
 
 .facts dd {
   margin: 0;
-  overflow-wrap: anywhere;
+  /* A value breaks between words, never inside one ("Nearest", "accounts"). */
+  overflow-wrap: break-word;
+  min-inline-size: 0;
+}
+
+/* On a phone each label sits above its value, so a value has the full width. */
+@media (max-width: 559px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1) 0;
+  }
+
+  .facts dd {
+    margin-block-end: var(--space-2);
+  }
 }
 
 .field {

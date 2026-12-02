@@ -253,3 +253,11 @@
     justify-items: start;
   }
 }
+
+/* On a phone the table keeps a readable width and scrolls inside its own
+ * box; its cells never share the narrow width and break inside words. */
+@media (max-width: 720px) {
+  .table {
+    min-inline-size: 36rem;
+  }
+}

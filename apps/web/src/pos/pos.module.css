@@ -372,9 +372,11 @@
   display: grid;
   gap: var(--space-2);
 }
+/* Each denomination is a label ("AED 1,000.00") beside its count box: the
+ * track is wide enough for the label, so the two never run together. */
 .denoms {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -382,9 +384,14 @@
 }
 .denom {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px;
-  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) 80px;
+  gap: var(--space-3);
   align-items: center;
+}
+
+.denomValue {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 .denom input {
   min-block-size: 44px;

@@ -136,7 +136,15 @@
 
 .mineRow > span {
   min-inline-size: 0;
-  overflow-wrap: anywhere;
+  /* Breaks between words only: a name never splits one letter a line. */
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+  /* On a phone the name sits above its download, with the full width. */
+  .mineRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .meta {
