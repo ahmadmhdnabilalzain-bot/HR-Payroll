@@ -8,7 +8,8 @@ import {
   type DemoState,
 } from "../../src/demo/state";
 import type { LearnEvent } from "../../src/learning/state";
-import { reduceResidency } from "../../src/residency/state";
+import { reduceResidency, type ResidencyAction }
+  from "../../src/residency/state";
 import { bulkRunWaiting, contractSent, GM, HR, PROBE_DAY, payPropWaiting,
   residencyPending, sickStatement, suspensionOpen, verifyReady }
   from "./decline-probe-setup";
@@ -61,8 +62,8 @@ describe("background check: hold and sign-off decline", () => {
 describe("residency: the GM declines a proposed change", () => {
   it("keeps the reason on the declined line of the history", () => {
     const s = residencyPending();
-    const decline = (reason: string): Action => ({ type: "res-decline",
-      by: GM, on: PROBE_DAY, reason } as Action);
+    const decline = (reason: string): ResidencyAction =>
+      ({ type: "res-decline", by: GM, on: PROBE_DAY, reason });
     expect(reduce(s, decline(SHORT))).toBe(s);
     const next = reduce(s, decline(TEXT));
     const last = next.residency.history.at(-1);

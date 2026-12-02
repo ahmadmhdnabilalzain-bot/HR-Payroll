@@ -155,7 +155,7 @@ describe("requisition lifecycle", () => {
     const p0 = sent();
     expect(decide(p0, HEAD, "hr")).toBe(p0);
     expect(step(p0, { type: "pur-req-decide", id: "req-1",
-      verdict: "sign-off", reason: "", by: HEAD, on: DAY }, "manager",
+      verdict: "sign-off", by: HEAD, on: DAY }, "manager",
     true)).toBe(p0);
     expect(decide(p0, HEAD, "it")).toBe(p0);
   });

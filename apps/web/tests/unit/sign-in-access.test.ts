@@ -111,8 +111,8 @@ describe("request access or a role change: line manager, HR, IT", () => {
         const a = accessApprovals(d, s)[0]!;
         expect(decisionsFor(d, { ...s, role }).map((x) => x.id))
           .toContain(a.id);
-        s = run(d, { ...s, role }, decideAction(d, role, a, "approve"),
-          log);
+        s = run(d, { ...s, role },
+          decideAction(d, role, a, { verdict: "approve" }), log);
       }
       expect(accessApprovals(d, s)).toHaveLength(0);
       expect(accessChains(d, s)[0]!.chain.status).toBe("granted");
@@ -129,11 +129,12 @@ describe("request access or a role change: line manager, HR, IT", () => {
     let s = raise(base, P.employeeId, log);
     const a1 = accessApprovals(base, s)[0]!;
     s = run(base, { ...s, role: "manager" },
-      decideAction(base, "manager", a1, "approve"), log);
+      decideAction(base, "manager", a1, { verdict: "approve" }), log);
     const a2 = accessApprovals(base, s)[0]!;
     expect(a2.checkerId).toBe(P.hrId);
     s = run(base, { ...s, role: "hr" },
-      decideAction(base, "hr", a2, "decline"), log);
+      decideAction(base, "hr", a2, { verdict: "decline",
+        reason: "Not needed for this role." }), log);
     expect(accessChains(base, s)[0]!.chain.status).toBe("declined");
     expect(accessApprovals(base, s)).toHaveLength(0);
     s = run(base, s, undoAction(a2), log);

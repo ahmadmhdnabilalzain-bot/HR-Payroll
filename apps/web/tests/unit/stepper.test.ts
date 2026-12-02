@@ -4,7 +4,8 @@ import { demoClockIso, STEPS, stepStates } from "../../src/payrun/model";
 
 const run = (blocked: number, phase: RunApproval["phase"]): RunApproval =>
   ({ phase, isChecker: true, blockedBy: Array(blocked).fill("x"),
-    canDecide: false, financeWaiting: false, decide: () => undefined });
+    canDecide: false, financeWaiting: false, declineReason: null,
+    decide: () => undefined });
 
 describe("the pay run stepper has one current step", () => {
   const cases: [RunApproval, string][] = [

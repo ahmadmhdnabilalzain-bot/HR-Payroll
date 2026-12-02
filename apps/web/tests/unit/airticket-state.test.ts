@@ -119,8 +119,9 @@ describe("claims and the chain", () => {
     const h = { by: hr, on: TODAY, role: "hr" as Role };
     expect(run(s, { type: "at-claim-book", id, ...h }).atClaims[0]!.state)
       .toBe("waiting-manager");
-    expect(run(s, { type: "at-claim-decline", id, ...h }).atClaims[0]!
-      .state).toBe("waiting-manager");
+    // A blank reason is refused, so the claim stays open.
+    expect(run(s, { type: "at-claim-decline", id, ...h, reason: "" })
+      .atClaims[0]!.state).toBe("waiting-manager");
     s = run(s, { type: "at-claim-decline", id, ...h,
       reason: "Not on the travel plan" });
     expect(s.atClaims[0]!.declineReason).toBe("Not on the travel plan");

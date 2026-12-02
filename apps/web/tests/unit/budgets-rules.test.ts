@@ -286,7 +286,7 @@ describe("the reducer", () => {
       expect(world(p).find((x) => x.id === "bud-1")!.state)
         .toBe("signed-off");
       p = reduceBudgets(seat(p, "hr"), { type: "bud-decide", id: "bud-2",
-        verdict: "sign-off", by: A, on: DAY, reason: "" }).budgets;
+        verdict: "sign-off", by: A, on: DAY }).budgets;
       const w = world(p);
       expect(w.find((x) => x.id === "bud-2")!.state).toBe("signed-off");
       expect(w.find((x) => x.id === "bud-1")!.state).toBe("superseded");

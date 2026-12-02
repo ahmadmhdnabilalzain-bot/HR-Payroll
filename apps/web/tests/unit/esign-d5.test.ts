@@ -97,7 +97,7 @@ describe("e-sign world", () => {
   it("a declined record closes the pack", () => {
     const s0 = withHire();
     const s = reduce(s0, { type: "decide", id: s0.newHires[0]!.approvalId,
-      verdict: "decline" });
+      verdict: "decline", reason: "Not in this month's plan." });
     expect(esignWorld(d, s).closed.has(packKeyOf(s0.newHires[0]!)))
       .toBe(true);
   });

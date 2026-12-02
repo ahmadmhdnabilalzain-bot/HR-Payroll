@@ -376,17 +376,17 @@ describe("quotations", () => {
       q.id)).toContain("quote-0001");
     // Never the maker.
     expect(go(s, { type: "crm-quote-decide", id: "quote-0001",
-      verdict: "sign-off", reason: "", ...base })).toBe(s);
+      verdict: "sign-off", ...base })).toBe(s);
     // A rep cannot sign off.
     expect(go(as(REP, s), { type: "crm-quote-decide", id: "quote-0001",
-      verdict: "sign-off", reason: "", by: "emp-001", on: TODAY }).crm)
+      verdict: "sign-off", by: "emp-001", on: TODAY }).crm)
       .toBe(s.crm);
     // A decline needs a reason.
     expect(go(as(MGR, s), { type: "crm-quote-decide", id: "quote-0001",
       verdict: "decline", reason: "", by: "emp-001", on: TODAY }).crm)
       .toBe(s.crm);
     s = go(as(MGR, s), { type: "crm-quote-decide", id: "quote-0001",
-      verdict: "sign-off", reason: "", by: "emp-001", on: TODAY });
+      verdict: "sign-off", by: "emp-001", on: TODAY });
     expect(s.crm.quotes[0]!).toMatchObject({ state: "signed-off",
       decidedBy: "emp-001" });
   });
@@ -395,7 +395,7 @@ describe("quotations", () => {
       id: "quote-0001", ...base });
     expect(s.crm.quotes[0]!.needs).toBe("gm");
     expect(go(as(MGR, s), { type: "crm-quote-decide", id: "quote-0001",
-      verdict: "sign-off", reason: "", by: "emp-002", on: TODAY }).crm)
+      verdict: "sign-off", by: "emp-002", on: TODAY }).crm)
       .toBe(s.crm);
     s = go(as(GM, s), { type: "crm-quote-decide", id: "quote-0001",
       verdict: "decline", reason: "Too large", by: "emp-001", on: TODAY });
@@ -411,7 +411,7 @@ describe("quotations", () => {
       .toBe(s);
     s = go(s, { type: "crm-quote-submit", id: "quote-0001", ...base });
     s = go(as(MGR, s), { type: "crm-quote-decide", id: "quote-0001",
-      verdict: "sign-off", reason: "", by: "emp-001", on: TODAY });
+      verdict: "sign-off", by: "emp-001", on: TODAY });
     s = go(s, { type: "crm-quote-send", id: "quote-0001", ...base });
     expect(s.crm.quotes[0]!).toMatchObject({ state: "sent",
       sentOn: TODAY });
