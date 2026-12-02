@@ -1,24 +1,18 @@
-/* The idle dialog and the long-session notice: ink, paper and grey. */
+/* The idle dialog and the long-session notice. The dialog is a frame
+ * only: its surface, hairline and elevation come from the kit Card inside
+ * it. The scrim is the backdrop, as the template sheet draws its own. */
 .dialog {
   inline-size: min(420px, calc(100vw - 32px));
   max-inline-size: calc(100vw - 32px);
   margin: auto;
-  padding: var(--space-5);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--color-text);
 }
 
-/* The scrim is the dialog's own shadow: ::backdrop does not read
- * custom properties in older Safari (as the request sheet does). */
 .dialog::backdrop {
-  background: transparent;
-}
-
-.dialog[open] {
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-scrim) 40%,
-    transparent), var(--shadow-pop);
+  background: color-mix(in srgb, var(--color-scrim) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {

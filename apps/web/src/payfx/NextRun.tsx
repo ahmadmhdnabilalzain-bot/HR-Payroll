@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
+import { StatusPill } from "../ui/templates";
 import { Money } from "../ui/Money";
 import { fxItems, type FxItem } from "./effects";
 import type { NextPerson, NextRun, PayFx } from "./engine";
@@ -58,7 +60,9 @@ function Lines(p: { person: NextPerson; month: string }) {
           )}
           {!p.person.paid && (
             <span className={s.note}>
-              {t("payfx.nextNotPaid", { month: p.month })}</span>
+              <StatusPill tone="warn">
+                {t("payfx.nextNotPaid", { month: p.month })}</StatusPill>
+            </span>
           )}
         </div>
       ))}
@@ -75,57 +79,58 @@ export function NextRunPanel() {
     <>
     <AttendanceRunNote />
     {now.people.length > 0 && <ThisRunPanel now={now} />}
-    <section aria-labelledby="next-run-title" className={s.block}
-      data-testid="next-run">
-      <h3 id="next-run-title" className={s.title}>
-        {t("payfx.nextTitle", { month: next.month })}</h3>
-      <p className={s.lede}>{t("payfx.nextLede", { month: next.month })}</p>
-      {next.people.length === 0 ? (
-        <p className={s.empty}>{t("payfx.nextNone")}</p>
-      ) : (
-        <>
-          <div className={s.list}>
-            <div className={`${s.row} ${s.head}`} aria-hidden="true">
-              <span>{t("payfx.nextPerson")}</span>
-              <span>{t("payfx.nextWhat")}</span>
-              <span className={s.end}>{t("payfx.nextAmount")}</span>
-            </div>
-            {next.people.map((p) => (
-              <div key={p.employeeId}>
-                <div className={s.row}>
-                  <span className={s.who}>
-                    {data.employee(p.employeeId).name[lang]}</span>
-                  <span />
-                  <span className={s.end}><Money value={p.net} size="sm"
-                    tween={false} /></span>
-                </div>
-                <Lines person={p} month={next.month} />
+    <div className={s.block} data-testid="next-run">
+      <Card as="section" labelledBy="next-run-title" pad="md">
+        <SectionHeader level={3} id="next-run-title"
+          title={t("payfx.nextTitle", { month: next.month })} />
+        <p className={s.lede}>{t("payfx.nextLede", { month: next.month })}</p>
+        {next.people.length === 0 ? (
+          <p className={s.empty}>{t("payfx.nextNone")}</p>
+        ) : (
+          <>
+            <div className={s.list}>
+              <div className={`${s.row} ${s.head}`} aria-hidden="true">
+                <span>{t("payfx.nextPerson")}</span>
+                <span>{t("payfx.nextWhat")}</span>
+                <span className={s.end}>{t("payfx.nextAmount")}</span>
               </div>
-            ))}
-          </div>
-          <dl className={s.sums}>
-            <div>
-              <dt>{t("payfx.nextNetBefore", { month: next.month })}</dt>
-              <dd><Money value={next.baseNet} size="md" tween={false} />
-              </dd>
+              {next.people.map((p) => (
+                <div key={p.employeeId}>
+                  <div className={s.row}>
+                    <span className={s.who}>
+                      {data.employee(p.employeeId).name[lang]}</span>
+                    <span />
+                    <span className={s.end}><Money value={p.net} size="sm"
+                      tween={false} /></span>
+                  </div>
+                  <Lines person={p} month={next.month} />
+                </div>
+              ))}
             </div>
-            <div>
-              <dt>{t("payfx.nextPaid")}</dt>
-              <dd><Money value={next.payments} size="md" tween={false} />
-              </dd>
-            </div>
-            <div>
-              <dt>{t("payfx.nextTaken")}</dt>
-              <dd><Money value={next.taken} size="md" tween={false} /></dd>
-            </div>
-            <div>
-              <dt>{t("payfx.nextNetAfter", { month: next.month })}</dt>
-              <dd><Money value={next.net} size="md" tween={false} /></dd>
-            </div>
-          </dl>
-        </>
-      )}
-    </section>
+            <dl className={s.sums}>
+              <div>
+                <dt>{t("payfx.nextNetBefore", { month: next.month })}</dt>
+                <dd><Money value={next.baseNet} size="md" tween={false} />
+                </dd>
+              </div>
+              <div>
+                <dt>{t("payfx.nextPaid")}</dt>
+                <dd><Money value={next.payments} size="md" tween={false} />
+                </dd>
+              </div>
+              <div>
+                <dt>{t("payfx.nextTaken")}</dt>
+                <dd><Money value={next.taken} size="md" tween={false} /></dd>
+              </div>
+              <div>
+                <dt>{t("payfx.nextNetAfter", { month: next.month })}</dt>
+                <dd><Money value={next.net} size="md" tween={false} /></dd>
+              </div>
+            </dl>
+          </>
+        )}
+      </Card>
+    </div>
     </>
   );
 }
@@ -136,37 +141,38 @@ function ThisRunPanel(p: { now: NextRun }) {
   const { t, lang } = useLocale();
   const { data } = useDemo();
   return (
-    <section aria-labelledby="this-run-title" className={s.block}
-      data-testid="this-run">
-      <h3 id="this-run-title" className={s.title}>
-        {t("payfx.thisTitle", { month: p.now.month })}</h3>
-      <p className={s.lede}>{t("payfx.thisLede", { month: p.now.month })}
-      </p>
-      <div className={s.list}>
-        {p.now.people.map((x) => (
-          <div key={x.employeeId}>
-            <div className={s.row}>
-              <span className={s.who}>
-                {data.employee(x.employeeId).name[lang]}</span>
-              <span />
-              <span className={s.end}><Money value={x.net} size="sm"
-                tween={false} /></span>
+    <div className={s.block} data-testid="this-run">
+      <Card as="section" labelledBy="this-run-title" pad="md">
+        <SectionHeader level={3} id="this-run-title"
+          title={t("payfx.thisTitle", { month: p.now.month })} />
+        <p className={s.lede}>{t("payfx.thisLede", { month: p.now.month })}
+        </p>
+        <div className={s.list}>
+          {p.now.people.map((x) => (
+            <div key={x.employeeId}>
+              <div className={s.row}>
+                <span className={s.who}>
+                  {data.employee(x.employeeId).name[lang]}</span>
+                <span />
+                <span className={s.end}><Money value={x.net} size="sm"
+                  tween={false} /></span>
+              </div>
+              <Lines person={x} month={p.now.month} />
             </div>
-            <Lines person={x} month={p.now.month} />
+          ))}
+        </div>
+        <dl className={s.sums}>
+          <div>
+            <dt>{t("payfx.nextNetBefore", { month: p.now.month })}</dt>
+            <dd><Money value={p.now.baseNet} size="md" tween={false} /></dd>
           </div>
-        ))}
-      </div>
-      <dl className={s.sums}>
-        <div>
-          <dt>{t("payfx.nextNetBefore", { month: p.now.month })}</dt>
-          <dd><Money value={p.now.baseNet} size="md" tween={false} /></dd>
-        </div>
-        <div>
-          <dt>{t("payfx.nextNetAfter", { month: p.now.month })}</dt>
-          <dd><Money value={p.now.net} size="md" tween={false} /></dd>
-        </div>
-      </dl>
-    </section>
+          <div>
+            <dt>{t("payfx.nextNetAfter", { month: p.now.month })}</dt>
+            <dd><Money value={p.now.net} size="md" tween={false} /></dd>
+          </div>
+        </dl>
+      </Card>
+    </div>
   );
 }
 
@@ -177,19 +183,20 @@ export function NextSlipNote(p: { employeeId: string }) {
   const mine = next.people.find((x) => x.employeeId === p.employeeId);
   if (mine === undefined) return null;
   return (
-    <section aria-labelledby="next-slip-title" className={s.block}
-      data-testid="next-slip">
-      <h3 id="next-slip-title" className={s.title}>
-        {t("payfx.nextSlipTitle")}</h3>
-      <div className={s.list}>
-        <Lines person={mine} month={next.month} />
-      </div>
-      <dl className={s.sums}>
-        <div>
-          <dt>{t("payfx.nextSlipNet", { month: next.month })}</dt>
-          <dd><Money value={mine.net} size="md" tween={false} /></dd>
+    <div className={s.block} data-testid="next-slip">
+      <Card as="section" labelledBy="next-slip-title" pad="md">
+        <SectionHeader level={3} id="next-slip-title"
+          title={t("payfx.nextSlipTitle")} />
+        <div className={s.list}>
+          <Lines person={mine} month={next.month} />
         </div>
-      </dl>
-    </section>
+        <dl className={s.sums}>
+          <div>
+            <dt>{t("payfx.nextSlipNet", { month: next.month })}</dt>
+            <dd><Money value={mine.net} size="md" tween={false} /></dd>
+          </div>
+        </dl>
+      </Card>
+    </div>
   );
 }

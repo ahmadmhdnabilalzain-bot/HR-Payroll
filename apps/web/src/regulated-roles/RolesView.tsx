@@ -4,9 +4,10 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Outside } from "../shell/Outside";
-import { FilterList, ReportPage, StatusPill } from "../ui/templates";
-import type { StatusTone } from "../ui/templates";
+import { StatusChip, type KitTone } from "../ui/kit";
+import { FilterList, ReportPage } from "../ui/templates";
 import type { ViewProps } from "../views";
+import s from "./regulated-roles.module.css";
 import { registerDoc } from "./docs";
 import { RoleList } from "./RoleList";
 import {
@@ -20,8 +21,8 @@ import {
   type RoleState,
 } from "./source";
 
-const TONE: Record<RoleState, StatusTone> = {
-  "on-file": "done", expires: "warn", missing: "stop",
+const TONE: Record<RoleState, KitTone> = {
+  "on-file": "positive", expires: "attention", missing: "critical",
 };
 
 /**
@@ -64,14 +65,15 @@ function Register() {
         : { id: r.holderId, name: holderName(data, r) }}
       columns={[
         { key: "role", label: t("swMisc.rrColRole"), render: (r: RoleRow) => (
-          <span>{r.label}<small>{holderName(data, r)}</small></span>) },
+          <span className={s.cell}>{r.label}
+            <small>{holderName(data, r)}</small></span>) },
         { key: "ref", label: t("swMisc.rrReference"), render: (r) =>
           r.record?.reference ?? t("swMisc.rrNone") },
         { key: "end", label: t("swMisc.rrEndsOn"), render: (r) =>
           r.record?.expiresOn ?? t("swMisc.rrNoEnd") },
         { key: "st", label: t("swMisc.rrStatus"), render: (r) => (
-          <span><StatusPill tone={TONE[r.state]}>{STATE_WORD[r.state]}
-          </StatusPill> <small>{stateNote(r)}</small></span>) },
+          <span><StatusChip tone={TONE[r.state]}>{STATE_WORD[r.state]}
+          </StatusChip> <small>{stateNote(r)}</small></span>) },
         { key: "so", label: t("swMisc.rrSignoff"), render: (r) =>
           state.regRoleSignoffs[r.roleId] === undefined
             ? t("swMisc.rrNotSigned") : t("swMisc.rrComplete") },

@@ -1,0 +1,4 @@
+/* A role with the holder under it: the holder goes on its own row. */
+.cell small {
+  display: block;
+}

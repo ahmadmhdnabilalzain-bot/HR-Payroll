@@ -4,6 +4,7 @@ import { Basis, Page, Strip } from "../desk/ui";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { useAct, useLabour } from "./act";
 import { LABOUR_BASIS, tradesDoc } from "./docs";
@@ -40,8 +41,9 @@ export function Trades() {
           r.people.length === 1).length],
         [t("swRecon.tradesNobody"), rows.filter((r) =>
           r.people.length === 0).length]]} />
-      <section className={s.section} aria-labelledby="trades-list">
-        <h2 className={s.h2} id="trades-list">{t("swRecon.tradesList")}</h2>
+      <Card as="section" labelledBy="trades-list" pad="md">
+        <SectionHeader level={2} id="trades-list"
+          title={t("swRecon.tradesList")} />
         <div className={s.tableWrap}>
           <table className={s.table} aria-label={t("swRecon.tradesTitle")}>
             <thead><tr><th>{t("swRecon.labTrade")}</th>
@@ -65,9 +67,10 @@ export function Trades() {
             </tbody>
           </table>
         </div>
-      </section>
-      <section className={`${s.card}`} aria-labelledby="trades-set">
-        <h2 className={s.h2} id="trades-set">{t("swRecon.tradesSet")}</h2>
+      </Card>
+      <Card as="section" labelledBy="trades-set" pad="md">
+        <SectionHeader level={2} id="trades-set"
+          title={t("swRecon.tradesSet")} />
         <form className={s.actions} onSubmit={(e) => {
           e.preventDefault();
           if (who === "") return;
@@ -103,7 +106,7 @@ export function Trades() {
           <a href={hrefOf("labour", "crews")}>
             {t("swRecon.tradesNoteLink")}</a>.
         </p>
-      </section>
+      </Card>
       <Basis>{LABOUR_BASIS}</Basis>
     </Page>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { mmss } from "./announce";
 import s from "./session.module.css";
 
@@ -57,24 +58,26 @@ export function IdleDialog(p: IdleDialogProps) {
           p.onStay();
         }
       }}>
-      <h2 className={s.title} id={ids.title}>{t("shell.idleTitle")}</h2>
-      <p className={s.body} id={ids.body}>{t("shell.idleBody")}</p>
-      <p className={s.time} aria-hidden="true">
-        {t("shell.idleLeft", { time: mmss(p.secs) })}
-      </p>
-      <p className="visually-hidden" role="status" aria-live="polite">
-        {p.said === null ? "" : t("shell.idleLive", { count: p.said })}
-      </p>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={p.onSignOut}>
-          {t("shell.idleOut")}
-        </button>
-        <button type="button" ref={stay}
-          className={`${b.btn} ${b.primary}`} onClick={p.onStay}>
-          {t("shell.idleStay")}
-        </button>
-      </div>
+      <Card container pad="lg">
+        <h2 className={s.title} id={ids.title}>{t("shell.idleTitle")}</h2>
+        <p className={s.body} id={ids.body}>{t("shell.idleBody")}</p>
+        <p className={s.time} aria-hidden="true">
+          {t("shell.idleLeft", { time: mmss(p.secs) })}
+        </p>
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {p.said === null ? "" : t("shell.idleLive", { count: p.said })}
+        </p>
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={p.onSignOut}>
+            {t("shell.idleOut")}
+          </button>
+          <button type="button" ref={stay}
+            className={`${b.btn} ${b.primary}`} onClick={p.onStay}>
+            {t("shell.idleStay")}
+          </button>
+        </div>
+      </Card>
     </dialog>
   );
 }

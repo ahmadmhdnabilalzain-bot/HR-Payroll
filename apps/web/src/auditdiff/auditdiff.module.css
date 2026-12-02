@@ -8,11 +8,6 @@
   overflow-x: auto;
 }
 
-.title {
-  margin: 0;
-  font-size: var(--text-xl);
-}
-
 .lede,
 .empty {
   margin: 0;

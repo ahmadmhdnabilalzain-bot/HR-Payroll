@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useReportsSource } from "../reports/load";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { Empty } from "../ui/templates";
 import { diffsFor, mayReadDiffs, type Side } from "./model";
@@ -39,38 +40,41 @@ export function AuditChanges() {
     t("swMisc.auditNotRecorded")
     : data.people.person(id)?.name[lang] ?? id;
   return (
-    <section className={s.wrap} aria-labelledby="diff-title">
-      <h2 id="diff-title" className={s.title}>{t("swMisc.auditTitle")}</h2>
-      <p className={s.lede}>{t("swMisc.auditLede")}</p>
-      {rows.length === 0 ? (
-        <Empty compact title={t("swW2F.auditEmptyTitle")}
-          why={t("swW2F.auditEmptyWhy")} />
-      ) : (
-        <table className={s.table}>
-          <thead>
-            <tr>
-              <th scope="col">{t("swMisc.auditColPerson")}</th>
-              <th scope="col">{t("swMisc.auditColField")}</th>
-              <th scope="col">{t("swMisc.auditColOld")}</th>
-              <th scope="col">{t("swMisc.auditColNew")}</th>
-              <th scope="col">{t("swMisc.auditColWho")}</th>
-              <th scope="col">{t("swMisc.auditColWhen")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <th scope="row">{name(r.personId)}</th>
-                <td>{r.field}</td>
-                <td><View v={r.old} /></td>
-                <td><View v={r.now} /></td>
-                <td>{r.byWord} {name(r.by)}</td>
-                <td>{r.at ?? r.on}</td>
+    <div className={s.wrap}>
+      <Card as="section" labelledBy="diff-title" pad="md">
+        <SectionHeader level={2} id="diff-title"
+          title={t("swMisc.auditTitle")} />
+        <p className={s.lede}>{t("swMisc.auditLede")}</p>
+        {rows.length === 0 ? (
+          <Empty compact title={t("swW2F.auditEmptyTitle")}
+            why={t("swW2F.auditEmptyWhy")} />
+        ) : (
+          <table className={s.table}>
+            <thead>
+              <tr>
+                <th scope="col">{t("swMisc.auditColPerson")}</th>
+                <th scope="col">{t("swMisc.auditColField")}</th>
+                <th scope="col">{t("swMisc.auditColOld")}</th>
+                <th scope="col">{t("swMisc.auditColNew")}</th>
+                <th scope="col">{t("swMisc.auditColWho")}</th>
+                <th scope="col">{t("swMisc.auditColWhen")}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </section>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row">{name(r.personId)}</th>
+                  <td>{r.field}</td>
+                  <td><View v={r.old} /></td>
+                  <td><View v={r.now} /></td>
+                  <td>{r.byWord} {name(r.by)}</td>
+                  <td>{r.at ?? r.on}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+    </div>
   );
 }
