@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { scopeOf } from "./calc";
 import { staffingSettingOf } from "./state";
 import { say } from "./words";
@@ -22,8 +23,9 @@ export function Depts(p: { all?: boolean }) {
   const depts = data.people.departments().filter((d) =>
     scope === null || scope.has(d.id));
   return (
-    <>
-      <h2 className={s.sub}>{say(lang, "deptsHead")}</h2>
+    <Card as="section" labelledBy="staffing-depts-title" informational>
+      <SectionHeader id="staffing-depts-title"
+        title={say(lang, "deptsHead")} />
       <ul className={s.list} data-testid="staffing-depts">
         {depts.map((d) => {
           const row = mins.find((m) => m.departmentId === d.id &&
@@ -37,6 +39,6 @@ export function Depts(p: { all?: boolean }) {
             </li>);
         })}
       </ul>
-    </>
+    </Card>
   );
 }
