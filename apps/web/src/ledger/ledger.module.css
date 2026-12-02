@@ -9,13 +9,11 @@
   padding: var(--space-5) var(--page-pad) var(--space-8);
 }
 
-.card {
+/* The body of a kit Card: its blocks stacked, with the card's own edge. */
+.stack {
   display: grid;
   min-inline-size: 0;
   gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .cardHead {

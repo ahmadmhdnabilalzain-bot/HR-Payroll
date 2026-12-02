@@ -517,7 +517,7 @@
   "intel/pay/IntelPayView.tsx:49",
   "item/ItemPage.tsx:120",
   "leaveadv/LeaveAdvView.tsx:16",
-  "ledger/PaidCard.tsx:106",
+  "ledger/PaidCard.tsx:111",
   "me/MyPayslips.tsx:56",
   "people/moves/Settlement.tsx:33",
   "people/referrals/index.tsx:13",

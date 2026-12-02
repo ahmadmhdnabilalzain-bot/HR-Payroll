@@ -6,6 +6,7 @@ import { meOf } from "../signoff/helpers";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { useExtras } from "../demo/data/payroll-extras-load";
 import { claimsOf } from "./claims";
@@ -43,7 +44,8 @@ export function LedgerPaid() {
   const why = whyNot(state.ledgerLog, { kind: "paid", run: RUN, seal,
     claims, by: me, on: today });
   return (
-    <section className={s.card} aria-label={say("paid.title")}>
+    <Card as="section" ariaLabel={say("paid.title")} pad="lg">
+    <div className={s.stack}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("paid.title")}</h2>
         {paid !== undefined && (
@@ -71,7 +73,8 @@ export function LedgerPaid() {
             ) : <p className={s.note}>{say("paid.hr")}</p>}
         </>
       )}
-    </section>
+    </div>
+    </Card>
   );
 }
 
@@ -87,8 +90,9 @@ function ReconInner() {
       : stmt?.waiting === "file-differs" ? say("recon.differs")
         : say("recon.waiting", { date: formatDate(paid.on, lang) });
   return (
-    <section className={s.card} aria-label={say("recon.title")}
-      data-static={paid === undefined ? "" : undefined}>
+    <Card as="section" ariaLabel={say("recon.title")} pad="lg"
+      informational={paid === undefined}>
+    <div className={s.stack}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("recon.title")}</h2>
         {paid !== undefined && (
@@ -97,7 +101,8 @@ function ReconInner() {
             {say("recon.open")}</a>)}
       </div>
       <p className={s.note} role="status">{text}</p>
-    </section>
+    </div>
+    </Card>
   );
 }
 
