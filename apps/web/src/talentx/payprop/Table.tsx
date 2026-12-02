@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { filsOfInput } from "../../pay/derive";
 import { Button } from "../../ui/Button";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
@@ -80,7 +81,7 @@ export function PayTable() {
   return (
     <div className={t.page}>
       <PageHead title={say("tableTitle")} lede={say("tableLede")} />
-      <section className={s.section}>
+      <Card container pad="md" className={s.block}>
         {table.map((r) => (
           <div key={r.rating} className={s.grid}>
             <strong className={s.strong}>{say("rating")} {r.rating}</strong>
@@ -101,15 +102,15 @@ export function PayTable() {
         {live && <div className={s.bits}>
           <Button variant="primary" onClick={saveTable}>
             {say("saveTable")}</Button></div>}
-      </section>
-      <PageHead title={say("poolTitle")} lede={say("poolLede")} />
-      <section className={s.section}>
+      </Card>
+      <Card as="section" labelledBy="pp-pool" pad="md" container
+        className={s.block}>
+        <SectionHeader level={2} id="pp-pool" title={say("poolTitle")} />
+        <p className={s.note}>{say("poolLede")}</p>
         <CyclePick choices={choices} value={cycleId} onChange={setCycle} />
-        <div className={s.bits}>
-          <Money value={fils(b.pool)} size="md" />
-          {poolOf(state, cycleId) === null && <span className={s.note}>
-            {say("poolSeed")}</span>}
-        </div>
+        <StatTile flat label={say("budget")} value={<Money
+          value={fils(b.pool)} size="md" />} sub={poolOf(state, cycleId) ===
+          null ? say("poolSeed") : undefined} />
         {gm && live ? (
           <div className={s.bits}>
             <label className={s.field}>{say("poolLabel")}
@@ -121,12 +122,13 @@ export function PayTable() {
           </div>
         ) : <p className={s.note}>{say("gmOnly")}</p>}
         {poolBad && <p className={s.flag} role="alert">{say("poolBad")}</p>}
-      </section>
-      <section className={s.section}>
-        <h2 className={s.h2}>{say("log")}</h2>
+      </Card>
+      <Card as="section" labelledBy="pp-log" pad="md" container
+        className={s.block}>
+        <SectionHeader level={2} id="pp-log" title={say("log")} />
         <ul className={s.list}>
           {log.map((e) => (
-            <li key={`${e.undo.type}-${e.id}`} className={s.bits}>
+            <li key={`${e.undo.type}-${e.id}`} className={s.row}>
               <span>{e.line}{e.undone ? ` (${say("undone")})` : ""}</span>
               {!e.undone && live && (e.undo.type === "payprop-table-undo"
                 || gm) && (
@@ -134,7 +136,7 @@ export function PayTable() {
                   {say("undo")}</Button>)}
             </li>))}
         </ul>
-      </section>
+      </Card>
     </div>
   );
 }

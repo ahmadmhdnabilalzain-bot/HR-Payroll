@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { countsOf, impactOf, isIsoDate, strengthOf, type Readiness,
   type Risk, type Successor } from "./model";
-import { BenchDrawer, BenchPill, Field, href, readOptions, readWord,
+import { BenchDrawer, BenchPill, Field, href, ReadyChip, readOptions,
   riskOptions, Steps } from "./parts";
 import { useSucc, type SuccApi } from "./use";
 import s from "./succession.module.css";

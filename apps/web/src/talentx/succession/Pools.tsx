@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { isIsoDate, isOverdue } from "./model";
@@ -16,8 +17,8 @@ function ReviewLine(p: { o: SuccApi; review: string | null | undefined }) {
     <span className={s.inline}>
       <span className={s.muted}>{review === null ? o.say("noReview")
         : o.say("reviewOn", { date: o.day(review) })}</span>
-      {late && <span className={`${s.pill} ${s.gap}`}>
-        {o.say("overdue")}</span>}
+      {late && <StatusChip tone="attention">
+        {o.say("overdue")}</StatusChip>}
     </span>
   );
 }
@@ -33,22 +34,25 @@ export function Pools() {
       <PageHead title={say("poolsTitle")} lede={say("poolsLede")} />
       {view.pools.length === 0 ? <p className={s.muted}>{say("noPools")}</p>
         : (
-          <ul className={s.list} aria-label={say("poolsTitle")}>
-            {view.pools.map((x) => (
-              <li key={x.id} className={s.row}>
-                <span className={s.text}>
-                  <a className={`${s.link} ${s.head}`}
-                    href={href("pool", x.id)}>{x.name}</a>
-                  <span className={s.muted}>{x.purpose}</span>
-                  {o.ext && <ReviewLine o={o} review={x.review} />}
-                </span>
-                <span>{say("members", { n: view.members.filter((m) =>
-                  m.poolId === x.id).length })}</span>
-              </li>))}
-          </ul>)}
+          <Card container pad="md" className={s.section}>
+            <ul className={s.list} aria-label={say("poolsTitle")}>
+              {view.pools.map((x) => (
+                <li key={x.id} className={s.row}>
+                  <span className={s.text}>
+                    <a className={`${s.link} ${s.head}`}
+                      href={href("pool", x.id)}>{x.name}</a>
+                    <span className={s.muted}>{x.purpose}</span>
+                    {o.ext && <ReviewLine o={o} review={x.review} />}
+                  </span>
+                  <span>{say("members", { n: view.members.filter((m) =>
+                    m.poolId === x.id).length })}</span>
+                </li>))}
+            </ul>
+          </Card>)}
       {o.edit && (
-        <section className={s.form} aria-labelledby="sx-newpool">
-          <h2 id="sx-newpool" className={s.h2}>{say("newPool")}</h2>
+        <Card as="section" labelledBy="sx-newpool" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-newpool" title={say("newPool")} />
           <Field label={say("poolName")} value={name} onChange={setName} />
           <Field label={say("poolPurpose")} value={purpose}
             onChange={setPurpose} />
@@ -57,7 +61,7 @@ export function Pools() {
             if (o.act({ kind: "pool", name, purpose: purpose.trim() },
               say("poolMade"))) { setName(""); setPurpose(""); }
           }}>{say("createPool")}</Button>
-        </section>)}
+        </Card>)}
       <Steps o={o} />
     </div>
   );
@@ -89,8 +93,9 @@ export function PoolPage(p: { id: string }) {
     <div className={`${t.page} ${s.page}`}>
       <PageHead title={pool.name} lede={pool.purpose} back={back} />
       {o.ext && (
-        <section className={s.section} aria-labelledby="sx-rev">
-          <h2 id="sx-rev" className={s.h2}>{say("reviewDate")}</h2>
+        <Card as="section" labelledBy="sx-rev" container pad="md"
+          className={s.section}>
+          <SectionHeader id="sx-rev" title={say("reviewDate")} />
           <ReviewLine o={o} review={pool.review} />
           <p className={s.muted}>{say("reviewRule")}</p>
           {o.edit && (
@@ -103,37 +108,40 @@ export function PoolPage(p: { id: string }) {
                   say("reviewed"))) setDue("");
               }}>{say("reviewSet")}</Button>
             </div>)}
-        </section>)}
+        </Card>)}
       {mem.length === 0 ? <p className={s.muted}>{say("noMembers")}</p> : (
-        <ul className={s.list}>
-          {mem.map((m) => (
-            <li key={m.personId} className={s.row}>
-              <span className={s.text}>
-                <a className={`${s.link} ${s.head}`}
-                  href={href("person", m.personId)}>{o.name(m.personId)}</a>
-                <span className={s.muted}>{say("grade", {
-                  code: o.grade(m.personId) })}, {m.reason}</span>
-                <span className={s.muted}>{say("addedBy", { name: o.name(
-                  m.stamp.by), date: o.day(m.stamp.on) })}</span>
-              </span>
-              {o.edit && (
-                <span className={s.inline}>
-                  <Field label={say("removeWhy")}
-                    value={drop[m.personId] ?? ""}
-                    onChange={(v) => setDrop({ ...drop,
-                      [m.personId]: v })} />
-                  <Button variant="quiet" onClick={() => {
-                    const r = (drop[m.personId] ?? "").trim();
-                    if (r === "") return o.tell(say("needReason"));
-                    o.act({ kind: "drop", poolId: p.id,
-                      personId: m.personId, reason: r }, say("removed"));
-                  }}>{say("remove")}</Button>
-                </span>)}
-            </li>))}
-        </ul>)}
+        <Card container pad="md" className={s.section}>
+          <ul className={s.list}>
+            {mem.map((m) => (
+              <li key={m.personId} className={s.row}>
+                <span className={s.text}>
+                  <a className={`${s.link} ${s.head}`}
+                    href={href("person", m.personId)}>{o.name(m.personId)}</a>
+                  <span className={s.muted}>{say("grade", {
+                    code: o.grade(m.personId) })}, {m.reason}</span>
+                  <span className={s.muted}>{say("addedBy", { name: o.name(
+                    m.stamp.by), date: o.day(m.stamp.on) })}</span>
+                </span>
+                {o.edit && (
+                  <span className={s.inline}>
+                    <Field label={say("removeWhy")}
+                      value={drop[m.personId] ?? ""}
+                      onChange={(v) => setDrop({ ...drop,
+                        [m.personId]: v })} />
+                    <Button variant="quiet" onClick={() => {
+                      const r = (drop[m.personId] ?? "").trim();
+                      if (r === "") return o.tell(say("needReason"));
+                      o.act({ kind: "drop", poolId: p.id,
+                        personId: m.personId, reason: r }, say("removed"));
+                    }}>{say("remove")}</Button>
+                  </span>)}
+              </li>))}
+          </ul>
+        </Card>)}
       {o.edit && (<>
-        <section className={s.form} aria-labelledby="sx-addm">
-          <h2 id="sx-addm" className={s.h2}>{say("addMember")}</h2>
+        <Card as="section" labelledBy="sx-addm" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-addm" title={say("addMember")} />
           <Field label={say("person")} value={pick} onChange={setCand}
             options={rest.map((x) => [x.id, o.name(x.id)] as
               [string, string])} />
@@ -146,7 +154,7 @@ export function PoolPage(p: { id: string }) {
               setWhy(""); setCand("");
             }
           }}>{say("addBtn")}</Button>
-        </section>
+        </Card>
         <Button variant="quiet" onClick={() => o.act({ kind: "pool-close",
           poolId: p.id }, say("poolClosed"))}>{say("closePool")}</Button>
       </>)}
