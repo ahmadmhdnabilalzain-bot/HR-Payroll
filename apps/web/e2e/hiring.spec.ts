@@ -61,13 +61,12 @@ test("manager raises a hire; HR asks for changes, then sends it on",
     await chooseRequired(page);
     await expect(page.getByRole("textbox", { name: "Job description" }))
       .toHaveValue(/What you will do:/);
-    // The start is said in words; days before tomorrow cannot be picked.
+    // Nothing is pre-filled: the start is chosen, said in words; days
+    // before tomorrow cannot be picked.
     const date = page.getByRole("button", { name: /^Target start date/ });
-    await expect(date).toHaveText(/^4 January 2027$/);
+    await expect(date).toHaveText("Choose a date");
     await date.click();
-    for (let i = 0; i < 3; i += 1) {
-      await page.getByRole("button", { name: "Previous month" }).click();
-    }
+    // With nothing chosen the grid opens on the demo's month, October 2026.
     await expect(page.getByRole("button", { name: "26 October 2026",
       exact: true }))
       .toBeDisabled();

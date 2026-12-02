@@ -33,6 +33,17 @@ async function chooseRequired(page: Page,
     .click();
 }
 
+/** The start date the form asks for, 4 January 2027: the field opens on
+ * the demo's month, three months before it. */
+async function pickStart(page: Page): Promise<void> {
+  await page.getByRole("button", { name: /^Target start date:/ }).click();
+  for (let i = 0; i < 3; i += 1) {
+    await page.getByRole("button", { name: "Next month" }).click();
+  }
+  await page.getByRole("button", { name: "4 January 2027", exact: true })
+    .click();
+}
+
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 test("a manager raises a hire with a package; the post draft has the " +
@@ -60,6 +71,7 @@ test("a manager raises a hire with a package; the post draft has the " +
   await expect(page.getByRole("button", { name: /^Role: Archive clerk/ }))
     .toBeVisible();
   await chooseRequired(page, null);
+  await pickStart(page);
 
   // The allowance breakdown, the nationality (a pick with "Does not
   // matter" first), and a bad amount is refused in words.
@@ -142,6 +154,7 @@ test("the General Manager sets the chain and the post line; HR edits a "
   await asRole(page, "Team manager");
   await go(page, "#/people/hiring/requests/new");
   await chooseRequired(page);
+  await pickStart(page);
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await page.getByRole("button", { name: "Send request" }).click();
   await asRole(page, "HR manager");
@@ -185,6 +198,7 @@ test("the one-step chain: HR alone signs a request off", async (
   await expect(page.getByText(/HR reviews it and signs it off alone/)
     .first()).toBeVisible();
   await chooseRequired(page);
+  await pickStart(page);
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await page.getByRole("button", { name: "Send request" }).click();
   await asRole(page, "HR manager");
