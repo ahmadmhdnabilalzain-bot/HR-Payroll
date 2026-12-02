@@ -82,8 +82,14 @@ export function visibleHires(c: DeskCtx, all: readonly Hire[]): Hire[] {
       (h.personId !== null && v.reports.has(h.personId)))));
 }
 
+/**
+ * The branch manager seat (a manager by role) manages no new starter's
+ * line, so its page would only ever say "nobody new": it is refused as
+ * "not available", as the other desk pages refuse a seat they are not
+ * for.
+ */
 export const mayOpen = (v: Viewer): boolean =>
-  !v.readOnly && v.role !== "it";
+  !v.readOnly && v.role !== "it" && !v.grants.includes("branch_manager");
 
 /** May this person tick, book or undo a step of the hire's plan? */
 export function mayAct(v: Viewer, h: Hire, owner: LandingOwner): boolean {

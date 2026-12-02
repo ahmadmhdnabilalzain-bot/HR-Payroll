@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LANDING_STEPS } from "../../src/desk/data";
-import { hiresOf, planOf, progressWord, visibleHires, IDEA, mayAct }
-  from "../../src/desk/landing/model";
+import { hiresOf, planOf, progressWord, visibleHires, IDEA, mayAct,
+  mayOpen } from "../../src/desk/landing/model";
 import { planDoc } from "../../src/desk/landing/doc";
 import { landingItem } from "../../src/desk/landing/item";
 import { ctx, d, log, start, t } from "../helpers/desk";
@@ -87,5 +87,23 @@ describe("first weeks", () => {
       .toBeNull();
     expect(landingItem({ d, s: c.s, time: t }, "nobody", c.viewer))
       .toBeNull();
+  });
+});
+
+describe("first weeks: which seats may open the page", () => {
+  const seat = (role: "hr" | "manager" | "employee" | "it",
+    grants: string[] = [], readOnly = false) => ({ role, me: "emp-001",
+    readOnly, grants: grants as never[], reports: new Set<string>() });
+  it("opens for HR, a team manager and a new joiner", () => {
+    expect(mayOpen(seat("hr"))).toBe(true);
+    expect(mayOpen(seat("manager"))).toBe(true);
+    expect(mayOpen(seat("employee"))).toBe(true);
+  });
+  it("refuses the branch manager seat (not available, not blank)", () => {
+    expect(mayOpen(seat("manager", ["branch_manager"]))).toBe(false);
+  });
+  it("refuses IT and a read-only seat", () => {
+    expect(mayOpen(seat("it"))).toBe(false);
+    expect(mayOpen(seat("hr", [], true))).toBe(false);
   });
 });
