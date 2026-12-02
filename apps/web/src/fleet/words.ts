@@ -1,3 +1,4 @@
+import type { KitTone } from "../ui/kit";
 import type { FineStatus } from "./model";
 
 /**
@@ -28,3 +29,8 @@ export const TONE: Record<FineStatus, "ok" | "warn" | "stop" | "neutral" |
 export const COUNSEL_FLAG = "Counsel to confirm whether recovery from " +
   "pay is allowed, on what basis and with what written consent. This is " +
   "a proposal: nothing is deducted and no pay data changes.";
+
+/** Status tones as kit tones: an icon and a word, the word unchanged. */
+export const KIT: Record<"ok" | "warn" | "stop" | "neutral" | "done",
+  KitTone> = { ok: "positive", warn: "attention", stop: "critical",
+  neutral: "neutral", done: "neutral" };
