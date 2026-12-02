@@ -234,7 +234,7 @@ describe("a request reaches the General manager", () => {
 
   it("closes everywhere once decided, and the audit says so", () => {
     const item = approvalItems(d, sent).find((a) => a.id === ap)!;
-    const act = decideAction(d, "gm", item, "approve");
+    const act = decideAction(d, "gm", item, { verdict: "approve" });
     const done = reduce(as(sent, "gm"), act);
     expect(decisionsFor(d, done).map((a) => a.id)).not.toContain(ap);
     expect(inboxTasks(d, done).some((t) => !t.done &&
@@ -273,7 +273,7 @@ describe("a request reaches the General manager", () => {
     const item = decisionsFor(d, gm).find((a) => a.id ===
       "bonus-ap:bonus-run-1")!;
     expect(item).toBeDefined();
-    const done = reduce(gm, decideAction(d, "gm", item, "approve"));
+    const done = reduce(gm, decideAction(d, "gm", item, { verdict: "approve" }));
     expect(done.bonusRuns[0]!.decision?.verdict).toBe("signed");
     expect(decisionsFor(d, done).length).toBe(decisionsFor(d, gm).length - 1);
   });

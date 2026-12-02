@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoData } from "../../src/demo/data/adapter";
-import { INITIAL, reduce, type Action, type DemoState } from "../../src/demo/state";
+import {
+  INITIAL,
+  reduce,
+  type Action,
+  type DemoState,
+} from "../../src/demo/state";
 import { COMPOFF_INITIAL } from "../../src/compoff/state";
 
 /** Comp-off: a decline needs a reason; its own undo rules still hold. */

@@ -40,7 +40,7 @@ function chainLine(a: TaxAction, c: AuditCtx, ret: RetKind,
       `${who} took back their step on the ${NAME[ret]}.`);
     case "tax-decline": return make(`tax.${ret}-declined`, "pay", sub,
       `${who} declined the ${NAME[ret]} with a reason and sent it back ` +
-      "to the preparer.");
+      "to the preparer. A reason was given.");
     default: return null;
   }
 }

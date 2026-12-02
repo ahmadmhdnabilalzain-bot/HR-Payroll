@@ -409,5 +409,13 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     decline: (reason) => ({ type: "crm-quote-decide", id: "quote-0001",
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
+  // The till: a discount a manager is asked to sign off (pos).
+  "pos-signoff-decide": {
+    start: () => ({ ...after({ type: "pos-signoff-ask", kind: "sale",
+      pct: 20, subject: "Sale 0001", by: PAY_MAKER, on: PAY_DAY }),
+    role: "gm" }),
+    decline: (reason) => ({ type: "pos-signoff-decide", id: "so-1",
+      verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
+  },
 };
 

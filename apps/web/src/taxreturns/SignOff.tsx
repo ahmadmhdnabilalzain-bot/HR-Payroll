@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
 import b from "../ui/button.module.css";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import s from "../otherpay/otherpay.module.css";
 import {
@@ -39,7 +39,6 @@ export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
   const { t, ret, sign: r } = p;
   const { say } = t;
   const toast = useToast();
-  const [reason, setReason] = useState("");
   const n = r.signs.findIndex((x) => x === null);
   const why = whyNotStep(r.signs, t.me, t.seat, p.ready);
   const mayDecline = whyNotDecline(r.signs, t.me, t.seat) === null;
@@ -73,15 +72,14 @@ export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
           step: say(`chain.${step}.who`) })}</p>)}
       {mayDecline && (
         <div className={s.form}>
-          <label className={s.field}>{say("act.declineWhy")}
-            <input value={reason} maxLength={300}
-              onChange={(e) => setReason(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={reason.trim().length < 3} onClick={() => {
+          <DeclineControl label={say("act.decline")}
+            className={`${b.btn} ${b.quiet}`}
+            title={say("act.declineTitle")}
+            submitLabel={say("act.declineSubmit")}
+            onDecline={(reason) => {
               t.act({ type: "tax-decline", ret, reason });
-              setReason("");
               toast.show(say("toast.declined"));
-            }}>{say("act.decline")}</button>
+            }} />
         </div>)}
     </section>
   );

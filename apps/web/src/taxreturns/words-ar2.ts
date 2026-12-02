@@ -134,6 +134,8 @@ export const AR2: Readonly<Record<string, string>> = {
   "act.undo": "استرجع خطوتي",
   "act.decline": "ارفض وأعِده",
   "act.declineWhy": "سبب الإعادة (يقرؤه المُعِد)",
+  "act.declineTitle": "ارفض وأعِد هذا إلى المُعِد",
+  "act.declineSubmit": "ارفض وأعِد",
   "toast.prepare": "أُرسل للمراجعة.",
   "toast.review": "رُوجع وأُرسل إلى المدير العام.",
   "toast.sign": "تم التوقيع. الإقرار مُعدّ للتقديم.",

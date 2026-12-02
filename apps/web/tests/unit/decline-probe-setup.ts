@@ -103,8 +103,10 @@ export function residencyPending(): DemoState {
   const s0: DemoState = { ...INITIAL, role: "hr" };
   const first = reduce(s0, { type: "res-set", value: "uae-hosting",
     note: "", by: "e", on } as Action);
-  return reduce(first, { type: "res-propose", value: "client-server",
-    note: "", by: "e", on } as Action);
+  const proposed = reduce(first, { type: "res-propose", value:
+    "client-server", note: "", by: "e", on } as Action);
+  // The General manager is the one who declines the proposal.
+  return { ...proposed, role: "gm" };
 }
 
 /** A warnings suggestion HR can decline (no case on these dates yet). */
@@ -146,7 +148,14 @@ export function suspensionOpen(): DemoState {
 /** A contract sent for review, with HR as the first step. */
 export function contractSent(): DemoState {
   const s0: DemoState = { ...INITIAL, role: "hr" };
-  return reduce(s0, { type: "con-send", id: "con-11", reviewers: [HR],
+  const fields = { titleEn: "Pest control", titleAr: "", kind: "service",
+    ownParty: "Zarqan Demo Bank", counterparty: "Oasis Pest Care LLC",
+    ownerId: HR, startOn: "2026-11-01", endOn: "2027-10-31",
+    autoRenew: true, renewalOn: "", noticeDays: 30, value: 1_200_000,
+    templateId: "tpl-service", clauseIds: ["term", "notices"], note: "" };
+  const saved = reduce(s0, { type: "con-save", id: "", fields, by: HR,
+    on: PROBE_DAY } as Action);
+  return reduce(saved, { type: "con-send", id: "con-11", reviewers: [HR],
     signatory: GM, by: HR, on: PROBE_DAY } as Action);
 }
 

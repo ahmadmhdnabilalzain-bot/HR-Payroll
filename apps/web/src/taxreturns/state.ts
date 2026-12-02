@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { PayablesSlice } from "../payables/model";
 import type { SalesHost } from "./vat";
 import { seatOfSession } from "../payrun/flow/model";
@@ -166,12 +167,12 @@ function chainStep<S extends Host>(s: S, a: TaxAction): S {
     const last = lastStep(r.signs);
     return save(r.signs.map((x, i) => i === last ? null : x));
   }
-  const reason = cleanText(a.reason, MAX_REASON);
   const n = r.signs.findIndex((x) => x === null);
-  if (reason.length < 3 || whyNotDecline(r.signs, a.by, seat) !== null) {
-    return s;
-  }
-  return save(blankSign().signs, { by: a.by, on: a.on, reason, step: n });
+  // The one rule for every decline: no valid reason, no decline.
+  if (!isDeclineReason(a.reason) ||
+    whyNotDecline(r.signs, a.by, seat) !== null) return s;
+  return save(blankSign().signs, { by: a.by, on: a.on,
+    reason: cleanReason(a.reason), step: n });
 }
 
 export function reduceTax<S extends Host>(s: S, a: TaxAction): S {
