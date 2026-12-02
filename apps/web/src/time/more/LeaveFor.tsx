@@ -12,9 +12,26 @@ import f from "../../people/files/files.module.css";
 import { mayTake } from "../../timeoff/eligibility";
 import { kitTone } from "./kitTone";
 import mo from "./MoreV2.module.css";
-import { M } from "./words";
+import { M, type RecordWords } from "./words";
+import type { SkippedDays } from "../../demo/data/people-types";
 
-const W = M.record;
+/** The record-leave words in the page language (Arabic is native-review). */
+export function wordsFor(lang: string): RecordWords {
+  return lang === "ar" ? M.recordAr : M.record;
+}
+
+/**
+ * Why a span has no working days: the holiday names and the rest days,
+ * so HR sees the reason rather than a bare refusal.
+ */
+export function noDaysText(w: RecordWords, why: SkippedDays): string {
+  const parts = [w.noDays];
+  if (why.holidays.length > 0) {
+    parts.push(w.noDaysHoliday(why.holidays.join(", ")));
+  }
+  if (why.rest > 0) parts.push(w.noDaysRest(why.rest));
+  return parts.join(" ");
+}
 
 /** T03: HR records leave for someone, as a request to their manager. */
 export function LeaveFor() {
@@ -22,6 +39,7 @@ export function LeaveFor() {
   const { lang, t } = useLocale();
   const toast = useToast();
   const names = useNames();
+  const W = wordsFor(lang);
   const [open, setOpen] = useState(false);
   const rows = requestRows(data, state).filter((r) => r.isNew &&
     r.note.startsWith("Recorded by HR"));
@@ -51,7 +69,9 @@ export function LeaveFor() {
           { key: "s", label: W.status, render: (r) => (
             <StatusChip tone={kitTone(r.state === "booked" ? "ok"
               : r.state === "waiting" ? "open" : "plain")}>
-              {W[r.state]}</StatusChip>) },
+              {r.state === "waiting"
+                ? W.waitingFor(names.name(r.approverId))
+                : W[r.state]}</StatusChip>) },
         ]}
         empty={W.empty}
         actions={(
@@ -81,7 +101,9 @@ export function LeaveFor() {
           if (to < from) return W.order;
           const who = v["who"] ?? "";
           const count = data.people.countDays(from, to);
-          if (count.halves === 0) return W.noDays;
+          if (count.halves === 0) {
+            return noDaysText(W, data.people.skippedDays(from, to));
+          }
           const type = (v["type"] ?? "lt-annual") as "lt-annual";
           const kind = types.find((t) => t.id === type);
           if (kind !== undefined && !mayTake(kind, data.people.person(who))) {

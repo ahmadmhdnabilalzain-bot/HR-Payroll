@@ -178,6 +178,14 @@ export interface DayCount {
   holidayDays: number;
 }
 
+/** The days of a span that are not working days, and why. */
+export interface SkippedDays {
+  /** Saturdays and Sundays inside the span. */
+  rest: number;
+  /** The names of the sample public holidays on working days, once each. */
+  holidays: string[];
+}
+
 /** The people the role switcher stands for, from the data. */
 export interface Personas {
   hrId: string;
@@ -215,6 +223,8 @@ export interface PeopleData {
   annualBalance(employeeId: string, uses: LeaveUse[]): AnnualBalance | null;
   /** Working days of a span (weekends skipped) via the engine. */
   countDays(startDate: string, endDate: string): DayCount;
+  /** Why a span has no working days: its rest days and holiday names. */
+  skippedDays(startDate: string, endDate: string): SkippedDays;
   /** The sample public holiday a date falls in (its name), or null. */
   holidayOn(iso: string): string | null;
   /** Who decides a request by this person; never the person. */
