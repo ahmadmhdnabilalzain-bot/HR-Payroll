@@ -44,8 +44,24 @@ export const EN2 = {
   "inv.returned": "Sent back to draft with your reason.",
   "inv.takenBack": "Taken back to draft.",
   "inv.voidTitle": "Void with a credit note",
-  "inv.voidNote": "Voiding keeps the invoice's number, marks it void and " +
-    "makes a credit note that reverses its journal.",
+  "inv.voidNote": "Raising a credit note keeps the invoice's number. A " +
+    "second person signs it off; only then is the invoice credited and " +
+    "its journal reversed.",
+  "inv.cnRaised": "Credit note raised. A second person signs it off before " +
+    "the invoice is credited.",
+  "inv.cnWaiting": "Credit note waiting for sign-off. The invoice stays as " +
+    "it is until a second person signs it off.",
+  "inv.cnRaisedBy": "Raised by {who} on {day}: {why}",
+  "inv.cnSecond": "A different person signs this credit note off.",
+  "inv.cnSignOff": "Sign off the credit note",
+  "inv.cnDecline": "Decline the credit note",
+  "inv.cnTakeBack": "Take back the credit note request",
+  "inv.cnDeclined": "Declined by {who} on {day}: {why} The invoice is " +
+    "unchanged; a new credit note can be raised.",
+  "inv.cnSignedOff": "Credit note signed off and posted. The invoice is " +
+    "credited.",
+  "inv.cnDeclinedToast": "Credit note declined. The invoice is unchanged.",
+  "inv.cnUndone": "The credit note request was taken back.",
   "inv.voidPaidNote": "Money is recorded against this invoice, so it " +
     "cannot be voided. Take the receipt back first if it was wrong.",
   "inv.voidDate": "Credit note date", "inv.void": "Void and credit",
@@ -56,10 +72,10 @@ export const EN2 = {
   "inv.voidUndone": "The void was taken back.",
   "if.all": "All", "if.draft": "Draft", "if.waiting": "Waiting",
   "if.issued": "Issued", "if.part-paid": "Part-paid", "if.paid": "Paid",
-  "if.void": "Void",
+  "if.void": "Void", "if.cn-waiting": "Credit note waiting",
   "is.draft": "Draft", "is.waiting": "Waiting for sign-off",
   "is.issued": "Issued", "is.part-paid": "Part-paid", "is.paid": "Paid",
-  "is.void": "Void",
+  "is.void": "Void", "is.cn-waiting": "Credit note waiting for sign-off",
   "rc.title": "Customer receipts",
   "rc.intro": "Money received, each against the invoices it pays. A " +
     "receipt can never take more than an invoice still owes.",
@@ -80,8 +96,11 @@ export const EN2 = {
     "over-payment is not recorded here: enter no more than is owed.",
   "rc.errAmount": "Enter amounts in figures with a point.",
   "rc.errRef": "Enter the payer's reference (three characters or more).",
-  "rc.takeBack": "Take back this receipt",
-  "rc.undone": "The receipt was taken back.",
+  "rc.takeBack": "Reverse this receipt",
+  "rc.undone": "The receipt was reversed.",
+  "rc.reversed": "Reversed",
+  "rc.reversedNote": "Reversed on {day} by {who}. Its reversing journal " +
+    "is in the books, and the invoices it paid are owed again.",
   "m.transfer": "Transfer", "m.cheque": "Cheque", "m.card": "Card",
   "m.cash": "Cash",
   "sc.title": "Receipts statement check",
@@ -110,6 +129,7 @@ export const EN2 = {
   "st.received": "Received or credited", "st.balance": "Balance",
   "st.total": "Totals", "st.k.invoice": "Invoice",
   "st.k.credit": "Credit note", "st.k.receipt": "Receipt",
+  "st.k.reversal": "Reversal",
   "st.none": "Nothing has been charged to this customer yet.",
   "st.note": "Invoices, credit notes and receipts dated up to this day.",
   "ag.title": "Aged receivables", "ag.figure": "Owed by customers",

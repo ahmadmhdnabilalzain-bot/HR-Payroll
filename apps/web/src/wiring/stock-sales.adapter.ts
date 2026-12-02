@@ -38,7 +38,7 @@ let lastState: Host | null = null;
 let installed = false;
 
 const REACT = ["sal-inv-decide", "sal-inv-undo", "sal-inv-void",
-  "sal-void-undo"];
+  "sal-cn-decide", "sal-void-undo"];
 
 const later = (a: string, b: string): string => a > b ? a : b;
 

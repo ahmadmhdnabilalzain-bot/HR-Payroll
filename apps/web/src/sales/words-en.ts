@@ -78,6 +78,8 @@ export const EN1 = {
   "doc.removeLine": "Remove this line",
   "doc.errCustomer": "Choose a customer.", "doc.errDate": "Enter a date.",
   "doc.errLines": "Add at least one line (fifty at most).",
+  "doc.errVat": "The VAT for this date cannot be worked out, so the " +
+    "document cannot be saved, sent or signed off. Nothing was posted.",
   "doc.errLine": "Each line needs a description, a whole quantity and a " +
     "unit price above nothing.",
   "doc.rateSource": "VAT worked out by the engine at {rate}, the rule " +

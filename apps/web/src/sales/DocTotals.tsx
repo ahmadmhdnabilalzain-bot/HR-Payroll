@@ -53,6 +53,8 @@ export function DocTotals(p: { sal: Sales; id: string; subject: string;
           </tfoot>
         </table>
       </div>
+      {!t.vatOk && <p className={s.error} role="alert">
+        {say("doc.errVat")}</p>}
       <p className={s.muted}>{r === null ? say("doc.noRate")
         : say("doc.rateSource", { rate: pct(r.bps), note: r.note,
           pack: r.pack })}{" "}

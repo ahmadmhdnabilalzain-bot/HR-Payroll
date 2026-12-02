@@ -102,10 +102,14 @@ describe("a sales walk reaches the ledger", () => {
       "sign-off", by: gm, on: DAY, reason: "" });
     w = go(w, "hr", { type: "sal-inv-void", id: "inv-2", reason:
       "Wrong customer", date: DAY, by: hr, on: DAY });
+    // The credit note posts only when a second person signs it off.
+    w = go(w, "gm", { type: "sal-cn-decide", id: "inv-2", verdict:
+      "sign-off", reason: "", by: gm, on: DAY });
     expect(w.trail).toEqual(["sales.invoice-drafted", "sales.invoice-sent",
       "sales.invoice-issued", "sales.receipt-recorded",
       "sales.invoice-drafted", "sales.invoice-sent",
-      "sales.invoice-issued", "sales.invoice-voided"]);
+      "sales.invoice-issued", "sales.credit-note-raised",
+      "sales.credit-note-signed-off"]);
   });
 
   it("one balanced journal per invoice, credit note and receipt", () => {
@@ -161,12 +165,18 @@ describe("a sales walk reaches the ledger", () => {
     expect(invoiceOf(world(v.s.sales), "inv-s2")!.shown).toBe("part-paid");
   });
 
-  it("taking steps back removes the journals", () => {
-    let v = go(w, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr });
-    v = go(v, "hr", { type: "sal-void-undo", id: "inv-2", by: hr });
-    expect(salesPostings(v.s, "B").map((x) => x.id)).toEqual([
-      "auto:sales:inv:inv-1", "auto:sales:inv:inv-2"]);
-  });
+  it("a reversed receipt keeps its journal and adds a reversing one; a "
+    + "signed-off credit note is not taken back by a void undo", () => {
+      let v = go(w, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+        date: DAY, on: DAY });
+      v = go(v, "hr", { type: "sal-void-undo", id: "inv-2", by: hr });
+      expect(salesPostings(v.s, "B").map((x) => x.id)).toEqual([
+        "auto:sales:inv:inv-1", "auto:sales:inv:inv-2",
+        "auto:sales:cn:inv-2", "auto:sales:rcpt:rcpt-1",
+        "auto:sales:rcptrev:rcpt-1"]);
+      const l = buildLedger(src(v.s, "B"));
+      expect(trialOf(l.journals, "B", true).balanced).toBe(true);
+    });
 });
 
 describe("the period lock is honoured", () => {
@@ -186,7 +196,7 @@ describe("the period lock is honoured", () => {
 describe("audit, notes and tasks", () => {
   it("every action wrote one audit line, with no amount or TRN", () => {
     expect(w.s.auditAdded.filter((a) => a.action.startsWith("sales.")))
-      .toHaveLength(8);
+      .toHaveLength(9);
     for (const a of w.s.auditAdded) expect(a.summary).not.toMatch(LEAK);
   });
 
@@ -195,6 +205,30 @@ describe("audit, notes and tasks", () => {
     expect(again.s.sales).toBe(w.s.sales);
     expect(again.trail).toEqual(w.trail);
   });
+
+  it("a waiting credit note tells the other signer, not the raiser or IT",
+    () => {
+      let v: Walk = go({ s: INITIAL, trail: [] }, "hr", inv());
+      v = go(v, "hr", { type: "sal-inv-submit", id: "inv-1", by: hr,
+        dupReason: "" });
+      v = go(v, "gm", { type: "sal-inv-decide", id: "inv-1", verdict:
+        "sign-off", by: gm, on: DAY, reason: "" });
+      v = go(v, "hr", { type: "sal-inv-void", id: "inv-1", reason:
+        "Wrong customer", date: DAY, by: hr, on: DAY });
+      const t = inboxTasks(d, as("gm", v.s)).filter((x) =>
+        /^sal-cn-task/.test(x.id));
+      const n = inboxNotes(d, as("gm", v.s)).filter((x) =>
+        /^sal-cn-ask/.test(x.id));
+      expect(t).toHaveLength(1);
+      expect(n).toHaveLength(1);
+      expect(`${t[0]!.title} ${n[0]!.body}`).not.toMatch(LEAK);
+      expect(inboxTasks(d, as("hr", v.s)).filter((x) =>
+        /^sal-cn-task/.test(x.id))).toEqual([]);
+      for (const role of ["it", "manager", "employee"] as const) {
+        expect(inboxNotes(d, as(role, v.s)).filter((x) =>
+          /^sal-/.test(x.id))).toEqual([]);
+      }
+    });
 
   it("a waiting invoice tells the other signer, not the preparer or IT",
     () => {

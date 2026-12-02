@@ -4,7 +4,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Err } from "./Bits";
 import { maySign, mayWork } from "./access";
-import type { InvoiceView } from "./model";
+import type { InvoiceView, VoidInfo } from "./model";
 import { reasonOk, whyNotDoc } from "./rules";
 import type { Sales } from "./useSales";
 import { duplicatesOf } from "./world";
@@ -14,7 +14,10 @@ import s from "./sales.module.css";
  * What can be done to one invoice, by this person, now. Every refusal
  * is said in words before anything is sent (the reducer refuses the
  * same steps): a date in a closed month, a likely duplicate with no
- * reason, the preparer signing their own, an over-credit.
+ * reason, the preparer signing their own, an over-credit, a VAT that
+ * cannot be worked out. A credit note on an issued invoice is raised
+ * here and signed off (or declined) by a second person; until then the
+ * invoice stands as it is.
  */
 export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
   const { sal, inv } = p;
@@ -35,8 +38,9 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
     toast.show(said, undo === undefined ? undefined : () => sal.act(undo));
   };
   const send = (): void => {
-    if (whyNotDoc(w, inv.customerId, inv.date, inv.lines) !== null) {
-      fail(say("doc.errLine")); return;
+    const why = whyNotDoc(w, inv.customerId, inv.date, inv.lines);
+    if (why !== null) {
+      fail(say(why === "vat" ? "doc.errVat" : "doc.errLine")); return;
     }
     if (fail(sal.lockWhy(inv.date))) return;
     if (dups.length > 0 && !reasonOk(reason)) {
@@ -50,7 +54,11 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
     if (verdict === "decline" && !reasonOk(reason)) {
       fail(say("inv.errReason")); return;
     }
-    if (verdict === "sign-off" && fail(sal.lockWhy(inv.date))) return;
+    if (verdict === "sign-off") {
+      const why = whyNotDoc(w, inv.customerId, inv.date, inv.lines);
+      if (why === "vat") { fail(say("doc.errVat")); return; }
+      if (fail(sal.lockWhy(inv.date))) return;
+    }
     act({ type: "sal-inv-decide", id: inv.id, verdict, by: sal.me,
       on: sal.today, reason }, say(verdict === "sign-off" ? "inv.issued"
       : "inv.returned"), verdict === "sign-off" ? { type: "sal-inv-undo",
@@ -64,22 +72,36 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
       if (voidDate < inv.date) { fail(say("inv.errVoidDate")); return; }
     }
     act({ type: "sal-inv-void", id: inv.id, reason, date: voidDate,
-      by: sal.me, on: sal.today }, say("inv.voided"),
+      by: sal.me, on: sal.today }, say(inv.state === "issued"
+      ? "inv.cnRaised" : "inv.voided"),
     { type: "sal-void-undo", id: inv.id, by: sal.me });
+  };
+  const decideCredit = (verdict: "sign-off" | "decline", v: VoidInfo)
+    : void => {
+    if (verdict === "decline" && !reasonOk(reason)) {
+      fail(say("inv.errReason")); return;
+    }
+    if (verdict === "sign-off" && fail(sal.lockWhy(v.date))) return;
+    act({ type: "sal-cn-decide", id: inv.id, verdict, reason, by: sal.me,
+      on: sal.today }, say(verdict === "sign-off" ? "inv.cnSignedOff"
+      : "inv.cnDeclinedToast"));
   };
   if (!work) return null;
   const why = (
     <label className={s.field}>{say("inv.reasonLabel")}
       <input value={reason} onChange={(e) => setReason(e.target.value)} />
     </label>);
+  const pv = inv.pendingVoid;
   if (inv.shown === "void") {
-    return inv.void !== null && inv.void.by === sal.me &&
-      sal.state.sales.voids[inv.id] !== undefined ? (
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => act({ type: "sal-void-undo", id: inv.id,
-            by: sal.me }, say("inv.voidUndone"))}>
-          {say("inv.undoVoid")}</button></div>) : null;
+    // Only a draft set aside can be taken back here: a posted credit note
+    // is a correction, not an undo.
+    return inv.void !== null && inv.void.creditNo === "" &&
+      inv.void.by === sal.me && sal.state.sales.voids[inv.id] !== undefined ? (
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => act({ type: "sal-void-undo", id: inv.id,
+              by: sal.me }, say("inv.voidUndone"))}>
+            {say("inv.undoVoid")}</button></div>) : null;
   }
   if (inv.state === "draft") {
     if (!mine || inv.by !== sal.me) {
@@ -126,8 +148,46 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
         </div>
       </div>);
   }
+  if (pv !== null && pv.state === "waiting") {
+    // Raised, not yet signed off: a second person decides it.
+    const raiser = pv.by === sal.me;
+    const sign = maySign(sal.seat) && !raiser;
+    return (
+      <div className={s.form}>
+        <p className={s.note}>{say("inv.cnWaiting")}</p>
+        <p className={s.muted}>{say("inv.cnRaisedBy", { who: sal.who(pv.by),
+          day: sal.day(pv.on), why: pv.reason })}</p>
+        {!sign && !raiser && <p className={s.muted}>{say("inv.cnSecond")}</p>}
+        {sign && why}
+        <Err text={err} />
+        <div className={s.actions}>
+          {sign && <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => decideCredit("sign-off", pv)}>
+            {say("inv.cnSignOff")}</button>}
+          {sign && <button type="button"
+            className={`${b.btn} ${b.secondary}`}
+            onClick={() => decideCredit("decline", pv)}>
+            {say("inv.cnDecline")}</button>}
+          {raiser && <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => act({ type: "sal-void-undo", id: inv.id,
+              by: sal.me }, say("inv.cnUndone"))}>
+            {say("inv.cnTakeBack")}</button>}
+        </div>
+      </div>);
+  }
+  const declined = pv !== null && pv.state === "declined" ? pv : null;
   return (
     <div className={s.form}>
+      {declined !== null && <div className={s.note}>
+        <p>{say("inv.cnDeclined", { who: sal.who(declined.decidedBy),
+          day: sal.day(declined.decidedOn), why: declined.decideReason })}
+        </p>
+        {declined.by === sal.me && <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => act({ type: "sal-void-undo", id: inv.id,
+              by: sal.me }, say("inv.cnUndone"))}>
+            {say("inv.cnTakeBack")}</button></div>}
+      </div>}
       {inv.owed > 0 && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`} href={hrefOf("sales",
           "receipts", "new", inv.customerId)}>{say("rc.add")}</a></div>}

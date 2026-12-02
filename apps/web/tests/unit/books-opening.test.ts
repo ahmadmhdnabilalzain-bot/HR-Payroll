@@ -241,7 +241,8 @@ describe("the opening is the complement of the live journals", () => {
     const s = as("hr", { ...INITIAL, sales: { ...INITIAL.sales,
       receipts: [{ id: "rcpt-x", ref: "RC-0099", date: AS_OF,
         method: "transfer", reference: "T-1", allocs: [{
-          invoiceId: "inv-s2", amount: 100_000 }], by: hr, on: AS_OF }] } });
+          invoiceId: "inv-s2", amount: 100_000 }], by: hr, on: AS_OF,
+        reversal: null }] } });
     const l = ledgerOf(s);
     const ids = l.journals.map((j) => j.id);
     expect(ids).toContain("auto:sales:inv:inv-s2");
