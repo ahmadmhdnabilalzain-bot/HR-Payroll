@@ -6,6 +6,12 @@ export const en = {
   navNine: "Nine-box", navRequests: "My feedback requests",
   navResult: "My 360 result",
   cycles: "Cycles", none: "No 360 cycles yet.",
+  cyclesWhy: "Your team's 360 cycles appear here once HR opens one. " +
+    "HR opens and closes cycles, and releases each result.",
+  cyclesHow: "You choose raters for your team with HR, and nobody rates " +
+    "themself. A group smaller than the minimum is never shown on its " +
+    "own, so a result shows only once the group is big enough to keep " +
+    "it anonymous.",
   openCycle: "Open a 360 cycle", openSave: "Open the cycle",
   opened: "{name} opened.",
   cycleName: "Name", cycleNameDefault: "360 feedback, {cycle}",
@@ -96,6 +102,13 @@ export const en = {
   closedAlready: "This cycle has closed, so no more answers are taken.",
   reqLede: "People who have asked for your short feedback.",
   reqNone: "Nobody has asked for your feedback.",
+  reqWhy: "Colleagues are asked for feedback about each other in an " +
+    "open 360 cycle. When one asks you, the request appears here with " +
+    "a button to send it.",
+  reqHow: "Nothing is due from you now. Your own 360 result is shown " +
+    "to you only after HR releases it, and it never shows who gave " +
+    "which answer.",
+  reqSuggest: "Suggest raters for me",
   reqGive: "Give feedback", reqDone: "Sent", reqTodo: "To do",
   reqAbout: "About {name}", reqAs: "As {group}, in {cycle}",
   nineTitle: "Nine-box",
