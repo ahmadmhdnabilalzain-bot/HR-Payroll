@@ -1,6 +1,6 @@
 import type { ContractCheck } from "../../demo/data/payroll-extras-types";
 import type { PersonRow } from "../../demo/data/run-types";
-import type { MessageKey } from "../../i18n/t";
+import type { MessageKey, Vars } from "../../i18n/t";
 
 /** One line of the pre-pay gate: pass or stop, with what it found. */
 export interface GateCheck {
@@ -9,7 +9,11 @@ export interface GateCheck {
   /** Word-file key for the label; the page translates it when set. */
   labelKey?: MessageKey;
   pass: boolean;
-  detail: string;
+  /** Plain text found, for data that has no sentence of its own. */
+  detail?: string;
+  /** Word-file key for the detail sentence, and its values. */
+  detailKey?: MessageKey;
+  detailParams?: Vars;
   /** Where to put it right: [section, ...rest] for hrefOf. */
   to: string[];
   /** A stop-level item shown as a big red flag when it does not
@@ -35,7 +39,6 @@ export interface GateInput {
   list(names: string[]): string;
 }
 
-const people = (n: number): string => `${n} ${n === 1 ? "person" : "people"}`;
 const abs = (v: bigint): bigint => v < 0n ? -v : v;
 
 /** People whose net moved past the limit, or who are new this month. */
@@ -51,39 +54,45 @@ export function gateChecks(g: GateInput): GateCheck[] {
   const big = overLimit(g.people, g.limitPct);
   const unexplained = big.filter((p) => p.reasons.length === 0);
   const mism = g.contracts.mismatches;
+  const bankOk = g.blocked.length === 0;
   return [
     { id: "iban", label: "Bank details for everyone paid",
       labelKey: "swPay.gateLabelBank",
-      pass: g.blocked.length === 0, to: ["pay-run", "fix"], flag: true,
-      detail: g.blocked.length === 0 ? `All ${g.filePeople} IBANs pass ` +
-        "their check." : `${g.list(g.blocked)}: IBAN missing or ` +
-        "mistyped." },
+      pass: bankOk, to: ["pay-run", "fix"], flag: true,
+      detailKey: bankOk ? "swPay.gateDetailBankAll"
+        : "swPay.gateDetailBankBlocked",
+      detailParams: bankOk ? { count: g.filePeople }
+        : { names: g.list(g.blocked) } },
     { id: "variance", label: "Changes over the usual limit",
       labelKey: "swPay.gateLabelVariance",
       pass: unexplained.length === 0, to: ["pay-run", "review"],
-      detail: big.length === 0 ? "No one's net pay moved more than " +
-        `${g.limitText}.` : unexplained.length === 0
-        ? `${people(big.length)} over ${g.limitPct}% or new; each has ` +
-          "a reason."
-        : `${g.list(unexplained.map((p) => p.name))}: over ` +
-          `${g.limitPct}% with no reason.` },
+      ...(big.length === 0 ? { detailKey: "swPay.gateDetailNoneMoved",
+        detailParams: { limit: g.limitText } }
+        : unexplained.length === 0 ? { detailKey: "swPay.gateDetailReasons",
+          detailParams: { count: big.length, pct: g.limitPct } }
+        : { detailKey: "swPay.gateDetailNoReason",
+          detailParams: { names: g.list(unexplained.map((p) => p.name)),
+            pct: g.limitPct } }) },
     { id: "corrections", label: "Open pay corrections",
       labelKey: "swPay.gateLabelCorrections",
       pass: g.correctionsWaiting === 0, to: ["pay-run", "corrections"],
-      detail: g.correctionsWaiting === 0 ? "None waiting. " +
-        `${g.correctionsBooked} signed off earlier are paid in ${g.nextRun}.`
-        : `${g.correctionsWaiting} waiting for a decision.` },
+      ...(g.correctionsWaiting === 0
+        ? { detailKey: "swPay.gateDetailNoneWaiting",
+          detailParams: { booked: g.correctionsBooked, nextRun: g.nextRun } }
+        : { detailKey: "swPay.gateDetailWaiting",
+          detailParams: { count: g.correctionsWaiting } }) },
     { id: "contracts", label: "Pay matches each contract",
       pass: mism.length === 0, to: ["people"],
-      detail: mism.length === 0 ? `All ${g.contracts.checked} payslips ` +
-        "match their contract and grade band." : mism.map((m) =>
-        `${m.name}: ${m.text}`).join(" ") },
+      ...(mism.length === 0 ? { detailKey: "swPay.gateDetailContractsOk",
+        detailParams: { count: g.contracts.checked } }
+        : { detail: mism.map((m) => `${m.name}: ${m.text}`).join(" ") }) },
     ...(g.notFull === undefined ? [] : [{ id: "not-full",
       label: "People not paid in full", pass: true,
       to: ["pay-run", "review"], detail: g.notFull.text }]),
     { id: "holds", label: "Salary holds", pass: true,
       to: ["pay-run", "gate", "holds"],
-      detail: g.holds === 0 ? "No salary is held." : `${people(g.holds)} ` +
-        "held by choice, marked do not pay." },
+      ...(g.holds === 0 ? { detailKey: "swPay.gateDetailHoldsNone" }
+        : { detailKey: "swPay.gateDetailHoldsSome",
+          detailParams: { count: g.holds } }) },
   ];
 }

@@ -306,6 +306,17 @@ export const swRequests: ArOf<typeof en> = {
   trStatBack: "العودة",
   trKvTo: "إلى",
   trSeeEntitlements: "عرض استحقاقات التذاكر",
+  // ---- request labels and words ----
+  kindQuestion: "سؤال إلى الموارد البشرية",
+  kindChange: "تغيير البيانات",
+  wordDeclined: "مرفوض",
+  wordProofAsked: "طُلب إثبات",
+  wordRecordUpdated: "تم تحديث السجل",
+  vbMarkedSolved: "تم تعليمه كمحلول",
+  waitDays: {
+    zero: "{count} يومًا", one: "يوم واحد", two: "يومان",
+    few: "{count} أيام", many: "{count} يومًا", other: "{count} يومًا",
+  },
 };
 
 declare module "../types" {

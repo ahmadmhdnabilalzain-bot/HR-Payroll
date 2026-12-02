@@ -2,6 +2,7 @@ import { askRows, isLetter, STATE_TONE } from "../asks/model";
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
+import type { T } from "../i18n/t";
 import { letterRows } from "../people/papers/model";
 import { LETTER_KIND, LETTER_STATUS, type Tone }
   from "../people/papers/words";
@@ -41,8 +42,9 @@ export interface MyRequestItem {
 const ASK_TONE: Record<string, Tone> = { warn: "warn", ok: "ok",
   stop: "quiet", neutral: "quiet" };
 
-export function myRequestItems(d: DemoData, s: DemoState, me: string)
-  : MyRequestItem[] {
+/** `tr` names the labels and words in the viewer's language. */
+export function myRequestItems(d: DemoData, s: DemoState, me: string,
+  tr: T): MyRequestItem[] {
   const letters = letterRows(d, s).filter((l) => l.employeeId === me)
     .map((l): MyRequestItem => ({ id: l.id, kind: "Letter",
       on: l.requestedOn, title: LETTER_KIND[l.kind],
@@ -52,30 +54,38 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
   const others = askRows(s).filter((a) => a.employeeId === me &&
     !isLetter(a.type)).map((a): MyRequestItem => ({ id: a.id,
     kind: a.type === "expense" ? "Expense claim" : a.type === "access"
-      ? "Access or role change" : "IT request", on: a.sentOn, title: a.name,
+      ? tr("home.kindAccess") : tr("swRecon.revItRequest"),
+    on: a.sentOn, title: a.name,
     word: a.statusText, tone: ASK_TONE[STATE_TONE[a.progress.state]] ??
       "quiet", open: a.progress.state === "waiting" ||
       a.progress.state === "returned",
     href: hrefOf("me", "ask", a.id) }));
   const travel = travelRows(d, s).filter((r) => r.employeeId === me)
-    .map((r): MyRequestItem => ({ id: r.id, kind: "Air ticket",
-      on: r.raisedOn, title: r.title, word: TRAVEL_STATUS[r.status][0],
+    .map((r): MyRequestItem => ({ id: r.id, kind: tr("swIntelPay.depAirTicket"),
+      on: r.raisedOn, title: r.title,
+      word: tr(TRAVEL_STATUS[r.status][0]),
       tone: TRAVEL_STATUS[r.status][1], open: r.status === "open",
       href: hrefOf("me", "hr-requests") }));
   const tickets = ticketRows(d, s).filter((t) => t.employeeId === me)
-    .map((t): MyRequestItem => ({ id: t.id, kind: "Question to HR",
-      on: t.raisedOn, title: t.subject, word: TICKET_STATUS[t.status][0],
+    .map((t): MyRequestItem => ({ id: t.id,
+      kind: tr("swRequests.kindQuestion"),
+      on: t.raisedOn, title: t.subject,
+      word: tr(TICKET_STATUS[t.status][0]),
       tone: TICKET_STATUS[t.status][1], open: t.status !== "solved",
       href: hrefOf("me", "hr-requests", t.id) }));
   const changes = changeRows(d, s).filter((r) => r.employeeId === me)
-    .map((r): MyRequestItem => ({ id: r.id, kind: "Change of details",
-      on: r.raisedOn, title: r.field, word: CHANGE_STATUS[r.status][0],
+    .map((r): MyRequestItem => ({ id: r.id,
+      kind: tr("swRequests.kindChange"),
+      on: r.raisedOn, title: r.field,
+      word: tr(CHANGE_STATUS[r.status][0]),
       tone: CHANGE_STATUS[r.status][1],
       open: r.status === "open" || r.status === "proof",
       href: hrefOf("me", "change-details") }));
   const access = accessRows(d, s).filter((r) => r.employeeId === me)
-    .map((r): MyRequestItem => ({ id: r.id, kind: "Access or role change",
-      on: r.raisedOn, title: r.roleLabel, word: ACCESS_STATUS[r.status][0],
+    .map((r): MyRequestItem => ({ id: r.id,
+      kind: tr("home.kindAccess"),
+      on: r.raisedOn, title: r.roleLabel,
+      word: tr(ACCESS_STATUS[r.status][0]),
       tone: ACCESS_STATUS[r.status][1], open: r.status === "open",
       href: hrefOf("me", "access-request") }));
   // A request made through the catalogue (type "access") is also in the
@@ -88,5 +98,6 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
 }
 
 /** What still waits on someone, newest first. */
-export const myOpenRequests = (d: DemoData, s: DemoState, me: string)
-  : MyRequestItem[] => myRequestItems(d, s, me).filter((x) => x.open);
+export const myOpenRequests = (d: DemoData, s: DemoState, me: string,
+  tr: T): MyRequestItem[] => myRequestItems(d, s, me, tr)
+  .filter((x) => x.open);

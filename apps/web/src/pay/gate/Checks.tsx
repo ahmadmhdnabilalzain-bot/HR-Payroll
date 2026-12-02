@@ -80,7 +80,9 @@ export function Checks() {
             ? <RedFlag>{t("swPay.chkStop")}</RedFlag> : (
           <Status tone={c.pass ? "done" : "bad"}>
             {c.pass ? t("swPay.chkPass") : t("swPay.chkStop")}</Status>)) },
-        { key: "detail", label: t("swPay.chkFound"), render: (c) => c.detail },
+        { key: "detail", label: t("swPay.chkFound"), render: (c) =>
+          c.detailKey === undefined ? c.detail ?? ""
+            : t(c.detailKey, c.detailParams) },
       ]}
       empty={t("swPay.chkEmpty")} />
     </Card>

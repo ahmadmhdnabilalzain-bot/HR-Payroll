@@ -14,7 +14,7 @@ import s from "./Self.module.css";
 export function OtherRequests() {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  const rows = myRequestItems(data, state, personFor(data, state.role));
+  const rows = myRequestItems(data, state, personFor(data, state.role), t);
   const open = rows.filter((r) => r.open).length;
   return (
     <section className={s.list} aria-label={t("home.otherRequests")}>
