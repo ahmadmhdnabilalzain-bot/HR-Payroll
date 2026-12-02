@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { NotFound } from "../people/papers/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
@@ -76,9 +77,9 @@ export function AskForm(p: { templateId: string }) {
           href: LIST }} />
       <div className={s.split}>
         <div className={s.form}>
-          <section className={s.form} aria-labelledby="ask-you">
-            <h2 id="ask-you"
-              className={s.sectionTitle}>{tr("swMisc.asksAboutYou")}</h2>
+          <Card as="section" pad="md" labelledBy="ask-you">
+            <SectionHeader level={2} id="ask-you"
+              title={tr("swMisc.asksAboutYou")} />
             <p className={s.muted}>{tr("swMisc.asksFromRecord")}</p>
             <dl className={s.facts}>
               {facts.map(([k, v]) => (
@@ -91,10 +92,10 @@ export function AskForm(p: { templateId: string }) {
                     : tr("swMisc.asksNotShownToYou")}
                   </dd></div>)}
             </dl>
-          </section>
-          <section className={s.form} aria-labelledby="ask-choose">
-            <h2 id="ask-choose"
-              className={s.sectionTitle}>{tr("swMisc.asksChoose")}</h2>
+          </Card>
+          <Card as="section" pad="md" labelledBy="ask-choose">
+            <SectionHeader level={2} id="ask-choose"
+              title={tr("swMisc.asksChoose")} />
             {tpl.fields.map((f) => (
               <label key={f} className={t.field}>
                 {data.signing.fieldText[f]}
@@ -105,16 +106,16 @@ export function AskForm(p: { templateId: string }) {
                 </select>
               </label>
             ))}
-          </section>
-          <section className={s.form} aria-labelledby="ask-route">
-            <h2 id="ask-route"
-              className={s.sectionTitle}>{tr("swMisc.asksWhoSigns")}</h2>
+          </Card>
+          <Card as="section" pad="md" labelledBy="ask-route">
+            <SectionHeader level={2} id="ask-route"
+              title={tr("swMisc.asksWhoSigns")} />
             <p className={s.route}>{routeText(data, chain,
               tpl.turnaroundDays)}</p>
             <ChainSteps chain={chain.steps} current={1} />
             {chain.warnings.map((w) => (
               <p key={w} className={s.warn}>{w}</p>))}
-          </section>
+          </Card>
           <div className={s.actions}>
             {tpl.signing === "access" && (
               <button type="button" className={`${b.btn} ${b.primary}`}
@@ -131,13 +132,13 @@ export function AskForm(p: { templateId: string }) {
             sendLabel={tr("swMisc.asksSendTo",
               { name: chain.steps[0]?.name ?? "HR" })} />
         ) : (
-          <section aria-label={tr("swMisc.asksSummary")} className={s.form}>
-            <h2 className={s.sectionTitle}>{tr("swMisc.asksItSetsUp")}</h2>
+          <Card as="section" pad="md" ariaLabel={tr("swMisc.asksSummary")}>
+            <SectionHeader level={2} title={tr("swMisc.asksItSetsUp")} />
             <p>{tr("swMisc.asksItLine", { level: choices.level ?? "",
               system: choices.system ?? "",
               purpose: (choices.purpose ?? "").toLowerCase() })}</p>
             <p className={s.muted}>{tr("swMisc.asksItAfterSignoff")}</p>
-          </section>
+          </Card>
         )}
       </div>
       <PageFoot />

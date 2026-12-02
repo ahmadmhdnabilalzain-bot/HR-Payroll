@@ -8,6 +8,7 @@ import type { T } from "../i18n/t";
 import { hrHandling } from "../people/expiry/model";
 import { useTimeData } from "../time/shared";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead, StatusPill } from "../ui/templates";
 import { useMaskText } from "../ui/mask";
 import { OpenItemDocument } from "../docs/OpenDocument";
@@ -136,10 +137,11 @@ function sinceWords(iso: string, asOf: string, t: T): string {
 
 function Block(p: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section className={s.block} aria-labelledby={`item-${p.id}`}>
-      <h2 id={`item-${p.id}`} className={s.h2}>{p.title}</h2>
+    <Card as="section" pad="md" labelledBy={`item-${p.id}`}
+      className={s.block}>
+      <SectionHeader level={2} id={`item-${p.id}`} title={p.title} />
       {p.children}
-    </section>
+    </Card>
   );
 }
 

@@ -1,3 +1,4 @@
+import { Card, SectionHeader } from "../ui/kit";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -21,8 +22,10 @@ export function History(p: { m: ItemModel }) {
   const rows = trailOf(p.m, src.auditWith(state.auditAdded).rows);
   const facts = datedFacts(p.m);
   return (
-    <aside className={s.history} aria-labelledby="item-history">
-      <h2 id="item-history" className={s.h2}>{t("swMisc.itemHistory")}</h2>
+    <Card as="section" pad="md" labelledBy="item-history"
+      className={s.history}>
+      <SectionHeader level={2} id="item-history"
+        title={t("swMisc.itemHistory")} />
       {rows.length === 0 ? (
         <p className={s.quiet}>{t("swMisc.itemNoHistory")}</p>
       ) : (
@@ -52,6 +55,6 @@ export function History(p: { m: ItemModel }) {
           </ol>
         </>
       )}
-    </aside>
+    </Card>
   );
 }

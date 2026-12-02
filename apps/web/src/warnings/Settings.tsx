@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { Block } from "./Block";
 import { defaultTemplate, ruleWord, rungWord, TOKENS } from "./letter";
 import type { Rung, Template, WarnRule } from "./state";
 import s from "./warnings.module.css";
@@ -121,8 +122,7 @@ export function WarningSettings() {
         lede={t("warnings.settingsLede")}
         back={{ label: t("warnings.title"), href: hrefOf("warnings") }} />
       <p className={s.note}>{t("warnings.settingsExample")}</p>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("warnings.rulesTitle")}</h2>
+      <Block title={t("warnings.rulesTitle")}>
         <div className={s.rules}>
           {rules.map((r) => (
             <RuleRow key={r.id} rule={r} disabled={!may}
@@ -136,9 +136,8 @@ export function WarningSettings() {
             step={0.5} value={hours} disabled={!may}
             onChange={(e) => setHours(e.target.value)} />
         </div>
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("warnings.ladderTitle")}</h2>
+      </Block>
+      <Block title={t("warnings.ladderTitle")}>
         <p className={s.muted}>{t("warnings.ladderHelp")}</p>
         {ladder.map((r, i) => (
           <div key={i} className={s.field}>
@@ -162,15 +161,14 @@ export function WarningSettings() {
             {t("warnings.removeStep")}</button>
         </div>}
         <p className={s.muted}>{t("warnings.notBuilt")}</p>
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("warnings.templatesTitle")}</h2>
+      </Block>
+      <Block title={t("warnings.templatesTitle")}>
         <p className={s.tokens}>{t("warnings.tokensHelp", {
           tokens: TOKENS.map((x) => `{${x}}`).join(" ") })}</p>
         {RUNGS.map((r) => (
           <TemplateEditor key={r} rung={r} value={tpl[r]} disabled={!may}
             onChange={(v) => setTpl({ ...tpl, [r]: v })} />))}
-      </div>
+      </Block>
       {may && <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}>
           {t("warnings.saveSettings")}</button></div>}

@@ -8,6 +8,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { Card } from "../ui/kit";
+import { Block } from "./Block";
 import { composeLetter, ruleWord, rungWord } from "./letter";
 import { mayAct } from "./model";
 import { referenceOf } from "./state";
@@ -65,15 +67,16 @@ export function SuggestActions(p: { g: Suggestion }) {
 export function FactList(p: { g: Suggestion }) {
   const { lang, t } = useLocale();
   return (
-    <ul className={s.list}>
-      {p.g.facts.map((f) => (
-        <li key={f.date} className={s.line}>
-          <span>{formatDate(f.date, lang)}</span>
-          {f.minutes > 0 && <span className={s.lineEnd}>
-            {t(p.g.ruleId === "late" ? "warnings.minLate"
-              : "warnings.minWorked", { count: f.minutes })}</span>}
-        </li>))}
-    </ul>
+    <Card container pad="none" variant="flat">
+      <ul className={s.cardList}>
+        {p.g.facts.map((f) => (
+          <li key={f.date} className={s.cardRow}>
+            <span>{formatDate(f.date, lang)}</span>
+            {f.minutes > 0 && <span className={s.lineEnd}>
+              {t(p.g.ruleId === "late" ? "warnings.minLate"
+                : "warnings.minWorked", { count: f.minutes })}</span>}
+          </li>))}
+      </ul></Card>
   );
 }
 
@@ -110,8 +113,7 @@ export function SuggestPage(p: { id: string }) {
       lede={t("warnings.suggestLede")} back={back} />
       <div className={s.split}>
         <div className={s.page}>
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.whatSeen")}</h2>
+          <Block title={t("warnings.whatSeen")}>
             <p>{t("warnings.seenLine", { count: g.facts.length,
               days: g.windowDays, rule: ruleWord(g.ruleId, lang) })}</p>
             <FactList g={g} />
@@ -120,16 +122,14 @@ export function SuggestPage(p: { id: string }) {
                 {t("warnings.openAttendance")}</a>{" · "}
               <a href={hrefOf("absence", "person", g.employeeId)}>
                 {t("warnings.openAbsence")}</a></p>
-          </div>
-          <div className={s.block}>
-            <h2 className={s.h2}>{t("warnings.letterTitle")}</h2>
+          </Block>
+          <Block title={t("warnings.letterTitle")}>
             <pre className={s.letter} data-testid="warn-letter-preview">
               {letter[lang]}</pre>
             <p className={s.muted}>{t("warnings.letterPreviewNote")}</p>
-          </div>
+          </Block>
         </div>
-        <aside className={s.block} aria-label={t("warnings.decideTitle")}>
-          <h2 className={s.h2}>{t("warnings.decideTitle")}</h2>
+        <Block title={t("warnings.decideTitle")}>
           <dl className={s.facts}>
             <dt>{t("warnings.step")}</dt>
             <dd>{rungWord(g.rung, lang)}</dd>
@@ -144,7 +144,7 @@ export function SuggestPage(p: { id: string }) {
             {t("warnings.ladderEnded")}</p>}
           <p className={s.muted}>{t("warnings.hrDecides")}</p>
           <SuggestActions g={g} />
-        </aside>
+        </Block>
       </div>
       <PageFoot />
     </section>

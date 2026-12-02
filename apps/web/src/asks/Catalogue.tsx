@@ -6,6 +6,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { itRows, TONE } from "../it/model";
+import { Card } from "../ui/kit";
 import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import {
   askHref,
@@ -65,15 +66,16 @@ export function Catalogue() {
                 const ch = chainFor(data, state, t.signing, me);
                 return (
                   <li key={t.id}>
-                    <a className={s.card}
-                      href={t.signing === "access"
-                        ? hrefOf("me", "access-request")
-                        : hrefOf("me", "ask", "new", t.id)}>
-                      <span className={s.cardName}>{t.name}</span>
-                      <span className={s.muted}>{t.summary}</span>
-                      <span className={s.route}>{routeText(data, ch,
-                        t.turnaroundDays)}</span>
-                    </a>
+                    <Card href={t.signing === "access"
+                      ? hrefOf("me", "access-request")
+                      : hrefOf("me", "ask", "new", t.id)} pad="md">
+                      <span className={s.cardStack}>
+                        <span className={s.cardName}>{t.name}</span>
+                        <span className={s.muted}>{t.summary}</span>
+                        <span className={s.route}>{routeText(data, ch,
+                          t.turnaroundDays)}</span>
+                      </span>
+                    </Card>
                   </li>
                 );
               })}
@@ -91,6 +93,7 @@ export function Catalogue() {
         {mine.length === 0 ? (
           <Empty compact title={tr("swMisc.asksNothingSent")} />
         ) : (
+          <Card container pad="none" variant="flat">
           <ul className={s.mine}>
             {mine.map((a) => (
               <li key={a.id}>
@@ -109,6 +112,7 @@ export function Catalogue() {
               </li>
             ))}
           </ul>
+          </Card>
         )}
       </section>
       <PageFoot />

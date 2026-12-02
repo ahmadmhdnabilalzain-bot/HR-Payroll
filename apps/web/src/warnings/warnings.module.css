@@ -75,7 +75,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-md);
@@ -93,7 +93,7 @@
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-md);
@@ -101,13 +101,12 @@
   resize: vertical;
 }
 
-/* The letter: paper on the page. */
+/* The letter: an inset on the card, the text as it will be held. */
 .letter {
   margin: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font-family: inherit;
   font-size: var(--text-md);
@@ -139,31 +138,14 @@
   font-size: var(--text-sm);
 }
 
-.list {
+/* A fieldset inside a kit card: no box of its own. */
+.bare {
   display: grid;
-  gap: var(--space-2);
-  list-style: none;
+  gap: var(--space-3);
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
-}
-
-.line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
-  justify-content: space-between;
-  min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  font-size: var(--text-md);
-}
-
-.line a {
-  color: var(--color-text);
-  font-weight: 600;
+  border: 0;
 }
 
 .lineEnd {
@@ -180,9 +162,11 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: minmax(0, 1fr);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  padding-block: var(--space-3);
+}
+
+.rule + .rule {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 @media (min-width: 700px) {

@@ -4,6 +4,7 @@ import { personFor, visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { AssignSheet } from "../ops/TaskParts";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Sheet } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { stepAudit, STEP_WORD, sendStep, stepsFor, suggestion, draftFor,
@@ -37,8 +38,9 @@ export function NextSteps(p: { m: ItemModel }) {
       : t("swMisc.itemSentTo", { name: nameOf(data, to) }));
   };
   return (
-    <section className={s.block} aria-labelledby="item-next">
-      <h2 id="item-next" className={s.h2}>{t("swMisc.itemWhatNext")}</h2>
+    <Card as="section" pad="md" labelledBy="item-next" className={s.block}>
+      <SectionHeader level={2} id="item-next"
+        title={t("swMisc.itemWhatNext")} />
       {sug !== null && (
         <div className={s.suggest}>
           <p>
@@ -75,7 +77,7 @@ export function NextSteps(p: { m: ItemModel }) {
             action: "item.assigned", summary: `${nameOf(data,
               personFor(data, state.role))} gave ${nameOf(data, to)} a ` +
               `task on ${m.title}: ${title}` } })} />
-    </section>
+    </Card>
   );
 }
 

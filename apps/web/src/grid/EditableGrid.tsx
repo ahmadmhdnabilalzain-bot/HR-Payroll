@@ -11,6 +11,7 @@ import {
 import type { Fix } from "../autofix/types";
 import b from "../ui/button.module.css";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import {
   apply,
@@ -356,155 +357,158 @@ export function EditableGrid<R>(p: {
   const pageRows = nRows;
 
   return (
-    <div className={s.wrap} ref={root} data-density-aware>
-      {p.toolbar !== undefined && <div className={s.toolbar}>
-        {p.toolbar}</div>}
-      <p className={s.help} id={`${uid}-help`}>
-        {tr("swMisc.gridHelp")}
-      </p>
-      <div role="grid" aria-label={p.label} aria-rowcount={pageRows + 1}
-        aria-colcount={nCols + 1} aria-multiselectable="true"
-        aria-describedby={`${uid}-help`} className={s.grid}
-        style={{ "--tracks": tracks, "--min-w": `${minWidth}px` } as
-          React.CSSProperties}
-        onKeyDown={onKeyDown} onCopy={(e) => onCopy(e, false)}
-        onCut={(e) => onCopy(e, true)} onPaste={onPaste}
-        onMouseUp={() => setDragging(false)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            wanted.current = false;
-          }
-        }}>
-        <div role="row" className={`${s.row} ${s.head}`} aria-rowindex={1}>
-          <span role="columnheader" className={s.num} aria-colindex={1}>
-            <span className="visually-hidden">
-              {tr("swMisc.gridRow")}</span></span>
-          {p.cols.map((c, j) => (
-            <span key={c.key} role="columnheader" aria-colindex={j + 2}
-              className={s.th} data-end={c.end === true || undefined}>
-              {c.label}</span>
-          ))}
-        </div>
-        {p.rows.map((row, i) => {
-          const id = rowIds[i]!;
-          return (
-            <div role="row" key={id} className={s.row}
-              aria-rowindex={i + 2}>
-              <span role="rowheader" className={s.num} aria-colindex={1}>
-                {i + 1}</span>
-              {p.cols.map((c, j) => {
-                const key = cellKey(id, c.key);
-                const changed = hist.edits[key] !== undefined;
-                const here = focus.row === i && focus.col === j;
-                const editing = edit !== null && edit.cell.row === i &&
-                  edit.cell.col === j;
-                const mask = p.masked && c.sensitive === true;
-                const shown = textAt(i, j);
-                const ro = !canEdit(i, j);
-                return (
-                  <span key={c.key} role="gridcell" aria-colindex={j + 2}
-                    data-cell={`${i}:${j}`} className={s.cell}
-                    data-end={c.end === true || undefined}
-                    data-selected={inRange(sel, { row: i, col: j })
-                      || undefined}
-                    data-focus={here || undefined}
-                    data-changed={changed || undefined}
-                    data-bad={bad.has(key) || undefined}
-                    data-ro={ro || undefined}
-                    tabIndex={here ? 0 : -1}
-                    aria-selected={inRange(sel, { row: i, col: j })}
-                    aria-readonly={ro}
-                    aria-invalid={bad.has(key) || undefined}
-                    onMouseDown={(e) => {
-                      if (editing || e.button !== 0) return;
-                      wanted.current = true;
-                      setDragging(true);
-                      const cell = { row: i, col: j };
-                      setSel(e.shiftKey ? { anchor: sel.anchor,
-                        focus: cell } : single(cell));
-                    }}
-                    onPointerEnter={() => {
-                      if (dragging) setSel({ anchor: sel.anchor,
-                        focus: { row: i, col: j } });
-                    }}
-                    onDoubleClick={() => begin({ row: i, col: j })}>
-                    {editing ? (
-                      <input className={s.input} value={edit.draft}
-                        autoFocus dir="auto" spellCheck={false}
-                        autoComplete="off" autoCapitalize="characters"
-                        aria-label={`${c.label}, ${p.rowName(row)}`}
-                        onChange={(e) => setEdit({ cell: edit.cell,
-                          draft: e.target.value })}
-                        onKeyDown={onEditKey}
-                        onBlur={() => commit(null)} />
-                    ) : (
-                      <>
-                        {mask ? HIDDEN : (c.show?.(row, shown) ?? shown)}
-                        {changed && <span className="visually-hidden">
-                          {" "}{tr("swMisc.gridChangedNotSaved")}</span>}
-                        {bad.has(key) && <span className={s.mark}
-                          aria-hidden="true">!</span>}
-                      </>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-          );
-        })}
-        {nRows === 0 && <p className={s.empty}>{tr("swMisc.gridNothing")}</p>}
-      </div>
-      <p className="visually-hidden" role="status" aria-live="polite">
-        {note}</p>
-      {note !== "" && <p className={s.note} aria-hidden="true">{note}</p>}
-      {problems.length > 0 && (
-        <section className={s.problems}
-          aria-label={tr("swMisc.gridCellsNeedFixing")}>
-          <h2 className={s.problemsTitle}>
-            {tr("swMisc.gridCountNeedFixing", { count: problems.length })}</h2>
-          <ul>
-            {problems.map((x) => (
-              <li key={x.k}>
-                <span><strong>{x.name}</strong>, {x.col}: {x.message}</span>
-                {x.fix !== undefined && (
-                  <span className={s.fixRow}>
-                    <button type="button" className={s.chip}
-                      onClick={() => fixCell(x, x.fix!)}>
-                      {x.fix.label}</button>
-                    <span className={s.why}>{x.fix.why}</span>
-                  </span>
-                )}
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => jump(x.i, x.j)}>
-                  {tr("swMisc.gridGoToCell")}</button>
-              </li>
+    <Card container pad="md">
+      <div className={s.wrap} ref={root} data-density-aware>
+        {p.toolbar !== undefined && <div className={s.toolbar}>
+          {p.toolbar}</div>}
+        <p className={s.help} id={`${uid}-help`}>
+          {tr("swMisc.gridHelp")}
+        </p>
+        <div role="grid" aria-label={p.label} aria-rowcount={pageRows + 1}
+          aria-colcount={nCols + 1} aria-multiselectable="true"
+          aria-describedby={`${uid}-help`} className={s.grid}
+          style={{ "--tracks": tracks, "--min-w": `${minWidth}px` } as
+            React.CSSProperties}
+          onKeyDown={onKeyDown} onCopy={(e) => onCopy(e, false)}
+          onCut={(e) => onCopy(e, true)} onPaste={onPaste}
+          onMouseUp={() => setDragging(false)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              wanted.current = false;
+            }
+          }}>
+          <div role="row" className={`${s.row} ${s.head}`} aria-rowindex={1}>
+            <span role="columnheader" className={s.num} aria-colindex={1}>
+              <span className="visually-hidden">
+                {tr("swMisc.gridRow")}</span></span>
+            {p.cols.map((c, j) => (
+              <span key={c.key} role="columnheader" aria-colindex={j + 2}
+                className={s.th} data-end={c.end === true || undefined}>
+                {c.label}</span>
             ))}
-          </ul>
-        </section>
-      )}
-      {count > 0 && (
-        <div className={s.bar} role="region"
-          aria-label={tr("swMisc.gridUnsaved")}>
-          <span className={s.barText}>{count1}</span>
-          <span className={s.barActions}>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={hist.past.length === 0}
-              onClick={() => setHist(undo(hist))}>
-              {tr("swMisc.gridUndo")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={hist.future.length === 0}
-              onClick={() => setHist(redo(hist))}>
-              {tr("swMisc.gridRedo")}</button>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => {
-                setHist(discard());
-                say(tr("swMisc.gridDiscarded"));
-              }}>{tr("swMisc.gridDiscard")}</button>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>{tr("swMisc.gridSave")}</button>
-          </span>
+          </div>
+          {p.rows.map((row, i) => {
+            const id = rowIds[i]!;
+            return (
+              <div role="row" key={id} className={s.row}
+                aria-rowindex={i + 2}>
+                <span role="rowheader" className={s.num} aria-colindex={1}>
+                  {i + 1}</span>
+                {p.cols.map((c, j) => {
+                  const key = cellKey(id, c.key);
+                  const changed = hist.edits[key] !== undefined;
+                  const here = focus.row === i && focus.col === j;
+                  const editing = edit !== null && edit.cell.row === i &&
+                    edit.cell.col === j;
+                  const mask = p.masked && c.sensitive === true;
+                  const shown = textAt(i, j);
+                  const ro = !canEdit(i, j);
+                  return (
+                    <span key={c.key} role="gridcell" aria-colindex={j + 2}
+                      data-cell={`${i}:${j}`} className={s.cell}
+                      data-end={c.end === true || undefined}
+                      data-selected={inRange(sel, { row: i, col: j })
+                        || undefined}
+                      data-focus={here || undefined}
+                      data-changed={changed || undefined}
+                      data-bad={bad.has(key) || undefined}
+                      data-ro={ro || undefined}
+                      tabIndex={here ? 0 : -1}
+                      aria-selected={inRange(sel, { row: i, col: j })}
+                      aria-readonly={ro}
+                      aria-invalid={bad.has(key) || undefined}
+                      onMouseDown={(e) => {
+                        if (editing || e.button !== 0) return;
+                        wanted.current = true;
+                        setDragging(true);
+                        const cell = { row: i, col: j };
+                        setSel(e.shiftKey ? { anchor: sel.anchor,
+                          focus: cell } : single(cell));
+                      }}
+                      onPointerEnter={() => {
+                        if (dragging) setSel({ anchor: sel.anchor,
+                          focus: { row: i, col: j } });
+                      }}
+                      onDoubleClick={() => begin({ row: i, col: j })}>
+                      {editing ? (
+                        <input className={s.input} value={edit.draft}
+                          autoFocus dir="auto" spellCheck={false}
+                          autoComplete="off" autoCapitalize="characters"
+                          aria-label={`${c.label}, ${p.rowName(row)}`}
+                          onChange={(e) => setEdit({ cell: edit.cell,
+                            draft: e.target.value })}
+                          onKeyDown={onEditKey}
+                          onBlur={() => commit(null)} />
+                      ) : (
+                        <>
+                          {mask ? HIDDEN : (c.show?.(row, shown) ?? shown)}
+                          {changed && <span className="visually-hidden">
+                            {" "}{tr("swMisc.gridChangedNotSaved")}</span>}
+                          {bad.has(key) && <span className={s.mark}
+                            aria-hidden="true">!</span>}
+                        </>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            );
+          })}
+          {nRows === 0 && <p className={s.empty}>{tr("swMisc.gridNothing")}</p>}
         </div>
-      )}
-    </div>
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {note}</p>
+        {note !== "" && <p className={s.note} aria-hidden="true">{note}</p>}
+        {problems.length > 0 && (
+          <section className={s.problems}
+            aria-label={tr("swMisc.gridCellsNeedFixing")}>
+            <h2 className={s.problemsTitle}>
+              {tr("swMisc.gridCountNeedFixing",
+                { count: problems.length })}</h2>
+            <ul>
+              {problems.map((x) => (
+                <li key={x.k}>
+                  <span><strong>{x.name}</strong>, {x.col}: {x.message}</span>
+                  {x.fix !== undefined && (
+                    <span className={s.fixRow}>
+                      <button type="button" className={s.chip}
+                        onClick={() => fixCell(x, x.fix!)}>
+                        {x.fix.label}</button>
+                      <span className={s.why}>{x.fix.why}</span>
+                    </span>
+                  )}
+                  <button type="button" className={`${b.btn} ${b.quiet}`}
+                    onClick={() => jump(x.i, x.j)}>
+                    {tr("swMisc.gridGoToCell")}</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {count > 0 && (
+          <div className={s.bar} role="region"
+            aria-label={tr("swMisc.gridUnsaved")}>
+            <span className={s.barText}>{count1}</span>
+            <span className={s.barActions}>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                disabled={hist.past.length === 0}
+                onClick={() => setHist(undo(hist))}>
+                {tr("swMisc.gridUndo")}</button>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                disabled={hist.future.length === 0}
+                onClick={() => setHist(redo(hist))}>
+                {tr("swMisc.gridRedo")}</button>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => {
+                  setHist(discard());
+                  say(tr("swMisc.gridDiscarded"));
+                }}>{tr("swMisc.gridDiscard")}</button>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={save}>{tr("swMisc.gridSave")}</button>
+            </span>
+          </div>
+        )}
+      </div>
+    </Card>
   );
 }
