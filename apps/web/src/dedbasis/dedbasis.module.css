@@ -129,9 +129,3 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* The shared empty state carries a resting ring; inside these cards it
- * is hairline-flat like the rest of the page (Visual v2). */
-.listCard [data-compact] {
-  box-shadow: none;
-}
