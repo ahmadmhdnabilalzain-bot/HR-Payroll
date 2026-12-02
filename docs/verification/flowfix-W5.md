@@ -57,3 +57,11 @@ No new visible text was added to any page.
 1. Row 6 needs the shell change described above (`shell/Rail.tsx`).
 2. The shared `ui/templates/FilterList.tsx` has the root cause for rows 1 and 2: the stretched link covers only the first column. Other list pages with a status or kind outside the first column will fail the same way. The complete fix belongs in that shared file, which is outside my folders.
 3. The Co-Authored-By trailer in the attribution reminder names a model. The system rules ask me not to put a model identifier in commit messages, so I left that line out and kept the `Claude-Session` trailer.
+
+## Base moved: merged and re-proved
+
+The controller noted that `claude/design-joined-c` had moved to `c495ec1b` (the released line merged in, 45 commits). I verified the new commit, merged it into this branch with no conflicts (merge commit `65bda8c6`), then reinstalled, rebuilt and served on port 4311 and reran the tests.
+
+- The merge did not change any of the seven targets. Rows 1 to 5 and 7 still pass on desktop and phone. Row 6 still fails on phone, for the same shell reason: `shell/Rail.tsx:137` still renders the company name, and the rail is still hidden on phones.
+- `pnpm install --frozen-lockfile`: exit 0. `pnpm -r typecheck`: exit 0. `pnpm lines`: exit 0.
+- Whole files, merged build: `pay`, `payroll-extras` and `repeat-safe-run` (desktop and phone): exit 0, 18 passed. `report-builder` and `leaver-pay-depth`: exit 1, 9 passed, 1 failed (row 6, phone).
