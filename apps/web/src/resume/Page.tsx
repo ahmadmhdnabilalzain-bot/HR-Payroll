@@ -85,7 +85,7 @@ export function BackFromLeave(_p: ViewProps) {
             <StatusChip tone="critical">
               {t("resume.notBack", { n: late.length })}</StatusChip></p>
         </Card>)}
-      <Card as="section" labelledBy={headId} container pad="md">
+      <Card container pad="md">
         <SectionHeader id={headId} title={t("resume.minLabel")} />
         {!may && <p className={s.muted}>{t("resume.readOnly")}</p>}
         <form className={s.form} onSubmit={(e) => {

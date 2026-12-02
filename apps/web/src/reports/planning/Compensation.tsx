@@ -200,7 +200,7 @@ export function CompensationScreen() {
           onChange={setSheet} /></>} />
       <div className={s.wrap}>
         <Card as="section" pad="md" labelledBy="cp-pools" informational>
-        <SectionHeader level={3} id="cp-pools" title={t(
+        <SectionHeader level={2} id="cp-pools" title={t(
           "swReports.cpPoolsCaption", { step: money(m.step) })} />
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.cpPools")}>
