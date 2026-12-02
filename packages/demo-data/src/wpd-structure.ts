@@ -8,6 +8,7 @@ import {
 } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { plural } from "./display";
+import type { Bilingual } from "./issue-fixes";
 import { PENSION_NOT_COMPUTED } from "./pension";
 import { BASIC_STEP, GRADE_BASIC, GRADE_TRANSPORT } from "./roster-data";
 import type { DemoCompany, DemoEmployee, DocumentKind } from "./types";
@@ -94,28 +95,41 @@ export interface DocumentTypeView {
   kind: DocumentKind | "employment-contract" | "qualification-record";
   label: string;
   tracksExpiry: boolean;
-  appliesTo: string;
+  appliesTo: Bilingual;
   reminderDays: number[];
   onFile: number;
   expiringSoon: number;
-  display: { reminders: string; onFile: string };
+  display: { reminders: Bilingual; onFile: Bilingual };
+}
+
+/** Arabic count of copies on file. NEEDS NATIVE REVIEW: written by
+ * Claude, not checked by a native speaker. */
+function copiesOnFileAr(n: number): string {
+  if (n === 0) return "لا توجد نسخ محفوظة";
+  if (n === 1) return "نسخة واحدة محفوظة";
+  if (n === 2) return "نسختان محفوظتان";
+  return n <= 10 ? `${n} نسخ محفوظة` : `${n} نسخة محفوظة`;
 }
 
 /** The reminder windows the expiry states use (see expiryState). */
 export const EXPIRY_REMINDER_DAYS: readonly number[] = [90, 30];
 
+// NEEDS NATIVE REVIEW: the Arabic for the who-it-applies-to column below
+// was written by Claude and has not been checked by a native speaker.
+const ALL_STAFF: Bilingual = { en: "All staff", ar: "جميع الموظفين" };
+
 const TYPE_DEFS: readonly { kind: DocumentTypeView["kind"]; label: string;
-  tracks: boolean; appliesTo: string }[] = [
+  tracks: boolean; appliesTo: Bilingual }[] = [
   { kind: "residence-visa", label: "Residence visa", tracks: true,
-    appliesTo: "Expatriate staff" },
+    appliesTo: { en: "Expatriate staff", ar: "الموظفون الوافدون" } },
   { kind: "emirates-id", label: "Emirates ID", tracks: true,
-    appliesTo: "All staff" },
+    appliesTo: ALL_STAFF },
   { kind: "passport", label: "Passport", tracks: true,
-    appliesTo: "All staff" },
+    appliesTo: ALL_STAFF },
   { kind: "employment-contract", label: "Employment contract",
-    tracks: false, appliesTo: "All staff" },
+    tracks: false, appliesTo: ALL_STAFF },
   { kind: "qualification-record", label: "Qualification record",
-    tracks: false, appliesTo: "All staff" },
+    tracks: false, appliesTo: ALL_STAFF },
 ];
 
 export function documentTypes(c: DemoCompany): DocumentTypeView[] {
@@ -127,10 +141,17 @@ export function documentTypes(c: DemoCompany): DocumentTypeView[] {
       tracksExpiry: t.tracks, appliesTo: t.appliesTo,
       reminderDays: t.tracks ? [...EXPIRY_REMINDER_DAYS] : [],
       onFile: docs.length, expiringSoon: soon,
-      display: { reminders: t.tracks ? "Reminders at 90 and 30 days " +
-        "before it ends" : "No end date to track",
-      onFile: docs.length === 0 ? "No copies on file"
-        : plural(docs.length, "copy", "copies") + " on file" } };
+      // NEEDS NATIVE REVIEW: the Arabic reminder wording below was
+      // written by Claude and has not been checked by a native speaker.
+      display: {
+        reminders: t.tracks
+          ? { en: "Reminders at 90 and 30 days before it ends",
+            ar: "تذكيرات قبل 90 يومًا و30 يومًا من تاريخ الانتهاء" }
+          : { en: "No end date to track",
+            ar: "لا يوجد تاريخ انتهاء للمتابعة" },
+        onFile: { en: docs.length === 0 ? "No copies on file"
+          : plural(docs.length, "copy", "copies") + " on file",
+          ar: copiesOnFileAr(docs.length) } } };
   });
 }
 

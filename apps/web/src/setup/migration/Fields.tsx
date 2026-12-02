@@ -9,14 +9,14 @@ import s from "./migration.module.css";
 
 function FieldsPage() {
   const x = useExtras();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const mask = useMaskText();
   const groups = [{ title: t("swSetup.fieldsGroup"),
     items: x.fields.map((f) => ({ key: f.id, label: f.label,
       value: f.shownOn.join(", "),
       help: t("swSetup.fieldsHelp", { type: f.typeText,
         need: f.required ? t("swSetup.fieldsRequired")
-          : t("swSetup.fieldsOptional"), help: f.help }) })) },
+          : t("swSetup.fieldsOptional"), help: f.help[lang] }) })) },
   { title: t("swSetup.fieldsNever"), items: [{ key: "limits",
     label: t("swSetup.fieldsNeverLabel", { file: SalaryFile() }),
     value: t("swSetup.fieldsNeverValue"),

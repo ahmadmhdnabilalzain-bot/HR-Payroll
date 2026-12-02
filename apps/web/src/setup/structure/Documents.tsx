@@ -8,14 +8,16 @@ export function Documents(p: { d: StructureData }) {
   const { lang, t } = useLocale();
   const { d } = p;
   const day = (iso: string): string => formatDate(iso, lang);
+  // The demo strings carry both languages; the page shows the chosen one.
   return (
     <SettingsPage title={t("swSetup.dcTitle")}
       lede={t("swSetup.dcLede")}
       groups={[
         { title: t("swSetup.dcTypes"), items: d.docTypes.map((ty) => ({
-          key: ty.id, label: ty.label, value: ty.display.reminders,
-          help: t("swSetup.dcHelp", { applies: ty.appliesTo,
-            onFile: ty.display.onFile }) +
+          key: ty.id, label: ty.label,
+          value: ty.display.reminders[lang],
+          help: t("swSetup.dcHelp", { applies: ty.appliesTo[lang],
+            onFile: ty.display.onFile[lang] }) +
             (ty.expiringSoon > 0 ? t("swSetup.dcEnding",
               { count: ty.expiringSoon }) : "") })) },
         { title: t("swSetup.dcComing"), items: d.docsSoon.map((x) => ({
