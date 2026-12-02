@@ -1810,8 +1810,11 @@ li + li > .row::before {
 }
 
 @media (max-width: 560px) {
+  /* Phones: the rows reflow to the box (the phone rules below), so the
+   * table takes no minimum width. A cell that cannot break scrolls
+   * inside .tableScroll; nothing runs past the card. */
   .table {
-    min-inline-size: 560px;
+    min-inline-size: 0;
   }
 
   .table th:first-child,
