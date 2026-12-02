@@ -4,6 +4,7 @@ import { SETTLEMENT_NOTE, SETTLEMENT_SO_FAR, settlementTotal }
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { useKitTab } from "../../intel/ops/Overlays";
@@ -99,8 +100,10 @@ function LeaverRecord(p: { id: string }) {
         ) },
         { id: "ending", label: t("swHiring.lvTabEnd"), render: () => (
           end === undefined ? (
-            <KeyValues items={[{ label: t("swHiring.gLastDay"),
-              value: l.lastWorkingDay.display }]} />
+            <Card variant="flat" pad="md" informational>
+              <KeyValues items={[{ label: t("swHiring.gLastDay"),
+                value: l.lastWorkingDay.display }]} />
+            </Card>
           ) : <EndingDetails end={end} />
         ) },
         ...intelLeaverTabs(l.employeeId)]} />

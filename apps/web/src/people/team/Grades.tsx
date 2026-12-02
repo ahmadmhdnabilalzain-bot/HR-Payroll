@@ -4,7 +4,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { Money } from "../../ui/Money";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { G } from "./org-words";
 import { RoleSheet } from "./RoleSheet";
@@ -36,57 +36,65 @@ export function GradesView(p: { setup?: boolean }) {
       <PageHead title={p.setup === true ? w.setupTitle : w.title}
         lede={p.setup === true ? w.setupLede : w.lede} />
       {mine !== null && (
-        <p className={s.mine} data-my-grade="">
-          <span className={s.muted}>{w.yours}</span>
-          <span className={s.big}>{mine.code}</span>
-          <span>{mine.levelName}</span>
-        </p>
+        <Card as="div" informational pad="md">
+          <p className={s.mine} data-my-grade="">
+            <span className={s.muted}>{w.yours}</span>
+            <span className={s.big}>{mine.code}</span>
+            <span>{mine.levelName}</span>
+          </p>
+        </Card>
       )}
       {!pay && <p className={s.muted}>{w.noPay}</p>}
-      <Card as="section" labelledBy="ladder-title" pad="md">
-        <h2 id="ladder-title" className={s.h3}>{w.ladder}</h2>
+      <Card as="section" labelledBy="ladder-title" pad="md" informational>
+        <SectionHeader id="ladder-title" title={w.ladder} />
         <ol className={s.ladder} reversed>
           {[...ladder].reverse().map((g) => (
-            <li key={g.grade} className={s.step} data-grade={g.grade}
+            <li key={g.grade} data-grade={g.grade}
               data-mine={mine?.grade === g.grade}>
-              <span className={s.code}>{g.code}</span>
-              <div className={s.stepBody}>
-                <h3 className={s.stepTitle}>{g.display.title}</h3>
-                <p className={s.body}>{g.summary}</p>
-                <p className={s.muted}>
-                  {`${g.display.headcount}. ${w.jobs}: ` +
-                    (g.jobs.length === 0 ? "none" : g.jobs.join(", "))}
-                </p>
-                {g.startingFor.length > 0 && (
-                  <p className={s.muted}>{`${w.startsHere} ` +
-                    g.startingFor.join(", ")}</p>
-                )}
-                {pay && (
-                  <div data-bands="">
-                    <p className={s.muted}>{w.band}{": "}
-                      <Money value={g.basicMin} size="sm" />{" to "}
-                      <Money value={g.basicMax} size="sm" /></p>
-                    <ul className={s.subs} aria-label={w.subBands}>
-                      {g.subGrades.map((x) => (
-                        <li key={x.code}>
-                          <strong>{x.code}</strong>
-                          <span>
-                            <Money value={x.basicMin} size="sm" />
-                            {" to "}
-                            <Money value={x.basicMax} size="sm" />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+              <Card as="div" informational pad="md"
+                variant={mine?.grade === g.grade ? "tinted" : "flat"}
+                tone={mine?.grade === g.grade ? "accent" : undefined}>
+                <div className={s.step}>
+                  <span className={s.code}>{g.code}</span>
+                  <div className={s.stepBody}>
+                    <h3 className={s.stepTitle}>{g.display.title}</h3>
+                    <p className={s.body}>{g.summary}</p>
+                    <p className={s.muted}>
+                      {`${g.display.headcount}. ${w.jobs}: ` +
+                        (g.jobs.length === 0 ? "none" : g.jobs.join(", "))}
+                    </p>
+                    {g.startingFor.length > 0 && (
+                      <p className={s.muted}>{`${w.startsHere} ` +
+                        g.startingFor.join(", ")}</p>
+                    )}
+                    {pay && (
+                      <div data-bands="">
+                        <p className={s.muted}>{w.band}{": "}
+                          <Money value={g.basicMin} size="sm" />{" to "}
+                          <Money value={g.basicMax} size="sm" /></p>
+                        <ul className={s.subs} aria-label={w.subBands}>
+                          {g.subGrades.map((x) => (
+                            <li key={x.code}>
+                              <strong>{x.code}</strong>
+                              <span>
+                                <Money value={x.basicMin} size="sm" />
+                                {" to "}
+                                <Money value={x.basicMax} size="sm" />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                </div>
+              </Card>
             </li>
           ))}
         </ol>
       </Card>
-      <Card as="section" labelledBy="start-title" pad="md">
-        <h2 id="start-title" className={s.h3}>{w.starting}</h2>
+      <Card as="section" labelledBy="start-title" pad="md" container>
+        <SectionHeader id="start-title" title={w.starting} />
         <ul className={s.table}>
           {data.grades.starting().map((x) => (
             <li key={x.jobKey} data-start={x.jobKey}>

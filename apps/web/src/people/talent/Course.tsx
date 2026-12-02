@@ -31,8 +31,8 @@ export function Course(p: { line: CourseLine | null;
       tabs={[
         { id: "people", label: W.people, render: () => (
           people.length === 0 ? <p className={s.note}>{W.noOne}</p> : (
-            <Card pad="none">
-              <ul className={s.plain} aria-label={W.people}>
+            <Card pad="none" container>
+              <ul className={s.list} aria-label={W.people}>
                 {people.map((r) => {
                   const late = r.status === "to-do" && r.dueOn !== null &&
                     r.dueOn.iso < asOf;

@@ -12,7 +12,7 @@ import { DownloadDoc } from "../../ui/DownloadDoc";
 import { profileHref } from "./common";
 import { fill, W } from "./words";
 import s from "./org.module.css";
-import { Avatar } from "../../ui/Avatar";
+import { Avatar, Card } from "../../ui/kit";
 import { Footnote } from "../../components/explain";
 import { canSee, personFor } from "../../demo/time-off";
 import { GradeChip } from "../../ui/GradeChip";
@@ -208,13 +208,15 @@ export function OrgChart(q0: { focus?: string | undefined }) {
         </p>
       )}
       {keep !== null && matches === 0 ? (
-        <div className={s.empty}>
-          <p>{fill(w.none, { q: q.trim() })}</p>
-          <button type="button" className={s.clear}
-            onClick={() => {
-              setQ(""); setDept(""); setGrade(""); setPlace("");
-            }}>{w.clear}</button>
-        </div>
+        <Card as="div" container pad="md">
+          <div className={s.empty}>
+            <p>{fill(w.none, { q: q.trim() })}</p>
+            <button type="button" className={s.clear}
+              onClick={() => {
+                setQ(""); setDept(""); setGrade(""); setPlace("");
+              }}>{w.clear}</button>
+          </div>
+        </Card>
       ) : (
         <div className={s.card} ref={box} onKeyDown={onKey}
           role="group" aria-label={w.tree}>

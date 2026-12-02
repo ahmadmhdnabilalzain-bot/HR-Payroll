@@ -4,7 +4,7 @@ import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History } from "../papers/History";
 import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
-import { Avatar, Card } from "../../ui/kit";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { Chip, safetyHref, useSafety, type Safety } from "./common";
 import { fill, T } from "./words";
 import s from "./safety.module.css";
@@ -66,16 +66,18 @@ function Policy(p: { row: PolicyView | null; sf: Safety }) {
             <KeyValues items={[
               { label: W.owner,
                 value: `${r.ownerName}, ${r.ownerRole}` }]} />
-            <h2 className={s.sub}>{W.history}</h2>
-            <History items={r.history.map((h, i) => ({
-              text: `Version ${h.version}`, when: h.effectiveOn.display
-                + (i === 0 ? ` (${W.current})` : ""),
-              tone: i === 0 ? "ok" as const : "quiet" as const }))} />
+            <Card pad="md" informational>
+              <SectionHeader title={W.history} />
+              <History items={r.history.map((h, i) => ({
+                text: `Version ${h.version}`, when: h.effectiveOn.display
+                  + (i === 0 ? ` (${W.current})` : ""),
+                tone: i === 0 ? "ok" as const : "quiet" as const }))} />
+            </Card>
           </>) },
         { id: "acks", label: W.acks, render: () => (
           <>
             <p className={s.note}>{W.ackNote}</p>
-            <Card pad="none">
+            <Card pad="none" container>
               <ul className={s.rows} aria-label={W.acks}>
                 {r.acks.map((a) => {
                   const key = `ack:${r.id}:${a.employeeId}`;

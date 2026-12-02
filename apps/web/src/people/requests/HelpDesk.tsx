@@ -5,7 +5,8 @@ import b from "../../ui/button.module.css";
 import { Card, SectionHeader } from "../../ui/kit";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
+import { KitStatus } from "./KitStatus";
 import { ticketNeedsHr, ticketRows } from "./model";
 import s from "./requests.module.css";
 import { Thread } from "./Thread";
@@ -48,7 +49,7 @@ export function HelpDesk() {
           r.waiting === null ? "" : waitText(r.waiting, t) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [key, tone] = TICKET_STATUS[r.status];
-          return <Status word={t(key)} tone={tone} />;
+          return <KitStatus word={t(key)} tone={tone} />;
         } },
       ]}
       empty={t("swRequests.hdEmpty")} />

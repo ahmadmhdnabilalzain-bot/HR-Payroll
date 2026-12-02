@@ -6,6 +6,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import { Money } from "../../ui/Money";
+import { Card } from "../../ui/kit";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs, type StatusTone }
@@ -147,7 +148,7 @@ function OfferRecord(p: { id: string }) {
         { id: "letter", label: t("swHiring.ofLetter"), render: () => (
           <Letter lines={data.moves.letter(o.id)} /> ) },
         { id: "terms", label: t("swHiring.ofTabTerms"), render: () => (
-          <KeyValues items={[
+          <Card variant="flat" pad="md" informational><KeyValues items={[
             { label: t("swHiring.ofBasic"), value: <Money value={o.basic} /> },
             ...o.allowances.map((a) => ({ label: a.code === "conveyance"
               ? t("swHiring.ofTransport")
@@ -157,9 +158,10 @@ function OfferRecord(p: { id: string }) {
               value: <Money value={o.gross} /> },
             { label: t("swHiring.ofProbation"),
               value: t("swHiring.ofMonths", { n: o.probationMonths }) }]} />
+          </Card>
         ) },
         { id: "history", label: t("swHiring.ofTabHistory"), render: () => (
-          <KeyValues items={[
+          <Card variant="flat" pad="md" informational><KeyValues items={[
             { label: t("swHiring.ofPrepared"), value: o.preparedOn.display },
             { label: t("swHiring.ofSignedByLabel"), value: o.approvedBy
               === null ? (step?.value === "waiting"
@@ -176,6 +178,7 @@ function OfferRecord(p: { id: string }) {
               value: t("swHiring.ofWordBy", { word: OFFER_WORD[now],
                 who: stepWho(data, step) }) }]),
             { label: t("swHiring.ofNote"), value: o.note }]} />
+          </Card>
         ) }, signTab(`offer:${o.id}`)]} />
   );
 }

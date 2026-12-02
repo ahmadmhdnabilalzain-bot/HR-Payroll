@@ -1,5 +1,6 @@
 import { useDemo } from "../../demo/state";
 import { Icon } from "../../ui/Icon";
+import { Card } from "../../ui/kit";
 import { RecordTabs } from "../../ui/templates";
 import { growthHref, profileHref, teamHref } from "./common";
 import { fill, W } from "./words";
@@ -27,39 +28,45 @@ export function Overview() {
         { label: w.probation, value: ov.onProbation }]}
       tabs={[
         { id: "month", label: w.month, render: () => (
-          <ul className={s.group}>
-            {ov.joinedThisMonth.map((x) => (
-              <Line key={x.employeeId} href={profileHref(x.employeeId)}
-                title={fill(w.joined, { name: x.name })}
-                sub={fill(w.on, { date: x.on.display })} />
-            ))}
-            {ov.leftThisMonth.map((x) => (
-              <Line key={x.employeeId} href={profileHref(x.employeeId)}
-                title={fill(w.left, { name: x.name })}
-                sub={fill(w.on, { date: x.on.display })} />
-            ))}
-            {soon !== undefined && (
-              <Line href={teamHref("positions")}
-                title={soon.pendingHire ?? ""} sub={w.seatsLine} />
-            )}
-            {probation !== undefined && (
-              <Line href={growthHref("probation")}
-                title={fill(w.inProbation, { name: probation.employeeName })}
-                sub={fill(w.decideBy, { date: probation.decideBy.display })} />
-            )}
-            <Line href={teamHref("positions")} title={w.vacancies}
-              sub={w.seatsLine} value={String(ov.openVacancies)} />
-          </ul>) },
+          <Card as="div" container pad="none">
+            <ul className={s.group}>
+              {ov.joinedThisMonth.map((x) => (
+                <Line key={x.employeeId} href={profileHref(x.employeeId)}
+                  title={fill(w.joined, { name: x.name })}
+                  sub={fill(w.on, { date: x.on.display })} />
+              ))}
+              {ov.leftThisMonth.map((x) => (
+                <Line key={x.employeeId} href={profileHref(x.employeeId)}
+                  title={fill(w.left, { name: x.name })}
+                  sub={fill(w.on, { date: x.on.display })} />
+              ))}
+              {soon !== undefined && (
+                <Line href={teamHref("positions")}
+                  title={soon.pendingHire ?? ""} sub={w.seatsLine} />
+              )}
+              {probation !== undefined && (
+                <Line href={growthHref("probation")}
+                  title={fill(w.inProbation,
+                    { name: probation.employeeName })}
+                  sub={fill(w.decideBy,
+                    { date: probation.decideBy.display })} />
+              )}
+              <Line href={teamHref("positions")} title={w.vacancies}
+                sub={w.seatsLine} value={String(ov.openVacancies)} />
+            </ul>
+          </Card>) },
         { id: "depts", label: w.dept, render: () => (
-          <ul className={s.group}>
-            {seats.map((d) => (
-              <Line key={d.departmentId} href={teamHref("positions")}
-                title={d.departmentText}
-                sub={d.vacant + d.onHold === 0 ? w.none
-                  : fill(w.openOf, { n: d.vacant + d.onHold })}
-                value={String(d.filled)} />
-            ))}
-          </ul>) },
+          <Card as="div" container pad="none">
+            <ul className={s.group}>
+              {seats.map((d) => (
+                <Line key={d.departmentId} href={teamHref("positions")}
+                  title={d.departmentText}
+                  sub={d.vacant + d.onHold === 0 ? w.none
+                    : fill(w.openOf, { n: d.vacant + d.onHold })}
+                  value={String(d.filled)} />
+              ))}
+            </ul>
+          </Card>) },
       ]} />
   );
 }

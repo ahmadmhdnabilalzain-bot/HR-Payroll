@@ -13,9 +13,11 @@ import {
 } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
+import { Card, SectionHeader } from "../../ui/kit";
+import { KitStatus } from "./KitStatus";
 import { ROLE_WORD, type Tone } from "./words";
 
 const LIST = hrefOf("people", "requests", "splits");
@@ -75,7 +77,7 @@ export function Splits() {
         } },
         { key: "s", label: t("swRequests.colStatus"), render: (a) => {
           const [word, tone] = WORDS[wordOf(p, a)];
-          return <Status word={t(word)} tone={tone} />;
+          return <KitStatus word={t(word)} tone={tone} />;
         } },
       ]}
       empty={t("swRequests.spEmpty")} />
@@ -150,16 +152,20 @@ export function SplitRecord(props: { id: string }) {
       tabs={[
         { id: "item", label: t("swRequests.spColItem"), render: () => (
           <div className={s.block}>
-            <KeyValues items={[
-              { label: t("swRequests.wordPrepBy"),
-                value: p.nameOf(a.makerId) },
-              { label: t("swRequests.wordChecker"),
-                value: p.nameOf(a.checkerId) },
-              ...(a.amountFils === null ? [] : [{
-                label: t("swRequests.colAmount"),
-                value: <Money value={a.amountFils} /> }]),
-            ]} />
-            <p className={s.small}>{t("swRequests.spNote")}</p>
+            <Card as="section" labelledBy="sp-item" pad="md" informational>
+              <SectionHeader id="sp-item" level={3}
+                title={t("swRequests.spColItem")} />
+              <KeyValues items={[
+                { label: t("swRequests.wordPrepBy"),
+                  value: p.nameOf(a.makerId) },
+                { label: t("swRequests.wordChecker"),
+                  value: p.nameOf(a.checkerId) },
+                ...(a.amountFils === null ? [] : [{
+                  label: t("swRequests.colAmount"),
+                  value: <Money value={a.amountFils} /> }]),
+              ]} />
+              <p className={s.small}>{t("swRequests.spNote")}</p>
+            </Card>
           </div>) },
         { id: "history", label: t("swRequests.tabHistory"),
           render: () => <History items={historyOf(p, a, t)} /> },

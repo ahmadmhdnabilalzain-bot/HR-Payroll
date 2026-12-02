@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import type { TicketRow } from "./model";
 import s from "./requests.module.css";
 import type { Requests } from "./useRequests";
@@ -32,15 +33,16 @@ export function Thread(p: { t: TicketRow; r: Requests;
     <div className={s.block}>
       <ol className={s.thread} aria-label={tr("swRequests.wordMessages")}>
         {t.thread.map((m) => (
-          <li key={m.id} className={s.msg} data-from={m.from}>
+          <Card key={m.id} as="li" informational pad="md"
+            variant={m.from === "hr" ? "tinted" : "flat"} tone="accent">
             <div className={s.msgHead}>
               <strong>{r.nameOf(m.byId)}</strong>
               <span>{m.from === "hr" ? tr("swRequests.wordHr")
                 : r.roleOf(m.byId)}
                 {", "}{r.when(m.on)}</span>
             </div>
-            <p>{m.text}</p>
-          </li>
+            <p className={s.msgText}>{m.text}</p>
+          </Card>
         ))}
       </ol>
       {t.status === "solved" ? (

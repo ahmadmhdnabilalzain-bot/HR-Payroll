@@ -24,7 +24,7 @@ export function EndingDetails(p: { end: EmploymentEndView }) {
   const by = data.people.person(e.acceptedBy.employeeId);
   return (
     <div className={s.stack}>
-      <Card variant="flat" pad="md">
+      <Card variant="flat" pad="md" informational>
         <KeyValues items={[
           { label: t("swHiring.endResReceived"),
             value: e.submittedOn.display },
