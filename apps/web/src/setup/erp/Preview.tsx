@@ -1,5 +1,5 @@
 import { fils } from "@payroll/engine";
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
@@ -32,12 +32,16 @@ function Table(p: { label: string; head: string[]; ends?: number[];
   );
 }
 
-/** A titled block: a kit card with its title and an optional hint. */
+/**
+ * A titled block: a kit card with its title and an optional hint. The card
+ * is not named by its title: a name here would also match the posting
+ * table's own name ("Posting preview"), so the table is the only region
+ * with that name. The heading still names the block to a reader.
+ */
 function Block(p: { title: string; hint?: string; children: ReactNode }) {
-  const id = useId();
   return (
-    <Card as="section" labelledBy={id} className={s.block}>
-      <SectionHeader id={id} title={p.title} />
+    <Card as="section" className={s.block}>
+      <SectionHeader title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
       <div className={s.body}>{p.children}</div>
     </Card>
