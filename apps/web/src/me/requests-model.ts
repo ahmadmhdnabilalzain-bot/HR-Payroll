@@ -17,6 +17,7 @@ import {
   TICKET_STATUS,
   TRAVEL_STATUS,
 } from "../people/requests/words";
+import { docHref } from "../docs/href";
 
 /**
  * Everything one person asked for besides leave, as one list: letters,
@@ -35,6 +36,8 @@ export interface MyRequestItem {
   tone: Tone;
   /** Still waiting on someone (counts as open). */
   open: boolean;
+  /** A letter issued on this day (ISO), or null while not issued. */
+  issuedOn?: string | null;
   href?: string;
 }
 
@@ -47,8 +50,12 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
     .map((l): MyRequestItem => ({ id: l.id, kind: "Letter",
       on: l.requestedOn, title: LETTER_KIND[l.kind],
       word: LETTER_STATUS[l.status][0], tone: LETTER_STATUS[l.status][1],
-      open: letterIsOpen(l),
-      ...(l.askId === null ? {} : { href: hrefOf("me", "ask", l.askId) }) }));
+      open: letterIsOpen(l), issuedOn: l.issuedOn,
+      // A catalogue letter opens its request record; a seeded paper
+      // letter opens its document, which the same guard as every
+      // document checks for the person it is about (docs/access.ts).
+      href: l.askId === null ? docHref("letter", l.id)
+        : hrefOf("me", "ask", l.askId) }));
   const others = askRows(s).filter((a) => a.employeeId === me &&
     !isLetter(a.type)).map((a): MyRequestItem => ({ id: a.id,
     kind: a.type === "expense" ? "Expense claim" : a.type === "access"

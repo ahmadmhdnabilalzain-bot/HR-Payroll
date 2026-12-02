@@ -81,6 +81,12 @@ export const mayShare = (v: Viewer, doc: DocRecord): boolean =>
 export const mayOriginal = (v: Viewer): boolean =>
   v.role === "hr" || v.role === "gm";
 
+/** A letter not yet issued (a draft) is taken by HR and the GM only: the
+ * employee it is about never downloads it, in any form. Issued documents
+ * keep their own rules (the watermarked copy, mayOriginal). */
+export const mayDownload = (v: Viewer, doc: DocRecord): boolean =>
+  !doc.draft || mayOriginal(v);
+
 /** HR and the GM see who has opened a document. */
 export const mayAudit = (v: Viewer): boolean =>
   v.role === "hr" || v.role === "gm";

@@ -7,7 +7,7 @@ import { withViewer } from "../pdf/DownloadPdf";
 import { amountsHidden } from "../ui/mask";
 import b from "../ui/button.module.css";
 import { MoreMenu, PageHead, StatusPill } from "../ui/templates";
-import { mayOriginal } from "./access";
+import { mayDownload, mayOriginal } from "./access";
 import { Replace, Share } from "./Actions";
 import { Details } from "./Details";
 import { DocFinder } from "./DocFinder";
@@ -132,8 +132,9 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
   };
   const mark = doc.sensitive && !mayOriginal(p.viewer);
   // A letter not yet issued downloads only as a draft (never the
-  // original), so it cannot pass as a final letter.
-  const items = doc.draft ? [
+  // original), so it cannot pass as a final letter; and only HR and the
+  // General manager take a draft (mayDownload, docs/access.ts).
+  const items = !mayDownload(p.viewer, doc) ? [] : doc.draft ? [
     { label: t("swProMeDocs.docPageDownloadDraft"),
       onSelect: () => take("draft") },
     { label: t("swProMeDocs.docPagePrint"), onSelect: () => take("print") },
@@ -165,10 +166,10 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
           </div>
         ) : (
           <Viewer pages={p.grant.grant.pages} title={doc.title}
-            startPage={page} tools={<MoreMenu
-              text={t("swProMeDocs.docPageDownload")}
-              label={t("swProMeDocs.docPageDownloadAria")}
-              items={items} />} />
+            startPage={page} tools={items.length === 0 ? undefined
+              : <MoreMenu text={t("swProMeDocs.docPageDownload")}
+                label={t("swProMeDocs.docPageDownloadAria")}
+                items={items} />} />
         )}
         <div className={s.panel} id="doc-panel">
           <Details doc={doc} viewer={p.viewer} shown={p.shown} />

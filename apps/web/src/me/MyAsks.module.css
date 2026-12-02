@@ -1,0 +1,7 @@
+/* The issue date under a letter's status, in the 12 px token. */
+.issued {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}

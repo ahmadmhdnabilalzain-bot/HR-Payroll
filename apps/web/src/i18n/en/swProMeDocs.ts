@@ -148,6 +148,7 @@ export const swProMeDocs = {
   meAsksTitle: "My requests and letters",
   meAsksLede:
     "Letters, travel and questions you sent to HR, and what happened to each.",
+  meAsksIssued: "Issued {date}",
   meAsksColRequest: "Request",
   meAsksColKind: "Kind",
   meAsksColSent: "Sent",

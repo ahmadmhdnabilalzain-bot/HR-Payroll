@@ -150,6 +150,7 @@ export const swProMeDocs: ArOf<typeof en> = {
   meAsksLede:
     "الخطابات والسفر والأسئلة التي أرسلتها إلى الموارد البشرية، وما جرى لكل " +
     "منها.",
+  meAsksIssued: "صدر في {date}",
   meAsksColRequest: "الطلب",
   meAsksColKind: "النوع",
   meAsksColSent: "تاريخ الإرسال",

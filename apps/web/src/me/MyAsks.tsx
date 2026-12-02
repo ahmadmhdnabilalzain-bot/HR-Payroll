@@ -11,6 +11,7 @@ import { NotFound } from "../people/papers/Outside";
 import { Thread } from "../people/requests/Thread";
 import { useRequests } from "../people/requests/useRequests";
 import { TICKET_STATUS } from "../people/requests/words";
+import s from "./MyAsks.module.css";
 
 const LIST = hrefOf("me", "hr-requests");
 
@@ -47,7 +48,12 @@ export function MyAsks() {
           { key: "o", label: t("swProMeDocs.meAsksColSent"),
             render: (i) => p.when(i.on) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (i) => (
-            <Status word={i.word} tone={i.tone} />) },
+            <>
+              <Status word={i.word} tone={i.tone} />
+              {i.issuedOn !== undefined && i.issuedOn !== null && (
+                <span className={s.issued}>{t("swProMeDocs.meAsksIssued",
+                  { date: p.when(i.issuedOn) })}</span>)}
+            </>) },
         ]}
         empty={t("swProMeDocs.meAsksEmpty")}
         actions={(
