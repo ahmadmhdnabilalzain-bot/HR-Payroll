@@ -400,14 +400,7 @@
 
 .summary {
   display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-2);
-}
-
-.summary[data-problem="true"] {
-  background: var(--color-warning-bg);
+  min-inline-size: 0;
 }
 
 .count {
@@ -422,11 +415,6 @@
 .countSub {
   color: var(--color-text-muted);
   font-size: var(--text-md);
-}
-
-.problem {
-  color: var(--color-warning);
-  font-weight: 500;
 }
 
 .goesTo {
