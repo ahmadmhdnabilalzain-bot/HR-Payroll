@@ -115,39 +115,6 @@
   font-size: var(--text-sm);
 }
 
-/* Totals with the change beside each one. */
-.totals {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
-  gap: var(--space-5);
-  margin: var(--space-5) 0 0;
-}
-
-.total {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  min-inline-size: 0;
-}
-
-.total dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.total dd {
-  margin: 0;
-}
-
-.leadFigure {
-  position: relative;
-}
-
-.count {
-  font-size: var(--text-xl);
-  font-weight: 500;
-}
-
 .change,
 .muted {
   color: var(--color-text-muted);
@@ -1499,14 +1466,9 @@
 }
 
 /*
- * Visual v2 (ReviewStep): the totals sit in one card on a 12-column
- * grid; each total is an inset tile; each list is a card of its own.
+ * Visual v2 (ReviewStep): the totals are kit StatTiles on a 12-column
+ * grid; each list is a card of its own.
  */
-.totalsCard {
-  display: grid;
-  gap: var(--space-4);
-}
-
 .totals {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1517,9 +1479,6 @@
 .totals .total {
   grid-column: span 3;
   min-inline-size: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-2);
 }
 
 .totals .totalLead {
