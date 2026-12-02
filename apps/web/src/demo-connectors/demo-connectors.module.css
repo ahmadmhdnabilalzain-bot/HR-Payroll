@@ -160,7 +160,7 @@
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-sm);
@@ -170,7 +170,7 @@
 .switch[aria-checked="true"] {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .switch:disabled {
