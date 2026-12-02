@@ -21,3 +21,11 @@ Time limit note: the foreground tool caps a command at 600000 ms (10 min). Shard
 - failed tests: none
 - skipped: 1, [phone] "Hide amounts stops the file and masks every figure" (in-spec skip for the phone project, by design)
 - log: /tmp/einvoice.log (not committed)
+
+## crm
+- exit code: 0
+- counts: passed 3, failed 0, skipped 1, did not run 0
+- duration: 17 s (script), 16.2 s in Playwright
+- failed tests: none
+- skipped: 1, [phone] "sales walk: lead, pipeline, quotation, sign-off, convert, renewals" (in-spec skip for the phone project, by design)
+- log: /tmp/crm.log (not committed)
