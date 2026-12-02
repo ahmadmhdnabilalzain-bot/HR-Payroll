@@ -3,7 +3,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { StatusPill, type StatusTone } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import type { PlanState } from "./calc";
 import type { ExCtx } from "./explain";
 import { clientOf } from "./select";
@@ -32,22 +33,25 @@ export function useP() {
     me: personFor(data, state.role) };
 }
 
-const TONE: Record<ProjectStatus, StatusTone> = { planning: "neutral",
-  active: "ok", "on-hold": "warn", done: "done" };
+const TONE: Record<ProjectStatus, KitTone> = { planning: "neutral",
+  active: "positive", "on-hold": "attention", done: "info" };
 
+/** A project's status: an icon and its word (Visual v2). */
 export function ProjectStatusPill(p: { status: ProjectStatus }) {
   const say = useSay();
-  return <StatusPill tone={TONE[p.status]}>
-    {say(`p.st.${p.status}` as WordKey)}</StatusPill>;
+  return <StatusChip tone={TONE[p.status]}>
+    {say(`p.st.${p.status}` as WordKey)}</StatusChip>;
 }
 
-const PLAN_TONE: Record<PlanState, StatusTone> = { untracked: "neutral",
-  none: "neutral", within: "ok", ahead: "warn", over: "stop" };
+const PLAN_TONE: Record<PlanState, KitTone> = { untracked: "neutral",
+  none: "neutral", within: "positive", ahead: "attention",
+  over: "critical" };
 
+/** A plan's state against the hours: an icon and its word. */
 export function PlanPill(p: { state: PlanState }) {
   const say = useSay();
-  return <StatusPill tone={PLAN_TONE[p.state]}>
-    {say(`p.ps.${p.state}` as WordKey)}</StatusPill>;
+  return <StatusChip tone={PLAN_TONE[p.state]}>
+    {say(`p.ps.${p.state}` as WordKey)}</StatusChip>;
 }
 
 export const listHref = (): string => hrefOf("projects");

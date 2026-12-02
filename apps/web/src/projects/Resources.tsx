@@ -2,6 +2,7 @@ import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { canSee } from "../demo/time-off";
 import { Empty, PageHead } from "../ui/templates";
+import { Card, StatTile } from "../ui/kit";
 import { rollupExplain, weekExplain } from "./explain";
 import { listHref, useP } from "./parts";
 import { gridOf, projectOf } from "./select";
@@ -29,15 +30,14 @@ export function Resources() {
         ? say("p.res.under", { h: w.num(diff) }) : say("p.res.away");
   const tile = (fit: Fit, label: Parameters<typeof say>[0],
     id: string): React.ReactNode => (
-    <div className={s.tile} data-testid="tile">
-      <span className={s.tileLabel}>{say(label)}{" "}
-        {say("p.res.thisWeek")}</span>
-      <span className={s.tileValue}>
-        <Explainable explanation={rollupExplain(ex, { id: `prj:${id}`,
-          title: say(label), subject: say("x.roll.week",
-            { date: w.date(first) }), summary: say("x.roll.weekSummary"),
-          result: say(label), parts: count(fit) })}>
-          {count(fit).length}</Explainable></span>
+    <div data-testid="tile">
+      <StatTile label={<>{say(label)}{" "}{say("p.res.thisWeek")}</>}
+        value={
+          <Explainable explanation={rollupExplain(ex, { id: `prj:${id}`,
+            title: say(label), subject: say("x.roll.week",
+              { date: w.date(first) }), summary: say("x.roll.weekSummary"),
+            result: say(label), parts: count(fit) })}>
+            {count(fit).length}</Explainable>} />
     </div>);
   return (
     <div className={s.page}>
@@ -53,53 +53,55 @@ export function Resources() {
       {grid.rows.length === 0 ? (
         <Empty compact title={say("p.res.none")} />
       ) : (
-        <div className={s.gridBox} role="region"
-          aria-label={say("p.res.title")} tabIndex={0}>
-          <div className={s.grid} role="table"
-            style={{ "--weeks": WEEKS } as CSSProperties}>
-            <div className={`${s.gridRow} ${s.gridHead}`} role="row">
-              <span className={s.gridName} role="columnheader">
-                {say("p.res.person")}</span>
-              {grid.weeks.map((wk) => (
-                <span key={wk} className={s.gridWeek} role="columnheader">
-                  {say("p.res.weekOf", { date: w.date(wk) })}</span>))}
-            </div>
-            {grid.rows.map((r) => (
-              <div key={r.personId} className={s.gridRow} role="row">
-                <span className={s.gridName} role="rowheader">
-                  {canSee(data, state, r.personId) ? (
-                    <a href={hrefOf("people", r.personId)}>
-                      {w.name(r.personId)}</a>) : w.name(r.personId)}
-                </span>
-                {r.cells.map((c) => {
-                  const diff = Math.abs(c.cap.capacity - c.load);
-                  const fit = word(c.fit, diff);
-                  return (
-                    <span key={c.week} className={s.gridWeek}
-                      role="cell">
-                      <Explainable explanation={weekExplain(ex, {
-                        personId: r.personId, name: w.name(r.personId),
-                        date: w.date(c.week), cap: c.cap,
-                        waiting: c.waiting, skipped: c.skipped,
-                        loads: c.loads.map((l) => ({ project:
-                          projectOf(state, l.projectId)?.name[w.lang] ??
-                          l.projectId, minutes: l.minutes })) })}>
-                        <span className={s.cell} data-fit={c.fit}
-                          aria-label={say("p.res.cellLabel", {
-                            name: w.name(r.personId),
-                            date: w.date(c.week), load: w.num(c.load),
-                            cap: w.num(c.cap.capacity), fit })}>
-                          <span>{say("p.res.cell", { load: w.num(c.load),
-                            cap: w.num(c.cap.capacity) })}</span>
-                          <span className={s.cellFit}>{fit}</span>
-                        </span>
-                      </Explainable>
-                    </span>);
-                })}
+        <Card pad="none" container>
+          <div className={s.gridBox} role="region"
+            aria-label={say("p.res.title")} tabIndex={0}>
+            <div className={s.grid} role="table"
+              style={{ "--weeks": WEEKS } as CSSProperties}>
+              <div className={`${s.gridRow} ${s.gridHead}`} role="row">
+                <span className={s.gridName} role="columnheader">
+                  {say("p.res.person")}</span>
+                {grid.weeks.map((wk) => (
+                  <span key={wk} className={s.gridWeek} role="columnheader">
+                    {say("p.res.weekOf", { date: w.date(wk) })}</span>))}
               </div>
-            ))}
+              {grid.rows.map((r) => (
+                <div key={r.personId} className={s.gridRow} role="row">
+                  <span className={s.gridName} role="rowheader">
+                    {canSee(data, state, r.personId) ? (
+                      <a href={hrefOf("people", r.personId)}>
+                        {w.name(r.personId)}</a>) : w.name(r.personId)}
+                  </span>
+                  {r.cells.map((c) => {
+                    const diff = Math.abs(c.cap.capacity - c.load);
+                    const fit = word(c.fit, diff);
+                    return (
+                      <span key={c.week} className={s.gridWeek}
+                        role="cell">
+                        <Explainable explanation={weekExplain(ex, {
+                          personId: r.personId, name: w.name(r.personId),
+                          date: w.date(c.week), cap: c.cap,
+                          waiting: c.waiting, skipped: c.skipped,
+                          loads: c.loads.map((l) => ({ project:
+                            projectOf(state, l.projectId)?.name[w.lang] ??
+                            l.projectId, minutes: l.minutes })) })}>
+                          <span className={s.cell} data-fit={c.fit}
+                            aria-label={say("p.res.cellLabel", {
+                              name: w.name(r.personId),
+                              date: w.date(c.week), load: w.num(c.load),
+                              cap: w.num(c.cap.capacity), fit })}>
+                            <span>{say("p.res.cell", { load: w.num(c.load),
+                              cap: w.num(c.cap.capacity) })}</span>
+                            <span className={s.cellFit}>{fit}</span>
+                          </span>
+                        </Explainable>
+                      </span>);
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Card>
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { NewProject } from "./Forms";
 import { PlanPill, ProjectStatusPill, projectHref, resourcesHref, useP }
@@ -35,40 +36,39 @@ export function ListPage() {
           {say("p.resources")}</a>
       </div>
       <div className={s.tiles}>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{say("p.tileRunning")}</span>
-          <span className={s.tileValue}>
+        <div data-testid="tile">
+          <StatTile label={say("p.tileRunning")} value={
             <Explainable explanation={rollupExplain(ex, {
               id: "prj:running", title: say("x.roll.running"),
               subject: say("x.roll.all"),
               summary: say("x.roll.runningSummary"),
               result: say("x.roll.running"),
               parts: running.map((r) => ({ text: w.projectName(r.pj),
-                n: 1 })) })}>{running.length}</Explainable></span>
+                n: 1 })) })}>{running.length}</Explainable>} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{say("p.tileOverdue")}</span>
-          <span className={s.tileValue}>
+        <div data-testid="tile">
+          <StatTile label={say("p.tileOverdue")} value={
             <Explainable explanation={rollupExplain(ex, {
               id: "prj:overdue-all", title: say("x.od.title"),
               subject: say("x.roll.all"),
               summary: say("x.roll.overdueSummary"),
               result: say("x.od.result"),
               parts: rows.map((r) => ({ text: w.projectName(r.pj),
-                n: r.m.overdue.length })) })}>{overdue}</Explainable>
-          </span>
+                n: r.m.overdue.length })) })}>{overdue}</Explainable>} />
         </div>
-        <RowLink className={s.tile} data-testid="tile"
-          href={resourcesHref()}>
-          <span className={s.tileLabel}>{say("p.tileOver")}</span>
-          <span className={s.tileValue}>{over.length}</span>
-        </RowLink>
+        <div data-testid="tile">
+          <StatTile href={resourcesHref()} label={say("p.tileOver")}
+            value={over.length} />
+        </div>
       </div>
       {making && mayPlan(state) && <NewProject />}
-      <section className={s.block} aria-labelledby="prj-all">
-        <h2 id="prj-all" className={s.title}>{say("p.title")}</h2>
+      <Card as="section" labelledBy="prj-all" pad="none" container>
+        <SectionHeader level={2} id="prj-all" title={say("p.title")}
+          className={s.head} />
         {rows.length === 0 ? (
-          <Empty compact title={say("p.none")} why={say("p.noneWhy")} />
+          <div className={s.pad}>
+            <Empty compact title={say("p.none")} why={say("p.noneWhy")} />
+          </div>
         ) : (
           <ul className={s.list}>
             <li className={`${s.row} ${s.rowHead}`} aria-hidden="true">
@@ -109,7 +109,7 @@ export function ListPage() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
     </div>
   );
 }
