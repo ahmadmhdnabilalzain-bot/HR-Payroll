@@ -33,6 +33,9 @@ test("part-day leave: ask, sign off, book, audit, IT, Arabic",
     await go(page, "#/partleave/mine");
     await expect(page.getByTestId("partleave-form")).toBeVisible();
     await page.locator("input[type=date]").fill("2026-12-14");
+    // Nothing is pre-chosen: the first half (the kind the form used to
+    // start on) is picked before the request is sent.
+    await page.locator("input[name='pl-kind'][value='half-am']").check();
     await page.getByRole("button", { name: "Send for sign off" }).click();
     await expect(page.getByTestId("partleave-row").first())
       .toContainText("Waiting for sign off");

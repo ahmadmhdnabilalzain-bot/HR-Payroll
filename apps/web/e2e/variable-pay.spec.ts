@@ -22,6 +22,8 @@ test("bonus run: prepare, send, sign off, then Other payments",
     await page.goto("/#/pay-run/bonus");
     await page.getByRole("button", { name: "New bonus run" }).first()
       .click();
+    // The scope starts unchosen: "all" is picked, as the form used to.
+    await page.getByRole("dialog").locator("select").selectOption("all");
     await page.getByRole("button", { name: "Prepare the run" }).click();
     await page.getByRole("link", { name: "Q3 performance bonus" }).click();
     await expect(page.getByText("Draft").first()).toBeVisible();

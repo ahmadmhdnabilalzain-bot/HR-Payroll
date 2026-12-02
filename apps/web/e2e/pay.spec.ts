@@ -9,17 +9,19 @@ test("loan-request-is-decided-by-the-gm", async ({ page }) => {
   const sheet = page.getByRole("dialog");
   // Nothing is pre-chosen: the person, kind, months and first month are
   // picked first (the same values the form used to start on).
-  await sheet.getByLabel("Person").selectOption({ index: 1 });
-  await sheet.getByLabel("Kind").selectOption("loan");
+  const picks = sheet.locator("select");
+  await picks.nth(0).selectOption({ index: 1 });
+  await picks.nth(1).selectOption("loan");
   await sheet.getByLabel(/Months to repay/).fill("3");
-  await sheet.getByLabel(/First deduction/).selectOption({ index: 1 });
+  await picks.nth(2).selectOption({ index: 1 });
   await sheet.getByLabel("Amount (AED)").fill("abc");
   await sheet.getByRole("button", { name: "Send for a decision" }).click();
   await expect(sheet.getByRole("alert")).toContainText("Enter the amount");
   await sheet.getByLabel("Amount (AED)").fill("5000");
   await sheet.getByRole("button", { name: "Send for a decision" }).click();
   await expect(page.getByRole("status")).toContainText("to decide");
-  const row = page.getByRole("link", { name: /New request/ });
+  // The row is the list item holding the new request.
+  const row = page.locator("li", { hasText: "New request" });
   await expect(row).toContainText("Waiting");
   await row.click();
   await expect(page.getByText(/Waiting for .*General Manager/i))

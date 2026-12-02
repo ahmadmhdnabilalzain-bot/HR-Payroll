@@ -161,6 +161,10 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
       name: "Other payments" })).toBeVisible();
     await page.getByRole("link", { name: "New Other payment" }).click();
     await expect(page.getByText("Not a payroll").first()).toBeVisible();
+    // The type starts unchosen: "bonus" (the type the form used to start
+    // on) is picked first.
+    await page.locator("select:has(option[value='bonus'])")
+      .selectOption("bonus");
     await page.getByLabel("Person paid").selectOption({ index: 1 });
     await page.getByRole("textbox", { name: "Amount" }).fill("15000.00");
     await page.getByLabel("Why it is paid").fill("Q3 delivery bonus");

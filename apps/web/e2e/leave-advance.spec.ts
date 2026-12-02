@@ -1,5 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/** Picks a day in a date field (its button opens a month grid). The
+ * grid moves forward a month at a time until the day is shown. */
+async function pickDay(page: Page, field: string, day: string) {
+  await page.getByRole("button", { name: new RegExp(`^${field}`) }).click();
+  for (let i = 0; i < 8; i += 1) {
+    const cell = page.getByRole("button", { name: day, exact: true });
+    if (await cell.count() > 0) {
+      await cell.click();
+      return;
+    }
+    await page.getByRole("button", { name: "Next month" }).click();
+  }
+  throw new Error(`${day} is not on the grid for ${field}`);
+}
+
 /**
  * Leave salary in advance (LEDGER 24cf), one walk. An employee asks
  * for an advance before a planned vacation; HR checks, Finance checks,
@@ -36,6 +51,10 @@ test("ask, check, check, sign off, record the payment, recover it in the "
     .toBeVisible();
   const own = page.getByLabel("Choose from your leave");
   if (await own.count() > 0) await own.selectOption("other");
+  // The days start unchosen: the first day the form used to offer (14
+  // days' notice from the demo day) is picked.
+  await pickDay(page, "First day away", "10 November 2026");
+  await pickDay(page, "Last day away", "14 November 2026");
   await page.getByLabel("Amount, AED").fill("1000");
   await page.getByLabel("Months to recover it").fill("9");
   await page.getByRole("button", { name: "Send for sign-off" }).click();
@@ -109,7 +128,12 @@ test("the General Manager changes the limits; the new request follows "
   // The first day away it offers follows the notice the client set.
   const own = page.getByLabel("Choose from your leave");
   if (await own.count() > 0) await own.selectOption("other");
+  // The days start unchosen: the first day the limits offer (90 days'
+  // notice from the demo day) is picked.
+  await pickDay(page, "First day away", "25 January 2027");
+  await pickDay(page, "Last day away", "29 January 2027");
   await page.getByLabel("Amount, AED").fill("1000");
+  await page.getByLabel("Months to recover it").fill("1");
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await expect(h1(page)).toContainText("LA-0001");
   await asRole(page, /^IT manager/);

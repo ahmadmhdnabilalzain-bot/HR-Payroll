@@ -109,7 +109,13 @@ test("comp-off: the IT manager is turned away, HR adds a worked day",
     await expect(h1(page)).toHaveText("Comp-off ledger");
     await expect(page.getByText("People with comp-off").first())
       .toBeVisible();
-    // A working day earns nothing; a Saturday does.
+    // A working day earns nothing; a Saturday does. The person and the
+    // two punches are picked first (the first person and the times the
+    // form used to start on).
+    await page.getByRole("form", { name: /Add work on a rest day/ })
+      .locator("select").selectOption({ index: 1 });
+    await page.getByLabel("First punch in").fill("08:00");
+    await page.getByLabel("Last punch out").fill("16:00");
     await page.getByLabel("Date worked").fill("2026-10-14");
     await page.getByRole("button", { name: "Add", exact: true }).click();
     await expect(page.getByRole("alert").first()).toContainText("rest day");
@@ -133,6 +139,8 @@ test("Bradford: off by default, on by HR, the rule and a flag list",
       .toHaveCount(0);
 
     // Two sick days make one spell: 1 x 1 x 2 = 2. Set the band at 2.
+    // The kind starts unchosen: pick the first kind (sick), as before.
+    await page.getByLabel("Type").selectOption({ index: 1 });
     await page.getByLabel("From").fill("2026-10-20");
     await page.getByLabel("Until").fill("2026-10-21");
     await page.getByRole("button", { name: "Save this record",

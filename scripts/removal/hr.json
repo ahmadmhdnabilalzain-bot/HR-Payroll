@@ -108,7 +108,6 @@
   "apps/web/src/emirati",
   "apps/web/src/fleet",
   "apps/web/src/hirepol",
-  "apps/web/src/home/LeaveForm.tsx",
   "apps/web/src/home/OtherRequests.tsx",
   "apps/web/src/home/RequestList.tsx",
   "apps/web/src/home/extra/Cover.tsx",

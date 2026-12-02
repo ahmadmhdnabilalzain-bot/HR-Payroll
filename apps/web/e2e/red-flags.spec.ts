@@ -72,6 +72,8 @@ test("red flags: no account, an unjustified absence, the cut-off text",
     await go(page, "#/absence/person/emp-020");
     await page.getByRole("button", { name: "Record a justification" })
       .click();
+    // The kind starts unchosen: "sick" (the kind it used to start on).
+    await page.getByLabel(/^It was/).selectOption("sick");
     await page.getByLabel(/^Justification/).fill("He was in hospital");
     await page.getByRole("button", { name: "Record justification" })
       .click();
