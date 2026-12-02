@@ -221,7 +221,8 @@ export function ProbationPage() {
             </div>)}
         </Card>
         <RecordForm o={o} />
-        <Card as="section" labelledBy="pt-log" pad="md">
+        <Card as="section" labelledBy="pt-log" pad="md"
+          informational={pt.probations.length === 0}>
           <SectionHeader level={2} id="pt-log" title={say("logTitle")} />
           {pt.probations.length === 0
             ? <Empty compact title={say("logNone")} />
