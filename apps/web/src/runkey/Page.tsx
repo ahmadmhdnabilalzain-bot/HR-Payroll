@@ -53,8 +53,7 @@ export function StartRun(_p: ViewProps) {
         <p className={s.muted} data-testid="runkey-absorbed">
           {t("runkey.absorbed", { n: r.absorbed })}</p>
       </Card>
-      <Card as="section" pad="md" container labelledBy="runkey-months-head"
-        className={s.card}>
+      <Card as="section" pad="md" container className={s.card}>
         <SectionHeader id="runkey-months-head" level={2}
           title={t("runkey.monthsHead")} />
         <ul className={s.list} data-testid="runkey-months">
