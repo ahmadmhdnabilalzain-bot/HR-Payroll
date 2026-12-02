@@ -7,7 +7,7 @@ Task: shards pos, security-platform, setup, ui-conformance, intel (in that order
 ## pos
 - Command: `node scripts/e2e-shard.mjs pos` (run detached with nohup, polled to completion)
 - Exit code: 1
-- Counts: passed 9, failed 1, skipped 4, did not run 0
+- Counts: passed 9, failed 1, skipped 4, did not run 0 (the shard itself reports skipped; not classed as NOT RUN)
 - Duration: 38s (shard reported 32s of test time)
 
 ### Failed tests
@@ -17,5 +17,8 @@ Task: shards pos, security-platform, setup, ui-conformance, intel (in that order
    - First error line: `expect(received).toEqual(expected) // deep equality` — expected `[]`, received `["More"]`
    - Assertion: `expect(small).toEqual([])` (small-target check, the element "More" is below 43.5px height)
 
-### Skipped
-- 4 tests skipped (including the phone-project variants of `no-dead-w1b.spec.ts:58` and `pos.spec.ts:201`, which are desktop-only in their definition).
+### Skipped (4, all phone project)
+- `e2e/no-dead-w1b.spec.ts:30` pos: discounts-waiting says so when none wait, and does not sit dead
+- `e2e/no-dead-w1b.spec.ts:45` intake: a scan from an unknown sender can be filed
+- `e2e/no-dead-w1b.spec.ts:58` my requests: an air ticket row opens its facts, not itself
+- `e2e/pos.spec.ts:201` pos: a manager signs off the cashier's discount (desktop)
