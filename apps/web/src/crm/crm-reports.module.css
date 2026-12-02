@@ -67,7 +67,7 @@
 }
 
 .total td {
-  border-block-start: 2px solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider-strong);
   border-block-end: 0;
   font-weight: 600;
 }
