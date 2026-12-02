@@ -31,7 +31,7 @@ import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useFirstReveal } from "../ui/firstReveal";
-import { Card } from "../ui/kit";
+import { Avatar, Card, SectionHeader, StatTile } from "../ui/kit";
 import { seatOf } from "../nav/seats";
 import { pensionFoot, PensionSlip } from "../pension/SlipLines";
 import { usePensionRow } from "../pension/use";
@@ -178,28 +178,30 @@ function Aside(q: { slip: PayslipView; past: boolean }) {
     net: { explanation: net, words: explainWords(t, lang) } });
   return (
     <aside className={s.aside} aria-label={t("people.slipAside")}>
-      <dl className={s.asideFacts}>
-        <div>
-          <dt>{t("people.paidTo")}</dt>
-          <dd><a className={s.asideLink} href={toHref}>
-            {q.slip.held !== null ? t("people.held")
-              : to === null ? t("people.ibanMissing")
-                : <span dir="ltr" className="tabular">{to}</span>}</a></dd>
-        </div>
-        {q.slip.held === null && !q.past && (
+      <Card container pad="md"><div className={s.asideBody}>
+        <dl className={s.asideFacts}>
           <div>
-            <dt>{t("people.paidOn")}</dt>
-            <dd>{onHref === undefined ? day
-              : <a className={s.asideLink} href={onHref}>{day}</a>}</dd>
+            <dt>{t("people.paidTo")}</dt>
+            <dd><a className={s.asideLink} href={toHref}>
+              {q.slip.held !== null ? t("people.held")
+                : to === null ? t("people.ibanMissing")
+                  : <span dir="ltr" className="tabular">{to}</span>}</a></dd>
           </div>
-        )}
-      </dl>
-      <DownloadDoc menu={false} doc={slipDoc} />
-      <PrintPdf doc={slipDoc} label={t("people.print")}
-        className={[b.btn, b.secondary, p.tall, s.print].join(" ")} />
-      <ExplainLink explanation={net} className={s.asideLink}>
-        {t("people.howNet")}
-      </ExplainLink>
+          {q.slip.held === null && !q.past && (
+            <div>
+              <dt>{t("people.paidOn")}</dt>
+              <dd>{onHref === undefined ? day
+                : <a className={s.asideLink} href={onHref}>{day}</a>}</dd>
+            </div>
+          )}
+        </dl>
+        <DownloadDoc menu={false} doc={slipDoc} />
+        <PrintPdf doc={slipDoc} label={t("people.print")}
+          className={[b.btn, b.secondary, p.tall, s.print].join(" ")} />
+        <ExplainLink explanation={net} className={s.asideLink}>
+          {t("people.howNet")}
+        </ExplainLink>
+      </div></Card>
       <Months slip={q.slip} past={q.past} />
     </aside>
   );
@@ -224,10 +226,10 @@ function Months(q: { slip: PayslipView; past: boolean }) {
     current: false }))];
   const max = rows.reduce((m, x) => (x.netFils > m ? x.netFils : m), 1n);
   return (
-    <Card as="section" labelledBy="slip-months" pad="md"
+    <Card as="section" labelledBy="slip-months" pad="md" container
       className={s.months}>
-      <h2 id="slip-months" className={s.monthsTitle}>
-        {t("people.slipMonths")}</h2>
+      <SectionHeader level={2} id="slip-months"
+        title={t("people.slipMonths")} />
       <ol className={s.monthList}>
         {rows.map((x) => (
           <LinkItem key={x.month} className={s.month} data-now={x.now}
@@ -315,13 +317,13 @@ function NetHero(q: { slip: PayslipView; depth?: string | undefined }) {
   const { t } = useLocale();
   const label = t("people.net");
   const ex = useExplained(q.slip, q.slip.netTraceId, label);
+  // The figure opens its working, so the tile is not informational.
   return (
-    <div className={`${s.hero} ${q.depth ?? ""}`}>
-      <span className={s.heroLabel}>{label}</span>
-      <Explainable explanation={ex} className={s.heroFigure}>
+    <StatTile flat informational={false} label={label}
+      className={q.depth}
+      value={<Explainable explanation={ex} className={s.heroFigure}>
         <Money value={q.slip.netFils} size="hero" tween={false} />
-      </Explainable>
-    </div>
+      </Explainable>} />
   );
 }
 
@@ -341,64 +343,69 @@ function Slip(q: { slip: PayslipView; past: boolean }) {
   const foot = pensionFoot(pr, usePensionWords(), lang);
   const computed = pr?.pension.status === "computed";
   return (
-    <article className={s.slip} aria-label={t("people.payslipTitle",
-      { month: formatMonth(slip.month, lang) })}>
-      <header className={`${s.docHead} ${first ? dp.depth : ""}`}>
-        <span className={s.employer}>{data.companyName[lang]}</span>
-        <span className={s.period}>{t("people.period", {
-          from: dayText(slip.payStart, lang),
-          to: dayText(slip.payEnd, lang) })}</span>
-        <span className={s.person}>{x?.name[lang]}</span>
-        <span className={s.meta}>
-          {x?.role[lang]} · <span className="tabular">{x?.number}</span>
-          {slip.unpaidDays > 0 && <> · {t("people.unpaidDays",
-            { count: slip.unpaidDays })}</>}
-        </span>
-      </header>
-      <NetHero slip={slip}
-        depth={first ? `${dp.depth} ${dp.later}` : undefined} />
-      <section aria-labelledby="slip-earn">
-        <h2 id="slip-earn" className={s.groupTitle}>
-          {t("people.earnings")}
-        </h2>
-        <dl className={s.lines}>
-          {earnings.map((l) => <Line key={l.traceId} slip={slip} line={l} />)}
-          <Total slip={slip} traceId={slip.grossTraceId}
-            label={t("people.gross")} value={slip.grossFils}
-            kind="gross" />
-        </dl>
-      </section>
-      <section aria-labelledby="slip-ded">
-        <h2 id="slip-ded" className={s.groupTitle}>
-          {t("people.deductions")}
-        </h2>
-        {deductions.length === 0 && slip.pension === null && (
-          <p className={s.none}>{t("people.noDeductions")}</p>
-        )}
-        <dl className={s.lines}>
-          {deductions.map((l) => (
-            <Line key={l.traceId} slip={slip} line={l} />
-          ))}
-          {slip.pension !== null && !computed && (
-            <Pension slip={slip} traceId={slip.pension.traceId} />
+    <Card as="article" pad="lg" className={s.slip}
+      ariaLabel={t("people.payslipTitle",
+        { month: formatMonth(slip.month, lang) })}>
+      <div className={s.sheet}>
+        <header className={`${s.docHead} ${first ? dp.depth : ""}`}>
+          <span className={s.employer}>{data.companyName[lang]}</span>
+          <span className={s.period}>{t("people.period", {
+            from: dayText(slip.payStart, lang),
+            to: dayText(slip.payEnd, lang) })}</span>
+          <span className={s.person}>
+            <Avatar id={slip.employeeId} name={x?.name[lang] ?? ""}
+              size={40} />
+            <span>{x?.name[lang]}</span>
+          </span>
+          <span className={s.meta}>
+            {x?.role[lang]} · <span className="tabular">{x?.number}</span>
+            {slip.unpaidDays > 0 && <> · {t("people.unpaidDays",
+              { count: slip.unpaidDays })}</>}
+          </span>
+        </header>
+        <NetHero slip={slip}
+          depth={first ? `${dp.depth} ${dp.later}` : undefined} />
+        <Card as="section" labelledBy="slip-earn" variant="flat" pad="md">
+          <SectionHeader level={2} id="slip-earn"
+            title={t("people.earnings")} />
+          <dl className={s.lines}>
+            {earnings.map((l) => <Line key={l.traceId} slip={slip} line={l} />)}
+            <Total slip={slip} traceId={slip.grossTraceId}
+              label={t("people.gross")} value={slip.grossFils}
+              kind="gross" />
+          </dl>
+        </Card>
+        <Card as="section" labelledBy="slip-ded" variant="flat" pad="md">
+          <SectionHeader level={2} id="slip-ded"
+            title={t("people.deductions")} />
+          {deductions.length === 0 && slip.pension === null && (
+            <p className={s.none}>{t("people.noDeductions")}</p>
           )}
-          <Total slip={slip} traceId={slip.deductionsTraceId}
-            label={t("people.totalDeductions")}
-            value={slip.deductionsFils} kind="deductions" />
+          <dl className={s.lines}>
+            {deductions.map((l) => (
+              <Line key={l.traceId} slip={slip} line={l} />
+            ))}
+            {slip.pension !== null && !computed && (
+              <Pension slip={slip} traceId={slip.pension.traceId} />
+            )}
+            <Total slip={slip} traceId={slip.deductionsTraceId}
+              label={t("people.totalDeductions")}
+              value={slip.deductionsFils} kind="deductions" />
+          </dl>
+        </Card>
+        <dl className={s.netBlock}>
+          <Total slip={slip} traceId={slip.netTraceId}
+            label={t("people.net")} value={slip.netFils} kind="net" strong />
         </dl>
-      </section>
-      <dl className={s.netBlock}>
-        <Total slip={slip} traceId={slip.netTraceId}
-          label={t("people.net")} value={slip.netFils} kind="net" strong />
-      </dl>
-      <PensionSlip row={pr} />
-      {(slip.pension !== null || slip.held !== null) && (
-        <footer className={s.foot}>
-          {slip.pension !== null && <p>{foot ?? slip.pension.text[lang]}
-          </p>}
-          {slip.held !== null && <p>{t("people.held")}. {slip.held}</p>}
-        </footer>
-      )}
-    </article>
+        <PensionSlip row={pr} />
+        {(slip.pension !== null || slip.held !== null) && (
+          <footer className={s.foot}>
+            {slip.pension !== null && <p>{foot ?? slip.pension.text[lang]}
+            </p>}
+            {slip.held !== null && <p>{t("people.held")}. {slip.held}</p>}
+          </footer>
+        )}
+      </div>
+    </Card>
   );
 }

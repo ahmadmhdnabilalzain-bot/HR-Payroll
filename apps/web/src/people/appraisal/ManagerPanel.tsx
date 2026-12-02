@@ -10,6 +10,7 @@ import {
 } from "../../demo/data/appraisal-rules";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit/Card";
 import { useToast } from "../../ui/Toast";
 import {
   canSeeEntry,
@@ -31,19 +32,25 @@ export function SuggestCard(p: { basis: readonly string[];
   rating: number | null; onUse?: (() => void) | undefined }) {
   const { t } = useLocale();
   return (
-    <div className={s.suggest} data-suggest="">
-      <strong>{p.rating === null ? t("swPeopleRest.mgrNoSuggested")
-        : t("swPeopleRest.mgrSuggested",
-          { rating: ratingWords(p.rating) })}</strong>
-      <ul className={s.basis}>
-        {p.basis.map((x) => <li key={x}>{x}</li>)}
-      </ul>
-      {p.onUse !== undefined && p.rating !== null && (
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={p.onUse}>{t("swPeopleRest.mgrUse",
-              { rating: p.rating })}</button>
-        </div>)}
+    <div data-suggest="">
+      <Card as="div" variant="flat" pad="md"
+        informational={p.onUse === undefined}
+        container={p.onUse !== undefined}>
+        <div className={s.block}>
+          <strong>{p.rating === null ? t("swPeopleRest.mgrNoSuggested")
+            : t("swPeopleRest.mgrSuggested",
+              { rating: ratingWords(p.rating) })}</strong>
+          <ul className={s.basis}>
+            {p.basis.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+          {p.onUse !== undefined && p.rating !== null && (
+            <div className={s.actions}>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={p.onUse}>{t("swPeopleRest.mgrUse",
+                  { rating: p.rating })}</button>
+            </div>)}
+        </div>
+      </Card>
     </div>
   );
 }
@@ -110,7 +117,7 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
       ))}
       <div className={s.field}>
         <span className="label">{t("swPeopleRest.mgrWhatWrote")}</span>
-        <p style={{ whiteSpace: "pre-line" }}>
+        <p className={s.pre}>
           {r.selfForm.achievements || t("swPeopleRest.mgrNothingYet")}</p>
       </div>
       <PerfEvidence r={r} />

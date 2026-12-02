@@ -115,7 +115,7 @@ export function PeopleWorkspace() {
     </div>
     <div className={s.page} data-drawer={hist && cur !== null ? "open"
       : undefined}>
-      <Card as="section" labelledBy="ws-title" pad="none"
+      <Card as="section" labelledBy="ws-title" pad="none" container
         className={s.listPane}>
         <header className={s.listHead}>
           {/* The count sits outside the heading: the tab and the

@@ -5,6 +5,7 @@ import { nextTaskId } from "../../demo/tasks-state";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { StatusChip } from "../../ui/kit/StatusChip";
 import { useToast } from "../../ui/Toast";
 import { useMe } from "../team/common";
 import { fill } from "../team/words";
@@ -103,8 +104,9 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
                           onClick={() => decline(x)}>{W.decline}</button>
                       </span>) : (
                       <span className={s.rowActions}>
-                        <span>{rec.decision === "task" ? W.taskDone
-                          : W.declinedWord}</span>
+                        <StatusChip tone={rec.decision === "task"
+                          ? "positive" : "neutral"}>{rec.decision === "task"
+                          ? W.taskDone : W.declinedWord}</StatusChip>
                         <button type="button"
                           className={`${b.btn} ${b.quiet}`}
                           onClick={() => undo(x.key, rec.taskId)}>

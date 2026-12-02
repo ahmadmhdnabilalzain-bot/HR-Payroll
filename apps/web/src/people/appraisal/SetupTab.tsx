@@ -120,10 +120,8 @@ export function SetupTab(p: { c: CycleView }) {
                   const ids = spec.scope.mode === "departments"
                     ? spec.scope.departmentIds : [];
                   return (
-                    <label key={d.id} className={s.compAsks}>
+                    <label key={d.id} className={`${s.compAsks} ${s.check}`}>
                       <input type="checkbox" checked={ids.includes(d.id)}
-                        style={{ inlineSize: "auto", minBlockSize: 0,
-                          marginInlineEnd: 8 }}
                         onChange={(e) => set({ scope: { mode: "departments",
                           departmentIds: e.target.checked ? [...ids, d.id]
                             : ids.filter((x) => x !== d.id) } })} />

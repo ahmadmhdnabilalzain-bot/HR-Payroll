@@ -126,9 +126,9 @@ export function Review(p: { id: string }) {
   const tabs = [
     { id: "review", label: mine && r.cycle.stage !== "shared"
       ? t("swPeopleRest.revTabMySelf") : t("swPeopleRest.revTabReview"),
-      render: () => <Card as="div" pad="md">{body()}</Card> },
+      render: () => <Card as="div" pad="md" container>{body()}</Card> },
     { id: "goals", label: t("swPeopleRest.revTabGoals"), render: () => (
-      <Card as="div" pad="md"><ul className={s.rows}>
+      <Card as="div" pad="md" informational><ul className={s.rows}>
         {r.goals.length === 0 && <li className={s.row}>{t(
           "swPeopleRest.revNoGoals")}</li>}
         {r.goals.map((g) => (
@@ -142,10 +142,11 @@ export function Review(p: { id: string }) {
           </li>))}
       </ul></Card>) },
     { id: "history", label: t("swPeopleRest.revTabHistory"), render: () => (
-      <Card as="div" pad="md"><TrendChart personId={r.employeeId} /></Card>) },
+      <Card as="div" pad="md" container>
+        <TrendChart personId={r.employeeId} /></Card>) },
     ...(vis.internal ? [{ id: "notes", label: t("swPeopleRest.revTabNotes"),
       render: () => (
-      <Card as="div" pad="md"><div className={s.block}>
+      <Card as="div" pad="md" container><div className={s.block}>
         <p className={s.muted}>{t("swPeopleRest.revNotesLede")}</p>
         <ul className={s.rows}>
           {notes.length === 0 && <li className={s.row}>{t(
