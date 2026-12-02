@@ -54,7 +54,7 @@
 }
 
 .item + .item {
-  border-block-start: 1px solid var(--card-line);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 /* A row of the plans list: the person's face, the words, the chip. */
@@ -88,7 +88,7 @@
 }
 
 .log > li + li {
-  border-block-start: 1px solid var(--card-line);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .form {
@@ -110,7 +110,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-base);

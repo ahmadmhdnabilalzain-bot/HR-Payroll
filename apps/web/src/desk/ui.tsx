@@ -5,6 +5,7 @@ import type { MessageKey, Vars } from "../i18n/t";
 import { useDemo } from "../demo/state";
 import { nextTaskId } from "../demo/tasks-state";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import type { HeaderState } from "../ui/templates/StateWord";
 import { useToast } from "../ui/Toast";
@@ -160,10 +161,11 @@ export function Strip(p: { items: readonly (readonly [string, ReactNode])[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
+        <Card as="li" key={label} variant="flat" pad="sm" informational
+          className={s.stat}>
           <span className={s.statValue}>{value}</span>
           <span className={s.statLabel}>{label}</span>
-        </li>))}
+        </Card>))}
     </ul>
   );
 }

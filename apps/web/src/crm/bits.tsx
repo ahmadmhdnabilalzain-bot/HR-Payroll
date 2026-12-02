@@ -215,8 +215,9 @@ export function TimelinePanel(p: { kind: CrmRecordKind; id: string }) {
     setText("");
   };
   return (
-    <section className={s.panel} aria-label={say("core.tl.title")}>
-      <h2 className={s.h2}>{say("core.tl.title")}</h2>
+    <Card as="section" container className={s.panel}
+      ariaLabel={say("core.tl.title")}>
+      <SectionHeader level={2} title={say("core.tl.title")} />
       {rows.length === 0 ? <Empty text={say("core.tl.empty")} /> : (
         <ul className={s.list}>
           {rows.map((r) => (
@@ -239,7 +240,7 @@ export function TimelinePanel(p: { kind: CrmRecordKind; id: string }) {
               {say("core.tl.add")}</button>
           </div>
         </div>) : null}
-    </section>
+    </Card>
   );
 }
 
@@ -262,8 +263,9 @@ export function AttachmentsPanel(p: { kind: CrmRecordKind; id: string }) {
     setName("");
   };
   return (
-    <section className={s.panel} aria-label={say("core.att.title")}>
-      <h2 className={s.h2}>{say("core.att.title")}</h2>
+    <Card as="section" container className={s.panel}
+      ariaLabel={say("core.att.title")}>
+      <SectionHeader level={2} title={say("core.att.title")} />
       {rows.length === 0 ? <Empty text={say("core.att.empty")} /> : (
         <ul className={s.list}>
           {rows.map((a) => (
@@ -301,7 +303,7 @@ export function AttachmentsPanel(p: { kind: CrmRecordKind; id: string }) {
               {say("core.att.add")}</button>
           </div>
         </div>) : null}
-    </section>
+    </Card>
   );
 }
 
@@ -324,8 +326,9 @@ export function ActivitiesPanel(p: { kind: CrmRecordKind; id: string }) {
     setDue("");
   };
   return (
-    <section className={s.panel} aria-label={say("core.act.title")}>
-      <h2 className={s.h2}>{say("core.act.title")}</h2>
+    <Card as="section" container className={s.panel}
+      ariaLabel={say("core.act.title")}>
+      <SectionHeader level={2} title={say("core.act.title")} />
       {rows.length === 0 ? <Empty text={say("core.act.empty")} /> : (
         <ul className={s.list}>
           {rows.map((a) => {
@@ -378,6 +381,6 @@ export function ActivitiesPanel(p: { kind: CrmRecordKind; id: string }) {
               {say("core.act.add")}</button>
           </div>
         </div>) : null}
-    </section>
+    </Card>
   );
 }

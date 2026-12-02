@@ -1,6 +1,7 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { Suspense } from "react";
 import { hrefOf } from "../demo/route";
+import { Card } from "../ui/kit";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import { Loading } from "../ui/templates";
 import type { ViewProps } from "../views";
@@ -53,12 +54,12 @@ function Front() {
       ) : (
         <ul className={s.list} aria-label={t("swDesk.frontTitle")}>
           {mine.map((x) => (
-            <li key={x.id}>
+            <Card as="li" key={x.id} container pad="none">
               <RowLink href={hrefOf("desk", x.path)} className={s.card}>
                 <span className={s.cardTitle}>{x.title}</span>
                 <RowChevron />
               </RowLink>
-            </li>))}
+            </Card>))}
         </ul>)}
     </Page>
   );
