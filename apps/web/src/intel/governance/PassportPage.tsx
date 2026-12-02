@@ -12,16 +12,15 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { storedSettings } from "./model";
 import s from "./gov.module.css";
-import { Card } from "../../ui/kit";
+import { Card, StatusChip, type KitTone } from "../../ui/kit";
 
-const TONE: Record<SiteClearance, "ok" | "warn" | "stop"> = { cleared: "ok",
-  warn: "warn", blocked: "stop" };
+const TONE: Record<SiteClearance, KitTone> = { cleared: "positive",
+  warn: "attention", blocked: "critical" };
 
 function useBoard(site: Site): WorkerClearance[] {
   const { data, state } = useDemo();
@@ -123,12 +122,15 @@ function Worker(p: { w: WorkerClearance; site: Site; may: boolean }) {
     e.kind === "dispatch" && e.siteId === p.site.id &&
     e.employeeId === w.employeeId);
   const name = data.employee(w.employeeId).name.en;
+  // A worker card holds a control only when a button or box is offered.
+  const acts = p.may && (sent !== undefined || w.state !== "blocked");
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container={acts}
+      informational={!acts}>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{name}</h3>
-        <StatusPill tone={TONE[w.state]}>{CLEARANCE_WORD[w.state]}
-        </StatusPill>
+        <StatusChip tone={TONE[w.state]}>{CLEARANCE_WORD[w.state]}
+        </StatusChip>
       </div>
       {w.reasons.length > 0 && (
         <ul className={s.basis}>

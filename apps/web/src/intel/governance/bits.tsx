@@ -26,14 +26,17 @@ export function GovPage(p: { id: string; title: string; lede: string;
   );
 }
 
-/** A row of figures: a label under each number. */
+/**
+ * A row of figures: a label under each number. Flat tiles only inform,
+ * so none of them looks or acts like a control.
+ */
 export function Strip(p: { items: readonly (readonly [string,
   number | string])[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
         <li key={label}>
-          <StatTile label={label} value={value} />
+          <StatTile flat label={label} value={value} />
         </li>
       ))}
     </ul>

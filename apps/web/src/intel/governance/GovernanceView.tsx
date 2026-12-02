@@ -1,4 +1,5 @@
 import { GOV_MODULES } from "../../demo/data/governance";
+import { Card } from "../../ui/kit";
 import type { GovModuleId } from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -66,10 +67,10 @@ function Hub() {
         <ul className={s.hub}>
           {mine.map((m) => (
             <li key={m.id}>
-              <a className={s.hubLink} href={govHref(PATH[m.id])}>
+              <Card href={govHref(PATH[m.id])} className={s.hubLink}>
                 <strong>{m.title}</strong>
                 <span className={s.muted}>{m.job}</span>
-              </a>
+              </Card>
             </li>
           ))}
         </ul>
