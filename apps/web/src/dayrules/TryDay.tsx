@@ -6,6 +6,7 @@ import {
 import { useState } from "react";
 import { ExplainLink } from "../components/explain/Explain";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { hmOf } from "./clock";
 import { dayExplanation, classWord, traceLines } from "./explain";
 import { Facts, NumField, TimeField } from "./Fields";
@@ -35,52 +36,55 @@ export function TryDay(p: { policy: DayrulesPolicy; version: number;
     outMinute: outM, shiftStart: ss, shiftEnd: se, breakClocked: clocked },
   p.policy) : null;
   return (
-    <section className={s.panel} aria-labelledby="try-title"
-      data-testid="try-day">
-      <h2 id="try-title" className={s.panelTitle}>{t("try.title")}</h2>
-      <p className={s.muted}>{t("try.lede")}</p>
-      {p.note !== undefined && <p className={s.note}>{p.note}</p>}
-      <div className={s.fields}>
-        <label className={s.field} htmlFor="try-type">
-          <span>{t("try.type")}</span>
-          <select id="try-type" value={type}
-            onChange={(e) => setType(e.target.value as DayrulesDayType)}>
-            {TYPES.map((k) => (
-              <option key={k} value={k}>{t(`try.${k}`)}</option>))}
-          </select>
-        </label>
-        <TimeField id="try-in" label={t("try.in")} value={inM}
-          onChange={setIn} />
-        <TimeField id="try-out" label={t("try.out")} value={outM}
-          onChange={setOut} />
-        <TimeField id="try-ss" label={t("try.shiftStart")} value={ss}
-          onChange={setSs} />
-        <TimeField id="try-se" label={t("try.shiftEnd")} value={se}
-          onChange={setSe} />
-        <NumField id="try-clocked" label={t("try.clocked")}
-          value={clocked} onChange={setClocked} max={480} />
-      </div>
-      <h3 className={s.panelTitle}>{t("try.result")}</h3>
-      {r === null ? <p className={s.muted}>{t("try.fill")}</p> : (
-        <div data-testid="try-result">
-          <Facts rows={[
-            [t("try.class"), <strong key="c" className={s.cls}
-              data-cls={r.cls}>{classWord(lang, r.cls)}</strong>],
-            [t("try.worked"), hmOf(r.workedMinutes)],
-            [t("try.regular"), hmOf(r.regularMinutes)],
-            [t("try.overtime"), hmOf(r.overtimeMinutes)],
-            [t("try.outside"), hmOf(r.outsideWindowMinutes)],
-            [t("try.night"), hmOf(r.nightMinutes)],
-            [t("try.holidayMin"), hmOf(r.holidayMinutes)],
-            [t("try.weighted"), hmOf(r.weightedMinutes)]]} />
-          <ol className={s.trace}>
-            {traceLines(lang, r).map((x, i) => <li key={i}>{x}</li>)}
-          </ol>
-          <ExplainLink explanation={dayExplanation(lang, { id:
-            "dayrules:try", name: t("try.title"), date: t(`try.${type}`),
-          clock: `${inM} - ${outM}`, result: r, version: p.version })}>
-            {t("days.why")}</ExplainLink>
-        </div>)}
+    <section aria-labelledby="try-title" data-testid="try-day">
+      <Card pad="md">
+        <SectionHeader id="try-title" title={t("try.title")} />
+        <div className={s.cardBody}>
+          <p className={s.muted}>{t("try.lede")}</p>
+          {p.note !== undefined && <p className={s.note}>{p.note}</p>}
+          <div className={s.fields}>
+            <label className={s.field} htmlFor="try-type">
+              <span>{t("try.type")}</span>
+              <select id="try-type" value={type}
+                onChange={(e) => setType(e.target.value as DayrulesDayType)}>
+                {TYPES.map((k) => (
+                  <option key={k} value={k}>{t(`try.${k}`)}</option>))}
+              </select>
+            </label>
+            <TimeField id="try-in" label={t("try.in")} value={inM}
+              onChange={setIn} />
+            <TimeField id="try-out" label={t("try.out")} value={outM}
+              onChange={setOut} />
+            <TimeField id="try-ss" label={t("try.shiftStart")} value={ss}
+              onChange={setSs} />
+            <TimeField id="try-se" label={t("try.shiftEnd")} value={se}
+              onChange={setSe} />
+            <NumField id="try-clocked" label={t("try.clocked")}
+              value={clocked} onChange={setClocked} max={480} />
+          </div>
+          <h3 className={s.subTitle}>{t("try.result")}</h3>
+          {r === null ? <p className={s.muted}>{t("try.fill")}</p> : (
+            <div data-testid="try-result">
+              <Facts rows={[
+                [t("try.class"), <strong key="c" className={s.cls}
+                  data-cls={r.cls}>{classWord(lang, r.cls)}</strong>],
+                [t("try.worked"), hmOf(r.workedMinutes)],
+                [t("try.regular"), hmOf(r.regularMinutes)],
+                [t("try.overtime"), hmOf(r.overtimeMinutes)],
+                [t("try.outside"), hmOf(r.outsideWindowMinutes)],
+                [t("try.night"), hmOf(r.nightMinutes)],
+                [t("try.holidayMin"), hmOf(r.holidayMinutes)],
+                [t("try.weighted"), hmOf(r.weightedMinutes)]]} />
+              <ol className={s.trace}>
+                {traceLines(lang, r).map((x, i) => <li key={i}>{x}</li>)}
+              </ol>
+              <ExplainLink explanation={dayExplanation(lang, { id:
+                "dayrules:try", name: t("try.title"), date: t(`try.${type}`),
+              clock: `${inM} - ${outM}`, result: r, version: p.version })}>
+                {t("days.why")}</ExplainLink>
+            </div>)}
+        </div>
+      </Card>
     </section>
   );
 }
