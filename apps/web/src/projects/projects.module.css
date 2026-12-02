@@ -41,6 +41,12 @@
   gap: var(--space-4);
 }
 
+/* Each tile's wrapper is a grid, so its card fills the row's height and
+   the tiles in a row end level even when one carries a chip. */
+.tiles > div {
+  display: grid;
+}
+
 @media (min-width: 641px) {
   .tiles {
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
