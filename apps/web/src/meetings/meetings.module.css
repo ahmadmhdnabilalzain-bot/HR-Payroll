@@ -96,7 +96,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -147,7 +147,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-sm);
@@ -225,7 +225,7 @@
   overflow-wrap: anywhere;
 }
 .cell[data-kind="free"] {
-  background: var(--color-surface);
+  background: var(--color-raised);
 }
 .cell[data-kind="busy"] {
   border-color: var(--color-attention-line);
