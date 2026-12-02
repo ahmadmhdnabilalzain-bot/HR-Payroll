@@ -7,6 +7,7 @@ import { useAct, useLabour } from "./act";
 import { papersDoc } from "./docs";
 import { crewsFor, type Paper, type PaperState } from "./model";
 import { daysWordT, paperWord } from "./words";
+import s from "./labour.module.css";
 
 const TONE: Record<PaperState, StatusTone> = {
   expired: "stop", ending: "warn", valid: "ok",
@@ -57,7 +58,8 @@ export function Papers() {
       ]}
       columns={[
         { key: "person", label: t("swRecon.labPerson"), render: (r) => (
-          <span>{r.name}<small>{r.crew}</small></span>) },
+          <span className={s.cell}>{r.name}<small>{r.crew}</small>
+          </span>) },
         { key: "paper", label: t("swRecon.labPaper"),
           render: (r) => r.paper.kind },
         { key: "end", label: t("swRecon.labEndsOn"), render: (r) =>

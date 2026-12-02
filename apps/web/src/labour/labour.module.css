@@ -1,5 +1,10 @@
 /* Labour: only what the kit Card, the shared templates and the desk page
  * frame do not give. Tokens only. Status is a word, never a colour alone. */
+/* A name with a small line under it: the line goes on its own row. */
+.cell small {
+  display: block;
+}
+
 .meta {
   margin: 0;
   color: var(--color-text-muted);

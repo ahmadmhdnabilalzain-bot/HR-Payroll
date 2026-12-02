@@ -38,7 +38,8 @@ export function Crews() {
           n + x.needing, 0) }]}
       columns={[
         { key: "crew", label: t("swRecon.labCrew"), render: (x) => (
-          <span>{x.name}<small>{x.site}</small></span>) },
+          <span className={s.cell}>{x.name}<small>{x.site}</small>
+          </span>) },
         { key: "lead", label: t("swRecon.labLead"), render: (x) =>
           x.members.find((m) => m.lead)?.name ?? t("swRecon.labNotShown") },
         { key: "people", label: t("swRecon.labPeople"), end: true,
