@@ -1,23 +1,68 @@
+/** The record-leave words: one shape, in English and Arabic. */
+export interface RecordWords {
+  title: string; lede: string; button: string; submit: string;
+  person: string; type: string; from: string; to: string; reason: string;
+  note: string; leave: string; days: string; status: string; empty: string;
+  sent: (n: string) => string; needDates: string; order: string;
+  noDays: string; noDaysHoliday: (names: string) => string;
+  noDaysRest: (n: number) => string; waiting: string;
+  waitingFor: (n: string) => string; booked: string; declined: string;
+  withdrawn: string; manager: string; left: (n: number) => string;
+  tooMany: (n: number) => string;
+  notFor: (type: string, name: string, who: string) => string;
+}
+
 /** The words of the Time extras (English only, like Team). */
 export const M = {
   record: { title: "Record leave for someone",
     lede: "HR records leave for a person who asked in person or by " +
-      "message. It goes to their manager like any request.",
-    button: "Record leave", submit: "Send to their manager",
+      "message. It is sent to their manager for a decision.",
+    button: "Record leave", submit: "Send to their manager for a decision",
     person: "Person", type: "Leave type", from: "First day",
     to: "Last day", reason: "Reason", note: "Note",
     leave: "Leave", days: "Days", status: "Status", empty:
       "Nothing recorded yet. Use the button to record leave.",
-    sent: (n: string): string => `Leave recorded; ${n} decides.`,
+    sent: (n: string): string => `Sent to ${n} for a decision`,
     needDates: "Choose the first and the last day.",
     order: "The last day cannot be before the first.",
     noDays: "That range has no working days.",
-    waiting: "Waiting", booked: "Booked", declined: "Declined",
+    noDaysHoliday: (names: string): string => `Public holiday: ${names}.`,
+    noDaysRest: (n: number): string =>
+      `Rest days (Saturday and Sunday): ${n}.`,
+    waiting: "Waiting",
+    waitingFor: (n: string): string => `Waiting for ${n}`,
+    booked: "Booked", declined: "Declined",
     withdrawn: "Withdrawn", manager: "their manager",
     left: (n: number): string => `${n} days left this year.`,
     tooMany: (n: number): string => `Only ${n} annual days are left.`,
     notFor: (type: string, name: string, who: string): string =>
-      `${type} is not available for ${name}. ${who}` },
+      `${type} is not available for ${name}. ${who}` } as RecordWords,
+  recordAr: {
+    // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+    // native speaker.
+    title: "تسجيل إجازة لشخص",
+    lede: "تسجّل الموارد البشرية إجازة لشخص طلبها حضوريًا أو برسالة. " +
+      "تُرسل الطلب إلى مديره للقرار.",
+    button: "تسجيل إجازة",
+    submit: "إرسال إلى مديره للقرار",
+    person: "الشخص", type: "نوع الإجازة", from: "أول يوم",
+    to: "آخر يوم", reason: "السبب", note: "ملاحظة",
+    leave: "الإجازة", days: "الأيام", status: "الحالة",
+    empty: "لم تُسجَّل أي إجازة بعد. استخدم الزر لتسجيل إجازة.",
+    sent: (n: string): string => `أُرسلت إلى ${n} للقرار`,
+    needDates: "اختر أول يوم وآخر يوم.",
+    order: "لا يمكن أن يسبق آخر يوم أول يوم.",
+    noDays: "لا توجد أيام عمل في هذا النطاق.",
+    noDaysHoliday: (names: string): string => `عطلة رسمية: ${names}.`,
+    noDaysRest: (n: number): string => `أيام راحة (السبت والأحد): ${n}.`,
+    waiting: "بانتظار القرار",
+    waitingFor: (n: string): string => `بانتظار ${n}`,
+    booked: "مُسجّلة", declined: "مرفوضة",
+    withdrawn: "مسحوبة", manager: "مديره",
+    left: (n: number): string => `${n} أيام متبقية هذه السنة.`,
+    tooMany: (n: number): string => `لم يبقَ إلا ${n} من أيام الإجازة السنوية.`,
+    notFor: (type: string, name: string, who: string): string =>
+      `${type} غير متاحة لـ${name}. ${who}` } as RecordWords,
   encash: { title: "Leave encashment",
     lede: "Unused annual leave days turned into pay. HR signs off, then " +
       "the General manager.",

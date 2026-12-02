@@ -18,6 +18,11 @@ regenerates it); the golden diff is listed under "Golden".
 | Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
 | Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
 | Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
+| Record leave for someone (HR, Operations) | lede now ends "It is sent to their manager for a decision." (was "It goes to their manager like any request.") | as left | تُرسل الطلب إلى مديره للقرار. | AR NEEDS NATIVE REVIEW |
+| Record leave, submit button | "Send to their manager for a decision" (was "Send to their manager") | Send to their manager for a decision | إرسال إلى مديره للقرار | AR NEEDS NATIVE REVIEW |
+| Record leave, toast | "Sent to <name> for a decision" (was "Leave recorded; <name> decides.") | Sent to <name> for a decision | أُرسلت إلى <name> للقرار | AR NEEDS NATIVE REVIEW |
+| Record leave, row status | "Waiting for <name>" (was "Waiting") | Waiting for <name> | بانتظار <name> | AR NEEDS NATIVE REVIEW |
+| Record leave, no working days | the reason is added: "Public holiday: <names>." and "Rest days (Saturday and Sunday): <n>." | Public holiday: <names>. / Rest days (Saturday and Sunday): <n>. | عطلة رسمية: <names>. / أيام راحة (السبت والأحد): <n>. | AR NEEDS NATIVE REVIEW; holiday names are English data |
 | Resignations list, row (waiting) | new line under the status: when the final settlement exists, from the chain's last step | The final settlement is worked out once HR accepts the resignation. | تُحسب التسوية النهائية بعد أن يقبل الموارد البشرية الاستقالة. | AR NEEDS NATIVE REVIEW |
 | Resignation record (waiting) | "next" line adds the same sentence after the step line | (same sentence) | (same sentence) | AR NEEDS NATIVE REVIEW |
 | Resignation record, Settlement tab (waiting; pay seats only) | new tab showing the engine's working as an estimate; final only once accepted | Estimate, not final | تقدير، وليس نهائيًا | AR NEEDS NATIVE REVIEW |
