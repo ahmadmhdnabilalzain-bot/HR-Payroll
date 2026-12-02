@@ -42,8 +42,10 @@ export function TimeOff(_p: ViewProps) {
   return (
     <div className={`${p.page} ${p.headed}`}>
       <PageHead title={t("timeoff.title")} lede={lead} actions={(
-        <button type="button" className={`${b.btn} ${b.primary} ${p.tall}`}
-          onClick={() => setOpen(true)}>{t("timeoff.request")}</button>
+        <div className={v.requestSlot}>
+          <button type="button" className={`${b.btn} ${b.primary} ${p.tall}`}
+            onClick={() => setOpen(true)}>{t("timeoff.request")}</button>
+        </div>
       )} />
       <div className={v.stack}>
         <Balances id={me} />

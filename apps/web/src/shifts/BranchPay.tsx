@@ -111,39 +111,42 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                   <td className={s.num}><Money value={r.pay.net} size="sm"
                     tween={false} /></td>
                   <td>
-                    {sg !== undefined ? (
-                      <>
-                        <StatusPill tone="ok">{t("swShifts.bpSignedBy", {
-                          name: who(sg.by) })}</StatusPill>
-                        {sg.by === me && (
-                          <button type="button" className={`${b.btn} ` +
-                            b.quiet} onClick={() => act([{ k: "del",
-                            f: "paySigned", key: r.id }], audit(
-                            "pay.branch-sign-off-undone", "{who} took " +
-                              `back the sign off of ${r.name}.`,
-                            "branch-pay", r.id, `${r.name} pay`),
-                          "Sign off taken back.")}>{t(
-                            "swShifts.bpTakeBack")}</button>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <StatusPill tone="warn">{t("swShifts.bpWaitingFor", {
-                          name: who(d.shifts.branch(r.id).managerId) })}
-                        </StatusPill>
-                        {mine && (
-                          <button type="button" className={`${b.btn} ` +
-                            b.primary} onClick={() => act([{ k: "put",
-                            f: "paySigned", key: r.id, v: doer(d,
-                              state.role, me) }], audit(
-                            "pay.branch-signed-off", "{who} signed off " +
-                              `the October pay of ${r.name}.`,
-                            "branch-pay", r.id, `${r.name} pay`),
-                          `${r.name} signed off.`)}>{t("swShifts.bpSignBranch",
-                            { name: r.name })}</button>
-                        )}
-                      </>
-                    )}
+                    <div className={s.signCell}>
+                      {sg !== undefined ? (
+                        <>
+                          <StatusPill tone="ok">{t("swShifts.bpSignedBy", {
+                            name: who(sg.by) })}</StatusPill>
+                          {sg.by === me && (
+                            <button type="button" className={`${b.btn} ` +
+                              b.quiet} onClick={() => act([{ k: "del",
+                              f: "paySigned", key: r.id }], audit(
+                              "pay.branch-sign-off-undone", "{who} took " +
+                                `back the sign off of ${r.name}.`,
+                              "branch-pay", r.id, `${r.name} pay`),
+                            "Sign off taken back.")}>{t(
+                              "swShifts.bpTakeBack")}</button>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <StatusPill tone="warn">{t("swShifts.bpWaitingFor", {
+                            name: who(d.shifts.branch(r.id).managerId) })}
+                          </StatusPill>
+                          {mine && (
+                            <button type="button" className={`${b.btn} ` +
+                              b.primary} onClick={() => act([{ k: "put",
+                              f: "paySigned", key: r.id, v: doer(d,
+                                state.role, me) }], audit(
+                              "pay.branch-signed-off", "{who} signed off " +
+                                `the October pay of ${r.name}.`,
+                              "branch-pay", r.id, `${r.name} pay`),
+                            `${r.name} signed off.`)}>{t(
+                              "swShifts.bpSignBranch", { name: r.name })}
+                          </button>
+                          )}
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               );
