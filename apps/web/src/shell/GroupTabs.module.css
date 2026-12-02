@@ -1,23 +1,41 @@
 /* 8 px under the bar; the page title sits 56 px under the tabs
  * (PageHead), so it lands at the same y as on a page without tabs. */
 .wrap {
+  position: relative;
+  min-inline-size: 0;
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: var(--space-2) var(--page-pad) 0;
 }
 
-/* The row wraps onto more lines rather than scrolling sideways. A
- * scrolling row in Arabic (RTL) overflows past the window's left edge,
- * and its tabs are then cut off with no visible scrollbar. */
+/* One row. Tabs that do not fit fold into "More" (tabFit.ts); a phone
+ * row scrolls sideways inside its own box, never the page. The row
+ * draws in logical order, so Arabic (RTL) reads from the right. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: var(--space-1);
-  margin: 0 calc(var(--space-3) * -1);
+  min-inline-size: 0;
+  margin: 0;
   padding: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   list-style: none;
   scrollbar-width: none;
+}
+
+.tabs > li {
+  flex: none;
 }
 
 .tab {
@@ -58,29 +76,8 @@
   }
 }
 
-/* A folded row (Me): six tabs, then "More" with the rest in a list.
- * "More" sits outside the scrolling row, so its list is never cut. */
-.line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
-
-.line > .tabs {
-  min-inline-size: 0;
-  /* No bleed here: beside "More" the negative margin pushed the row 12 px
-   * past the line and the page scrolled sideways (WebKit, phones). The
-   * row wraps inside its own box. */
-  margin: 0;
-}
-
-.more {
-  position: relative;
-  flex: none;
-}
-
-.more > .tab {
+/* "More" is a button in the same row: no border, the tab's own type. */
+.moreTab {
   gap: 2px;
   border: 0;
   background: none;
@@ -90,7 +87,12 @@
   font-weight: 500;
 }
 
-.more > .tab[aria-expanded="true"] {
+.more {
+  position: relative;
+  flex: none;
+}
+
+.more > .moreTab[aria-expanded="true"] {
   color: var(--color-text);
 }
 
@@ -99,7 +101,7 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.more > .tab[aria-expanded="true"] .chev {
+.more > .moreTab[aria-expanded="true"] .chev {
   transform: rotate(180deg);
 }
 
@@ -113,11 +115,9 @@
   margin: 0;
   padding: var(--space-1);
   list-style: none;
-  border-radius: 12px;
-  background: var(--color-surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%,
-      transparent),
-    0 8px 24px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-raised);
+  box-shadow: var(--elev-2);
   animation: more-in var(--dur-fast) var(--ease-out);
 }
 
@@ -153,6 +153,23 @@
   .moreLink {
     min-block-size: 44px;
   }
+}
+
+/* The hidden copy of the row that the split is measured from: laid out
+ * at its natural width, clipped, never seen, never focused. */
+.measure {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measure .tabs {
+  inline-size: max-content;
+  overflow: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {

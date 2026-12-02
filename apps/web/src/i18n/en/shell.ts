@@ -69,6 +69,7 @@ export const shell = {
   panelNothing: "Nothing is waiting here.",
   panelAreas: "Go to",
   groupMore: "More",
+  groupMoreHidden: "More: {count} hidden",
   groupTabs: "In this group",
   phoneTools: "Notifications and display",
   outsideTitle: "This page is outside your view.",
