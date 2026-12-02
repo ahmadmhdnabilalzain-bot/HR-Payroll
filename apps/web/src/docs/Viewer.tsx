@@ -2,6 +2,7 @@ import {
   useEffect, useRef, useState, type KeyboardEvent, type ReactNode,
 } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { svgUrl, turned, type Turn } from "./images";
 import type { SamplePage } from "./types";
 import s from "./docs.module.css";
@@ -54,7 +55,7 @@ export function Viewer(p: { pages: SamplePage[]; title: string;
   if (cur === undefined) return null;
   const shown = turned(cur, turn);
   const box = (
-    <div className={s.stage}>
+    <Card pad="none" container className={s.stage}>
       <div className={s.bar} role="toolbar"
         aria-label={t("swProMeDocs.docViewControls")}>
         <button type="button" className={s.tool}
@@ -111,7 +112,7 @@ export function Viewer(p: { pages: SamplePage[]; title: string;
           style={{ inlineSize: `${z * 100}%`, blockSize: "auto",
             minInlineSize: 240 }} />
       </div>
-    </div>
+    </Card>
   );
   return full ? (
     <div className={s.full} role="dialog" aria-modal="true"
