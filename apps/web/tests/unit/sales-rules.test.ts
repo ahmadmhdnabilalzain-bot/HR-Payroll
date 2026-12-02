@@ -295,3 +295,35 @@ describe("aged receivables", () => {
       expect(dueOf({ date: "2026-08-10", terms: 30 })).toBe("2026-09-09");
     });
 });
+
+describe("VAT that cannot be worked out stops the document", () => {
+  // No rule pack covers 1990, so the engine refuses the date.
+  const OLD = "1990-01-01";
+  const lines = [dl("l1", 2, 100_000)];
+
+  it("the totals say so; the VAT is not shown as zero", () => {
+    expect(totalsOf(lines, OLD).vatOk).toBe(false);
+    expect(lineVats(lines, OLD)).toEqual({});
+    expect(totalsOf(lines, DAY).vatOk).toBe(true);
+  });
+
+  it("a document with no VAT cannot be saved", () => {
+    expect(whyNotDoc(world(SALES_INITIAL), "cust-s1", OLD, lines))
+      .toBe("vat");
+    const s = run(SALES_INITIAL, "hr", { type: "sal-inv-save",
+      doc: doc("cust-s1", 100_000, OLD), by: hr, on: DAY });
+    expect(s).toBe(SALES_INITIAL);
+  });
+
+  it("a waiting invoice that cannot be taxed is not signed off", () => {
+    const waiting: SalesState = { ...SALES_INITIAL, invoices: [{
+      id: "inv-1", number: "", customerId: "cust-s1", date: OLD, terms: 30,
+      lines: [{ id: "inv-1-l1", description: "Work", qty: 2,
+        unitPrice: 100_000, taxCode: "SR" }], state: "waiting", by: hr,
+      on: OLD, submittedBy: hr, signedBy: null, signedOn: null,
+      returnReason: "", dupReason: "", quoteId: null }],
+    next: { ...SALES_INITIAL.next, invoice: 2 } };
+    expect(run(waiting, "gm", { type: "sal-inv-decide", id: "inv-1",
+      verdict: "sign-off", by: gm, on: DAY, reason: "" })).toBe(waiting);
+  });
+});

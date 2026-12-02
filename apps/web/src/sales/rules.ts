@@ -11,7 +11,7 @@ import {
   type DocLine,
   type World,
 } from "./model";
-import { lineNet } from "./vat";
+import { lineNet, lineVatsOf } from "./vat";
 
 /**
  * The checks every step passes before it changes anything, pure and
@@ -50,9 +50,11 @@ export const cleanCustomer = (f: CustomerFields): CustomerFields => ({
 
 export type LineInput = Omit<DocLine, "id">;
 
-export type DocWhy = "no-customer" | "bad-date" | "no-lines" | "line";
+export type DocWhy = "no-customer" | "bad-date" | "no-lines" | "line" |
+  "vat";
 
-/** Why a quote's or invoice's content is refused, or null. */
+/** Why a quote's or invoice's content is refused, or null. The VAT must
+ * be worked out: a date no rule pack covers refuses the document. */
 export function whyNotDoc(w: World, customerId: string, date: string,
   lines: readonly LineInput[]): DocWhy | null {
   if (!w.customers.some((c) => c.id === customerId)) return "no-customer";
@@ -63,7 +65,9 @@ export function whyNotDoc(w: World, customerId: string, date: string,
     !isFils(l.unitPrice) || l.unitPrice === 0 ||
     !isFils(lineNet(l)) ||
     !(TAX_CODES as readonly string[]).includes(l.taxCode));
-  return bad ? "line" : null;
+  if (bad) return "line";
+  const vat = lineVatsOf(lines.map((l, k) => ({ ...l, id: `l${k}` })), date);
+  return vat.ok ? null : "vat";
 }
 
 export const linesOf = (id: string, lines: readonly LineInput[])

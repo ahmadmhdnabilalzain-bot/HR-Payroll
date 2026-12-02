@@ -1,5 +1,6 @@
 import {
   computeDocumentVat,
+  EngineError,
   isValidIsoDate,
   ledgerFils,
   requireParam,
@@ -28,21 +29,47 @@ export const lineNet = (l: Pick<DocLine, "qty" | "unitPrice">): Fils =>
 export const docNet = (lines: readonly DocLine[]): Fils =>
   lines.reduce((a, l) => a + lineNet(l), 0);
 
-/** Each line's VAT by id; empty when the date is not a date. */
-export function lineVats(lines: readonly DocLine[], date: string)
-  : Record<string, Fils> {
-  const out: Record<string, Fils> = {};
-  if (!isValidIsoDate(date)) return out;
-  const live = lines.filter((l) => isFils(lineNet(l)));
+/** The line fields the VAT engine needs. */
+export type VatInput = Pick<DocLine, "id" | "qty" | "unitPrice" | "taxCode">;
+
+export interface LineVats {
+  /** VAT per line id. Empty when `ok` is false. */
+  byLine: Record<string, Fils>;
+  /** False when the VAT cannot be worked out: the date is not a date,
+   * a net is not whole fils, or no rule pack covers the date. */
+  ok: boolean;
+}
+
+/**
+ * The engine's VAT for each line. A failure is reported as `ok: false`,
+ * never as a zero VAT: a missing rule must stop the document (see
+ * rules.ts `whyNotDoc`), not post it without its output VAT. Only the
+ * engine's own errors become `ok: false`; any other error is a bug and
+ * is thrown on.
+ */
+export function lineVatsOf(lines: readonly VatInput[], date: string)
+  : LineVats {
+  const fail: LineVats = { byLine: {}, ok: false };
+  if (!isValidIsoDate(date) || !lines.every((l) => isFils(lineNet(l)))) {
+    return fail;
+  }
   try {
-    const r = computeDocumentVat(live.map((l) => ({ id: l.id,
+    const r = computeDocumentVat(lines.map((l) => ({ id: l.id,
       net: ledgerFils(BigInt(lineNet(l))), treatment: TREATMENT[l.taxCode] })),
     vatRatesOn(date));
-    for (const x of r.lines) out[x.id] = Number(x.vat);
-  } catch {
-    return {};
+    const byLine: Record<string, Fils> = {};
+    for (const x of r.lines) byLine[x.id] = Number(x.vat);
+    return { byLine, ok: true };
+  } catch (e) {
+    if (e instanceof EngineError) return fail;
+    throw e;
   }
-  return out;
+}
+
+/** Each line's VAT by id; empty when the VAT cannot be worked out. */
+export function lineVats(lines: readonly DocLine[], date: string)
+  : Record<string, Fils> {
+  return lineVatsOf(lines, date).byLine;
 }
 
 export interface Totals {
@@ -51,13 +78,16 @@ export interface Totals {
   total: Fils;
   /** VAT per line id. */
   byLine: Record<string, Fils>;
+  /** False when the VAT could not be worked out: the screens say so and
+   * the document cannot be saved, sent or signed off. */
+  vatOk: boolean;
 }
 
 export function totalsOf(lines: readonly DocLine[], date: string): Totals {
-  const byLine = lineVats(lines, date);
+  const v = lineVatsOf(lines, date);
   const net = docNet(lines);
-  const vat = Object.values(byLine).reduce((a, n) => a + n, 0);
-  return { net, vat, total: net + vat, byLine };
+  const vat = Object.values(v.byLine).reduce((a, n) => a + n, 0);
+  return { net, vat, total: net + vat, byLine: v.byLine, vatOk: v.ok };
 }
 
 /** The rate the engine used, and where the rule pack says it is from. */

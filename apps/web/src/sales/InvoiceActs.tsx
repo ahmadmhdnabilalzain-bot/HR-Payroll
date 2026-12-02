@@ -35,9 +35,9 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
     toast.show(said, undo === undefined ? undefined : () => sal.act(undo));
   };
   const send = (): void => {
-    if (whyNotDoc(w, inv.customerId, inv.date, inv.lines) !== null) {
-      fail(say("doc.errLine")); return;
-    }
+    const why = whyNotDoc(w, inv.customerId, inv.date, inv.lines);
+    if (why !== null) { fail(say(why === "vat" ? "doc.errVat"
+      : "doc.errLine")); return; }
     if (fail(sal.lockWhy(inv.date))) return;
     if (dups.length > 0 && !reasonOk(reason)) {
       fail(say("inv.errDup")); return;
@@ -50,7 +50,11 @@ export function InvoiceActs(p: { sal: Sales; inv: InvoiceView }) {
     if (verdict === "decline" && !reasonOk(reason)) {
       fail(say("inv.errReason")); return;
     }
-    if (verdict === "sign-off" && fail(sal.lockWhy(inv.date))) return;
+    if (verdict === "sign-off") {
+      const why = whyNotDoc(w, inv.customerId, inv.date, inv.lines);
+      if (why === "vat") { fail(say("doc.errVat")); return; }
+      if (fail(sal.lockWhy(inv.date))) return;
+    }
     act({ type: "sal-inv-decide", id: inv.id, verdict, by: sal.me,
       on: sal.today, reason }, say(verdict === "sign-off" ? "inv.issued"
       : "inv.returned"), verdict === "sign-off" ? { type: "sal-inv-undo",
