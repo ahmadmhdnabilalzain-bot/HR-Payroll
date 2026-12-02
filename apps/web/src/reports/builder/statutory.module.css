@@ -1,16 +1,6 @@
-/* Statutory layouts page: ink, paper and grey only. */
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  padding: var(--space-5) var(--page-pad);
-}
-.head { display: grid; gap: var(--space-1); }
-.h1 { margin: 0; font-size: var(--text-xl); }
-.h2 { margin: 0; font-size: var(--text-lg); }
+/* Statutory layouts page (Visual v2): tokens only. Type 12/13/15/17 px. */
 .h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-md); }
-.lede, .line { margin: 0; color: var(--color-text-muted);
-  font-size: var(--text-sm); }
+.line { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
 .cols { display: grid; gap: var(--space-5);
   grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) {
@@ -21,15 +11,30 @@
 .pick { inline-size: 100%; min-block-size: 44px; text-align: start;
   padding: var(--space-2) var(--space-3); font: inherit;
   font-size: var(--text-sm); color: var(--color-text);
-  background: transparent; border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control); cursor: pointer; }
-.pick[aria-pressed="true"] { background: var(--color-surface-2);
-  border-color: var(--color-text); }
+/* The picked layout: the kit's accent tint and line, never a black fill. */
+.pick[aria-pressed="true"] { background: var(--color-accent-soft);
+  border-color: var(--color-accent-line); color: var(--color-accent-text);
+  font-weight: 600; }
+@media (hover: hover) {
+  .pick:not([aria-pressed="true"]):hover {
+    background: var(--color-surface-2);
+  }
+}
+.pick:focus-visible, .link:focus-visible, .select:focus-visible,
+.scroll:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
 .main { display: grid; gap: var(--space-3); min-inline-size: 0;
   align-content: start; }
 .field { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
 .select { min-block-size: 44px; font: inherit; font-size: var(--text-sm);
-  padding-inline: var(--space-3); max-inline-size: 280px; }
+  padding-inline: var(--space-3); max-inline-size: 280px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center;
   gap: var(--space-3); }
 .link { display: inline-flex; align-items: center; min-block-size: 44px;
@@ -46,7 +51,7 @@
 .cap { text-align: start; padding-block: var(--space-2);
   color: var(--color-text-muted); }
 .th, .thEnd, .td, .tdEnd, .tot { padding: var(--space-2) var(--space-3);
-  border-block-end: 1px solid var(--color-border); }
+  border-block-end: 1px solid var(--color-divider); }
 .th, .td { text-align: start; }
 .thEnd, .tdEnd, .tot { text-align: end; font-variant-numeric: tabular-nums; }
 .tot { font-weight: 600; border-block-start: 1px solid var(--color-text); }
@@ -55,8 +60,8 @@
 .sign { display: grid; gap: var(--space-4);
   grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .box { min-block-size: 88px; padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border); font-size: var(--text-sm);
-  color: var(--color-text-muted); }
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  font-size: var(--text-sm); color: var(--color-text-muted); }
 .note { margin: 0; font-size: var(--text-sm); color: var(--color-text); }
 
 .foot {

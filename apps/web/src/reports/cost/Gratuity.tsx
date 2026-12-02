@@ -32,7 +32,7 @@ export function GratuityProvisionScreen() {
                   <Money value={g.total} size="lg" />
                 </Explainable>
               )} />
-            <Card pad="md" className={s.notes}>
+            <Card pad="md" informational className={s.notes}>
               <p className={s.basis}>{g.basis}</p>
               {g.settlement.map((x) => (
                 <p key={x.employeeId} className={s.basis}>

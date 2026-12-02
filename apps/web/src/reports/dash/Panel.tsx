@@ -6,18 +6,21 @@ import type { IssueWords } from "./model";
 import s from "./dash.module.css";
 
 /**
- * A panel (Visual v2): a flat kit Card whose title row is a
- * SectionHeader, with the quiet note as its context line. With an
- * `href` the title is the link (the keyboard path) and a press
- * anywhere else on the panel (the note, a chart, the space between its
- * rows) opens the same page; rows and bars inside keep their own.
+ * A panel (Visual v2): a kit Card whose title row is a SectionHeader,
+ * with the quiet note as its context line. With an `href` the title is
+ * the link (the keyboard path) and a press anywhere else on the panel
+ * (the note, a chart, the space between its rows) opens the same page;
+ * rows and bars inside keep their own. Without an `href` the panel
+ * holds its own links (rows, bars), so it is a container, not a
+ * control.
  */
 export function Panel(p: { id: string; title: string; note?: string;
   children: ReactNode; wide?: boolean;
   /** The page behind the panel: the title opens it. */
   href?: string }) {
   return (
-    <Card as="section" variant="flat" pad="md" labelledBy={p.id}
+    <Card as="section" pad="md" labelledBy={p.id}
+      {...(p.href === undefined ? { container: true } : {})}
       className={p.wide === true ? `${s.panel} ${s.wide}` : s.panel}>
       <div className={s.panelBody} data-reveal-part=""
         onClick={rowClick(p.href)} data-href={p.href}>

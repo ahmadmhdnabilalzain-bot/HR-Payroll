@@ -5,16 +5,6 @@
   padding-block-start: var(--space-3);
 }
 
-.label {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-}
-
-.total {
-  font-size: var(--text-3xl);
-  font-weight: 500;
-}
-
 /* The notes card under the figure, on the page grid. */
 .notes {
   display: grid;
@@ -28,19 +18,5 @@
 }
 
 .muted {
-  color: var(--color-text-muted);
-}
-
-.dot {
-  display: inline-block;
-  inline-size: 8px;
-  block-size: 8px;
-  margin-inline-end: var(--space-2);
-  border-radius: 50%;
-  background: var(--color-text-faint);
-}
-
-.loading {
-  padding: var(--space-7) var(--page-pad);
   color: var(--color-text-muted);
 }

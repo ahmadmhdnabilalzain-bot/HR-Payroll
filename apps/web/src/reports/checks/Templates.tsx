@@ -107,8 +107,8 @@ export function TemplatesScreen() {
           const filter = filterOf(c.id, c.filter);
           const id = `tpl-${c.id}`;
           return (
-            <Card as="li" key={c.id} className={s.card}>
-              <h2>{c.title}</h2>
+            <Card as="li" key={c.id} container className={s.card}>
+              <SectionHeader level={2} title={c.title} />
               <p>{c.asks}</p>
               {c.filter !== "none" && (
                 <label className={tp.field} htmlFor={id}>
@@ -138,7 +138,7 @@ export function TemplatesScreen() {
         })}
       </ul>
       <div className={s.wrap}>
-        <Card>
+        <Card container>
         <SectionHeader level={2} title={t("swReports.tmMyViews")} />
         <div className={m.host} ref={viewsHost}>
         {views.length === 0 ? (
