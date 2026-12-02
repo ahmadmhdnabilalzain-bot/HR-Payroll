@@ -110,3 +110,12 @@ shared sheet and existing words (no new line).
 | Screen | Change | EN | AR | Status |
 | --- | --- | --- | --- | --- |
 | Bus-factor list, Decline sheet | title (new) | Decline this cross-training plan | رفض خطة التدريب المتبادل هذه | AR NEEDS NATIVE REVIEW |
+
+## Walkfix 18: a letter with an amount is not made while amounts are hidden
+Shown only on a tap of Download PDF, Print or the Print menu item for a letter
+that states an amount, while Hide amounts is on (or the IT seat). Nothing is
+made. No default-page line moves.
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Any letter PDF with an amount (salary certificate and other letters), download and print | refusal message (new) | Show amounts first, then download or print this letter. | أظهر المبالغ أولًا، ثم نزّل هذا الخطاب أو اطبعه. | AR NEEDS NATIVE REVIEW |

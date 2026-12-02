@@ -26,6 +26,7 @@ export const tpl: ArOf<typeof en> = {
   csv: "تنزيل CSV",
   pdf: "تنزيل PDF",
   pdfMaking: "جارٍ إعداد ملف PDF",
+  showAmountsFirst: "أظهر المبالغ أولًا، ثم نزّل هذا الخطاب أو اطبعه.",
   download: "تنزيل",
   downloadAs: "تنزيل بصيغة",
   downloadCsv: "CSV",

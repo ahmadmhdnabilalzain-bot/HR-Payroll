@@ -12,7 +12,7 @@ import { LETTER_KIND } from "./words";
  * The file is always in English: the writer draws Latin text only
  * (pdf/arabic.ts), and the sentences are English on the page too.
  */
-export function letterPdf(p: Papers, l: LetterRow): PdfDoc {
+export function letterPdf(p: Pick<Papers, "data">, l: LetterRow): PdfDoc {
   const lang = "en";
   const nameOf = (id: string): string =>
     p.data.people.person(id)?.name[lang] ?? id;

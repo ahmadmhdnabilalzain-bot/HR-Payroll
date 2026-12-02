@@ -24,6 +24,7 @@ export const tpl = {
   csv: "Download CSV",
   pdf: "Download PDF",
   pdfMaking: "Making the PDF",
+  showAmountsFirst: "Show amounts first, then download or print this letter.",
   download: "Download",
   downloadAs: "Download as",
   downloadCsv: "CSV (spreadsheet text)",
