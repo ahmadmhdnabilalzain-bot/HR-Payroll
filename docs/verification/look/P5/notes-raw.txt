@@ -1,0 +1,192 @@
+# verdicts (idx view verdict)
+000 d FINE
+000-003 p (sheet p000) FINE
+001 d FINE
+002 d FINE
+003 d FINE (empty state)
+004 d FINE
+005 d FINE
+006 d FINE
+007 d FINE (long page, dense)
+008 d FINE
+009 d FINE
+010 d FINE (empty state)
+011 d FINE
+012 d FINE
+013 d FINE
+014 d FINE
+015 d FINE
+016 d FINE
+017 d FINE
+018 d FINE
+019 d FINE
+020 d FINE
+021 d FINE
+022 d FINE
+023 d FINE (kanban scrolls inside its own box; last column clipped inside board)
+024 d FINE
+025 d FINE (long page)
+026 d FINE
+027 d FINE
+028 d FINE
+029 d FINE
+030 d FINE
+031 d FINE
+032 d FINE
+033 d FINE
+034 d FINE
+035 d MINOR: leaver-checklist actions are underlined text links ("Mark done: ...") not buttons; readable, consistent with other link actions
+036 d FINE (long)
+037 d FINE
+038 d FINE
+039 d FINE
+040 d FINE
+041 d FINE
+042 d FINE
+044 d FINE
+045 d FINE
+043 d MINOR: Documents list is unpaginated (336 rows, page 21,434px tall); Status column ends at ~x=995 leaving a wide blank gap before the Open buttons at the far right
+046 d FINE
+047 d FINE
+048 d FINE
+049 d FINE (feature-off notice)
+050 d FINE (feature-off notice)
+051 d FINE (feature-off notice)
+052 d FINE
+053 d FINE
+054 d FINE
+055 d FINE
+056 d FINE
+057 d FINE
+058 d FINE
+059 d FINE (feature-off notice)
+060 d FINE
+061 d FINE
+062 d FINE
+063 d FINE
+064 d FINE (feature-off notice)
+065 d FINE
+066 d FINE
+067 d FINE (feature-off)
+068 d FINE
+069 d FINE
+070 d FINE
+071 d FINE
+072 d FINE (dense text)
+073 d FINE
+074 d FINE (long page)
+075 d FINE
+076 d FINE (long)
+077 d FINE
+078 d FINE
+079 d FINE
+080 d FINE
+081 d FINE
+082 d FINE (long)
+083 d FINE
+084 d FINE (long)
+085 d FINE
+086 d FINE (feature-off)
+087 d FINE
+088 d FINE
+089 d FINE
+090 d FINE (feature-off)
+091 d FINE
+092 d FINE (long)
+093 d FINE
+094 d FINE
+095 d FINE
+096 d FINE
+097 d FINE
+098 d FINE (long table)
+099 d FINE
+100 d FINE
+101 d FINE
+102 d FINE
+103 d FINE
+104 d FINE
+105 d MINOR: the checkbox ("still repaying a loan") renders as a large solid black tick box, unlike the other checkboxes in the app
+106 d FINE (long)
+107 d FINE
+108 d FINE
+109 d FINE
+110 d MINOR: in the "From the request templates" grid, card heights are uneven within a row (Visa or embassy letter card is taller than Bank letter)
+111 d FINE
+112 d FINE
+113 d FINE
+114 d FINE
+115 d FINE
+116 d FINE (feature-off notice)
+117 d FINE
+118 d FINE
+119 d FINE
+120 d FINE
+121 d FINE
+122 d FINE
+123 d FINE (long)
+124 d FINE
+125 d MINOR: large solid tick checkboxes (same as 105)
+126 d FINE
+127 d FINE
+128 d FINE
+129 d FINE
+130 d FINE
+131 d FINE
+132 d FINE
+133 d FINE
+134 d FINE
+135 d FINE
+NOTE harness: many desktop shots show a "Skip to the page" pill and a blank band above the top bar (page scrolled by focus), not a product fault; to mention, not to grade
+136 d FINE
+137 d FINE
+138 d FINE
+139 d FINE
+140 d FINE
+141 d MAJOR: route #/pay-run/settlements/emp-001 shows "No such settlement / This settlement was not found" (dead deep link in the seat route list)
+142 d MAJOR: route #/pay-run/settlements/emp-003 shows the same "No such settlement" page
+143 d FINE
+144 d FINE
+145 d FINE
+146 d FINE
+147 d FINE
+148 d FINE (equipment badge to check)
+149 d FINE (equipment badge to check)
+150 d FINE (equipment badge to check)
+148 d MAJOR: equipment row badge "Old: N years. Ask for a replacement" overlaps the laptop name and is clipped at the card edge (verified crop on 150; same on 148/149)
+149 d MAJOR: same equipment badge overlap/clip (verified by crop)
+150 d MAJOR: same equipment badge overlap/clip (verified by crop)
+151 d FINE
+152 d FINE
+153 d FINE
+154 d FINE
+155 d FINE
+156 d FINE
+157 d FINE
+158 d FINE
+159 d FINE
+160 d FINE
+161 d FINE
+162 d FINE
+163 d FINE
+164 d FINE
+165 d FINE
+166 d FINE
+167 d MINOR: says "HR is handling: 27" but the page below is empty, no list or explanation
+168 d FINE
+169 d FINE
+170 d MINOR: "HR is handling: 27" with an empty page below (same as 167)
+171 d FINE
+172 d FINE
+173 d FINE
+174 d FINE
+175 d FINE
+176 d FINE
+177 d FINE
+178 d FINE
+179 d FINE
+180 d FINE
+181 d FINE
+182 d FINE
+183 d FINE
+184 d FINE
+185 d FINE
