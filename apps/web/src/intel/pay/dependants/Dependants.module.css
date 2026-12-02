@@ -1,0 +1,6 @@
+/* The register keeps its columns readable: the table gets a floor width
+   and scrolls inside its own box (ip.module.css .tableWrap) instead of
+   squeezing the renewal column into single letters. */
+.register {
+  min-inline-size: 36rem;
+}
