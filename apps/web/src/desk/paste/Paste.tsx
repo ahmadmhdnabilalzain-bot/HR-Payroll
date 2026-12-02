@@ -34,6 +34,9 @@ export function Paste(_p: { rest: string[] }) {
   const toast = useToast();
   const { lang, t } = useLocale();
   const [text, setText] = useState("");
+  /* The reason is the person's choice, never the words' guess: it starts
+   * unchosen and Send waits for it. */
+  const [reason, setReason] = useState("");
   const parsed = text.trim() === "" ? null : parseLeave(text, c.asOf);
   const v = parsed === null ? null
     : checkDraft(c.d, state, c.viewer.me, parsed);
@@ -45,11 +48,11 @@ export function Paste(_p: { rest: string[] }) {
   const send = (): void => {
     if (parsed === null || v === null || v.why !== null ||
       approver === null || parsed.start === null ||
-      parsed.end === null) return;
+      parsed.end === null || reason === "") return;
     const n = state.nextRequest;
     dispatch({ type: "request-leave", draft: { employeeId: c.viewer.me,
       leaveTypeId: parsed.type, startDate: parsed.start,
-      endDate: parsed.end, halves: v.halves, reasonKey: parsed.reasonKey,
+      endDate: parsed.end, halves: v.halves, reasonKey: reason,
       note: text.trim().slice(0, 240), requestedOn: c.asOf,
       checkerId: approver.id } });
     toast.show(t("timeoff.sent", { name: approver.name[lang] }),
@@ -100,9 +103,16 @@ export function Paste(_p: { rest: string[] }) {
             </table>
           </div>
           <Result v={v} lang={lang} t={t} />
+          <label className={s.field}>{t("fixPick.pasteReasonLabel")}
+            <select value={reason} onChange={(e) => setReason(e.target.value)}>
+              <option value="" disabled>{t("fixPick.pasteReason")}</option>
+              {c.d.people.reasons().map((x) => (
+                <option key={x.key} value={x.key}>{x.text[lang]}</option>))}
+            </select></label>
+          {reason === "" && <p role="status">{t("fixPick.pasteReason")}</p>}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={v.why !== null || c.viewer.readOnly}
+              disabled={v.why !== null || c.viewer.readOnly || reason === ""}
               onClick={send}>{t("swDesk.pasteSend")}</button>
             <a className={`${b.btn} ${b.secondary}`}
               href={hrefOf("me", "leave")}>{t("swDesk.pasteOpenForm")}</a>

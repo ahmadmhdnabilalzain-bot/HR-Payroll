@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -31,18 +31,21 @@ export function Resolve(p: { employeeId: string; date: string }) {
   const toast = useToast();
   const [mode, setMode] = useState<Mode>(null);
   const [until, setUntil] = useState(p.date);
-  const [kind, setKind] = useState<AbsenceKind>("annual");
+  /* Nothing is pre-chosen: the kind of an "other" record starts empty. */
+  const [kind, setKind] = useState<AbsenceKind | "">("");
   const [reason, setReason] = useState("");
   const name = data.people.person(p.employeeId)?.name.en ?? "";
   const female = data.people.person(p.employeeId)?.gender === "female";
   if (!mayRecord(state)) {
     return <p className={s.quiet}>{t("absence.hrDecides")}</p>;
   }
-  const pick = mode === "sick" ? "sick" : mode === "unauthorised"
-    ? "unauthorised" : kind;
+  /* A day count until a kind is chosen; save stays off until then. */
+  const pick: AbsenceKind = mode === "sick" ? "sick" : mode === "unauthorised"
+    ? "unauthorised" : kind === "" ? "annual" : kind;
   const days = spanDays(pick, p.date, until, state);
   const needReason = mode === "unauthorised" && reason.trim() === "";
-  const bad = mode === null || until < p.date || days < 1 || needReason;
+  const bad = mode === null || until < p.date || days < 1 || needReason ||
+    (mode === "other" && kind === "");
   const save = (): void => {
     if (bad) return;
     const draft = recordDraft(data, state, { employeeId: p.employeeId,
@@ -53,6 +56,7 @@ export function Resolve(p: { employeeId: string; date: string }) {
     toast.show(t(mode === "sick" ? "absence.savedSick"
       : "absence.saved", { name }));
     setMode(null);
+    setKind("");
     setReason("");
   };
   const me = personFor(data, state.role);
@@ -93,6 +97,7 @@ export function Resolve(p: { employeeId: string; date: string }) {
             <label className={s.field}>{t("absence.kind")}
               <select value={kind} onChange={(e) =>
                 setKind(e.target.value as AbsenceKind)}>
+                <option value="" disabled>{t("fixPick.absKind")}</option>
                 {OTHER.filter((k) => k !== "maternity" || female)
                   .map((k) => <option key={k} value={k}>
                     {KIND_WORD[k]}</option>)}

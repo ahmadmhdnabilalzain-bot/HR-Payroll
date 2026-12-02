@@ -16,22 +16,37 @@ export function AskForm(p: { employeeId: string }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const today = data.people.asOf;
-  const [date, setDate] = useState(today);
-  const [halves, setHalves] = useState(2);
+  /* Nothing is pre-chosen: the day and the length start empty. */
+  const [date, setDate] = useState("");
+  const [halves, setHalves] = useState(0);
   const [reason, setReason] = useState("");
   const [err, setErr] = useState("");
+  const [tried, setTried] = useState(false);
   const approverId = data.people.person(p.employeeId)?.approverId ?? "";
   const nameOf = (id: string): string => data.people.person(id)?.name.en
     ?? id;
-  const fits = date >= today && canTake(data, state, p.employeeId, date,
-    halves);
+  const { t } = useLocale();
+  const chosen = date !== "" && halves > 0;
+  const fits = chosen && date >= today && canTake(data, state,
+    p.employeeId, date, halves);
+  const unset = {
+    date: date === "" ? t("fixPick.compDate") : "",
+    halves: halves === 0 ? t("fixPick.compLength") : "",
+  };
+  const beside = (m: string): ReactNode => tried && m !== ""
+    ? <p role="alert" className={s.alert}>{m}</p> : null;
   const clash = state.compOff.requests.some((r) => r.employeeId ===
     p.employeeId && r.date === date && ["waiting", "signed"]
     .includes(stateOf(r)));
   return (
     <form className={s.form} aria-label={say("form.title")}
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        if (!chosen) {
+          setTried(true);
+          return;
+        }
         const bad = date < today ? "form.past" : clash ? "form.taken"
           : reason.trim().length < 3 ? "form.short"
             : !fits ? "form.noFit" : "";
@@ -42,23 +57,30 @@ export function AskForm(p: { employeeId: string }) {
           on: today });
         toast.show(say("toast.asked", { name: nameOf(approverId) }));
         setReason("");
+        setTried(false);
       }}>
       <label className={s.field}>{say("form.date")}
         <input type="date" value={date} min={today}
+          aria-invalid={tried && date === "" || undefined}
           onChange={(e) => setDate(e.target.value)} /></label>
+      {beside(unset.date)}
       <label className={s.field}>{say("form.length")}
-        <select value={halves}
+        <select value={halves === 0 ? "" : halves}
+          aria-invalid={tried && halves === 0 || undefined}
           onChange={(e) => setHalves(Number(e.target.value))}>
+          <option value="" disabled>{t("fixPick.compLength")}</option>
           <option value={2}>{say("form.full")}</option>
           <option value={1}>{say("form.half")}</option>
         </select></label>
+      {beside(unset.halves)}
       <label className={s.field}>{say("form.reason")}
         <input value={reason} maxLength={200}
           onChange={(e) => setReason(e.target.value)} /></label>
-      <p className={s.quiet}>{fits && !clash ? say("form.fits")
-        : say("form.noFit")}</p>
+      {chosen && <p className={s.quiet}>{fits && !clash ? say("form.fits")
+        : say("form.noFit")}</p>}
       {err !== "" && <p role="alert" className={s.alert}>{say(err)}</p>}
-      <button type="submit" className={`${b.btn} ${b.primary}`}>
+      <button type="submit" className={`${b.btn} ${b.primary}`}
+        aria-disabled={!chosen || undefined}>
         {say("act.send")}</button>
     </form>
   );

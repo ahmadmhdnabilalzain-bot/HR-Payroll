@@ -40,6 +40,37 @@ export const fixPick = {
   revPerson: "Choose a person",
   revBasic: "Write the new monthly salary",
   revEffective: "Choose the date it takes effect",
+  // ---- pay/variable/Bonus (bonus run scope) ----
+  bonScope: "Choose the scope",
+  // ---- pay/Loans (HR loan or advance) ----
+  loanPerson: "Choose a person",
+  loanKind: "Choose the kind",
+  loanAmount: "Write the amount",
+  loanMonths: "Write the months to repay",
+  loanFirst: "Choose the first deduction month",
+  // ---- leaveadv/Form (leave advance) ----
+  advPick: "Choose your leave or other dates",
+  advFrom: "Choose the first day",
+  advTo: "Choose the last day",
+  advAmount: "Write the amount",
+  advMonths: "Write the months to recover it over",
+  // ---- partleave/Form (part-day leave) ----
+  partDate: "Choose the day",
+  partKind: "Choose the part of the day",
+  partFrom: "Choose the start time",
+  partTo: "Choose the end time",
+  // ---- desk/paste (leave by pasted text) ----
+  pasteReason: "Choose a reason",
+  pasteReasonLabel: "Reason",
+  // ---- absence/Person, Justify, Resolve (absence records) ----
+  absKind: "Choose the kind of absence",
+  absFrom: "Choose the first day",
+  absUntil: "Choose the last day",
+  absReason: "Write the reason, since it is unauthorised",
+  absText: "Write the justification",
+  // ---- compoff/Forms (comp-off day request) ----
+  compDate: "Choose the day",
+  compLength: "Choose the length",
 } as const;
 
 declare module "../types" {

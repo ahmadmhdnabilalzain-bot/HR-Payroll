@@ -146,7 +146,7 @@ export function BonusRuns() {
 }
 
 /** FA: choose who is in the run; the figures come from the engine. */
-function NewBonus(p: { onClose(): void }) {
+export function NewBonus(p: { onClose(): void }) {
   const v = useVariableSource();
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
@@ -179,7 +179,8 @@ function NewBonus(p: { onClose(): void }) {
       onClose={p.onClose} onSubmit={submit}
       fields={[
         { key: "scope", label: plan.label, kind: "select", required: true,
-          initial: "all", help: t("swPay.bonScopeHelp"),
+          pick: t("fixPick.bonScope"), initial: "",
+          help: t("swPay.bonScopeHelp"),
           options: plan.scopes.map((x) => ({ value: x.id,
             label: x.label })) },
       ]} />

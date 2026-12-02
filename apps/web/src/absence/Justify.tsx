@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -26,12 +26,17 @@ export function Justify(p: { record: AbsenceRecord }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState<AbsenceKind>("sick");
+  /* Nothing is pre-chosen: the kind starts on its placeholder. */
+  const [kind, setKind] = useState<AbsenceKind | "">("");
   const [text, setText] = useState("");
+  const [tried, setTried] = useState(false);
   const r = p.record;
   if (r.kind !== "unauthorised" || r.voided) return null;
   const female = data.people.person(r.employeeId)?.gender === "female";
-  const days = spanDays(kind, r.startDate, r.endDate, state);
+  const days = kind === "" ? 0 : spanDays(kind, r.startDate, r.endDate,
+    state);
+  const kindOff = kind === "";
+  const textOff = text.trim() === "";
   return (
     <span className={s.resolve}>
       <RedFlag>{t("flags.wUnjustified")}</RedFlag>
@@ -40,28 +45,38 @@ export function Justify(p: { record: AbsenceRecord }) {
           onClick={() => setOpen(true)}>{t("absence.justifyTitle")}
         </button>)}
       {mayRecord(state) && open && (
-        <form className={s.form} onSubmit={(e) => {
+        <form className={s.form} noValidate onSubmit={(e) => {
           e.preventDefault();
-          if (text.trim() === "" || days < 1) return;
-          dispatch({ type: "absence-justify", id: r.id, kind, days,
-            proofNeeded: proofNeeded(kind, r.startDate, state),
+          if (textOff || kindOff || days < 1) {
+            setTried(true);
+            return;
+          }
+          const chosen = kind as AbsenceKind;
+          dispatch({ type: "absence-justify", id: r.id, kind: chosen, days,
+            proofNeeded: proofNeeded(chosen, r.startDate, state),
             justification: text, by: personFor(data, state.role),
             on: data.people.asOf });
           toast.show(t("absence.justifySaved"));
+          setTried(false);
           setOpen(false);
         }}>
           <p className={s.quiet}>{t("absence.justifyLede")}</p>
           <label className={s.field}>{t("absence.justifyKind")}
             <select value={kind} onChange={(e) =>
               setKind(e.target.value as AbsenceKind)}>
+              <option value="" disabled>{t("fixPick.absKind")}</option>
               {KINDS.filter((k) => k !== "maternity" || female)
                 .map((k) => <option key={k} value={k}>
                   {KIND_WORD[k]}</option>)}
             </select></label>
+          {tried && kindOff && <p className={s.quiet} role="alert">
+            {t("fixPick.absKind")}</p>}
           <label className={s.field}>{t("absence.justifyText")}
             <input value={text} required
               onChange={(e) => setText(e.target.value)} /></label>
-          <button type="submit" disabled={text.trim() === ""}
+          {tried && textOff && <p className={s.quiet} role="alert">
+            {t("fixPick.absText")}</p>}
+          <button type="submit" aria-disabled={kindOff || textOff || undefined}
             className={`${b.btn} ${b.primary}`}>
             {t("absence.justifySave")}</button>
         </form>)}

@@ -1,5 +1,6 @@
 import type { Fils, PartleaveKind } from "@payroll/engine";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Explainable } from "../components/explain";
 import { basicOfCompany } from "../desk/bonus/basic";
 import { useDemo } from "../demo/state";
@@ -27,16 +28,30 @@ export function PartForm() {
   const toast = useToast();
   const me = personFor(data, state.role);
   const set = partSettingOf(state);
-  const [date, setDate] = useState(data.people.asOf);
-  const [kind, setKind] = useState<PartleaveKind>("half-am");
-  const [from, setFrom] = useState("10:00");
-  const [to, setTo] = useState("12:00");
+  const { t } = useLocale();
+  /* Nothing is pre-chosen: the day, the part and (for hours) both times
+   * start empty, and Send waits until each one is picked. */
+  const [date, setDate] = useState("");
+  const [kind, setKind] = useState<PartleaveKind | "">("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [type, setType] = useState<PartLeaveType>("annual");
   const [reason, setReason] = useState("");
+  const [tried, setTried] = useState(false);
   const kinds: PartleaveKind[] = set.hoursAllowed
     ? ["half-am", "half-pm", "hours"] : ["half-am", "half-pm"];
-  const k = kinds.includes(kind) ? kind : "half-am";
-  const draft = { employeeId: me, date, kind: k,
+  const kindPicked = kind !== "" && kinds.includes(kind);
+  const k = kindPicked ? kind : "half-am";
+  const unset = {
+    date: date === "" ? t("fixPick.partDate") : "",
+    kind: kindPicked ? "" : t("fixPick.partKind"),
+    from: k === "hours" && from === "" ? t("fixPick.partFrom") : "",
+    to: k === "hours" && to === "" ? t("fixPick.partTo") : "",
+  };
+  const chosen = Object.values(unset).every((m) => m === "");
+  const beside = (m: string): ReactNode => tried && m !== ""
+    ? <p className={s.refuse} role="alert">{m}</p> : null;
+  const draft = { employeeId: me, date: date || data.people.asOf, kind: k,
     from: k === "hours" ? toMin(from) : null,
     to: k === "hours" ? toMin(to) : null, leaveType: type };
   const c = checkDraft(data, state, draft);
@@ -52,7 +67,10 @@ export function PartForm() {
     <form className={s.form} data-testid="partleave-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!c.ok) return;
+        if (!chosen || !c.ok) {
+          setTried(true);
+          return;
+        }
         dispatch({ type: "pl-raise", employeeId: me, date, kind: k,
           from: draft.from, to: draft.to, leaveType: type, reason,
           ctx: c.ctx, by: me, on: data.people.asOf });
@@ -61,24 +79,30 @@ export function PartForm() {
       }}>
       <h2 className={s.panelTitle}>{say("form.title")}</h2>
       <label>{say("form.date")}
-        <input type="date" value={date} min={data.people.asOf} required
+        <input type="date" value={date} min={data.people.asOf}
+          placeholder={t("fixPick.partDate")}
           onChange={(e) => setDate(e.target.value)} /></label>
+      {beside(unset.date)}
       <fieldset className={s.form}>
         <legend><strong>{say("form.kind")}</strong></legend>
         {kinds.map((x) => (
           <label key={x} className={s.choice} data-on={k === x}>
             <span><input type="radio" name="pl-kind" value={x}
-              checked={k === x} onChange={() => setKind(x)} />{" "}
+              checked={kindPicked && k === x}
+              onChange={() => setKind(x)} />{" "}
             {say(`kind.${x}`)}</span>
           </label>))}
       </fieldset>
+      {beside(unset.kind)}
       {k === "hours" && (<>
         <label>{say("form.from")}
           <input type="time" value={from}
             onChange={(e) => setFrom(e.target.value)} /></label>
+        {beside(unset.from)}
         <label>{say("form.to")}
           <input type="time" value={to}
-            onChange={(e) => setTo(e.target.value)} /></label></>)}
+            onChange={(e) => setTo(e.target.value)} /></label>
+        {beside(unset.to)}</>)}
       <label>{say("form.type")}
         <select value={type} onChange={(e) =>
           setType(e.target.value as PartLeaveType)}>
@@ -88,7 +112,7 @@ export function PartForm() {
       <label>{say("form.reason")}
         <textarea rows={2} value={reason} maxLength={200}
           onChange={(e) => setReason(e.target.value)} /></label>
-      {c.minutes > 0 && (
+      {chosen && c.minutes > 0 && (
         <div className={s.note} data-testid="partleave-preview">
           <Explainable explanation={daysExplain(say, name, row,
             fx.milliDays)}>
@@ -113,12 +137,13 @@ export function PartForm() {
                 <Money value={pay} size="sm" tween={false} />
               </Explainable></p>)}
         </div>)}
-      {!c.ok && c.reason !== null && (
+      {chosen && !c.ok && c.reason !== null && (
         <p className={s.refuse} role="status">
           {say(`refuse.${c.reason}`, { min: timeText(say,
             set.minMinutes) })}</p>)}
       <button type="submit" className={`${b.btn} ${b.primary}`}
-        disabled={!c.ok}>{say("form.send")}</button>
+        aria-disabled={!chosen || !c.ok || undefined}>{say("form.send")}
+      </button>
     </form>
   );
 }

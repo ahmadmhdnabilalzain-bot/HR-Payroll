@@ -40,6 +40,37 @@ export const fixPick: ArOf<typeof en> = {
   revPerson: "اختر شخصًا",
   revBasic: "اكتب الراتب الشهري الجديد",
   revEffective: "اختر تاريخ السريان",
+  // ---- pay/variable/Bonus (bonus run scope) ----
+  bonScope: "اختر النطاق",
+  // ---- pay/Loans (HR loan or advance) ----
+  loanPerson: "اختر شخصًا",
+  loanKind: "اختر النوع",
+  loanAmount: "اكتب المبلغ",
+  loanMonths: "اكتب عدد أشهر السداد",
+  loanFirst: "اختر شهر أول خصم",
+  // ---- leaveadv/Form (leave advance) ----
+  advPick: "اختر إجازتك أو تواريخ أخرى",
+  advFrom: "اختر أول يوم",
+  advTo: "اختر آخر يوم",
+  advAmount: "اكتب المبلغ",
+  advMonths: "اكتب عدد الأشهر لاسترداده",
+  // ---- partleave/Form (part-day leave) ----
+  partDate: "اختر اليوم",
+  partKind: "اختر جزء اليوم",
+  partFrom: "اختر وقت البداية",
+  partTo: "اختر وقت النهاية",
+  // ---- desk/paste (leave by pasted text) ----
+  pasteReason: "اختر السبب",
+  pasteReasonLabel: "السبب",
+  // ---- absence/Person, Justify, Resolve (absence records) ----
+  absKind: "اختر نوع الغياب",
+  absFrom: "اختر أول يوم",
+  absUntil: "اختر آخر يوم",
+  absReason: "اكتب السبب، لأن الغياب غير مبرر",
+  absText: "اكتب التبرير",
+  // ---- compoff/Forms (comp-off day request) ----
+  compDate: "اختر اليوم",
+  compLength: "اختر المدة",
 };
 
 declare module "../types" {

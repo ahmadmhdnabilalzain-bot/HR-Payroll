@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { leaveIds, personFor } from "../demo/time-off";
@@ -58,45 +58,66 @@ function RecordForm(p: { employeeId: string }) {
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const today = data.people.asOf;
-  const [kind, setKind] = useState<AbsenceKind>("sick");
-  const [from, setFrom] = useState(today);
-  const [to, setTo] = useState(today);
+  /* Nothing is pre-chosen: the kind and both dates start empty. */
+  const [kind, setKind] = useState<AbsenceKind | "">("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [reason, setReason] = useState("");
+  const [tried, setTried] = useState(false);
   const female = data.people.person(p.employeeId)?.gender === "female";
-  const days = spanDays(kind, from, to, state);
-  const bad = days < 1 || (kind === "unauthorised" && reason.trim() === "");
+  const chosen = kind !== "" && from !== "" && to !== "";
+  const days = chosen ? spanDays(kind, from, to, state) : 0;
+  const unset = {
+    kind: kind === "" ? t("fixPick.absKind") : "",
+    from: from === "" ? t("fixPick.absFrom") : "",
+    to: to === "" ? t("fixPick.absUntil") : "",
+    reason: kind === "unauthorised" && reason.trim() === ""
+      ? t("fixPick.absReason") : "",
+  };
+  const bad = !chosen || days < 1 || unset.reason !== "";
+  const beside = (m: string): ReactNode => tried && m !== ""
+    ? <p className={s.quiet} role="alert">{m}</p> : null;
   return (
-    <form className={s.form} onSubmit={(e) => {
+    <form className={s.form} noValidate onSubmit={(e) => {
       e.preventDefault();
-      if (bad) return;
+      if (bad) {
+        setTried(true);
+        return;
+      }
       dispatch({ type: "absence-record", draft: recordDraft(data, state,
-        { employeeId: p.employeeId, kind, startDate: from, endDate: to,
+        { employeeId: p.employeeId, kind: kind as AbsenceKind,
+          startDate: from, endDate: to,
           reason, fromNoShow: false }) });
       toast.show(t("absence.saved", { name:
         data.people.person(p.employeeId)?.name.en ?? "" }));
       setReason("");
+      setTried(false);
     }}>
       <label className={s.field}>{t("absence.kind")}
         <select value={kind} onChange={(e) =>
           setKind(e.target.value as AbsenceKind)}>
+          <option value="" disabled>{t("fixPick.absKind")}</option>
           {KINDS.filter((k) => k !== "maternity" || female).map((k) => (
             <option key={k} value={k}>{KIND_WORD[k]}</option>))}
         </select></label>
+      {beside(unset.kind)}
       <label className={s.field}>{t("absence.from")}
         <input type="date" value={from} onChange={(e) => {
           setFrom(e.target.value);
-          if (to < e.target.value) setTo(e.target.value);
+          if (to !== "" && to < e.target.value) setTo(e.target.value);
         }} /></label>
+      {beside(unset.from)}
       <label className={s.field}>{t("absence.until")}
         <input type="date" value={to} min={from}
           onChange={(e) => setTo(e.target.value)} /></label>
+      {beside(unset.to)}
       <label className={s.field}>{t("absence.reason")}
         <input value={reason} required={kind === "unauthorised"}
           onChange={(e) => setReason(e.target.value)} /></label>
+      {beside(unset.reason)}
       <p className={s.quiet} role="status">
         {t("absence.daysTaken", { count: days })}</p>
-      <button type="submit" disabled={bad}
+      <button type="submit" aria-disabled={bad || undefined}
         className={`${b.btn} ${b.primary}`}>
         {t("absence.saveRecord")}</button>
     </form>

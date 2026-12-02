@@ -19,7 +19,10 @@ import {
 import type { Other } from "./useOther";
 import s from "./otherpay.module.css";
 
-const FIRST: OtherInput = { type: "bonus", payee: "", amount: 0,
+/* Nothing is pre-chosen: the type starts on the placeholder, which the
+ * model's type check reports as "bad-type" until one is picked. */
+const UNCHOSEN = "" as OtherType;
+const FIRST: OtherInput = { type: UNCHOSEN, payee: "", amount: 0,
   note: "", runMonth: null, line: null, rect: null };
 
 /**
@@ -88,6 +91,7 @@ export function OtherForm(p: { o: Other; id: string }) {
         <label className={s.field}>{say("form.type")}
           <select value={f.type} onChange={(e) => set({
             type: e.target.value as OtherType, rect: null, line: null })}>
+            <option value="" disabled>{say("form.choose")}</option>
             {OTHER_TYPES.map((t) => (
               <option key={t} value={t}>{say(`type.${t}`)}</option>))}
           </select></label>
