@@ -81,14 +81,18 @@ export function DayrulesSettings() {
             </div>
             <strong>{t("set.breakRule")}</strong>
             {DAYRULES_BREAK_RULES.map((k) => (
-              <label key={k} className={s.choice}
-                data-on={p.breakRule === k}>
-                <span><input type="radio" name="dr-break-rule" value={k}
-                  checked={p.breakRule === k} disabled={!may}
-                  onChange={() => set("breakRule", k)} />{" "}
-                <strong>{t(BR[k][0])}</strong></span>
-                <span className={s.muted}>{t(BR[k][1])}</span>
-              </label>))}
+              <Card key={k} pad="sm" container
+                variant={p.breakRule === k ? "tinted" : "flat"}
+                tone={p.breakRule === k ? "accent" : undefined}>
+                <label className={s.choice}
+                  data-on={p.breakRule === k}>
+                  <span><input type="radio" name="dr-break-rule" value={k}
+                    checked={p.breakRule === k} disabled={!may}
+                    onChange={() => set("breakRule", k)} />{" "}
+                  <strong>{t(BR[k][0])}</strong></span>
+                  <span className={s.muted}>{t(BR[k][1])}</span>
+                </label>
+              </Card>))}
           </fieldset>
         </Card>
         <Card pad="md" className={s.group}>
@@ -111,21 +115,25 @@ export function DayrulesSettings() {
             <legend><strong>{t("set.ot")}</strong></legend>
             <p className={s.muted}>{t("set.otHelp")}</p>
             {DAYRULES_DAY_TYPES.map((k) => (
-              <div key={k} className={s.choice} data-on={p.windows[k].on}>
-                <label><input type="checkbox" checked={p.windows[k].on}
-                  disabled={!may} id={`dr-win-${k}`}
-                  onChange={(e) => win(k, { on: e.target.checked })} />{" "}
-                <strong>{t(`set.win.${k}`)}</strong>{" "}
-                <span className={s.muted}>{t("set.winOn")}</span></label>
-                <div className={s.fields}>
-                  <TimeField id={`dr-from-${k}`} label={t("set.winFrom")}
-                    value={p.windows[k].from} disabled={!may}
-                    onChange={(v) => win(k, { from: v ?? 0 })} />
-                  <TimeField id={`dr-to-${k}`} label={t("set.winTo")}
-                    value={p.windows[k].to} disabled={!may}
-                    onChange={(v) => win(k, { to: v ?? 0 })} />
+              <Card key={k} pad="sm" container
+                variant={p.windows[k].on ? "tinted" : "flat"}
+                tone={p.windows[k].on ? "accent" : undefined}>
+                <div className={s.choice} data-on={p.windows[k].on}>
+                  <label><input type="checkbox" checked={p.windows[k].on}
+                    disabled={!may} id={`dr-win-${k}`}
+                    onChange={(e) => win(k, { on: e.target.checked })} />{" "}
+                  <strong>{t(`set.win.${k}`)}</strong>{" "}
+                  <span className={s.muted}>{t("set.winOn")}</span></label>
+                  <div className={s.fields}>
+                    <TimeField id={`dr-from-${k}`} label={t("set.winFrom")}
+                      value={p.windows[k].from} disabled={!may}
+                      onChange={(v) => win(k, { from: v ?? 0 })} />
+                    <TimeField id={`dr-to-${k}`} label={t("set.winTo")}
+                      value={p.windows[k].to} disabled={!may}
+                      onChange={(v) => win(k, { to: v ?? 0 })} />
+                  </div>
                 </div>
-              </div>))}
+              </Card>))}
           </fieldset>
         </Card>
         <Card pad="md" className={s.group}>

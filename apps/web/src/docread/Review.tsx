@@ -237,9 +237,9 @@ function Body(p: { r: Reading; focus: FieldKey | null;
             : f)} focus={p.focus} canSee={canSee}
           onPick={(k) => p.setFocus(k)} />
         ) : (
-          <div className={s.pane}>
+          <Card pad="sm" informational className={s.pane}>
             <p className={s.muted}>
-              {t("swRecon.revNoPage")}</p></div>
+              {t("swRecon.revNoPage")}</p></Card>
         )}
         <div className={s.side}>
           <Card as="section" labelledBy="rev-details" pad="md" container>
