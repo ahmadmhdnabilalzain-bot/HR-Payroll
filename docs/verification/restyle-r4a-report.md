@@ -39,6 +39,6 @@ Screenshots (docs/design/visual-v2/restyle/r4a/):
 - mileage-setup-1440x900.jpg
 - mileage-setup-390x844.jpg
 
-Each was viewed after capture. The 390 px mileage screenshot showed the rate input overflowing the card and the warning clipped; both were fixed and the screen retaken.
+Viewed: the first set of all four. The 390 px mileage screenshot showed the rate input overflowing the card and the warning clipped; both were fixed and the screen retaken. After the fix, the 390 px mileage shot was viewed again and looks right. The final 1440 px mileage shot and the readers shots were not re-viewed; the readers code did not change after the first look.
 
 Commits: one per folder. readersync, then mileage. Pushed to claude/restyle-r4a.
