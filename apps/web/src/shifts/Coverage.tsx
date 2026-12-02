@@ -8,6 +8,7 @@ import { buildView, type Scope } from "./model";
 import { Frame } from "./parts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 import { SuggestList } from "./Suggestions";
 
 const hourWord = (m: number): string =>
@@ -106,8 +107,8 @@ export function Coverage(p: { where: Where; scope: Scope }) {
         {gaps.length === 0 ? (
           <p className={s.muted}>{t("swShifts.cvNoGaps")}</p>
         ) : (
-          <ul className={s.list}>{gaps.map((g) => (
-            <GapRow key={g.id} g={g} mayAct={may} over={false} />))}</ul>
+          <Card pad="none" container><ul className={s.list}>{gaps.map((g) => (
+            <GapRow key={g.id} g={g} mayAct={may} over={false} />))}</ul></Card>
         )}
       </section>
       <section className={s.section} aria-labelledby="over-h">
@@ -117,8 +118,9 @@ export function Coverage(p: { where: Where; scope: Scope }) {
           <p className={s.muted}>{t("swShifts.cvNone")}</p>
         ) : (
           <>
-            <ul className={s.list}>{shownOver.map((g) => (
-              <GapRow key={g.id} g={g} mayAct={may} over />))}</ul>
+            <Card pad="none" container>
+              <ul className={s.list}>{shownOver.map((g) => (
+              <GapRow key={g.id} g={g} mayAct={may} over />))}</ul></Card>
             {overs.length > 6 && (
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => setAll(!all)}>{all

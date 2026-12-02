@@ -16,6 +16,7 @@ import { RotationPlan } from "./RotationPlan";
 import { RotationTemplates } from "./RotationTemplates";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 const label = (d: DemoData, t: T, id: string | null): string => id === null
   ? t("swShifts.ptOff") : d.shifts.shifts.find((x) => x.id === id)?.label
@@ -34,7 +35,7 @@ function Library() {
   return (
     <section className={s.section} aria-labelledby="lib-h">
       <h2 className={s.h2} id="lib-h">{t("swShifts.ptLibHead")}</h2>
-      <ul className={s.list}>
+      <Card pad="none" container><ul className={s.list}>
         {d.shifts.patterns.map((x) => (
           <li key={x.id} className={s.item}>
             <div className={s.itemHead}><strong>{x.name}</strong>
@@ -55,7 +56,7 @@ function Library() {
             </table></div>
           </li>
         ))}
-      </ul>
+      </ul></Card>
     </section>
   );
 }
@@ -118,7 +119,7 @@ function Assign(p: { where: Where }) {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={go}>{t("swShifts.ptAssignBtn")}</button>
       </div>
-      <ul className={s.list}>
+      <Card pad="none" container><ul className={s.list}>
         {v.assignments.map((a) => (
           <li key={a.id} className={s.item}>
             <div className={s.itemHead}>
@@ -135,7 +136,7 @@ function Assign(p: { where: Where }) {
             </div>
           </li>
         ))}
-      </ul>
+      </ul></Card>
     </section>
   );
 }

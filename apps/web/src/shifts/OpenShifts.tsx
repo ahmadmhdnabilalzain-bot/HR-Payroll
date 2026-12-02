@@ -29,6 +29,7 @@ import { ChangeAsk, ChangeList } from "./ChangeUi";
 import { Frame } from "./parts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 const nameOf = (d: DemoData, id: string): string => d.shifts.people.find(
   (x) => x.id === id)?.name ?? id;
@@ -228,17 +229,19 @@ export function OpenShifts(p: { where: Where; scope: Scope }) {
       <section className={s.section} aria-labelledby="os-h">
         <h2 className={s.h2} id="os-h">{t("swShifts.osOpenHead")}</h2>
         {opens.length === 0 ? <p className={s.muted}>{t(
-          "swShifts.osNoneBranch")}</p> : <ul className={s.list}>
+          "swShifts.osNoneBranch")}</p> : <Card pad="none" container>
+            <ul className={s.list}>
           {opens.map((o) => <OpenCard key={o.id} o={o} scope={sc} />)}
-        </ul>}
+        </ul></Card>}
         {sc.canPlan(p.where.branchId) && <NewOpen where={p.where} />}
       </section>
       <section className={s.section} aria-labelledby="sw-h">
         <h2 className={s.h2} id="sw-h">{t("swShifts.osSwapsHead")}</h2>
         {swaps.length === 0 ? <p className={s.muted}>{t(
           "swShifts.osNoSwaps")}</p>
-          : <ul className={s.list}>{swaps.map((w) => (
-            <SwapCard key={w.id} w={w} scope={sc} />))}</ul>}
+          : <Card pad="none" container>
+            <ul className={s.list}>{swaps.map((w) => (
+            <SwapCard key={w.id} w={w} scope={sc} />))}</ul></Card>}
       </section>
       <section className={s.section} aria-labelledby="chg-h">
         <h2 className={s.h2} id="chg-h">{t("rot.chgTitle")}</h2>

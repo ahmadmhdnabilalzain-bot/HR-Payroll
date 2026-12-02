@@ -20,6 +20,7 @@ import {
 import { buildView, scopeOf, type ChangeView, type Scope } from "./model";
 import { doer, Ids } from "./ops";
 import s from "./shifts.module.css";
+import { Card } from "../ui/kit";
 
 const nameOf = (names: readonly Person[], id: string): string =>
   names.find((x) => x.id === id)?.name ?? id;
@@ -178,6 +179,7 @@ export function ChangeList(p: { branchId: string }) {
   const here = v.changes.filter((c) => d.shifts.people.find((x) =>
     x.id === c.employeeId)?.branchId === p.branchId);
   return here.length === 0 ? <p className={s.muted}>{t("rot.chgNone")}</p>
-    : <ul className={s.list}>{here.map((c) => <ChangeCard key={c.id}
-      c={c} scope={scope} />)}</ul>;
+    : <Card pad="none" container>
+      <ul className={s.list}>{here.map((c) => <ChangeCard key={c.id}
+      c={c} scope={scope} />)}</ul></Card>;
 }
