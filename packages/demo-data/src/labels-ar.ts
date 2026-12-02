@@ -87,4 +87,9 @@ export const DEMO_LABELS_AR: Record<DemoLabelKey, string> = {
   "issue.payrollCheck": "فحص الرواتب",
   "meeting.standup": "وقفة الفريق الأسبوعية",
   "meeting.oneOne": "لقاء فردي: Arjun و Jose",
+  "shift.hqDay": "يوم المكتب الرئيسي",
+  "shift.branchDay": "يوم الفرع",
+  "shift.itWindow": "نافذة ترقية تقنية المعلومات",
+  "shift.late": "متأخر",
+  "shift.night": "ليلي",
 };

@@ -1,3 +1,4 @@
+import { demoLabel } from "@payroll/demo-data";
 import { workedMinutes } from "@payroll/time-client/clock";
 import { hhmmOf, minuteOf } from "../demo/clock-state";
 import { useDemo } from "../demo/state";
@@ -59,7 +60,7 @@ function DemoControls() {
 /** The clock: today's state, the next action, the day so far, undo. */
 export function ClockCard() {
   const { data, state } = useDemo();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const c = useClockActions();
   const v = c.view;
   const now = minuteOf(state.clockNow);
@@ -90,7 +91,8 @@ export function ClockCard() {
         : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
       <p className={s.muted}>
         {sh === null || !sh.working ? t("swMisc.clockNoShift")
-          : t("swMisc.clockShiftToday", { label: sh.label,
+          : t("swMisc.clockShiftToday", { label: sh.labelKey === undefined
+            ? sh.label : demoLabel(sh.labelKey, lang),
             hours: sh.hours })}
         {v.inMinute !== null && ` ${t("swMisc.clockInAt", {
           time: hhmmOf(v.inMinute) })}`}

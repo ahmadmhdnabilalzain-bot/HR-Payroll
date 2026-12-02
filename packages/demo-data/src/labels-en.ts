@@ -81,6 +81,11 @@ export const DEMO_LABELS_EN = {
   "issue.payrollCheck": "Payroll check",
   "meeting.standup": "Weekly team stand-up",
   "meeting.oneOne": "One-to-one: Arjun and Jose",
+  "shift.hqDay": "Head office day",
+  "shift.branchDay": "Branch day",
+  "shift.itWindow": "IT upgrade window",
+  "shift.late": "Late",
+  "shift.night": "Night",
 } as const;
 
 export type DemoLabelKey = keyof typeof DEMO_LABELS_EN;

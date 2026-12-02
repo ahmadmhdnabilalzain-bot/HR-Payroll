@@ -29,6 +29,7 @@ import { NIGHT_OVERTIME, OVERTIME, payslipInput } from "./pay-inputs";
 import { payslipWithoutPension } from "./pension";
 import type { AttendanceDay, DemoCompany, DemoEmployee } from "./types";
 import { hqWord, placeShort } from "./workforce";
+import type { DemoLabelKey } from "./labels-en";
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24)
   .padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -38,20 +39,24 @@ const nameOf = (c: DemoCompany, id: string) =>
   c.employees.find((e) => e.id === id)?.fullName ?? id;
 
 export interface ShiftTemplate { id: string; label: string;
+  /** Demo label key of the label, when the shift has a fixed one. */
+  labelKey?: DemoLabelKey;
   slot: ShiftSlot; display: { hours: string; break: string } }
 
 const shift = (id: string, label: string, start: number, end: number,
-  breakMinutes: number): ShiftTemplate => ({ id, label,
+  breakMinutes: number, labelKey?: DemoLabelKey): ShiftTemplate => ({ id,
+  label, ...(labelKey === undefined ? {} : { labelKey }),
   slot: { start, end, breakMinutes }, display: { hours:
     `${hhmm(start)} to ${hhmm(end)}`, break: duration(breakMinutes) } });
 
 /** Shift templates of the fictional bank (sample hours). */
 export function shifts(): ShiftTemplate[] {
-  return [shift("sh-hq", `${hqWord()} day`, 480, 1020, 60),
-    shift("sh-branch", "Branch day", 480, 1020, 60),
-    shift("sh-it-night", "IT upgrade window", 1320, 1440, 0),
-    shift("sh-late", "Late", 660, 1200, 60),
-    shift("sh-night", "Night", 1320, 1800, 30)];
+  return [shift("sh-hq", `${hqWord()} day`, 480, 1020, 60, "shift.hqDay"),
+    shift("sh-branch", "Branch day", 480, 1020, 60, "shift.branchDay"),
+    shift("sh-it-night", "IT upgrade window", 1320, 1440, 0,
+      "shift.itWindow"),
+    shift("sh-late", "Late", 660, 1200, 60, "shift.late"),
+    shift("sh-night", "Night", 1320, 1800, 30, "shift.night")];
 }
 
 /** The first Monday of the staff schedules: the demo's own week. */

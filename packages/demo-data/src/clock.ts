@@ -15,6 +15,7 @@ import {
 } from "@payroll/engine";
 import { AS_OF, isWorkingDay, PAY_CALENDAR } from "./calendar";
 import { LATE_GRACE_MINUTES, shiftOn } from "./time";
+import type { DemoLabelKey } from "./labels-en";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { placeShort } from "./workforce";
 
@@ -130,6 +131,8 @@ export const startsNotIn = (e: DemoEmployee): boolean =>
   e.cases.includes("overtime");
 
 export interface ClockShift { shiftId: string; label: string;
+  /** The demo label key of the shift's label, when it has one. */
+  labelKey?: DemoLabelKey;
   start: number; end: number; breakMinutes: number; working: boolean;
   hours: string }
 
@@ -142,7 +145,9 @@ export function clockShift(c: DemoCompany, employeeId: string,
   const e = c.employees.find((x) => x.id === employeeId);
   if (e === undefined) return null;
   const s = shiftOn(e, date);
-  return { shiftId: s.id, label: s.label, start: s.slot.start,
+  return { shiftId: s.id, label: s.label,
+    ...(s.labelKey === undefined ? {} : { labelKey: s.labelKey }),
+    start: s.slot.start,
     end: s.slot.end, breakMinutes: s.slot.breakMinutes,
     working: isWorkingDay(date), hours: s.display.hours };
 }
