@@ -84,17 +84,18 @@ export const SEED_INVOICES: readonly Invoice[] = [
 /** The seeded void: INV-0004 was credited in full (CN-0001). */
 export const SEED_VOIDS: Readonly<Record<string, VoidInfo>> = {
   "inv-s4": { reason: "Billed twice for the same consulting days.",
-    by: CHECKER, on: "2026-09-22", date: "2026-09-22",
-    creditNo: "CN-0001" },
+    by: MAKER, on: "2026-09-22", date: "2026-09-22", creditNo: "CN-0001",
+    state: "done", decidedBy: CHECKER, decidedOn: "2026-09-22",
+    decideReason: "" },
 };
 
 export const SEED_RECEIPTS: readonly Receipt[] = [
   { id: "rcpt-s1", ref: "RC-0001", date: "2026-09-05", method: "transfer",
     reference: "ALM-55021", allocs: [{ invoiceId: "inv-s1",
-      amount: 1_312_500 }], by: MAKER, on: "2026-09-05" },
+      amount: 1_312_500 }], by: MAKER, on: "2026-09-05", reversal: null },
   { id: "rcpt-s2", ref: "RC-0002", date: "2026-09-28", method: "cheque",
     reference: "CHQ-004417", allocs: [{ invoiceId: "inv-s3",
-      amount: 1_000_000 }], by: MAKER, on: "2026-09-28" },
+      amount: 1_000_000 }], by: MAKER, on: "2026-09-28", reversal: null },
 ];
 
 export const SEED_STATEMENT: readonly StatementLine[] = [

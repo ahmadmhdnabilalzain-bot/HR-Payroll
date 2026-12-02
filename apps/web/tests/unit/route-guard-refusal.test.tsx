@@ -60,15 +60,15 @@ describe("the IT seat is refused by URL on the bank channel", () => {
     });
   }
 
-  it("shows the bank channel's own 'Not available' page, with no pay",
+  it("shows the standard seat refusal on the bank channel, with no pay",
     () => {
       const Refusal = refusalOf("bankchan");
       expect(Refusal).toBeDefined();
       const { container } = render(<LocaleProvider>
         {Refusal !== undefined && <Refusal rest={["supplier", "batch-s2"]} />}
       </LocaleProvider>);
-      expect(screen.getByRole("heading", { level: 1, name: "Not available" }))
-        .toBeTruthy();
+      expect(screen.getByRole("heading", { level: 1,
+        name: /^This page is (for HR|outside your view)$/ })).toBeTruthy();
       expect(findMoney(container.textContent ?? "")).toEqual([]);
       expect(container.textContent ?? "").not.toContain("PB-0002");
     });
