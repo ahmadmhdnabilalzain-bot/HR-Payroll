@@ -254,10 +254,10 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             <option key={d.id} value={d.id}>{d.label[lang]}</option>))}
         </select>
       </label>
-      <div className={s.segments} role="group"
+      <div className={[b.seg, s.segments].join(" ")} role="group"
         aria-label={w("demoFormat")}>
         {(["csv", "json"] as const).map((f) => (
-          <button key={f} type="button" className={s.segment}
+          <button key={f} type="button" className={b.segItem}
             aria-pressed={fmt === f} onClick={() => setFmt(f)}>
             {f === "csv" ? w("demoCsv") : w("demoJson")}</button>))}
       </div>

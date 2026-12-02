@@ -23,7 +23,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: inherit;
   font: inherit;
 }

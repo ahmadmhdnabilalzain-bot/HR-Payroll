@@ -11,7 +11,7 @@
 .pick { inline-size: 100%; min-block-size: 44px; text-align: start;
   padding: var(--space-2) var(--space-3); font: inherit;
   font-size: var(--text-sm); color: var(--color-text);
-  background: var(--color-surface);
+  background: transparent;
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control); cursor: pointer; }
 /* The picked layout: the kit's accent tint and line, never a black fill. */
@@ -34,7 +34,7 @@
 .select { min-block-size: 44px; font: inherit; font-size: var(--text-sm);
   padding-inline: var(--space-3); max-inline-size: 280px;
   border: 1px solid var(--color-border); border-radius: var(--radius-control);
-  background: var(--color-surface); color: var(--color-text); }
+  background: transparent; color: var(--color-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center;
   gap: var(--space-3); }
 .link { display: inline-flex; align-items: center; min-block-size: 44px;
@@ -44,7 +44,7 @@
   cursor: pointer; }
 .scroll { overflow: auto; max-block-size: 60vh; }
 .table thead th { position: sticky; inset-block-start: 0;
-  background: var(--color-surface); }
+  background: var(--color-surface-secondary); }
 .side { align-self: start; }
 .table { inline-size: 100%; border-collapse: collapse;
   font-size: var(--text-sm); }

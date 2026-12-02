@@ -38,43 +38,12 @@
   border: 0;
 }
 
-/* Sub-tabs: the kit's segmented look (a track, a raised pressed one). */
+/* Sub-tabs sit in the kit's segmented control (b.seg, b.segItem). */
 .pills {
-  display: flex;
-  flex-wrap: wrap;
   justify-self: start;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
+  --ctl-h: 50px;
 }
 
-.pill {
-  min-block-size: 44px;
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: var(--text-md);
-  cursor: pointer;
-}
-
-.pill[aria-pressed="true"] {
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 600;
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-@media (hover: hover) {
-  .pill:not([aria-pressed="true"]):hover {
-    color: var(--color-text);
-  }
-}
-
-.pill:focus-visible,
 .small:focus-visible,
 .field:focus-visible,
 .scroll:focus-visible {
@@ -120,10 +89,6 @@
   min-inline-size: 44px;
   min-block-size: 44px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
   font-size: var(--text-sm);
   cursor: pointer;
 }
@@ -152,7 +117,7 @@
   padding: 0 var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font-size: var(--text-md);
 }
@@ -190,7 +155,7 @@
 .table thead th {
   position: sticky;
   inset-block-start: 0;
-  background: var(--color-surface);
+  background: var(--color-surface-secondary);
 }
 
 .table {
