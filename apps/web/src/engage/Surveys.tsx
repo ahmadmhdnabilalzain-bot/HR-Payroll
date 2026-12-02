@@ -1,7 +1,8 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { RowChevron, RowLink } from "../ui/RowLink";
+import { Card } from "../ui/kit";
+import { RowChevron } from "../ui/RowLink";
 import { canBuild, canReadResults } from "./access";
 import { audienceText } from "./people";
 import { NotAvailable, Page, Pill } from "./parts";
@@ -26,7 +27,7 @@ export function Surveys() {
         <ul className={s.list} aria-label={say("sv.title")}>
           {rows.map((r) => (
             <li key={r.def.id}>
-              <RowLink href={surveyHref(r.def.id)} className={s.card}>
+              <Card href={surveyHref(r.def.id)} pad="md" className={s.card}>
                 <span className={s.cardHead}>
                   <span className={s.cardTitle}>{r.def.title}</span>
                   <Pill strong={r.phase === "open"}>
@@ -44,7 +45,7 @@ export function Surveys() {
                       total: r.invited })}
                   <RowChevron />
                 </span>
-              </RowLink>
+              </Card>
             </li>))}
         </ul>)}
       <p className={s.basis}>{say("sv.basis")}</p>

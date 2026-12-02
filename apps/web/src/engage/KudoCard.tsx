@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { canSee } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { canModerate } from "./access";
 import { Pill, Problems } from "./parts";
@@ -41,40 +42,42 @@ export function KudoCard(p: { k: Kudo }) {
   return (
     // The post opens the thanked person's page when the viewer may see
     // it; otherwise it is a read-only post.
-    <LinkItem className={`${s.kudo} ${hid === undefined ? "" : s.kudoHidden}`}
-      data-kudo={p.k.id} data-static={open ? undefined : ""}
+    <LinkItem data-kudo={p.k.id} data-static={open ? undefined : ""}
       href={open ? hrefOf("people", p.k.to) : undefined}>
-      <div className={s.cardHead}>
-        <span>{who(p.k.from)} {say("kd.thanked")} {who(p.k.to)}</span>
-        <Pill>{say(`cat.${p.k.category}`)}</Pill>
-      </div>
-      <p className={s.kudoMsg}>{p.k.message}</p>
-      <p className={s.meta}>{formatDate(p.k.on, lang)}</p>
-      {xtraOn("points") && <ReportPost kudoId={p.k.id} />}
-      {hid !== undefined && <p className={s.meta} role="status">
-        {say("kd.hidden", { reason: hid.reason })}</p>}
-      {canModerate(viewer) && (hid !== undefined ? (
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => e.act({ type: "engage-unhide", id: p.k.id },
-              "toast.restored")}>{say("kd.restore")}</button>
-        </div>) : asking ? (
-        <div className={s.form}>
-          <label className={s.field}><span>{say("kd.reason")}</span>
-            <input className={s.input} value={reason}
-              onChange={(x) => setReason(x.target.value)} /></label>
-          <Problems list={bad} />
+      <Card container pad="md" className={s.kudo}
+        variant={hid === undefined ? "elevated" : "flat"}>
+        <div className={s.cardHead}>
+          <span>{who(p.k.from)} {say("kd.thanked")} {who(p.k.to)}</span>
+          <Pill>{say(`cat.${p.k.category}`)}</Pill>
+        </div>
+        <p className={s.kudoMsg}>{p.k.message}</p>
+        <p className={s.meta}>{formatDate(p.k.on, lang)}</p>
+        {xtraOn("points") && <ReportPost kudoId={p.k.id} />}
+        {hid !== undefined && <p className={s.meta} role="status">
+          {say("kd.hidden", { reason: hid.reason })}</p>}
+        {canModerate(viewer) && (hid !== undefined ? (
           <div className={s.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={hide}>{say("kd.hideYes")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => setAsking(false)}>{say("sv.cancel")}</button>
-          </div>
-        </div>) : (
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setAsking(true)}>{say("kd.hide")}</button>
-        </div>))}
+              onClick={() => e.act({ type: "engage-unhide", id: p.k.id },
+                "toast.restored")}>{say("kd.restore")}</button>
+          </div>) : asking ? (
+          <div className={s.form}>
+            <label className={s.field}><span>{say("kd.reason")}</span>
+              <input className={s.input} value={reason}
+                onChange={(x) => setReason(x.target.value)} /></label>
+            <Problems list={bad} />
+            <div className={s.actions}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={hide}>{say("kd.hideYes")}</button>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => setAsking(false)}>{say("sv.cancel")}</button>
+            </div>
+          </div>) : (
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setAsking(true)}>{say("kd.hide")}</button>
+          </div>))}
+      </Card>
     </LinkItem>
   );
 }

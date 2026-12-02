@@ -1,4 +1,5 @@
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { QUESTION_KINDS, type Question, type QuestionKind } from "./types";
 import type { Say } from "./words";
 import s from "./engage.module.css";
@@ -14,7 +15,7 @@ export function QuestionEditor(p: { n: number; q: Question; last: boolean;
   const { q, say, n } = p;
   const choice = q.kind === "single" || q.kind === "multi";
   return (
-    <li className={s.card}>
+    <Card as="li" pad="md" container className={s.card}>
       <div className={s.row}>
         <label className={s.field}>
           <span>{say("bd.kind", { n })}</span>
@@ -47,6 +48,6 @@ export function QuestionEditor(p: { n: number; q: Question; last: boolean;
         <button type="button" className={`${b.btn} ${b.danger}`}
           onClick={p.onRemove}>{say("bd.remove", { n })}</button>
       </div>
-    </li>
+    </Card>
   );
 }

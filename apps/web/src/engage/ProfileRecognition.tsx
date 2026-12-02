@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { Card } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { useEngage } from "./useEngage";
 import { quietKudos } from "../ux/people/model";
@@ -24,12 +25,12 @@ export function RecognitionSection(p: { personId: string }) {
       {mine.length === 0 ? <Empty compact title={say("pf.none")} /> : (
         <ul className={s.list} aria-label={say("pf.title")}>
           {mine.slice(0, SHOWN).map((k) => (
-            <li key={k.id} className={s.kudo} data-static="">
+            <Card as="li" key={k.id} pad="md" informational className={s.kudo}>
               <p className={s.kudoMsg}>{k.message}</p>
               <p className={s.meta}>{say("pf.from", { name: nameOf(k.from),
                 cat: say(`cat.${k.category}`),
                 date: formatDate(k.on, lang) })}</p>
-            </li>))}
+            </Card>))}
         </ul>)}
       <p><a href={hrefOf("engage", "wall")}>{say("pf.wall")}</a></p>
     </section>

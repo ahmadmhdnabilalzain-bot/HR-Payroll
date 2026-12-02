@@ -1,8 +1,8 @@
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import b from "../../ui/button.module.css";
-import { StatusChip } from "../../ui/kit";
-import { RowChevron, RowLink } from "../../ui/RowLink";
+import { Card, StatusChip } from "../../ui/kit";
+import { RowChevron } from "../../ui/RowLink";
 import { Page } from "../parts";
 import s from "../engage.module.css";
 import { pollPhase } from "./model";
@@ -50,7 +50,8 @@ function Row(p: { x: PollsCtx; poll: Poll }) {
     inAudience(x.d, poll, x.me);
   return (
     <li>
-      <RowLink href={hrefOf("engage", "poll", poll.id)} className={s.card}>
+      <Card href={hrefOf("engage", "poll", poll.id)} pad="md"
+        className={s.card}>
         <span className={s.cardHead}>
           <span className={s.cardTitle}>{poll.question}</span>
           <StatusChip tone={phase === "open" ? "attention" : "neutral"}>
@@ -70,7 +71,7 @@ function Row(p: { x: PollsCtx; poll: Poll }) {
             : voteNow ? ` · ${say("pl.voteNow")}` : ""}
           <RowChevron />
         </span>
-      </RowLink>
+      </Card>
     </li>
   );
 }
