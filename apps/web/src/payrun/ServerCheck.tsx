@@ -11,6 +11,7 @@ import { Avatar } from "../ui/Avatar";
 import { Money } from "../ui/Money";
 import { compareRuns, serverRun, type Parity } from "./serverResult";
 import s from "./ServerCheck.module.css";
+import { Card } from "../ui/kit";
 
 const WORDS = { en: enWords, ar: arWords } as const;
 
@@ -64,37 +65,39 @@ function Check() {
     <aside className={s.check} data-testid="server-check"
       data-agrees={parity.agrees ? "yes" : "no"}
       aria-label={w.label}>
-      <span className={s.label}>{w.label}</span>
-      <span className={s.line}>
-        {parity.agrees
-          ? <>{w.matches} <Money value={server.net} size="sm" /></>
-          : <>{w.differs} <Money value={abs(parity.netDelta)}
-            size="sm" /></>}
-      </span>
-      <span>{w.checked.replace("{count}", String(parity.checked))}</span>
-      <ExplainLink explanation={explanation}>
-        {w.explainLink}
-      </ExplainLink>
-      {parity.deltas.length > 0 && (
-        <>
-          <span>{w.someDiffer.replace("{count}",
-            String(parity.deltas.length))}</span>
-          <ul className={s.list} aria-label={w.deltaTitle}>
-            {parity.deltas.map((x) => (
-              <li key={x.id} className={s.row}>
-                <span className={s.person}>
-                  <Avatar id={x.id} name={x.name} size={32} />
-                  {x.name}
-                </span>
-                <span>{w.deltaScreen} <Money value={x.web} size="sm" />
-                </span>
-                <span>{w.deltaServer} {x.server === null ? w.missing
-                  : <Money value={x.server} size="sm" />}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <Card pad="none" container className={s.check}>
+        <span className={s.label}>{w.label}</span>
+        <span className={s.line}>
+          {parity.agrees
+            ? <>{w.matches} <Money value={server.net} size="sm" /></>
+            : <>{w.differs} <Money value={abs(parity.netDelta)}
+              size="sm" /></>}
+        </span>
+        <span>{w.checked.replace("{count}", String(parity.checked))}</span>
+        <ExplainLink explanation={explanation}>
+          {w.explainLink}
+        </ExplainLink>
+        {parity.deltas.length > 0 && (
+          <>
+            <span>{w.someDiffer.replace("{count}",
+              String(parity.deltas.length))}</span>
+            <ul className={s.list} aria-label={w.deltaTitle}>
+              {parity.deltas.map((x) => (
+                <li key={x.id} className={s.row}>
+                  <span className={s.person}>
+                    <Avatar id={x.id} name={x.name} size={32} />
+                    {x.name}
+                  </span>
+                  <span>{w.deltaScreen} <Money value={x.web} size="sm" />
+                  </span>
+                  <span>{w.deltaServer} {x.server === null ? w.missing
+                    : <Money value={x.server} size="sm" />}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Card>
     </aside>
   );
 }

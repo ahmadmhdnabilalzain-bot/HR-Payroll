@@ -59,31 +59,33 @@ export function PayStep() {
       {/* The file as an object: what it is, the amount at display
           size, where it goes, and its state. Download is the row's
           one primary action above. */}
-      <div className={s.fileCard} data-ready={ready}>
-        <span className={s.fileGlyph} aria-hidden="true">
-          <Icon name="file" size={28} />
-          {fileFormat() !== "" && (
-            <span className={s.fileExt}>{fileFormat()}</span>)}
-        </span>
-        <div className={s.fileCardText}>
-          <p className={s.fileLabel}>{t("payrun.fileLabel")}</p>
-          <p className={s.fileFigure}>
-            <Money value={f.total} size="hero" tween={false} />
-          </p>
-          <p className={s.fileMeta}>
-            {t("payrun.fileMeta", { count: f.people, bank: f.bank,
-              date: formatDate(f.dated, lang) })}
-          </p>
-          <p className={s.status} data-tone={ready ? "ok" : "warn"}
-            role="status">
-            <span className={s.pip} aria-hidden="true" />
-            {!ready ? t("payrun.draft")
-              : got !== null ? t("payrun.downloaded", { bank: f.bank,
-                time: formatTime(demoClockIso(got, f.dated, f.time),
-                  lang) })
-                : readyText(t, f.bank)}
-          </p>
-        </div>
+      <div className={s.fileCardWrap} data-ready={ready}>
+        <Card pad="none" container className={s.fileCard}>
+          <span className={s.fileGlyph} aria-hidden="true">
+            <Icon name="file" size={28} />
+            {fileFormat() !== "" && (
+              <span className={s.fileExt}>{fileFormat()}</span>)}
+          </span>
+          <div className={s.fileCardText}>
+            <p className={s.fileLabel}>{t("payrun.fileLabel")}</p>
+            <p className={s.fileFigure}>
+              <Money value={f.total} size="hero" tween={false} />
+            </p>
+            <p className={s.fileMeta}>
+              {t("payrun.fileMeta", { count: f.people, bank: f.bank,
+                date: formatDate(f.dated, lang) })}
+            </p>
+            <p className={s.status} data-tone={ready ? "ok" : "warn"}
+              role="status">
+              <span className={s.pip} aria-hidden="true" />
+              {!ready ? t("payrun.draft")
+                : got !== null ? t("payrun.downloaded", { bank: f.bank,
+                  time: formatTime(demoClockIso(got, f.dated, f.time),
+                    lang) })
+                  : readyText(t, f.bank)}
+            </p>
+          </div>
+        </Card>
       </div>
       {ready && amountsHidden(state) && (
         <p id="file-why" className={s.fileMeta}>{t("tpl.hiddenCsv")}</p>)}
