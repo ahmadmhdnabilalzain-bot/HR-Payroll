@@ -44,7 +44,31 @@ function groupOf(e: { id: string } | undefined): Group {
  * content reaches an entry's index button and back. Hidden under 760 px,
  * where the bottom bar takes over (PhoneTabs).
  */
+/**
+ * The query under which Rail.module.css hides the rail. The company line
+ * sits in the rail only, so it is left out of the page where the rail is
+ * hidden: a hidden copy would still be the first match for the company's
+ * name in the page's text.
+ */
+const RAIL_HIDDEN = "(max-width: 760px), (pointer: coarse) and "
+  + "(max-height: 500px)";
+
+/** True while the rail is hidden (a phone, or a short touch screen). */
+function useRailHidden(): boolean {
+  const [hidden, setHidden] = useState(() => typeof matchMedia !== "function"
+    ? false : matchMedia(RAIL_HIDDEN).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return undefined;
+    const mq = matchMedia(RAIL_HIDDEN);
+    const on = (): void => setHidden(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return hidden;
+}
+
 export function Rail(p: { route: Route }) {
+  const railHidden = useRailHidden();
   const { t, lang } = useLocale();
   const { data, state } = useDemo();
   const nav = useNavPrefs();
@@ -129,7 +153,7 @@ export function Rail(p: { route: Route }) {
         </ul>
       </nav>
       <div className={s.foot}>
-        {nav.folded === false && (
+        {nav.folded === false && !railHidden && (
           <div className={s.company} data-company="">
             <span className={s.mono} aria-hidden="true">
               {data.companyName[lang].charAt(0)}
