@@ -6,6 +6,7 @@ import { accountOf } from "../ledger/accounts";
 import { useSay as useLedgerSay, whyWord } from "../ledger/words";
 import s from "../intel/workforce/intel.module.css";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import {
@@ -66,7 +67,8 @@ export function PensionJournal() {
   const reason = reasonOf(why, period, say, lsay);
   return (
     <section aria-labelledby="pj-h" data-pension-journal="">
-      <h3 id="pj-h" className={s.cardTitle}>{say("jr.title")}</h3>
+      <Card container pad="md">
+      <SectionHeader level={3} id="pj-h" title={say("jr.title")} />
       <p className={s.muted}>{say("jr.lede")}</p>
       {plan !== null && (
         <div className={s.tableWrap}><table className={s.table}>
@@ -95,9 +97,12 @@ export function PensionJournal() {
           </tbody>
         </table></div>)}
       {status !== null && (
-        <p className={s.muted} role="status" data-journal-status={status}>
-          {say(status === "waiting" ? "jr.waiting"
-            : status === "signed" ? "jr.signed" : "jr.declined")}
+        <p role="status" data-journal-status={status}>
+          <StatusChip tone={status === "waiting" ? "attention"
+            : status === "signed" ? "positive" : "critical"}>
+            {say(status === "waiting" ? "jr.waiting"
+              : status === "signed" ? "jr.signed" : "jr.declined")}
+          </StatusChip>
         </p>)}
       {mayPrepare ? (
         <button type="button" className={`${b.btn} ${b.primary}`}
@@ -106,6 +111,7 @@ export function PensionJournal() {
       ) : <p className={s.muted}>{say("jr.onlyHr")}</p>}
       {reason !== null && <p className={s.muted} data-why={why}>
         {reason}</p>}
+      </Card>
     </section>
   );
 }

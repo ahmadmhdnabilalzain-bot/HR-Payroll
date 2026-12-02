@@ -1,7 +1,8 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { Empty, PageHead } from "../ui/templates";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
@@ -73,6 +74,8 @@ export function CataloguePage() {
   const { lang } = useLocale();
   const w = useBenWords();
   const today = data.people.asOf;
+  const formId = useId();
+  const listId = useId();
   const [editId, setEditId] = useState<string | null>(null);
   const [round, setRound] = useState(0);
   const ro = state.readOnly;
@@ -84,57 +87,65 @@ export function CataloguePage() {
   return (
     <div>
       <PageHead title={w("catTitle")} lede={w("catLede")} />
-      <h2 className={s.heading}>{w(edit === null ? "addTitle"
-        : "editTitle")}</h2>
-      <ItemForm key={`${editId ?? "new"}-${round}`} edit={edit}
-        today={today} disabled={ro}
-        onSave={(input) => {
-          if (edit === null) {
-            dispatch({ type: "ben-item-add", item: input,
-              by: state.role, on: today });
-          } else {
-            dispatch({ type: "ben-item-edit", id: edit.id, item: input,
-              by: state.role, on: today });
-          }
-          done();
-        }}
-        onCancel={done} />
-      <h2 className={s.heading}>{w("catTitle")}</h2>
-      {state.benItems.length === 0 ? <Empty title={w("noItems")} /> : (
-        <ul className={s.list}>
-          {state.benItems.map((i) => {
-            const open = i.endsOn === null || i.endsOn >= today;
-            return (
-              <li key={i.id} className={s.row}>
-                <span>
-                  <strong>{lang === "ar" ? i.nameAr : i.name}</strong>
-                  <br />
-                  <span className={s.meta}>
-                    {w(TYPE_KEY[i.type])} · {w(FREQ_KEY[i.frequency])} · {w(
-                      "grades", { min: i.minGrade, max: i.maxGrade })} · {w(
-                      "range", { start: i.startsOn, end: i.endsOn ?? w(
-                        "endOpen") })} · {w(open ? "st_open" : "st_ended")}
-                  </span>
-                </span>
-                <span className={s.actions}>
-                  {i.costFils === 0 ? <span className={s.meta}>
-                    {w("noValue")}</span> : (
-                    <Money value={filsOf(i.costFils)} size="md" />
-                  )}
-                  <Button variant="secondary" disabled={ro}
-                    onClick={() => setEditId(i.id)}>{w("edit")}</Button>
-                  {open && (
-                    <Button variant="quiet" disabled={ro}
-                      onClick={() => dispatch({ type: "ben-item-end",
-                        id: i.id, name: i.name, by: state.role, on: today })}>
-                      {w("end")}</Button>
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <Card as="section" labelledBy={formId} container pad="md">
+        <SectionHeader id={formId} level={2}
+          title={w(edit === null ? "addTitle" : "editTitle")} />
+        <ItemForm key={`${editId ?? "new"}-${round}`} edit={edit}
+          today={today} disabled={ro}
+          onSave={(input) => {
+            if (edit === null) {
+              dispatch({ type: "ben-item-add", item: input,
+                by: state.role, on: today });
+            } else {
+              dispatch({ type: "ben-item-edit", id: edit.id, item: input,
+                by: state.role, on: today });
+            }
+            done();
+          }}
+          onCancel={done} />
+      </Card>
+      <Card as="section" labelledBy={listId} container pad="md">
+        <SectionHeader id={listId} level={2} title={w("catTitle")} />
+        {state.benItems.length === 0 ? <Empty compact title={w("noItems")} />
+          : (
+            <ul className={s.list}>
+              {state.benItems.map((i) => {
+                const open = i.endsOn === null || i.endsOn >= today;
+                return (
+                  <li key={i.id} className={s.row}>
+                    <span className={s.rowText}>
+                      <strong>{lang === "ar" ? i.nameAr : i.name}</strong>
+                      <span className={s.meta}>
+                        {w(TYPE_KEY[i.type])} · {w(FREQ_KEY[i.frequency])} · {w(
+                          "grades", { min: i.minGrade, max: i.maxGrade })} · {w(
+                          "range", { start: i.startsOn, end: i.endsOn ?? w(
+                            "endOpen") })}
+                      </span>
+                      <StatusChip tone={open ? "positive" : "neutral"}>
+                        {w(open ? "st_open" : "st_ended")}
+                      </StatusChip>
+                    </span>
+                    <span className={s.rowActions}>
+                      {i.costFils === 0 ? <span className={s.meta}>
+                        {w("noValue")}</span> : (
+                        <Money value={filsOf(i.costFils)} size="md" />
+                      )}
+                      <Button variant="secondary" disabled={ro}
+                        onClick={() => setEditId(i.id)}>{w("edit")}</Button>
+                      {open && (
+                        <Button variant="quiet" disabled={ro}
+                          onClick={() => dispatch({ type: "ben-item-end",
+                            id: i.id, name: i.name, by: state.role,
+                            on: today })}>
+                          {w("end")}</Button>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+      </Card>
       <p className={s.meta}>{w("demoNote")}</p>
     </div>
   );

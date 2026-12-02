@@ -8,6 +8,7 @@ import { useEmirati } from "../emirati/useEmirati";
 import s from "../intel/workforce/intel.module.css";
 import { dayText } from "../people/words";
 import { useDemo } from "../demo/state";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK, useMaskText } from "../ui/mask";
 import { gccExplain } from "./explain";
@@ -31,7 +32,8 @@ function Outcome(p: { o: GccOutcome; lang: Lang; say: Say;
   const o = p.o;
   const mask = useMaskText();
   if (o.status === "computed") {
-    return <><td>{p.say("st.computed")}</td>
+    return <><td><StatusChip tone="positive" quiet>
+      {p.say("st.computed")}</StatusChip></td>
       <td className={s.num}><Explainable explanation={gccExplain(
         "employee", o, p.who, p.say)}><Money value={o.result.employee}
         size="sm" tween={false} /></Explainable></td>
@@ -40,7 +42,8 @@ function Outcome(p: { o: GccOutcome; lang: Lang; say: Say;
         size="sm" tween={false} /></Explainable></td></>;
   }
   return <><td data-not-computed="">
-    <strong>{p.say("st.notComputed")}</strong>
+    <StatusChip tone="attention" quiet>{p.say("st.notComputed")}
+    </StatusChip>
     {o.status === "not-computed" && <span className={s.muted}>
       {" "}{mask(o.reason[p.lang])}</span>}</td>
   <td className={s.num}>-</td><td className={s.num}>-</td></>;
@@ -82,7 +85,8 @@ function Example(p: { on: boolean; say: Say; lang: Lang }) {
   const who = { id: "example", name: p.say("gcc.exSubject") };
   return (
     <div data-gcc-example="">
-      <h4 className={s.cardTitle}>{p.say("gcc.exTitle")}</h4>
+     <Card variant="flat" container pad="md">
+      <SectionHeader level={3} title={p.say("gcc.exTitle")} />
       <p className={s.muted}>{p.say("gcc.exLede")}</p>
       {!p.on && <p className={s.warn} role="note" data-gcc-off="">
         {p.say("gcc.off")}</p>}
@@ -113,6 +117,7 @@ function Example(p: { on: boolean; say: Say; lang: Lang }) {
       {out.status === "computed" && <p className={s.muted}>
         {p.say("gcc.due", { date: dayText(out.result.dueBy, p.lang) })}
       </p>}</div>}
+     </Card>
     </div>);
 }
 
@@ -127,8 +132,9 @@ function Stays(p: { say: Say; lang: Lang }) {
     }
   }
   return (
-    <div data-gcc-stays="">
-      <h4 className={s.cardTitle}>{p.say("gcc.stays")}</h4>
+    <Card variant="flat" informational pad="md">
+     <div data-gcc-stays="">
+      <SectionHeader level={3} title={p.say("gcc.stays")} />
       <p className={s.muted}>{p.say("gcc.staysLede")}</p>
       <ul className={s.list}>
         {HOME_COUNTRIES.map((c) => {
@@ -143,12 +149,13 @@ function Stays(p: { say: Say; lang: Lang }) {
                 : p.say("gcc.staysOk")}</span></li>;
         })}
       </ul>
-      <h4 className={s.cardTitle}>{p.say("gcc.sources")}</h4>
+      <SectionHeader level={3} title={p.say("gcc.sources")} />
       <ul className={s.list}>
         {[...sources].map(([url, note]) => <li key={url}
           className={s.item}><span>{mask(note)}</span></li>)}
       </ul>
-    </div>);
+     </div>
+    </Card>);
 }
 
 export function GccRecords() {
@@ -163,7 +170,8 @@ export function GccRecords() {
   const derived = new Map(e.recs.map((r) => [r.id, r.gccCountry]));
   return (
     <section aria-labelledby="gcc-rec-h" data-gcc-records="">
-      <h3 id="gcc-rec-h" className={s.cardTitle}>{say("gcc.title")}</h3>
+      <Card container pad="md">
+      <SectionHeader level={3} id="gcc-rec-h" title={say("gcc.title")} />
       <p className={s.muted}>{say("gcc.lede")}</p>
       {!on && <p className={s.warn} role="note" data-gcc-off="">
         {say("gcc.off")}</p>}
@@ -209,6 +217,7 @@ export function GccRecords() {
         </table></div>}
       <Example on={on} say={say} lang={e.lang} />
       {on && <Stays say={say} lang={e.lang} />}
+      </Card>
     </section>
   );
 }
