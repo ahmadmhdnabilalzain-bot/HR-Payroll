@@ -105,6 +105,7 @@ export function ElementPage(p: { o: El; id: string }) {
       {r.ended !== null && <p className={s.muted}>
         {o.say("form.endedNote")}</p>}
       <SectionHeader level={2} title={o.say("page.history")} />
+      <Card variant="flat" pad="none" informational>
       <ul className={s.rows}>
         <li className={s.muted}>{o.say("page.created", {
           name: o.who(r.created.by), date: o.day(r.created.on) })}</li>
@@ -116,6 +117,7 @@ export function ElementPage(p: { o: El; id: string }) {
             month: o.month(r.ended.month), name: o.who(r.ended.by),
             date: o.day(r.ended.on) })}</li>)}
       </ul>
+      </Card>
     </Page>
   );
 }

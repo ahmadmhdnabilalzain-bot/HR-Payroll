@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { settingOf } from "./model";
 import type { El } from "./useEl";
@@ -18,7 +19,8 @@ export function Switch(p: { o: El; which: "useInNextRun" | "showContrib";
   const on = now[p.which];
   const last = o.state.payElements.settings.at(-1);
   return (
-    <section className={s.card} aria-label={o.say(p.label)}>
+    <Card variant="flat" as="section" pad="md" container
+      ariaLabel={o.say(p.label)}>
       <div className={s.switchRow}>
         <strong>{o.say(p.label)}</strong>
         {o.canEdit ? (
@@ -35,6 +37,6 @@ export function Switch(p: { o: El; which: "useInNextRun" | "showContrib";
       <p className={s.muted}>{last === undefined ? o.say("set.never")
         : o.say("set.version", { n: last.version, name: o.who(last.by),
           date: o.day(last.on) })}</p>
-    </section>
+    </Card>
   );
 }

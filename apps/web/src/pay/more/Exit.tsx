@@ -14,6 +14,7 @@ import { SettleDocPanel } from "../../exitdocs/Panel";
 import { DifcPanel } from "../../settle-difc/Lines";
 import { useDifc } from "../../settle-difc/use";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { FilterList, RecordTabs } from "../../ui/templates";
 import { usePay } from "../load";
@@ -74,31 +75,33 @@ function Flags(p: { flow: Flow }) {
   const open = l === undefined ? [] : itemsNow(l.id, l.items, state)
     .filter((x) => x.state !== "done");
   return (
-    <ul className={s.list} aria-label={t("swPay.exitFlags")}>
-      {open.length > 0 && (
-        <li className={s.row}>
-          <span className={s.rowText}>{t("swPay.exitStepsOpen")}
-            <small>{open.map((x) => x.item.label).join("; ")}</small>
-          </span>
-          <span className={s.rowEnd}>
-            <Status tone="check">{t("swPay.exitCheck")}</Status>
-          </span>
-        </li>
-      )}
-      {p.flow.flags.map((f) => (
-        <li key={f.id} className={s.row}>
-          <span className={s.rowText}>{f.title}
-            <small>{f.text}</small>
-            {f.basis !== null && <small>{t("swPay.exitReading",
-              { basis: f.basis })}</small>}
-          </span>
-          <span className={s.rowEnd}>
-            <Status tone={f.word === "Check" ? "check" : "neutral"}>
-              {f.word === "Check" ? t("swPay.exitCheck") : f.word}</Status>
-          </span>
-        </li>
-      ))}
-    </ul>
+    <Card variant="flat" pad="none" informational>
+      <ul className={s.list} aria-label={t("swPay.exitFlags")}>
+        {open.length > 0 && (
+          <li className={s.row}>
+            <span className={s.rowText}>{t("swPay.exitStepsOpen")}
+              <small>{open.map((x) => x.item.label).join("; ")}</small>
+            </span>
+            <span className={s.rowEnd}>
+              <Status tone="check">{t("swPay.exitCheck")}</Status>
+            </span>
+          </li>
+        )}
+        {p.flow.flags.map((f) => (
+          <li key={f.id} className={s.row}>
+            <span className={s.rowText}>{f.title}
+              <small>{f.text}</small>
+              {f.basis !== null && <small>{t("swPay.exitReading",
+                { basis: f.basis })}</small>}
+            </span>
+            <span className={s.rowEnd}>
+              <Status tone={f.word === "Check" ? "check" : "neutral"}>
+                {f.word === "Check" ? t("swPay.exitCheck") : f.word}</Status>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 
