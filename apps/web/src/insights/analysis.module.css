@@ -31,10 +31,12 @@
   outline-offset: 2px;
 }
 
+/* The selected period or sort chip takes the brand's selected colour,
+   as the other segmented controls do. */
 .chipOn {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 

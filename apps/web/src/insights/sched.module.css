@@ -2,6 +2,13 @@
   overflow-x: auto;
 }
 
+/* On a phone a table in the scroll region takes the width its cells need. */
+@media (max-width: 600px) {
+  .scroll > table {
+    min-inline-size: max-content;
+  }
+}
+
 .select {
   min-block-size: 44px;
   padding-inline: var(--space-3);

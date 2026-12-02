@@ -45,11 +45,11 @@ export function Space(p: { rest: string[] }) {
   const fig = (id: FigureId, label: string, value: ReactNode,
     icon: LucideIcon): ReactNode => (
     <StatTile flat icon={icon} label={label} informational={false}
-      value={<>
+      value={<span className={r.figure}>
         <span>{value}</span>
         <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig: label,
           lines: whyOf(id, pic, lang, dayName) })} />
-      </>} />);
+      </span>} />);
   const book = (): void => {
     const other = personFor(c.d, c.viewer.role === "hr" ? "gm" : "hr");
     act.book({ title: say("pr.taskTitle"), assigneeId: other,

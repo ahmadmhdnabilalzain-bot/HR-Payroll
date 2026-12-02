@@ -12,6 +12,14 @@
   overflow-x: auto;
 }
 
+/* On a phone a table in a scroll region takes the width its cells need:
+   the region scrolls and no column is squeezed into broken words. */
+@media (max-width: 600px) {
+  .scroll > table {
+    min-inline-size: max-content;
+  }
+}
+
 .num {
   text-align: end;
   font-variant-numeric: tabular-nums;
