@@ -1,6 +1,7 @@
 import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { standardTemplate } from "./joiner";
 import { dayOneRecord, progressOf } from "./model";
 import { preEnabled } from "./state";
@@ -22,24 +23,28 @@ export function PreDayOne({ joinerId }: { joinerId: string }) {
   if (pack.dayOne !== null) {
     const done = pack.dayOne.record;
     return (
-      <section className={s.frame}>
-        <h2>{w("dayOne")}</h2>
+      <Card as="section" ariaLabel={w("dayOne")} pad="md" informational>
+        <SectionHeader level={2} title={w("dayOne")} />
         <p className={s.muted}>{w("dayOneDone", { on: pack.dayOne.on })}</p>
         <p className={s.muted}>{w("daySummary", { name: done.legalName,
           start: done.employeeFrom,
           papers: Object.keys(done.documentIds).length,
           signs: done.signedDocIds.length })}</p>
         <p className={s.muted}>{w("why", { what: w("whyDayOne") })}</p>
-      </section>
+      </Card>
     );
   }
   if (!progressOf(pack, tpl).complete) {
-    return <p className={s.muted}>{w("dayOneNotYet")}</p>;
+    return (
+      <Card informational pad="md">
+        <p className={s.muted}>{w("dayOneNotYet")}</p>
+      </Card>
+    );
   }
   const rec = dayOneRecord(pack, tpl);
   return (
-    <section className={s.frame}>
-      <h2>{w("dayOne")}</h2>
+    <Card as="section" ariaLabel={w("dayOne")} pad="md" container>
+      <SectionHeader level={2} title={w("dayOne")} />
       <p className={s.muted}>{w("daySummary", { name: rec.legalName,
         start: rec.employeeFrom, papers: Object.keys(rec.documentIds).length,
         signs: rec.signedDocIds.length })}</p>
@@ -51,6 +56,6 @@ export function PreDayOne({ joinerId }: { joinerId: string }) {
             by: personFor(data, state.role), on: data.people.asOf,
             template: tpl })}>{w("dayOne")}</Button>
       </div>
-    </section>
+    </Card>
   );
 }
