@@ -6,7 +6,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { filsOfInput } from "../../pay/derive";
 import { Button } from "../../ui/Button";
 import { Money } from "../../ui/Money";
-import { Card, SectionHeader, StatTile } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
+import { useMaskText } from "../../ui/mask";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
@@ -32,6 +33,7 @@ export function PayTable() {
   const say = sayIn(lang);
   const toast = useToast();
   const stamp = useStamp();
+  const mask = useMaskText();
   const { choices, cycleId, setCycle } = useCycle();
   const table = tableOf(state);
   const [cells, setCells] = useState<Record<string, string>>({});
@@ -106,11 +108,13 @@ export function PayTable() {
       <Card as="section" labelledBy="pp-pool" pad="md" container
         className={s.block}>
         <SectionHeader level={2} id="pp-pool" title={say("poolTitle")} />
-        <p className={s.note}>{say("poolLede")}</p>
+        <p className={s.note}>{mask(say("poolLede"))}</p>
         <CyclePick choices={choices} value={cycleId} onChange={setCycle} />
-        <StatTile flat label={say("budget")} value={<Money
-          value={fils(b.pool)} size="md" />} sub={poolOf(state, cycleId) ===
-          null ? say("poolSeed") : undefined} />
+        <div className={s.bits}>
+          <Money value={fils(b.pool)} size="md" />
+          {poolOf(state, cycleId) === null && <span className={s.note}>
+            {say("poolSeed")}</span>}
+        </div>
         {gm && live ? (
           <div className={s.bits}>
             <label className={s.field}>{say("poolLabel")}

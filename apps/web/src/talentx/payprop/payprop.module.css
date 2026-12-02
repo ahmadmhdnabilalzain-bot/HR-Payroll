@@ -1,28 +1,38 @@
-/* Pay proposals: ink and grey only, type tokens only. */
-.bar {
+/* Pay proposals (Visual v2): the blocks are kit cards (Card,
+ * SectionHeader, StatTile, ProgressBar, StatusChip, Avatar). This file
+ * keeps only the page's own pieces: the stack inside a card, the rows,
+ * the form fields. Tokens only; logical properties; 44 px targets. */
+
+/* Stack the children of a card, with a gap that is not a margin on
+ * the card itself (the kit owns the card's display). */
+.block {
+  min-inline-size: 0;
+}
+
+.block > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.list {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.track {
-  block-size: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-border);
+.list > li {
+  padding-block: var(--space-2);
 }
 
-.fill {
-  block-size: 100%;
-  background: var(--color-text);
-}
-
-.fillOver {
-  composes: fill;
-  background-image: repeating-linear-gradient(
-    45deg, var(--color-text) 0 4px, var(--color-border) 4px 8px);
+.list > li + li {
+  border-block-start: 1px solid var(--card-line);
 }
 
 .row {
@@ -31,23 +41,20 @@
   gap: var(--space-4);
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.list {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
 }
 
 .who {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-inline-size: 12ch;
+}
+
+.whoText {
   display: grid;
   gap: var(--space-1);
-  min-inline-size: 12ch;
 }
 
 .figs {
@@ -70,21 +77,15 @@
 }
 
 .strong {
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 .flag {
+  margin: 0;
+  color: var(--color-attention);
   font-size: var(--text-sm);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.bits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
+  font-weight: 600;
 }
 
 .field {
@@ -95,12 +96,19 @@
 
 .input {
   min-block-size: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: transparent;
+  min-inline-size: 0;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
   color: inherit;
   font: inherit;
+}
+
+.input:focus-visible,
+.link:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .grid {
@@ -110,9 +118,15 @@
   align-items: end;
 }
 
+/* A rating row after the first: a hairline, not a second gap. */
+.grid + .grid {
+  margin-block-start: 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--card-line);
+}
+
 .dl {
   display: grid;
-  gap: var(--space-3);
   margin: 0;
 }
 
@@ -122,10 +136,16 @@
   gap: var(--space-3);
   align-items: baseline;
   justify-content: space-between;
+  padding-block: var(--space-2);
+}
+
+.dl > div + div {
+  border-block-start: 1px solid var(--card-line);
 }
 
 .dl dt {
   font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .dl dd {
@@ -134,23 +154,11 @@
   font-weight: 600;
 }
 
-.section {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-block-start: 1px solid var(--color-border);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
 .link {
   display: inline-flex;
   min-block-size: 44px;
   align-items: center;
-  color: inherit;
+  color: var(--color-accent-text);
   font-size: var(--text-sm);
+  font-weight: 600;
 }

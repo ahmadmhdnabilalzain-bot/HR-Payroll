@@ -45,9 +45,8 @@ function SuccessorRow(p: { o: SuccApi; x: Successor }) {
         <span className={s.muted}>{say("grade", {
           code: o.grade(x.personId) })}, {say("rating", {
           word: o.ratingWord(x.personId) })}</span>
-        <span>{readWord(say, x.readiness, ext)}{x.note !== "" &&
-          `: ${x.note}`}
-        </span>
+        <span><ReadyChip say={say} r={x.readiness} ext={ext} />{x.note !== ""
+          && `: ${x.note}`}</span>
         {ext && <span className={s.muted}><ActionLine o={o} x={x} /></span>}
         {ext && <span className={s.muted}>{nine === null
           ? say("nineNone")
@@ -123,25 +122,27 @@ export function RolePage(p: { jobKey: string }) {
         badge={<BenchPill level={st.level} />}
         actions={<Button variant="secondary" onClick={() => setOpen(true)}>
           {say("why")}</Button>} />
-      <section className={s.section}>
-        <h2 className={s.h2}>{say("critical")}</h2>
+      <Card as="section" informational pad="md" className={s.section}>
+        <SectionHeader title={say("critical")} />
         <p>{role.reason}</p>
         {ext && <p>{say("impactWhy")}: {role.impactWhy}</p>}
         <p className={s.muted}>{say("markedBy", { name: o.name(
           role.stamp.by), date: o.day(role.stamp.on) })}</p>
         <p className={s.muted}>{say("holders")}: {[...holders].map(
           o.name).join(", ")}</p>
-      </section>
-      <section className={s.section} aria-labelledby="sx-succ">
-        <h2 id="sx-succ" className={s.h2}>{say("successors")}</h2>
+      </Card>
+      <Card as="section" labelledBy="sx-succ" container pad="md"
+        className={s.section}>
+        <SectionHeader id="sx-succ" title={say("successors")} />
         {succ.length === 0 ? <p className={s.muted}>{say("noSucc")}</p> : (
           <ul className={s.list}>
             {succ.map((x) => <SuccessorRow key={x.personId} o={o} x={x} />)}
           </ul>)}
-      </section>
+      </Card>
       {o.edit && (<>
-        <section className={s.form} aria-labelledby="sx-nom">
-          <h2 id="sx-nom" className={s.h2}>{say("nominate")}</h2>
+        <Card as="section" labelledBy="sx-nom" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-nom" title={say("nominate")} />
           <Field label={say("person")} value={pickCand} onChange={setCand}
             options={pool.map((x) => [x.id, o.name(x.id)] as
               [string, string])} />
@@ -163,9 +164,10 @@ export function RolePage(p: { jobKey: string }) {
             say("nominated"))) { setNote(""); setCand(""); setAct("");
               setDue(""); }
           }}>{say("nominateBtn")}</Button>
-        </section>
-        <section className={s.form} aria-labelledby="sx-edit">
-          <h2 id="sx-edit" className={s.h2}>{say("edit")}</h2>
+        </Card>
+        <Card as="section" labelledBy="sx-edit" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-edit" title={say("edit")} />
           <Field label={say("risk")} value={risk}
             onChange={(v) => setRisk(v as Risk)}
             options={riskOptions(say)} />
@@ -191,16 +193,17 @@ export function RolePage(p: { jobKey: string }) {
               impactWhy: ext ? impactWhy.trim() : role.impactWhy ?? "" },
             say("saved"));
           }}>{say("save")}</Button>
-        </section>
-        <section className={s.form} aria-labelledby="sx-off">
-          <h2 id="sx-off" className={s.h2}>{say("unmark")}</h2>
+        </Card>
+        <Card as="section" labelledBy="sx-off" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-off" title={say("unmark")} />
           <Field label={say("unmarkWhy")} value={off} onChange={setOff} />
           <Button variant="quiet" onClick={() => {
             if (off.trim() === "") return o.tell(say("needReason"));
             o.act({ kind: "unmark", jobKey: p.jobKey, reason: off.trim() },
               say("unmarked"));
           }}>{say("unmark")}</Button>
-        </section>
+        </Card>
       </>)}
       <Steps o={o} />
       <BenchDrawer open={open} onClose={() => setOpen(false)}
