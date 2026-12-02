@@ -102,7 +102,7 @@ export function CarePage() {
               </div>
             </form>
           </Card>
-          <Card as="section" labelledBy="care-hidden-h">
+          <Card as="section" labelledBy="care-hidden-h" container>
             <SectionHeader id="care-hidden-h" title={say("c.hidden")} />
             {!u.empathy && <p className={s.muted}>{say("c.offNote")}</p>}
             {held.length === 0 ? <Empty compact title={say("c.none")} />
