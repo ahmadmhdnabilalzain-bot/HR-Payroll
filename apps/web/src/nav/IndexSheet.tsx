@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties,
-  type KeyboardEvent } from "react";
+  type KeyboardEvent, type RefObject } from "react";
 import { hrefOf, useRoute } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Glyph } from "../shell/glyphs";
 import { useModal } from "../ui/presence";
-import { closeIndex, openIndex, useIndexOpen } from "./indexStore";
+import { closeIndex, openIndex, useIndexMore, useIndexOpen }
+  from "./indexStore";
 import { indexGroups, indexSections } from "./indexModel";
 import { useNavPrefs } from "./navPrefs";
+import { personalFor, type PersonalPanel } from "./personal";
 import { areasFor, routeOf, WORD } from "./registry";
 import { seatOf } from "./seats";
 import { shortOf } from "./short";
+import type { Lang } from "../i18n/types";
 import type { Area, SectionId } from "./types";
 import s from "./IndexSheet.module.css";
 
@@ -22,11 +25,16 @@ import s from "./IndexSheet.module.css";
  * Recent and Saved views kept per person. Keys: arrows move between
  * pages, Enter opens, P pins or unpins, Esc closes. A native modal
  * dialog, so focus is trapped and returns to what opened it.
+ *
+ * WALK FIX 15: opened by the phone's More tab, the sheet starts on the
+ * person's own pages (My pay, My time, ...) and an "All pages" entry
+ * opens the full list with its filter.
  */
 export function IndexSheet() {
   const open = useIndexOpen();
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, open !== null);
+  const more = useIndexMore();
   const route = useRoute();
   const { t } = useLocale();
   useEffect(() => closeIndex(), [route]);
@@ -41,18 +49,23 @@ export function IndexSheet() {
   return (
     <dialog ref={ref} className={s.dialog} onClose={closeIndex}
       aria-label={t("nav.allPages")}>
-      {shown && open !== null && <Sheet section={open} />}
+      {shown && open !== null && <Sheet section={open} more={more} />}
     </dialog>
   );
 }
 
-function Sheet(p: { section: SectionId }) {
+function Sheet(p: { section: SectionId; more: boolean }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const nav = useNavPrefs();
   const seat = seatOf(state);
   const c = { data, state };
   const [query, setQuery] = useState("");
+  // The phone's More sheet shows the person's own pages until "All
+  // pages" is chosen; every other opening shows the full list.
+  const [showAll, setShowAll] = useState(!p.more);
+  const personalMode = p.more && !showAll;
+  const personal = personalFor(seat);
   // On a touch screen the filter must not grab focus: the keyboard
   // would rise over the list the person came to read.
   const [typing] = useState(() => typeof matchMedia !== "function" ||
@@ -107,6 +120,10 @@ function Sheet(p: { section: SectionId }) {
   const savedHere = nav.saved.some((v) => v.href === here);
   return (
     <div className={s.sheet} ref={body} onKeyDown={move}>
+      {personalMode ? (
+        <PersonalMain panels={personal} lang={lang} closeRef={closeBtn}
+          onAll={() => setShowAll(true)} />
+      ) : (
       <div className={s.main}>
         <header className={s.head}>
           <div>
@@ -187,6 +204,7 @@ function Sheet(p: { section: SectionId }) {
           </div>
         )}
       </div>
+      )}
       <aside className={s.side}>
         <List title={t("nav.indexPinned")}
           empty={t(typeof matchMedia === "function"
@@ -207,6 +225,58 @@ function Sheet(p: { section: SectionId }) {
             : { label: t("nav.indexSave"), run: () => nav.save({ id: here,
               label: pageLabel(), href: here }) }} />
       </aside>
+    </div>
+  );
+}
+
+/**
+ * The More sheet's first screen: the person's own pages in plain
+ * groups, then "All pages", which opens the full list and its filter.
+ */
+function PersonalMain(p: { panels: PersonalPanel[]; lang: Lang;
+  closeRef: RefObject<HTMLButtonElement | null>; onAll(): void }) {
+  const { t } = useLocale();
+  const { data, state } = useDemo();
+  const c = { data, state };
+  return (
+    <div className={s.main}>
+      <header className={s.head}>
+        <div>
+          <h2 className={s.title}>{t("shell.navMore")}</h2>
+          <p className={s.summary}>{t("nav.personalHead")}</p>
+        </div>
+        <button type="button" className={s.close} ref={p.closeRef}
+          onClick={closeIndex}>
+          {t("nav.indexClose")}
+        </button>
+      </header>
+      <div className={s.groups}>
+        {p.panels.map((g, gi) => (
+          <section key={g.id} className={s.group}
+            aria-labelledby={`ix-p-${g.id}`}
+            style={{ "--i": gi } as CSSProperties}>
+            <h3 id={`ix-p-${g.id}`} className={s.groupName}>
+              {t(g.label)}
+            </h3>
+            <ul className={s.rows}>
+              {g.areas.map((a) => {
+                const r = routeOf(a, c);
+                return (
+                  <li key={a.id} className={s.item}>
+                    <a className={s.row} data-area={a.id}
+                      href={hrefOf(r.section, ...(r.rest ?? []))}>
+                      <span className={s.name}>{shortOf(a, p.lang)}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <button type="button" className={s.quiet} onClick={p.onAll}>
+        {t("nav.allPages")}
+      </button>
     </div>
   );
 }

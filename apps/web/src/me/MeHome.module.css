@@ -1,0 +1,58 @@
+/* The Me landing page: plain groups of links, tokens only, 44 px
+ * targets, one column on a phone and two or three on a desktop. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-inline: var(--space-4);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.count {
+  min-inline-size: 24px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  font-size: var(--text-xs);
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.link:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}

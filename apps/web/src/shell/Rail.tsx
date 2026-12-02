@@ -3,14 +3,14 @@ import {
 } from "react";
 import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { useLocale } from "../i18n/LocaleProvider";
+import { useLocale, type Locale } from "../i18n/LocaleProvider";
 import { openIndex } from "../nav/indexStore";
 import { useNavPrefs } from "../nav/navPrefs";
-import { railCount, railFor, railOf, railRoute, type RailEntry,
-  type RailId } from "../nav/rail";
+import { railCount, railCountKey, railFor, railOf, railRoute,
+  type RailEntry, type RailId } from "../nav/rail";
 import { areasFor, wordOfRoute } from "../nav/registry";
 import { seatOf } from "../nav/seats";
-import type { SectionId } from "../nav/types";
+import type { NavCtx, SectionId } from "../nav/types";
 import { Icon } from "../ui/Icon";
 import { Glyph } from "./glyphs";
 import type { MessageKey } from "../i18n/t";
@@ -123,7 +123,8 @@ export function Rail(p: { route: Route }) {
               <Row e={e} current={here === e.id}
                 tabbable={tabStop === e.id} folded={nav.folded}
                 count={railCount(e, seat, c)}
-                href={href(e, seat, c)} onStop={() => setStop(e.id)} />
+                countLabel={countName(e, seat, c, t)}
+                href={href(e, seat)} onStop={() => setStop(e.id)} />
             </Fragment>
           ))}
         </ul>
@@ -158,15 +159,22 @@ export function Rail(p: { route: Route }) {
   );
 }
 
-function href(e: RailEntry, seat: ReturnType<typeof seatOf>,
-  c: Parameters<typeof railRoute>[2]): string {
-  const r = railRoute(e, seat, c);
+function href(e: RailEntry, seat: ReturnType<typeof seatOf>): string {
+  const r = railRoute(e, seat);
   return hrefOf(r.section, ...(r.rest ?? []));
 }
 
+/** The badge's accessible name: what it counts, with the number. */
+function countName(e: RailEntry, seat: ReturnType<typeof seatOf>,
+  c: NavCtx, t: Locale["t"]): string | undefined {
+  const n = railCount(e, seat, c);
+  return n === null ? undefined : t(railCountKey(e, seat),
+    { count: n, section: t(e.label) });
+}
+
 function Row(p: { e: RailEntry; current: boolean; tabbable: boolean;
-  folded: boolean; count: number | null; href: string;
-  onStop(): void }) {
+  folded: boolean; count: number | null; countLabel: string | undefined;
+  href: string; onStop(): void }) {
   const { t } = useLocale();
   const label = t(p.e.label);
   return (
@@ -178,8 +186,7 @@ function Row(p: { e: RailEntry; current: boolean; tabbable: boolean;
         <Icon name={p.e.icon} size={20} />
         <span className={s.text}>{label}</span>
         {p.count !== null && (
-          <span className={s.count} aria-label={t("shell.countWaiting",
-            { count: p.count })}>
+          <span className={s.count} aria-label={p.countLabel}>
             <span aria-hidden="true">{p.count}</span>
           </span>
         )}

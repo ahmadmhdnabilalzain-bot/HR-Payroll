@@ -140,47 +140,32 @@
   color: inherit;
 }
 
-/* The index button: shown on hover and focus, never takes a tab stop
- * of its own (arrows reach it). */
+/* The index button ("All pages in <section>"): always shown, beside
+ * its entry, a 44 px target, on every device. It never takes a tab stop
+ * of its own (arrows reach it). Not hover-only. */
 .index {
-  position: absolute;
-  inset-inline-end: 4px;
   display: grid;
+  flex: none;
   place-items: center;
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 44px;
+  block-size: 44px;
   border: 0;
   border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-  color: var(--color-text);
+  background: transparent;
+  color: var(--color-text-muted);
   cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-fast, 120ms);
-}
-
-.row:focus-within .index,
-.index:focus-visible {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 @media (hover: hover) {
-  .row:hover .index {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .row:hover .count,
-  .row:focus-within .count {
-    opacity: 0;
+  .index:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
   }
 }
 
-@media (hover: none) {
-  .index {
-    display: none;
-  }
+.index:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
 }
 
 .foot {

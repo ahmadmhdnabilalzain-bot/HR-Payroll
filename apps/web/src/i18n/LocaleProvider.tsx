@@ -11,7 +11,7 @@ import { dirOf } from "./format";
 import { createT, type T } from "./t";
 import type { Lang } from "./types";
 
-interface Locale {
+export interface Locale {
   lang: Lang;
   dir: "ltr" | "rtl";
   t: T;

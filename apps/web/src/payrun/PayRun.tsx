@@ -5,6 +5,8 @@ import { loadLiveExplain } from "../demo/live-explain-load";
 import { dur, easeOut } from "../ui/templates/listEnter";
 import { reducedMotion } from "../demo/motion";
 import { hrefOf, navigate } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { canOpenPayArea } from "../pay/derive";
 import { Footnote } from "../components/explain";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
@@ -103,6 +105,10 @@ export function PayRun(p: ViewProps) {
 function RunSteps(p: ViewProps) {
   const { t } = useLocale();
   const step = stepOf(p.rest);
+  const { state } = useDemo();
+  // WALK FIX 15: the checks before pay, one step from the run (the same
+  // seats that may open them: HR and the General manager).
+  const gate = canOpenPayArea(state.role, "gate");
   const swap = useRef<HTMLDivElement>(null);
   const [dir, go] = useGoStep(step, swap);
   // Every step's data is fetched with the first one, so a step change
@@ -116,6 +122,11 @@ function RunSteps(p: ViewProps) {
   return (
     <>
     <RunHead step={step} go={go} />
+    {gate && (
+      <p className={s.gateLink}>
+        <a href={hrefOf("pay-run", "gate")}>{t("swPay.chkTitle")}</a>
+      </p>
+    )}
     <div className={s.page}>
       <div key={step} className={s.swap} data-dir={dir} ref={swap}>
         <Suspense fallback={<Loading page={false}

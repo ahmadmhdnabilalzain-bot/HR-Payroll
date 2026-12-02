@@ -3,6 +3,21 @@
  * for actions; red stops pay, amber is a check, green is done.
  * Figures are right-aligned and tabular.
  */
+/* The one-step link to the checks before pay (HR and the GM). */
+.gateLink {
+  display: flex;
+  align-items: center;
+  max-inline-size: var(--container);
+  min-block-size: 44px;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+  font-size: var(--text-md);
+}
+
+.gateLink a {
+  color: var(--color-accent-text);
+}
+
 .page {
   position: relative;
   max-inline-size: var(--container);

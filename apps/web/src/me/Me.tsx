@@ -3,6 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { MySchedule, MyTasks } from "../ops/Mine";
 import { Loading } from "../ui/templates";
+import { MeHome } from "./MeHome";
 import { MeMore, MORE_PAGES } from "./MeMore";
 import { Cover } from "../home/extra/Cover";
 import { MyExpenses } from "../home/extra/MyExpenses";
@@ -29,6 +30,8 @@ import { MyShifts } from "../shifts/MyShifts";
  */
 export function Me(p: ViewProps) {
   const { t } = useLocale();
+  // `#/me` is the person's own landing page (WALK FIX 15).
+  if (p.rest.length === 0) return <MeHome />;
   if (MORE_PAGES.includes(p.rest[0] ?? "")) return <MeMore {...p} />;
   switch (p.rest[0]) {
     case "documents": return <MyDocuments />;

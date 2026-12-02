@@ -6,8 +6,8 @@ import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { barFor, wordOfRoute } from "../nav/registry";
-import { phoneSlots, railFor, railOf } from "../nav/rail";
-import { openIndex } from "../nav/indexStore";
+import { phoneSlots, railFor, railOf, railRoute } from "../nav/rail";
+import { openMore } from "../nav/indexStore";
 import { NotificationsButton } from "../home/inbox/Notifications";
 import { MessagesButton } from "../messages/MessagesButton";
 import { Icon } from "../ui/Icon";
@@ -91,18 +91,20 @@ export function PhoneTabs(p: { route: Route }) {
   return (
     <nav className={s.tabs} aria-label={t("shell.sections")}
       data-vt="phone">
-      {slots.map((e) => (
-        <a key={e.id} className={s.tab} href={e.id === "home" ?
-          hrefOf("home") : e.id === "inbox" ? hrefOf("home", "tasks")
-            : hrefOf("s", e.id)}
+      {slots.map((e) => {
+        const to = railRoute(e, seat);
+        return (
+        <a key={e.id} className={s.tab} href={hrefOf(to.section,
+          ...(to.rest ?? []))}
           aria-current={here === e.id ? "page" : undefined}>
           <Icon name={e.icon} size={22} />
           <span>{t(e.label)}</span>
         </a>
-      ))}
+        );
+      })}
       <button type="button" className={s.tab} aria-haspopup="dialog"
         aria-current={here === "more" ? "page" : undefined}
-        onClick={() => openIndex(word !== null && word !== "home" ? word
+        onClick={() => openMore(word !== null && word !== "home" ? word
           : (entries.find((e) => !slots.includes(e) && e.id !== "home" &&
             e.id !== "inbox")?.section ??
             barFor(seat).find((w) => w !== "home") ?? "people"))}>

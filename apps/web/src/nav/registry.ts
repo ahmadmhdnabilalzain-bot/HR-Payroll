@@ -193,6 +193,10 @@ export function firstRoute(role: Viewer, section: SectionId, c: NavCtx)
 export function wordOfRoute(role: Viewer, r: AreaRoute, c: NavCtx)
   : SectionId | null {
   if (r.section === "home") return "home";
+  // A section's own page (`#/s/<word>`) is that word's page.
+  if (r.section === "s") {
+    return WORD_ORDER.find((w) => w === r.rest?.[0]) ?? null;
+  }
   // The area whose route is the longest prefix of the path (a form
   // under a list belongs to the list's word); else the first area in
   // the same route section.
