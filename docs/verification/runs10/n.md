@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard bulk not yet run (payables and resign done)
+STATUS: COMPLETE
 
 Runner: n
 Commit tested: 5950dd1f6 (branch claude/design-joined-c, detached checkout)
@@ -22,3 +22,18 @@ Setup: pnpm install --frozen-lockfile (ok, 658 packages)
 - Skipped: 7 tests, all in the `phone` project (the specs skip that project by design)
 - Failed tests: none
 
+## bulk
+
+- Command: `node scripts/e2e-shard.mjs bulk` (from apps/web), limit 15 min + 15
+- Exit code: 0
+- Counts: passed 3, failed 0, skipped 3, did not run 0
+- Duration: 13 s (11.9 s of tests)
+- Skipped: 3 tests, all in the `phone` project (the specs skip that project by design)
+- Failed tests: none
+
+## Notes
+
+- No shard was retried. The preview server started on the first attempt in every shard.
+- No test needed WebKit, so none was marked NOT RUN.
+- Skips are the phone-project skips written into the specs. The shard logs do not print a separate reason.
+- Full logs stayed in the container: `/tmp/payables.log`, `/tmp/resign.log`, `/tmp/bulk.log`.
