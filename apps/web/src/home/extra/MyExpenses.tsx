@@ -92,7 +92,6 @@ export function MyExpenses() {
     claimRouteText(chain);
   return (
     <>
-      <DropBar target="expense" />
       {pending !== undefined && !open && (
         <p className={s.note} role="status">
           {t("swMisc.homeClaimReady")} <button type="button"
@@ -123,6 +122,13 @@ export function MyExpenses() {
             <Status tone={TONE[r.now]}>{r.word}</Status>) },
         ]}
         empty={W.empty} />
+      {/* The receipt reader is a secondary action, collapsed by default:
+          the claim above is the main one. */}
+      <details>
+        <summary className={`${b.btn} ${b.secondary}`}>
+          {t("swMisc.homeFromReceipt")}</summary>
+        <DropBar target="expense" />
+      </details>
       {open && (
         <ApprovalForm open title={W.form} maker={myName}
           checker="" route={`${mask(routeText)} ${goes}`}

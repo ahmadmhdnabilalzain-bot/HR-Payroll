@@ -370,6 +370,7 @@ export const swMisc = {
   // ---- home ----
   homeClaimReady: "A claim is ready from a document.",
   homeOpenClaim: "Open the claim",
+  homeFromReceipt: "Start from a receipt",
   homeExpenseClaim: "Expense claim",
   seatAuditTrail: "Audit trail",
   seatEntries: "{count} entries",
