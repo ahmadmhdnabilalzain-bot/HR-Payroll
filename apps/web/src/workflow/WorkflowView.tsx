@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Builder } from "./Builder";
@@ -17,23 +18,25 @@ function TypeList() {
       <PageHead title={say("page.title")} lede={say("page.lede")} />
       <p className={w.quiet}>{say("list.wired", { list: WIRED.map((x) =>
         x.label[lang]).join(", ") })}</p>
-      <ul className={w.types} aria-label={say("list.type")}>
-        {WIRED.map((x) => {
-          const def = o.state.wfChains[x.type];
-          const st = def === undefined ? "state.none" : def.on ? "state.on"
-            : "state.off";
-          return (
-            <li key={x.type}>
-              <a className={w.typeRow} href={hrefOf("workflow", x.type)}
-                aria-label={say("list.open", { type: x.label[lang] })}>
-                <span className={w.typeName}>{x.label[lang]}</span>
-                <span className={w.quiet}>{say(st)}</span>
-                <span className={w.quiet}>{say("list.steps")}:{" "}
-                  {def?.steps.length ?? 0}</span>
-              </a>
-            </li>);
-        })}
-      </ul>
+      <Card container pad="none">
+        <ul className={w.types} aria-label={say("list.type")}>
+          {WIRED.map((x) => {
+            const def = o.state.wfChains[x.type];
+            const st = def === undefined ? "state.none" : def.on ? "state.on"
+              : "state.off";
+            return (
+              <li key={x.type}>
+                <a className={w.typeRow} href={hrefOf("workflow", x.type)}
+                  aria-label={say("list.open", { type: x.label[lang] })}>
+                  <span className={w.typeName}>{x.label[lang]}</span>
+                  <span className={w.quiet}>{say(st)}</span>
+                  <span className={w.quiet}>{say("list.steps")}:{" "}
+                    {def?.steps.length ?? 0}</span>
+                </a>
+              </li>);
+          })}
+        </ul>
+      </Card>
     </div>
   );
 }
