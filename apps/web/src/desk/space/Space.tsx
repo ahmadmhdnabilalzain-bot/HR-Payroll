@@ -4,10 +4,15 @@ import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
+import {
+  Banknote, Clock, CircleDashed, LayoutGrid, TrendingDown, Users,
+  type LucideIcon,
+} from "../../ui/kit/icons";
 import { Money } from "../../ui/Money";
 import { Empty } from "../../ui/templates/Empty";
 import { useDeskLite } from "../ctx";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, Pill, useDo } from "../ui";
 import s from "../desk.module.css";
 import { spaceDoc } from "./doc";
 import {
@@ -15,6 +20,7 @@ import {
   type Picture,
 } from "./model";
 import { Settings } from "./Settings";
+import r from "./space.module.css";
 import { WhyButton, WhyDrawer, type Open } from "./Why";
 import { useWords, type Say } from "./words";
 
@@ -36,13 +42,14 @@ export function Space(p: { rest: string[] }) {
   const co = pic.company;
   const [open, setOpen] = useState<Open | null>(null);
   const dayName = (d: number): string => say(`d.${String(d)}`);
-  const fig = (id: FigureId, label: string, value: ReactNode)
-    : [string, ReactNode] => [label, (
-    <>
-      <span>{value}</span>
-      <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig: label,
-        lines: whyOf(id, pic, lang, dayName) })} />
-    </>)];
+  const fig = (id: FigureId, label: string, value: ReactNode,
+    icon: LucideIcon): ReactNode => (
+    <StatTile flat icon={icon} label={label} informational={false}
+      value={<>
+        <span>{value}</span>
+        <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig: label,
+          lines: whyOf(id, pic, lang, dayName) })} />
+      </>} />);
   const book = (): void => {
     const other = personFor(c.d, c.viewer.role === "hr" ? "gm" : "hr");
     act.book({ title: say("pr.taskTitle"), assigneeId: other,
@@ -59,21 +66,23 @@ export function Space(p: { rest: string[] }) {
         href: hrefOf("desk", "space") } })}
       actions={<DownloadDoc filename="office-space"
         doc={() => spaceDoc(pic, lang)} />}>
-      <Strip items={[
-        fig("desks", say("f.desks"), co.desks),
-        fig("peak", say("f.peak"), co.peak),
-        fig("avg", say("f.avg"), one(co.avgTenths)),
-        fig("idle", say("f.idle"), `${String(co.idlePct)}%`),
-        fig("saving", say("f.saving"), co.saving),
-        fig("cost", say("f.cost"), pic.costSaving === null
-          ? say("f.notComputed") : <Money value={pic.costSaving} />)]} />
+      <div className={r.stats}>
+        {fig("desks", say("f.desks"), co.desks, LayoutGrid)}
+        {fig("peak", say("f.peak"), co.peak, Users)}
+        {fig("avg", say("f.avg"), one(co.avgTenths), Clock)}
+        {fig("idle", say("f.idle"), `${String(co.idlePct)}%`, CircleDashed)}
+        {fig("saving", say("f.saving"), co.saving, TrendingDown)}
+        {fig("cost", say("f.cost"), pic.costSaving === null
+          ? say("f.notComputed") : <Money value={pic.costSaving} />,
+        Banknote)}
+      </div>
       {pic.costSaving === null && <p className={s.muted}>
         {say("f.costHint")}</p>}
       <Days pic={pic} say={say} />
       <Teams pic={pic} say={say} />
       <Zones pic={pic} say={say} />
-      <section className={s.section} aria-labelledby="space-prop">
-        <h2 className={s.h2} id="space-prop">{say("sec.prop")}</h2>
+      <Card as="section" labelledBy="space-prop" pad="md">
+        <SectionHeader level={2} id="space-prop" title={say("sec.prop")} />
         {co.saving <= 0 ? (
           <Empty compact title={say("pr.noneTitle")}
             why={say("pr.noneWhy")} />
@@ -87,7 +96,7 @@ export function Space(p: { rest: string[] }) {
               ) : <Pill>{say("pr.booked")}</Pill>}
             </div>
           </>)}
-      </section>
+      </Card>
       <Settings pic={pic} />
       <Basis>{say("basis")}</Basis>
       <WhyDrawer say={say} open={open} onClose={() => setOpen(null)} />
@@ -98,10 +107,11 @@ export function Space(p: { rest: string[] }) {
 function Days(p: { pic: Picture; say: Say }) {
   const { say, pic } = p;
   return (
-    <section className={s.section} aria-labelledby="space-days">
-      <h2 className={s.h2} id="space-days">{say("sec.days")}</h2>
+    <Card as="section" labelledBy="space-days" pad="md">
+      <SectionHeader level={2} id="space-days" title={say("sec.days")} />
       <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("sec.days")}>
+        <table className={`${s.table} ${r.rows}`}
+          aria-label={say("sec.days")}>
           <thead><tr><th>{say("c.day")}</th><th>{say("c.need")}</th>
             <th>{say("c.desks")}</th><th>{say("c.idle")}</th></tr></thead>
           <tbody>
@@ -115,7 +125,7 @@ function Days(p: { pic: Picture; say: Say }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -123,10 +133,11 @@ function Teams(p: { pic: Picture; say: Say }) {
   const { say } = p;
   const { lang } = useLocale();
   return (
-    <section className={s.section} aria-labelledby="space-teams">
-      <h2 className={s.h2} id="space-teams">{say("sec.teams")}</h2>
+    <Card as="section" labelledBy="space-teams" pad="md">
+      <SectionHeader level={2} id="space-teams" title={say("sec.teams")} />
       <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("sec.teams")}>
+        <table className={`${s.table} ${r.rows}`}
+          aria-label={say("sec.teams")}>
           <thead><tr><th>{say("c.team")}</th><th>{say("c.site")}</th>
             <th>{say("c.people")}</th>
             {DAYS.map((d) => <th key={d}>{say(`d.${String(d)}`)}</th>)}
@@ -143,7 +154,7 @@ function Teams(p: { pic: Picture; say: Say }) {
         </table>
       </div>
       <p className={s.muted}>{say("tm.note", { n: SMALL_TEAM })}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -151,10 +162,11 @@ function Zones(p: { pic: Picture; say: Say }) {
   const { say } = p;
   const { lang } = useLocale();
   return (
-    <section className={s.section} aria-labelledby="space-zones">
-      <h2 className={s.h2} id="space-zones">{say("sec.zones")}</h2>
+    <Card as="section" labelledBy="space-zones" pad="md">
+      <SectionHeader level={2} id="space-zones" title={say("sec.zones")} />
       <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("sec.zones")}>
+        <table className={`${s.table} ${r.rows}`}
+          aria-label={say("sec.zones")}>
           <thead><tr><th>{say("z.zone")}</th><th>{say("c.site")}</th>
             <th>{say("z.desks")}</th><th>{say("c.source")}</th></tr></thead>
           <tbody>
@@ -167,7 +179,7 @@ function Zones(p: { pic: Picture; say: Say }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -176,7 +188,8 @@ function Proposal(p: { pic: Picture; say: Say }) {
   const co = pic.company;
   return (
     <div className={s.tableWrap}>
-      <table className={s.table} aria-label={say("sec.prop")}>
+      <table className={`${s.table} ${r.rows}`}
+        aria-label={say("sec.prop")}>
         <thead><tr><th>{say("pr.site")}</th><th>{say("pr.now")}</th>
           <th>{say("pr.peak")}</th><th>{say("pr.keep")}</th>
           <th>{say("pr.free")}</th><th>{say("pr.ratio")}</th></tr></thead>

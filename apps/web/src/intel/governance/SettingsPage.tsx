@@ -10,7 +10,7 @@ import type { GovModuleId, GovSetting }
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill } from "../../ui/templates";
+import { Card, StatusChip } from "../../ui/kit";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, govHref } from "./bits";
@@ -49,18 +49,21 @@ export function SettingsPage() {
             const on = moduleOn(m.id);
             const gateWhy = mayEnable(m.id, tn.kind, stored);
             return (
-              <li key={m.id} className={s.card} data-module={m.id}>
-                <div className={s.cardHead}>
-                  <h3 className={s.cardTitle}>{m.title}</h3>
-                  <StatusPill tone={on ? "ok" : "neutral"}>
-                    {on ? t("swIntelGov.setOn") : t("swIntelGov.setOff")}
-                  </StatusPill>
-                </div>
-                <p className={s.muted}>{m.job}</p>
-                <p><strong>{t("swIntelGov.setRisk")}</strong> {m.residual}</p>
-                <p className={s.muted}>{t("swIntelGov.setRows", {
-                  rows: m.proposedRows.join(", ") })}{gateWhy === null ? ""
-                  : ` ${gateWhy}`}</p>
+              <li key={m.id} data-module={m.id}>
+                <Card as="div" variant="flat" pad="md" informational>
+                  <div className={s.cardHead}>
+                    <h3 className={s.cardTitle}>{m.title}</h3>
+                    <StatusChip tone={on ? "positive" : "neutral"}>
+                      {on ? t("swIntelGov.setOn") : t("swIntelGov.setOff")}
+                    </StatusChip>
+                  </div>
+                  <p className={s.muted}>{m.job}</p>
+                  <p><strong>{t("swIntelGov.setRisk")}</strong> {m.residual}
+                  </p>
+                  <p className={s.muted}>{t("swIntelGov.setRows", {
+                    rows: m.proposedRows.join(", ") })}{gateWhy === null ? ""
+                    : ` ${gateWhy}`}</p>
+                </Card>
               </li>);
           })}
         </ul>
@@ -89,7 +92,8 @@ function Setting(p: { x: GovSetting; now: number; may: boolean;
     n > p.x.max;
   const toggle = p.x.max === 1 && p.x.min === 0;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" container={p.may}
+      informational={!p.may}>
       <label className={s.field} htmlFor={id}>
         <span>{p.x.label}{p.on ? "" : ` ${t("swIntelGov.setModuleOff")}`}</span>
         {toggle ? (
@@ -117,6 +121,6 @@ function Setting(p: { x: GovSetting; now: number; may: boolean;
             {t("swIntelGov.setUseNumber", { min: p.x.min, max: p.x.max })}
           </span>}
         </div>)}
-    </li>
+    </Card>
   );
 }

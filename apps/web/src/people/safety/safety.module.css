@@ -6,12 +6,6 @@
   max-inline-size: 720px;
 }
 
-.sub {
-  font-size: var(--text-md);
-  font-weight: 600;
-  margin-block: var(--space-5) var(--space-2);
-}
-
 .rows {
   list-style: none;
   margin: 0;
@@ -20,6 +14,7 @@
   max-inline-size: 960px;
 }
 
+/* A row inside the pad-less card: the hairline is the kit's divider. */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -28,7 +23,8 @@
   gap: var(--space-3);
   min-block-size: 56px;
   padding-block: var(--space-2);
-  border-block-end: 1px solid var(--color-border);
+  padding-inline: var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
 }
 
 .undone {

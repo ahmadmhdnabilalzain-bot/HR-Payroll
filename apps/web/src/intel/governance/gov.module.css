@@ -1,4 +1,8 @@
-/* Governance: only what the shared templates do not give. Ink, paper, grey. */
+/*
+ * Governance (Visual v2). Cards, chips, tiles and the page head come
+ * from ui/kit and ui/templates; this file keeps only the page grid,
+ * notes, forms and tables. Colour, radius and space come from tokens.
+ */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -25,40 +29,30 @@
 .note {
   margin: 0;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-secondary);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font-size: var(--text-sm);
   max-inline-size: 72ch;
 }
 
+/* A row of flat figures (StatTile flat): four across, two on a phone. */
 .strip {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: grid;
   gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-
-.list {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  overflow-wrap: anywhere;
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .cardHead {
@@ -86,22 +80,6 @@
   padding-inline-start: var(--space-4);
   color: var(--color-text);
   font-size: var(--text-sm);
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 24px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-xs);
-  white-space: nowrap;
-}
-
-.tagStrong {
-  border-color: var(--color-text);
-  font-weight: 600;
 }
 
 .row {
@@ -146,8 +124,8 @@
 
 .scroll {
   overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
 }
 
 .table {
@@ -208,23 +186,25 @@
   color: var(--color-text-muted);
 }
 
+/* The second-device sheet: a raised card, not an outlined box. */
 .sheet {
   display: grid;
   gap: var(--space-3);
   max-inline-size: 480px;
   padding: var(--space-5);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--elev-2);
 }
 
 .device {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-secondary);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
 }
 
 .code {
@@ -244,27 +224,18 @@
 
 .hub {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The hub's link cards: the kit Card with href does the surface. */
 .hubLink {
   display: grid;
   gap: var(--space-1);
   min-block-size: 44px;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.hubLink:hover {
-  border-color: var(--color-text);
 }
 
 .mono {

@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { meOf } from "../payrun/flow/view";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import type { Params } from "./params";
 import { useInsights, type InsightsApi } from "./useInsights";
 import { periodOf, PERIODS, viewsOf, visibleTo, whyNot, type Period,
@@ -77,8 +78,8 @@ export function SaveViewBar(p: { page: string; params: Params }) {
     setTried(false);
   };
   return (
-    <section className={`${l["card"]} ${s["bar"]}`}
-      aria-label={say("v.bar.save")}>
+    <Card as="section" ariaLabel={say("v.bar.save")}
+      className={s["bar"]}>
       <div className={l["field"]}>
         <label htmlFor={id}>{say("v.bar.name")}</label>
         <input id={id} className={l["input"]} value={name}
@@ -98,7 +99,7 @@ export function SaveViewBar(p: { page: string; params: Params }) {
       {v.canSave && show && why !== null && (
         <p className={l["alert"]} role="alert">{say(`why.${why}`)}</p>)}
       {done !== "" && <p className={l["note"]} role="status">{done}</p>}
-    </section>
+    </Card>
   );
 }
 

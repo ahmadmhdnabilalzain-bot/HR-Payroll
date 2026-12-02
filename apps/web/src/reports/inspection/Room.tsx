@@ -50,7 +50,7 @@ export function Room() {
             : status === "ended" ? t("swW2D.rmStEnded")
               : status === "expired" ? t("swW2D.rmStExpired")
                 : t("swW2D.rmStNotStarted"), tone: "warning" }} />
-        <Card pad="md" className={s.gate}>
+        <Card pad="md" container className={s.gate}>
           <Empty compact title={g === null ? t("swW2D.rmTNoAuditor")
             : status === "ended" ? t("swW2D.rmTEnded")
               : status === "expired" ? t("swW2D.rmTExpired")
@@ -80,7 +80,7 @@ export function Room() {
         lede={t("swReports.rmRoomLede", { name: g.name, firm: g.firm,
           date: d.dateText(g.toIso) })} />
       {at === null ? (
-        <Card pad="md" className={s.gate}>
+        <Card pad="md" container className={s.gate}>
           <p>{t("swReports.rmChoose")}</p>
           <ul className={s.choices}>
             {d.pages.map((x, i) => (

@@ -45,18 +45,21 @@ export function Check(p: { code?: string }) {
           {asked !== null && asked.trim() === "" && (
             <p className={v.note}>{V.checkEmpty}</p>)}
           {asked !== null && asked.trim() !== "" && found === null && (
-            <div className={v.result}>
+            <Card pad="md" informational variant="tinted"
+              tone="attention" className={v.result}>
               <h2>{V.notFoundTitle}</h2>
               <p>{V.notFoundBody}</p>
-            </div>)}
+            </Card>)}
           {found !== null && (
-            <div className={v.result}>
+            <Card pad="md" informational variant="tinted"
+              tone={found.status === "valid" ? "positive" : "neutral"}
+              className={v.result}>
               <h2>{found.status === "valid" ? V.validTitle
                 : V.withdrawnTitle}</h2>
               <p>{found.statement}</p>
               <QrCode value={checkUrl(found.code)}
                 caption={t("tpl.verifyQr")} />
-            </div>)}
+            </Card>)}
         </div>
         <p className={v.note}>{data.verify.note}</p>
       </Card>

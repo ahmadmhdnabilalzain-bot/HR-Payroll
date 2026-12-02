@@ -7,7 +7,7 @@ import { PageHead } from "../../ui/templates";
 import type { ViewProps } from "../../views";
 import { CustomFields } from "./Fields";
 import { ParallelRun } from "./Parallel";
-import s from "../../pay/gate/gate.module.css";
+import s from "./migration.module.css";
 
 /**
  * WP16's Setup screens under `#/setup/migration/<screen>`: the

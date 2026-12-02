@@ -10,6 +10,7 @@ import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canRoom, canRoomWrite } from "./access";
 import { roomLogDoc } from "./docs";
@@ -84,9 +85,10 @@ export function RoomPage() {
       <Docs i={i} write={write} />
       <Links i={i} write={write} />
       <DemoClock i={i} />
+      <Card as="section" container>
       <div className={s.section}>
         <div className={s.cardHead}>
-          <h2 className={s.h2}>{t("swIntelPeople.roomWhoHead")}</h2>
+          <SectionHeader level={2} title={t("swIntelPeople.roomWhoHead")} />
           <DownloadDoc doc={() => roomLogDoc(rows, i.today)}
             filename="data-room-access-log" />
         </div>
@@ -110,6 +112,7 @@ export function RoomPage() {
             </table>
           </div>)}
       </div>
+      </Card>
     </section>
   );
 }
@@ -123,19 +126,20 @@ function Docs(p: { i: Intel; write: boolean }) {
   const doc = i.is.roomDocs.find((d) => d.id === open);
   return (
     <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelPeople.roomDocuments")}</h2>
+      <SectionHeader level={2} title={t("swIntelPeople.roomDocuments")} />
       <p className={s.muted}>{t("swIntelPeople.roomDocsLede")}</p>
-      <div className={s.card}>
+      <Card informational>
         <div className={s.row}>
           <span>{t("swIntelPeople.roomEosLiability",
             { date: dayText(g.asOf) })}</span>
           <Money value={g.total} size="md" />
         </div>
         <p className={s.muted}>{g.basis}</p>
-      </div>
+      </Card>
       {ROOM_SECTIONS.map((sec) => (
-        <div key={sec} className={s.card}>
-          <h3 className={s.cardTitle}>{sec}</h3>
+        <Card key={sec} container>
+          <div className={s.section}>
+          <SectionHeader level={3} title={sec} />
           <ul className={s.list}>
             {i.is.roomDocs.filter((d) => d.section === sec).map((d) => (
               <li key={d.id} className={s.item}>
@@ -154,11 +158,12 @@ function Docs(p: { i: Intel; write: boolean }) {
                 </div>
               </li>))}
           </ul>
-        </div>))}
+          </div>
+        </Card>))}
       {doc !== undefined && (
         <div className={s.section}>
           <div className={s.cardHead}>
-            <h3 className={s.cardTitle}>{doc.title}</h3>
+            <SectionHeader level={3} title={doc.title} />
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => setOpen(null)}>
               {t("swIntelPeople.roomClose")}</button>
@@ -184,7 +189,7 @@ function Enter(p: { i: Intel }) {
   const [note, setNote] = useState("");
   const ok = title.trim() !== "" && file.trim() !== "";
   return (
-    <form className={s.card} onSubmit={(e) => {
+    <Card container><form onSubmit={(e) => {
       e.preventDefault();
       if (!ok) return;
       i.do({ type: "room-add", doc: { id: `rd-${String(
@@ -200,7 +205,7 @@ function Enter(p: { i: Intel }) {
         "A document was added to the data room.");
       setTitle(""); setFile(""); setNote("");
     }}>
-      <h3 className={s.cardTitle}>{t("swIntelPeople.roomEnterHead")}</h3>
+      <SectionHeader level={3} title={t("swIntelPeople.roomEnterHead")} />
       <div className={s.form}>
         <label className={s.field}>{t("swIntelPeople.roomFieldSection")}
           <select className={s.input} value={sec}
@@ -221,7 +226,7 @@ function Enter(p: { i: Intel }) {
             disabled={!ok}>{t("swIntelPeople.roomAdd")}</button>
         </div>
       </div>
-    </form>
+    </form></Card>
   );
 }
 
@@ -247,13 +252,13 @@ function Links(p: { i: Intel; write: boolean }) {
   };
   return (
     <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelPeople.roomLinksHead")}</h2>
+      <SectionHeader level={2} title={t("swIntelPeople.roomLinksHead")} />
       {p.write && (
-        <form className={s.card} onSubmit={(e) => {
+        <Card container><form onSubmit={(e) => {
           e.preventDefault();
           if (ok) make();
         }}>
-          <h3 className={s.cardTitle}>{t("swIntelPeople.roomMakeHead")}</h3>
+          <SectionHeader level={3} title={t("swIntelPeople.roomMakeHead")} />
           <div className={s.form}>
             <label className={s.field}>{t("swIntelPeople.roomFieldFor")}
               <input className={s.input} value={label}
@@ -280,7 +285,7 @@ function Links(p: { i: Intel; write: boolean }) {
                 disabled={!ok}>{t("swIntelPeople.roomMakeBtn")}</button>
             </div>
           </div>
-        </form>)}
+        </form></Card>)}
       {i.is.roomLinks.length === 0 ? <SampleEmpty kind="links" compact
         title={t("swW2A.roomEmptyLinks")} /> : (
         <ul className={s.list}>

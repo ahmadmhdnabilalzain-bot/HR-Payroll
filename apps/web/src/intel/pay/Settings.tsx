@@ -4,9 +4,10 @@ import type { AccrualMethod, DayCount, WpsApplies }
   from "../../demo/intel-pay-state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
+import { Avatar } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canAct } from "./access";
-import { Basis, Btn, Chip, Guard, ipHref, Section, useDay } from "./parts";
+import { Basis, Btn, Guard, ipHref, Section, useDay } from "./parts";
 import { METHOD_WORD } from "./settings";
 import { ofKind, useIp } from "./store";
 import s from "./ip.module.css";
@@ -76,7 +77,9 @@ function Body() {
           <ul className={s.list}>
             {changes.map((e) => (
               <li key={e.seq} className={s.item}>
-                <span>{e.change.key} <Chip>{ip.name(e.by)}</Chip></span>
+                <span>{e.change.key} <span className={s.by}>
+                  <Avatar id={e.by} name={ip.name(e.by)} size={24} />
+                  {ip.name(e.by)}</span></span>
                 <span className={s.muted}>{day(e.on)}{" "}
                   {act ? <Btn label={t("swIntelPay.undo")}
                     onClick={() => ip.undo(e.seq)} />

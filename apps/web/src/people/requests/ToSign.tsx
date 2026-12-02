@@ -1,8 +1,9 @@
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { ChainDecision, chainLine, signsNext } from "./chain";
+import { KitStatus } from "./KitStatus";
 import { accessRows, type AccessRow } from "./model";
 import { useRequests } from "./useRequests";
 import { ACCESS_STATUS } from "./words";
@@ -44,7 +45,7 @@ export function AccessToSign() {
           render: (r) => r.reason },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [key, tone] = ACCESS_STATUS[r.status];
-          return <Stack main={<Status word={t(key)} tone={tone} />}
+          return <Stack main={<KitStatus word={t(key)} tone={tone} />}
             sub={r.chain === null ? "" : chainLine(p, r.chain)} />;
         } },
       ]}

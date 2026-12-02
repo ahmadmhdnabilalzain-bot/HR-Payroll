@@ -3,17 +3,20 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
+import { CalendarDays } from "../ui/kit/icons";
 import { canAssignAny } from "./access";
 import { useLearnDo } from "./actions";
-import { LearnNav, lhref, Refusal, Section, Strip, useExplainCtx }
-  from "./bits";
+import { LearnNav, lhref, Refusal, useExplainCtx } from "./bits";
 import { checkNudge, type Problem } from "./check";
 import { expiringFigure } from "./explain";
 import { NotOpen } from "./NotOpen";
 import { expiringCerts, expiringRows, rowsFor, WINDOWS, type Expiring }
   from "./select";
 import { useLearning } from "./store";
+import { Block, Figures, Person, RowList } from "./v2parts";
 import s from "./learning.module.css";
+import v from "./v2.module.css";
 
 function Row(p: { x: Expiring }) {
   const { t, lang } = useLocale();
@@ -32,16 +35,15 @@ function Row(p: { x: Expiring }) {
     }
   };
   return (
-    <li>
-      <div className={s.line}>
-        <span className={s.main}>
-          <a href={lhref("person", e.personId)}>
-            {view.person(e.personId)?.name[lang]}</a>
-          <span className={s.sub}>{p.x.course.title[lang]}
+    <li className={v.item}>
+      <div className={v.row}>
+        <Person id={e.personId} name={view.person(e.personId)?.name[lang]
+          ?? ""} href={lhref("person", e.personId)}>
+          <span className={v.sub}>{p.x.course.title[lang]}
             {` · ${t("learning.lapsesOn")} ${formatDate(p.x.until, lang)}`}
           </span>
-        </span>
-        <span className={s.end}>
+        </Person>
+        <span className={v.end}>
           <span>{p.x.days < 0 ? t("learning.lapsedAgo", { count: -p.x.days })
             : t("learning.daysLeft", { count: p.x.days })}</span>
           {sent !== undefined && <span data-testid="nudge-sent">
@@ -83,14 +85,14 @@ export function ExpiringPage() {
   const list = expiringRows(view, rows, win);
   const certs = expiringCerts(view, ids, win);
   return (
-    <section className={`${s.page} ${s.frame}`} aria-labelledby="le-h">
+    <section className={tpl.page} aria-labelledby="le-h">
       <PageHead id="le-h" title={t("learning.expiringTitle")}
         lede={t("learning.expiringLede")}
         back={{ label: t("learning.title"), href: lhref() }} />
       <LearnNav />
-      <Strip items={WINDOWS.map((w) => ({ label: t("learning.fig_expiring",
+      <Figures items={WINDOWS.map((w) => ({ label: t("learning.fig_expiring",
         { days: w }), value: expiringRows(view, rows, w).length,
-      explain: expiringFigure(c, w, rows) }))} />
+      icon: CalendarDays, explain: expiringFigure(c, w, rows) }))} />
       <div role="group" aria-label={t("learning.window")} className={s.row}>
         {WINDOWS.map((w) => (
           <button key={w} type="button" aria-pressed={win === w}
@@ -98,31 +100,31 @@ export function ExpiringPage() {
             onClick={() => setWin(w)}>
             {t("learning.withinDays", { days: w })}</button>))}
       </div>
-      <Section id="le-list"
-        title={t("learning.expiringListTitle")}>
-        {list.length === 0 ? <p className={s.muted}>
+      <Block id="le-list" title={t("learning.expiringListTitle")}>
+        {list.length === 0 ? <p className={v.muted}>
           {t("learning.expiringNone")}</p> : (
-          <ul className={s.list} data-testid="expiring-list">
+          <RowList testId="expiring-list">
             {list.map((x) => <Row key={x.enrol.id} x={x} />)}
-          </ul>)}
-      </Section>
-      <Section id="le-certs" title={t("learning.certsLapsingTitle")}>
-        {certs.length === 0 ? <p className={s.muted}>
+          </RowList>)}
+      </Block>
+      <Block id="le-certs" title={t("learning.certsLapsingTitle")}>
+        {certs.length === 0 ? <p className={v.muted}>
           {t("learning.certsLapsingNone")}</p> : (
-          <ul className={s.list}>
+          <RowList>
             {certs.map(({ cert, days }) => (
-              <li key={cert.id} className={s.line}>
-                <span className={s.main}>
-                  <a href={lhref("person", cert.personId)}>
-                    {view.person(cert.personId)?.name[lang]}</a>
-                  <span className={s.sub}>{cert.title}</span>
-                </span>
-                <span className={s.end}>{days < 0
-                  ? t("learning.lapsedAgo", { count: -days })
-                  : t("learning.daysLeft", { count: days })}</span>
+              <li key={cert.id} className={v.item}>
+                <div className={v.row}>
+                  <Person id={cert.personId} name={view.person(cert.personId)
+                    ?.name[lang] ?? ""} href={lhref("person", cert.personId)}>
+                    <span className={v.sub}>{cert.title}</span>
+                  </Person>
+                  <span className={v.end}>{days < 0
+                    ? t("learning.lapsedAgo", { count: -days })
+                    : t("learning.daysLeft", { count: days })}</span>
+                </div>
               </li>))}
-          </ul>)}
-      </Section>
+          </RowList>)}
+      </Block>
       <PageFoot />
     </section>
   );

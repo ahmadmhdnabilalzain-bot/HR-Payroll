@@ -70,19 +70,6 @@ div.page {
   gap: var(--space-5);
 }
 
-.who {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.whoText {
-  display: grid;
-  flex: 1;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
-
 /* The person's actions, at the end of the name row. */
 .actions {
   display: flex;
@@ -96,40 +83,12 @@ div.page {
   text-decoration: none;
 }
 
-.sub {
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-}
-
-/* Three facts in a row, no boxes. */
+/* Headline figures: the kit's flat tiles in a row of three (one column
+ * on a phone). */
 .summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
-  margin: 0;
-}
-
-.summary div {
   display: grid;
-  gap: var(--space-1);
-}
-
-.summary dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.summary dd {
-  margin: 0;
-  font-size: var(--text-3xl);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.summary dd > span {
-  font-size: inherit;
-  font-weight: inherit;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
 }
 
 /* Desktop: the left card column (4) and the main tabs (8). On a phone
@@ -208,7 +167,7 @@ div.page {
   grid-template-columns: 140px minmax(0, 1fr);
   align-items: baseline;
   gap: var(--space-3);
-  padding: 14px var(--space-4);
+  padding: var(--space-3) var(--space-4);
 }
 
 .fact dt {
@@ -226,11 +185,19 @@ div.page {
   overflow-wrap: anywhere;
 }
 
+/* A name with its tinted face (Avatar), in a fact or a row. */
+.person {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .link {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  margin-block: -12px;
+  margin-block: calc(var(--space-3) * -1);
   color: var(--color-accent);
   font-size: var(--text-md);
   font-weight: 500;
@@ -262,10 +229,6 @@ div.page {
   min-block-size: 48px;
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-md);
-}
-
-.line[data-strong] {
-  font-weight: 600;
 }
 
 .lineEnd {
@@ -310,38 +273,14 @@ div.page {
   line-height: 1.5;
 }
 
+/* An open item: its words, and the kit's status chip at the end. */
 .item {
   display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-3);
-  padding: 14px var(--space-4);
-}
-
-/* Severity as an 8 px dot; the word beside it stays neutral. */
-.dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
-  transform: translateY(-1px);
-}
-
-.dot[data-tone="danger"] {
-  background: var(--color-danger);
-}
-
-.dot[data-tone="warn"] {
-  background: var(--color-warning);
-}
-
-.dot[data-tone="ok"],
-.dot[data-tone="done"] {
-  background: var(--color-success);
-}
-
-.dot[data-tone="info"] {
-  background: var(--color-info);
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
 }
 
 .itemMain {
@@ -361,12 +300,6 @@ div.page {
   line-height: 1.45;
 }
 
-.itemEnd {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: 1fr;
@@ -374,28 +307,8 @@ div.page {
 }
 
 @media (max-width: 760px) {
-  .who {
-    gap: var(--space-4);
-  }
-
-  .summary {
-    gap: var(--space-4) var(--space-6);
-  }
-
-  .summary dd {
-    font-size: var(--text-xl);
-  }
-
   .fact {
     grid-template-columns: 112px minmax(0, 1fr);
-  }
-
-  .item {
-    grid-template-columns: 8px minmax(0, 1fr);
-  }
-
-  .itemEnd {
-    grid-column: 2;
   }
 
   .head {
@@ -403,26 +316,18 @@ div.page {
   }
 }
 
-/* The side cards (Visual v2): the same card surface as the hero. */
-.next,
-.history {
+/* The next action's card: the title row, then the text and the one
+ * link (the card holds the link; the card itself is not a control). */
+.nextBody {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
-  padding: var(--space-5);
-  border-radius: var(--radius-card-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
+  padding: var(--space-2) var(--space-4) var(--space-4);
 }
 
-.history {
-  padding-block-start: var(--space-5);
-}
-
-.nextLabel {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 500;
+/* A card's body under its title row (a timeline, a list). */
+.body {
+  padding: var(--space-2) var(--space-4) var(--space-4);
 }
 
 .nextTitle {
@@ -444,10 +349,6 @@ div.page {
 }
 
 @media (max-width: 760px) {
-  .who {
-    flex-wrap: wrap;
-  }
-
   .actions {
     inline-size: 100%;
   }
@@ -480,6 +381,7 @@ div.page {
 }
 
 .views a {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -498,11 +400,6 @@ div.page {
     background: var(--color-surface-2);
     color: var(--color-text);
   }
-}
-
-/* The current tab: the accent underline, the word in the text colour. */
-.views a {
-  position: relative;
 }
 
 /* The current tab: a 2 px accent rule under it (a rule, not a shadow). */

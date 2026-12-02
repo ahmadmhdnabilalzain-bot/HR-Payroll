@@ -51,7 +51,7 @@ export function LeaveFor() {
   const reasons = data.people.reasons();
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede}`} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
         avatar={(r) => ({ id: r.employeeId, name: names.name(r.employeeId) })}

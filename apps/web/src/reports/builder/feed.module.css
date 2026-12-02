@@ -1,4 +1,4 @@
-/* Link to BI tools: ink, paper and grey only; 13/15/17/22 px. */
+/* Link to BI tools (Visual v2): tokens only. Type 12/13/15/17 px. */
 
 .h {
   margin: 0;
@@ -52,6 +52,12 @@
   font-weight: 500;
 }
 
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .ltr {
   direction: ltr;
   unicode-bidi: isolate;
@@ -75,7 +81,7 @@
   min-inline-size: 0;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-md);
@@ -102,37 +108,59 @@
   block-size: 20px;
 }
 
-.btn {
+/* Sub-tabs (CSV and JSON): the kit's segmented look, never black. */
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+}
+
+.segment {
   min-block-size: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
   font-size: var(--text-md);
   cursor: pointer;
 }
 
-.btn:disabled {
-  color: var(--color-text-muted);
-  cursor: default;
+.segment[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+@media (hover: hover) {
+  .segment:not([aria-pressed="true"]):hover {
+    color: var(--color-text);
+  }
 }
 
 .input:focus-visible,
 .select:focus-visible,
-.btn:focus-visible,
+.segment:focus-visible,
 .code:focus-visible,
 .scroll:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
+/* The token shown once: a tinted notice, not a black frame. */
 .secret {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-accent-line);
+  border-radius: var(--radius-card);
+  background: var(--color-accent-soft);
 }
 
 .tag {
@@ -155,11 +183,6 @@
   text-align: start;
   white-space: pre;
   border: 1px solid var(--color-divider);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   font-size: var(--text-sm);
-}
-
-.foot {
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--color-divider);
 }

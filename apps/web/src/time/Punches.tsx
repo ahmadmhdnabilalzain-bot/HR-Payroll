@@ -40,7 +40,7 @@ export function Punches() {
     undefined;
   return (
     <>
-      <Card pad="none" className={css.card}>
+      <Card pad="none" container className={css.card}>
       <FilterList title={tr("swShifts.pnTitle")}
         lede={tr("swShifts.pnLede")}
         rows={t.unmatched} rowKey={(x) => x.id}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import b from "../../ui/button.module.css";
-import s from "../desk.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
+import s from "./Hiroi.module.css";
 import { useDo } from "../ui";
 import { IDEA, type Picture } from "./model";
 import { SAMPLE_REVENUE_FILS } from "./seed";
@@ -41,8 +42,8 @@ export function HiroiForm(p: { pic: Picture; say: Say }) {
     SAMPLE_REVENUE_FILS).map(([id, f]) => one(id, BigInt(f))),
   say("said.sample"));
   return (
-    <section className={s.section} aria-label={say("set.title")}>
-      <h2 className={s.h2}>{say("set.title")}</h2>
+    <Card as="section" container labelledBy="hiroi-set">
+      <SectionHeader id="hiroi-set" title={say("set.title")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         save();
@@ -65,6 +66,6 @@ export function HiroiForm(p: { pic: Picture; say: Say }) {
         {bad && <p className={s.warn} role="alert">{say("set.bad")}</p>}
       </form>
       <p className={s.muted}>{say("set.note")}</p>
-    </section>
+    </Card>
   );
 }

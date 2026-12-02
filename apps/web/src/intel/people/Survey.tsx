@@ -66,7 +66,7 @@ export function SurveyPage() {
             <Bar key={r.id} label={r.label} value={n} of={all}
               text={t("swIntelPeople.surveyNOfAll", { n, all })} />))}
       </Card>
-      <Card as="section" labelledBy="sv-group">
+      <Card as="section" labelledBy="sv-group" informational>
         <SectionHeader level={2} id="sv-group"
           title={t("swIntelPeople.surveyByGroup")} />
         <div className={s.tableWrap}>
@@ -96,7 +96,7 @@ export function SurveyPage() {
           </table>
         </div>
       </Card>
-      <Card as="section" labelledBy="sv-consent">
+      <Card as="section" labelledBy="sv-consent" container>
         <SectionHeader level={2} id="sv-consent"
           title={t("swIntelPeople.surveyConsentHead")} />
         <p className={s.muted}>{t("swIntelPeople.surveyConsentLede")}</p>
@@ -123,7 +123,8 @@ function Consent(p: { i: Intel;
   if (done !== undefined) {
     const al = i.is.alumni.find((a) => a.id === `al-${l.id}`);
     return (
-      <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}>
+      <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}
+        container>
         <div className={s.cardHead}>
           <SectionHeader level={3} id={`sv-c-${l.id}`} title={l.name} />
           <span className={s.muted}>{t("swIntelPeople.surveyRecorded",
@@ -146,7 +147,8 @@ function Consent(p: { i: Intel;
       </Card>);
   }
   return (
-    <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}>
+    <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}
+      container>
       <form onSubmit={(e) => {
         e.preventDefault();
         i.do({ type: "survey-consent", employeeId: l.id, yes: survey,
@@ -217,7 +219,7 @@ export function AnswerPage(p: { token: string }) {
       i.do({ type: "survey-answer", token: p.token, group, value });
       setDone(true);
     }}>
-      <Card as="section" labelledBy="sv-reason">
+      <Card as="section" labelledBy="sv-reason" container>
         <fieldset className={s.group}>
           <legend className={s.cardTitle} id="sv-reason">
             {t("swIntelPeople.surveyMainReason")}</legend>

@@ -7,13 +7,10 @@
   padding-inline-start: var(--space-5);
 }
 
+/* The demo notice sits in a tinted Card; the text only needs a margin. */
 .demo {
   margin: 0;
-  padding: var(--space-4);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-panel);
   font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 .account {

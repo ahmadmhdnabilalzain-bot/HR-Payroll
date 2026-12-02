@@ -20,7 +20,7 @@ export function Balances() {
   const left = (id: string): number | null =>
     annualNow(data, state, id)?.availableDays ?? null;
   return (
-    <Card pad="none" className={css.card}>
+    <Card pad="none" container className={css.card}>
     <FilterList title={t("swShifts.blTitle")}
       lede={t("swShifts.blLede")}
       rows={ids} rowKey={(id) => id}

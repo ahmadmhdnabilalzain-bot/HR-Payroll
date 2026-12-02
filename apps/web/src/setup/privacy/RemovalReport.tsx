@@ -4,7 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { formatDate } from "../../i18n/format";
 import l from "../../ledger/ledger.module.css";
 import b from "../../ui/button.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 import { Drawer } from "../../ui/Drawer";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
@@ -34,7 +34,7 @@ export function RemovalReport(p: { view: RemovalView; done: boolean }) {
   const date = (iso: string): string => formatDate(iso, lang);
   return (
     <>
-      <Card as="section" labelledBy={linesId}>
+      <Card as="section" labelledBy={linesId} container>
         <SectionHeader id={linesId}
           title={say(p.done ? "q.report" : "q.preview")} />
         <div className={s.body}>
@@ -50,16 +50,12 @@ export function RemovalReport(p: { view: RemovalView; done: boolean }) {
                       { date: date(x.until) })}</small>)}</span>
               </li>))}
           </ul>
-          <ul className={s.rows}>
-            <li className={s.row}>
-              <span>{say("q.keptGross")}</span>
-              <Money value={fils(BigInt(report.keptGrossFils))} />
-            </li>
-            <li className={s.row}>
-              <span>{say("q.keptNet")}</span>
-              <Money value={fils(BigInt(report.keptNetFils))} />
-            </li>
-          </ul>
+          <div className={s.stats}>
+            <StatTile flat label={say("q.keptGross")}
+              value={<Money value={fils(BigInt(report.keptGrossFils))} />} />
+            <StatTile flat label={say("q.keptNet")}
+              value={<Money value={fils(BigInt(report.keptNetFils))} />} />
+          </div>
           <div className={l.acts}>
             <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
               onClick={() => setOpen(true)}>{say("q.explain")}</button>
@@ -67,7 +63,7 @@ export function RemovalReport(p: { view: RemovalView; done: boolean }) {
         </div>
       </Card>
       {p.done && (
-        <Card as="section" labelledBy={auditId}>
+        <Card as="section" labelledBy={auditId} informational>
           <SectionHeader id={auditId} title={say("q.audit")} />
           <div className={s.body}>
             {record.audit.length === 0 ? (

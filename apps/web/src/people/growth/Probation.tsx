@@ -5,15 +5,18 @@ import type { ProbationCall, ProbationRecord } from "../../demo/team-state";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { Avatar, StatusChip } from "../../ui/kit";
 import { ApprovalForm, FilterList } from "../../ui/templates";
-import { shortDay, Status, useMe, whoIs } from "../team/common";
+import { shortDay, useMe, whoIs } from "../team/common";
 import { fill } from "../team/words";
 import { decideByExplanation } from "./probation-explain";
 import { G } from "./words";
-import s from "../team/team.module.css";
+import s from "./growth.module.css";
 import { SignLink } from "../esign/Sign";
 
 const SCORE_KEYS = ["attendance", "quality", "teamwork", "learning"] as const;
+const KIT = { ok: "positive", plain: "neutral", warn: "attention",
+  open: "info" } as const;
 
 /**
  * P19, Probation ending, evaluate. HR records the evaluation and sends
@@ -90,15 +93,18 @@ export function Probation() {
         )}
         columns={[
           { key: "p", label: g.person, render: (x) => (
-            <span className={s.name}>
-              <span>{x.employeeName}</span>
-              <span className={s.sub}>{x.title}</span>
+            <span className={s.person}>
+              <Avatar id={x.employeeId} name={x.employeeName} size={32} />
+              <span className={s.name}>
+                <span>{x.employeeName}</span>
+                <span className={s.sub}>{x.title}</span>
+              </span>
             </span>) },
           { key: "s", label: g.status, render: (x) => {
             const st = statusOf(x);
             return (
               <span className={s.name}>
-                <Status tone={st.tone}>{st.word}</Status>
+                <StatusChip tone={KIT[st.tone]}>{st.word}</StatusChip>
                 <span className={s.sub}>{st.sub}</span>
                 <SignLink docId={`probation:${x.employeeId}`} />
               </span>);

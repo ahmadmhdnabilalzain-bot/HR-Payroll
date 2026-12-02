@@ -12,7 +12,7 @@ import { Money } from "../../ui/Money";
 import { anomalyPdf } from "../../pdf/checks";
 import { useToast } from "../../ui/Toast";
 import { FilterList, RowDecision } from "../../ui/templates";
-import { Card } from "../../ui/kit";
+import { Card, StatusChip, type KitTone } from "../../ui/kit";
 import s from "./checks.module.css";
 
 type Row = AnomalyFinding & { note: CheckNote | null };
@@ -20,6 +20,10 @@ type Row = AnomalyFinding & { note: CheckNote | null };
 const statusOf = (r: Row, t: T): string => r.note === null
   ? t("swReports.acStatusToCheck") : r.note.mark === "reviewed"
     ? t("swReports.acStatusReviewed") : t("swReports.acStatusExpected");
+
+/** The status tone: a finding to check needs attention. */
+const toneOf = (r: Row): KitTone => r.note === null ? "attention"
+  : r.note.mark === "reviewed" ? "positive" : "info";
 
 /** The findings as the state has them, marked or not. */
 export function anomalyRows(d: { checks: { anomalies(b: readonly string[]):
@@ -104,8 +108,8 @@ export function AnomaliesScreen() {
               )}
             </span>) },
           { key: "st", label: t("swReports.shStatus"), render: (r) => (
-            <span><span className={s.dot} aria-hidden="true" />
-              {statusOf(r, t)}</span>) },
+            <StatusChip tone={toneOf(r)} quiet>{statusOf(r, t)}</StatusChip>
+          ) },
         ]}
         rowActions={(r) => (
           <RowDecision open={r.note === null} mine={mine}
@@ -118,7 +122,7 @@ export function AnomaliesScreen() {
         )}
         empty={t("swReports.acEmpty")} />
       <div className={s.wrap}>
-        <Card>
+        <Card informational>
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.acRules")}>
           <table className={s.table}>

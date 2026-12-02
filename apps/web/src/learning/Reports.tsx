@@ -2,14 +2,17 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { PageFoot, PageHead } from "../ui/templates";
-import { LearnNav, lhref, Section, Strip, useExplainCtx } from "./bits";
+import tpl from "../ui/templates/templates.module.css";
+import { AlarmClock, BarChart3, CalendarDays, Target } from "../ui/kit/icons";
+import { LearnNav, lhref, useExplainCtx } from "./bits";
 import { reportDoc } from "./doc";
 import { enrolFigure, expiringFigure, rateFigure } from "./explain";
 import { NotOpen } from "./NotOpen";
 import { byCourse, byDepartment, expiringRows, overdueRows, rowsFor,
   tallyOf, type Tally } from "./select";
 import { useLearning } from "./store";
-import s from "./learning.module.css";
+import { Block, Figures, Person, RowList } from "./v2parts";
+import v from "./v2.module.css";
 
 function TallyHead() {
   const { t } = useLocale();
@@ -55,7 +58,7 @@ export function Reports() {
   const late = overdueRows(view, rows);
   const soon = expiringRows(view, rows, 90);
   return (
-    <section className={`${s.page} ${s.frame}`} aria-labelledby="lx-h">
+    <section className={tpl.page} aria-labelledby="lx-h">
       <PageHead id="lx-h" title={t("learning.reportTitle")}
         lede={t("learning.reportLede")}
         back={{ label: t("learning.title"), href: lhref() }}
@@ -63,18 +66,20 @@ export function Reports() {
           doc={() => reportDoc({ t, lang, view, rows,
             scopeLabel: label })} />} />
       <LearnNav />
-      <Strip items={[
+      <Figures items={[
         { label: t("learning.fig_total"), value: x.total,
-          explain: enrolFigure(c, "total", rows) },
+          icon: BarChart3, explain: enrolFigure(c, "total", rows) },
         { label: t("learning.fig_rate"), value: `${String(x.rate)}%`,
-          explain: rateFigure(c, rows) },
+          icon: Target, explain: rateFigure(c, rows) },
         { label: t("learning.fig_overdue"), value: x.overdue,
-          explain: enrolFigure(c, "overdue", rows) },
+          icon: AlarmClock, explain: enrolFigure(c, "overdue", rows) },
         { label: t("learning.fig_expiring", { days: 90 }),
-          value: soon.length, explain: expiringFigure(c, 90, rows) }]} />
-      <Section id="lx-course" title={t("learning.byCourse")}>
-        <div className={s.tableWrap}>
-          <table className={s.table} data-testid="report-course">
+          value: soon.length, icon: CalendarDays,
+          explain: expiringFigure(c, 90, rows) }]} />
+      <Block id="lx-course" title={t("learning.byCourse")}>
+        <div className={v.region} role="region" tabIndex={0}
+          aria-labelledby="lx-course">
+          <table className={v.table} data-testid="report-course">
             <caption className="visually-hidden">
               {t("learning.byCourse")}</caption>
             <thead><tr><th scope="col">{t("learning.colCourse")}</th>
@@ -88,10 +93,11 @@ export function Reports() {
             </tbody>
           </table>
         </div>
-      </Section>
-      <Section id="lx-dept" title={t("learning.byDept")}>
-        <div className={s.tableWrap}>
-          <table className={s.table} data-testid="report-dept">
+      </Block>
+      <Block id="lx-dept" title={t("learning.byDept")}>
+        <div className={v.region} role="region" tabIndex={0}
+          aria-labelledby="lx-dept">
+          <table className={v.table} data-testid="report-dept">
             <caption className="visually-hidden">
               {t("learning.byDept")}</caption>
             <thead><tr><th scope="col">{t("learning.colDept")}</th>
@@ -105,35 +111,40 @@ export function Reports() {
             </tbody>
           </table>
         </div>
-      </Section>
-      <Section id="lx-late" title={t("learning.overdueTitle")}>
-        {late.length === 0 ? <p className={s.muted}>
+      </Block>
+      <Block id="lx-late" title={t("learning.overdueTitle")}>
+        {late.length === 0 ? <p className={v.muted}>
           {t("learning.overdueNone")}</p> : (
-          <ul className={s.list}>
+          <RowList>
             {late.map((e) => (
-              <li key={e.id} className={s.line}>
-                <a href={lhref("person", e.personId)}>
-                  {view.person(e.personId)?.name[lang]}</a>
-                <span className={s.end}>{`${view.course(e.courseId)
-                  ?.title[lang] ?? ""} · ${t("learning.dueOn")} ${
-                  formatDate(e.dueOn ?? view.asOf, lang)}`}</span>
+              <li key={e.id} className={v.item}>
+                <div className={v.row}>
+                  <Person id={e.personId} name={view.person(e.personId)
+                    ?.name[lang] ?? ""} href={lhref("person", e.personId)} />
+                  <span className={v.end}>{`${view.course(e.courseId)
+                    ?.title[lang] ?? ""} · ${t("learning.dueOn")} ${
+                    formatDate(e.dueOn ?? view.asOf, lang)}`}</span>
+                </div>
               </li>))}
-          </ul>)}
-      </Section>
-      <Section id="lx-soon" title={t("learning.expiringTitle")}>
-        {soon.length === 0 ? <p className={s.muted}>
+          </RowList>)}
+      </Block>
+      <Block id="lx-soon" title={t("learning.expiringTitle")}>
+        {soon.length === 0 ? <p className={v.muted}>
           {t("learning.expiringNone")}</p> : (
-          <ul className={s.list}>
+          <RowList>
             {soon.map((r) => (
-              <li key={r.enrol.id} className={s.line}>
-                <a href={lhref("person", r.enrol.personId)}>
-                  {view.person(r.enrol.personId)?.name[lang]}</a>
-                <span className={s.end}>{`${r.course.title[lang]} · ${
-                  t("learning.lapsesOn")} ${formatDate(r.until, lang)}`}
-                </span>
+              <li key={r.enrol.id} className={v.item}>
+                <div className={v.row}>
+                  <Person id={r.enrol.personId} name={view.person(
+                    r.enrol.personId)?.name[lang] ?? ""}
+                  href={lhref("person", r.enrol.personId)} />
+                  <span className={v.end}>{`${r.course.title[lang]} · ${
+                    t("learning.lapsesOn")} ${formatDate(r.until, lang)}`}
+                  </span>
+                </div>
               </li>))}
-          </ul>)}
-      </Section>
+          </RowList>)}
+      </Block>
       <PageFoot />
     </section>
   );

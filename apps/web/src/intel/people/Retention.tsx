@@ -2,7 +2,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { RETENTION_RULES_VERSION, retentionIndicators, type Indicator,
   type RetentionInput } from "./data";
 import b from "../../ui/button.module.css";
-import { Avatar, Card } from "../../ui/kit";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canRetention } from "./access";
 import { css as s, dayText, Mark, NotAvailable, Notice } from "./parts";
@@ -75,12 +75,12 @@ function Person(p: { i: Intel; r: Row; hr: boolean }) {
   const { t } = useLocale();
   const note = i.is.retentionNotes[r.input.employeeId];
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <span className={s.row}>
+        <div className={s.row}>
           <Avatar id={r.input.employeeId} name={r.name} size={32} />
-          <h2 className={s.cardTitle}>{r.name}</h2>
-        </span>
+          <SectionHeader level={2} title={r.name} />
+        </div>
         <span className={s.muted}>{r.role}</span>
       </div>
       <ul className={s.list} aria-label={t("swIntelPeople.retentionWhyAria",

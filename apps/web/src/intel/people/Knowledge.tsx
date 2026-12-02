@@ -6,7 +6,7 @@ import {
   KNOWLEDGE_QUESTIONS,
 } from "./data";
 import b from "../../ui/button.module.css";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canBrowseWiki, canReadWiki } from "./access";
 import { css as s, dayText, ihref, NotAvailable, Notice } from "./parts";
@@ -49,11 +49,9 @@ export function KnowledgePage() {
             { n: rows.length, query: q.trim() })}</p>
       <ul className={s.list}>
         {rows.map((w) => (
-          <Card as="li" variant="flat" pad="sm" key={w.id}>
-            <div className={s.cardHead}>
-              <h2 className={s.cardTitle}>{w.title}</h2>
-              <span className={s.muted}>{dayText(w.writtenOn)}</span>
-            </div>
+          <Card as="li" variant="flat" pad="sm" key={w.id} informational>
+            <SectionHeader level={2} title={w.title}
+              sub={dayText(w.writtenOn)} />
             <p className={s.muted}>{w.employeeId === null ? w.role
               : `${i.d.people.person(w.employeeId)?.name.en ?? ""}, ` +
                 w.role}</p>

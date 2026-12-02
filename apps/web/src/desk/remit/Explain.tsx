@@ -1,6 +1,7 @@
 import { Drawer } from "../../ui/Drawer";
 import { Money } from "../../ui/Money";
 import s from "../desk.module.css";
+import r from "./remit.module.css";
 import { Foreign } from "./Foreign";
 import { explainOf, type Priced } from "./model";
 import type { Fils } from "@payroll/engine";
@@ -26,9 +27,9 @@ export function Explain(p: { rows: readonly Priced[]; net: Fils | null;
         : { lede: say(ex.title) })}>
       {ex !== null && (
         <>
-          <ul className={s.list} aria-label={say("whyTitle")}>
+          <ul className={r.lines} aria-label={say("whyTitle")}>
             {ex.lines.map((l, i) => (
-              <li key={`${l.key}-${String(i)}`} className={s.cardHead}>
+              <li key={`${l.key}-${String(i)}`} className={r.line}>
                 <span>{say(l.key, l.vars)}</span>
                 {l.fils !== undefined && <Money value={l.fils}
                   size={l.total === true ? "md" : "sm"} />}

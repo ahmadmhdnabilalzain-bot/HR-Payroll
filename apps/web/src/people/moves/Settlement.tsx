@@ -25,7 +25,7 @@ export function Settlement(p: { leaver: LeaverChecklistView }) {
     ? SETTLEMENT_NOTE : t("swHiring.stOther");
   return (
     <div className={s.settle}>
-      <StatTile icon={Banknote}
+      <StatTile flat icon={Banknote}
         label={settlementLabel(state, l.employeeId)}
         value={<Money value={settlementTotal(l.settlement.total.value, state,
           l.employeeId)} size="hero" />}
@@ -45,7 +45,7 @@ function Working(p: { leaver: LeaverChecklistView }) {
   const gratuity = e.result.value;
   return (
     <div className={s.stack}>
-      <Card pad="none">
+      <Card pad="none" container>
         <ul className={s.group} aria-label={t("swHiring.stParts")}>
           <li>
             <div className={s.item}>
@@ -64,12 +64,12 @@ function Working(p: { leaver: LeaverChecklistView }) {
         </ul>
       </Card>
       {e.notComputed.length > 0 && (
-        <div className={s.notice}>
+        <Card variant="tinted" tone="attention" pad="md" informational>
           <strong>{t("swHiring.stNotWorked")}</strong>
           <ul className={s.lines}>
             {e.notComputed.map((x) => <li key={x}>{x}</li>)}
           </ul>
-        </div>
+        </Card>
       )}
     </div>
   );

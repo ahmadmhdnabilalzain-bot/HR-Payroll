@@ -13,7 +13,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-5);
-  align-items: start;
+  align-items: stretch;
 }
 
 .card {
@@ -96,7 +96,7 @@
 
 @media (max-width: 600px) {
   .page {
-    padding-inline: 16px;
+    padding-inline: var(--space-4);
   }
 
   .card {

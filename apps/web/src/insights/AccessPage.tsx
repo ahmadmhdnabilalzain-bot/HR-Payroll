@@ -4,11 +4,13 @@ import { formatDate } from "../i18n/format";
 import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { CAPS, FIXED, SEATS, explainSeat, matrixFor, seatWhyNot,
   type Cap, type SeatsDraft } from "./seats";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
+import s from "./insights.module.css";
 import x from "./seats.module.css";
 import l from "../ledger/ledger.module.css";
 
@@ -49,8 +51,8 @@ export function AccessPage() {
       <PageHead title={say("se.title")} lede={say("se.lede")} />
       <p className={l["note"]}>{say("se.say")}</p>
       {!editor && <p className={l["note"]}>{say("se.readOnly")}</p>}
-      <section className={l["card"]} aria-label={say("se.matrix.h")}>
-        <h2 className={l["h2"]}>{say("se.matrix.h")}</h2>
+      <Card as="section" ariaLabel={say("se.matrix.h")}>
+        <SectionHeader level={2} title={say("se.matrix.h")} />
         <div className={x["wrap"]} role="region" tabIndex={0}
           aria-label={say("se.matrix.h")}>
           <table className={l["table"]}>
@@ -110,12 +112,11 @@ export function AccessPage() {
         </div>
         <p className={l["note"]}>{say("se.depNote")}</p>
         <p className={l["note"]}>{say("se.roNote")}</p>
-      </section>
-      <section className={l["card"]} aria-label={say("se.log.h")}
-        data-static="">
-        <h2 className={l["h2"]}>{say("se.log.h")}</h2>
+      </Card>
+      <Card as="section" informational ariaLabel={say("se.log.h")}>
+        <SectionHeader level={2} title={say("se.log.h")} />
         {state.insSeats.length === 0 ? (
-          <Empty compact title={say("se.log.none")} />) : (
+          <Empty compact art="calendar" title={say("se.log.none")} />) : (
           <div className={x["wrap"]} role="region" tabIndex={0}
             aria-label={say("se.log.h")}>
             <table className={l["table"]}>
@@ -125,11 +126,13 @@ export function AccessPage() {
               </tr></thead>
               <tbody>{[...state.insSeats].reverse().map((e) => (
                 <tr key={e.seq}><td>{formatDate(e.on, lang)}</td>
-                  <td>{who(e.by)}</td><td>{detail(e)}</td></tr>))}
+                  <td><span className={s["person"]}>
+                    <Avatar id={e.by} name={who(e.by)} size={24} />
+                    {who(e.by)}</span></td><td>{detail(e)}</td></tr>))}
               </tbody>
             </table>
           </div>)}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

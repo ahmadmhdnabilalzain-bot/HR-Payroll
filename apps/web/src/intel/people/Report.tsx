@@ -3,7 +3,8 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
-import { css as s, dayText, Notice, OutsideFrame } from "./parts";
+import { Card, SectionHeader } from "../../ui/kit";
+import { Banner, css as s, dayText, Notice, OutsideFrame } from "./parts";
 import { useStore } from "./store";
 import { intelStore } from "./state";
 import { DEMO_KEYS, whistlePort, type CaseView } from "./whistle";
@@ -30,7 +31,7 @@ export function ReportPage() {
         : t("swIntelPeople.reportOffTitle"),
       tone: on ? "success" : "warning" }}
       sub={t("swW2A.reportSub")}>
-      <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
+      <Banner>{WHISTLE_DEMO_NOTICE}</Banner>
       {!on ? <Notice strong title={t("swIntelPeople.reportOffTitle")}>
         {t("swIntelPeople.reportOffBody")}</Notice> : (
         <>
@@ -50,34 +51,36 @@ function New(p: { day: string }) {
   const [saved, setSaved] = useState(false);
   if (key !== null) {
     return (
-      <div className={s.card}>
-        <h2 className={s.cardTitle}>{t("swIntelPeople.reportYourKey")}</h2>
-        <p className={s.keyBox} data-testid="case-key">{key}</p>
-        <p className={s.body}>{t("swIntelPeople.reportKeyNote")}</p>
-        <label className={s.check}>
-          <input type="checkbox" checked={saved}
-            onChange={(e) => setSaved(e.target.checked)} />
-          <span>{t("swIntelPeople.reportKeySaved")}</span></label>
-        <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => { void navigator.clipboard?.writeText(key); }}>
-            {t("swIntelPeople.reportCopyKey")}</button>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={!saved} onClick={() => {
-              setKey(null); setSaved(false); setText(""); setCat("");
-            }}>{t("swIntelPeople.reportDone")}</button>
+      <Card container>
+        <div className={s.section}>
+          <SectionHeader level={2} title={t("swIntelPeople.reportYourKey")} />
+          <p className={s.keyBox} data-testid="case-key">{key}</p>
+          <p className={s.body}>{t("swIntelPeople.reportKeyNote")}</p>
+          <label className={s.check}>
+            <input type="checkbox" checked={saved}
+              onChange={(e) => setSaved(e.target.checked)} />
+            <span>{t("swIntelPeople.reportKeySaved")}</span></label>
+          <div className={s.row}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => { void navigator.clipboard?.writeText(key); }}>
+              {t("swIntelPeople.reportCopyKey")}</button>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={!saved} onClick={() => {
+                setKey(null); setSaved(false); setText(""); setCat("");
+              }}>{t("swIntelPeople.reportDone")}</button>
+          </div>
         </div>
-      </div>);
+      </Card>);
   }
   return (
-    <form className={s.card} onSubmit={(e) => {
+    <Card container><form onSubmit={(e) => {
       e.preventDefault();
       if (cat === "" || text.trim() === "") return;
       void whistlePort.open(cat, text.trim(), p.day).then((r) =>
         setKey(r.key));
     }}>
-      <h2 className={s.cardTitle}>{t("swW2A.reportYourConcern")}</h2>
       <div className={s.form}>
+        <SectionHeader level={2} title={t("swW2A.reportYourConcern")} />
         <label className={s.field}>{t("swIntelPeople.reportAbout")}
           <select className={s.input} value={cat}
             onChange={(e) => setCat(e.target.value)}>
@@ -95,7 +98,7 @@ function New(p: { day: string }) {
             {t("swW2A.reportSendConcern")}</button>
         </div>
       </div>
-    </form>
+    </form></Card>
   );
 }
 
@@ -108,8 +111,9 @@ function Check(p: { day: string }) {
     setView(await whistlePort.read(key));
   };
   return (
-    <div className={s.card}>
-      <h2 className={s.cardTitle}>{t("swIntelPeople.reportCheck")}</h2>
+    <Card container>
+      <div className={s.section}>
+      <SectionHeader level={2} title={t("swIntelPeople.reportCheck")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         void load();
@@ -134,8 +138,8 @@ function Check(p: { day: string }) {
             status: view.status })}</p>
           <ul className={s.thread}>
             {view.thread.map((m, n) => (
-              <li key={n} className={`${s.msg} ${m.from === "reporter"
-                ? s.msgYou : ""}`}>
+              <Card as="li" key={n} informational pad="sm"
+                variant={m.from === "reporter" ? "tinted" : "flat"}>
                 <span className={s.who}>{t("swIntelPeople.concernsWho", {
                   who: m.from === "reporter"
                     ? t("swIntelPeople.reportWhoYou")
@@ -146,7 +150,7 @@ function Check(p: { day: string }) {
                           : t("swIntelPeople.concernsWordChair"),
                   date: dayText(m.on) })}</span>
                 <span>{m.text}</span>
-              </li>))}
+              </Card>))}
           </ul>
           {view.status !== "closed" && (
             <form className={s.form} onSubmit={(e) => {
@@ -166,6 +170,7 @@ function Check(p: { day: string }) {
               </div>
             </form>)}
         </div>)}
-    </div>
+      </div>
+    </Card>
   );
 }

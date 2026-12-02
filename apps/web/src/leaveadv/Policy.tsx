@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { CHAIN_IDS, isChainId } from "../payrun/flow/chain";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Amt, AmountInput, tryAmt } from "./bits";
 import { RECOVERY_STARTS, whyNotPolicy, type AdvPolicy, type RecoveryStart }
   from "./model";
 import { useAdv } from "./useAdv";
-import s from "../otherpay/otherpay.module.css";
+import s from "./leaveadv.module.css";
 
 const fmt = (n: number): string => n === 0 ? "0"
   : (n / 100).toFixed(2).replace(/\.00$/, "");
@@ -39,9 +40,9 @@ export function AdvPolicyPanel() {
   const bad = next === null ? "bad-amount" : whyNotPolicy(next);
   const last = o.state.leaveAdv.log.at(-1);
   return (
-    <section aria-labelledby="la-pol">
-      <h2 id="la-pol" className={s.h2}>{say("pol.title")}</h2>
-      <p className={s.muted}>{say("pol.sub")}</p>
+    <Card as="section" labelledBy="la-pol" pad="md">
+      <SectionHeader level={2} id="la-pol" title={say("pol.title")}
+        sub={say("pol.sub")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         if (next === null || bad !== null) return;
@@ -89,6 +90,6 @@ export function AdvPolicyPanel() {
         {last !== undefined && <p className={s.muted}>{say("pol.log",
           { name: o.who(last.by), date: o.day(last.on) })}</p>}
       </form>
-    </section>
+    </Card>
   );
 }

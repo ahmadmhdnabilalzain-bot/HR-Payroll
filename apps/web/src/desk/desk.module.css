@@ -241,38 +241,10 @@
   border-block-end: 1px solid var(--color-divider);
 }
 
-.stepMark {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 24px;
-  block-size: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-xs);
-}
-
 .stepDone {
   border-color: var(--color-text);
   background: var(--color-text);
   color: var(--color-surface);
-}
-
-.stepBody {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
-
-.stepTitle {
-  margin: 0;
-  font-size: var(--text-md);
-}
-
-.stepSide {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: end;
-  font-size: var(--text-sm);
 }
 
 @media (max-width: 720px) {
@@ -303,16 +275,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
-}
-
-.dayStrong {
-  border-color: var(--color-text);
-  font-weight: 600;
-}
-
-.dayOff {
-  color: var(--color-text-muted);
-  border-style: dashed;
 }
 
 .choices {

@@ -7,17 +7,22 @@ import type { TimeData } from "../demo/data/time-types";
 import { dayText, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { FilterList, PageHead, StatusPill } from "../ui/templates";
+import { FilterList, PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Status, useTimeData, useWho } from "./shared";
+import css from "./TimeList.module.css";
 import s from "./time.module.css";
 import r from "./Roster.module.css";
 import { Footnote } from "../components/explain";
 
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
-const dow = (iso: string): number => new Date(`${iso}T00:00:00Z`)
-  .getUTCDay();
+// Day of the week of a date (0 is Sunday). 1 January 1970 was a
+// Thursday, so the days since then, counted from Thursday, give it.
+const dow = (iso: string): number => {
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  return (Math.floor(Date.UTC(y, m - 1, d) / 86400000) + 4) % 7;
+};
 
 /** Short letters for the shifts: initials, longer only when two clash. */
 function lettersOf(shifts: { id: string; label: string }[]):
@@ -83,7 +88,7 @@ export function Roster() {
             </li>
           </ul>
         )} />
-      <Card pad="none" className={r.gridCard}>
+      <Card pad="none" container className={r.gridCard}>
       <div className={s.gridScroll} tabIndex={0} role="region"
         aria-label={tr("swShifts.trAria")}>
         <table className={s.grid}>
@@ -99,10 +104,10 @@ export function Roster() {
                   data-draft={!w.published}>
                   <span className={s.weekText}>
                     {rangeText(w.from, w.to, who.lang)}</span>
-                  {w.published ? <StatusPill tone="ok">{tr(
-                    "swShifts.trPublished")}</StatusPill>
-                    : <StatusPill tone="warn">{tr("swShifts.trDraft")}
-                    </StatusPill>}
+                  {w.published ? <StatusChip tone="positive">{tr(
+                    "swShifts.trPublished")}</StatusChip>
+                    : <StatusChip tone="attention">{tr("swShifts.trDraft")}
+                    </StatusChip>}
                 </th>
               ))}
             </tr>
@@ -208,6 +213,7 @@ export function Plan() {
       () => dispatch({ type: "time-undo", id: w.id }));
   };
   return (
+    <Card pad="none" container className={css.card}>
     <FilterList title={tr("swShifts.tpTitle")}
       lede={tr("swShifts.tpLede")}
       rows={weeksOf(t)} rowKey={(w) => w.id}
@@ -262,5 +268,6 @@ export function Plan() {
         } },
       ]}
       empty={tr("swShifts.tpEmpty")} />
+    </Card>
   );
 }

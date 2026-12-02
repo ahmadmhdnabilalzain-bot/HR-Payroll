@@ -8,10 +8,13 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
+import { Building2, Clock, HandCoins, TriangleAlert } from "../../ui/kit/icons";
 import { addDaysIso, financeOf, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Msg, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import k from "./Vendors.module.css";
 import { standingsDoc } from "./doc";
 import { IDEA, owing, percentWords, standings, totalProposed,
   type Standing } from "./model";
@@ -43,21 +46,30 @@ export function Vendors(p: { rest: string[] }) {
         href: hrefOf("desk", "vendors") } })}
       actions={<DownloadDoc filename="vendor-hours"
         doc={() => standingsDoc(all, c.asOf)} />}>
-      <Strip items={[[t("swDesk.vendorsStatVendors"), all.length],
-        [t("swDesk.vendorsBelow"), all.filter(owing).length],
-        [t("swDesk.vendorsStatShort"), all.reduce((n, x) =>
-          n + x.missed, 0)],
-        [t("swDesk.vendorsStatProposed"), <Money key="t" size="md"
-          value={totalProposed(all)} />]]} />
-      <ul className={s.list} aria-label={t("swDesk.vendorsStatVendors")}>
-        {shown.map((x) => <Card key={x.vendor.id} x={x} />)}
-      </ul>
+      <div className={k.stack}>
+        <div className={k.totals}>
+          <StatTile flat icon={Building2}
+            label={t("swDesk.vendorsStatVendors")} value={all.length} />
+          <StatTile flat icon={TriangleAlert} tone="attention"
+            label={t("swDesk.vendorsBelow")}
+            value={all.filter(owing).length} />
+          <StatTile flat icon={Clock}
+            label={t("swDesk.vendorsStatShort")}
+            value={all.reduce((n, x) => n + x.missed, 0)} />
+          <StatTile flat icon={HandCoins}
+            label={t("swDesk.vendorsStatProposed")}
+            value={<Money size="md" value={totalProposed(all)} />} />
+        </div>
+        <ul className={k.list} aria-label={t("swDesk.vendorsStatVendors")}>
+          {shown.map((x) => <VendorCard key={x.vendor.id} x={x} />)}
+        </ul>
+      </div>
       <Basis>{t("swDesk.vendorsBasis")}</Basis>
     </Page>
   );
 }
 
-function Card(p: { x: Standing }) {
+function VendorCard(p: { x: Standing }) {
   const { x } = p;
   const { t } = useLocale();
   const c = useDeskLite();
@@ -75,28 +87,28 @@ function Card(p: { x: Standing }) {
       `${day(x.to)} under ${x.vendor.agreementRef}. The proposal is ` +
       "the missed hours at the agreed rate. Check the agreement first." };
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
+    <Card as="li" container>
+      <SectionHeader
+        title={(
           <a href={itemHref("desk", deskItemId("vendors", x.vendor.id))}>
-            {x.vendor.name}</a></h2>
-        <Pill strong={!x.met}>{x.met ? t("swDesk.vendorsAtOrAbove")
-          : t("swDesk.vendorsBelow")}</Pill>
-      </div>
-      <p className={s.meta}>{t("swDesk.vendorsMeta", {
+            {x.vendor.name}</a>)}
+        action={<StatusChip tone={x.met ? "positive" : "attention"}>
+          {x.met ? t("swDesk.vendorsAtOrAbove")
+            : t("swDesk.vendorsBelow")}</StatusChip>} />
+      <p className={k.meta}>{t("swDesk.vendorsMeta", {
         service: x.vendor.service, ref: x.vendor.agreementRef,
         people: String(x.vendor.people),
         hours: String(x.vendor.hoursEach),
         sla: String(x.vendor.slaPercent) })}</p>
-      <p>{t("swDesk.vendorsCounted", { checked: String(x.checked),
-        contracted: String(x.contracted), days: String(x.days),
-        pct: percentWords(x.coverageTenths),
+      <p className={k.body}>{t("swDesk.vendorsCounted", {
+        checked: String(x.checked), contracted: String(x.contracted),
+        days: String(x.days), pct: percentWords(x.coverageTenths),
         missed: String(x.missed) })}</p>
-      <p className={s.meta}><Msg k="swDesk.vendorsCode" nodes={{ code:
+      <p className={k.meta}><Msg k="swDesk.vendorsCode" nodes={{ code:
         <code>{x.vendor.code}</code> }} /></p>
       {x.shortDays.length > 0 && (
-        <div className={s.tableWrap}>
-          <table className={s.table}
+        <div className={k.scroll}>
+          <table className={k.grid}
             aria-label={t("swDesk.vendorsShortDays",
               { name: x.vendor.name })}>
             <thead><tr><th>{t("swDesk.vendorsColDay")}</th>
@@ -111,13 +123,14 @@ function Card(p: { x: Standing }) {
           </table>
         </div>)}
       {owing(x) && (
-        <p>{x.proposedHours === null ? <Msg k="swDesk.vendorsPropDraft"
-          nodes={{ amount: <Money value={x.proposal} size="md" /> }} />
+        <p className={k.body}>{x.proposedHours === null
+          ? <Msg k="swDesk.vendorsPropDraft"
+            nodes={{ amount: <Money value={x.proposal} size="md" /> }} />
           : <Msg k="swDesk.vendorsPropSent" vars={{
             hours: String(x.proposedHours) }} nodes={{ amount:
             <Money value={x.proposal} size="md" /> }} />}</p>)}
       {x.proposedHours !== null && x.proposedHours !== x.missed && (
-        <p className={s.meta}>{t("swDesk.vendorsSince",
+        <p className={k.meta}>{t("swDesk.vendorsSince",
           { missed: String(x.missed) })}</p>)}
       <div className={s.actions}>
         {owing(x) && x.proposedTaskId === null && (
@@ -129,7 +142,7 @@ function Card(p: { x: Standing }) {
             {t("swDesk.vendorsProposeBtn")}</button>)}
         {x.proposedTaskId !== null && x.answer === null && (
           <>
-            <Pill>{t("swDesk.vendorsWaiting")}</Pill>
+            <StatusChip tone="info">{t("swDesk.vendorsWaiting")}</StatusChip>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => act.log({ idea: IDEA, kind: "vendor-answer",
                 ref: x.vendor.id, data: { answer: "signed-off" } },
@@ -141,11 +154,13 @@ function Card(p: { x: Standing }) {
               t("swDesk.vendorsToastDeclined"))}>
               {t("swDesk.vendorsDeclinedBtn")}</button>
           </>)}
-        {x.answer !== null && <Pill strong>{x.answer === "signed-off"
-          ? t("swDesk.vendorsSignedPill")
-          : t("swDesk.vendorsDeclinedPill")}</Pill>}
+        {x.answer !== null && (
+          <StatusChip tone={x.answer === "signed-off" ? "positive"
+            : "attention"}>{x.answer === "signed-off"
+            ? t("swDesk.vendorsSignedPill")
+            : t("swDesk.vendorsDeclinedPill")}</StatusChip>)}
       </div>
-      <form className={s.row} onSubmit={(e) => {
+      <form className={k.checkin} onSubmit={(e) => {
         e.preventDefault();
         act.log({ idea: IDEA, kind: "vendor-checkin", ref: x.vendor.id,
           data: { date: c.asOf, people: Number(people),
@@ -163,6 +178,6 @@ function Card(p: { x: Standing }) {
         <button type="submit" className={`${b.btn} ${b.quiet}`}>
           {t("swDesk.vendorsCheckinBtn")}</button>
       </form>
-    </li>
+    </Card>
   );
 }

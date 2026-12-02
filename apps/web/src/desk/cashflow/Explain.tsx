@@ -3,6 +3,7 @@ import { formatDate } from "../../i18n/format";
 import { Drawer } from "../../ui/Drawer";
 import { Money } from "../../ui/Money";
 import s from "../desk.module.css";
+import own from "./Cashflow.module.css";
 import { explainOf, type Forecast, type Pick } from "./model";
 import { useWords } from "./words";
 
@@ -25,9 +26,9 @@ export function Explain(p: { f: Forecast; pick: Pick | null;
       {...(ex === null ? {} : { lede: say(ex.title) })}>
       {ex !== null && (
         <>
-          <ul className={s.list} aria-label={say("whyTitle")}>
+          <ul className={own.lines} aria-label={say("whyTitle")}>
             {ex.lines.map((l, i) => (
-              <li key={`${l.key}-${String(i)}`} className={s.cardHead}>
+              <li key={`${l.key}-${String(i)}`} className={own.line}>
                 <span>{say(l.key, date(l.vars))}</span>
                 {l.fils !== undefined && <Money value={l.fils}
                   size={l.total === true ? "md" : "sm"} />}

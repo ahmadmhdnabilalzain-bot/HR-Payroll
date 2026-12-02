@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PERSON_COLUMNS } from "./csv";
 import { CONNECTION_LABEL, loadSocial, loadWebsite, KINDS } from "./data";
@@ -104,8 +105,8 @@ export function PrivacyPage() {
   return (
     <div className={l["page"]}>
       <PageHead title={say("pv.title")} lede={say("pv.lede")} />
-      <section className={l["card"]} aria-label={say("pv.stored.h")}>
-        <h2 className={l["h2"]}>{say("pv.stored.h")}</h2>
+      <Card as="section" ariaLabel={say("pv.stored.h")}>
+        <SectionHeader level={2} title={say("pv.stored.h")} />
         <div className={x["wrap"]} role="region" tabIndex={0}
           aria-label={say("pv.stored.h")}>
           <table className={l["table"]}>
@@ -139,11 +140,11 @@ export function PrivacyPage() {
             b: num(sum.clears), c: num(sum.reports) })}</li>
           <li>{say("pv.log.seats", { n: num(sum.seatChanges) })}</li>
         </ul>
-      </section>
-      <section className={l["card"]} aria-label={say("cn.pv.h")}>
-        <h2 className={l["h2"]}>{say("cn.pv.h")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("cn.pv.h")}>
+        <SectionHeader level={2} title={say("cn.pv.h")} />
         {conns.length === 0 ? (
-          <Empty compact title={say("cn.pv.none")} />) : (
+          <Empty compact art="people" title={say("cn.pv.none")} />) : (
           <ul className={x["lines"]}>
             {conns.map((c) => (
               <li key={`${c.data}-${c.platform}`}>{say("cn.pv.line", {
@@ -167,18 +168,18 @@ export function PrivacyPage() {
                 module: say(k === "website" ? "t.website"
                   : "t.social") })}</a>))}
         </div>
-      </section>
-      <section className={l["card"]} aria-label={say("pv.never.h")}>
-        <h2 className={l["h2"]}>{say("pv.never.h")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("pv.never.h")}>
+        <SectionHeader level={2} title={say("pv.never.h")} />
         <p className={l["note"]}>{say("pv.never.text")}</p>
         <p className={l["note"]}>{say("pv.never.cols")}</p>
         <ul className={x["cols"]}>
           {PERSON_COLUMNS.map((c) => <li key={c}>{c}</li>)}</ul>
         <h3 className={l["label"]}>{say("pv.rule.h")}</h3>
         <p className={l["note"]}>{say("pv.rule")}</p>
-      </section>
-      <section className={l["card"]} aria-label={say("pv.where.h")}>
-        <h2 className={l["h2"]}>{say("pv.where.h")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("pv.where.h")}>
+        <SectionHeader level={2} title={say("pv.where.h")} />
         <p className={l["note"]}>{say("pv.where")}</p>
         <h3 className={l["label"]}>{say("pv.who.h")}</h3>
         <ul className={x["lines"]}>
@@ -186,9 +187,9 @@ export function PrivacyPage() {
         <p className={l["note"]}>{say("pv.who.note")}</p>
         <h3 className={l["label"]}>{say("pv.keep.h")}</h3>
         <p className={l["note"]}>{say("pv.keep")}</p>
-      </section>
-      <section className={l["card"]} aria-label={say("pv.remove.h")}>
-        <h2 className={l["h2"]}>{say("pv.remove.h")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("pv.remove.h")}>
+        <SectionHeader level={2} title={say("pv.remove.h")} />
         <p className={l["note"]}>{say("pv.remove.note")}</p>
         {!canAct && <p className={l["note"]}>{say("pv.remove.cant")}</p>}
         <div className={l["acts"]}>
@@ -199,7 +200,7 @@ export function PrivacyPage() {
         </div>
         {sum.lines.every((r) => r.active === null) && (
           <Empty compact title={say("pv.remove.empty")} />)}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

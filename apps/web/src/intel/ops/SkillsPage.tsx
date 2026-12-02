@@ -7,10 +7,12 @@ import { checkClash } from "./clash";
 import { clashRulesOf, addDaysIso } from "./source";
 import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
-import { Card, SectionHeader } from "../../ui/kit";
+import {
+  Avatar, Card, SectionHeader, StatusChip, type KitTone,
+} from "../../ui/kit";
 import { Empty } from "../../ui/templates";
 import { SampleEmpty } from "../../ux/flow/SampleEmpty";
-import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
+import { Basis, ClashNotes, Page, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 import { theEmployer } from "../../tenant/say";
 
@@ -20,10 +22,17 @@ const STATE_WORD = { suggested: "swIntelOps.skStateSuggested",
   typed: "swIntelOps.skStateTyped" } as const satisfies
   Record<string, MessageKey>;
 
+const STATE_TONE: Record<keyof typeof STATE_WORD, KitTone> = {
+  suggested: "info", confirmed: "positive", edited: "neutral",
+  typed: "neutral" };
+
 const STATUS_WORD: Record<Candidate["status"], MessageKey> = {
   none: "swIntelOps.skStatusNone", asked: "swIntelOps.skStatusAsked",
   yes: "swIntelOps.skStatusYes",
   unavailable: "swIntelOps.skStatusUnavailable" };
+
+const STATUS_TONE: Record<Candidate["status"], KitTone> = {
+  none: "neutral", asked: "info", yes: "positive", unavailable: "neutral" };
 
 /**
  * `#/intel/skills` (My skills for everyone, the team's for managers and
@@ -64,7 +73,7 @@ function Mine() {
     said: string): void => act.log({ kind: "skill-set", employeeId: me,
     skillId: key, level, name }, said);
   return (
-    <Card as="section" labelledBy="sk-mine">
+    <Card as="section" labelledBy="sk-mine" container>
       <SectionHeader level={2} id="sk-mine" title={t("swIntelOps.skYours")} />
       <label className={s.check}>
         <input type="checkbox" checked={on} disabled={!can}
@@ -75,10 +84,11 @@ function Mine() {
       </label>
       <ul className={s.list} aria-label={t("swIntelOps.skYours")}>
         {rows.map((r) => (
-          <Card as="li" variant="flat" pad="md" key={r.key}>
+          <Card as="li" variant="flat" pad="md" key={r.key} container>
             <div className={s.cardHead}>
-              <strong>{r.name}</strong>
-              <Pill>{t(STATE_WORD[r.state])}</Pill>
+              <SectionHeader level={3} title={r.name} />
+              <StatusChip tone={STATE_TONE[r.state]}>
+                {t(STATE_WORD[r.state])}</StatusChip>
             </div>
             <p className={s.meta}>{t("swIntelOps.skLevelOf",
               { level: r.level, source: r.source })}</p>
@@ -122,11 +132,11 @@ function Mine() {
         </div>)}
       {asks.length > 0 && (
         <>
-          <h3 className={s.groupTitle}>{t("swIntelOps.skAsks")}</h3>
+          <SectionHeader level={3} title={t("swIntelOps.skAsks")} />
           <ul className={s.list}>
             {asks.map((g) => (
-              <Card as="li" variant="flat" pad="md" key={g.id}>
-                <strong>{g.title}</strong>
+              <Card as="li" variant="flat" pad="md" key={g.id} container>
+                <SectionHeader level={3} title={g.title} />
                 <p className={s.meta}>{t("swIntelOps.skAskRow",
                   { name: c.name(g.postedBy), days: String(g.days),
                     from: g.from, to: g.to })}</p>
@@ -159,7 +169,7 @@ function Team() {
     got: sharedSkills(c, p.id).find((x) => x.key === find) }));
   return (
     <>
-      <Card as="section" labelledBy="sk-find">
+      <Card as="section" labelledBy="sk-find" container>
         <SectionHeader level={2} id="sk-find" title={t("swIntelOps.skWho")} />
         <label className={s.field}><span>{t("swIntelOps.skSkill")}</span>
           <select className={s.input} value={find}
@@ -169,8 +179,12 @@ function Team() {
           </select></label>
         <ul className={s.list} aria-label={t("swIntelOps.skHoldersAria")}>
           {holders.filter((h) => h.got !== undefined).map((h) => (
-            <Card as="li" variant="flat" pad="md" key={h.p.id}>
-              <strong>{h.p.name.en}</strong>
+            <Card as="li" variant="flat" pad="md" key={h.p.id}
+              informational>
+              <div className={s.personHead}>
+                <Avatar id={h.p.id} name={h.p.name.en} size={32} />
+                <SectionHeader level={3} title={h.p.name.en} />
+              </div>
               <p className={s.meta}>{t("swIntelOps.skHolderLine",
                 { level: h.got?.level ?? "" })}</p>
             </Card>))}
@@ -208,7 +222,7 @@ function Gigs() {
     setTitle(""); setNeed([]); setFrom(""); setTo("");
   };
   return (
-    <Card as="section" labelledBy="sk-gigs">
+    <Card as="section" labelledBy="sk-gigs" container>
       <SectionHeader level={2} id="sk-gigs" title={t("swIntelOps.skGigs")} />
       <p className={s.muted}>{t("swIntelOps.skGigsNote")}</p>
       {can && (
@@ -264,11 +278,11 @@ function GigCard(p: { g: Gig; can: boolean }) {
   const word = (k: string): string => names.find((x) => x.id === k)?.name ??
     k;
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{p.g.title}</h3>
-        <Pill>{t("swIntelOps.skGigPill", { from: p.g.from, to: p.g.to,
-          days: String(p.g.days) })}</Pill>
+        <SectionHeader level={3} title={p.g.title} />
+        <StatusChip tone="neutral">{t("swIntelOps.skGigPill", { from: p.g.from,
+          to: p.g.to, days: String(p.g.days) })}</StatusChip>
       </div>
       <p className={s.meta}>{t("swIntelOps.skNeedsLine",
         { list: p.g.skills.map(word).join(", ") })}</p>
@@ -276,12 +290,16 @@ function GigCard(p: { g: Gig; can: boolean }) {
         { title: p.g.title })}>
         {cands.map((x) => (
           <li key={x.employeeId} className={s.cardHead}>
-            <span>{c.name(x.employeeId)}
-              <span className={s.meta}>{` ${t("swIntelOps.skFits", {
-                fit: String(x.fit), total: String(p.g.skills.length),
-                matched: x.matched.map(word).join(", ") })}`}</span></span>
+            <span className={s.personHead}>
+              <Avatar id={x.employeeId} name={c.name(x.employeeId)} size={24} />
+              <span>{c.name(x.employeeId)}
+                <span className={s.meta}>{` ${t("swIntelOps.skFits", {
+                  fit: String(x.fit), total: String(p.g.skills.length),
+                  matched: x.matched.map(word).join(", ") })}`}</span></span>
+            </span>
             <span className={s.actions}>
-              <Pill>{t(STATUS_WORD[x.status])}</Pill>
+              <StatusChip tone={STATUS_TONE[x.status]}>
+                {t(STATUS_WORD[x.status])}</StatusChip>
               {p.can && x.status === "none" && (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => act.log({ kind: "gig-ask", gigId: p.g.id,

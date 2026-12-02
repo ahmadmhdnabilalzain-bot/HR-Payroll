@@ -41,7 +41,7 @@ export function Cover() {
   const ids = [...new Set(events.map((e) => e.rowId))];
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
         <MonthCalendar title={W.title}
           lede={`${W.lede} ${data.files.cover.note}`}
           month="2026-11" monthLabel={W.month}
@@ -52,7 +52,7 @@ export function Cover() {
         <Card as="section" labelledBy="cover-check" className={mo.half}>
           <SectionHeader level={2} id="cover-check" title={W.check} />
           <form aria-label={W.check}
-            className={`${t.form} ${f.panel}`} onSubmit={(e) => {
+            className={t.form} onSubmit={(e) => {
             e.preventDefault();
             if (from === "" || to === "") return setError(W.needDates);
             if (to < from) return setError(W.order);

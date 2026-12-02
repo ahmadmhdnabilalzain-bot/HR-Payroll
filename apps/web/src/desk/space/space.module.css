@@ -1,0 +1,27 @@
+/*
+ * Office space (desk/space). The kit draws the cards, headers and figures;
+ * these rules place the figures row and the table rows. Tokens only.
+ */
+.stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-5);
+}
+
+.rows {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.rows th,
+.rows td {
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  vertical-align: middle;
+  text-align: start;
+}
+
+.rows tr + tr > * {
+  border-block-start: 1px solid var(--color-divider);
+}

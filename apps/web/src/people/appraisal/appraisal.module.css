@@ -1,6 +1,8 @@
-/* Appraisals: pieces the templates do not have (stage stepper, rating
- * buttons, distribution bars, side-by-side ratings). Tokens only,
- * logical properties, ink and grey. */
+/* Appraisals: the pieces the kit does not have (stage steps, rating
+ * buttons, spread bars, side-by-side ratings, the cycle switch, the
+ * choice buttons and the report tables). Cards, stat tiles, chips,
+ * progress bars and avatars come from the kit. Tokens only, logical
+ * properties, no hover styling outside (hover: hover). */
 .stack {
   display: grid;
   gap: var(--space-5);
@@ -22,6 +24,11 @@
   font-size: var(--text-sm);
 }
 
+.pre {
+  margin: 0;
+  white-space: pre-line;
+}
+
 .cycleNav {
   display: flex;
   flex-wrap: wrap;
@@ -30,16 +37,39 @@
 }
 
 .cycleNav a {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
 }
 
 .cycleNav a[aria-current="page"] {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.cycleNav a:focus-visible,
+.choice:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* A choice button (a filter or a grouping): pressed is a tint, not ink. */
+.choice {
+  min-block-size: 44px;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 
 .steps {
@@ -68,12 +98,12 @@
 }
 
 .step[data-state="done"] .dot {
-  border-color: var(--color-text);
-  background: var(--color-text);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
 }
 
 .step[data-state="now"] .dot {
-  border-color: var(--color-text);
+  border-color: var(--color-accent);
   background: var(--color-surface);
   box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
@@ -99,19 +129,6 @@
   gap: var(--space-1);
 }
 
-.meterTrack {
-  block-size: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-}
-
-.meterTrack > i {
-  display: block;
-  block-size: 100%;
-  background: var(--color-text);
-}
-
 .meterRow {
   display: flex;
   justify-content: space-between;
@@ -119,12 +136,10 @@
   font-size: var(--text-sm);
 }
 
+/* Rows sit inside a kit card: a hairline between rows, no surface. */
 .rows {
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   list-style: none;
 }
 
@@ -151,6 +166,16 @@
 .rowMain small {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+a.rowMain {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.rowMain:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .rowActions {
@@ -184,7 +209,7 @@
   display: block;
   block-size: 100%;
   border-radius: var(--radius-control);
-  background: var(--color-text);
+  background: var(--color-accent);
 }
 
 .spreadTarget {
@@ -260,6 +285,22 @@
   font-size: var(--text-sm);
 }
 
+/* A tick box and its words: the whole row is the 44 px target. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+}
+
+.check input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  min-block-size: 0;
+}
+
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,14 +353,6 @@
   font-size: var(--text-sm);
 }
 
-.suggest {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-2);
-}
-
 .flag {
   color: var(--color-warning);
   font-size: var(--text-sm);
@@ -342,6 +375,38 @@
   stroke-width: 3;
 }
 
+/* A report table: it scrolls inside its own region, never the page. */
+.region {
+  overflow-x: auto;
+}
+
+.region:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-4);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 600;
+}
+
+.table td {
+  border-block-start: 1px solid var(--color-divider);
+}
+
 @media (max-width: 640px) {
   .pair {
     grid-template-columns: minmax(0, 1fr);
@@ -354,14 +419,4 @@
   .stepDate {
     grid-column: 2;
   }
-}
-
-a.rowMain {
-  color: inherit;
-  text-decoration: none;
-}
-
-a.rowMain:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }

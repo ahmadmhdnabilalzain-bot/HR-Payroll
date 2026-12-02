@@ -2,6 +2,7 @@ import type { Fils } from "@payroll/engine";
 import { useState, type ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import type { StructureData } from "./data";
@@ -42,7 +43,11 @@ function Filled(p: { text: string; salary: Fils }) {
     at = m.index + m[0].length;
   }
   parts.push(p.text.slice(at));
-  return <p className={s.paper}>{parts}</p>;
+  return (
+    <Card variant="flat" informational pad="lg">
+      <p className={s.paper}>{parts}</p>
+    </Card>
+  );
 }
 
 function Preview(p: { d: StructureData; id: string }) {
@@ -54,23 +59,25 @@ function Preview(p: { d: StructureData; id: string }) {
   const person = d.people.find((x) => x.id === who)!;
   return (
     <div className={s.section}>
-      <div className={s.controls}>
-        <label className={s.field}>{t("swSetup.shPerson")}
-          <select value={who} onChange={(e) => setWho(e.target.value)}>
-            {d.people.map((x) => (
-              <option key={x.id} value={x.id}>{x.name}</option>))}
-          </select>
-        </label>
-        <label className={s.field}>{t("swSetup.ltFor")}
-          <select value={purpose}
-            onChange={(e) => setPurpose(e.target.value)}>
-            {PURPOSES.map((x) => <option key={x}>{x}</option>)}
-          </select>
-        </label>
-        <label className={s.field}>{t("swSetup.ltAddressed")}
-          <input value={to} onChange={(e) => setTo(e.target.value)} />
-        </label>
-      </div>
+      <Card container pad="md">
+        <div className={s.controls}>
+          <label className={s.field}>{t("swSetup.shPerson")}
+            <select value={who} onChange={(e) => setWho(e.target.value)}>
+              {d.people.map((x) => (
+                <option key={x.id} value={x.id}>{x.name}</option>))}
+            </select>
+          </label>
+          <label className={s.field}>{t("swSetup.ltFor")}
+            <select value={purpose}
+              onChange={(e) => setPurpose(e.target.value)}>
+              {PURPOSES.map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+          <label className={s.field}>{t("swSetup.ltAddressed")}
+            <input value={to} onChange={(e) => setTo(e.target.value)} />
+          </label>
+        </div>
+      </Card>
       <Filled text={d.render(p.id, who, purpose, to)}
         salary={person.salary} />
       <p className={s.note}>
@@ -99,11 +106,15 @@ export function LetterRecord(p: { d: StructureData; id: string;
           render: () => <Preview d={p.d} id={lt.id} /> },
         { id: "wording", label: t("swSetup.ltWording"), render: () => (
           <div className={s.section}>
-            <KeyValues items={[{ label: t("swSetup.shSigned"),
-              value: lt.signedBy },
-              { label: t("swSetup.ltFilledIn"),
-                value: lt.fields.join(", ") }]} />
-            <p className={s.paper}>{lt.body}</p>
+            <Card informational pad="md">
+              <KeyValues items={[{ label: t("swSetup.shSigned"),
+                value: lt.signedBy },
+                { label: t("swSetup.ltFilledIn"),
+                  value: lt.fields.join(", ") }]} />
+            </Card>
+            <Card variant="flat" informational pad="lg">
+              <p className={s.paper}>{lt.body}</p>
+            </Card>
           </div>) },
       ]} />
   );

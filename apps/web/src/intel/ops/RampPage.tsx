@@ -4,7 +4,7 @@ import { hiresOf, visibleHires, type Milestone } from "./ramp";
 import { Empty } from "../../ui/templates";
 import { Basis, Page, useOps } from "./ui";
 import s from "./ops.module.css";
-import { Card } from "../../ui/kit";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 
 function line(m: Milestone, daysIn: number, t: T): string {
   const med = m.median === null ? t("swIntelOps.rampNotEnough",
@@ -33,9 +33,14 @@ export function RampPage() {
       lede={t("swIntelOps.rampLede")}>
       <ul className={s.list} aria-label={t("swIntelOps.rampAria")}>
         {rows.map((h) => (
-          <Card as="li" variant="flat" pad="md" key={h.employeeId}>
+          <Card as="li" variant="flat" pad="md" key={h.employeeId}
+            informational>
             <div className={s.cardHead}>
-              <h2 className={s.cardTitle}>{c.name(h.employeeId)}</h2>
+              <div className={s.personHead}>
+                <Avatar id={h.employeeId} name={c.name(h.employeeId)}
+                  size={32} />
+                <SectionHeader level={3} title={c.name(h.employeeId)} />
+              </div>
               <span className={s.meta}>{t("swIntelOps.rampStarted",
                 { on: h.startedOn, day: String(h.daysIn) })}</span>
             </div>

@@ -4,7 +4,7 @@ import { formatDate } from "../../i18n/format";
 import b from "../../ui/button.module.css";
 import { Drawer } from "../../ui/Drawer";
 import { Money } from "../../ui/Money";
-import s from "../desk.module.css";
+import s from "./Why.module.css";
 import { pctOf, type Flag, type RuleTotal } from "./flags";
 import { useWords, type Say } from "./words";
 
@@ -58,7 +58,7 @@ export function Why(p: { name: string; steps: readonly Step[] }) {
         onClick={() => setOpen(true)}>{say("why")}</button>
       <Drawer open={open} onClose={() => setOpen(false)}
         title={say("why.title")} lede={say("why.lede")}>
-        <ul className={s.list}>
+        <ul className={s.steps}>
           {p.steps.map((x, i) => (
             <li key={i}>{"text" in x ? x.text : (
               <>{x.label} <Money value={x.value} size="sm" /></>)}</li>))}

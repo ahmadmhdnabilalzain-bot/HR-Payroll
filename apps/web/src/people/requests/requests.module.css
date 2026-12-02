@@ -43,18 +43,6 @@
   gap: var(--space-3);
 }
 
-.msg {
-  background: var(--color-surface);
-  border-radius: var(--radius-panel);
-  padding: var(--space-4);
-  display: grid;
-  gap: var(--space-2);
-}
-
-.msg[data-from="hr"] {
-  background: var(--color-surface-secondary);
-}
-
 .msgHead {
   display: flex;
   flex-wrap: wrap;
@@ -69,7 +57,7 @@
   font-weight: 600;
 }
 
-.msg p {
+.msgText {
   margin: 0;
   line-height: 1.5;
 }
@@ -123,13 +111,6 @@
   display: grid;
   gap: var(--space-4);
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
 }
 
 .search {

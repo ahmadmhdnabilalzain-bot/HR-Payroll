@@ -50,7 +50,7 @@ export function Encash(p: { rest: string[] }) {
     Number(r.values["halves"]));
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
         rowHref={(r) => hrefOf("time-off", "more", "encash", r.id)}
@@ -153,7 +153,7 @@ function EncashRecord(p: { row: AskRow }) {
   const mayUndo = last !== undefined && last.role !== null &&
     last.by === me.id;
   return (
-    <Card pad="none" className={mo.scroll}>
+    <Card pad="none" container className={mo.scroll}>
     <RecordTabs title={names.name(row.employeeId)}
       lede={names.title(row.employeeId)}
       back={{ label: W.back, href: LIST }}
@@ -190,7 +190,7 @@ function EncashRecord(p: { row: AskRow }) {
             ]} />);
         } },
         { id: "working", label: W.workings, render: () => (
-          <div className={f.panel}>
+          <Card variant="flat" pad="md" informational>
             <KeyValues items={[
               { label: W.perDay, value: <Money value={q.rate} /> },
               { label: W.days, value: String(halves / 2) },
@@ -198,7 +198,7 @@ function EncashRecord(p: { row: AskRow }) {
               { label: W.afterwards, value: person === undefined ? ""
                 : String(person.availableDays - halves / 2) }]} />
             <p className={f.hint}>{data.files.leave.encashNote}</p>
-          </div>) },
+          </Card>) },
         signTab(`encash:${row.id}`),
       ]} />
     </Card>

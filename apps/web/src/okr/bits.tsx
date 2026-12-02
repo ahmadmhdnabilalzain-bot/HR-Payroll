@@ -29,18 +29,3 @@ export function CycleBar(p: { current: string; to?: (id: string) => string }) {
     </nav>
   );
 }
-
-/** A row of figures: a label under each number. */
-export function Strip(p: { items: readonly (readonly [string, number |
-  string])[] }) {
-  return (
-    <ul className={s.strip}>
-      {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
-          <span className={`${s.statValue} tabular`}>{value}</span>
-          <span className={s.statLabel}>{label}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}

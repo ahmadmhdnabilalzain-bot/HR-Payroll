@@ -35,7 +35,7 @@ export function SelfSummary(p: { r: ReviewView }) {
       ))}
       <div className={s.field}>
         <span className="label">{t("swPeopleRest.selfAchievements")}</span>
-        <p style={{ whiteSpace: "pre-line" }}>{f.achievements
+        <p className={s.pre}>{f.achievements
           || t("swPeopleRest.selfNone")}</p>
       </div>
       <div className={s.field}>
@@ -133,10 +133,8 @@ export function SelfForm(p: { r: ReviewView }) {
       <fieldset className={s.field}>
         <legend className="label">{t("swPeopleRest.selfTrainingAsk")}</legend>
         {COURSES.map((c) => (
-          <label key={c} className={s.compAsks}>
+          <label key={c} className={`${s.compAsks} ${s.check}`}>
             <input type="checkbox" checked={form.training.includes(c)}
-              style={{ inlineSize: "auto", minBlockSize: 0,
-                marginInlineEnd: 8 }}
               onChange={(e) => set({ training: e.target.checked
                 ? [...form.training, c]
                 : form.training.filter((x) => x !== c) })} />{c}

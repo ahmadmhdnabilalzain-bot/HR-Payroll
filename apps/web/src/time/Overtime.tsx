@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import { dayText, type Tone } from "../people/words";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
@@ -19,6 +20,7 @@ import { crewPhase, decidedLine, phaseOf, phaseWord, type Phase }
   from "./decisions";
 import { Outside } from "./Outside";
 import { Status, useTimeData, useWho, type Who } from "./shared";
+import css from "./TimeList.module.css";
 import s from "./time.module.css";
 import { hm } from "./words";
 
@@ -109,6 +111,7 @@ export function Overtime() {
   const pay = rows.every((c) => canSeePay(data, state, c.employeeId));
   const ph = (c: ClaimRow): Phase => phaseOf(c, state);
   return (
+    <Card pad="none" container className={css.card}>
     <FilterList title={tr("swShifts.otTitle")}
       lede={pay ? tr("swShifts.otLedePay") : tr("swShifts.otLedeNoPay")}
       rows={rows} rowKey={(c) => c.id}
@@ -150,6 +153,7 @@ export function Overtime() {
         } },
       ]}
       empty={tr("swShifts.otEmpty")} />
+    </Card>
   );
 }
 
@@ -168,6 +172,7 @@ export function OvertimeRecord(q: { id: string }) {
   const mine = claimsFor(t, who).filter((x) => x.employeeId === c.employeeId);
   const pay = canSeePay(data, state, c.employeeId);
   return (
+    <Card pad="none" container className={css.card}>
     <RecordTabs title={`${who.name(c.employeeId)}, ${dayText(c.date,
       who.lang)}`} lede={`${who.jobOf(c.employeeId)}.`}
     back={{ label: tr("swShifts.otTitle"), href: hrefOf("time-off",
@@ -223,6 +228,7 @@ export function OvertimeRecord(q: { id: string }) {
           ))}
         </ul>) },
     ]} />
+    </Card>
   );
 }
 
@@ -239,6 +245,7 @@ export function Crew() {
   const pay = state.role === "hr" || state.role === "gm";
   const who = useWho();
   return (
+    <Card pad="none" container className={css.card}>
     <FilterList title={tr("swShifts.otCrewTitle")}
       lede={tr("swShifts.otCrewLede")}
       rows={crewFor(t, who)} rowKey={(c) => c.id}
@@ -268,6 +275,7 @@ export function Crew() {
         } },
       ]}
       empty={tr("swShifts.otCrewEmpty")} />
+    </Card>
   );
 }
 
@@ -283,6 +291,7 @@ export function CrewRecord(q: { id: string }) {
   const made = state.timeDecided[c.id];
   const [word] = phaseWord(phase, who, decider);
   return (
+    <Card pad="none" container className={css.card}>
     <RecordTabs title={tr("swShifts.otCrewRec", {
       day: dayText(c.date, who.lang) })}
       lede={tr("swShifts.otCrewRecLede", { name: who.name(c.requestedBy),
@@ -329,5 +338,6 @@ export function CrewRecord(q: { id: string }) {
             ))}
           </ul>) },
       ]} />
+    </Card>
   );
 }

@@ -387,7 +387,7 @@ function Track(p: { r: RequestNow }) {
         : t("swHiring.rrTrackOnPlan");
   const placed = tk.points.filter((x) => x.at !== null);
   return (
-    <div className={h.track}>
+    <Card pad="md" informational className={h.track}>
       <p className={h.trackWords} data-late={first !== undefined}>
         {words}</p>
       {placed.length > 0 && (
@@ -415,7 +415,7 @@ function Track(p: { r: RequestNow }) {
             { date: p.r.start.display })}</span>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 

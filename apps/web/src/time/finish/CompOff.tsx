@@ -4,7 +4,7 @@ import { useDemo } from "../../demo/state";
 import { Stack } from "../../people/papers/Status";
 import { Card, StatusChip } from "../../ui/kit";
 import { FilterList } from "../../ui/templates";
-import s from "../../people/team/team.module.css";
+import s from "../time.module.css";
 import { kitTone } from "../more/kitTone";
 import mo from "../more/MoreV2.module.css";
 import { F, fill } from "./words";
@@ -27,7 +27,7 @@ export function CompOff() {
     r.employeeId === b.employeeId && r.status === "expiring");
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(b) => b.employeeId}
         searchText={(b) => `${b.name} ${b.title} ${listOf(b)}`}
@@ -55,7 +55,7 @@ export function CompOff() {
         ]}
         empty={W.empty} />
       </Card>
-      <Card pad="md" className={mo.card}>
+      <Card pad="md" informational className={mo.card}>
         <p className={`${s.note} ${mo.foot}`}>{data.finish.compOffNote}</p>
       </Card>
     </>

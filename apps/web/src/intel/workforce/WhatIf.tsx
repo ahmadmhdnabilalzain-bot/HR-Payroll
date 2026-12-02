@@ -112,11 +112,11 @@ export function WhatIf() {
       <Nav current="whatif" />
       <p className={s.note}>{t("swIntelGov.wfBasis")}</p>
       <div className={s.split}>
-        <Card as="section" labelledBy="wi-change">
+        <Card as="section" labelledBy="wi-change" pad="md" container>
+          <SectionHeader level={2} id="wi-change"
+            title={t("swIntelGov.wiChange")} />
           <form className={s.form} aria-label={t("swIntelGov.wiChange")}
             onSubmit={(e) => e.preventDefault()}>
-            <SectionHeader level={2} id="wi-change"
-              title={t("swIntelGov.wiChange")} />
             <label className={s.field} htmlFor={`${id}-p`}>
               <span>{t("swIntelGov.dbColPerson")}</span>
               <select id={`${id}-p`} className={s.input} value={personId}
@@ -222,14 +222,19 @@ export function WhatIf() {
             </fieldset>
           </form>
         </Card>
-        <div className={s.section}>
-          <Strip items={[[t("swIntelGov.wiMissing"), out.missing],
+        <div className={s.stack}>
+          <Strip flat items={[[t("swIntelGov.wiMissing"), out.missing],
             [t("swIntelGov.wiChecked"), out.checklist.length],
             [t("swIntelGov.wiFigures"), out.figures.length]]} />
-          {out.reasons.map((r) => <p key={r} className={s.warn}>{r}</p>)}
+          {out.reasons.map((r) => (
+            <Card key={r} variant="tinted" tone="attention" pad="sm">
+              <p className={s.infoText}>{r}</p>
+            </Card>))}
           {!out.canConfirmDate && (
-            <p className={s.warn}>{t("swIntelGov.wiNoDate")}</p>)}
-          <Card pad="none">
+            <Card variant="tinted" tone="attention" pad="sm">
+              <p className={s.infoText}>{t("swIntelGov.wiNoDate")}</p>
+            </Card>)}
+          <Card pad="none" container>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
@@ -255,12 +260,12 @@ export function WhatIf() {
             </table>
           </div>
           </Card>
-          <Card as="section" labelledBy="wi-list">
+          <Card as="section" labelledBy="wi-list" informational>
           <SectionHeader level={2} id="wi-list"
             title={t("swIntelGov.wiChecklist")} />
-          <ul className={s.list}>
+          <ul className={s.lines}>
             {out.checklist.map((c) => (
-              <li key={c.id} className={s.item}>
+              <li key={c.id} className={s.line}>
                 <span>{c.text}<span className={s.muted}> {c.citation}</span>
                 </span>
                 <span className={s.row}><StateMark state={c.state} />

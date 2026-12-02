@@ -16,10 +16,10 @@ import { nextTaskId } from "../../../demo/tasks-state";
 import { useLocale } from "../../../i18n/LocaleProvider";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { Card, SectionHeader } from "../../../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../../../ui/kit";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
-import { Basis, Btn, Chip, Guard, useDay } from "../parts";
+import { Basis, Btn, Chip, Guard, Note, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -108,16 +108,17 @@ function Body() {
           </select>
         </div>)}
       {!own && blockers.length > 0 ? (
-        <div className={s.note} role="alert">
+        <Note role="alert">
           <strong>{t("swIntelPay.depBlocker")}</strong>
           <ul className={s.list}>{blockers.map((b) => (
             <li key={b.sponsorId}>{b.text}</li>))}</ul>
-        </div>) : null}
+        </Note>) : null}
       {mine.length === 0 ? <Empty compact title={t("swW2E.depNoneTitle")}
         why={t("swW2E.depNoneWhy")} /> : (
-        <Card as="section" labelledBy="ip-dep-reg">
+        <Card as="section" labelledBy="ip-dep-reg" pad="md" container>
           <SectionHeader level={2} id="ip-dep-reg"
             title={t("swIntelPay.depRegister")} />
+          <div className={s.stack}>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
@@ -148,7 +149,8 @@ function Body() {
                                   ? t("swIntelPay.depInDays",
                                     { count: r.daysToStart }) : ""}</span>
                               {done !== undefined ? <>
-                                <Chip>{t("swIntelPay.taskMade")}</Chip>
+                                <StatusChip tone="positive" quiet>
+                                  {t("swIntelPay.taskMade")}</StatusChip>
                                 {hr ? <Btn label={t("swIntelPay.undo")}
                                   onClick={() => ip.undo(done.seq)} />
                                   : null}</>
@@ -168,6 +170,7 @@ function Body() {
           <p className={s.muted}>{t("swIntelPay.depDatesAlso")}
             {" "}<a href="#/people/papers/expiring">
               {t("swIntelPay.depOpenIt")}</a>.</p>
+          </div>
         </Card>)}
       {bal === null ? <Empty compact title={t("swW2E.depNoTermsTitle")}
         why={t("swW2E.depNoTermsWhy")} />
@@ -196,32 +199,30 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
   const canClaim = canAct(ip.viewer) && (p.own || ip.viewer.role === "hr");
   const mine = ofKind(ip.log, "dep-claim");
   return (
-    <Card as="section" labelledBy="ip-dep-al">
+    <Card as="section" labelledBy="ip-dep-al" pad="md" container>
       <SectionHeader level={2} id="ip-dep-al"
         title={t("swIntelPay.depAllowances")} />
-<p className={s.muted}>{t("swIntelPay.depAllowancesLede")}</p>
+      <div className={s.stack}>
+      <p className={s.muted}>{t("swIntelPay.depAllowancesLede")}</p>
       <ul className={s.cards}>
         {b.school.map((x) => (
           // Information only: the balance left; claims are below.
-          <Card as="li" variant="flat" pad="md" key={x.depId}>
-            <div className={s.cardHead}>
-              <h3 className={s.cardTitle}>
-                {t("swIntelPay.depSchoolNamed", { name: x.name })}</h3>
+          <Card as="li" variant="flat" pad="md" key={x.depId} informational>
+            <SectionHeader level={3} title={t("swIntelPay.depSchoolNamed",
+              { name: x.name })} action={(
               <span className={s.row}><Chip>{t("swIntelPay.depAllowed")} <Money
                 value={x.cap} size="sm" /></Chip><Chip>{t(
                 "swIntelPay.depColLeft")} <Money value={x.left}
-                size="sm" /></Chip></span>
-            </div>
+                size="sm" /></Chip></span>)} />
           </Card>))}
-        <Card as="li" variant="flat" pad="md">
-          <div className={s.cardHead}>
-            <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
+        <Card as="li" variant="flat" pad="md" informational>
+          <SectionHeader level={3} title={t("swIntelPay.depAirTickets")}
+            action={(
             <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
               rest: b.tickets.left, allowed: b.tickets.allowed })}</Chip>
             <Chip>{t("swIntelPay.depUpTo")} <Money
               value={b.tickets.ticketMax} size="sm" /> {t(
-              "swIntelPay.depEach")}</Chip></span>
-          </div>
+              "swIntelPay.depEach")}</Chip></span>)} />
         </Card>
       </ul>
       {canClaim ? (
@@ -259,10 +260,10 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
             note: note.trim() }, "Claim recorded");
             setAmt(""); setNote("");
           }} />
-          {refusal === null ? null : <p className={s.note} role="alert">
-            {refusal}</p>}
+          {refusal === null ? null : <Note role="alert">
+            {refusal}</Note>}
         </div>) : null}
-      <h3 className={s.cardTitle}>{t("swIntelPay.depClaimsYear")}</h3>
+      <SectionHeader level={3} title={t("swIntelPay.depClaimsYear")} />
       <ul className={s.list}>
         {p.claims.filter((x) => x.sponsorId === p.sponsor).map((x) => {
           const logged = mine.find((e) => `ac-new-${String(e.seq)}` === x.id);
@@ -278,6 +279,7 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
                   : null}</span></li>);
         })}
       </ul>
+      </div>
     </Card>
   );
 }

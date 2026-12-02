@@ -3,6 +3,7 @@ import { useState } from "react";
 import { apprMay } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { Avatar } from "../../ui/Avatar";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Sheet } from "../../ui/templates";
@@ -70,7 +71,7 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
           aria-label={t("swPeopleRest.calGroupBy")}>
           {(["all", "department", "grade"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={by === k}
-              className={`${b.btn} ${by === k ? b.primary : b.secondary}`}
+              className={`${b.btn} ${b.secondary} ${s.choice}`}
               onClick={() => setBy(k)}>{W.by[k]}</button>))}
         </div>
         <p className={s.muted}>{t("swPeopleRest.calBarNote")}</p>
@@ -109,6 +110,7 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
         <ul className={s.rows}>
           {rated.map((r) => (
             <li key={r.id} className={s.row}>
+              <Avatar id={r.employeeId} name={r.name} size={32} />
               <a className={s.rowMain}
                 href={hrefOf("people", "appraisal", r.id)}>
                 {r.name}

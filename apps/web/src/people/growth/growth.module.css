@@ -1,0 +1,35 @@
+/* Growth rows: the kit's list supplies the card, the rule and the cells;
+   these rules only lay out a name beside its face and a progress bar. */
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.name {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.sub {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.bar {
+  inline-size: 96px;
+  max-inline-size: 100%;
+}
+
+.tall {
+  min-block-size: 44px;
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

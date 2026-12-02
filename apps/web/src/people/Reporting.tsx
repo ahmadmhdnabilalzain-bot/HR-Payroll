@@ -9,12 +9,12 @@ import { RequestList } from "../home/RequestList";
 import { Avatar } from "../ui/Avatar";
 import { Button } from "../ui/Button";
 import { GradeChip, personHref } from "../ui/GradeChip";
+import { Card, SectionHeader } from "../ui/kit";
 import { G } from "./team/org-words";
 import { RoleSheet } from "./team/RoleSheet";
 import { fill } from "./team/words";
 import p from "./page.module.css";
 import s from "./team/grades.module.css";
-import ps from "./Profile.module.css";
 
 /** A person as a link (profile when the viewer may open it, else the
  * org chart at them), with their grade beside the name. */
@@ -46,68 +46,67 @@ export function Reporting(q: { person: Person }) {
   const w = G.reporting;
   const line = data.team.reportingLine(x.id);
   return (
-    <section className={p.section} aria-labelledby="rep-title"
-      data-reporting="">
-      <header className={ps.head}>
-        <h2 id="rep-title" className={ps.title}>{w.title}</h2>
-      </header>
-      <div className={s.panel}>
-        <div className={s.row}>
-          <span className={s.label}>{G.org.grade}</span>
-          <span className={s.person}>
-            <span className={s.big} data-grade-code="">{g.code}</span>
-            <span>{g.levelName}</span>
-          </span>
-          {role !== null && (
-            <span className={s.muted}>{role.starting.text}</span>)}
-        </div>
-        <div className={s.row}>
-          <span className={s.label}>{w.reportsTo}</span>
-          {r.manager === null ? <span>{w.board}</span> : (
-            <Who id={r.manager.employeeId} name={r.manager.name}
-              title={r.manager.title} />)}
-        </div>
-        {r.dotted !== null && (
-          <div className={s.row} data-dotted="">
-            <span className={s.label}>{w.dotted}</span>
-            <Who id={r.dotted.employeeId} name={r.dotted.name}
-              title={fill(w.dottedFor, { for: r.dotted.for })} />
+    <div data-reporting="">
+      <Card as="section" labelledBy="rep-title" pad="md" container>
+        <SectionHeader id="rep-title" title={w.title} />
+        <div className={p.section}>
+          <div className={s.row}>
+            <span className={s.label}>{G.org.grade}</span>
+            <span className={s.person}>
+              <span className={s.big} data-grade-code="">{g.code}</span>
+              <span>{g.levelName}</span>
+            </span>
+            {role !== null && (
+              <span className={s.muted}>{role.starting.text}</span>)}
           </div>
-        )}
-        {line.length > 1 && (
-          <p className={s.muted}>{`${w.path}: ` +
-            line.map((m) => m.name).join(` ${trailArrow()} `)}</p>
-        )}
-        <div>
-          <h3 className={s.h3}>{w.direct}</h3>
-          {r.directReportIds.length === 0 ? (
-            <p className={s.muted}>
-              {fill(w.noDirect, { name: x.name.en })}</p>
-          ) : (
-            <ul className={s.people} aria-label={w.direct}>
-              {r.directReportIds.map((id) => {
-                const d = data.people.person(id);
-                return d === null ? null : (
-                  <li key={id}>
-                    <Who id={id} name={d.name.en} title={d.role.en} />
-                  </li>
-                );
-              })}
-            </ul>
+          <div className={s.row}>
+            <span className={s.label}>{w.reportsTo}</span>
+            {r.manager === null ? <span>{w.board}</span> : (
+              <Who id={r.manager.employeeId} name={r.manager.name}
+                title={r.manager.title} />)}
+          </div>
+          {r.dotted !== null && (
+            <div className={s.row} data-dotted="">
+              <span className={s.label}>{w.dotted}</span>
+              <Who id={r.dotted.employeeId} name={r.dotted.name}
+                title={fill(w.dottedFor, { for: r.dotted.for })} />
+            </div>
           )}
+          {line.length > 1 && (
+            <p className={s.muted}>{`${w.path}: ` +
+              line.map((m) => m.name).join(` ${trailArrow()} `)}</p>
+          )}
+          <div>
+            <h3 className={s.h3}>{w.direct}</h3>
+            {r.directReportIds.length === 0 ? (
+              <p className={s.muted}>
+                {fill(w.noDirect, { name: x.name.en })}</p>
+            ) : (
+              <ul className={s.people} aria-label={w.direct}>
+                {r.directReportIds.map((id) => {
+                  const d = data.people.person(id);
+                  return d === null ? null : (
+                    <li key={id}>
+                      <Who id={id} name={d.name.en} title={d.role.en} />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+          <p className={s.links}>
+            {role !== null && (
+              <Button variant="quiet" size="s"
+                onClick={() => setOpen(true)}>{G.role.open}</Button>)}
+            <a href={hrefOf("people", "team", "org", x.id)}>{w.inChart}</a>
+            <a href={hrefOf("people", "team", "grades")}>{G.role.grades}</a>
+            <a href={hrefOf("me", "policies")}>{G.role.guidelines}</a>
+          </p>
         </div>
-        <p className={s.links}>
-          {role !== null && (
-            <Button variant="quiet" size="s"
-              onClick={() => setOpen(true)}>{G.role.open}</Button>)}
-          <a href={hrefOf("people", "team", "org", x.id)}>{w.inChart}</a>
-          <a href={hrefOf("people", "team", "grades")}>{G.role.grades}</a>
-          <a href={hrefOf("me", "policies")}>{G.role.guidelines}</a>
-        </p>
-      </div>
-      <RoleSheet jobKey={open ? role?.jobKey ?? null : null}
-        personId={x.id} onClose={() => setOpen(false)} />
-    </section>
+        <RoleSheet jobKey={open ? role?.jobKey ?? null : null}
+          personId={x.id} onClose={() => setOpen(false)} />
+      </Card>
+    </div>
   );
 }
 
@@ -121,36 +120,35 @@ export function Kpis(q: { person: Person }) {
   const k = data.grades.kpis(q.person.id);
   const me = personFor(data, state.role) === q.person.id;
   const w = G.kpi;
+  const head = k.state === "none" ? undefined : (
+    <span className={s.state} data-state={k.state}>{k.stateText}</span>
+  );
   return (
-    <section className={p.section} aria-labelledby="kpi-title"
-      data-kpis={k.state}>
-      <header className={ps.head}>
-        <h2 id="kpi-title" className={ps.title}>{w.title}</h2>
-        {k.state !== "none" && (
-          <span className={s.state} data-state={k.state}>
-            {k.stateText}</span>)}
-      </header>
-      <div className={s.panel}>
-        {k.goals.length === 0 ? <p className={s.muted}>{w.none}</p> : (
-          <>
-            <p className={s.muted}>{k.summary}</p>
-            <ul className={s.kpis}>
-              {k.goals.map((g) => (
-                <li key={g.id}>
-                  <span className={s.kpiTitle}>{g.title}</span>
-                  <span className={s.state} data-state={g.state}>
-                    {g.stateText}</span>
-                  <span className={s.kpiText}>
-                    {`${g.progressText}. Due ${g.dueOn.display}`}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {me && <a className={s.linkBtn} href={hrefOf("me", "kpis")}>
-          {w.all}</a>}
-      </div>
-    </section>
+    <div data-kpis={k.state}>
+      <Card as="section" labelledBy="kpi-title" pad="md" container>
+        <SectionHeader id="kpi-title" title={w.title} sub={head} />
+        <div className={p.section}>
+          {k.goals.length === 0 ? <p className={s.muted}>{w.none}</p> : (
+            <>
+              <p className={s.muted}>{k.summary}</p>
+              <ul className={s.kpis}>
+                {k.goals.map((g) => (
+                  <li key={g.id}>
+                    <span className={s.kpiTitle}>{g.title}</span>
+                    <span className={s.state} data-state={g.state}>
+                      {g.stateText}</span>
+                    <span className={s.kpiText}>
+                      {`${g.progressText}. Due ${g.dueOn.display}`}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {me && <a className={s.linkBtn} href={hrefOf("me", "kpis")}>
+            {w.all}</a>}
+        </div>
+      </Card>
+    </div>
   );
 }
 

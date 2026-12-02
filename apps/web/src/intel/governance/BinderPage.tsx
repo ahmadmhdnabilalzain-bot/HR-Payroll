@@ -236,7 +236,7 @@ function Dossier(p: { person: string; caseSeq: number }) {
       <Block id="dossier-log" title={t("swIntelGov.binderAccessLog")}>
         <ul className={s.list}>
           {log.map((e) => (
-            <Card as="li" variant="flat" pad="md" key={e.seq}>
+            <Card as="li" variant="flat" pad="md" key={e.seq} informational>
               <span>{t("swIntelGov.binderLogLine", { what: stepWord(e.kind),
                 who: nameOf(e.by), date: formatDate(e.on, lang) })}</span>
               {e.kind === "binder-open" && <span className={s.muted}>

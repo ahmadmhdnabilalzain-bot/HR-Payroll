@@ -5,11 +5,17 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
+import { Avatar, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { maySign, stateOf, type CoRequest } from "./state";
+import { maySign, stateOf, type CoRequest, type CoState } from "./state";
 import { daysWord, useWords } from "./words";
 import s from "./compoff.module.css";
+
+/** The status word's tone: waiting attention, signed positive. */
+const TONE: Record<CoState, KitTone> = { waiting: "attention",
+  signed: "positive", declined: "critical", withdrawn: "neutral" };
 
 /**
  * A list of comp-off requests, each with what the viewer may do: the
@@ -29,7 +35,8 @@ export function RequestList(p: { items: readonly CoRequest[];
   const nameOf = (id: string): string => data.people.person(id)?.name.en
     ?? id;
   const on = data.people.asOf;
-  if (p.items.length === 0) return <Empty title={say("rq.none")} />;
+  if (p.items.length === 0) return <Empty art="inbox"
+    title={say("rq.none")} />;
   return (
     <ul className={s.list} aria-label={say("rq.title")}>
       {p.items.map((r) => {
@@ -37,6 +44,9 @@ export function RequestList(p: { items: readonly CoRequest[];
         const may = maySign(state, r, me) && !state.readOnly;
         return (
           <li key={r.id} className={s.item}>
+            {p.showWho === true && (
+              <Avatar id={r.employeeId} name={nameOf(r.employeeId)}
+                size={32} className={s.avatar} />)}
             <span className={s.grow}>
               <span className={s.who}>{r.id}</span>{" "}
               {p.showWho === true && <a href={hrefOf("compoff", "person",
@@ -54,7 +64,7 @@ export function RequestList(p: { items: readonly CoRequest[];
                     : say("rq.signedBy", { name: nameOf(r.decision.by),
                       date: dayText(r.decision.on, lang) })}</span></>)}
             </span>
-            <strong>{say(`rq.${st}`)}</strong>
+            <StatusChip tone={TONE[st]}>{say(`rq.${st}`)}</StatusChip>
             <span className={s.actions}>
               {st === "waiting" && may && (<>
                 <button type="button" className={`${b.btn} ${b.primary}`}

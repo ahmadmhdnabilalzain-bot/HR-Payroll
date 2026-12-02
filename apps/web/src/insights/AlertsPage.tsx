@@ -7,6 +7,7 @@ import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { evaluateAll, explainAlert, isCurrent, thresholdIsMoney,
   valueText, watchText, type Evaluation, type Fired } from "./alerts-calc";
@@ -198,9 +199,10 @@ export function AlertsPage() {
       <PageHead title={say("al.t")} lede={say("al.lede")} />
       <p className={l["note"]}>{say("al.inbox")}</p>
       {!canEdit && <p className={l["note"]}>{say("al.readOnly")}</p>}
-      <section className={l["card"]} aria-label={say("al.rules")}>
-        <h2 className={l["h2"]}>{say("al.rules")}</h2>
-        {rules.length === 0 ? <Empty compact title={say("al.none")} /> : (
+      <Card as="section" ariaLabel={say("al.rules")}>
+        <SectionHeader level={2} title={say("al.rules")} />
+        {rules.length === 0 ? <Empty compact art="documents"
+          title={say("al.none")} /> : (
           <div className={s["scroll"]} role="region" tabIndex={0}
             aria-label={say("al.rules")}>
             <table className={l["table"]}>
@@ -218,9 +220,9 @@ export function AlertsPage() {
                     <td>{ok ? watch(r) : say("al.noSeeing")}</td>
                     <td>{r.notify.map((x) =>
                       say(`al.seat.${x}` as WordKey)).join(", ")}</td>
-                    <td><span className={`${a["state"]} ${r.enabled ? ""
-                      : a["off"]}`}>{say(r.enabled ? "al.on" : "al.off")}
-                    </span></td>
+                    <td><StatusChip tone={r.enabled ? "positive"
+                      : "neutral"}>{say(r.enabled ? "al.on" : "al.off")}
+                    </StatusChip></td>
                     {canEdit && (
                       <td>{asking === r.seq ? (
                         <span className={a["sure"]} role="group"
@@ -265,12 +267,12 @@ export function AlertsPage() {
               {say("al.ex")}</button>
             <span className={l["note"]}>{say("al.exHelp")}</span>
           </div>)}
-      </section>
+      </Card>
       {canEdit && (
-        <section className={l["card"]} aria-label={say(editing === null
+        <Card as="section" ariaLabel={say(editing === null
           ? "al.form.add" : "al.form.edit")}>
-          <h2 className={l["h2"]}>{say(editing === null ? "al.form.add"
-            : "al.form.edit")}</h2>
+        <SectionHeader level={2} title={say(editing === null ? "al.form.add"
+            : "al.form.edit")} />
           <div className={a["form"]}>
             <div className={l["field"]}>
               <label htmlFor="al-name">{say("al.f.name")}</label>
@@ -340,14 +342,13 @@ export function AlertsPage() {
           </div>
           {refused !== null && (
             <p className={l["alert"]} role="alert">{refused}</p>)}
-        </section>)}
+        </Card>)}
       {canEdit === false && refused !== null && (
         <p className={l["alert"]} role="alert">{refused}</p>)}
-      <section className={l["card"]} aria-label={say("al.now.h")}
-        data-static="">
-        <h2 className={l["h2"]}>{say("al.now.h")}</h2>
+      <Card as="section" informational ariaLabel={say("al.now.h")}>
+        <SectionHeader level={2} title={say("al.now.h")} />
         {now.length === 0 ? (
-          <Empty compact title={say("al.now.none")}
+          <Empty compact art="done" title={say("al.now.none")}
             why={say("al.now.why")} action={
               <a className={`${b.btn} ${b.secondary}`}
                 href={hrefOf("insights", "website")}>
@@ -355,13 +356,13 @@ export function AlertsPage() {
           : crossings(now)}
         {skipped.length > 0 && <p className={l["note"]}>
           {say("al.notComputed", { names: skipped.join(", ") })}</p>}
-      </section>
-      <section className={l["card"]} aria-label={say("al.hist.h")}
-        data-static="">
-        <h2 className={l["h2"]}>{say("al.hist.h")}</h2>
-        {history.length === 0 ? <Empty compact title={say("al.hist.none")} />
+      </Card>
+      <Card as="section" informational ariaLabel={say("al.hist.h")}>
+        <SectionHeader level={2} title={say("al.hist.h")} />
+        {history.length === 0 ? <Empty compact art="calendar"
+          title={say("al.hist.none")} />
           : crossings(history)}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

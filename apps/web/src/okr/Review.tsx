@@ -4,8 +4,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
-import { Card, SectionHeader } from "../ui/kit";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { canReview } from "./access";
 import { useOkrDo } from "./actions";
 import { moved, nextCycle, reviewSummary, slipped, unfinished }
@@ -61,7 +62,7 @@ export function Review(p: { cycleId: string }) {
         seq: first + i })));
   };
   return (
-    <section className={s.page} aria-labelledby="rv-h">
+    <section className={tpl.page} aria-labelledby="rv-h">
       <PageHead id="rv-h"
         state={{ word: cycle.state === "open" ? t("swW2C.ovOpen")
           : t("swW2C.ovClosed") }}
@@ -79,7 +80,7 @@ export function Review(p: { cycleId: string }) {
             ks={slipped(view, cycle.id)} />
         </div>
         <div className={s.side}>
-          <Card pad="md">
+          <Card pad="md" container>
             <form className={s.form} aria-label={t("swOkrOps.okrRvAria")}
               onSubmit={(e) => { e.preventDefault(); }}>
               <label className={s.field}>
@@ -99,7 +100,9 @@ export function Review(p: { cycleId: string }) {
                       summary: summary.trim(), decisions: lines },
                     t("swOkrOps.okrRvSaved"))}>
                     {t("swOkrOps.okrRvSave")}</button>)}
-                {saved !== null && <span className={s.meta}>
+                {saved !== null && <span className={`${s.meta} ${s.savedBy}`}>
+                  <Avatar id={saved.byId} name={name(saved.byId)}
+                    size={24} />
                   {t("swOkrOps.okrRvSavedBy", { name: name(saved.byId),
                     day: dayText(saved.on) })}</span>}
               </div>
@@ -107,7 +110,7 @@ export function Review(p: { cycleId: string }) {
           </Card>
         </div>
       </div>
-      <Card as="section" labelledBy="rv-c" pad="md">
+      <Card as="section" labelledBy="rv-c" pad="md" container>
         <SectionHeader level={2} id="rv-c"
           title={t("swOkrOps.okrRvCarryHead")} />
         {left.length === 0 ? <p className={s.muted}>
@@ -131,7 +134,7 @@ export function Review(p: { cycleId: string }) {
               </div>)}
           </>)}
       </Card>
-      <Card as="section" labelledBy="rv-x" pad="md">
+      <Card as="section" labelledBy="rv-x" pad="md" container>
         <SectionHeader level={2} id="rv-x"
           title={t("swOkrOps.okrRvCloseHead")} />
         {closed ? (
@@ -164,7 +167,7 @@ function KrList(p: { id: string; title: string;
   const { t } = useLocale();
   const { view } = useOkr();
   return (
-    <Card as="section" labelledBy={`rv-${p.id}`} pad="md">
+    <Card as="section" labelledBy={`rv-${p.id}`} pad="md" container>
       <SectionHeader level={2} id={`rv-${p.id}`} title={p.title} />
       {p.ks.length === 0 ? <p className={s.muted}>
         {t("swOkrOps.okrRvNothing")}</p> : (

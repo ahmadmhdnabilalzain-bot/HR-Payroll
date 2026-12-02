@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { useMaskText } from "../ui/mask";
+import { Avatar } from "../ui/kit";
 import { agoText, metricLine, pctText } from "./fmt";
 import type { Kr, Obj } from "./model";
 import type { KrStatus } from "./risk";
@@ -110,6 +111,18 @@ export function Bar(p: { progress: number; expected?: number | undefined;
 export function useName(): (id: string) => string {
   const { data } = useDemo();
   return (id) => data.people.person(id)?.name.en ?? id;
+}
+
+/** A person as a face and a name (Avatar 24), for a table cell. */
+export function PersonName(p: { id: string }) {
+  const name = useName();
+  if (p.id === "") return null;
+  return (
+    <span className={s.person}>
+      <Avatar id={p.id} name={name(p.id)} size={24} />
+      {name(p.id)}
+    </span>
+  );
 }
 
 /** A key result as one row: state, words, numbers, bar. */

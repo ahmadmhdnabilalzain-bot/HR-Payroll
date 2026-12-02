@@ -1,4 +1,4 @@
-/* Report builder: ink, paper and grey only; 13/15/17/22 px. */
+/* Report builder (Visual v2): tokens only. Type 12/13/15/17 px. */
 .grid {
   display: grid;
   gap: var(--space-5);
@@ -38,46 +38,53 @@
   border: 0;
 }
 
-.h {
-  margin: 0;
-  padding: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
+/* Sub-tabs: the kit's segmented look (a track, a raised pressed one). */
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  justify-self: start;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
 }
 
 .pill {
   min-block-size: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
   font-size: var(--text-md);
   cursor: pointer;
 }
 
 .pill[aria-pressed="true"] {
-  background: var(--color-text);
-  color: var(--color-surface);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+@media (hover: hover) {
+  .pill:not([aria-pressed="true"]):hover {
+    color: var(--color-text);
+  }
 }
 
 .pill:focus-visible,
 .small:focus-visible,
 .field:focus-visible,
 .scroll:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .list {
   display: grid;
-  gap: var(--space-1);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -88,6 +95,11 @@
   align-items: center;
   gap: var(--space-2);
   min-block-size: 44px;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.item:last-child {
+  border-block-end: 0;
 }
 
 .check {
@@ -109,7 +121,7 @@
   min-block-size: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -139,7 +151,7 @@
   min-inline-size: 0;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-md);
@@ -162,10 +174,11 @@
   font-weight: 600;
 }
 
+/* The card's footer line: the source, in the 12 px token. */
 .source {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-2xs);
 }
 
 .scroll {

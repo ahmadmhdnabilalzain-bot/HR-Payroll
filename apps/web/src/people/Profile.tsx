@@ -31,7 +31,6 @@ import { formatMonth } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Footnote } from "../components/explain";
-import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
 import { canBeEnded, mayStartExit } from "./moves/exitAccess";
 import { Money } from "../ui/Money";
@@ -58,12 +57,14 @@ import s from "./Profile.module.css";
 import { Onion } from "../ux/people/Onion";
 import { Avatar } from "../ui/Avatar";
 import { Card } from "../ui/kit/Card";
+import { KitIcon } from "../ui/kit/KitIcon";
 import { SectionHeader } from "../ui/kit/SectionHeader";
+import { StatTile } from "../ui/kit/StatTile";
 import { StatusChip } from "../ui/kit/StatusChip";
 import { Timeline } from "../ui/kit/Timeline";
 import {
-  CalendarDays, FileText, Landmark, ListChecks, LogOut, UserPlus,
-  type LucideIcon,
+  CalendarDays, ChevronRight, Clock, FileText, Landmark, ListChecks,
+  LogOut, UserPlus, Wallet, type LucideIcon,
 } from "../ui/kit/icons";
 import type { KitTone } from "../ui/kit/tone";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
@@ -156,9 +157,9 @@ export function Profile(q: { id: string; view?: string | undefined }) {
             badge={<>
               <GradeChip id={x.id} />
               {x.status !== "active" && (
-                <span className={p.status} data-tone={statusTone(x)}>
+                <StatusChip tone={TONE[statusTone(x)]}>
                   {statusLong(x, t, lang)}
-                </span>)}
+                </StatusChip>)}
               <ResignBadge id={x.id} />
               <FlagsFor employeeId={x.id} />
             </>}
@@ -285,30 +286,27 @@ function Summary(q: { person: Person }) {
   const rolled = useRoll(whole ? (bal?.availableDays ?? 0) * 2 : 0);
   const month = formatMonth(data.headline().runMonth, lang);
   return (
-    <dl className={s.summary}>
+    <div className={s.summary}>
       {slip !== null && (
-        <div>
-          <dt>{t("people.sumNet", { month })}</dt>
-          <dd><Money value={slip.netFils} size="lg" /></dd>
-        </div>
+        <StatTile flat icon={Wallet} tone="accent"
+          label={t("people.sumNet", { month })}
+          value={<Money value={slip.netFils} size="lg" />} />
       )}
       {bal !== null && (
-        <div>
-          <dt>{t("people.sumLeave")}</dt>
-          <dd className="tabular">
+        <StatTile flat icon={CalendarDays} tone="accent"
+          label={t("people.sumLeave")}
+          value={<span className="tabular">
             {whole ? daysText(rolled, t, lang)
               : dayCountText(bal.availableDays, t, lang)}
-          </dd>
-        </div>
+          </span>} />
       )}
-      <div>
-        <dt>{t("people.sumService")}</dt>
-        <dd className="tabular">
+      <StatTile flat icon={Clock} tone="accent"
+        label={t("people.sumService")}
+        value={<span className="tabular">
           {n < 1 ? t("people.serviceUnder")
             : t("people.service", { count: n })}
-        </dd>
-      </div>
-    </dl>
+        </span>} />
+    </div>
   );
 }
 
@@ -316,7 +314,7 @@ function Summary(q: { person: Person }) {
 function Section(q: { id: string; title: string; end?: ReactNode;
   children: ReactNode; container?: boolean; informational?: boolean }) {
   return (
-    <Card as="section" labelledBy={q.id} pad="none" variant="flat"
+    <Card as="section" labelledBy={q.id} pad="none"
       container={q.container} informational={q.informational}
       className={s.sectionCard}>
       <SectionHeader level={2} id={q.id} title={q.title}
@@ -439,10 +437,15 @@ function Employment(q: { person: Person }) {
           <Fact key={d.fieldId} label={d.label}>{d.value}</Fact>))}
         {approver !== null && (
           <Fact label={t("people.requestsGoTo")}>
-            {seeApprover
-              ? <a className={s.link} href={hrefOf("people", approver.id)}>
-                {approver.name[lang]}</a>
-              : approver.name[lang]}
+            <span className={s.person}>
+              <Avatar id={approver.id} name={approver.name[lang]}
+                size={24} />
+              {seeApprover
+                ? <a className={s.link}
+                  href={hrefOf("people", approver.id)}>
+                  {approver.name[lang]}</a>
+                : approver.name[lang]}
+            </span>
           </Fact>
         )}
       </dl>
@@ -521,7 +524,7 @@ function Pay(q: { person: Person }) {
           <a className={s.rowLink}
             href={hrefOf("people", q.person.id, "payslip")}>
             <span>{t("people.openPayslip", { month })}</span>
-            <Icon name="chevronEnd" size={16} />
+            <KitIcon icon={ChevronRight} size={16} flip />
           </a>
         </li>
       </ul>
@@ -566,7 +569,6 @@ function Documents(q: { person: Person }) {
                 roleHref === undefined}
                 href={roleHref ?? docLinkOf(data, d.id) ?? (role ? undefined
                   : docHref)}>
-                <span className={s.dot} data-tone={tone} aria-hidden="true" />
                 <span className={s.itemMain}>
                   <span className={s.itemTitle}>{d.kind[lang]}</span>
                   <span className={s.itemSub}>
@@ -574,7 +576,7 @@ function Documents(q: { person: Person }) {
                       lang) })}, {when}
                   </span>
                 </span>
-                <span className={s.itemEnd}>{word}</span>
+                <StatusChip tone={TONE[tone]}>{word}</StatusChip>
               </Go>
             );
           })}
@@ -663,30 +665,28 @@ function Notes(q: { person: Person }) {
       <ul className={s.group}>
         {hold !== undefined && (
           <Go className={s.item} href={hrefOf("pay-run", "holds")}>
-            <span className={s.dot} aria-hidden="true" data-tone="danger" />
             <span className={s.itemMain}>
               <span className={s.itemTitle}>{t("payfx.holdFlag")}</span>
               <span className={s.itemSub}>
                 {t("payfx.holdWhy", { reason: hold.reason })}</span>
             </span>
-            <span className={s.itemEnd}>{t("people.stopsPay")}</span>
+            <StatusChip tone="critical">{t("people.stopsPay")}</StatusChip>
           </Go>
         )}
         {notes.map((n) => {
           const sev = severityOf(data, n);
           return (
             <Go key={n.id} className={s.item} href={fixHref}>
-              <span className={s.dot} aria-hidden="true"
-                data-tone={sev === "stops-pay" ? "danger" : "warn"} />
               <span className={s.itemMain}>
                 <span className={s.itemTitle}>{n.title[lang]}</span>
                 <span className={s.itemSub}>{mask(plainOnly(n.reason[lang]))}
                 </span>
               </span>
-              <span className={s.itemEnd}>
+              <StatusChip tone={sev === "stops-pay" ? "critical"
+                : "attention"}>
                 {sev === "stops-pay" ? t("people.stopsPay")
                   : t("people.check")}
-              </span>
+              </StatusChip>
             </Go>
           );
         })}
@@ -734,14 +734,18 @@ function Next(q: { person: Person }) {
             : { title: t("people.timeOff"), text: t("people.nextLeaveText"),
               href: hrefOf("time-off"), go: t("people.seeTimeOff") };
   return (
-    <section className={s.next} aria-labelledby="next-title">
-      <h2 id="next-title" className={s.nextLabel}>{t("people.next")}</h2>
-      <p className={s.nextTitle}>{pick.title}</p>
-      <p className={s.nextText}>{pick.text}</p>
-      <a href={pick.href} className={`${b.btn} ${b.secondary} ${s.nextGo}`}>
-        {pick.go}
-      </a>
-    </section>
+    <Card as="section" labelledBy="next-title" pad="none" container>
+      <SectionHeader level={2} id="next-title" title={t("people.next")}
+        className={s.head} />
+      <div className={s.nextBody}>
+        <p className={s.nextTitle}>{pick.title}</p>
+        <p className={s.nextText}>{pick.text}</p>
+        <a href={pick.href}
+          className={`${b.btn} ${b.secondary} ${s.nextGo}`}>
+          {pick.go}
+        </a>
+      </div>
+    </Card>
   );
 }
 
@@ -803,14 +807,17 @@ function History(q: { person: Person }) {
   ...(joined === undefined ? {} : { href: joined }) });
   ev.sort((a, c) => (a.date < c.date ? 1 : a.date > c.date ? -1 : 0));
   return (
-    <section className={s.history} aria-labelledby="hist-title">
-      <h2 id="hist-title" className={s.nextLabel}>{t("people.history")}</h2>
-      <Timeline label={t("people.history")} dense items={ev.slice(0, 6)
-        .map((e, i) => ({ id: `${e.date}-${String(i)}`,
-          date: dayText(e.date, lang), title: e.text, icon: e.icon,
-          tone: e.tone, ...(e.href === undefined ? {} : { href: e.href }),
-          informational: e.href === undefined }))}
-      />
-    </section>
+    <Card as="section" labelledBy="hist-title" pad="none" container>
+      <SectionHeader level={2} id="hist-title" title={t("people.history")}
+        className={s.head} />
+      <div className={s.body}>
+        <Timeline label={t("people.history")} dense items={ev.slice(0, 6)
+          .map((e, i) => ({ id: `${e.date}-${String(i)}`,
+            date: dayText(e.date, lang), title: e.text, icon: e.icon,
+            tone: e.tone, ...(e.href === undefined ? {} : { href: e.href }),
+            informational: e.href === undefined }))}
+        />
+      </div>
+    </Card>
   );
 }

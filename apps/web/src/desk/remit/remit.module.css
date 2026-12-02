@@ -1,4 +1,8 @@
-/* The remittance split's own bits; the shared desk classes do the rest. */
+/*
+ * The remittance split (desk/remit). The kit draws the cards, headers and
+ * figures; these rules place the figures row, the instruction rows and
+ * the drawer's lines, and keep the amounts in place. Tokens only.
+ */
 .money {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -8,6 +12,64 @@
 .sample {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-4);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.rows th,
+.rows td {
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  vertical-align: middle;
+  text-align: start;
+}
+
+.rows th {
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.rows tr + tr > * {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.line + .line {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ import { mayOpenPage } from "./access";
 import { enabled, OPS_MODULES, type OpsModuleId } from "./ops-modules";
 import { Page, useOps } from "./ui";
 import s from "./ops.module.css";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 
 const JOB: Record<OpsModuleId, { page: string; line: MessageKey }> = {
   "bus-factor": { page: "bus-factor",
@@ -42,9 +42,9 @@ export function Front() {
       back={{ label: t("swIntelOps.homeLabel"), href: hrefOf("home") }}>
       <ul className={s.list}>
         {mine.map((m) => (
-          <Card as="li" variant="flat" pad="md" key={m.id}>
-            <h2 className={s.cardTitle}>
-              <a href={hrefOf("intel", JOB[m.id].page)}>{m.title}</a></h2>
+          <Card as="li" variant="flat" pad="md" container key={m.id}>
+            <SectionHeader level={3} title={
+              <a href={hrefOf("intel", JOB[m.id].page)}>{m.title}</a>} />
             <p className={s.meta}>{t(JOB[m.id].line)}</p>
           </Card>))}
         {mine.length === 0 && (

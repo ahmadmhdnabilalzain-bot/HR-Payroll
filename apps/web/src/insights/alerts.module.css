@@ -34,14 +34,6 @@
   block-size: 20px;
 }
 
-.state {
-  font-weight: 600;
-}
-
-.off {
-  color: var(--color-text-muted);
-}
-
 .rowActs {
   display: flex;
   flex-wrap: wrap;

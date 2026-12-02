@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { amountsHidden } from "../ui/mask";
 import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Guide } from "../ui/templates";
 import { parseSurvey } from "./csv";
@@ -68,7 +69,7 @@ export function SampleButton(p: { o: BmApi; primary?: boolean }) {
       <button type="button" onClick={load}
         className={`${b.btn} ${p.primary === true ? b.primary
           : b.secondary}`}>{o.say("sample.load")}</button>
-      <span className={s.sample}>{o.say("sample.label")}</span>
+      <StatusChip tone="attention">{o.say("sample.label")}</StatusChip>
     </span>
   );
 }
@@ -77,7 +78,7 @@ export function SampleButton(p: { o: BmApi; primary?: boolean }) {
 export function NoSurvey(p: { o: BmApi }) {
   const { o } = p;
   return (
-    <div className={s.empty}>
+    <Card container pad="none" className={s.block}>
       <Guide title={o.say("empty.title")} why={o.say("empty.body")}
         steps={[o.say("empty.s1"), o.say("empty.s2"), o.say("empty.s3")]}
         action={<span className={s.row}>
@@ -85,13 +86,15 @@ export function NoSurvey(p: { o: BmApi }) {
             href={href("import")}>{o.say("empty.import")}</a>}
           <SampleButton o={o} />
         </span>} />
-    </div>
+    </Card>
   );
 }
 
 export function SampleNote(p: { o: BmApi }): ReactNode {
   return p.o.bm.sample ? (
-    <p className={s.note}>{p.o.say("sample.label")}.{" "}
-      {p.o.say("sample.note")}</p>
+    <Card informational pad="sm" variant="flat">
+      <p className={s.note}>{p.o.say("sample.label")}.{" "}
+        {p.o.say("sample.note")}</p>
+    </Card>
   ) : null;
 }
