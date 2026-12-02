@@ -30,6 +30,7 @@ import { groupsFor, scopeOf, type Scope } from "./scope";
 import { lastInputWasKey } from "./openedBy";
 import { openInNewTab } from "./tabs/TabStrip";
 import { DensityApply } from "../prefs/useDensity";
+import b from "../ui/button.module.css";
 import { ActionHost } from "./actions/ActionHost";
 import { usePaletteActions } from "./actions/usePaletteActions";
 import a from "./actions/actions.module.css";
@@ -325,11 +326,13 @@ function Preview(p: { c: Command; detail: string | undefined; id: string;
       )}
       {c.href !== undefined && (
         <div className={s.previewActions}>
-          <button type="button" className={s.open}
+          <button type="button"
+            className={`${b.btn} ${b.primary} ${s.open}`}
             onClick={() => p.onOpen(false)}>
             {t("nav.cmdOpen")}<kbd aria-hidden="true">↵</kbd>
           </button>
-          <button type="button" className={s.openTab}
+          <button type="button"
+            className={`${b.btn} ${b.secondary} ${s.openTab}`}
             onClick={() => p.onOpen(true)}>{t("nav.cmdNewTab")}</button>
         </div>
       )}

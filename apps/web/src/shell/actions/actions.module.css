@@ -1,11 +1,11 @@
 .confirm {
   inline-size: min(440px, calc(100vw - 32px));
   padding: 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--elev-3);
 }
 
 .confirm::backdrop {
@@ -58,14 +58,22 @@
 .suggest button {
   min-block-size: 44px;
   padding-inline: var(--space-3);
-  border: 1px solid var(--color-hairline);
-  border-radius: 8px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text);
   font: inherit;
+  font-size: var(--text-md);
   cursor: pointer;
 }
 
-.suggest button:hover {
-  background: var(--color-accent-soft);
+.suggest button:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}
+
+@media (hover: hover) {
+  .suggest button:hover {
+    background: var(--color-accent-soft);
+  }
 }
