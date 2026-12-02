@@ -57,10 +57,10 @@ export function MyAccess() {
           { key: "role", label: t("swProMeDocs.meAccessColRole"),
             kind: "select", required: true,
             options: roles.map((x) => ({ value: x.id, label: x.label })),
-            initial: roles[0]?.id ?? "" },
+            pick: t("fixPick.accessRole"), initial: "" },
           { key: "reason", label: t("swProMeDocs.meAccessWhy"),
-            kind: "textarea",
-            required: true },
+            kind: "textarea", required: true,
+            pick: t("fixPick.accessWhy"), initial: "" },
         ]}
         onSubmit={(v) => {
           p.dispatch({ type: "req-new", draft: { kind: "access",

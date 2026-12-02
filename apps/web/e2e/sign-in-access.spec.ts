@@ -30,6 +30,7 @@ test("employee-asks-for-access-three-people-sign", async ({ page }) => {
   await expect(h1(page)).toHaveText("Request access or a role change");
   await page.getByRole("button", { name: "Request access or a role change" })
     .click();
+  await page.getByLabel("Role").selectOption({ label: "Line manager" });
   await page.getByLabel("Why you need it").fill("Cover for the payroll");
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText(/Waiting for Arjun Menon/).first())
