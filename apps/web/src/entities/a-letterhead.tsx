@@ -81,13 +81,15 @@ export function ProfileForm(p: { e: Entity }) {
  * only, one block per language. */
 function Preview(p: { l: Letterhead; say: Say }) {
   const side = (lang: "en" | "ar") => (
-    <div className={s.paper} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}
+    <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}
       data-testid={`letterhead-${lang}`}>
-      <strong>{p.l.line1[lang]}</strong>
-      <span>{p.l.line2[lang]}</span>
-      <span dir="ltr">{p.l.phone} {"·"} {p.l.email}</span>
-      <hr />
-      <span className={s.note}>{p.l.footer[lang]}</span>
+      <Card variant="flat" informational pad="md" className={s.paper}>
+        <strong>{p.l.line1[lang]}</strong>
+        <span>{p.l.line2[lang]}</span>
+        <span dir="ltr">{p.l.phone} {"·"} {p.l.email}</span>
+        <hr />
+        <span className={s.note}>{p.l.footer[lang]}</span>
+      </Card>
     </div>
   );
   return (

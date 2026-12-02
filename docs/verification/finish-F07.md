@@ -1,4 +1,4 @@
-STATUS: NOT DONE: folders in progress (5 of 7 committed)
+STATUS: NOT DONE: folders in progress (6 of 7 committed)
 
 Finisher F07 (branch claude/finish-f07, base origin/claude/design-joined-c).
 Measure: `python3 /tmp/modaudit.py` (modaudit.py from claude/controller-briefs).
@@ -12,6 +12,7 @@ Measure: `python3 /tmp/modaudit.py` (modaudit.py from claude/controller-briefs).
 | perf | MIXED | NEW | Competency gaps, Competency new, Feedback give, Values manage, Improvement plans (switches turned on at `#/perf-extras`; 1440 and 390) | Sticky first column of the competency table uses `--color-raised` (opaque, so scrolled cells do not show through). Form fields use `--color-surface-2`; row hairlines use `--color-divider`. |
 | talentx | MIXED | NEW | Pay proposals, Background check cases, plus the Talent switches page (1440 and 390) | Form fields and filter chips use `--color-surface-2`; row hairlines use `--color-divider`. Nothing else changed. |
 | desk | MIXED | NEW | Daily work front (link rows), Building and energy, Office space, Remit, Hiroi (1440 and 390) | Stat strip items are kit `Card as="li" variant="flat" informational`; link rows are `Card as="li" container pad="none"` around the unchanged `RowLink`. The shared `Empty` and `RowLink` are not mine and are unchanged. The shared 'warn' notices and inputs use `--color-surface-2`. |
+| entities | MIXED | NEW | Entity profile (1440 and 390), Group view setup, Ledger; letterhead preview NOT seen (see note) | Letterhead preview sides are a `Card variant="flat" informational` inside a plain wrapper that keeps `lang`, `dir` and `data-testid`. The entity switcher menu uses `--color-raised` (the menu token). Form fields and the switch button use `--color-surface-2`. |
 
 ## Checks (exit codes)
 
@@ -20,3 +21,5 @@ Measure: `python3 /tmp/modaudit.py` (modaudit.py from claude/controller-briefs).
 - perf: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; `vitest run` on the 17 `perf-*` unit files, 207 tests passed (exit 0); and `sec4-competency-forged`, `sec4-switch-undo`, `sec4-values-scope`, 43 tests passed (exit 0).
 - talentx: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; `vitest run` on the 22 talentx/verify/talent unit files, 236 tests passed (exit 0); cross-folder guards boundaries, module-state, leak-routes, 23 tests passed (exit 0).
 - desk: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; 72 desk unit files in 4 batches: 293, 207 passed + 1 FAILED, 185, 175 passed. The one failure is `tests/unit/desk-render-building.test.tsx` > 'shows no amount, so Hide amounts has nothing to mask' (a bare `10188` is read as money). It FAILS THE SAME WAY ON THE BASE COMMIT (checked with `git stash`), so it is not caused by this restyle. Not changed (no test edits in this wave); needs an owner decision.
+- entities: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; `vitest run` on the 31 entities unit files, 386 tests passed (exit 0).
+- Note: I could not reach the letterhead preview in the demo (the `letterhead-en` block did not render on `#/entities/profile/e-gulf`, `e-digital`); the change there is markup only, so I looked at the profile and ledger pages instead. Left for a look by the owner.
