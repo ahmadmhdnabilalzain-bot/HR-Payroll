@@ -8,6 +8,8 @@ import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { useRowLink } from "../ui/RowLink";
 import s from "./Departments.module.css";
 
@@ -42,27 +44,25 @@ export function Departments() {
   const box = useRef<HTMLOListElement>(null);
   useFlip(box, [metric]);
   return (
-    <section className={s.panel} aria-labelledby="dept-title">
-      <header className={s.head}>
-        <div>
-          <h2 id="dept-title" className={s.title}>{t("home.deptTitle")}</h2>
-          <p className={s.note}>{t("home.deptNote")}</p>
-        </div>
-        <div className={s.seg} role="group" aria-label={t("home.deptShow")}>
-          {(["cost", "headcount"] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={metric === m}
-              onClick={() => setMetric(m)}>
-              {m === "cost" ? t("home.deptCost") : t("home.deptHeadcount")}
-            </button>
-          ))}
-        </div>
-      </header>
+    <Card as="section" labelledBy="dept-title" pad="md" container
+      className={s.panel}>
+      <SectionHeader id="dept-title" title={t("home.deptTitle")}
+        sub={t("home.deptNote")} action={
+          <span className={s.seg} role="group"
+            aria-label={t("home.deptShow")}>
+            {(["cost", "headcount"] as const).map((m) => (
+              <button key={m} type="button" aria-pressed={metric === m}
+                onClick={() => setMetric(m)}>
+                {m === "cost" ? t("home.deptCost") : t("home.deptHeadcount")}
+              </button>
+            ))}
+          </span>} />
       <ol className={s.rows} ref={box}>
         {top !== undefined && rows.map((d) => (
           <DeptItem key={d.id} d={d} top={top} metric={metric} />
         ))}
       </ol>
-    </section>
+    </Card>
   );
 }
 

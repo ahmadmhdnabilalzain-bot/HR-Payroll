@@ -1,34 +1,17 @@
-/* The Today board's columns: each one a card (the hero's surface, line
- * and shadow), hairline rows inside. */
+/* The Today board's columns: each one a kit Card (its surface and
+ * hairline come from Card), hairline rows inside. The grid is set on
+ * the card's own attribute so it beats the Card's block display. */
 .col {
+  min-inline-size: 0;
+}
+
+.col[data-variant] {
   display: grid;
   align-content: start;
-  min-inline-size: 0;
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
-}
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
   gap: var(--space-3);
-  padding-block: var(--space-4) var(--space-3);
 }
 
-.title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
+/* The count sits in the title, as the heading always read. */
 .count {
   color: var(--color-text-muted);
   font-weight: 400;
@@ -38,7 +21,7 @@
 .all {
   display: inline-flex;
   align-items: center;
-  min-block-size: 24px;
+  min-block-size: 44px;
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: underline;
@@ -294,11 +277,4 @@
   border-radius: 50%;
   background: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-surface);
-}
-
-/* The event mode under a card title: a full row of its own, so a long
- * title or "All" link never squeezes it. */
-.lead {
-  flex: 0 0 100%;
-  order: 3;
 }
