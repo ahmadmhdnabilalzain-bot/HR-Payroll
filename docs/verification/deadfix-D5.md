@@ -57,20 +57,16 @@ Each run used E2E_BASE_URL=http://localhost:4310.
 | "pressable is dead \[me\]$" (manager, employee; 4 people each) | 0 | 8 passed | none |
 | "pressable is dead \[.*einvoice" (hr, gm; 4 people each) | 0 | 8 passed | none |
 | "pressable is dead \[.*uxpeople" (hr, gm; 4 people each) | 1 | 8 failed | all 8 report only #/warnings (not my page); no #/uxpeople entry |
-| "pressable is dead \[.*airticket" (hr, gm, accountant group 8 passed; manager and employee 8 failed) | 1 | 8 passed, 8 failed | all 16 failing entries are #/assist/rules (52 lines in total); no #/airticket entry |
+| "pressable is dead \[.*airticket" (hr, gm, and the accountant group: 8 tests passed; manager and employee: 8 tests failed) | 1 | 8 passed, 8 failed | every failing entry is #/assist/rules; no #/airticket entry |
 
-The groups that include airticket (absence+airticket+assist, and
-absence+airticket+assist+billing+calsync+compoff) still fail, but only on
-#/assist/rules, which is outside my sections. The same is true of the
-uxpeople group on #/warnings. These need the assist and warnings fixers.
+The manager and employee airticket tests still fail, but only on #/assist/rules,
+which is outside my sections. The uxpeople group fails only on #/warnings, for
+the same reason. These need the assist and warnings fixers.
 
 ## Not done / for the controller
 
-- #/assist/rules (list items "Not for your role") and #/warnings: failing in
-  the airticket and uxpeople walk groups. Not my sections; not touched.
-- The manager and employee [me] walks and the einvoice walks were not run
-  against the other sections' rows; each run was filtered to the title pattern
-  above.
-- Team-segment and All-segment rows on #/me/kpis were not walked (the walk
-  checks the default segment). Rows of other people open their review only for
-  a manager; department goals have no link.
+- #/assist/rules (list items "Not for your role") and #/warnings: still failing
+  inside the airticket and uxpeople walk groups. Not my sections; not touched.
+- The walk checks each page's default segment only. The Team and All segments
+  of #/me/kpis were not walked. In those segments a department goal has no
+  link, and a row for another person opens their review only for a manager.
