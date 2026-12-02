@@ -4,7 +4,8 @@ import { findMoney } from "../src/ui/moneyScan";
 import { finLeakRoutesOn, leakRoutes, leakRoutesOn, xtraLeakRoutes }
   from "./leak-routes";
 import { settleRoute } from "./leak-settle";
-import { grantSeatKeys, seatMenuName } from "./seat-menu";
+import { grantSeatKeys, seatMenuName, SALES_SEAT_KEYS,
+  switchOnSalesSeats } from "./seat-menu";
 import { switchPensionExtrasOn } from "./pension-extras-helpers";
 
 const routes = leakRoutes();
@@ -346,6 +347,10 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null,
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
   if (extras) await switchExtrasOn(page);
+  if (tenant === null && SALES_SEAT_KEYS.includes(role)) {
+    await pickRole(page, "hr");
+    await switchOnSalesSeats(page);
+  }
   await pickRole(page, role);
   if (tenant === null) {
     await pickRole(page, "hr");
@@ -448,6 +453,10 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
+  if (tenant === null && SALES_SEAT_KEYS.includes(role)) {
+    await pickRole(page, "hr");
+    await switchOnSalesSeats(page);
+  }
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;

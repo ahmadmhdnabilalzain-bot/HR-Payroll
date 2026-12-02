@@ -24,8 +24,8 @@ describe("one switch for the three B3 features", () => {
     expect(FEATURE_IDS).toEqual(["projects", "forecast", "demo-connectors",
       "ip-allow-list", "sign-in-code", "support-access", "uae-pass",
       "sso", "webhooks", "notices", "pension-extras", "acct-split",
-      "bank-direct", "dews", "bonus-pool", "geofence", "preboarding",
-      "candidate", "benefits"]);
+      "bank-direct", "dews", "bonus-pool", "geofence", "sales-seats",
+      "preboarding", "candidate", "benefits"]);
     expect(FEATURE_IDS.slice(-3)).toEqual(["preboarding", "candidate",
       "benefits"]);
   });

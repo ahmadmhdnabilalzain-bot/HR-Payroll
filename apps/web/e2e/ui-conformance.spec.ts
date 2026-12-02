@@ -4,7 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { probe } from "../../../scripts/ui-conformance-probe.mjs";
 import { screens, seatScreens }
   from "../../../scripts/ui-conformance-static.mjs";
-import { grantSeatKeys, seatMenuName } from "./seat-menu";
+import { grantSeatKeys, seatMenuName, SALES_SEAT_KEYS,
+  switchOnSalesSeats } from "./seat-menu";
 
 /**
  * The D page template, live (LEDGER 24cr): every routed screen is
@@ -60,6 +61,9 @@ for (const [seat, list] of bySeat) {
       await page.goto("/");
       await page.getByRole("heading", { level: 1 }).first().waitFor();
       if (seat !== "hr") {
+        // The sales and service desk seats are offered only with their
+        // switch on: HR turns it on here, for these walks alone.
+        if (SALES_SEAT_KEYS.includes(seat)) await switchOnSalesSeats(page);
         // A seat the menu does not offer is a defect: named at once.
         const who = NAME[seat] ?? seatMenuName(seat);
         await page.getByRole("button", { name: /Signed in as/ }).first()

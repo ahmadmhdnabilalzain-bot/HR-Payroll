@@ -40,8 +40,14 @@ export const MAX_RANK = 0;
 export const SPLIT_IN = 0.3;
 /** Slide progress at the start of the closing phase. */
 export const SPLIT_OUT = 0.7;
-/** Opacity of the changed digits through the middle phase. */
-export const DIM = 0.25;
+/**
+ * The lowest opacity a rolling figure ever shows: the dimmed digits, and
+ * the outgoing face of a swap. Below this the digits fail the contrast
+ * checks mid-roll (measured: 0.25 gave 1.5 to 2.8 : 1). roll.test.ts pins it.
+ */
+export const FLOOR = 0.7;
+/** Opacity of the changed digits in the middle phase (never below FLOOR). */
+export const DIM = FLOOR;
 /** Blur of the changed digits through the middle phase. */
 export const BLUR = "0.14em";
 /** A glyph at or above this (opacity x share in the clip) is read. */
@@ -149,12 +155,47 @@ export function dimKeyframes(): Keyframe[] {
   ];
 }
 
-/** Opacity of the old and the new face in a whole-figure swap. */
+/**
+ * Opacity of the old and the new face in a whole-figure swap. The old
+ * face holds at FLOOR and is cut away at SWAP_MS (never faded to 0); the
+ * new face starts at FLOOR when it appears and fades up to 1. So the two
+ * never show at once, and no visible frame is below FLOOR.
+ */
 export function swapAt(t: number): { old: number; new: number } {
   if (t <= 0) return { old: 1, new: 0 };
-  if (t < SWAP_MS) return { old: 1 - t / SWAP_MS, new: 0 };
-  if (t < SWAP_MS * 2) return { old: 0, new: (t - SWAP_MS) / SWAP_MS };
+  if (t < SWAP_MS) return { old: FLOOR, new: 0 };
+  if (t < SWAP_MS * 2) {
+    return { old: 0, new: FLOOR + (1 - FLOOR) * (t - SWAP_MS) / SWAP_MS };
+  }
   return { old: 0, new: 1 };
+}
+
+/** The outgoing face's keyframes: held at FLOOR, then removed by a cut. */
+export function ghostKeyframes(): Keyframe[] {
+  return [
+    { offset: 0, opacity: 1 },
+    { offset: 0.1, opacity: FLOOR },
+    { offset: 0.999, opacity: FLOOR, easing: "step-end" },
+    { offset: 1, opacity: 0 },
+  ];
+}
+
+/** The new face's keyframes: hidden until it appears, then FLOOR up to 1. */
+export function newFaceKeyframes(): Keyframe[] {
+  return [
+    { offset: 0, opacity: 0 },
+    { offset: 0.001, opacity: FLOOR },
+    { offset: 1, opacity: 1 },
+  ];
+}
+
+/**
+ * Whether a figure change runs its roll or swap at all. Off when the
+ * figure is not to animate, and under prefers-reduced-motion: the new
+ * value then simply appears.
+ */
+export function rollRuns(animate: boolean, reduced: boolean): boolean {
+  return animate && !reduced;
 }
 
 /**

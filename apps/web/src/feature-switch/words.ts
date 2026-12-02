@@ -91,8 +91,10 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
       ar: "شبكات الشبكة تسجيل الدخول عنوان ip قائمة السماح نطاق أمان" },
   },
   "sign-in-code": {
-    title: { en: "Mobile code sign-in",
-      ar: "الدخول برمز الجوال" },
+    // The name the feature shipped with (24a611047); the Setup page's
+    // heading (secSignCode.setupTitle) carries the same words.
+    title: { en: "Sign-in with a mobile code",
+      ar: "تسجيل الدخول برمز يُرسل إلى الهاتف" },
     what: { en: "Adds a one-time code step after a person is chosen at " +
       "sign-in. Uses the demo SMS connector: no text message is sent.",
     ar: "يضيف خطوة رمز لمرة واحدة بعد اختيار الشخص عند تسجيل الدخول. " +
@@ -100,6 +102,22 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
     keywords: { en: "sign-in mobile code sms text one-time second step " +
       "security",
       ar: "تسجيل الدخول رمز الهاتف رسالة نصية خطوة ثانية أمان" },
+  },
+  // The four sales and service desk seats (crm/seats.ts). Off by default:
+  // the role menu offers only the default seats until this is on.
+  "sales-seats": {
+    title: { en: "Sales and service desk seats",
+      ar: "مقاعد المبيعات ومكتب الخدمة" },
+    what: { en: "Four sign-in seats for the sales and service desk teams: " +
+      "sales manager, sales representative, service desk manager and " +
+      "service desk agent. Off: the role menu offers the default seats " +
+      "only.",
+    ar: "أربعة مقاعد دخول لفرق المبيعات ومكتب الخدمة: مدير المبيعات ومندوب " +
+      "المبيعات ومدير مكتب الخدمة وموظف مكتب الخدمة. الإيقاف: قائمة الأدوار " +
+      "تعرض المقاعد الافتراضية فقط." },
+    keywords: { en: "sales seat sales manager representative service desk " +
+      "agent role menu",
+      ar: "مبيعات مقعد مدير المبيعات مندوب مكتب الخدمة موظف قائمة الأدوار" },
   },
   "support-access": {
     title: { en: "Support access", ar: "وصول الدعم الفني" },

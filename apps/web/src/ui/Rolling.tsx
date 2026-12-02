@@ -3,8 +3,11 @@ import { reducedMotion } from "../demo/motion";
 import s from "./Money.module.css";
 import {
   dimKeyframes,
+  ghostKeyframes,
+  newFaceKeyframes,
   planRoll,
   ROLL_MS,
+  rollRuns,
   slideKeyframes,
   SWAP_MS,
   type Slot,
@@ -54,7 +57,7 @@ export function RollFace(p: { face: Face; value: number | bigint;
     const old = was.current;
     was.current = { face: p.face, value: p.value };
     if (keyOf(old.face) === key) return;
-    if (!p.animate || reducedMotion()) {
+    if (!rollRuns(p.animate, reducedMotion())) {
       setRun(null);
       return;
     }
@@ -124,12 +127,14 @@ function startRoll(el: Element, up: boolean): Animation[] {
 
 function startSwap(el: Element): Animation[] {
   const out: Animation[] = [];
+  // The old face is held at FLOOR and cut away; the new one comes in from
+  // FLOOR after the cut (roll.ts: ghostKeyframes, newFaceKeyframes).
   for (const g of el.querySelectorAll<HTMLElement>("[data-roll-old]")) {
-    out.push(safeAnimate(g, [{ opacity: 1 }, { opacity: 0 }],
+    out.push(safeAnimate(g, ghostKeyframes(),
       { duration: SWAP_MS, easing: "linear", fill: "both" }));
   }
   for (const n of el.querySelectorAll<HTMLElement>("[data-roll-new]")) {
-    out.push(safeAnimate(n, [{ opacity: 0 }, { opacity: 1 }],
+    out.push(safeAnimate(n, newFaceKeyframes(),
       { duration: SWAP_MS, delay: SWAP_MS, easing: "linear",
         fill: "both" }));
   }
