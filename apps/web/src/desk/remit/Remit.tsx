@@ -117,7 +117,8 @@ export function Remit(_p: { rest: string[] }) {
           </div>
         </div>
       </Card>
-      <Card as="section" labelledBy="remit-mine" pad="md">
+      <Card as="section" labelledBy="remit-mine" pad="md"
+        informational={rows.length === 0}>
         <SectionHeader level={2} id="remit-mine"
           title={say("listTitle")} />
         {net === null && rows.some((x) => x.split.mode === "percent") && (
@@ -138,7 +139,7 @@ export function Remit(_p: { rest: string[] }) {
           </ul>)}
       </Card>
       {seesCounts(c.viewer) && (
-        <Card as="section" labelledBy="remit-counts" pad="md">
+        <Card as="section" labelledBy="remit-counts" pad="md" informational>
           <SectionHeader level={2} id="remit-counts"
             title={say("countsTitle")} />
           <div className={r.stats}>
