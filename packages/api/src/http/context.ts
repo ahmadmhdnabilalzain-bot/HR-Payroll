@@ -21,7 +21,7 @@ import { rateLimit } from "./rate-limit";
 import { limitClassOf, requestLimitsOf } from "./request-limits";
 import { clientAddressOf, clientIpOf } from "./client-ip";
 import { ipRefusalFor } from "../security/ip-store";
-import { seatIdOf, SUPPORT_SEAT_HEADER,
+import { keyHolderRefusal, seatIdOf, SUPPORT_SEAT_HEADER,
   supportRequestRefusal } from "../security/support-request";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
@@ -370,13 +370,13 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     const tenant = await resolveTenant(tx, auth, companyId);
     checkRole(def, tenant);
     checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
-    // A request under a support seat is gated here, before the handler.
-    // Its refusal is returned, so the refusal row commits with it.
-    if (seatId !== null) {
-      const seatRefusal = await supportRequestRefusal(tx, companyId,
-        seatId, def.id, auth.user.email, deps.now(), auth.user.id);
-      if (seatRefusal !== null) return seatRefusal;
-    }
+    // A request under a support seat, or made by a seat holder, is gated
+    // here, before the handler. Its refusal is returned, so the refusal
+    // row commits with it.
+    const seatRefusal = await supportRequestRefusal(tx, {
+      companyId, userId: auth.user.id, email: auth.user.email,
+      seatId, routeId: def.id }, deps.now());
+    if (seatRefusal !== null) return seatRefusal;
     const { db: _db, ...handlerDeps } = deps;
     const who = { companyId, userId: auth.user.id };
     // The request limit comes first: a caller over it is refused here,
@@ -445,6 +445,13 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
       ipRefusalFor(tx, hd, { companyId: k.companyId, userId: k.user.id },
         clientAddressOf(c, deps.trustProxyHops ?? 0)));
   if (notOnList !== null) throw notOnList;
+  // A key made by a seat holder is refused (support finding 1): its
+  // service user acts with role hr, outside any seat.
+  const holderRefusal = await withTenant(deps.db,
+    { companyId: k.companyId, userId: k.user.id }, (tx) =>
+      keyHolderRefusal(tx, k.companyId, k.user.id, k.createdBy, def.id,
+        deps.now()));
+  if (holderRefusal !== null) throw holderRefusal;
   return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },
     async (tx) => {
       const tenant: Tenant = { companyId: k.companyId, role: "hr",
