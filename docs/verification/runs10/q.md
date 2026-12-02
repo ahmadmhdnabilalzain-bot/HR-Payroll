@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard sweeps still running (hire-extras done)
+STATUS: COMPLETE
 
 # Run 10, runner q
 
@@ -11,13 +11,13 @@ STATUS: INCOMPLETE: shard sweeps still running (hire-extras done)
 | Shard | Exit | Passed | Failed | Skipped | Did not run | Duration |
 |---|---|---|---|---|---|---|
 | hire-extras (25 min limit 40) | 0 | 26 | 0 | 0 | 0 | 84 s (playwright reported 1.4 min) |
-| sweeps (20 min limit 35) | pending | | | | | |
+| sweeps (20 min limit 35) | 0 | 34 | 0 | 0 | 0 | 110 s (playwright reported 1.8 min) |
 
-Projects in hire-extras: 13 desktop, 13 phone. Preview server started by the script on port 4173.
+Projects in hire-extras: 13 desktop, 13 phone. Projects in sweeps: desktop and phone (34 tests, one worker). Preview server started by each script on port 4173.
 
 ## Failed tests
 
-None in hire-extras.
+None in hire-extras or sweeps.
 
 ## Notes
 
