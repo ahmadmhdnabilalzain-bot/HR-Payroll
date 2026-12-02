@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { mayRun, maySuggest } from "./access";
 import type { CycleView360, RaterGroup, SubjectView } from "./model";
@@ -53,10 +54,11 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
   const done = (id: string): boolean => v.answers.some((a) =>
     a.raterId === id);
   return (
-    <section className={s.block} aria-labelledby="r3r-h">
-      <h2 id="r3r-h" className={s.h2}>{p.choose ? w.ratersHead
-        : w.suggestHead}</h2>
+    <Card as="section" labelledBy="r3r-h" pad="md" className={s.block}>
+      <SectionHeader level={2} id="r3r-h" title={p.choose ? w.ratersHead
+        : w.suggestHead} />
       {suggest && !p.choose && <p className={s.muted}>{w.suggestNote}</p>}
+      <Card container pad="none" variant="flat">
       <ul className={s.rows}>
         {p.choose && v.managerId !== null && (
           <li className={s.row}>
@@ -94,6 +96,7 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
         {shown.length === 0 && v.managerId === null &&
           <li className={s.row}>{w.noRaters}</li>}
       </ul>
+      </Card>
       {open && (p.choose || suggest) && (
         <form className={s.block} onSubmit={(e) => {
           e.preventDefault();
@@ -124,6 +127,6 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
                 : w.suggestBtn}</button>
           </div>
         </form>)}
-    </section>
+    </Card>
   );
 }

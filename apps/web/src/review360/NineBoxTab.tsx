@@ -1,5 +1,6 @@
 import { formatDate } from "../i18n/format";
 import { cycleViews, reviewViews } from "../people/appraisal/model";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import {
@@ -49,7 +50,7 @@ export function NineBoxTab(p: { apprCycleId: string }) {
       return l === null ? "" : `. ${w.axisPerf}: ${levelWord(w, l)}`;
     })()}`;
   return (
-    <div className={s.block}>
+    <Card pad="md" className={s.block}>
       <p className={s.muted}>{w.nineLede}</p>
       {viewer.role === "manager" && <p className={s.muted}>
         {w.teamOnly}</p>}
@@ -57,11 +58,12 @@ export function NineBoxTab(p: { apprCycleId: string }) {
         name: name(grid.signed.by), date: formatDate(grid.signed.on,
           lang) })}</p>
       {signed && <p className={s.muted}>{w.lockedNote}</p>}
-      <h2 className={s.h2}>{w.gridHead}</h2>
+      <SectionHeader level={2} title={w.gridHead} />
       <NineGrid g={grid} w={w} nameOf={name}
         visible={(id) => seen.has(id)} />
-      <h2 className={s.h2}>{w.placeHead}</h2>
+      <SectionHeader level={2} title={w.placeHead} />
       <p className={s.muted}>{f("notPlaced", { n: loose.length })}</p>
+      <Card container pad="none" variant="flat">
       <ul className={s.rows}>
         {rows.map((r) => (
           <PlaceRow key={`${r.employeeId}${String(now(r.employeeId)?.perf)}${
@@ -72,6 +74,7 @@ export function NineBoxTab(p: { apprCycleId: string }) {
             onSave={(perf, pot, reason) => place(r.employeeId, perf, pot,
               reason)} />))}
       </ul>
+      </Card>
       {maySignOff(viewer) && !signed && (
         <div>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -81,7 +84,8 @@ export function NineBoxTab(p: { apprCycleId: string }) {
         </div>)}
       {!maySignOff(viewer) && !signed && <p className={s.muted}>
         {w.managerSignNote}</p>}
-      <h2 className={s.h2}>{w.history}</h2>
+      <SectionHeader level={2} title={w.history} />
+      <Card container pad="none" variant="flat">
       <ul className={s.rows}>
         {grid.history.filter((x) => seen.has(x.personId)).map((x, i) => (
           <li key={i} className={s.row}>
@@ -97,6 +101,7 @@ export function NineBoxTab(p: { apprCycleId: string }) {
           <li className={s.row}>
             <Empty compact title={w.noHistory} /></li>)}
       </ul>
-    </div>
+      </Card>
+    </Card>
   );
 }
