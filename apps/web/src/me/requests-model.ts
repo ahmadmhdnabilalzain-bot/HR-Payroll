@@ -2,7 +2,7 @@ import { askRows, isLetter, STATE_TONE } from "../asks/model";
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
-import type { T } from "../i18n/t";
+import { createT, type T } from "../i18n/t";
 import { letterRows } from "../people/papers/model";
 import { LETTER_KIND, LETTER_STATUS, type Tone }
   from "../people/papers/words";
@@ -42,9 +42,12 @@ export interface MyRequestItem {
 const ASK_TONE: Record<string, Tone> = { warn: "warn", ok: "ok",
   stop: "quiet", neutral: "quiet" };
 
-/** `tr` names the labels and words in the viewer's language. */
+/**
+ * `tr` names the labels and words in the viewer's language; it defaults
+ * to English for callers that only count or compare the rows.
+ */
 export function myRequestItems(d: DemoData, s: DemoState, me: string,
-  tr: T): MyRequestItem[] {
+  tr: T = createT("en")): MyRequestItem[] {
   const letters = letterRows(d, s).filter((l) => l.employeeId === me)
     .map((l): MyRequestItem => ({ id: l.id, kind: "Letter",
       on: l.requestedOn, title: LETTER_KIND[l.kind],
@@ -99,5 +102,5 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string,
 
 /** What still waits on someone, newest first. */
 export const myOpenRequests = (d: DemoData, s: DemoState, me: string,
-  tr: T): MyRequestItem[] => myRequestItems(d, s, me, tr)
+  tr: T = createT("en")): MyRequestItem[] => myRequestItems(d, s, me, tr)
   .filter((x) => x.open);

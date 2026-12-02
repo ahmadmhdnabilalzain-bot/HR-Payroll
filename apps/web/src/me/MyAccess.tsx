@@ -35,11 +35,12 @@ export function MyAccess() {
           { key: "o", label: t("swProMeDocs.meColAskedOn"),
             render: (r) => p.when(r.raisedOn) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
-            const [word, tone] = ACCESS_STATUS[r.status];
+            const [key, tone] = ACCESS_STATUS[r.status];
+            const word = t(key);
             return <Stack main={<Status word={word} tone={tone} />}
               sub={r.chain !== null ? chainLine(p, r.chain)
-                : r.step !== null ? p.byLine(VERB[r.status] ?? word, r.step)
-                  : ""} />;
+                : r.step !== null
+                  ? p.byLine(t(VERB[r.status] ?? key), r.step) : ""} />;
           } },
         ]}
         empty={t("swProMeDocs.meAccessEmpty")}

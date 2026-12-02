@@ -32,10 +32,11 @@ export function MyChange() {
           { key: "r", label: t("swProMeDocs.meColAskedOn"),
             render: (r) => p.when(r.raisedOn) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
-            const [word, tone] = CHANGE_STATUS[r.status];
+            const [key, tone] = CHANGE_STATUS[r.status];
+            const word = t(key);
             return <Stack main={<Status word={word} tone={tone} />}
-              sub={r.step !== null ? p.byLine(VERB[r.status] ?? word, r.step)
-                : ""} />;
+              sub={r.step !== null
+                ? p.byLine(t(VERB[r.status] ?? key), r.step) : ""} />;
           } },
         ]}
         empty={t("swProMeDocs.meChangeEmpty")}

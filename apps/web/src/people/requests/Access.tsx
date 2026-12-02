@@ -60,9 +60,10 @@ export function AccessQueue() {
         { key: "r", label: t("swRequests.colRaised"),
           render: (r) => p.when(r.raisedOn) },
         { key: "w", label: t("swRequests.colWaiting"), render: (r) =>
-          r.waiting === null ? "" : waitText(r.waiting) },
+          r.waiting === null ? "" : waitText(r.waiting, t) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
-          const [word, tone] = ACCESS_STATUS[r.status];
+          const [key, tone] = ACCESS_STATUS[r.status];
+          const word = t(key);
           return r.chain === null ? <Status word={word} tone={tone} />
             : <Stack main={<Status word={word} tone={tone} />}
               sub={chainLine(p, r.chain)} />;
@@ -80,8 +81,8 @@ function historyOf(p: Requests, r: AccessRow, t: T): HistoryItem[] {
     return r.status === "granted" ? [raised, {
       text: t("swRequests.accHistGiven"), tone: "ok" }] : [raised];
   }
-  const [word, tone] = ACCESS_STATUS[r.status];
-  return [raised, { text: p.byLine(VERB[r.status] ?? word, r.step),
+  const [key, tone] = ACCESS_STATUS[r.status];
+  return [raised, { text: p.byLine(t(VERB[r.status] ?? key), r.step),
     tone }];
 }
 
@@ -93,7 +94,8 @@ export function AccessRecord(props: { id: string }) {
     return <NotFound what="access request"
       back={t("swRequests.accTitle")} href={LIST} />;
   }
-  const [word] = ACCESS_STATUS[r.status];
+  const [key] = ACCESS_STATUS[r.status];
+  const word = t(key);
   const set = (status: string, msg: string): void =>
     p.record(r.id, status, msg, r.step);
   const actions = r.chain !== null ? (signsNext(p, r.chain) ? (
@@ -129,7 +131,7 @@ export function AccessRecord(props: { id: string }) {
     stats={[{ label: t("swRequests.colStatus"), value: word },
       { label: t("swRequests.colRaised"), value: p.when(r.raisedOn) },
       { label: t("swRequests.colOpenFor"), value: r.waiting === null
-        ? t("swRequests.statClosed") : waitText(r.waiting) }]}
+        ? t("swRequests.statClosed") : waitText(r.waiting, t) }]}
     actions={actions}
     tabs={[
       { id: "request", label: t("swRequests.colRequest"), render: () => (

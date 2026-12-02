@@ -16,7 +16,7 @@ import { countryName } from "../words";
 import { travelIsOpen, travelRows, type TravelRow } from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
-import { TRAVEL_STATUS, VERB, waitText } from "./words";
+import { TRAVEL_STATUS, VERB } from "./words";
 
 const LIST = hrefOf("people", "requests", "travel");
 const ENT = hrefOf("people", "requests", "travel", "entitlements");
@@ -53,8 +53,8 @@ export function Travel() {
           { key: "c", label: t("swRequests.colCabin"),
             render: (r) => r.cabin },
           { key: "s", label: t("swRequests.colStatus"), render: (r) => {
-            const [word, tone] = TRAVEL_STATUS[r.status];
-            return <Status word={word} tone={tone} />;
+            const [key, tone] = TRAVEL_STATUS[r.status];
+            return <Status word={t(key)} tone={tone} />;
           } },
         ]}
         empty={t("swRequests.trEmpty")}
@@ -147,8 +147,8 @@ function historyOf(p: Requests, r: TravelRow, t: T): HistoryItem[] {
         : t("swRequests.trTravelled"),
       tone: r.status === "booked" ? "info" : "ok" }];
   }
-  const [word, tone] = TRAVEL_STATUS[r.status];
-  return [raised, { text: p.byLine(VERB[r.status] ?? word, r.step),
+  const [key, tone] = TRAVEL_STATUS[r.status];
+  return [raised, { text: p.byLine(t(VERB[r.status] ?? key), r.step),
     tone }];
 }
 
@@ -160,7 +160,8 @@ export function TravelRecord(props: { id: string }) {
     return <NotFound what="ticket request"
       back={t("swRequests.trBack")} href={LIST} />;
   }
-  const [word] = TRAVEL_STATUS[r.status];
+  const [key] = TRAVEL_STATUS[r.status];
+  const word = t(key);
   const set = (status: string, msg: string): void =>
     p.record(r.id, status, msg, r.step);
   const actions = r.status === "open" ? (
