@@ -3,10 +3,15 @@ import { useMemo, useState } from "react";
 import { formatDate } from "../../i18n/format";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
+import {
+  CalendarDays, Landmark, Users, Wallet,
+} from "../../ui/kit/icons";
 import { demoCompany } from "../../tenant/company";
 import { addDaysIso, useDeskLite } from "../ctx";
-import { Basis, Page, Strip } from "../ui";
+import { Basis, Page } from "../ui";
 import s from "../desk.module.css";
+import own from "./AsOf.module.css";
 import { missingWord, NOTE_ENGINE, NOTE_PAY, snapshotDoc }
   from "./doc";
 import { AHEAD_DAYS, earliestOf, latestOf, offsetOf, snapshotOf }
@@ -52,23 +57,31 @@ export function AsOf(_p: { rest: string[] }) {
               Number(e.target.value)))} /></label>
         </div>
       </form>
-      <p role="status" className={s.meta}>
+      <p role="status" className={own.meta}>
         {t(x.direction === "today" ? "swDesk.asofToday"
           : x.direction === "past" ? "swDesk.asofPast"
             : "swDesk.asofFuture", { day: day(x.date) })}</p>
-      <Strip items={[[t("swDesk.asofStatPeople"), x.headcount],
-        [t("swDesk.asofStatBasic"), <Money key="b" value={x.basicBill}
-          size="md" />],
-        [t("swDesk.asofStatEos"), x.entitlement === null
-          ? missingWord(x.missing)
-          : <Money key="e" value={x.entitlement} size="md" />],
-        [t("swDesk.asofStatLeave"), x.leaveValue === null
-          ? missingWord(x.missing)
-          : <Money key="l" value={x.leaveValue} size="md" />]]} />
-      <section className={s.section} aria-label={t("swDesk.asofByDept")}>
-        <h2 className={s.h2}>{t("swDesk.asofByDept")}</h2>
-        <div className={s.tableWrap}>
-          <table className={s.table}>
+      <ul className={own.totals}>
+        <li><StatTile flat icon={Users} label={t("swDesk.asofStatPeople")}
+          value={x.headcount} /></li>
+        <li><StatTile flat icon={Wallet}
+          label={t("swDesk.asofStatBasic")}
+          value={<Money value={x.basicBill} size="md" />} /></li>
+        <li><StatTile flat icon={Landmark}
+          label={t("swDesk.asofStatEos")}
+          value={x.entitlement === null
+            ? missingWord(x.missing)
+            : <Money value={x.entitlement} size="md" />} /></li>
+        <li><StatTile flat icon={CalendarDays}
+          label={t("swDesk.asofStatLeave")}
+          value={x.leaveValue === null
+            ? missingWord(x.missing)
+            : <Money value={x.leaveValue} size="md" />} /></li>
+      </ul>
+      <Card as="section" informational ariaLabel={t("swDesk.asofByDept")}>
+        <SectionHeader title={t("swDesk.asofByDept")} />
+        <div className={own.tableWrap}>
+          <table className={own.table}>
             <thead><tr><th>{t("swDesk.asofColDept")}</th>
               <th>{t("swDesk.asofColPeople")}</th></tr></thead>
             <tbody>
@@ -78,27 +91,28 @@ export function AsOf(_p: { rest: string[] }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
       {x.direction === "past" && (x.joinedSince.length > 0 ||
         x.leftSince.length > 0) && (
-        <p className={s.meta}>{t("swDesk.asofSince", { text: [
+        <p className={own.meta}>{t("swDesk.asofSince", { text: [
           x.joinedSince.length > 0 ? t("swDesk.asofJoined",
             { names: x.joinedSince.join(", ") }) : "",
           x.leftSince.length > 0 ? t("swDesk.asofLeft",
             { names: x.leftSince.join(", ") }) : ""]
           .filter((z) => z !== "").join(" ") })}</p>)}
       {x.direction === "future" && (
-        <section className={s.section} aria-label={t("swDesk.asofEventsLabel")}>
-          <h2 className={s.h2}>{t("swDesk.asofEventsTitle")}</h2>
+        <Card as="section" informational
+          ariaLabel={t("swDesk.asofEventsLabel")}>
+          <SectionHeader title={t("swDesk.asofEventsTitle")} />
           {x.events.length === 0 ? (
-            <p className={s.muted}>{t("swDesk.asofEventsEmpty")}</p>
+            <p className={own.muted}>{t("swDesk.asofEventsEmpty")}</p>
           ) : (
-            <ul className={s.list}>
+            <ul className={own.events}>
               {x.events.map((e) => (
                 <li key={`${e.date}-${e.employeeId}-${e.kind}`}
-                  className={s.meta}>{day(e.date)}: {e.text}</li>))}
+                  className={own.event}>{day(e.date)}: {e.text}</li>))}
             </ul>)}
-        </section>)}
+        </Card>)}
       <Basis>{NOTE_PAY} {NOTE_ENGINE}</Basis>
     </Page>
   );
