@@ -60,8 +60,10 @@ export function Rules() {
           const mine = mayAsk(r, state.role);
           return (
             // A rule the viewer may not ask has nothing to open: reference
-            // text only. The ones they may ask link to the Assistant.
-            <li key={r.id} data-mine={mine}>
+            // text only, so the row is marked information (data-static).
+            // The ones they may ask link to the Assistant.
+            <li key={r.id} data-mine={mine}
+              data-static={mine ? undefined : ""}>
               <Card pad="md" informational={!mine} container={mine}>
                 <div className={s.body}>
                   <SectionHeader level={2} title={(
