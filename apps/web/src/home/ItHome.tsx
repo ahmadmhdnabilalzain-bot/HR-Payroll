@@ -47,6 +47,14 @@ const TONE: Record<Tone, KitTone> = { bad: "critical", good: "positive",
 const hrefOrNone = (h: string | null): string | undefined =>
   h ?? undefined;
 
+/**
+ * A tile with no link (the role may not open its area) is information
+ * only: it carries data-static, which the dead-click check reads as "no
+ * control expected".
+ */
+const infoIfNoLink = (href: string | undefined): { "data-static"?: "" } =>
+  href === undefined ? { "data-static": "" } : {};
+
 /** A figure, large, with its unit beside it. */
 function Figure(p: { figure: string; unit?: string | undefined }) {
   return (
@@ -103,7 +111,8 @@ export function ItHome() {
         </h1>
       </header>
       <ul className={it.tiles} aria-label={W.tiles}>
-        <li className={it.tile}>
+        <li className={it.tile}
+          {...infoIfNoLink(hrefOrNone(areaHref(c, "setup.hooks")))}>
           <StatTile icon={Wrench} label={t("inbox.itConnections")}
             value={<Figure figure={formatNumber(failing.length, lang)}
               unit={`${fill(W.of, { n: o.hooks.length })} ${W.failing}`} />}
@@ -122,14 +131,16 @@ export function ItHome() {
             ))}
           </span>
         </li>
-        <li className={it.tile}>
+        <li className={it.tile}
+          {...infoIfNoLink(hrefOrNone(areaHref(c, "setup.review")))}>
           <StatTile icon={ShieldCheck} label={W.reviewLabel}
             value={<Figure figure={formatDayMonth(o.review.on, lang)} />}
             sub={fill(W.reviewSub, { checked: o.review.checked,
               narrowed: o.review.narrowed })}
             href={hrefOrNone(areaHref(c, "setup.review"))} />
         </li>
-        <li className={it.tile}>
+        <li className={it.tile}
+          {...infoIfNoLink(hrefOrNone(areaHref(c, "setup.keys")))}>
           <StatTile icon={IdCard} label={W.keysLabel}
             value={<Figure figure={formatNumber(o.keys.length, lang)}
               unit={W.keysUnit} />}
@@ -137,7 +148,8 @@ export function ItHome() {
               : t("inbox.itKeyUsed", { when: key.lastUsedText })}
             href={hrefOrNone(areaHref(c, "setup.keys"))} />
         </li>
-        <li className={it.tile}>
+        <li className={it.tile}
+          {...infoIfNoLink(hrefOrNone(areaHref(c, "setup.import")))}>
           <StatTile icon={ListChecks} label={t("inbox.itImport")}
             value={<Figure figure={importFigure} unit={W.importUnit} />}
             sub={(
