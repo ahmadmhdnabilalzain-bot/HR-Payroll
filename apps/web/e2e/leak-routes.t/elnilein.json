@@ -1466,7 +1466,6 @@
   "#/setup/access/sign-in",
   "#/setup/access/review",
   "#/setup/connections/keys",
-  "#/setup/connections/hooks",
   "#/setup/data/import",
   "#/setup/data/location",
   "#/setup/structure/jobs",
