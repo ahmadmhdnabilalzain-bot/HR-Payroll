@@ -36,6 +36,10 @@ export const fixPick = {
   workDate: "Choose the day",
   workIn: "Choose the clock-in time",
   workOut: "Choose the clock-out time",
+  // ---- pay/Revisions (salary revision) ----
+  revPerson: "Choose a person",
+  revBasic: "Write the new monthly salary",
+  revEffective: "Choose the date it takes effect",
 } as const;
 
 declare module "../types" {

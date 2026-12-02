@@ -128,13 +128,14 @@ export function Revisions() {
           onClose={() => setOpen(false)} onSubmit={submit}
           fields={[
             { key: "person", label: t("swPay.shPerson"), kind: "select",
-              required: true, initial: pay.people[0]?.id ?? "",
+              required: true, pick: t("fixPick.revPerson"), initial: "",
               options: pay.people.map((p) => ({ value: p.id,
                 label: p.name })) },
             { key: "basic", label: t("swPay.revNewMonthly"), kind: "text",
-              required: true, money: true, help: t("swPay.revBasicHelp") },
+              required: true, money: true, pick: t("fixPick.revBasic"),
+              initial: "", help: t("swPay.revBasicHelp") },
             { key: "effective", label: t("swPay.revTakesEffect"), kind: "date",
-              required: true, initial: "2026-11-01",
+              required: true, pick: t("fixPick.revEffective"), initial: "",
               help: t("swPay.revDateHelp") },
             { key: "reason", label: t("swPay.shReason"), kind: "textarea",
               help: t("swPay.revReasonHelp") },

@@ -36,6 +36,10 @@ export const fixPick: ArOf<typeof en> = {
   workDate: "اختر اليوم",
   workIn: "اختر وقت الحضور",
   workOut: "اختر وقت الانصراف",
+  // ---- pay/Revisions (salary revision) ----
+  revPerson: "اختر شخصًا",
+  revBasic: "اكتب الراتب الشهري الجديد",
+  revEffective: "اختر تاريخ السريان",
 };
 
 declare module "../types" {
