@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card, IconChip } from "../../ui/kit";
+import { StatTile } from "../../ui/kit";
 import type { LucideIcon } from "../../ui/kit/icons";
 import type { KitTone } from "../../ui/kit/tone";
 import s from "./expiry.module.css";
@@ -12,19 +12,17 @@ export interface CountItem {
   tone: KitTone;
 }
 
-/** A feed's counts as a row of stat tiles (two to a row on a phone). */
+/**
+ * A feed's counts as a row of flat stat tiles (informational: the
+ * figures only inform, two to a row on a phone).
+ */
 export function CountTiles(p: { label: string; items: CountItem[] }) {
   return (
     <ul className={s.tiles} aria-label={p.label}>
       {p.items.map((c) => (
         <li key={c.label}>
-          <Card pad="md">
-            <div className={s.tile}>
-              <IconChip icon={c.icon} tone={c.tone} size={28} />
-              <span className={s.tileText}>{c.label}{" "}
-                <strong>{c.value}</strong></span>
-            </div>
-          </Card>
+          <StatTile flat label={c.label} value={c.value} icon={c.icon}
+            tone={c.tone} />
         </li>
       ))}
     </ul>

@@ -20,7 +20,6 @@ import { useToast } from "../../ui/Toast";
 import { NotFound } from "../papers/Outside";
 import { dayText } from "../words";
 import s from "./expiry.module.css";
-import { Card } from "../../ui/kit";
 import { CountTiles } from "./CountTiles";
 import { CalendarCheck, FolderOpen, OctagonAlert } from "../../ui/kit/icons";
 import {
@@ -67,46 +66,44 @@ export function GovLetters() {
   const n = governmentLetterCounts(data, state);
   const words = data.expiry.govStatusWord;
   return (
-    <Card pad="sm">
       <FilterList title={t("swPeopleRest.govTitle")}
-        lede={t("swPeopleRest.govLede")}
-        rows={rows} rowKey={(l) => l.id}
-        searchText={(l) => `${l.authority} ${l.subject} ${l.reference}`}
-        searchPlaceholder={t("swPeopleRest.govSearch")}
-        meta={<CountTiles label={t("swPeopleRest.expCountsAria")} items={[
-          { label: t("swPeopleRest.expOpen"), value: n.open,
-            icon: FolderOpen, tone: "info" },
-          { label: t("swPeopleRest.govOverdue"), value: n.overdue,
-            icon: OctagonAlert, tone: "critical" },
-          { label: t("swPeopleRest.govDueToday"), value: n.dueToday,
-            icon: CalendarCheck, tone: "attention" },
-        ]} />}
-        segments={[
-          { id: "open", label: t("swPeopleRest.expOpen"),
-            match: (l) => l.status === "new" ||
-            l.status === "in-progress" },
-          { id: "replied", label: t("swPeopleRest.govReplied"), match: (l) =>
-            l.status === "replied" },
-          { id: "closed", label: t("swPeopleRest.govClosed"), match: (l) =>
-            l.status === "closed" },
-          { id: "all", label: t("swPeopleRest.govAll"), match: () => true },
-        ]}
-        rowHref={(l) => itemHref("gov-letter", l.id)}
-        columns={[
-          { key: "sub", label: t("swPeopleRest.govColLetter"), render: (l) => (
-            <span>{l.subject}<span className={s.meta}>{" "}· {l.authority}
-            </span></span>) },
-          { key: "due", label: t("swPeopleRest.govColReplyDue"),
-            render: (l) => (
-            <span>{dayText(l.dueOn, lang)}<span className={s.meta}>
-              {" "}· {l.dueWords}</span></span>) },
-          { key: "own", label: t("swPeopleRest.govColOwner"), render: (l) =>
-            data.employee(l.ownerId).name[lang] },
-          { key: "st", label: t("swPeopleRest.expColStatus"), render: (l) =>
-            <GovPill l={l} words={words} /> },
-        ]}
-        empty={t("swPeopleRest.govEmpty")} />
-    </Card>
+      lede={t("swPeopleRest.govLede")}
+      rows={rows} rowKey={(l) => l.id}
+      searchText={(l) => `${l.authority} ${l.subject} ${l.reference}`}
+      searchPlaceholder={t("swPeopleRest.govSearch")}
+      meta={<CountTiles label={t("swPeopleRest.expCountsAria")} items={[
+        { label: t("swPeopleRest.expOpen"), value: n.open,
+          icon: FolderOpen, tone: "info" },
+        { label: t("swPeopleRest.govOverdue"), value: n.overdue,
+          icon: OctagonAlert, tone: "critical" },
+        { label: t("swPeopleRest.govDueToday"), value: n.dueToday,
+          icon: CalendarCheck, tone: "attention" },
+      ]} />}
+      segments={[
+        { id: "open", label: t("swPeopleRest.expOpen"),
+          match: (l) => l.status === "new" ||
+          l.status === "in-progress" },
+        { id: "replied", label: t("swPeopleRest.govReplied"), match: (l) =>
+          l.status === "replied" },
+        { id: "closed", label: t("swPeopleRest.govClosed"), match: (l) =>
+          l.status === "closed" },
+        { id: "all", label: t("swPeopleRest.govAll"), match: () => true },
+      ]}
+      rowHref={(l) => itemHref("gov-letter", l.id)}
+      columns={[
+        { key: "sub", label: t("swPeopleRest.govColLetter"), render: (l) => (
+          <span>{l.subject}<span className={s.meta}>{" "}· {l.authority}
+          </span></span>) },
+        { key: "due", label: t("swPeopleRest.govColReplyDue"),
+          render: (l) => (
+          <span>{dayText(l.dueOn, lang)}<span className={s.meta}>
+            {" "}· {l.dueWords}</span></span>) },
+        { key: "own", label: t("swPeopleRest.govColOwner"), render: (l) =>
+          data.employee(l.ownerId).name[lang] },
+        { key: "st", label: t("swPeopleRest.expColStatus"), render: (l) =>
+          <GovPill l={l} words={words} /> },
+      ]}
+      empty={t("swPeopleRest.govEmpty")} />
   );
 }
 
