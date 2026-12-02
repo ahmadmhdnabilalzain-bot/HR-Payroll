@@ -11,6 +11,7 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { FilterList, KeyValues, PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { C, say } from "./copy";
@@ -89,38 +90,40 @@ export function ConfigVersionsView(p: ViewProps) {
       <PageHead title={`${say(C.version, lang)} ${one.number}`}
         lede={one.reason} back={{ label: say(C.back, lang),
           href: base() }} />
-      <KeyValues items={[
-        { label: say(C.when, lang), value: formatDate(one.when, lang) },
-        { label: say(C.who, lang), value: one.who },
-        { label: say(C.hash, lang), value: <code>{prefix(one)}</code> },
-      ]} />
-      <section className={s.block} aria-labelledby="cv-changes">
-        <h2 id="cv-changes" className={s.h2}>
-          {d === null ? say(C.first, lang) : say(C.changes, lang,
-            { a: d.from, b: d.to })}</h2>
+      <Card informational>
+        <KeyValues items={[
+          { label: say(C.when, lang), value: formatDate(one.when, lang) },
+          { label: say(C.who, lang), value: one.who },
+          { label: say(C.hash, lang), value: <code>{prefix(one)}</code> },
+        ]} />
+      </Card>
+      <Card as="section" labelledBy="cv-changes" informational>
+        <SectionHeader level={2} id="cv-changes" title={d === null
+          ? say(C.first, lang) : say(C.changes, lang,
+            { a: d.from, b: d.to })} />
         {d !== null && (d.changes.length === 0
           ? <p>{say(C.none, lang)}</p>
           : <ul>{d.changes.map((c) => <li key={c.path}>
             {plain(c, lang)}</li>)}</ul>)}
-      </section>
+      </Card>
       {toHead !== null && (
-        <section className={s.block} aria-labelledby="cv-head">
-          <h2 id="cv-head" className={s.h2}>{say(C.compare, lang)}</h2>
+        <Card as="section" labelledBy="cv-head" informational>
+          <SectionHeader level={2} id="cv-head" title={say(C.compare, lang)} />
           {toHead.changes.length === 0 ? <p>{say(C.none, lang)}</p>
             : <ul>{toHead.changes.map((c) => <li key={c.path}>
               {plain(c, lang)}</li>)}</ul>}
-        </section>
+        </Card>
       )}
-      <section className={s.block} aria-labelledby="cv-rb">
-        <h2 id="cv-rb" className={s.h2}>{say(C.rollback, lang)}</h2>
+      <Card as="section" labelledBy="cv-rb" informational>
+        <SectionHeader level={2} id="cv-rb" title={say(C.rollback, lang)} />
         <p>{rb === null ? say(C.rbNow, lang) : rb.ok ? say(C.rbOk, lang,
           { n: one.number }) : say(C.rbNo, lang,
           { why: rb.problems.join(" ") })}</p>
-      </section>
-      <section className={s.block} aria-labelledby="cv-how">
-        <h2 id="cv-how" className={s.h2}>{say(C.explain, lang)}</h2>
+      </Card>
+      <Card as="section" labelledBy="cv-how" informational>
+        <SectionHeader level={2} id="cv-how" title={say(C.explain, lang)} />
         <p>{say(C.explainBody, lang)}</p>
-      </section>
+      </Card>
       <p><a className={`${b.btn} ${b.secondary} ${s.tap}`}
         href={base()}>{say(C.back, lang)}</a></p>
     </div>
