@@ -86,7 +86,8 @@ describe("leave encashment: a decline needs a reason on the record", () => {
       expect(submit.hasAttribute("disabled")).toBe(true);
       fireEvent.change(within(dialog).getByRole("textbox", {
         name: "Reason" }), { target: { value: REASON } });
-      fireEvent.click(within(dialog).getByRole("button", { name: /^Decline$/ }));
+      fireEvent.click(within(dialog).getByRole("button",
+        { name: /^Decline$/ }));
       expect(openSheet()).toBeNull();
       expect(screen.getByText(SHOWN)).not.toBeNull();
     });
