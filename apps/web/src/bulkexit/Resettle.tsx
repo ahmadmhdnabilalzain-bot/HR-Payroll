@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain";
+import { usePay } from "../pay/load";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useToast } from "../ui/Toast";
 import { Card, SectionHeader } from "../ui/kit";
@@ -206,8 +207,23 @@ function Owed(p: { o: Bulk }) {
   );
 }
 
+/**
+ * Where a leaver's name leads. A settlement link opens only when that
+ * settlement is on file; otherwise it opens the person's own page, so
+ * no link lands on "No such settlement".
+ */
+export function leaverHref(l: Leaver,
+  onFile: ReadonlySet<string>): string {
+  if (l.from !== "settlement") return `#/bulkexit/${l.from}`;
+  return onFile.has(l.employeeId)
+    ? `#/pay-run/settlements/${l.employeeId}`
+    : `#/people/${l.employeeId}`;
+}
+
 function Unpaid(p: { o: Bulk }) {
   const { o } = p;
+  const pay = usePay();
+  const onFile = new Set(pay.settlements.map((x) => x.employeeId));
   const none = leaversOf(o.company, o.state).filter((l) =>
     balanceOf(o.state, l).value.paid === 0n &&
     runOf(o.state.bulkExit, l.employeeId) === undefined);
@@ -221,9 +237,7 @@ function Unpaid(p: { o: Bulk }) {
         {none.map((l) => (
           <li key={l.employeeId} className={s.row}>
             <span className={s.rowMain}>
-              <a href={l.from === "settlement"
-                ? `#/pay-run/settlements/${l.employeeId}`
-                : `#/bulkexit/${l.from}`}>{o.name(l.employeeId)}</a>
+              <a href={leaverHref(l, onFile)}>{o.name(l.employeeId)}</a>
               <span className={s.muted}>{o.day(l.lastDay)}</span>
             </span>
             <span className={s.rowSide}><Amt n={l.due} /></span>
