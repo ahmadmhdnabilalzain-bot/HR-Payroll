@@ -3,6 +3,7 @@ import type { Fils } from "@payroll/engine";
 import { hrefOf, navigate } from "../demo/route";
 import { formatDayMonth, formatCount } from "../i18n/format";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
 import { acquisitionOf, campaignsOf, compareOf, contentOf, funnelOf,
@@ -61,19 +62,19 @@ function Chips(p: { api: InsightsApi; tab: Tab; params: Params;
 function How(p: Panel) {
   const { say } = p.api;
   return (
-    <section className={l["card"]} aria-label={say("a.how")}>
-      <h2 className={l["h2"]}>{say("a.how")}</h2>
+    <Card as="section" ariaLabel={say("a.how")}>
+      <SectionHeader level={2} title={say("a.how")} />
       <p className={`${l["note"]} ${a["how"]}`}>
         {say(`a.how.${p.tab}` as WordKey)}</p>
-    </section>
+    </Card>
   );
 }
 
 /** A table in a card; wide ones scroll inside it. */
 function Tbl(p: { label: string; head: string[]; children: ReactNode }) {
   return (
-    <section className={l["card"]} aria-label={p.label}>
-      <h2 className={l["h2"]}>{p.label}</h2>
+    <Card as="section" ariaLabel={p.label}>
+      <SectionHeader level={2} title={p.label} />
       <div className={s["scroll"]} role="region" tabIndex={0}
         aria-label={p.label}>
         <table className={l["table"]}>
@@ -83,7 +84,7 @@ function Tbl(p: { label: string; head: string[]; children: ReactNode }) {
           <tbody>{p.children}</tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
 

@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { formatDayMonth, formatCount } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import { Bars } from "./Bars";
 import { calcSocial } from "./calc";
 import { socialDoc } from "./docs";
@@ -76,8 +77,8 @@ export function SocialPage(p: { params?: Params }) {
             points={c.weeks.map((w, i) => ({ key: w.start,
               label: formatDayMonth(w.start, lang), value: w.reach,
               focus: i === c.weeks.length - 1 }))} />
-          <section className={l["card"]} aria-label={say("f.platforms")}>
-            <h2 className={l["h2"]}>{say("f.platforms")}</h2>
+          <Card as="section" ariaLabel={say("f.platforms")}>
+        <SectionHeader level={2} title={say("f.platforms")} />
             <div className={s["scroll"]} role="region" tabIndex={0}
               aria-label={say("f.platforms")}>
               <table className={l["table"]}>
@@ -99,9 +100,9 @@ export function SocialPage(p: { params?: Params }) {
                         {pct(p.rate, lang)}</Cell></td></tr>))}</tbody>
               </table>
             </div>
-          </section>
-          <section className={l["card"]} aria-label={say("f.topPosts")}>
-            <h2 className={l["h2"]}>{say("f.topPosts")}</h2>
+          </Card>
+          <Card as="section" ariaLabel={say("f.topPosts")}>
+        <SectionHeader level={2} title={say("f.topPosts")} />
             {c.topPosts.length === 0
               ? <p className={l["note"]}>{say("f.noPosts")}</p> : (
                 <div className={s["scroll"]} role="region" tabIndex={0}
@@ -126,7 +127,7 @@ export function SocialPage(p: { params?: Params }) {
                     </tbody>
                   </table>
                 </div>)}
-          </section>
+          </Card>
         </>)}
       <PageFoot />
     </div>
