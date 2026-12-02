@@ -10,6 +10,8 @@ import { whyNotAllocs, whyNotCustomer, whyNotDoc }
 import { reduceSales, type SalesAction } from "../../src/sales/state";
 import { lineVats, rateSource, totalsOf } from "../../src/sales/vat";
 import { dueOf, invoiceOf, world } from "../../src/sales/world";
+import { postingsOf } from "../../src/sales/postings";
+import { cashAccount } from "../../src/ledger/accounts";
 import type { DocLine } from "../../src/sales/model";
 
 const d = buildDemoData();
@@ -227,10 +229,50 @@ describe("receipts, voids and credit notes", () => {
     expect(rcpt(s, 99_999_999)).toBe(s);
   });
 
-  it("taking a receipt back reopens the invoice", () => {
+  it("reversing a receipt reopens the invoice; the receipt stays", () => {
     const s = run(rcpt(issued(), 1_000), "hr", { type: "sal-rcpt-undo",
-      id: "rcpt-1", by: hr });
+      id: "rcpt-1", by: hr, date: DAY, on: DAY });
     expect(invoiceOf(world(s), "inv-1")!.shown).toBe("issued");
+    expect(invoiceOf(world(s), "inv-1")!.owed).toBe(
+      invoiceOf(world(issued()), "inv-1")!.total);
+    expect(s.receipts[0]!.reversal).toEqual({ by: hr, on: DAY, date: DAY });
+  });
+
+  it("a reversal posts Dr 1310 and Cr cash on its own day, and ageing "
+    + "returns to the total", () => {
+    const got = run(rcpt(issued(), 1_000), "hr", { type: "sal-rcpt-undo",
+      id: "rcpt-1", by: hr, date: DAY, on: DAY });
+    const before = agedTotals(agedRows(world(issued()), DAY)).total;
+    const rev = postingsOf(got, "B").find((x) => x.id ===
+      "auto:sales:rcptrev:rcpt-1")!;
+    expect(rev.date).toBe(DAY);
+    expect(rev.lines.map((l) => [l.account, Number(l.debit), Number(
+      l.credit)])).toEqual([["1310", 1_000, 0], [cashAccount("B"), 0, 1_000]]);
+    for (const x of postingsOf(got, "B")) {
+      const dr = x.lines.reduce((n, l) => n + l.debit, 0n);
+      const cr = x.lines.reduce((n, l) => n + l.credit, 0n);
+      expect(dr).toBe(cr);
+    }
+    expect(agedTotals(agedRows(world(got), DAY)).total).toBe(before);
+  });
+
+  it("a receipt that never posted (no amount) is simply removed", () => {
+    const s = rcpt(issued(), 1_000);
+    const empty: SalesState = { ...s, receipts: s.receipts.map((r) => ({
+      ...r, allocs: [] })) };
+    const gone = run(empty, "hr", { type: "sal-rcpt-undo", id: "rcpt-1",
+      by: hr, date: DAY, on: DAY });
+    expect(gone.receipts).toEqual([]);
+  });
+
+  it("a reversal is dated no earlier than its receipt, once only", () => {
+    const s = rcpt(issued(), 1_000);
+    expect(run(s, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+      date: "2026-01-01", on: DAY })).toBe(s);
+    const once = run(s, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+      date: DAY, on: DAY });
+    expect(run(once, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+      date: DAY, on: DAY })).toBe(once);
   });
 
   it("an issued invoice is credited in full, and not once paid on", () => {

@@ -77,6 +77,11 @@ export function postingsOf(p: SalesState, mode: Mode): BooksPosting[] {
     out.push({ id: `auto:sales:rcpt:${r.id}`, date: r.date, by: r.by,
       detail: `${r.ref}, ${r.reference}`, lines: [dr(cashAccount(mode), n),
         cr(RECEIVABLES, n)], source: "sales", ruleId: "sales-receipt" });
+    if (r.reversal === null) continue;
+    out.push({ id: `auto:sales:rcptrev:${r.id}`, date: r.reversal.date,
+      by: r.reversal.by, detail: `${r.ref}, reversed`,
+      lines: [dr(RECEIVABLES, n), cr(cashAccount(mode), n)], source: "sales",
+      ruleId: "sales-receipt-reversal" });
   }
   return out;
 }

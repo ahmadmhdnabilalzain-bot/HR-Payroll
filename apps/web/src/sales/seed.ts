@@ -91,10 +91,10 @@ export const SEED_VOIDS: Readonly<Record<string, VoidInfo>> = {
 export const SEED_RECEIPTS: readonly Receipt[] = [
   { id: "rcpt-s1", ref: "RC-0001", date: "2026-09-05", method: "transfer",
     reference: "ALM-55021", allocs: [{ invoiceId: "inv-s1",
-      amount: 1_312_500 }], by: MAKER, on: "2026-09-05" },
+      amount: 1_312_500 }], by: MAKER, on: "2026-09-05", reversal: null },
   { id: "rcpt-s2", ref: "RC-0002", date: "2026-09-28", method: "cheque",
     reference: "CHQ-004417", allocs: [{ invoiceId: "inv-s3",
-      amount: 1_000_000 }], by: MAKER, on: "2026-09-28" },
+      amount: 1_000_000 }], by: MAKER, on: "2026-09-28", reversal: null },
 ];
 
 export const SEED_STATEMENT: readonly StatementLine[] = [

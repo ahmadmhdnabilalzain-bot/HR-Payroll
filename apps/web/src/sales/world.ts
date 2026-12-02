@@ -27,9 +27,10 @@ function viewOf(i: Invoice, s: SalesState, receipts: readonly Receipt[])
   : InvoiceView {
   const v = s.voids[i.id] ?? SEED_VOIDS[i.id] ?? null;
   const total = totalsOf(i.lines, i.date).total;
-  const received = receipts.reduce((a, r) => a + r.allocs
-    .filter((x) => x.invoiceId === i.id)
-    .reduce((n, x) => n + x.amount, 0), 0);
+  // A reversed receipt no longer pays anything: the invoice owes it again.
+  const received = receipts.filter((r) => r.reversal === null)
+    .reduce((a, r) => a + r.allocs.filter((x) => x.invoiceId === i.id)
+      .reduce((n, x) => n + x.amount, 0), 0);
   const shown: Shown = v !== null ? "void" : i.state !== "issued"
     ? i.state : received >= total && total > 0 ? "paid"
       : received > 0 ? "part-paid" : "issued";

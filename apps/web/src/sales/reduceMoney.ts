@@ -11,7 +11,7 @@ import {
 } from "./rules";
 import { SEED_CN_NUMBERS, SEED_RECEIPTS } from "./seed";
 import type { SalesAction } from "./state";
-import { customerOf, invoiceOf, world } from "./world";
+import { customerOf, invoiceOf, receiptTotal, world } from "./world";
 
 /**
  * Customers, voids and credit notes, receipts and the account
@@ -74,14 +74,23 @@ export function reduceMoney(p: SalesState, a: SalesAction,
       const n = p.next.receipt;
       return set({ receipts: [...p.receipts, { id: `rcpt-${n}`,
         ref: docNo("RC", SEED_RECEIPTS.length + n), date: a.date,
-        method: a.method, reference, allocs, by: a.by, on: a.on }],
+        method: a.method, reference, allocs, by: a.by, on: a.on,
+        reversal: null }],
       next: { ...p.next, receipt: n + 1 } });
     }
     case "sal-rcpt-undo": {
       const r = p.receipts.find((x) => x.id === a.id);
-      if (r === undefined || r.by !== a.by ||
-        whyNotDated(log, r.date) !== null) return p;
-      return set({ receipts: p.receipts.filter((x) => x.id !== a.id) });
+      if (r === undefined || r.by !== a.by || r.reversal !== null) return p;
+      // A receipt that holds nothing never posted: it is simply removed.
+      if (receiptTotal(r) === 0) {
+        return set({ receipts: p.receipts.filter((x) => x.id !== a.id) });
+      }
+      // Once it has posted it is reversed, never deleted: its reversing
+      // journal is dated on the day given, and the receipt stays in the
+      // books, shown as reversed.
+      if (a.date < r.date || whyNotDated(log, a.date) !== null) return p;
+      return set({ receipts: p.receipts.map((x) => x.id === a.id
+        ? { ...x, reversal: { by: a.by, on: a.on, date: a.date } } : x) });
     }
     case "sal-stmt-add": {
       const text = clean(a.text, 120);

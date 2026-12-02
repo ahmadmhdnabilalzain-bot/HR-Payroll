@@ -161,12 +161,17 @@ describe("a sales walk reaches the ledger", () => {
     expect(invoiceOf(world(v.s.sales), "inv-s2")!.shown).toBe("part-paid");
   });
 
-  it("taking steps back removes the journals", () => {
-    let v = go(w, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr });
-    v = go(v, "hr", { type: "sal-void-undo", id: "inv-2", by: hr });
-    expect(salesPostings(v.s, "B").map((x) => x.id)).toEqual([
-      "auto:sales:inv:inv-1", "auto:sales:inv:inv-2"]);
-  });
+  it("a reversed receipt keeps its journal and adds a reversing one",
+    () => {
+      let v = go(w, "hr", { type: "sal-rcpt-undo", id: "rcpt-1", by: hr,
+        date: DAY, on: DAY });
+      v = go(v, "hr", { type: "sal-void-undo", id: "inv-2", by: hr });
+      expect(salesPostings(v.s, "B").map((x) => x.id)).toEqual([
+        "auto:sales:inv:inv-1", "auto:sales:inv:inv-2",
+        "auto:sales:rcpt:rcpt-1", "auto:sales:rcptrev:rcpt-1"]);
+      const l = buildLedger(src(v.s, "B"));
+      expect(trialOf(l.journals, "B", true).balanced).toBe(true);
+    });
 });
 
 describe("the period lock is honoured", () => {

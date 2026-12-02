@@ -122,6 +122,15 @@ export interface Alloc {
   amount: Fils;
 }
 
+/** A receipt taken back: a reversing journal of its own, on its own date.
+ * The receipt stays in the books as reversed. */
+export interface Reversal {
+  by: string;
+  on: string;
+  /** The day the reversing journal is dated. */
+  date: string;
+}
+
 export interface Receipt {
   id: string;
   /** "RC-0003". */
@@ -133,6 +142,8 @@ export interface Receipt {
   allocs: Alloc[];
   by: string;
   on: string;
+  /** Set when the receipt is reversed; never deleted once it posts. */
+  reversal: Reversal | null;
 }
 
 /** A credit line as the account statement shows it. */

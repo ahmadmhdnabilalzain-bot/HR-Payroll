@@ -44,7 +44,8 @@ export type SalesAction =
   | { type: "sal-void-undo"; id: string; by: string }
   | { type: "sal-rcpt-add"; date: string; method: Method;
     reference: string; allocs: Alloc[]; by: string; on: string }
-  | { type: "sal-rcpt-undo"; id: string; by: string }
+  | { type: "sal-rcpt-undo"; id: string; by: string; date: string;
+    on: string }
   | { type: "sal-stmt-add"; date: string; text: string; amount: number;
     by: string };
 
