@@ -10,6 +10,7 @@ import { OpenDocument } from "../docs/OpenDocument";
 import { FilterList } from "../ui/templates";
 import { StatusChip } from "../ui/kit";
 import { MyCommission } from "./MyCommission";
+import a from "./after.module.css";
 
 interface SlipRow {
   month: string;
@@ -53,7 +54,9 @@ export function MyPayslips() {
           subject={me} variant="button">
           {t("swProMeDocs.meOpen")}</OpenDocument> : null}
         empty={t("me.payslipsEmpty")} />
-    <Suspense fallback={null}><MyCommission /></Suspense>
+    <div className={a.after}>
+      <Suspense fallback={null}><MyCommission /></Suspense>
+    </div>
     </>
   );
 }

@@ -12,6 +12,7 @@ import {
 } from "./data";
 import { WORDS } from "./words";
 import s from "./security-review.module.css";
+import tpl from "../ui/templates/templates.module.css";
 
 const listHref = (): string => hrefOf("security-review", "list");
 
@@ -25,7 +26,7 @@ function Summary() {
   const { lang, w } = useWords();
   const counts = countByStatus();
   return (
-    <div className={s.page}>
+    <div className={`${tpl.page} ${s.page}`}>
       <PageHead title={w("title")} lede={w("lede")} />
       <Card variant="tinted" tone="info" informational pad="md"
         className={s.disclaimer}>

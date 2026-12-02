@@ -15,6 +15,7 @@ import { askAssistant } from "./ai/ask";
 import type { AssistantTurn } from "./ai/contract";
 import { useSay } from "./words";
 import s from "./assist.module.css";
+import tpl from "../ui/templates/templates.module.css";
 
 const refOf = (p: AssistantTurn["response"]["path"]): string =>
   p.kind === "rules" ? p.ruleId : p.kind === "denied"
@@ -65,7 +66,7 @@ export function Assistant(p: { question: string }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.question]);
   return (
-    <div className={s.page}>
+    <div className={`${tpl.page} ${s.page}`}>
       <PageHead title={say("a.title")} lede={say("a.lede")} />
       <Card variant="tinted" tone="info" pad="sm" informational>
         <p className={s.demo} data-testid="assist-demo">{say("ai.demo")}</p>

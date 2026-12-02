@@ -12,6 +12,7 @@ import { useToast } from "../../ui/Toast";
 import { kitTone } from "../more/kitTone";
 import mo from "../more/MoreV2.module.css";
 import s from "../time.module.css";
+import a from "./after.module.css";
 import { F, fill } from "./words";
 
 const W = F.report;
@@ -43,7 +44,7 @@ export function ReportIncident() {
       id }));
   };
   return (
-    <>
+    <div className={a.after}>
       <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={mine}
         rowKey={(r) => r.id}
@@ -94,6 +95,6 @@ export function ReportIncident() {
           toast.show(fill(W.sent, { name: hr }));
           return null;
         }} />
-    </>
+    </div>
   );
 }

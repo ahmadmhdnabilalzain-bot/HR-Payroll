@@ -1,5 +1,7 @@
+/* The frame (gutters, width, head spacing) is the ui/templates .page
+ * the root also carries. */
 .page {
-  padding: 0 var(--page-pad) var(--space-7);
+  min-inline-size: 0;
 }
 
 /* The disclaimer is a kit Card (tinted info); this sets its width. */

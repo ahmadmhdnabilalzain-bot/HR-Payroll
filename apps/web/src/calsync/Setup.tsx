@@ -108,6 +108,7 @@ export function CalsyncSetup() {
         <SectionHeader level={2} id="cal-conn" title={w("conn.title")} />
         <div className={s.cards}>
           <Card variant="flat" pad="md" container>
+            <div className={s.body}>
             <strong>{w("conn.demo")}</strong>
             <span className={s.muted}>{w("conn.demoHelp")}</span>
             <span>{keys.length === 0 ? w("conn.none")
@@ -137,12 +138,15 @@ export function CalsyncSetup() {
                     on: asOf });
                   toast.show(w("conn.gone"));
                 }}>{w("conn.disconnect", { who: name(k) })}</button>))}
+            </div>
           </Card>
           {(["google", "outlook"] as const).map((k) => (
             // Needs the client's own account to connect: information only.
             <Card key={k} variant="flat" pad="md" informational>
+              <div className={s.body}>
               <strong>{w(`conn.${k}`)}</strong>
               <span>{w("conn.notConnected")}</span>
+              </div>
             </Card>))}
         </div>
       </Card>

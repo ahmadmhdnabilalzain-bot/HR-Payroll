@@ -14,6 +14,7 @@ import { ApprovalForm, FilterList } from "../../ui/templates";
 import css from "../TimeList.module.css"; import s from "../time.module.css";
 import { useTimeData } from "../shared";
 import { hm, plural, W } from "../words";
+import a from "./after.module.css";
 
 const C = X.card;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -80,7 +81,7 @@ function Card() {
         render: () => "" }]} empty={C.notJoined} />;
   }
   return (
-    <>
+    <div className={a.after}>
       <KitCard pad="none" container className={css.card}>
       <FilterList title={C.title}
         lede={`${C.lede} ${plural(sheet.presentDays, "day", "days")} ` +
@@ -220,6 +221,6 @@ function Card() {
           toast.show(fill(C.sent, { name: nameOf(checker) }));
           return null;
         }} />)}
-    </>
+    </div>
   );
 }

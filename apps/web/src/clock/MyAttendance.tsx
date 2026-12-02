@@ -13,6 +13,7 @@ import { meOf, todayOf } from "./model";
 import { MARK, monthOf, sheetFor, type MonthDay } from "./month";
 import { StreakBlock } from "../streaks/StreakBlock";
 import s from "./clock.module.css";
+import m from "./MyAttendance.module.css";
 
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
   m % 60).padStart(2, "0")} min`;
@@ -87,7 +88,10 @@ function Month() {
           {(["present", "late", "leave", "holiday", "rest", "absent"] as
             const).map((k) => <li key={k}>{MARK[k][0]} {MARK[k][1]}</li>)}
         </ul>
-        <ol className={s.cal} aria-label={tr("swMisc.clockDaysOfMonth")}>
+        <div className={m.calScroll} tabIndex={0} role="region"
+          aria-label={tr("swMisc.clockDaysOfMonth")}>
+        <ol className={`${s.cal} ${m.calFit}`}
+          aria-label={tr("swMisc.clockDaysOfMonth")}>
           {LETTER.map((l) => <li key={l} className={s.calHead}>{l}</li>)}
           {Array.from({ length: pad }, (_, i) => (
             <li key={`p${String(i)}`} className={s.empty} />))}
@@ -105,6 +109,7 @@ function Month() {
               </button>
             </li>))}
         </ol>
+        </div>
       </Card>
       <Card as="section" labelledBy="fixes-h" pad="md">
         <div className={s.stack}>

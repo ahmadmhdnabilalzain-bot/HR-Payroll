@@ -19,6 +19,7 @@ import { say as sayIn, useWords, type Vars, type WordKey }
   from "./words";
 import { useLocale } from "../i18n/LocaleProvider";
 import s from "./second-step.module.css";
+import tpl from "../ui/templates/templates.module.css";
 
 type NumKey = "windowMin" | "maxAttempts" | "lockMin";
 const NUMS: readonly { key: NumKey; word: WordKey; why: WordKey }[] = [
@@ -55,7 +56,7 @@ export function SecondStepPage(_p: ViewProps) {
     save({ ...cfg, required }, { en: w("en"), ar: w("ar") });
   };
   return (
-    <div className={s.page}>
+    <div className={`${tpl.page} ${s.page}`}>
       <PageHead title={say("title")} lede={say("lede")} />
       <p className={s.note}>{say("testNote")}</p>
       {!canEdit && <p className={s.note}>{say("readOnly")}</p>}
