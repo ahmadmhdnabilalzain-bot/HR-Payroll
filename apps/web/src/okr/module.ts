@@ -51,7 +51,7 @@ export default defineModule({
       provide: (d, s) => okrNotes(d, s) },
   ],
   tiles: () => [
-    { id: "okr", boards: ["manager"],
+    { id: "my-checkins", boards: ["manager"],
       provide: (d, s, lang) => checkinsHomeTile(d, s, lang) },
   ],
 });

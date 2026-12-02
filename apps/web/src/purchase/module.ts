@@ -47,7 +47,7 @@ export default defineModule({
     { id: "purchase", provide: (d, s) => purchaseTasks(d, s) },
   ],
   tiles: () => [
-    { id: "purchase", boards: ["manager"], decision: true,
+    { id: "my-purchase", boards: ["manager"], decision: true,
       provide: (d, s, lang) => purchaseHomeTile(d, s, lang) },
   ],
 });
