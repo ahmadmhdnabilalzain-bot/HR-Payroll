@@ -233,7 +233,7 @@ function Settings(p: { pur: Pur }) {
               {`${c.id}: ${c.name}`}</option>)}
           </select></label>
       </div>
-      <Card variant="tinted" tone="info"><div role="status">
+      <Card variant="tinted" tone="info" informational><div role="status">
         {amt === null ? say("set.sampleBad") : <>
           <p><Amt n={amt} />{" "}{say("set.sampleFor",
             { c: centreName(sample.centre) })}</p>
