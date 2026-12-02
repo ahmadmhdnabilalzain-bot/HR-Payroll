@@ -44,7 +44,7 @@ None.
 | `pnpm lines` (after the last change; `rm -rf apps/web/e2e-progress` run first) | 0 |
 | vitest: home-board, home-inbox, home-links, home-trend-drivers, manager-home-decisions, setup-home (6 files, 47 tests) | 0 |
 | vitest: ui-conformance.test.ts | 1 (only the setup/migration/Fields.tsx issue above; passes for home) |
-| vitest: module-flags, ids-unique | 0 (run together with ui-conformance; the only failures were the two ratchet tests) |
+| vitest: module-flags, ids-unique (run in the same command as ui-conformance) | both files passed; the command's exit was 1 because of the two ratchet tests |
 | `node scripts/e2e-shard.mjs serve` on port 4317 | 0 (stopped afterwards, exit 0) |
 
 Not run: the e2e specs, the golden shard and the link walk (not requested for this finisher).
