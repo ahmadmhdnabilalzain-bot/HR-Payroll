@@ -1,15 +1,19 @@
 import { Page } from "../ledger/bits";
+import { Card, StatusChip } from "../ui/kit";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import { PageFoot, PageHead } from "../ui/templates";
 import { CONNECTORS } from "./registry";
 import { useDc } from "./useDc";
-import l from "../ledger/ledger.module.css";
 import s from "./demo-connectors.module.css";
 
-/** The notice every connector page carries. */
+/** The notice every connector page carries: information only. */
 export function Notice() {
   const { say } = useDc();
-  return <p className={l.note} role="note">{say("l.notice")}</p>;
+  return (
+    <Card variant="flat" pad="sm" informational>
+      <p className={s.note} role="note">{say("l.notice")}</p>
+    </Card>
+  );
 }
 
 /** `#/demo-connectors`: the two connectors, each opens its page. */
@@ -19,7 +23,7 @@ export function ListPage() {
   return (
     <Page>
       <PageHead title={say("l.title")} lede={say("l.lede")} />
-      <section className={l.card} aria-label={say("l.title")}>
+      <Card as="section" ariaLabel={say("l.title")} pad="md">
         <Notice />
         <div className={`${s.item} ${s.head}`} aria-hidden="true">
           <span>{say("l.col.name")}</span>
@@ -42,9 +46,14 @@ export function ListPage() {
                   <span className={s.cell}>{say(`l.target.${c.target}`)}
                   </span>
                   <span className={s.cell}>{last === undefined
-                    ? say("l.st.never") : last.failed === 0
-                      ? say("l.st.ok")
-                      : say("l.st.problems", { n: last.failed })}</span>
+                    ? <StatusChip tone="neutral" quiet>
+                      {say("l.st.never")}</StatusChip>
+                    : last.failed === 0
+                      ? <StatusChip tone="positive" quiet>
+                        {say("l.st.ok")}</StatusChip>
+                      : <StatusChip tone="attention" quiet>
+                        {say("l.st.problems", { n: last.failed })}
+                      </StatusChip>}</span>
                   <span className={s.cell}>{last === undefined
                     ? say("l.when.none") : dc.day(last.on)}</span>
                   <RowChevron />
@@ -52,7 +61,7 @@ export function ListPage() {
               </li>);
           })}
         </ul>
-      </section>
+      </Card>
       <PageFoot />
     </Page>
   );
