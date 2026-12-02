@@ -74,7 +74,7 @@ function Held() {
   const { t } = useLocale();
   const rows = heldList(c);
   return (
-    <Card as="section" labelledBy="oo-held">
+    <Card as="section" labelledBy="oo-held" informational>
       <SectionHeader level={2} id="oo-held"
         title={t("swIntelOps.ooHeldTitle")} />
       <p className={s.muted}>{t("swIntelOps.ooHeldNote")}</p>
