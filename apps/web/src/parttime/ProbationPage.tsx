@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
-import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Explain, ExplainButton, Guard, SubNav } from "./Bits";
@@ -49,45 +49,49 @@ function RecordForm(p: { o: PtApi }) {
     setOther(false);
   };
   return (
-    <section className={h.group} aria-labelledby="pt-rec">
-      <h2 id="pt-rec" className={h.section}>{say("recTitle")}</h2>
-      <p className={`${h.wide} ${h.quiet}`}>{say("recLede")}</p>
-      <label className={h.field}>
-        <span>{say("fPerson")}</span>
-        <select value={emp} disabled={!o.may}
-          onChange={(e) => setEmp(e.target.value)}>
-          <option value="">{say("fPick")}</option>
-          {emps.map((e) => (
-            <option key={e.id} value={e.id}>{o.name(e.id)}</option>))}
-        </select>
-      </label>
-      <label className={h.field}>
-        <span>{say("fStart")}</span>
-        <input type="date" value={start} disabled={!o.may}
-          onChange={(e) => setStart(e.target.value)} />
-      </label>
-      <label className={h.field}>
-        <span>{say("fMonths")}</span>
-        <input inputMode="numeric" value={months} disabled={!o.may}
-          onChange={(e) => setMonths(e.target.value.replace(/\D/g, ""))} />
-      </label>
-      <label className={s.check}>
-        <input type="checkbox" checked={other} disabled={!o.may}
-          onChange={(e) => setOther(e.target.checked)} />
-        <span>{say("fOther")}</span>
-      </label>
-      <label className={`${h.field} ${h.wide}`}>
-        <span>{say("fNote")}</span>
-        <input value={note} maxLength={200} disabled={!o.may}
-          onChange={(e) => setNote(e.target.value)} />
-      </label>
-      {why !== null && <p className={`${h.wide} ${s.line}`} role="alert">
-        {say(why)}</p>}
-      <div className={h.wide}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          disabled={!o.may} onClick={go}>{say("recGo")}</button>
+    <Card as="section" labelledBy="pt-rec" pad="md">
+      <SectionHeader level={2} id="pt-rec" title={say("recTitle")} />
+      <div className={s.shown}>
+        <p className={s.quiet}>{say("recLede")}</p>
+        <div className={s.form}>
+          <label className={s.field}>
+            <span>{say("fPerson")}</span>
+            <select value={emp} disabled={!o.may}
+              onChange={(e) => setEmp(e.target.value)}>
+              <option value="">{say("fPick")}</option>
+              {emps.map((e) => (
+                <option key={e.id} value={e.id}>{o.name(e.id)}</option>))}
+            </select>
+          </label>
+          <label className={s.field}>
+            <span>{say("fStart")}</span>
+            <input type="date" value={start} disabled={!o.may}
+              onChange={(e) => setStart(e.target.value)} />
+          </label>
+          <label className={s.field}>
+            <span>{say("fMonths")}</span>
+            <input inputMode="numeric" value={months} disabled={!o.may}
+              onChange={(e) => setMonths(e.target.value.replace(/\D/g, ""))} />
+          </label>
+          <label className={`${s.check} ${s.wide}`}>
+            <input type="checkbox" checked={other} disabled={!o.may}
+              onChange={(e) => setOther(e.target.checked)} />
+            <span>{say("fOther")}</span>
+          </label>
+          <label className={`${s.field} ${s.wide}`}>
+            <span>{say("fNote")}</span>
+            <input value={note} maxLength={200} disabled={!o.may}
+              onChange={(e) => setNote(e.target.value)} />
+          </label>
+          {why !== null && <p className={`${s.wide} ${s.alert}`}
+            role="alert">{say(why)}</p>}
+          <div className={s.wide}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={!o.may} onClick={go}>{say("recGo")}</button>
+          </div>
+        </div>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -98,15 +102,15 @@ function LogRow(p: { r: ProbRec; o: PtApi }) {
   const [reason, setReason] = useState("");
   const [need, setNeed] = useState(false);
   return (
-    <li className={h.row} data-record={r.id}
+    <li className={s.row} data-record={r.id}
       data-voided={r.voided === null ? "no" : "yes"}>
-      <span className={h.rowHead}>{o.name(r.empId)}</span>
-      <span>
+      <span className={s.rowHead}>{o.name(r.empId)}</span>
+      <span className={s.rowText}>
         {say("logLine", { start: o.day(r.start), months: r.months })}
         {r.otherEntity && <>{", "}{say("logOther")}</>}
         {r.note !== "" && <>{": "}{r.note}</>}
-        {r.voided !== null && <>{" "}<span className={s.tag}>
-          {say("voidedTag")}</span></>}
+        {r.voided !== null && <>{" "}<StatusChip tone="neutral">
+          {say("voidedTag")}</StatusChip></>}
       </span>
       {r.voided === null && !voiding && (
         <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -114,7 +118,7 @@ function LogRow(p: { r: ProbRec; o: PtApi }) {
           {say("voidBtn")}</button>)}
       {voiding && (
         <span className={s.block}>
-          <label className={h.field}>
+          <label className={s.field}>
             <span>{say("voidReason")}</span>
             <input value={reason} maxLength={200}
               onChange={(e) => setReason(e.target.value)} />
@@ -136,6 +140,25 @@ function LogRow(p: { r: ProbRec; o: PtApi }) {
   );
 }
 
+/** The flags of one row, as kit status chips (the word is the status). */
+function Flags(p: { chk: ReturnType<typeof checkPeriods>; o: PtApi }) {
+  const { chk, o } = p;
+  const { say } = o;
+  return (
+    <>
+      {chk.notChecked ? <span data-not-checked="">
+        <StatusChip tone="attention">{say("flagNoPack")}</StatusChip>
+      </span> : null}
+      {chk.flags.length === 0 && !chk.notChecked
+        ? say("flagNone") : chk.flags.map((f) => (
+          <StatusChip key={f} tone={f === "second" ? "critical"
+            : "attention"}>
+            {f === "second" ? say("flagSecond") : say("flagOver")}
+          </StatusChip>))}
+    </>
+  );
+}
+
 /** `#/parttime/probation`: the probation check for everyone. */
 export function ProbationPage() {
   const o = usePt();
@@ -150,67 +173,64 @@ export function ProbationPage() {
       <div className={tp.page}>
         <PageHead title={say("probTitle")} lede={say("probLede")} />
         <SubNav here="probation" />
-        <p className={s.line}>{say("srcProb")}</p>
-        {rows.length === 0 ? <p className={h.quiet}>{say("noProb")}</p> : (
-          <div className={h.tableWrap}>
-            <table className={h.table} data-probation="">
-              <caption className="visually-hidden">{say("probTitle")}
-              </caption>
-              <thead><tr>
-                <th scope="col">{say("colPerson")}</th>
-                <th scope="col">{say("colJoined")}</th>
-                <th scope="col">{say("colProbEnd")}</th>
-                <th scope="col" className={s.num}>{say("colMonths")}</th>
-                <th scope="col">{say("colFlags")}</th>
-                <th scope="col">{say("colCounts")}</th>
-                <th scope="col"><span className="visually-hidden">
-                  {say("open")}</span></th>
-              </tr></thead>
-              <tbody>
-                {rows.map(({ e, ps, chk }) => {
-                  const last = ps[ps.length - 1];
-                  return (
-                    <tr key={e.id} data-person={e.id}>
-                      <th scope="row">
-                        <a href={hrefOf("parttime", "person", e.id)}>
-                          {o.name(e.id)}</a></th>
-                      <td>{o.day(e.joiningDate)}</td>
-                      <td>{last === undefined ? "" : o.day(last.end)}</td>
-                      <td className={s.num}>{last?.months}</td>
-                      <td>{chk.notChecked ? <span className={s.flag}
-                        data-not-checked="">{say("flagNoPack")}</span>
-                        : null}
-                        {chk.flags.length === 0 && !chk.notChecked
-                          ? say("flagNone") : chk.flags.map((f) => (
-                          <span key={f} className={s.flag}>
-                            {f === "second" ? say("flagSecond")
-                              : say("flagOver")}</span>))}
-                        {" "}<ExplainButton label={o.name(e.id)}
-                          onOpen={() => setOpen(e.id)} /></td>
-                      <td>{chk.countsToward > 0
-                        ? say("counts", { n: chk.countsToward })
-                        : say("countsNone")}</td>
-                      <td><a className={`${b.btn} ${b.secondary}`}
-                        href={hrefOf("parttime", "person", e.id)}
-                        aria-label={`${say("open")}: ${o.name(e.id)}`}>
-                        {say("open")}</a></td>
-                    </tr>);
-                })}
-              </tbody>
-            </table>
-          </div>)}
+        <Card pad="none" container={rows.length > 0}
+          informational={rows.length === 0}>
+          <p className={s.source}>{say("srcProb")}</p>
+          {rows.length === 0 ? <p className={s.note}>{say("noProb")}</p> : (
+            <div className={s.tableWrap}>
+              <table className={s.table} data-probation="">
+                <caption className="visually-hidden">{say("probTitle")}
+                </caption>
+                <thead><tr>
+                  <th scope="col">{say("colPerson")}</th>
+                  <th scope="col">{say("colJoined")}</th>
+                  <th scope="col">{say("colProbEnd")}</th>
+                  <th scope="col" className={s.num}>{say("colMonths")}</th>
+                  <th scope="col">{say("colFlags")}</th>
+                  <th scope="col">{say("colCounts")}</th>
+                  <th scope="col"><span className="visually-hidden">
+                    {say("open")}</span></th>
+                </tr></thead>
+                <tbody>
+                  {rows.map(({ e, ps, chk }) => {
+                    const last = ps[ps.length - 1];
+                    return (
+                      <tr key={e.id} data-person={e.id}>
+                        <th scope="row">
+                          <a href={hrefOf("parttime", "person", e.id)}>
+                            {o.name(e.id)}</a></th>
+                        <td>{o.day(e.joiningDate)}</td>
+                        <td>{last === undefined ? "" : o.day(last.end)}</td>
+                        <td className={s.num}>{last?.months}</td>
+                        <td>
+                          <Flags chk={chk} o={o} />{" "}
+                          <ExplainButton label={o.name(e.id)}
+                            onOpen={() => setOpen(e.id)} />
+                        </td>
+                        <td>{chk.countsToward > 0
+                          ? say("counts", { n: chk.countsToward })
+                          : say("countsNone")}</td>
+                        <td><a className={`${b.btn} ${b.secondary}`}
+                          href={hrefOf("parttime", "person", e.id)}
+                          aria-label={`${say("open")}: ${o.name(e.id)}`}>
+                          {say("open")}</a></td>
+                      </tr>);
+                  })}
+                </tbody>
+              </table>
+            </div>)}
+        </Card>
         <RecordForm o={o} />
-        <section className={h.group} aria-labelledby="pt-log">
-          <h2 id="pt-log" className={h.section}>{say("logTitle")}</h2>
+        <Card as="section" labelledBy="pt-log" pad="md">
+          <SectionHeader level={2} id="pt-log" title={say("logTitle")} />
           {pt.probations.length === 0
             ? <Empty compact title={say("logNone")} />
             : (
-              <ul className={`${h.wide} ${h.rows}`}
-                aria-label={say("logTitle")}>
+              <ul className={s.rows} aria-label={say("logTitle")}>
                 {pt.probations.map((r) => <LogRow key={r.id} r={r}
                   o={o} />)}
               </ul>)}
-        </section>
+        </Card>
         <Explain open={on !== undefined} onClose={() => setOpen(null)}
           title={say("exProbTitle")} lines={on === undefined ? []
             : [say("exProb1", { n: on.ps.length }), say("exProb2"),

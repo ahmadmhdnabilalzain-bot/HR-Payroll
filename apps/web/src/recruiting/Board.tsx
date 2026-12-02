@@ -3,9 +3,8 @@ import type { CandidateStage } from "../demo/data/moves-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
-import { Avatar } from "../ui/Avatar";
 import b from "../ui/button.module.css";
-import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead, Sheet } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candScore, FORWARD, STAGE_KEY, stageAge } from "./cand";
@@ -105,7 +104,8 @@ export function Board(p: { reqKey?: string | undefined }) {
                 setOver(stage); } }} onDragLeave={() => setOver(null)}
               onDrop={(e) => drop(stage, e.dataTransfer.getData(
                 "text/plain"))}>
-              <Card as="section" labelledBy={id} pad="sm" variant="flat">
+              <Card as="section" labelledBy={id} pad="sm" variant="flat"
+                container>
                 <SectionHeader id={id} level={2} title={rule.label}
                   count={here.length} />
                 <span className={m.colMeta}>{rule.ownerText}{rule.days > 0
@@ -122,7 +122,7 @@ export function Board(p: { reqKey?: string | undefined }) {
         })}
       </div>
       {closed.length > 0 && (
-        <Card as="section" labelledBy="board-closed" pad="md">
+        <Card as="section" labelledBy="board-closed" pad="md" container>
           <SectionHeader level={2} id="board-closed" title={t(
             "swRecruiting.boardClosed", { n: closed.length })} />
           <ul className={m.rows}>

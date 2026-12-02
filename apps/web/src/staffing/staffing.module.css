@@ -1,34 +1,40 @@
-/* Staffing (LEA-015): ink, paper, grey only. A day below the minimum is
- * a strong word, a heavy border and a count, never colour alone. */
+/* Staffing (LEA-015). Layout only: the cards, headings and status
+ * chips come from the kit; the rows here are counts and words, no
+ * money. */
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-6) var(--page-pad) var(--space-8);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--space-5);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
 }
 
 .form {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   max-inline-size: 560px;
 }
 
 .muted {
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
 .note {
   margin: 0;
-  padding-inline-start: var(--space-3);
-  border-inline-start: 3px solid var(--color-text);
   font-size: var(--text-sm);
 }
 
 .monthNav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
@@ -36,31 +42,51 @@
 .month {
   min-inline-size: 140px;
   text-align: center;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
+/* A list of rows, each at least 44 px, a hairline between them. */
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: var(--space-2);
+}
+
+.list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.list > li + li {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .day {
-  display: grid;
-  gap: 2px;
-  min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-text);
-  border-radius: 8px;
-  background: var(--color-surface);
   cursor: pointer;
+  border-radius: var(--radius-control);
 }
 
 .day:focus-visible {
-  outline: 3px solid var(--color-text);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+@media (hover: hover) {
+  .day:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
 }
 
 .date {
@@ -72,15 +98,8 @@
   font-size: var(--text-sm);
 }
 
-.sub {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-md);
-  font-weight: 700;
-}
-
 .deptLine {
   font-size: var(--text-sm);
-  padding-block: var(--space-1);
 }
 
 .people {
@@ -91,7 +110,7 @@
 
 .rows {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .rowEdit {
@@ -99,49 +118,31 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: end;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
 }
 
 .field {
   display: grid;
+  flex: 1 1 160px;
   gap: 2px;
+  min-inline-size: 0;
   font-size: var(--text-sm);
 }
 
 .field select,
 .field input {
+  inline-size: 100%;
   min-block-size: 44px;
 }
 
 .choice {
   display: grid;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
-}
-
-.choice[data-on="true"] {
-  border-color: var(--color-text);
-}
-
-.warn {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-text);
-  border-radius: 8px;
-  font-size: var(--text-sm);
-  font-weight: 700;
+  gap: var(--space-1);
+  min-block-size: 44px;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
   .frame {
     padding-block: var(--space-4);
-  }
-
-  .rowEdit {
-    display: grid;
   }
 }

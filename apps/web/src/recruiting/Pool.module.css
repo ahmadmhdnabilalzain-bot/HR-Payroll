@@ -1,0 +1,92 @@
+/* Talent pool and referrals: the two list tables and the referral form,
+   on tokens. The page shell and the cards come from the kit (Card,
+   SectionHeader); a wide table scrolls inside its own region (Scroll). */
+.table {
+  min-inline-size: 30rem;
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-3);
+  border-block-end: 1px solid var(--color-hairline);
+  text-align: start;
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table thead th {
+  border-block-end-color: var(--color-divider-strong);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.table a,
+.table button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+
+.table a {
+  color: var(--color-accent-text);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select,
+.field textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.field textarea {
+  min-block-size: 96px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.actions button {
+  min-block-size: 44px;
+}

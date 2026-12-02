@@ -1,13 +1,21 @@
 import { useState } from "react";
 import { fils } from "@payroll/engine";
 import { formatMonth } from "../i18n/format";
-import h from "../people/hiring/hiring.module.css";
 import { DownloadPdf, reportPdf } from "../pdf";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { deptRows, monthRows, sampleRecords } from "./calc";
-import { Explain, ExplainButton, Guard, SubNav, pct, Tag } from "./Bits";
+import {
+  Explain,
+  ExplainButton,
+  Guard,
+  NotComputed,
+  SubNav,
+  Tag,
+  pct,
+} from "./Bits";
 import { sum } from "./model";
 import { useHc } from "./use";
 import s from "./hirecost.module.css";
@@ -29,7 +37,7 @@ export function ReportPage() {
   const total = sum(recs);
   const hires = depts.reduce((n, r) => n + r.hires, 0);
   const none = (n: number | null) => n === null
-    ? <span className={s.notComputed}>{say("notComputed")}</span>
+    ? <NotComputed>{say("notComputed")}</NotComputed>
     : <Money value={fils(BigInt(n))} size="sm" />;
   const text = (n: number | null): string => n === null
     ? say("notComputed") : o.money(n);
@@ -73,13 +81,13 @@ export function ReportPage() {
             onChange={(e) => setSample(e.target.checked)} />
           <span>{say("repSample")}</span>
         </label>
-        <p className={h.quiet}>{say("repSampleNote")}</p>
+        <p className={s.quiet}>{say("repSampleNote")}</p>
         {sample && <p className={s.line}><Tag>{say("sampleTag")}</Tag></p>}
         {total === 0 && <Empty compact title={say("repNone")} />}
-        <section className={s.block} aria-labelledby="rp-dept">
-          <h2 id="rp-dept" className={h.section}>{say("repDept")}</h2>
-          <div className={h.tableWrap}>
-            <table className={h.table} data-report="dept">
+        <Card as="section" labelledBy="rp-dept" container>
+          <SectionHeader id="rp-dept" title={say("repDept")} />
+          <div className={s.tableWrap}>
+            <table className={s.table} data-report="dept">
               <caption className="visually-hidden">{say("repDept")}
               </caption>
               <thead><tr>
@@ -104,19 +112,20 @@ export function ReportPage() {
                       <Money value={fils(BigInt(r.budget))} size="sm" />
                     </td>
                     <td className={s.num}>{r.shareBps === null
-                      ? <span className={s.notComputed}>
-                        {say("notComputed")}</span> : pct(r.shareBps)}
+                      ? <NotComputed>{say("notComputed")}</NotComputed>
+                      : pct(r.shareBps)}
                     </td>
                   </tr>))}
               </tbody>
             </table>
           </div>
-          <p className={h.quiet}>{say("repBudgetNote")}</p>
-        </section>
-        <section className={s.block} aria-labelledby="rp-month">
-          <h2 id="rp-month" className={h.section}>{say("repMonth")}</h2>
-          <div className={h.tableWrap}>
-            <table className={h.table} data-report="month">
+          <p className={`${s.quiet} ${s.cardNote}`}>
+            {say("repBudgetNote")}</p>
+        </Card>
+        <Card as="section" labelledBy="rp-month" container>
+          <SectionHeader id="rp-month" title={say("repMonth")} />
+          <div className={s.tableWrap}>
+            <table className={s.table} data-report="month">
               <caption className="visually-hidden">{say("repMonth")}
               </caption>
               <thead><tr>
@@ -144,7 +153,7 @@ export function ReportPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </Card>
         <Explain open={lines !== null} onClose={() => setLines(null)}
           title={say("exTitle")} lines={lines ?? []} />
       </div>

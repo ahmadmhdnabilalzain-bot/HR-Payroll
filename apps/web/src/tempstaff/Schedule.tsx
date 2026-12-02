@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { addDays, mondayOf, weekDates } from "./dates";
 import { useTemp } from "./ctx";
 import { dayCountExplain } from "./explain";
@@ -61,75 +62,79 @@ export function Schedule() {
             .filter((r) => r.list.length > 0);
           const total = rows.reduce((n, r) => n + r.list.length, 0);
           return (
-            <li key={d} className={s.card} data-testid={`day-${d}`}>
-              <div className={s.row}>
-                <strong>{formatDate(d, lang)}</strong>
-                <Explainable explanation={dayCountExplain(tx, lang, d,
-                  rows.map((r) => ({ site: r.site, n: r.list.length })))}>
-                  <span>{tx("tempsN", { n: total })}</span>
-                </Explainable>
-              </div>
-              {rows.map((r) => (
-                <div key={r.id} className={s.block}>
-                  <span className={s.label}>{`${r.site}: ` +
-                    tx("tempsN", { n: r.list.length })}</span>
-                  {names && (
-                    <ul className={s.list}>
-                      {r.list.map((p) => {
-                        const w = state.tmpWorkers.find((x) =>
-                          x.id === p.workerId);
-                        const locked = state.tmpSheets.some((x) =>
-                          x.workerId === p.workerId &&
-                          weekDates(x.weekStart).includes(p.date));
-                        return (
-                          <li key={p.id} className={s.line}>
-                            <span>{`${w?.name ?? ""} · ${w?.trade ?? ""}`}
-                            </span>
-                            {plan && !locked && (
-                              <button type="button"
-                                className={`${b.btn} ${b.secondary}`}
-                                onClick={() => dispatch({
-                                  type: "tmp-unplace",
-                                  workerId: p.workerId, date: p.date,
-                                  on, by })}>{tx("lift")}</button>)}
-                          </li>);
-                      })}
-                    </ul>)}
-                </div>))}
-              {rows.length === 0 && (
-                <p className={s.muted}>{tx("nobodyThisDay")}</p>)}
+            <li key={d} data-testid={`day-${d}`}>
+              <Card container pad="md">
+                <div className={s.row}>
+                  <SectionHeader level={3} title={formatDate(d, lang)} />
+                  <Explainable explanation={dayCountExplain(tx, lang, d,
+                    rows.map((r) => ({ site: r.site, n: r.list.length })))}>
+                    <span>{tx("tempsN", { n: total })}</span>
+                  </Explainable>
+                </div>
+                {rows.map((r) => (
+                  <div key={r.id} className={s.block}>
+                    <span className={s.label}>{`${r.site}: ` +
+                      tx("tempsN", { n: r.list.length })}</span>
+                    {names && (
+                      <ul className={s.list}>
+                        {r.list.map((p) => {
+                          const w = state.tmpWorkers.find((x) =>
+                            x.id === p.workerId);
+                          const locked = state.tmpSheets.some((x) =>
+                            x.workerId === p.workerId &&
+                            weekDates(x.weekStart).includes(p.date));
+                          return (
+                            <li key={p.id} className={s.line}>
+                              <span>{`${w?.name ?? ""} · ${w?.trade ?? ""}`}
+                              </span>
+                              {plan && !locked && (
+                                <button type="button"
+                                  className={`${b.btn} ${b.secondary}`}
+                                  onClick={() => dispatch({
+                                    type: "tmp-unplace",
+                                    workerId: p.workerId, date: p.date,
+                                    on, by })}>{tx("lift")}</button>)}
+                            </li>);
+                        })}
+                      </ul>)}
+                  </div>))}
+                {rows.length === 0 && (
+                  <p className={s.muted}>{tx("nobodyThisDay")}</p>)}
+              </Card>
             </li>);
         })}
       </ul>
       {plan && (
-        <form className={s.form} aria-label={tx("scheduleOne")}
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (workerId === "" || mySite === "") return;
-            dispatch({ type: "tmp-place", workerId, date: day,
-              siteId: mySite, on, by });
-            setWorkerId("");
-            say("toastScheduled");
-          }}>
-          <Pick id="pl-day" label={tx("day")} value={day}
-            onChange={(v) => { setDate(v); setWorkerId(""); }}
-            options={dates.map((d) => ({ value: d,
-              label: formatDate(d, lang) }))} />
-          <Pick id="pl-site" label={tx("site")} value={mySite}
-            onChange={setSite} options={sites.map((id) => ({ value: id,
-              label: nameOfSite(id) }))} />
-          <Pick id="pl-worker" label={tx("temp")} value={workerId}
-            onChange={setWorkerId} blank={tx("choose")}
-            options={usable.map((w) => ({ value: w.id,
-              label: `${w.name} · ${w.trade}` }))} />
-          <p className={s.muted}>{usable.length === 0
-            ? tx("noneUsable") : tx("onlyChecked")}</p>
-          <div className={s.row}>
-            <button type="submit" disabled={workerId === ""}
-              className={`${b.btn} ${b.primary}`}>{tx("scheduleOne")}
-            </button>
-          </div>
-        </form>)}
+        <Card as="section" pad="md" container>
+          <form className={s.fields} aria-label={tx("scheduleOne")}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (workerId === "" || mySite === "") return;
+              dispatch({ type: "tmp-place", workerId, date: day,
+                siteId: mySite, on, by });
+              setWorkerId("");
+              say("toastScheduled");
+            }}>
+            <Pick id="pl-day" label={tx("day")} value={day}
+              onChange={(v) => { setDate(v); setWorkerId(""); }}
+              options={dates.map((d) => ({ value: d,
+                label: formatDate(d, lang) }))} />
+            <Pick id="pl-site" label={tx("site")} value={mySite}
+              onChange={setSite} options={sites.map((id) => ({ value: id,
+                label: nameOfSite(id) }))} />
+            <Pick id="pl-worker" label={tx("temp")} value={workerId}
+              onChange={setWorkerId} blank={tx("choose")}
+              options={usable.map((w) => ({ value: w.id,
+                label: `${w.name} · ${w.trade}` }))} />
+            <p className={`${s.muted} ${s.wide}`}>{usable.length === 0
+              ? tx("noneUsable") : tx("onlyChecked")}</p>
+            <div className={`${s.row} ${s.wide}`}>
+              <button type="submit" disabled={workerId === ""}
+                className={`${b.btn} ${b.primary}`}>{tx("scheduleOne")}
+              </button>
+            </div>
+          </form>
+        </Card>)}
       {!seesPay(state) && <p className={s.muted}>{tx("noPayHere")}</p>}
     </div>
   );

@@ -4,7 +4,8 @@ import { Explainable } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { Empty, StatusPill } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import { Empty } from "../ui/templates";
 import { addDays, mondayOf } from "./dates";
 import { useTemp } from "./ctx";
 import { diffExplain, expectedExplain } from "./explain";
@@ -34,8 +35,11 @@ export function Invoices() {
   const [ref, setRef] = useState("");
   const [note, setNote] = useState("");
   if (!seesPay(state)) {
-    return <p className={s.note} role="status" data-testid="temp-outside">
-      {tx("noPayHere")}</p>;
+    return (
+      <Card informational variant="tinted" tone="info" pad="md">
+        <p className={s.body} role="status" data-testid="temp-outside">
+          {tx("noPayHere")}</p>
+      </Card>);
   }
   const inv = state.tmpInvoices.find((x) =>
     x.id === invoiceId(agencyId, from, to));
@@ -52,112 +56,132 @@ export function Invoices() {
     lang)}`;
   return (
     <div className={s.block}>
-      <p className={s.note}>{tx("invoiceRule")}</p>
+      <Card informational variant="tinted" tone="info" pad="md">
+        <p className={s.body}>{tx("invoiceRule")}</p>
+      </Card>
       {state.tmpAgencies.length === 0 ? (
         <Empty compact title={tx("noAgency")} />
       ) : (<>
-        <div className={s.form}>
-          <Pick id="iv-agency" label={tx("agency")} value={agencyId}
-            onChange={setAgencyId} options={state.tmpAgencies.map((a) =>
-              ({ value: a.id, label: a.name }))} />
-          <Pick id="iv-from" label={tx("fromWeek")} value={from}
-            onChange={(v) => { setFrom(v); if (to < v) setTo(v); }}
-            options={weeks.map((d) => ({ value: d,
-              label: formatDate(d, lang) }))} />
-          <Pick id="iv-to" label={tx("toWeek")} value={to}
-            onChange={(v) => { setTo(v); if (from > v) setFrom(v); }}
-            options={weeks.map((d) => ({ value: d,
-              label: formatDate(d, lang) }))} />
-        </div>
-        <div className={s.card} data-testid="temp-invoice">
-          <strong>{label}</strong>
-          <dl className={s.facts}>
-            <dt>{tx("hoursSigned")}</dt>
-            <dd data-testid="inv-hours">{tx("hoursN",
-              { h: hoursText(w.minutes) })}</dd>
-            <dt>{tx("expected")}</dt>
-            <dd data-testid="inv-expected">
-              <Explainable explanation={expectedExplain(tx, lang, w, who,
-                `${agencyId} ${label}`)}>
-                <Money value={F(w.expected)} size="md" tween={false} />
-              </Explainable></dd>
-            <dt>{tx("invoiceTotal")}</dt>
-            <dd data-testid="inv-total">{inv === undefined
-              ? tx("notRecorded")
-              : <Money value={F(inv.totalFils)} size="md"
-                tween={false} />}</dd>
-            <dt>{tx("difference")}</dt>
-            <dd data-testid="inv-diff">{diff === null
-              ? tx("notRecorded")
-              : (<Explainable explanation={diffExplain(tx, w,
-                `${agencyId} ${label}`)}>
-                <Money value={F(diff)} size="md" tween={false}
-                  signed /></Explainable>)}</dd>
-          </dl>
-          {w.waiting > 0 && (
-            <p className={s.note}>{tx("waitingSheets", { n: w.waiting })}</p>)}
-          {w.declined > 0 && (
-            <p className={s.note}>{tx("declinedSheets", { n: w.declined })}
-            </p>)}
-          {w.lines.length === 0 && (
-            <p className={s.muted}>{tx("noSignedHours")}</p>)}
+        <Card pad="md" container>
+          <div className={s.fields}>
+            <Pick id="iv-agency" label={tx("agency")} value={agencyId}
+              onChange={setAgencyId} options={state.tmpAgencies.map((a) =>
+                ({ value: a.id, label: a.name }))} />
+            <Pick id="iv-from" label={tx("fromWeek")} value={from}
+              onChange={(v) => { setFrom(v); if (to < v) setTo(v); }}
+              options={weeks.map((d) => ({ value: d,
+                label: formatDate(d, lang) }))} />
+            <Pick id="iv-to" label={tx("toWeek")} value={to}
+              onChange={(v) => { setTo(v); if (from > v) setFrom(v); }}
+              options={weeks.map((d) => ({ value: d,
+                label: formatDate(d, lang) }))} />
+          </div>
+        </Card>
+        <div data-testid="temp-invoice">
+          <Card container pad="md">
+            <SectionHeader level={3} title={label} />
+            <dl className={s.facts}>
+              <dt>{tx("hoursSigned")}</dt>
+              <dd data-testid="inv-hours">{tx("hoursN",
+                { h: hoursText(w.minutes) })}</dd>
+              <dt>{tx("expected")}</dt>
+              <dd data-testid="inv-expected">
+                <Explainable explanation={expectedExplain(tx, lang, w, who,
+                  `${agencyId} ${label}`)}>
+                  <Money value={F(w.expected)} size="md" tween={false} />
+                </Explainable></dd>
+              <dt>{tx("invoiceTotal")}</dt>
+              <dd data-testid="inv-total">{inv === undefined
+                ? tx("notRecorded")
+                : <Money value={F(inv.totalFils)} size="md"
+                  tween={false} />}</dd>
+              <dt>{tx("difference")}</dt>
+              <dd data-testid="inv-diff">{diff === null
+                ? tx("notRecorded")
+                : (<Explainable explanation={diffExplain(tx, w,
+                  `${agencyId} ${label}`)}>
+                  <Money value={F(diff)} size="md" tween={false}
+                    signed /></Explainable>)}</dd>
+            </dl>
+            {w.waiting > 0 && (
+              <Card informational variant="tinted" tone="attention" pad="sm">
+                <p className={s.body}>
+                  {tx("waitingSheets", { n: w.waiting })}</p>
+              </Card>)}
+            {w.declined > 0 && (
+              <Card informational variant="tinted" tone="attention" pad="sm">
+                <p className={s.body}>
+                  {tx("declinedSheets", { n: w.declined })}</p>
+              </Card>)}
+            {w.lines.length === 0 && (
+              <p className={s.muted}>{tx("noSignedHours")}</p>)}
+          </Card>
         </div>
         {act && inv?.handoff == null && (
-          <form className={s.form} aria-label={tx("recordTotal")}
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (typed === null || ref.trim() === "") return;
-              dispatch({ type: "tmp-invoice-total", agencyId, from, to,
-                totalFils: typed, invoiceRef: ref, on, by });
-              say("toastTotal");
-            }}>
-            <Field id="iv-total" label={tx("invoiceTotal")} value={total}
-              onChange={setTotal} hint="0.00" />
-            <Field id="iv-ref" label={tx("invoiceNo")} value={ref}
-              onChange={setRef} />
-            <div className={s.row}>
-              <button type="submit" disabled={typed === null ||
-                ref.trim() === ""} className={`${b.btn} ${b.primary}`}>
-                {tx("recordTotal")}</button>
-            </div>
-          </form>)}
+          <Card as="section" pad="md" container>
+            <form className={s.fields} aria-label={tx("recordTotal")}
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (typed === null || ref.trim() === "") return;
+                dispatch({ type: "tmp-invoice-total", agencyId, from, to,
+                  totalFils: typed, invoiceRef: ref, on, by });
+                say("toastTotal");
+              }}>
+              <Field id="iv-total" label={tx("invoiceTotal")} value={total}
+                onChange={setTotal} hint="0.00" />
+              <Field id="iv-ref" label={tx("invoiceNo")} value={ref}
+                onChange={setRef} />
+              <div className={`${s.row} ${s.wide}`}>
+                <button type="submit" disabled={typed === null ||
+                  ref.trim() === ""} className={`${b.btn} ${b.primary}`}>
+                  {tx("recordTotal")}</button>
+              </div>
+            </form>
+          </Card>)}
         {inv?.handoff != null ? (
-          <div className={s.card} data-testid="inv-ready">
-            <StatusPill tone="ok">{tx("readyForPayables")}</StatusPill>
-            <p className={s.muted}>{tx("readyNote",
-              { date: formatDate(inv.handoff.on, lang) })}</p>
-            {inv.handoff.note !== "" && (
-              <p className={s.note}>{inv.handoff.note}</p>)}
-            {act && (
-              <div className={s.row}>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => {
-                    dispatch({ type: "tmp-invoice-take-back", id: inv.id,
-                      on, by });
-                    say("toastTakenBack");
-                  }}>{tx("takeBack")}</button>
-              </div>)}
+          <div data-testid="inv-ready">
+            <Card container pad="md">
+              <StatusChip tone="positive">{tx("readyForPayables")}
+              </StatusChip>
+              <p className={s.muted}>{tx("readyNote",
+                { date: formatDate(inv.handoff.on, lang) })}</p>
+              {inv.handoff.note !== "" && (
+                <Card informational variant="flat" pad="sm">
+                  <p className={s.body}>{inv.handoff.note}</p>
+                </Card>)}
+              {act && (
+                <div className={s.row}>
+                  <button type="button" className={`${b.btn} ${b.secondary}`}
+                    onClick={() => {
+                      dispatch({ type: "tmp-invoice-take-back", id: inv.id,
+                        on, by });
+                      say("toastTakenBack");
+                    }}>{tx("takeBack")}</button>
+                </div>)}
+            </Card>
           </div>
         ) : act && inv !== undefined && (
-          <form className={s.form} aria-label={tx("markReady")}
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!ready) return;
-              dispatch({ type: "tmp-invoice-handoff", id: inv.id, note,
-                on, by });
-              setNote("");
-              say("toastReady");
-            }}>
-            {diff !== 0 && (
-              <Field id="iv-note" label={tx("differenceNote")}
-                value={note} onChange={setNote} />)}
-            <p className={s.muted}>{tx("readyHint")}</p>
-            <div className={s.row}>
-              <button type="submit" disabled={!ready}
-                className={`${b.btn} ${b.primary}`}>{tx("markReady")}
-              </button>
-            </div>
-          </form>)}
+          <Card as="section" pad="md" container>
+            <form className={s.fields} aria-label={tx("markReady")}
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!ready) return;
+                dispatch({ type: "tmp-invoice-handoff", id: inv.id, note,
+                  on, by });
+                setNote("");
+                say("toastReady");
+              }}>
+              {diff !== 0 && (
+                <Field id="iv-note" label={tx("differenceNote")}
+                  value={note} onChange={setNote} />)}
+              <p className={`${s.muted} ${s.wide}`}>{tx("readyHint")}</p>
+              <div className={`${s.row} ${s.wide}`}>
+                <button type="submit" disabled={!ready}
+                  className={`${b.btn} ${b.primary}`}>{tx("markReady")}
+                </button>
+              </div>
+            </form>
+          </Card>)}
       </>)}
     </div>
   );

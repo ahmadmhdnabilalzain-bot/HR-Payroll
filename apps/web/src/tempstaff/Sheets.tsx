@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { StatusPill } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { addDays, mondayOf, weekDates } from "./dates";
 import { useTemp } from "./ctx";
 import { sheetExplain } from "./explain";
@@ -13,7 +13,8 @@ import { Field, Pick } from "./parts";
 import { handedOff, type Sheet } from "./state";
 import s from "./tempstaff.module.css";
 
-const TONE = { submitted: "warn", signed: "ok", declined: "stop" } as const;
+const TONE = { submitted: "attention", signed: "positive",
+  declined: "critical" } as const;
 const WORD = { submitted: "stWaiting", signed: "stSigned",
   declined: "stDeclined" } as const;
 
@@ -85,43 +86,45 @@ function EntryForm(p: { workerId: string; week: string; old: Sheet | null;
   const set = (d: string, k: keyof Row, v: string): void =>
     setRows({ ...rows, [d]: { ...(rows[d] ?? EMPTY), [k]: v } });
   return (
-    <form className={s.form} aria-label={tx("enterHours")}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (problem !== "none") return;
-        dispatch({ type: "tmp-sheet-enter", workerId: p.workerId,
-          weekStart: p.week, days, on, by });
-        say("toastEntered");
-        p.done();
-      }}>
-      {dates.map((d) => {
-        const r = rows[d] ?? EMPTY;
-        const m = workedMinutes({ start: r.start, end: r.end,
-          breakMin: Number(r.brk === "" ? "0" : r.brk) });
-        return (
-          <div key={d} className={s.day} style={{ gridColumn: "1 / -1" }}>
-            <strong>{formatDate(d, lang)}</strong>
-            <Field id={`st-${d}`} label={tx("start")} type="time"
-              value={r.start} onChange={(v) => set(d, "start", v)} />
-            <Field id={`en-${d}`} label={tx("end")} type="time"
-              value={r.end} onChange={(v) => set(d, "end", v)} />
-            <Field id={`br-${d}`} label={tx("breakMin")} type="number"
-              value={r.brk} onChange={(v) => set(d, "brk", v)} />
-            <span className={s.lineEnd}>
-              {m === null || (r.start === "" && r.end === "") ? ""
-                : `${tx("hoursN", { h: hoursText(m) })}${
-                  isOvernight(r.start, r.end) ? ` ${tx("overnight")}` : ""
-                }`}</span>
-          </div>);
-      })}
-      <div className={s.row} style={{ gridColumn: "1 / -1" }}>
-        <button type="submit" disabled={problem !== "none"}
-          className={`${b.btn} ${b.primary}`}>{tx("saveHours")}</button>
-        {problem !== "none" && problem !== "empty" && (
-          <span className={s.muted} role="status">
-            {tx(`prob_${problem}`)}</span>)}
-      </div>
-    </form>
+    <Card as="section" pad="md" container>
+      <form className={s.fields} aria-label={tx("enterHours")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (problem !== "none") return;
+          dispatch({ type: "tmp-sheet-enter", workerId: p.workerId,
+            weekStart: p.week, days, on, by });
+          say("toastEntered");
+          p.done();
+        }}>
+        {dates.map((d) => {
+          const r = rows[d] ?? EMPTY;
+          const m = workedMinutes({ start: r.start, end: r.end,
+            breakMin: Number(r.brk === "" ? "0" : r.brk) });
+          return (
+            <div key={d} className={s.day} style={{ gridColumn: "1 / -1" }}>
+              <strong>{formatDate(d, lang)}</strong>
+              <Field id={`st-${d}`} label={tx("start")} type="time"
+                value={r.start} onChange={(v) => set(d, "start", v)} />
+              <Field id={`en-${d}`} label={tx("end")} type="time"
+                value={r.end} onChange={(v) => set(d, "end", v)} />
+              <Field id={`br-${d}`} label={tx("breakMin")} type="number"
+                value={r.brk} onChange={(v) => set(d, "brk", v)} />
+              <span className={s.lineEnd}>
+                {m === null || (r.start === "" && r.end === "") ? ""
+                  : `${tx("hoursN", { h: hoursText(m) })}${
+                    isOvernight(r.start, r.end) ? ` ${tx("overnight")}` : ""
+                  }`}</span>
+            </div>);
+        })}
+        <div className={`${s.row} ${s.wide}`}>
+          <button type="submit" disabled={problem !== "none"}
+            className={`${b.btn} ${b.primary}`}>{tx("saveHours")}</button>
+          {problem !== "none" && problem !== "empty" && (
+            <span className={s.muted} role="status">
+              {tx(`prob_${problem}`)}</span>)}
+        </div>
+      </form>
+    </Card>
   );
 }
 
@@ -161,32 +164,38 @@ export function Sheets() {
       ) : (
         <ul className={s.list} data-testid="temp-sheets">
           {sheets.map((x) => (
-            <li key={x.id} className={s.card} data-testid={`sheet-${x.ref}`}>
-              <div className={s.row}>
-                <span className={s.big}>{`${nameOf(x.workerId)} · ${x.ref}`}
-                </span>
-                <StatusPill tone={TONE[x.status]}>{tx(WORD[x.status])}
-                </StatusPill>
-                <Explainable explanation={sheetExplain(tx, lang, x)}>
-                  <span>{tx("hoursN", { h: hoursText(x.minutes) })}</span>
-                </Explainable>
-                <span className={s.lineEnd}>{nameOfSite(x.siteId)}</span>
-              </div>
-              {x.status === "declined" && (
-                <p className={s.note}>{`${tx("declinedBecause")} ${x.reason}`}
-                </p>)}
-              <SheetActions sheet={x} />
+            <li key={x.id} data-testid={`sheet-${x.ref}`}>
+              <Card container pad="md">
+                <SectionHeader level={3}
+                  title={`${nameOf(x.workerId)} · ${x.ref}`} />
+                <div className={s.row}>
+                  <StatusChip tone={TONE[x.status]}>{tx(WORD[x.status])}
+                  </StatusChip>
+                  <Explainable explanation={sheetExplain(tx, lang, x)}>
+                    <span>{tx("hoursN", { h: hoursText(x.minutes) })}</span>
+                  </Explainable>
+                  <span className={s.lineEnd}>{nameOfSite(x.siteId)}</span>
+                </div>
+                {x.status === "declined" && (
+                  <Card informational variant="flat" pad="sm">
+                    <p className={s.body}>
+                      {`${tx("declinedBecause")} ${x.reason}`}</p>
+                  </Card>)}
+                <SheetActions sheet={x} />
+              </Card>
             </li>))}
         </ul>)}
       {mayEnter(state) && (
         <div className={s.block}>
-          <h2 className={s.h2}>{tx("enterHours")}</h2>
-          <Pick id="sh-worker" label={tx("temp")} value={workerId}
-            onChange={setWorkerId} blank={tx("choose")}
-            options={eligible.map((w) => ({ value: w.id,
-              label: w.name }))} />
-          {eligible.length === 0 && (
-            <p className={s.muted}>{tx("noOneToEnter")}</p>)}
+          <SectionHeader title={tx("enterHours")} />
+          <Card as="section" pad="md" container>
+            <Pick id="sh-worker" label={tx("temp")} value={workerId}
+              onChange={setWorkerId} blank={tx("choose")}
+              options={eligible.map((w) => ({ value: w.id,
+                label: w.name }))} />
+            {eligible.length === 0 && (
+              <p className={s.muted}>{tx("noOneToEnter")}</p>)}
+          </Card>
           {workerId !== "" && (
             <EntryForm key={`${workerId}-${week}-${old?.events.length ?? 0}`}
               workerId={workerId} week={week} old={old}
