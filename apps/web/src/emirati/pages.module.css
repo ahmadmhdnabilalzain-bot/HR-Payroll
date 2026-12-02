@@ -13,8 +13,11 @@
   padding: var(--space-5) var(--page-pad) var(--space-8);
 }
 
+/* One column that can shrink: a wide table then scrolls in its own
+ * wrapper instead of stretching the whole page (phone, 390 px). */
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   min-inline-size: 0;
 }
@@ -139,6 +142,12 @@
 .table th {
   color: var(--color-text-muted);
   font-weight: 500;
+}
+
+/* A choice in a cell keeps its words: the cell may be narrow, the
+ * table scrolls in its own box instead of cutting the option text. */
+.table select {
+  min-inline-size: 9rem;
 }
 
 .num {

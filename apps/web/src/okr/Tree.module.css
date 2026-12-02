@@ -21,6 +21,15 @@
   border-inline-start: 1px solid var(--color-divider-strong);
 }
 
+/* On a phone each level steps in half as far, so the deepest rows keep
+ * most of the width instead of wrapping word by word. */
+@media (max-width: 560px) {
+  .tree ul {
+    margin-inline-start: var(--space-2);
+    padding-inline-start: var(--space-2);
+  }
+}
+
 .node {
   display: grid;
   gap: var(--space-1);
