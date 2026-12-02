@@ -1,7 +1,8 @@
 /* Single sign-on: the Setup page and the demo identity provider. The
    cards, headings, buttons and the result notice are the kit's (Card,
    SectionHeader, Button); this file keeps only the form layout, the
-   account picker and the log table. Tokens only. */
+   account picker and the log table. Tokens only. The account picker is
+   a set of buttons (aria-pressed), so it keeps its own inset surface. */
 .page {
   display: grid;
   gap: var(--space-5);
@@ -68,8 +69,8 @@
   font: inherit;
   text-align: start;
   color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
   cursor: pointer;
 }
