@@ -2,6 +2,7 @@ import { useId, type ReactNode } from "react";
 import { APPR_SCALE, apprRatingText } from "../../demo/data/appraisal-rules";
 import type { ApprSpreadRow } from "../../demo/data/appraisal-rules";
 import { Card } from "../../ui/kit/Card";
+import { ProgressBar } from "../../ui/kit/ProgressBar";
 import { SectionHeader } from "../../ui/kit/SectionHeader";
 import s from "./appraisal.module.css";
 
@@ -44,19 +45,16 @@ export const ratingWords = (n: number | null | undefined): string =>
   n === null || n === undefined ? "Not rated yet"
     : `${n}, ${apprRatingText(n)}`;
 
-/** A share as a thin bar with a label above. */
+/** A share as a kit progress bar with a label above. */
 export function Meter(p: { label: string; value: number; of: number }) {
-  const pct = p.of === 0 ? 0 : Math.round(p.value * 100 / p.of);
   return (
     <div className={s.meter}>
       <div className={s.meterRow}>
         <span>{p.label}</span>
         <span className="tabular">{p.value} of {p.of}</span>
       </div>
-      <div className={s.meterTrack} role="img"
-        aria-label={`${p.label}: ${p.value} of ${p.of}`}>
-        <i style={{ inlineSize: `${pct}%` }} />
-      </div>
+      <ProgressBar label={`${p.label}: ${p.value} of ${p.of}`}
+        max={p.of} value={p.value} />
     </div>
   );
 }

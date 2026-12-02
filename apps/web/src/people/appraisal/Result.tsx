@@ -3,6 +3,7 @@ import { useState } from "react";
 import { apprMay } from "../../demo/data/appraisal-rules";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit/Card";
 import { useToast } from "../../ui/Toast";
 import { Sheet } from "../../ui/templates";
 import { shortDay } from "../team/common";
@@ -20,12 +21,14 @@ export function ResultCard(p: { r: ReviewView }) {
   const hasMgr = Object.keys(r.managerForm.ratings).length > 0;
   return (
     <div className={s.block}>
-      <div className={s.suggest}>
-        <strong>{t("swPeopleRest.resYourResult",
-          { rating: ratingWords(r.finalRating) })}</strong>
-        <span className={s.compAsks}>{t("swPeopleRest.resSharedOn",
-          { date: shortDay(r.cycle.sharedOn ?? "") })}</span>
-      </div>
+      <Card as="div" variant="flat" informational pad="md">
+        <div className={s.block}>
+          <strong>{t("swPeopleRest.resYourResult",
+            { rating: ratingWords(r.finalRating) })}</strong>
+          <span className={s.compAsks}>{t("swPeopleRest.resSharedOn",
+            { date: shortDay(r.cycle.sharedOn ?? "") })}</span>
+        </div>
+      </Card>
       <div className={s.field}>
         <span className="label">{t("swPeopleRest.resMgrWrote")}</span>
         <p>{comment === "" ? t("swPeopleRest.resNoComment") : comment}</p>

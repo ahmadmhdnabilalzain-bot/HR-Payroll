@@ -68,7 +68,7 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
         aria-label={tr("swPeopleRest.rvShow")}>
         {(Object.keys(match) as Seg[]).map((k) => (
           <button key={k} type="button" aria-pressed={seg === k}
-            className={`${b.btn} ${seg === k ? b.primary : b.secondary}`}
+            className={`${b.btn} ${b.secondary} ${s.choice}`}
             onClick={() => setSeg(k)}>{label[k]}{" "}
             {p.rows.filter(match[k]).length}</button>))}
       </div>
@@ -77,7 +77,7 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
         <input id="rq" type="search" value={q}
           onChange={(e) => setQ(e.target.value)} />
       </div>
-      <Card as="div" variant="flat" pad="none">
+      <Card as="div" variant="flat" pad="none" container>
         <ul className={s.rows}>
           {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
           {shown.map((r) => (

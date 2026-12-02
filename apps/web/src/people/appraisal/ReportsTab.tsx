@@ -69,17 +69,15 @@ export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
       </div>
       {list.map((r) => (
         <Panel key={r.id} title={r.title}>
-          <div style={{ overflowX: "auto" }} tabIndex={0} role="region"
+          <div className={s.region} tabIndex={0} role="region"
             aria-label={`${r.title}: table`}>
-            <table>
+            <table className={s.table}>
               <thead><tr>{r.columns.map((x) => <th key={x}
-                scope="col" style={{ textAlign: "start",
-                  paddingInlineEnd: 16 }}>{x}</th>)}</tr></thead>
+                scope="col">{x}</th>)}</tr></thead>
               <tbody>
                 {r.rows.map((row, i) => (
                   <tr key={i}>{row.map((cell, j) => (
-                    <td key={j} className="tabular" style={{
-                      paddingInlineEnd: 16 }}>{typeof cell === "object"
+                    <td key={j} className="tabular">{typeof cell === "object"
                       ? "" : String(cell)}</td>))}</tr>))}
               </tbody>
             </table>
