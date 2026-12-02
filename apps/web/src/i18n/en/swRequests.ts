@@ -316,6 +316,14 @@ export const swRequests = {
   trStatBack: "Back",
   trKvTo: "To",
   trSeeEntitlements: "See ticket entitlements",
+  // ---- request labels and words ----
+  kindQuestion: "Question to HR",
+  kindChange: "Change of details",
+  wordDeclined: "Declined",
+  wordProofAsked: "Proof asked",
+  wordRecordUpdated: "Record updated",
+  vbMarkedSolved: "Marked solved",
+  waitDays: { one: "{count} day", other: "{count} days" },
 } as const;
 
 declare module "../types" {

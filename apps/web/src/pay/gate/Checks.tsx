@@ -73,13 +73,16 @@ export function Checks() {
           {t("swPay.chkGoSign")}</a>
       )}
       columns={[
-        { key: "check", label: t("swPay.chkCheck"), render: (c) => c.label },
+        { key: "check", label: t("swPay.chkCheck"), render: (c) =>
+          c.labelKey === undefined ? c.label : t(c.labelKey) },
         { key: "result", label: t("swPay.chkResult"), render: (c) => (
           c.flag === true && !c.pass
             ? <RedFlag>{t("swPay.chkStop")}</RedFlag> : (
           <Status tone={c.pass ? "done" : "bad"}>
             {c.pass ? t("swPay.chkPass") : t("swPay.chkStop")}</Status>)) },
-        { key: "detail", label: t("swPay.chkFound"), render: (c) => c.detail },
+        { key: "detail", label: t("swPay.chkFound"), render: (c) =>
+          c.detailKey === undefined ? c.detail ?? ""
+            : t(c.detailKey, c.detailParams) },
       ]}
       empty={t("swPay.chkEmpty")} />
     </Card>

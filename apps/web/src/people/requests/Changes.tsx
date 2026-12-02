@@ -42,10 +42,10 @@ export function Changes() {
         { key: "r", label: t("swRequests.colRaised"),
           render: (r) => p.when(r.raisedOn) },
         { key: "w", label: t("swRequests.colWaiting"), render: (r) =>
-          r.waiting === null ? "" : waitText(r.waiting) },
+          r.waiting === null ? "" : waitText(r.waiting, t) },
         { key: "s", label: t("swRequests.colStatus"), render: (r) => {
-          const [word, tone] = CHANGE_STATUS[r.status];
-          return <Status word={word} tone={tone} />;
+          const [key, tone] = CHANGE_STATUS[r.status];
+          return <Status word={t(key)} tone={tone} />;
         } },
       ]}
       empty={t("swRequests.chgEmpty")} />
@@ -56,8 +56,8 @@ function historyOf(p: Requests, r: ChangeRow, t: T): HistoryItem[] {
   const raised: HistoryItem = { text: t("swRequests.accHistAskedBy",
     { name: p.nameOf(r.employeeId) }), when: p.when(r.raisedOn), tone: "info" };
   if (r.step === null) return [raised];
-  const [word, tone] = CHANGE_STATUS[r.status];
-  return [raised, { text: p.byLine(VERB[r.status] ?? word, r.step),
+  const [key, tone] = CHANGE_STATUS[r.status];
+  return [raised, { text: p.byLine(t(VERB[r.status] ?? key), r.step),
     tone }];
 }
 
@@ -70,7 +70,8 @@ export function ChangeRecord(props: { id: string }) {
     return <NotFound what="change request"
       back={t("swRequests.chgBack")} href={LIST} />;
   }
-  const [word] = CHANGE_STATUS[r.status];
+  const [key] = CHANGE_STATUS[r.status];
+  const word = t(key);
   const set = (status: string, msg: string): void => {
     p.record(r.id, status, msg, r.step);
     if (status !== "done") return;
@@ -108,7 +109,7 @@ export function ChangeRecord(props: { id: string }) {
     stats={[{ label: t("swRequests.colStatus"), value: word },
       { label: t("swRequests.colRaised"), value: p.when(r.raisedOn) },
       { label: t("swRequests.colOpenFor"), value: r.waiting === null
-        ? t("swRequests.statClosed") : waitText(r.waiting) }]}
+        ? t("swRequests.statClosed") : waitText(r.waiting, t) }]}
     actions={actions}
     tabs={[
       { id: "change", label: t("swRequests.chgColChange"),
