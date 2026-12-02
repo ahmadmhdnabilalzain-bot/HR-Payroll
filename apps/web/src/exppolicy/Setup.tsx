@@ -6,6 +6,7 @@ import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { AmountInput } from "../ui/AmountInput";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { categoryChoices, categoryLabel, mayOffice } from "./model";
@@ -90,52 +91,56 @@ export function Setup() {
         e.preventDefault();
         save();
       }}>
-        <label className={s.check}>
-          <input type="checkbox" checked={on} disabled={!may}
-            onChange={(e) => setOn(e.target.checked)} />
-          <span><strong>{say("set.on")}</strong></span>
-        </label>
-        <p className={s.muted}>{say("set.onHelp")}</p>
-        <h2>{say("set.rules")}</h2>
+        <Card pad="md" container>
+          <label className={s.check}>
+            <input type="checkbox" checked={on} disabled={!may}
+              onChange={(e) => setOn(e.target.checked)} />
+            <span><strong>{say("set.on")}</strong></span>
+          </label>
+          <p className={s.muted}>{say("set.onHelp")}</p>
+        </Card>
+        <SectionHeader level={2} title={say("set.rules")} />
         {rows.map((r, i) => (
-          <fieldset key={i} className={s.rule}>
-            <label className={s.field}>{say("set.category")}
-              <select value={r.category} disabled={!may}
-                onChange={(e) => set(i, { category: e.target.value })}>
-                {cats.map((c) => <option key={c.code} value={c.code}>
-                  {categoryLabel(c.code, lang, c.en)}</option>)}
-              </select></label>
-            <label className={s.field}>{say("set.grade")}
-              <select value={r.grade} disabled={!may}
-                onChange={(e) => set(i, { grade: e.target.value })}>
-                <option value="">{say("set.allGrades")}</option>
-                {grades.map((g) => <option key={g} value={g}>
-                  {say("set.gradeN", { n: g })}</option>)}
-              </select></label>
-            <AmountInput className={s.field} label={say("set.perItem")}
-              value={r.perItem} placeholder={say("set.noLimit")}
-              disabled={!may}
-              onChange={(v) => set(i, { perItem: v })} />
-            <AmountInput className={s.field} label={say("set.monthly")}
-              value={r.monthly} placeholder={say("set.noLimit")}
-              disabled={!may}
-              onChange={(v) => set(i, { monthly: v })} />
-            <AmountInput className={s.field} label={say("set.receipt")}
-              value={r.receipt} placeholder={say("set.noLimit")}
-              disabled={!may}
-              onChange={(v) => set(i, { receipt: v })} />
-            <label className={s.field}>{say("set.over")}
-              <select value={r.over} disabled={!may}
-                onChange={(e) => set(i,
-                  { over: e.target.value as OverLimit })}>
-                <option value="flag">{say("set.flag")}</option>
-                <option value="block">{say("set.block")}</option>
-              </select></label>
-            {may && <button type="button"
-              className={`${b.btn} ${b.quiet}`}
-              onClick={() => setRows(rows.filter((_, j) => j !== i))}>
-              {say("set.remove")}</button>}
-          </fieldset>))}
+          <Card key={i} pad="md" container>
+            <fieldset className={s.rule}>
+              <label className={s.field}>{say("set.category")}
+                <select value={r.category} disabled={!may}
+                  onChange={(e) => set(i, { category: e.target.value })}>
+                  {cats.map((c) => <option key={c.code} value={c.code}>
+                    {categoryLabel(c.code, lang, c.en)}</option>)}
+                </select></label>
+              <label className={s.field}>{say("set.grade")}
+                <select value={r.grade} disabled={!may}
+                  onChange={(e) => set(i, { grade: e.target.value })}>
+                  <option value="">{say("set.allGrades")}</option>
+                  {grades.map((g) => <option key={g} value={g}>
+                    {say("set.gradeN", { n: g })}</option>)}
+                </select></label>
+              <AmountInput className={s.field} label={say("set.perItem")}
+                value={r.perItem} placeholder={say("set.noLimit")}
+                disabled={!may}
+                onChange={(v) => set(i, { perItem: v })} />
+              <AmountInput className={s.field} label={say("set.monthly")}
+                value={r.monthly} placeholder={say("set.noLimit")}
+                disabled={!may}
+                onChange={(v) => set(i, { monthly: v })} />
+              <AmountInput className={s.field} label={say("set.receipt")}
+                value={r.receipt} placeholder={say("set.noLimit")}
+                disabled={!may}
+                onChange={(v) => set(i, { receipt: v })} />
+              <label className={s.field}>{say("set.over")}
+                <select value={r.over} disabled={!may}
+                  onChange={(e) => set(i,
+                    { over: e.target.value as OverLimit })}>
+                  <option value="flag">{say("set.flag")}</option>
+                  <option value="block">{say("set.block")}</option>
+                </select></label>
+              {may && <button type="button"
+                className={`${b.btn} ${b.quiet}`}
+                onClick={() => setRows(rows.filter((_, j) => j !== i))}>
+                {say("set.remove")}</button>}
+            </fieldset>
+          </Card>))}
         {may && (
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -148,8 +153,9 @@ export function Setup() {
         {err !== null && <p role="alert" className={s.error}>{err}</p>}
         <p className={s.muted}>{say("set.note")}</p>
       </form>
-      <section aria-labelledby="exp-vers">
-        <h2 id="exp-vers">{say("set.versions")}</h2>
+      <Card as="section" labelledBy="exp-vers" pad="md" informational>
+        <SectionHeader level={2} id="exp-vers"
+          title={say("set.versions")} />
         {state.expPolicy.length === 0
           ? <p className={s.muted}>{say("set.noVersion")}</p> : (
             <ul className={s.hist}>
@@ -158,7 +164,7 @@ export function Setup() {
                   on: v.on, state: say(v.enabled ? "set.stateOn"
                     : "set.stateOff"), count: v.rules.length })}</li>))}
             </ul>)}
-      </section>
+      </Card>
     </div>
   );
 }

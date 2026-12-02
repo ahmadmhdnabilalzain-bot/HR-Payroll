@@ -43,7 +43,7 @@ export function Reports(p: { by: GroupBy }) {
     rows.reduce((n, r) => n + r.breaches, 0)];
   const scope = `${p.by}:${m ?? "all"}`;
   return (
-    <ReportPage title={say("rp.title")} period={period}
+    <ReportPage title={say("rp.title")} period={period} framed
       figure={{ label: say("rp.figure"),
         value: <Money value={fils(total)} size="lg" tween={false} />,
         explanation: rows.length === 0 ? undefined

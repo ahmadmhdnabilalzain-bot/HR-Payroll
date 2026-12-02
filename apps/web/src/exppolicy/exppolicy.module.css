@@ -1,8 +1,10 @@
-/* Expense policy (EXP-011): ink, paper, grey. A breach is a strong
- * word, a border and weight; never colour alone. */
+/* Expense policy (EXP-011), Visual v2: the cards, the section titles and
+ * the status words come from ui/kit. This sheet only lays out the
+ * forms, the breach rows and the report controls. Tokens only, logical
+ * properties, 44 px targets. */
 .frame {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .form {
@@ -20,10 +22,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-2) var(--space-3);
-  padding: var(--space-3);
-  border: 2px solid var(--color-text);
-  border-radius: 12px;
-  background: var(--color-surface);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .field {
@@ -63,16 +65,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: var(--space-3);
-}
-
-.card {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 2px solid var(--color-text);
-  border-radius: 12px;
-  background: var(--color-surface);
+  gap: var(--space-4);
 }
 
 .head {
@@ -91,20 +84,10 @@
 .breach {
   display: grid;
   gap: var(--space-2);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-border);
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--hw) solid var(--color-divider);
   font-size: var(--text-sm);
-}
-
-.flag {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border: 2px solid var(--color-text);
-  border-radius: 6px;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  white-space: nowrap;
 }
 
 .tabs {
@@ -112,10 +95,6 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-}
-
-.tab {
-  min-block-size: 44px;
 }
 
 .hist {

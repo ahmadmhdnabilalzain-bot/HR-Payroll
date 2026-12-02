@@ -8,13 +8,13 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { downloadBytes } from "../lib/download";
-import { Page } from "../ledger/bits";
 import { RUN } from "../ledger/sources";
 import { Button } from "../ui/Button";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { amountsHidden } from "../ui/mask";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import t0 from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
 import { makeFile, type FileRequest } from "./feed";
 import type { ExportFormat } from "./model";
@@ -23,12 +23,14 @@ import { useGex } from "./useGex";
 import { useSay, type Say, type WordKey } from "./words";
 import l from "../ledger/ledger.module.css";
 import x from "./gexport.module.css";
-import v from "./export-page.module.css";
 
+/** Days in a month, from the period's year and month (no Date here). */
 const lastDay = (period: string): string => {
   const [y, m] = period.split("-").map(Number);
-  return `${period}-${String(new Date(Date.UTC(y!, m!, 0)).getUTCDate())
-    .padStart(2, "0")}`;
+  const leap = (y! % 4 === 0 && y! % 100 !== 0) || y! % 400 === 0;
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
+    31];
+  return `${period}-${String(days[m! - 1]).padStart(2, "0")}`;
 };
 
 const layoutWord = (k: ExportLayout): WordKey =>
@@ -52,8 +54,8 @@ function Log(p: { say: Say }) {
   const rows = exportsOf(api.gex).reverse();
   return (
     <Card as="section" labelledBy={id} ariaLabel={p.say("x.log")}
-      pad="md">
-      <div className={v.stack}>
+      pad="md" informational>
+      <div className={x.stack}>
         <SectionHeader id={id} title={p.say("x.log")} />
         <p className={l.note}>{p.say("x.logLede")}</p>
         {rows.length === 0 ? <Empty compact title={p.say("x.logNone")} />
@@ -126,14 +128,14 @@ export function ExportPage() {
   const stop = plan !== null && !plan.ok ? plan.why : null;
   const ok = plan !== null && plan.ok && plan.file.tiesToTrial;
   return (
-    <Page>
+    <div className={t0.page}>
       <PageHead title={say("x.title")} lede={say("x.lede")}
         state={hidden ? { word: say("x.st.hidden"), tone: "warning" }
           : ok ? { word: say("x.st.ready"), tone: "success" }
             : { word: say("x.st.stop"), tone: "warning" }} />
       <Card as="section" labelledBy={layoutId}
-        ariaLabel={say("x.layout")} pad="md">
-        <div className={v.stack}>
+        ariaLabel={say("x.layout")} pad="md" container>
+        <div className={x.stack}>
           <SectionHeader id={layoutId} title={say("x.layout")} />
           <fieldset className={x.fieldset}>
             <legend className="visually-hidden">{say("x.layout")}</legend>
@@ -175,8 +177,8 @@ export function ExportPage() {
         </div>
       </Card>
       <Card as="section" labelledBy={resultId}
-        ariaLabel={say("x.result")} pad="md">
-        <div className={v.stack}>
+        ariaLabel={say("x.result")} pad="md" container>
+        <div className={x.stack}>
           <SectionHeader id={resultId} title={say("x.result")} />
           {hidden ? <p className={l.alert} role="alert">
             {say("x.hidden")}</p>
@@ -189,18 +191,18 @@ export function ExportPage() {
               </>)
               : plan !== null && plan.ok ? (
                 <>
-                  <dl className={l.sums}>
-                    <div><dt>{say("x.journals")}</dt>
-                      <dd>{plan.file.journals}</dd></div>
-                    <div><dt>{say("x.records")}</dt>
-                      <dd>{plan.file.records}</dd></div>
-                    <div><dt>{say("x.debits")}</dt>
-                      <dd><Money value={fils(plan.file.debit)}
-                        tween={false} /></dd></div>
-                    <div><dt>{say("x.credits")}</dt>
-                      <dd><Money value={fils(plan.file.credit)}
-                        tween={false} /></dd></div>
-                  </dl>
+                  <div className={x.sums}>
+                    <StatTile flat label={say("x.journals")}
+                      value={plan.file.journals} />
+                    <StatTile flat label={say("x.records")}
+                      value={plan.file.records} />
+                    <StatTile flat label={say("x.debits")}
+                      value={<Money value={fils(plan.file.debit)}
+                        tween={false} />} />
+                    <StatTile flat label={say("x.credits")}
+                      value={<Money value={fils(plan.file.credit)}
+                        tween={false} />} />
+                  </div>
                   <p className={l.note}>{say(plan.file.tiesToTrial
                     ? "x.ties" : "x.tiesNot")}</p>
                 </>) : null}
@@ -214,6 +216,6 @@ export function ExportPage() {
       </Card>
       <Log say={say} />
       <PageFoot />
-    </Page>
+    </div>
   );
 }

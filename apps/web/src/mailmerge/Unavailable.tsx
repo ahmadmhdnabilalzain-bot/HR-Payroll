@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
-import s from "../asks/asks.module.css";
+import t0 from "../ui/templates/templates.module.css";
 
 /**
  * A page that is not there, or not for this role. Both say the same, so
@@ -10,7 +10,7 @@ import s from "../asks/asks.module.css";
 export function Unavailable(p: { back?: { label: string; href: string } }) {
   const { t } = useLocale();
   return (
-    <div className={`${s.page} ${s.frame}`}>
+    <div className={t0.page}>
       <PageHead title={t("mailmerge.unavailable")}
         lede={t("mailmerge.unavailableText")}
         back={p.back ?? { label: t("mailmerge.home"),

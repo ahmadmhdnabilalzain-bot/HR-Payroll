@@ -2,6 +2,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { StatTile, StatusChip } from "../ui/kit";
+import { CheckCircle2, CircleDashed, Clock, Laptop } from "../ui/kit/icons";
 import { FilterList, Guide, PageHead } from "../ui/templates";
 import { counts, lastSeen, mayAct } from "./model";
 import type { DeviceRec } from "./state";
@@ -14,6 +16,9 @@ export function Registry() {
   const { state } = useDemo();
   const act = mayAct(state.role);
   const waiting = counts(state.devicePunches).awaiting;
+  const active = state.punchDevices
+    .filter((d) => d.status === "active").length;
+  const disabled = state.punchDevices.length - active;
   const last = (d: DeviceRec): string => {
     const at = lastSeen(d.code, state.devicePunches);
     return at === null ? t("devices.never") : atText(at);
@@ -36,8 +41,21 @@ export function Registry() {
   return (
     <FilterList<DeviceRec> title={t("devices.title")}
       lede={t("devices.lede")}
-      meta={<p className={s.muted}>{t("devices.fictional")}
-        {act ? "" : ` ${t("devices.readOnly")}`}</p>}
+      meta={(
+        <div className={s.meta}>
+          <div className={s.tiles}>
+            <StatTile flat icon={Laptop} label={t("devices.segAll")}
+              value={state.punchDevices.length} />
+            <StatTile flat icon={CheckCircle2}
+              label={t("devices.segActive")} value={active} />
+            <StatTile flat icon={CircleDashed}
+              label={t("devices.segDisabled")} value={disabled} />
+            <StatTile flat icon={Clock} label={t("devices.waiting")}
+              value={waiting} />
+          </div>
+          <p className={s.muted}>{t("devices.fictional")}
+            {act ? "" : ` ${t("devices.readOnly")}`}</p>
+        </div>)}
       actions={(
         <span className={s.row}>
           {act && <a className={`${b.btn} ${b.primary}`}
@@ -66,8 +84,12 @@ export function Registry() {
           render: (d) => kindWord(d.kind, t) },
         { key: "f", label: t("devices.colFormat"),
           render: (d) => formatName(d.adapterId) },
-        { key: "t", label: t("devices.colStatus"), render: (d) =>
-          t(d.status === "active" ? "devices.active" : "devices.disabled") },
+        { key: "t", label: t("devices.colStatus"), render: (d) => (
+          <StatusChip tone={d.status === "active" ? "positive" : "neutral"}
+            quiet>
+            {t(d.status === "active" ? "devices.active"
+              : "devices.disabled")}
+          </StatusChip>) },
         { key: "l", label: t("devices.colLast"), end: true, render: last },
       ]}
       empty={t("devices.empty")} />

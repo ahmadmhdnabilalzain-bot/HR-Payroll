@@ -1,6 +1,6 @@
 import { hrefOf } from "../demo/route";
-import b from "../ui/button.module.css";
 import { useSay } from "./words";
+import m from "./monitor.module.css";
 
 const TABS = [["errors", undefined], ["uptime", "uptime"],
   ["rules", "rules"]] as const;
@@ -9,12 +9,12 @@ const TABS = [["errors", undefined], ["uptime", "uptime"],
 export function Tabs(p: { here: "errors" | "uptime" | "rules" }) {
   const say = useSay();
   return (
-    <nav className={`${b.seg} ${b.segWrap}`} aria-label={say("e.title")}>
+    <nav className={m.tabs} aria-label={say("e.title")}>
       {TABS.map(([id, rest]) => (
         <a key={id} href={rest === undefined ? hrefOf("monitor")
           : hrefOf("monitor", rest)} aria-current={p.here === id
           ? "page" : undefined}
-        className={b.segItem}>
+        className={m.tab}>
           {say(`tab.${id}` as const)}</a>))}
     </nav>
   );

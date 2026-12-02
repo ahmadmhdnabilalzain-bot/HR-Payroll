@@ -1,0 +1,137 @@
+/* Monitoring screens (Visual v2): the page column, the tab row, the
+ * body of a card, lists and a table that scrolls in its own region.
+ * Tokens only, logical properties. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-8);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-inline-size: 72ch;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* The tab row: links to the three monitoring pages. */
+.tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border-block-end: 1px solid var(--color-divider);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border-block-end: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  border-block-end-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--color-text);
+  }
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  min-inline-size: 0;
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.itemAct {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@media (max-width: 560px) {
+  .itemAct {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.main {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.scroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: top;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm);
+}

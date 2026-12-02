@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Empty, PageHead } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
@@ -115,13 +116,15 @@ export function SetupEmail() {
         <p className={s.muted}>{t("sample")}</p>
         <ul className={s.mails}>
           {EMAIL_KINDS.map((k) => (
-            <li key={k} className={s.mail} lang={pl}
-              dir={pl === "ar" ? "rtl" : "ltr"}>
-              <p className={s.subject}>{fill(tpl(k)[pl].subject,
-                tpl(k).sample)}</p>
-              <p className={s.body}>{fill(tpl(k)[pl].body,
-                tpl(k).sample)}</p>
-            </li>
+            <Card key={k} as="li" pad="md" informational>
+              <div className={s.mail} lang={pl}
+                dir={pl === "ar" ? "rtl" : "ltr"}>
+                <p className={s.subject}>{fill(tpl(k)[pl].subject,
+                  tpl(k).sample)}</p>
+                <p className={s.body}>{fill(tpl(k)[pl].body,
+                  tpl(k).sample)}</p>
+              </div>
+            </Card>
           ))}
         </ul>
       </Block>

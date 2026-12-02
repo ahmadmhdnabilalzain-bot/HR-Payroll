@@ -1,4 +1,6 @@
-/* Intranet (COM-012): ink, paper and grey only. Type and space tokens. */
+/* Intranet (COM-012): ink, paper and grey only. Type and space tokens.
+ * Cards come from the kit (ui/kit Card); this file keeps the page
+ * layout, the rows inside a card, the form controls and the tabs. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9,7 +11,7 @@
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-7) var(--page-pad) var(--space-8);
 }
 
 .tabs {
@@ -49,6 +51,12 @@
   font-weight: 600;
 }
 
+.name {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
 .muted {
   margin: 0;
   color: var(--color-text-muted);
@@ -63,6 +71,7 @@
   padding: 0;
 }
 
+/* A row inside a card: a hairline between rows, no box of its own. */
 .line {
   display: flex;
   flex-wrap: wrap;
@@ -70,11 +79,12 @@
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding: var(--space-2) 0;
   font-size: var(--text-md);
+}
+
+.line + .line {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .line a {
@@ -84,15 +94,6 @@
 
 .lineEnd {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
   font-size: var(--text-sm);
 }
 
@@ -160,17 +161,15 @@
   max-inline-size: 720px;
 }
 
+/* The text of a notice; the tinted card around it is the Notice. */
 .note {
   margin: 0;
-  padding: var(--space-3);
-  border: var(--hw, 1px) solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
   font-size: var(--text-sm);
 }
 
 .error {
   margin: 0;
+  color: var(--color-critical);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -190,23 +189,23 @@
   white-space: pre-line;
 }
 
-.card {
+/* A person in the directory: the face beside the words. */
+.person {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.personText {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  min-inline-size: 0;
   font-size: var(--text-md);
+  overflow-wrap: anywhere;
 }
 
-.card h3 {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.card a {
+.personText a {
   color: var(--color-text);
 }
 

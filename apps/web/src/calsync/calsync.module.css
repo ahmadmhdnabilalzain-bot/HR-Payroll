@@ -1,11 +1,13 @@
-/* Calendar sync: ink, paper, grey. State is a word and a border. */
+/* Calendar sync (Visual v2): the blocks, the section titles and the
+ * status words come from ui/kit. This sheet lays out the forms, the
+ * option rows and the sync rows. Tokens only, logical properties. */
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-6) var(--page-pad) var(--space-8);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .form {
@@ -19,26 +21,18 @@
   font-size: var(--text-sm);
 }
 
-.title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 700;
-}
-
 .privacy {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: var(--hw, 1px) solid var(--color-divider-strong);
   font-size: var(--text-sm);
 }
 
 .choice {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
   min-block-size: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border: var(--hw) solid var(--color-divider);
+  border-radius: var(--radius-control);
 }
 
 .choice[data-on="true"] {
@@ -47,23 +41,8 @@
 
 .cards {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-
-.card {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding: var(--space-4);
-  border: 2px solid var(--color-text);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.card[data-off="true"] {
-  border-style: dashed;
-  border-color: var(--color-divider);
 }
 
 .stack {
@@ -83,7 +62,6 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: var(--space-2);
 }
 
 .row {
@@ -93,14 +71,9 @@
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  padding-block: var(--space-2);
+  border-block-start: var(--hw) solid var(--color-divider);
   font-size: var(--text-sm);
-}
-
-.kind {
-  font-weight: 700;
 }
 
 .counts {
