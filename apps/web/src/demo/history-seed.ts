@@ -1,4 +1,9 @@
-import { firstChoices, stepsFor, templatesOf } from "../asks/model";
+import {
+  firstChoices,
+  isLetter,
+  stepsFor,
+  templatesOf,
+} from "../asks/model";
 import { nextDevice } from "../it/model";
 import { enabled } from "../tenant/modules";
 import type { DemoData } from "./data/types";
@@ -127,6 +132,7 @@ export function seedHistory(s0: DemoState, d: DemoData, reduce: Reduce)
       by: x.who, role: x.role } });
     let when = x.sent;
     const last = chain.steps.length - 1;
+    let stopped = false;
     for (const [at, step] of chain.steps.entries()) {
       if (x.atIt !== undefined && at === last) break;
       when = day(when, x.signedAfter);
@@ -137,7 +143,16 @@ export function seedHistory(s0: DemoState, d: DemoData, reduce: Reduce)
         by: step.personId, name: step.name, title: signer?.role.en ??
           step.title, role: roleOf(step.role), on: when,
         comment: stop ? x.declined ?? null : null } });
-      if (stop) break;
+      if (stop) { stopped = true; break; }
+    }
+    // A finished letter was issued to the employee on its last signature
+    // day (HR issues it; the history shows it as issued, as before).
+    if (!stopped && x.atIt === undefined && isLetter(tpl.signing)) {
+      const hr = d.people.personas().hrId;
+      s = reduce(s, { type: "ask-mark", mark: { askId: id, order: 0,
+        verdict: "issued", by: hr, name: d.people.person(hr)?.name.en ?? hr,
+        title: d.people.person(hr)?.role.en ?? "", role: "hr", on: when,
+        comment: null } });
     }
     if (x.atIt !== undefined) {
       s = reduce(s, { type: "it-log", event: { kind: "status", askId: id,

@@ -17,7 +17,8 @@ export const swProMeDocs: ArOf<typeof en> = {
   docActShareTitle: "إرسال إلى زميل",
   docActColleague: "الزميل",
   docActChoose: "اختر شخصًا",
-  docActNoOpen: "(لا يمكنه فتح هذا المستند)",
+  docActCanOpen: "يمكنه فتحه",
+  docActCannotOpen: "لا يمكنه فتحه",
   docActSendBtn: "إرسال داخل التطبيق",
   docActShareNote:
     "يصل كرسالة مع رابط. يفتحه الشخص الآخر بصلاحيته الخاصة، ولا يُرسل شيء " +
@@ -37,6 +38,8 @@ export const swProMeDocs: ArOf<typeof en> = {
   docDetLogged: "يُسجَّل إظهار الرقم.",
   docDetPartlyHidden: "مخفي جزئيًا.",
   docDetIssued: "تاريخ الإصدار",
+  docDetStatus: "الحالة",
+  docPageDownloadDraft: "تنزيل المسودة",
   docDetEnds: "ينتهي",
   docDetSource: "المصدر",
   docDetAddedBy: "أضافه",

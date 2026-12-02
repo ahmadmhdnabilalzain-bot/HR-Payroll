@@ -50,12 +50,22 @@ test("salary certificate: employee asks, HR then the GM sign off",
       .first().click();
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
+    // Signed, not issued: the General manager sees a draft download.
     await expect(page.getByRole("button", { name: "Download", exact: true }))
       .toBeVisible();
 
+    // HR issues the signed letter; only then does the employee get it.
+    await asRole(page, /^HR manager/);
+    await go(page, "#/people/papers/letters");
+    await page.getByRole("link", { name: /Salary certificate.*Jose Reyes/ })
+      .first().click();
+    await page.getByRole("button", { name: "Issue to Jose Reyes",
+      exact: true }).click();
+    await expect(page.getByText("Issued").first()).toBeVisible();
+
     await asRole(page, /^Employee/);
     await go(page, "#/me/ask");
-    await expect(page.getByText("Ready: download").first()).toBeVisible();
+    await expect(page.getByText("Issued").first()).toBeVisible();
     await page.getByRole("link", { name: /Salary certificate.*sent/ })
       .click();
     const paper = page.getByRole("article", { name: "Letter" });

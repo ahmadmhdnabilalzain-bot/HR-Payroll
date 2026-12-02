@@ -6,6 +6,7 @@ import type {
   VisaStatus,
   WarningStatus,
 } from "./model";
+import { LETTER_WORD } from "./letter-status";
 
 /**
  * The papers screens' own words (English; Arabic stays hidden until
@@ -20,10 +21,13 @@ export const REQUEST_STATUS: Record<RequestStatus, [string, Tone]> = {
   withdrawn: ["Withdrawn", "quiet"],
 };
 
+/** The letter status word and tone, the same on every screen. */
 export const LETTER_STATUS: Record<LetterStatus, [string, Tone]> = {
-  draft: ["Draft", "quiet"], pending: ["For signature", "warn"],
-  issued: ["Issued", "ok"], withdrawn: ["Withdrawn", "quiet"],
-  returned: ["Returned", "warn"], declined: ["Declined", "quiet"],
+  draft: [LETTER_WORD.draft, "quiet"],
+  "for-signature": [LETTER_WORD["for-signature"], "warn"],
+  signed: [LETTER_WORD.signed, "info"],
+  issued: [LETTER_WORD.issued, "ok"],
+  withdrawn: [LETTER_WORD.withdrawn, "quiet"],
 };
 
 export const VISA_STATUS: Record<VisaStatus, [string, Tone]> = {

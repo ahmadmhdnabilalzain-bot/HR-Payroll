@@ -1,0 +1,7 @@
+/** What this module adds, read by kernel-registry.test.ts. */
+export default {
+  reducers: [
+    "paper-remind",
+  ],
+  slices: 0,
+};

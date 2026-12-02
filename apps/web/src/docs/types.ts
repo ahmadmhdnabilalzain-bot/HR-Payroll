@@ -68,6 +68,10 @@ export interface DocRecord {
   mismatch: boolean;
   /** One line read from the file: type, number, end date. */
   summary: string;
+  /** A letter not yet issued: its download is marked as a draft. */
+  draft: boolean;
+  /** A letter's one status word (the same as its list row), or null. */
+  status: string | null;
   /** Label and value rows the sample page prints. */
   facts: [string, string][];
 }

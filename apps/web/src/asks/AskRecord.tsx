@@ -20,13 +20,17 @@ import { Money } from "../ui/Money";
 import { ClaimAccount } from "../ledger/ClaimAccount";
 import { askById, HAS_CODE, isLetter, mayView, STATE_TONE }
   from "./model";
+import {
+  askLetterState,
+  LETTER_WORD,
+} from "../people/papers/letter-status";
 import { ChainSteps, LetterView, longDate } from "./parts";
 import { RouteSteps } from "../workflow/RouteSteps";
 import s from "./asks.module.css";
 
 const VERB: Record<AskVerdict, string> = { signed: "Signed off",
   returned: "Returned with a comment", declined: "Declined",
-  resent: "Sent again", withdrawn: "Withdrawn" };
+  resent: "Sent again", withdrawn: "Withdrawn", issued: "Issued" };
 
 /**
  * One request: where it stands (step N of M, waiting for whom), the
@@ -96,6 +100,19 @@ export function AskRecord(p: { id: string; back?: { label: string;
   };
   const printed = (): void =>
     dispatch({ type: "ask-print", askId: a.id, by: me, on });
+  // A letter is issued once HR issues it after every signature. Until
+  // then a download is a draft, and only HR and the GM see it.
+  const issued = pr.issuedOn !== null;
+  const issue = (): void => {
+    mark("issued", 0, null);
+    undo(tr("swMisc.asksIssuedMsg"));
+  };
+  const remind = (): void => {
+    dispatch({ type: "paper-remind", id: a.id, by: me, role: state.role,
+      on });
+    toast.show(tr("swMisc.asksRemindedMsg"));
+  };
+  const hrOrGm = state.role === "hr" || state.role === "gm";
   const code = pr.state === "ready"
     ? codeRows(data, state).find((c) => c.id === a.id)?.code ?? null
     : null;
@@ -105,7 +122,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
     showsPay: a.showsPay, employeeId: a.employeeId, choices: a.choices,
     addressee: a.addressee, reference: a.reference,
     on: pr.readyOn ?? a.sentOn, chain: a.chain, signed: pr.signed,
-    draft: false }, { code });
+    draft: !issued }, { code });
   const turn = myTurn ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
@@ -117,14 +134,29 @@ export function AskRecord(p: { id: string; back?: { label: string;
         onClick={() => setSheet("declined")}>
         {tr("swMisc.asksDecline")}</button>
     </>
-  ) : pr.state === "ready" && letter && (isMine || state.role === "hr" ||
-    state.role === "gm") ? (
+  ) : pr.state === "ready" && letter && (issued ? (isMine || hrOrGm)
+    : hrOrGm) ? (
     <>
+      {state.role === "hr" && !issued && (
+        <button type="button" className={`${b.btn} ${b.primary}`}
+          onClick={issue}>
+          {tr("swMisc.asksIssueTo", { name: data.people.person(a.employeeId)
+            ?.name.en ?? "" })}</button>
+      )}
       <DownloadPdf menu={false} label={tr("swMisc.asksDownload")}
         doc={letterDoc}
         onRun={printed} />
       <PrintPdf doc={letterDoc} onRun={printed}
         className={`${b.btn} ${b.secondary}`} />
+    </>
+  ) : letter && pr.state === "waiting" && state.role === "hr" ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={remind}>{tr("swMisc.asksRemind")}</button>
+      <button type="button" className={`${b.btn} ${b.quiet}`}
+        onClick={() => { mark("withdrawn", 0, null);
+          undo(tr("swMisc.asksWithdrawn")); }}>
+        {tr("swMisc.asksWithdraw")}</button>
     </>
   ) : pr.state === "returned" && isMine ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
@@ -150,9 +182,12 @@ export function AskRecord(p: { id: string; back?: { label: string;
       `${pr.current!.roleText}.` +
       (pr.current!.delegateName === null ? ""
         : ` If away, it goes to ${pr.current!.delegateName}.`)
-    : pr.state === "ready" ? (letter ? "Ready: download or print it." +
-      (HAS_CODE.includes(a.type) && code !== null ? ` Verification code ${
-        code}: a bank can check it with the company.` : "")
+    : pr.state === "ready" ? (letter ? (issued
+      ? "Issued: download or print it." +
+        (HAS_CODE.includes(a.type) && code !== null ? ` Verification code ${
+          code}: a bank can check it with the company.` : "")
+      : state.role === "hr" ? tr("swMisc.asksSignedHrNote")
+        : tr("swMisc.asksSignedNote"))
       : claim !== undefined ? `Done: every step signed off. ${goes}`
       : "Done: every step signed off. IT sets up the access.")
       : pr.state === "returned"
@@ -173,7 +208,9 @@ export function AskRecord(p: { id: string; back?: { label: string;
       <RecordTabs title={a.name} back={back}
         lede={`${data.people.person(a.employeeId)?.name.en ?? ""}, ` +
           (data.people.person(a.employeeId)?.role.en ?? "")}
-        status={{ word: a.stepText === "" ? a.statusText : a.stepText,
+        status={letter ? { word: LETTER_WORD[askLetterState({ state:
+          pr.state, issuedOn: pr.issuedOn })], tone: STATE_TONE[pr.state] }
+          : { word: a.stepText === "" ? a.statusText : a.stepText,
           tone: STATE_TONE[pr.state] }}
         stats={[{ label: tr("swMisc.asksStatSent"), value: longDate(a.sentOn) },
           { label: tr("swMisc.asksStatWaitingFor"),
@@ -221,7 +258,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
               addressee: a.addressee, reference: code === null
                 ? a.reference : `${a.reference} · Code ${code}`,
               on: pr.readyOn ?? a.sentOn, chain: a.chain,
-              signed: pr.signed, draft: false }} />) }] : []),
+              signed: pr.signed, draft: !issued }} />) }] : []),
           { id: "steps", label: tr("swMisc.asksWhoSigns"), render: () => steps
             },
           { id: "history", label: tr("swMisc.asksHistory"), render: () => (

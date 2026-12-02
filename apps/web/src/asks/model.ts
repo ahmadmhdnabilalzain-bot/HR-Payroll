@@ -13,6 +13,10 @@ import { hrefOf } from "../demo/route";
 import type { DemoState, Role } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { wfWaiting } from "../workflow/asks-hook";
+import {
+  askLetterState,
+  LETTER_WORD,
+} from "../people/papers/letter-status";
 
 /**
  * The request catalogue's rules, pure: the templates and the who-signs
@@ -102,6 +106,8 @@ export interface AskProgress {
   signed: AskMark[];
   /** The last decision of any kind (for history and the comment). */
   last: AskMark | null;
+  /** HR's issue of a signed letter to the employee, or null. */
+  issuedOn: string | null;
   /** Every mark, oldest first. */
   marks: AskMark[];
   readyOn: string | null;
@@ -114,8 +120,12 @@ export function progressOf(a: Ask, all: readonly AskMark[]): AskProgress {
   const from = marks.map((m) => m.verdict).lastIndexOf("resent");
   const round = marks.slice(from + 1);
   const signed = round.filter((m) => m.verdict === "signed");
-  const stop = round.find((m) => m.verdict !== "signed");
-  const base = { signed, last, marks, waitingOn: [] as ChainStep[] };
+  const issue = round.find((m) => m.verdict === "issued");
+  // An issue follows the last signature; it is not a stop.
+  const stop = round.find((m) => m.verdict !== "signed" &&
+    m.verdict !== "issued");
+  const base = { signed, last, marks, waitingOn: [] as ChainStep[],
+    issuedOn: null };
   if (stop?.verdict === "withdrawn") {
     return { ...base, state: "withdrawn", current: null, readyOn: null };
   }
@@ -129,11 +139,12 @@ export function progressOf(a: Ask, all: readonly AskMark[]): AskProgress {
     : a.chain.filter((c) => !signed.some((m) => m.order === c.order))
       .slice(0, 1);
   const next = waitingOn[0];
+  // An issue counts only once every signature is in (the chain is ready).
   return next === undefined
     ? { ...base, state: "ready", current: null,
-      readyOn: signed.at(-1)?.on ?? a.sentOn }
+      readyOn: signed.at(-1)?.on ?? a.sentOn, issuedOn: issue?.on ?? null }
     : { ...base, state: "waiting", current: next, waitingOn,
-      readyOn: null };
+      readyOn: null, issuedOn: null };
 }
 
 export interface AskRow extends Ask {
@@ -159,7 +170,8 @@ export function askRows(s: Pick<AsksSlice, "catAsks" | "askMarks">)
       ? `Waiting for ${[...new Set(p.waitingOn.map((c) => c.name))]
         .join(" and ")}`
       : p.state === "ready" ? (!isLetter(a.type) ? "Done: signed off"
-        : "Ready: download")
+        : LETTER_WORD[askLetterState({ state: p.state,
+          issuedOn: p.issuedOn })])
         : p.state === "returned" ? `Returned by ${p.last?.name ?? "HR"}`
           : p.state === "declined" ? `Declined by ${p.last?.name ?? "HR"}`
             : "Withdrawn";
@@ -258,17 +270,33 @@ export function askNotes(d: DemoData, s: S)
     if (a.employeeId !== me) continue;
     for (const m of a.progress.marks) {
       if (m.verdict === "resent" || m.verdict === "withdrawn") continue;
+      // A letter that was issued tells the requester once, at issue.
+      if (m.verdict === "signed" && isLetter(a.type) &&
+        a.progress.issuedOn !== null && m === a.progress.signed.at(-1)) {
+        continue;
+      }
+      if (m.verdict === "issued") {
+        out.push(note(me, `ask-note:${m.seq}`,
+          `Your ${a.name.toLowerCase()} has been issued`,
+          "Open it to download or print.", m.on, askHref(d, s, a)));
+        continue;
+      }
       const done = m.verdict === "signed" && (a.wf === undefined
         ? m.order === a.chain.length
         : a.progress.state === "ready" && m === a.progress.marks.at(-1));
+      // A letter that is signed waits for HR to issue it: the employee
+      // is not sent a download until then.
       const title = m.verdict === "signed" ? (done
-        ? `Your ${a.name.toLowerCase()} is ready`
+        ? isLetter(a.type) ? `Your ${a.name.toLowerCase()} is signed`
+          : `Your ${a.name.toLowerCase()} is ready`
         : `${m.name} signed off your ${a.name.toLowerCase()}`)
         : m.verdict === "returned"
           ? `${m.name} returned your ${a.name.toLowerCase()}`
           : `${m.name} declined your ${a.name.toLowerCase()}`;
+      const tail = isLetter(a.type) ? "HR issues it to you next."
+        : "Open it to download or print.";
       out.push(note(me, `ask-note:${m.seq}`, title, m.comment ?? (done
-        ? "Open it to download or print." : ""), m.on, askHref(d, s, a)));
+        ? tail : ""), m.on, askHref(d, s, a)));
     }
   }
   return out;

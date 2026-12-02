@@ -34,8 +34,11 @@ test("letter-requested-then-signed-by-the-general-manager", async ({
   await page.getByRole("button", { name:
     /Demo: switch to Khalid Al Nuaimi/ })
     .click();
-  await page.getByRole("button", { name: "Sign and issue" }).click();
-  await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+  // The General manager signs; HR issues it (the next step, not this one).
+  await page.getByRole("button", { name: "Sign off", exact: true }).click();
+  await expect(page.getByText("Signed").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Issue to/ }))
+    .toHaveCount(0);
 });
 
 test("papers-are-for-hr-and-the-gm-only", async ({ page }, info) => {

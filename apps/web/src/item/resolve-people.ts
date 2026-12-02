@@ -3,8 +3,9 @@ import { hrefOf } from "../demo/route";
 import { requestHref, requestsNow } from "../people/hiring/model";
 import { expiryFeed, governmentLetters, sourceHref, waitingOnHr }
   from "../people/expiry/model";
-import { letterRows } from "../people/papers/model";
+import { letterIsOpen, letterRows } from "../people/papers/model";
 import { LETTER_KIND } from "../people/papers/words";
+import { LETTER_WORD } from "../people/papers/letter-status";
 import { expiryKey } from "./owners";
 import type { ItemModel, Resolver } from "./types";
 import { nameOf } from "./util";
@@ -166,8 +167,7 @@ export const letter: Resolver = (c, id) => {
   const { d, s } = c;
   const l = letterRows(d, s).find((x) => x.id === id);
   if (l === undefined) return null;
-  const open = l.status === "pending" || l.status === "draft" ||
-    l.status === "returned";
+  const open = letterIsOpen(l);
   return { type: "letter", id, label: LETTER_KIND[l.kind],
     title: `${LETTER_KIND[l.kind]}: ${nameOf(d, l.employeeId)}`,
     what: `${LETTER_KIND[l.kind]} for ${l.purpose}, addressed to ` +
@@ -175,9 +175,7 @@ export const letter: Resolver = (c, id) => {
     why: `The person needs it for something outside ${theEmployer()}, ` +
       "and it is not valid until it is signed.",
     since: { iso: l.requestedOn, word: "Asked on" },
-    state: open ? "open" : "done", stateWord: l.status === "issued"
-      ? "Issued" : l.status === "pending" ? "Waiting to be signed"
-        : l.status[0]!.toUpperCase() + l.status.slice(1),
+    state: open ? "open" : "done", stateWord: LETTER_WORD[l.status],
     personId: l.employeeId, involves: [l.employeeId, l.signerId],
     ownerKey: l.askId === null ? null : (askById(s, l.askId)?.type ??
       null), ownerId: l.signerId,
