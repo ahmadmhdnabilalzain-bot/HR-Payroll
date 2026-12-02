@@ -1,13 +1,15 @@
 /*
  * Loading as a page state: a card in the shape of the final page, so
- * nothing moves when the content arrives. The rows are 44 px with the
- * list gutter. The bones stay still (a static skeleton): the kit's
- * sweep is cleared here, so no gradient plays on any screen.
+ * nothing moves when the content arrives. The rows are 44 px (the
+ * touch target, --btn-m) with the list gutter. The bones stay still:
+ * the sweep band that the shared skeleton draws over each bone is
+ * cleared here, so no gradient plays on any screen, and reduced
+ * motion drops any animation that is left.
  */
 .card {
-  --row-h: 44px;
+  --row-h: var(--btn-m, 44px);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--card-line);
+  border: var(--hw, 1px) solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--elev-1);
@@ -22,6 +24,18 @@
   padding-inline: var(--space-4);
 }
 
-.card span::after {
+/* No sweep band, anywhere in the card (a band is a gradient). The
+ * :is() list lifts the selector above the shared bone's own rule. */
+.card :is(span, div, p)::after {
   content: none;
+}
+
+/* Reduced motion: the bones stay as they are, nothing animates. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card :is(span, div, p),
+  .card :is(span, div, p)::after {
+    animation: none;
+    transition: none;
+  }
 }

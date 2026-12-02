@@ -60,7 +60,7 @@
 
 /* Pointer arrives: a 1 px lift. Released: back down. Hover only where
  * there is a pointer that can hover. */
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .btn:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
     transform: translateY(-1px);
   }
@@ -116,7 +116,7 @@
 /* ---- secondary: a hairline ---------------------------------------- */
 .secondary {
   border-color: var(--color-border);
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
@@ -170,6 +170,7 @@
 /* ---- destructive: the verb is in the label ------------------------ */
 .danger {
   border-color: var(--color-danger);
+  background: var(--color-surface);
   color: var(--color-danger);
 }
 
@@ -405,10 +406,11 @@
   }
 }
 
-/* Reduced motion: every state still shows; nothing travels. */
+/* Reduced motion: every state still shows; nothing travels. The lift
+ * is only written for motion-allowed pointers (above), so only the
+ * press movement is dropped here. */
 @media (prefers-reduced-motion: reduce) {
-  .btn:hover:not(:disabled),
-  .btn:active:not(:disabled) {
+  .btn:active:not(:disabled, [aria-disabled="true"]) {
     transform: none;
   }
 
