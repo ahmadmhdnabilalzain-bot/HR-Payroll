@@ -4,7 +4,7 @@ import b from "../ui/button.module.css";
 import { AmountInput, Back, Err, Page, Tabs } from "./Bits";
 import { DocTotals } from "./DocTotals";
 import { TAX_CODES, type DocLine, type TaxCode } from "./model";
-import { whyNotDoc, type LineInput } from "./rules";
+import { whyNotDoc, type DocWhy, type LineInput } from "./rules";
 import type { DocInput } from "./state";
 import type { Sales } from "./useSales";
 import { plainAmt, tryAmt, tryInt } from "./util";
@@ -34,9 +34,9 @@ function parse(rows: readonly Row[]): LineInput[] | null {
   return out;
 }
 
-const WHY: Record<string, WordKey> = { "no-customer": "doc.errCustomer",
+const WHY: Record<DocWhy, WordKey> = { "no-customer": "doc.errCustomer",
   "bad-date": "doc.errDate", "no-lines": "doc.errLines",
-  line: "doc.errLine" };
+  line: "doc.errLine", vat: "doc.errVat" };
 
 /**
  * The form a quote and an invoice share: the customer, the date and the

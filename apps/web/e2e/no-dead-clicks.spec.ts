@@ -266,10 +266,6 @@ async function wallOf(page: Page): Promise<string | null> {
  * on these pages, or anywhere, still fails.
  */
 const CARRIED: { path: string; text: RegExp; why: string }[] = [
-  { path: "#/people/verify/intake", text: /scan-0412/,
-    why: "a scan from an unknown sender has no record yet" },
-  { path: "#/me/hr-requests", text: /Air ticket|Letter/,
-    why: "travel and letter rows have no record page (item pages)" },
 ];
 
 /** Every route a role may open, Home first: the default tenant's list,

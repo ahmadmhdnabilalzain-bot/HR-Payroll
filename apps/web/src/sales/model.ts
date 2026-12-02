@@ -79,17 +79,33 @@ export interface Quote {
 export type InvoiceState = "draft" | "waiting" | "issued";
 
 /** What the lists show: the stored state, or how much is received. */
-export type Shown = InvoiceState | "part-paid" | "paid" | "void";
+export type Shown = InvoiceState | "part-paid" | "paid" | "void" |
+  "cn-waiting";
 
-/** A voided invoice: a draft set aside, or an issued one credited. */
+/**
+ * A credit note's state. An issued invoice's credit note is raised
+ * ("waiting"), then a second person signs it off ("done", posted with its
+ * number) or declines it ("declined", the invoice unchanged). A draft set
+ * aside is "done" at once: it posts nothing.
+ */
+export type VoidState = "waiting" | "declined" | "done";
+
+/** A voided invoice, or a credit note waiting for its sign-off. */
 export interface VoidInfo {
   reason: string;
+  /** Who raised it. */
   by: string;
   on: string;
   /** The credit note's date (the issued invoice's reversal). */
   date: string;
-  /** "CN-0002" for an issued invoice; "" for a draft set aside. */
+  /** "CN-0002" once signed off; "" for a draft set aside or a waiting
+   * or declined credit note. */
   creditNo: string;
+  state: VoidState;
+  /** Who signed it off or declined it, and when, and why when declined. */
+  decidedBy: string | null;
+  decidedOn: string | null;
+  decideReason: string;
 }
 
 export interface Invoice {
@@ -122,6 +138,15 @@ export interface Alloc {
   amount: Fils;
 }
 
+/** A receipt taken back: a reversing journal of its own, on its own date.
+ * The receipt stays in the books as reversed. */
+export interface Reversal {
+  by: string;
+  on: string;
+  /** The day the reversing journal is dated. */
+  date: string;
+}
+
 export interface Receipt {
   id: string;
   /** "RC-0003". */
@@ -133,6 +158,8 @@ export interface Receipt {
   allocs: Alloc[];
   by: string;
   on: string;
+  /** Set when the receipt is reversed; never deleted once it posts. */
+  reversal: Reversal | null;
 }
 
 /** A credit line as the account statement shows it. */
@@ -153,7 +180,7 @@ export interface SalesState {
   edits: Record<string, CustomerFields>;
   quotes: Quote[];
   invoices: Invoice[];
-  /** Voids by invoice id (seeded or made in the demo). */
+  /** Voids and credit notes by invoice id (seeded or made in the demo). */
   voids: Record<string, VoidInfo>;
   receipts: Receipt[];
   statement: StatementLine[];
@@ -177,6 +204,9 @@ export interface InvoiceView extends Invoice {
   total: Fils;
   received: Fils;
   owed: Fils;
+  /** A credit note waiting for sign-off, or declined; `void` is only the
+   * posted voids. */
+  pendingVoid: VoidInfo | null;
 }
 
 /** The state's own view with the seeded rows in front. */

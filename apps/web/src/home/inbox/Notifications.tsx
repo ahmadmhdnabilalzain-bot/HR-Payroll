@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { amountsHidden, maskMoney } from "../../ui/mask";
@@ -55,6 +55,14 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
   const setOpen = (v: boolean): void => {
     if (!v) p.onClose();
   };
+  // Any move to another page (a followed link, Back, a typed address)
+  // closes the sheet: it never stays open over the page it left.
+  useEffect(() => {
+    if (!p.open) return undefined;
+    const leave = (): void => p.onClose();
+    addEventListener("hashchange", leave);
+    return () => removeEventListener("hashchange", leave);
+  }, [p.open, p.onClose]);
   const notes = inboxNotes(data, state);
   const unread = notes.filter((x) => x.unread).map((x) => x.id);
   return (

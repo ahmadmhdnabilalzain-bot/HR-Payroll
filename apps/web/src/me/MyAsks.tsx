@@ -2,10 +2,10 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { ApprovalForm, FilterList, KeyValues, RecordTabs }
+import { ApprovalForm, FilterList, KeyValues, RecordTabs, Sheet }
   from "../ui/templates";
 import { StatusChip } from "../ui/kit";
-import { myRequestItems } from "./requests-model";
+import { myRequestItems, type MyRequestItem } from "./requests-model";
 import { kitTone } from "./tone";
 import { ticketRows } from "../people/requests/model";
 import { NotFound } from "../people/papers/Outside";
@@ -28,6 +28,9 @@ export function MyAsks() {
   const { p, items } = useItems();
   const { t } = useLocale();
   const [form, setForm] = useState<"ticket" | "travel" | null>(null);
+  // A row with no page of its own (an air ticket, a letter with no
+  // ask) opens its facts here (W1b, known list item 8).
+  const [detail, setDetail] = useState<MyRequestItem | null>(null);
   const me = p.me;
   const ent = p.data.requests.entitlements().find((x) =>
     x.employeeId === me);
@@ -40,7 +43,9 @@ export function MyAsks() {
         lede={t("swProMeDocs.meAsksLede")}
         rows={items} rowKey={(i) => i.id}
         searchText={(i) => `${i.title} ${i.kind}`}
-        rowHref={(i) => i.href}
+        // On this list an item with no page of its own links to the
+        // list it is on: that is no link, so it gets its Details.
+        rowHref={(i) => i.href === LIST ? undefined : i.href}
         columns={[
           { key: "t", label: t("swProMeDocs.meAsksColRequest"),
             render: (i) => i.title },
@@ -50,6 +55,11 @@ export function MyAsks() {
             render: (i) => p.when(i.on) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (i) => (
             <StatusChip tone={kitTone(i.tone)}>{i.word}</StatusChip>) },
+          { key: "d", label: t("swProMeDocs.meDetails"), render: (i) =>
+            i.href !== undefined && i.href !== LIST ? null : (
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setDetail(i)}>
+                {t("swProMeDocs.meDetails")}</button>) },
         ]}
         empty={t("swProMeDocs.meAsksEmpty")}
         actions={(
@@ -114,6 +124,16 @@ export function MyAsks() {
           p.toast.show(t("swProMeDocs.meAsksTicketSent"));
           return null;
         }} />
+      <Sheet open={detail !== null} title={detail?.title ?? ""}
+        onClose={() => setDetail(null)}>
+        {detail !== null && (
+          <KeyValues items={[
+            { label: t("swProMeDocs.meAsksColKind"), value: detail.kind },
+            { label: t("swProMeDocs.meAsksColSent"),
+              value: p.when(detail.on) },
+            { label: t("swProMeDocs.meColStatus"), value: detail.word },
+          ]} />)}
+      </Sheet>
     </>
   );
 }

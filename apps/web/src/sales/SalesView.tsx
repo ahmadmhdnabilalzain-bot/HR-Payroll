@@ -14,13 +14,14 @@ import { QuoteList, QuotePage } from "./Quotes";
 import { ReceiptForm, ReceiptList, ReceiptPage } from "./Receipts";
 import { StatementCheck } from "./StatementCheck";
 import { useSales, type Sales } from "./useSales";
-import { waitingFor } from "./work";
+import { waitingCredits, waitingFor } from "./work";
 import s from "./sales.module.css";
 
 function Overview(p: { sal: Sales }) {
   const { sal } = p;
   const { say, w, match } = sal;
-  const mine = waitingFor(sal.state, sal.me);
+  const mine = [...waitingFor(sal.state, sal.me),
+    ...waitingCredits(sal.state, sal.me)];
   const open = w.invoices.filter((x) => x.owed > 0).length;
   const tiles: [string, number, string[], string][] = [
     [say("ov.customers"), w.customers.length, ["customers"],
