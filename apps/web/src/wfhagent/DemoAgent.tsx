@@ -3,7 +3,7 @@ import {
   PAUSE_REASONS,
   type PauseReason,
 } from "@payroll/time-client/agent";
-import type { MessageKey } from "../i18n/t";
+import { errorText, type MessageKey } from "../i18n/t";
 import { Button } from "../ui/Button";
 import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Sheet } from "../ui/templates";
@@ -68,7 +68,7 @@ export function DemoAgent() {
       {session.refusal !== null && (
         <Card variant="tinted" tone="critical" pad="sm" informational>
           <p role="alert" className={s.text}>{t("wfh.refused",
-            { reason: session.refusal })}</p>
+            { reason: errorText({ code: session.refusal }, t) })}</p>
         </Card>)}
       {today !== undefined && (
         <p className={s.muted}>{today.open

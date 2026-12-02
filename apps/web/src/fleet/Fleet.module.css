@@ -111,6 +111,11 @@
   font-size: var(--text-sm);
 }
 
+/* The viewer's own page: the title starts below the sub-tab strip. */
+.mineShell {
+  padding-block-start: var(--space-6);
+}
+
 .mine {
   display: grid;
   gap: 0;

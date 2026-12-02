@@ -28,7 +28,7 @@ export function Mine() {
   const charges = visibleCharges(data, state, w).filter((c) =>
     c.driverId === me);
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.mineShell}`}>
       <PageHead title={tr("swFleetIt.mnTitle")}
         state={fines.length === 0 ? { word: tr("swW2C.fmNoFines") }
           : { word: tr("swW2C.fmFinesN", { count: fines.length }),
