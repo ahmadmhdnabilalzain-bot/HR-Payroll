@@ -120,6 +120,8 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/api/tests/helpers/seed-rows.ts": "helpdesk seed rows",
   "packages/api/tests/leak.test.ts": "helpdesk routes have their own " +
     "tests, so the leak test skips them",
+  "packages/api/tests/security-support-holder.test.ts":
+    "helpdesk-read cases for a seat holder without the header",
   "packages/api/tests/security-support-routes.test.ts":
     "helpdesk-read route cases for a support seat",
   "packages/api/tests/security-support.test.ts":
