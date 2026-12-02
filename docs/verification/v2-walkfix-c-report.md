@@ -55,4 +55,8 @@ None so far.
 
 ## Suite and shard numbers
 
-- After group A: pending (see the group A entry at the end of this report).
+- After group A (on cc1da94 plus the report commit): full web unit suite
+  (`apps/web`, `pnpm vitest run tests/unit`, exit 0): 633 files passed, 7610
+  tests passed, 1 skipped, 0 failed. `node scripts/e2e-shard.mjs verify`: exit 0
+  (the script's notes about specs that run in more than one shard are not
+  failures). `pnpm -r typecheck`: exit 0. `pnpm lines`: exit 0.
