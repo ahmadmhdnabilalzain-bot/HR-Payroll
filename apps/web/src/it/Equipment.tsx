@@ -6,6 +6,7 @@ import b from "../ui/button.module.css";
 import { useItActions } from "./actions";
 import { assetsOf } from "./model";
 import s from "../asks/asks.module.css";
+import eq from "./equipment.module.css";
 
 /** The profile's equipment section: "My equipment" on one's own. */
 export function EquipmentSection(p: { employeeId: string;
@@ -47,14 +48,16 @@ export function Equipment(p: { employeeId: string; leaving?: boolean }) {
         {held.map((a) => (
           // Information: an asset has no record page of its own.
           <li key={a.tag} className={s.mineRow} data-static="">
-            <span>
-              <span className={s.cardName}>{a.model.name}</span>
-              <span className={s.muted}>{" "}· {tr("swFleetIt.ieLine", {
-                tag: a.tag, serial: a.serial,
-                date: longDate(a.since) })}</span>
+            <span className={eq.main}>
+              <span className={eq.text}>
+                <span className={s.cardName}>{a.model.name}</span>
+                <span className={s.muted}>{" "}· {tr("swFleetIt.ieLine", {
+                  tag: a.tag, serial: a.serial,
+                  date: longDate(a.since) })}</span>
+              </span>
               {a.old && p.leaving !== true && (
-                <span className={s.warn}>{" "}{tr("swFleetIt.ieOld", {
-                  n: Math.floor(a.years) })}{" "}
+                <span className={`${s.warn} ${eq.old}`}>{" "}{tr(
+                  "swFleetIt.ieOld", { n: Math.floor(a.years) })}{" "}
                   <a href={hrefOf("me", "ask", "new", "tpl-it-replace",
                     a.tag)}>{tr("swFleetIt.ieAskReplace")}</a>
                 </span>)}

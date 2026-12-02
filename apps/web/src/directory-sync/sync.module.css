@@ -150,7 +150,10 @@
   line-height: 24px;
   text-align: start;
   vertical-align: middle;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: a column never shrinks below its longest
+   * word (no "Depart-ment" or one-letter lines); the .scroll box takes
+   * any overflow. */
+  overflow-wrap: break-word;
 }
 
 .table th {

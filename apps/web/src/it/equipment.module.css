@@ -1,0 +1,20 @@
+/* The profile's "My equipment" rows. The text and the old-asset notice
+ * stack as blocks, so the notice never sits on the serial line and
+ * long serials wrap inside the row instead of running under a tag. */
+.main {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.text {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.old {
+  display: block;
+  justify-self: start;
+  max-inline-size: 100%;
+}
