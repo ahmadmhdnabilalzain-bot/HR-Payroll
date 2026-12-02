@@ -246,9 +246,15 @@ function List(p: { title: string; empty: string; items: Item[];
 }
 
 /** The heading of the page under the sheet, else the path. */
+/**
+ * The heading of the page on screen, or "" while the page has not drawn
+ * one yet (its screen is still loading). Never the route key: a key is
+ * not words, and a tab or a Recent entry would show it until the next
+ * navigation. Callers wait for a label (see shell/pageHeading.ts).
+ */
 export function pageLabel(): string {
   const h1 = document.querySelector("main h1")?.textContent?.trim();
-  return h1 !== undefined && h1 !== "" ? h1 : location.hash.replace("#/", "");
+  return h1 ?? "";
 }
 
 const AGO: Record<"en" | "ar", [string, string, string, string]> = {

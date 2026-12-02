@@ -1,7 +1,14 @@
 import type { AuditCtx } from "../kernel/define";
 import type { AuditAddition } from "../demo/audit-state";
 import type { SalesAction } from "./state";
-import { customerOf, invoiceOf, quoteOf, receiptOf, world } from "./world";
+import {
+  customerOf,
+  invoiceOf,
+  quoteOf,
+  receiptOf,
+  receiptTotal,
+  world,
+} from "./world";
 
 type Subject = AuditAddition["subject"];
 
@@ -68,20 +75,38 @@ export function salesAudit(a: SalesAction, c: AuditCtx)
       "back to draft with a reason.");
     case "sal-inv-undo": return make("sales.invoice-issue-undone", "pay",
       inv(a.id), `${who} took back the issue of ${invName(a.id)}.`);
-    case "sal-inv-void": return make("sales.invoice-voided", "pay",
-      inv(a.id), `${who} voided ${invName(a.id)} with a reason` +
-      (invoiceOf(w, a.id)?.state === "issued"
-        ? "; a credit note reverses it." : "."));
-    case "sal-void-undo": return make("sales.invoice-void-undone", "pay",
-      inv(a.id), `${who} took back the void of ${invName(a.id)}.`);
+    case "sal-inv-void": return invoiceOf(w, a.id)?.state === "issued"
+      ? make("sales.credit-note-raised", "pay", inv(a.id), `${who} raised ` +
+        `a credit note on ${invName(a.id)} with a reason; a second person ` +
+        "signs it off.")
+      : make("sales.invoice-voided", "pay", inv(a.id),
+        `${who} voided ${invName(a.id)} with a reason.`);
+    case "sal-cn-decide": return make(a.verdict === "sign-off"
+      ? "sales.credit-note-signed-off" : "sales.credit-note-declined", "pay",
+      inv(a.id), a.verdict === "sign-off" ? `${who} signed off the credit ` +
+        `note on ${invName(a.id)}; it is posted.` : `${who} declined the ` +
+        `credit note on ${invName(a.id)} with a reason.`);
+    case "sal-void-undo": return p.voids[a.id]?.state === "done"
+      ? make("sales.invoice-void-undone", "pay", inv(a.id),
+        `${who} took back the void of ${invName(a.id)}.`)
+      : make("sales.credit-note-undone", "pay", inv(a.id),
+        `${who} took back the credit note request on ${invName(a.id)}.`);
     case "sal-rcpt-add": return make("sales.receipt-recorded", "pay",
       { kind: "receipt", id: "new", label: "A receipt" },
       `${who} recorded a receipt against ${a.allocs.filter((x) =>
         x.amount !== 0).length} invoice(s), dated ${a.date}.`);
-    case "sal-rcpt-undo": return make("sales.receipt-undone", "pay",
-      { kind: "receipt", id: a.id, label: receiptOf(w, a.id)?.ref ??
-        "A receipt" }, `${who} took back receipt ` +
-      `${receiptOf(w, a.id)?.ref ?? ""}.`);
+    case "sal-rcpt-undo": {
+      // A receipt that posted is reversed; one that held nothing is removed.
+      const r = receiptOf(w, a.id);
+      const ref = r?.ref ?? "";
+      const subject: Subject = { kind: "receipt", id: a.id,
+        label: ref === "" ? "A receipt" : ref };
+      return r !== undefined && receiptTotal(r) > 0
+        ? make("sales.receipt-reversed", "pay", subject, `${who} reversed ` +
+          `receipt ${ref}; its reversing journal is dated ${a.date}.`)
+        : make("sales.receipt-undone", "pay", subject,
+          `${who} took back receipt ${ref}.`);
+    }
     case "sal-stmt-add": return make("sales.statement-line-added", "pay",
       { kind: "statement", id: "new", label: "Account statement line" },
       `${who} entered a credit line from the account statement dated ` +

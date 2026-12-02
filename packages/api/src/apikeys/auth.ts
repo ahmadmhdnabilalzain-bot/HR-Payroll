@@ -15,6 +15,8 @@ export interface KeyAuth {
   session: Session;
   companyId: string;
   scopes: string[];
+  /** The person who made the key (its service user acts for them). */
+  createdBy: string;
   rate: { limit: number; remaining: number; resetAt: Date;
     allowed: boolean };
 }
@@ -24,6 +26,7 @@ interface KeyRow {
   rate_limit_per_minute: number; status: string; secret_hash: string;
   prev_secret_hash: string | null; prev_valid_until: string | null;
   expires_at: string | null; last_used_at: string | null;
+  created_by: string;
 }
 
 const same = (a: string, b: string) => {
@@ -40,7 +43,7 @@ async function liveKey(tx: Db, c: string, bearer: string, now: Date)
   const [k] = await tx.query<KeyRow>(
     `SELECT key_id, service_user_id, array_to_json(scopes) AS scopes,
        rate_limit_per_minute, status, secret_hash, prev_secret_hash,
-       prev_valid_until, expires_at, last_used_at FROM api_keys
+       prev_valid_until, expires_at, last_used_at, created_by FROM api_keys
      WHERE company_id = $1 AND key_id = $2`, [c, p.keyId]);
   if (k === undefined || k.status !== "active") return null;
   if (k.expires_at !== null && new Date(k.expires_at) <= now) return null;
@@ -98,6 +101,7 @@ export async function authenticateApiKey(enter: Enter, deps: HandlerDeps,
     throw new ApiError("SCOPE_MISSING", undefined, { scope });
   }
   return { user: out.user!, companyId: c, scopes: out.k.scopes,
+    createdBy: out.k.created_by,
     rate: { limit: out.k.rate_limit_per_minute, ...out.rate },
     session: { tokenHash: "", userId: out.user!.id, mfa: false,
       expiresAt: new Date(now.getTime() + 60_000).toISOString(),
