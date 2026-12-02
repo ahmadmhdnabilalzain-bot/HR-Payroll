@@ -10,7 +10,6 @@ import {
   FilterList,
   PageFoot,
   PageHead,
-  StatusPill,
   type StatusTone,
 } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -30,19 +29,20 @@ import {
 import s from "./expiry.module.css";
 import { hrefOf } from "../../demo/route";
 import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
-import { Card } from "../../ui/kit";
 import {
   CalendarCheck, CalendarDays, Clock, OctagonAlert, TriangleAlert,
 } from "../../ui/kit/icons";
+import { StatusChip } from "../../ui/kit";
 import { CountTiles, type CountItem } from "./CountTiles";
+import { chipTone } from "./tone";
 
 const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
   "60": "neutral", "90": "neutral", later: "done" };
 
 /** The bucket as a dot and a word ("Expired", "Within 30 days"). */
 export function BucketPill(p: { row: ExpiryView }) {
-  return <StatusPill tone={TONE[p.row.bucket] ?? "neutral"}>
-    {p.row.display.bucket}</StatusPill>;
+  return <StatusChip tone={chipTone(TONE[p.row.bucket] ?? "neutral")}>
+    {p.row.display.bucket}</StatusChip>;
 }
 
 /** The fictional file name an upload stands for (no bytes). */
@@ -135,40 +135,38 @@ export function Expiring() {
   const c = expiryCounts(data);
   return (
     <>
-    <Card pad="sm">
-      <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
-          : "swPeopleRest.expTitleMine")}
-        lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
-        rows={rows} rowKey={(r) => r.id}
-        searchText={(r) => `${r.holderName} ${r.display.kind}`}
-        searchPlaceholder={t("swPeopleRest.expSearch")}
-        segments={TABS.filter((tab) => hr || (tab.id !== "licences" &&
-          tab.id !== "vehicles")).map((tab) =>
-          ({ id: tab.id, label: tab.label, match: (r: ExpiryView) =>
-            inTab(tab.id, r) }))}
-        meta={hr ? <Counts expired={c.byBucket.expired}
-          d30={c.byBucket["30"]} d60={c.byBucket["60"]}
-          d90={c.byBucket["90"]} later={later} /> : undefined}
-        rowHref={(r) => itemHref("expiry", r.id)}
-        avatar={(r) => r.employeeId === null ? undefined
-          : { id: r.employeeId, name: r.holderName }}
-        columns={[
-          { key: "who", label: t(hr ? "swPeopleRest.expColHolder"
-            : "swPeopleRest.expColPaper"), render: (r) => hr
-            ? <span>{r.holderName}<span className={s.meta}>
-              {" "}· {kindName(r)}</span></span> : kindName(r) },
-          { key: "on", label: t("swPeopleRest.expColEnds"), render: (r) => (
-            <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
-              {" "}· {r.display.when}</span></span>) },
-          { key: "b", label: t("swPeopleRest.expColStatus"), render: (r) => (
-            <span><BucketPill row={r} />{isHr(seatOf(state)) &&
-              <WithProLine row={r} />}</span>) },
-        ]}
-        rowActions={(r) => <><OpenPaper row={r} />
-          <RowAction row={r} /></>}
-        empty={t(hr ? "swPeopleRest.expEmptyHr"
-          : "swPeopleRest.expEmptyMine")} />
-    </Card>
+    <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
+        : "swPeopleRest.expTitleMine")}
+      lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
+      rows={rows} rowKey={(r) => r.id}
+      searchText={(r) => `${r.holderName} ${r.display.kind}`}
+      searchPlaceholder={t("swPeopleRest.expSearch")}
+      segments={TABS.filter((tab) => hr || (tab.id !== "licences" &&
+        tab.id !== "vehicles")).map((tab) =>
+        ({ id: tab.id, label: tab.label, match: (r: ExpiryView) =>
+          inTab(tab.id, r) }))}
+      meta={hr ? <Counts expired={c.byBucket.expired}
+        d30={c.byBucket["30"]} d60={c.byBucket["60"]}
+        d90={c.byBucket["90"]} later={later} /> : undefined}
+      rowHref={(r) => itemHref("expiry", r.id)}
+      avatar={(r) => r.employeeId === null ? undefined
+        : { id: r.employeeId, name: r.holderName }}
+      columns={[
+        { key: "who", label: t(hr ? "swPeopleRest.expColHolder"
+          : "swPeopleRest.expColPaper"), render: (r) => hr
+          ? <span>{r.holderName}<span className={s.meta}>
+            {" "}· {kindName(r)}</span></span> : kindName(r) },
+        { key: "on", label: t("swPeopleRest.expColEnds"), render: (r) => (
+          <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
+            {" "}· {r.display.when}</span></span>) },
+        { key: "b", label: t("swPeopleRest.expColStatus"), render: (r) => (
+          <span><BucketPill row={r} />{isHr(seatOf(state)) &&
+            <WithProLine row={r} />}</span>) },
+      ]}
+      rowActions={(r) => <span className={s.actions}>
+        <OpenPaper row={r} /><RowAction row={r} /></span>}
+      empty={t(hr ? "swPeopleRest.expEmptyHr"
+        : "swPeopleRest.expEmptyMine")} />
     <OpsRenewals />
     </>
   );

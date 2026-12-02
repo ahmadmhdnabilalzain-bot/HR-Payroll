@@ -75,16 +75,18 @@ export function Exit(p: { rest: string[] }) {
         ]}
         empty={X.empty}
         actions={state.role === "hr" ? <Schedule /> : undefined} />
-      <Card as="section" ariaLabel={X.summary} pad="md">
-        <SectionHeader level={2} id="exit-summary" title={X.summary} />
-        {counts.length === 0 ? <p className={f.hint}>{X.noSummary}</p> : (
-          <ul className={s.list}>
-            {counts.map((x) => (
-              <li key={x.r.id}><span>{x.r.label}</span>
-                <span className={f.value}>{x.n}</span></li>))}
-          </ul>)}
-        <p className={f.hint}>{X.basis(held.length)}</p>
-      </Card>
+      <div className={s.summary}>
+        <Card as="section" ariaLabel={X.summary} pad="md" informational>
+          <SectionHeader level={2} id="exit-summary" title={X.summary} />
+          {counts.length === 0 ? <p className={f.hint}>{X.noSummary}</p> : (
+            <ul className={s.list}>
+              {counts.map((x) => (
+                <li key={x.r.id}><span>{x.r.label}</span>
+                  <span className={f.value}>{x.n}</span></li>))}
+            </ul>)}
+          <p className={f.hint}>{X.basis(held.length)}</p>
+        </Card>
+      </div>
     </>
   );
 }

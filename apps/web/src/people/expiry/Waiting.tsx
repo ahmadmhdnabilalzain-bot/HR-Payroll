@@ -4,7 +4,6 @@ import {
   FilterList,
   PageFoot,
   PageHead,
-  StatusPill,
   type StatusTone,
 } from "../../ui/templates";
 import { dayText } from "../words";
@@ -15,6 +14,8 @@ import {
   waitingCounts,
   waitingOnHr,
 } from "./model";
+import { StatusChip } from "../../ui/kit";
+import { chipTone } from "./tone";
 
 const TONE: Record<string, StatusTone> = { overdue: "stop",
   "due-today": "warn", "on-time": "neutral" };
@@ -85,8 +86,8 @@ export function Waiting() {
             "swPeopleRest.waitSince",
             { date: dayText(r.raisedOn, lang) })}</span></span>) },
         { key: "sla", label: t("swPeopleRest.waitAnswerBy"), render: (r) => (
-          <StatusPill tone={TONE[r.sla] ?? "neutral"}>{r.display.sla}
-          </StatusPill>) },
+          <StatusChip tone={chipTone(TONE[r.sla] ?? "neutral")}>
+            {r.display.sla}</StatusChip>) },
       ]}
       empty={t("swPeopleRest.waitEmpty")} />
   );
