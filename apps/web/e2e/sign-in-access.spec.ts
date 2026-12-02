@@ -28,8 +28,10 @@ test("employee-asks-for-access-three-people-sign", async ({ page }) => {
   await page.getByRole("link", { name: "Request access or a role change" })
     .click();
   await expect(h1(page)).toHaveText("Request access or a role change");
-  await page.getByRole("button", { name: "Request access or a role change" })
-    .click();
+  // Scoped to the page: the open tab takes the page's heading as its
+  // name, so the same words are also on a tab button.
+  await page.getByRole("main").getByRole("button", {
+    name: "Request access or a role change" }).click();
   await page.getByLabel("Why you need it").fill("Cover for the payroll");
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText(/Waiting for Arjun Menon/).first())
