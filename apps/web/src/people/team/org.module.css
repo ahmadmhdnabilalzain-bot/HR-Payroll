@@ -25,7 +25,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text-muted);
 }
 
@@ -95,7 +95,7 @@
 .node[data-depth="0"] > .row,
 .node[data-depth="0"] > .foot {
   inline-size: min(100%, 340px);
-  background: var(--color-surface);
+  background: var(--color-raised);
 }
 
 .node[data-depth="0"] > .row {
@@ -146,7 +146,7 @@
   display: grid;
   min-inline-size: 0;
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  background: var(--color-raised);
   /* The department's grey edge along the top. */
   border-block-start: 3px solid var(--edge, var(--color-grey-300));
 }
@@ -454,7 +454,6 @@
   .card {
     padding: var(--space-2) var(--space-3) var(--space-3);
     border-radius: var(--radius-panel);
-    background: var(--color-surface);
   }
 
   .node[data-depth="0"] {
@@ -477,7 +476,6 @@
   .node[data-depth="0"] > .foot {
     inline-size: auto;
     background: none;
-    box-shadow: none;
     padding: 0;
   }
 
@@ -516,7 +514,6 @@
     padding-inline-start: 8px;
     border-radius: 0;
     background: none;
-    box-shadow: none;
   }
 
   .level1 > .node > .row {
@@ -593,7 +590,7 @@ button.person {
   padding: 2px 6px;
   border-radius: var(--radius-pill);
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
   font-size: var(--text-2xs);
   font-weight: 600;
   line-height: 1.2;

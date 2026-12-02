@@ -98,14 +98,6 @@
 
 /* ---- Profile: reporting line, direct reports, KPIs ---- */
 
-.panel {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
