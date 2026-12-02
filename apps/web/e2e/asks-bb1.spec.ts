@@ -48,6 +48,9 @@ test("salary certificate: employee asks, HR then the GM sign off",
     await go(page, "#/people/papers/letters");
     await page.getByRole("link", { name: /Salary certificate.*Jose Reyes/ })
       .first().click();
+    // The request's own page (the list also shows a Sign off per row).
+    await expect(page.getByRole("heading", { level: 1,
+      name: "Salary certificate" })).toBeVisible();
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
     // Signed, not issued: the General manager sees a draft download.

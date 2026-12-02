@@ -36,7 +36,8 @@ test("letter-requested-then-signed-by-the-general-manager", async ({
     .click();
   // The General manager signs; HR issues it (the next step, not this one).
   await page.getByRole("button", { name: "Sign off", exact: true }).click();
-  await expect(page.getByText("Signed").first()).toBeVisible();
+  await expect(page.getByText("Signed", { exact: true }).first())
+    .toBeVisible();
   await expect(page.getByRole("button", { name: /^Issue to/ }))
     .toHaveCount(0);
 });

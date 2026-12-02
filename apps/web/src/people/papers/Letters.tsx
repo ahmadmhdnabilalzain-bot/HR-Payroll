@@ -253,10 +253,9 @@ export function LetterRecord(props: { id: string }) {
   };
   const todo = actionsFor({ state: l.status, role: p.state.role,
     needsSignatory: l.needsSignatory, myTurn: l.signerId === me });
-  // Nobody else may act here: a seat that is not HR and not the signer
-  // is offered a switch to the General manager, as before.
-  const others = p.state.role !== "hr" && l.status === "for-signature" &&
-    !todo.includes("sign");
+  // A letter waiting for signature offers the signer's seat to anyone
+  // who is not the signer (HR included), as before.
+  const others = l.status === "for-signature" && !todo.includes("sign");
   const actions = (
     <>
       {todo.map(button)}
