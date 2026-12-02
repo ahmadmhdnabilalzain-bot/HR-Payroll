@@ -1,13 +1,12 @@
 import type { ChartDryRun } from "@payroll/engine";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { parseCsv } from "../lib/csv";
 import { accountOf, accountsFor } from "../ledger/accounts";
-import { Page } from "../ledger/bits";
-import { Status } from "../ui/Status";
-import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
+import t0 from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
 import {
   asksOf,
@@ -21,6 +20,7 @@ import {
 } from "./model";
 import { useGex, type GexApi } from "./useGex";
 import { useSay, whyWord, type Say, type WordKey } from "./words";
+import b from "../ui/button.module.css";
 import l from "../ledger/ledger.module.css";
 import x from "./gexport.module.css";
 
@@ -101,6 +101,7 @@ function MapTable(p: { api: GexApi; say: Say }) {
   const { api, say } = p;
   const { lang } = useLocale();
   const toast = useToast();
+  const id = useId();
   const [open, setOpen] = useState<string | null>(null);
   const used = usedCodes(api);
   const waiting = waitingChanges(api.gex);
@@ -109,74 +110,82 @@ function MapTable(p: { api: GexApi; say: Say }) {
   const [removing, setRemoving] = useState<string | null>(null);
   const [why, setWhy] = useState("");
   return (
-    <section className={l.card}>
-      <h2 className={l.h2}>{say("a.map")}</h2>
-      <div className={x.scroll} role="region" tabIndex={0}
-        aria-label={say("a.map")}>
-        <table className={`${l.table} ${x.mapTable}`}>
-          <thead><tr>
-            <th scope="col">{say("a.col.ours")}</th>
-            <th scope="col">{say("a.col.code")}</th>
-            <th scope="col">{say("a.col.state")}</th>
-            <th scope="col">{say("a.change")}</th>
-          </tr></thead>
-          <tbody>
-            {list.map((a) => {
-              const m = api.map.get(a.code);
-              const wait = waiting.some((w) => w.change.kind === "map" &&
-                w.change.ours === a.code);
-              const ours = `${a.code} ${lang === "ar" ? a.nameAr : a.name}`;
-              return (
-                <tr key={a.code}>
-                  <td>{ours}</td>
-                  <td>{m === undefined ? "" : `${m.code} ${m.name}`}</td>
-                  <td>{wait ? <Status tone="check">{say("a.waiting")}
-                  </Status> : m === undefined
-                    ? say("a.notMapped") : say("a.mapped")}</td>
-                  <td>
-                    {api.canAsk && !wait && open !== a.code && (
-                      <span className={l.acts}>
-                        <button type="button"
-                          className={`${b.btn} ${b.secondary}`}
-                          aria-label={`${say("a.change")}: ${ours}`}
-                          onClick={() => setOpen(a.code)}>
-                          {say("a.change")}</button>
-                        {m !== undefined && (
+    <Card as="section" labelledBy={id} container pad="md">
+      <div className={x.stack}>
+        <SectionHeader id={id} title={say("a.map")} />
+        <div className={x.scroll} role="region" tabIndex={0}
+          aria-label={say("a.map")}>
+          <table className={`${l.table} ${x.mapTable}`}>
+            <thead><tr>
+              <th scope="col">{say("a.col.ours")}</th>
+              <th scope="col">{say("a.col.code")}</th>
+              <th scope="col">{say("a.col.state")}</th>
+              <th scope="col">{say("a.change")}</th>
+            </tr></thead>
+            <tbody>
+              {list.map((a) => {
+                const m = api.map.get(a.code);
+                const wait = waiting.some((w) => w.change.kind === "map" &&
+                  w.change.ours === a.code);
+                const ours = `${a.code} ${lang === "ar" ? a.nameAr
+                  : a.name}`;
+                return (
+                  <tr key={a.code}>
+                    <td>{ours}</td>
+                    <td>{m === undefined ? "" : `${m.code} ${m.name}`}</td>
+                    <td>
+                      <StatusChip quiet
+                        tone={wait ? "attention"
+                          : m === undefined ? "neutral" : "positive"}>
+                        {wait ? say("a.waiting") : m === undefined
+                          ? say("a.notMapped") : say("a.mapped")}
+                      </StatusChip>
+                    </td>
+                    <td>
+                      {api.canAsk && !wait && open !== a.code && (
+                        <span className={l.acts}>
                           <button type="button"
-                            className={`${b.btn} ${b.quiet}`}
-                            aria-label={`${say("a.remove")}: ${ours}`}
-                            onClick={() => setRemoving(a.code)}>
-                            {say("a.remove")}</button>)}
-                      </span>)}
-                  </td>
-                </tr>);
-            })}
-          </tbody>
-        </table>
+                            className={`${b.btn} ${b.secondary}`}
+                            aria-label={`${say("a.change")}: ${ours}`}
+                            onClick={() => setOpen(a.code)}>
+                            {say("a.change")}</button>
+                          {m !== undefined && (
+                            <button type="button"
+                              className={`${b.btn} ${b.quiet}`}
+                              aria-label={`${say("a.remove")}: ${ours}`}
+                              onClick={() => setRemoving(a.code)}>
+                              {say("a.remove")}</button>)}
+                        </span>)}
+                    </td>
+                  </tr>);
+              })}
+            </tbody>
+          </table>
+        </div>
+        {open !== null && <ChangeForm key={open} api={api} ours={open}
+          say={say} onDone={() => setOpen(null)} />}
+        {removing !== null && (
+          <div className={l.field}>
+            <label htmlFor="gx-remove-why">{say("a.fieldReason")}</label>
+            <textarea id="gx-remove-why" className={l.area} value={why}
+              onChange={(e) => setWhy(e.target.value)} />
+            <div className={l.acts}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={whyNotAsk(api.gex, { kind: "map", ours: removing,
+                  client: null }, why) !== null}
+                onClick={() => {
+                  api.add({ kind: "ask", change: { kind: "map",
+                    ours: removing, client: null }, reason: why });
+                  toast.show(say("a.sent"));
+                  setRemoving(null);
+                  setWhy("");
+                }}>{say("a.send")}</button>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setRemoving(null)}>{say("a.cancel")}</button>
+            </div>
+          </div>)}
       </div>
-      {open !== null && <ChangeForm key={open} api={api} ours={open}
-        say={say} onDone={() => setOpen(null)} />}
-      {removing !== null && (
-        <div className={l.field}>
-          <label htmlFor="gx-remove-why">{say("a.fieldReason")}</label>
-          <textarea id="gx-remove-why" className={l.area} value={why}
-            onChange={(e) => setWhy(e.target.value)} />
-          <div className={l.acts}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={whyNotAsk(api.gex, { kind: "map", ours: removing,
-                client: null }, why) !== null}
-              onClick={() => {
-                api.add({ kind: "ask", change: { kind: "map",
-                  ours: removing, client: null }, reason: why });
-                toast.show(say("a.sent"));
-                setRemoving(null);
-                setWhy("");
-              }}>{say("a.send")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setRemoving(null)}>{say("a.cancel")}</button>
-          </div>
-        </div>)}
-    </section>
+    </Card>
   );
 }
 
@@ -230,30 +239,34 @@ function Answer(p: { api: GexApi; ask: Ask; say: Say }) {
 function Waiting(p: { api: GexApi; say: Say }) {
   const { api, say } = p;
   const { lang } = useLocale();
+  const id = useId();
   const list = waitingChanges(api.gex);
   if (list.length === 0) return null;
   return (
-    <section className={l.card} aria-label={say("a.waitingList")}>
-      <h2 className={l.h2}>{say("a.waitingList")}</h2>
-      <ul className={l.list}>
-        {list.map((a) => (
-          <li key={a.seq} className={l.item}>
-            <span className={l.itemMain}>
-              <span className={l.link}>{describe(a, say, lang)}</span>
-              <span className={l.note}>{say("a.asked",
-                { name: api.d.employee(a.by).name[lang],
-                  reason: a.reason })}</span>
-            </span>
-            <Answer api={api} ask={a} say={say} />
-          </li>))}
-      </ul>
-    </section>
+    <Card as="section" labelledBy={id} container pad="md">
+      <div className={x.stack}>
+        <SectionHeader id={id} title={say("a.waitingList")} />
+        <ul className={x.list}>
+          {list.map((a) => (
+            <li key={a.seq} className={x.item}>
+              <span className={x.itemMain}>
+                <span className={x.itemText}>{describe(a, say, lang)}</span>
+                <span className={l.note}>{say("a.asked",
+                  { name: api.d.employee(a.by).name[lang],
+                    reason: a.reason })}</span>
+              </span>
+              <Answer api={api} ask={a} say={say} />
+            </li>))}
+        </ul>
+      </div>
+    </Card>
   );
 }
 
 /** Reads a client's chart: a dry run first, then a request. */
 function ChartImport(p: { api: GexApi; say: Say }) {
   const { api, say } = p;
+  const id = useId();
   const toast = useToast();
   const [text, setText] = useState("");
   const [reason, setReason] = useState("");
@@ -262,106 +275,109 @@ function ChartImport(p: { api: GexApi; say: Say }) {
     : { kind: "chart", accounts: dry.accounts };
   const why = change === null ? null : whyNotAsk(api.gex, change, reason);
   const rows = useMemo(() => dry === null ? [] : dry.problems, [dry]);
-  if (!api.canAsk) {
-    return (
-      <section className={l.card} aria-label={say("a.chart")} data-static="">
-        <h2 className={l.h2}>{say("a.chart")}</h2>
+  // Read only (no way to ask): information only. Otherwise it holds
+  // the file input, the buttons and the request: a container.
+  return (
+    <Card as="section" labelledBy={id} pad="md" container={api.canAsk}
+      informational={!api.canAsk}>
+      <div className={x.stack}>
+        <SectionHeader id={id} title={say("a.chart")} />
+        {api.canAsk && <p className={l.note}>{say("a.chartLede")}</p>}
         {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
           : <p className={l.note}>{say("a.chartHave",
             { n: api.chart.length })}</p>}
-      </section>
-    );
-  }
-  return (
-    <section className={l.card} aria-label={say("a.chart")} data-static="">
-      <h2 className={l.h2}>{say("a.chart")}</h2>
-      <p className={l.note}>{say("a.chartLede")}</p>
-      {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
-        : <p className={l.note}>{say("a.chartHave",
-          { n: api.chart.length })}</p>}
-      <div className={l.field}>
-        <label htmlFor="gx-file">{say("a.file")}</label>
-        <input id="gx-file" type="file" accept=".csv,text/csv"
-          className={l.input} onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f === undefined) return;
-            void f.text().then((t) => { setText(t); setDry(null); });
-          }} />
-        <label htmlFor="gx-rows">{say("a.paste")}</label>
-        <textarea id="gx-rows" className={l.area} value={text}
-          onChange={(e) => { setText(e.target.value); setDry(null); }} />
+        {api.canAsk && (
+          <>
+            <div className={l.field}>
+              <label htmlFor="gx-file">{say("a.file")}</label>
+              <input id="gx-file" type="file" accept=".csv,text/csv"
+                className={l.input} onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f === undefined) return;
+                  void f.text().then((t) => { setText(t); setDry(null); });
+                }} />
+              <label htmlFor="gx-rows">{say("a.paste")}</label>
+              <textarea id="gx-rows" className={l.area} value={text}
+                onChange={(e) => { setText(e.target.value); setDry(null); }} />
+            </div>
+            <div className={l.acts}>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                disabled={text.trim() === ""}
+                onClick={() => setDry(dryRun(parseCsv(text)))}>
+                {say("a.dry")}</button>
+            </div>
+            {dry !== null && (
+              <div role="status">
+                <p className={l.note}>{dry.ok ? say("a.dryOk",
+                  { n: dry.accounts.length })
+                  : say("a.dryBad", { n: rows.length })}</p>
+                {rows.length > 0 && (
+                  <ul className={x.problems}>
+                    {rows.slice(0, 20).map((r, i) => (
+                      <li key={i}>{say("a.row", { row: r.row })}: {say(
+                        `a.problem.${r.code}` as WordKey)}</li>))}
+                  </ul>)}
+              </div>)}
+            {change !== null && (
+              <div className={l.field}>
+                <label htmlFor="gx-chart-why">{say("a.fieldReason")}</label>
+                <textarea id="gx-chart-why" className={l.area} value={reason}
+                  onChange={(e) => setReason(e.target.value)} />
+                <div className={l.acts}>
+                  <button type="button" className={`${b.btn} ${b.primary}`}
+                    disabled={why !== null} onClick={() => {
+                      api.add({ kind: "ask", change, reason });
+                      toast.show(say("a.sent"));
+                      setText("");
+                      setDry(null);
+                      setReason("");
+                    }}>{say("a.send")}</button>
+                </div>
+                <Refused why={reason === "" ? null : why} say={say} />
+              </div>)}
+          </>)}
       </div>
-      <div className={l.acts}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={text.trim() === ""}
-          onClick={() => setDry(dryRun(parseCsv(text)))}>
-          {say("a.dry")}</button>
-      </div>
-      {dry !== null && (
-        <div role="status">
-          <p className={l.note}>{dry.ok ? say("a.dryOk",
-            { n: dry.accounts.length })
-            : say("a.dryBad", { n: rows.length })}</p>
-          {rows.length > 0 && (
-            <ul className={x.problems}>
-              {rows.slice(0, 20).map((r, i) => (
-                <li key={i}>{say("a.row", { row: r.row })}: {say(
-                  `a.problem.${r.code}` as WordKey)}</li>))}
-            </ul>)}
-        </div>)}
-      {change !== null && (
-        <div className={l.field}>
-          <label htmlFor="gx-chart-why">{say("a.fieldReason")}</label>
-          <textarea id="gx-chart-why" className={l.area} value={reason}
-            onChange={(e) => setReason(e.target.value)} />
-          <div className={l.acts}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={why !== null} onClick={() => {
-                api.add({ kind: "ask", change, reason });
-                toast.show(say("a.sent"));
-                setText("");
-                setDry(null);
-                setReason("");
-              }}>{say("a.send")}</button>
-          </div>
-          <Refused why={reason === "" ? null : why} say={say} />
-        </div>)}
-    </section>
+    </Card>
   );
 }
 
 function History(p: { api: GexApi; say: Say }) {
   const { api, say } = p;
   const { lang } = useLocale();
+  const id = useId();
   const done = api.gex.flatMap((e) => e.kind === "decide" ? [e] : [])
     .reverse();
   // A log of decisions and an empty chart: information only.
   return (
-    <section className={l.card} aria-label={say("a.history")} data-static="">
-      <h2 className={l.h2}>{say("a.history")}</h2>
-      {done.length === 0 ? <Empty compact title={say("a.noHistory")} />
-        : (
-          <ul className={l.list}>
-            {done.map((e) => {
-              const a = asksOf(api.gex).find((z) => z.seq === e.of);
-              if (a === undefined) return null;
-              const who = api.d.employee(e.by).name[lang];
-              return (
-                <li key={e.seq} className={l.item}>
-                  <span className={l.itemMain}>
-                    <span className={l.link}>{describe(a, say, lang)}</span>
-                    <span className={l.note}>{say("a.asked",
-                      { name: api.d.employee(a.by).name[lang],
-                        reason: a.reason })}</span>
-                  </span>
-                  <Status tone={e.verdict === "sign" ? "done" : "neutral"}>
-                    {e.verdict === "sign" ? say("a.signedBy", { name: who })
-                      : say("a.declinedBy", { name: who, note: e.note })}
-                    {" "}{formatDate(e.on, lang)}</Status>
-                </li>);
-            })}
-          </ul>)}
-    </section>
+    <Card as="section" labelledBy={id} pad="md" informational>
+      <div className={x.stack}>
+        <SectionHeader id={id} title={say("a.history")} />
+        {done.length === 0 ? <Empty compact title={say("a.noHistory")} />
+          : (
+            <ul className={x.list}>
+              {done.map((e) => {
+                const a = asksOf(api.gex).find((z) => z.seq === e.of);
+                if (a === undefined) return null;
+                const who = api.d.employee(e.by).name[lang];
+                return (
+                  <li key={e.seq} className={x.item}>
+                    <span className={x.itemMain}>
+                      <span className={x.itemText}>
+                        {describe(a, say, lang)}</span>
+                      <span className={l.note}>{say("a.asked",
+                        { name: api.d.employee(a.by).name[lang],
+                          reason: a.reason })}</span>
+                    </span>
+                    <StatusChip quiet
+                      tone={e.verdict === "sign" ? "positive" : "neutral"}>
+                      {e.verdict === "sign" ? say("a.signedBy", { name: who })
+                        : say("a.declinedBy", { name: who, note: e.note })}
+                      {" "}{formatDate(e.on, lang)}</StatusChip>
+                  </li>);
+              })}
+            </ul>)}
+      </div>
+    </Card>
   );
 }
 
@@ -374,24 +390,26 @@ export function Accounting() {
   const missing = [...used].filter((c) => !api.map.has(c));
   const waiting = waitingChanges(api.gex).length;
   return (
-    <Page>
+    <div className={t0.page}>
       <PageHead title={say("a.title")} lede={say("a.lede")}
         state={waiting > 0 ? { word: say("a.stWaiting", { n: waiting }),
           tone: "warning" } : missing.length > 0
           ? { word: say("a.stMissing", { n: missing.length }),
             tone: "warning" } : { word: say("a.stOk"), tone: "success" }} />
-      <section className={l.card}>
-        <p className={l.note} role="status">{missing.length === 0
-          ? say("a.statusAll") : say("a.status",
-            { total: used.size, n: missing.length })}</p>
-        <a className={`${b.btn} ${b.secondary}`}
-          href="#/ledger/export">{say("a.exportLink")}</a>
-        {!api.canAsk && <p className={l.note}>{say("a.readOnly")}</p>}
-      </section>
+      <Card container pad="md">
+        <div className={x.stack}>
+          <p className={l.note} role="status">{missing.length === 0
+            ? say("a.statusAll") : say("a.status",
+              { total: used.size, n: missing.length })}</p>
+          <a className={`${b.btn} ${b.secondary}`}
+            href="#/ledger/export">{say("a.exportLink")}</a>
+          {!api.canAsk && <p className={l.note}>{say("a.readOnly")}</p>}
+        </div>
+      </Card>
       <Waiting api={api} say={say} />
       <MapTable api={api} say={say} />
       <ChartImport api={api} say={say} />
       <History api={api} say={say} />
-    </Page>
+    </div>
   );
 }

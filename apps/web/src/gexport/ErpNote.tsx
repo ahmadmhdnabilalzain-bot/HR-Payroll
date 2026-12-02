@@ -1,8 +1,10 @@
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
-import { Page } from "../ledger/bits";
+import t0 from "../ui/templates/templates.module.css";
 import { useSay } from "./words";
 import l from "../ledger/ledger.module.css";
+import x from "./gexport.module.css";
 
 /**
  * Setup, ERP connection (`#/setup/erp/erp`): plainly, that no live
@@ -13,18 +15,20 @@ import l from "../ledger/ledger.module.css";
 export function ErpNote() {
   const say = useSay();
   return (
-    <Page>
+    <div className={t0.page}>
       <PageHead title={say("e.title")}
         state={{ word: say("e.state") }} />
-      <section className={l.card}>
-        <p role="status">{say("e.notice")}</p>
-        <div className={l.acts}>
-          <a className={`${b.btn} ${b.primary}`}
-            href="#/ledger/export">{say("e.openExport")}</a>
-          <a className={`${b.btn} ${b.secondary}`}
-            href="#/setup/erp/gl">{say("e.openAccounting")}</a>
+      <Card container pad="md">
+        <div className={x.stack}>
+          <p role="status">{say("e.notice")}</p>
+          <div className={l.acts}>
+            <a className={`${b.btn} ${b.primary}`}
+              href="#/ledger/export">{say("e.openExport")}</a>
+            <a className={`${b.btn} ${b.secondary}`}
+              href="#/setup/erp/gl">{say("e.openAccounting")}</a>
+          </div>
         </div>
-      </section>
-    </Page>
+      </Card>
+    </div>
   );
 }

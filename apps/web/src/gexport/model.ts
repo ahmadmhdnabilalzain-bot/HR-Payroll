@@ -212,8 +212,10 @@ export const dryRun = (rows: readonly (readonly string[])[]): ChartDryRun =>
 
 const lastDay = (period: string): string => {
   const [y, m] = period.split("-").map(Number);
-  const d = new Date(Date.UTC(y!, m!, 0));
-  return `${period}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  const leap = (y! % 4 === 0 && y! % 100 !== 0) || y! % 400 === 0;
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
+    31];
+  return `${period}-${String(days[m! - 1]).padStart(2, "0")}`;
 };
 
 /**
