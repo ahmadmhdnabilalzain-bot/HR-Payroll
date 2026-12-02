@@ -6,11 +6,13 @@ import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { Sheet } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
+import { Card } from "../../ui/kit";
 import { itemHref } from "../../item/href";
 import { textIn, titleIn } from "./lang";
 import { RedFlag } from "../../hrflags/RedFlag";
 import { hrefOf } from "../../demo/route";
 import { inboxNotes } from "./model";
+import pg from "./inbox-pages.module.css";
 import s from "./inbox.module.css";
 
 /**
@@ -54,46 +56,49 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
     if (!v) p.onClose();
   };
   const notes = inboxNotes(data, state);
-  const unread = notes.filter((n) => n.unread).map((n) => n.id);
+  const unread = notes.filter((x) => x.unread).map((x) => x.id);
   return (
     <>
       <Sheet open={p.open} title={t("inbox.notes")}
         onClose={() => setOpen(false)}>
-        {notes.length === 0 ? <p className={s.empty}>{t("inbox.notesEmpty")}</p>
+        {notes.length === 0
+          ? <p className={pg.empty}>{t("inbox.notesEmpty")}</p>
           : (
-            <ul className={s.notes}>
-              {notes.map((n) => (
-                <li key={n.id} data-unread={n.unread}
-                  className={`${s.note} ${s.linkRow} ${s.stretch}`}>
-                  {/* The title's link covers the whole notification. */}
-                  <a className={`${s.noteTitle} ${s.stretched}`}
-                    href={itemHref("notification", n.id)} onClick={() => {
-                      dispatch({ type: "notes-read", ids: [n.id] });
-                      setOpen(false);
-                    }}>{titleIn(n, lang)}</a>
-                  {n.source.kind === "issue" &&
-                    n.href === hrefOf("pay-run", "fix") && (
-                    <RedFlag>{t("flags.wStop")}</RedFlag>)}
-                  <span className={s.body}>{amountsHidden(state)
-                    ? maskMoney(textIn(n, n.body, lang))
-                    : textIn(n, n.body, lang)}</span>
-                  {n.via !== null && (
-                    <span className={s.meta}>{n.via}</span>
-                  )}
-                  <span className={s.meta}>
-                    {n.agoText}
-                    {n.unread && (
-                      <span className="visually-hidden">
-                        {`, ${t("inbox.unread")}`}
-                      </span>
+            <Card pad="md">
+              <ul className={pg.notes}>
+                {notes.map((x) => (
+                  <li key={x.id} data-unread={x.unread}
+                    className={`${pg.note} ${pg.rowLink}`}>
+                    {/* The title's link covers the whole notification. */}
+                    <a className={`${pg.noteTitle} ${pg.stretched}`}
+                      href={itemHref("notification", x.id)} onClick={() => {
+                        dispatch({ type: "notes-read", ids: [x.id] });
+                        setOpen(false);
+                      }}>{titleIn(x, lang)}</a>
+                    {x.source.kind === "issue" &&
+                      x.href === hrefOf("pay-run", "fix") && (
+                      <RedFlag>{t("flags.wStop")}</RedFlag>)}
+                    <span className={pg.body}>{amountsHidden(state)
+                      ? maskMoney(textIn(x, x.body, lang))
+                      : textIn(x, x.body, lang)}</span>
+                    {x.via !== null && (
+                      <span className={pg.meta}>{x.via}</span>
                     )}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span className={pg.meta}>
+                      {x.agoText}
+                      {x.unread && (
+                        <span className="visually-hidden">
+                          {`, ${t("inbox.unread")}`}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           )}
         {unread.length > 0 && (
-          <div className={s.sheetFoot}>
+          <div className={pg.sheetFoot}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => {
                 dispatch({ type: "notes-read", ids: unread });

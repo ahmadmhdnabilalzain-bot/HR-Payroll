@@ -36,7 +36,7 @@ export function Trend() {
   const total = fils(src.months.reduce((n, x) => n + x.gross, 0n));
   const net = fils(src.months.reduce((n, x) => n + x.net, 0n));
   return (
-    <ReportPage crumbs={crumbs} title={t("swReports.trTitle")}
+    <ReportPage framed crumbs={crumbs} title={t("swReports.trTitle")}
       period={t("swReports.otPeriod", { from: src.months[0]!.label,
         to: last.label })}
       figure={{ label: t("swReports.trFigure", { month: last.label }),

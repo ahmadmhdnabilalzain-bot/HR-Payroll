@@ -44,6 +44,8 @@ async function deadHere(page: Page): Promise<Cand[]> {
     if (main === null) return [];
     const SKIP = "[data-ghost],[data-static],[role=dialog],h1,h2,h3," +
       "thead,dl,nav,[aria-hidden='true']:not([data-face])";
+    // A container card (data-static-self) is skipped alone: its
+    // descendants are walked below, as before.
     const TILE = /(^|_)(card|tile)(_|$)/i;
     const cls = (e: Element): string => {
       const c = e.className as unknown;
@@ -74,6 +76,7 @@ async function deadHere(page: Page): Promise<Cand[]> {
     const flagged: Element[] = [];
     for (const e of main.querySelectorAll<Element>("*")) {
       if (e.closest(SKIP) !== null || e instanceof SVGElement) continue;
+      if (e.hasAttribute("data-static-self")) continue;
       if (flagged.some((f) => f.contains(e))) continue;
       const t = e.tagName.toLowerCase();
       const text = words(e);
@@ -113,6 +116,54 @@ async function deadHere(page: Page): Promise<Cand[]> {
     return out;
   }, LIVE);
 }
+
+/**
+ * Self-tests: the detector proves itself on fixture pages before the
+ * walks trust it. A container card (data-static-self) is skipped
+ * alone; a data-static box is skipped with everything inside it.
+ */
+const ROWS = (attr: string): string =>
+  `<main><section ${attr}><ul>` +
+  `<li><a href="#/swap/1">Swap one, open</a></li>` +
+  "<li>Withdraw row that opens nothing</li>" +
+  "</ul></section></main>";
+const CARD = (attr: string): string =>
+  `<main><div class="card_x" ${attr}>Withdraw hint, no control</div>` +
+  '<div class="card_x">Other card, no control</div></main>';
+const reportedText = (found: Cand[], text: string): boolean =>
+  found.some((c) => c.text.includes(text));
+
+test.describe("self-test: the dead-click check", () => {
+  test("self-test: a dead row inside a container card is reported",
+    async ({ page }) => {
+      await page.setContent(ROWS("data-static-self"));
+      const found = await deadHere(page);
+      expect(reportedText(found, "Withdraw row"),
+        JSON.stringify(found)).toBe(true);
+    });
+
+  test("self-test: a container card itself is not reported",
+    async ({ page }) => {
+      await page.setContent(CARD("data-static-self"));
+      expect(reportedText(await deadHere(page), "Withdraw hint"))
+        .toBe(false);
+      // The same box without the mark is reported: the fixture works.
+      await page.setContent(CARD(""));
+      expect(reportedText(await deadHere(page), "Withdraw hint"))
+        .toBe(true);
+    });
+
+  test("self-test: a dead row inside a data-static card stays exempt",
+    async ({ page }) => {
+      await page.setContent(ROWS("data-static"));
+      expect(reportedText(await deadHere(page), "Withdraw row"))
+        .toBe(false);
+      // The same rows without the mark are reported.
+      await page.setContent(ROWS(""));
+      expect(reportedText(await deadHere(page), "Withdraw row"))
+        .toBe(true);
+    });
+});
 
 /** The page's state a click may change: route, sheets, text. */
 const stateOf = (page: Page): Promise<string> => page.evaluate(() =>

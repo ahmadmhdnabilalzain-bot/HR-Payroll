@@ -1,0 +1,38 @@
+/* Held, then released (Visual v2): a status capsule that the ink
+ * sweeps across. The base and the ink share one grid cell. */
+.release {
+  position: relative;
+  display: inline-grid;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.base,
+.ink {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 28px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+}
+
+.base {
+  border: 1px solid var(--color-divider-strong);
+  color: var(--color-text-muted);
+}
+
+.ink {
+  border: 1px solid var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+}

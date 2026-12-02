@@ -509,7 +509,7 @@
   }
  },
  "suspense": [
-  "home/HomeHr.tsx:89",
+  "home/HomeHr.tsx:93",
   "home/Kpis.tsx:49",
   "home/PayRunHero.tsx:119",
   "home/PeopleStrip.tsx:44",
@@ -520,12 +520,12 @@
   "ledger/PaidCard.tsx:106",
   "me/MyPayslips.tsx:56",
   "people/moves/Settlement.tsx:33",
-  "people/referrals/index.tsx:12",
-  "reports/Reports.tsx:70",
-  "reports/Reports.tsx:79",
+  "people/referrals/index.tsx:13",
+  "reports/Reports.tsx:69",
+  "reports/Reports.tsx:78",
   "reports/analysis/index.tsx:15",
   "setup/migration/Fields.tsx:31",
   "setup/migration/SetupMigration.tsx:33",
-  "time/extra/MyTimeCard.tsx:26"
+  "time/extra/MyTimeCard.tsx:27"
  ]
 }

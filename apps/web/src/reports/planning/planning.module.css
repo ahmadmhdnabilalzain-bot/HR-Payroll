@@ -1,4 +1,15 @@
 /* Planning screens: the quiet blocks around a template's own page. */
+/* A block card on the page grid, as wide as the report above it. */
+.block {
+  inline-size: min(var(--container), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -35,6 +46,19 @@
 .links a[aria-current="page"] {
   border-color: var(--color-text);
   font-weight: 500;
+}
+
+/* Phones: the department tabs scroll along one line, not wrap. */
+@media (max-width: 760px) {
+  .links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .links a {
+    flex: none;
+  }
 }
 
 /* A wide table scrolls inside its own focusable region. */
@@ -102,7 +126,8 @@
 
 /* Phones: the last line clears the fixed bottom bar. */
 @media (max-width: 760px) {
-  .wrap {
+  .wrap,
+  .block {
     padding-block-end: calc(var(--space-8) + 56px +
       env(safe-area-inset-bottom));
   }

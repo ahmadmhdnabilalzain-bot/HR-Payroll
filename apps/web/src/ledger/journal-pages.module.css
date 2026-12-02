@@ -1,0 +1,23 @@
+/* Visual v2 composition for the journal screens. Tokens only. */
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.wide {
+  grid-column: 1 / -1;
+}

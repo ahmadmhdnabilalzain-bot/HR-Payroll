@@ -207,6 +207,10 @@ a.line:focus-visible {
   font-size: var(--text-sm);
 }
 
+.to {
+  margin-inline: var(--space-1);
+}
+
 .btnRow {
   display: flex;
   flex-wrap: wrap;

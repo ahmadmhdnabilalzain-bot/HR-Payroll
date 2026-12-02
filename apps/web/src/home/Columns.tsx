@@ -16,6 +16,7 @@ import { areaHref } from "./inbox/model";
 import { payStage } from "./payStage";
 import { Digest, type DigestLine } from "./today/Digest";
 import { byMode, daysToPay, type HomeMode } from "./today/mode";
+import { ModeLine } from "./today/ModeLine";
 import { Priorities, TOP, type PriorityRow } from "./today/Priorities";
 import { Provenance } from "./today/Provenance";
 import { waitingRows } from "./waiting";
@@ -43,7 +44,10 @@ export function Decisions(p: { onAll(): void; mode: HomeMode }) {
           formatDayMonth(a.requestedOn, lang),
         href: itemHref("decision", a.id),
         verb: mine ? decide : t("home.decOpen"),
-        hint: mine ? "D" : undefined };
+        hint: mine ? "D" : undefined,
+        person: { id: a.employeeId ?? a.makerId,
+          name: data.employee(a.employeeId ?? a.makerId).name[lang] },
+        tone: mine ? "accent" : "info" };
     }),
     ...waiting.tasks.map((x): PriorityRow => ({ key: x.id,
       what: titleIn(x, lang), who: x.detail, href: x.href, verb: decide,
@@ -69,7 +73,7 @@ export function Decisions(p: { onAll(): void; mode: HomeMode }) {
  * "Fix": what stops or spoils the run, the stopping ones first; the
  * top four, with "All N" opening the rest of Home (the full list).
  */
-export function Fixes(p: { onAll(): void }) {
+export function Fixes(p: { onAll(): void; mode: HomeMode }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const list = openIssues(data, state)
@@ -82,10 +86,14 @@ export function Fixes(p: { onAll(): void }) {
       : data.employee(i.employeeId).name[lang],
     who: i.title[lang], href: itemHref("pay-issue", i.id),
     verb: hr ? t("home.fixAct") : t("home.decOpen"),
-    hint: hr ? "F" : undefined }));
+    hint: hr ? "F" : undefined,
+    ...(i.employeeId === null ? {} : { person: { id: i.employeeId,
+      name: data.employee(i.employeeId).name[lang] } }),
+    tone: hr ? "attention" : "info" }));
   return (
     <Priorities id="fix-title" title={t("home.fixTitle")}
       count={list.length} rows={rows} empty={t("home.fixNone")}
+      lead={<ModeLine mode={p.mode} />}
       all={list.length > TOP ? { label: t("home.fixAll", {
         count: formatNumber(list.length, lang) }),
       href: "#all-priorities", onOpen: p.onAll } : undefined}

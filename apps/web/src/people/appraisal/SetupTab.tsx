@@ -15,6 +15,7 @@ import { growthHref, shortDay } from "../team/common";
 import { fill } from "../team/words";
 import { scopeText, type CycleView } from "./model";
 import { W } from "./words";
+import { Panel } from "./pieces";
 import s from "./appraisal.module.css";
 
 const DATE_FIELDS: [keyof ApprStageDates, string][] = [
@@ -58,9 +59,7 @@ export function SetupTab(p: { c: CycleView }) {
   return (
     <div className={s.stack}>
       <p className={s.muted}>{W.setupLede}</p>
-      <section className={s.block} aria-label={t("swPeopleRest.setupCycle")}>
-        <h2 className={s.blockTitle}>{c.spec.published ? W.published
-          : W.draft}</h2>
+      <Panel title={c.spec.published ? W.published : W.draft}>
         {editable ? (
           <form className={s.block} onSubmit={(e) => {
             e.preventDefault();
@@ -183,9 +182,8 @@ export function SetupTab(p: { c: CycleView }) {
             <div><dt className={s.pairLabel}>{W.scope}</dt>
               <dd>{scopeText(data, c.spec)}</dd></div>
           </dl>)}
-      </section>
-      <section className={s.block} aria-label={W.template}>
-        <h2 className={s.blockTitle}>{W.template}</h2>
+      </Panel>
+      <Panel title={W.template}>
         <p className={s.muted}>{W.basedOn}</p>
         <ul className={s.rows}>
           {APPR_TEMPLATES.map((t) => {
@@ -211,7 +209,7 @@ export function SetupTab(p: { c: CycleView }) {
               </li>);
           })}
         </ul>
-      </section>
+      </Panel>
     </div>
   );
 }

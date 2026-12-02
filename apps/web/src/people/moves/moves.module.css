@@ -1,39 +1,11 @@
 /* Hiring, joining and leaving: only what the templates do not give. */
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  white-space: nowrap;
-}
 
-.dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
-  flex: none;
-}
-
-.dot[data-tone="ok"] {
-  background: var(--color-success);
-}
-
-.dot[data-tone="warn"] {
-  background: var(--color-warning);
-}
-
-.dot[data-tone="info"] {
-  background: var(--color-info);
-}
-
-/* An inset grouped list: checklist items, settlement lines. */
+/* A grouped list inside a Card: checklist items, settlement lines. The
+ * hairline between rows separates them; the Card gives the surface. */
 .group {
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   list-style: none;
-  overflow: hidden;
 }
 
 .item {
@@ -100,6 +72,10 @@
   gap: var(--space-4);
 }
 
+.to {
+  margin-inline: var(--space-1);
+}
+
 .nameLink {
   display: inline;
   padding: 0;
@@ -126,16 +102,6 @@
   display: grid;
   gap: var(--space-5);
   max-inline-size: 720px;
-}
-
-.settleTotal {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.settleTotal span:first-child {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
 }
 
 .lines {

@@ -18,6 +18,7 @@
   display: grid;
   grid-template-columns: var(--ws-list) minmax(0, 1fr);
   align-items: start;
+  column-gap: var(--space-5);
 }
 
 .page[data-drawer="open"] {
@@ -30,9 +31,11 @@
   inset-block-start: var(--ws-top);
   display: flex;
   flex-direction: column;
-  block-size: calc(100dvh - var(--ws-top));
+  block-size: calc(100dvh - var(--ws-top) - var(--space-5));
+  margin-block: var(--space-4);
+  margin-inline-start: var(--space-5);
   min-inline-size: 0;
-  border-inline-end: var(--hw, 1px) solid var(--color-divider);
+  overflow: hidden;
 }
 
 .listHead {
@@ -415,7 +418,7 @@
   .listPane {
     position: static;
     block-size: auto;
-    border-inline-end: 0;
+    margin: var(--space-4);
   }
 
   .rows {

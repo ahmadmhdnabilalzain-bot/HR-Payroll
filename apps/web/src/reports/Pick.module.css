@@ -36,7 +36,7 @@
 .label {
   min-inline-size: 15ch;
   color: var(--color-text-muted);
-  font-size: 17px;
+  font-size: var(--text-lg);
   line-height: 24px;
   text-align: center;
 }

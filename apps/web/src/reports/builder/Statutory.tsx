@@ -7,6 +7,7 @@ import { Drawer } from "../../ui/Drawer";
 import { DownloadData } from "../../ui/DownloadData";
 import { buttonClass } from "../../ui/Button";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { sheetsOfPdf } from "../../lib/exportData";
 import { BuilderGate } from "./gate";
@@ -61,6 +62,7 @@ function Statutory() {
     <section className={s.page}>
       <PageHead title={ws("title")} lede={ws("lede")} />
       <div className={s.cols}>
+        <Card className={s.side}>
         <ul className={s.list} aria-label={ws("listLabel")}>
           {list.map((x) => (
             <li key={x.id}>
@@ -72,8 +74,10 @@ function Statutory() {
             </li>
           ))}
         </ul>
-        <div className={s.main}>
-          <h2 className={s.h2}>{t.layout.title[lang]}</h2>
+        </Card>
+        <Card as="section" labelledBy="stat-title" className={s.main}>
+          <SectionHeader id="stat-title" level={2}
+            title={t.layout.title[lang]} />
           <p className={s.line}>{t.shows[lang]}</p>
           <p className={s.line}>{periodText(t, sel, lang)}</p>
           {t.period?.mode === "month" && (
@@ -150,8 +154,10 @@ function Statutory() {
             <div className={s.box}><span>{ws("preparedBy")}</span></div>
             <div className={s.box}><span>{ws("reviewedBy")}</span></div>
           </div>
-          <p className={s.note} data-fixed-note="">{FIXED_NOTE[lang]}</p>
-        </div>
+          <div className={s.foot}>
+            <p className={s.note} data-fixed-note="">{FIXED_NOTE[lang]}</p>
+          </div>
+        </Card>
       </div>
       <Drawer open={why} onClose={() => setWhy(false)}
         title={ws("explain")}>

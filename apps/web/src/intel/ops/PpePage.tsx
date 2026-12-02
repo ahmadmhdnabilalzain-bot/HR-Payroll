@@ -9,6 +9,7 @@ import { addDaysIso } from "./source";
 import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 const STATE: Record<KitItem["state"], MessageKey> = {
   held: "swIntelOps.ppeStateHeld", expiring: "swIntelOps.ppeStateExpiring",
@@ -59,11 +60,12 @@ export function PpePage() {
         i.state === "expired").length],
       [t("swIntelOps.ppeStripGone"), gone.length]]} />
       {office && orders.length > 0 && (
-        <section className={s.section} aria-labelledby="ppe-re">
-          <h2 className={s.h2} id="ppe-re">{t("swIntelOps.ppeReorders")}</h2>
+        <Card as="section" labelledBy="ppe-re">
+          <SectionHeader level={2} id="ppe-re"
+            title={t("swIntelOps.ppeReorders")} />
           <ul className={s.list}>
             {orders.map((o) => (
-              <li key={o.key} className={s.card}>
+              <Card as="li" variant="flat" pad="md" key={o.key}>
                 <div className={s.cardHead}>
                   <strong>{t("swIntelOps.ppeReorderRow", { count: String(
                     o.count), type: o.typeName, size: o.size })}</strong>
@@ -85,18 +87,19 @@ export function PpePage() {
                         kind: "ppe-order", key: o.key, taskId }),
                       t("swIntelOps.ppeReorderBooked"))}>
                       {t("swIntelOps.ppeReorderBtn")}</button>)}
-              </li>))}
+              </Card>))}
           </ul>
-        </section>)}
-      <section className={s.section} aria-labelledby="ppe-held">
-        <h2 className={s.h2} id="ppe-held">{t("swIntelOps.cmnIssued")}</h2>
+        </Card>)}
+      <Card as="section" labelledBy="ppe-held">
+        <SectionHeader level={2} id="ppe-held"
+          title={t("swIntelOps.cmnIssued")} />
         <ul className={s.list} aria-label={t("swIntelOps.ppeIssuedAria")}>
           {mine.map((i) => <Item key={i.id} i={i} can={can && office} />)}
           {mine.length === 0 && (
             <li><Empty compact title={t("swW2B.ppeNothingTitle")} /></li>
           )}
         </ul>
-      </section>
+      </Card>
       {office && <Stock rows={stock} />}
       {office && can && <Issue />}
       <Basis>{t("swIntelOps.ppeBasis",
@@ -111,7 +114,7 @@ function Item(p: { i: KitItem; can: boolean }) {
   const { t } = useLocale();
   const i = p.i;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <strong>{t("swIntelOps.ppeItemTitle",
           { type: i.typeName, size: i.size })}</strong>
@@ -132,15 +135,16 @@ function Item(p: { i: KitItem; can: boolean }) {
           onClick={() => act.log({ kind: "ppe-return", issueId: i.id },
             t("swIntelOps.ppeReturnedToast"))}>
           {t("swIntelOps.ppeMarkReturned")}</button>)}
-    </li>
+    </Card>
   );
 }
 
 function Stock(p: { rows: ReturnType<typeof stockRows> }) {
   const { t } = useLocale();
   return (
-    <section className={s.section} aria-labelledby="ppe-stock">
-      <h2 className={s.h2} id="ppe-stock">{t("swIntelOps.ppeStock")}</h2>
+    <Card as="section" labelledBy="ppe-stock">
+      <SectionHeader level={2} id="ppe-stock"
+        title={t("swIntelOps.ppeStock")} />
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
@@ -158,7 +162,7 @@ function Stock(p: { rows: ReturnType<typeof stockRows> }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -176,8 +180,9 @@ function Issue() {
   const useSize = size !== "" && type?.sizes.includes(size) === true
     ? size : type?.sizes[0] ?? "";
   return (
-    <section className={s.section} aria-labelledby="ppe-issue">
-      <h2 className={s.h2} id="ppe-issue">{t("swIntelOps.ppeIssueHead")}</h2>
+    <Card as="section" labelledBy="ppe-issue">
+      <SectionHeader level={2} id="ppe-issue"
+        title={t("swIntelOps.ppeIssueHead")} />
       <div className={s.row}>
         <label className={s.field}><span>{t("swIntelOps.ppeTo")}</span>
           <select className={s.input} value={who}
@@ -206,6 +211,6 @@ function Issue() {
           t("swIntelOps.ppeIssuedToast"))}>
           {t("swIntelOps.ppeIssueBtn")}</button>
       </div>
-    </section>
+    </Card>
   );
 }

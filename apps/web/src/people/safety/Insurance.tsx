@@ -3,9 +3,9 @@ import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History } from "../papers/History";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
-import { safetyHref, useSafety, type Safety } from "./common";
+import { Chip, safetyHref, useSafety, type Safety } from "./common";
 import { fill, T } from "./words";
 
 const W = T.insurance;
@@ -37,6 +37,7 @@ export function Insurance(p: { rest: string[] }) {
   return (
     <FilterList title={W.title} lede={`${W.lede} ${sf.data.safety
       .insuranceBasis}`} rows={rows} rowKey={(x) => x.id}
+    avatar={(x) => ({ id: x.employeeId, name: x.name })}
     searchText={(x) => `${x.name} ${x.jobText}`}
     rowHref={(x) => safetyHref("insurance", x.employeeId)}
     segments={[
@@ -52,7 +53,7 @@ export function Insurance(p: { rest: string[] }) {
         <Stack main={x.name} sub={`${x.jobText}, ${x.placeText}`} />) },
       { key: "s", label: W.status, render: (x) => {
         const v = viewOf(x, sf);
-        return <Status word={v.word} tone={tone(v.status)} />;
+        return <Chip tone={tone(v.status)}>{v.word}</Chip>;
       } },
       { key: "c", label: W.card, render: (x) => viewOf(x, sf).card },
       { key: "r", label: W.renewal, render: (x) => x.display.renewal },

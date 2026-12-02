@@ -12,18 +12,28 @@ import { LinkItem } from "../ui/RowLink";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useTimeData, useWho } from "../time/shared";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
+import {
+  CircleAlert, CircleDashed, Clock, Laptop, Plane, UserRound,
+} from "../ui/kit/icons";
 import {
   exceptionsToday,
   presenceRows,
+  rosterIds,
   type ExceptionKind,
   type Presence,
 } from "./model";
-import { hrefIfOpen, PresenceStatus, PRESENCE, Strip } from "./parts";
+import { hrefIfOpen, PRESENCE } from "./parts";
+import { PresenceChip, Tiles } from "./TaskParts";
 import s from "./ops.module.css";
+import k from "./TaskParts.module.css";
+import a from "./AttendanceToday.module.css";
 import { seatOf } from "../nav/seats";
 
 const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote",
   "not-yet"];
+const ICON = { present: UserRound, late: Clock, absent: CircleAlert,
+  leave: Plane, remote: Laptop, "not-yet": CircleDashed };
 const EXC: Record<ExceptionKind, MessageKey> = {
   late: "swOkrOps.opsExcLate", absent: "swOkrOps.opsExcAbsent",
   missing: "swOkrOps.opsExcMissing", overtime: "swOkrOps.opsExcOvertime",
@@ -53,7 +63,7 @@ export function AttendanceToday() {
   const deptOf = (id: string) => data.people.person(id)?.department[who
     .lang] ?? "";
   const clock = useClockOverlay();
-  const all = presenceRows(t, who.visible, clock.live);
+  const all = presenceRows(data, state, rosterIds(data, state, who.visible));
   const rows = all.filter((r) => dept === "all" ||
     data.people.person(r.id)?.departmentId === dept);
   const shown = rows.filter((r) => only === null || r.presence === only);
@@ -67,94 +77,116 @@ export function AttendanceToday() {
       <PageHead title={tr("swOkrOps.opsAttTitle")}
         lede={tr("swOkrOps.opsAttLede", { day: dayText(t.asOf, who.lang),
           n: n("present") + n("late"), total: rows.length })} />
-      <Strip label={tr("swOkrOps.opsAttCounts")} items={ORDER.map((p) => ({
+      <Tiles label={tr("swOkrOps.opsAttCounts")} items={ORDER.map((p) => ({
         label: p === "present" ? tr("swOkrOps.opsPresCountPresent")
           : tr(PRESENCE[p][0]),
-        value: n(p), tone: p === "absent" && n(p) > 0 ? "stop" as const
+        value: n(p), icon: ICON[p],
+        tone: p === "absent" && n(p) > 0 ? "stop" as const
           : p === "late" && n(p) > 0 ? "warn" as const : undefined,
         pressed: only === p,
         onClick: () => setOnly(only === p ? null : p) }))} />
-      <FlagPanel kinds={["unjustified", "below-standard"]} />
-      <UnexplainedPanel />
-      <div className={s.filters}>
-        <label>{tr("swOkrOps.opsAttTeam")}
-          <select value={dept} onChange={(e) => setDept(e.target.value)}>
-            <option value="all">{tr("swOkrOps.opsAttAllTeams")}</option>
-            {depts.map((d) => <option key={d.id} value={d.id}>
-              {d.name[who.lang]}</option>)}
-          </select>
-        </label>
-        {only !== null && (
-          <button type="button" className={`${s.btn} ${s.link}`}
-            onClick={() => setOnly(null)}>
-            {tr("swOkrOps.opsAttShowAll")}</button>
-        )}
-      </div>
-      <section className={s.section} aria-labelledby="exc-title">
-        <h2 id="exc-title" className={s.h2}>
-          {tr("swOkrOps.opsAttExceptions")}</h2>
-        {exc.length === 0 ? <p className={s.muted}>
-          {tr("swOkrOps.opsAttNothing")}</p>
-          : (
-            <ul className={s.list}>
-              {exc.map((x) => {
-                const href = x.item !== undefined
-                  ? itemHref("clock-alert", x.item)
-                  : hrefIfOpen(seatOf(state), "time-off", ...x.page);
-                const to = href ?? (x.employeeId === null ? undefined
-                  : hrefOf("people", x.employeeId));
-                const name = x.employeeId === null
-                  ? tr("swOkrOps.opsAttNoOwner") : who.name(x.employeeId);
-                return (
-                  <LinkItem key={x.id} className={s.item} href={to}
-                    {...(to === undefined ? { "data-static": "" } : {})}>
-                    <span className={s.itemMain}>
-                      <strong>{tr("swOkrOps.opsAttExcLine",
-                        { kind: tr(EXC[x.kind]), name })}</strong>
-                      <span className={s.muted}>{x.detail}</span>
-                    </span>
-                    {href !== null && (
-                      <span className={s.itemEnd}>
-                        <a className={s.link} href={href}>
-                          {x.kind === "overtime" ? tr("swOkrOps.opsAttDecide")
-                            : x.kind === "missing"
-                              ? tr("swOkrOps.opsAttMatch")
-                              : tr("swOkrOps.opsAttOpenRecord")}
-                        </a>
+      <div className={k.grid}>
+        <Card as="section" pad="md" className={k.half}>
+          <FlagPanel kinds={["unjustified", "below-standard"]} />
+        </Card>
+        <Card as="section" pad="md" className={k.half}>
+          <UnexplainedPanel />
+        </Card>
+        <Card pad="sm" className={k.cols}>
+          <div className={a.filters}>
+            <label>{tr("swOkrOps.opsAttTeam")}
+              <select value={dept} onChange={(e) =>
+                setDept(e.target.value)}>
+                <option value="all">{tr("swOkrOps.opsAttAllTeams")}</option>
+                {depts.map((d) => <option key={d.id} value={d.id}>
+                  {d.name[who.lang]}</option>)}
+              </select>
+            </label>
+            {only !== null && (
+              <button type="button" className={`${s.btn} ${s.link}`}
+                onClick={() => setOnly(null)}>
+                {tr("swOkrOps.opsAttShowAll")}</button>
+            )}
+          </div>
+        </Card>
+        <Card as="section" pad="md" className={k.cols}
+          labelledBy="exc-title">
+          <SectionHeader level={2} id="exc-title"
+            title={tr("swOkrOps.opsAttExceptions")} />
+          {exc.length === 0 ? <p className={k.muted}>
+            {tr("swOkrOps.opsAttNothing")}</p>
+            : (
+              <ul className={k.rows}>
+                {exc.map((x) => {
+                  const href = x.item !== undefined
+                    ? itemHref("clock-alert", x.item)
+                    : hrefIfOpen(seatOf(state), "time-off", ...x.page);
+                  const to = href ?? (x.employeeId === null ? undefined
+                    : hrefOf("people", x.employeeId));
+                  const name = x.employeeId === null
+                    ? tr("swOkrOps.opsAttNoOwner") : who.name(x.employeeId);
+                  return (
+                    <LinkItem key={x.id}
+                      className={`${k.row} ${s.item}`} href={to}
+                      {...(to === undefined ? { "data-static": "" } : {})}>
+                      <span className={k.rowMain}>
+                        {x.employeeId !== null && (
+                          <Avatar id={x.employeeId} name={name} size={32} />)}
+                        <span className={k.rowText}>
+                          <strong>{tr("swOkrOps.opsAttExcLine",
+                            { kind: tr(EXC[x.kind]), name })}</strong>
+                          <span className={k.muted}>{x.detail}</span>
+                        </span>
                       </span>
-                    )}
-                  </LinkItem>
-                );
-              })}
-            </ul>
-          )}
-      </section>
-      <section className={s.section} aria-labelledby="teams-title">
-        <h2 id="teams-title" className={s.h2}>{tr("swOkrOps.opsAttByTeam")}</h2>
+                      {href !== null && (
+                        <span className={k.rowEnd}>
+                          <a className={s.link} href={href}>
+                            {x.kind === "overtime"
+                              ? tr("swOkrOps.opsAttDecide")
+                              : x.kind === "missing"
+                                ? tr("swOkrOps.opsAttMatch")
+                                : tr("swOkrOps.opsAttOpenRecord")}
+                          </a>
+                        </span>
+                      )}
+                    </LinkItem>
+                  );
+                })}
+              </ul>
+            )}
+        </Card>
+      </div>
+      <section aria-labelledby="teams-title" className={a.stack}>
+        <h2 id="teams-title" className={a.heading}>
+          {tr("swOkrOps.opsAttByTeam")}</h2>
         {shown.length === 0 ? (
-          <p className={s.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
+          <p className={k.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
         ) : (
-          <div className={s.teams}>
+          <div className={a.teams}>
             {byTeam(shown, deptOf).map(([team, people]) => (
-              <div key={team} className={s.team}>
-                <div className={s.teamHead}>
-                  <span>{team}</span>
-                  <span className={s.muted}>{people.length}</span>
-                </div>
-                <ul className={s.people}>
+              <Card key={team} pad="md">
+                <SectionHeader level={3} title={team}
+                  count={people.length} />
+                <ul className={k.rows}>
                   {people.map((r) => (
-                    <LinkItem key={r.id} className={s.person}
+                    <LinkItem key={r.id} className={`${k.row} ${s.person}`}
                       href={hrefOf("people", r.id)}>
-                      <a href={hrefOf("people", r.id)}>{who.name(r.id)}</a>
-                      <span className={s.itemEnd}>
+                      <span className={k.rowMain}>
+                        <Avatar id={r.id} name={who.name(r.id)} size={32} />
+                        <span className={k.rowName}>
+                          <a href={hrefOf("people", r.id)}>
+                            {who.name(r.id)}</a>
+                        </span>
+                      </span>
+                      <span className={k.rowEnd}>
                         {r.clockIn !== null && (
-                          <span className={s.muted}>{r.clockIn}</span>)}
-                        <PresenceStatus presence={r.presence} />
+                          <span className={k.muted}>{r.clockIn}</span>)}
+                        <PresenceChip presence={r.presence} />
                       </span>
                     </LinkItem>
                   ))}
                 </ul>
-              </div>
+              </Card>
             ))}
           </div>
         )}

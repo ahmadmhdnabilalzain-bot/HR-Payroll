@@ -1,4 +1,5 @@
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Avatar } from "../../ui/Avatar";
 import { useState } from "react";
 import {
   APPR_STAGES,
@@ -16,7 +17,7 @@ import { growthHref, shortDay } from "../team/common";
 import { fill } from "../team/words";
 import { mayRunCycles } from "./access";
 import { scopeText, type CycleView, type ReviewView } from "./model";
-import { Meter } from "./pieces";
+import { Meter, Panel } from "./pieces";
 import { lateOf, progressOf } from "./progress";
 import { reminderFor } from "./record";
 import { W } from "./words";
@@ -70,8 +71,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
   };
   return (
     <div className={s.stack}>
-      <section className={s.block} aria-label={t("swPeopleRest.ovStages")}>
-        <h2 className={s.blockTitle}>{t("swPeopleRest.ovStages")}</h2>
+      <Panel title={t("swPeopleRest.ovStages")}>
         <ol className={s.steps}>
           {APPR_STAGES.map((st, i) => {
             const d = dates[DATE_OF[st.id]];
@@ -91,16 +91,14 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
               </li>);
           })}
         </ol>
-      </section>
-      <section className={s.block} aria-label={W.progress}>
-        <h2 className={s.blockTitle}>{W.progress}</h2>
+      </Panel>
+      <Panel title={W.progress}>
         <Meter label={W.selfIn} value={prog.selfSent} of={prog.eligible} />
         <Meter label={W.mgrIn} value={prog.managerSent}
           of={prog.eligible} />
         <p className={s.muted}>{scopeText(data, c.spec)}.</p>
-      </section>
-      <section className={s.block} aria-label={W.late}>
-        <h2 className={s.blockTitle}>{t("swPeopleRest.ovWhoLate")}</h2>
+      </Panel>
+      <Panel title={t("swPeopleRest.ovWhoLate")} label={W.late}>
         <div className={s.field}>
           <label htmlFor="pv">{W.preview}</label>
           <select id="pv" value={preview}
@@ -120,6 +118,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
             {late.map((l) => (
               <li key={`${l.kind}-${l.reviewId ?? "cycle"}-${l.ownerId}`}
                 className={s.row}>
+                <Avatar id={l.ownerId} name={nameOf(l.ownerId)} size={32} />
                 <a className={s.rowMain} href={l.reviewId === null
                   ? growthHref("appraisals", c.spec.id, "calibration")
                   : hrefOf("people", "appraisal", l.reviewId)}>
@@ -131,9 +130,8 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
               </li>))}
           </ul>)}
         <p className={s.muted}>{W.lateBlurb}</p>
-      </section>
-      <section className={s.block} aria-label={W.rule}>
-        <h2 className={s.blockTitle}>{W.rule}</h2>
+      </Panel>
+      <Panel title={W.rule}>
         <p>{state.apprAuto ? W.ruleOn : W.ruleOff}</p>
         <div className={s.actions}>
           {mayRunCycles(state.role) && (
@@ -149,7 +147,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
               onClick={sendRule}>{fill(W.runRule,
                 { n: late.length })}</button>)}
         </div>
-      </section>
+      </Panel>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DEFAULT_LAYOUT, fils, LAYOUTS } from "@payroll/engine";
 import { StatusTable } from "../../bankchan/StatusTable";
 import { salarySent } from "../../bankchan/match";
+import { Card } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -15,6 +16,7 @@ import {
 } from "./demo";
 import type { FileLine, ResultLine } from "./model";
 import { useRunFlow } from "./useRunFlow";
+import f from "./flow.module.css";
 import s from "../PayRun.module.css";
 
 /**
@@ -88,6 +90,7 @@ export function DemoLines(p: { lines: readonly ResultLine[] | null;
   const rows = p.lines ?? p.known.map((k): ResultLine => ({ line: k.line,
     name: k.name, fils: k.fils, status: "paid", why: "" }));
   return (
+    <Card variant="flat" pad="sm" className={f.tableWrap}>
     <table className={s.demoLines}>
       <caption>{say("status.title")}</caption>
       <thead><tr><th>{say("status.line")}</th><th>{say("status.name")}</th>
@@ -100,6 +103,7 @@ export function DemoLines(p: { lines: readonly ResultLine[] | null;
             : say(WORD[l.status])}</td><td>{l.why}</td></tr>))}
       </tbody>
     </table>
+    </Card>
   );
 }
 

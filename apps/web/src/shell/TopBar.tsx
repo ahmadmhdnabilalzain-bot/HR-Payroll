@@ -1,3 +1,4 @@
+import { ContextPill } from "../ux/shell/ContextPill";
 import { seatOf } from "../nav/seats";
 import { PRODUCT_NAME } from "../brand";
 import { useId } from "react";
@@ -57,6 +58,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
           {/* The bell stays in the bar on a phone too. */}
           <NotificationsButton className={s.iconBtn ?? ""} />
           <MessagesButton className={s.iconBtn ?? ""} />
+          <ContextPill route={p.route} />
           <LangToggle />
           <span className={s.deskTools}>
             <DisplayMenu className={s.iconBtn ?? ""} />

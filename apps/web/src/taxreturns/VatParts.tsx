@@ -1,16 +1,32 @@
 import { fils } from "@payroll/engine";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { AmountInput, tryAmt } from "../leaveadv/bits";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import s from "../otherpay/otherpay.module.css";
-import { Pill } from "./bits";
 import { docLabel } from "./explain-vat";
 import { PORTAL_BOXES, type PortalBox } from "./model";
+import tp from "./tax-pages.module.css";
 import type { Tax } from "./useTax";
 import type { VatView } from "./vat";
+
+/** A status word in its kit tone (icon and word; the tone only helps). */
+const TONE: Record<string, KitTone> = {
+  computed: "info", total: "accent", entered: "positive", full: "positive",
+  "signed-off": "positive", booked: "positive", paid: "positive",
+  ready: "positive", waiting: "attention", incomplete: "attention",
+  "not-ready": "attention", blocked: "critical", declined: "critical",
+  working: "info", prepared: "info", reviewed: "info",
+};
+
+/** A status pill, as a kit StatusChip (the word is the status). */
+export function Chip(p: { state: string; children: ReactNode }) {
+  return <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.children}
+  </StatusChip>;
+}
 
 /**
  * The parts of the VAT page a person decides or types: the input tax
@@ -24,9 +40,9 @@ export function Claims(p: { t: Tax; v: VatView; edit: boolean }) {
   const toast = useToast();
   const buys = v.docs.filter((d) => d.direction === "purchase");
   return (
-    <section aria-labelledby="vat-claims" className={s.form}>
-      <h2 id="vat-claims" className={s.h2}>{say("claims.title")}</h2>
-      <p className={s.muted}>{say("claims.lede")}</p>
+    <Card as="section" labelledBy="vat-claims" pad="md" className={tp.full}>
+      <SectionHeader id="vat-claims" title={say("claims.title")} />
+      <p className={tp.lede}>{say("claims.lede")}</p>
       {buys.length === 0 ? <p className={s.note}>{say("claims.none")}</p>
         : <ul className={s.rows}>{buys.map((d) => {
           const canClaim = d.treatment === "standard";
@@ -45,9 +61,9 @@ export function Claims(p: { t: Tax; v: VatView; edit: boolean }) {
                     tween={false} /></span>
               </div>
               <div className={s.rowActions}>
-                <Pill state={d.claim ?? "waiting"}>{say(canClaim
+                <Chip state={d.claim ?? "waiting"}>{say(canClaim
                   ? `claim.${d.claim ?? "undecided"}`
-                  : "claim.notApplicable")}</Pill>
+                  : "claim.notApplicable")}</Chip>
                 {p.edit && canClaim && (["full", "none"] as const).map((c) =>
                   <button key={c} type="button" aria-pressed={d.claim === c}
                     className={`${b.btn} ${d.claim === c ? b.primary
@@ -58,7 +74,7 @@ export function Claims(p: { t: Tax; v: VatView; edit: boolean }) {
               </div>
             </li>);
         })}</ul>}
-    </section>
+    </Card>
   );
 }
 
@@ -70,7 +86,7 @@ function EnterBox(p: { t: Tax; box: PortalBox; done: () => void }) {
   const a = tryAmt(amount);
   const x = tryAmt(vat);
   return (
-    <div className={s.form}>
+    <div className={tp.stack}>
       <AmountInput label={say("portal.amount", { n: box })} value={amount}
         onChange={setAmount} />
       <AmountInput label={say("portal.vat", { n: box })} value={vat}
@@ -103,7 +119,7 @@ function PortalRow(p: { t: Tax; v: VatView; box: PortalBox;
             date: t.day(e.on) })}</span>
       </div>
       <div className={s.rowSide}>
-        <Pill state={e.kind}>{say(`st.${e.kind}`)}</Pill>
+        <Chip state={e.kind}>{say(`st.${e.kind}`)}</Chip>
         {e.kind === "entered" && <Money value={fils(BigInt(e.vat))}
           size="sm" tween={false} />}
       </div>
@@ -134,13 +150,13 @@ function PortalRow(p: { t: Tax; v: VatView; box: PortalBox;
 export function Portal(p: { t: Tax; v: VatView; edit: boolean }) {
   const { say } = p.t;
   return (
-    <section aria-labelledby="vat-portal" className={s.form}>
-      <h2 id="vat-portal" className={s.h2}>{say("portal.title")}</h2>
-      <p className={s.muted}>{say("portal.lede")}</p>
+    <Card as="section" labelledBy="vat-portal" pad="md" className={tp.full}>
+      <SectionHeader id="vat-portal" title={say("portal.title")} />
+      <p className={tp.lede}>{say("portal.lede")}</p>
       <ul className={s.rows}>
         {PORTAL_BOXES.map((x) => <PortalRow key={x} t={p.t} v={p.v} box={x}
           edit={p.edit} />)}
       </ul>
-    </section>
+    </Card>
   );
 }

@@ -1,16 +1,14 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
-import { personFor, requestRows } from "../../demo/time-off";
+import { leaveWaitingForMe } from "../../home/board/decisions";
 import { inboxTasks } from "../../home/inbox/model";
 import type { Area, NavCtx } from "../types";
 
 const STAFF = ["manager", "employee"] as const;
 
-/** Leave requests waiting for the viewer's decision. */
-const waitingForMe = (c: NavCtx): number => {
-  const me = personFor(c.data, c.state.role);
-  return requestRows(c.data, c.state).filter((r) => r.state === "waiting" &&
-    r.approverId === me).length;
-};
+/** Leave requests waiting for the viewer's decision (one source with
+ * the manager's Home: home/board/decisions.ts). */
+const waitingForMe = (c: NavCtx): number =>
+  leaveWaitingForMe(c.data, c.state);
 
 const mine = (id: string, en: string, ar: string, archetype: Area[
   "archetype"], page: string, keywords: string,

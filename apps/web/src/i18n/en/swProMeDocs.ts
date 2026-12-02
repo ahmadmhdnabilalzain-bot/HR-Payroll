@@ -14,7 +14,8 @@ export const swProMeDocs = {
   docActShareTitle: "Send to a colleague",
   docActColleague: "Colleague",
   docActChoose: "Choose a person",
-  docActNoOpen: "(may not open this)",
+  docActCanOpen: "can open it",
+  docActCannotOpen: "cannot open it",
   docActSendBtn: "Send in the app",
   docActShareNote:
     "It goes as a message with a link. The other person opens it with their " +
@@ -35,6 +36,8 @@ export const swProMeDocs = {
   docDetLogged: "Showing it is logged.",
   docDetPartlyHidden: "Partly hidden.",
   docDetIssued: "Issued",
+  docDetStatus: "Status",
+  docPageDownloadDraft: "Download draft",
   docDetEnds: "Ends",
   docDetSource: "Source",
   docDetAddedBy: "Added by",

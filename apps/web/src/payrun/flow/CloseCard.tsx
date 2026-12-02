@@ -1,9 +1,11 @@
+import { Card, SectionHeader } from "../../ui/kit";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { closeCtx, closeWhy } from "./close";
 import type { FlowWhy } from "./model";
 import { useRunFlow } from "./useRunFlow";
 import type { WordKey } from "./words";
+import k from "./flow.module.css";
 import s from "../PayRun.module.css";
 
 const WHY: Partial<Record<FlowWhy, WordKey>> = {
@@ -26,8 +28,9 @@ export function CloseCard() {
   }
   const why = closeWhy(state, v.me);
   return (
-    <section className={s.block} aria-labelledby="close-title">
-      <h3 id="close-title" className={s.blockTitle}>{say("act.close")}</h3>
+    <Card variant="flat" as="section" labelledBy="close-title"
+      className={k.card}>
+      <SectionHeader level={3} id="close-title" title={say("act.close")} />
       {f.close !== null ? <p role="status">{say("life.closedBy", {
         name: api.who(f.close.by), when: api.when(f.close.on) })}</p> : (
         <div className={s.lifeForm}>
@@ -41,6 +44,6 @@ export function CloseCard() {
             <p role="status">{say(WHY[why])}</p>)}
         </div>
       )}
-    </section>
+    </Card>
   );
 }

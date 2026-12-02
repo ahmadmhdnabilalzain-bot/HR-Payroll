@@ -25,6 +25,8 @@ export interface RecordStat {
 export interface RecordTab {
   id: string;
   label: string;
+  /** How many things the tab holds, as a small pill after the label. */
+  count?: number;
   render(): ReactNode;
 }
 
@@ -221,6 +223,9 @@ function Tabbed(p: { tabs: RecordTab[]; current: RecordTab | undefined;
             aria-controls={`tabpanel-${x.id}`}
             onClick={() => p.onTab(x.id)}>
             {x.label}
+            {x.count !== undefined && (
+              <span className={s.tabCount}>{x.count}</span>
+            )}
           </button>
         ))}
       </div>

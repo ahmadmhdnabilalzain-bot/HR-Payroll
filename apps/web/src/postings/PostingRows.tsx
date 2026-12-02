@@ -3,6 +3,7 @@ import { formatDate } from "../i18n/format";
 import { itemHref } from "../item/href";
 import type { ReqView } from "../recruiting/reqs";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { StatusPill, type StatusTone } from "../ui/templates";
 import { mayAct } from "./access";
 import { BOARDS, type Board } from "./boards";
@@ -49,6 +50,7 @@ export function PostingRows(p: { reqs: readonly ReqView[] }) {
         reason: failWord(t, res.reason) }));
   };
   return (
+    <Card pad="none">
     <div className={s.scroll} role="region" tabIndex={0}
       aria-label={t("postings.tableCaption")}>
       <table className={s.table}>
@@ -86,5 +88,6 @@ export function PostingRows(p: { reqs: readonly ReqView[] }) {
         </tbody>
       </table>
     </div>
+    </Card>
   );
 }

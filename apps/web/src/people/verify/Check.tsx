@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { QrCode } from "../../ui/QrCode";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -29,7 +30,7 @@ export function Check(p: { code?: string }) {
   return (
     <div className={v.page}>
       <PageHead title={V.checkTitle} lede={V.checkLede} />
-      <section className={v.panel} aria-label={V.checkTitle}>
+      <Card pad="lg" as="section" ariaLabel={V.checkTitle}>
         <form className={v.checkForm} onSubmit={submit} noValidate>
           <label>
             <span>{V.codeLabel}</span>
@@ -58,7 +59,7 @@ export function Check(p: { code?: string }) {
             </div>)}
         </div>
         <p className={v.note}>{data.verify.note}</p>
-      </section>
+      </Card>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   type Alumnus,
 } from "./data";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canSurvey } from "./access";
 import { Bar, css as s, dayText, ihref, NotAvailable, Notice, OutsideFrame,
@@ -56,16 +57,18 @@ export function SurveyPage() {
         [t("swIntelPeople.surveyStatWaiting"),
           i.is.surveyLinks.filter((l) => !l.used).length]]}
       />
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.surveyWhyHead")}</h2>
+      <Card as="section" labelledBy="sv-why">
+        <SectionHeader level={2} id="sv-why"
+          title={t("swIntelPeople.surveyWhyHead")} />
         {all < min ? <p className={s.muted}>
           {t("swIntelPeople.pulseFewer", { min })}</p>
           : overall.map(({ r, n }) => (
             <Bar key={r.id} label={r.label} value={n} of={all}
               text={t("swIntelPeople.surveyNOfAll", { n, all })} />))}
-      </div>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.surveyByGroup")}</h2>
+      </Card>
+      <Card as="section" labelledBy="sv-group">
+        <SectionHeader level={2} id="sv-group"
+          title={t("swIntelPeople.surveyByGroup")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -92,16 +95,17 @@ export function SurveyPage() {
             </tbody>
           </table>
         </div>
-      </div>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.surveyConsentHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="sv-consent">
+        <SectionHeader level={2} id="sv-consent"
+          title={t("swIntelPeople.surveyConsentHead")} />
         <p className={s.muted}>{t("swIntelPeople.surveyConsentLede")}</p>
         {leavers.length === 0 ? <p className={s.muted}>
           {t("swIntelPeople.surveyNobody")}</p> : leavers.map((l) => (
           <Consent key={l.employeeId} i={i}
           l={{ id: l.employeeId, name: l.personName,
             lastDay: l.lastWorkingDay.iso }} />))}
-      </div>
+      </Card>
     </section>
   );
 }
@@ -119,9 +123,9 @@ function Consent(p: { i: Intel;
   if (done !== undefined) {
     const al = i.is.alumni.find((a) => a.id === `al-${l.id}`);
     return (
-      <div className={s.card}>
+      <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}>
         <div className={s.cardHead}>
-          <h3 className={s.cardTitle}>{l.name}</h3>
+          <SectionHeader level={3} id={`sv-c-${l.id}`} title={l.name} />
           <span className={s.muted}>{t("swIntelPeople.surveyRecorded",
             { date: dayText(done.on) })}</span>
         </div>
@@ -139,43 +143,45 @@ function Consent(p: { i: Intel;
               {t("swIntelPeople.surveyOpenPage")}</a></p>)}
         {link !== undefined && link.used && <p className={s.muted}>
           {t("swIntelPeople.surveyAnswered")}</p>}
-      </div>);
+      </Card>);
   }
   return (
-    <form className={s.card} onSubmit={(e) => {
-      e.preventDefault();
-      i.do({ type: "survey-consent", employeeId: l.id, yes: survey,
-        on: i.today, lastDay: l.lastDay, days: st.surveyDays,
-        token: newToken() });
-      if (alumni && person !== null) {
-        const al: Alumnus = { id: `al-${l.id}`, name: l.name,
-          lastJobKey: jobKeyOf(l.id), lastJobText: person.role.en,
-          departmentId: person.departmentId, leftOn: l.lastDay,
-          consent: { on: i.today, wording: st.alumniConsentLine ||
-            ALUMNI_CONSENT, withdrawnOn: null } };
-        i.do({ type: "alumni-consent", alumnus: al });
-      }
-      i.audit("people.exit-consent-recorded", "Exit consent",
-        `HR recorded the exit consents of ${l.name}.`);
-    }}>
-      <h3 className={s.cardTitle}>{l.name}</h3>
-      <label className={s.check}>
-        <input type="checkbox" checked={survey}
-          onChange={(e) => setSurvey(e.target.checked)} />
-        <span>{st.surveyWording}</span></label>
-      <label className={s.check}>
-        <input type="checkbox" checked={alumni} disabled={
-          !st.flags.alumni}
-          onChange={(e) => setAlumni(e.target.checked)} />
-        <span>{st.alumniConsentLine}{st.flags.alumni ? "" :
-          ` ${t("swIntelPeople.surveyAlumniOff")}`}</span></label>
-      <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.secondary}`}>
-          {t("swIntelPeople.surveyRecordAnswers")}</button>
-        <span className={s.muted}>{t("swIntelPeople.surveyUntickedNo")}
-        </span>
-      </div>
-    </form>
+    <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}>
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        i.do({ type: "survey-consent", employeeId: l.id, yes: survey,
+          on: i.today, lastDay: l.lastDay, days: st.surveyDays,
+          token: newToken() });
+        if (alumni && person !== null) {
+          const al: Alumnus = { id: `al-${l.id}`, name: l.name,
+            lastJobKey: jobKeyOf(l.id), lastJobText: person.role.en,
+            departmentId: person.departmentId, leftOn: l.lastDay,
+            consent: { on: i.today, wording: st.alumniConsentLine ||
+              ALUMNI_CONSENT, withdrawnOn: null } };
+          i.do({ type: "alumni-consent", alumnus: al });
+        }
+        i.audit("people.exit-consent-recorded", "Exit consent",
+          `HR recorded the exit consents of ${l.name}.`);
+      }}>
+        <SectionHeader level={3} id={`sv-c-${l.id}`} title={l.name} />
+        <label className={s.check}>
+          <input type="checkbox" checked={survey}
+            onChange={(e) => setSurvey(e.target.checked)} />
+          <span>{st.surveyWording}</span></label>
+        <label className={s.check}>
+          <input type="checkbox" checked={alumni} disabled={
+            !st.flags.alumni}
+            onChange={(e) => setAlumni(e.target.checked)} />
+          <span>{st.alumniConsentLine}{st.flags.alumni ? "" :
+            ` ${t("swIntelPeople.surveyAlumniOff")}`}</span></label>
+        <div className={s.row}>
+          <button type="submit" className={`${b.btn} ${b.secondary}`}>
+            {t("swIntelPeople.surveyRecordAnswers")}</button>
+          <span className={s.muted}>{t("swIntelPeople.surveyUntickedNo")}
+          </span>
+        </div>
+      </form>
+    </Card>
   );
 }
 
@@ -211,15 +217,17 @@ export function AnswerPage(p: { token: string }) {
       i.do({ type: "survey-answer", token: p.token, group, value });
       setDone(true);
     }}>
-      <fieldset className={s.card}>
-        <legend className={s.cardTitle}>
-          {t("swIntelPeople.surveyMainReason")}</legend>
-        {SURVEY_REASONS.map((r) => (
-          <label key={r.id} className={s.check}>
-            <input type="radio" name="reason" value={r.id}
-              checked={value === r.id} onChange={() => setValue(r.id)} />
-            <span>{r.label}</span></label>))}
-      </fieldset>
+      <Card as="section" labelledBy="sv-reason">
+        <fieldset className={s.group}>
+          <legend className={s.cardTitle} id="sv-reason">
+            {t("swIntelPeople.surveyMainReason")}</legend>
+          {SURVEY_REASONS.map((r) => (
+            <label key={r.id} className={s.check}>
+              <input type="radio" name="reason" value={r.id}
+                checked={value === r.id} onChange={() => setValue(r.id)} />
+              <span>{r.label}</span></label>))}
+        </fieldset>
+      </Card>
       <p className={s.muted}>{t("swIntelPeople.surveyAnswerNote")}</p>
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}

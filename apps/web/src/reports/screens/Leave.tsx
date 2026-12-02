@@ -17,7 +17,7 @@ export function Leave() {
     n(x.annualLeft), days(x.annualTaken), days(x.sickDays),
     days(x.unpaidDays), days(x.waitingDays)]);
   return (
-    <ReportPage crumbs={crumbs} title={t("swReports.lvTitle")}
+    <ReportPage framed crumbs={crumbs} title={t("swReports.lvTitle")}
       period={t("swReports.lvPeriod")}
       figure={{ label: t("swReports.lvFigure"),
         value: t("swReports.lvDays", { n: n(src.annualLeftTotal) }),

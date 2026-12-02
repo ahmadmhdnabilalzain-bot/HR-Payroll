@@ -16,13 +16,10 @@
   }
 }
 
-/* What-if: the change to try, on one card. */
+/* What-if: the change to try, inside its card. */
 .tryCard {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .fields {
@@ -49,16 +46,38 @@
   padding-block-start: var(--space-3);
 }
 
-/* The before and after pair: two figures and an arrow between. */
+/* The before and after pair: two tiles and an arrow between. */
 .pair {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--space-4) var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-4);
 }
 
-.pair [data-after="false"] strong {
-  color: var(--color-text-muted);
+.afterFig {
+  min-inline-size: 0;
+}
+
+/* A table scrolls inside its card; its header stays in view. */
+.tableCard {
+  overflow: auto;
+  max-block-size: 70vh;
+}
+
+.tableCard thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface-2);
+}
+
+@media (max-width: 760px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arrow {
+    justify-self: center;
+  }
 }
 
 @media (max-width: 760px) {
@@ -314,7 +333,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-block-size: 56px;
+  min-block-size: 44px;
   padding: var(--space-3) var(--space-4);
 }
 
@@ -325,4 +344,16 @@
 /* The arrow between before and after points the reading way. */
 [dir="rtl"] .arrow {
   transform: scaleX(-1);
+}
+
+/* A hairline panel for figures. Not a kit Card: the dead-click walk reads
+ * a card class as a tile, and the figure inside is not a control. */
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }

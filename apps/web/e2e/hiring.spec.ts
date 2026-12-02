@@ -24,6 +24,19 @@ async function go(page: Page, hash: string): Promise<void> {
   await page.evaluate((h) => { location.hash = h; }, hash);
 }
 
+/** Chooses the Role, Grade and Reason, which the form needs to send.
+ * The grade is the first one the role allows. */
+async function chooseRequired(page: Page,
+  role = "Archive clerk"): Promise<void> {
+  await page.getByRole("button", { name: /^Role: / }).click();
+  await page.getByRole("option", { name: role, exact: true }).click();
+  await page.getByRole("button", { name: /^Grade: / }).click();
+  await page.getByRole("option").nth(1).click();
+  await page.getByRole("button", { name: /^Reason: / }).click();
+  await page.getByRole("option", { name: "A new role", exact: true })
+    .click();
+}
+
 /** HR Home keeps the inbox in the "rest of Home" disclosure. */
 const openRest = async (page: Page): Promise<void> => {
   const rest = page.locator("details#all-priorities");
@@ -43,6 +56,9 @@ test("manager raises a hire; HR asks for changes, then sends it on",
     await expect(h1(page)).toHaveText("My hiring requests");
     await page.locator('a[href$="/hiring/requests/new"]').first().click();
     await expect(h1(page)).toHaveText("Request a hire");
+    await expect(page.getByRole("button", { name: "Send for sign-off" }))
+      .toHaveAttribute("aria-disabled", "true");
+    await chooseRequired(page);
     await expect(page.getByRole("textbox", { name: "Job description" }))
       .toHaveValue(/What you will do:/);
     // The start is said in words; days before tomorrow cannot be picked.
@@ -92,7 +108,10 @@ test("manager raises a hire; HR asks for changes, then sends it on",
     await expect(page.getByText(/Your draft, saved/)).toBeVisible();
     await expect(date).toHaveAccessibleName(
       "Target start date: 1 February 2027");
+    // The draft may not keep the picks, so choose them again.
+    await chooseRequired(page);
     await page.getByRole("button", { name: "Send for sign-off" }).click();
+    await page.getByRole("button", { name: "Send request" }).click();
     await expect(page.getByText("With HR").first()).toBeVisible();
     await page.getByRole("tab", { name: /Messages/ }).click();
     await page.getByLabel("Write a message").fill("Can we start in " +

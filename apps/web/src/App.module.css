@@ -47,6 +47,12 @@
  * before; it only carries `inert` while the opening plays over it. */
 .shell {
   display: contents;
+  /* Phone bottom stack, one place for every part that sits on it: the
+   * bottom bar (TopBar.module.css .tabs) and the one-tap clock bar above
+   * it (clock/clock.module.css .phone). The clock bar's height is its
+   * block size; the page's bottom room is both bars and the safe area. */
+  --phone-nav-h: 61px;
+  --phone-bar-h: 61px;
 }
 
 /* Paper over Home while the opening's chunk loads, so the product never

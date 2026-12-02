@@ -12,6 +12,7 @@ import { Money } from "../../ui/Money";
 import { anomalyPdf } from "../../pdf/checks";
 import { useToast } from "../../ui/Toast";
 import { FilterList, RowDecision } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import s from "./checks.module.css";
 
 type Row = AnomalyFinding & { note: CheckNote | null };
@@ -117,6 +118,7 @@ export function AnomaliesScreen() {
         )}
         empty={t("swReports.acEmpty")} />
       <div className={s.wrap}>
+        <Card>
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.acRules")}>
           <table className={s.table}>
@@ -144,11 +146,14 @@ export function AnomaliesScreen() {
             </tbody>
           </table>
         </div>
-        <p className={s.basis}>{report.basis}</p>
-        {rows.filter((r) => r.note !== null).map((r) => (
-          <p key={r.id} className={s.basis}>
-            {markedText(r.name, r.note!)}</p>
-        ))}
+        <div className={s.foot}>
+          <p className={s.basis}>{report.basis}</p>
+          {rows.filter((r) => r.note !== null).map((r) => (
+            <p key={r.id} className={s.basis}>
+              {markedText(r.name, r.note!)}</p>
+          ))}
+        </div>
+        </Card>
       </div>
     </>
   );

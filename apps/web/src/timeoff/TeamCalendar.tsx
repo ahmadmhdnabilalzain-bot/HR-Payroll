@@ -8,8 +8,10 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { MonthMeetings } from "../meetings/MonthMeetings";
 import { daysText, rangeText } from "../people/words";
 import { Icon } from "../ui/Icon";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import p from "../people/page.module.css";
 import s from "./timeoff.module.css";
+import v from "./TimeOffV2.module.css";
 
 const TYPE: Record<LeaveTypeId, MessageKey> = {
   "lt-annual": "timeoff.annual", "lt-sick": "timeoff.sick",
@@ -72,30 +74,29 @@ export function TeamCalendar() {
   const month = formatMonth(ym, lang);
   const people = [...new Set(rows.map((r) => r.employeeId))];
   return (
-    <section className={p.section} aria-labelledby="cal-title">
-      <header className={p.sectionHead}>
-        <h2 id="cal-title" className={p.sectionTitle}>
-          {t("timeoff.calendar")}
-        </h2>
-        <div className={s.monthNav}>
-          <button type="button" className={s.navBtn}
-            aria-label={t("timeoff.prevMonth")}
-            onClick={() => setYm(shift(ym, -1))}>
-            <span className={s.flip}><Icon name="chevronEnd" size={18} />
-            </span>
-          </button>
-          <span className={s.month} aria-live="polite">{month}</span>
-          <button type="button" className={s.navBtn}
-            aria-label={t("timeoff.nextMonth")}
-            onClick={() => setYm(shift(ym, 1))}>
-            <Icon name="chevronEnd" size={18} />
-          </button>
-        </div>
-      </header>
+    <Card as="section" labelledBy="cal-title" className={v.card}>
+      <SectionHeader level={2} id="cal-title" title={t("timeoff.calendar")}
+        action={(
+          <span className={s.monthNav}>
+            <button type="button" className={s.navBtn}
+              aria-label={t("timeoff.prevMonth")}
+              onClick={() => setYm(shift(ym, -1))}>
+              <span className={s.flip}><Icon name="chevronEnd" size={18} />
+              </span>
+            </button>
+            <span className={s.month} aria-live="polite">{month}</span>
+            <button type="button" className={s.navBtn}
+              aria-label={t("timeoff.nextMonth")}
+              onClick={() => setYm(shift(ym, 1))}>
+              <Icon name="chevronEnd" size={18} />
+            </button>
+          </span>
+        )} />
       {people.length === 0 ? (
         <p className={p.empty}>{t("timeoff.calendarEmpty", { month })}</p>
       ) : (
         <>
+          <div className={v.scroll}>
           <div className={s.grid} role="table" aria-label={month}
             style={{ gridTemplateColumns:
               `minmax(160px, 220px) repeat(${days.length}, minmax(0, 1fr))` }}>
@@ -145,6 +146,7 @@ export function TeamCalendar() {
               );
             })}
           </div>
+          </div>
           <ul className={s.offList}>
             {rows.map((r) => (
               <li key={r.id} className={s.offItem}>
@@ -155,11 +157,11 @@ export function TeamCalendar() {
                   {t(TYPE[r.leaveTypeId])} · {rangeText(r.startDate,
                     r.endDate, lang)} · {daysText(r.halves, t, lang)}
                 </span>
-                <span className={p.status} data-tone={r.state === "booked"
-                  ? "done" : "warn"}>
+                <StatusChip tone={r.state === "booked" ? "positive"
+                  : "attention"}>
                   {t(r.state === "booked" ? "timeoff.legendBooked"
                     : "timeoff.legendWaiting")}
-                </span>
+                </StatusChip>
               </li>
             ))}
           </ul>
@@ -174,7 +176,7 @@ export function TeamCalendar() {
         </>
       )}
       <MonthMeetings days={days} visible={ids} />
-    </section>
+    </Card>
   );
 }
 

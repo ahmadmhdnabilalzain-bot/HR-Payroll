@@ -7,6 +7,7 @@ import { useDemo } from "../demo/state";
 import { serverparity as arWords } from "../i18n/ar/serverparity";
 import { serverparity as enWords } from "../i18n/en/serverparity";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Avatar } from "../ui/Avatar";
 import { Money } from "../ui/Money";
 import { compareRuns, serverRun, type Parity } from "./serverResult";
 import s from "./ServerCheck.module.css";
@@ -81,7 +82,10 @@ function Check() {
           <ul className={s.list} aria-label={w.deltaTitle}>
             {parity.deltas.map((x) => (
               <li key={x.id} className={s.row}>
-                <span>{x.name}</span>
+                <span className={s.person}>
+                  <Avatar id={x.id} name={x.name} size={32} />
+                  {x.name}
+                </span>
                 <span>{w.deltaScreen} <Money value={x.web} size="sm" />
                 </span>
                 <span>{w.deltaServer} {x.server === null ? w.missing

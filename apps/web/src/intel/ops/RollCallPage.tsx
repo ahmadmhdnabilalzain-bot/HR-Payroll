@@ -11,6 +11,7 @@ import { clashRulesOf } from "./source";
 import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /**
  * `#/intel/roll-call`: in an emergency, who is safe and who needs help.
@@ -33,7 +34,7 @@ export function RollCallPage() {
       {mine.map((r) => <Ask key={r.id} r={r} />)}
       {mayStartRollCall(c.viewer) && <Start />}
       <ul className={s.list} aria-label={t("swIntelOps.rcAria")}>
-        {all.map((r) => <Card key={r.id} r={r} />)}
+        {all.map((r) => <RollCard key={r.id} r={r} />)}
         {all.length === 0 && (
           <li><Empty compact title={t("swW2B.rcNoneTitle")}
             why={t("swW2B.rcNoneWhy")} />
@@ -79,8 +80,8 @@ function Start() {
     clashRulesOf(c));
   const n = membersOf(c, site).length;
   return (
-    <section className={s.section} aria-labelledby="rc-start">
-      <h2 className={s.h2} id="rc-start">{t("swIntelOps.rcStart")}</h2>
+    <Card as="section" labelledBy="rc-start">
+      <SectionHeader level={2} id="rc-start" title={t("swIntelOps.rcStart")} />
       <div className={s.row}>
         <label className={s.field}><span>{t("swIntelOps.rcWho")}</span>
           <select className={s.input} value={site}
@@ -102,7 +103,7 @@ function Start() {
             onChange={(e) => setDrill(e.target.value)} /></label>
       </div>
       <ClashNotes warnings={warn} name={c.name} />
-    </section>
+    </Card>
   );
 }
 
@@ -110,9 +111,9 @@ function Group(p: { title: string; rows: readonly Member[]; id: string }) {
   const c = useOps();
   const { t } = useLocale();
   return (
-    <section className={s.group} aria-labelledby={p.id}>
-      <h3 className={s.groupTitle} id={p.id}>{t("swIntelOps.rcGroupTitle",
-        { title: p.title, n: String(p.rows.length) })}</h3>
+    <Card as="section" labelledBy={p.id}>
+      <SectionHeader level={3} id={p.id} title={t("swIntelOps.rcGroupTitle",
+        { title: p.title, n: String(p.rows.length) })} />
       <ul className={s.names}>
         {p.rows.map((m) => (
           <li key={m.employeeId}><Pill>{m.escalated.length > 0
@@ -123,11 +124,11 @@ function Group(p: { title: string; rows: readonly Member[]; id: string }) {
         {p.rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.rcNoOne")}</li>)}
       </ul>
-    </section>
+    </Card>
   );
 }
 
-function Card(p: { r: RollCall }) {
+function RollCard(p: { r: RollCall }) {
   const c = useOps();
   const act = useAct();
   const { t } = useLocale();
@@ -136,7 +137,7 @@ function Card(p: { r: RollCall }) {
   const see = (xs: readonly Member[]): Member[] => visibleMembers(c, r, xs);
   const pending = r.notYet.filter((m) => nextEscalation(c, m) !== null);
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{r.siteName}</h2>
         <span className={s.meta}>{t(r.closed ? "swIntelOps.rcStartedClosed"
@@ -184,6 +185,6 @@ function Card(p: { r: RollCall }) {
             <DownloadPdf doc={() => closureDoc(c, r)}
               filename={`roll-call-${r.id}`} />)}
         </div>)}
-    </li>
+    </Card>
   );
 }

@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { askRows, waitingFor, type AskNow, type AskRow }
   from "../../demo/files-state";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Status } from "../../people/team/common";
 import { useActor, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
+import { Card, StatusChip } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
+import { kitTone } from "./kitTone";
+import mo from "./MoreV2.module.css";
 import { M } from "./words";
 
 const W = M.fix;
@@ -54,10 +57,18 @@ export function Corrections() {
     l.now === "to-check" ? [W.toCheck, "warn"]
       : l.now === "signed-off" ? [W.signedOff, "ok"]
         : l.now === "declined" ? [W.declined, "plain"] : [W.waiting, "open"];
+  // A row with a button in its last column stays unlinked: a link
+  // would wrap the button. Every other row opens the register.
+  const buttonIn = (l: Line): boolean => l.ask !== null
+    ? waitingFor([l.ask], state.role) > 0 : state.role === "hr";
+  const register = hrefOf("time-off", "register");
   return (
     <>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede} ${W.hint}`} rows={lines}
         rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
+        rowHref={(l) => buttonIn(l) ? undefined : register}
+        avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}
         segments={[
           { id: "all", label: W.all, match: () => true },
           { id: "check", label: W.check, match: (l) => l.now === "to-check" },
@@ -73,7 +84,7 @@ export function Corrections() {
               l.employeeId)} size="sm" /> },
           { key: "s", label: W.status, render: (l) => {
             const [text, tone] = word(l);
-            return <Status tone={tone}>{text}</Status>;
+            return <StatusChip tone={kitTone(tone)}>{text}</StatusChip>;
           } },
           { key: "a", label: t("swShifts.tmAction"),
             render: (l) => l.ask !== null
@@ -99,6 +110,7 @@ export function Corrections() {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => { setPre(null); setOpen(true); }}>
             {W.button}</button>) : undefined} />
+      </Card>
       <ApprovalForm key={`${pre?.who}${pre?.day}${state.nextFile}`}
         open={open} title={W.button} maker={names.name(hr)}
         checker={names.name(gm)} submitLabel={W.submit}

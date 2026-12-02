@@ -7,7 +7,8 @@ import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import { dayView, meOf, todayOf } from "./model";
-import { useClockActions, WORDS } from "./useClock";
+import { useClockActions } from "./useClock";
+import { ACTION_WORD } from "./words";
 import s from "./clock.module.css";
 
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
@@ -25,7 +26,10 @@ const KIND = { in: "swMisc.clockKindIn", out: "swMisc.clockKindOut",
   "break-end": "swMisc.clockKindBreakEnd" } as const satisfies
   Record<string, MessageKey>;
 
-/** Demo-only controls: the network, the demo clock, the agreement. */
+/**
+ * Demo-only controls: the network, the demo clock, the agreement. Boxed
+ * and labelled "demo only", apart from the real controls above.
+ */
 function DemoControls() {
   const { data, state, dispatch } = useDemo();
   const { t } = useLocale();
@@ -37,6 +41,7 @@ function DemoControls() {
     <details className={s.demo}>
       <summary>{t("swMisc.clockDemoControls")}</summary>
       <div className={s.demoBody}>
+        <p className={s.muted}>{t("swMisc.clockDemoNote")}</p>
         <label className={s.field}>{t("swMisc.clockDemoClock")}
           <select value={state.clockNow} onChange={(e) => dispatch({
             type: "clock-now", time: e.target.value })}>
@@ -103,7 +108,7 @@ export function ClockCard() {
         {c.kinds.map((k, i) => (
           <button key={k} type="button" className={`${b.btn} ${
             i === 0 ? b.primary : b.secondary} ${s.tall}`}
-          onClick={() => c.begin(k)}>{WORDS[k]}</button>))}
+          onClick={() => c.begin(k)}>{t(ACTION_WORD[k])}</button>))}
         {c.undo !== null && (
           <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
             onClick={c.takeBack}>

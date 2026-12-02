@@ -362,8 +362,14 @@
 /* Phone: sections move to a bottom bar; the top keeps the tools. */
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .inner {
-    gap: var(--space-1);
-    padding-inline: var(--space-3);
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  /* The brand mark narrows so the five 44 px tools fit a 360 px phone
+   * (the bar measured 36 px too wide with the full wordmark). */
+  .brand {
+    padding-inline-start: 0;
   }
 
   .langBtn {
@@ -405,13 +411,17 @@
     font-size: var(--text-sm);
   }
 
+  /* The wordmark gives way first: the tools cluster keeps its size. */
   .brand {
+    flex: 0 1 auto;
     inline-size: auto;
+    min-inline-size: 0;
   }
 
   .brand :global(.wordmark) {
     block-size: auto;
-    inline-size: 92px;
+    inline-size: 78px;
+    max-inline-size: 100%;
   }
 
   .search {
@@ -431,6 +441,8 @@
     inset-block-end: 0;
     z-index: 20;
     display: flex;
+    box-sizing: border-box;
+    block-size: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
     justify-content: space-around;
     padding: var(--space-1) var(--space-2)
       calc(var(--space-1) + env(safe-area-inset-bottom));

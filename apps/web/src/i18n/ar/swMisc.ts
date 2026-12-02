@@ -41,6 +41,13 @@ export const swMisc: ArOf<typeof en> = {
   asksSentAgainTo: "أُعيد الإرسال إلى {name}.",
   asksWithdraw: "سحب",
   asksWithdrawn: "تم سحب الطلب.",
+  asksIssueTo: "إصدار إلى {name}",
+  asksIssuedMsg: "صدر الخطاب إلى الموظف.",
+  asksRemind: "تذكير",
+  asksRemindedMsg: "أُرسل تذكير إلى الشخص الذي يوقّع.",
+  asksSignedNote: "تم التوقيع. تصدره الموارد البشرية بعد ذلك، ثم يمكنك تنزيله.",
+  asksSignedHrNote: "تم التوقيع. أصدره إلى الموظف؛ وحتى ذلك الحين يُعلَّم " +
+    "التنزيل بأنه مسودة.",
   asksDownloadRecordPdf: "تنزيل سجل الطلب PDF",
   asksStatSent: "مُرسل",
   asksStatWaitingFor: "بانتظار",
@@ -108,7 +115,8 @@ export const swMisc: ArOf<typeof en> = {
   clockPause: "إيقاف مؤقت",
   clockResume: "استئناف",
   // ---- clock/ClockCard ----
-  clockDemoControls: "عناصر التحكم التجريبية",
+  clockDemoControls: "عناصر التحكم التجريبية (للعرض فقط)",
+  clockDemoNote: "للعرض فقط. تضبط الساعة التجريبية والاتصال.",
   clockDemoClock: "الساعة التجريبية",
   clockOnline: "متصل (ألغِ التحديد لمحاكاة انقطاع الإشارة)",
   clockWithdraw: "سحب قبولي للصورة",
@@ -194,6 +202,20 @@ export const swMisc: ArOf<typeof en> = {
   clockNoOvertime: "لا عمل إضافي هذا الشهر.",
   // ---- clock/Sheets ----
   clockNoticeTitle: "قبل تسجيل الحضور",
+  clockNoticeTime: "تسجيل الحضور يسجل الوقت.",
+  clockNoticeTimePlace: "تسجيل الحضور يسجل الوقت، ويُقرأ موقعك مرة واحدة.",
+  clockPhotoChoice: "الصورة",
+  clockWithPhoto: "المتابعة مع الصورة",
+  clockWithPhotoLine: "تُلتقط صورة عند تسجيل الحضور والانصراف.",
+  clockWithPhotoPlaceLine:
+    "تُلتقط صورة عند تسجيل الحضور والانصراف، ويُقرأ موقعك مرة واحدة.",
+  clockWithoutPhotoLine:
+    "لا تُلتقط صورة. تُبلَّغ الموارد البشرية بسبب عدم وجودها.",
+  clockWithoutPhotoPlaceLine:
+    "لا تُلتقط صورة ولا يُقرأ موقعك. " +
+    "تُبلَّغ الموارد البشرية بسبب عدم وجود صورة.",
+  clockHowUsed: "كيف تُستخدم هذه المعلومات",
+  clockSetupNoticeTitle: "صياغة إشعار الحضور",
   clockQuestions: "{review} أسئلة للمستشار: {questions}",
   clockAgree: "قبول ومتابعة",
   clockWithoutPhoto: "المتابعة بدون صورة",

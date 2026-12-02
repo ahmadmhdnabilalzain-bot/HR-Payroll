@@ -1,0 +1,4 @@
+/* The GCC nationals' card: its head sits over the framed table. */
+.head {
+  padding: var(--space-4) var(--space-5) 0;
+}

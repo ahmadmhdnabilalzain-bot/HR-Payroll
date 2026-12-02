@@ -1,5 +1,4 @@
-import { Suspense, type ComponentType, type ReactNode } from "react";
-import type { Explanation } from "../components/explain/types";
+import { Suspense, type ComponentType } from "react";
 import { useRunApproval } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -104,6 +103,7 @@ function Report(p: { id: ReportId }) {
       explain={table.explain} rowHref={table.rowHref}
       note={table.note}
       csvName={`${company}-${p.id}-${env.d.month}.csv`}
+      framed
       foot={t("reports.foot", {
         count: formatNumber(table.rows.length, lang) })} />
   );

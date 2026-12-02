@@ -21,7 +21,8 @@ import {
 } from "../../ledger/periods";
 import { maySee } from "../../ledger/LedgerView";
 import { seatOfSession } from "../../payrun/flow/model";
-import { Status } from "../../ui/Status";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
+import { TrendingDown, TrendingUp, Wallet } from "../../ui/kit/icons";
 import { useDemo } from "../../demo/state";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
@@ -39,6 +40,7 @@ import {
 import { historyOf, whyNotClose } from "./rules";
 import { useSay, whyWord, type Say, type WordKey } from "./words";
 import s from "../../ledger/ledger.module.css";
+import g from "./close-page.module.css";
 
 const monthName = (p: string, lang: "en" | "ar"): string =>
   formatDate(`${p}-01`, lang).replace(/^\d+\s/, "");
@@ -46,7 +48,9 @@ const monthName = (p: string, lang: "en" | "ar"): string =>
 const nameOf = (bk: BooksApi, id: string): string =>
   bk.api.d.employee(id).name.en;
 
-const TONE = { done: "done", waiting: "neutral", blocked: "check" } as const;
+const TONE = {
+  done: "positive", waiting: "neutral", blocked: "attention",
+} as const;
 
 /** `#/books/close`: the months and where each one stands. */
 function List(p: { say: Say }) {
@@ -58,29 +62,33 @@ function List(p: { say: Say }) {
     <Page>
       <PageHead title={say("title")} lede={say("lede")}
         crumbs={[{ label: say("crumb"), href: hrefOf("books", "close") }]} />
-      <section className={s.card} aria-label={say("months")}>
-        <h2 className={s.h2}>{say("months")}</h2>
-        <ul className={s.list}>
-          {LISTED_PERIODS.map((m) => {
-            const before = m < CLOSED_BEFORE;
-            const c = checklistOf(bk.log, m);
-            const done = c.steps.filter((x) => x.tick !== null).length;
-            return (
-              <li key={m} className={s.item}>
-                <span className={s.itemMain}>
-                  <a className={s.link}
-                    href={hrefOf("books", "close", m)}>
-                    {monthName(m, lang)}</a>
-                  <span className={s.note}>{before ? say("month.before")
-                    : say("month.progress", { done, all: c.steps.length })}
+      <div className={g.grid}>
+        <Card as="section" labelledBy="close-months" pad="md"
+          ariaLabel={say("months")}>
+          <SectionHeader id="close-months" title={say("months")} />
+          <ul className={g.rows}>
+            {LISTED_PERIODS.map((m) => {
+              const before = m < CLOSED_BEFORE;
+              const c = checklistOf(bk.log, m);
+              const done = c.steps.filter((x) => x.tick !== null).length;
+              return (
+                <li key={m} className={g.row}>
+                  <span className={g.main}>
+                    <a className={s.link}
+                      href={hrefOf("books", "close", m)}>
+                      {monthName(m, lang)}</a>
+                    <span className={s.note}>{before ? say("month.before")
+                      : say("month.progress", { done, all: c.steps.length })}
+                    </span>
                   </span>
-                </span>
-                <Status tone={status(m) === "closed" ? "done" : "check"}>
-                  {say(`status.${status(m)}` as WordKey)}</Status>
-              </li>);
-          })}
-        </ul>
-      </section>
+                  <StatusChip tone={status(m) === "closed" ? "positive"
+                    : "attention"}>
+                    {say(`status.${status(m)}` as WordKey)}</StatusChip>
+                </li>);
+            })}
+          </ul>
+        </Card>
+      </div>
       <PageFoot />
     </Page>
   );
@@ -114,27 +122,31 @@ function Carry(p: { bk: BooksApi; period: string; say: Say }) {
       value: count(roll.reset.length, String(roll.reset.length)) }],
     notComputed: [say("x.not")], scope: say("x.scope") };
   return (
-    <section className={s.card} aria-label={say("carry.title", { month })}>
-      <h2 className={s.h2}>{say("carry.title", { month })}</h2>
+    <Card as="section" labelledBy="close-carry" pad="md"
+      ariaLabel={say("carry.title", { month })}>
+      <SectionHeader id="close-carry" title={say("carry.title", { month })} />
       <p className={s.note}>{say("carry.lede", { month })}</p>
       {lines.length === 0 ? <p className={s.note}>{say("carry.none")}</p>
         : (
-          <dl className={s.sums}>
-            <dt>{say("carry.result")}</dt>
-            <dd><Explainable explanation={explain}>
-              <Money value={fils(roll.resultCarry)} tween={false} />
-            </Explainable></dd>
-            <dt>{say("carry.debits")}</dt>
-            <dd><Money value={fils(trial.debit)} tween={false} /></dd>
-            <dt>{say("carry.credits")}</dt>
-            <dd><Money value={fils(trial.credit)} tween={false} /></dd>
-          </dl>)}
+          <div className={g.tiles}>
+            <StatTile className={g.tile} icon={Wallet}
+              label={say("carry.result")} value={
+                <Explainable explanation={explain}>
+                  <Money value={fils(roll.resultCarry)} tween={false} />
+                </Explainable>} />
+            <StatTile className={g.tile} icon={TrendingUp}
+              label={say("carry.debits")} value={
+                <Money value={fils(trial.debit)} tween={false} />} />
+            <StatTile className={g.tile} icon={TrendingDown}
+              label={say("carry.credits")} value={
+                <Money value={fils(trial.credit)} tween={false} />} />
+          </div>)}
       {lines.length > 0 && (
         <p className={s.note} role={roll.closingBalanced ? undefined
           : "alert"}>{roll.closingBalanced && trial.balanced
           ? say("carry.ok") : say("carry.bad")} {say("carry.reset",
           { n: roll.reset.length })}</p>)}
-    </section>
+    </Card>
   );
 }
 
@@ -193,154 +205,165 @@ function Detail(p: { period: string; say: Say }) {
   return (
     <Page>
       <PageHead title={say("title") + ": " + month} lede={say("lede")}
-        badge={<Status tone={status === "closed" ? "done" : "check"}>
-          {say(`status.${status}` as WordKey)}</Status>}
+        badge={<StatusChip tone={status === "closed" ? "positive"
+          : "attention"}>
+          {say(`status.${status}` as WordKey)}</StatusChip>}
         crumbs={[{ label: say("title"),
           href: hrefOf("books", "close") }]} />
-      {before ? <p className={s.note}>{say("month.before")}</p> : (
-        <section className={s.card} aria-label={say("col.step")}>
-          <ol className={s.list}>
-            {list.steps.map((row) => {
-              const fact = facts[row.id];
-              const def = CLOSE_STEPS.find((d) => d.id === row.id);
-              const why = whyNotClose(log, draft({ kind: "close-step",
-                period, step: row.id, done: row.tick === null }), ctx);
-              const can = mayTick(row.owner);
-              const explain = explainStep({ say, period, month, row, fact,
-                who: row.tick === null ? "" : nameOf(bk, row.tick.by),
-                when: row.tick === null ? "" : formatDate(row.tick.on,
-                  lang),
-                deps: (def?.needs.length ?? 0) === 0 ? "" : say("after", {
-                  steps: (def?.needs ?? []).map((n) =>
-                    say(`step.${n}` as WordKey)).join(", ") }) });
-              return (
-                <li key={row.id} className={s.item}>
-                  <span className={s.itemMain}>
-                    <span className={s.link}>
-                      {say(`step.${row.id}` as WordKey)}</span>
-                    <span className={s.note}>{say("owner.is", {
-                      owner: say(`owner.${row.owner}` as WordKey) })}.{" "}
-                    {say(fact.key, fact.vars)}</span>
-                    {row.tick !== null && (
-                      <span className={s.note}>{say("ticked", {
-                        name: nameOf(bk, row.tick.by),
-                        date: formatDate(row.tick.on, lang) })}</span>)}
-                    <span className={s.acts}>
-                      <ExplainLink explanation={explain}>
-                        {say("x.open")}
-                      </ExplainLink>
-                      {fact.links.map((l) => (
-                        <a key={l.href} className={s.link}
-                          href={l.href}>{say(l.label)}</a>))}
+      <div className={g.grid}>
+        {before ? (
+          <Card pad="md" variant="flat">
+            <p className={s.note}>{say("month.before")}</p>
+          </Card>
+        ) : (
+          <Card as="section" labelledBy="close-steps" pad="md"
+            ariaLabel={say("col.step")}>
+            <h2 id="close-steps" className={g.srOnly}>{say("col.step")}</h2>
+            <ol className={g.rows}>
+              {list.steps.map((row) => {
+                const fact = facts[row.id];
+                const def = CLOSE_STEPS.find((d) => d.id === row.id);
+                const why = whyNotClose(log, draft({ kind: "close-step",
+                  period, step: row.id, done: row.tick === null }), ctx);
+                const can = mayTick(row.owner);
+                const explain = explainStep({ say, period, month, row, fact,
+                  who: row.tick === null ? "" : nameOf(bk, row.tick.by),
+                  when: row.tick === null ? "" : formatDate(row.tick.on,
+                    lang),
+                  deps: (def?.needs.length ?? 0) === 0 ? "" : say("after", {
+                    steps: (def?.needs ?? []).map((n) =>
+                      say(`step.${n}` as WordKey)).join(", ") }) });
+                return (
+                  <li key={row.id} className={g.row}>
+                    <span className={g.main}>
+                      <span className={s.link}>
+                        {say(`step.${row.id}` as WordKey)}</span>
+                      <span className={s.note}>{say("owner.is", {
+                        owner: say(`owner.${row.owner}` as WordKey) })}.{" "}
+                      {say(fact.key, fact.vars)}</span>
+                      {row.tick !== null && (
+                        <span className={s.note}>{say("ticked", {
+                          name: nameOf(bk, row.tick.by),
+                          date: formatDate(row.tick.on, lang) })}</span>)}
+                      <span className={s.acts}>
+                        <ExplainLink explanation={explain}>
+                          {say("x.open")}
+                        </ExplainLink>
+                        {fact.links.map((l) => (
+                          <a key={l.href} className={s.link}
+                            href={l.href}>{say(l.label)}</a>))}
+                      </span>
+                      {can && why !== null && row.tick === null && (
+                        <span className={s.note}>{say(whyWord(why))}</span>)}
                     </span>
-                    {can && why !== null && row.tick === null && (
-                      <span className={s.note}>{say(whyWord(why))}</span>)}
-                  </span>
-                  <span className={s.acts}>
-                    <Status tone={TONE[row.status]}>
-                      {say(`state.${row.status}` as WordKey)}</Status>
-                    {can && (row.tick === null
-                      ? <button type="button" disabled={why !== null}
-                        className={`${b.btn} ${b.secondary}`}
-                        onClick={() => tick(row.id, true)}>
-                        {say("tick")}</button>
-                      : <button type="button" disabled={why !== null}
-                        className={`${b.btn} ${b.quiet}`}
-                        onClick={() => tick(row.id, false)}>
-                        {say("untick")}</button>)}
-                  </span>
-                </li>);
-            })}
-          </ol>
-          {!api.canAct && <p className={s.note}>{say("readOnly")}</p>}
-        </section>)}
-      {!before && <Carry bk={bk} period={period} say={say} />}
-      {!before && (
-        <section className={s.card} aria-label={say("ask.title")}>
-          <h2 className={s.h2}>{say("ask.title")}</h2>
-          {status === "closed" && <p className={s.note}>
-            {say("ask.final")}</p>}
-          {status === "open" && <p className={s.note}>
-            {say("ask.soft.first")}</p>}
-          {waiting !== undefined && (
-            <p className={s.note}>{say("ask.waiting", { reason:
-              waiting.reason, name: nameOf(bk, waiting.by) })}{" "}
-            <a className={s.link} href={hrefOf("ledger", "periods")}>
-              {say("ask.decide")}</a></p>)}
-          {api.canAct && waiting === undefined && status !== "closed" &&
-            form === null && (
-            <div className={s.acts}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => setForm("ask")}>
-                {say(status === "open" ? "ask.soft" : "ask.hard")}
-              </button>
-              {status === "soft-closed" && (
-                <button type="button"
-                  className={`${b.btn} ${b.secondary}`}
-                  onClick={() => setForm("reopen")}>
-                  {say("reopen.title")}</button>)}
-            </div>)}
-          {form !== null && (
-            <div className={s.field}>
-              <label htmlFor="close-reason">{say("ask.reason")}</label>
-              <textarea id="close-reason" className={s.area} value={reason}
-                onChange={(e) => setReason(e.target.value)} />
+                    <span className={s.acts}>
+                      <StatusChip tone={TONE[row.status]}>
+                        {say(`state.${row.status}` as WordKey)}</StatusChip>
+                      {can && (row.tick === null
+                        ? <button type="button" disabled={why !== null}
+                          className={`${b.btn} ${b.secondary}`}
+                          onClick={() => tick(row.id, true)}>
+                          {say("tick")}</button>
+                        : <button type="button" disabled={why !== null}
+                          className={`${b.btn} ${b.quiet}`}
+                          onClick={() => tick(row.id, false)}>
+                          {say("untick")}</button>)}
+                    </span>
+                  </li>);
+              })}
+            </ol>
+            {!api.canAct && <p className={s.note}>{say("readOnly")}</p>}
+          </Card>)}
+        {!before && <Carry bk={bk} period={period} say={say} />}
+        {!before && (
+          <Card as="section" labelledBy="close-ask" pad="md"
+            ariaLabel={say("ask.title")}>
+            <SectionHeader id="close-ask" title={say("ask.title")} />
+            {status === "closed" && <p className={s.note}>
+              {say("ask.final")}</p>}
+            {status === "open" && <p className={s.note}>
+              {say("ask.soft.first")}</p>}
+            {waiting !== undefined && (
+              <p className={s.note}>{say("ask.waiting", { reason:
+                waiting.reason, name: nameOf(bk, waiting.by) })}{" "}
+              <a className={s.link} href={hrefOf("ledger", "periods")}>
+                {say("ask.decide")}</a></p>)}
+            {api.canAct && waiting === undefined && status !== "closed" &&
+              form === null && (
               <div className={s.acts}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  disabled={(form === "ask" ? askWhy : reopenWhy) !== null}
-                  onClick={() => send(form)}>
-                  {say(form === "ask" ? "ask.send" : "reopen.send")}
+                  onClick={() => setForm("ask")}>
+                  {say(status === "open" ? "ask.soft" : "ask.hard")}
                 </button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => { setForm(null); setReason(""); }}>
-                  {say("cancel")}</button>
-              </div>
-              {(form === "ask" ? askWhy : reopenWhy) !== null && (
-                <p className={s.alert} role="alert">{say(whyWord(
-                  (form === "ask" ? askWhy : reopenWhy) ?? ""))}</p>)}
-            </div>)}
-        </section>)}
-      <section className={s.card} aria-label={say("history")}>
-        <h2 className={s.h2}>{say("history")}</h2>
-        {history.length === 0 ? <p className={s.note}>
-          {say("history.none")}</p> : (
-          <ul className={s.list}>
-            {history.map((e) => (
-              <li key={e.seq} className={s.item}>
-                <span className={s.itemMain}>
-                  <span className={s.link}>{e.kind === "close-ask"
-                    ? say("h.ask", { name: nameOf(bk, e.by),
-                      to: say(`status.${e.to}` as WordKey),
-                      date: formatDate(e.on, lang), reason: e.reason })
-                    : e.kind === "close-reopen"
-                      ? say("h.reopen", { name: nameOf(bk, e.by),
+                {status === "soft-closed" && (
+                  <button type="button"
+                    className={`${b.btn} ${b.secondary}`}
+                    onClick={() => setForm("reopen")}>
+                    {say("reopen.title")}</button>)}
+              </div>)}
+            {form !== null && (
+              <div className={s.field}>
+                <label htmlFor="close-reason">{say("ask.reason")}</label>
+                <textarea id="close-reason" className={s.area} value={reason}
+                  onChange={(e) => setReason(e.target.value)} />
+                <div className={s.acts}>
+                  <button type="button" className={`${b.btn} ${b.primary}`}
+                    disabled={(form === "ask" ? askWhy : reopenWhy) !== null}
+                    onClick={() => send(form)}>
+                    {say(form === "ask" ? "ask.send" : "reopen.send")}
+                  </button>
+                  <button type="button" className={`${b.btn} ${b.quiet}`}
+                    onClick={() => { setForm(null); setReason(""); }}>
+                    {say("cancel")}</button>
+                </div>
+                {(form === "ask" ? askWhy : reopenWhy) !== null && (
+                  <p className={s.alert} role="alert">{say(whyWord(
+                    (form === "ask" ? askWhy : reopenWhy) ?? ""))}</p>)}
+              </div>)}
+          </Card>)}
+        <Card as="section" labelledBy="close-history" pad="md"
+          ariaLabel={say("history")}>
+          <SectionHeader id="close-history" title={say("history")} />
+          {history.length === 0 ? <p className={s.note}>
+            {say("history.none")}</p> : (
+            <ul className={g.rows}>
+              {history.map((e) => (
+                <li key={e.seq} className={g.row}>
+                  <span className={g.main}>
+                    <span className={s.link}>{e.kind === "close-ask"
+                      ? say("h.ask", { name: nameOf(bk, e.by),
+                        to: say(`status.${e.to}` as WordKey),
                         date: formatDate(e.on, lang), reason: e.reason })
-                      : say("h.note", { name: nameOf(bk, e.by),
-                        date: formatDate(e.on, lang),
-                        text: e.kind === "close-note" ? e.text : "" })}
+                      : e.kind === "close-reopen"
+                        ? say("h.reopen", { name: nameOf(bk, e.by),
+                          date: formatDate(e.on, lang), reason: e.reason })
+                        : say("h.note", { name: nameOf(bk, e.by),
+                          date: formatDate(e.on, lang),
+                          text: e.kind === "close-note" ? e.text : "" })}
+                    </span>
+                    {e.kind === "close-ask" && (
+                      <span className={s.note}>{say("h.snapshot", {
+                        n: e.snapshot.length, all: CLOSE_STEPS.length })}
+                      </span>)}
                   </span>
-                  {e.kind === "close-ask" && (
-                    <span className={s.note}>{say("h.snapshot", {
-                      n: e.snapshot.length, all: CLOSE_STEPS.length })}
-                    </span>)}
-                </span>
-              </li>))}
-          </ul>)}
-        {api.canAct && !before && (
-          <div className={s.field}>
-            <label htmlFor="close-note">{say("note.label")}</label>
-            <textarea id="close-note" className={s.area} value={note}
-              onChange={(e) => setNote(e.target.value)} />
-            <div className={s.acts}>
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                disabled={note.trim() === ""}
-                onClick={() => {
-                  bk.add({ kind: "close-note", period, text: note });
-                  setNote("");
-                }}>{say("note.send")}</button>
-            </div>
-          </div>)}
-      </section>
+                </li>))}
+            </ul>)}
+          {api.canAct && !before && (
+            <div className={s.field}>
+              <label htmlFor="close-note">{say("note.label")}</label>
+              <textarea id="close-note" className={s.area} value={note}
+                onChange={(e) => setNote(e.target.value)} />
+              <div className={s.acts}>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  disabled={note.trim() === ""}
+                  onClick={() => {
+                    bk.add({ kind: "close-note", period, text: note });
+                    setNote("");
+                  }}>{say("note.send")}</button>
+              </div>
+            </div>)}
+        </Card>
+      </div>
       <PageFoot />
     </Page>
   );
@@ -364,5 +387,3 @@ export function ClosePage(p: { rest: string[] }) {
     </Suspense>
   );
 }
-
-

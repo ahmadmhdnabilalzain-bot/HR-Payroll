@@ -32,9 +32,9 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
-  gap: var(--space-7);
-  align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -44,11 +44,17 @@
   }
 }
 
+/* The hero card: the figure, its action and the ready bar. */
 .lead {
   display: grid;
   align-content: start;
   gap: var(--space-1);
   min-inline-size: 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
 }
 
 .figure {
@@ -79,7 +85,7 @@
 .barHeld {
   position: absolute;
   inset: 0;
-  background: var(--color-text-muted);
+  background: var(--color-attention);
   transform: scaleX(var(--h, 0));
   transform-origin: 100% 50%;
   transition: transform var(--dur-slow, 320ms)
@@ -260,7 +266,7 @@
 }
 
 @media (max-width: 560px) {
-  .hero {
+  .lead {
     padding: var(--space-4);
   }
 
@@ -360,24 +366,53 @@
     gap: 0;
   }
 
+  /* One card on a phone: the hero card itself. The figure block sits
+   * in it with no surface of its own. */
   .netCard {
     --text-hero: 56px;
-    order: 0;
-    padding: var(--space-5) var(--space-4) var(--space-4);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    /* Lighter on a phone: a hairline and one soft layer. */
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-shadow) 4%, transparent),
-      0 8px 20px -8px color-mix(in srgb, var(--color-shadow) 10%,
-        transparent);
+    order: 1;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  :global(:is([data-theme="dark"], [data-theme="oled"])) .netCard {
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-text) 7%,
-        transparent),
-      0 0 0 1px color-mix(in srgb, var(--color-text) 7%, transparent);
+  .dot {
+    display: none;
+  }
+
+  .caveat {
+    order: 5;
+  }
+
+  /* The card's parts join the hero's grid, so the one action sits at
+   * the bottom of the card, full width, after the caveat. */
+  .lead > .netCard,
+  .lead > .netCard > .figureRow {
+    display: contents;
+  }
+
+  .figure {
+    order: 1;
+  }
+
+  .line {
+    order: 2;
+  }
+
+  .netCard > p:last-child {
+    order: 3;
+  }
+
+  .act {
+    order: 6;
+    display: grid;
+  }
+
+  .act button,
+  .act a {
+    inline-size: 100%;
+    justify-content: center;
   }
 
   .netCard .figure {
@@ -385,8 +420,8 @@
   }
 
   .lead > header {
-    order: 1;
-    margin-block-start: var(--space-5);
+    order: 0;
+    margin-block-start: 0;
   }
 
   .slot {

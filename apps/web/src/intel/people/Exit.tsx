@@ -8,6 +8,7 @@ import {
   type RegStep,
 } from "./data";
 import { regulator, regulatorIn } from "../../tenant/say";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -65,8 +66,9 @@ function ExitList(p: { i: Intel }) {
       <Strip items={[[t("swIntelPeople.exitEndingsHead"), rows.length],
         [t("swIntelPeople.exitRegulatedPeople"), flagged.length],
         [t("swIntelPeople.exitStatStepsOpen"), open]]} />
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.exitEndingsHead")}</h2>
+      <Card as="section" labelledBy="ex-endings">
+        <SectionHeader level={2} id="ex-endings"
+          title={t("swIntelPeople.exitEndingsHead")} />
         {rows.length === 0 ? <Empty compact
           title={t("swW2A.exitEmptyTitle")}
           why={t("swW2A.exitEmptyWhy")} /> : (
@@ -101,7 +103,7 @@ function ExitList(p: { i: Intel }) {
               </tbody>
             </table>
           </div>)}
-      </div>
+      </Card>
       <PlanEnding i={i} />
       <Flags i={i} />
     </section>
@@ -133,38 +135,39 @@ function PlanEnding(p: { i: Intel }) {
     location.hash = ihref("exit", id);
   };
   return (
-    <form className={s.card} onSubmit={submit}
-      aria-labelledby="ex-plan">
-      <h2 className={s.cardTitle} id="ex-plan">
-        {t("swIntelPeople.exitPlanHead")}</h2>
-      <p className={s.muted}>{t("swIntelPeople.exitPlanLede")}</p>
-      <div className={s.form}>
-        <label className={s.field}>{t("swIntelPeople.exitColPerson")}
-          <select className={s.input} value={id}
-            onChange={(e) => setId(e.target.value)}>
-            <option value="">{t("swIntelPeople.exitChoosePerson")}</option>
-            {free.map((x) => <option key={x.id} value={x.id}>
-              {x.name.en}, {t(CLASS_WORD[i.is.regulated[x.id] ?? "none"])}
-            </option>)}
-          </select></label>
-        <label className={s.field}>{t("swIntelPeople.exitKindQuestion")}
-          <select className={s.input} value={kind}
-            onChange={(e) => setKind(e.target.value as EndKind)}>
-            <option value="termination">
-              {t("swIntelPeople.exitKindCompanyEnds")}</option>
-            <option value="resignation">
-              {t("swIntelPeople.exitKindPersonResigns")}</option>
-          </select></label>
-        <label className={s.field}>{t("swIntelPeople.exitPlannedDay")}
-          <input className={s.input} type="date" value={day}
-            onChange={(e) => setDay(e.target.value)} /></label>
-        <div className={s.row}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={id === "" || day === "" || !canRecordExit(i.viewer)}>
-            {t("swIntelPeople.exitShowSteps")}</button>
+    <Card as="section" labelledBy="ex-plan">
+      <form onSubmit={submit} aria-labelledby="ex-plan">
+        <SectionHeader level={3} id="ex-plan"
+          title={t("swIntelPeople.exitPlanHead")} />
+        <p className={s.muted}>{t("swIntelPeople.exitPlanLede")}</p>
+        <div className={s.form}>
+          <label className={s.field}>{t("swIntelPeople.exitColPerson")}
+            <select className={s.input} value={id}
+              onChange={(e) => setId(e.target.value)}>
+              <option value="">{t("swIntelPeople.exitChoosePerson")}</option>
+              {free.map((x) => <option key={x.id} value={x.id}>
+                {x.name.en}, {t(CLASS_WORD[i.is.regulated[x.id] ?? "none"])}
+              </option>)}
+            </select></label>
+          <label className={s.field}>{t("swIntelPeople.exitKindQuestion")}
+            <select className={s.input} value={kind}
+              onChange={(e) => setKind(e.target.value as EndKind)}>
+              <option value="termination">
+                {t("swIntelPeople.exitKindCompanyEnds")}</option>
+              <option value="resignation">
+                {t("swIntelPeople.exitKindPersonResigns")}</option>
+            </select></label>
+          <label className={s.field}>{t("swIntelPeople.exitPlannedDay")}
+            <input className={s.input} type="date" value={day}
+              onChange={(e) => setDay(e.target.value)} /></label>
+          <div className={s.row}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={id === "" || day === "" || !canRecordExit(i.viewer)}>
+              {t("swIntelPeople.exitShowSteps")}</button>
+          </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </Card>
   );
 }
 
@@ -175,8 +178,9 @@ function Flags(p: { i: Intel }) {
   const rows = i.d.people.people().filter((x) => x.status !== "left");
   const edit = canRecordExit(i.viewer);
   return (
-    <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelPeople.exitWhoHead")}</h2>
+    <Card as="section" labelledBy="ex-who">
+      <SectionHeader level={2} id="ex-who"
+        title={t("swIntelPeople.exitWhoHead")} />
       <p className={s.muted}>{t("swIntelPeople.exitWhoLede",
           { regulator: regulatorIn(lang) })}</p>
       <div className={s.tableWrap}>
@@ -213,7 +217,7 @@ function Flags(p: { i: Intel }) {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -248,12 +252,13 @@ export function ExitPanel(p: { id: string }) {
     <div className={s.section}>
       <Beside v={v} />
       {v.steps.length > 0 && (
-        <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelPeople.exitStepsHead",
-          { regulator: regulatorIn(lang) })}</h2>
+        <Card as="section" labelledBy="ex-steps">
+          <SectionHeader level={2} id="ex-steps"
+            title={t("swIntelPeople.exitStepsHead",
+              { regulator: regulatorIn(lang) })} />
           {v.steps.map((st) => (
             <StepCard key={st.id} i={i} v={v} step={st} write={canWrite} />))}
-        </div>)}
+        </Card>)}
       {plan && v.record.regulated !== "none" && (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -277,12 +282,13 @@ function Beside(p: { v: ExitView }) {
   const { v } = p;
   const { t } = useLocale();
   return (
-    <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelPeople.exitSettleHead")}</h2>
+    <Card as="section" labelledBy="ex-settle">
+      <SectionHeader level={2} id="ex-settle"
+        title={t("swIntelPeople.exitSettleHead")} />
       {v.beside === null || v.settlementFils === null ? (
         <p className={s.muted}>{t("swIntelPeople.exitNoSettlement",
           { text: v.clearance.text })}</p>) : (
-        <div className={s.card}>
+        <Card variant="flat">
           <div className={s.row}>
             <span>{t("swIntelPeople.exitSettleSoFar")}</span>
             <Money value={v.settlementFils as never} size="md" />
@@ -307,8 +313,8 @@ function Beside(p: { v: ExitView }) {
               label={t("swIntelPeople.exitClearanceWarning")}>
               {v.beside.warning}</Notice>)}
           <p className={s.muted}>{t("swIntelPeople.exitSettleNote")}</p>
-        </div>)}
-    </div>
+        </Card>)}
+    </Card>
   );
 }
 
@@ -318,9 +324,10 @@ function StepCard(p: { i: Intel; v: ExitView; step: RegStep;
   const { t } = useLocale();
   const id = v.record.employeeId;
   return (
-    <div className={s.card}>
+    <Card variant="flat" as="section" labelledBy={`ex-step-${step.id}`}>
       <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{step.title}</h3>
+        <SectionHeader level={3} id={`ex-step-${step.id}`}
+          title={step.title} />
         <Mark state={dotOf(step.state)}>{t(STATE_WORD[step.state])}</Mark>
       </div>
       <p className={s.body}>{step.detail}</p>
@@ -343,7 +350,7 @@ function StepCard(p: { i: Intel; v: ExitView; step: RegStep;
       {step.id === "interview" && v.record.interview !== null && (
         <DownloadDoc doc={() => exitInterviewDoc(v)}
           filename={`exit-interview-${id}`} />)}
-    </div>
+    </Card>
   );
 }
 
@@ -447,8 +454,9 @@ function Access(p: { i: Intel; id: string; write: boolean }) {
   const { t } = useLocale();
   const done = new Set(i.is.accessDone[id] ?? []);
   return (
-    <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelPeople.exitAccessHead")}</h2>
+    <Card as="section" labelledBy="ex-access">
+      <SectionHeader level={2} id="ex-access"
+        title={t("swIntelPeople.exitAccessHead")} />
       <p className={s.muted}>{t("swIntelPeople.exitAccessLede")}</p>
       <ul className={s.list}>
         {i.is.settings.accessSystems.map((x) => (
@@ -469,7 +477,7 @@ function Access(p: { i: Intel; id: string; write: boolean }) {
             </div>
           </li>))}
       </ul>
-    </div>
+    </Card>
   );
 }
 

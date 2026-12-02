@@ -3,7 +3,8 @@ import { DropBar } from "../docread/DropDocument";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
-import { FilterList, StatusPill } from "../ui/templates";
+import { Card, StatusChip, type KitTone } from "../ui/kit";
+import { FilterList } from "../ui/templates";
 import type { PdfDoc } from "../pdf";
 import { useWorld } from "./actions";
 import { FINE_TEXT, type FineView, type VehicleView } from "./model";
@@ -11,9 +12,15 @@ import { KIND_WORD, dueReminders, type Reminder } from "./reminders";
 import { isOffice, visibleFines, visibleVehicles } from "./see";
 import { dayWord, kmText, momentWord, TONE } from "./words";
 import { forFleetCount } from "./work";
+import s from "./Lists.module.css";
 
 const VTONE = { "in-service": "ok", workshop: "warn",
   disposed: "done" } as const;
+
+/** Status tones as kit tones: an icon and a word, the word unchanged. */
+const KIT: Record<"ok" | "warn" | "stop" | "neutral" | "done", KitTone> = {
+  ok: "positive", warn: "attention", stop: "critical", neutral: "neutral",
+  done: "neutral" };
 
 /** `#/fleet/vehicles`: the company cars, each opening its record. */
 export function Vehicles() {
@@ -34,6 +41,7 @@ export function Vehicles() {
         v)}`, name(v.holder?.employeeId), data.fleet.statusText[v.status],
       dayWord(v.registrationEndsOn), dayWord(v.insuranceEndsOn)]) } }] });
   return (
+    <Card as="div" pad="none" className={s.frame}>
     <FilterList title={tr("swFleetIt.flCarsTitle")}
       lede={isOffice(state.role) ? tr("swFleetIt.flCarsLedeOffice")
         : tr("swFleetIt.flCarsLedeOther")}
@@ -63,8 +71,8 @@ export function Vehicles() {
         { key: "h", label: tr("swFleetIt.flColHeldBy"), render: (v) => name(
           v.holder?.employeeId) },
         { key: "s", label: tr("swFleetIt.flColStatus"), render: (v) => (
-          <StatusPill tone={VTONE[v.status]}>{data.fleet.statusText[
-            v.status]}</StatusPill>) },
+          <StatusChip tone={KIT[VTONE[v.status]]}>{data.fleet.statusText[
+            v.status]}</StatusChip>) },
         { key: "r", label: tr("swFleetIt.flColRegEnds"), render: (v) => dayWord(
           v.registrationEndsOn) },
         { key: "i", label: tr("swFleetIt.flColInsEnds"), render: (v) => dayWord(
@@ -73,6 +81,7 @@ export function Vehicles() {
           render: (v) => kmText(
           v.odometerKm) }]}
       empty={tr("swFleetIt.flEmptyCars")} />
+    </Card>
   );
 }
 
@@ -99,6 +108,7 @@ export function Fines() {
   return (
     <>
     <DropBar target="fine" />
+    <Card as="div" pad="none" className={s.frame}>
     <FilterList title={tr("swFleetIt.flFinesTitle")}
       lede={state.role === "gm" ? tr("swFleetIt.flFinesLedeGm")
         : tr("swFleetIt.flFinesLedeOther")}
@@ -138,10 +148,11 @@ export function Fines() {
           render: (f) =>
           f.fine.points },
         { key: "s", label: tr("swFleetIt.flColStatus"), render: (f) => (
-          <StatusPill tone={TONE[f.status]}>{f.waiting === null
+          <StatusChip tone={KIT[TONE[f.status]]}>{f.waiting === null
             ? FINE_TEXT[f.status]
-            : tr("swFleetIt.flWaitingSign")}</StatusPill>) }]}
+            : tr("swFleetIt.flWaitingSign")}</StatusChip>) }]}
       empty={tr("swFleetIt.flEmptyFines")} />
+    </Card>
     </>
   );
 }
@@ -160,6 +171,7 @@ export function Reminders() {
       rows: xs.map((r) => [KIND_WORD[r.kind], r.title, dayWord(r.dueOn)]) }
     }] });
   return (
+    <Card as="div" pad="none" className={s.frame}>
     <FilterList title={tr("swFleetIt.flRemTitle")}
       lede={tr("swFleetIt.flRemLede")}
       rows={rows} rowKey={(r) => r.id} pdf={doc}
@@ -177,10 +189,11 @@ export function Reminders() {
         { key: "d", label: tr("swFleetIt.flColDate"),
           render: (r) => dayWord(r.dueOn) },
         { key: "s", label: tr("swFleetIt.flColState"), render: (r) => (
-          <StatusPill tone={r.daysLeft < 0 ? "stop" : "warn"}>{r.daysLeft <
+          <StatusChip tone={KIT[r.daysLeft < 0 ? "stop" : "warn"]}>{r.daysLeft <
             0 ? tr("swFleetIt.flPast") : r.daysLeft === 0 ?
             tr("swFleetIt.flToday") : tr("swFleetIt.flDaysLeft", {
-              n: r.daysLeft })}</StatusPill>) }]}
+              n: r.daysLeft })}</StatusChip>) }]}
       empty={tr("swFleetIt.flEmptyRem")} />
+    </Card>
   );
 }

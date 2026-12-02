@@ -3,24 +3,22 @@ import type { T } from "../../i18n/t";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { StatusChip, type KitTone } from "../../ui/kit";
 import { actorOf } from "../rules/actor";
 import { usePrivacy } from "./load";
 import { personFor } from "../../demo/time-off";
 import { removalDefault } from "./policy";
 import { policyOn } from "./removal";
 import { privacyValue, type PrivacyStamp } from "./state";
-import s from "./privacy.module.css";
 
 export type Tone = "ok" | "warn" | "danger" | "none";
 
-/** Status is a word and an 8 px dot, never colour alone. */
+const TONE: Record<Tone, KitTone> = { ok: "positive",
+  warn: "attention", danger: "critical", none: "neutral" };
+
+/** A status: the word on its tone's chip (never colour alone). */
 export function Status(p: { tone: Tone; children: ReactNode }) {
-  return (
-    <span className={s.status}>
-      <span className={s.dot} data-tone={p.tone} aria-hidden="true" />
-      <span>{p.children}</span>
-    </span>
-  );
+  return <StatusChip tone={TONE[p.tone]}>{p.children}</StatusChip>;
 }
 
 /** The source, the current choices and who is acting. */

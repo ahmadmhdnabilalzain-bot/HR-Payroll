@@ -1,0 +1,1018 @@
+{
+ "before-people.everyone-desk-light-en.jpg": {
+  "bytes": 85683,
+  "quality": 70
+ },
+ "before-people.everyone-phone-light-en.jpg": {
+  "bytes": 33958,
+  "quality": 70
+ },
+ "before-people.expiring-desk-light-en.jpg": {
+  "bytes": 81514,
+  "quality": 70
+ },
+ "before-people.expiring-phone-light-en.jpg": {
+  "bytes": 36414,
+  "quality": 70
+ },
+ "before-people.overview-desk-light-en.jpg": {
+  "bytes": 63276,
+  "quality": 70
+ },
+ "before-people.overview-phone-light-en.jpg": {
+  "bytes": 34609,
+  "quality": 70
+ },
+ "before-people.positions-desk-light-en.jpg": {
+  "bytes": 96795,
+  "quality": 70
+ },
+ "before-people.positions-phone-light-en.jpg": {
+  "bytes": 38275,
+  "quality": 70
+ },
+ "before-people.sites-desk-light-en.jpg": {
+  "bytes": 65477,
+  "quality": 70
+ },
+ "before-people.sites-phone-light-en.jpg": {
+  "bytes": 29812,
+  "quality": 70
+ },
+ "before-people.centres-desk-light-en.jpg": {
+  "bytes": 76333,
+  "quality": 70
+ },
+ "before-people.centres-phone-light-en.jpg": {
+  "bytes": 32837,
+  "quality": 70
+ },
+ "before-people.appraisals-desk-light-en.jpg": {
+  "bytes": 94037,
+  "quality": 70
+ },
+ "before-people.appraisals-phone-light-en.jpg": {
+  "bytes": 34351,
+  "quality": 70
+ },
+ "before-people.goals-desk-light-en.jpg": {
+  "bytes": 95214,
+  "quality": 70
+ },
+ "before-people.goals-phone-light-en.jpg": {
+  "bytes": 39128,
+  "quality": 70
+ },
+ "before-people.performance-desk-light-en.jpg": {
+  "bytes": 88356,
+  "quality": 70
+ },
+ "before-people.performance-phone-light-en.jpg": {
+  "bytes": 39142,
+  "quality": 70
+ },
+ "before-people.probation-desk-light-en.jpg": {
+  "bytes": 60620,
+  "quality": 70
+ },
+ "before-people.probation-phone-light-en.jpg": {
+  "bytes": 33765,
+  "quality": 70
+ },
+ "before-people.org-desk-light-en.jpg": {
+  "bytes": 78366,
+  "quality": 70
+ },
+ "before-people.org-phone-light-en.jpg": {
+  "bytes": 35694,
+  "quality": 70
+ },
+ "before-people.grades-desk-light-en.jpg": {
+  "bytes": 90903,
+  "quality": 70
+ },
+ "before-people.grades-phone-light-en.jpg": {
+  "bytes": 39394,
+  "quality": 70
+ },
+ "before-people.requisitions-desk-light-en.jpg": {
+  "bytes": 67026,
+  "quality": 70
+ },
+ "before-people.requisitions-phone-light-en.jpg": {
+  "bytes": 27204,
+  "quality": 70
+ },
+ "before-people.board-desk-light-en.jpg": {
+  "bytes": 89837,
+  "quality": 70
+ },
+ "before-people.board-phone-light-en.jpg": {
+  "bytes": 33472,
+  "quality": 70
+ },
+ "before-people.offers-desk-light-en.jpg": {
+  "bytes": 70118,
+  "quality": 70
+ },
+ "before-people.offers-phone-light-en.jpg": {
+  "bytes": 28913,
+  "quality": 70
+ },
+ "before-people.vacancies-desk-light-en.jpg": {
+  "bytes": 57539,
+  "quality": 70
+ },
+ "before-people.vacancies-phone-light-en.jpg": {
+  "bytes": 29106,
+  "quality": 70
+ },
+ "before-people.joiners-desk-light-en.jpg": {
+  "bytes": 54974,
+  "quality": 70
+ },
+ "before-people.joiners-phone-light-en.jpg": {
+  "bytes": 27497,
+  "quality": 70
+ },
+ "before-people.leavers-desk-light-en.jpg": {
+  "bytes": 56747,
+  "quality": 70
+ },
+ "before-people.leavers-phone-light-en.jpg": {
+  "bytes": 28281,
+  "quality": 70
+ },
+ "before-people.transfers-desk-light-en.jpg": {
+  "bytes": 72244,
+  "quality": 70
+ },
+ "before-people.transfers-phone-light-en.jpg": {
+  "bytes": 31053,
+  "quality": 70
+ },
+ "before-people.end-desk-light-en.jpg": {
+  "bytes": 51380,
+  "quality": 70
+ },
+ "before-people.end-phone-light-en.jpg": {
+  "bytes": 24337,
+  "quality": 70
+ },
+ "before-people.staff-requests-desk-light-en.jpg": {
+  "bytes": 80092,
+  "quality": 70
+ },
+ "before-people.staff-requests-phone-light-en.jpg": {
+  "bytes": 34603,
+  "quality": 70
+ },
+ "before-people.letters-desk-light-en.jpg": {
+  "bytes": 69655,
+  "quality": 70
+ },
+ "before-people.letters-phone-light-en.jpg": {
+  "bytes": 37523,
+  "quality": 70
+ },
+ "before-people.visas-desk-light-en.jpg": {
+  "bytes": 60993,
+  "quality": 70
+ },
+ "before-people.visas-phone-light-en.jpg": {
+  "bytes": 31941,
+  "quality": 70
+ },
+ "before-people.warnings-desk-light-en.jpg": {
+  "bytes": 54475,
+  "quality": 70
+ },
+ "before-people.warnings-phone-light-en.jpg": {
+  "bytes": 28117,
+  "quality": 70
+ },
+ "before-people.compliance-desk-light-en.jpg": {
+  "bytes": 74241,
+  "quality": 70
+ },
+ "before-people.compliance-phone-light-en.jpg": {
+  "bytes": 36348,
+  "quality": 70
+ },
+ "before-people.calendar-desk-light-en.jpg": {
+  "bytes": 70378,
+  "quality": 70
+ },
+ "before-people.calendar-phone-light-en.jpg": {
+  "bytes": 35793,
+  "quality": 70
+ },
+ "before-people.emiratisation-desk-light-en.jpg": {
+  "bytes": 63873,
+  "quality": 70
+ },
+ "before-people.emiratisation-phone-light-en.jpg": {
+  "bytes": 27165,
+  "quality": 70
+ },
+ "before-people.pension-desk-light-en.jpg": {
+  "bytes": 88161,
+  "quality": 70
+ },
+ "before-people.pension-phone-light-en.jpg": {
+  "bytes": 39832,
+  "quality": 70
+ },
+ "before-people.skills-desk-light-en.jpg": {
+  "bytes": 77675,
+  "quality": 70
+ },
+ "before-people.skills-phone-light-en.jpg": {
+  "bytes": 34819,
+  "quality": 70
+ },
+ "before-people.training-desk-light-en.jpg": {
+  "bytes": 77885,
+  "quality": 70
+ },
+ "before-people.training-phone-light-en.jpg": {
+  "bytes": 34709,
+  "quality": 70
+ },
+ "before-people.surveys-desk-light-en.jpg": {
+  "bytes": 60822,
+  "quality": 70
+ },
+ "before-people.surveys-phone-light-en.jpg": {
+  "bytes": 31808,
+  "quality": 70
+ },
+ "before-people.insurance-desk-light-en.jpg": {
+  "bytes": 96924,
+  "quality": 70
+ },
+ "before-people.insurance-phone-light-en.jpg": {
+  "bytes": 40449,
+  "quality": 70
+ },
+ "before-people.incidents-desk-light-en.jpg": {
+  "bytes": 85809,
+  "quality": 70
+ },
+ "before-people.incidents-phone-light-en.jpg": {
+  "bytes": 42874,
+  "quality": 70
+ },
+ "before-people.iloe-desk-light-en.jpg": {
+  "bytes": 89309,
+  "quality": 70
+ },
+ "before-people.iloe-phone-light-en.jpg": {
+  "bytes": 41931,
+  "quality": 70
+ },
+ "before-people.policies-desk-light-en.jpg": {
+  "bytes": 72244,
+  "quality": 70
+ },
+ "before-people.policies-phone-light-en.jpg": {
+  "bytes": 36460,
+  "quality": 70
+ },
+ "before-people.profile-changes-desk-light-en.jpg": {
+  "bytes": 71273,
+  "quality": 70
+ },
+ "before-people.profile-changes-phone-light-en.jpg": {
+  "bytes": 37174,
+  "quality": 70
+ },
+ "before-people.travel-desk-light-en.jpg": {
+  "bytes": 63982,
+  "quality": 70
+ },
+ "before-people.travel-phone-light-en.jpg": {
+  "bytes": 35496,
+  "quality": 70
+ },
+ "before-people.helpdesk-desk-light-en.jpg": {
+  "bytes": 67977,
+  "quality": 70
+ },
+ "before-people.helpdesk-phone-light-en.jpg": {
+  "bytes": 38764,
+  "quality": 70
+ },
+ "before-people.exit-desk-light-en.jpg": {
+  "bytes": 60439,
+  "quality": 70
+ },
+ "before-people.exit-phone-light-en.jpg": {
+  "bytes": 28350,
+  "quality": 70
+ },
+ "before-people.signatures-desk-light-en.jpg": {
+  "bytes": 77938,
+  "quality": 70
+ },
+ "before-people.signatures-phone-light-en.jpg": {
+  "bytes": 31787,
+  "quality": 70
+ },
+ "before-people.documents-desk-light-en.jpg": {
+  "bytes": 64863,
+  "quality": 70
+ },
+ "before-people.documents-phone-light-en.jpg": {
+  "bytes": 32089,
+  "quality": 70
+ },
+ "before-people.comp-plan-desk-light-en.jpg": {
+  "bytes": 104170,
+  "quality": 70
+ },
+ "before-people.comp-plan-phone-light-en.jpg": {
+  "bytes": 39120,
+  "quality": 70
+ },
+ "before-people.workforce-plan-desk-light-en.jpg": {
+  "bytes": 87419,
+  "quality": 70
+ },
+ "before-people.workforce-plan-phone-light-en.jpg": {
+  "bytes": 38416,
+  "quality": 70
+ },
+ "before-people.new-employee-desk-light-en.jpg": {
+  "bytes": 64656,
+  "quality": 70
+ },
+ "before-people.new-employee-phone-light-en.jpg": {
+  "bytes": 32023,
+  "quality": 70
+ },
+ "before-people.letter-codes-desk-light-en.jpg": {
+  "bytes": 77753,
+  "quality": 70
+ },
+ "before-people.letter-codes-phone-light-en.jpg": {
+  "bytes": 35517,
+  "quality": 70
+ },
+ "before-people.letter-check-desk-light-en.jpg": {
+  "bytes": 53564,
+  "quality": 70
+ },
+ "before-people.letter-check-phone-light-en.jpg": {
+  "bytes": 29760,
+  "quality": 70
+ },
+ "before-people.doc-intake-desk-light-en.jpg": {
+  "bytes": 94710,
+  "quality": 70
+ },
+ "before-people.doc-intake-phone-light-en.jpg": {
+  "bytes": 43519,
+  "quality": 70
+ },
+ "before-people.doc-expiry-desk-light-en.jpg": {
+  "bytes": 83000,
+  "quality": 70
+ },
+ "before-people.doc-expiry-phone-light-en.jpg": {
+  "bytes": 33337,
+  "quality": 70
+ },
+ "before-people.signing-profiles-desk-light-en.jpg": {
+  "bytes": 98261,
+  "quality": 70
+ },
+ "before-people.signing-profiles-phone-light-en.jpg": {
+  "bytes": 34580,
+  "quality": 70
+ },
+ "before-people.signing-links-desk-light-en.jpg": {
+  "bytes": 58162,
+  "quality": 70
+ },
+ "before-people.signing-links-phone-light-en.jpg": {
+  "bytes": 31096,
+  "quality": 70
+ },
+ "before-people.signing-link-desk-light-en.jpg": {
+  "bytes": 42369,
+  "quality": 70
+ },
+ "before-people.signing-link-phone-light-en.jpg": {
+  "bytes": 19723,
+  "quality": 70
+ },
+ "before-people.referrals-desk-light-en.jpg": {
+  "bytes": 97040,
+  "quality": 70
+ },
+ "before-people.referrals-phone-light-en.jpg": {
+  "bytes": 37729,
+  "quality": 70
+ },
+ "before-people.hiring-budget-desk-light-en.jpg": {
+  "bytes": 91265,
+  "quality": 70
+ },
+ "before-people.hiring-budget-phone-light-en.jpg": {
+  "bytes": 34944,
+  "quality": 70
+ },
+ "before-people.hiring-requests-desk-light-en.jpg": {
+  "bytes": 64301,
+  "quality": 70
+ },
+ "before-people.hiring-requests-phone-light-en.jpg": {
+  "bytes": 35121,
+  "quality": 70
+ },
+ "before-people.gov-letters-desk-light-en.jpg": {
+  "bytes": 76965,
+  "quality": 70
+ },
+ "before-people.gov-letters-phone-light-en.jpg": {
+  "bytes": 40875,
+  "quality": 70
+ },
+ "before-people.waiting-hr-desk-light-en.jpg": {
+  "bytes": 94381,
+  "quality": 70
+ },
+ "before-people.waiting-hr-phone-light-en.jpg": {
+  "bytes": 38286,
+  "quality": 70
+ },
+ "before-people.pro-cases-desk-light-en.jpg": {
+  "bytes": 96794,
+  "quality": 70
+ },
+ "before-people.pro-cases-phone-light-en.jpg": {
+  "bytes": 36640,
+  "quality": 70
+ },
+ "before-people.calibration-desk-light-en.jpg": {
+  "bytes": 79124,
+  "quality": 70
+ },
+ "before-people.calibration-phone-light-en.jpg": {
+  "bytes": 33366,
+  "quality": 70
+ },
+ "before-people.documents-all-desk-light-en.jpg": {
+  "bytes": 96092,
+  "quality": 70
+ },
+ "before-people.documents-all-phone-light-en.jpg": {
+  "bytes": 36824,
+  "quality": 70
+ },
+ "before-people.recruiting-desk-light-en.jpg": {
+  "bytes": 76625,
+  "quality": 70
+ },
+ "before-people.recruiting-phone-light-en.jpg": {
+  "bytes": 37532,
+  "quality": 70
+ },
+ "before-people.rec-board-desk-light-en.jpg": {
+  "bytes": 98574,
+  "quality": 70
+ },
+ "before-people.rec-board-phone-light-en.jpg": {
+  "bytes": 33541,
+  "quality": 70
+ },
+ "before-people.rec-interviews-desk-light-en.jpg": {
+  "bytes": 57633,
+  "quality": 70
+ },
+ "before-people.rec-interviews-phone-light-en.jpg": {
+  "bytes": 30763,
+  "quality": 70
+ },
+ "before-people.rec-offers-desk-light-en.jpg": {
+  "bytes": 53551,
+  "quality": 70
+ },
+ "before-people.rec-offers-phone-light-en.jpg": {
+  "bytes": 27334,
+  "quality": 70
+ },
+ "before-people.rec-reports-desk-light-en.jpg": {
+  "bytes": 81002,
+  "quality": 70
+ },
+ "before-people.rec-reports-phone-light-en.jpg": {
+  "bytes": 42177,
+  "quality": 70
+ },
+ "before-people.docread-desk-light-en.jpg": {
+  "bytes": 73163,
+  "quality": 70
+ },
+ "before-people.docread-phone-light-en.jpg": {
+  "bytes": 40885,
+  "quality": 70
+ },
+ "before-intel.whatif-desk-light-en.jpg": {
+  "bytes": 105149,
+  "quality": 70
+ },
+ "before-intel.whatif-phone-light-en.jpg": {
+  "bytes": 41464,
+  "quality": 70
+ },
+ "before-intel.org-merge-desk-light-en.jpg": {
+  "bytes": 79548,
+  "quality": 70
+ },
+ "before-intel.org-merge-phone-light-en.jpg": {
+  "bytes": 42866,
+  "quality": 70
+ },
+ "before-intel.emiratisation-desk-light-en.jpg": {
+  "bytes": 101496,
+  "quality": 70
+ },
+ "before-intel.emiratisation-phone-light-en.jpg": {
+  "bytes": 41806,
+  "quality": 70
+ },
+ "before-intel.pay-equity-desk-light-en.jpg": {
+  "bytes": 116183,
+  "quality": 70
+ },
+ "before-intel.pay-equity-phone-light-en.jpg": {
+  "bytes": 37899,
+  "quality": 70
+ },
+ "before-intel.settings-desk-light-en.jpg": {
+  "bytes": 116412,
+  "quality": 70
+ },
+ "before-intel.settings-phone-light-en.jpg": {
+  "bytes": 39513,
+  "quality": 70
+ },
+ "before-intel.fraud-desk-light-en.jpg": {
+  "bytes": 85283,
+  "quality": 70
+ },
+ "before-intel.fraud-phone-light-en.jpg": {
+  "bytes": 39606,
+  "quality": 70
+ },
+ "before-intel.passport-desk-light-en.jpg": {
+  "bytes": 36338,
+  "quality": 70
+ },
+ "before-intel.passport-phone-light-en.jpg": {
+  "bytes": 17524,
+  "quality": 70
+ },
+ "before-intel.binder-desk-light-en.jpg": {
+  "bytes": 63040,
+  "quality": 70
+ },
+ "before-intel.binder-phone-light-en.jpg": {
+  "bytes": 33419,
+  "quality": 70
+ },
+ "before-intel.stepup-desk-light-en.jpg": {
+  "bytes": 68565,
+  "quality": 70
+ },
+ "before-intel.stepup-phone-light-en.jpg": {
+  "bytes": 37706,
+  "quality": 70
+ },
+ "before-intel.latency-desk-light-en.jpg": {
+  "bytes": 82417,
+  "quality": 70
+ },
+ "before-intel.latency-phone-light-en.jpg": {
+  "bytes": 35049,
+  "quality": 70
+ },
+ "before-intel.routing-desk-light-en.jpg": {
+  "bytes": 79526,
+  "quality": 70
+ },
+ "before-intel.routing-phone-light-en.jpg": {
+  "bytes": 40670,
+  "quality": 70
+ },
+ "before-intel.law-desk-light-en.jpg": {
+  "bytes": 82782,
+  "quality": 70
+ },
+ "before-intel.law-phone-light-en.jpg": {
+  "bytes": 37795,
+  "quality": 70
+ },
+ "before-intel.gov-settings-desk-light-en.jpg": {
+  "bytes": 91219,
+  "quality": 70
+ },
+ "before-intel.gov-settings-phone-light-en.jpg": {
+  "bytes": 45380,
+  "quality": 70
+ },
+ "before-intel.exit-desk-light-en.jpg": {
+  "bytes": 79043,
+  "quality": 70
+ },
+ "before-intel.exit-phone-light-en.jpg": {
+  "bytes": 34262,
+  "quality": 70
+ },
+ "before-intel.knowledge-desk-light-en.jpg": {
+  "bytes": 95258,
+  "quality": 70
+ },
+ "before-intel.knowledge-phone-light-en.jpg": {
+  "bytes": 40765,
+  "quality": 70
+ },
+ "before-intel.survey-desk-light-en.jpg": {
+  "bytes": 82365,
+  "quality": 70
+ },
+ "before-intel.survey-phone-light-en.jpg": {
+  "bytes": 29783,
+  "quality": 70
+ },
+ "before-intel.alumni-desk-light-en.jpg": {
+  "bytes": 72067,
+  "quality": 70
+ },
+ "before-intel.alumni-phone-light-en.jpg": {
+  "bytes": 29860,
+  "quality": 70
+ },
+ "before-intel.decisions-desk-light-en.jpg": {
+  "bytes": 83293,
+  "quality": 70
+ },
+ "before-intel.decisions-phone-light-en.jpg": {
+  "bytes": 31331,
+  "quality": 70
+ },
+ "before-intel.retention-desk-light-en.jpg": {
+  "bytes": 90692,
+  "quality": 70
+ },
+ "before-intel.retention-phone-light-en.jpg": {
+  "bytes": 44278,
+  "quality": 70
+ },
+ "before-intel.pulse-desk-light-en.jpg": {
+  "bytes": 77384,
+  "quality": 70
+ },
+ "before-intel.pulse-phone-light-en.jpg": {
+  "bytes": 34503,
+  "quality": 70
+ },
+ "before-intel.concerns-desk-light-en.jpg": {
+  "bytes": 71084,
+  "quality": 70
+ },
+ "before-intel.concerns-phone-light-en.jpg": {
+  "bytes": 33087,
+  "quality": 70
+ },
+ "before-intel.room-desk-light-en.jpg": {
+  "bytes": 90450,
+  "quality": 70
+ },
+ "before-intel.room-phone-light-en.jpg": {
+  "bytes": 32675,
+  "quality": 70
+ },
+ "before-intel.esg-desk-light-en.jpg": {
+  "bytes": 88775,
+  "quality": 70
+ },
+ "before-intel.esg-phone-light-en.jpg": {
+  "bytes": 39710,
+  "quality": 70
+ },
+ "before-intel.culture-settings-desk-light-en.jpg": {
+  "bytes": 108302,
+  "quality": 70
+ },
+ "before-intel.culture-settings-phone-light-en.jpg": {
+  "bytes": 39687,
+  "quality": 70
+ },
+ "before-intel.bus-factor-desk-light-en.jpg": {
+  "bytes": 91401,
+  "quality": 70
+ },
+ "before-intel.bus-factor-phone-light-en.jpg": {
+  "bytes": 35768,
+  "quality": 70
+ },
+ "before-intel.skills-desk-light-en.jpg": {
+  "bytes": 84570,
+  "quality": 70
+ },
+ "before-intel.skills-phone-light-en.jpg": {
+  "bytes": 41498,
+  "quality": 70
+ },
+ "before-intel.ramp-desk-light-en.jpg": {
+  "bytes": 95616,
+  "quality": 70
+ },
+ "before-intel.ramp-phone-light-en.jpg": {
+  "bytes": 40827,
+  "quality": 70
+ },
+ "before-intel.one-on-one-desk-light-en.jpg": {
+  "bytes": 72045,
+  "quality": 70
+ },
+ "before-intel.one-on-one-phone-light-en.jpg": {
+  "bytes": 33645,
+  "quality": 70
+ },
+ "before-intel.role-creep-desk-light-en.jpg": {
+  "bytes": 82445,
+  "quality": 70
+ },
+ "before-intel.role-creep-phone-light-en.jpg": {
+  "bytes": 37365,
+  "quality": 70
+ },
+ "before-intel.contractors-desk-light-en.jpg": {
+  "bytes": 89337,
+  "quality": 70
+ },
+ "before-intel.contractors-phone-light-en.jpg": {
+  "bytes": 37589,
+  "quality": 70
+ },
+ "before-intel.clash-desk-light-en.jpg": {
+  "bytes": 80258,
+  "quality": 70
+ },
+ "before-intel.clash-phone-light-en.jpg": {
+  "bytes": 34066,
+  "quality": 70
+ },
+ "before-intel.housing-desk-light-en.jpg": {
+  "bytes": 42790,
+  "quality": 70
+ },
+ "before-intel.housing-phone-light-en.jpg": {
+  "bytes": 21847,
+  "quality": 70
+ },
+ "before-intel.ppe-desk-light-en.jpg": {
+  "bytes": 41503,
+  "quality": 70
+ },
+ "before-intel.ppe-phone-light-en.jpg": {
+  "bytes": 20362,
+  "quality": 70
+ },
+ "before-intel.roll-call-desk-light-en.jpg": {
+  "bytes": 66178,
+  "quality": 70
+ },
+ "before-intel.roll-call-phone-light-en.jpg": {
+  "bytes": 33474,
+  "quality": 70
+ },
+ "before-intel.ops-settings-desk-light-en.jpg": {
+  "bytes": 75969,
+  "quality": 70
+ },
+ "before-intel.ops-settings-phone-light-en.jpg": {
+  "bytes": 40279,
+  "quality": 70
+ },
+ "before-ip.liability-desk-light-en.jpg": {
+  "bytes": 96133,
+  "quality": 70
+ },
+ "before-ip.liability-phone-light-en.jpg": {
+  "bytes": 43033,
+  "quality": 70
+ },
+ "before-ip.wps-desk-light-en.jpg": {
+  "bytes": 76212,
+  "quality": 70
+ },
+ "before-ip.wps-phone-light-en.jpg": {
+  "bytes": 39051,
+  "quality": 70
+ },
+ "before-ip.recurring-desk-light-en.jpg": {
+  "bytes": 98672,
+  "quality": 70
+ },
+ "before-ip.recurring-phone-light-en.jpg": {
+  "bytes": 40091,
+  "quality": 70
+ },
+ "before-ip.holdback-desk-light-en.jpg": {
+  "bytes": 110948,
+  "quality": 70
+ },
+ "before-ip.holdback-phone-light-en.jpg": {
+  "bytes": 40106,
+  "quality": 70
+ },
+ "before-ip.slider-desk-light-en.jpg": {
+  "bytes": 87821,
+  "quality": 70
+ },
+ "before-ip.slider-phone-light-en.jpg": {
+  "bytes": 34455,
+  "quality": 70
+ },
+ "before-ip.travel-desk-light-en.jpg": {
+  "bytes": 104136,
+  "quality": 70
+ },
+ "before-ip.travel-phone-light-en.jpg": {
+  "bytes": 47231,
+  "quality": 70
+ },
+ "before-ip.dependants-desk-light-en.jpg": {
+  "bytes": 92513,
+  "quality": 70
+ },
+ "before-ip.dependants-phone-light-en.jpg": {
+  "bytes": 39737,
+  "quality": 70
+ },
+ "before-ip.lattice-desk-light-en.jpg": {
+  "bytes": 89734,
+  "quality": 70
+ },
+ "before-ip.lattice-phone-light-en.jpg": {
+  "bytes": 33465,
+  "quality": 70
+ },
+ "before-ip.settings-desk-light-en.jpg": {
+  "bytes": 97480,
+  "quality": 70
+ },
+ "before-ip.settings-phone-light-en.jpg": {
+  "bytes": 38678,
+  "quality": 70
+ },
+ "before-people.docgaps-desk-light-en.jpg": {
+  "bytes": 78738,
+  "quality": 70
+ },
+ "before-people.docgaps-phone-light-en.jpg": {
+  "bytes": 34822,
+  "quality": 70
+ },
+ "before-people.hire-cost-desk-light-en.jpg": {
+  "bytes": 85828,
+  "quality": 70
+ },
+ "before-people.hire-cost-phone-light-en.jpg": {
+  "bytes": 36218,
+  "quality": 70
+ },
+ "before-people.hire-emirati-desk-light-en.jpg": {
+  "bytes": 77569,
+  "quality": 70
+ },
+ "before-people.hire-emirati-phone-light-en.jpg": {
+  "bytes": 35715,
+  "quality": 70
+ },
+ "before-people.net-manage-desk-light-en.jpg": {
+  "bytes": 65566,
+  "quality": 70
+ },
+ "before-people.net-manage-phone-light-en.jpg": {
+  "bytes": 37008,
+  "quality": 70
+ },
+ "before-people.labour-hire-desk-light-en.jpg": {
+  "bytes": 90282,
+  "quality": 70
+ },
+ "before-people.labour-hire-phone-light-en.jpg": {
+  "bytes": 41897,
+  "quality": 70
+ },
+ "before-people.labour-exit-desk-light-en.jpg": {
+  "bytes": 84895,
+  "quality": 70
+ },
+ "before-people.labour-exit-phone-light-en.jpg": {
+  "bytes": 41099,
+  "quality": 70
+ },
+ "before-people.labour-notice-desk-light-en.jpg": {
+  "bytes": 77457,
+  "quality": 70
+ },
+ "before-people.labour-notice-phone-light-en.jpg": {
+  "bytes": 32234,
+  "quality": 70
+ },
+ "before-people.letter-library-desk-light-en.jpg": {
+  "bytes": 98664,
+  "quality": 70
+ },
+ "before-people.letter-library-phone-light-en.jpg": {
+  "bytes": 37825,
+  "quality": 70
+ },
+ "before-people.letter-batches-desk-light-en.jpg": {
+  "bytes": 58309,
+  "quality": 70
+ },
+ "before-people.letter-batches-phone-light-en.jpg": {
+  "bytes": 32217,
+  "quality": 70
+ },
+ "before-people.part-time-desk-light-en.jpg": {
+  "bytes": 82830,
+  "quality": 70
+ },
+ "before-people.part-time-phone-light-en.jpg": {
+  "bytes": 37530,
+  "quality": 70
+ },
+ "before-people.probation-check-desk-light-en.jpg": {
+  "bytes": 99012,
+  "quality": 70
+ },
+ "before-people.probation-check-phone-light-en.jpg": {
+  "bytes": 36072,
+  "quality": 70
+ },
+ "before-people.terms-desk-light-en.jpg": {
+  "bytes": 97974,
+  "quality": 70
+ },
+ "before-people.terms-phone-light-en.jpg": {
+  "bytes": 34501,
+  "quality": 70
+ },
+ "before-people.rec-postings-desk-light-en.jpg": {
+  "bytes": 74202,
+  "quality": 70
+ },
+ "before-people.rec-postings-phone-light-en.jpg": {
+  "bytes": 45760,
+  "quality": 70
+ },
+ "before-people.rec-pool-match-desk-light-en.jpg": {
+  "bytes": 98755,
+  "quality": 70
+ },
+ "before-people.rec-pool-match-phone-light-en.jpg": {
+  "bytes": 45837,
+  "quality": 70
+ },
+ "before-people.review360-desk-light-en.jpg": {
+  "bytes": 55640,
+  "quality": 70
+ },
+ "before-people.review360-phone-light-en.jpg": {
+  "bytes": 31410,
+  "quality": 70
+ },
+ "before-people.ninebox-desk-light-en.jpg": {
+  "bytes": 99186,
+  "quality": 70
+ },
+ "before-people.ninebox-phone-light-en.jpg": {
+  "bytes": 33251,
+  "quality": 70
+ },
+ "before-people.suspension-desk-light-en.jpg": {
+  "bytes": 71477,
+  "quality": 70
+ },
+ "before-people.suspension-phone-light-en.jpg": {
+  "bytes": 42323,
+  "quality": 70
+ },
+ "before-people-everyone-desk-dark-en.jpg": {
+  "bytes": 87965,
+  "quality": 70
+ },
+ "before-people-everyone-desk-light-ar.jpg": {
+  "bytes": 81275,
+  "quality": 70
+ }
+}

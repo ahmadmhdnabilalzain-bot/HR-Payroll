@@ -63,29 +63,19 @@
   font-size: var(--text-sm);
 }
 
-/* The page's three facts, under the lede: no boxes. */
+/* The page's three facts, as stat tiles in a row. */
 .figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-5);
   margin: var(--space-3) 0 0;
 }
 
-.figures div {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.figures dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.figures dd {
-  margin: 0;
-  font-size: var(--text-3xl);
-  font-weight: 500;
-  line-height: 1.15;
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
 }
 
 /* The matrix's key: what a cell says, what each dot means. */

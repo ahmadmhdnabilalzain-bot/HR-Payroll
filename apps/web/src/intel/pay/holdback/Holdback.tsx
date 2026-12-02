@@ -9,8 +9,14 @@ import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
+import { Basis, Btn, Chip, Guard, ipHref, useDay }
   from "../parts";
+import { Card } from "../../../ui/kit";
+import {
+  BadgeCheck, Banknote, CircleDashed, Clock,
+} from "../../../ui/kit/icons";
+import { Figures } from "../Blocks";
+import k from "../blocks.module.css";
 import { ofKind, useIp } from "../store";
 import { buildHold, STATE_WORD } from "./model";
 import s from "../ip.module.css";
@@ -62,22 +68,26 @@ function Body() {
               <Btn label={t("swIntelPay.holdTakeBack")}
                 onClick={() => ip.undo(ruleSeq)} />) : null}
         </div>)}
-      <Strip items={[
-        { label: t("swIntelPay.holdHeldUntil"), value: <Money value={
-          own ? views[0]?.held ?? ZERO : tot.held} size="lg" /> },
-        { label: t("swIntelPay.holdReady"), value: <Money value={
-          own ? readyOf(views[0]) : tot.ready} size="lg" /> },
-        { label: t("swIntelPay.holdReleased"), value: <Money value={
-          own ? views[0]?.released ?? ZERO : tot.released}
-          size="lg" /> },
-        { label: t("swIntelPay.holdPayableNow"), value: <Money value={
-          own ? views[0]?.payableNow ?? ZERO : tot.payableNow}
+      <Figures items={[
+        { icon: Clock, label: t("swIntelPay.holdHeldUntil"),
+          value: <Money value={own ? views[0]?.held ?? ZERO : tot.held}
+            size="lg" /> },
+        { icon: CircleDashed, label: t("swIntelPay.holdReady"),
+          value: <Money value={own ? readyOf(views[0]) : tot.ready}
+            size="lg" /> },
+        { icon: BadgeCheck, label: t("swIntelPay.holdReleased"),
+          value: <Money
+            value={own ? views[0]?.released ?? ZERO : tot.released}
+            size="lg" /> },
+        { icon: Banknote, label: t("swIntelPay.holdPayableNow"),
+          value: <Money
+            value={own ? views[0]?.payableNow ?? ZERO : tot.payableNow}
           size="lg" /> }]} />
       <Basis>{HOLDBACK_LEGAL}</Basis>
       {views.length === 0 ? (
         <p className={s.muted}>{t("swIntelPay.holdNotOnPlan")}</p>)
         : null}
-      <ul className={s.cards}>
+      <ul className={k.cardList}>
         {views.map((v) => <PersonCard key={v.employeeId} v={v}
           name={hold.names.get(v.employeeId) ?? v.employeeId}
           active={rule !== null} />)}
@@ -97,7 +107,7 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
   const { v } = p;
   const { t } = useLocale();
   return (
-    <li className={s.card}>
+    <Card variant="flat" as="li" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{p.name}</h2>
         <span className={s.row}>
@@ -109,7 +119,7 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
             value={v.payableNow} size="sm" /></Chip>
         </span>
       </div>
-      <div className={s.tableWrap}>
+      <div className={k.scroll}>
         <table className={s.table}>
           <caption className="visually-hidden">
             {t("swIntelPay.holdSalesLinesOf", { name: p.name })}</caption>
@@ -126,7 +136,7 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
           </tbody>
         </table>
       </div>
-    </li>
+    </Card>
   );
 }
 

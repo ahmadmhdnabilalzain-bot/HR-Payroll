@@ -1,0 +1,8 @@
+/* My schedule (Visual v2): today's day row is tinted. */
+.day[data-today="true"] {
+  background: var(--color-accent-soft);
+}
+
+.item {
+  min-block-size: 44px;
+}

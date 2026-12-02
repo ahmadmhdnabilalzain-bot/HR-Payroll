@@ -8,7 +8,7 @@ import { FixChip } from "../autofix/FixChip";
 import { useSecondStep } from "../second-step/useSecondStep";
 import { IssuedNote, useFileIssued } from "./flow/IssuedNote";
 import b from "../ui/button.module.css";
-import s from "./PayRun.module.css";
+import s from "./RowIban.module.css";
 
 /** A UAE IBAN: AE, then 21 digits (23 characters, spaces aside). */
 const IBAN_LENGTH = 23;
@@ -70,8 +70,8 @@ export function RowIban(p: { employeeId: string; name: string;
       <label className="visually-hidden" htmlFor={id}>
         {t("home.ibanLabel", { name: p.name })}
       </label>
-      <div className={s.ibanRow}>
-        <input id={id} className={s.ibanInput} value={value} dir="ltr"
+      <div className={s.row}>
+        <input id={id} className={s.input} value={value} dir="ltr"
           autoComplete="off" spellCheck={false} autoCapitalize="characters"
           inputMode="text" autoFocus aria-invalid={error !== null}
           aria-describedby={`${id}-live`}
@@ -82,7 +82,7 @@ export function RowIban(p: { employeeId: string; name: string;
         <button type="submit" className={`${b.btn} ${b.primary} ${s.act}`}>
           {t("home.save")}
         </button>
-        <span className={s.ibanLinks}>
+        <span className={s.links}>
           <button type="button" className={`${b.btn} ${b.quiet} ${s.act}`}
             onClick={() => {
               setValue(groupIban(source.bankLetterIban(p.employeeId)));
@@ -92,7 +92,7 @@ export function RowIban(p: { employeeId: string; name: string;
             onClick={p.onCancel}>{t("home.cancel")}</button>
         </span>
       </div>
-      <p id={`${id}-live`} className={s.ibanLive}
+      <p id={`${id}-live`} className={s.live}
         data-error={error !== null}
         role={error === null ? undefined : "alert"}
         aria-live={error === null ? "polite" : undefined}>

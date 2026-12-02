@@ -1,10 +1,11 @@
 import { fils } from "@payroll/engine";
+import { useId, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
-import { Status } from "../ui/Status";
 import { buttonClass } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { ReportPage, type Cell } from "../ui/templates";
 import { DraftActions } from "./Decide";
 import { sourceWord, stateWord } from "./bits";
@@ -23,6 +24,17 @@ const NEXT: readonly { key: WordKey; event: string }[] = [
   { key: "ev.expense-claim", event: "expense-claim" },
   { key: "ev.expense-paid", event: "expense-paid" }];
 
+/** One titled block on the page: a kit card with its own header. */
+function Block(p: { title: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <Card as="section" labelledBy={id} pad="md" ariaLabel={p.title}>
+      <SectionHeader id={id} title={p.title} />
+      {p.children}
+    </Card>
+  );
+}
+
 /** What waits for sign-off, and where each posting event stands. */
 function Panels(p: { api: LedgerApi; say: Say }) {
   const { lang } = useLocale();
@@ -38,8 +50,7 @@ function Panels(p: { api: LedgerApi; say: Say }) {
   return (
     <>
       {waiting.length > 0 && (
-        <section className={s.card} aria-label={say("draft.title")}>
-          <h2 className={s.h2}>{say("draft.title")}</h2>
+        <Block title={say("draft.title")}>
           <ul className={s.list}>
             {waiting.map((j) => (
               <li key={j.seq} className={s.item}>
@@ -55,34 +66,32 @@ function Panels(p: { api: LedgerApi; say: Say }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Block>
       )}
-      <section className={s.card} aria-label={say("next.title")}>
-        <h2 className={s.h2}>{say("next.title")}</h2>
+      <Block title={say("next.title")}>
         <p className={s.note}>{say("next.sub")}</p>
         <ul className={s.list}>
           {NEXT.map((n) => (
             <li key={n.event} className={s.item}>
               <a className={s.link} href={hrefOf("ledger", "matrix")}>
                 {say(n.key)}</a>
-              <Status tone={stand(n.event).done ? "done" : "check"}>
-                {stand(n.event).text}</Status>
+              <StatusChip tone={stand(n.event).done ? "positive"
+                : "attention"}>{stand(n.event).text}</StatusChip>
             </li>
           ))}
         </ul>
-      </section>
+      </Block>
       <Opening api={api} say={say} />
       <Before api={api} say={say} />
       {api.ledger.exceptions.length > 0 && (
-        <section className={s.card} aria-label={say("exceptions.title")}>
-          <h2 className={s.h2}>{say("exceptions.title")}</h2>
+        <Block title={say("exceptions.title")}>
           <ul className={s.list}>
             {api.ledger.exceptions.map((x) => (
               <li key={x.id} className={s.item}>
                 {say("exceptions.row", { id: x.id })}</li>
             ))}
           </ul>
-        </section>
+        </Block>
       )}
     </>
   );
@@ -103,8 +112,7 @@ function Opening(p: { api: LedgerApi; say: Say }) {
   if (mine.length === 0) return null;
   const partOf = (id: string): string => id.split(":")[1] ?? "";
   return (
-    <section className={s.card} aria-label={say("opening.title")}>
-      <h2 className={s.h2}>{say("opening.title")}</h2>
+    <Block title={say("opening.title")}>
       <p className={s.note}>{say("opening.lede")}</p>
       <ul className={s.list}>
         {OPENING_PARTS.map((part) => {
@@ -118,7 +126,7 @@ function Opening(p: { api: LedgerApi; say: Say }) {
             </li>);
         })}
       </ul>
-    </section>
+    </Block>
   );
 }
 
@@ -129,8 +137,7 @@ function Before(p: { api: LedgerApi; say: Say }) {
   const rows = beforeJournals(api.d, api.mode);
   if (rows.length === 0) return null;
   return (
-    <section className={s.card} aria-label={say("before.title")}>
-      <h2 className={s.h2}>{say("before.title")}</h2>
+    <Block title={say("before.title")}>
       <p className={s.note}>{say("before.lede")}</p>
       <ul className={s.list}>
         {rows.map((j) => (
@@ -146,7 +153,7 @@ function Before(p: { api: LedgerApi; say: Say }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Block>
   );
 }
 

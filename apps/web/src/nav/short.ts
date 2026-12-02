@@ -101,9 +101,12 @@ export function shortOf(a: Area, lang: Lang): string {
  * compliance items to look at, documents running out, open incidents,
  * insurance cards with the insurer, ILOE subscriptions due, overdue
  * training, punches to match, draft roster weeks, salaries on hold,
- * help desk tickets to answer, and answers back to the employee). The
- * panel's waiting column leaves them out; the area pages still show
- * them.
+ * help desk tickets to answer, and answers back to the employee). Also
+ * the viewer's own work, which nobody waits on them to decide: their
+ * key results due a check-in (okr.checkins), their own documents to sign
+ * (me.sign), an open survey to answer (me.engage-surveys) and a 360
+ * feedback request to give (me.feedback-requests). The panel's waiting
+ * column leaves them out; the area pages still show them.
  */
 const NOT_A_DECISION = new Set([
   "people.everyone", "people.positions", "people.goals",
@@ -112,7 +115,8 @@ const NOT_A_DECISION = new Set([
   "people.insurance", "people.iloe", "people.training", "time.punches",
   "time.plan", "pay.hold", "people.helpdesk", "requests.asks",
   "me.messages", "fleet.vehicles", "fleet.fines", "fleet.reminders",
-  "fleet.mine", "fleet.report",
+  "fleet.mine", "fleet.report", "okr.checkins", "me.sign",
+  "me.engage-surveys", "me.feedback-requests",
 ]);
 
 export function isDecision(a: Area): boolean {

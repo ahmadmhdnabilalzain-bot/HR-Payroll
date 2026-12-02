@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { LinkItem } from "../ui/RowLink";
 import { ChangeNote, monthName, SignedMoney } from "./Change";
@@ -25,10 +26,9 @@ export function SignFigures() {
   const h = data.headline();
   const held = h.headcount - h.sifPeople;
   return (
-    <section className={s.block} aria-labelledby="sign-what">
-      <h2 id="sign-what" className={s.blockTitle}>
-        {t("payrun.signWhat")}
-      </h2>
+    <Card variant="flat" as="section" labelledBy="sign-what"
+      className={s.blockCard}>
+      <SectionHeader id="sign-what" title={t("payrun.signWhat")} />
       <p className={s.eyebrow}>
         {t("payrun.signGoes", { count: h.sifPeople })}
       </p>
@@ -56,11 +56,14 @@ export function SignFigures() {
           <dd className={s.amount}><Money value={h.sifTotalFils} /></dd>
         </div>
       </dl>
-    </section>
+    </Card>
   );
 }
 
 type Verdict = "passed" | "held" | "fix";
+
+/** The status tone of each verdict: the word always carries it too. */
+const TONE = { passed: "positive", held: "info", fix: "attention" } as const;
 
 /**
  * The checks, each said in a word as well as a mark (Passed, Held,
@@ -102,15 +105,10 @@ export function SignChecks() {
   const word: Record<Verdict, string> = { passed: t("payrun.checkPassed"),
     held: t("payrun.checkHeld"), fix: t("payrun.checkFix") };
   return (
-    <section className={s.block} aria-labelledby="sign-checks">
-      <div className={s.blockHead}>
-        <h2 id="sign-checks" className={s.blockTitle}>
-          {t("payrun.checksTitle")}
-        </h2>
-        <span className={s.muted}>
-          {t("payrun.checksClear", { ok: n(clear), all: n(rows.length) })}
-        </span>
-      </div>
+    <Card variant="flat" as="section" labelledBy="sign-checks"
+      className={s.blockCard}>
+      <SectionHeader id="sign-checks" title={t("payrun.checksTitle")}
+        sub={t("payrun.checksClear", { ok: n(clear), all: n(rows.length) })} />
       <ul className={s.rows}>
         {rows.map((r) => (
           // The row opens the step that shows what it checked.
@@ -122,15 +120,16 @@ export function SignChecks() {
               <p className={s.note}>{r.sub}</p>
             </div>
             <span className={s.word} data-verdict={r.v}>
-              <span className={s.mark} aria-hidden="true" />
-              {r.v === "passed" ? word[r.v] : (
-                <a href={hrefOf("pay-run", "fix")}>{word[r.v]}</a>
-              )}
+              <StatusChip tone={TONE[r.v]} quiet>
+                {r.v === "passed" ? word[r.v] : (
+                  <a href={hrefOf("pay-run", "fix")}>{word[r.v]}</a>
+                )}
+              </StatusChip>
             </span>
           </LinkItem>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -143,33 +142,35 @@ export function SignChanges() {
     .sort((a, b) => (b.change < 0n ? -b.change : b.change) >
       (a.change < 0n ? -a.change : a.change) ? 1 : -1);
   return (
-    <section className={s.block} aria-labelledby="sign-changes">
-      <div className={s.blockHead}>
-        <h2 id="sign-changes" className={s.blockTitle}>
-          {t("payrun.changedTitle", { month })}
-        </h2>
-        <a className={s.link} href={hrefOf("pay-run", "review")}>
+    <Card variant="flat" as="section" labelledBy="sign-changes"
+      className={s.blockCard}>
+      <SectionHeader id="sign-changes"
+        title={t("payrun.changedTitle", { month })}
+        action={<a className={s.link} href={hrefOf("pay-run", "review")}>
           {t("payrun.signAllChanges")}
-        </a>
-      </div>
-      <table className={s.table}>
-        <thead>
-          <tr>
-            <th scope="col">{t("payrun.colPerson")}</th>
-            <th scope="col">{t("payrun.colReason")}</th>
-            <th scope="col" className={s.end}>{t("payrun.colEffect")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {moved.slice(0, ROWS).map((p) => (
-            <tr key={p.id}>
-              <td><a href={hrefOf("people", p.id)}>{p.name}</a></td>
-              <td className={s.note}>{p.reasons.join("; ")}</td>
-              <td className={s.end}><SignedMoney value={p.change} /></td>
+        </a>} />
+      <div className={s.tableWrap}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">{t("payrun.colPerson")}</th>
+              <th scope="col">{t("payrun.colReason")}</th>
+              <th scope="col" className={s.end}>{t("payrun.colEffect")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
+          </thead>
+          <tbody>
+            {moved.slice(0, ROWS).map((p) => (
+              <tr key={p.id}>
+                <td>
+                  <a href={hrefOf("people", p.id)}>{p.name}</a>
+                </td>
+                <td className={s.note}>{p.reasons.join("; ")}</td>
+                <td className={s.end}><SignedMoney value={p.change} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }

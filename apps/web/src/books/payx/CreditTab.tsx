@@ -1,11 +1,12 @@
 import { fils } from "@payroll/engine";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { billTotal, billVat } from "../../payables/bills";
 import { tryAmt } from "../../payables/util";
 import { supplierOf, world } from "../../payables/world";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { Empty } from "../../ui/templates";
 import { useBooks } from "../api";
@@ -15,6 +16,7 @@ import { parseMinor } from "./fmt";
 import { apCredits, apOwed, apRoom, fxRoom, payxWorld, type CreditView }
   from "./model";
 import { useSay } from "./words";
+import styles from "./payx-pages.module.css";
 import s from "../../ledger/ledger.module.css";
 
 /** A payables bill the notes may name: booked or paid, with a total. */
@@ -29,6 +31,7 @@ function Form() {
   const { api, log } = useBooks();
   const say = useSay();
   const send = useSend();
+  const id = useId();
   const w = payxWorld(log);
   const pw = world(api.s.payables);
   const ap = apBills(pw);
@@ -37,9 +40,9 @@ function Form() {
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
   const [tried, setTried] = useState<string | null>(null);
-  const [kind, id] = pick.split(":");
-  const fx = kind === "fx" ? w.fx.find((x) => x.id === id) : undefined;
-  const a = kind === "ap" ? ap.find((x) => x.bill.id === id) : undefined;
+  const [kind, id2] = pick.split(":");
+  const fx = kind === "fx" ? w.fx.find((x) => x.id === id2) : undefined;
+  const a = kind === "ap" ? ap.find((x) => x.bill.id === id2) : undefined;
   const room = fx !== undefined ? fxRoom(fx) : a === undefined ? 0n
     : apRoom(w, a.bill.id, a.gross, a.paid);
   const go = (e: { preventDefault(): void }): void => {
@@ -57,7 +60,7 @@ function Form() {
       byAcct.set(l.account, (byAcct.get(l.account) ?? 0) + l.net);
     }
     const why = send({ kind: "payx-credit", id: `cn-${w.credits.length + 1}`,
-      of: fx !== undefined ? "fx" : "ap", billId: id ?? "",
+      of: fx !== undefined ? "fx" : "ap", billId: id2 ?? "",
       number: number.trim(), date: api.today, amount: Number(n),
       reason: reason.trim(), base: a === undefined ? null : {
         supplierName: a.supplier, number: a.bill.number,
@@ -72,50 +75,55 @@ function Form() {
     }
   };
   return (
-    <form className={s.card} onSubmit={go}>
-      <h2 className={s.h2}>{say("cn.form")}</h2>
-      <p className={s.note}>{say("cn.note")}</p>
-      <div className={s.field}>
-        <label htmlFor="cn-bill">{say("cn.bill")}</label>
-        <select id="cn-bill" className={s.select} value={pick}
-          onChange={(e) => setPick(e.target.value)}>
-          <option value="">{say("form.pick")}</option>
-          {ap.map((x) => <option key={x.bill.id} value={`ap:${x.bill.id}`}>
-            {x.supplier}, {x.bill.number}</option>)}
-          {w.fx.filter((x) => x.state === "signed").map((x) => (
-            <option key={x.id} value={`fx:${x.id}`}>
-              {x.supplierName}, {x.number} ({x.currency})</option>))}
-        </select>
-      </div>
-      {(fx !== undefined || a !== undefined) && (
-        <p className={s.note} aria-live="polite">{say("cn.room")}{" "}
-          {fx !== undefined ? <Foreign minor={room} cur={fx.currency} />
-            : <Money value={fils(room)} size="sm" tween={false} />}</p>)}
-      <div className={s.field}>
-        <label htmlFor="cn-no">{say("cn.number")}</label>
-        <input id="cn-no" className={s.input} value={number}
-          onChange={(e) => setNumber(e.target.value)} />
-      </div>
-      <div className={s.field}>
-        <label htmlFor="cn-amt">{fx !== undefined
-          ? say("cn.amountFx", { cur: fx.currency }) : say("cn.amount")}
-        </label>
-        <input id="cn-amt" inputMode="decimal" dir="ltr"
-          className={`${s.input} ${s.num}`} value={amount}
-          onChange={(e) => setAmount(e.target.value)} />
-      </div>
-      <div className={s.field}>
-        <label htmlFor="cn-why">{say("cn.reason")}</label>
-        <textarea id="cn-why" className={s.area} value={reason}
-          onChange={(e) => setReason(e.target.value)} />
-      </div>
-      <Alert code={tried} say={say} />
-      <div className={s.acts}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!api.canAct || api.s.role === "it"}>
-          {say("cn.send")}</button>
-      </div>
-    </form>
+    <Card as="section" labelledBy={id} pad="md">
+      <form className={styles.form} onSubmit={go}>
+        <SectionHeader id={id} title={say("cn.form")} />
+        <p className={s.note}>{say("cn.note")}</p>
+        <div className={styles.fields}>
+          <div className={s.field}>
+            <label htmlFor="cn-bill">{say("cn.bill")}</label>
+            <select id="cn-bill" className={s.select} value={pick}
+              onChange={(e) => setPick(e.target.value)}>
+              <option value="">{say("form.pick")}</option>
+              {ap.map((x) => <option key={x.bill.id} value={`ap:${x.bill.id}`}>
+                {x.supplier}, {x.bill.number}</option>)}
+              {w.fx.filter((x) => x.state === "signed").map((x) => (
+                <option key={x.id} value={`fx:${x.id}`}>
+                  {x.supplierName}, {x.number} ({x.currency})</option>))}
+            </select>
+          </div>
+          {(fx !== undefined || a !== undefined) && (
+            <p className={`${s.note} ${styles.wide}`} aria-live="polite">
+              {say("cn.room")}{" "}
+              {fx !== undefined ? <Foreign minor={room} cur={fx.currency} />
+                : <Money value={fils(room)} size="sm" tween={false} />}</p>)}
+          <div className={s.field}>
+            <label htmlFor="cn-no">{say("cn.number")}</label>
+            <input id="cn-no" className={s.input} value={number}
+              onChange={(e) => setNumber(e.target.value)} />
+          </div>
+          <div className={s.field}>
+            <label htmlFor="cn-amt">{fx !== undefined
+              ? say("cn.amountFx", { cur: fx.currency }) : say("cn.amount")}
+            </label>
+            <input id="cn-amt" inputMode="decimal" dir="ltr"
+              className={`${s.input} ${s.num}`} value={amount}
+              onChange={(e) => setAmount(e.target.value)} />
+          </div>
+          <div className={`${s.field} ${styles.wide}`}>
+            <label htmlFor="cn-why">{say("cn.reason")}</label>
+            <textarea id="cn-why" className={s.area} value={reason}
+              onChange={(e) => setReason(e.target.value)} />
+          </div>
+        </div>
+        <Alert code={tried} say={say} />
+        <div className={styles.actions}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}
+            disabled={!api.canAct || api.s.role === "it"}>
+            {say("cn.send")}</button>
+        </div>
+      </form>
+    </Card>
   );
 }
 
@@ -156,18 +164,18 @@ export function CreditTab() {
   const w = payxWorld(log);
   const ap = apBills(world(api.s.payables));
   return (
-    <>
+    <div className={styles.stack}>
       {api.canAct && api.s.role !== "it" && <Form />}
-      <section className={s.card} aria-label={say("cn.list")}>
-        <h2 className={s.h2}>{say("cn.list")}</h2>
+      <Card as="section" ariaLabel={say("cn.list")} pad="md">
+        <SectionHeader title={say("cn.list")} />
         {w.credits.length === 0 ? <Empty compact title={say("cn.none")} />
           : <ul className={s.list}>
             {w.credits.map((c) => (
               <Note key={c.id} c={c} cur={w.fx.find((x) =>
                 x.id === c.billId)?.currency ?? "AED"} />))}</ul>}
-      </section>
-      <section className={s.card} aria-label={say("owed.title")}>
-        <h2 className={s.h2}>{say("owed.title")}</h2>
+      </Card>
+      <Card as="section" ariaLabel={say("owed.title")} pad="md">
+        <SectionHeader title={say("owed.title")} />
         <p className={s.note}>{say("owed.note")}</p>
         {ap.length === 0 ? <Empty compact title={say("owed.none")} /> : (
           <ul className={s.list}>
@@ -193,8 +201,7 @@ export function CreditTab() {
                 </li>);
             })}
           </ul>)}
-      </section>
-    </>
+      </Card>
+    </div>
   );
 }
-

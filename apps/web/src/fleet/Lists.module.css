@@ -1,0 +1,19 @@
+/*
+ * Fleet lists (Visual v2): each list sits in a kit Card. The list
+ * scrolls inside the card and its column head stays put while it does.
+ */
+.frame {
+  min-inline-size: 0;
+}
+
+.frame ul[aria-label] {
+  max-block-size: 70vh;
+  overflow: auto;
+}
+
+.frame li[aria-hidden="true"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+}

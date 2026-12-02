@@ -82,7 +82,8 @@
   display: grid;
   place-items: center;
   min-inline-size: 24px;
-  block-size: 32px;
+  /* A 44 px tap height; the dots stay 24 px apart. */
+  block-size: 44px;
   padding-inline: 8px;
   border-radius: var(--radius-control);
 }
@@ -197,7 +198,7 @@
 }
 
 .act {
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding-inline: var(--space-4);
   font-size: var(--text-md);
   font-weight: 600;

@@ -76,9 +76,25 @@ export function pairs() {
   add("warning", ["warning-bg"], 4.5, "text");
   add("danger", ["danger-soft"], 4.5, "text");
   add("success", ["success-soft"], 4.5, "text");
+  // Avatars: the initials wear the tint's own ink; plain ink text
+  // reads on every tint as well.
   for (const n of range(8)) {
-    add("text", [`avatar-${n}`, `avatar-c${n}`], 4.5, "text");
+    add("text", [`avatar-${n}`], 4.5, "text");
+    add(`avatar-ink-${n}`, [`avatar-${n}`], 4.5, "text");
   }
+  // Visual v2: the accent as text, and each status word on every
+  // surface and on its own tint; body text on every tint.
+  const V2 = ["bg", "surface", "surface-2", "raised"];
+  add("accent-text", [...V2, "accent-soft", "accent-tint"], 4.5, "text");
+  add("on-accent", ["accent-press"], 4.5, "text");
+  for (const st of ["positive", "attention", "critical", "info"]) {
+    add(st, [...V2, `${st}-tint`], 4.5, "text");
+    add("text", [`${st}-tint`], 4.5, "text");
+    add("text-muted", [`${st}-tint`], 4.5, "text");
+  }
+  add("text", ["raised", "accent-tint"], 4.5, "text");
+  add("text-muted", ["raised", "accent-soft"], 4.5, "text");
+  add("chart-axis", ["bg", "surface"], 4.5, "text");
   // Large text (22 px and up, or 17 px bold): 3:1 is the floor; the
   // figure and title tokens are text-coloured, so they pass above.
   add("text-faint", ["bg", "surface"], 3, "large");
@@ -92,6 +108,7 @@ export function pairs() {
   add("danger", ["bg", "surface"], 3, "ui");
   add("warning", ["bg", "surface"], 3, "ui");
   add("success", ["bg", "surface"], 3, "ui");
+  for (const n of range(6)) add(`chart-${n}`, ["bg", "surface"], 3, "ui");
   return list;
 }
 

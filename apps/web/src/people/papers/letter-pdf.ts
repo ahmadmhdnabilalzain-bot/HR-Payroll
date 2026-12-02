@@ -35,15 +35,21 @@ export function letterPdf(p: Papers, l: LetterRow): PdfDoc {
         `from ${joined}. Purpose: ${l.purpose}.`;
   const issued = l.status === "issued";
   const signer = l.step?.by ?? l.signerId;
+  // Until issued the file is a draft: its status line says where it is.
+  const waiting = l.status === "signed"
+    ? "Signed, not yet issued."
+    : l.status === "for-signature"
+      ? `Draft. To be signed by ${nameOf(l.signerId)}, ` +
+        `${roleOf(l.signerId)}.`
+      : "Draft. Not yet issued.";
   return {
     kind: "letter",
     title: LETTER_KIND[l.kind],
+    ...(issued ? {} : { subtitle: "Draft, not issued" }),
     reference: l.reference,
     to: [l.addressee],
     meta: [["Employee", `${name}${e === null ? "" : ` (${e.number})`}`]],
-    sections: [{ paragraphs: [body, ...(issued ? [] : [
-      `Draft. To be signed by ${nameOf(l.signerId)}, ` +
-      `${roleOf(l.signerId)}.`])] }],
+    sections: [{ paragraphs: [body, ...(issued ? [] : [waiting])] }],
     ...(issued ? { signers: [{ name: nameOf(signer),
       role: roleOf(signer), signedOn: l.step?.on ?? l.requestedOn,
       stamp: true }] } : {}),

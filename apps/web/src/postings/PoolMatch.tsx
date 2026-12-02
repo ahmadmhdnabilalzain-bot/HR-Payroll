@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { useStore } from "../intel/people/store";
 import { intelStore } from "../intel/people/state";
 import { hubHref } from "../recruiting/nav";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { maySee } from "./access";
 import { ExplainDrawer } from "./ExplainDrawer";
@@ -45,8 +46,9 @@ export function PoolMatch(p: { reqKey?: string | undefined }) {
   return (
     <section className={s.page} aria-labelledby="pm-h">
       {head}
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("postings.ruleHead")}</h2>
+      <Card as="section" labelledBy="pm-rule" pad="md">
+        <SectionHeader level={2} id="pm-rule"
+          title={t("postings.ruleHead")} />
         <p className={s.note}>{t("postings.rule")}</p>
         <label className={s.field}>{t("postings.reqLabel")}
           <select value={req.key} onChange={(e) => navigate("people",
@@ -54,16 +56,22 @@ export function PoolMatch(p: { reqKey?: string | undefined }) {
             {reqs.map((r) => <option key={r.key} value={r.key}>
               {r.title}, {r.departmentText}</option>)}
           </select></label>
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("postings.poolHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="pm-pool" pad="none">
+        <div className={s.cardHead}>
+          <SectionHeader level={2} id="pm-pool"
+            title={t("postings.poolHead")} />
+        </div>
         {table(t("postings.poolCaption"), pool)}
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{t("postings.alumniHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="pm-alumni" pad="none">
+        <div className={s.cardHead}>
+          <SectionHeader level={2} id="pm-alumni"
+            title={t("postings.alumniHead")} />
+        </div>
         {alumniOn ? table(t("postings.alumniCaption"), alumni)
           : <p className={s.quiet}>{t("postings.alumniOff")}</p>}
-      </div>
+      </Card>
       <ExplainDrawer hit={open} role={req.title} onClose={() => setOpen(null)}
         until={open === null ? null : keepUntilOf(data, state,
           open.who.id)} />

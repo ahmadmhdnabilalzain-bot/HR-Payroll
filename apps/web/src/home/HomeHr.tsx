@@ -65,13 +65,17 @@ export function HomeHr() {
   return (
     <div className={s.page}>
       <HeroBar />
-      <PageHeader crumbs={[{ label: t("home.crumbHome"),
+      {/* The breadcrumb is a desktop aid: a phone shows the title. */}
+      <PageHeader crumbs={phone ? [] : [{ label: t("home.crumbHome"),
         href: "#/home" }]} title={t("home.today")}
       state={{ word: t("home.waitingState", { count: waiting }),
         tone: "neutral" }} />
       {/* A role switch starts the hero afresh (the slot keeps no
         height from the form someone else opened). */}
       <PayRunHero key={state.role} mode={mode} />
+      {/* On a phone the everyday jobs sit under the hero, as a 2 by 3
+        grid of tiles. */}
+      {phone && <EverydayTiles />}
       <section className={s.spine} aria-labelledby="spine-title">
         <div className={s.spineHead}>
           <h2 id="spine-title" className={s.spineTitle}>
@@ -91,9 +95,7 @@ export function HomeHr() {
         </Suspense>
       )}
       <Kpis />
-      {phone && <EverydayTiles />}
       <div className={b.board}>
-        <ModeLine mode={mode} />
         <div className={b.cols}>
           {columnOrder(mode).map((id) => column(id, openAll, mode))}
         </div>
@@ -130,6 +132,8 @@ function column(id: ColumnId, onAll: () => void,
   if (id === "decide") {
     return <Decisions key={id} onAll={onAll} mode={mode} />;
   }
-  if (id === "fix") return <Fixes key={id} onAll={onAll} />;
+  if (id === "fix") {
+    return <Fixes key={id} onAll={onAll} mode={mode} />;
+  }
   return <TodayDigest key={id} />;
 }

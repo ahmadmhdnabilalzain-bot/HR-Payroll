@@ -8,6 +8,7 @@ import type { MessageKey } from "../i18n/t";
 import { hrefOf } from "../demo/route";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useMaskText } from "../ui/mask";
 import { PageHead } from "../ui/templates";
 import { candViews, nameOf, postOf } from "./log";
@@ -35,53 +36,57 @@ export function Pool() {
       <PageHead id="pool-h" title={t("swRecruiting.poolTitle")}
         lede={t("swRecruiting.poolLede")}
         back={{ label: t("swRecruiting.listBack"), href: hubHref() }} />
-      {pool.length === 0 ? <p className={s.quiet}>{t(
-        "swRecruiting.poolEmpty")}</p> : (
-        <Scroll label={t("swRecruiting.poolTableLabel")}>
-          <table className={s.table}>
-            <caption className="visually-hidden">{t(
-              "swRecruiting.poolTitle")}</caption>
-            <thead><tr><th scope="col">{t("swRecruiting.poolColPerson")}
-            </th><th scope="col">{t("swRecruiting.poolColLastRole")}</th>
-            <th scope="col">{t("swRecruiting.poolColKept")}</th>
-            <th scope="col">{t("swRecruiting.poolColFit")}</th></tr></thead>
-            <tbody>
-              {pool.map((c) => {
-                const last = reqViews(data, state).find((r) =>
-                  r.key === c.requisitionId);
-                const fit = open.filter((r) => last !== undefined &&
-                  r.jobKey === last.jobKey && r.key !== last.key &&
-                  !candViews(data, state).some((x) => x.name === c.name &&
-                    x.requisitionId === r.key));
-                return (
-                  <tr key={c.id}>
-                    <th scope="row"><a href={itemHref("rec-candidate",
-                      c.id)}>{c.name}</a></th>
-                    <td>{last?.title ?? ""}</td>
-                    <td>{formatDate(c.keepUntilIso, lang)}</td>
-                    <td>{fit.length === 0 ? <span className={s.quiet}>
-                      {t("swRecruiting.poolNoMatch")}</span>
-                      : fit.map((r) => (
-                        <button key={r.key} type="button" className={
-                          `${b.btn} ${b.secondary}`} onClick={() =>
-                          rec.run({ kind: "cand-add", reqKey: r.key,
-                            name: c.name, nationality: c.nationality,
-                            email: c.email, phone: c.phone,
-                            source: "Talent pool", cvFile: c.cvFile,
-                            expectation: c.expectation, note: "From " +
-                            "the talent pool.", referrerId: null },
-                          t("swRecruiting.poolAdded", { name: c.name,
-                            title: r.title }))}>
-                          {t("swRecruiting.poolAddTo", { title: r.title,
-                            department: r.departmentText })}</button>))}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </Scroll>
-      )}
+      <Card pad="md">
+        {pool.length === 0 ? <p className={s.quiet}>{t(
+          "swRecruiting.poolEmpty")}</p> : (
+          <Scroll label={t("swRecruiting.poolTableLabel")}>
+            <table className={s.table}>
+              <caption className="visually-hidden">{t(
+                "swRecruiting.poolTitle")}</caption>
+              <thead><tr><th scope="col">{t(
+                "swRecruiting.poolColPerson")}
+              </th><th scope="col">{t("swRecruiting.poolColLastRole")}</th>
+              <th scope="col">{t("swRecruiting.poolColKept")}</th>
+              <th scope="col">{t("swRecruiting.poolColFit")}</th></tr>
+              </thead>
+              <tbody>
+                {pool.map((c) => {
+                  const last = reqViews(data, state).find((r) =>
+                    r.key === c.requisitionId);
+                  const fit = open.filter((r) => last !== undefined &&
+                    r.jobKey === last.jobKey && r.key !== last.key &&
+                    !candViews(data, state).some((x) => x.name === c.name &&
+                      x.requisitionId === r.key));
+                  return (
+                    <tr key={c.id}>
+                      <th scope="row"><a href={itemHref("rec-candidate",
+                        c.id)}>{c.name}</a></th>
+                      <td>{last?.title ?? ""}</td>
+                      <td>{formatDate(c.keepUntilIso, lang)}</td>
+                      <td>{fit.length === 0 ? <span className={s.quiet}>
+                        {t("swRecruiting.poolNoMatch")}</span>
+                        : fit.map((r) => (
+                          <button key={r.key} type="button" className={
+                            `${b.btn} ${b.secondary}`} onClick={() =>
+                            rec.run({ kind: "cand-add", reqKey: r.key,
+                              name: c.name, nationality: c.nationality,
+                              email: c.email, phone: c.phone,
+                              source: "Talent pool", cvFile: c.cvFile,
+                              expectation: c.expectation, note: "From " +
+                              "the talent pool.", referrerId: null },
+                            t("swRecruiting.poolAdded", { name: c.name,
+                              title: r.title }))}>
+                            {t("swRecruiting.poolAddTo", { title: r.title,
+                              department: r.departmentText })}</button>))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </Scroll>
+        )}
+      </Card>
       <p className={s.quiet}>{t("swRecruiting.poolMatchNote")}</p>
     </section>
   );
@@ -128,34 +133,37 @@ export function Referrals() {
           : { label: t("swRecruiting.listBack"), href: hubHref() }} />
       {vacancies.length === 0 ? <p className={s.quiet}>{t(
         "swRecruiting.refNoPosition", { employer: theEmployer() })}</p> : (
-        <form className={s.group} onSubmit={(e) => { e.preventDefault();
-          send(); }} aria-labelledby="ref-f">
-          <h2 id="ref-f" className={s.h3}>{t("swRecruiting.refSomeone")}</h2>
-          <div className={s.grid2}>
-            <label className={s.field}>{t("swRecruiting.refPosition")}
-              <select value={req} onChange={(e) => setReq(e.target.value)}>
-                {vacancies.map((r) => <option key={r.key} value={r.key}>
-                  {r.title}, {r.departmentText}</option>)}
-              </select></label>
-            <label className={s.field}>{t("swRecruiting.refName")}
-              <input value={name} onChange={(e) => setName(
-                e.target.value)} autoComplete="off" /></label>
-            <label className={s.field}>{t("swRecruiting.refEmail")}
-              <input type="email" value={email} onChange={(e) => setEmail(
-                e.target.value)} autoComplete="off" /></label>
-          </div>
-          <label className={s.field}>{t("swRecruiting.refWhyFit")}
-            <textarea value={note} onChange={(e) => setNote(
-              e.target.value)} /></label>
-          <div className={s.row}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}
-              disabled={!ok}>{t("swRecruiting.refSend")}</button>
-          </div>
-        </form>
+        <Card as="section" labelledBy="ref-f" pad="md">
+          <SectionHeader id="ref-f" title={t("swRecruiting.refSomeone")} />
+          <form className={s.group} onSubmit={(e) => { e.preventDefault();
+            send(); }} aria-labelledby="ref-f">
+            <div className={s.grid2}>
+              <label className={s.field}>{t("swRecruiting.refPosition")}
+                <select value={req} onChange={(e) => setReq(e.target.value)}>
+                  {vacancies.map((r) => <option key={r.key} value={r.key}>
+                    {r.title}, {r.departmentText}</option>)}
+                </select></label>
+              <label className={s.field}>{t("swRecruiting.refName")}
+                <input value={name} onChange={(e) => setName(
+                  e.target.value)} autoComplete="off" /></label>
+              <label className={s.field}>{t("swRecruiting.refEmail")}
+                <input type="email" value={email} onChange={(e) => setEmail(
+                  e.target.value)} autoComplete="off" /></label>
+            </div>
+            <label className={s.field}>{t("swRecruiting.refWhyFit")}
+              <textarea value={note} onChange={(e) => setNote(
+                e.target.value)} /></label>
+            <div className={s.row}>
+              <button type="submit" className={`${b.btn} ${b.primary}`}
+                disabled={!ok}>{t("swRecruiting.refSend")}</button>
+            </div>
+          </form>
+        </Card>
       )}
-      <div className={s.group}>
-        <h2 className={s.h3}>{role === "hr" || role === "gm"
-          ? t("swRecruiting.refAll") : t("swRecruiting.refYours")}</h2>
+      <Card as="section" labelledBy="ref-list" pad="md"
+        informational={shown.length === 0}>
+        <SectionHeader id="ref-list" title={role === "hr" || role === "gm"
+          ? t("swRecruiting.refAll") : t("swRecruiting.refYours")} />
         {shown.length === 0 ? <p className={s.quiet}>{t(
           "swRecruiting.refNone")}</p> : (
           <Scroll label={t("swRecruiting.refTableLabel")}>
@@ -180,7 +188,7 @@ export function Referrals() {
             </table>
           </Scroll>
         )}
-      </div>
+      </Card>
       <p className={s.note}>{mask(t("swRecruiting.refBonus", {
         low: formatAed(data.recruiting.referral.bonus(5)),
         high: formatAed(data.recruiting.referral.bonus(6)),

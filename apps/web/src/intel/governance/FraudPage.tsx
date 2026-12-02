@@ -8,6 +8,7 @@ import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { findingRows, namedIn } from "./model";
 import { findingItemId } from "./ids";
 import s from "./gov.module.css";
+import { Card } from "../../ui/kit";
 
 /**
  * `#/intel/fraud`: payroll records that need a person's look, ranked,
@@ -40,7 +41,7 @@ export function FraudPage() {
           why={t("swW2B.fraudNoneWhy")} /> : (
           <ul className={s.list}>
             {rows.map(({ f, done }) => (
-              <li key={f.id} className={s.card}>
+              <Card as="li" variant="flat" pad="md" key={f.id}>
                 <div className={s.cardHead}>
                   <h3 className={s.cardTitle}>
                     <a href={itemHref("gov", findingItemId(f.id))}>
@@ -60,7 +61,7 @@ export function FraudPage() {
                 <ul className={s.basis}>
                   {f.basis.map((x) => <li key={x}>{x}</li>)}
                 </ul>
-              </li>
+              </Card>
             ))}
           </ul>)}
       </Block>

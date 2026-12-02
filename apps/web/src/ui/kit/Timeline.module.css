@@ -1,0 +1,186 @@
+/*
+ * Timeline: a 2 px rail in the divider colour runs down the
+ * inline-start side through 32 px round icon nodes; each node wears a
+ * 3 px ring in the canvas colour so the rail seems to pass behind it.
+ * Logical properties put the rail on the right in Arabic as well.
+ * Each card sits on its tone's tint with the tone's line.
+ */
+.list {
+  --tl-gap: var(--space-4);
+  --tl-node: 32px;
+  display: grid;
+  gap: var(--tl-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list[data-dense] {
+  --tl-gap: var(--space-2);
+}
+
+.item {
+  --tl-ink: var(--color-text-muted);
+  --tl-node-bg: var(--color-surface-2);
+  --tl-card-bg: var(--color-surface);
+  --tl-card-line: var(--card-line);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-node) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+/* The rail: from this node's centre down to the next one's. */
+.item::before {
+  --tl-mid: calc(var(--space-2) + var(--tl-node) / 2);
+  position: absolute;
+  inset-block: var(--tl-mid) calc(-1 * (var(--tl-gap) + var(--tl-mid)));
+  inset-inline-start: calc(var(--tl-node) / 2 - 1px);
+  inline-size: 2px;
+  background: var(--color-divider);
+  content: "";
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.item[data-tone="accent"] {
+  --tl-ink: var(--color-accent-text);
+  --tl-node-bg: var(--color-accent-tint);
+  --tl-card-bg: var(--color-accent-soft);
+  --tl-card-line: var(--color-accent-line);
+}
+
+.item[data-tone="positive"] {
+  --tl-ink: var(--color-positive);
+  --tl-node-bg: var(--color-positive-tint);
+  --tl-card-bg: var(--color-positive-tint);
+  --tl-card-line: var(--color-positive-line);
+}
+
+.item[data-tone="attention"] {
+  --tl-ink: var(--color-attention);
+  --tl-node-bg: var(--color-attention-tint);
+  --tl-card-bg: var(--color-attention-tint);
+  --tl-card-line: var(--color-attention-line);
+}
+
+.item[data-tone="critical"] {
+  --tl-ink: var(--color-critical);
+  --tl-node-bg: var(--color-critical-tint);
+  --tl-card-bg: var(--color-critical-tint);
+  --tl-card-line: var(--color-critical-line);
+}
+
+.item[data-tone="info"] {
+  --tl-ink: var(--color-info);
+  --tl-node-bg: var(--color-info-tint);
+  --tl-card-bg: var(--color-info-tint);
+  --tl-card-line: var(--color-info-line);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tl-node);
+  block-size: var(--tl-node);
+  margin-block-start: var(--space-2);
+  border: 1px solid var(--tl-card-line);
+  border-radius: var(--radius-pill);
+  background: var(--tl-node-bg);
+  outline: 3px solid var(--color-bg);
+  color: var(--tl-ink);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-1);
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--tl-card-line);
+  border-radius: var(--radius-panel);
+  background: var(--tl-card-bg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a.card {
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+a.card:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+@media (hover: hover) {
+  a.card:hover {
+    border-color: var(--color-divider-strong);
+    transform: translateY(-1px);
+  }
+}
+
+.date {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  line-height: 16px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.title {
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.body {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 20px;
+}
+
+.list[data-dense] .card {
+  padding-block: var(--space-2);
+}
+
+/* Entrance: 8 px up and in, 30 ms apart, done within 400 ms. Only
+ * when motion is welcome; otherwise every entry simply shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    animation: tl-in var(--dur-base, 200ms)
+      var(--ease-out, cubic-bezier(0.2, 0, 0, 1))
+      calc(var(--i, 0) * 30ms) both;
+  }
+}
+
+@keyframes tl-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

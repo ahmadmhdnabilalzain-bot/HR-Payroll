@@ -4,6 +4,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
+import { Card } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -104,7 +105,7 @@ export function Transfers() {
         onClose={() => setOpen(null)}>
         {m !== null && (
           <div className={s.sheetStack}>
-            <KeyValues items={[
+            <Card variant="flat" pad="md"><KeyValues items={[
               { label: t("swHiring.gType"), value: t(KIND[m.kind]) },
               { label: t("swHiring.trFrom"), value: seatText(m.from.text) },
               { label: t("swHiring.trTo"), value: seatText(m.to.text) },
@@ -118,6 +119,7 @@ export function Transfers() {
                 label: t("swHiring.trEarlier"),
                 value: m.previousService.text }]),
               { label: t("swHiring.gStatus"), value: m.statusText }]} />
+            </Card>
             <p className={s.quiet}>{m.note}</p>
             {m.employeeId !== null && (
               <div className={s.panelActions}>

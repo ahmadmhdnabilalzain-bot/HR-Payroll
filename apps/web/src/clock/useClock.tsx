@@ -12,10 +12,6 @@ import { useToast } from "../ui/Toast";
 import { captureRules, dayView, meOf, todayOf, type DayView } from "./model";
 import { CaptureSheet, NoticeSheet } from "./Sheets";
 
-export const WORDS: Record<ClockKind, string> = { in: "Log arrival",
-  out: "Log departure", "break-start": "Start break",
-  "break-end": "End break" };
-
 const PAST: Record<ClockKind, string> = { in: "Arrival logged",
   out: "Departure logged", "break-start": "Break started",
   "break-end": "Break ended" };

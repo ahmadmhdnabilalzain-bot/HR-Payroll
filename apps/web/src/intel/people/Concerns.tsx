@@ -4,6 +4,7 @@ import { createT, type MessageKey } from "../../i18n/t";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canSeeCase, speakerOf } from "./access";
 import { concernDoc } from "./docs";
@@ -76,6 +77,7 @@ export function ConcernsPage(p: { id?: string | undefined }) {
         [t("swIntelPeople.concernsStatusOpen"), nOpen],
         [t("swIntelPeople.concernsStatusClosed"),
           mine.filter((c) => c.status === "closed").length]]} />
+      <Card pad="none">
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
@@ -94,15 +96,18 @@ export function ConcernsPage(p: { id?: string | undefined }) {
                   {c.id}</a></td>
                 <td>{catWord(c.category)}</td>
                 <td>{dayText(c.createdOn)}</td>
-                <td><Mark state={c.status === "closed" ? "done"
-                  : c.status === "new" ? "warn" : "open"}>
-                  {t(STATUS[c.status])}</Mark>
+                <td className={s.statusCell}>
+                  <span className={s.rowBreak} aria-hidden="true" />
+                  <Mark state={c.status === "closed" ? "done"
+                    : c.status === "new" ? "warn" : "open"}>
+                    {t(STATUS[c.status])}</Mark>
                 </td>
                 <td>{t(LEVEL[c.level])}</td>
               </tr>))}
           </tbody>
         </table>
       </div>
+      </Card>
       {mine.length === 0 && <Empty compact
         title={t("swW2A.concernsEmptyTitle")}
         why={t("swW2A.concernsEmptyWhy")} />}
@@ -142,42 +147,44 @@ function CasePage(p: { i: Intel; c: Case }) {
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
       <ul className={s.thread} aria-label={t("swIntelPeople.concernsThread")}>
         {c.thread.map((m, n) => (
-          <li key={n} className={`${s.msg} ${m.from === "reporter"
-            ? s.msgYou : ""}`}>
+          <Card as="li" key={n} variant={m.from === "reporter"
+            ? "tinted" : "flat"} pad="sm">
             <span className={s.who}>{t("swIntelPeople.concernsWho", {
               who: t(WORD[m.from]), date: dayText(m.on) })}</span>
             <span>{m.text}</span>
-          </li>))}
+          </Card>))}
       </ul>
       {as !== null && c.status !== "closed" && (
-        <form className={s.form} onSubmit={(e) => {
-          e.preventDefault();
-          if (text.trim() === "") return;
-          act("replied", "replied on", () => whistlePort.respond(c.id,
-            text.trim(), as, i.today));
-          setText("");
-        }}>
-          <label className={s.field}>
-            {t("swIntelPeople.concernsYourReply")}
-            <textarea className={`${s.input} ${s.area}`} value={text}
-              onChange={(e) => setText(e.target.value)} /></label>
-          <div className={s.row}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}
-              disabled={text.trim() === ""}>
-              {t("swIntelPeople.concernsReply")}</button>
-            {next !== null && <button type="button"
-              className={`${b.btn} ${b.secondary}`}
-              onClick={() => act("passed-up", "passed up", () =>
-                whistlePort.escalate(c.id, next, i.today, as))}>
-              {t("swIntelPeople.concernsPass",
-                { level: t(LEVEL[next]).toLowerCase() })}</button>}
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => act("closed", "closed", () =>
-                whistlePort.close(c.id, i.today, as))}>
-              {t("swIntelPeople.concernsClose")}</button>
-          </div>
-          <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
-        </form>)}
+        <Card as="section" labelledBy="cs-reply">
+          <form className={s.form} onSubmit={(e) => {
+            e.preventDefault();
+            if (text.trim() === "") return;
+            act("replied", "replied on", () => whistlePort.respond(c.id,
+              text.trim(), as, i.today));
+            setText("");
+          }}>
+            <label className={s.field}>
+              {t("swIntelPeople.concernsYourReply")}
+              <textarea className={`${s.input} ${s.area}`} value={text}
+                onChange={(e) => setText(e.target.value)} /></label>
+            <div className={s.row}>
+              <button type="submit" className={`${b.btn} ${b.primary}`}
+                disabled={text.trim() === ""}>
+                {t("swIntelPeople.concernsReply")}</button>
+              {next !== null && <button type="button"
+                className={`${b.btn} ${b.secondary}`}
+                onClick={() => act("passed-up", "passed up", () =>
+                  whistlePort.escalate(c.id, next, i.today, as))}>
+                {t("swIntelPeople.concernsPass",
+                  { level: t(LEVEL[next]).toLowerCase() })}</button>}
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => act("closed", "closed", () =>
+                  whistlePort.close(c.id, i.today, as))}>
+                {t("swIntelPeople.concernsClose")}</button>
+            </div>
+            <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
+          </form>
+        </Card>)}
     </section>
   );
 }

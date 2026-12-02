@@ -21,7 +21,7 @@ function Band(p: { r: HiringRequisition }) {
   return (
     <>
       <Money value={p.r.basicMin.value} size="sm" />
-      {" "}{t("swHiring.gTo")}{" "}
+      <span className={s.to}>{t("swHiring.gTo")}</span>
       <Money value={p.r.basicMax.value} size="sm" />
     </>
   );

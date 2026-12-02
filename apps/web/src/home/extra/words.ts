@@ -190,6 +190,8 @@ export const X = {
     notStarted: "Not started",
     final: "Finalised",
     mgrTodo: "Waiting for your rating",
+    rateNow: "{n} to rate now",
+    waitOnEmployee: "Waiting on the employee",
     rated: "Rated {text}",
     teamEmpty: "Nobody reports to you.",
   },

@@ -9,6 +9,7 @@ import { CreditTab } from "./CreditTab";
 import { FilesTab } from "./FilesTab";
 import { FxTab } from "./FxTab";
 import { useSay } from "./words";
+import styles from "./payx-pages.module.css";
 import s from "../../ledger/ledger.module.css";
 
 export const TABS = ["fx", "credit", "files"] as const;
@@ -24,7 +25,7 @@ export function PayxPage(p: { rest: string[] }) {
     <div className={s.page}>
       <PageHead title={say("title")} lede={say("lede")}
         crumbs={[{ label: say("crumb"), href: hrefOf("books") }]} />
-      <nav aria-label={say("tabs")} className={s.acts}>
+      <nav aria-label={say("tabs")} className={styles.tabs}>
         {TABS.map((id) => (
           <a key={id} className={buttonClass(id === tab ? "primary"
             : "quiet")} aria-current={id === tab ? "page" : undefined}

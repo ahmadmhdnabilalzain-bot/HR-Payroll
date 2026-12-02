@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  Fragment, useEffect, useRef, useState, type KeyboardEvent,
+} from "react";
 import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -11,7 +13,28 @@ import { seatOf } from "../nav/seats";
 import type { SectionId } from "../nav/types";
 import { Icon } from "../ui/Icon";
 import { Glyph } from "./glyphs";
+import type { MessageKey } from "../i18n/t";
 import s from "./Rail.module.css";
+
+/** The rail's three groups (presentational only: the order is the
+ * registry's). Pay and reports are money; setup is the company. */
+const GROUP_OF: Readonly<Record<string, Group>> = {
+  pay: "money",
+  reports: "money",
+  setup: "company",
+};
+
+type Group = "work" | "money" | "company";
+
+const GROUP_LABEL: Readonly<Record<Group, MessageKey>> = {
+  work: "shell.groupWork",
+  money: "shell.groupMoney",
+  company: "shell.groupCompany",
+};
+
+function groupOf(e: { id: string } | undefined): Group {
+  return e === undefined ? "work" : GROUP_OF[e.id] ?? "work";
+}
 
 /**
  * The short left rail (concept D, LEDGER 24cq): at most seven entries,
@@ -22,7 +45,7 @@ import s from "./Rail.module.css";
  * where the bottom bar takes over (PhoneTabs).
  */
 export function Rail(p: { route: Route }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { data, state } = useDemo();
   const nav = useNavPrefs();
   const seat = seatOf(state);
@@ -89,15 +112,31 @@ export function Rail(p: { route: Route }) {
     <aside className={s.rail} data-folded={nav.folded} data-vt="rail">
       <nav aria-label={t("shell.sections")} className={s.nav}>
         <ul ref={list} className={s.list} onKeyDown={onKey}>
-          {entries.map((e) => (
-            <Row key={e.id} e={e} current={here === e.id}
-              tabbable={tabStop === e.id} folded={nav.folded}
-              count={railCount(e, seat, c)}
-              href={href(e, seat, c)} onStop={() => setStop(e.id)} />
+          {entries.map((e, i) => (
+            <Fragment key={e.id}>
+              {nav.folded === false && (i === 0 ||
+                groupOf(entries[i - 1]) !== groupOf(e)) && (
+                <li className={s.group} data-group={groupOf(e)}>
+                  {t(GROUP_LABEL[groupOf(e)])}
+                </li>
+              )}
+              <Row e={e} current={here === e.id}
+                tabbable={tabStop === e.id} folded={nav.folded}
+                count={railCount(e, seat, c)}
+                href={href(e, seat, c)} onStop={() => setStop(e.id)} />
+            </Fragment>
           ))}
         </ul>
       </nav>
       <div className={s.foot}>
+        {nav.folded === false && (
+          <div className={s.company} data-company="">
+            <span className={s.mono} aria-hidden="true">
+              {data.companyName[lang].charAt(0)}
+            </span>
+            <span className={s.text}>{data.companyName[lang]}</span>
+          </div>
+        )}
         <button type="button" className={s.footBtn}
           title={t("nav.allPages")} aria-haspopup="dialog"
           onClick={() => openIndex(first(word))}>

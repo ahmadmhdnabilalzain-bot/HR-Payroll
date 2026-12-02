@@ -19,6 +19,7 @@ import { HIRE_AR, HIRE_EN } from "./hire-words";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { PackLine } from "../esign/PackLine";
 import { packKeyOf } from "../esign/model";
+import { Card } from "../../ui/kit";
 
 const W = M.hire;
 
@@ -169,7 +170,8 @@ export function NewEmployee() {
           } },
         ]}
         empty={W.empty} />
-      <section className={s.after} aria-labelledby="hire-next">
+      <Card as="section" labelledBy="hire-next" pad="md"
+        className={s.after}>
         <h2 id="hire-next" className={s.sectionTitle}>{W.nextTitle}</h2>
         <ul className={s.group}>
           {plan.steps.map((x) => (
@@ -182,7 +184,7 @@ export function NewEmployee() {
           <a className={`${b.btn} ${b.quiet} ${s.tall}`}
             href={hrefOf("people", "moves", "joiners")}>{W.checklist}</a>
         </p>
-      </section>
+      </Card>
       {target !== null && (
         <HireSheet start={target.start} made={live.length}
           maker={actor.name} checker={gmName}

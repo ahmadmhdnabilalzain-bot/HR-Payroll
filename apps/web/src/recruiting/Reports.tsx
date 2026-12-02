@@ -5,6 +5,10 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import {
+  BarChart3, Briefcase, CircleDashed, HandCoins,
+} from "../ui/kit/icons";
 import { PageHead } from "../ui/templates";
 import { HireCostLinks } from "../hirecost/Links";
 import { analyticsOf, percent, type Analytics } from "./analytics";
@@ -13,6 +17,7 @@ import { Scroll } from "./Scroll";
 import { hubHref } from "./nav";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
+import r from "./Reports.module.css";
 import { TheEmployer, theEmployer } from "../tenant/say";
 
 /** The report as a document: the same rows for PDF, CSV and Excel. */
@@ -72,22 +77,22 @@ export function Reports() {
         actions={<DownloadDoc doc={() => reportDoc(data, a, t)}
           filename="recruiting-report" />} />
       <p className={s.note}>{t("swRecruiting.repAllNote")}</p>
-      <div className={s.kpis}>
-        <div className={s.kpi}><span className={s.kpiNum}>{a.avgDays ===
-          null ? t("swRecruiting.repNoneYet") : t(
-            "swRecruiting.repDaysValue", { n: a.avgDays })}</span>{t(
-          "swRecruiting.repAvgHire", { count: a.hires.length })}
-        </div>
-        <div className={s.kpi}><span className={s.kpiNum}>{a.offers.rate
-          === null ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`}
-        </span>{t("swRecruiting.repOffersAccepted")}</div>
-        <div className={s.kpi}><span className={s.kpiNum}>{a.open}</span>
-          {t("swRecruiting.hubInPipeline")}</div>
-        <div className={s.kpi}><span className={s.kpiNum}>{a.offers
-          .waiting}</span>{t("swRecruiting.repOffersWaiting")}</div>
+      <div className={r.stats}>
+        <StatTile icon={BarChart3} label={t("swRecruiting.repAvgHire",
+          { count: a.hires.length })} value={a.avgDays === null
+          ? t("swRecruiting.repNoneYet") : t("swRecruiting.repDaysValue",
+          { n: a.avgDays })} />
+        <StatTile icon={HandCoins} label={t(
+          "swRecruiting.repOffersAccepted")} value={a.offers.rate === null
+          ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`} />
+        <StatTile icon={Briefcase} label={t("swRecruiting.hubInPipeline")}
+          value={a.open} />
+        <StatTile icon={CircleDashed} label={t(
+          "swRecruiting.repOffersWaiting")} value={a.offers.waiting} />
       </div>
-      <div className={s.group}>
-        <h2 className={s.h3}>{t("swRecruiting.repConvTitle")}</h2>
+      <Card as="section" labelledBy="rep-conv" pad="md">
+        <SectionHeader level={2} id="rep-conv"
+          title={t("swRecruiting.repConvTitle")} />
         <Scroll label={t("swRecruiting.repConvTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -110,9 +115,10 @@ export function Reports() {
               </tr>))}
           </tbody>
         </table></Scroll>
-      </div>
-      <div className={s.group}>
-        <h2 className={s.h3}>{t("swRecruiting.repSrcTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rep-src" pad="md">
+        <SectionHeader level={2} id="rep-src"
+          title={t("swRecruiting.repSrcTitle")} />
         <Scroll label={t("swRecruiting.repSrcTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -134,9 +140,10 @@ export function Reports() {
                 <td className={s.num}>{x.hired}</td></tr>))}
           </tbody>
         </table></Scroll>
-      </div>
-      <div className={s.group}>
-        <h2 className={s.h3}>{t("swRecruiting.repTimeHeading")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rep-time" pad="md">
+        <SectionHeader level={2} id="rep-time"
+          title={t("swRecruiting.repTimeHeading")} />
         <Scroll label={t("swRecruiting.repTimeTable")}><table
           className={s.table}>
           <caption className="visually-hidden">{t(
@@ -155,9 +162,10 @@ export function Reports() {
                 <td className={s.num}>{x.overTarget}</td></tr>))}
           </tbody>
         </table></Scroll>
-      </div>
-      <div className={s.group}>
-        <h2 className={s.h3}>{t("swRecruiting.repEmTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rep-em" pad="md">
+        <SectionHeader level={2} id="rep-em"
+          title={t("swRecruiting.repEmTitle")} />
         <dl className={s.facts}>
           <dt>{t("swRecruiting.repUaeNationals")}</dt><dd>{t(
             "swRecruiting.repEmUae", { uae: em.uae,
@@ -173,7 +181,7 @@ export function Reports() {
               accepted: em.accepted })}</dd>
         </dl>
         <p className={s.quiet}>{data.recruiting.emiratisationNote}</p>
-      </div>
+      </Card>
       {hr && <Settings />}
       <HireCostLinks />
     </section>
@@ -196,9 +204,11 @@ function Settings() {
     rec.run({ kind: "setting", key, value, before }, say);
   };
   return (
-    <form className={s.group} onSubmit={(e) => e.preventDefault()}
+    <Card as="section" labelledBy="set-h" pad="md">
+    <form className={r.form} onSubmit={(e) => e.preventDefault()}
       aria-labelledby="set-h">
-      <h2 id="set-h" className={s.h3}>{t("swRecruiting.repSetTitle")}</h2>
+      <SectionHeader level={2} id="set-h" title={t(
+        "swRecruiting.repSetTitle")} />
       <p className={s.quiet}>{t("swRecruiting.repSetNote", {
         employer: theEmployer() })}</p>
       <div className={s.grid2}>
@@ -227,5 +237,6 @@ function Settings() {
           "swRecruiting.repSavePool")}</button>
       </div>
     </form>
+    </Card>
   );
 }

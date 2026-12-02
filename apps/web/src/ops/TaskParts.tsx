@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
@@ -10,18 +10,30 @@ import b from "../ui/button.module.css";
 import { Sheet } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { useTimeData, useWho } from "../time/shared";
-import { tasksOf, type PersonToday, type TaskView } from "./model";
+import {
+  tasksOf,
+  type Presence,
+  type PersonToday,
+  type TaskView,
+} from "./model";
 import {
   deadlineText,
   dueOf,
   ItemLink,
   linkHref,
   linkWords,
+  PHASE,
+  PRESENCE,
   PhaseStatus,
   PresenceStatus,
   shiftWords,
 } from "./parts";
 import s from "./ops.module.css";
+import k from "./TaskParts.module.css";
+import { StatTile, StatusChip, type KitTone } from "../ui/kit";
+import type { LucideIcon } from "../ui/kit/icons";
+import type { Tone } from "../people/words";
+import type { TaskPhase } from "../tasks/model";
 import { seatOf } from "../nav/seats";
 
 /** Where one task opens: the company list for managers, else mine. */
@@ -280,5 +292,51 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
         </div>
       </form>
     </Sheet>
+  );
+}
+
+const KIT_TONE: Record<Tone, KitTone> = { ok: "positive", warn: "attention",
+  danger: "critical", neutral: "neutral", done: "neutral", info: "info" };
+
+/** A task's phase as a kit status chip (the same word as the pill). */
+export function PhaseChip(p: { phase: TaskPhase }) {
+  const { t } = useLocale();
+  const [w, tone] = PHASE[p.phase];
+  return <StatusChip tone={KIT_TONE[tone]}>{t(w)}</StatusChip>;
+}
+
+/** A person's presence today as a kit status chip. */
+export function PresenceChip(p: { presence: Presence }) {
+  const { t } = useLocale();
+  const [w, tone] = PRESENCE[p.presence];
+  return <StatusChip tone={KIT_TONE[tone]}>{t(w)}</StatusChip>;
+}
+
+/** One figure in the tile row; `onClick` makes it a filter button. */
+export interface TileItem {
+  label: string;
+  value: ReactNode;
+  icon: LucideIcon;
+  tone?: "warn" | "stop" | undefined;
+  pressed?: boolean;
+  onClick?: () => void;
+}
+
+const TILE_TONE = { warn: "attention", stop: "critical" } as const;
+
+/** The figures row: a StatTile each, in a named group. */
+export function Tiles(p: { label: string; items: TileItem[] }) {
+  return (
+    <div role="group" aria-label={p.label} className={k.tiles}>
+      {p.items.map((x) => (
+        <StatTile key={x.label} label={x.label} icon={x.icon}
+          tone={x.tone === undefined ? "accent" : TILE_TONE[x.tone]}
+          value={x.onClick === undefined ? x.value : (
+            <button type="button" className={k.tileBtn}
+              aria-pressed={x.pressed === true} onClick={x.onClick}>
+              {x.value}</button>
+          )} />
+      ))}
+    </div>
   );
 }

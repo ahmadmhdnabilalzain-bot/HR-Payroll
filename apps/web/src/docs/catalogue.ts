@@ -6,6 +6,11 @@ import { formatMoney } from "../i18n/format";
 import { itemHref } from "../item/href";
 import { FILES_TYPE, KIND_LIST, KINDS } from "./kinds";
 import { docHref, splitSubject } from "./href";
+import { letterRows } from "../people/papers/model";
+import {
+  isDraftLetter,
+  LETTER_WORD,
+} from "../people/papers/letter-status";
 import {
   birthDate, fictionalNumber, hash, longDate, yearsBefore,
 } from "./facts";
@@ -60,7 +65,8 @@ function blank(kind: DocKind, subject: string): DocRecord {
     issuedOn: null, expiresOn: null, daysLeft: null, pages: m.pages,
     hasPay: m.pay === true, sensitive: m.sensitive === true,
     source: "", uploadedBy: null, uploadedOn: null, versions: [],
-    linked: [], mismatch: false, summary: "", facts: [] };
+    linked: [], mismatch: false, summary: "", facts: [], draft: false,
+    status: null };
 }
 
 /** The passport the demo shows with a number that differs from the
@@ -219,7 +225,10 @@ function paperDoc(c: DocCtx, kind: DocKind, subject: string):
   DocRecord | null {
   const r = blank(kind, subject);
   if (kind === "letter") {
-    const l = c.d.papers.letters().find((x) => x.id === subject);
+    // The letter's status is the one the Letters list shows: every
+    // field below is read from it, never from the seed's own base.
+    const l = letterRows(c.d, c.s).find((x) => x.id === subject &&
+      x.askId === null);
     /* A leaver's letters (an experience letter) stay open. */
     const p = l === undefined ? null : c.d.people.person(l.employeeId);
     if (l === undefined || p === null) return null;
@@ -228,14 +237,23 @@ function paperDoc(c: DocCtx, kind: DocKind, subject: string):
     r.hasPay = l.kind === "salary-certificate";
     r.holderId = p.id; r.holderName = p.name.en;
     r.number = l.reference; r.numberMasked = l.reference;
-    r.issuedOn = l.requestedOn; r.source = l.base === "issued"
-      ? "Issued in the app" : "Draft, not yet issued";
+    // The issue date exists only once issued; the request date is not it.
+    r.issuedOn = l.issuedOn;
+    r.status = LETTER_WORD[l.status];
+    r.draft = isDraftLetter(l.status);
+    const waitsFor = c.d.people.person(l.signerId)?.name.en ?? "";
+    r.source = l.status === "issued" ? "Issued in the app"
+      : l.status === "for-signature" ? `Waiting for ${waitsFor}`
+        : l.status === "signed" ? "Signed, not yet issued"
+          : l.status === "withdrawn" ? "Withdrawn, not issued"
+            : "Draft, not yet issued";
     r.facts = [["To", l.addressee], ["Purpose", l.purpose],
       ["Reference", l.reference], ["Employee", p.name.en]];
     if (l.monthlySalary !== null) r.facts.push(["Monthly salary",
       formatMoney(l.monthlySalary, "en")]);
-    r.linked = [{ label: "Letters list", href:
-      hrefOf("people", "papers", "letters") }];
+    r.linked = [{ label: "Letter record", href:
+      hrefOf("people", "papers", "letters", l.id) }, { label:
+      "Letters list", href: hrefOf("people", "papers", "letters") }];
     return finish(c, r);
   }
   if (kind === "esign") {

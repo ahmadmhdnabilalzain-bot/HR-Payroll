@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { isOffice } from "./access";
 import { housingExpiryRows } from "./housing";
 import { enabled } from "./ops-modules";
+import { Card, SectionHeader } from "../../ui/kit";
 import { kitExpiryRows, unreturnedFor } from "./ppe";
 import { useLiteOps } from "./ui";
 import s from "./ops.module.css";
@@ -26,8 +27,8 @@ export function OpsRenewals() {
     r.daysLeft <= 90) : [];
   if (kit.length + home.length === 0) return null;
   return (
-    <section className={s.section} aria-labelledby="ops-ren">
-      <h2 className={s.h2} id="ops-ren">{t("swIntelOps.ovTitle")}</h2>
+    <Card as="section" labelledBy="ops-ren">
+      <SectionHeader level={2} id="ops-ren" title={t("swIntelOps.ovTitle")} />
       <p className={s.muted}>{t("swIntelOps.ovNote")}</p>
       <ul className={s.list}>
         {kit.map((r) => (
@@ -44,7 +45,7 @@ export function OpsRenewals() {
               { date: r.dueOn })}</span>
           </li>))}
       </ul>
-    </section>
+    </Card>
   );
 }
 

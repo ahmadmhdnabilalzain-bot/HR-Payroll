@@ -52,7 +52,7 @@ export interface Ask {
 }
 
 export type AskVerdict = "signed" | "returned" | "declined" | "resent" |
-  "withdrawn";
+  "withdrawn" | "issued";
 
 export interface AskMark {
   seq: number;
@@ -110,9 +110,13 @@ export function reduceAsks<S extends AsksSlice>(s: S, a: AsksAction): S {
         reference: `${codePrefix()}-REQ-2026-${String(500 + n)
           .padStart(4, "0")}` },
       ...s.catAsks], nextAsk: n + 1 };
-    case "ask-mark":
+    case "ask-mark": {
+      // An issue is made once: a second one is ignored (not appended).
+      if (a.mark.verdict === "issued" && s.askMarks.some((m) =>
+        m.askId === a.mark.askId && m.verdict === "issued")) return s;
       return { ...s, askMarks: [...s.askMarks, { ...a.mark, seq: n }],
         nextAsk: n + 1 };
+    }
     case "ask-unmark": {
       const last = [...s.askMarks].reverse().find((m) =>
         m.askId === a.askId);

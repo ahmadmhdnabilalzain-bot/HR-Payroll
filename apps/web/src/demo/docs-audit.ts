@@ -51,7 +51,8 @@ export function docAudit(a: DocOp, s: DemoState, d: DemoData,
       ? "people.document-printed" : "people.document-downloaded",
     "people", subject, `${who} ${a.how === "print" ? "printed"
       : a.how === "original" ? "downloaded the original of"
-        : "downloaded a watermarked copy of"} ${title}${of}.`);
+        : a.how === "draft" ? "downloaded a draft copy of"
+          : "downloaded a watermarked copy of"} ${title}${of}.`);
     case "add": return make("people.document-version-added", "people",
       subject, `${who} added version ${a.add.version} of ${title}${of}.`);
     case "unadd": return make("people.document-version-removed",

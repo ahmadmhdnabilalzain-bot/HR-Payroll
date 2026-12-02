@@ -6,6 +6,9 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey, T } from "../../i18n/t";
 import { useCellMoney } from "../../pay/gate/cell-money";
 import b from "../../ui/button.module.css";
+import {
+  Card, type KitTone, SectionHeader, StatusChip,
+} from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { KeyValues, ReportPage } from "../../ui/templates";
@@ -28,12 +31,18 @@ const VERDICT: Record<RuleChangeVerdict, MessageKey> = {
 function StageWord(p: { stage: RuleChangeStage; t: T }) {
   const { t } = p;
   const k = p.stage.kind;
-  const tone = k === "planned" ? "done" : k === "held" ? "held" : "waiting";
+  const mark = k === "planned" ? "done" : k === "held" ? "held" : "waiting";
+  const tone: KitTone = k === "planned" ? "positive"
+    : k === "held" ? "neutral" : "attention";
   const word = k === "waiting-hr" ? t("swSetup.rcWaitHr")
     : k === "waiting-gm" ? t("swSetup.rcWaitGm")
       : k === "held" ? t("swSetup.rcVerdictHold")
         : t("swSetup.rcVerdictPlan");
-  return <span className={s.stage} data-tone={tone}>{word}</span>;
+  return (
+    <span data-tone={mark}>
+      <StatusChip tone={tone}>{word}</StatusChip>
+    </span>
+  );
 }
 
 /**
@@ -108,8 +117,9 @@ export function RuleChange() {
           unchanged: r.unchanged,
           cost: signed(r.totals.employerCostDifference) })} />
       <div className={s.more}>
-        <section className={s.panel} aria-labelledby="rc-decide">
-          <h2 id="rc-decide">{t("swSetup.rcDecision")}</h2>
+        <Card as="section" labelledBy="rc-decide" pad="md"
+          className={s.panel}>
+          <SectionHeader id="rc-decide" title={t("swSetup.rcDecision")} />
           <p><StageWord stage={stage} t={t} /></p>
           <p className={s.muted}>{nextStep}</p>
           {steps.length > 0 && (
@@ -143,30 +153,37 @@ export function RuleChange() {
             <p className={s.muted}>{stage.kind === "waiting-hr"
               ? t("swSetup.rcReadHr") : t("swSetup.rcReadGm")}</p>
           )}
-        </section>
+        </Card>
 
-        <section className={s.panel} aria-labelledby="rc-change">
-          <h2 id="rc-change">{t("swSetup.rcTheChange")}</h2>
+        <Card as="section" labelledBy="rc-change" pad="md"
+          className={s.panel}>
+          <SectionHeader id="rc-change" title={t("swSetup.rcTheChange")} />
           <p className={s.flag}>{ch.label}</p>
+          <div className={s.kvWrap}>
           <KeyValues items={[
             ...ch.values.map((v) => ({ label: v.label, value: (
               <a className={s.link} href={ruleHref(v.key)}>
                 {t("swSetup.rcFromTo", { from: v.fromText,
                   to: v.toText })}</a>) })),
             { label: t("swSetup.rcRules"), value: ch.packName },
-            { label: t("swSetup.shSource"), value: ch.sourceText },
             { label: t("swSetup.rcApplyFrom"), value:
               formatDate(ch.effectiveFrom.iso, lang) },
             { label: t("swSetup.rcRaised"),
               value: formatDate(ch.proposedOn.iso, lang) },
           ]} />
+          </div>
           <a className={`${b.btn} ${b.quiet}`}
             href={hrefOf("setup", "rules", "packs")}>
             {t("swSetup.shRules")}</a>
-        </section>
+          <div className={s.foot}>
+            <span>{t("swSetup.shSource")}</span>
+            <span>{hide(ch.sourceText)}</span>
+          </div>
+        </Card>
 
-        <section className={s.panel} aria-labelledby="rc-notice">
-          <h2 id="rc-notice">{t("swSetup.rcNoticeTitle")}</h2>
+        <Card as="section" labelledBy="rc-notice" pad="md"
+          className={s.panel}>
+          <SectionHeader id="rc-notice" title={t("swSetup.rcNoticeTitle")} />
           {person === undefined ? (
             <p>{t("swSetup.rcNoNotice")}</p>
           ) : (
@@ -193,7 +210,7 @@ export function RuleChange() {
                   : t("swSetup.rcNotSent")}</p>
             </>
           )}
-        </section>
+        </Card>
       </div>
     </>
   );

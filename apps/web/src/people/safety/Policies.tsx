@@ -2,9 +2,10 @@ import type { PolicyView } from "../../demo/data/safety-types";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History } from "../papers/History";
-import { Stack, Status } from "../papers/Status";
+import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
-import { safetyHref, useSafety, type Safety } from "./common";
+import { Avatar, Card } from "../../ui/kit";
+import { Chip, safetyHref, useSafety, type Safety } from "./common";
 import { fill, T } from "./words";
 import s from "./safety.module.css";
 import { SignLink } from "../esign/Sign";
@@ -41,8 +42,8 @@ export function Policies(p: { rest: string[] }) {
         { key: "o", label: W.owner, render: (x) => x.ownerName },
         { key: "r", label: W.read, render: (x) => {
           const n = readCount(x, sf);
-          return <Status word={`${n} of ${x.total}`}
-            tone={n === x.total ? "ok" : "warn"} />;
+          return <Chip tone={n === x.total ? "ok" : "warn"}>
+            {`${n} of ${x.total}`}</Chip>;
         } },
       ]}
       empty={W.empty} />
@@ -74,33 +75,39 @@ function Policy(p: { row: PolicyView | null; sf: Safety }) {
         { id: "acks", label: W.acks, render: () => (
           <>
             <p className={s.note}>{W.ackNote}</p>
-            <ul className={s.rows} aria-label={W.acks}>
-              {r.acks.map((a) => {
-                const key = `ack:${r.id}:${a.employeeId}`;
-                const m = p.sf.marks[key];
-                const done = a.done || m !== undefined;
-                return (
-                  <li key={a.employeeId} className={s.row}>
-                    <Stack main={a.name} sub={a.jobText} />
-                    {done ? (
-                      <Status tone="ok" word={m !== undefined
-                        ? p.sf.byLine("Read and acknowledged", m)
-                        : a.display.status} />
-                    ) : (
-                      <span className={s.undone}>
-                        <Status tone="warn" word={a.newJoiner
-                          ? `${W.notYet} (${W.joinedAfter})` : W.notYet} />
-                        <button type="button"
-                          className={`${b.btn} ${b.secondary}`}
-                          aria-label={`${W.record}: ${a.name}`}
-                          onClick={() => p.sf.mark(key, "read",
-                            fill(W.recordedMsg, { name: a.name }))}>
-                          {W.record}</button>
-                        <SignLink docId={`policy:${r.id}:${a.employeeId}`} />
-                      </span>)}
-                  </li>);
-              })}
-            </ul>
+            <Card pad="none">
+              <ul className={s.rows} aria-label={W.acks}>
+                {r.acks.map((a) => {
+                  const key = `ack:${r.id}:${a.employeeId}`;
+                  const m = p.sf.marks[key];
+                  const done = a.done || m !== undefined;
+                  return (
+                    <li key={a.employeeId} className={s.row}>
+                      <span className={s.who}>
+                        <Avatar id={a.employeeId} name={a.name} size={32} />
+                        <Stack main={a.name} sub={a.jobText} />
+                      </span>
+                      {done ? (
+                        <Chip tone="ok">{m !== undefined
+                          ? p.sf.byLine("Read and acknowledged", m)
+                          : a.display.status}</Chip>
+                      ) : (
+                        <span className={s.undone}>
+                          <Chip tone="warn">{a.newJoiner
+                            ? `${W.notYet} (${W.joinedAfter})` : W.notYet}
+                          </Chip>
+                          <button type="button"
+                            className={`${b.btn} ${b.secondary}`}
+                            aria-label={`${W.record}: ${a.name}`}
+                            onClick={() => p.sf.mark(key, "read",
+                              fill(W.recordedMsg, { name: a.name }))}>
+                            {W.record}</button>
+                          <SignLink docId={`policy:${r.id}:${a.employeeId}`} />
+                        </span>)}
+                    </li>);
+                })}
+              </ul>
+            </Card>
           </>) },
       ]} />
   );

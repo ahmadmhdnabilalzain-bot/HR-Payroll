@@ -621,9 +621,13 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
     }
     case "ask-mark": {
       const m = a.mark;
+      if (m.verdict === "issued") {
+        return make("people.letter-issued", "people", subj(m.askId),
+          `${who} issued a letter to the employee${pay(m.askId)}.`);
+      }
       const verb = { signed: "signed off", returned: "returned",
         declined: "declined", resent: "sent again",
-        withdrawn: "withdrew" }[m.verdict];
+        withdrawn: "withdrew", issued: "issued" }[m.verdict];
       return make(`people.request-${m.verdict}`, "people",
         subj(m.askId), `${who} ${verb} step ${m.order} of a ` +
         `request${pay(m.askId)}${markNote(ask(m.askId)?.wf)}${

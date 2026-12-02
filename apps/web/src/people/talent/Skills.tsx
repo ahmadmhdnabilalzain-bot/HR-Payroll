@@ -3,8 +3,11 @@ import { useGlide } from "../../ui/glide";
 import { useDemo } from "../../demo/state";
 import { PageFoot, PageHead } from "../../ui/templates";
 import tpl from "../../ui/templates/templates.module.css";
+import { Avatar, Card, StatTile } from "../../ui/kit";
+import { ListChecks, TriangleAlert, Users } from "../../ui/kit/icons";
 import type { SkillRow } from "../../demo/data/talent-types";
-import { profileHref, Status } from "../team/common";
+import { profileHref } from "../team/common";
+import { Chip } from "./common";
 import { fill, T } from "./words";
 import s from "./talent.module.css";
 
@@ -28,16 +31,15 @@ export function Skills() {
   return (
     <div className={tpl.page}>
       <PageHead title={W.title} lede={data.talent.skillBasis} meta={(
-        <dl className={s.figures}>
-          {[{ label: W.people, value: rows.length },
-            { label: W.gaps, value: withGap },
-            { label: W.tracked, value: data.talent.skills().length }]
+        <div className={s.figures}>
+          {[{ label: W.people, value: rows.length, icon: Users },
+            { label: W.gaps, value: withGap, icon: TriangleAlert },
+            { label: W.tracked, value: data.talent.skills().length,
+              icon: ListChecks }]
             .map((x) => (
-              <div key={x.label}>
-                <dt>{x.label}</dt>
-                <dd className="tabular">{x.value}</dd>
-              </div>))}
-        </dl>
+              <StatTile key={x.label} label={x.label} icon={x.icon}
+                value={<span className="tabular">{x.value}</span>} />))}
+        </div>
       )} />
       <div className={tpl.tabs} role="tablist" ref={row}>
         {tabs.map((x) => (
@@ -53,20 +55,22 @@ export function Skills() {
             skills={data.talent.skills().map((x) => ({ id: x.id,
               name: x.name }))} />
         ) : (
-          <ul className={s.plain} aria-label={W.bySkill}>
-            {summary.map((x) => (
-              <li key={x.skillId} className={s.line}>
-                <span className={s.main}>
-                  <span>{x.name}</span>
-                  <span className={s.sub}>{x.family}</span>
-                </span>
-                <span className={s.end}>
-                  <span>{x.display.people}</span>
-                  <Status tone={x.withGap > 0 ? "warn" : "ok"}>
-                    {x.display.gaps}</Status>
-                </span>
-              </li>))}
-          </ul>
+          <Card pad="none">
+            <ul className={s.plain} aria-label={W.bySkill}>
+              {summary.map((x) => (
+                <li key={x.skillId} className={s.line}>
+                  <span className={s.main}>
+                    <span>{x.name}</span>
+                    <span className={s.sub}>{x.family}</span>
+                  </span>
+                  <span className={s.end}>
+                    <span>{x.display.people}</span>
+                    <Chip tone={x.withGap > 0 ? "warn" : "ok"}>
+                      {x.display.gaps}</Chip>
+                  </span>
+                </li>))}
+            </ul>
+          </Card>
         )}
       </div>
       <PageFoot />
@@ -83,29 +87,31 @@ function Matrix(p: { rows: SkillRow[];
     words.every((w) => `${r.name} ${r.jobText}`.toLowerCase().includes(w)));
   return (
     <>
-      <div className={s.tools}>
-        <label className={s.search}>
-          <span className="visually-hidden">{W.find}</span>
-          <input type="search" value={q} placeholder={W.find}
-            onChange={(e) => setQ(e.target.value)} />
-        </label>
-        <button type="button" className={s.toggle} aria-pressed={gapsOnly}
-          onClick={() => setGapsOnly(!gapsOnly)}>{W.gapsOnly}</button>
-        <span className={s.count} aria-live="polite">
-          {fill(W.shown, { n: shown.length, total: p.rows.length })}
-        </span>
-      </div>
-      <div className={s.key}>
-        <p className={s.legend}>{W.legend}</p>
-        <ul className={s.keyList} aria-label={W.keyTitle}>
-          <li><Status tone="ok">{W.keyMet}</Status></li>
-          <li><Status tone="warn">{W.keyBelow}</Status></li>
-          <li><span className={s.dash} aria-hidden="true">–</span>
-            {W.notTrackedShort}</li>
-        </ul>
-      </div>
+      <Card pad="md">
+        <div className={s.tools}>
+          <label className={s.search}>
+            <span className="visually-hidden">{W.find}</span>
+            <input type="search" value={q} placeholder={W.find}
+              onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <button type="button" className={s.toggle} aria-pressed={gapsOnly}
+            onClick={() => setGapsOnly(!gapsOnly)}>{W.gapsOnly}</button>
+          <span className={s.count} aria-live="polite">
+            {fill(W.shown, { n: shown.length, total: p.rows.length })}
+          </span>
+        </div>
+        <div className={s.key}>
+          <p className={s.legend}>{W.legend}</p>
+          <ul className={s.keyList} aria-label={W.keyTitle}>
+            <li><Chip tone="ok">{W.keyMet}</Chip></li>
+            <li><Chip tone="warn">{W.keyBelow}</Chip></li>
+            <li><span className={s.dash} aria-hidden="true">–</span>
+              {W.notTrackedShort}</li>
+          </ul>
+        </div>
+      </Card>
       {shown.length === 0 ? <p className={s.note}>{W.empty}</p> : (
-        <>
+        <Card pad="none">
           <div className={`${s.scroll} ${s.wide} ${s.matrix}`} role="region"
             aria-label={W.matrix} tabIndex={0}>
             <table className={s.table}>
@@ -120,9 +126,14 @@ function Matrix(p: { rows: SkillRow[];
                 {shown.map((r) => (
                   <tr key={r.employeeId}>
                     <th scope="row">
-                      <a href={profileHref(r.employeeId)}
-                        className={s.name}>{r.name}</a>
-                      <small>{r.jobText}</small>
+                      <span className={s.who}>
+                        <Avatar id={r.employeeId} name={r.name} size={32} />
+                        <span>
+                          <a href={profileHref(r.employeeId)}
+                            className={s.name}>{r.name}</a>
+                          <small>{r.jobText}</small>
+                        </span>
+                      </span>
                     </th>
                     {p.skills.map((k) => (
                       <td key={k.id}><Cell row={r} skillId={k.id} /></td>))}
@@ -133,25 +144,28 @@ function Matrix(p: { rows: SkillRow[];
           <ul className={s.cards} aria-label={W.matrix}>
             {shown.map((r) => (
               <li key={r.employeeId} className={s.card}>
-                <span className={s.main}>
-                  <a href={profileHref(r.employeeId)}
-                    className={s.name}>{r.name}</a>
-                  <span className={s.sub}>{r.jobText}</span>
+                <span className={s.who}>
+                  <Avatar id={r.employeeId} name={r.name} size={32} />
+                  <span className={s.main}>
+                    <a href={profileHref(r.employeeId)}
+                      className={s.name}>{r.name}</a>
+                    <span className={s.sub}>{r.jobText}</span>
+                  </span>
                 </span>
                 <ul>
                   {r.skills.map((k) => (
                     <li key={k.skillId}>
                       <span>{k.name}</span>
-                      <Status tone={k.gap > 0 ? "warn" : "ok"}>
+                      <Chip tone={k.gap > 0 ? "warn" : "ok"}>
                         {fill(W.of, { held: k.held, need: k.required })}
                         <span className="visually-hidden">{" "}
                           {k.gap > 0 ? W.below : W.met}</span>
-                      </Status>
+                      </Chip>
                     </li>))}
                 </ul>
               </li>))}
           </ul>
-        </>
+        </Card>
       )}
     </>
   );
@@ -168,10 +182,10 @@ function Cell(p: { row: SkillRow; skillId: string }) {
     );
   }
   return (
-    <Status tone={k.gap > 0 ? "warn" : "ok"}>
+    <Chip tone={k.gap > 0 ? "warn" : "ok"}>
       {fill(W.of, { held: k.held, need: k.required })}
       <span className="visually-hidden">{" "}
         {k.gap > 0 ? W.below : W.met}</span>
-    </Status>
+    </Chip>
   );
 }

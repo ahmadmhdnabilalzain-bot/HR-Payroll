@@ -1,8 +1,14 @@
+/* The trend as a chart card: title row, chart, legend. */
 .trend {
   display: grid;
   align-content: start;
   gap: var(--space-2);
   min-inline-size: 0;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--elev-1);
 }
 
 .head {

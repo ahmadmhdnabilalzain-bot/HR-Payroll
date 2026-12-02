@@ -17,8 +17,14 @@ import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct, seesPerson } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, NotAvailable, Section, Strip }
+import { Basis, Btn, Chip, Guard, ipHref, NotAvailable }
   from "../parts";
+import { Card } from "../../../ui/kit";
+import { Block, Figures } from "../Blocks";
+import k from "../blocks.module.css";
+import {
+  FileText, HandCoins, Receipt, ShieldCheck,
+} from "../../../ui/kit/icons";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -62,20 +68,21 @@ function List() {
         lede={t("swIntelPay.recLede")}
         actions={<DownloadDoc filename="recurring-charges"
           doc={() => recDoc(t, open, ip.c, persons)} />} />
-      <Strip items={[
-        { label: t("swIntelPay.recOpenFindings"), value: String(open.length) },
-        { label: t("swIntelPay.recAtStake"), value: <Money value={total}
-          size="lg" /> },
-        { label: t("swIntelPay.recLinesLooked"),
+      <Figures items={[
+        { icon: Receipt, label: t("swIntelPay.recOpenFindings"),
+          value: String(open.length) },
+        { icon: HandCoins, label: t("swIntelPay.recAtStake"),
+          value: <Money value={total} size="lg" /> },
+        { icon: FileText, label: t("swIntelPay.recLinesLooked"),
           value: String(recurringLines(ip.c)
           .length) },
-        { label: t("swIntelPay.recDismissed"),
+        { icon: ShieldCheck, label: t("swIntelPay.recDismissed"),
           value: String(dismissed.size) }]} />
       {persons ? null : <p className={s.muted}>
         {t("swIntelPay.recFinanceSeat")}</p>}
-      <ul className={s.cards}>
+      <ul className={k.cardList}>
         {shown.map((f) => (
-          <li key={f.id} className={s.card}>
+          <Card variant="flat" as="li" key={f.id} pad="md">
             <div className={s.cardHead}>
               <h2 className={s.cardTitle}><a href={ipHref("finding", f.id)}>
                 {f.title}</a></h2>
@@ -87,7 +94,7 @@ function List() {
             </div>
             <p className={s.muted}>{f.why} <Money value={f.monthly}
               size="sm" /> {t("swIntelPay.recAMonth")}</p>
-          </li>))}
+          </Card>))}
       </ul>
       {shown.length === 0 ? <Empty compact title={t("swW2E.recNoOpenTitle")}
         why={t("swW2E.recNoOpenWhy")} /> : null}
@@ -139,12 +146,12 @@ function Item(p: { id: string }) {
           href: ipHref("recurring") }}
         badge={dismissed.has(f.id)
           ? <Chip>{t("swIntelPay.recDismissed")}</Chip> : null} />
-      <Strip items={[{ label: t("swIntelPay.recAtStake"), value: <Money
+      <Figures items={[{ label: t("swIntelPay.recAtStake"), value: <Money
         value={f.monthly} size="lg" /> },
       { label: t("swIntelPay.recKind"), value: FINDING_WORD[f.kind] },
       { label: t("swIntelPay.recSupplier"), value: f.supplier }]} />
-      <Section id="ip-find-ev" title={t("swIntelPay.recLines")}>
-        <div className={s.tableWrap}>
+      <Block id="ip-find-ev" title={t("swIntelPay.recLines")}>
+        <div className={k.scroll}>
           <table className={s.table}>
             <caption className="visually-hidden">
               {t("swIntelPay.recEvidence")}</caption>
@@ -161,14 +168,14 @@ function Item(p: { id: string }) {
             </tbody>
           </table>
         </div>
-      </Section>
-      <Section id="ip-find-steps" title={t("swIntelPay.recNextSteps")}
+      </Block>
+      <Block id="ip-find-steps" title={t("swIntelPay.recNextSteps")}
         lede={t("swIntelPay.recNextStepsLede")}>
-        <ul className={s.cards}>
+        <ul className={k.cardList}>
           {f.steps.map((st) => {
             const done = made.find((e) => e.step === st.id);
             return (
-              <li key={st.id} className={s.card}>
+              <Card variant="flat" as="li" key={st.id} pad="md">
                 <div className={s.cardHead}>
                   <h3 className={s.cardTitle}>{st.label}</h3>
                   {done === undefined ? null
@@ -182,11 +189,11 @@ function Item(p: { id: string }) {
                     : <Btn label={t("swIntelPay.recTakeTaskBack")}
                       disabled={!act} onClick={() => ip.undo(done.seq)} />}
                 </div>
-              </li>);
+              </Card>);
           })}
         </ul>
-      </Section>
-      <Section id="ip-find-dis" title={t("swIntelPay.recNotProblem")}>
+      </Block>
+      <Block id="ip-find-dis" title={t("swIntelPay.recNotProblem")}>
         {dis === undefined ? (
           <div className={s.form}>
             <div className={s.field}><label htmlFor="ip-dis-why">
@@ -204,7 +211,7 @@ function Item(p: { id: string }) {
             {act ? <Btn label={t("swIntelPay.undo")}
               onClick={() => ip.undo(dis.seq)} /> : null}
           </div>)}
-      </Section>
+      </Block>
     </section>
   );
 }

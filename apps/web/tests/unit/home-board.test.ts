@@ -99,10 +99,14 @@ describe("home priority board", () => {
     expect(tile(gm, "payrun").facts[0]).toBe("2 stop pay, 6 to check");
   });
 
+  // Updated (walkfix-4): the manager's decisions are split by type, so
+  // overtime is its own card, and the key results to check in are a
+  // Watch card (not a decision). Nothing else on the board changed.
   it("manager-sees-their-team-their-requests-and-reviews", () => {
     const m = managerBoard(d, as("manager"));
-    expect(m.map((t) => t.id).sort()).toEqual(["my-requests", "my-reviews",
-      "my-team", "recognition"]);
+    expect(m.map((t) => t.id).sort()).toEqual(["my-checkins",
+      "my-overtime", "my-purchase", "my-requests", "my-reviews", "my-team",
+      "recognition"]);
   });
 
   it("chips-are-the-needs-action-tiles", () => {

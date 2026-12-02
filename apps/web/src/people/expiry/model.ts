@@ -263,7 +263,7 @@ export function waitingOnHr(d: DemoData, s: DemoState): WaitingRow[] {
     ...ticketRows(d, s).filter(ticketNeedsHr).map((t) =>
       x.waitingRow("help-desk", t.id, t.subject, t.employeeId,
         t.raisedOn)),
-    ...letterRows(d, s).filter((l) => l.status === "pending").map((l) =>
+    ...letterRows(d, s).filter((l) => l.status === "for-signature").map((l) =>
       x.waitingRow("letter-request", l.id, LETTER_KIND[l.kind],
         l.employeeId, l.requestedOn)),
   ]);

@@ -7,6 +7,7 @@ import { checkClash } from "./clash";
 import { clashRulesOf, addDaysIso } from "./source";
 import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty } from "../../ui/templates";
 import { SampleEmpty } from "../../ux/flow/SampleEmpty";
 import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
@@ -63,8 +64,8 @@ function Mine() {
     said: string): void => act.log({ kind: "skill-set", employeeId: me,
     skillId: key, level, name }, said);
   return (
-    <section className={s.section} aria-labelledby="sk-mine">
-      <h2 className={s.h2} id="sk-mine">{t("swIntelOps.skYours")}</h2>
+    <Card as="section" labelledBy="sk-mine">
+      <SectionHeader level={2} id="sk-mine" title={t("swIntelOps.skYours")} />
       <label className={s.check}>
         <input type="checkbox" checked={on} disabled={!can}
           onChange={(e) => act.log({ kind: "skill-opt", employeeId: me,
@@ -74,7 +75,7 @@ function Mine() {
       </label>
       <ul className={s.list} aria-label={t("swIntelOps.skYours")}>
         {rows.map((r) => (
-          <li key={r.key} className={s.card}>
+          <Card as="li" variant="flat" pad="md" key={r.key}>
             <div className={s.cardHead}>
               <strong>{r.name}</strong>
               <Pill>{t(STATE_WORD[r.state])}</Pill>
@@ -103,7 +104,7 @@ function Mine() {
                     t("swIntelOps.skRemoved"))}>
                   {t("swIntelOps.cmnRemove")}</button>
               </div>)}
-          </li>))}
+          </Card>))}
         {rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.skNone")}</li>)}
       </ul>
@@ -124,7 +125,7 @@ function Mine() {
           <h3 className={s.groupTitle}>{t("swIntelOps.skAsks")}</h3>
           <ul className={s.list}>
             {asks.map((g) => (
-              <li key={g.id} className={s.card}>
+              <Card as="li" variant="flat" pad="md" key={g.id}>
                 <strong>{g.title}</strong>
                 <p className={s.meta}>{t("swIntelOps.skAskRow",
                   { name: c.name(g.postedBy), days: String(g.days),
@@ -140,10 +141,10 @@ function Mine() {
                       t("swIntelOps.skAnswerSent"))}>
                     {t("swIntelOps.skNotNow")}</button>
                 </div>
-              </li>))}
+              </Card>))}
           </ul>
         </>)}
-    </section>
+    </Card>
   );
 }
 
@@ -158,8 +159,8 @@ function Team() {
     got: sharedSkills(c, p.id).find((x) => x.key === find) }));
   return (
     <>
-      <section className={s.section} aria-labelledby="sk-find">
-        <h2 className={s.h2} id="sk-find">{t("swIntelOps.skWho")}</h2>
+      <Card as="section" labelledBy="sk-find">
+        <SectionHeader level={2} id="sk-find" title={t("swIntelOps.skWho")} />
         <label className={s.field}><span>{t("swIntelOps.skSkill")}</span>
           <select className={s.input} value={find}
             onChange={(e) => setFind(e.target.value)}>
@@ -168,18 +169,18 @@ function Team() {
           </select></label>
         <ul className={s.list} aria-label={t("swIntelOps.skHoldersAria")}>
           {holders.filter((h) => h.got !== undefined).map((h) => (
-            <li key={h.p.id} className={s.card}>
+            <Card as="li" variant="flat" pad="md" key={h.p.id}>
               <strong>{h.p.name.en}</strong>
               <p className={s.meta}>{t("swIntelOps.skHolderLine",
                 { level: h.got?.level ?? "" })}</p>
-            </li>))}
+            </Card>))}
           {holders.every((h) => h.got === undefined) && (
             <li><Empty compact title={t("swW2B.skNoHoldersTitle")}
               why={t("swW2B.skNoHoldersWhy", {
                 a: String(holders.filter((h) => !h.opted).length),
                 b: String(holders.length) })} /></li>)}
         </ul>
-      </section>
+      </Card>
       <Gigs />
     </>
   );
@@ -207,8 +208,8 @@ function Gigs() {
     setTitle(""); setNeed([]); setFrom(""); setTo("");
   };
   return (
-    <section className={s.section} aria-labelledby="sk-gigs">
-      <h2 className={s.h2} id="sk-gigs">{t("swIntelOps.skGigs")}</h2>
+    <Card as="section" labelledBy="sk-gigs">
+      <SectionHeader level={2} id="sk-gigs" title={t("swIntelOps.skGigs")} />
       <p className={s.muted}>{t("swIntelOps.skGigsNote")}</p>
       {can && (
         <div className={s.form}>
@@ -250,7 +251,7 @@ function Gigs() {
         {gigs.length === 0 && <li><SampleEmpty kind="gigs" compact
           title={t("swW2B.skNoGigsTitle")} /></li>}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -263,7 +264,7 @@ function GigCard(p: { g: Gig; can: boolean }) {
   const word = (k: string): string => names.find((x) => x.id === k)?.name ??
     k;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{p.g.title}</h3>
         <Pill>{t("swIntelOps.skGigPill", { from: p.g.from, to: p.g.to,
@@ -293,6 +294,6 @@ function GigCard(p: { g: Gig; can: boolean }) {
         {cands.length === 0 && (
           <li><Empty compact title={t("swW2B.skNoFitTitle")} /></li>)}
       </ul>
-    </li>
+    </Card>
   );
 }

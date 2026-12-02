@@ -1,0 +1,147 @@
+/* My shifts (Visual v2): a 12-column grid of cards, 24 px gutters. */
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.half {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .half {
+    grid-column: span 6;
+  }
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.rows > li:first-child {
+  border-block-start: 0;
+}
+
+.rowHead {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  font-size: 15px;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-accent-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.why {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.field select,
+.field input {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  font-size: 15px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: 15px;
+}
+
+.check input {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.empty {
+  margin: 0;
+  padding-block: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

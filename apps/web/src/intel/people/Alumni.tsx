@@ -3,6 +3,7 @@ import { boomerangs, isListed, type OpenRole } from "./data";
 import b from "../../ui/button.module.css";
 import { Empty, PageHead } from "../../ui/templates";
 import { canAlumni } from "./access";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { css as s, dayText, NotAvailable, Notice, Strip } from "./parts";
 import { useIntel } from "./useIntel";
 
@@ -40,22 +41,25 @@ export function AlumniPage() {
         [t("swIntelPeople.alumniStatWithdrawn"),
           i.is.alumni.length - listed.length],
         [t("swIntelPeople.alumniStatMatches"), hits.length]]} />
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.alumniMatchesHead")}</h2>
+      <Card as="section" labelledBy="al-matches">
+        <SectionHeader level={2} id="al-matches"
+          title={t("swIntelPeople.alumniMatchesHead")} />
         {hits.length === 0 ? <Empty compact
           title={t("swW2A.alumniEmptyTitle")}
           why={t("swW2A.alumniEmptyWhy")} /> : (
           <ul className={s.list}>
             {hits.map((h) => (
               <li key={`${h.alumnusId}-${h.roleId}`} className={s.item}>
+                <Avatar id={h.alumnusId} name={name(h.alumnusId)} size={32} />
                 <strong>{name(h.alumnusId)}</strong>
                 <span>{roles.find((r) => r.id === h.roleId)?.jobText}</span>
                 <span className={s.muted}>{h.reason}</span>
               </li>))}
           </ul>)}
-      </div>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelPeople.alumniListHead")}</h2>
+      </Card>
+      <Card as="section" labelledBy="al-list">
+        <SectionHeader level={2} id="al-list"
+          title={t("swIntelPeople.alumniListHead")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -71,7 +75,9 @@ export function AlumniPage() {
             <tbody>
               {listed.map((a) => (
                 <tr key={a.id}>
-                  <td>{a.name}</td><td>{a.lastJobText}</td>
+                  <td><Avatar id={a.id} name={a.name} size={32} />
+                    {a.name}</td>
+                  <td>{a.lastJobText}</td>
                   <td>{dayText(a.leftOn)}</td>
                   <td>{t("swIntelPeople.alumniGiven", { date:
                     a.consent === null ? "" : dayText(a.consent.on) })}</td>
@@ -91,7 +97,7 @@ export function AlumniPage() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
       <Notice title={t("swIntelPeople.alumniNoScrapeTitle")}>
         {t("swIntelPeople.alumniNoScrapeBody")}</Notice>
     </section>

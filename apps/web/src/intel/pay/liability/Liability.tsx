@@ -9,8 +9,12 @@ import { useMaskText } from "../../../ui/mask";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign, seesPerson } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
+import { Basis, Btn, Chip, Guard, ipHref, useDay }
   from "../parts";
+import { Card } from "../../../ui/kit";
+import { Block, Figures } from "../Blocks";
+import k from "../blocks.module.css";
+import { CalendarDays, Landmark, Users, Wallet } from "../../../ui/kit/icons";
 import { METHOD_WORD } from "../settings";
 import { ofKind, useIp } from "../store";
 import { liabilityDoc } from "./doc";
@@ -53,15 +57,15 @@ function Body() {
         actions={<DownloadDoc filename="liability-ticker"
           doc={() => liabilityDoc(view, method, ip.name, persons)} />} />
       <MethodBox />
-      <Strip items={[
-        { label: t("swIntelPay.liabTotalOwed"), value: <Money value={d.total}
-          size="lg" /> },
-        { label: t("swIntelPay.liabEos"), value: <Money value={d.gratuityTotal}
-          size="lg" /> },
-        { label: t("swIntelPay.liabUnusedLeave"), value: <Money
-          value={d.leaveTotal}
-          size="lg" /> },
-        { label: t("swIntelPay.liabPeople"), value: String(d.rows.length) }]} />
+      <Figures items={[
+        { icon: Wallet, label: t("swIntelPay.liabTotalOwed"),
+          value: <Money value={d.total} size="lg" /> },
+        { icon: Landmark, label: t("swIntelPay.liabEos"),
+          value: <Money value={d.gratuityTotal} size="lg" /> },
+        { icon: CalendarDays, label: t("swIntelPay.liabUnusedLeave"),
+          value: <Money value={d.leaveTotal} size="lg" /> },
+        { icon: Users, label: t("swIntelPay.liabPeople"),
+          value: String(d.rows.length) }]} />
       <p className={s.row}>
         <Chip title={t("swIntelPay.liabRulePack")}>
           {t("swIntelPay.liabEosSource", { status: view.gratuityStatus })}
@@ -79,25 +83,25 @@ function Body() {
           value={d.entitlementTotal} size="sm" />{t(
             "swIntelPay.liabAudDiff")} <Money
           value={d.actuarial.difference} size="sm" />.</Basis>)}
-      <Section id="ip-tick" title={t("swIntelPay.liabTickTitle")}
+      <Block id="ip-tick" title={t("swIntelPay.liabTickTitle")}
         lede={t(tick === null ? "swIntelPay.liabTickLedeShort"
           : "swIntelPay.liabTickLede", { date: day(today) })}>
         <Ticks />
-      </Section>
+      </Block>
       <Forecast view={view} />
       <Leavers view={view} />
       <Earmark view={view} />
       {persons ? <People view={view} /> : (
         <p className={s.muted}>{t("swIntelPay.liabFinanceSeat")}</p>)}
-      <Section id="ip-src" title={t("swIntelPay.liabRestOn")}>
-        <ul className={s.list}>
+      <Block id="ip-src" title={t("swIntelPay.liabRestOn")}>
+        <ul className={k.rows}>
           {view.sources.map((x) => (
-            <li key={x.key} className={s.item}><span>{x.note}</span>
+            <li key={x.key} className={k.rowItem}><span>{x.note}</span>
               <Chip>{x.status}</Chip></li>))}
         </ul>
         <p className={s.muted}>{t("swIntelPay.liabAssumptions", {
           text: view.assumptions.join(" ") })}</p>
-      </Section>
+      </Block>
     </section>
   );
 
@@ -141,7 +145,7 @@ function MethodBox() {
   const cur = settings.accrualMethod;
   const parsed = /^\d+(\.\d{1,2})?$/.test(fig.trim());
   return (
-    <section className={s.card} aria-labelledby="ip-method">
+    <Card variant="flat" as="section" labelledBy="ip-method">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle} id="ip-method">
           {t("swIntelPay.liabAccrual")}</h2>
@@ -184,7 +188,7 @@ function MethodBox() {
         <Btn label={t("swIntelPay.liabOpenSettings")}
           href={ipHref("settings")} />
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -193,10 +197,10 @@ function Forecast(p: { view: ReturnType<typeof buildTicker> }) {
   const { t } = useLocale();
   const { view } = p;
   return (
-    <Section id="ip-fc" title={t("swIntelPay.liabForecastTitle")}
+    <Block id="ip-fc" title={t("swIntelPay.liabForecastTitle")}
       lede={t("swIntelPay.liabForecastLede")}>
       {view.blocked !== null ? <p className={s.note}>{view.blocked}</p> : (
-        <div className={s.tableWrap}>
+        <div className={k.scroll}>
           <table className={s.table}>
             <caption className="visually-hidden">
               {t("swIntelPay.liabByMonth")}</caption>
@@ -225,13 +229,13 @@ function Forecast(p: { view: ReturnType<typeof buildTicker> }) {
           </table>
         </div>)}
       <h3 className={s.cardTitle}>{t("swIntelPay.liabDated")}</h3>
-      <ul className={s.list}>
+      <ul className={k.rows}>
         {view.events.slice(0, 14).map((e) => (
-          <li key={`${e.date}${e.employeeId}${e.kind}`} className={s.item}>
+          <li key={`${e.date}${e.employeeId}${e.kind}`} className={k.rowItem}>
             <span>{e.text}</span><span className={s.muted}>{day(e.date)}
             </span></li>))}
       </ul>
-    </Section>
+    </Block>
   );
 }
 
@@ -247,11 +251,11 @@ function Leavers(p: { view: ReturnType<typeof buildTicker> }) {
     on > ip.today && why.trim() !== "";
   const mine = ofKind(ip.log, "leaver");
   return (
-    <Section id="ip-leavers" title={t("swIntelPay.liabLeavers")}
+    <Block id="ip-leavers" title={t("swIntelPay.liabLeavers")}
       lede={t("swIntelPay.liabLeaversLede")}>
-      <ul className={s.list}>
+      <ul className={k.rows}>
         {p.view.leavers.map((l) => (
-          <li key={`${l.employeeId}${l.lastDay}`} className={s.item}>
+          <li key={`${l.employeeId}${l.lastDay}`} className={k.rowItem}>
             <span>{ip.name(l.employeeId)}: {l.reason}</span>
             <span className={s.muted}>
               {t("swIntelPay.liabLastDay", { date: day(l.lastDay) })}
@@ -289,7 +293,7 @@ function Leavers(p: { view: ReturnType<typeof buildTicker> }) {
               setWho(""); setOn(""); setWhy("");
             }} />
         </div>) : null}
-    </Section>
+    </Block>
   );
 }
 
@@ -303,7 +307,7 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
   const dec = ofKind(log, "earmark-decision");
   const can = settings.earmarkProposals && p.view.blocked === null;
   return (
-    <Section id="ip-earmark" title={t("swIntelPay.liabEarmarkTitle")}
+    <Block id="ip-earmark" title={t("swIntelPay.liabEarmarkTitle")}
       lede={t("swIntelPay.liabEarmarkLede")}>
       {!settings.earmarkProposals ? (
         <p className={s.note}>{t("swIntelPay.liabEarmarkOff")}
@@ -312,14 +316,14 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
           {" "}{t("swIntelPay.liabEarmarkRest")}</p>) : null}
       {p.view.blocked !== null ? <p className={s.muted}>
         {t("swIntelPay.liabBlocked")}</p> : null}
-      <ul className={s.list}>
+      <ul className={k.rows}>
         {marks.map((m) => {
           const d = dec.find((x) => x.earmarkSeq === m.seq);
           const word = d === undefined ? t("swIntelPay.liabWaitingSign")
             : d.verdict === "signed" ? t("swIntelPay.liabSignedWaiting")
               : t("swIntelPay.liabDeclined");
           return (
-            <li key={m.seq} className={s.item}>
+            <li key={m.seq} className={k.rowItem}>
               <span>{mask(t("swIntelPay.liabProposal", {
                 amount: formatAed(m.amount), date: day(m.asOf) }))
               }: {word}</span>
@@ -352,7 +356,7 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
               amount: p.view.day.total, asOf: ip.today },
             "Earmark proposed. It needs the General manager's sign-off")} />
         </div>) : null}
-    </Section>
+    </Block>
   );
 }
 
@@ -360,9 +364,9 @@ function People(p: { view: ReturnType<typeof buildTicker> }) {
   const { name } = useIp();
   const { t } = useLocale();
   return (
-    <Section id="ip-people" title={t("swIntelPay.liabByPerson")}
+    <Block id="ip-people" title={t("swIntelPay.liabByPerson")}
       lede={t("swIntelPay.liabByPersonLede")}>
-      <div className={s.tableWrap}>
+      <div className={k.scroll}>
         <table className={s.table}>
           <caption className="visually-hidden">
             {t("swIntelPay.liabByPersonCap")}</caption>
@@ -394,6 +398,6 @@ function People(p: { view: ReturnType<typeof buildTicker> }) {
           </tbody>
         </table>
       </div>
-    </Section>
+    </Block>
   );
 }

@@ -1,0 +1,230 @@
+/*
+ * Inbox pages and the Home inbox cards (Visual v2). The card and its
+ * title come from the kit; these rules set the list-card rows inside.
+ * Colours and sizes are tokens only; sides are logical.
+ */
+
+/* Gap between a card's title row and its list or message. */
+.list {
+  display: grid;
+  margin-block-start: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A list-card row: at least 44 px tall, a hairline below. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.list > .row:last-child {
+  border-block-end: 0;
+}
+
+/* A row whose title link covers the whole row (::after). */
+.rowLink {
+  position: relative;
+}
+
+.stretched::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.stretched:focus-visible {
+  outline: none;
+}
+
+.rowLink:has(.stretched:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-control);
+}
+
+/* Actions and the status word sit above the covering link. */
+.over {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .rowLink:hover {
+    background-color: var(--color-surface-2);
+  }
+}
+
+.main {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.what {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  a.what:hover {
+    text-decoration: underline;
+  }
+}
+
+a.what:active {
+  text-decoration: underline;
+}
+
+.row[data-done="true"] .what {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-faint);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.body {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The status word as a link to its list: a 44 px target. */
+.statusLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A row action is a full touch target. */
+.act {
+  min-block-size: 44px;
+}
+
+/* "All tasks" and "All notices": a 44 px link in the title row. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    text-decoration: none;
+  }
+}
+
+/* A message in full (a notice's page). */
+.bodyText {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* Notifications: a dot for unread, then the words. */
+.notes {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.note:last-child {
+  border-block-end: 0;
+}
+
+.note::before {
+  grid-row: 1;
+  align-self: center;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: transparent;
+  content: "";
+}
+
+.note[data-unread="true"]::before {
+  background: var(--color-accent);
+}
+
+.note > * {
+  grid-column: 2;
+}
+
+.noteTitle {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+}
+
+a.noteTitle {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: -12px;
+}
+
+@media (hover: hover) {
+  a.noteTitle:hover {
+    text-decoration: underline;
+  }
+}
+
+a.noteTitle:active {
+  text-decoration: underline;
+}
+
+.sheetFoot {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-start: var(--space-4);
+}

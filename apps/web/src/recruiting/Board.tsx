@@ -3,7 +3,9 @@ import type { CandidateStage } from "../demo/data/moves-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import { Avatar } from "../ui/Avatar";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead, Sheet } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candScore, FORWARD, STAGE_KEY, stageAge } from "./cand";
@@ -16,6 +18,7 @@ import { reqByKey } from "./reqs";
 import { scoreText } from "./score";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
+import m from "./Board.module.css";
 
 const COLS: CandidateStage[] = ["applied", "screening", "interview",
   "offer", "hired"];
@@ -88,44 +91,50 @@ export function Board(p: { reqKey?: string | undefined }) {
       {byScore && (
         <p className={s.note}>{t("swRecruiting.boardScoreNote")}</p>
       )}
-      <div className={s.board}>
+      <div className={m.board}>
         {stageKey !== null ? <StageColumns reqKey={stageKey}
           cands={all} /> : COLS.map((stage) => {
           const rule = data.recruiting.stageRules.find((r) =>
             r.stage === stage)!;
           const here = order(all.filter((c) => c.stageNow === stage));
+          const id = `board-col-${stage}`;
           return (
-            <div key={stage} className={s.col} data-over={over === stage}
+            <div key={stage} className={m.col} data-over={over === stage}
               role="group" aria-label={`${rule.label}, ${here.length}`}
               onDragOver={(e) => { if (hr) { e.preventDefault();
                 setOver(stage); } }} onDragLeave={() => setOver(null)}
               onDrop={(e) => drop(stage, e.dataTransfer.getData(
                 "text/plain"))}>
-              <div className={s.colHead}><span>{rule.label}</span>
-                <span>{here.length}</span></div>
-              <span className={s.colMeta}>{rule.ownerText}{rule.days > 0
-                ? t("swRecruiting.boardTarget", { days: rule.days })
-                : ""}</span>
-              {here.map((c) => (
-                <Card key={c.id} c={c} byScore={byScore} sees={sees}
-                  hr={hr} onMove={move} />))}
-              {here.length === 0 && <span className={s.quiet}>{t(
-                "swRecruiting.boardNobody")}</span>}
+              <Card as="section" labelledBy={id} pad="sm" variant="flat">
+                <SectionHeader id={id} level={2} title={rule.label}
+                  count={here.length} />
+                <span className={m.colMeta}>{rule.ownerText}{rule.days > 0
+                  ? t("swRecruiting.boardTarget", { days: rule.days })
+                  : ""}</span>
+                {here.map((c) => (
+                  <Item key={c.id} c={c} byScore={byScore} sees={sees}
+                    hr={hr} onMove={move} />))}
+                {here.length === 0 && <span className={s.quiet}>{t(
+                  "swRecruiting.boardNobody")}</span>}
+              </Card>
             </div>
           );
         })}
       </div>
       {closed.length > 0 && (
-        <div className={s.group}>
-          <h2 className={s.h3}>{t("swRecruiting.boardClosed",
-            { n: closed.length })}</h2>
-          <ul className={s.chain}>
+        <Card as="section" labelledBy="board-closed" pad="md">
+          <SectionHeader level={2} id="board-closed" title={t(
+            "swRecruiting.boardClosed", { n: closed.length })} />
+          <ul className={m.rows}>
             {closed.map((c) => (
-              <li key={c.id}><a href={itemHref("rec-candidate", c.id)}>
-                {c.name}</a><span className={s.quiet}>{t(STAGE_KEY[
-                c.stageNow])}</span></li>))}
+              <li key={c.id} className={m.row}>
+                <Avatar id={c.id} name={c.name} size={32} />
+                <a href={itemHref("rec-candidate", c.id)}>{c.name}</a>
+                <StatusChip tone="neutral" quiet>{t(STAGE_KEY[
+                  c.stageNow])}</StatusChip>
+              </li>))}
           </ul>
-        </div>
+        </Card>
       )}
       <Sheet open={adding} title={t("swRecruiting.boardAdd")}
         onClose={() => setAdding(false)}>
@@ -136,7 +145,7 @@ export function Board(p: { reqKey?: string | undefined }) {
   );
 }
 
-function Card(p: { c: CandView; byScore: boolean; sees: boolean;
+function Item(p: { c: CandView; byScore: boolean; sees: boolean;
   hr: boolean; onMove(c: CandView, to: CandidateStage): void }) {
   const { data, state } = useDemo();
   const { t } = useLocale();
@@ -146,16 +155,20 @@ function Card(p: { c: CandView; byScore: boolean; sees: boolean;
   const score = p.sees ? candScore(data, state, c) : null;
   const req = reqByKey(data, state, c.requisitionId);
   return (
-    <div className={s.card} draggable={p.hr && next !== undefined}
+    <div className={m.item} draggable={p.hr && next !== undefined}
       onDragStart={(e) => e.dataTransfer.setData("text/plain", c.id)}>
-      <a className={s.cardName} href={itemHref("rec-candidate", c.id)}>
+      <Avatar id={c.id} name={c.name} size={32} />
+      <div className={m.body}>
+      <a className={m.name} href={itemHref("rec-candidate", c.id)}>
         {c.name}</a>
       <span className={s.quiet}>{req?.title ?? ""}{c.source === "Referral"
         ? t("swRecruiting.boardReferral") : ""}</span>
-      {c.stageNow !== "hired" && (
-        <span className={age.late ? s.late : s.quiet}>{t(age.late
-          ? "swRecruiting.boardInStageLate" : "swRecruiting.boardInStage",
-        { count: age.days })}</span>)}
+      {c.stageNow !== "hired" && (age.late ? (
+        <StatusChip tone="critical" quiet>{t(
+          "swRecruiting.boardInStageLate", { count: age.days })}
+        </StatusChip>) : (
+        <span className={s.quiet}>{t("swRecruiting.boardInStage",
+          { count: age.days })}</span>))}
       {score !== null && (p.byScore || score.score !== null) && (
         <span className={s.quiet}>{t("swRecruiting.boardScore", {
           score: scoreText(score), count: score.cards })}</span>)}
@@ -173,6 +186,7 @@ function Card(p: { c: CandView; byScore: boolean; sees: boolean;
               "swRecruiting.boardOfferOrDecide")}</a>)}
         </div>
       )}
+      </div>
     </div>
   );
 }

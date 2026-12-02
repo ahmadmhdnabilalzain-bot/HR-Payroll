@@ -28,6 +28,8 @@ import "./motion.module.css";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
 import { ScheduleLink } from "../../schedule/ScheduleLink";
+import { Card, StatTile } from "../kit";
+import { BarChart3 } from "../kit/icons";
 
 export type { Cell } from "../../lib/csv";
 
@@ -120,6 +122,13 @@ export function ReportPage(p: {
    * anywhere else on the row opens it too (its figures keep their own
    * working). */
   rowHref?: ((row: number) => string | undefined) | undefined;
+  /**
+   * Visual v2 (Reports): the figure becomes a StatTile, the chart and
+   * the table each sit in a Card, the table scrolls inside its card
+   * under a sticky header, and the note and sources line are the card
+   * footer. Off (the default), the page is drawn as before.
+   */
+  framed?: boolean | undefined;
 }) {
   const { t, lang } = useLocale();
   const { state } = useDemo();
@@ -146,7 +155,9 @@ export function ReportPage(p: {
   // Rows in view rise in once; sections below the fold rise in as
   // they scroll into view (listEnter.ts).
   const page = useRef<HTMLElement>(null);
-  useEntrance(page, ":scope > table > tbody > tr", { scope: "report" });
+  const framed = p.framed === true;
+  useEntrance(page, framed ? "table > tbody > tr" :
+    ":scope > table > tbody > tr", { scope: "report" });
   useReveal(page, ":scope > :not(header), [data-reveal-part]");
   const fig = useRef<HTMLDivElement>(null);
   const swap = p.figure?.swap;
@@ -188,53 +199,10 @@ export function ReportPage(p: {
       }
     });
   }, [swap]);
-  return (
-    <article className={`${s.page} ${s.report}`} ref={page}
-      aria-labelledby={p.id ?? "report-title"} data-record-head="">
-      <PageHead id={p.id ?? "report-title"} title={p.title}
-        lede={p.period} meta={p.meta} crumbs={p.crumbs}
-        state={p.state ?? { word: t("tpl.stateReady") }} actions={(
-          <>{p.actions}
-            <ScheduleLink />
-            <span className={s.reportActs}>
-              <DownloadPdf doc={pdfDoc} menu={false}
-                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
-              <PrintPdf doc={pdfDoc}
-                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => void shareReport(p.title).then((r) => {
-                  if (r === "copied") toast.show(t("tpl.linkCopied"));
-                  else if (r === "none") {
-                    toast.show(t("tpl.shareFailed", { url: location.href }));
-                  }
-                })}>{t(sheetShare() ? "tpl.share" : "tpl.copyLink")}</button>
-            </span>
-            <DownloadData filename={p.csvName} blocked={hidden}
-              source={() => [reportSheet({ title: p.title,
-                period: p.period, columns: p.columns.map((c) => c.label),
-                rows: p.rows.map(text),
-                total: p.total === undefined ? undefined
-                  : text(p.total),
-                money: moneyCols })]} /></>
-        )} />
-      {p.figure !== undefined && (
-        <div className={s.figure} ref={fig}>
-          <span>{p.figure.label}</span>
-          <strong>
-            {p.figure.explanation === undefined ? p.figure.value : (
-              <Explainable explanation={p.figure.explanation}>
-                {p.figure.value}
-              </Explainable>)}
-          </strong>
-        </div>
-      )}
-      {p.chart}
-      {p.rows.length === 0 && p.empty !== undefined ? (
-        <Empty compact title={p.empty.title}
-          {...(p.empty.why === undefined ? {} : { why: p.empty.why })} />
-      ) : (
-      <div className={s.tableScroll} role="region" tabIndex={0}
-        aria-label={p.title}>
+  const tableEl = (
+    <div className={framed ? `${s.tableScroll} ${s.framedScroll}`
+      : s.tableScroll} role="region" tabIndex={0}
+      aria-label={p.title}>
       <table className={s.table}>
         <thead>
           <tr>{p.columns.map((c) => (
@@ -282,11 +250,84 @@ export function ReportPage(p: {
           </tfoot>
         )}
       </table>
-      </div>
+    </div>
+  );
+
+  return (
+    <article className={`${s.page} ${s.report}`} ref={page}
+      aria-labelledby={p.id ?? "report-title"} data-record-head="">
+      <PageHead id={p.id ?? "report-title"} title={p.title}
+        lede={p.period} meta={p.meta} crumbs={p.crumbs}
+        state={p.state ?? { word: t("tpl.stateReady") }} actions={(
+          <>{p.actions}
+            <ScheduleLink />
+            <span className={s.reportActs}>
+              <DownloadPdf doc={pdfDoc} menu={false}
+                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
+              <PrintPdf doc={pdfDoc}
+                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => void shareReport(p.title).then((r) => {
+                  if (r === "copied") toast.show(t("tpl.linkCopied"));
+                  else if (r === "none") {
+                    toast.show(t("tpl.shareFailed", { url: location.href }));
+                  }
+                })}>{t(sheetShare() ? "tpl.share" : "tpl.copyLink")}</button>
+            </span>
+            <DownloadData filename={p.csvName} blocked={hidden}
+              source={() => [reportSheet({ title: p.title,
+                period: p.period, columns: p.columns.map((c) => c.label),
+                rows: p.rows.map(text),
+                total: p.total === undefined ? undefined
+                  : text(p.total),
+                money: moneyCols })]} /></>
+        )} />
+      {p.figure !== undefined && framed && (
+        <div ref={fig} className={s.framedFigure}>
+          <StatTile label={p.figure.label} icon={BarChart3}
+            value={p.figure.explanation === undefined ? p.figure.value : (
+              <Explainable explanation={p.figure.explanation}>
+                {p.figure.value}
+              </Explainable>)} />
+        </div>
       )}
-      {note !== "" && (
+      {p.figure !== undefined && !framed && (
+        <div className={s.figure} ref={fig}>
+          <span>{p.figure.label}</span>
+          <strong>
+            {p.figure.explanation === undefined ? p.figure.value : (
+              <Explainable explanation={p.figure.explanation}>
+                {p.figure.value}
+              </Explainable>)}
+          </strong>
+        </div>
+      )}
+      {framed && p.chart !== undefined ? (
+        <Card as="section" pad="md">{p.chart}</Card>
+      ) : p.chart}
+      {p.rows.length === 0 && p.empty !== undefined ? (
+        framed ? (
+          <Card as="section" pad="md">
+            <Empty compact title={p.empty.title}
+              {...(p.empty.why === undefined ? {} : { why: p.empty.why })} />
+          </Card>
+        ) : (
+        <Empty compact title={p.empty.title}
+          {...(p.empty.why === undefined ? {} : { why: p.empty.why })} />
+        )
+      ) : framed ? (
+        <Card as="section" pad="none" className={s.framedCard}>
+          {tableEl}
+          <div className={s.framedFoot}>
+            {note !== "" && (
+              <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
+            <PageFoot extra={p.foot} className={s.framedSources} />
+          </div>
+        </Card>
+      ) : tableEl}
+      {!framed && note !== "" && (
         <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
-      <PageFoot extra={p.foot} />
+      {!framed && <PageFoot extra={p.foot} />}
     </article>
   );
 }

@@ -20,8 +20,14 @@ import {
   visaRows,
 } from "../../people/papers/model";
 import { reviewViews } from "../../people/appraisal/model";
-import { reviewsToDo } from "../../people/appraisal/progress";
+import {
+  reviewsToDo,
+  waitingOnEmployee,
+} from "../../people/appraisal/progress";
 import { formatMoney, formatMonthName } from "../../i18n/format";
+import type { Lang } from "../../i18n/types";
+import { peekTime } from "../../demo/data/time-load";
+import { claimsToDecide } from "../../time/counts";
 import { hrefOf } from "../../demo/route";
 import { registry } from "../../kernel/registry";
 import { enabled } from "../../tenant/modules";
@@ -30,9 +36,12 @@ import { payStage } from "../payStage";
 import { signOffTasks } from "../waiting";
 import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
-import { teamTodayRows } from "../inbox/team-today";
+import { teamTodayRows, teamWordEn } from "../inbox/team-today";
+import { isInOffice } from "../../clock/team-status";
 import { quietMoments } from "../../ux/people/support";
+import { leaveWaitingForMe, managerDecisions } from "./decisions";
 import { B, fill, plural } from "./words";
+import { wordsFor } from "./words-ar";
 
 /**
  * The Home priority board: one tile per job HR does every day, each a
@@ -47,7 +56,8 @@ export type TileStatus = "action" | "watch" | "ok";
 export type TileId = "today" | "documents" | "insurance" | "government" |
   "requests" | "letters" | "reviews" | "kpis" | "hiring" | "leave" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
-  "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
+  "my-team" | "my-requests" | "my-overtime" | "my-reviews" |
+  "my-checkins" | "my-purchase" | "recon" | "claims" |
   "close" | "pro-cases" | "regulated" | "branch" | "commissions" |
   "resignations" | "recognition";
 
@@ -533,20 +543,25 @@ export function budgetTile(c: Ctx): Tile {
 
 export function myTeamTile(c: Ctx): Tile {
   const rows = teamTodayRows(c.d, c.s);
-  const out = rows.filter((r) => r.status !== "present");
+  const out = rows.filter((r) => !isInOffice(r.status));
   const first = out[0];
   return { id: "my-team", title: B.myTeam,
     count: rows.length - out.length,
-    unit: fill(B.ofAtWork, { n: rows.length }),
-    status: out.some((r) => r.status !== "leave") ? "action"
+    unit: fill(B.ofIn, { n: rows.length }),
+    status: out.some((r) => r.status !== "on-leave") ? "action"
       : out.length > 0 ? "watch" : "ok",
     worst: first === undefined ? B.everyoneIn
-      : `${first.name}: ${first.statusText}`, facts: [],
+      : `${first.name}: ${teamWordEn(first)}`, facts: [],
     worstHref: first === undefined ? null : personHref(first.employeeId),
     href: link(c, "time.today"), link: B.openToday, due: null };
 }
 
-export function myRequestsTile(c: Ctx): Tile {
+/** Words of the manager's cards: the board's own, in the page language. */
+type Words = typeof B;
+
+/** Leave the manager decides: a request that waits for them is a decision
+ * ("Needs action" at any date, never "Watch"). */
+export function myRequestsTile(c: Ctx, w: Words = B): Tile {
   const me = personFor(c.d, "manager");
   const waiting = leaveRows(c.d, c.s).filter((r) => r.state === "waiting"
     && r.approverId === me)
@@ -554,50 +569,70 @@ export function myRequestsTile(c: Ctx): Tile {
   const first = waiting[0];
   const starts = first === undefined ? null
     : daysBetweenIso(c.d.people.asOf, first.startDate);
-  return { id: "my-requests", title: B.myRequests, count: waiting.length,
-    unit: B.toDecide,
-    status: starts !== null && starts <= 7 ? "action"
-      : waiting.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? B.noLeaveWaits : fill(B.myLeaveWorst,
+  const count = leaveWaitingForMe(c.d, c.s);
+  return { id: "my-requests", title: w.myRequests, count,
+    unit: w.toDecide,
+    status: count > 0 ? "action" : "ok",
+    worst: first === undefined ? w.noLeaveWaits : fill(w.myLeaveWorst,
       { name: nameOf(c.d, first.employeeId), from: day(first.startDate),
         to: day(first.endDate) }),
     worstHref: first === undefined ? null : personHref(first.employeeId),
     facts: [], href: link(c, "requests.waiting") ?? link(c,
-      "time.requests"), link: B.openLeave, due: starts };
+      "time.requests"), link: w.openLeave, due: starts };
 }
 
-export function myReviewsTile(c: Ctx): Tile {
+/** Overtime the manager decides: the team's claims and crew requests. */
+export function myOvertimeTile(c: Ctx, w: Words = B): Tile {
+  const ds = managerDecisions(c.d, c.s);
+  const count = ds.overtime + ds.crew;
+  const t = peekTime();
+  const claims = t === null ? [] : claimsToDecide(t, c.d, c.s);
+  const first = claims[0];
+  const firstClaims = first === undefined ? 0 : claims.filter((x) =>
+    x.employeeId === first.employeeId).length;
+  return { id: "my-overtime", title: w.myOvertime, count,
+    unit: w.toDecide, status: count > 0 ? "action" : "ok",
+    worst: first === undefined ? w.noOvertime
+      : fill(w.overtimeWorst, { name: nameOf(c.d, first.employeeId),
+        n: firstClaims }),
+    worstHref: first === undefined ? null : personHref(first.employeeId),
+    facts: [fill(w.overtimeSplit, { claims: ds.overtime,
+      crew: ds.crew })],
+    href: link(c, "time.overtime"), link: w.openOvertime, due: null };
+}
+
+/** The team reviews the manager can rate now. Reviews not started yet are
+ * the employee's to do: shown as waiting on them, never counted here. */
+export function myReviewsTile(c: Ctx, w: Words = B): Tile {
   const me = personFor(c.d, "manager");
-  const team = new Set(c.d.people.people().filter((p) =>
-    p.approverId === me).map((p) => p.id));
   const cycle = c.d.team.cycles().find((x) => x.status === "open");
-  // The reviews this manager has not sent yet: one that was sent here
-  // leaves the count (the same review views the Team reviews page reads).
-  const left = cycle === undefined ? [] : reviewViews(c.d, c.s, cycle.id)
-    .filter((r) => team.has(r.employeeId) && !r.managerSent);
-  const ready = cycle === undefined ? 0 : reviewsToDo(c.d, c.s, "team");
+  const team = cycle === undefined ? [] : reviewViews(c.d, c.s, cycle.id)
+    .filter((r) => r.managerId === me && !r.managerSent);
+  const ready = reviewsToDo(c.d, c.s, "team");
+  const notStarted = team.filter(waitingOnEmployee).length;
   const due = cycle === undefined ? null
     : daysBetweenIso(c.d.people.asOf, cycle.managerDueOn.iso);
-  return { id: "my-reviews", title: B.myReviews, count: left.length,
-    unit: B.toFinish,
-    status: left.length === 0 ? "ok" : due !== null && due <= 7
-      ? "action" : "watch",
-    worst: cycle === undefined || left.length === 0 ? B.noReviewsDue
+  return { id: "my-reviews", title: w.myReviews, count: ready,
+    unit: w.rateNow,
+    status: ready > 0 ? "action" : notStarted > 0 ? "watch" : "ok",
+    worst: cycle === undefined || team.length === 0 ? B.noReviewsDue
       : fill(B.myReviewWorst, { name: cycle.name,
         date: day(cycle.managerDueOn.iso) }),
-    facts: left.length > 0 ? [fill(B.readyToRate, { n: ready })] : [],
-    href: link(c, "me.team-reviews"), link: B.openReviews,
-    due: left.length === 0 ? null : due };
+    facts: notStarted > 0 ? [fill(w.reviewsWaitingOn, { n: notStarted })]
+      : [],
+    href: link(c, "me.team-reviews"), link: w.openReviews,
+    due: team.length === 0 ? null : due };
 }
 
 // Boards -----------------------------------------------------------------
 
 /** Tiles the modules add, only for modules the tenant has switched on
  * (spec 2.7 rule 3); none for a tenant that has none of those. */
-function moduleTiles(c: Ctx, board: "hr" | "gm" | "manager"): Tile[] {
+function moduleTiles(c: Ctx, board: "hr" | "gm" | "manager",
+  lang?: Lang): Tile[] {
   return registry().tiles(enabled).filter((t) => t.boards.includes(board) &&
     (t.when === undefined || t.when(c.d, c.s)))
-    .map((t) => t.provide(c.d, c.s));
+    .map((t) => t.provide(c.d, c.s, lang));
 }
 
 /** HR manager: every daily job, by priority. */
@@ -650,10 +685,13 @@ export function companyBoard(d: DemoData, s: DemoState): Tile[] {
 }
 
 /** Team manager: my people today, my requests, reviews due. */
-export function managerBoard(d: DemoData, s: DemoState): Tile[] {
+export function managerBoard(d: DemoData, s: DemoState,
+  lang: Lang = "en"): Tile[] {
   const c = { d, s };
-  return byPriority([myTeamTile(c), myRequestsTile(c), myReviewsTile(c),
-    ...moduleTiles(c, "manager")]);
+  const w = wordsFor(lang);
+  return byPriority([myTeamTile(c), myRequestsTile(c, w),
+    myOvertimeTile(c, w), myReviewsTile(c, w),
+    ...moduleTiles(c, "manager", lang)]);
 }
 
 export interface Chip { id: TileId; count: number; label: string;

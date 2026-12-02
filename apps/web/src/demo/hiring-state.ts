@@ -108,7 +108,12 @@ export interface HiringSlice {
   nextHiring: number;
 }
 
-export interface SavedDraft extends HiringDraft {
+/** The reason a manager picks; "" until they pick one (a draft saved
+ * before the choice). A request that is sent always has one of the two. */
+export type ReasonChoice = "new" | "replacement" | "";
+
+export interface SavedDraft extends Omit<HiringDraft, "reason"> {
+  reason: ReasonChoice;
   /** The demo's date it was saved. */
   on: string;
 }

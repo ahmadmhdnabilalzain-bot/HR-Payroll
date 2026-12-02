@@ -1,3 +1,4 @@
+import { Labelled } from "../Labelled";
 import { useState } from "react";
 import { ExplainLink } from "../../components/explain";
 import type { Explanation } from "../../components/explain";
@@ -7,6 +8,7 @@ import { downloadText } from "../../lib/download";
 import { useMakerChecker } from "../../demo/makerChecker";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { datasetsFor } from "./datasets";
 import { viewerOf } from "./engine";
@@ -40,13 +42,14 @@ function FeedBody() {
   return (
     <div className={t.page}>
       <PageHead title={w("title")} lede={w("lede")} />
-      <section className={s.panel} aria-label={w("ruleHead")}>
-        <h2 className={s.h}>{w("ruleHead")}</h2>
+      <Labelled label={w("ruleHead")}>
+        <Card as="section" labelledBy="feed-rules">
+        <SectionHeader id="feed-rules" level={2} title={w("ruleHead")} />
         <ul className={s.rules}>
           {RULES.map((k) => (
             <li key={k}>{w(k, { max: FEED_PAGE_MAX })}</li>))}
         </ul>
-      </section>
+      </Card></Labelled>
       <Datasets sets={sets} w={w} />
       <Tokens sets={sets} w={w} />
       {sets.length > 0 && <Demo sets={sets} w={w} />}
@@ -58,8 +61,10 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   const { lang } = useLocale();
   const { w } = p;
   return (
-    <section className={s.panel} aria-label={w("datasetsHead")}>
-      <h2 className={s.h}>{w("datasetsHead")}</h2>
+    <Labelled label={w("datasetsHead")}>
+      <Card as="section" labelledBy="feed-datasets">
+      <SectionHeader id="feed-datasets" level={2}
+        title={w("datasetsHead")} />
       {p.sets.length === 0 ? <p className={s.note}>{w("dsNone")}</p> : (
         <div className={s.scroll} tabIndex={0}>
           <table className={s.table}>
@@ -82,7 +87,7 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             </tbody>
           </table>
         </div>)}
-    </section>
+    </Card></Labelled>
   );
 }
 
@@ -120,8 +125,10 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
     toast.show(w("tokRevokedDone", { client: tok.client }));
   };
   return (
-    <section className={s.panel} aria-label={w("tokensHead")}>
-      <h2 className={s.h}>{w("tokensHead")}</h2>
+    <Labelled label={w("tokensHead")}>
+      <Card as="section" labelledBy="feed-tokens">
+      <SectionHeader id="feed-tokens" level={2}
+        title={w("tokensHead")} />
       <div className={s.form}>
         <div className={s.field}>
           <label htmlFor="feed-client">{w("clientLabel")}</label>
@@ -193,7 +200,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             </tbody>
           </table>
         </div>)}
-    </section>
+    </Card></Labelled>
   );
 }
 
@@ -227,8 +234,8 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
     `  "https://<your-host>/v1/bi/feed/${ds.id}?format=${fmt}&limit=1000"`,
   ].join("\n");
   return (
-    <section className={s.panel} aria-label={w("demoHead")}>
-      <h2 className={s.h}>{w("demoHead")}</h2>
+    <Labelled label={w("demoHead")}><Card as="section" labelledBy="feed-demo">
+      <SectionHeader id="feed-demo" level={2} title={w("demoHead")} />
       <p className={s.note}>{w("demoLede", { n: PREVIEW_ROWS })}</p>
       <label className={s.field}>
         <span>{w("demoPick")}</span>
@@ -263,7 +270,7 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
       <h3 className={s.h}>{w("curlHead")}</h3>
       <pre className={s.code} tabIndex={0}>{curl}</pre>
       <p className={s.note}>{w("curlNote")}</p>
-    </section>
+    </Card></Labelled>
   );
 }
 

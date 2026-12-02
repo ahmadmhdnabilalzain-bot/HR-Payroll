@@ -108,6 +108,8 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
               )}
             </dd></div>
           )}
+          {d.status !== null && <div><dt>{t("swProMeDocs.docDetStatus")}</dt>
+            <dd>{d.status}</dd></div>}
           {d.issuedOn !== null && <div><dt>{t("swProMeDocs.docDetIssued")}</dt>
             <dd>{longDate(d.issuedOn)}</dd></div>}
           {d.expiresOn !== null && <div><dt>{t("swProMeDocs.docDetEnds")}</dt>

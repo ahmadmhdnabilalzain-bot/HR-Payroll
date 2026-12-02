@@ -12,6 +12,7 @@ import { hrefOf } from "../../demo/route";
 import { formatMonth } from "../../i18n/format";
 import { abs } from "../../ledger/bits";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { world } from "../../payables/world";
 import { balanceBuilt, cashBuilt, cellsOf, incomeBuilt, type Built }
@@ -33,15 +34,15 @@ function Checks(p: { d: StatementsData; say: Say }) {
     [c.trialBalanced, "trial"], [c.balanceTies, "balance"],
     [c.cashTies, "cash"]];
   return (
-    <section aria-labelledby="st-checks">
-      <h2 className={s.h2} id="st-checks">{say("check.title")}</h2>
+    <Card as="section" labelledBy="st-checks" pad="md">
+      <SectionHeader id="st-checks" title={say("check.title")} />
       <p className={s.note}>{c.ok ? say("check.ok") : ""}</p>
       <ul className={s.checks}>
         {rows.map(([ok, k]) => (
           <li key={k}>{say(`check.${k}.${ok ? "ok" : "bad"}` as
             "check.trial.ok")}</li>))}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -49,8 +50,8 @@ function Suppliers(p: { d: StatementsData; say: Say }) {
   const { say, d } = p;
   const list = world(d.books.api.s.payables).suppliers;
   return (
-    <section aria-labelledby="st-sup">
-      <h2 className={s.h2} id="st-sup">{say("sup.list")}</h2>
+    <Card as="section" labelledBy="st-sup" pad="md">
+      <SectionHeader id="st-sup" title={say("sup.list")} />
       <p className={s.note}>{say("sup.listNote")}</p>
       {list.length === 0 ? <p className={s.note}>{say("sup.noneAny")}</p> : (
         <ul className={s.list}>
@@ -59,7 +60,7 @@ function Suppliers(p: { d: StatementsData; say: Say }) {
               href={hrefOf("books", "statements", "supplier", x.id)}>
               {d.ctx.lang === "ar" ? x.nameAr : x.name}</a></li>))}
         </ul>)}
-    </section>
+    </Card>
   );
 }
 

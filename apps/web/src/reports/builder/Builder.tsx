@@ -1,3 +1,4 @@
+import { Labelled } from "../Labelled";
 import { amountsHidden } from "../../ui/mask";
 import { useEffect, useMemo, useState } from "react";
 import { loadOvertimeRows } from "./datasets/overtime";
@@ -10,6 +11,7 @@ import { DownloadPdf } from "../../pdf/DownloadPdf";
 import { DownloadData } from "../../ui/DownloadData";
 import { MONEY_MASK } from "../../ui/mask";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
 import t from "../../ui/templates/templates.module.css";
@@ -184,9 +186,12 @@ function Inner(p: {
               onRun={() => p.audit(ds.id, "pdf")}
               doc={() => resultPdfDoc(result, title, lang)} />
           </>)} />
-      <section className={s.panel} aria-label={w("controls")}>
-        <div className={s.group} role="group" aria-label={w("source")}>
-          <h2 className={s.h}>{w("source")}</h2>
+      <Labelled label={w("controls")}>
+      <div className={s.grid}>
+        <Card as="section" labelledBy="rb-source" className={s.span4}>
+        <div className={s.group} role="group" aria-label={w("source")}
+          aria-labelledby="rb-source">
+          <SectionHeader id="rb-source" level={2} title={w("source")} />
           <div className={s.pills}>
             {p.sets.map((d) => (
               <button key={d.id} type="button" aria-pressed={d.id === ds.id}
@@ -197,8 +202,10 @@ function Inner(p: {
           <ExplainLink explanation={sourceExplain(ds, def, result, w, lang,
             label)}>{w("howSource")}</ExplainLink>
         </div>
-        <fieldset className={s.group}>
-          <legend className={s.h}>{w("columns")}</legend>
+        </Card>
+        <Card as="section" labelledBy="rb-columns" className={s.span4}>
+        <div className={s.group} role="group" aria-labelledby="rb-columns">
+          <SectionHeader id="rb-columns" level={2} title={w("columns")} />
           <ul className={s.list}>
             {chosen.map((c, i) => (
               <li key={c.id} className={s.item}>
@@ -231,9 +238,12 @@ function Inner(p: {
               </li>
             ))}
           </ul>
-        </fieldset>
-        <fieldset className={s.group}>
-          <legend className={s.h}>{w("filters")}</legend>
+        </div>
+        </Card>
+        <Card as="section" labelledBy="rb-filters"
+          className={`${s.span12} ${s.after1}`}>
+        <div className={s.group} role="group" aria-labelledby="rb-filters">
+          <SectionHeader id="rb-filters" level={2} title={w("filters")} />
           {def.filters.length === 0 && <p>{w("filterNone")}</p>}
           {def.filters.map((f, i) => {
             const cm = cols.find((c) => c.id === f.col);
@@ -277,7 +287,9 @@ function Inner(p: {
             onClick={() => set({ filters: [...def.filters,
               { col: cols[0]?.id ?? "", op: "eq", value: "" }] })}>
             {w("filterAdd")}</button>
-        </fieldset>
+        </div>
+        </Card>
+        <Card className={s.span4}>
         <div className={s.group}>
           <label className={s.row}>
             <span>{w("group")}</span>
@@ -330,9 +342,11 @@ function Inner(p: {
             <span>{w("totals")}</span>
           </label>
         </div>
-      </section>
-      <section className={s.panel} aria-label={w("result")}>
-        <h2 className={s.h}>{w("result")}</h2>
+        </Card>
+      </div>
+      </Labelled>
+      <Labelled label={w("result")}><Card as="section" labelledBy="rb-result">
+        <SectionHeader id="rb-result" level={2} title={w("result")} />
         {hide && (
           <p className={s.note}>
             {ctx.state.role === "it" ? w("itNote") : w("hidden")}</p>)}
@@ -391,9 +405,11 @@ function Inner(p: {
                 lang, label)}>{w("howTotals")}</ExplainLink>)}
           </>
         )}
-        <p className={s.source}>{w("fromLine",
-          { source: ds.source[lang] })}</p>
-      </section>
+        <div className={s.foot}>
+          <p className={s.source}>{w("fromLine",
+            { source: ds.source[lang] })}</p>
+        </div>
+      </Card></Labelled>
       <ViewsPanel def={def} dataset={ds}
         onLoad={(d) => {
           const next = datasetById(d.dataset);

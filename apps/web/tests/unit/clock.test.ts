@@ -158,7 +158,7 @@ describe("late rules and the board", () => {
   });
   it("updates Team today from a clock event, for a manager", () => {
     const s = clockedIn(530);
-    const rows = presenceRows(t, new Set([jose]), (id) => liveRow(d, s, id));
+    const rows = presenceRows(d, s, [jose]);
     expect(rows[0]).toMatchObject({ presence: "late", clockIn: "08:50",
       lateMinutes: 50 });
   });

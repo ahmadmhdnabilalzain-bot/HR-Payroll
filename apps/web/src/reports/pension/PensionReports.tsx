@@ -12,6 +12,8 @@ import { amountsHidden } from "../../ui/mask";
 import { useDemo } from "../../demo/state";
 import g from "../../ui/templates/templates.module.css";
 import { PageHead, ReportPage } from "../../ui/templates";
+import { Card, SectionHeader } from "../../ui/kit";
+import pn from "./pension.module.css";
 import { useReportCrumbs } from "../fmt";
 import { dewsTable, gccPdfSections, gccTable, pensionTable,
   type Table } from "./tables";
@@ -23,7 +25,7 @@ function Off(p: { title: string; line: string }) {
   return (
     <div>
       <PageHead title={p.title} crumbs={crumbs} />
-      <p>{p.line}</p>
+      <Card pad="md"><p>{p.line}</p></Card>
     </div>
   );
 }
@@ -36,7 +38,7 @@ function Page(p: { title: string; t: Table; figure: string; csv: string;
       figure={{ label: p.figure,
         value: <Money value={p.t.figure} size="lg" tween={false} /> }}
       columns={p.t.columns} rows={p.t.rows} total={p.t.total}
-      note={p.t.note} csvName={p.csv}
+      note={p.t.note} csvName={p.csv} framed
       {...(p.pdf === undefined ? {} : { pdf: p.pdf })} />
   );
 }
@@ -65,14 +67,17 @@ function GccSection(p: { t: Table; title: string; csv: string }) {
   const hidden = amountsHidden(state);
   const t = p.t;
   return (
-    <section aria-labelledby="gcc-report-title" data-gcc-report="">
-      <h2 id="gcc-report-title">{p.title}</h2>
-      <DownloadData filename={p.csv} blocked={hidden}
-        source={() => [reportSheet({ title: p.title, period: t.period,
-          columns: t.columns.map((c) => c.label), rows: t.rows,
-          total: t.total, money: [3, 4] })]} />
-      <div className={g.tableScroll} role="region" tabIndex={0}
-        aria-label={p.title}>
+    <Card as="section" pad="none" labelledBy="gcc-report-title"
+      className={g.framedCard}>
+      <div className={pn.head}>
+        <SectionHeader level={2} id="gcc-report-title" title={p.title}
+          action={<DownloadData filename={p.csv} blocked={hidden}
+            source={() => [reportSheet({ title: p.title, period: t.period,
+              columns: t.columns.map((c) => c.label), rows: t.rows,
+              total: t.total, money: [3, 4] })]} />} />
+      </div>
+      <div className={`${g.tableScroll} ${g.framedScroll}`} role="region"
+        tabIndex={0} aria-label={p.title}>
         <table className={g.table}>
           <thead><tr>{t.columns.map((c) => (
             <th key={c.label} scope="col" data-end={c.end === true}>
@@ -90,8 +95,10 @@ function GccSection(p: { t: Table; title: string; csv: string }) {
           </tr></tfoot>
         </table>
       </div>
-      <p className={g.note}>{t.note}</p>
-    </section>
+      <div className={g.framedFoot}>
+        <p className={g.note}>{t.note}</p>
+      </div>
+    </Card>
   );
 }
 

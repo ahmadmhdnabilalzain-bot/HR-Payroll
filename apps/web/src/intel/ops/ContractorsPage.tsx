@@ -8,6 +8,7 @@ import { contractorRows, PROMPT_AT, type ContractorRow } from "./contractors";
 import { addDaysIso } from "./source";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card } from "../../ui/kit";
 
 /**
  * `#/intel/contractors`: signals to review in a contractor's
@@ -45,7 +46,7 @@ function Row(p: { r: ContractorRow }) {
   const [reason, setReason] = useState("");
   const can = mayAct(c.viewer);
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{r.name}</h2>
         <Pill strong={r.prompt}>{t("swIntelOps.ctPill",
@@ -99,6 +100,6 @@ function Row(p: { r: ContractorRow }) {
               reason: reason.trim() }, t("swIntelOps.cmnPromptDeclined"))}>
             {t("swIntelOps.cmnDecline")}</button>
         </div>)}
-    </li>
+    </Card>
   );
 }

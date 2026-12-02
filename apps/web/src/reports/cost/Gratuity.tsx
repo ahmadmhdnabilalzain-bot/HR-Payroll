@@ -2,11 +2,12 @@ import { Explainable } from "../../components/explain";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { FilterList } from "../../ui/templates";
+import { Card, StatTile } from "../../ui/kit";
+import { HandCoins } from "../../ui/kit/icons";
 import type { PdfDoc } from "../../pdf";
 import { useCostSource } from "./load";
 import type { CostSource } from "./source";
 import s from "./cost.module.css";
-import tpl from "../../ui/templates/templates.module.css";
 
 type Row = CostSource["gratuity"]["rows"][number];
 const COUNTED = (r: Row): boolean => r.amount !== null;
@@ -23,21 +24,22 @@ export function GratuityProvisionScreen() {
         meta={(
           <section className={s.summary}
             aria-label={t("swReports.gpTotalAria")}>
-            <div className={tpl.figure}>
-              <span>{t("swReports.gpEstimateAsOf",
-                { asOf: src.asOfText })}</span>
-              <strong>
+            <StatTile icon={HandCoins}
+              label={t("swReports.gpEstimateAsOf",
+                { asOf: src.asOfText })}
+              value={(
                 <Explainable explanation={src.totalExplain}>
                   <Money value={g.total} size="lg" />
                 </Explainable>
-              </strong>
-            </div>
-            <p className={s.basis}>{g.basis}</p>
-            {g.settlement.map((x) => (
-              <p key={x.employeeId} className={s.basis}>
-                {t("swReports.gpLeft", { name: x.name })}
-              </p>
-            ))}
+              )} />
+            <Card pad="md" className={s.notes}>
+              <p className={s.basis}>{g.basis}</p>
+              {g.settlement.map((x) => (
+                <p key={x.employeeId} className={s.basis}>
+                  {t("swReports.gpLeft", { name: x.name })}
+                </p>
+              ))}
+            </Card>
           </section>
         )}
         rows={g.rows} rowKey={(r) => r.employeeId}

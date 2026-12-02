@@ -1,0 +1,7 @@
+/* The body of a ledger page card: the kit Card keeps its surface and
+   padding; this stacks the content inside it on the same gap as before. */
+.body {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}

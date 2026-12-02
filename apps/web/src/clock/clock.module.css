@@ -71,9 +71,13 @@
   padding-block-start: var(--space-1);
 }
 
+/* Demo-only controls: a dashed box on a tinted surface, so they never read
+   as the real controls above them. */
 .demo {
-  border-block-start: 1px dashed var(--color-divider-strong);
-  padding-block-start: var(--space-2);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  padding: var(--space-2);
   font-size: var(--text-sm);
 }
 
@@ -89,6 +93,39 @@
   display: grid;
   gap: var(--space-2);
   padding-block-start: var(--space-2);
+}
+
+/* The first-use notice: the lead, the photo choice, the disclosure. */
+.lead {
+  margin: 0;
+}
+
+.wide {
+  inline-size: 100%;
+  min-block-size: 48px;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.how {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.how[hidden] {
+  display: none;
 }
 
 .field {
@@ -174,26 +211,33 @@
 }
 
 /* The persistent phone action: only on narrow screens. */
-/* Docked: a full-width strip on top of the bottom bar (one block with
- * it), not a floating button, so it never sits over page content at
- * rest; the page keeps room for it (.padded). */
+/* Docked: a full-width strip directly above the bottom bar, sized by the
+ * shared tokens (.shell in App.module.css), so it never overlaps the bar.
+ * The page keeps room for it (.padded). */
 .phone {
   position: fixed;
   inset-inline: 0;
-  inset-block-end: calc(65px + env(safe-area-inset-bottom));
+  inset-block-end: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
   z-index: 19;
   display: none;
+  box-sizing: border-box;
+  block-size: var(--phone-bar-h);
+  padding: var(--space-2) var(--space-4);
   background: var(--color-surface);
   border-block-start: 1px solid var(--color-hairline);
+  box-shadow: var(--elev-1);
 }
 
+/* The phone's one clock action: an accent button in a surface strip,
+ * not a full-width ink bar. */
 .phoneBtn {
   inline-size: 100%;
   min-block-size: 44px;
   padding-inline: var(--space-4);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border: 0;
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 600;
 }
@@ -322,9 +366,11 @@
   gap: var(--space-3);
 }
 
-/* Room under the page for the phone clock button. */
+/* Room under the page for the phone clock bar and the bottom bar, so the
+ * last line of the page can scroll fully above both. */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .padded {
-    padding-block-end: 132px;
+    padding-block-end: calc(var(--phone-bar-h) + var(--phone-nav-h) +
+      env(safe-area-inset-bottom));
   }
 }

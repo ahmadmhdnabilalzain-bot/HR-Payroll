@@ -1,6 +1,27 @@
+import { useId, type ReactNode } from "react";
 import { APPR_SCALE, apprRatingText } from "../../demo/data/appraisal-rules";
 import type { ApprSpreadRow } from "../../demo/data/appraisal-rules";
+import { Card } from "../../ui/kit/Card";
+import { SectionHeader } from "../../ui/kit/SectionHeader";
 import s from "./appraisal.module.css";
+
+/**
+ * A titled block as a kit card (Visual v2): the title row, then the
+ * body. The title names the section (aria-labelledby). The wrapper
+ * section carries the accessible name `label` (default: the title);
+ * the kit Card takes no aria-label, so the name sits on the wrapper.
+ */
+export function Panel(p: { title: string; label?: string | undefined;
+  children: ReactNode; className?: string | undefined }) {
+  const id = useId();
+  return (
+    <Card as="section" ariaLabel={p.label ?? p.title} pad="md"
+      className={p.className}>
+      <SectionHeader level={2} id={id} title={p.title} />
+      <div className={s.block}>{p.children}</div>
+    </Card>
+  );
+}
 
 /** A rating chosen with five buttons, named by the plain scale. */
 export function RatingPicker(p: { value: number | null | undefined;

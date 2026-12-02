@@ -1,0 +1,144 @@
+/*
+ * Tax returns (Visual v2): the 12-column grid, the card parts and the
+ * boxes table. Colours, type and space come from tokens only.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+  min-inline-size: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.stat {
+  grid-column: span 12;
+  min-inline-size: 0;
+}
+
+.half {
+  grid-column: span 12;
+  min-inline-size: 0;
+}
+
+@media (min-width: 600px) {
+  .stat {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1000px) {
+  .stat {
+    grid-column: span 3;
+  }
+
+  .half {
+    grid-column: span 6;
+  }
+}
+
+.lede {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+@media (min-width: 600px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chips {
+  display: inline;
+}
+
+/* The chip word reads inline, so the two chips read as one line. */
+.chips [data-tone] {
+  display: inline;
+}
+
+.chips [data-tone] > span {
+  display: inline;
+}
+
+.chips [data-tone] svg {
+  vertical-align: -3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.foot {
+  margin: 0;
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
+
+.tableWrap {
+  max-inline-size: 100%;
+  max-block-size: 60vh;
+  overflow: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.table .num {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--color-surface-2);
+  }
+}
