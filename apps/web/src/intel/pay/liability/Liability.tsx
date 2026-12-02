@@ -9,9 +9,9 @@ import { useMaskText } from "../../../ui/mask";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign, seesPerson } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, useDay }
+import { Basis, Btn, Chip, Guard, ipHref, Note, useDay }
   from "../parts";
-import { Card } from "../../../ui/kit";
+import { Card, SectionHeader } from "../../../ui/kit";
 import { Block, Figures } from "../Blocks";
 import k from "../blocks.module.css";
 import { CalendarDays, Landmark, Users, Wallet } from "../../../ui/kit/icons";
@@ -145,14 +145,14 @@ function MethodBox() {
   const cur = settings.accrualMethod;
   const parsed = /^\d+(\.\d{1,2})?$/.test(fig.trim());
   return (
-    <Card variant="flat" as="section" labelledBy="ip-method">
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle} id="ip-method">
-          {t("swIntelPay.liabAccrual")}</h2>
+    <Card variant="flat" as="section" labelledBy="ip-method" pad="md"
+      container>
+      <SectionHeader level={2} id="ip-method"
+        title={t("swIntelPay.liabAccrual")} action={(
         <Chip>{cur === null ? t("swIntelPay.liabRequiredNone")
-          : t("swIntelPay.liabChosen")}</Chip>
-      </div>
-      {cur === null ? <p className={s.note}>{NO_METHOD}</p> : null}
+          : t("swIntelPay.liabChosen")}</Chip>)} />
+      <div className={s.stack}>
+      {cur === null ? <Note>{NO_METHOD}</Note> : null}
       <div className={s.field}>
         <label htmlFor="ip-method-pick">{t("swIntelPay.setMethod")}</label>
         <select id="ip-method-pick" className={s.select} value={pick}
@@ -188,6 +188,7 @@ function MethodBox() {
         <Btn label={t("swIntelPay.liabOpenSettings")}
           href={ipHref("settings")} />
       </div>
+      </div>
     </Card>
   );
 }
@@ -199,7 +200,7 @@ function Forecast(p: { view: ReturnType<typeof buildTicker> }) {
   return (
     <Block id="ip-fc" title={t("swIntelPay.liabForecastTitle")}
       lede={t("swIntelPay.liabForecastLede")}>
-      {view.blocked !== null ? <p className={s.note}>{view.blocked}</p> : (
+      {view.blocked !== null ? <Note>{view.blocked}</Note> : (
         <div className={k.scroll}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -228,7 +229,7 @@ function Forecast(p: { view: ReturnType<typeof buildTicker> }) {
             </tbody>
           </table>
         </div>)}
-      <h3 className={s.cardTitle}>{t("swIntelPay.liabDated")}</h3>
+      <SectionHeader level={3} title={t("swIntelPay.liabDated")} />
       <ul className={k.rows}>
         {view.events.slice(0, 14).map((e) => (
           <li key={`${e.date}${e.employeeId}${e.kind}`} className={k.rowItem}>
@@ -310,10 +311,10 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
     <Block id="ip-earmark" title={t("swIntelPay.liabEarmarkTitle")}
       lede={t("swIntelPay.liabEarmarkLede")}>
       {!settings.earmarkProposals ? (
-        <p className={s.note}>{t("swIntelPay.liabEarmarkOff")}
+        <Note controls>{t("swIntelPay.liabEarmarkOff")}
           {" "}<a href={ipHref("settings")}>
             {t("swIntelPay.liabEarmarkTurnOn")}</a>
-          {" "}{t("swIntelPay.liabEarmarkRest")}</p>) : null}
+          {" "}{t("swIntelPay.liabEarmarkRest")}</Note>) : null}
       {p.view.blocked !== null ? <p className={s.muted}>
         {t("swIntelPay.liabBlocked")}</p> : null}
       <ul className={k.rows}>

@@ -7,9 +7,14 @@
 }
 
 .block {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+/* The body of a block: its title, its lede and its content, one gap. */
+.stack {
   display: grid;
   gap: var(--space-4);
-  grid-column: 1 / -1;
   min-inline-size: 0;
 }
 

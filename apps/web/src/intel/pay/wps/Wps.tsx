@@ -10,7 +10,7 @@ import { Card, SectionHeader } from "../../../ui/kit";
 import { useMaskText } from "../../../ui/mask";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
+import { Basis, Btn, Chip, Guard, ipHref, Note, Section, Strip, useDay }
   from "../parts";
 import { useIp } from "../store";
 import { buildWps, maskIban, wording, type WpsView } from "./model";
@@ -55,11 +55,11 @@ function Body() {
           bank: payrollBank() })}
         actions={<DownloadDoc filename={w.slug}
           doc={() => wpsDoc(t, v, w, who)} />} />
-      <p className={s.note}>{settings.wpsApplies === "no"
+      <Note controls>{settings.wpsApplies === "no"
         ? `${t("swIntelPay.wpsNoteNo", { bank: payrollBank() })} `
         : settings.wpsApplies === "unconfirmed"
           ? `${t("swIntelPay.wpsNoteUnconfirmed")} ` : ""}
-        <a href={ipHref("settings")}>{t("swIntelPay.wpsChange")}</a>.</p>
+        <a href={ipHref("settings")}>{t("swIntelPay.wpsChange")}</a>.</Note>
       <SourceBox v={v} act={act} pasted={pasted} setPasted={setPasted}
         reset={() => setRechecked(null)} />
       <Strip items={[
@@ -85,12 +85,12 @@ function Body() {
             setRechecked(v.after.findings.length)} />
         </div>
         {rechecked === null ? null : (
-          <p className={s.note} role="status">{t("swIntelPay.wpsRechecked", {
+          <Note role="status">{t("swIntelPay.wpsRechecked", {
             cleared: v.before.findings.length - rechecked,
             total: v.before.findings.length, rest: rechecked })}
             {" "}{v.after.notes.length === 0 ? "" : t(
               "swIntelPay.wpsNotesApply", { count: v.after.notes.length })}
-          </p>)}
+          </Note>)}
         {v.applied > 0 && act ? (
           <div className={s.actions}>
             <Btn label={t("swIntelPay.wpsUndoLast")} onClick={() => {
@@ -112,7 +112,8 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
   const { t } = useLocale();
   const [text, setText] = useState("");
   return (
-    <Card variant="flat" as="section" labelledBy="ip-wps-src" pad="md">
+    <Card variant="flat" as="section" labelledBy="ip-wps-src" pad="md"
+      container>
       <SectionHeader level={2} id="ip-wps-src"
         title={t("swIntelPay.wpsChecking")} />
       <p className={s.muted}>{p.pasted !== null
@@ -157,11 +158,10 @@ function Fix(p: { p: FixProposal; who: string; act: boolean }) {
       : /^\d+(\.\d+)?$/.test(x.current) ? mask(`AED ${x.current}`)
         : x.current;
   return (
-    <Card as="li" variant="flat" pad="md">
-      <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{x.plain}</h3>
-        <Chip>{t("swIntelPay.wpsWhoLine", { who: p.who, line: x.line })}</Chip>
-      </div>
+    <Card as="li" variant="flat" pad="md" container>
+      <SectionHeader level={3} title={x.plain} action={(
+        <Chip>{t("swIntelPay.wpsWhoLine",
+          { who: p.who, line: x.line })}</Chip>)} />
       <p className={s.muted}>{t("swIntelPay.wpsNow")} <span className="tabular">
         {cur}</span></p>
       {x.choices.length === 0 ? <p>{x.advice}</p> : (
@@ -199,8 +199,8 @@ function Notes(p: { v: WpsView; act: boolean }) {
       lede={t("swIntelPay.wpsNotesLede", { bank: payrollBank() })}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
-          <Card key={b.id} as="li" variant="flat" pad="md">
-            <h3 className={s.cardTitle}>{b.bank}</h3>
+          <Card key={b.id} as="li" variant="flat" pad="md" informational>
+            <SectionHeader level={3} title={b.bank} />
             <ul className={s.list}>
               {b.notes.map((n) => (
                 <li key={n.id} className={s.item}>

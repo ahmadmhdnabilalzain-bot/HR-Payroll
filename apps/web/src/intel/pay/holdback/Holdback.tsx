@@ -9,9 +9,11 @@ import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign } from "../access";
-import { Basis, Btn, Chip, Guard, ipHref, useDay }
+import { Basis, Btn, Chip, Guard, ipHref, Note, useDay }
   from "../parts";
-import { Card } from "../../../ui/kit";
+import {
+  Avatar, Card, type KitTone, SectionHeader, StatusChip,
+} from "../../../ui/kit";
 import {
   BadgeCheck, Banknote, CircleDashed, Clock,
 } from "../../../ui/kit/icons";
@@ -56,18 +58,18 @@ function Body() {
         actions={<DownloadDoc filename="commission-hold-back"
           doc={() => holdDoc(t, views, hold.names, rule?.bps ?? 0)} />} />
       {rule === null ? (
-        <p className={s.note}>{t("swIntelPay.holdRuleOff")}
+        <Note controls>{t("swIntelPay.holdRuleOff")}
           {" "}<a href={ipHref("settings")}>
-            {t("swIntelPay.holdSetInSettings")}</a>.</p>
+            {t("swIntelPay.holdSetInSettings")}</a>.</Note>
       ) : (
-        <div className={s.note}>
+        <Note controls>
           <p>{t("swIntelPay.holdRuleOn", { pct: rule.bps / 100,
             clause: rule.clause, date: day(rule.acceptedOn) })}</p>
           {ruleSeq !== undefined && canAct(viewer) &&
             viewer.role !== "employee" ? (
               <Btn label={t("swIntelPay.holdTakeBack")}
                 onClick={() => ip.undo(ruleSeq)} />) : null}
-        </div>)}
+        </Note>)}
       <Figures items={[
         { icon: Clock, label: t("swIntelPay.holdHeldUntil"),
           value: <Money value={own ? views[0]?.held ?? ZERO : tot.held}
@@ -98,6 +100,11 @@ function Body() {
 
 const ZERO: Fils = fils(0n);
 
+/** The tone of each line state: the word says it, the tone helps. */
+const STATE_TONE: Record<string, KitTone | undefined> = {
+  held: "neutral", ready: "attention", released: "positive",
+  cancelled: "critical" };
+
 function readyOf(v: HoldBackView | undefined): Fils {
   return fils(v?.lines.filter((l) => l.state === "ready")
     .reduce((n, l) => n + l.heldShare, 0n) ?? 0n);
@@ -107,9 +114,11 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
   const { v } = p;
   const { t } = useLocale();
   return (
-    <Card variant="flat" as="li" pad="md">
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{p.name}</h2>
+    <Card variant="flat" as="li" pad="md" container>
+      <SectionHeader level={2} title={(
+        <span className={s.name}>
+          <Avatar id={v.employeeId} name={p.name} size={32} />{p.name}
+        </span>)} action={(
         <span className={s.row}>
           <Chip>{t("swIntelPay.holdCommissionToPay")} <Money
             value={v.payable} size="sm" /></Chip>
@@ -117,8 +126,7 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
             size="sm" /></Chip>
           <Chip>{t("swIntelPay.holdPayableNow")} <Money
             value={v.payableNow} size="sm" /></Chip>
-        </span>
-      </div>
+        </span>)} />
       <div className={k.scroll}>
         <table className={s.table}>
           <caption className="visually-hidden">
@@ -159,8 +167,9 @@ function LineRow(p: { l: LineStatus; name: string; active: boolean }) {
       <td>{l.line.invoice}<div className={s.muted}>
         {t("swIntelPay.holdDue", { date: day(l.line.dueOn) })}</div></td>
       <td className={s.num}><Money value={l.line.amount} size="sm" /></td>
-      <td>{!p.active ? t("swIntelPay.holdNotHeld")
-        : STATE_WORD[l.state] ?? l.state}
+      <td>{!p.active ? t("swIntelPay.holdNotHeld") : (
+        <StatusChip tone={STATE_TONE[l.state] ?? "neutral"} quiet>
+          {STATE_WORD[l.state] ?? l.state}</StatusChip>)}
         {l.paidOn === null ? null : (
           <div className={s.muted}>
             {t("swIntelPay.holdClientPaid", { date: day(l.paidOn) })}</div>)}

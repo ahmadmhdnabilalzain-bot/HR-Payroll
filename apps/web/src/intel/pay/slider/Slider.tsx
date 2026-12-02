@@ -16,7 +16,11 @@ import { useMaskText } from "../../../ui/mask";
 import { Money } from "../../../ui/Money";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign } from "../access";
-import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
+import { Basis, Btn, Chip, Guard, Note, Section, useDay } from "../parts";
+import { Figures } from "../Blocks";
+import {
+  Card, type KitTone, SectionHeader, StatusChip,
+} from "../../../ui/kit";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -113,9 +117,10 @@ function Body() {
       </Section>
       <Consequences r={r} e={e} any={any} />
       {!any || !r.feasible ? null : (
-        <section className={s.card} aria-labelledby="ip-sl-save">
-          <h2 className={s.cardTitle} id="ip-sl-save">
-            {t("swIntelPay.slMakeProposal")}</h2>
+        <Card as="section" labelledBy="ip-sl-save" pad="md" container>
+          <SectionHeader level={2} id="ip-sl-save"
+            title={t("swIntelPay.slMakeProposal")} />
+          <div className={s.stack}>
           <label className={s.row}>
             <input type="checkbox" checked={read}
               onChange={(x) => setRead(x.target.checked)} />
@@ -130,7 +135,8 @@ function Body() {
               setQ({}); setRead(false);
             }} />
           </div>
-        </section>)}
+          </div>
+        </Card>)}
       <Proposals list={mine} />
       <Basis>{SLIDER_NOTES.join(" ")}</Basis>
     </section>
@@ -140,17 +146,13 @@ function Body() {
 function Now(p: { e: DemoEmployee; r: SliderResult }) {
   const { t } = useLocale();
   return (
-    <ul className={s.strip}>
-      <li className={s.stat}><span className={s.statValue}><Money
-        value={p.r.basicBefore} size="lg" /></span><span
-        className={s.statLabel}>{t("swIntelPay.slBasicMonth")}</span></li>
-      <li className={s.stat}><span className={s.statValue}><Money
-        value={p.r.allowancesBefore} size="lg" /></span><span
-        className={s.statLabel}>{t("swIntelPay.slAllowMonth")}</span></li>
-      <li className={s.stat}><span className={s.statValue}><Money
-        value={p.r.ctcBefore} size="lg" /></span><span
-        className={s.statLabel}>{t("swIntelPay.slCostCash")}</span></li>
-    </ul>
+    <Figures items={[
+      { label: t("swIntelPay.slBasicMonth"), value: <Money
+        value={p.r.basicBefore} size="lg" /> },
+      { label: t("swIntelPay.slAllowMonth"), value: <Money
+        value={p.r.allowancesBefore} size="lg" /> },
+      { label: t("swIntelPay.slCostCash"), value: <Money
+        value={p.r.ctcBefore} size="lg" /> }]} />
   );
 }
 
@@ -162,7 +164,7 @@ function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
     <Section id="ip-sl-cons" title={t("swIntelPay.slWhatChanges")}
       lede={t("swIntelPay.slWhatChangesLede")}>
       {!p.any ? <p className={s.muted}>{t("swIntelPay.slMove")}</p>
-        : !r.feasible ? <p className={s.note}>{r.reason}</p>
+        : !r.feasible ? <Note>{r.reason}</Note>
         : (
           <>
             <div className={s.tableWrap}>
@@ -198,7 +200,7 @@ function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
                 </tbody>
               </table>
             </div>
-            <h3 className={s.cardTitle}>{t("swIntelPay.slBaseRules")}</h3>
+            <SectionHeader level={3} title={t("swIntelPay.slBaseRules")} />
             <ul className={s.list}>
               {r.rules.map((x) => (
                 <li key={x.key} className={s.item}>
@@ -206,8 +208,8 @@ function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
                   <span className={s.row}><Chip>{x.key}: {x.value}</Chip>
                     <Chip>{x.status}</Chip></span></li>))}
             </ul>
-            <h3 className={s.cardTitle}>
-              {t("swIntelPay.slContractChange")}</h3>
+            <SectionHeader level={3}
+              title={t("swIntelPay.slContractChange")} />
             <ul className={s.list}>
               {r.contract.map((line) => <li key={line} className={s.item}>
                 {mask(line)}</li>)}
@@ -240,12 +242,13 @@ function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
               ? t("swIntelPay.slSignedOff") : t("swIntelPay.liabDeclined"))
               : ag !== undefined ? t("swIntelPay.slAgreedWaiting")
                 : t("swIntelPay.slWaitingAgree");
+            const tone: KitTone = sg !== undefined
+              ? (sg.verdict === "signed" ? "positive" : "critical")
+              : ag !== undefined ? "info" : "attention";
             return (
-              <li key={x.seq} className={s.card}>
-                <div className={s.cardHead}>
-                  <h3 className={s.cardTitle}>{e.fullName}</h3>
-                  <Chip>{status}</Chip>
-                </div>
+              <Card as="li" variant="flat" pad="md" container key={x.seq}>
+                <SectionHeader level={3} title={e.fullName} action={(
+                  <StatusChip tone={tone} quiet>{status}</StatusChip>)} />
                 <ul className={s.list}>
                   {r.contract.slice(0, -1).map((line) => <li key={line}
                     className={s.item}>{mask(line)}</li>)}
@@ -288,7 +291,7 @@ function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
                   <DownloadDoc menu={false} filename={`proposal-${e.id}`}
                     doc={() => proposalDoc(t, e.fullName, r, status)} />
                 </div>
-              </li>);
+              </Card>);
           })}
         </ul>)}
     </Section>
