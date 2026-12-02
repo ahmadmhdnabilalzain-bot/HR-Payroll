@@ -1,4 +1,5 @@
 import type { GoalView } from "../../demo/data/team-types";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import m from "../../me/mine.module.css";
@@ -27,6 +28,15 @@ export function MyKpis() {
   const rows = all.filter((g) => own(g) || (g.kind === "department" &&
     g.departmentId === dept) || (isMgr && g.employeeId !== null &&
     team.has(g.employeeId)));
+  // A goal has no page of its own. A row names a person, so it opens
+  // that person's review: the viewer's own appraisal, or for a manager
+  // a report's review in Team reviews (the seats that may open each).
+  // Department goals name no person and stay plain rows.
+  const openFor = (g: GoalView): string | undefined => {
+    if (g.employeeId === null) return undefined;
+    return g.employeeId === me ? hrefOf("me", "appraisal")
+      : hrefOf("me", "team-reviews");
+  };
   const segs = [
     { id: "mine", label: W.mine, match: own },
     ...(isMgr ? [{ id: "team", label: W.team, match: (g: GoalView) =>
@@ -40,6 +50,7 @@ export function MyKpis() {
     <FilterList title={W.title} lede={isMgr ? W.lede2 : W.lede}
       rows={rows} rowKey={(g) => g.id}
       searchText={(g) => `${g.title} ${g.employeeName ?? ""}`}
+      rowHref={openFor}
       segments={segs}
       columns={[
         { key: "g", label: W.goal, render: (g) => (
