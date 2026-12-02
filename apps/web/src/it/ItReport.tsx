@@ -6,6 +6,7 @@ import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
 import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { exportTable } from "./exportSeam";
 import { itRows, STATUS_TEXT } from "./model";
@@ -21,7 +22,7 @@ import {
   STEPS_BEFORE,
 } from "./report";
 import { stockRows } from "./model";
-import s from "../asks/asks.module.css";
+import s from "./it-report.module.css";
 
 /**
  * `#/reports/it-requests`: IT requests by type and status, turnaround
@@ -38,7 +39,7 @@ export function ItReport() {
     ? tr("swFleetIt.irpNoneYet")
     : tr("swFleetIt.irpDays", { n: n.toFixed(1) });
   return (
-    <div className={`${s.page} ${s.frame}`}>
+    <div className={s.page}>
       <PageHead title={tr("swFleetIt.irpTitle")}
         state={{ word: tr("swW2C.itReqN", { count: rows.length }) }}
         back={{ label: tr("swFleetIt.itBack"), href: hrefOf("it") }}
@@ -51,9 +52,10 @@ export function ItReport() {
             data, state, office && !amountsHidden(state)))}>
           {tr("swFleetIt.irpCsv")}</button>
       </div>
-      <section className={s.form} aria-labelledby="itr-type">
-        <h2 id="itr-type" className={s.sectionTitle}>
-          {tr("swFleetIt.irpTypeH")}</h2>
+      <Card as="section" labelledBy="itr-type" pad="md" className={s.form}>
+        <SectionHeader id="itr-type" level={2}
+          title={tr("swFleetIt.irpTypeH")} />
+        <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{tr("swFleetIt.irpColRequest")}</th>
             <th>{tr("swFleetIt.irpColRequests")}</th>
@@ -71,10 +73,11 @@ export function ItReport() {
             ))}
           </tbody>
         </table>
-      </section>
-      <section className={s.form} aria-labelledby="itr-status">
-        <h2 id="itr-status" className={s.sectionTitle}>
-          {tr("swFleetIt.irpStatusH")}</h2>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="itr-status" pad="md" className={s.form}>
+        <SectionHeader id="itr-status" level={2}
+          title={tr("swFleetIt.irpStatusH")} />
         <ul className={s.mine}>
           {byStatus(data, state).map((x) => (
             <li key={x.view} className={s.mineRow}>
@@ -83,10 +86,11 @@ export function ItReport() {
         {office && (
           <p className={s.muted}>{tr("swFleetIt.irpCommitted")}{" "}
             <Money value={fils(committed(rows))} size="sm" /></p>)}
-      </section>
-      <section className={s.form} aria-labelledby="itr-stock">
-        <h2 id="itr-stock" className={s.sectionTitle}>
-          {tr("swFleetIt.irpStockH")}</h2>
+      </Card>
+      <Card as="section" labelledBy="itr-stock" pad="md" className={s.form}>
+        <SectionHeader id="itr-stock" level={2}
+          title={tr("swFleetIt.irpStockH")} />
+        <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{tr("swFleetIt.irpColItem")}</th>
             <th>{tr("swFleetIt.irpColInStock")}</th>
@@ -101,23 +105,27 @@ export function ItReport() {
                   : "swFleetIt.irpEnough")}</td></tr>))}
           </tbody>
         </table>
-      </section>
-      <section className={s.form} aria-labelledby="itr-manual">
-        <h2 id="itr-manual" className={s.sectionTitle}>
-          {tr("swFleetIt.irpManualH")}</h2>
+        </div>
+      </Card>
+      <Card as="section" labelledBy="itr-manual" pad="md" className={s.form}>
+        <SectionHeader id="itr-manual" level={2}
+          title={tr("swFleetIt.irpManualH")} />
         <p>{tr("swFleetIt.irpManualP", { before: STEPS_BEFORE.length,
           after: STEPS_AFTER.length, done: DONE_FOR_YOU.length,
           auto: autoSteps(data, state) })}</p>
         <div className={s.split}>
-          <div><h3 className={s.sectionTitle}>{tr("swFleetIt.irpBefore")}</h3>
+          <div><SectionHeader level={3}
+            title={tr("swFleetIt.irpBefore")} />
             <ol>{STEPS_BEFORE.map((x) => <li key={x}>{x}</li>)}</ol></div>
-          <div><h3 className={s.sectionTitle}>{tr("swFleetIt.irpAfter")}</h3>
+          <div><SectionHeader level={3}
+            title={tr("swFleetIt.irpAfter")} />
             <ol>{STEPS_AFTER.map((x) => <li key={x}>{x}</li>)}</ol>
-            <h3 className={s.sectionTitle}>{tr("swFleetIt.irpDone")}</h3>
+            <SectionHeader level={3}
+              title={tr("swFleetIt.irpDone")} />
             <ul>{DONE_FOR_YOU.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
         <p className={s.muted}>{tr("swFleetIt.irpDemo")}</p>
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );
