@@ -301,10 +301,11 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   },
   "op-decline": {
     start: () => {
-      const saved = reduce(PAYDEC_AS_HR, { type: "op-save", id: "", by: PAYDEC_HR,
-        on: PAYDEC_ON, input: { type: "bonus", payee: PAYDEC_P1, amount: 1_500_000,
-          note: "Q3 delivery bonus", runMonth: null, line: null,
-          rect: null } });
+      const input = { type: "bonus", payee: PAYDEC_P1,
+        amount: 1_500_000, note: "Q3 delivery bonus", runMonth: null,
+        line: null, rect: null };
+      const saved = reduce(PAYDEC_AS_HR, { type: "op-save", id: "",
+        by: PAYDEC_HR, on: PAYDEC_ON, input } as Action);
       const sent = reduce(saved, { type: "op-send", id: "OP-0001",
         by: PAYDEC_HR, on: PAYDEC_ON });
       return { ...sent, role: "employee", meId: PAYDEC_FIN,
@@ -507,6 +508,20 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     },
     decline: (reason) => taxAct(financeHolder(TAX_DATA),
       { type: "tax-decline", ret: "vat", reason }),
+  },
+  // Fixed assets: a depreciation run, and a category setting change.
+  "fa-run-decide": {
+    start: () => ({ ...after({ type: "fa-run-prepare", month: "2026-10",
+      by: PAY_MAKER, on: PAY_DAY }), role: "hr" }),
+    decline: (reason) => ({ type: "fa-run-decide", id: "run-1",
+      verdict: "decline", by: PAY_CHECKER, on: PAY_DAY, reason }),
+  },
+  "fa-cat-decide": {
+    start: () => ({ ...after({ type: "fa-cat-ask", category: "computer",
+      life: 48, residualPct: 15, reason: "Longer use", by: PAY_MAKER,
+      on: PAY_DAY }), role: "hr" }),
+    decline: (reason) => ({ type: "fa-cat-decide", id: "chg-1",
+      verdict: "decline", by: PAY_CHECKER, on: PAY_DAY, reason }),
   },
 };
 

@@ -132,9 +132,10 @@ describe("the lines that were missing", () => {
     s = run(s, { type: "undecide", id: ap });
     expect(last(s)).toMatch(/took back the decision on the new employee/);
     s = run({ ...s, role: "gm" }, { type: "decide", id: ap,
-      verdict: "decline" });
+      verdict: "decline", reason: "Role is not funded this year." });
     expect(last(s)).toBe("Khalid Al Nuaimi declined the new employee " +
-      "record for Zainab Test.");
+      "record for Zainab Test. A reason was given.");
+    expect(last(s)).not.toContain("not funded");
   });
 
   it("a time card correction says booked, and names the person", () => {

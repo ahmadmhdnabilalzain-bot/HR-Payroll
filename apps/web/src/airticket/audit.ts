@@ -40,7 +40,8 @@ export const airticketAudit = (): AuditDef => audit<AirticketAction>(TYPES,
         `${c.who} signed off air ticket claim ${of(a.id)}.`);
       case "at-claim-decline": return c.make("airticket.declined",
         "people", forClaim(a.id),
-        `${c.who} declined air ticket claim ${of(a.id)}.`);
+        `${c.who} declined air ticket claim ${of(a.id)}. A reason was ` +
+        "given.");
       case "at-claim-book": return c.make("airticket.booked", "people",
         forClaim(a.id),
         `${c.who} booked air ticket claim ${of(a.id)}.`);

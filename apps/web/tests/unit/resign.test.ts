@@ -46,7 +46,7 @@ function draft(id: string, letter = "Dear HR, I resign.") {
 const mark = (target: string, by: string, order: number,
   verdict: "signed" | "declined" | "withdrawn" = "signed"): Action =>
   ({ type: "resign-mark", mark: { target, order, verdict, by, on: TODAY,
-    comment: "" } });
+    comment: verdict === "declined" ? "Notice is too short." : "" } });
 
 describe("the notice date (the demo's own today)", () => {
   it("is today plus the contract notice, from the engine's rule", () => {

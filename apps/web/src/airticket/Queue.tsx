@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import { useToast } from "../ui/Toast";
 import { Guide, PageHead } from "../ui/templates";
 import { atClaimsVisible, atMayAct } from "./logic";
@@ -26,12 +27,16 @@ export function Queue() {
   const seg = pick ?? (mineRows.length > 0 ? "mine" : "all");
   const rows = seg === "all" ? all : mineRows;
   const by = personFor(data, state.role);
-  const act = (type: "at-claim-sign" | "at-claim-decline" |
-    "at-claim-book", c: AtClaim): void => {
+  const act = (type: "at-claim-sign" | "at-claim-book",
+    c: AtClaim): void => {
     dispatch({ type, id: c.id, by, on: data.people.asOf,
       role: state.role });
-    toast.show(w(type === "at-claim-book" ? "sBooked"
-      : type === "at-claim-sign" ? "signOff" : "sDeclined"));
+    toast.show(w(type === "at-claim-book" ? "sBooked" : "signOff"));
+  };
+  const declineWith = (c: AtClaim, reason: string): void => {
+    dispatch({ type: "at-claim-decline", id: c.id, by,
+      on: data.people.asOf, role: state.role, reason });
+    toast.show(w("sDeclined"));
   };
   return (
     <Guard title={w("queueTitle")}>
@@ -71,10 +76,11 @@ export function Queue() {
                       className={`${b.btn} ${b.primary}`}
                       onClick={() => act("at-claim-sign", c)}>
                       {w("signOff")}</button>}
-                  <button type="button"
+                  <DeclineControl label={w("decline")}
                     className={`${b.btn} ${b.secondary}`}
-                    onClick={() => act("at-claim-decline", c)}>
-                    {w("decline")}</button>
+                    title={w("declineTitle")}
+                    submitLabel={w("declineSubmit")}
+                    onDecline={(reason) => declineWith(c, reason)} />
                 </span>)}
             </li>))}</ul>}
       </div>

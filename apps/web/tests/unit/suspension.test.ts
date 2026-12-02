@@ -70,7 +70,7 @@ describe("the reducer", () => {
     expect(send(o, { type: "susp-decline", id: "susp-1", reason: " ",
       on: TODAY, by: GM })).toBe(o);
     const dec = send(o, { type: "susp-decline", id: "susp-1",
-      reason: "No", on: TODAY, by: GM });
+      reason: "Not enough evidence yet", on: TODAY, by: GM });
     expect(dec.suspCases[0]!.status).toBe("declined");
     expect(send(dec, { type: "susp-signoff", id: "susp-1", on: TODAY,
       by: GM })).toBe(dec);
@@ -198,7 +198,7 @@ describe("seats and status", () => {
     expect(visibleCases(d, role(s, "employee"))).toHaveLength(1);
     expect(visibleCases(d, role(s, "manager"))).toHaveLength(0);
     const dec = send(opened(), { type: "susp-decline", id: "susp-1",
-      reason: "no", on: TODAY, by: GM });
+      reason: "Not enough evidence yet", on: TODAY, by: GM });
     expect(visibleCases(d, role(dec, "employee"))).toHaveLength(0);
   });
   it("who acts", () => {

@@ -1,5 +1,6 @@
 import type { AirticketCabin, AirticketClaimState } from "@payroll/engine";
 import { airticketAfterSignOff } from "@payroll/engine";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { Role } from "../demo/state";
 
 /**
@@ -61,6 +62,8 @@ export interface AtClaim {
   state: AirticketClaimState;
   signs: AtSign[];
   decided: AtSign | null;
+  /** Why it was declined; "" when it was not declined. */
+  declineReason: string;
 }
 
 export interface AirticketSlice {
@@ -81,7 +84,7 @@ export type AirticketAction =
   | { type: "at-claim-sign"; id: string; by: string; on: string;
     role: Role }
   | { type: "at-claim-decline"; id: string; by: string; on: string;
-    role: Role }
+    role: Role; reason: string }
   | { type: "at-claim-book"; id: string; by: string; on: string;
     role: Role }
   | { type: "at-link"; id: string; requestId: string | null;
@@ -133,7 +136,7 @@ export function reduceAirticket<S extends AirticketSlice>(s: S,
         employeeId: a.employeeId, date: a.date, route: a.route,
         amount: a.amount, fileName: a.fileName, requestId: a.requestId,
         raisedOn: a.on, raisedBy: a.by, state: "waiting-manager",
-        signs: [], decided: null };
+        signs: [], decided: null, declineReason: "" };
       return { ...s, atClaims: [...s.atClaims, claim],
         atNext: s.atNext + 1 };
     }
@@ -146,9 +149,13 @@ export function reduceAirticket<S extends AirticketSlice>(s: S,
     }
     case "at-claim-decline": {
       const c = find(a.id);
-      if (c === undefined || !open(c)) return s;
+      // The one rule for every decline: no valid reason, no decline.
+      if (c === undefined || !open(c) || !isDeclineReason(a.reason)) {
+        return s;
+      }
       return upd(a.id, (x) => ({ ...x, state: "declined",
-        decided: { by: a.by, on: a.on, role: a.role } }));
+        decided: { by: a.by, on: a.on, role: a.role },
+        declineReason: cleanReason(a.reason) }));
     }
     case "at-claim-book": {
       const c = find(a.id);
