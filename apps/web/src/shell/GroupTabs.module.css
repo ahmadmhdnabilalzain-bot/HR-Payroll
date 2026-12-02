@@ -172,6 +172,14 @@
   overflow: visible;
 }
 
+/* Never a pointer, whatever the tab styles say (the "More" tab sets
+ * one): the copy takes no clicks and shows no hand. */
+.measure,
+.measure * {
+  cursor: default;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .moreList,
   .chev {
