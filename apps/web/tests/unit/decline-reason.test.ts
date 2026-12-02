@@ -18,7 +18,8 @@ describe("leave decline reason", () => {
     const s = as("manager");
     for (const reason of ["", "   ", "ab", "  a  ", "x".repeat(
       DECLINE_REASON_MAX + 1)]) {
-      const next = reduce(s, { type: "decide", id: ID, verdict: "decline", reason });
+      const next = reduce(s, { type: "decide", id: ID, verdict: "decline",
+        reason });
       expect(next).toBe(s);
       expect(next.decided[ID]).toBeUndefined();
     }
