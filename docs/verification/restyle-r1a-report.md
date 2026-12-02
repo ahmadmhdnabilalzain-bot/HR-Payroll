@@ -79,12 +79,13 @@ no sideways scroll at 1440 x 900 and 390 x 844:
 `feedback-concerns-*`, `values-*`, `values-manage-*`, `values-report-*`
 (each at `-1440x900.jpg` and `-390x844.jpg`).
 
-I looked at 6 of the 14 closely: feedback feed (both sizes), values list,
-values manage (phone), values report (phone), give (both sizes). They
-show no clipped labels or layout breaks. The values report row labels
-are in bold at the body size, which I left as it is. The other 8
-(ask, concerns, values manage on desktop, values report on desktop) are
-the same components and I did not view them.
+I looked at 7 of the 14: feedback feed (both sizes), feedback give
+(both sizes), values list (desktop), values manage (phone), values report
+(phone). They show no clipped labels or layout breaks. The values report
+row labels are in bold at the body size, which I left as it is. The other
+7 (feedback ask and concerns at both sizes, values list at phone size,
+values manage and values report at desktop size) use the same components,
+and I did not view them.
 
 ## Remaining
 
