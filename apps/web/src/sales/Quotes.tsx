@@ -9,6 +9,7 @@ import { reasonOk } from "./rules";
 import type { Sales } from "./useSales";
 import { totalsOf } from "./vat";
 import { customerOf, invoiceOf, quoteOf } from "./world";
+import { Card } from "../ui/kit";
 import s from "./sales.module.css";
 
 /** `#/sales/quotes`: every quote and where it stands. */
@@ -22,21 +23,23 @@ export function QuoteList(p: { sal: Sales }) {
       {mayWork(sal.seat) && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("sales", "quotes", "new")}>{say("qt.add")}</a></div>}
-      <ul className={s.rows}>
-        {w.quotes.map((q) => (
-          <li key={q.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("sales", "quotes", q.id)}>
-                <strong>{q.number}</strong></a>
-              <span>{customerOf(w, q.customerId)?.name ?? ""}</span>
-              <span className={s.muted}>{sal.day(q.date)}</span>
-            </div>
-            <div className={s.rowSide}>
-              <Status state={q.state} word={say(`qs.${q.state}`)} />
-              <Amt n={totalsOf(q.lines, q.date).total} />
-            </div>
-          </li>))}
-      </ul>
+      <Card as="section" pad="none" container ariaLabel={say("qt.title")}>
+        <ul className={s.rows}>
+          {w.quotes.map((q) => (
+            <li key={q.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("sales", "quotes", q.id)}>
+                  <strong>{q.number}</strong></a>
+                <span>{customerOf(w, q.customerId)?.name ?? ""}</span>
+                <span className={s.muted}>{sal.day(q.date)}</span>
+              </div>
+              <div className={s.rowSide}>
+                <Status state={q.state} word={say(`qs.${q.state}`)} />
+                <Amt n={totalsOf(q.lines, q.date).total} />
+              </div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }

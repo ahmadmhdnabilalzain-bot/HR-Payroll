@@ -4,10 +4,18 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { StatusChip, type KitTone } from "../ui/kit";
 import type { Fils } from "./model";
 import type { Say, WordKey } from "./words";
 import s from "./sales.module.css";
 import { PageHead, type Crumb } from "../ui/templates";
+
+/** The tone of each document or receipt state: the word says it, the
+ * tone and the icon only repeat it (never colour alone). */
+const TONE: Record<string, KitTone> = { draft: "neutral",
+  waiting: "attention", issued: "info", "part-paid": "attention",
+  paid: "positive", void: "neutral", sent: "info", accepted: "positive",
+  declined: "neutral" };
 
 /** An amount: always through <Money/>, so Hide amounts masks it. */
 export function Amt(p: { n: Fils }) {
@@ -66,8 +74,9 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** A state as a kit StatusChip: the word from the page, the tone by state. */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.word}</StatusChip>;
 }
 
 export const Back = (p: { say: Say; k: WordKey; rest: string[] }) => (
