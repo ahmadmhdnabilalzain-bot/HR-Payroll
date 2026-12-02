@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
 import type { Lang } from "../i18n/types";
 import { useLocale } from "../i18n/LocaleProvider";
-import b from "../ui/button.module.css";
-import h from "../people/hiring/hiring.module.css";
-import s from "../recruiting/recruiting.module.css";
+import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
+import css from "./Stages.module.css";
 import {
   DECIDERS,
   MAX_STAGES,
@@ -58,64 +58,72 @@ export function StageRow(p: { st: Stage; stages: Stage[]; i: number;
     setWhy(null);
   };
   return (
-    <li className={h.stack}>
-      <div className={s.row}>
+    <li className={css.stageRow}>
+      <div className={css.stageHead}>
         <strong>{pick(st.label, lang)}</strong>
-        <span className={s.quiet}>{[st.owner, pick(DECIDER[st.decider],
+        <span className={css.meta}>{[st.owner, pick(DECIDER[st.decider],
           lang)].filter((x) => x !== "").join(" · ")}</span>
       </div>
-      <span className={s.quiet}>{items.length === 0
+      <span className={css.meta}>{items.length === 0
         ? pick(W.noScorecard, lang) : fill(pick(W.scoreList, lang),
           { items: items.join(", ") })}</span>
       {p.hr && (
-        <div className={h.actions}>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={i === 0} onClick={() => p.act({ k: "move", id: st.id,
-              name: st.label.en, dir: -1 })}>{pick(W.up, lang)}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={i === stages.length - 1} onClick={() => p.act({ k:
-              "move", id: st.id, name: st.label.en, dir: 1 })}>{pick(
-              W.down, lang)}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
+        <div className={css.actions}>
+          <Button variant="quiet" disabled={i === 0}
+            onClick={() => p.act({ k: "move", id: st.id,
+              name: st.label.en, dir: -1 })}>{pick(W.up, lang)}</Button>
+          <Button variant="quiet" disabled={i === stages.length - 1}
+            onClick={() => p.act({ k: "move", id: st.id,
+              name: st.label.en, dir: 1 })}>{pick(W.down, lang)}</Button>
+          <Button variant="secondary"
             onClick={() => setEditing(!editing)}>{pick(W.edit, lang)}
-          </button>
-          <button type="button" className={`${b.btn} ${b.danger}`}
-            disabled={blocked !== null} onClick={() => p.act({ k: "remove",
-              id: st.id, name: st.label.en, inUse: p.occupied })}>{pick(
-              W.remove, lang)}</button>
+          </Button>
+          <Button variant="danger" disabled={blocked !== null}
+            onClick={() => p.act({ k: "remove", id: st.id,
+              name: st.label.en, inUse: p.occupied })}>{pick(W.remove,
+              lang)}</Button>
         </div>
       )}
-      {blocked !== null && <p className={s.note}>{blocked}</p>}
+      {blocked !== null && (
+        <Card variant="tinted" tone="attention" pad="sm" informational>
+          <p className={css.note}>{blocked}</p>
+        </Card>
+      )}
       {editing && (
-        <div className={h.stack}>
-          <label className={h.field}><span>{pick(W.nameEn, lang)}</span>
+        <div className={css.form}>
+          <label className={css.field}><span>{pick(W.nameEn, lang)}</span>
             <input value={en} maxLength={40}
               onChange={(e) => setEn(e.target.value)} /></label>
-          <label className={h.field}><span>{pick(W.nameAr, lang)}</span>
+          <label className={css.field}><span>{pick(W.nameAr, lang)}</span>
             <input value={ar} maxLength={40}
               onChange={(e) => setAr(e.target.value)} /></label>
-          <label className={h.field}><span>{pick(W.owner, lang)}</span>
+          <label className={css.field}><span>{pick(W.owner, lang)}</span>
             <input value={owner} maxLength={80}
               onChange={(e) => setOwner(e.target.value)} /></label>
-          <label className={h.field}><span>{pick(W.decides, lang)}</span>
+          <label className={css.field}><span>{pick(W.decides, lang)}</span>
             <select value={decider} onChange={(e) => setDecider(
               e.target.value as Decider)}>
               {DECIDERS.map((d) => <option key={d} value={d}>{pick(
                 DECIDER[d], lang)}</option>)}
             </select></label>
-          <fieldset className={h.field}>
+          <fieldset className={css.fieldset}>
             <legend>{pick(W.scorecard, lang)}</legend>
             {p.comps.map((c) => (
-              <label key={c.id}><input type="checkbox"
-                checked={picked.includes(c.id)} onChange={() => setPicked(
-                  (x) => x.includes(c.id) ? x.filter((y) => y !== c.id)
-                    : [...x, c.id])} /> {c.label} ({c.weight}%)</label>
+              <label key={c.id} className={css.check}><input
+                type="checkbox" checked={picked.includes(c.id)}
+                onChange={() => setPicked((x) => x.includes(c.id)
+                  ? x.filter((y) => y !== c.id) : [...x, c.id])} /> {c.label}
+                {" "}({c.weight}%)</label>
             ))}
           </fieldset>
-          {why !== null && <p className={s.note}>{why}</p>}
-          <div className={h.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>{pick(W.save, lang)}</button>
+          {why !== null && (
+            <Card variant="tinted" tone="attention" pad="sm" informational>
+              <p className={css.note}>{why}</p>
+            </Card>
+          )}
+          <div className={css.actions}>
+            <Button variant="primary" onClick={save}>{pick(W.save, lang)}
+            </Button>
           </div>
         </div>
       )}
@@ -145,28 +153,39 @@ export function AddStage(p: { stages: Stage[]; act(op: StageOp): void }) {
     setWhy(null);
   };
   return (
-    <form className={h.stack} onSubmit={submit}>
-      <h2 className={s.h3}>{pick(W.addTitle, lang)}</h2>
-      <label className={h.field}><span>{pick(W.nameEn, lang)}</span>
-        <input value={en} maxLength={40}
-          onChange={(e) => setEn(e.target.value)} /></label>
-      <label className={h.field}><span>{pick(W.nameAr, lang)}</span>
-        <input value={ar} maxLength={40}
-          onChange={(e) => setAr(e.target.value)} /></label>
-      <label className={h.field}><span>{pick(W.owner, lang)}</span>
-        <input value={owner} maxLength={80}
-          onChange={(e) => setOwner(e.target.value)} /></label>
-      <label className={h.field}><span>{pick(W.decides, lang)}</span>
-        <select value={decider} onChange={(e) => setDecider(
-          e.target.value as Decider)}>
-          {DECIDERS.map((d) => <option key={d} value={d}>{pick(DECIDER[d],
-            lang)}</option>)}
-        </select></label>
-      {why !== null && <p className={s.note}>{why}</p>}
-      <div className={h.actions}>
-        <button type="submit" className={`${b.btn} ${b.secondary}`}>{pick(
-          W.addGo, lang)}</button>
+    <Card container as="section" labelledBy="stage-add-h" pad="none">
+      <div className={css.head}>
+        <SectionHeader level={2} id="stage-add-h"
+          title={pick(W.addTitle, lang)} />
       </div>
-    </form>
+      <div className={css.body}>
+        <form className={css.form} onSubmit={submit}>
+          <label className={css.field}><span>{pick(W.nameEn, lang)}</span>
+            <input value={en} maxLength={40}
+              onChange={(e) => setEn(e.target.value)} /></label>
+          <label className={css.field}><span>{pick(W.nameAr, lang)}</span>
+            <input value={ar} maxLength={40}
+              onChange={(e) => setAr(e.target.value)} /></label>
+          <label className={css.field}><span>{pick(W.owner, lang)}</span>
+            <input value={owner} maxLength={80}
+              onChange={(e) => setOwner(e.target.value)} /></label>
+          <label className={css.field}><span>{pick(W.decides, lang)}</span>
+            <select value={decider} onChange={(e) => setDecider(
+              e.target.value as Decider)}>
+              {DECIDERS.map((d) => <option key={d} value={d}>{pick(
+                DECIDER[d], lang)}</option>)}
+            </select></label>
+          {why !== null && (
+            <Card variant="tinted" tone="attention" pad="sm" informational>
+              <p className={css.note}>{why}</p>
+            </Card>
+          )}
+          <div className={css.actions}>
+            <Button type="submit" variant="secondary">{pick(W.addGo,
+              lang)}</Button>
+          </div>
+        </form>
+      </div>
+    </Card>
   );
 }

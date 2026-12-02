@@ -2,7 +2,8 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { postOf } from "../recruiting/log";
 import { reqHref } from "../recruiting/reqs";
-import { Button } from "../ui/Button";
+import { Button, buttonClass } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { mayAct } from "./access";
 import { BoardRow } from "./BoardRow";
@@ -51,38 +52,58 @@ export function PositionPage({ reqKey }: { reqKey: string }) {
   return (
     <section className={c.page} aria-labelledby="jb-p">
       <PageHead id="jb-p" title={r.title} back={back}
-        lede={`${r.departmentText}, ${r.place}`} />
-      <p><a className={c.link} href={reqHref(r.key)}>
-        {pick(W.fixPost, lang)}</a></p>
-      {!may && <p className={c.note}>{pick(W.readOnly, lang)}</p>}
-      {may && (
-        <fieldset className={c.block}>
-          <legend className={c.h2}>{pick(W.chooseHead, lang)}</legend>
-          {CONNECTORS.map((conn) => {
-            const done = statusOf(state.jbLog, r.key, conn.id).status ===
-              "published";
-            return (
-              <label key={conn.id} className={c.check}>
-                <input type="checkbox" disabled={done}
-                  checked={chosen.includes(conn.id)}
-                  onChange={(e) => toggle(conn.id, e.target.checked)} />
-                {conn.name[lang]}
-              </label>
-            );
-          })}
-          <div className={c.row}>
-            <Button variant="primary" disabled={chosen.length === 0}
-              onClick={publish}>{pick(W.publishChosen, lang)}</Button>
-          </div>
-        </fieldset>
+        lede={`${r.departmentText}, ${r.place}`}
+        actions={<a className={buttonClass("secondary")}
+          href={reqHref(r.key)}>{pick(W.fixPost, lang)}</a>} />
+      {!may && (
+        <Card variant="tinted" tone="info" informational pad="sm">
+          <p className={c.quiet}>{pick(W.readOnly, lang)}</p>
+        </Card>
       )}
-      <div className={c.block}>
-        <h2 className={c.h2}>{pick(W.statusHead, lang)}</h2>
-        <ul className={c.list}>
-          {CONNECTORS.map((conn) => (
-            <BoardRow key={conn.id} r={r} conn={conn} may={may} />
-          ))}
-        </ul>
+      <div className={c.grid}>
+        {may && (
+          <Card container pad="none" className={c.narrow}>
+            <div className={c.head}>
+              <fieldset className={c.fieldset} aria-labelledby="jb-choose">
+                <SectionHeader level={2} id="jb-choose"
+                  title={pick(W.chooseHead, lang)} />
+                <div className={c.body}>
+                  {CONNECTORS.map((conn) => {
+                    const done = statusOf(state.jbLog, r.key, conn.id)
+                      .status === "published";
+                    return (
+                      <label key={conn.id} className={c.check}>
+                        <input type="checkbox" disabled={done}
+                          checked={chosen.includes(conn.id)}
+                          onChange={(e) => toggle(conn.id,
+                            e.target.checked)} />
+                        {conn.name[lang]}
+                      </label>
+                    );
+                  })}
+                  <div className={c.actions}>
+                    <Button variant="primary"
+                      disabled={chosen.length === 0}
+                      onClick={publish}>
+                      {pick(W.publishChosen, lang)}</Button>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </Card>
+        )}
+        <Card as="section" labelledBy="jb-status" container pad="none"
+          className={may ? c.wide : c.full}>
+          <div className={c.head}>
+            <SectionHeader level={2} id="jb-status"
+              title={pick(W.statusHead, lang)} />
+          </div>
+          <ul className={c.list}>
+            {CONNECTORS.map((conn) => (
+              <BoardRow key={conn.id} r={r} conn={conn} may={may} />
+            ))}
+          </ul>
+        </Card>
       </div>
     </section>
   );
