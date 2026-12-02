@@ -28,7 +28,6 @@ import { formatMoney, formatMonthName } from "../../i18n/format";
 import type { Lang } from "../../i18n/types";
 import { peekTime } from "../../demo/data/time-load";
 import { claimsToDecide } from "../../time/counts";
-import { okrNeeding } from "../../okr/notes";
 import { hrefOf } from "../../demo/route";
 import { registry } from "../../kernel/registry";
 import { enabled } from "../../tenant/modules";
@@ -39,12 +38,7 @@ import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
 import { teamTodayRows } from "../inbox/team-today";
 import { quietMoments } from "../../ux/people/support";
-import {
-  leaveWaitingForMe,
-  managerDecisions,
-  purchaseToSign,
-  purchaseWaits,
-} from "./decisions";
+import { leaveWaitingForMe, managerDecisions } from "./decisions";
 import { B, fill, plural } from "./words";
 import { wordsFor } from "./words-ar";
 
@@ -629,46 +623,15 @@ export function myReviewsTile(c: Ctx, w: Words = B): Tile {
     due: team.length === 0 ? null : due };
 }
 
-/** Purchasing the manager signs off: requisitions first, then the orders,
- * deliveries and bills asked of them (the Purchasing count, one source). */
-export function myPurchaseTile(c: Ctx, w: Words = B): Tile {
-  const count = purchaseToSign(c.d, c.s);
-  const waits = purchaseWaits(c.d, c.s);
-  const req = waits.reqs[0];
-  const order = waits.orders[0];
-  const orders = waits.orders.length + waits.due.length + waits.bills.length;
-  return { id: "my-purchase", title: w.myPurchase, count,
-    unit: w.signOff, status: count > 0 ? "action" : "ok",
-    worst: req !== undefined ? fill(w.purchaseWorst, { number: req.number,
-      title: req.title }) : order !== undefined
-      ? fill(w.orderWorst, { number: order.number }) : w.noPurchase,
-    facts: [fill(w.purchaseSplit, { reqs: waits.reqs.length, orders })],
-    href: waits.reqs.length > 0 ? link(c, "purchase.requisitions")
-      : link(c, "purchase.orders"),
-    link: w.openPurchase, due: null };
-}
-
-/** Check-ins: my key results at risk or due a check-in. A thing to keep an
- * eye on, not a decision: this card is "Watch" and not in the total. */
-export function myCheckinsTile(c: Ctx, w: Words = B): Tile {
-  const needing = okrNeeding(c.d, c.s);
-  const first = needing[0];
-  return { id: "my-checkins", title: w.myCheckins, count: needing.length,
-    unit: w.checkinsUnit, status: needing.length > 0 ? "watch" : "ok",
-    worst: first === undefined ? w.noCheckins : fill(w.checkinsWorst,
-      { title: first.title }),
-    facts: [], href: link(c, "okr.checkins"), link: w.openCheckins,
-    due: null };
-}
-
 // Boards -----------------------------------------------------------------
 
 /** Tiles the modules add, only for modules the tenant has switched on
  * (spec 2.7 rule 3); none for a tenant that has none of those. */
-function moduleTiles(c: Ctx, board: "hr" | "gm" | "manager"): Tile[] {
+function moduleTiles(c: Ctx, board: "hr" | "gm" | "manager",
+  lang?: Lang): Tile[] {
   return registry().tiles(enabled).filter((t) => t.boards.includes(board) &&
     (t.when === undefined || t.when(c.d, c.s)))
-    .map((t) => t.provide(c.d, c.s));
+    .map((t) => t.provide(c.d, c.s, lang));
 }
 
 /** HR manager: every daily job, by priority. */
@@ -726,8 +689,8 @@ export function managerBoard(d: DemoData, s: DemoState,
   const c = { d, s };
   const w = wordsFor(lang);
   return byPriority([myTeamTile(c), myRequestsTile(c, w),
-    myOvertimeTile(c, w), myPurchaseTile(c, w), myReviewsTile(c, w),
-    myCheckinsTile(c, w), ...moduleTiles(c, "manager")]);
+    myOvertimeTile(c, w), myReviewsTile(c, w),
+    ...moduleTiles(c, "manager", lang)]);
 }
 
 export interface Chip { id: TileId; count: number; label: string;

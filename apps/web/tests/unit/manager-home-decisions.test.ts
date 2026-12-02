@@ -137,7 +137,7 @@ describe("manager Home: what waits for the manager's decision", () => {
     const m = managerDecisions(d, as("manager"));
     expect(managerHeadline(m)).toEqual({ key: "home.teamTitle", count: 7 });
     const zero: ManagerDecisions = { leave: 0, overtime: 0, crew: 0,
-      purchase: 0, reviews: 0 };
+      modules: 0, reviews: 0 };
     const one = (x: Partial<ManagerDecisions>) =>
       managerHeadline({ ...zero, ...x });
     expect(one({})).toEqual({ key: "home.teamNoneAny", count: 0 });
@@ -146,7 +146,7 @@ describe("manager Home: what waits for the manager's decision", () => {
     expect(one({ overtime: 1 })).toEqual({ key: "home.teamOneOvertime",
       count: 1 });
     expect(one({ crew: 1 })).toEqual({ key: "home.teamOneCrew", count: 1 });
-    expect(one({ purchase: 1 })).toEqual({ key: "home.teamOnePurchase",
+    expect(one({ modules: 1 })).toEqual({ key: "home.teamOneThing",
       count: 1 });
     expect(one({ reviews: 1 })).toEqual({ key: "home.teamOneReview",
       count: 1 });

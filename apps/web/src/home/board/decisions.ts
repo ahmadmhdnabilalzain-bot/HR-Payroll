@@ -2,17 +2,20 @@ import { peekTime } from "../../demo/data/time-load";
 import type { DemoData } from "../../demo/data/types";
 import type { DemoState } from "../../demo/state";
 import { personFor, requestRows } from "../../demo/time-off";
+import type { Lang } from "../../i18n/types";
+import { registry } from "../../kernel/registry";
 import { reviewsToDo } from "../../people/appraisal/progress";
-import { meOf } from "../../payrun/flow/view";
-import { centreHeads, waitingFor } from "../../purchase/work";
+import { enabled } from "../../tenant/modules";
 import { claimsToDecide, crewToDecide } from "../../time/counts";
+import type { Tile } from "./tiles";
 
 /**
  * What waits for the team manager's own decision, each item counted
  * once. This is the one source for the manager's Home (the cards, the
  * headline) and for the rail badges: Operations reads the overtime and
- * crew counts, Requests the leave count, Pay the purchasing count and Me
- * the reviews to rate now.
+ * crew counts, Requests the leave count, Me the reviews to rate now, and
+ * each optional module's own decisions (Purchasing's sign-offs) read the
+ * same provider that builds its Home card (a tile with `decision: true`).
  *
  * Not here, because nobody waits on the manager to decide them: the
  * manager's own requests waiting on others, their own key results due a
@@ -26,11 +29,10 @@ export interface ManagerDecisions {
   overtime: number;
   /** Crew overtime requests from the team, waiting for the manager. */
   crew: number;
-  /** Purchase requisitions and orders the manager signs off (and the
-   * purchasing items they match), as the Purchasing count reads them. */
-  purchase: number;
   /** Team reviews the manager can rate now (the self review is in). */
   reviews: number;
+  /** Decisions the optional modules add (decision tiles, see above). */
+  modules: number;
 }
 
 /** Leave requests whose approver is the viewer and that wait. */
@@ -41,18 +43,14 @@ export function leaveWaitingForMe(d: DemoData, s: DemoState): number {
 }
 
 /**
- * What the viewer signs or matches in Purchasing: the requisitions,
- * orders, deliveries and bills asked of them. The Purchasing count
- * (nav/areas/purchase.ts) and the manager's card read this one function.
+ * The Home tiles the modules add that are decisions for this board,
+ * while the module is on. The Home cards and the total both read this.
  */
-export function purchaseWaits(d: DemoData, s: DemoState) {
-  return waitingFor(s, meOf(d, s), d.payCalendar().asOf, centreHeads(d));
-}
-
-/** The Purchasing count: all the waits above, once each. */
-export function purchaseToSign(d: DemoData, s: DemoState): number {
-  const w = purchaseWaits(d, s);
-  return w.reqs.length + w.orders.length + w.due.length + w.bills.length;
+export function moduleDecisionTiles(d: DemoData, s: DemoState,
+  board: "manager", lang?: Lang): Tile[] {
+  return registry().tiles(enabled).filter((t) => t.decision === true &&
+    t.boards.includes(board) && (t.when === undefined || t.when(d, s)))
+    .map((t) => t.provide(d, s, lang));
 }
 
 /**
@@ -65,17 +63,18 @@ export function managerDecisions(d: DemoData, s: DemoState)
   return { leave: leaveWaitingForMe(d, s),
     overtime: t === null ? 0 : claimsToDecide(t, d, s).length,
     crew: t === null ? 0 : crewToDecide(t, d, s).length,
-    purchase: purchaseToSign(d, s),
-    reviews: reviewsToDo(d, s, "team") };
+    reviews: reviewsToDo(d, s, "team"),
+    modules: moduleDecisionTiles(d, s, "manager").reduce((sum, x) =>
+      sum + x.count, 0) };
 }
 
 export const decisionTotal = (x: ManagerDecisions): number =>
-  x.leave + x.overtime + x.crew + x.purchase + x.reviews;
+  x.leave + x.overtime + x.crew + x.reviews + x.modules;
 
 /** The headline's words: the total, or the one item named. */
 export type HeadlineKey = "home.teamNoneAny" | "home.teamTitle" |
   "home.teamTitleOne" | "home.teamOneOvertime" | "home.teamOneCrew" |
-  "home.teamOnePurchase" | "home.teamOneReview";
+  "home.teamOneThing" | "home.teamOneReview";
 
 export function managerHeadline(x: ManagerDecisions)
   : { key: HeadlineKey; count: number } {
@@ -85,6 +84,6 @@ export function managerHeadline(x: ManagerDecisions)
   if (x.leave === 1) return { key: "home.teamTitleOne", count: 1 };
   if (x.overtime === 1) return { key: "home.teamOneOvertime", count: 1 };
   if (x.crew === 1) return { key: "home.teamOneCrew", count: 1 };
-  if (x.purchase === 1) return { key: "home.teamOnePurchase", count: 1 };
+  if (x.modules === 1) return { key: "home.teamOneThing", count: 1 };
   return { key: "home.teamOneReview", count: 1 };
 }

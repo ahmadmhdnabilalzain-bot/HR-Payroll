@@ -8,6 +8,7 @@ import {
 import { AREAS as OKR_AREAS } from "../nav/areas/okr";
 import { okrItem } from "./item";
 import { okrAudit } from "./audit";
+import { checkinsHomeTile } from "./homeTile";
 import { okrNotes } from "./notes";
 
 declare module "../demo/state" {
@@ -48,5 +49,9 @@ export default defineModule({
   notes: () => [
     { id: "okr", place: "main",
       provide: (d, s) => okrNotes(d, s) },
+  ],
+  tiles: () => [
+    { id: "okr", boards: ["manager"],
+      provide: (d, s, lang) => checkinsHomeTile(d, s, lang) },
   ],
 });

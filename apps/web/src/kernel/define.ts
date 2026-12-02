@@ -7,6 +7,7 @@ import type {
 } from "../demo/data/home-types";
 import type { Action, DemoState } from "../demo/state";
 import type { Tile } from "../home/board/tiles";
+import type { Lang } from "../i18n/types";
 import type { InboxNote } from "../home/inbox/model";
 import type { Resolver } from "../item/types";
 import type { Area } from "../nav/types";
@@ -134,7 +135,12 @@ export interface TileDef {
   /** When it returns false the tile is left out (a tile that only
    * exists while something waits). */
   when?(d: DemoData, s: DemoState): boolean;
-  provide(d: DemoData, s: DemoState): Tile;
+  /** True when the tile's count is a decision the viewer must make: it
+   * then counts in the manager's "waits for your decision" total (Home
+   * headline) and in the rail badges, from the same provider. */
+  decision?: boolean;
+  /** `lang` is the page language, for the tile's own words. */
+  provide(d: DemoData, s: DemoState, lang?: Lang): Tile;
 }
 
 /**

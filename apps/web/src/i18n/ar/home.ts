@@ -184,7 +184,7 @@ export const home: ArOf<typeof en> = {
   teamOneOvertime: "طلب عمل إضافي واحد بانتظارك.",
   teamOneCrew: "طلب عمل إضافي للفريق واحد بانتظارك.",
   teamOneReview: "تقييم واحد بانتظارك لتقييمه.",
-  teamOnePurchase: "طلب شراء واحد بانتظار توقيعك.",
+  teamOneThing: "شيء واحد بانتظار قرارك.",
   teamNoneAny: "لا شيء بانتظار قرارك.",
   teamNone: "لا طلبات إجازة بانتظارك.",
   teamWaiting: "بانتظارك",

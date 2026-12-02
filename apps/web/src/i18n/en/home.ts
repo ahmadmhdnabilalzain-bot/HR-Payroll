@@ -153,7 +153,7 @@ export const home = {
   teamOneOvertime: "One overtime claim waits for you.",
   teamOneCrew: "One crew overtime request waits for you.",
   teamOneReview: "One review waits for you to rate.",
-  teamOnePurchase: "One purchase waits for your sign-off.",
+  teamOneThing: "One thing waits for your decision.",
   teamNoneAny: "Nothing waits for your decision.",
   teamNone: "No leave requests wait for you.",
   teamWaiting: "Waiting for you",

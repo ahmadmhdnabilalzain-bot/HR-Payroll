@@ -1,11 +1,11 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area, NavCtx } from "../nav/types";
-import { purchaseToSign } from "../home/board/decisions";
+import { purchaseToSign } from "./decisions";
 
 const ROLES = ["hr", "gm", "manager"] as const;
 const at = (...rest: string[]) => ({ section: "purchase" as const, rest });
 /** What the viewer signs or matches in Purchasing: one count with the
- * manager's Home card (home/board/decisions.ts). */
+ * manager's Home card (purchase/homeTile.ts, same function). */
 const count = (c: NavCtx): number | null => {
   const n = purchaseToSign(c.data, c.state);
   return n === 0 ? null : n;
