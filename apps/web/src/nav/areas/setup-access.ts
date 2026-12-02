@@ -37,7 +37,8 @@ export const AREAS: readonly Area[] = [
   // The webhook pages are for HR and the General manager only (see
   // setup/access/hookGate.ts), so the area is not listed for other seats.
   { ...area("setup.hooks", "connections", "Webhooks", "LF",
-    ["connections", "hooks"], "S31 events delivery"), roles: ["hr", "gm"] },
+    ["connections", "hooks"], "S31 events delivery"), roles: ["hr", "gm"],
+    noIt: true },
   // NEEDS NATIVE REVIEW: the Arabic labels of the C4 webhook pages are new.
   // Both sit behind the Webhooks switch (feature-switch/mirror.ts).
   { id: "setup.hook-events", section: "setup", group: "connections",
