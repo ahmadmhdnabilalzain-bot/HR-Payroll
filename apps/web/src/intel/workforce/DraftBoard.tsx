@@ -11,7 +11,7 @@ import { Strip } from "./parts";
 import { analyse, type MergeOut } from "./merge";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 
 export type BoardMode = "edit" | "read" | "totals";
 
@@ -43,7 +43,7 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
   const em = out.emirati;
   return (
     <div className={s.section}>
-      <Strip items={[[t("swIntelGov.dbMarked"), out.redundant],
+      <Strip flat items={[[t("swIntelGov.dbMarked"), out.redundant],
         [t("swIntelGov.dbDuplicates"), out.duplicates.length],
         [t("swIntelGov.dbConflicts"), out.conflicts.length],
         [t("swIntelGov.dbOneOff"),
@@ -52,14 +52,16 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           value={fils(out.monthlyAfter - out.monthlyBefore)} size="md"
           signed />]]} />
       {!isNeeds(em) && (
-        <Card as="section" labelledBy="db-1">
+        <Card as="section" labelledBy="db-1" informational>
           <SectionHeader level={2} id="db-1" title={t("swIntelGov.dbEffect")} />
-          <p>{t("swIntelGov.dbEffectLine", {
+          <p className={s.infoText}>{t("swIntelGov.dbEffectLine", {
             before: bpsText(em.before.shareBps),
             after: bpsText(em.after.shareBps), gapBefore: em.before.gap,
             gapAfter: em.after.gap })}</p>
-          {em.warnings.map((w) => <p key={w} className={s.warn}
-            role="alert">{w}</p>)}
+          {em.warnings.map((w) => (
+            <Card key={w} variant="tinted" tone="attention" pad="sm">
+              <p role="alert" className={s.infoText}>{w}</p>
+            </Card>))}
         </Card>)}
       {edit && (
         <form className={s.row} onSubmit={(e) => {
@@ -77,6 +79,7 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
             {t("swIntelGov.dbAddUnit")}</button>
         </form>)}
       {p.mode === "totals" ? (
+        <Card pad="none" informational>
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -102,131 +105,138 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                     size="sm" /></td></tr>))}
             </tbody>
           </table>
-        </div>) : (
+        </div></Card>) : (
         <div className={s.board}>
           {d.units.map((u) => {
             const here = seed.people.filter((x) => d.assign[x.id] === u.id);
             const row = out.units.find((x) => x.unitId === u.id)!;
             return (
-              <section key={u.id} className={s.unit}
-                aria-label={t("swIntelGov.dbUnitLabel", { name: u.name })}
-                data-over={over === u.id}
-                onDragOver={edit ? (e) => { e.preventDefault();
-                  setOver(u.id); } : undefined}
-                onDragLeave={edit ? () => setOver(null) : undefined}
-                onDrop={edit ? (e) => { e.preventDefault(); setOver(null);
-                  const id = e.dataTransfer.getData("text/plain") ||
-                    drag;
-                  if (id !== null && id !== "") move(id, u.id);
-                  setDrag(null); } : undefined}>
-                <div className={s.unitHead}><span>{u.name}</span>
-                  <span>{row.headcount}</span></div>
-                {edit && d.units.length > 1 && (
-                  <select className={s.select} aria-label={
-                    t("swIntelGov.dbMergeInto", { name: u.name })} value=""
-                  onChange={(e) => e.target.value !== "" && run({
-                    op: "merge", draftId: d.id, from: u.id,
-                    into: e.target.value },
-                  t("swIntelGov.dbMerged"))}>
-                    <option value="">{t("swIntelGov.dbMergeThis")}</option>
-                    {d.units.filter((x) => x.id !== u.id).map((x) =>
-                      <option key={x.id} value={x.id}>{x.name}</option>)}
-                  </select>)}
-                {here.map((x) => {
-                  const red = d.redundant.includes(x.id);
-                  const mgr = d.managers[x.id] ?? null;
-                  return (
-                    <div key={x.id} className={s.person}
-                      data-redundant={red} data-dragging={drag === x.id}
-                      draggable={edit}
-                      onDragStart={edit ? (e) => {
-                        e.dataTransfer.setData("text/plain", x.id);
-                        setDrag(x.id); } : undefined}
-                      onDragEnd={() => setDrag(null)}>
-                      <span><strong>{x.name}</strong>, {x.gradeCode}</span>
-                      <span className={s.muted}>{x.jobTitle}
-                        {mgr !== null && byId.get(mgr) !== undefined &&
-                          t("swIntelGov.dbReportsTo",
-                            { name: byId.get(mgr)!.name })}</span>
-                      {edit && (
-                        <span className={s.personRow}>
-                          <select className={s.select} value=""
-                            aria-label={t("swIntelGov.dbMovePerson",
-                              { name: x.name })}
-                            onChange={(e) => e.target.value !== "" &&
-                              move(x.id, e.target.value)}>
-                            <option value="">{t("swIntelGov.dbMoveTo")}</option>
-                            {d.units.filter((y) => y.id !== u.id).map((y) =>
-                              <option key={y.id} value={y.id}>{y.name}
-                              </option>)}
-                          </select>
-                          <select className={s.select} value={mgr ?? ""}
-                            aria-label={t("swIntelGov.dbLineOf",
-                              { name: x.name })}
-                            onChange={(e) => run({ op: "manager",
-                              draftId: d.id, personId: x.id,
-                              managerId: e.target.value === "" ? null
-                                : e.target.value },
-                            t("swIntelGov.dbLineSet"), {
-                              op: "manager", draftId: d.id, personId: x.id,
-                              managerId: mgr })}>
-                            <option value="">
-                              {t("swIntelGov.dbNoManager")}</option>
-                            {seed.people.filter((y) => y.id !== x.id &&
-                              !d.redundant.includes(y.id)).map((y) =>
-                              <option key={y.id} value={y.id}>{y.name}
-                              </option>)}
-                          </select>
-                          <button type="button" className={`${b.btn} ${
-                            b.secondary}`} aria-pressed={red}
-                          onClick={() => run({ op: "redundant",
-                            draftId: d.id, personId: x.id, on: !red },
-                          red ? t("swIntelGov.dbMarkOff")
-                            : t("swIntelGov.dbMarkOn"), { op: "redundant",
-                            draftId: d.id, personId: x.id, on: red })}>
-                            {red ? t("swIntelGov.dbKeep")
-                              : t("swIntelGov.dbMarkRedundant")}
-                          </button>
-                        </span>)}
-                    </div>);
-                })}
-              </section>);
+              <Card key={u.id} as="section" pad="sm"
+                ariaLabel={t("swIntelGov.dbUnitLabel", { name: u.name })}
+                informational={!edit} container={edit}>
+                <div className={s.unitBody}
+                  data-over={over === u.id}
+                  onDragOver={edit ? (e) => { e.preventDefault();
+                    setOver(u.id); } : undefined}
+                  onDragLeave={edit ? () => setOver(null) : undefined}
+                  onDrop={edit ? (e) => { e.preventDefault(); setOver(null);
+                    const id = e.dataTransfer.getData("text/plain") ||
+                      drag;
+                    if (id !== null && id !== "") move(id, u.id);
+                    setDrag(null); } : undefined}>
+                  <div className={s.unitHead}><span>{u.name}</span>
+                    <span>{row.headcount}</span></div>
+                  {edit && d.units.length > 1 && (
+                    <select className={s.select} aria-label={
+                      t("swIntelGov.dbMergeInto", { name: u.name })} value=""
+                    onChange={(e) => e.target.value !== "" && run({
+                      op: "merge", draftId: d.id, from: u.id,
+                      into: e.target.value },
+                    t("swIntelGov.dbMerged"))}>
+                      <option value="">{t("swIntelGov.dbMergeThis")}</option>
+                      {d.units.filter((x) => x.id !== u.id).map((x) =>
+                        <option key={x.id} value={x.id}>{x.name}</option>)}
+                    </select>)}
+                  {here.map((x) => {
+                    const red = d.redundant.includes(x.id);
+                    const mgr = d.managers[x.id] ?? null;
+                    return (
+                      <div key={x.id} className={s.person}
+                        data-redundant={red} data-dragging={drag === x.id}
+                        draggable={edit}
+                        onDragStart={edit ? (e) => {
+                          e.dataTransfer.setData("text/plain", x.id);
+                          setDrag(x.id); } : undefined}
+                        onDragEnd={() => setDrag(null)}>
+                        <span><strong>{x.name}</strong>, {x.gradeCode}</span>
+                        <span className={s.muted}>{x.jobTitle}
+                          {mgr !== null && byId.get(mgr) !== undefined &&
+                            t("swIntelGov.dbReportsTo",
+                              { name: byId.get(mgr)!.name })}</span>
+                        {edit && (
+                          <span className={s.personRow}>
+                            <select className={s.select} value=""
+                              aria-label={t("swIntelGov.dbMovePerson",
+                                { name: x.name })}
+                              onChange={(e) => e.target.value !== "" &&
+                                move(x.id, e.target.value)}>
+                              <option value="">
+                                {t("swIntelGov.dbMoveTo")}</option>
+                              {d.units.filter((y) => y.id !== u.id).map((y) =>
+                                <option key={y.id} value={y.id}>{y.name}
+                                </option>)}
+                            </select>
+                            <select className={s.select} value={mgr ?? ""}
+                              aria-label={t("swIntelGov.dbLineOf",
+                                { name: x.name })}
+                              onChange={(e) => run({ op: "manager",
+                                draftId: d.id, personId: x.id,
+                                managerId: e.target.value === "" ? null
+                                  : e.target.value },
+                              t("swIntelGov.dbLineSet"), {
+                                op: "manager", draftId: d.id, personId: x.id,
+                                managerId: mgr })}>
+                              <option value="">
+                                {t("swIntelGov.dbNoManager")}</option>
+                              {seed.people.filter((y) => y.id !== x.id &&
+                                !d.redundant.includes(y.id)).map((y) =>
+                                <option key={y.id} value={y.id}>{y.name}
+                                </option>)}
+                            </select>
+                            <button type="button" className={`${b.btn} ${
+                              b.secondary}`} aria-pressed={red}
+                            onClick={() => run({ op: "redundant",
+                              draftId: d.id, personId: x.id, on: !red },
+                            red ? t("swIntelGov.dbMarkOff")
+                              : t("swIntelGov.dbMarkOn"), { op: "redundant",
+                              draftId: d.id, personId: x.id, on: red })}>
+                              {red ? t("swIntelGov.dbKeep")
+                                : t("swIntelGov.dbMarkRedundant")}
+                            </button>
+                          </span>)}
+                      </div>);
+                  })}
+                </div>
+              </Card>);
           })}
         </div>)}
       {out.duplicates.length > 0 && (
-        <Card as="section" labelledBy="db-2">
+        <Card as="section" labelledBy="db-2" informational>
           <SectionHeader level={2} id="db-2"
             title={t("swIntelGov.dbDuplicates")} />
-          <ul className={s.list}>
+          <ul className={s.lines}>
             {out.duplicates.map((x) => (
-              <li key={`${x.jobKey}${String(x.grade)}`} className={s.item}>
+              <li key={`${x.jobKey}${String(x.grade)}`} className={s.line}>
                 <span>{t(x.kind === "across" ? "swIntelGov.dbDupAcross"
                   : "swIntelGov.dbDupTwice", { title: x.title,
                   grade: x.grade, units: x.units.map((u) =>
                     `${u.name} (${String(u.count)})`)
                     .join(` ${t("swIntelGov.dbAnd")} `) })}</span>
-                <span className={s.mark}>{x.kind === "across"
+                <StatusChip tone={x.kind === "across" ? "info"
+                  : "attention"}>{x.kind === "across"
                   ? t("swIntelGov.dbSameRole") : t("swIntelGov.dbDoubled")}
-                </span>
+                </StatusChip>
               </li>))}
           </ul>
         </Card>)}
       {out.conflicts.length > 0 && p.mode !== "totals" && (
-        <Card as="section" labelledBy="db-3">
+        <Card as="section" labelledBy="db-3" informational>
           <SectionHeader level={2} id="db-3"
             title={t("swIntelGov.dbConflictsHead")} />
-          <ul className={s.list}>
+          <ul className={s.lines}>
             {out.conflicts.map((c) => (
-              <li key={`${c.personId}${c.kind}`} className={s.item}>
+              <li key={`${c.personId}${c.kind}`} className={s.line}>
                 <span>{byId.get(c.personId)?.name}: {c.text} (
                   {byId.get(c.managerId)?.name})</span>
-                <span className={s.mark}>{c.kind === "manager-grade"
-                  ? t("swIntelGov.dbGrade") : t("swIntelGov.dbLine")}</span>
+                <StatusChip tone={c.kind === "manager-grade" ? "attention"
+                  : "info"}>{c.kind === "manager-grade"
+                  ? t("swIntelGov.dbGrade") : t("swIntelGov.dbLine")}
+                </StatusChip>
               </li>))}
           </ul>
         </Card>)}
       {p.mode !== "totals" && out.costs.length > 0 && (
-        <Card as="section" labelledBy="db-4">
+        <Card as="section" labelledBy="db-4" informational>
           <SectionHeader level={2} id="db-4"
             title={t("swIntelGov.dbCostHead")} />
           <p className={s.muted}>{t("swIntelGov.dbCostNote")}

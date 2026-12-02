@@ -14,9 +14,10 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
+import { Card, SectionHeader, StatusChip } from "../../../ui/kit";
 import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
-import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
+import { Basis, Btn, Guard, Note, Section, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
 import s from "../ip.module.css";
 
@@ -70,14 +71,16 @@ function Body() {
         {rows.map((r) => {
           const done = settled.find((e) => e.requestId === r.request.id);
           return (
-            <li key={r.request.id} className={s.card}>
-              <div className={s.cardHead}>
-                <h2 className={s.cardTitle}>{r.request.destination}: {
-                  ip.name(r.request.employeeId)}</h2>
-                <Chip>{done !== undefined ? t("swIntelPay.travelSettled")
-                  : r.blocked !== null ? t("swIntelPay.travelNeedsRate")
-                    : t("swIntelPay.travelReady")}</Chip>
-              </div>
+            <Card as="li" variant="flat" key={r.request.id} pad="md"
+              container>
+              <SectionHeader level={2} title={(<>{r.request.destination}:{" "}
+                {ip.name(r.request.employeeId)}</>)} action={(
+                <StatusChip quiet tone={done !== undefined ? "positive"
+                  : r.blocked !== null ? "attention" : "info"}>
+                  {done !== undefined ? t("swIntelPay.travelSettled")
+                    : r.blocked !== null ? t("swIntelPay.travelNeedsRate")
+                      : t("swIntelPay.travelReady")}</StatusChip>)} />
+              <div className={s.stack}>
               <p className={s.muted}>{t("swIntelPay.travelTripLine", {
                 purpose: r.request.purpose, from: day(r.request.from),
                 to: day(r.request.to), on: day(r.request.approvedOn),
@@ -95,10 +98,10 @@ function Body() {
               <p className={s.muted}>{t("swIntelPay.travelAttendance")}
                 {" "}{r.travelDays.map(day).join(", ")}.</p>
               {done !== undefined && r.draft !== null ? (
-                <p className={s.note}>{t("swIntelPay.travelExpenseDraft",
+                <Note>{t("swIntelPay.travelExpenseDraft",
                   { title: r.draft.title })}
                   {" "}<Money value={r.draft.total} size="sm" />. {t(
-                  "swIntelPay.travelDraftOnly")}</p>) : null}
+                  "swIntelPay.travelDraftOnly")}</Note>) : null}
               <div className={s.actions}>
                 {done === undefined ? <Btn kind="primary"
                   label={t("swIntelPay.travelSettle")}
@@ -108,7 +111,8 @@ function Body() {
                   : act ? <Btn label={t("swIntelPay.undo")} onClick={() =>
                     ip.undo(done.seq)} /> : null}
               </div>
-            </li>);
+              </div>
+            </Card>);
         })}
       </ul>
       {own ? null : <Rates rates={rates} act={act} />}

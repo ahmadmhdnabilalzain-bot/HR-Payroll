@@ -3,7 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
-import { StatTile, StatusChip } from "../../ui/kit";
+import { Card, ProgressBar, StatTile, StatusChip } from "../../ui/kit";
 import type { KitTone } from "../../ui/kit/tone";
 import s from "./intel.module.css";
 
@@ -27,13 +27,13 @@ export function NotAvailable(p: { why?: string }) {
   );
 }
 
-/** Summary figures, one StatTile each. */
+/** Summary figures, one flat StatTile each (they only inform). */
 export function Strip(p: { items: readonly [string, string | number][] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, v]) => (
         <li key={label}>
-          <StatTile label={label} value={v} />
+          <StatTile flat label={label} value={v} />
         </li>))}
     </ul>
   );
@@ -48,26 +48,41 @@ export function Mark(p: { state: "done" | "open" | "warn" | "off";
   return <StatusChip tone={TONE[p.state]} quiet>{p.children}</StatusChip>;
 }
 
+/** A note that only informs. `strong` is the one to read first (a
+ * refusal, a decision the person must make): a tinted card. */
 export function Notice(p: { title?: string; strong?: boolean;
   children: ReactNode; label?: string }) {
+  const strong = p.strong === true;
   return (
-    <div className={`${s.notice} ${p.strong === true ? s.noticeStrong : ""}`}
-      role="note" aria-label={p.label}>
-      {p.title !== undefined && <strong>{p.title}</strong>}
-      <span>{p.children}</span>
-    </div>
+    <Card informational pad="md" variant={strong ? "tinted" : "flat"}
+      tone={strong ? "info" : "neutral"}>
+      <div className={s.notice} role="note" aria-label={p.label}>
+        {p.title !== undefined && <strong>{p.title}</strong>}
+        <span>{p.children}</span>
+      </div>
+    </Card>
   );
 }
 
+/** The demo notice on the concerns pages: a tinted, information-only
+ * card. The words come from the caller unchanged. */
+export function Banner(p: { children: ReactNode }) {
+  return (
+    <Card informational pad="sm" variant="tinted" tone="attention">
+      <p className={s.body} role="note">{p.children}</p>
+    </Card>
+  );
+}
+
+/** One figure out of a total, as a bar and its words. */
 export function Bar(p: { label: string; value: number; of: number;
   text: string }) {
-  const pct = p.of <= 0 ? 0 : Math.round(100 * p.value / p.of);
   return (
     <div className={s.bar}>
       <span>{p.label}</span>
-      <span className={s.barTrack} aria-hidden="true">
-        <span className={s.barFill} style={{ display: "block",
-          inlineSize: `${pct}%` }} />
+      <span aria-hidden="true">
+        <ProgressBar label={p.label} max={p.of} value={p.value}
+          size="sm" />
       </span>
       <span>{p.text}</span>
     </div>

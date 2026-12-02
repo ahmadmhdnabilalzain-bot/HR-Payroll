@@ -1,12 +1,14 @@
-/* Pay intelligence: only what the shared templates do not give.
-   Ink, paper and grey; no glow, no colour for decoration. */
+/* Pay intelligence (Visual v2): only what the kit does not give. Cards,
+   figures, section titles and notes come from ui/kit; this file holds
+   the table, the form fields, the list rows and the bar of the liability
+   ticker. Ink, paper and grey; no colour for decoration. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-6) var(--page-pad) var(--space-8);
 }
 
 @media (max-width: 720px) {
@@ -15,28 +17,11 @@
   }
 }
 
-/* A hairline panel. Not a kit Card: the dead-click walk reads a card
- * class as a tile, and the empty state inside is not a control. */
-.panel {
+/* The body of a card: its blocks stack with one gap. */
+.stack {
   display: grid;
   gap: var(--space-3);
   min-inline-size: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-.section {
-  display: grid;
-  gap: var(--space-3);
-  min-inline-size: 0;
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
 }
 
 .muted {
@@ -45,50 +30,39 @@
   font-size: var(--text-sm);
 }
 
-.note {
+/* The limit sentence under a page: plain text, no box. */
+.basis {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  font-size: var(--text-sm);
-}
-
-.strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stat {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.statValue {
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.statLabel {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+/* The words of an information note (the box is a kit Card). */
+.noteText {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* A person's name beside a small tinted Avatar. */
+.name,
+.by {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A sub-heading inside a card (the card's own title is a SectionHeader). */
+.subhead {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
 }
 
 .chip {
   display: inline-block;
   padding: 2px var(--space-2);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
@@ -102,10 +76,20 @@
   gap: var(--space-2) var(--space-3);
 }
 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A table scrolls inside its own region. */
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
 }
 
 .table {
@@ -117,7 +101,7 @@
 .table th,
 .table td {
   padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-divider);
   text-align: start;
   vertical-align: top;
 }
@@ -132,42 +116,11 @@
   border-bottom: 0;
 }
 
-.num {
-  text-align: end !important;
+.num,
+.table .num {
+  text-align: end;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.cardHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-}
-
-.cardTitle {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
 }
 
 .field {
@@ -233,7 +186,7 @@
 .barTrack {
   block-size: 10px;
   border-radius: var(--radius-pill);
-  background: var(--color-border);
+  background: var(--color-divider-strong);
   overflow: hidden;
 }
 
@@ -271,16 +224,12 @@
 .item {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
+  min-block-size: 44px;
   padding-block: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.strike {
-  text-decoration: line-through;
-  color: var(--color-text-muted);
+  border-block-end: 1px solid var(--color-divider);
 }
 
 @media (max-width: 720px) {

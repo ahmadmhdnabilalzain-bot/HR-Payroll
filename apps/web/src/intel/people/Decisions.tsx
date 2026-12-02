@@ -61,7 +61,7 @@ export function DecisionsPage() {
         [t("swIntelPeople.decisionsStatReviewed"),
           ds.filter((d) => d.result !== null).length],
         [t("swIntelPeople.decisionsOverdue"), overdue]]} />
-      <Card as="section" labelledBy="dc-learn">
+      <Card as="section" labelledBy="dc-learn" informational>
         <SectionHeader level={2} id="dc-learn"
           title={t("swIntelPeople.decisionsLearnHead")} />
         <div className={s.tableWrap}>
@@ -89,7 +89,7 @@ export function DecisionsPage() {
         <Notice title={t("swIntelPeople.decisionsNoRankTitle")}>
           {t("swIntelPeople.decisionsNoRankBody")}</Notice>
       </Card>
-      <Card as="section" labelledBy="dc-list">
+      <Card as="section" labelledBy="dc-list" container>
         <SectionHeader level={2} id="dc-list"
           title={t("swIntelPeople.decisionsStatDecisions")} />
         <ul className={s.list}>
@@ -108,9 +108,9 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
   const [learned, setLearned] = useState("");
   const late = d.result === null && i.today > d.reviewOn;
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{d.title}</h3>
+        <SectionHeader level={3} title={d.title} />
         <Mark state={d.result !== null ? "done" : late ? "warn" : "open"}>
           {d.result !== null ? t(RESULT[d.result]) : late
             ? t("swIntelPeople.decisionsOverdue")
@@ -162,7 +162,7 @@ function Add(p: { i: Intel }) {
   const ok = title.trim() !== "" && expected.trim() !== "" &&
     measure.trim() !== "" && review !== "";
   return (
-    <Card as="section" labelledBy="dc-add">
+    <Card as="section" labelledBy="dc-add" container>
       <form onSubmit={(e) => {
         e.preventDefault();
         if (!ok) return;

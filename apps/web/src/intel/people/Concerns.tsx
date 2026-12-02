@@ -8,8 +8,8 @@ import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import { canSeeCase, speakerOf } from "./access";
 import { concernDoc } from "./docs";
-import { css as s, dayText, ihref, Mark, NotAvailable, Notice, Strip }
-  from "./parts";
+import { Banner, css as s, dayText, ihref, Mark, NotAvailable, Notice,
+  Strip } from "./parts";
 import { useStore } from "./store";
 import { useIntel, type Intel } from "./useIntel";
 import { whistlePort, whistleStore, type Case, type Level, type Speaker }
@@ -71,7 +71,7 @@ export function ConcernsPage(p: { id?: string | undefined }) {
         lede={t("swIntelPeople.concernsLede")}
         back={{ label: t("swIntelPeople.concernsBackPeople"),
           href: "#/s/people" }} />
-      <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
+      <Banner>{WHISTLE_DEMO_NOTICE}</Banner>
       <Strip items={[[t("swIntelPeople.concernsStatCases"), mine.length],
         [t("swIntelPeople.concernsStatusNew"), nNew],
         [t("swIntelPeople.concernsStatusOpen"), nOpen],
@@ -144,10 +144,10 @@ function CasePage(p: { i: Intel; c: Case }) {
           href: ihref("concerns") }}
         actions={<DownloadDoc doc={() => concernDoc(c)}
           filename={`concern-${c.id}`} />} />
-      <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
+      <Banner>{WHISTLE_DEMO_NOTICE}</Banner>
       <ul className={s.thread} aria-label={t("swIntelPeople.concernsThread")}>
         {c.thread.map((m, n) => (
-          <Card as="li" key={n} variant={m.from === "reporter"
+          <Card as="li" key={n} informational variant={m.from === "reporter"
             ? "tinted" : "flat"} pad="sm">
             <span className={s.who}>{t("swIntelPeople.concernsWho", {
               who: t(WORD[m.from]), date: dayText(m.on) })}</span>
@@ -155,7 +155,7 @@ function CasePage(p: { i: Intel; c: Case }) {
           </Card>))}
       </ul>
       {as !== null && c.status !== "closed" && (
-        <Card as="section" labelledBy="cs-reply">
+        <Card as="section" labelledBy="cs-reply" container>
           <form className={s.form} onSubmit={(e) => {
             e.preventDefault();
             if (text.trim() === "") return;

@@ -39,12 +39,6 @@
   gap: var(--space-3);
 }
 
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
 .muted {
   margin: 0;
   color: var(--color-text-muted);
@@ -65,15 +59,6 @@
   list-style: none;
 }
 
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
 .cardHead {
   display: flex;
   flex-wrap: wrap;
@@ -88,27 +73,11 @@
   font-weight: 600;
 }
 
+/* The words of a Notice or a Banner: the Card around them is the kit's. */
 .notice {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
   font-size: var(--text-sm);
-}
-
-.noticeStrong {
-  border-color: var(--color-text);
-}
-
-.banner {
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 .table {
@@ -184,6 +153,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
+  min-block-size: 44px;
   font-size: var(--text-sm);
 }
 
@@ -242,9 +212,11 @@
 }
 
 .keyBox {
+  margin: 0;
   padding: var(--space-4);
-  border: 2px solid var(--color-text);
   border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  color: var(--color-text);
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: var(--text-lg);
   letter-spacing: 0.04em;
@@ -257,18 +229,6 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-sm);
-}
-
-.barTrack {
-  block-size: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 2px;
-  background: var(--color-surface);
-}
-
-.barFill {
-  block-size: 100%;
-  background: var(--color-text);
 }
 
 @media (max-width: 560px) {

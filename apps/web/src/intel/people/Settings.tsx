@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canSettings } from "./access";
 import { MODULES, PROFILE_WORD, PROFILES, type IntelSettings, type Profile }
@@ -30,9 +31,10 @@ export function Settings() {
           href: "#/setup" }} />
       <Notice strong title={t("swIntelPeople.settingsDecisionTitle")}>
         {t("swIntelPeople.settingsDecisionBody")}</Notice>
-      <div className={s.card}>
+      <Card container>
         <div className={s.cardHead}>
-          <h2 className={s.cardTitle}>{t("swIntelPeople.settingsDefaults")}</h2>
+          <SectionHeader level={2}
+            title={t("swIntelPeople.settingsDefaults")} />
           <span className={s.muted}>{t("swIntelPeople.settingsNow",
             { word: PROFILE_WORD[st.profile] })}</span>
         </div>
@@ -47,7 +49,7 @@ export function Settings() {
                   "applied to the people and culture modules.");
               }}>{PROFILE_WORD[p]}</button>))}
         </div>
-      </div>
+      </Card>
       {i.is.note !== null && <Notice strong
         title={t("swIntelPeople.settingsNotOn")}
         label={t("swIntelPeople.settingsRefusal")}>{i.is.note}</Notice>}
@@ -55,9 +57,9 @@ export function Settings() {
         {MODULES.map((m) => {
           const on = st.flags[m.id];
           return (
-            <li key={m.id} className={s.item}>
+            <Card as="li" key={m.id} variant="flat" pad="md" container>
               <div className={s.cardHead}>
-                <h3 className={s.cardTitle}>{m.title}</h3>
+                <SectionHeader level={3} title={m.title} />
                 <label className={s.check}>
                   <input type="checkbox" checked={on}
                     aria-label={t(on ? "swIntelPeople.settingsAriaOn"
@@ -74,7 +76,7 @@ export function Settings() {
               </div>
               <p className={s.body}>{m.job}</p>
               <p className={s.muted}>{m.gate}</p>
-            </li>);
+            </Card>);
         })}
       </ul>
       <Fields st={st} />
@@ -90,9 +92,9 @@ function Fields(p: { st: IntelSettings }) {
   const [imp, setImp] = useState(st.impactRef);
   const [esg, setEsg] = useState(st.esgSourcesRef);
   return (
-    <div className={s.card}>
-      <h2 className={s.cardTitle}>{t("swIntelPeople.settingsAddHead")}</h2>
+    <Card container>
       <div className={s.form}>
+        <SectionHeader level={2} title={t("swIntelPeople.settingsAddHead")} />
         <label className={s.field}>{t("swIntelPeople.settingsMinGroup")}
           <input className={s.input} type="number" min={5}
             value={st.minGroup} onChange={(e) => i.do({ type: "setting",
@@ -136,6 +138,6 @@ function Fields(p: { st: IntelSettings }) {
               patch: { linkHours: Math.max(1, Number(e.target.value)) } })} />
         </label>
       </div>
-    </div>
+    </Card>
   );
 }

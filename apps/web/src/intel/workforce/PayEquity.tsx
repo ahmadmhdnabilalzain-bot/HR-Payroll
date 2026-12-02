@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { isOffice } from "./access";
 import { equityDoc } from "./docs";
@@ -46,63 +47,68 @@ export function PayEquity() {
         actions={<DownloadDoc doc={() => equityDoc(rows, analysed, asOf)}
           filename="pay-equity" />} />
       <Nav current="equity" />
-      <Strip items={[[t("swIntelGov.peAnalysed"), analysed],
+      <Strip flat items={[[t("swIntelGov.peAnalysed"), analysed],
         [t("swIntelGov.peShown"), shown.length],
         [t("swIntelGov.peWorth"), shown.filter((r) => r.highlight).length],
         [t("swIntelGov.peHidden"),
           rows.filter((r) => r.suppressed).length]]}
       />
-      <div className={s.card}>
-        <h2 className={s.cardTitle}>{t("swIntelGov.peHow")}</h2>
-        <ol>{METHOD.map((m) => <li key={m}>{m}</li>)}</ol>
-      </div>
-      <div className={s.tableWrap}>
-        <table className={s.table}>
-          <caption className="visually-hidden">
-            {t("swIntelGov.peComparisons")}</caption>
-          <thead><tr><th scope="col">{t("swIntelGov.peComparison")}</th>
-            <th scope="col" className={s.num}>{t("swIntelGov.peRaw")}</th>
-            <th scope="col" className={s.num}>
-              {t("swIntelGov.peUnexplained")}</th>
-            <th scope="col" className={s.num}>
-              {t("swIntelGov.peExplained")}</th>
-            <th scope="col" className={s.num}>{t("swIntelGov.peCost")}</th>
-            <th scope="col"><span className="visually-hidden">
-              {t("swIntelGov.emColAction")}</span></th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <td>{t("swIntelGov.peAgainst", { group: r.group,
-                  versus: r.versus.toLowerCase() })}
-                  <p className={s.muted}>{r.label}{r.context
-                    ? `. ${t("swIntelGov.peContext")}` : ""}</p></td>
-                {r.suppressed || r.adjustedBps === null ? (
-                  <td colSpan={4}>{r.reason}</td>) : (<>
-                  <td className={s.num}>{gapText(r.rawBps ?? 0)}</td>
-                  <td className={s.num}><ExplainLink explanation={
-                    explainGap(r, analysed)}>{gapText(r.adjustedBps)}
-                  </ExplainLink>{r.highlight && <span className={`${s.mark} ${
-                    s.markStrong} ${s.after}`}>
-                    {t("swIntelGov.peWorth")}</span>}</td>
-                  <td className={s.num}>{gapText(r.explainedBps ?? 0)}</td>
-                  <td className={s.num}>{r.costMonthly === null ? ""
-                    : <Money value={r.costMonthly} size="sm" />}</td></>)}
-                <td>{r.costMonthly !== null && who.role === "hr" && (
-                  <button type="button" className={`${b.btn} ${b.secondary}`}
-                    onClick={() => run({ op: "proposal",
-                      kind: "pay-equity", by: actor, on: asOf,
-                      title: `Close the ${r.group.toLowerCase()} gap`,
-                      summary: `Unexplained gap ${gapText(
-                        r.adjustedBps ?? 0)}; ${formatAed(r.costMonthly!)} ` +
-                        "a month to close, a proposal.",
-                      monthlyFils: r.costMonthly! },
-                    t("swIntelGov.emSaveToast"))}>
-                    {t("swIntelGov.saveAsProposal")}</button>)}</td>
-              </tr>))}
-          </tbody>
-        </table>
-      </div>
-      <p className={s.note}>{NATIONALITY_NOTE}</p>
+      <Card as="section" labelledBy="pe-how" informational pad="md">
+        <SectionHeader level={2} id="pe-how" title={t("swIntelGov.peHow")} />
+        <ol className={s.methodList}>
+          {METHOD.map((m) => <li key={m}>{m}</li>)}</ol>
+      </Card>
+      <Card pad="none" container>
+        <div className={s.tableWrap}>
+          <table className={s.table}>
+            <caption className="visually-hidden">
+              {t("swIntelGov.peComparisons")}</caption>
+            <thead><tr><th scope="col">{t("swIntelGov.peComparison")}</th>
+              <th scope="col" className={s.num}>{t("swIntelGov.peRaw")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.peUnexplained")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.peExplained")}</th>
+              <th scope="col" className={s.num}>{t("swIntelGov.peCost")}</th>
+              <th scope="col"><span className="visually-hidden">
+                {t("swIntelGov.emColAction")}</span></th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <td>{t("swIntelGov.peAgainst", { group: r.group,
+                    versus: r.versus.toLowerCase() })}
+                    <p className={s.muted}>{r.label}{r.context
+                      ? `. ${t("swIntelGov.peContext")}` : ""}</p></td>
+                  {r.suppressed || r.adjustedBps === null ? (
+                    <td colSpan={4}>{r.reason}</td>) : (<>
+                    <td className={s.num}>{gapText(r.rawBps ?? 0)}</td>
+                    <td className={s.num}><ExplainLink explanation={
+                      explainGap(r, analysed)}>{gapText(r.adjustedBps)}
+                    </ExplainLink>{r.highlight && (
+                      <StatusChip tone="attention" className={s.after}>
+                        {t("swIntelGov.peWorth")}</StatusChip>)}</td>
+                    <td className={s.num}>{gapText(r.explainedBps ?? 0)}</td>
+                    <td className={s.num}>{r.costMonthly === null ? ""
+                      : <Money value={r.costMonthly} size="sm" />}</td></>)}
+                  <td>{r.costMonthly !== null && who.role === "hr" && (
+                    <button type="button" className={`${b.btn} ${b.secondary}`}
+                      onClick={() => run({ op: "proposal",
+                        kind: "pay-equity", by: actor, on: asOf,
+                        title: `Close the ${r.group.toLowerCase()} gap`,
+                        summary: `Unexplained gap ${gapText(
+                          r.adjustedBps ?? 0)}; ${formatAed(r.costMonthly!)} ` +
+                          "a month to close, a proposal.",
+                        monthlyFils: r.costMonthly! },
+                      t("swIntelGov.emSaveToast"))}>
+                      {t("swIntelGov.saveAsProposal")}</button>)}</td>
+                </tr>))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Card variant="flat" informational pad="sm">
+        <p className={s.infoText}>{NATIONALITY_NOTE}</p>
+      </Card>
       <Proposals kind="pay-equity" />
     </section>
   );

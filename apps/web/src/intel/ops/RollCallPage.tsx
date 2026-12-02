@@ -9,9 +9,9 @@ import { ALL_SITES, closureDoc, membersOf, nextEscalation, rollCalls,
   from "./rollcall";
 import { clashRulesOf } from "./source";
 import { Empty } from "../../ui/templates";
-import { Basis, ClashNotes, Page, Pill, Strip, useAct, useOps } from "./ui";
+import { Basis, ClashNotes, Page, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 
 /**
  * `#/intel/roll-call`: in an emergency, who is safe and who needs help.
@@ -54,19 +54,21 @@ function Ask(p: { r: RollCall }) {
   answer === "safe" ? t("swIntelOps.rcThanks")
     : t("swIntelOps.rcMarkedHelp"));
   return (
-    <section className={s.warn} role="alert"
-      aria-label={t("swIntelOps.rcAskAria")}>
-      <p><strong>{t("swIntelOps.rcAskHead", { site: p.r.siteName })}</strong>
-        {" "}{t("swIntelOps.rcAreYouSafe")}</p>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => say("safe")}>
-          {t("swIntelOps.rcSafeBtn")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => say("help")}>
-          {t("swIntelOps.rcHelpBtn")}</button>
+    <Card as="section" variant="tinted" tone="attention" pad="md" container
+      ariaLabel={t("swIntelOps.rcAskAria")}>
+      <div role="alert">
+        <p><strong>{t("swIntelOps.rcAskHead", { site: p.r.siteName })}</strong>
+          {" "}{t("swIntelOps.rcAreYouSafe")}</p>
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => say("safe")}>
+            {t("swIntelOps.rcSafeBtn")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => say("help")}>
+            {t("swIntelOps.rcHelpBtn")}</button>
+        </div>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -80,7 +82,7 @@ function Start() {
     clashRulesOf(c));
   const n = membersOf(c, site).length;
   return (
-    <Card as="section" labelledBy="rc-start">
+    <Card as="section" labelledBy="rc-start" container>
       <SectionHeader level={2} id="rc-start" title={t("swIntelOps.rcStart")} />
       <div className={s.row}>
         <label className={s.field}><span>{t("swIntelOps.rcWho")}</span>
@@ -111,16 +113,19 @@ function Group(p: { title: string; rows: readonly Member[]; id: string }) {
   const c = useOps();
   const { t } = useLocale();
   return (
-    <Card as="section" labelledBy={p.id}>
+    <Card as="section" labelledBy={p.id} informational>
       <SectionHeader level={3} id={p.id} title={t("swIntelOps.rcGroupTitle",
         { title: p.title, n: String(p.rows.length) })} />
       <ul className={s.names}>
         {p.rows.map((m) => (
-          <li key={m.employeeId}><Pill>{m.escalated.length > 0
-            ? t("swIntelOps.rcToldRow", { name: c.name(m.employeeId),
-              names: m.escalated.map(c.name).join(
-                ` ${t("swIntelOps.rcThen")} `) })
-            : c.name(m.employeeId)}</Pill></li>))}
+          <li key={m.employeeId} className={s.personRow}>
+            <Avatar id={m.employeeId} name={c.name(m.employeeId)}
+              size={24} />
+            <span>{m.escalated.length > 0
+              ? t("swIntelOps.rcToldRow", { name: c.name(m.employeeId),
+                names: m.escalated.map(c.name).join(
+                  ` ${t("swIntelOps.rcThen")} `) })
+              : c.name(m.employeeId)}</span></li>))}
         {p.rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.rcNoOne")}</li>)}
       </ul>
@@ -137,9 +142,9 @@ function RollCard(p: { r: RollCall }) {
   const see = (xs: readonly Member[]): Member[] => visibleMembers(c, r, xs);
   const pending = r.notYet.filter((m) => nextEscalation(c, m) !== null);
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{r.siteName}</h2>
+        <SectionHeader level={3} title={r.siteName} />
         <span className={s.meta}>{t(r.closed ? "swIntelOps.rcStartedClosed"
           : "swIntelOps.rcStartedOpen", { on: r.startedOn,
           by: c.name(r.startedBy) })}</span>

@@ -123,19 +123,20 @@ select.input {
   font-weight: 600;
 }
 
-.warn {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  font-size: var(--text-sm);
+/* A person's face beside their name in a row (Avatar, then title). */
+.personHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
 }
 
-.warn p {
-  margin: 0;
+.personRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
 }
 
 .warnSource {

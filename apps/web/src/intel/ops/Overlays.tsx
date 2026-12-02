@@ -27,7 +27,7 @@ export function OpsRenewals() {
     r.daysLeft <= 90) : [];
   if (kit.length + home.length === 0) return null;
   return (
-    <Card as="section" labelledBy="ops-ren">
+    <Card as="section" labelledBy="ops-ren" container>
       <SectionHeader level={2} id="ops-ren" title={t("swIntelOps.ovTitle")} />
       <p className={s.muted}>{t("swIntelOps.ovNote")}</p>
       <ul className={s.list}>
