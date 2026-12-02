@@ -34,6 +34,8 @@ export interface Risk {
   proposal: Proposal | null;
   state: RiskState;
   taskId: string | null;
+  /** Why the plan was declined, when it was (decline-reason.ts). */
+  declineReason: string | null;
 }
 
 const KIND_ORDER: Record<CapKind, number> = { approval: 0, access: 1,
@@ -54,19 +56,20 @@ const levelOf = (n: number): Level | null => n === 0 ? "uncovered"
   : n === 1 ? "single" : n === 2 ? "thin" : null;
 
 /** The log's last word on a capability: booked, declined, or open. */
-function stateOf(log: readonly OpsEvent[], capId: string)
-  : { state: RiskState; taskId: string | null } {
-  let out: { state: RiskState; taskId: string | null } = { state: "open",
-    taskId: null };
+function stateOf(log: readonly OpsEvent[], capId: string): Last {
+  let out: Last = { state: "open", taskId: null, reason: null };
   for (const e of log) {
     if (e.kind === "bf-book" && e.capId === capId) {
-      out = { state: "booked", taskId: e.taskId };
+      out = { state: "booked", taskId: e.taskId, reason: null };
     } else if (e.kind === "bf-decline" && e.capId === capId) {
-      out = { state: "declined", taskId: null };
+      out = { state: "declined", taskId: null, reason: e.reason };
     }
   }
   return out;
 }
+
+/** The last word on one capability, as the list reads it. */
+interface Last { state: RiskState; taskId: string | null; reason: string | null }
 
 /** Everyone's open work, to pick the lighter successor. */
 const load = (c: Ctx, id: string): number => c.tasks.filter((t) =>
@@ -103,7 +106,7 @@ function risk(c: Ctx, kind: CapKind, key: string, label: string,
       `shadow ${c.name(hs[0]!)}`, dueDate: addDaysIso(c.asOf, 30),
     note: `Proposed by the bus-factor list: ${basis}` };
   return { id, kind, label, holders: hs, covering, level, basis, proposal,
-    state: s.state, taskId: s.taskId };
+    state: s.state, taskId: s.taskId, declineReason: s.reason };
 }
 
 export function risksOf(c: Ctx): Risk[] {

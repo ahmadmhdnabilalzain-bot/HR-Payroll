@@ -80,6 +80,7 @@ export const swIntelOps = {
   bfListLabel: "Single points of failure",
   bfBookedToast: "Cross-training booked as a task.",
   bfDeclined: "Plan declined.",
+  bfDeclineTitle: "Decline this cross-training plan",
   bfEmpty: "Nothing to show for this view.",
   bfBasis: "Read from: role profiles, the who-signs table and its " +
     "delegates, the access list, the skill matrix and open tasks. " +

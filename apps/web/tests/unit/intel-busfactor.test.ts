@@ -108,7 +108,8 @@ describe("the module switches", () => {
   });
   it("never changes what waits for a decision, whatever is logged", () => {
     const s0 = withSet(start(), {});
-    const s1 = log(s0, { kind: "bf-decline", capId: "access:general-manager" });
+    const s1 = log(s0, { kind: "bf-decline", capId: "access:general-manager",
+      reason: "Successor is on leave this month" });
     expect(decisionsFor(d, s1)).toEqual(decisionsFor(d, s0));
   });
 });

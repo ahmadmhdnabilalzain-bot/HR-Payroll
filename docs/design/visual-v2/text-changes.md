@@ -100,3 +100,13 @@ sheet), or on a request declined with a reason. No default-page line moves.
 | same sheet | cancel button | Cancel | إلغاء | AR NEEDS NATIVE REVIEW |
 | declined leave rows (Time off, Home, My leave, Requests tab) | reason line | Reason: {reason} | السبب: {reason} | AR NEEDS NATIVE REVIEW |
 | bell note to the employee | reason appended | Reason: {reason} | السبب: {reason} (note text is hard-coded in timeoff/notes.ts, as the rest of that note is) | AR NEEDS NATIVE REVIEW |
+
+## Walkfix 18: a reason on the cross-training plan decline
+Only the decline sheet of a cross-training plan (intel, bus-factor list) is
+new. Its Decline button, the sheet's reason field and submit label use the
+shared decline words. The time-correction and encashment declines reuse the
+shared sheet and existing words (no new line).
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Bus-factor list, Decline sheet | title (new) | Decline this cross-training plan | رفض خطة التدريب المتبادل هذه | AR NEEDS NATIVE REVIEW |

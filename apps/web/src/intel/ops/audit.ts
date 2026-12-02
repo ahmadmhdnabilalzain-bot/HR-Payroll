@@ -52,7 +52,7 @@ export function opsAudit(a: OpsAction, s: DemoState, d: DemoData,
       `${who} booked a cross-training task.`);
     case "bf-decline": return make("people.cross-training-declined",
       "people", sub("insight", e.capId, "A bus-factor plan"),
-      `${who} declined a cross-training plan.`);
+      `${who} declined a cross-training plan. A reason was given.`);
     case "cr-book": return make("people.role-review-booked", "people",
       sub("employee", e.employeeId, nm(e.employeeId)),
       `${who} booked a role review.`);

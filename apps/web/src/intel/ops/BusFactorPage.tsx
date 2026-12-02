@@ -5,6 +5,8 @@ import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { bookedDone, risksOf, visibleRisks, type CapKind, type Risk }
   from "./busfactor";
+import { DeclineControl } from "../../ui/decline/DeclineControl";
+import { DeclineReason } from "../../ui/decline/DeclineReason";
 import { Card } from "../../ui/kit";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
@@ -65,8 +67,8 @@ export function BusFactorPage() {
             (taskId) => ({ kind: "bf-book", capId: r.id,
               successorId: r.proposal!.successorId, taskId }),
             t("swIntelOps.bfBookedToast"))}
-            onDecline={() => act.log({ kind: "bf-decline", capId: r.id },
-              t("swIntelOps.bfDeclined"))} />))}
+            onDecline={(reason) => act.log({ kind: "bf-decline",
+              capId: r.id, reason }, t("swIntelOps.bfDeclined"))} />))}
         {rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.bfEmpty")}</li>)}
       </ul>
@@ -76,7 +78,8 @@ export function BusFactorPage() {
 }
 
 function Row(p: { r: Risk; can: boolean; done: boolean;
-  name: (id: string) => string; onBook(): void; onDecline(): void }) {
+  name: (id: string) => string; onBook(): void; onDecline(reason: string):
+  void }) {
   const r = p.r;
   const { t } = useLocale();
   return (
@@ -94,6 +97,8 @@ function Row(p: { r: Risk; can: boolean; done: boolean;
           : t("swIntelOps.bfPlanBooked")}</p>)}
       {r.state === "declined" && (
         <p className={s.meta}>{t("swIntelOps.bfDeclined")}</p>)}
+      {r.state === "declined" && (
+        <DeclineReason reason={r.declineReason} className={s.meta} />)}
       {r.state === "open" && r.proposal !== null && (
         <>
           <p>{t("swIntelOps.bfProposed", { title: r.proposal.title,
@@ -103,8 +108,11 @@ function Row(p: { r: Risk; can: boolean; done: boolean;
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={p.onBook}>{t("swIntelOps.bfBookBtn")}</button>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={p.onDecline}>{t("swIntelOps.cmnDecline")}</button>
+              <DeclineControl label={t("swIntelOps.cmnDecline")}
+                className={`${b.btn} ${b.quiet}`}
+                title={t("swIntelOps.bfDeclineTitle")}
+                submitLabel={t("swIntelOps.cmnDecline")}
+                onDecline={p.onDecline} />
             </div>)}
         </>)}
       {r.state === "open" && r.proposal === null && (

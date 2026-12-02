@@ -54,7 +54,7 @@ export type OpsEvent = Base & (
   | { kind: "gig-ask"; gigId: string; employeeId: string }
   | { kind: "gig-answer"; gigId: string; employeeId: string; yes: boolean }
   | { kind: "bf-book"; capId: string; successorId: string; taskId: string }
-  | { kind: "bf-decline"; capId: string }
+  | { kind: "bf-decline"; capId: string; reason: string }
   | { kind: "cr-book"; employeeId: string; taskId: string }
   | { kind: "cr-decline"; employeeId: string; reason: string }
   | { kind: "oo-plan"; meetingId: string; managerId: string;
@@ -107,11 +107,13 @@ export const nextOpsId = (s: OpsSlice, prefix: string): string =>
   `${prefix}-${String(s.ops.next)}`;
 
 /**
- * A contractor or role review prompt is declined only with a valid
- * reason (decline-reason.ts); it is stored trimmed. Other events pass.
+ * A contractor or role review prompt, or a cross-training plan, is
+ * declined only with a valid reason (decline-reason.ts); it is stored
+ * trimmed. Other events pass.
  */
 function declineChecked(e: OpsDraftEvent): OpsDraftEvent | null {
-  if (e.kind !== "cr-decline" && e.kind !== "ct-decline") return e;
+  if (e.kind !== "cr-decline" && e.kind !== "ct-decline" &&
+    e.kind !== "bf-decline") return e;
   return isDeclineReason(e.reason)
     ? { ...e, reason: cleanReason(e.reason) } : null;
 }
