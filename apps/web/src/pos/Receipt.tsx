@@ -1,5 +1,6 @@
 import { Explainable } from "../components/explain/Explain";
 import { DownloadPdf } from "../pdf";
+import { Card, SectionHeader } from "../ui/kit";
 import { Amt, Status } from "./Bits";
 import { totalExplain, vatExplain } from "./explain";
 import type { Sale } from "./model";
@@ -22,9 +23,9 @@ export function Receipt(p: { pos: Pos; sale: Sale }) {
   const names = { shift: sh?.number ?? "", cashier: pos.who(x.cashier),
     day: pos.day, footer };
   return (
-    <section className={s.receipt} aria-label={say("rc.label")}>
+    <Card as="section" pad="md" container ariaLabel={say("rc.label")}>
       <p className={s.demo}>{say("rc.demo")}</p>
-      <h2 className={s.h2}>{say("rc.heading", { no: x.number })}</h2>
+      <SectionHeader level={2} title={say("rc.heading", { no: x.number })} />
       <ul className={s.where}>
         <li><strong>{say("rc.shift")}</strong>{names.shift}</li>
         <li><strong>{say("rc.cashier")}</strong>{names.cashier}</li>
@@ -53,7 +54,7 @@ export function Receipt(p: { pos: Pos; sale: Sale }) {
           </tbody>
         </table>
       </div>
-      <h3 className={s.h3}>{say("rc.vatBreakdown")}</h3>
+      <SectionHeader level={3} title={say("rc.vatBreakdown")} />
       <ul className={s.where}>
         {vatBreakdown(x.lines).map((b) => (
           <li key={b.code}><strong>{b.code}</strong>
@@ -74,7 +75,7 @@ export function Receipt(p: { pos: Pos; sale: Sale }) {
           <Explainable explanation={totalExplain(x.id, x.number, x, x.date,
             say)}><Amt n={x.total} /></Explainable></li>
       </ul>
-      <h3 className={s.h3}>{say("rc.payments")}</h3>
+      <SectionHeader level={3} title={say("rc.payments")} />
       <ul className={s.where}>
         {x.payments.map((q, i) => (
           <li key={i}><strong>{q.method === "cash" ? say("pay.cash")
@@ -90,6 +91,6 @@ export function Receipt(p: { pos: Pos; sale: Sale }) {
         <DownloadPdf label={say("rc.pdf")} filename={`receipt-${x.number}.pdf`}
           doc={() => salePdf(x, names, say, pos.lang)} />
       </div>
-    </section>
+    </Card>
   );
 }

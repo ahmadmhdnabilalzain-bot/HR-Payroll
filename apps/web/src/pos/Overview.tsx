@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { Card, IconChip, SectionHeader } from "../ui/kit";
+import { Banknote, Clock, Inbox, ListChecks } from "../ui/kit/icons";
 import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, Err, Page, Tabs } from "./Bits";
@@ -26,48 +28,66 @@ export function Overview(p: { pos: Pos }) {
       <Tabs at="" say={say} office={pos.canPrice} />
       <p className={s.muted}>{say("ov.intro")}</p>
       <ul className={s.tiles}>
-        <li className={s.tileCard}>
-          <span>{say("ov.sales")}</span>
-          <Explainable explanation={takingsExplain("today", pos.day(pos.today),
-            cash, card, say)}>
-            <Amt n={cash + card} /></Explainable>
+        <Card as="li" pad="md" container>
+          <span className={s.tileHead}>
+            <IconChip icon={Banknote} tone="accent" size={36} />
+            <span>{say("ov.sales")}</span>
+          </span>
+          <span className={s.big}>
+            <Explainable explanation={takingsExplain("today",
+              pos.day(pos.today), cash, card, say)}>
+              <Amt n={cash + card} /></Explainable></span>
           <span className={s.muted}>{say("ov.count",
             { n: sales.length })}</span>
-        </li>
-        <li className={s.tileCard}>
-          <a href={hrefOf("pos", sh === undefined ? "till" : "shifts",
-            ...(sh === undefined ? [] : [sh.id]))}>{say("ov.shift")}</a>
+        </Card>
+        <Card as="li" pad="md" container>
+          <span className={s.tileHead}>
+            <IconChip icon={Clock} tone="accent" size={36} />
+            <a href={hrefOf("pos", sh === undefined ? "till" : "shifts",
+              ...(sh === undefined ? [] : [sh.id]))}>{say("ov.shift")}</a>
+          </span>
           <span className={s.big}>{sh === undefined ? say("ov.noShift")
             : sh.number}</span>
           <span className={s.muted}>{sh === undefined ? say("ov.noShiftNote")
             : say("ov.shiftNote", { day: pos.day(sh.openedOn) })}</span>
-        </li>
-        <li className={s.tileCard}>
-          <a href={hrefOf("pos", "sales")}>{say("ov.queue")}</a>
+        </Card>
+        <Card as="li" pad="md" container>
+          <span className={s.tileHead}>
+            <IconChip icon={Inbox} tone="accent" size={36} />
+            <a href={hrefOf("pos", "sales")}>{say("ov.queue")}</a>
+          </span>
           <span className={s.big}>{pos.num(queued)}</span>
           <span className={s.muted}>{say(queued === 0 ? "ov.queueNone"
             : "q.waiting", { n: queued })}</span>
-        </li>
-        <li className={s.tileCard}>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => {
-              const h = document.getElementById("pos-signoffs");
-              h?.scrollIntoView({ block: "start" });
-              h?.focus();
-            }}>{say("ov.signoffs")}</button>
+        </Card>
+        <Card as="li" pad="md" container>
+          <span className={s.tileHead}>
+            <IconChip icon={ListChecks} tone="accent" size={36} />
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => {
+                const h = document.getElementById("pos-signoffs");
+                h?.scrollIntoView({ block: "start" });
+                h?.focus();
+              }}>{say("ov.signoffs")}</button>
+          </span>
           <span className={s.big}>{pos.num(waiting.length)}</span>
           <span className={s.muted}>{say("ov.signoffsNote")}</span>
-        </li>
+        </Card>
       </ul>
-      <h2 className={s.h2} id="pos-signoffs" tabIndex={-1}>
-        {say("ov.signTitle")}</h2>
+      <div id="pos-signoffs" tabIndex={-1} className={s.anchor}>
+        <SectionHeader level={2} title={say("ov.signTitle")} />
+      </div>
       {w.signoffs.length === 0 && <Empty compact
         title={say("ov.signNone")} />}
-      <ul className={s.rows}>
-        {[...w.signoffs].reverse().map((x) => (
-          <SignRow key={x.id} pos={pos} x={x} />))}
-      </ul>
-      <p className={s.honest}>{say("ov.honest")}</p>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {[...w.signoffs].reverse().map((x) => (
+            <SignRow key={x.id} pos={pos} x={x} />))}
+        </ul>
+      </Card>
+      <Card as="div" pad="sm" variant="flat" informational>
+        <p className={s.honest}>{say("ov.honest")}</p>
+      </Card>
     </Page>
   );
 }
