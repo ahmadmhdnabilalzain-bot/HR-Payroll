@@ -1,11 +1,12 @@
-import { PageHead } from "../ui/templates";
-import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
+import { fils } from "@payroll/engine";
 import { parseAmountInput } from "../i18n/amount-input";
 import { isFils } from "../payrun/flow/model";
 import { AmountInput as SharedAmountInput } from "../ui/AmountInput";
 import { Money } from "../ui/Money";
-import s from "../otherpay/otherpay.module.css";
+import { StatusChip, type KitTone } from "../ui/kit";
+import { PageHead } from "../ui/templates";
+import s from "./leaveadv.module.css";
 import type { AdvState } from "./model";
 import type { Say } from "./words";
 
@@ -30,10 +31,12 @@ export function AmountInput(p: { label: string; value: string;
   return <SharedAmountInput {...p} className={s.field} />;
 }
 
-export function Page(p: { title: string; children: ReactNode }) {
+/** The page head (title, lede) and the body, on the kit's grid. */
+export function Page(p: { title: string; lede?: string | undefined;
+  actions?: ReactNode; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <PageHead title={p.title} />
+      <PageHead title={p.title} lede={p.lede} actions={p.actions} />
       {p.children}
     </div>
   );
@@ -41,11 +44,21 @@ export function Page(p: { title: string; children: ReactNode }) {
 
 /** The label on every screen and export of the payment of an advance. */
 export function NotPayroll(p: { say: Say }) {
-  return <span className={s.status} data-state="not-payroll">
-    {p.say("not.payroll")}</span>;
+  return <span data-state="not-payroll">
+    <StatusChip tone="neutral">{p.say("not.payroll")}</StatusChip>
+  </span>;
 }
 
+const TONE: Record<AdvState, KitTone> = {
+  waiting: "attention",
+  "signed-off": "info",
+  paid: "positive",
+  declined: "critical",
+  withdrawn: "neutral",
+};
+
 export function Status(p: { state: AdvState; say: Say }) {
-  return <span className={s.status} data-state={p.state}>
-    {p.say(`st.${p.state}`)}</span>;
+  return <span data-state={p.state}>
+    <StatusChip tone={TONE[p.state]}>{p.say(`st.${p.state}`)}</StatusChip>
+  </span>;
 }

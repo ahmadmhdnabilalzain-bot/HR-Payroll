@@ -2,14 +2,16 @@ import { useState } from "react";
 import type { Severity } from "../../demo/data/finish-types";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
-import { Status, Stack } from "../../people/papers/Status";
-import type { Tone } from "../../people/papers/words";
+import { Stack } from "../../people/papers/Status";
 import { dayText } from "../../people/words";
 import { incidentStatus } from "../../people/safety/common";
-import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
+import { Card, StatusChip } from "../../ui/kit";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
+import { kitTone } from "../more/kitTone";
+import mo from "../more/MoreV2.module.css";
+import s from "../time.module.css";
 import { F, fill } from "./words";
 
 const W = F.report;
@@ -42,6 +44,7 @@ export function ReportIncident() {
   };
   return (
     <>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={mine}
         rowKey={(r) => r.id}
         columns={[
@@ -52,11 +55,11 @@ export function ReportIncident() {
           { key: "s", label: W.status, render: (r) => {
             const [word, tone] = STATUS[incidentStatus("open",
               state.safetyMarks, r.id)];
-            return <Status word={word} tone={tone as Tone} />;
+            return <StatusChip tone={kitTone(tone)}>{word}</StatusChip>;
           } },
           { key: "x", label: "", end: true, render: (r) => (
             <button type="button"
-              className={`${b.btn} ${b.quiet} ${s.tall}`}
+              className={`${b.btn} ${b.quiet} ${s.rowBtn}`}
               aria-label={`${W.takeBack}: ${r.what}`}
               onClick={() => take(r.id)}>{W.takeBack}</button>) },
         ]}
@@ -64,9 +67,10 @@ export function ReportIncident() {
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.add}</button>)} />
-      <section className={s.after}>
+      </Card>
+      <Card as="section" informational className={mo.card}>
         <p className={s.note}>{data.finish.reportNote}</p>
-      </section>
+      </Card>
       <ApprovalForm key={state.nextFinish} open={open} title={W.form}
         maker={data.people.person(me)?.name.en ?? ""} checker={hr}
         submitLabel={W.submit} onClose={() => setOpen(false)}

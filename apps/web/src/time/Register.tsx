@@ -25,7 +25,7 @@ export function Register() {
   const who = useWho();
   const rows = t.sheets.filter((r) => who.visible.has(r.employeeId));
   return (
-    <Card pad="none" className={css.card}>
+    <Card pad="none" container className={css.card}>
     <FilterList title={tr("swShifts.rgTitle")}
       lede={tr("swShifts.rgLede", { month: W.october })}
       rows={rows} rowKey={(r) => r.employeeId}
@@ -82,7 +82,7 @@ export function RegisterRecord(q: { id: string }) {
   const days = t.days.filter((d) => d.employeeId === q.id)
     .sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <Card pad="none" className={css.card}>
+    <Card pad="none" container className={css.card}>
     <RecordTabs title={who.name(q.id)}
       lede={tr("swShifts.rgRecLede", { job: who.jobOf(q.id),
         month: W.october })}

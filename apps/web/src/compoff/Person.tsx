@@ -6,13 +6,14 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { HALF_FROM, FULL_FROM } from "./earn";
 import { AskForm } from "./Forms";
 import { RequestList } from "./Requests";
 import { ledgerFor } from "./source";
 import { stateOf } from "./state";
-import { daysWord, useWords, type Say } from "./words";
+import { daysWord, useWords } from "./words";
 import s from "./compoff.module.css";
 
 const hours = (m: number): string => String(Math.round(m / 6) / 10);
@@ -57,13 +58,6 @@ function Explain(p: { employeeId: string; name: string; open: boolean;
   );
 }
 
-function Tile(p: { label: string; say: Say; halves: number }) {
-  return (
-    <div className={s.tile}><dt>{p.label}</dt>
-      <dd>{daysWord(p.say, p.halves)}</dd></div>
-  );
-}
-
 /** `#/compoff/person/<id>`: one person's earned days, with expiry, the
  * balance, the requests and, for the person, the form to ask. */
 export function CompOffPerson(p: { employeeId: string }) {
@@ -86,14 +80,19 @@ export function CompOffPerson(p: { employeeId: string }) {
     <div className={s.page}>
       <PageHead title={mine ? say("page.me") : person.name.en}
         lede={say("page.lede")} back={back} />
-      <dl className={s.tiles}>
-        <Tile label={say("bal.left")} say={say} halves={l.left} />
-        <Tile label={say("bal.held")} say={say} halves={l.held} />
-        <Tile label={say("bal.taken")} say={say} halves={l.taken} />
-        <Tile label={say("bal.lapsed")} say={say} halves={l.lapsed} />
-      </dl>
+      <div className={s.tiles}>
+        <StatTile flat label={say("bal.left")}
+          value={daysWord(say, l.left)} />
+        <StatTile flat label={say("bal.held")}
+          value={daysWord(say, l.held)} />
+        <StatTile flat label={say("bal.taken")}
+          value={daysWord(say, l.taken)} />
+        <StatTile flat label={say("bal.lapsed")}
+          value={daysWord(say, l.lapsed)} />
+      </div>
       <p><button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => setOpen(true)}>{say("act.why")}</button></p>
+      <Card informational>
       <div className={s.scroll} role="region" tabIndex={0}
         aria-label={say("bal.earned")}>
       <table className={s.table}>
@@ -122,16 +121,17 @@ export function CompOffPerson(p: { employeeId: string }) {
         </tbody>
       </table>
       </div>
+      </Card>
       {l.rows.length === 0 && <p className={s.quiet}>{say("page.none")}</p>}
-      <section className={s.block} aria-labelledby="co-rq">
-        <h2 id="co-rq" className={s.title}>{say("rq.title")}</h2>
+      <Card as="section" container labelledBy="co-rq">
+        <SectionHeader level={2} id="co-rq" title={say("rq.title")} />
         <RequestList items={asks} />
-      </section>
+      </Card>
       {mine && !state.readOnly && (
-        <section className={s.block} aria-labelledby="co-ask">
-          <h2 id="co-ask" className={s.title}>{say("form.title")}</h2>
+        <Card as="section" container labelledBy="co-ask">
+          <SectionHeader level={2} id="co-ask" title={say("form.title")} />
           <AskForm employeeId={p.employeeId} />
-        </section>)}
+        </Card>)}
       <Explain employeeId={p.employeeId} name={person.name.en} open={open}
         onClose={() => setOpen(false)} />
     </div>

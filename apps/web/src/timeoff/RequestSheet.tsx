@@ -7,6 +7,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayCountText, dayVars, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
+import { Card, StatusChip } from "../ui/kit";
+import { KitIcon } from "../ui/kit/KitIcon";
+import { FileText } from "../ui/kit/icons";
 import { useToast } from "../ui/Toast";
 import { LeavePicker } from "../ux/flow/LeavePicker";
 import { typesFor } from "./eligibility";
@@ -185,6 +188,9 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
         }} />
         <div id={ids.sum} className={s.summary} aria-live="polite"
           data-problem={problem !== null}>
+          <Card variant={problem === null ? "flat" : "tinted"}
+            tone={problem === null ? "neutral" : "attention"} pad="sm"
+            informational>
           {problem === null ? (
             <>
               <p className={`${s.count} tabular`}>
@@ -215,18 +221,21 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
               )}
             </>
           ) : (
-            <p className={s.problem}>
-              {t(`timeoff.${problem}`, { days: problem === "errMax"
-                ? dayCountText(rule?.maxDays ?? 0, t, lang) : bal === null
-                  ? "" : dayCountText(bal.availableDays, t, lang),
-              type: kind?.name[lang] ?? "",
-              years: rule?.minServiceYears ?? 0,
-              proof: rule?.proof?.[lang] ?? "" })}
+            <p>
+              <StatusChip tone="attention">
+                {t(`timeoff.${problem}`, { days: problem === "errMax"
+                  ? dayCountText(rule?.maxDays ?? 0, t, lang) : bal === null
+                    ? "" : dayCountText(bal.availableDays, t, lang),
+                type: kind?.name[lang] ?? "",
+                years: rule?.minServiceYears ?? 0,
+                proof: rule?.proof?.[lang] ?? "" })}
+              </StatusChip>
             </p>
           )}
           {rule?.basis !== "calendar" && (
             <p className={s.countSub}>{t("timeoff.holidayNote")}</p>
           )}
+          </Card>
         </div>
         {proof && rule?.proof != null && (
           <div className={s.field}>
@@ -235,12 +244,12 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
               <button type="button" className={`${b.btn} ${b.secondary}
                 ${p.tall}`} onClick={() => setFile(rule.proofFile ??
                   "file.pdf")}>
-                <Icon name="file" size={18} />
+                <KitIcon icon={FileText} size={18} />
                 {t("timeoff.attach")}
               </button>
             ) : (
               <p className={s.chip}>
-                <Icon name="file" size={18} />
+                <KitIcon icon={FileText} size={18} />
                 <span className={s.chipText}>
                   <span dir="ltr">{file}</span>
                   <span className={s.countSub}>
