@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import type { DemoData } from "../../demo/data/types";
 import type { Lang } from "../../i18n/types";
 import { buttonClass } from "../../ui/Button";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { RowLink } from "../../ui/RowLink";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
@@ -48,16 +49,19 @@ export function Feed(p: { personId: string }) {
         <a className={buttonClass("secondary")}
           href="#/perf-feedback/ask">{pick(W.askBtn, lang)}</a>
       </span>} />
-      <p className={css.why}>
-        {fill(pick(W.counts, lang), { r: inTime(feed.received),
-          g: inTime(feed.given) })}{" "}
-        <strong>{pick(W.why, lang)}: </strong>
-        {fill(pick(W.whyLine, lang), { from: formatDate(win.from, lang),
-          to: formatDate(win.to, lang) })}
-      </p>
+      <Card informational pad="md">
+        <p className={css.why}>
+          {fill(pick(W.counts, lang), { r: inTime(feed.received),
+            g: inTime(feed.given) })}{" "}
+          <strong>{pick(W.why, lang)}: </strong>
+          {fill(pick(W.whyLine, lang), { from: formatDate(win.from, lang),
+            to: formatDate(win.to, lang) })}
+        </p>
+      </Card>
       {waiting.length > 0 && (
-        <section aria-label={pick(W.waitingTitle, lang)}>
-          <h2 className={css.h2}>{pick(W.waitingTitle, lang)}</h2>
+        <Card as="section" pad="md" container
+          ariaLabel={pick(W.waitingTitle, lang)}>
+          <SectionHeader level={2} title={pick(W.waitingTitle, lang)} />
           <ul className={css.list}>
             {waiting.map((r) => (
               <li key={r.id}>
@@ -71,7 +75,7 @@ export function Feed(p: { personId: string }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       )}
       <FeedList title={W.received} rows={feed.received} none={W.none}
         data={data} lang={lang} values={values} />
@@ -93,8 +97,9 @@ function FeedList(p: { title: typeof W.received; rows: FeedRow[];
   values: FeedbackValue[] }) {
   const { lang } = p;
   return (
-    <section aria-label={pick(p.title, lang)}>
-      <h2 className={css.h2}>{pick(p.title, lang)}</h2>
+    <Card as="section" pad="md" container
+      ariaLabel={pick(p.title, lang)}>
+      <SectionHeader level={2} title={pick(p.title, lang)} />
       {p.rows.length === 0 ? <Empty compact title={pick(p.none, lang)} /> : (
         <ul className={css.list}>
           {p.rows.map((r) => (
@@ -103,7 +108,7 @@ function FeedList(p: { title: typeof W.received; rows: FeedRow[];
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -117,11 +122,11 @@ function Entry(p: { row: FeedRow; data: DemoData; lang: Lang;
     lang)} - ${formatDate(e.on, lang)}`;
   if (p.row.redacted) {
     return (
-      <li className={css.item}>
+      <Card as="li" variant="flat" pad="md" informational>
         <p className={css.meta}>{head}</p>
         <p className={css.muted}>{fill(pick(e.visibility === "private" ?
           W.stub : W.stubShared, lang), { name: to })}</p>
-      </li>
+      </Card>
     );
   }
   const names = p.values.filter((v) => e.valueIds.includes(v.id))
@@ -129,8 +134,11 @@ function Entry(p: { row: FeedRow; data: DemoData; lang: Lang;
   const goal = e.goalId === null ? null :
     data.okr.seed.objectives.find((o) => o.id === e.goalId)?.title ?? null;
   return (
-    <li className={css.item}>
-      <p className={css.meta}>{head}</p>
+    <Card as="li" variant="flat" pad="md" container>
+      <div className={css.head}>
+        <Avatar id={e.fromId} name={from} size={32} />
+        <p className={css.meta}>{head}</p>
+      </div>
       <p className={css.meta}>
         {fill(pick(W.from, lang), { name: from })}
         {" / "}{fill(pick(W.to, lang), { name: to })}
@@ -146,6 +154,6 @@ function Entry(p: { row: FeedRow; data: DemoData; lang: Lang;
       )}
       <a className={css.link} href={`#/perf-feedback/report/entry/${e.id}`}>
         {pick(W.reportIt, lang)}</a>
-    </li>
+    </Card>
   );
 }

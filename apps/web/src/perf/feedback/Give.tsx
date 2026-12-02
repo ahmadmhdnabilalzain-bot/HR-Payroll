@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { goalsOf, nameOf, valuesOf, viewerOf } from "./common";
 import css from "./feedback.module.css";
@@ -61,6 +62,7 @@ export function Give(p: { replyTo: number | null }) {
     <div className={t.page}>
       <PageHead title={pick(req === null ? W.giveTitle : W.replyTitle,
         lang)} lede={pick(W.giveLede, lang)} />
+      <Card pad="md" container>
       <form className={css.form} onSubmit={submit} noValidate>
         {req !== null ? (
           <p className={css.muted}>{fill(pick(W.asked, lang), {
@@ -133,6 +135,7 @@ export function Give(p: { replyTo: number | null }) {
           </Button>
         </div>
       </form>
+      </Card>
     </div>
   );
 }

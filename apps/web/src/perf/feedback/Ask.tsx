@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
@@ -34,6 +35,7 @@ export function Ask() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.askTitle, lang)} lede={pick(W.askLede, lang)} />
+      <Card pad="md" container>
       <form className={css.form} onSubmit={submit} noValidate>
         <fieldset className={css.field}>
           <legend>{pick(W.askWho, lang)}</legend>
@@ -57,6 +59,7 @@ export function Ask() {
           </Button>
         </div>
       </form>
+      </Card>
     </div>
   );
 }
