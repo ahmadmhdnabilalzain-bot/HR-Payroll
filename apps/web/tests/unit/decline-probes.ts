@@ -70,7 +70,8 @@ export interface DeclineProbe {
 
 /** The state after these actions, from a seat that may sign (HR). */
 function after(...as: Action[]): DemoState {
-  return as.reduce((s, a) => reduce(s, a), { ...INITIAL, role: "hr" });
+  return as.reduce<DemoState>((s, a) => reduce(s, a),
+    { ...INITIAL, role: "hr" });
 }
 
 const PAY_MAKER = "emp-028";

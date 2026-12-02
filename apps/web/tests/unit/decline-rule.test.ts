@@ -27,7 +27,9 @@ function sourceFiles(dir: string): string[] {
 }
 
 /** The decline action types declared in the source: `type: "..."` names
- * for a decline, a reject or a decide (an undecide is not a decline). */
+ * for a decline, a reject or a decide (an undecide is not a decline). A
+ * refusal to sign (an employee's own refusal, recorded by HR) is not a
+ * decline by a decider and is not walked here. */
 function declineTypesInSource(): string[] {
   const found = new Set<string>();
   const re = /type: "([a-z][a-z0-9-]*)"/g;
@@ -36,7 +38,7 @@ function declineTypesInSource(): string[] {
     for (const m of text.matchAll(re)) {
       const name = m[1] ?? "";
       if (/undecide|undecline/.test(name)) continue;
-      if (/decline|decide|reject|refuse/.test(name)) found.add(name);
+      if (/decline|decide|reject/.test(name)) found.add(name);
     }
   }
   return [...found].sort();

@@ -161,7 +161,7 @@ const GAPS = {
     "people", emp(c, a.draft.employeeId), `${c.who} sent a probation ` +
     `review of ${nm(c, a.draft.employeeId)} for a decision.`),
   "team-probation-withdraw": (a, c) => probation(a.id, "took back", c),
-  "team-probation-decide": (a, c) => c.make("people.probation-decided",
+  "team-probation-call": (a, c) => c.make("people.probation-decided",
     "people", probationSubject(a.id, c), `${c.who} ` +
     `${a.call === "confirm" ? "confirmed" : "extended"} the probation ` +
     `of ${probationName(a.id, c)}.`),

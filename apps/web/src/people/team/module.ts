@@ -18,7 +18,7 @@ export default defineModule({
   slices: () => [
     slice<TeamAction>({ id: "team", initial: TEAM_INITIAL,
       types: {
-        "team-probation-decide": true, "team-probation-send": true,
+        "team-probation-call": true, "team-probation-send": true,
         "team-probation-undo": true, "team-probation-withdraw": true,
         "team-remind": true, "team-unremind": true,
       },
