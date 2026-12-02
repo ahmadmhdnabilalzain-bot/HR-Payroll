@@ -6,7 +6,7 @@ import { LinkItem } from "../ui/RowLink";
 import p from "../people/page.module.css";
 import s from "../timeoff/timeoff.module.css";
 import { mayRead, meId } from "./access";
-import { isIn, meetsOn, type Meeting } from "./model";
+import { isIn, meetingTitle, meetsOn, type Meeting } from "./model";
 import { useWords } from "./words";
 
 /** The meetings in a month of the people shown, one line a day. */
@@ -40,7 +40,7 @@ export function MonthMeetings(p0: { days: string[];
             {rows.map((x) => (
               <LinkItem key={`${x.day}:${x.m.id}`} className={s.offItem}
                 href={hrefOf("meetings", x.m.id)}>
-                <span className={s.offName}>{x.m.title}</span>
+                <span className={s.offName}>{meetingTitle(x.m, lang)}</span>
                 <span className={s.offWhen}>
                   {formatDayMonth(x.day, lang)}, {x.m.time}</span>
               </LinkItem>))}

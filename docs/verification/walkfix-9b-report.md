@@ -1,4 +1,4 @@
-STATUS: NOT DONE: Home seats still show interface English (K1 and the clock word Log arrival); the named K2 items for requests, tickets, change fields, visa task, notice-001, shift label, HR reason codes and document issue titles are not keyed (see Round 3)
+STATUS: NOT DONE: the Latin detector still flags 30 strings on the Home seats (list below, with owners); Log arrival is left to the clock branch as briefed
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -387,3 +387,72 @@ K2 items above are not keyed.
 | apps/web vitest: arabic-interface-words (2 tests) | 0 |
 | apps/web vitest: arabic-shell (25 tests; 5 Home seats fail as above) | 1 |
 | apps/web vitest: meeting-work, meeting-ics, meeting-page-words, meeting-assistant, meeting-availability, meeting-state, i18n (91 tests) | 0 |
+
+
+## Round 4 (controller decisions)
+
+1. "Log arrival" (clock/useClock.tsx WORDS, and en/swMisc.ts) is left to its
+   owner. The clock branch is not merged or waited for. It is flagged on the
+   employee and manager Home.
+2. Shift labels are keyed in both languages through the labels mechanism:
+   time.ts shifts() carry labelKey (shift.hqDay, shift.branchDay,
+   shift.itWindow, shift.late, shift.night); clock.ts clockShift returns
+   labelKey; ClockCard shows demoLabel(labelKey, lang). The head-office
+   wording is fixed as "Head office day": if the tenant's hq word changes,
+   the key does not follow it (note for the owner of workforce.ts hqWord).
+   Checks: demo-data clock and time tests pass (86 tests); web clock tests
+   pass (229 with i18n and word tests).
+3. The detector stays strict. Nothing added to NOT_TRANSLATED; no word list.
+   meetings: TodayMeetings.tsx and MonthMeetings.tsx now show meetingTitle
+   (the two seeded meeting names came through as English before this
+   round).
+
+## Round 4 checks
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| pnpm lines | 0 (after one reflow in TodayMeetings.tsx) |
+| demo-data vitest: clock/shift/time tests (9 files, 86 tests) | 0 |
+| apps/web vitest: clock tests, i18n, arabic-interface-words (14 files, 229 tests) | 0 |
+| apps/web vitest: meeting tests (82 tests) | 0 |
+| apps/web vitest: arabic-shell + arabic-interface-words (27 tests) | 1: 22 pass; 5 Home seats fail (list below) |
+
+## Strings the detector still flags (30), with owners
+
+Owner names are the source file where the English was found by literal search.
+"seed" means the English is built in demo data (packages/demo-data) and is not
+in the controller's list; "template" means the English is a template fragment
+whose source file was not found by literal search and needs its owner to locate it.
+
+Clock (left by decision):
+- "Log arrival": clock/useClock.tsx WORDS (clock branch owner).
+
+Seeded sentences (K2, not in the named list; owner: demo-data seed):
+- "Arjun Menon thanked Jose Reyes for ownership" (recognition, seed; "thanked", "for ownership" fragments)
+- "Bank details: 2 people without a usable bank account." (issue reason; i18n/en/flags.ts and people/papers/model.ts hold similar wording)
+- "Finish your self-assessment by 13 Nov 2026. Managers review by 4 Dec 2026." (packages/demo-data/src/wp10.ts notice-002 body)
+- "Payday for October is planned for 30 Oct 2026. Changes sent after 22 Oct 2026 go to the November pay run." (packages/demo-data/src/wp10.ts notice-001 text; the named item not yet keyed)
+- "October salary date and cut-off" (wp10.ts notice-001 title; the named item not yet keyed)
+- "Joined, sick day unpaid", "Review Jose Reyes's self-assessment", "Review Sara Haddad's self-assessment", "Review the hiring request for Payments officer", "Sign off the hiring request for AML analyst", "Sign off a budget change for Relationship manager", "Send your residence visa papers to HR" (template; the visa task and request/ticket titles named in the brief are not yet keyed)
+
+Interface English (K1), owner in apps/web:
+- "Done: signed off" (apps/web/src/asks/model.ts)
+- "Left" (apps/web/src/gratacc/words.ts; desk/access/item.ts; desk/residence/item.ts)
+- "Loan deduction" (template; source not located)
+- "Open the wall", "Recent recognition", "thanks in the last 30 days" (apps/web/src/engage/tile.ts)
+- "Waiting for you" (apps/web/src/compoff/words.ts; shell/groupTabs.ts; nav/areas/home-me.ts)
+- "Department cost", "People paid this month" (apps/web/src/demo/data/run-figures.ts)
+- "Net pay, whole run" (apps/web/src/assist/words.ts; demo/data/run-explain.ts)
+- "Held out of the salary file" (apps/web/src/demo/data/people-types.ts)
+- "Documents expiring soon" (apps/web/src/home/PeopleStrip.tsx)
+- "Waiting for a decision" (apps/web/src/labour/state.ts; gexport/work.ts; docread/count.ts; these are the wording of the Waiting for a decision figure)
+- Arabic lines with English inside: "ملاحظة إلى Arjun" (i18n/ar/timeoff.ts, ar/swMisc.ts), "التوقيع بانتظار البيانات البنكية لـ Priya Nair ..." (i18n/ar/home.ts; names and the Arabic sentence), "طريقة الحساب: <English label>" (formula line; i18n/ar/payrun.ts, crm/words-core.ts, ar/welcome.ts)
+
+Owners of the K2 items the brief named and that are still English:
+- request and ticket titles and change-field names: packages/demo-data/src/wpe-requests.ts (CHANGE_FIELDS, TICKETS)
+- visa task: packages/demo-data/src/wp10.ts (mkTask)
+- notice-001 title and text, notice-002 body: packages/demo-data/src/wp10.ts
+- HR reason codes: apps/web demo/data/pay.ts
+
+Status: NOT DONE. The detector stays red on the Home seats for the 30 strings above.

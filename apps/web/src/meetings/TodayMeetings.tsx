@@ -4,7 +4,8 @@ import s from "../home/Self.module.css";
 import b from "../ui/button.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { meId } from "./access";
-import { endTime, meetingsOn } from "./model";
+import { endTime, meetingsOn, meetingTitle } from "./model";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useWords } from "./words";
 
 /**
@@ -14,6 +15,7 @@ import { useWords } from "./words";
  */
 export function TodayMeetings() {
   const w = useWords();
+  const { lang } = useLocale();
   const { data, state } = useDemo();
   const me = meId(data, state);
   const rows = meetingsOn(state.meetings.items, me, data.payCalendar().asOf);
@@ -25,10 +27,11 @@ export function TodayMeetings() {
         <ul className={s.rows}>
           {rows.map((m) => (
             <LinkItem key={m.id} href={hrefOf("meetings", m.id)}
-              className={s.row} label={w("today.open", { title: m.title })}
+              className={s.row}
+              label={w("today.open", { title: meetingTitle(m, lang) })}
               data-meeting-row={m.id}>
               <div className={s.rowMain}>
-                <span className={s.rowTitle}>{m.title}</span>
+                <span className={s.rowTitle}>{meetingTitle(m, lang)}</span>
                 <span className={s.meta}>{w("today.time", {
                   from: m.time, to: endTime(m.time, m.durationMin) })}</span>
               </div>
