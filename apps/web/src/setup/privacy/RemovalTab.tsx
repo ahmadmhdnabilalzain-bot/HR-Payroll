@@ -46,7 +46,7 @@ export function RemovalTab(p: { v: PrivacyView; r: SubjectRequest }) {
   if (!v.removalOn && done === undefined) {
     return (
       <div className={s.grid}>
-        <Card>
+        <Card container>
           <p role="status">{say("q.off")}</p>
           <div className={l.acts}>{policy}</div>
         </Card>
@@ -96,7 +96,7 @@ export function RemovalTab(p: { v: PrivacyView; r: SubjectRequest }) {
   };
   return (
     <div className={s.grid}>
-      <Card as="section">
+      <Card as="section" container>
         <div className={s.body}>
           <Status tone={state === "declined" ? "danger" : state ===
             "anonymised" ? "ok" : "warn"}>

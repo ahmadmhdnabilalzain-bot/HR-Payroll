@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
-import { Page } from "../../ledger/bits";
 import l from "../../ledger/ledger.module.css";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { Status, usePrivacyView, type PrivacyView } from "./common";
@@ -70,7 +70,7 @@ export function Removal() {
     }
   };
   return (
-    <Page>
+    <div className={s.page}>
       <PageHead title={say("r.title")}
         lede={say(v.removalOn ? "r.ledeOn" : "r.ledeOff") +
           (v.canEdit ? "" : ` ${say("r.readOnly")}`)}
@@ -80,7 +80,7 @@ export function Removal() {
           {say("r.setting")}: {say(v.removalOn ? "r.on" : "r.off")}
         </Status>} />
       {ask !== undefined && (
-        <section className={l.card} aria-label={say("r.histWaiting")}>
+        <Card as="section" ariaLabel={say("r.histWaiting")} container>
           <p role="status">{say(ask.to ? "r.waitingOn" : "r.waitingOff",
             { name: v.nameOf(ask.by), date: date(ask.on),
               reason: ask.reason })}</p>
@@ -101,10 +101,10 @@ export function Removal() {
               </div>
             </>
           )}
-        </section>
+        </Card>
       )}
       {ask === undefined && v.state.role === "hr" && (
-        <section className={l.card}>
+        <Card as="section" container>
           <div className={l.field}>
             <label htmlFor="removal-reason">{say("r.reason")}</label>
             <input id="removal-reason" className={l.input} value={reason}
@@ -118,29 +118,30 @@ export function Removal() {
               ${s.tap}`} onClick={sendAsk}>
               {say(v.removalOn ? "r.askOff" : "r.askOn")}</button>
           </div>
-        </section>
+        </Card>
       )}
       <WhyLine why={step.why} say={say} />
       <Handling v={v} say={say} />
       <History v={v} say={say} date={date} />
-    </Page>
+    </div>
   );
 }
 
 function Handling(p: { v: PrivacyView; say: Say }) {
   const { v, say } = p;
+  const titleId = useId();
   return (
-    <section className={l.card}>
-      <h2 className={l.h2}>{say("r.handling")}</h2>
-      <ul className={l.list}>
+    <Card as="section" labelledBy={titleId} informational>
+      <SectionHeader id={titleId} level={2} title={say("r.handling")} />
+      <ul className={s.rows}>
         {v.src.categories.map((c) => (
-          <li key={c.id} className={l.item}>
-            <span className={l.itemMain}>{c.name}
+          <li key={c.id} className={s.row}>
+            <span className={s.rowMain}>{c.name}
               <small className={s.small}>{c.holds}</small></span>
             <span>{say(`h.${handlingOf(c.id)}`)}</span>
           </li>))}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -148,15 +149,16 @@ function History(p: { v: PrivacyView; say: Say;
   date: (iso: string) => string }) {
   const { v, say, date } = p;
   const rows = policyHistory(v.state.removalLog);
+  const titleId = useId();
   return (
-    <section className={l.card}>
-      <h2 className={l.h2}>{say("r.history")}</h2>
+    <Card as="section" labelledBy={titleId} informational>
+      <SectionHeader id={titleId} level={2} title={say("r.history")} />
       {rows.length === 0 ? <p className={l.note}>{say("r.noHistory")}</p>
         : (
-          <ul className={l.list}>
+          <ul className={s.rows}>
             {rows.map(({ ask, decision }) => (
-              <li key={ask.seq} className={l.item}>
-                <span className={l.itemMain}>
+              <li key={ask.seq} className={s.row}>
+                <span className={s.rowMain}>
                   {say(ask.to ? "r.histOn" : "r.histOff",
                     { name: v.nameOf(ask.by), date: date(ask.on) })}
                   <small className={s.small}>{ask.reason}</small>
@@ -170,6 +172,6 @@ function History(p: { v: PrivacyView; say: Say;
                 </span>
               </li>))}
           </ul>)}
-    </section>
+    </Card>
   );
 }
