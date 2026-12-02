@@ -30,6 +30,7 @@ import type {
   RunSlip,
 } from "../../pay/types";
 import { demoCompany } from "../../tenant/company";
+import { formatMonthName } from "../../i18n/format";
 
 /**
  * WP6's half of the demo data (navigation map, section 7): the pay
@@ -38,10 +39,14 @@ import { demoCompany } from "../../tenant/company";
  * company as built: none of these records depends on the IBANs typed.
  */
 
-const MONTHS = ["January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"];
-const monthName = (m: number): string => MONTHS[m - 1] ?? "";
 const keyOf = (m: number): string => `2026-${String(m).padStart(2, "0")}`;
+/**
+ * A month's name from the app's month formatting (the same one the
+ * chart uses), not a private list. Built once, so the name is the
+ * English one here; a month outside 1 to 12 has no name.
+ */
+const monthName = (m: number): string => m < 1 || m > 12 ? ""
+  : formatMonthName(keyOf(m), "en");
 
 /**
  * The package's wording, where it would put a banned word on screen

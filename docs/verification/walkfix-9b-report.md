@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (2 of 7)
+STATUS: IN PROGRESS (3 of 7)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -29,6 +29,16 @@ only where the components used B.* constants and the seed's English status line.
 
 Arabic only: the other words in X remain English (out of scope for this step).
 
+## Step 3: HR chart month label (done)
+
+| File | Change |
+|---|---|
+| home/NetTrend.tsx | already reads formatMonth / formatMonthName (chart labels, lines 89-147); no private list left. Checked, no edit |
+| demo/data/pay.ts:41-46 | private MONTHS list removed; monthName uses formatMonthName(keyOf(m), "en") from i18n/format; a month outside 1-12 gives "" as before |
+
+Note: the pay view records (demo/data/pay.ts) are built once, so their month
+text stays the English name. Those strings are listed under "Left" below.
+
 ## Checks (step 1)
 
 | Check | Exit |
@@ -49,3 +59,12 @@ Arabic only: the other words in X remain English (out of scope for this step).
 | rm -rf apps/web/e2e-progress | 0 |
 | pnpm lines | 0 |
 | apps/web vitest: home-board, home-inbox, home-links, setup-home, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n, tenant-words-follow, desk-render (11 files, 111 tests) | 0 |
+
+## Checks (step 3)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| apps/web vitest: home-trend-drivers, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n, and the pay view tests that import demo/data/pay (explain-figures, arabic-docs-g2, pay-effects-golden, exitdocs-page, pay-wp6, ledger, payslips-list) (13 files, 165 tests) | 0 |
