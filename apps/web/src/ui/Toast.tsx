@@ -14,10 +14,14 @@ import { useMaskText } from "./mask";
 import { usePresence } from "./presence";
 import s from "./Toast.module.css";
 
+/** A link shown after the message, e.g. to the record it confirms. */
+export interface ToastLink { label: string; href: string }
+
 interface ToastItem {
   id: number;
   text: string;
   undo?: () => void;
+  link?: ToastLink;
   /** The page and the role it was shown on: it belongs to them. */
   hash: string;
   role: string | null;
@@ -28,7 +32,7 @@ interface ToastItem {
 const SAME_STEP_MS = 400;
 
 interface Toasts {
-  show(text: string, undo?: () => void): void;
+  show(text: string, undo?: () => void, link?: ToastLink): void;
 }
 
 const ToastContext = createContext<Toasts | null>(null);
@@ -38,9 +42,11 @@ const LIFETIME_MS = 5000;
 export function ToastProvider(p: { children: ReactNode }) {
   const [item, setItem] = useState<ToastItem | null>(null);
   const role = useOptionalDemo()?.state.role ?? null;
-  const show = useCallback((text: string, undo?: () => void) => {
+  const show = useCallback((text: string, undo?: () => void,
+    link?: ToastLink) => {
     setItem((prev) => ({ id: (prev?.id ?? 0) + 1, text,
-      ...(undo === undefined ? {} : { undo }), hash: location.hash,
+      ...(undo === undefined ? {} : { undo }),
+      ...(link === undefined ? {} : { link }), hash: location.hash,
       role: null, shownAt: performance.now() }));
   }, []);
   // A message (and its Undo) never follows the person to another page
@@ -96,7 +102,10 @@ function ToastView(p: { item: ToastItem; leaving: boolean;
       <span className={s.ok}>
         <span className={s.okWipe}><Icon name="check" size={16} /></span>
       </span>
-      <span className={s.text}>{mask(p.item.text)}</span>
+      <span className={s.text}>{mask(p.item.text)}
+        {p.item.link !== undefined && (
+          <>{" "}<a href={p.item.link.href}>{p.item.link.label}</a></>
+        )}</span>
       {undo !== undefined && (
         <button type="button" className={s.undo} onClick={() => {
           undo();

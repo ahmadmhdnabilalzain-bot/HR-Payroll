@@ -7,10 +7,14 @@ export interface Pair { en: string; ar: string }
 export const C = {
   title: { en: "Configuration versions",
     ar: "إصدارات الإعدادات" },
-  lede: { en: "Every change to the company's settings is kept as a " +
-    "numbered version. Nothing is overwritten or deleted. This page is " +
-    "read only.", ar: "كل تغيير في إعدادات الشركة محفوظ كإصدار مرقّم. " +
-    "لا يُستبدل شيء ولا يُحذف. هذه الصفحة للقراءة فقط." },
+  lede: { en: "Each change made on the Setup rule pages (leave, working " +
+    "hours, pay and holiday pay) is kept as a numbered version. Nothing " +
+    "is overwritten or deleted. Other Setup changes are in the audit " +
+    "trail only. This page is read only.",
+  ar: "كل تغيير يُجرى في صفحات قواعد الإعداد (الإجازات وساعات العمل " +
+    "والرواتب وأجر العطلات) محفوظ كإصدار مرقّم. لا يُستبدل شيء ولا يُحذف. " +
+    "التغييرات الأخرى في الإعداد مسجّلة في سجل المراجعة فقط. هذه الصفحة " +
+    "للقراءة فقط." },
   chainNote: { en: "Each version is linked to the one before by a " +
     "hash, so a changed or missing version is found. The versions are " +
     "not signed.", ar: "كل إصدار مرتبط بالذي قبله برمز تجزئة، فيُكتشف " +

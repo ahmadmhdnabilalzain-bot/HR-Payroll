@@ -48,7 +48,7 @@ export function seedHistory(hr: string, gm: string): VersionHistory {
         (c) => mod(c, "docread", true)) },
     { who: hr, when: "2026-10-12", reason: "Head office wording",
       config: step((c) => idle(c, 8), (c) => mod(c, "docread", true)) },
-    { who: hr, when: "2026-11-02", reason: "Warnings switched on",
+    { who: hr, when: "2026-10-27", reason: "Warnings switched on",
       config: step((c) => idle(c, 8), (c) => mod(c, "docread", true),
         (c) => mod(c, "warnings", true)) },
   ];

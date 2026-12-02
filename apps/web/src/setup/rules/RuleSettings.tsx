@@ -13,6 +13,8 @@ import type { T } from "../../i18n/t";
 import { packVersions, ruleOf } from "./data";
 import { WORD_KEY } from "./StatusWord";
 import { choiceOf } from "./state";
+import { recordSetting } from "../record/record";
+import { currentHistory } from "../../config-versions/history";
 
 /** A number a company may choose, held to what the law allows. */
 export interface Edit {
@@ -129,11 +131,18 @@ export function RuleSettings(p: { spec: PageSpec }) {
     if (was === fmt(n, edit.unit)) return t("swSetup.rsAlready");
     const what = `${item.label} set to ${fmt(n, edit.unit)}`;
     const nextId = state.nextRuleEdit;
+    const on = data.payCalendar().asOf;
+    const made = recordSetting(currentHistory(data, state.setupVersions),
+      { key, what, value: n, who: actor.who, on });
+    if (!made.ok) return made.problems.join(" ");
+    const version = made.value[made.value.length - 1]!;
     dispatch({ type: "rule-edit", edit: { key, value: n, what,
       who: actor.who, role: actor.role, on: actor.on } });
-    toast.show(t("swSetup.rsToast", { what }),
-      () => dispatch({ type: "rule-undo",
-      id: nextId }));
+    dispatch({ type: "setup-version", version });
+    toast.show(t("swSetup.rsToast", { what, n: version.number }),
+      () => dispatch({ type: "rule-undo", id: nextId }),
+      { label: t("swSetup.rsSeeChange"),
+        href: `#/config-versions/${version.number}` });
     return null;
   };
 

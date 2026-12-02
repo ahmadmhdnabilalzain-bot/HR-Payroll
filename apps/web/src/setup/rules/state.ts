@@ -1,3 +1,5 @@
+import type { ConfigVersion } from "@payroll/tenant";
+
 /**
  * Company choices made on the rule screens during the demo. They live
  * in the one demo store (demo/state.tsx) so a role switch keeps them;
@@ -25,13 +27,18 @@ export interface RuleEdit {
 export interface RulesSlice {
   ruleEdits: RuleEdit[];
   nextRuleEdit: number;
+  /** Versions made by Setup saves, after the seeded history
+   * (config-versions/history.ts). Appended, never changed. */
+  setupVersions: ConfigVersion[];
 }
 
 export type RulesAction =
   | { type: "rule-edit"; edit: Omit<RuleEdit, "id" | "undone"> }
-  | { type: "rule-undo"; id: number };
+  | { type: "rule-undo"; id: number }
+  | { type: "setup-version"; version: ConfigVersion };
 
-export const RULES_INITIAL: RulesSlice = { ruleEdits: [], nextRuleEdit: 1 };
+export const RULES_INITIAL: RulesSlice = { ruleEdits: [], nextRuleEdit: 1,
+  setupVersions: [] };
 
 export function reduceRules<S extends RulesSlice>(s: S, a: RulesAction): S {
   switch (a.type) {
@@ -44,6 +51,8 @@ export function reduceRules<S extends RulesSlice>(s: S, a: RulesAction): S {
     case "rule-undo":
       return { ...s, ruleEdits: s.ruleEdits.map((e) =>
         e.id === a.id ? { ...e, undone: true } : e) };
+    case "setup-version":
+      return { ...s, setupVersions: [...s.setupVersions, a.version] };
   }
 }
 
