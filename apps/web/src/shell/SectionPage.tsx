@@ -6,6 +6,7 @@ import type { SectionId } from "../nav/types";
 import type { ViewProps } from "../views";
 import { phoneMore } from "../nav/phone";
 import { hrefOf } from "../demo/route";
+import { Card, SectionHeader } from "../ui/kit";
 import { AreaRows, SectionList } from "./SectionList";
 import s from "./SectionPage.module.css";
 import l from "./SectionList.module.css";
@@ -42,21 +43,30 @@ export function SectionPage(p: ViewProps) {
       </h1>
       {words.map((w) => (
         <div key={w} className={s.block}>
-          {id === undefined && <h2 className={s.word}>{t(WORD[w])}</h2>}
+          {id === undefined && (
+            <SectionHeader level={2} title={t(WORD[w])} className={s.word} />
+          )}
           <SectionList section={w} variant="page"
             level={id === undefined ? 3 : 2} />
         </div>
       ))}
       {id === undefined && !words.includes("me") && (
         <div className={s.block}>
-          <h2 className={s.word}>{t("swMisc.shellMessages")}</h2>
-          <ul className={l.areas}>
-            <li>
-              <a className={l.area} data-area="" href={hrefOf("messages")}>
-                <span className={l.label}>{t("swMisc.shellMessages")}</span>
-              </a>
-            </li>
-          </ul>
+          <SectionHeader level={2} title={t("swMisc.shellMessages")}
+            className={s.word} />
+          <div className={l.groups} data-variant="page">
+            <Card pad="none" container className={l.card}>
+              <ul className={l.areas}>
+                <li>
+                  <a className={l.area} data-area=""
+                    href={hrefOf("messages")}>
+                    <span className={l.label}>
+                      {t("swMisc.shellMessages")}</span>
+                  </a>
+                </li>
+              </ul>
+            </Card>
+          </div>
         </div>
       )}
     </div>

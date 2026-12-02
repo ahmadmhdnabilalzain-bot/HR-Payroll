@@ -1,3 +1,8 @@
+/*
+ * A section's groups and areas (SectionList.tsx). The page variant is
+ * the All pages index and the phone's section pages: each group is a
+ * kit card, its title a SectionHeader, its areas rows on a hairline.
+ */
 .groups {
   display: grid;
   gap: var(--space-5) var(--space-6);
@@ -7,8 +12,13 @@
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
 
+/* Desktop: the group cards in columns of at least 320 px; a phone gives
+ * one column. Each card keeps its own height. */
 .groups[data-variant="page"] {
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill,
+    minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: var(--space-4);
 }
 
 .group {
@@ -18,18 +28,24 @@
   min-inline-size: 0;
 }
 
-.heading {
-  padding-inline: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+/* One kit card per group (page variant). Its rows clip to its corners. */
+.card {
+  overflow: hidden;
 }
 
-:lang(ar) .heading {
-  letter-spacing: 0;
-  text-transform: none;
+.heading {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+.heading :is(h2, h3) {
+  font-size: var(--text-md);
+}
+
+.groups[data-variant="panel"] .heading {
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .areas {
@@ -54,6 +70,8 @@
 
 .area:focus-visible {
   background: var(--color-surface-2);
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-w, 2px));
 }
 
 @media (hover: hover) {
@@ -71,13 +89,24 @@
   min-inline-size: 0;
 }
 
+/* The live count: a quiet kit pill; the stop-pay tint when it stops pay
+ * (the word for the count is read aloud, so colour is not the only cue). */
 .count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 28px;
+  block-size: 24px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .count[data-stop="true"] {
-  color: var(--color-danger);
+  background: var(--color-critical-tint);
+  color: var(--color-critical);
   font-weight: 600;
 }
 
@@ -85,11 +114,9 @@
   color: var(--color-text-faint);
 }
 
-/* The phone page: grouped inset lists, 48 pt rows, inset rules. */
+/* The page variant rows: 48 px, inset hairlines between them. */
 .groups[data-variant="page"] .areas {
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  overflow: hidden;
+  background: transparent;
 }
 
 .groups[data-variant="page"] .area {
@@ -106,7 +133,7 @@
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline: 16px 0;
+  inset-inline: var(--space-4) 0;
   block-size: 1px;
   background: var(--color-divider);
 }

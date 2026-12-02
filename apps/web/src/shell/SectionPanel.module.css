@@ -29,12 +29,11 @@
   margin-block-start: var(--space-2);
   padding: var(--space-5);
   overflow-y: auto;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  /* A solid sheet: no glass, nothing of the page shows through. */
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card-lg);
+  /* A solid kit sheet: no glass, nothing of the page shows through. */
   background: var(--color-surface);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 12%,
-    transparent);
+  box-shadow: var(--elev-2);
   pointer-events: auto;
   transform-origin: top center;
   animation: sheet var(--dur-base) var(--ease-out);
@@ -115,19 +114,19 @@
 
 .action:focus-visible,
 .group:focus-visible {
-  background: var(--color-surface-secondary);
+  background: var(--color-surface-2);
 }
 
 @media (hover: hover) {
   .action:hover,
   .group:hover {
-    background: var(--color-surface-secondary);
+    background: var(--color-surface-2);
   }
 }
 
 .action:active,
 .group:active {
-  background: var(--color-surface-secondary);
+  background: var(--color-surface-2);
 }
 
 .count {
@@ -137,20 +136,16 @@
   block-size: 24px;
   padding-inline: var(--space-2);
   border-radius: var(--radius-pill);
-  background: var(--color-button-secondary);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .count[data-stop="true"] {
-  background: var(--color-danger);
-  color: var(--color-on-accent);
-}
-
-:global(:is([data-theme="dark"], [data-theme="oled"]))
-  .count[data-stop="true"] {
-  color: var(--color-bg);
+  background: var(--color-critical-tint);
+  color: var(--color-critical);
 }
 
 .what {
@@ -196,13 +191,13 @@
 }
 
 .areaLink:focus-visible {
-  background: var(--color-surface-secondary);
+  background: var(--color-surface-2);
   color: var(--color-text);
 }
 
 @media (hover: hover) {
   .areaLink:hover {
-    background: var(--color-surface-secondary);
+    background: var(--color-surface-2);
     color: var(--color-text);
   }
 }
