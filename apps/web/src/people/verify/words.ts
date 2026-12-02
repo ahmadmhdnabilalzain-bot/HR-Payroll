@@ -34,6 +34,7 @@ export const V = {
   intakeLede: "Every document that came in: how, who took it, and which " +
     "record it was filed to.",
   drop: "Add a scanned document",
+  fileIt: "File it",
   intakeEmpty: "Nothing has come in. Add a scan with the button above.",
   file: "Document", source: "Source", receivedBy: "Taken in by",
   received: "Received", filedTo: "Filed to", from: "From",

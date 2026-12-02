@@ -41,6 +41,9 @@ export interface MyRequestItem {
 const ASK_TONE: Record<string, Tone> = { warn: "warn", ok: "ok",
   stop: "quiet", neutral: "quiet" };
 
+/** The request list: where an item with no page of its own is shown. */
+const LIST_HREF = hrefOf("me", "hr-requests");
+
 export function myRequestItems(d: DemoData, s: DemoState, me: string)
   : MyRequestItem[] {
   const letters = letterRows(d, s).filter((l) => l.employeeId === me)
@@ -48,7 +51,8 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
       on: l.requestedOn, title: LETTER_KIND[l.kind],
       word: LETTER_STATUS[l.status][0], tone: LETTER_STATUS[l.status][1],
       open: l.status === "draft" || l.status === "pending",
-      ...(l.askId === null ? {} : { href: hrefOf("me", "ask", l.askId) }) }));
+      href: l.askId === null ? LIST_HREF
+        : hrefOf("me", "ask", l.askId) }));
   const others = askRows(s).filter((a) => a.employeeId === me &&
     !isLetter(a.type)).map((a): MyRequestItem => ({ id: a.id,
     kind: a.type === "expense" ? "Expense claim" : a.type === "access"
@@ -61,7 +65,7 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
     .map((r): MyRequestItem => ({ id: r.id, kind: "Air ticket",
       on: r.raisedOn, title: r.title, word: TRAVEL_STATUS[r.status][0],
       tone: TRAVEL_STATUS[r.status][1], open: r.status === "open",
-      href: hrefOf("me", "hr-requests") }));
+      href: LIST_HREF }));
   const tickets = ticketRows(d, s).filter((t) => t.employeeId === me)
     .map((t): MyRequestItem => ({ id: t.id, kind: "Question to HR",
       on: t.raisedOn, title: t.subject, word: TICKET_STATUS[t.status][0],
