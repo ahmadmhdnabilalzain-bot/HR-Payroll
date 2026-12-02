@@ -43,8 +43,8 @@ sh2 owner exception (shell sign-in, command bar, All pages index).
 ### no-dead-clicks: failing before my change too
 
 I stopped the desktop no-dead-clicks run after the shards below, and
-ran the same tests on a worktree of `claude/join-final` (base, no
-sh2 changes). Each failure is the same on both:
+ran the same tests on a worktree of `claude/join-final` at `a8cfc09f`
+(base, no sh2 changes). Each failure is the same on both:
 
 - `dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice`: fails
   "nothing that looks pressable is dead" and "every link ... opens a
@@ -54,7 +54,9 @@ sh2 changes). Each failure is the same on both:
 - `parttime+payables+payelements`: hr fails on base.
 - `people 1/2`, `people 2/2`: hr and gm fail on base.
 
-The join-final commit message already says "not done: no-dead-clicks".
+The join-final base for that comparison was `a8cfc09f`, whose commit
+message already said "not done: no-dead-clicks". Its later head
+(`e11d7b85`) is merged here and is working on those dead-click fixes.
 I did not run the rest of the no-dead-clicks suite, so I cannot say
 which of its other shards fail. None of the failing pages use the
 files in this change.
