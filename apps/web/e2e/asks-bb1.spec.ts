@@ -53,9 +53,10 @@ test("salary certificate: employee asks, HR then the GM sign off",
       name: "Salary certificate" })).toBeVisible();
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
-    // Signed, not issued: the General manager sees a draft download.
-    await expect(page.getByRole("button", { name: "Download", exact: true }))
-      .toBeVisible();
+    // Signed, not issued: the General manager sees a draft download, and
+    // the label says it is a draft.
+    await expect(page.getByRole("button", { name: "Download draft",
+      exact: true })).toBeVisible();
 
     // HR issues the signed letter; only then does the employee get it.
     await asRole(page, /^HR manager/);
