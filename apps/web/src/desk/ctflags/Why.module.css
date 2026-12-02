@@ -1,0 +1,23 @@
+/*
+ * The working of one figure, inside its drawer (Why.tsx). One hairline
+ * row per step, each at least 44 px tall. Tokens only.
+ */
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.steps li + li {
+  border-block-start: 1px solid var(--color-divider);
+}

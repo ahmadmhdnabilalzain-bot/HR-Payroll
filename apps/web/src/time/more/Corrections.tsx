@@ -64,7 +64,7 @@ export function Corrections() {
   const register = hrefOf("time-off", "register");
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede} ${W.hint}`} rows={lines}
         rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
         rowHref={(l) => buttonIn(l) ? undefined : register}

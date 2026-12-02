@@ -6,6 +6,7 @@ import type { PdfDoc } from "../pdf/types";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useViews, type ViewsApi } from "./SaveViewBar";
 import { listDoc, pageTitle, restOf, settingsText, viewDoc,
   type SavedView, type ViewWhy } from "./views";
@@ -84,13 +85,15 @@ export function SavedPage() {
                 {say("v.cancel")}</button>
             </span>
           </div>) : (
-          <>{nm(x.name)}{x.shared && <span className={v["badge"]}>
-            {say("v.badge")}</span>}</>)}
+          <>{nm(x.name)}{x.shared && <StatusChip tone="info"
+            className={v["badge"]}>{say("v.badge")}</StatusChip>}</>)}
       </td>
       <td>{pageTitle(lang, x.page)}</td>
       <td>{settingsText(lang, x.params)}</td>
-      <td>{say("v.who", { who: api.who(x.by),
-        date: formatDate(x.on, lang) })}</td>
+      <td><span className={s["person"]}>
+        <Avatar id={x.by} name={api.who(x.by)} size={24} />
+        {say("v.who", { who: api.who(x.by),
+          date: formatDate(x.on, lang) })}</span></td>
       <td>
         <span className={v["wrap"]}>
           <a className={`${b.btn} ${b.secondary}`}
@@ -113,11 +116,11 @@ export function SavedPage() {
     </tr>);
   const table = (title: WordKey, items: SavedView[], owner: boolean,
     empty: WordKey, why?: WordKey) => (
-    <section className={l["card"]} aria-label={say(title)}
-      {...(items.length === 0 ? { "data-static": "" } : {})}>
-      <h2 className={l["h2"]}>{say(title)}</h2>
+    <Card as="section" ariaLabel={say(title)}
+      informational={items.length === 0}>
+      <SectionHeader level={2} title={say(title)} />
       {items.length === 0 ? (
-        <Empty compact title={say(empty)}
+        <Empty compact art="documents" title={say(empty)}
           {...(why === undefined ? {} : { why: say(why), action: (
             <a className={`${b.btn} ${b.secondary}`}
               href={hrefOf("insights", "website")}>{say("v.noneGo")}</a>) })}
@@ -133,7 +136,7 @@ export function SavedPage() {
             <tbody>{items.map((x) => row(x, owner))}</tbody>
           </table>
         </div>)}
-    </section>);
+    </Card>);
   return (
     <div className={l["page"]}>
       <PageHead title={say("v.title")} lede={say("v.lede")}

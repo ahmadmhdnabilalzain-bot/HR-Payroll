@@ -5,12 +5,17 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import {
+  Avatar, Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { CalendarDays, ListChecks, Users } from "../../ui/kit/icons";
 import { Empty } from "../../ui/templates/Empty";
 import { useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import m from "./Midday.module.css";
 import { demoWeather } from "./demo-adapter";
 import { middayDoc } from "./doc";
 import { IDEA, picture, problemOf, STEP_KINDS, type Day, type Picture,
@@ -61,13 +66,20 @@ export function Midday(p: { rest: string[] }) {
         href: hrefOf("desk", "midday") }}
       actions={<DownloadDoc filename="midday-break-evidence"
         doc={() => middayDoc(pic, c.asOf)} />}>
-      <Strip items={[
-        [say("m.stat.days"), <Fig key="d" n={pic.days.length}
-          why={<DaysWhy pic={pic} day={day} />} />],
-        [say("m.stat.shifts"), <Fig key="s" n={pic.shiftTotal}
-          why={<ShiftsWhy pic={pic} day={day} />} />],
-        [say("m.stat.logged"), <Fig key="l" n={pic.withStep}
-          why={<LoggedWhy pic={pic} day={day} />} />]]} />
+      <div className={m.totals}>
+        <StatTile flat icon={CalendarDays} informational={false}
+          label={say("m.stat.days")}
+          value={<Fig n={pic.days.length}
+            why={<DaysWhy pic={pic} day={day} />} />} />
+        <StatTile flat icon={Users} informational={false}
+          label={say("m.stat.shifts")}
+          value={<Fig n={pic.shiftTotal}
+            why={<ShiftsWhy pic={pic} day={day} />} />} />
+        <StatTile flat icon={ListChecks} informational={false}
+          label={say("m.stat.logged")}
+          value={<Fig n={pic.withStep}
+            why={<LoggedWhy pic={pic} day={day} />} />} />
+      </div>
       <SettingForm key={settingKey(pic.setting)} setting={pic.setting} />
       <PortNote adapter={pic.adapter} />
       {pic.problem !== null ? (
@@ -77,8 +89,8 @@ export function Midday(p: { rest: string[] }) {
         <Empty compact title={say("m.empty.title")}
           why={say("m.empty.why")} />
       ) : (
-        <ul className={s.list} aria-label={say("m.days")}>
-          {shown.map((d) => <Card key={d.day} d={d} pic={pic} day={day}
+        <ul className={m.list} aria-label={say("m.days")}>
+          {shown.map((d) => <DayCard key={d.day} d={d} pic={pic} day={day}
             say={say} />)}
         </ul>)}
       <Basis>{say("m.basis")}</Basis>
@@ -131,35 +143,37 @@ function LoggedWhy(p: { pic: Picture; day(iso: string): string }) {
       say("m.x.ltotal", { n: p.pic.withStep, all: p.pic.days.length })]} />;
 }
 
-function Card(p: { d: Day; pic: Picture; day(iso: string): string;
+function DayCard(p: { d: Day; pic: Picture; day(iso: string): string;
   say: Say }) {
   const { d, say } = p;
   const act = useDo();
   const x = p.pic.setting;
   const span = { from: x.start, to: x.end };
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
+    <Card as="li" container>
+      <SectionHeader
+        title={(
           <a href={itemHref("desk", deskItemId("midday", d.day))}>
-            {p.day(d.day)}</a></h2>
-        <Pill strong={d.step === null}>{d.step === null
+            {p.day(d.day)}</a>)}
+        action={<StatusChip tone={d.step === null ? "attention"
+          : "positive"}>{d.step === null
           ? say("m.step.open") : say(STEP_WORD[d.step.kind as StepKind])}
-        </Pill>
-      </div>
-      <p className={s.meta}>{say("m.reading",
+        </StatusChip>} />
+      <p className={m.meta}>{say("m.reading",
         { heat: d.heat, limit: x.heat })}</p>
-      {!d.rosterRead ? <p className={s.meta}>{say("m.noroster")}</p>
-        : d.shifts.length === 0 ? <p className={s.meta}>
+      {!d.rosterRead ? <p className={m.meta}>{say("m.noroster")}</p>
+        : d.shifts.length === 0 ? <p className={m.meta}>
           {say("m.noshifts", span)}</p> : (
           <>
-            <p className={s.meta}>{say("m.shifts",
+            <p className={m.meta}>{say("m.shifts",
               { n: d.shifts.length, ...span })}</p>
-            <ul>{d.shifts.map((h) => <li key={h.personId}>
-              {h.name}: {h.label}, {h.hours}</li>)}</ul>
+            <ul className={m.shifts}>{d.shifts.map((h) => <li
+              key={h.personId} className={m.shift}>
+              <Avatar id={h.personId} name={h.name} size={32} />
+              <span>{h.name}: {h.label}, {h.hours}</span></li>)}</ul>
           </>)}
       {d.step === null && (
-        <div className={s.actions}>
+        <div className={m.actions}>
           {STEP_KINDS.map((k) => (
             <button key={k} type="button"
               className={`${b.btn} ${b.secondary}`}
@@ -167,7 +181,7 @@ function Card(p: { d: Day; pic: Picture; day(iso: string): string;
                 data: { shifts: d.shifts.length } }, say(DO_WORD[k][1]))}>
               {say(DO_WORD[k][0])}</button>))}
         </div>)}
-    </li>
+    </Card>
   );
 }
 
@@ -180,8 +194,8 @@ function SettingForm(p: { setting: Setting }) {
   const put = (k: "from" | "to" | "start" | "end", v: string): void =>
     set({ ...x, [k]: v });
   return (
-    <section className={s.section} aria-labelledby="midday-set">
-      <h2 id="midday-set" className={s.h}>{say("m.setting")}</h2>
+    <Card as="section" labelledBy="midday-set">
+      <SectionHeader id="midday-set" title={say("m.setting")} />
       <p className={s.muted}>{say("m.setting.lede")} {p.setting.demo
         ? say("m.tag.demo") : say("m.tag.own")}</p>
       <form className={s.form} onSubmit={(e) => {
@@ -227,6 +241,6 @@ function SettingForm(p: { setting: Setting }) {
       </form>
       <p className={s.basis}><strong>{say("m.hint.title")}.</strong>{" "}
         {say("m.hint")}</p>
-    </section>
+    </Card>
   );
 }

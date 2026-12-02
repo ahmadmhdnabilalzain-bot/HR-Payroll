@@ -23,9 +23,11 @@ describe("midday-break evidence, rendered", () => {
       .toBe(16);
     expect(list.textContent).toMatch(/Heat index 43, threshold 41\./);
     expect(screen.getByText("Days at or over the threshold",
-      { selector: "span" }).previousSibling?.textContent).toMatch(/^16/);
+      { selector: "span" }).closest("dl")?.querySelector("dd")?.textContent)
+      .toMatch(/^16/);
     expect(screen.getByText("Outdoor-role shifts across the window",
-      { selector: "span" }).previousSibling?.textContent).toMatch(/^22/);
+      { selector: "span" }).closest("dl")?.querySelector("dd")?.textContent)
+      .toMatch(/^22/);
     expect(screen.getByText(/Demo setting: sample values/)).toBeTruthy();
     expect(screen.getByText(/Demo adapter: sample data/)).toBeTruthy();
     expect(screen.getByText(/mohre\.gov\.ae, read on 30 November 2026/))

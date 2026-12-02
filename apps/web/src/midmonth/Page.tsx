@@ -14,6 +14,12 @@ import {
 } from "../payfx/midmonth-explain";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import {
+  Avatar,
+  Card,
+  SectionHeader,
+  StatusChip,
+} from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
@@ -57,26 +63,28 @@ export function MidMonthChange(_p: ViewProps) {
     <div className={s.frame}>
       <PageHead title={t("midmonth.title")} lede={t("midmonth.lede")} />
       {!may && <p className={s.muted}>{t("midmonth.readOnly")}</p>}
-      <form className={s.form} onSubmit={(e) => {
-        e.preventDefault();
-        save();
-      }}>
-        <fieldset className={s.form}>
-          <legend><strong>{t("midmonth.policyLegend")}</strong></legend>
-          {(["flag", "prorate"] as const).map((k) => (
-            <label key={k} className={s.choice} data-on={policy === k}>
-              <span><input type="radio" name="mid-policy" value={k}
-                checked={policy === k} disabled={!may}
-                onChange={() => setPolicy(k)} />{" "}
-              <strong>{t(k === "flag" ? "midmonth.flag"
-                : "midmonth.prorate")}</strong></span>
-              <span className={s.muted}>{t(k === "flag"
-                ? "midmonth.flagDoes" : "midmonth.prorateDoes")}</span>
-            </label>))}
-        </fieldset>
-        {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {t("midmonth.save")}</button>}
-      </form>
+      <Card pad="md">
+        <form className={s.form} onSubmit={(e) => {
+          e.preventDefault();
+          save();
+        }}>
+          <fieldset className={s.form}>
+            <legend><strong>{t("midmonth.policyLegend")}</strong></legend>
+            {(["flag", "prorate"] as const).map((k) => (
+              <label key={k} className={s.choice} data-on={policy === k}>
+                <span><input type="radio" name="mid-policy" value={k}
+                  checked={policy === k} disabled={!may}
+                  onChange={() => setPolicy(k)} />{" "}
+                <strong>{t(k === "flag" ? "midmonth.flag"
+                  : "midmonth.prorate")}</strong></span>
+                <span className={s.muted}>{t(k === "flag"
+                  ? "midmonth.flagDoes" : "midmonth.prorateDoes")}</span>
+              </label>))}
+          </fieldset>
+          {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {t("midmonth.save")}</button>}
+        </form>
+      </Card>
       <p className={s.muted}>{last === undefined ? t("midmonth.noVersion")
         : t("midmonth.version", { n: last.version, on: last.on })}</p>
       {run !== null && <Changes run={run} may={may} />}
@@ -99,20 +107,22 @@ function Changes(p: { run: MidRun; may: boolean }) {
   return (
     <>
       {p.may && <Enter run={run} />}
-      <section aria-labelledby="mid-list" data-testid="midmonth-list">
-        <h2 id="mid-list" className={s.title}>
-          {t("midmonth.listTitle", { month: run.month })}</h2>
-        {run.rows.length === 0 ? (
-          <Empty compact title={t("midmonth.listNone")} />
-        ) : (
-          <div className={s.list}>
-            {run.rows.map((r) => (
-              <Row key={r.id} r={r} run={run} name={name(r.employeeId)}
-                day={day} may={state.role === "gm" && !state.readOnly}
-                onSign={() => sign(r.id)} />))}
-          </div>
-        )}
-      </section>
+      <div data-testid="midmonth-list">
+        <Card as="section" labelledBy="mid-list" pad="md">
+          <SectionHeader level={2} id="mid-list"
+            title={t("midmonth.listTitle", { month: run.month })} />
+          {run.rows.length === 0 ? (
+            <Empty compact art="calendar" title={t("midmonth.listNone")} />
+          ) : (
+            <div className={s.list}>
+              {run.rows.map((r) => (
+                <Row key={r.id} r={r} run={run} name={name(r.employeeId)}
+                  day={day} may={state.role === "gm" && !state.readOnly}
+                  onSign={() => sign(r.id)} />))}
+            </div>
+          )}
+        </Card>
+      </div>
     </>
   );
 }
@@ -129,45 +139,48 @@ function Row(p: { r: MidRow; run: MidRun; name: string;
     : t("midmonth.signedBy", { who: data.employee(ch.signedBy).name[lang],
       on: ch.signedOn ?? "" });
   return (
-    <div className={s.card} data-testid={`midmonth-row-${r.id}`}>
-      <div className={s.cardHead}>
-        <a className={s.who}
-          href={hrefOf("people", r.employeeId)}>{p.name}</a>
-        <span>{t("midmonth.from", { on: p.day(sp.effective) })}</span>
-      </div>
-      <dl className={s.facts}>
-        <div><dt>{t("midmonth.oldRate")}</dt>
-          <dd><Money value={sp.monthlyBefore} size="sm" tween={false} />
-          </dd></div>
-        <div><dt>{t("midmonth.newRate")}</dt>
-          <dd><Money value={fils(sp.new.basicRate + sp.new.allowanceRate)}
-            size="sm" tween={false} /></dd></div>
-        <div><dt>{t("midmonth.days")}</dt>
-          <dd>{t("midmonth.daysAt", { old: sp.old.days,
-            new: sp.new.days })}</dd></div>
-        <div><dt>{t("midmonth.prorated")}</dt>
-          <dd><Explainable explanation={midMonthPayExplain(r, en,
-            p.run.scope)}>
-            <Money value={sp.total} size="sm" tween={false} />
-          </Explainable></dd></div>
-        <div><dt>{t("midmonth.netChange")}</dt>
-          <dd><Explainable explanation={midMonthExplain(r, en,
-            p.run.scope)}>
-            <Money value={fils(r.netAfter - r.netBefore)} size="sm"
-              tween={false} />
-          </Explainable></dd></div>
-      </dl>
-      <p className={s.muted}>{ch.reason} {status}</p>
-      {!r.applied && <p><span className={s.flag}>
-        {t("midmonth.flagOnly")}</span>{" "}
-      <span className={s.muted}>{t("midmonth.ifProrated")}{" "}
-        <Money value={fils(r.netIfProrated - r.netBefore)} size="sm"
-          tween={false} /></span></p>}
-      {ch.signedBy === null && p.may && (
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={p.onSign}>{t("midmonth.signOff")}</button>
-        </div>)}
+    <div data-testid={`midmonth-row-${r.id}`}>
+    <Card as="article" pad="md">
+        <div className={s.cardHead}>
+          <a className={s.who} href={hrefOf("people", r.employeeId)}>
+            <Avatar id={r.employeeId} name={p.name} size={32} />
+            <span>{p.name}</span></a>
+          <span>{t("midmonth.from", { on: p.day(sp.effective) })}</span>
+        </div>
+        <dl className={s.facts}>
+          <div><dt>{t("midmonth.oldRate")}</dt>
+            <dd><Money value={sp.monthlyBefore} size="sm" tween={false} />
+            </dd></div>
+          <div><dt>{t("midmonth.newRate")}</dt>
+            <dd><Money value={fils(sp.new.basicRate + sp.new.allowanceRate)}
+              size="sm" tween={false} /></dd></div>
+          <div><dt>{t("midmonth.days")}</dt>
+            <dd>{t("midmonth.daysAt", { old: sp.old.days,
+              new: sp.new.days })}</dd></div>
+          <div><dt>{t("midmonth.prorated")}</dt>
+            <dd><Explainable explanation={midMonthPayExplain(r, en,
+              p.run.scope)}>
+              <Money value={sp.total} size="sm" tween={false} />
+            </Explainable></dd></div>
+          <div><dt>{t("midmonth.netChange")}</dt>
+            <dd><Explainable explanation={midMonthExplain(r, en,
+              p.run.scope)}>
+              <Money value={fils(r.netAfter - r.netBefore)} size="sm"
+                tween={false} />
+            </Explainable></dd></div>
+        </dl>
+        <p className={s.muted}>{ch.reason} {status}</p>
+        {!r.applied && <p><StatusChip tone="attention">
+          {t("midmonth.flagOnly")}</StatusChip>{" "}
+        <span className={s.muted}>{t("midmonth.ifProrated")}{" "}
+          <Money value={fils(r.netIfProrated - r.netBefore)} size="sm"
+            tween={false} /></span></p>}
+        {ch.signedBy === null && p.may && (
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={p.onSign}>{t("midmonth.signOff")}</button>
+          </div>)}
+    </Card>
     </div>
   );
 }
@@ -213,8 +226,9 @@ function Enter(p: { run: MidRun }) {
     setWhy("");
   };
   return (
-    <section aria-labelledby="mid-enter">
-      <h2 id="mid-enter" className={s.title}>{t("midmonth.enterTitle")}</h2>
+    <Card as="section" labelledBy="mid-enter" pad="md">
+      <SectionHeader level={2} id="mid-enter"
+        title={t("midmonth.enterTitle")} />
       <form className={s.form} noValidate onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -256,6 +270,6 @@ function Enter(p: { run: MidRun }) {
         <button type="submit" className={`${b.btn} ${b.primary}`}>
           {t("midmonth.enter")}</button>
       </form>
-    </section>
+    </Card>
   );
 }

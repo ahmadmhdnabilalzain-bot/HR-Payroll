@@ -36,7 +36,7 @@ export function BuilderGate(p: { title: string; children: ReactNode }) {
     <div className={t.page}>
       <PageHead title={w("gateTitle", { title: p.title })}
         lede={`${w("gateLede")} ${may ? "" : w("gateAsk")}`.trim()} />
-      <Card pad="md">
+      <Card pad="md" container>
       <p className={s.actions}>
         {may && (
           <button type="button" className={`${b.btn} ${b.primary}`}

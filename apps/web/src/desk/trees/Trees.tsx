@@ -2,11 +2,13 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
-import { RowChevron, RowLink } from "../../ui/RowLink";
+import { Card, KitIcon, SectionHeader } from "../../ui/kit";
+import { ChevronRight } from "../../ui/kit/icons";
 import { useDeskLite } from "../ctx";
 import { TREES } from "../data";
 import { Basis, NotAvailable, Page } from "../ui";
 import s from "../desk.module.css";
+import k from "./Trees.module.css";
 import { answerOf, trail, treeById, walk } from "./model";
 
 /**
@@ -30,15 +32,18 @@ function List() {
       state={{ word: t("swW2F.treesQuestionsN",
         { count: String(TREES.length) }) }}
       lede={t("swDesk.treesLede")}>
-      <ul className={s.list} aria-label={t("swDesk.treesQuestions")}>
+      <ul className={k.list} aria-label={t("swDesk.treesQuestions")}>
         {TREES.map((t) => (
           <li key={t.id}>
-            <RowLink href={hrefOf("desk", "trees", t.id)}
-              className={s.card}>
-              <span className={s.cardTitle}>{t.title}</span>
-              <span className={s.meta}>{t.lede}</span>
-              <RowChevron />
-            </RowLink>
+            <Card href={hrefOf("desk", "trees", t.id)}>
+              <span className={k.row}>
+                <span className={k.text}>
+                  <span className={k.title}>{t.title}</span>
+                  <span className={k.body}>{t.lede}</span>
+                </span>
+                <KitIcon icon={ChevronRight} size={16} />
+              </span>
+            </Card>
           </li>))}
       </ul>
       <Basis>{t("swDesk.treesBasis")}</Basis>
@@ -59,35 +64,42 @@ function Run(p: { id: string }) {
         : t("swW2F.treesAnswered") }}
       back={{ label: t("swDesk.treesTitle"),
         href: hrefOf("desk", "trees") }}>
-      {done.length > 0 && (
-        <ol className={s.choices} aria-label={t("swDesk.treesAnswers")}>
-          {done.map((x, i) => (
-            <li key={`${x.ask}-${String(i)}`} className={s.meta}>
-              {x.ask} {x.answer}</li>))}
-        </ol>)}
-      {step.kind === "ask" && (
-        <section className={s.section} aria-labelledby="trees-q">
-          <h2 className={s.h2} id="trees-q">{step.node.ask}</h2>
-          <ul className={s.choices}>
-            {step.node.options.map((o, i) => (
-              <li key={o.label}>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => setPicks([...picks, i])}>
-                  {o.label}</button>
-              </li>))}
-          </ul>
-        </section>)}
-      {step.kind === "end" && <End c={c} end={step.end} />}
-      {step.kind === "broken" && <p className={s.muted}>{step.why}</p>}
-      {picks.length > 0 && (
-        <div className={s.actions}>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setPicks(picks.slice(0, -1))}>
-            {t("swDesk.treesBack")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setPicks([])}>
-            {t("swDesk.treesAgain")}</button>
-        </div>)}
+      <div className={k.stack}>
+        {done.length > 0 && (
+          <Card as="section" informational labelledBy="trees-answers">
+            <SectionHeader id="trees-answers"
+              title={t("swDesk.treesAnswers")} />
+            <ol className={k.steps}>
+              {done.map((x, i) => (
+                <li key={`${x.ask}-${String(i)}`}>
+                  {x.ask} {x.answer}</li>))}
+            </ol>
+          </Card>)}
+        {step.kind === "ask" && (
+          <Card as="section" container labelledBy="trees-q">
+            <SectionHeader id="trees-q" title={step.node.ask} />
+            <ul className={k.choices}>
+              {step.node.options.map((o, i) => (
+                <li key={o.label}>
+                  <button type="button"
+                    className={`${b.btn} ${b.secondary} ${k.choice}`}
+                    onClick={() => setPicks([...picks, i])}>
+                    {o.label}</button>
+                </li>))}
+            </ul>
+          </Card>)}
+        {step.kind === "end" && <End c={c} end={step.end} />}
+        {step.kind === "broken" && <p className={s.muted}>{step.why}</p>}
+        {picks.length > 0 && (
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => setPicks(picks.slice(0, -1))}>
+              {t("swDesk.treesBack")}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => setPicks([])}>
+              {t("swDesk.treesAgain")}</button>
+          </div>)}
+      </div>
     </Page>
   );
 }
@@ -97,16 +109,16 @@ function End(p: { c: ReturnType<typeof useDeskLite>;
   const { t } = useLocale();
   const a = answerOf(p.c, p.end);
   return (
-    <section className={s.card} aria-label={t("swDesk.treesAnswer")}>
-      <h2 className={s.cardTitle}>{a.title}</h2>
-      {a.lines.map((l) => <p key={l} className={s.meta}>{l}</p>)}
-      <p className={s.meta}>{t("swDesk.treesSource",
+    <Card as="section" container ariaLabel={t("swDesk.treesAnswer")}>
+      <SectionHeader title={a.title} />
+      {a.lines.map((l) => <p key={l} className={k.body}>{l}</p>)}
+      <p className={k.source}>{t("swDesk.treesSource",
         { source: a.source })}</p>
       {a.link !== null && (
         <div className={s.actions}>
           <a className={`${b.btn} ${b.primary}`} href={a.link.href}>
             {a.link.label}</a>
         </div>)}
-    </section>
+    </Card>
   );
 }

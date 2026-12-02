@@ -2,8 +2,10 @@ import { hrefOf } from "../../demo/route";
 import type { StaffPosition } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
+import { StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit/tone";
 import { FilterList } from "../../ui/templates";
-import { profileHref, Status } from "./common";
+import { profileHref } from "./common";
 import { fill, W } from "./words";
 import s from "./team.module.css";
 
@@ -32,8 +34,8 @@ export function Positions() {
   const seats = data.team.seats();
   const open = seats.reduce((n, d) => n + d.vacant + d.onHold, 0);
   const w = W.positions;
-  const tone = (x: StaffPosition) => x.status === "filled" ? "ok" as const
-    : x.status === "on-hold" ? "plain" as const : "warn" as const;
+  const tone = (x: StaffPosition): KitTone => x.status === "filled"
+    ? "positive" : x.status === "on-hold" ? "neutral" : "attention";
   return (
     <FilterList title={w.title}
       lede={`${w.lede} ${fill("{n} open.", { n: open })}`}
@@ -60,7 +62,8 @@ export function Positions() {
           </span>) },
         { key: "who", label: w.who, render: whoText },
         { key: "st", label: w.status,
-          render: (x) => <Status tone={tone(x)}>{word(x)}</Status> },
+          render: (x) => (
+            <StatusChip tone={tone(x)} quiet>{word(x)}</StatusChip>) },
         { key: "band", label: w.band, end: true, render: (x) => (
           <span>
             <Money value={x.basicMin.value} size="sm" tween={false} />

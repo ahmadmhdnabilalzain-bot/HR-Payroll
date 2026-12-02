@@ -66,7 +66,7 @@ function ExitList(p: { i: Intel }) {
       <Strip items={[[t("swIntelPeople.exitEndingsHead"), rows.length],
         [t("swIntelPeople.exitRegulatedPeople"), flagged.length],
         [t("swIntelPeople.exitStatStepsOpen"), open]]} />
-      <Card as="section" labelledBy="ex-endings">
+      <Card as="section" labelledBy="ex-endings" container>
         <SectionHeader level={2} id="ex-endings"
           title={t("swIntelPeople.exitEndingsHead")} />
         {rows.length === 0 ? <Empty compact
@@ -135,7 +135,7 @@ function PlanEnding(p: { i: Intel }) {
     location.hash = ihref("exit", id);
   };
   return (
-    <Card as="section" labelledBy="ex-plan">
+    <Card as="section" labelledBy="ex-plan" container>
       <form onSubmit={submit} aria-labelledby="ex-plan">
         <SectionHeader level={3} id="ex-plan"
           title={t("swIntelPeople.exitPlanHead")} />
@@ -178,7 +178,7 @@ function Flags(p: { i: Intel }) {
   const rows = i.d.people.people().filter((x) => x.status !== "left");
   const edit = canRecordExit(i.viewer);
   return (
-    <Card as="section" labelledBy="ex-who">
+    <Card as="section" labelledBy="ex-who" container>
       <SectionHeader level={2} id="ex-who"
         title={t("swIntelPeople.exitWhoHead")} />
       <p className={s.muted}>{t("swIntelPeople.exitWhoLede",
@@ -252,7 +252,7 @@ export function ExitPanel(p: { id: string }) {
     <div className={s.section}>
       <Beside v={v} />
       {v.steps.length > 0 && (
-        <Card as="section" labelledBy="ex-steps">
+        <Card as="section" labelledBy="ex-steps" container>
           <SectionHeader level={2} id="ex-steps"
             title={t("swIntelPeople.exitStepsHead",
               { regulator: regulatorIn(lang) })} />
@@ -282,13 +282,13 @@ function Beside(p: { v: ExitView }) {
   const { v } = p;
   const { t } = useLocale();
   return (
-    <Card as="section" labelledBy="ex-settle">
+    <Card as="section" labelledBy="ex-settle" informational>
       <SectionHeader level={2} id="ex-settle"
         title={t("swIntelPeople.exitSettleHead")} />
       {v.beside === null || v.settlementFils === null ? (
         <p className={s.muted}>{t("swIntelPeople.exitNoSettlement",
           { text: v.clearance.text })}</p>) : (
-        <Card variant="flat">
+        <Card variant="flat" informational>
           <div className={s.row}>
             <span>{t("swIntelPeople.exitSettleSoFar")}</span>
             <Money value={v.settlementFils as never} size="md" />
@@ -324,7 +324,8 @@ function StepCard(p: { i: Intel; v: ExitView; step: RegStep;
   const { t } = useLocale();
   const id = v.record.employeeId;
   return (
-    <Card variant="flat" as="section" labelledBy={`ex-step-${step.id}`}>
+    <Card variant="flat" as="section" labelledBy={`ex-step-${step.id}`}
+      container>
       <div className={s.cardHead}>
         <SectionHeader level={3} id={`ex-step-${step.id}`}
           title={step.title} />
@@ -454,7 +455,7 @@ function Access(p: { i: Intel; id: string; write: boolean }) {
   const { t } = useLocale();
   const done = new Set(i.is.accessDone[id] ?? []);
   return (
-    <Card as="section" labelledBy="ex-access">
+    <Card as="section" labelledBy="ex-access" container>
       <SectionHeader level={2} id="ex-access"
         title={t("swIntelPeople.exitAccessHead")} />
       <p className={s.muted}>{t("swIntelPeople.exitAccessLede")}</p>

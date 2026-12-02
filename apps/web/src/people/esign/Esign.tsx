@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useFlip } from "../../demo/motion";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Empty, FilterList, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Outside } from "../team/common";
@@ -148,8 +148,10 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
   const list = (id: string, title: string, flip: string,
     papers: EsignRow[], kind: PaperKind, key = (r: EsignRow) => r.doc.id) =>
     papers.length === 0 ? null : (
-      <Card as="section" pad="md" labelledBy={id}>
-        <h2 id={id} className={s.sectionTitle} data-flip={flip}>{title}</h2>
+      <Card as="section" pad="md" labelledBy={id} container>
+        <div data-flip={flip}>
+          <SectionHeader level={2} id={id} title={title} />
+        </div>
         <ul className={s.papers}>
           {papers.map((r) => (
             <PaperRow key={r.doc.id} row={r} as={p.signer} kind={kind}
@@ -163,9 +165,10 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
           ? { word: ui("st.toSign", { n: waiting.length }), tone: "warning" }
           : { word: ui("st.upToDate"), tone: "success" }} />
       {waiting.length === 0 ? (
-        <Card as="section" pad="md" labelledBy="ts-wait">
-          <h2 id="ts-wait" className={s.sectionTitle} data-flip="h-wait">
-            {E.waitingYou(0)}</h2>
+        <Card as="section" pad="md" labelledBy="ts-wait" container>
+          <div data-flip="h-wait">
+            <SectionHeader level={2} id="ts-wait" title={E.waitingYou(0)} />
+          </div>
           <Empty compact title={E.nothing} />
         </Card>
       ) : list("ts-wait", E.waitingYou(waiting.length), "h-wait", waiting,

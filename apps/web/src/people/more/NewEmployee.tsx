@@ -11,7 +11,7 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useActor } from "../moves/view";
-import { Status, whoIs, type Tone } from "../team/common";
+import { whoIs } from "../team/common";
 import s from "../team/team.module.css";
 import { dayText } from "../words";
 import { fill, M } from "./words";
@@ -19,7 +19,13 @@ import { HIRE_AR, HIRE_EN } from "./hire-words";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { PackLine } from "../esign/PackLine";
 import { packKeyOf } from "../esign/model";
-import { Card } from "../../ui/kit";
+import {
+  Card,
+  SectionHeader,
+  StatusChip,
+  type KitTone,
+} from "../../ui/kit";
+import m from "./more.module.css";
 
 const W = M.hire;
 
@@ -35,8 +41,8 @@ interface Row {
   hire: NewHire | null;
 }
 
-const TONE: Record<Now, Tone> = { "to-add": "open", waiting: "warn",
-  signed: "ok", declined: "plain" };
+const TONE: Record<Now, KitTone> = { "to-add": "info",
+  waiting: "attention", signed: "positive", declined: "neutral" };
 const WORD: Record<Now, string> = { "to-add": W.toAdd, waiting: W.waiting,
   signed: W.signed, declined: W.declined };
 
@@ -117,7 +123,7 @@ export function NewEmployee() {
             "en") },
           { key: "s", label: W.status, render: (r) => (
             <span className={s.name}>
-              <Status tone={TONE[r.now]}>{WORD[r.now]}</Status>
+              <StatusChip tone={TONE[r.now]}>{WORD[r.now]}</StatusChip>
               {r.hire !== null && r.now !== "waiting" && (
                 <span className={s.sub}>{who(r.hire)}</span>)}
               {r.hire !== null && r.now === "signed" && (
@@ -170,21 +176,21 @@ export function NewEmployee() {
           } },
         ]}
         empty={W.empty} />
-      <Card as="section" labelledBy="hire-next" pad="md"
-        className={s.after}>
-        <h2 id="hire-next" className={s.sectionTitle}>{W.nextTitle}</h2>
-        <ul className={s.group}>
-          {plan.steps.map((x) => (
-            <li key={x}><span className={s.line}>
-              <span className={s.lineMain}>{x}</span></span></li>))}
-        </ul>
-        {waiting && state.role === "hr" && (
-          <p className={s.note}>{W.asGmHelp}</p>)}
-        <p className={s.note}>
-          <a className={`${b.btn} ${b.quiet} ${s.tall}`}
-            href={hrefOf("people", "moves", "joiners")}>{W.checklist}</a>
-        </p>
-      </Card>
+      <div className={m.after}>
+        <Card as="section" labelledBy="hire-next" pad="md">
+          <SectionHeader level={2} id="hire-next" title={W.nextTitle} />
+          <ul className={m.steps}>
+            {plan.steps.map((x) => (
+              <li key={x} className={m.step}>{x}</li>))}
+          </ul>
+          {waiting && state.role === "hr" && (
+            <p className={m.note}>{W.asGmHelp}</p>)}
+          <p className={m.note}>
+            <a className={`${b.btn} ${b.quiet} ${s.tall}`}
+              href={hrefOf("people", "moves", "joiners")}>{W.checklist}</a>
+          </p>
+        </Card>
+      </div>
       {target !== null && (
         <HireSheet start={target.start} made={live.length}
           maker={actor.name} checker={gmName}

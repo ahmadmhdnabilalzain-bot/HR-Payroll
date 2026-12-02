@@ -3,6 +3,7 @@ import { useGlide } from "../../ui/glide";
 import { useDemo } from "../../demo/state";
 import { PageFoot, PageHead } from "../../ui/templates";
 import tpl from "../../ui/templates/templates.module.css";
+import b from "../../ui/button.module.css";
 import { Avatar, Card, StatTile } from "../../ui/kit";
 import { ListChecks, TriangleAlert, Users } from "../../ui/kit/icons";
 import type { SkillRow } from "../../demo/data/talent-types";
@@ -37,7 +38,7 @@ export function Skills() {
             { label: W.tracked, value: data.talent.skills().length,
               icon: ListChecks }]
             .map((x) => (
-              <StatTile flat key={x.label} label={x.label} icon={x.icon}
+              <StatTile key={x.label} flat label={x.label} icon={x.icon}
                 value={<span className="tabular">{x.value}</span>} />))}
         </div>
       )} />
@@ -55,8 +56,8 @@ export function Skills() {
             skills={data.talent.skills().map((x) => ({ id: x.id,
               name: x.name }))} />
         ) : (
-          <Card pad="none">
-            <ul className={s.plain} aria-label={W.bySkill}>
+          <Card pad="none" informational>
+            <ul className={s.list} aria-label={W.bySkill}>
               {summary.map((x) => (
                 <li key={x.skillId} className={s.line}>
                   <span className={s.main}>
@@ -87,15 +88,18 @@ function Matrix(p: { rows: SkillRow[];
     words.every((w) => `${r.name} ${r.jobText}`.toLowerCase().includes(w)));
   return (
     <>
-      <Card pad="md">
+      <Card pad="md" container>
         <div className={s.tools}>
           <label className={s.search}>
             <span className="visually-hidden">{W.find}</span>
             <input type="search" value={q} placeholder={W.find}
               onChange={(e) => setQ(e.target.value)} />
           </label>
-          <button type="button" className={s.toggle} aria-pressed={gapsOnly}
-            onClick={() => setGapsOnly(!gapsOnly)}>{W.gapsOnly}</button>
+          <div className={b.seg}>
+            <button type="button" className={b.segItem}
+              aria-pressed={gapsOnly}
+              onClick={() => setGapsOnly(!gapsOnly)}>{W.gapsOnly}</button>
+          </div>
           <span className={s.count} aria-live="polite">
             {fill(W.shown, { n: shown.length, total: p.rows.length })}
           </span>
@@ -111,7 +115,7 @@ function Matrix(p: { rows: SkillRow[];
         </div>
       </Card>
       {shown.length === 0 ? <p className={s.note}>{W.empty}</p> : (
-        <Card pad="none">
+        <Card pad="none" container>
           <div className={`${s.scroll} ${s.wide} ${s.matrix}`} role="region"
             aria-label={W.matrix} tabIndex={0}>
             <table className={s.table}>

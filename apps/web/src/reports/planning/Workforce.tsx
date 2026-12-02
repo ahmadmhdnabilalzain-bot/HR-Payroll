@@ -48,7 +48,7 @@ export function WorkforceScreen() {
           { label: t("swReports.wfIncreases"), end: true }]}
         rows={rows} csvName="workforce-plan-2027.csv" note={w.basis}
         framed />
-      <Card as="section" pad="md" className={s.block}>
+      <Card as="section" pad="md" className={s.block} informational>
         <div className={s.notes}>
         {w.leavers.map((l) => (
           <p key={l.name} className={s.basis}>

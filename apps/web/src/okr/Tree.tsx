@@ -1,5 +1,6 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { Avatar, Card, StatusChip } from "../ui/kit";
 import { CycleBar } from "./bits";
 import type { Obj } from "./model";
@@ -23,7 +24,7 @@ export function Tree(p: { cycleId?: string | undefined }) {
     (p.cycleId === undefined || o.cycleId === p.cycleId ||
       view.kids(o.id).length > 0));
   return (
-    <section aria-labelledby="tree-h">
+    <section className={tpl.page} aria-labelledby="tree-h">
       <PageHead id="tree-h"
         state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
         title={t("swOkrOps.okrAlignmentTree")}
@@ -33,11 +34,12 @@ export function Tree(p: { cycleId?: string | undefined }) {
         to={(id) => okrHref("tree", id)} />}
       <ul className={`${s.tree} ${s.rootList}`}>
         {roots.map((o) => (
-          <Card as="li" key={o.id} pad="md">
+          <Card as="li" key={o.id} pad="md" container>
             <Node o={o} depth={0} />
           </Card>))}
       </ul>
-      {roots.length === 0 && <Card pad="md"><p className={s.muted}>
+      {roots.length === 0 && <Card pad="md" informational>
+        <p className={s.muted}>
         {t("swOkrOps.okrTreeNone")}</p></Card>}
     </section>
   );

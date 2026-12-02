@@ -4,20 +4,20 @@ import type { TimeFix } from "../../demo/more-state";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { fill, X } from "../../home/extra/words";
-import { Status, type Tone } from "../../people/team/common";
-import s from "../../people/team/team.module.css";
+import { kitTone } from "../more/kitTone";
+import mo from "../more/MoreV2.module.css";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
-import { Card as KitCard, SectionHeader } from "../../ui/kit";
+import { Card as KitCard, SectionHeader, StatusChip } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
+import css from "../TimeList.module.css"; import s from "../time.module.css";
 import { useTimeData } from "../shared";
 import { hm, plural, W } from "../words";
 
 const C = X.card;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-
-const STATE: Record<DayRow["state"], [string, Tone]> = {
+const STATE: Record<DayRow["state"], [string, string]> = {
   present: [C.present, "ok"], leave: [C.leave, "plain"],
   "absent-unpaid": [C.absent, "warn"] };
 
@@ -81,6 +81,7 @@ function Card() {
   }
   return (
     <>
+      <KitCard pad="none" container className={css.card}>
       <FilterList title={C.title}
         lede={`${C.lede} ${plural(sheet.presentDays, "day", "days")} ` +
           `present of ${sheet.workingDays}; overtime ${hm(
@@ -96,11 +97,12 @@ function Card() {
         ]}
         columns={[
           { key: "d", label: C.day, render: (d) => (
-            <span className={s.name}>
+            <span className={mo.rowText}>
               <span>{dayText(d.date, "en")}</span>
-              <Status tone={late(d) > 0 ? "warn" : STATE[d.state][1]}>
+              <StatusChip tone={kitTone(late(d) > 0 ? "warn"
+                : STATE[d.state][1])}>
                 {late(d) > 0 ? fill(C.daysLate, { n: late(d) })
-                  : STATE[d.state][0]}</Status>
+                  : STATE[d.state][0]}</StatusChip>
             </span>) },
           { key: "t", label: `${C.in} / ${C.out}`, render: (d) =>
             d.clockIn === null && d.clockOut === null ? C.noClock
@@ -110,74 +112,77 @@ function Card() {
           { key: "x", label: "", end: true, render: (d) =>
             d.state === "leave" ? null : (
               <button type="button" disabled={pending(d)}
-                className={`${b.btn} ${b.quiet} ${s.tall}`}
+                className={`${b.btn} ${b.quiet} ${s.rowBtn}`}
                 aria-label={`${pending(d) ? C.pendingShort : C.fixShort}: ${
                   dayText(d.date, "en")}`}
                 onClick={() => setDay(d)}>
                 {pending(d) ? C.pendingShort : C.fixShort}</button>) },
         ]}
         empty={C.none} />
+      </KitCard>
       <KitCard as="section" labelledBy="fix-mine" pad="md"
-        className={s.after}>
+        className={mo.card}>
         <SectionHeader level={2} id="fix-mine" title={C.mineTitle} />
-        <ul className={s.group}>
+        <ul className={mo.list}>
           {mine.length === 0 && (
-            <li><span className={s.line}><span className={s.lineMain}>
-              {C.emptyMine}</span></span></li>)}
+            <li className={mo.row}><span className={mo.rowText}>
+              {C.emptyMine}</span></li>)}
           {mine.map((f) => (
-            <li key={f.id}><span className={s.line}>
-              <span className={s.lineMain}>
+            <li key={f.id} className={mo.row}>
+              <span className={mo.rowText}>
                 <span>{dayText(f.date, "en")}: {partText(f)}</span>
                 <small>{f.reason}</small>
-                <Status tone={nowOf(f) === "agreed" ? "ok"
-                  : nowOf(f) === "waiting" ? "warn" : "plain"}>
-                  {wordOf(f)}</Status>
+                <StatusChip tone={kitTone(nowOf(f) === "agreed" ? "ok"
+                  : nowOf(f) === "waiting" ? "warn" : "plain")}>
+                  {wordOf(f)}</StatusChip>
               </span>
               {nowOf(f) === "waiting" && (
                 <button type="button"
-                  className={`${b.btn} ${b.quiet} ${s.tall}`}
+                  className={`${b.btn} ${b.quiet} ${s.rowBtn}`}
                   onClick={() => takeBack(f)}>{C.takeBack}</button>)}
-            </span></li>))}
+            </li>))}
         </ul>
       </KitCard>
       {forMe.length > 0 && (
         <KitCard as="section" labelledBy="fix-team" pad="md"
-          className={s.after}>
+          className={mo.card}>
           <SectionHeader level={2} id="fix-team" title={C.teamTitle} />
-          <ul className={s.group}>
+          <ul className={mo.list}>
             {forMe.map((f) => (
-              <li key={f.id}><span className={s.line}>
-                <span className={s.lineMain}>
+              <li key={f.id} className={mo.row}>
+                <span className={mo.rowText}>
                   <span>{nameOf(f.employeeId)}, {dayText(f.date, "en")}:
                     {" "}{partText(f)}</span>
                   <small>{f.reason}</small>
-                  <Status tone={nowOf(f) === "agreed" ? "ok"
-                    : nowOf(f) === "waiting" ? "warn" : "plain"}>
+                  <StatusChip tone={kitTone(nowOf(f) === "agreed" ? "ok"
+                    : nowOf(f) === "waiting" ? "warn" : "plain")}>
                     {nowOf(f) === "waiting" ? C.waitingYou
                       : nowOf(f) === "agreed" ? C.agreed : C.declined}
-                  </Status>
+                  </StatusChip>
                 </span>
                 {nowOf(f) === "waiting" ? (
-                  <span className={s.btnRow}>
+                  <span className={s.inline}>
                     <button type="button"
-                      className={`${b.btn} ${b.secondary} ${s.tall}`}
+                      className={`${b.btn} ${b.secondary} ${s.rowBtn}`}
                       aria-label={`${C.agree}: ${nameOf(f.employeeId)}`}
                       onClick={() => decide(f, "approve")}>{C.agree}
                     </button>
                     <button type="button"
-                      className={`${b.btn} ${b.quiet} ${s.tall}`}
+                      className={`${b.btn} ${b.quiet} ${s.rowBtn}`}
                       aria-label={`${C.decline}: ${nameOf(f.employeeId)}`}
                       onClick={() => decide(f, "decline")}>{C.decline}
                     </button>
                   </span>) : (
                   <button type="button"
-                    className={`${b.btn} ${b.quiet} ${s.tall}`}
+                    className={`${b.btn} ${b.quiet} ${s.rowBtn}`}
                     onClick={() => dispatch({ type: "undecide",
                       id: f.approvalId })}>{C.undo}</button>)}
-              </span></li>))}
+              </li>))}
           </ul>
         </KitCard>)}
-      <p className={s.after}><span className={s.note}>{C.teamNote}</span></p>
+      <KitCard informational className={mo.card}>
+        <p className={s.note}>{C.teamNote}</p>
+      </KitCard>
       {day !== null && (
         <ApprovalForm open title={fill(C.form, { date: dayText(day.date,
           "en") })} maker={nameOf(me)} checker={nameOf(checker)}

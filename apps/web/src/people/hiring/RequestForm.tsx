@@ -15,7 +15,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../../ui/Icon";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
@@ -309,13 +309,14 @@ export function RequestForm(p: { budgetId: string | null }) {
         lede={(pol.chain === "hr-gm" ? t("swHiring.rfLedeHrGm") : say(
           `form.hint.${pol.chain}`)) + " " + t("swHiring.rfLedeTail")} />
       {fromDraft && saved !== undefined && (
-        <p className={h.draftNote}>
+        <Card variant="tinted" tone="info" pad="sm" container
+          className={h.draftNote}>
           <span>{t("swHiring.rfDraftNote",
             { date: data.hiring.dateText(saved.on) })}</span>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={discard}>
             {t("swHiring.rfDiscard")}</button>
-        </p>
+        </Card>
       )}
       <div className={h.formLayout}>
         <form className={h.form} noValidate
@@ -326,8 +327,7 @@ export function RequestForm(p: { budgetId: string | null }) {
             review();
           }}>
           <Card as="section" className={h.group} labelledBy="hf-g1">
-            <h2 id="hf-g1" className={h.section}>
-              {t("swHiring.gRole")}</h2>
+            <SectionHeader level={2} id="hf-g1" title={t("swHiring.gRole")} />
             <div className={`${h.field} ${h.wide}`}>
               <span>{t("swHiring.gPosition")}</span>
               <Picker label={t("swHiring.gPosition")}
@@ -405,8 +405,8 @@ export function RequestForm(p: { budgetId: string | null }) {
             onTemplate={pickEntry} />
 
           <Card as="section" className={h.group} labelledBy="hf-g2">
-            <h2 id="hf-g2" className={h.section}>
-              {t("swHiring.rfSecTiming")}</h2>
+            <SectionHeader level={2} id="hf-g2"
+              title={t("swHiring.rfSecTiming")} />
             <div className={h.field}>
               <span>{t("swHiring.rfTargetStart")}</span>
               <DateField label={t("swHiring.rfTargetStart")}
@@ -434,8 +434,8 @@ export function RequestForm(p: { budgetId: string | null }) {
           </Card>
 
           <Card as="section" className={h.group} labelledBy="hf-g3">
-            <h2 id="hf-g3" className={h.section}>
-              {t("swHiring.gJobDescription")}</h2>
+            <SectionHeader level={2} id="hf-g3"
+              title={t("swHiring.gJobDescription")} />
             <div className={`${h.field} ${h.wide}`}>
               <textarea value={jd} rows={12} aria-labelledby="hf-g3"
                 aria-describedby="hf-jd" onChange={(e) => {
@@ -459,8 +459,8 @@ export function RequestForm(p: { budgetId: string | null }) {
           </Card>
 
           <Card as="section" className={h.group} labelledBy="hf-g4">
-            <h2 id="hf-g4" className={h.section}>
-              {t("swHiring.gCriteria")}</h2>
+            <SectionHeader level={2} id="hf-g4"
+              title={t("swHiring.gCriteria")} />
             <label className={h.field}>
               <span>{t("swHiring.gMust")}</span>
               <textarea value={must}
@@ -476,8 +476,7 @@ export function RequestForm(p: { budgetId: string | null }) {
           </Card>
 
           <Card as="section" className={h.group} labelledBy="hf-g5">
-            <h2 id="hf-g5" className={h.section}>
-              {t("swHiring.gStages")}</h2>
+            <SectionHeader level={2} id="hf-g5" title={t("swHiring.gStages")} />
             <ol className={`${h.stages} ${h.wide}`}>
               {stages.map((x, i) => (
                 <li key={i} className={h.stage}>
@@ -563,12 +562,14 @@ function CostSummary(p: { cost: HireCost | null; title: string;
   if (p.cost === null) {
     return (
       <aside className={h.summary} aria-labelledby="hf-sum">
-        <h2 id="hf-sum" className={h.summaryTitle}>
-          {t("swHiring.rfSumTitle")}</h2>
-        <p className={h.summaryLede} role="status">
-          {t("swHiring.rfNeedCost")}</p>
-        <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
-          : t("swHiring.rfCostedFree")}</p>
+        <Card pad="md" informational className={h.summaryCard}>
+          <h2 id="hf-sum" className={h.summaryTitle}>
+            {t("swHiring.rfSumTitle")}</h2>
+          <p className={h.summaryLede} role="status">
+            {t("swHiring.rfNeedCost")}</p>
+          <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
+            : t("swHiring.rfCostedFree")}</p>
+        </Card>
       </aside>
     );
   }

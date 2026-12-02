@@ -29,7 +29,7 @@ function SafetyReport() {
     <ReportPage title={W.title} period={fill(W.period, { first, last })}
       figure={{ label: W.figure, value: String(total) }}
       meta={(
-        <Card pad="md">
+        <Card pad="md" container>
           <ReportFilter<Show> label={W.show} value={show} onChange={setShow}
             shown={rows.length} total={months.length} options={[
               { id: "all", label: W.allMonths, count: keep("all").length },

@@ -1,6 +1,6 @@
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
-import { Card } from "../../ui/kit";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { canOpen, type IpPage } from "./access";
 import { Basis, ipHref, NotAvailable, PAGE_TITLE } from "./parts";
@@ -31,9 +31,9 @@ export function Hub() {
         lede={t("swIntelPay.hubLede")} />
       <ul className={s.cards}>
         {mine.map(([p, text]) => (
-          <Card variant="flat" key={p} as="li" pad="md">
-            <h2 className={s.cardTitle}><a href={ipHref(p)}>
-              {t(PAGE_TITLE[p])}</a></h2>
+          <Card variant="flat" key={p} as="li" pad="md" container>
+            <SectionHeader level={2} title={(
+              <a href={ipHref(p)}>{t(PAGE_TITLE[p])}</a>)} />
             <p className={s.muted}>{t(text)}</p>
           </Card>))}
       </ul>

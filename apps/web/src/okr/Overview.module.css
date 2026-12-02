@@ -1,18 +1,6 @@
 /* OKR pages (Visual v2): the 12-column grid, the stat tiles, the
-   objective and key-result rows, the progress bars and the tables. */
-.page {
-  display: grid;
-  gap: var(--space-5);
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: var(--space-6) var(--page-pad) var(--space-8);
-}
-
-@media (max-width: 720px) {
-  .page {
-    padding-inline: var(--space-4);
-  }
-}
+   objective and key-result rows, the progress track and the tables.
+   The page shell is the templates' page (tpl.page); cards are Card. */
 
 /* The 12-column grid: tiles two to a row on a phone, four on a desk. */
 .grid {
@@ -153,19 +141,9 @@
   min-inline-size: 0;
 }
 
-.bar {
+/* The bar (ProgressBar) with the cycle's expected point drawn over it. */
+.barTrack {
   position: relative;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-}
-
-.fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
 }
 
 .tick {
@@ -247,6 +225,13 @@
 .area {
   min-block-size: 96px;
   resize: vertical;
+}
+
+/* The saved-by line of a review: the face beside the words. */
+.savedBy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .actions {

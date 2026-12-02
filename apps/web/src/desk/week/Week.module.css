@@ -1,0 +1,76 @@
+/*
+ * My week (desk/week). The kit draws the cards, figures, chips and
+ * avatars; these rules place the figures row, the days table (44 px
+ * rows, a hairline between them), the incoming list and each link row.
+ * Tokens only.
+ */
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.totals {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.scroll {
+  overflow-x: auto;
+  margin-block-start: var(--space-3);
+}
+
+.grid {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+.grid th {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-align: start;
+}
+
+.grid td {
+  block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}
+
+.text {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { css as s } from "./parts";
 
 /** A voice note as the demo keeps it: a name and a size, no audio. */
@@ -75,7 +76,8 @@ export function VoiceNote(p: { consent: boolean; day: string;
     }
   };
   return (
-    <fieldset className={s.card}>
+    <Card container>
+    <fieldset className={s.group}>
       <legend className={s.cardTitle}>{t("swIntelPeople.voiceTitle")}</legend>
       <p className={s.muted}>{t("swIntelPeople.voiceLede")}</p>
       {p.value === null ? (
@@ -110,5 +112,6 @@ export function VoiceNote(p: { consent: boolean; day: string;
         </div>)}
       {say !== "" && <p role="status">{say}</p>}
     </fieldset>
+    </Card>
   );
 }

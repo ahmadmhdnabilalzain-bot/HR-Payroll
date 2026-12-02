@@ -4,14 +4,20 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../../ui/kit";
 import { decidesProposals } from "./access";
 import { useMaskText } from "../../ui/mask";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
 
-const WORD: Record<"open" | "signed-off" | "declined", MessageKey> = {
+type Status = "open" | "signed-off" | "declined";
+
+const WORD: Record<Status, MessageKey> = {
   open: "swIntelGov.lawStWaiting", "signed-off": "swIntelGov.propSigned",
   declined: "swIntelGov.lawStDeclined" };
+
+const TONE: Record<Status, KitTone> = {
+  open: "attention", "signed-off": "positive", declined: "neutral" };
 
 /**
  * The proposals this module has saved. They are not approvals: they
@@ -27,18 +33,19 @@ export function Proposals(p: { kind: ProposalKind }) {
   if (mine.length === 0) return null;
   const decide = decidesProposals(who);
   return (
-    <div className={s.section}>
-      <h2 className={s.h2}>{t("swIntelGov.propTitle")}</h2>
+    <Card as="section" labelledBy="pr-h" pad="md" container>
+      <SectionHeader level={2} id="pr-h" title={t("swIntelGov.propTitle")} />
       <p className={s.muted}>{t("swIntelGov.propNote")}</p>
-      <ul className={s.list}>
+      <ul className={s.lines}>
         {mine.map((x) => (
-          <li key={x.id} className={s.item}>
+          <li key={x.id} className={s.line}>
             <span><strong>{mask(x.title)}</strong><br />{mask(x.summary)}{" "}
               <Money value={fils(x.monthlyFils)} size="sm" />{" "}
               {t("swIntelGov.perMonth")}
             </span>
             <span className={s.row}>
-              <span className={s.mark}>{t(WORD[x.status])}</span>
+              <StatusChip tone={TONE[x.status]}>{t(WORD[x.status])}
+              </StatusChip>
               {x.status === "open" && decide && (<>
                 <button type="button" className={`${b.btn} ${b.primary}`}
                   onClick={() => run({ op: "decide", id: x.id,
@@ -53,6 +60,6 @@ export function Proposals(p: { kind: ProposalKind }) {
             </span>
           </li>))}
       </ul>
-    </div>
+    </Card>
   );
 }

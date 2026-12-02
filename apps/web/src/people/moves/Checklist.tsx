@@ -43,7 +43,7 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
   const rows = itemsNow(p.listId, p.items, state);
   const key = (k: string): string => checkKey(p.listId, k);
   return (
-    <Card pad="none">
+    <Card pad="none" container>
       <ul className={s.group}
         aria-label={t("swHiring.clAria", { subject: p.subject })}>
         {rows.map(({ item, state: st, step }) => (

@@ -6,9 +6,11 @@ import { Money } from "../../ui/Money";
 import { mayAct } from "./access";
 import { contractorRows, PROMPT_AT, type ContractorRow } from "./contractors";
 import { addDaysIso } from "./source";
-import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
+import { Basis, Page, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
-import { Card } from "../../ui/kit";
+import {
+  Avatar, Card, SectionHeader, StatusChip,
+} from "../../ui/kit";
 
 /**
  * `#/intel/contractors`: signals to review in a contractor's
@@ -46,11 +48,15 @@ function Row(p: { r: ContractorRow }) {
   const [reason, setReason] = useState("");
   const can = mayAct(c.viewer);
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{r.name}</h2>
-        <Pill strong={r.prompt}>{t("swIntelOps.ctPill",
-          { n: String(r.signals.length), of: String(r.of) })}</Pill>
+        <div className={s.personHead}>
+          <Avatar id={r.id} name={r.name} size={32} />
+          <SectionHeader level={3} title={r.name} />
+        </div>
+        <StatusChip tone={r.prompt ? "attention" : "neutral"}>
+          {t("swIntelOps.ctPill",
+            { n: String(r.signals.length), of: String(r.of) })}</StatusChip>
       </div>
       <p className={s.meta}>{t("swIntelOps.ctMeta", { work: r.work,
         since: r.startedOn, months: String(r.months) })}</p>

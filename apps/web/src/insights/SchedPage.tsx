@@ -4,6 +4,7 @@ import { formatDate, formatNumber } from "../i18n/format";
 import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { activeOf, DEMO_OWNER, type DataKind, type InsDraft }
   from "./model";
@@ -107,7 +108,7 @@ export function SchedPage() {
       <p className={l["note"]}>{say("sc.noJob")}</p>
       <p className={l["note"]}>{say("sc.noNet")}</p>
       {!canAct && <p className={l["note"]}>{say("r.readOnly")}</p>}
-      <section className={l["card"]} aria-label={say("sc.table")}>
+      <Card as="section" ariaLabel={say("sc.table")}>
         <div className={c["scroll"]} role="region" tabIndex={0}
           aria-label={say("sc.table")}>
           <table className={l["table"]}>
@@ -148,10 +149,10 @@ export function SchedPage() {
                           {formatDate(through ?? "", lang)}</Cell>)}</td>
                   <td>{i.nextDue === null ? "-" : say(i.nextDue <= today
                     ? "sc.st.due" : "sc.st.ok")}</td>
-                  <td><span className={`${c["status"]} ${i.due
-                    ? c["due"] : ""}`}>{say(i.cadence === "off"
-                    ? "sc.st.off" : i.due ? "sc.st.due"
-                      : "sc.st.ok")}</span></td>
+                  <td><StatusChip tone={i.cadence === "off" ? "neutral"
+                    : i.due ? "attention" : "positive"}>{say(i.cadence
+                    === "off" ? "sc.st.off" : i.due ? "sc.st.due"
+                      : "sc.st.ok")}</StatusChip></td>
                   <td>{rows === null || rows.rows.length === 0
                     ? say("sc.rowsN", { n: 0 }) : (
                       <Cell why={explainRows(k, rows.rows, through,
@@ -184,11 +185,11 @@ export function SchedPage() {
           </div>)}
         {note !== null && (
           <p className={l["note"]} role="status">{note}</p>)}
-      </section>
-      <section className={l["card"]} aria-label={say("sc.histH")}
-        data-static="">
-        <h2 className={l["h2"]}>{say("sc.histH")}</h2>
-        {log.length === 0 ? <Empty compact title={say("sc.histNone")} /> : (
+      </Card>
+      <Card as="section" informational ariaLabel={say("sc.histH")}>
+        <SectionHeader level={2} title={say("sc.histH")} />
+        {log.length === 0 ? <Empty compact art="calendar"
+          title={say("sc.histNone")} /> : (
           <div className={c["scroll"]} role="region" tabIndex={0}
             aria-label={say("sc.histH")}>
             <table className={l["table"]}>
@@ -199,12 +200,14 @@ export function SchedPage() {
               </tr></thead>
               <tbody>{[...log].reverse().map((e) => (
                 <tr key={e.seq}><td>{formatDate(e.on, lang)}</td>
-                  <td>{api.who(e.by)}</td>
+                  <td><span className={c["person"]}>
+                    <Avatar id={e.by} name={api.who(e.by)} size={24} />
+                    {api.who(e.by)}</span></td>
                   <td>{say(`sc.ev.${e.kind}` as WordKey)}</td>
                   <td>{detail(e)}</td></tr>))}</tbody>
             </table>
           </div>)}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

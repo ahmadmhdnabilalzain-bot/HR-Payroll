@@ -19,7 +19,7 @@ import { Empty, PageHead } from "../../../ui/templates";
 import { canAct, seesPerson } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, NotAvailable }
   from "../parts";
-import { Card } from "../../../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../../../ui/kit";
 import { Block, Figures } from "../Blocks";
 import k from "../blocks.module.css";
 import {
@@ -82,16 +82,14 @@ function List() {
         {t("swIntelPay.recFinanceSeat")}</p>}
       <ul className={k.cardList}>
         {shown.map((f) => (
-          <Card variant="flat" as="li" key={f.id} pad="md">
-            <div className={s.cardHead}>
-              <h2 className={s.cardTitle}><a href={ipHref("finding", f.id)}>
-                {f.title}</a></h2>
+          <Card variant="flat" as="li" key={f.id} pad="md" container>
+            <SectionHeader level={2} title={(
+              <a href={ipHref("finding", f.id)}>{f.title}</a>)} action={(
               <span className={s.row}><Chip>{FINDING_WORD[f.kind]}</Chip>
                 <Chip>{SOURCE_WORD[f.source]}</Chip>
                 {dismissed.has(f.id)
                 ? <Chip>{t("swIntelPay.recDismissed")}</Chip> : null}
-              </span>
-            </div>
+              </span>)} />
             <p className={s.muted}>{f.why} <Money value={f.monthly}
               size="sm" /> {t("swIntelPay.recAMonth")}</p>
           </Card>))}
@@ -175,12 +173,11 @@ function Item(p: { id: string }) {
           {f.steps.map((st) => {
             const done = made.find((e) => e.step === st.id);
             return (
-              <Card variant="flat" as="li" key={st.id} pad="md">
-                <div className={s.cardHead}>
-                  <h3 className={s.cardTitle}>{st.label}</h3>
-                  {done === undefined ? null
-                    : <Chip>{t("swIntelPay.taskMade")}</Chip>}
-                </div>
+              <Card variant="flat" as="li" key={st.id} pad="md" container>
+                <SectionHeader level={3} title={st.label} action={(
+                  done === undefined ? null
+                    : <StatusChip tone="positive" quiet>
+                      {t("swIntelPay.taskMade")}</StatusChip>)} />
                 <p className={s.muted}>{st.text}</p>
                 <div className={s.actions}>
                   {done === undefined ? <Btn kind="primary"

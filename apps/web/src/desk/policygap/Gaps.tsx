@@ -5,10 +5,15 @@ import { personFor } from "../../demo/time-off";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import {
+  Card, SectionHeader, StatTile, StatusChip, type KitTone,
+} from "../../ui/kit";
+import {
+  CircleAlert, Clock, ScrollText, ShieldCheck,
+} from "../../ui/kit/icons";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page, useDo } from "../ui";
 import { gapDoc } from "./doc";
 import { AllExplain, GapExplain } from "./Explain";
 import { IDEA, NOT_BUILT, picture, stateOf, type Gap } from "./model";
@@ -41,22 +46,27 @@ export function Gaps(p: { rest: string[] }) {
         label: say("page.title"), href: hrefOf("desk", "policy-gap") } })}
       actions={<DownloadDoc filename="policy-against-practice"
         doc={() => gapDoc(pic, c.asOf)} />}>
-      <Strip items={[[say("strip.read"), pic.gaps.length],
-        [say("strip.diff"), pic.gaps.filter((g) =>
-          g.differences > 0).length],
-        [say("strip.review"), pic.toReview],
-        [say("strip.done"), pic.done]]} />
+      <div className={css.totals}>
+        <StatTile flat icon={ScrollText} label={say("strip.read")}
+          value={pic.gaps.length} />
+        <StatTile flat icon={CircleAlert} label={say("strip.diff")}
+          value={pic.gaps.filter((g) => g.differences > 0).length} />
+        <StatTile flat icon={Clock} tone="attention"
+          label={say("strip.review")} value={pic.toReview} />
+        <StatTile flat icon={ShieldCheck} tone="positive"
+          label={say("strip.done")} value={pic.done} />
+      </div>
       <p><button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => setAll(true)}>{say("btn.whyAll")}</button></p>
-      <ul className={s.list} aria-label={say("list.label")}>
+      <ul className={css.list} aria-label={say("list.label")}>
         {shown.map((g) => <Row key={g.id} g={g} say={say}
           onWhy={() => setWhy(g)} />)}
       </ul>
-      <section className={s.section} aria-label={say("nb.title")}>
-        <h2 className={s.cardTitle}>{say("nb.title")}</h2>
+      <Card as="section" ariaLabel={say("nb.title")}>
+        <SectionHeader title={say("nb.title")} />
         <ul className={css.lines}>{NOT_BUILT.map((k) => (
           <li key={k}>{say(`nb.${k}`)}</li>))}</ul>
-      </section>
+      </Card>
       <Basis>{say("basis")}</Basis>
       <GapExplain gap={why} onClose={() => setWhy(null)} />
       <AllExplain open={all} pic={pic} onClose={() => setAll(false)} />
@@ -77,14 +87,18 @@ function Row(p: { g: Gap; say: Say; onWhy(): void }) {
     : st === "clear" ? say("state.clear") : say(STATE_WORD[
       g.review === "none" ? "to-review" : g.review]);
   const data = { n: g.differences };
+  const rv = g.review === "none" ? "to-review" : g.review;
+  const tone: KitTone = st === "none" ? "neutral"
+    : st === "clear" ? "positive"
+      : rv === "to-review" ? "attention"
+        : rv === "task" ? "info" : "positive";
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
+    <Card as="li" container>
+      <SectionHeader
+        title={(
           <a href={itemHref("desk", deskItemId("policy-gap", g.id))}>
-            {l.name}</a></h2>
-        <Pill strong={g.review === "to-review"}>{word}</Pill>
-      </div>
+            {l.name}</a>)}
+        action={<StatusChip tone={tone}>{word}</StatusChip>} />
       <ul className={css.lines}>
         <li><span className={css.label}>{say("row.policy")}: </span>
           {l.policy}</li>
@@ -96,7 +110,7 @@ function Row(p: { g: Gap; say: Say; onWhy(): void }) {
         <li><span className={css.label}>{say("row.diff")}: </span>
           {l.diff}</li>
       </ul>
-      <div className={s.actions}>
+      <div className={css.actions}>
         <button type="button" className={`${b.btn} ${b.quiet}`}
           aria-label={`${say("btn.why")}: ${l.name}`}
           onClick={p.onWhy}>{say("btn.why")}</button>
@@ -119,6 +133,6 @@ function Row(p: { g: Gap; say: Say; onWhy(): void }) {
               say("toast.task"))}>{say("btn.task")}</button>
           </>)}
       </div>
-    </li>
+    </Card>
   );
 }

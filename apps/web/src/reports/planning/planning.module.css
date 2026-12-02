@@ -38,13 +38,28 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
 }
 
+@media (hover: hover) {
+  .links a:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The department on screen: a tint, not a dark outline. */
 .links a[aria-current="page"] {
-  border-color: var(--color-text);
+  border-color: transparent;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 500;
 }
 
@@ -74,16 +89,17 @@
   font-size: var(--text-sm);
 }
 
-.pools caption {
-  text-align: start;
-  padding-block-end: var(--space-2);
-}
-
 .pools th,
 .pools td {
   padding: var(--space-2) var(--space-3);
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-hairline);
   text-align: start;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* Five columns fit a phone once the cells lose some side padding. */
@@ -101,27 +117,6 @@
 
 .muted {
   color: var(--color-text-muted);
-}
-
-.loading {
-  padding: var(--space-7) var(--page-pad);
-  color: var(--color-text-muted);
-}
-
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.dot {
-  display: inline-block;
-  inline-size: 8px;
-  block-size: 8px;
-  margin-inline-end: var(--space-2);
-  border-radius: 50%;
-  background: var(--color-text-faint);
 }
 
 /* Phones: the last line clears the fixed bottom bar. */

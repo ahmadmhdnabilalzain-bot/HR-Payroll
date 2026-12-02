@@ -1,33 +1,15 @@
 /* Shared by the WP17 screens: a block under a template and a few
  * small pieces. Tokens only; logical properties. */
-.after {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: 0 var(--page-pad) var(--space-8);
-}
-
-.title {
-  padding-inline: var(--space-4);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
 .hint {
   padding-inline: var(--space-4);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
+/* A version list inside a kit Card: the Card gives the surface. */
 .group {
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   list-style: none;
 }
 
@@ -56,6 +38,12 @@
   text-align: end;
 }
 
+/* A stack of cards on a page: the cards carry their own surface. */
+.column {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .panel {
   display: grid;
   gap: var(--space-4);
@@ -81,14 +69,6 @@
   font-size: var(--text-sm);
 }
 
-.sign {
-  padding: var(--space-3) var(--space-4);
-  border: var(--hw, 1px) solid var(--color-border);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
 .mark {
   display: inline-grid;
   place-items: center;
@@ -97,17 +77,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-}
-
-.big {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.over {
-  color: var(--color-warning);
-  font-weight: 500;
 }
 
 .panel .hint {

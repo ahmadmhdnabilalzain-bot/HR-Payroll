@@ -1,3 +1,4 @@
+import { Card, SectionHeader } from "../ui/kit";
 import { RuleForm, WorkForm } from "./Forms";
 import { useWords } from "./words";
 import s from "./compoff.module.css";
@@ -7,15 +8,15 @@ export function Forms() {
   const say = useWords();
   return (
     <>
-      <section className={s.block} aria-labelledby="co-work">
-        <h2 id="co-work" className={s.title}>{say("work.title")}</h2>
+      <Card as="section" container labelledBy="co-work">
+        <SectionHeader level={2} id="co-work" title={say("work.title")} />
         <p className={s.lede}>{say("work.lede")}</p>
         <WorkForm />
-      </section>
-      <section className={s.block} aria-labelledby="co-rule">
-        <h2 id="co-rule" className={s.title}>{say("rule.title")}</h2>
+      </Card>
+      <Card as="section" container labelledBy="co-rule">
+        <SectionHeader level={2} id="co-rule" title={say("rule.title")} />
         <RuleForm />
-      </section>
+      </Card>
     </>
   );
 }

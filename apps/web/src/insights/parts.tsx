@@ -7,6 +7,7 @@ import { DownloadPdf, pdfName } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
+import { Card, StatTile, StatusChip } from "../ui/kit";
 import { hrefOf } from "../demo/route";
 import type { Loaded } from "./data";
 import type { DataKind } from "./model";
@@ -18,14 +19,10 @@ import l from "../ledger/ledger.module.css";
 export function Kpi(p: { label: string; value: ReactNode;
   why: Explanation | undefined }) {
   return (
-    <div className={s["kpi"]}>
-      <span className={s["kpiLabel"]}>{p.label}</span>
-      <span className={s["kpiValue"]}>
-        <Explainable explanation={p.why} className={s["explainBtn"]}>
-          {p.value}
-        </Explainable>
-      </span>
-    </div>
+    <StatTile label={p.label} value={
+      <Explainable explanation={p.why} className={s["explainBtn"]}>
+        {p.value}
+      </Explainable>} />
   );
 }
 
@@ -45,7 +42,8 @@ export function SourceLine(p: { api: InsightsApi; data: Loaded<unknown> |
     <>
       <p className={l["note"]}>{say("r.rule")}</p>
       {d !== null && d.origin === "demo" && (
-        <p className={s["badge"]} role="note">{say("r.demo")}</p>)}
+        <p role="note"><StatusChip tone="info">{say("r.demo")}
+        </StatusChip></p>)}
       {d !== null && (
         <p className={l["note"]}>{say("r.source", {
           source: d.origin === "demo" ? say("r.src.demo")
@@ -60,12 +58,12 @@ export function SourceLine(p: { api: InsightsApi; data: Loaded<unknown> |
 export function NoData(p: { api: InsightsApi }) {
   const { say } = p.api;
   return (
-    <section className={l["card"]}>
-      <Empty compact title={say("r.none")} action={(
+    <Card as="section">
+      <Empty compact art="chart" title={say("r.none")} action={(
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("insights", "import")}>
           {say("r.goImport")}</a>)} />
-    </section>
+    </Card>
   );
 }
 

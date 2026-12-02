@@ -20,8 +20,26 @@
   font-weight: 600;
 }
 
-.note {
+/* The figures row, the comparison list and each row's actions. */
+.totals {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-5);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
 }

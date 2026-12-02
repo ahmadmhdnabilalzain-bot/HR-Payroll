@@ -95,7 +95,7 @@ export function VisaRecord(props: { id: string }) {
       actions={actions}
       tabs={[
         { id: "steps", label: t("swRequests.visaTabSteps"), render: () => (
-          <Card pad="md"><ol className={s.steps}>
+          <Card pad="none" informational><ol className={s.steps}>
             {v.stages.map((g) => (
               <li key={g.index}>
                 <span className={s.dot} aria-hidden="true"
@@ -108,13 +108,15 @@ export function VisaRecord(props: { id: string }) {
           </ol></Card>) },
         { id: "details", label: t("swRequests.tabDetails"), render: () => (
           <div className={s.block}>
-            <KeyValues items={[
-              { label: t("swRequests.colPerson"),
-                value: <a className={s.link}
-                href={hrefOf("people", v.employeeId)}>
-                {p.nameOf(v.employeeId)}</a> },
-              { label: t("swRequests.visaKvFees"), value: v.feesNote },
-            ]} />
+            <Card pad="md" container>
+              <KeyValues items={[
+                { label: t("swRequests.colPerson"),
+                  value: <a className={s.link}
+                  href={hrefOf("people", v.employeeId)}>
+                  {p.nameOf(v.employeeId)}</a> },
+                { label: t("swRequests.visaKvFees"), value: v.feesNote },
+              ]} />
+            </Card>
           </div>) },
       ]} />
   );

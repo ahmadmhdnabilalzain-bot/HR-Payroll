@@ -5,7 +5,7 @@ import { personFor } from "../../demo/time-off";
 import { dayText } from "../../people/words";
 import { Stack } from "../../people/papers/Status";
 import type { Tone } from "../../people/papers/words";
-import s from "../../people/team/team.module.css";
+import s from "../time.module.css";
 import b from "../../ui/button.module.css";
 import { Card, StatusChip } from "../../ui/kit";
 import { ApprovalForm, FilterList } from "../../ui/templates";
@@ -82,7 +82,7 @@ export function Grants() {
   };
   const btn = (label: string, who: string, kind: "secondary" | "quiet",
     go: () => void) => (
-    <button type="button" className={`${b.btn} ${b[kind]} ${s.tall}`}
+    <button type="button" className={`${b.btn} ${b[kind]} ${s.rowBtn}`}
       aria-label={`${label}: ${who}`} onClick={go}>{label}</button>);
   // A row whose last column holds a button stays unlinked: a link would
   // wrap the button. Every other row opens the leave balances.
@@ -92,7 +92,7 @@ export function Grants() {
   const balances = hrefOf("time-off", "balances");
   return (
     <>
-      <Card pad="none" className={mo.scroll}>
+      <Card pad="none" container className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => `${r.name} ${r.reason}`}
         rowHref={(r) => buttonIn(r) ? undefined : balances}
@@ -114,7 +114,7 @@ export function Grants() {
             if (r.approvalId === null) return null;
             if (r.now === "waiting") {
               return r.checkerId === me ? (
-                <span className={s.btnRow}>
+                <span className={s.inline}>
                   {btn(W.signOff, r.name, "secondary",
                     () => decide(r, "approve"))}
                   {btn(W.decline, r.name, "quiet",
@@ -133,7 +133,7 @@ export function Grants() {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.add}</button>)} />
       </Card>
-      <Card pad="md" className={mo.card}>
+      <Card pad="md" informational className={mo.card}>
         <p className={`${s.note} ${mo.foot}`}>{data.finish.grantNote}</p>
       </Card>
       <ApprovalForm key={state.nextFinish} open={open} title={W.form}

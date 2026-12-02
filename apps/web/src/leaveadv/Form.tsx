@@ -6,6 +6,7 @@ import { usePay } from "../pay/load";
 import { requestState } from "../pay/derive";
 import { DateField } from "../people/DateField";
 import { Outside } from "../shell/Outside";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
@@ -21,7 +22,7 @@ import {
 import { idOf } from "./state";
 import { useAdv } from "./useAdv";
 import { limitLines } from "./limits";
-import s from "../otherpay/otherpay.module.css";
+import s from "./leaveadv.module.css";
 
 /**
  * Ask for a leave salary advance: the planned vacation (picked from
@@ -73,63 +74,64 @@ export function AdvForm() {
     location.hash = hrefOf("leaveadv", id);
   };
   return (
-    <Page title={say("form.title")}>
-      <p className={s.honest}>{say("form.lede")}</p>
-      <section aria-labelledby="la-lim">
-        <h2 id="la-lim" className={s.h2}>{say("form.limits")}</h2>
-        <ul className={s.rows}>
+    <Page title={say("form.title")} lede={say("form.lede")}>
+      <Card as="section" labelledBy="la-lim" pad="md">
+        <SectionHeader level={2} id="la-lim" title={say("form.limits")} />
+        <ul className={s.list}>
           {limitLines(say, policy, basic === null ? null : cap)
-            .map((x) => <li key={x} className={s.row}>{mask(x)}</li>)}
+            .map((x) => <li key={x} className={s.item}>{mask(x)}</li>)}
         </ul>
         {basic === null && <p className={s.muted}>{say("form.noPay")}</p>}
-      </section>
-      <form className={s.form} noValidate onSubmit={(e) => {
-        e.preventDefault();
-        send();
-      }}>
-        {own.length > 0 && (
-          <label className={s.field}>{say("form.leaveOwn")}
-            <select value={pick} onChange={(e) => {
-              setPick(e.target.value);
-              const r = own.find((x) => x.id === e.target.value);
-              setFrom(r === undefined ? soon : r.startDate);
-              setTo(r === undefined ? soon : r.endDate);
-            }}>
-              {own.map((r) => <option key={r.id} value={r.id}>
-                {o.day(r.startDate)} - {o.day(r.endDate)}</option>)}
-              <option value="other">{say("form.leaveOther")}</option>
-            </select></label>)}
-        <div className={s.grid2}>
-          <div className={s.field}>{say("form.from")}
-            <DateField label={say("form.from")} value={from}
-              min={today} max="2030-12-31" today={today}
-              onChange={(v) => { setFrom(v); setPick("other");
-                if (to < v) setTo(v); }} /></div>
-          <div className={s.field}>{say("form.to")}
-            <DateField label={say("form.to")} value={to} min={from}
-              max="2031-12-31" today={today} onChange={(v) => {
-                setTo(v);
-                setPick("other");
-              }} /></div>
-        </div>
-        <AmountInput label={say("form.amount")} value={amount}
-          onChange={setAmount} />
-        <label className={s.field}>{say("form.months")}
-          <input inputMode="numeric" value={months}
-            onChange={(e) => setMonths(e.target.value)} /></label>
-        <p className={s.muted}>{say("form.recoverFrom",
-          { month: formatMonth(first, o.lang) })}</p>
-        <label className={s.field}>{say("form.reason")}
-          <textarea value={reason} maxLength={300}
-            onChange={(e) => setReason(e.target.value)} /></label>
-        {problem !== "" && <p className={s.error} role="alert">{problem}
-        </p>}
-        <p><NotPayroll say={say} /></p>
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}>
-            {say("form.send")}</button>
-        </div>
-      </form>
+      </Card>
+      <Card pad="md">
+        <form className={s.form} noValidate onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}>
+          {own.length > 0 && (
+            <label className={s.field}>{say("form.leaveOwn")}
+              <select value={pick} onChange={(e) => {
+                setPick(e.target.value);
+                const r = own.find((x) => x.id === e.target.value);
+                setFrom(r === undefined ? soon : r.startDate);
+                setTo(r === undefined ? soon : r.endDate);
+              }}>
+                {own.map((r) => <option key={r.id} value={r.id}>
+                  {o.day(r.startDate)} - {o.day(r.endDate)}</option>)}
+                <option value="other">{say("form.leaveOther")}</option>
+              </select></label>)}
+          <div className={s.grid2}>
+            <div className={s.field}>{say("form.from")}
+              <DateField label={say("form.from")} value={from}
+                min={today} max="2030-12-31" today={today}
+                onChange={(v) => { setFrom(v); setPick("other");
+                  if (to < v) setTo(v); }} /></div>
+            <div className={s.field}>{say("form.to")}
+              <DateField label={say("form.to")} value={to} min={from}
+                max="2031-12-31" today={today} onChange={(v) => {
+                  setTo(v);
+                  setPick("other");
+                }} /></div>
+          </div>
+          <AmountInput label={say("form.amount")} value={amount}
+            onChange={setAmount} />
+          <label className={s.field}>{say("form.months")}
+            <input inputMode="numeric" value={months}
+              onChange={(e) => setMonths(e.target.value)} /></label>
+          <p className={s.muted}>{say("form.recoverFrom",
+            { month: formatMonth(first, o.lang) })}</p>
+          <label className={s.field}>{say("form.reason")}
+            <textarea value={reason} maxLength={300}
+              onChange={(e) => setReason(e.target.value)} /></label>
+          {problem !== "" && <p className={s.error} role="alert">{problem}
+          </p>}
+          <p className={s.muted}><NotPayroll say={say} /></p>
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}>
+              {say("form.send")}</button>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }

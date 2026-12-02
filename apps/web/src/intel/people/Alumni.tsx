@@ -57,7 +57,7 @@ export function AlumniPage() {
               </li>))}
           </ul>)}
       </Card>
-      <Card as="section" labelledBy="al-list">
+      <Card as="section" labelledBy="al-list" container>
         <SectionHeader level={2} id="al-list"
           title={t("swIntelPeople.alumniListHead")} />
         <div className={s.tableWrap}>

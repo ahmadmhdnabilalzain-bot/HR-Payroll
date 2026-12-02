@@ -5,10 +5,14 @@ import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { BadgeCheck, ListChecks, UserRound } from "../../ui/kit/icons";
 import { useDesk, type DeskCtx } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page, useDo } from "../ui";
+import s from "./Cover.module.css";
 import { briefDoc } from "./doc";
 import { absencesOf, IDEA, visibleAbsences, type Absence, type CoverTask }
   from "./model";
@@ -36,22 +40,30 @@ export function Cover(p: { rest: string[] }) {
       {...(key === undefined ? {} : { back: { label:
         t("swDesk.coverTitle"),
         href: hrefOf("desk", "cover") } })}>
-      <Strip items={[[t("swDesk.coverStatAway"), all.length],
-        [t("swDesk.coverStatTasks"), all.reduce((n, a) => n + a.open, 0)],
-        [t("swDesk.coverBooked"), all.reduce((n, a) => n + a.tasks.filter((t) =>
-          t.bookedTaskId !== null).length, 0)]]} />
+      <div className={s.totals}>
+        <StatTile flat icon={UserRound} label={t("swDesk.coverStatAway")}
+          value={all.length} />
+        <StatTile flat icon={ListChecks}
+          label={t("swDesk.coverStatTasks")}
+          value={all.reduce((n, a) => n + a.open, 0)} />
+        <StatTile flat icon={BadgeCheck} label={t("swDesk.coverBooked")}
+          value={all.reduce((n, a) => n + a.tasks.filter((t) =>
+            t.bookedTaskId !== null).length, 0)} />
+      </div>
       {shown.length === 0 ? (
         <p className={s.muted}>{t("swDesk.coverEmpty")}</p>
       ) : (
         <ul className={s.list} aria-label={t("swDesk.coverAbsences")}>
-          {shown.map((a) => <Card key={a.key} a={a} c={c} day={day} />)}
+          {shown.map((a) => <AbsenceCard key={a.key} a={a} c={c}
+            day={day} />)}
         </ul>)}
       <Basis>{t("swDesk.coverBasis")}</Basis>
     </Page>
   );
 }
 
-function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
+function AbsenceCard(p: { a: Absence; c: DeskCtx;
+  day(iso: string): string }) {
   const { a, c } = p;
   const { t } = useLocale();
   const act = useDo();
@@ -67,15 +79,14 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
       data: { sourceId: t.task.id } } })),
   t("swDesk.coverToastBooked", { count: todo.length }));
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
-          <a href={itemHref("desk", deskItemId("cover", a.key))}>
-            {c.name(a.employeeId)}</a></h2>
-        <Pill strong={a.state === "booked"}>
+    <Card as="li" container>
+      <SectionHeader
+        title={<a href={itemHref("desk", deskItemId("cover", a.key))}>
+          {c.name(a.employeeId)}</a>}
+        action={<StatusChip tone={a.state === "booked" ? "positive"
+          : "attention"}>
           {a.state === "booked" ? t("swDesk.coverPillBooked")
-            : t("swDesk.coverPillWaiting")}</Pill>
-      </div>
+            : t("swDesk.coverPillWaiting")}</StatusChip>} />
       <p className={s.meta}>{t("swDesk.coverAwayLine", { from: p.day(a.from),
         to: p.day(a.to), back: p.day(a.backOn) })}{" "}
         {a.tasks.length === 0 ? t("swDesk.coverNoTasks")
@@ -104,7 +115,7 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
         <DownloadDoc filename={`cover-brief-${a.key}`}
           doc={() => briefDoc(c, a)} />
       </div>
-    </li>
+    </Card>
   );
 }
 
@@ -128,7 +139,9 @@ function TaskRow(p: { t: CoverTask; a: Absence; c: DeskCtx;
       <td>{row.backupId === null ? t("swDesk.coverNobody")
         : c.name(row.backupId)}
       <span className={s.meta}> {row.basis}</span></td>
-      <td>{status}
+      <td><StatusChip tone={row.bookedTaskId !== null ? "positive"
+        : row.waived || row.backupId === null ? "neutral" : "info"}>
+        {status}</StatusChip>
         {can && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act.log({ idea: IDEA, kind: "cover-waive",

@@ -6,10 +6,15 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { RowChevron, RowLink } from "../../ui/RowLink";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { GraduationCap, ShieldCheck } from "../../ui/kit/icons";
 import { isOffice, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import r from "./safety.module.css";
 import { confirmationsDoc } from "./doc";
 import { countWords, IDEA, progressOf, type Progress } from "./model";
 
@@ -41,12 +46,17 @@ export function Safety(p: { rest: string[] }) {
       actions={isOffice(c.viewer) ? <DownloadDoc
         filename="safety-confirmations"
         doc={() => confirmationsDoc(all, c.asOf)} /> : undefined}>
-      <Strip items={[[t("swDesk.safetyStatTrainings"), all.length],
-        [t("swDesk.safetyStatMine"), t("swDesk.safetyOf",
-          { n: String(mineDone), total: String(all.length) })]
-      ]} />
-      <ul className={s.list} aria-label={t("swDesk.safetyStatTrainings")}>
-        {shown.map((x) => <Card key={x.training.id} x={x}
+      <div className={r.stats}>
+        <StatTile flat icon={GraduationCap}
+          label={t("swDesk.safetyStatTrainings")} value={all.length}
+          informational={false} />
+        <StatTile flat icon={ShieldCheck}
+          label={t("swDesk.safetyStatMine")}
+          value={t("swDesk.safetyOf", { n: String(mineDone),
+            total: String(all.length) })} informational={false} />
+      </div>
+      <ul className={r.list} aria-label={t("swDesk.safetyStatTrainings")}>
+        {shown.map((x) => <Training key={x.training.id} x={x}
           counts={counts} whole={id !== undefined} />)}
       </ul>
       <Basis>{t("swDesk.safetyBasis")}</Basis>
@@ -54,7 +64,7 @@ export function Safety(p: { rest: string[] }) {
   );
 }
 
-function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
+function Training(p: { x: Progress; counts: boolean; whole: boolean }) {
   const { x } = p;
   const { t } = useLocale();
   const c = useDeskLite();
@@ -64,17 +74,15 @@ function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
     <a href={itemHref("desk", deskItemId("safety", x.training.id))}>
       {x.training.title}</a>);
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{title}</h2>
-        <Pill strong={x.mine !== null}>{x.mine === null
-          ? t("swDesk.safetyNotRead")
-          : t("swDesk.safetyConfirmedOn",
-            { day: formatDate(x.mine.on, "en") })}</Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader level={2} title={title} action={x.mine === null
+        ? <StatusChip tone="attention">{t("swDesk.safetyNotRead")}
+        </StatusChip>
+        : <StatusChip tone="positive">{t("swDesk.safetyConfirmedOn",
+          { day: formatDate(x.mine.on, "en") })}</StatusChip>} />
       <p className={s.meta}>{t("swDesk.safetyMinutes",
         { n: String(x.training.minutes) })}</p>
-      <ol aria-label={t("swDesk.safetyText")}>
+      <ol className={r.points} aria-label={t("swDesk.safetyText")}>
         {x.training.points.map((t) => <li key={t}>{t}</li>)}
       </ol>
       {x.mine === null && (
@@ -89,7 +97,7 @@ function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
           countWords(x.confirmed, x.total, x.masked) })}</p>)}
       {p.whole && x.byDept.length > 0 && (
         <div className={s.tableWrap}>
-          <table className={s.table}>
+          <table className={`${s.table} ${r.rows}`}>
             <thead><tr><th>{t("swDesk.safetyColDept")}</th>
               <th>{t("swDesk.safetyColConfirmed")}</th></tr></thead>
             <tbody>
@@ -107,6 +115,6 @@ function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
         <RowLink href={itemHref("desk", deskItemId("safety",
           x.training.id))} className={s.meta}>
           {t("swDesk.safetyOpen")}<RowChevron /></RowLink>)}
-    </li>
+    </Card>
   );
 }

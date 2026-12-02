@@ -1,11 +1,5 @@
 /* Website module: the plain sentences, the change lines, the links. */
 
-.kpiWrap {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
-
 .change {
   margin: 0;
   color: var(--color-text-muted);

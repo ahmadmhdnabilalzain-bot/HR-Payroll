@@ -7,11 +7,12 @@ import { seatOf } from "../../nav/seats";
 import type { MessageKey } from "../../i18n/t";
 import { deskOn } from "../flags";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { RowChevron, RowLink } from "../../ui/RowLink";
 import { TREES } from "../data";
 import { useDeskLite } from "../ctx";
 import { Basis, Page } from "../ui";
-import s from "../desk.module.css";
+import s from "./Concierge.module.css";
 import { ask, type Place } from "./model";
 
 const EXAMPLES = ["How many leave days do I have", "Where is my payslip",
@@ -63,32 +64,39 @@ export function Concierge(_p: { rest: string[] }) {
         : hits.length === 0 ? t("swW2F.conciergeNoMatch")
           : t("swW2F.conciergeFound", { count: String(hits.length) }) }}
       lede={t("swDesk.conciergeLede")}>
-      <form className={s.form} onSubmit={(e) => e.preventDefault()}>
-        <label className={s.field}>{t("swDesk.conciergeField")}
-          <input className={s.input} type="search" value={text}
-            maxLength={120} onChange={(e) => setText(e.target.value)} />
-        </label>
-        <div className={s.actions} aria-label={t("swDesk.conciergeExamples")}>
-          {EXAMPLES.map((x) => (
-            <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setText(x)}>{x}</button>))}
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => e.preventDefault()}>
+          <label className={s.field}>{t("swDesk.conciergeField")}
+            <input className={s.input} type="search" value={text}
+              maxLength={120} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <div className={s.examples}
+            aria-label={t("swDesk.conciergeExamples")}>
+            {EXAMPLES.map((x) => (
+              <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setText(x)}>{x}</button>))}
+          </div>
+        </form>
+      </Card>
       {text.trim() !== "" && hits.length === 0 && (
-        <p className={s.warn} role="status">{t("swDesk.conciergeNone")}</p>)}
+        <Card variant="tinted" tone="attention">
+          <p className={s.none} role="status">{t("swDesk.conciergeNone")}</p>
+        </Card>)}
       {hits.length > 0 && (
-        <ul className={s.list} aria-label={t("swDesk.conciergePlaces")}>
-          {hits.map((h) => (
-            <li key={h.place.id}>
-              <RowLink href={h.place.href} className={s.card}>
-                <span className={s.cardTitle}>{h.place.label}</span>
-                <span className={s.meta}>{t("swDesk.conciergeMatched", {
-                  where: h.place.where,
-                  words: h.matched.join(", ") })}</span>
-                <RowChevron />
-              </RowLink>
-            </li>))}
-        </ul>)}
+        <Card container pad="none">
+          <ul className={s.rows} aria-label={t("swDesk.conciergePlaces")}>
+            {hits.map((h) => (
+              <li key={h.place.id} className={s.item}>
+                <RowLink href={h.place.href} className={s.link}>
+                  <span className={s.title}>{h.place.label}</span>
+                  <span className={s.meta}>{t("swDesk.conciergeMatched", {
+                    where: h.place.where,
+                    words: h.matched.join(", ") })}</span>
+                  <RowChevron />
+                </RowLink>
+              </li>))}
+          </ul>
+        </Card>)}
       <Basis>{t("swDesk.conciergeBasis")}</Basis>
     </Page>
   );

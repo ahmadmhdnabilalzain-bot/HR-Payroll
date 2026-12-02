@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { formatDayMonth, formatCount } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Bars } from "./Bars";
 import { siteOf, type SiteSlice } from "./calc-site";
@@ -36,9 +37,8 @@ export function WebsiteHub() {
     return (
       <div className={l["page"]}>
         <PageHead title={say("t.website")} lede={say("l.website")} />
-        <section className={l["card"]}
-          aria-label={say("ws.connect.title")}>
-          <h2 className={l["h2"]}>{say("ws.connect.title")}</h2>
+        <Card as="section" ariaLabel={say("ws.connect.title")}>
+        <SectionHeader level={2} title={say("ws.connect.title")} />
           <p className={`${l["note"]} ${h["cardText"]}`}>
             {say("ws.connect.rule")}</p>
           {canAct ? (
@@ -51,7 +51,7 @@ export function WebsiteHub() {
                 {say("ws.byFile")}</a>
             </div>) : (
             <p className={l["note"]}>{say("ws.note.readOnly")}</p>)}
-        </section>
+        </Card>
         <PageFoot />
       </div>);
   }
@@ -79,8 +79,8 @@ export function WebsiteHub() {
   };
   const table = (title: WordKey, head: WordKey, kind: string,
     items: SiteSlice[], withApps: boolean) => (
-    <section className={l["card"]} aria-label={say(title)}>
-      <h2 className={l["h2"]}>{say(title)}</h2>
+    <Card as="section" ariaLabel={say(title)}>
+        <SectionHeader level={2} title={say(title)} />
       <div className={s["scroll"]} role="region" tabIndex={0}
         aria-label={say(title)}>
         <table className={l["table"]}>
@@ -104,17 +104,13 @@ export function WebsiteHub() {
           ))}</tbody>
         </table>
       </div>
-    </section>);
+    </Card>);
   const kpi = (label: string, value: string, id: string,
     changeId: string | null, change: number | null) => (
-    <div className={s["kpi"]}>
-      <span className={s["kpiLabel"]}>{label}</span>
-      <span className={s["kpiValue"]}>
-        <Cell why={why(id)}>{value}</Cell></span>
-      {changeId !== null && (
-        <p className={h["change"]}>{say("ws.change")}:{" "}
-          <Cell why={why(changeId)}>{move(change)}</Cell></p>)}
-    </div>);
+    <StatTile label={label} value={<Cell why={why(id)}>{value}</Cell>}
+      sub={changeId === null ? undefined : (
+        <span className={h["change"]}>{say("ws.change")}:{" "}
+          <Cell why={why(changeId)}>{move(change)}</Cell></span>)} />);
   const readings = readingsOf(site, lang);
   const noApps = site.applications === null;
   return (
@@ -137,8 +133,8 @@ export function WebsiteHub() {
       </div>
       <p className={l["note"]}>{say("f.uniqueNote")}</p>
       {readings.length > 0 && (
-        <section className={l["card"]} aria-label={say("ws.read.title")}>
-          <h2 className={l["h2"]}>{say("ws.read.title")}</h2>
+        <Card as="section" ariaLabel={say("ws.read.title")}>
+        <SectionHeader level={2} title={say("ws.read.title")} />
           <ul className={h["sentences"]}>
             {readings.map((r) => (
               <li key={r.id}>
@@ -146,7 +142,7 @@ export function WebsiteHub() {
                   className={`${s["explainBtn"]} ${h["sentence"]}`}>
                   {r.text}</Explainable></li>))}
           </ul>
-        </section>)}
+        </Card>)}
       <Bars label={say("f.trend")} valueHead={say("f.visits")}
         dateHead={say("f.date")}
         points={site.weeks.map((w, i) => ({ key: w.start,
@@ -154,8 +150,8 @@ export function WebsiteHub() {
           focus: i === site.weeks.length - 1 }))} />
       {table("f.sources", "f.source", "source", site.sources, true)}
       {table("f.pages", "f.page", "page", site.pages, true)}
-      <section className={l["card"]} aria-label={say("ws.conv.title")}>
-        <h2 className={l["h2"]}>{say("ws.conv.title")}</h2>
+      <Card as="section" ariaLabel={say("ws.conv.title")}>
+        <SectionHeader level={2} title={say("ws.conv.title")} />
         {noApps ? (
           <p className={l["note"]}>{say("ws.conv.none")}</p>) : (
           <>
@@ -203,7 +199,7 @@ export function WebsiteHub() {
               </div>
             </div>
           </>)}
-      </section>
+      </Card>
       <div className={h["pair"]}>
         {site.devices.length > 0 && table("f.devices", "f.device",
           "device", site.devices, false)}

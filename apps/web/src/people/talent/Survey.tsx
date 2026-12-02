@@ -1,7 +1,7 @@
 import type { SurveyView } from "../../demo/data/talent-types";
 import { KeyValues, RecordTabs } from "../../ui/templates";
-import { Card } from "../../ui/kit";
-import { Outside, Progress } from "../team/common";
+import { Card, ProgressBar } from "../../ui/kit";
+import { Outside } from "../team/common";
 import { Chip, talentHref } from "./common";
 import { fill, T } from "./words";
 import s from "./talent.module.css";
@@ -43,13 +43,16 @@ export function Survey(p: { view: SurveyView | null; minGroup: number }) {
         { id: "results", label: W.results, render: () => (
           <>
             <p className={s.note}>{W.scoreNote}</p>
-            <Card pad="none">
-              <ul className={s.plain} aria-label={W.results}>
+            <Card pad="none" informational>
+              <ul className={s.list} aria-label={W.results}>
                 {v.themes.map((x) => (
                   <li key={x.id} className={s.line}>
                     <span>{x.question}</span>
-                    <Progress pct={x.favourablePct}
-                      label={`${x.favourablePct}%`} />
+                    <span className={s.score}>
+                      <ProgressBar label={`${x.favourablePct}%`} max={100}
+                        value={x.favourablePct} size="sm" />
+                      <span className="tabular">{`${x.favourablePct}%`}</span>
+                    </span>
                   </li>))}
               </ul>
             </Card>
@@ -59,8 +62,8 @@ export function Survey(p: { view: SurveyView | null; minGroup: number }) {
             <p className={s.note}>
               {hidden === 0 ? W.anon : hidden === 1 ? W.hiddenOne
                 : fill(W.hiddenNote, { n: hidden })}</p>
-            <Card pad="none">
-              <ul className={s.plain} aria-label={W.groups}>
+            <Card pad="none" informational>
+              <ul className={s.list} aria-label={W.groups}>
                 {v.groups.map((g) => (
                   <li key={g.departmentId} className={s.line}>
                     <span>{g.departmentText}</span>

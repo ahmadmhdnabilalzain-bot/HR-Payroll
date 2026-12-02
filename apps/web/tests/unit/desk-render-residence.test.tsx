@@ -13,9 +13,10 @@ proto.close ??= function (this: HTMLDialogElement) {
 };
 
 const other = ctx(start("hr")).name("emp-018");
+/** The figure of a flat tile: the dd after the dt that holds the label. */
 const stat = (label: string | RegExp): string =>
-  screen.getByText(label, { selector: "span" }).previousSibling
-    ?.textContent ?? "";
+  screen.getByText(label, { selector: "span" }).closest("dt")
+    ?.nextElementSibling?.textContent ?? "";
 
 describe("days outside the UAE, rendered", () => {
   beforeEach(() => localStorage.clear());

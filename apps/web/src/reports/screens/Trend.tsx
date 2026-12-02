@@ -1,11 +1,12 @@
 import { fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
+import { Delta } from "../../ui/kit";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { trendBars } from "../dash/model";
 import { Panel } from "../dash/Panel";
 import { TrendChart } from "../dash/TrendChart";
-import s from "../dash/dash.module.css";
+import s from "./screens.module.css";
 import { useRunWord } from "./Dashboards";
 import { percent, useReportCrumbs } from "../fmt";
 import { useReportsSource } from "../load";
@@ -35,6 +36,10 @@ export function Trend() {
   });
   const total = fils(src.months.reduce((n, x) => n + x.gross, 0n));
   const net = fils(src.months.reduce((n, x) => n + x.net, 0n));
+  // The arrow shows the way the run moved on September; the tone stays
+  // neutral, since a rise in pay is neither good nor bad by itself.
+  const dir = last.gross > prev.gross ? "up"
+    : last.gross < prev.gross ? "down" : "flat";
   return (
     <ReportPage framed crumbs={crumbs} title={t("swReports.trTitle")}
       period={t("swReports.otPeriod", { from: src.months[0]!.label,
@@ -53,10 +58,15 @@ export function Trend() {
       chart={(
         <div className={s.board}>
           <p className={s.lift}>
-            <Money value={fils(last.gross - prev.gross)} size="sm" signed
-              tween={false} />
-            {` ${percent(last.gross - prev.gross, prev.gross)} ` +
-              t("swReports.trAgainst", { month: prev.label })}</p>
+            <Delta delta={{ dir, tone: "neutral", text: (
+              <>
+                <Money value={fils(last.gross - prev.gross)} size="sm"
+                  signed tween={false} />
+                {` ${percent(last.gross - prev.gross, prev.gross)} ` +
+                  t("swReports.trAgainst", { month: prev.label })}
+              </>
+            ) }} />
+          </p>
           <Panel id="trend-chart" title={t("swReports.trGrossByMonth")}
             note={t("swReports.trChartNote",
               { from: src.months[0]!.label.slice(0, 3), to: last.label })}>

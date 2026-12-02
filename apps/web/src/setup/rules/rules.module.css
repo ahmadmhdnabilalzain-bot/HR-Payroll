@@ -1,34 +1,437 @@
-/* Status: a neutral word; only the 8 px dot carries the colour. */
-.status {
-  display: inline-flex;
+/* Setup rule screens (Visual v2). Kit cards carry the surfaces; these
+   rules lay out the rows, the rule list, the record and the calendar
+   agenda. Colours, radii and spacing come from tokens only; type is
+   12/13/15/17/22 px. Rows are 44 px or taller; hover only where a
+   pointer can hover. */
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.card {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.head {
+  padding-block: var(--space-4) var(--space-2);
+  padding-inline: var(--space-5);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--card-line);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+  min-height: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.list > li:last-child {
+  border-block-end: 0;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row[data-rowlink]:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text small {
+  font-size: 13px;
   color: var(--color-text-muted);
 }
 
-.status::before {
-  content: "";
-  flex: none;
-  inline-size: 8px;
-  block-size: 8px;
+.value {
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.tap {
+  min-block-size: 44px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.field small {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.field input {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-critical);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* The rule list: a toolbar, the rows and a footer line. */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+}
+
+.count {
+  min-inline-size: 2ch;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.search {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  min-width: 0;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.segments button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.status[data-tone="law"]::before {
-  background: var(--color-success);
+.segments button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-.status[data-tone="second"]::before {
-  background: var(--color-warning);
+@media (hover: hover) {
+  .segments button:hover {
+    background: var(--color-surface-2);
+  }
 }
 
-.status[data-tone="check"]::before {
-  background: var(--color-danger);
+.segments button[aria-pressed="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 
-.status[data-tone="ours"]::before {
-  background: var(--color-info);
+.segCount {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.listWrap {
+  min-width: 0;
+}
+
+.colHead,
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)
+    minmax(0, auto);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-inline: var(--space-5);
+}
+
+.colHead {
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--card-line);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.item {
+  position: relative;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--card-line);
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.item:last-child {
+  border-block-end: 0;
+}
+
+.item[data-current="true"] {
+  background: var(--color-accent-soft);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.item:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.cellMain,
+.cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The whole row opens the rule: the link covers the row. */
+.open {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.cellLabel {
+  display: none;
+}
+
+.foot {
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.shown {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A rule's record: summary tiles beside the tabs and the panel. */
+
+.recordGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.main {
+  grid-column: span 8;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block: var(--space-4) 0;
+  padding-inline: var(--space-5);
+}
+
+.tabs button {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .tabs button:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.kv {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.kv > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.kv dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.kv dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  max-inline-size: 70ch;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Lists inside a sheet or a record's history. */
+
+.sheetBody {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sheetBody h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sheetBody p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
 }
 
 .history {
@@ -36,19 +439,18 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .history li {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-1) var(--space-4);
-  min-block-size: 48px;
-  align-items: center;
-  padding: var(--space-2) var(--space-4);
-  border-block-start: 1px solid var(--color-divider);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--card-line);
+  font-size: 15px;
 }
 
 .history li:first-child {
@@ -57,39 +459,195 @@
 
 .history small {
   display: block;
+  font-size: 13px;
   color: var(--color-text-muted);
-  font-size: var(--text-xs);
 }
 
 .when {
+  font-size: 13px;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 
-.sheetBody {
+/* The pay calendar: month controls, legend and the month's agenda. */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navLabel {
+  padding-inline: var(--space-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding-block: var(--space-4) 0;
+  padding-inline: var(--space-5);
+  list-style: none;
+}
+
+.agenda {
   display: grid;
-  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.sheetBody h3 {
-  font-size: var(--text-md);
+.agenda li {
+  display: grid;
+  grid-template-columns: minmax(2.5ch, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-start: 1px solid var(--card-line);
+  font-size: 15px;
+}
+
+.agenda li:first-child {
+  border-block-start: 0;
+}
+
+.day {
+  font-size: 17px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.sheetBody p {
+.agendaText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
 }
 
-.note {
+/* The day grid scrolls inside its own region, never the page. */
+
+.calScroll {
+  overflow-x: auto;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.calScroll:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.cal {
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.cal th,
+.cal td {
+  min-inline-size: 24px;
+  padding: 0;
+  text-align: center;
+  font-weight: 400;
+}
+
+.cal thead th {
+  padding-block: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  max-inline-size: 70ch;
 }
 
-.page {
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: var(--space-5) var(--page-pad) var(--space-8);
+.cal tbody th {
+  min-inline-size: 180px;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  text-align: start;
+}
+
+.cal tbody td {
+  block-size: 36px;
+  border-block-start: 1px solid var(--card-line);
+}
+
+.cal [data-weekend="true"] {
+  background: var(--color-surface-2);
+}
+
+.cal td[data-tone="booked"] {
+  background: var(--color-positive-tint);
+}
+
+.cal td[data-tone="waiting"] {
+  background: var(--color-attention-tint);
+}
+
+.dow {
+  display: block;
+  font-size: 12px;
+}
+
+@media (max-width: 960px) {
+  .side,
+  .main {
+    grid-column: 1 / -1;
+  }
+
+  .side {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-inline: 16px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    grid-column: 1 / -1;
+  }
+
+  .colHead {
+    display: none;
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .cellLabel {
+    display: block;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .kv > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A phone shows the month's agenda, not the 31-day grid. */
+  .calScroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .segments button,
+  .tabs button {
+    transition: none;
+  }
 }

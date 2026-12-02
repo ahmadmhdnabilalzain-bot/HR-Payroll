@@ -515,38 +515,22 @@
   gap: var(--space-4);
 }
 
+/* The column is a kit Card (its title row is SectionHeader). */
 .column {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
   min-inline-size: 0;
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.columnTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
 }
 
 .points {
   display: grid;
   gap: var(--space-4);
-  margin: 0;
+  margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .point {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--color-divider);
 }
@@ -584,37 +568,6 @@
   color: var(--color-text-muted);
   font-size: 13px;
   line-height: 18px;
-}
-
-/* A state word with its dot: red stops pay, amber is a check, green
- * is done, grey is waiting. */
-.state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-}
-
-.state::before {
-  content: "";
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: var(--color-grey-500);
-}
-
-.state[data-tone="bad"]::before {
-  background: var(--color-danger);
-}
-
-.state[data-tone="warn"]::before {
-  background: var(--color-warning);
-}
-
-.state[data-tone="good"]::before {
-  background: var(--color-success);
 }
 
 .pointFigure > .unit {
@@ -665,7 +618,7 @@
 /* A point is one link: the figure, the words and the state word. */
 .pointLink {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
   margin: calc(-1 * var(--space-1));
   padding: var(--space-1);
   border-radius: var(--radius-control);
@@ -684,6 +637,7 @@
 .trendLinks {
   position: absolute;
   inset: 0;
+  direction: ltr;
   display: flex;
   margin: 0;
   padding: 0 0 0 8px;

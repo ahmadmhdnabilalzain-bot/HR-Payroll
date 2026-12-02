@@ -1,8 +1,8 @@
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { canSee } from "../../demo/time-off";
-import { Avatar } from "../../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../../ui/GradeChip";
+import { Avatar, SectionHeader } from "../../ui/kit";
 import { Sheet } from "../../ui/templates";
 import { G } from "./org-words";
 import s from "./grades.module.css";
@@ -38,17 +38,17 @@ export function RoleSheet(p: { jobKey: string | null;
             </div>
           )}
           <section aria-labelledby="role-purpose">
-            <h3 id="role-purpose" className={s.h3}>{w.purpose}</h3>
+            <SectionHeader level={3} id="role-purpose" title={w.purpose} />
             <p className={s.body}>{r.purpose}</p>
           </section>
           <section aria-labelledby="role-does">
-            <h3 id="role-does" className={s.h3}>{w.does}</h3>
+            <SectionHeader level={3} id="role-does" title={w.does} />
             <ul className={s.bullets}>
               {r.responsibilities.map((x) => <li key={x}>{x}</li>)}
             </ul>
           </section>
           <section aria-labelledby="role-kpis">
-            <h3 id="role-kpis" className={s.h3}>{w.kpis}</h3>
+            <SectionHeader level={3} id="role-kpis" title={w.kpis} />
             <ul className={s.bullets}>
               {r.kpis.map((x) => <li key={x}>{x}</li>)}
             </ul>

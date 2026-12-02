@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { useDo } from "../ui";
 import s from "../desk.module.css";
@@ -69,8 +70,8 @@ export function Settings(p: { pic: Picture }) {
       data: Object.fromEntries(n.map((x, i) => [`d${String(i)}`, x!])) });
   };
   return (
-    <section className={s.section} aria-labelledby="space-set">
-      <h2 className={s.h2} id="space-set">{say("sec.set")}</h2>
+    <Card as="section" labelledBy="space-set" pad="md">
+      <SectionHeader level={2} id="space-set" title={say("sec.set")} />
       <div className={s.form}>
         <div className={s.row}>
           <label className={s.field}>{say("z.pick")}
@@ -125,6 +126,6 @@ export function Settings(p: { pic: Picture }) {
           </>)}
         {err !== "" && <p className={s.warn} role="alert">{err}</p>}
       </div>
-    </section>
+    </Card>
   );
 }

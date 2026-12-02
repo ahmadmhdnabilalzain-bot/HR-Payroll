@@ -2,7 +2,6 @@ import { formatAed } from "@payroll/engine";
 import { useState } from "react";
 import { stepsFor, typeShowsPay } from "../../asks/model";
 import { ChainSteps, longDate } from "../../asks/parts";
-import s from "../../asks/asks.module.css";
 import type {
   RequestTypeId,
   SignRole,
@@ -18,10 +17,13 @@ import b from "../../ui/button.module.css";
 import { HireSettings } from "../../hirepol/Settings";
 import { AdvPolicyPanel } from "../../leaveadv/Policy";
 import { ChainSetting } from "../../payrun/flow/ChainSetting";
+import { Card, SectionHeader, Timeline } from "../../ui/kit";
+import { ListChecks } from "../../ui/kit/icons";
 import { FilterList, PageFoot, PageHead } from "../../ui/templates";
 import tf from "../../ui/templates/templates.module.css";
 import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
+import c from "./signing.module.css";
 
 const LIST = hrefOf("setup", "who-signs");
 
@@ -131,90 +133,97 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
       requestType: p.type }));
   };
   return (
-    <div className={s.page}>
+    <div className={c.page}>
       <PageHead title={row.label} back={{ label: t("swSetup.wsTitle"),
         href: LIST }} lede={t("swSetup.wsLedeOwner",
           { owner: roleText[row.owner] }) +
           (row.informed.length === 0 ? "" : t("swSetup.wsLedeInformed",
             { list: row.informed.map((x) => roleText[x]).join(", ") })) +
           (showsPay ? t("swSetup.wsLedeShowsPay") : "")} />
-      <div className={s.split}>
-        <section className={s.form} aria-labelledby="ws-steps">
-          <h2 id="ws-steps"
-            className={s.sectionTitle}>{t("swSetup.wsSteps")}</h2>
-          {!gm && (<p className={s.muted}>{t("swSetup.wsOnlyGm")}</p>)}
-          {steps.map((x, i) => (
-            <div key={i} className={s.stepEdit}>
-              <label className={tf.field}>{t("swSetup.wsStepN", { n: i + 1 })}
-                <select value={x.role} disabled={!gm} onChange={(e) =>
-                  set(i, { role: e.target.value as SignRole })}>
-                  {data.signing.roles.map((r) => (
-                    <option key={r} value={r}>{roleText[r]}</option>))}
-                </select>
-                <small>{t("swSetup.wsIfAway", {
-                  role: roleText[data.signing.delegateOf[x.role]]
-                    .toLowerCase() })}</small>
-              </label>
-              {p.type.startsWith("it-") && i < steps.length - 1 && (
-                <label className={tf.field}>{t("swSetup.wsSignsWhen")}
-                  <select disabled={!gm} value={x.onlyAbove === null
-                    ? "none" : x.onlyAbove >= data.it.limits.B ? "B"
-                      : "A"} onChange={(e) => set(i, { onlyAbove:
-                      e.target.value === "none" ? null
-                        : data.it.limits[e.target.value as "A" | "B"] })}>
-                    <option value="none">{t("swSetup.wsAlways")}</option>
-                    <option value="A">{t("swSetup.wsAboveA")}</option>
-                    <option value="B">{t("swSetup.wsAboveB")}</option>
+      <div className={c.grid}>
+        <Card as="section" labelledBy="ws-steps" container className={c.main}>
+          <div className={c.stack}>
+            <SectionHeader level={2} id="ws-steps"
+              title={t("swSetup.wsSteps")} />
+            {!gm && (<p className={c.muted}>{t("swSetup.wsOnlyGm")}</p>)}
+            {steps.map((x, i) => (
+              <div key={i} className={c.step}>
+                <label className={tf.field}>{t("swSetup.wsStepN", { n: i + 1 })}
+                  <select value={x.role} disabled={!gm} onChange={(e) =>
+                    set(i, { role: e.target.value as SignRole })}>
+                    {data.signing.roles.map((r) => (
+                      <option key={r} value={r}>{roleText[r]}</option>))}
                   </select>
-                </label>)}
-              <label className={tf.field}>{t("swSetup.wsDays")}
-                <select value={String(x.turnaroundDays)} disabled={!gm}
-                  onChange={(e) => set(i, { turnaroundDays:
-                    Number(e.target.value) })}>
-                  {[1, 2, 3, 5].map((n) => (
-                    <option key={n} value={String(n)}>{n}</option>))}
-                </select>
-              </label>
-              {gm && (
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  aria-label={t("swSetup.wsRemoveStep", { n: i + 1 })}
-                  onClick={() => setSteps((xs) => xs.filter((_, j) =>
-                    j !== i))}>{t("swSetup.wsRemove")}</button>)}
-            </div>
-          ))}
-          {gm && (
-            <div className={s.actions}>
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                disabled={steps.length >= 4} onClick={() => setSteps((xs) =>
-                  [...xs, { role: "gm", turnaroundDays: 1,
-                    onlyAbove: null }])}>
-                {t("swSetup.wsAddStep")}</button>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={save}>{t("swSetup.shSave")}</button>
-            </div>)}
-          {error !== null && <p className={s.warn} role="alert">{error}</p>}
-          {nobody > 0 && (
-            <p className={s.warn}>{t("swSetup.wsNobodyWarn", { nobody,
-              total: people.length })}</p>)}
-        </section>
-        <section className={s.form} aria-labelledby="ws-example">
-          <h2 id="ws-example" className={s.sectionTitle}>
-            {t("swSetup.wsForGoesTo",
-              { name: data.people.person(sample)?.name.en ?? "" })}</h2>
-          <p className={s.route}>{mask(data.signing.chainText(chain))}</p>
-          <ChainSteps chain={chain.steps} current={1} />
-          <h2 className={s.sectionTitle}>{t("swSetup.shChanges")}</h2>
-          {log.length === 0 ? <p className={s.muted}>
-            {t("swSetup.wsNoChanges")}</p> : (
-            <ul className={s.mine}>
-              {log.map((e) => (
-                <li key={e.seq} className={s.mineRow}>
-                  <span>{t("swSetup.wsLogBy", { what: e.what,
-                    name: data.people.person(e.by)?.name.en ?? e.by })}</span>
-                  <span className={s.muted}>{longDate(e.on)}</span>
-                </li>))}
-            </ul>)}
-        </section>
+                  <small>{t("swSetup.wsIfAway", {
+                    role: roleText[data.signing.delegateOf[x.role]]
+                      .toLowerCase() })}</small>
+                </label>
+                {p.type.startsWith("it-") && i < steps.length - 1 && (
+                  <label className={tf.field}>{t("swSetup.wsSignsWhen")}
+                    <select disabled={!gm} value={x.onlyAbove === null
+                      ? "none" : x.onlyAbove >= data.it.limits.B ? "B"
+                        : "A"} onChange={(e) => set(i, { onlyAbove:
+                        e.target.value === "none" ? null
+                          : data.it.limits[e.target.value as "A" | "B"] })}>
+                      <option value="none">{t("swSetup.wsAlways")}</option>
+                      <option value="A">{t("swSetup.wsAboveA")}</option>
+                      <option value="B">{t("swSetup.wsAboveB")}</option>
+                    </select>
+                  </label>)}
+                <label className={tf.field}>{t("swSetup.wsDays")}
+                  <select value={String(x.turnaroundDays)} disabled={!gm}
+                    onChange={(e) => set(i, { turnaroundDays:
+                      Number(e.target.value) })}>
+                    {[1, 2, 3, 5].map((n) => (
+                      <option key={n} value={String(n)}>{n}</option>))}
+                  </select>
+                </label>
+                {gm && (
+                  <button type="button" className={`${b.btn} ${b.quiet}`}
+                    aria-label={t("swSetup.wsRemoveStep", { n: i + 1 })}
+                    onClick={() => setSteps((xs) => xs.filter((_, j) =>
+                      j !== i))}>{t("swSetup.wsRemove")}</button>)}
+              </div>
+            ))}
+            {gm && (
+              <div className={c.actions}>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  disabled={steps.length >= 4} onClick={() => setSteps((xs) =>
+                    [...xs, { role: "gm", turnaroundDays: 1,
+                      onlyAbove: null }])}>
+                  {t("swSetup.wsAddStep")}</button>
+                <button type="button" className={`${b.btn} ${b.primary}`}
+                  onClick={save}>{t("swSetup.shSave")}</button>
+              </div>)}
+            {error !== null && (
+              <Card variant="tinted" tone="attention" pad="sm" informational>
+                <p className={c.note} role="alert">{error}</p>
+              </Card>)}
+            {nobody > 0 && (
+              <Card variant="tinted" tone="attention" pad="sm" informational>
+                <p className={c.note}>{t("swSetup.wsNobodyWarn", { nobody,
+                  total: people.length })}</p>
+              </Card>)}
+          </div>
+        </Card>
+        <Card as="section" labelledBy="ws-example" informational
+          className={c.side}>
+          <div className={c.stack}>
+            <SectionHeader level={2} id="ws-example"
+              title={t("swSetup.wsForGoesTo",
+                { name: data.people.person(sample)?.name.en ?? "" })} />
+            <p className={c.route}>{mask(data.signing.chainText(chain))}</p>
+            <ChainSteps chain={chain.steps} current={1} />
+            <SectionHeader level={3} title={t("swSetup.shChanges")} />
+            {log.length === 0 ? <p className={c.muted}>
+              {t("swSetup.wsNoChanges")}</p> : (
+              <Timeline label={t("swSetup.shChanges")} dense
+                items={log.map((e) => ({ id: String(e.seq),
+                  date: longDate(e.on), icon: ListChecks, informational: true,
+                  title: t("swSetup.wsLogBy", { what: e.what,
+                    name: data.people.person(e.by)?.name.en ?? e.by }) }))} />)}
+          </div>
+        </Card>
       </div>
       <PageFoot />
     </div>

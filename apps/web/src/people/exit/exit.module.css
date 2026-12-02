@@ -1,5 +1,13 @@
 /* P17 exit interviews: the reasons summary inside its card. Tokens only,
  * logical properties. */
+/* The summary sits under the list on the same page grid. */
+.summary {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+  padding-block-end: var(--space-8);
+}
+
 .list {
   display: grid;
   margin: var(--space-3) 0 0;

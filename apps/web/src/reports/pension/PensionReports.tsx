@@ -25,7 +25,7 @@ function Off(p: { title: string; line: string }) {
   return (
     <div>
       <PageHead title={p.title} crumbs={crumbs} />
-      <Card pad="md"><p>{p.line}</p></Card>
+      <Card pad="md" informational><p>{p.line}</p></Card>
     </div>
   );
 }
@@ -76,7 +76,8 @@ function GccSection(p: { t: Table; title: string; csv: string }) {
               columns: t.columns.map((c) => c.label), rows: t.rows,
               total: t.total, money: [3, 4] })]} />} />
       </div>
-      <div className={`${g.tableScroll} ${g.framedScroll}`} role="region"
+      <div className={`${g.tableScroll} ${g.framedScroll} ${pn.scroll}`}
+        role="region"
         tabIndex={0} aria-label={p.title}>
         <table className={g.table}>
           <thead><tr>{t.columns.map((c) => (

@@ -10,6 +10,7 @@ import {
   RecordTabs,
   RowDecision,
 } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { NotFound } from "./Outside";
 import { History, type HistoryItem } from "./History";
 import { queueRows, requestIsOpen, requestRows, type QueueRow,
@@ -189,19 +190,21 @@ export function RequestRecord(props: { id: string }) {
     tabs={[
       { id: "request", label: t("swRequests.colRequest"), render: () => (
         <div className={s.block}>
-          <KeyValues items={[
-            { label: t("swRequests.colPerson"), value: <a className={s.link}
-              href={hrefOf("people", r.employeeId)}>
-              {p.nameOf(r.employeeId)}</a> },
-            { label: t("swRequests.colAssignedTo"),
-              value: p.nameOf(r.assignedToId) },
-            ...(r.note === "" ? [] : [{
-              label: t("swRequests.tabDetails"),
-              value: r.note }]),
-          ]} />
-          {link !== null && (
-            <a className={s.link} href={link}>{linkLabel}</a>
-          )}
+          <Card pad="md" container>
+            <KeyValues items={[
+              { label: t("swRequests.colPerson"), value: <a className={s.link}
+                href={hrefOf("people", r.employeeId)}>
+                {p.nameOf(r.employeeId)}</a> },
+              { label: t("swRequests.colAssignedTo"),
+                value: p.nameOf(r.assignedToId) },
+              ...(r.note === "" ? [] : [{
+                label: t("swRequests.tabDetails"),
+                value: r.note }]),
+            ]} />
+            {link !== null && (
+              <a className={s.link} href={link}>{linkLabel}</a>
+            )}
+          </Card>
         </div>) },
       { id: "history", label: t("swRequests.tabHistory"),
         render: () => <History items={historyOf(p, r, t)} /> },

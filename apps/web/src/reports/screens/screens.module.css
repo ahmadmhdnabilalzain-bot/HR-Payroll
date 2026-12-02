@@ -1,0 +1,22 @@
+/* The report screens' own layout (Visual v2): the chain's status line
+ * on the audit trail, and the board that holds the trend's change line
+ * above its chart. Tokens only. */
+
+.chainStatus {
+  display: inline-flex;
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}
+
+.board {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.lift {
+  margin: calc(-1 * var(--space-4)) 0 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 20px;
+}

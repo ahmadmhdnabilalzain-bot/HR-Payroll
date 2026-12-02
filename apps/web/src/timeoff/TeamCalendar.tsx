@@ -74,7 +74,8 @@ export function TeamCalendar() {
   const month = formatMonth(ym, lang);
   const people = [...new Set(rows.map((r) => r.employeeId))];
   return (
-    <Card as="section" labelledBy="cal-title" className={v.card}>
+    <Card as="section" labelledBy="cal-title" className={v.card}
+      container>
       <SectionHeader level={2} id="cal-title" title={t("timeoff.calendar")}
         action={(
           <span className={s.monthNav}>

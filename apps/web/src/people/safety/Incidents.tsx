@@ -7,6 +7,7 @@ import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
 import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
+import { Card } from "../../ui/kit";
 import {
   Chip, incidentStatus, safetyHref, useSafety, type Safety,
 } from "./common";
@@ -103,7 +104,9 @@ function Record(p: { row: IncidentView | null; sf: Safety }) {
           <>
             {r.actions.length === 0 && p.sf.marks[`inc:${r.id}`] ===
               undefined && <p>{W.noActions}</p>}
-            <History items={historyOf(r, p.sf)} />
+            <Card pad="md" informational>
+              <History items={historyOf(r, p.sf)} />
+            </Card>
           </>) },
       ]} />
   );

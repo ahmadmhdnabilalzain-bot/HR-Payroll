@@ -100,7 +100,7 @@ export function RuleChange() {
 
   return (
     <>
-      <ReportPage title={t("swSetup.rcTitle")}
+      <ReportPage framed title={t("swSetup.rcTitle")}
         period={t("swSetup.rcPeriod", { title: ch.title, label: ch.label,
           run: ch.nextRun, summary: r.summaryText })}
         figure={{ label: t("swSetup.rcFigure"), value: (
@@ -117,7 +117,7 @@ export function RuleChange() {
           unchanged: r.unchanged,
           cost: signed(r.totals.employerCostDifference) })} />
       <div className={s.more}>
-        <Card as="section" labelledBy="rc-decide" pad="md"
+        <Card as="section" labelledBy="rc-decide" pad="md" container
           className={s.panel}>
           <SectionHeader id="rc-decide" title={t("swSetup.rcDecision")} />
           <p><StageWord stage={stage} t={t} /></p>
@@ -155,10 +155,12 @@ export function RuleChange() {
           )}
         </Card>
 
-        <Card as="section" labelledBy="rc-change" pad="md"
+        <Card as="section" labelledBy="rc-change" pad="md" container
           className={s.panel}>
           <SectionHeader id="rc-change" title={t("swSetup.rcTheChange")} />
-          <p className={s.flag}>{ch.label}</p>
+          <Card variant="flat" informational pad="sm" className={s.flag}>
+            {ch.label}
+          </Card>
           <div className={s.kvWrap}>
           <KeyValues items={[
             ...ch.values.map((v) => ({ label: v.label, value: (
@@ -181,7 +183,7 @@ export function RuleChange() {
           </div>
         </Card>
 
-        <Card as="section" labelledBy="rc-notice" pad="md"
+        <Card as="section" labelledBy="rc-notice" pad="md" container
           className={s.panel}>
           <SectionHeader id="rc-notice" title={t("swSetup.rcNoticeTitle")} />
           {person === undefined ? (
@@ -202,7 +204,8 @@ export function RuleChange() {
               <p className={s.subject}><span>{t("swSetup.rcFrom")}</span>
                 {t("swSetup.rcFromLine", { name: r.noticeFrom.name,
                   title: r.noticeFrom.title })}</p>
-              <div className={s.letter}>{hide(person.notice)}</div>
+              <Card variant="flat" informational pad="md"
+                className={s.letter}>{hide(person.notice)}</Card>
               <p className={s.muted}>
                 {stage.kind === "planned"
                   ? t("swSetup.rcReady", { count: r.rows.length,

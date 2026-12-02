@@ -5,6 +5,7 @@ import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History } from "../papers/History";
 import { Stack } from "../papers/Status";
 import { Outside } from "../team/common";
+import { Card } from "../../ui/kit";
 import { Chip, safetyHref, useSafety, type Safety } from "./common";
 import { fill, T } from "./words";
 
@@ -99,8 +100,10 @@ function Cover(p: { row: InsuranceCoverRow | null; sf: Safety }) {
               `exp-${r.employeeId.slice(4)}-medical-insurance`)}>
               {W.renewOn}</a> }])]} />
         {marked && (
-          <History items={[{ text: p.sf.byLine("Card marked issued", m),
-            tone: "ok" }]} />)}
+          <Card pad="md" informational>
+            <History items={[{ text: p.sf.byLine("Card marked issued", m),
+              tone: "ok" }]} />
+          </Card>)}
       </>) }]} />
   );
 }

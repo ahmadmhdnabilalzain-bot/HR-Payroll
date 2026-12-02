@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { isOffice } from "./access";
 import { emiratiDoc } from "./docs";
@@ -85,17 +86,21 @@ export function Emiratisation() {
         lede={t("swIntelGov.emLede")}
         actions={<DownloadDoc doc={doc} filename="emiratisation" />} />
       <Nav current="emiratisation" />
-      <p className={s.note}>{t("swIntelGov.wfBasis")}
-        {settings.regime === "CBUAE_SECTOR" &&
-          ` ${t("swIntelGov.emSectorNote")}`}</p>
+      <Card variant="flat" informational pad="sm">
+        <p className={s.infoText}>{t("swIntelGov.wfBasis")}
+          {settings.regime === "CBUAE_SECTOR" &&
+            ` ${t("swIntelGov.emSectorNote")}`}</p>
+      </Card>
       <RulePosition />
       {isNeeds(now) ? (
-        <div className={s.warn} role="alert">
-          {now.reasons.map((r) => <p key={r}>{r}</p>)}
-          <p><a className={`${b.btn} ${b.secondary}`}
-            href="#/intel/settings">
-            {t("swIntelGov.emOpenSettings")}</a></p>
-        </div>) : (<>
+        <Card variant="tinted" tone="attention" container pad="md">
+          <div className={s.stack} role="alert">
+            {now.reasons.map((r) => <p key={r} className={s.infoText}>{r}</p>)}
+            <p><a className={`${b.btn} ${b.secondary}`}
+              href="#/intel/settings">
+              {t("swIntelGov.emOpenSettings")}</a></p>
+          </div>
+        </Card>) : (<>
         <Strip items={[[t("swIntelGov.emCounted"), now.base],
           [t("swIntelGov.emNationals"), now.nationals],
           [t("swIntelGov.emShare"), <ExplainLink key="e"
@@ -109,15 +114,18 @@ export function Emiratisation() {
         <p className={s.muted}>{t("swIntelGov.emRuleLine", { rule: word,
           source: settings.targetSource })}</p>
         {contrib !== null && (
-          <p className={s.note} data-contribution="">
-            {t("swIntelGov.emContribution")}{" "}
-            <Money value={contrib.monthly} size="sm" />{" "}
-            {t("swIntelGov.emAMonth")} {contrib.label}{" "}
-            <RuleFlag say={say} keys={[
-              "emirati.contribution.monthlyPerPostFils",
-              "emirati.contribution.formula"]} /></p>)}
-        <div className={s.card}>
-          <h2 className={s.h2}>{t("swIntelGov.emTry")}</h2>
+          <Card variant="flat" container pad="sm">
+            <p className={s.infoText} data-contribution="">
+              {t("swIntelGov.emContribution")}{" "}
+              <Money value={contrib.monthly} size="sm" />{" "}
+              {t("swIntelGov.emAMonth")} {contrib.label}{" "}
+              <RuleFlag say={say} keys={[
+                "emirati.contribution.monthlyPerPostFils",
+                "emirati.contribution.formula"]} /></p>
+          </Card>)}
+        <Card as="section" labelledBy="em-try" pad="md" container>
+          <SectionHeader level={2} id="em-try"
+            title={t("swIntelGov.emTry")} />
           <div className={s.row}>
             <label className={s.field}><span>{t("swIntelGov.emHires")}</span>
               <input className={s.input} type="number" min={0} max={50}
@@ -148,16 +156,19 @@ export function Emiratisation() {
               </select></label>
           </div>
           {!isNeeds(scen) && (<>
-            <Strip items={[[t("swIntelGov.emShareAfter"),
+            <Strip flat items={[[t("swIntelGov.emShareAfter"),
               bpsText(scen.after.shareBps)],
             [t("swIntelGov.emGapAfter"), scen.after.gap],
             [t("swIntelGov.emHeadcount"), scen.headcountDelta]]} />
-            {scen.warnings.map((w) => <p key={w} className={s.warn}
-              role="alert">{w}</p>)}
+            {scen.warnings.map((w) => (
+              <Card key={w} variant="tinted" tone="attention" pad="sm">
+                <p role="alert" className={s.infoText}>{w}</p>
+              </Card>))}
           </>)}
-        </div>
-        <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelGov.emOptionsHead")}</h2>
+        </Card>
+        <Card as="section" labelledBy="em-opts" pad="md" container>
+          <SectionHeader level={2} id="em-opts"
+            title={t("swIntelGov.emOptionsHead")} />
           {isNeeds(opts) ? null : opts.length === 0 ? (
             <p className={s.muted}>{t("swIntelGov.emMet")}</p>) : (
             <div className={s.tableWrap}>
@@ -202,7 +213,7 @@ export function Emiratisation() {
             </div>)}
           {settings.permitFeeFils === null && (
             <p className={s.muted}>{t("swIntelGov.emNoFee")}</p>)}
-        </div>
+        </Card>
         <Proposals kind="emiratisation" />
       </>)}
     </section>

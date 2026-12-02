@@ -3,8 +3,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { panelOf, routeOf } from "../nav/registry";
-import { Icon } from "../ui/Icon";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, KitIcon, SectionHeader } from "../ui/kit";
+import { ChevronRight } from "../ui/kit/icons";
 import { BLURB } from "./catalogue";
 import { PageHead } from "../ui/templates";
 import { useEntrance } from "../ui/templates/listEnter";
@@ -64,7 +64,7 @@ export function Catalogue(p: { autoFocusAsk?: boolean }) {
                           title={BLURB[a.id] ?? a.blurb}>
                           {BLURB[a.id] ?? a.blurb}</span>
                       </span>
-                      <Icon name="chevronEnd" size={20} />
+                      <KitIcon icon={ChevronRight} size={20} flip />
                     </a>
                   </li>
                 );

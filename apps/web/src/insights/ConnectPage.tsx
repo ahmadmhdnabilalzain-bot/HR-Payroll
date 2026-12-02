@@ -5,6 +5,7 @@ import { hrefOf, navigate } from "../demo/route";
 import type { Lang } from "../i18n/types";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { connectedOf, type DataKind } from "./model";
 import { providerFor, type InsightsProvider } from "./providers";
@@ -78,7 +79,7 @@ export function ConnectPage(p: { kind: "social" | "website";
   };
   const list = (keys: WordKey[], h: WordKey) => (
     <>
-      <h2 className={l["h2"]}>{say(h)}</h2>
+      <SectionHeader level={2} title={say(h)} />
       <ul className={c["list"]}>
         {keys.map((k) => <li key={k}>{say(k)}</li>)}</ul>
     </>);
@@ -86,14 +87,16 @@ export function ConnectPage(p: { kind: "social" | "website";
     <div className={l["page"]}>
       <PageHead title={p.kind === "website" ? say("cn.titleSite")
         : say("cn.title", { platform: name })} lede={say("cn.lede")} />
-      <p className={c["demo"]} role="note">
-        <strong>{say("cn.demo.h")}.</strong> {say("cn.demo.text")}</p>
-      <section className={l["card"]} aria-label={say("cn.reads.h")}>
-        {list(prov.reads, "cn.reads.h")}</section>
-      <section className={l["card"]} aria-label={say("cn.never.h")}>
-        {list(prov.neverReads, "cn.never.h")}</section>
-      <section className={l["card"]} aria-label={say("cn.account")}>
-        <h2 className={l["h2"]}>{say("cn.account")}</h2>
+      <Card variant="tinted" tone="info" informational>
+        <p className={c["demo"]} role="note">
+          <strong>{say("cn.demo.h")}.</strong> {say("cn.demo.text")}</p>
+      </Card>
+      <Card as="section" ariaLabel={say("cn.reads.h")}>
+        {list(prov.reads, "cn.reads.h")}</Card>
+      <Card as="section" ariaLabel={say("cn.never.h")}>
+        {list(prov.neverReads, "cn.never.h")}</Card>
+      <Card as="section" ariaLabel={say("cn.account")}>
+        <SectionHeader level={2} title={say("cn.account")} />
         <p className={c["account"]}>{say("cn.account.demo")}</p>
         {!api.can("import") && (
           <p className={l["note"]}>{say("cn.noSeat")}</p>)}
@@ -111,7 +114,7 @@ export function ConnectPage(p: { kind: "social" | "website";
             p.platform)} className={`${b.btn} ${b.quiet}`}>
             {say("cn.x.btn")}</Explainable>
         </div>
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );

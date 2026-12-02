@@ -8,7 +8,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
-import { StatTile } from "../../ui/kit";
+import { Card, StatTile } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import type { ClashWarning } from "./clash";
 import { ctxOf, type Ctx } from "./source";
@@ -139,20 +139,29 @@ export function NotOn(p: { title: string; why: string; canSwitch: boolean }) {
   );
 }
 
+/** Headline figures that only inform: flat tiles, no control. */
 export function Strip(p: { items: readonly (readonly [string, ReactNode])[] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
         <li key={label}>
-          <StatTile label={label} value={value} />
+          <StatTile flat label={label} value={value} />
         </li>))}
     </ul>
   );
 }
 
-/** What was read and what was inferred, shown beside every output. */
-export function Basis(p: { children: ReactNode }) {
-  return <p className={s.basis}>{p.children}</p>;
+/**
+ * What was read and what was inferred, shown beside every output. It
+ * is information only, unless `linked` (it then holds a link).
+ */
+export function Basis(p: { children: ReactNode; linked?: boolean }) {
+  return (
+    <Card variant="flat" pad="sm" informational={p.linked !== true}
+      container={p.linked === true}>
+      <p className={s.meta}>{p.children}</p>
+    </Card>
+  );
 }
 
 /** The clash checker's warnings, with where each fact comes from. */
@@ -164,12 +173,13 @@ export function ClashNotes(p: { warnings: readonly ClashWarning[];
     <div role="status">
       <ul className={s.list} aria-label={t("swIntelOps.uiCalendarWarnings")}>
         {p.warnings.map((w) => (
-          <li key={w.rule} className={s.warn}>
+          <Card as="li" key={w.rule} variant="tinted" tone="attention"
+            pad="sm" informational>
             <p>{w.words}</p>
             {w.people !== undefined && (
               <p>{w.people.map(p.name).join(", ")}</p>)}
             <span className={s.warnSource}>{w.source}</span>
-          </li>))}
+          </Card>))}
       </ul>
     </div>
   );

@@ -56,7 +56,7 @@ export function Today() {
     .length;
   const dash = "–";
   return (
-    <Card pad="none" className={css.card}>
+    <Card pad="none" container className={css.card}>
     <FilterList title={tr("swShifts.tdTitle")}
       lede={tr("swShifts.tdLede", { n: inCount, total: rows.length,
         day: dayText(t.asOf, who.lang) })}

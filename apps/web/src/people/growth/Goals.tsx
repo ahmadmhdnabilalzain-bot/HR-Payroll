@@ -1,12 +1,14 @@
 import type { GoalView } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
+import { Avatar, ProgressBar, StatusChip } from "../../ui/kit";
 import { FilterList } from "../../ui/templates";
-import { profileHref, Status } from "../team/common";
+import { profileHref } from "../team/common";
 import { fill } from "../team/words";
 import { G } from "./words";
-import s from "../team/team.module.css";
+import s from "./growth.module.css";
 
-const TONE = { done: "ok", "on-track": "plain", "at-risk": "warn" } as const;
+const KIT = { done: "positive", "on-track": "neutral",
+  "at-risk": "attention" } as const;
 
 /**
  * P61, Goals and KPIs: department goals first, then each person's, and
@@ -32,25 +34,28 @@ export function Goals() {
       ]}
       columns={[
         { key: "g", label: g.goal, render: (x) => (
-          <span className={s.name}>
-            <span>{x.title}</span>
-            <span className={s.sub}>
-              {x.employeeName ?? x.departmentText}
-              {x.weight > 0 ? `, ${fill(g.weight, { n: x.weight })}` : ""}
-              {x.kind === "probation" ? `, ${fill(g.dueOn,
-                { date: x.dueOn.display })}` : ""}
+          <span className={s.person}>
+            {x.employeeId === null ? null : (
+              <Avatar id={x.employeeId} name={x.employeeName ?? ""}
+                size={32} />)}
+            <span className={s.name}>
+              <span>{x.title}</span>
+              <span className={s.sub}>
+                {x.employeeName ?? x.departmentText}
+                {x.weight > 0 ? `, ${fill(g.weight, { n: x.weight })}` : ""}
+                {x.kind === "probation" ? `, ${fill(g.dueOn,
+                  { date: x.dueOn.display })}` : ""}
+              </span>
             </span>
           </span>) },
         { key: "p", label: g.progress, render: (x) => (
           <span className={s.name}>
             <span>{x.progressText}</span>
-            <span className={s.track} role="img"
-              aria-label={`${x.progressPct}%`}>
-              <i style={{ inlineSize: `${x.progressPct}%` }} />
-            </span>
+            <ProgressBar className={s.bar} size="sm" max={100}
+              value={x.progressPct} label={`${x.progressPct}%`} />
           </span>) },
         { key: "s", label: g.status, render: (x) => (
-          <Status tone={TONE[x.status]}>{x.statusText}</Status>) },
+          <StatusChip tone={KIT[x.status]}>{x.statusText}</StatusChip>) },
       ]}
       empty={g.empty} />
   );

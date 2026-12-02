@@ -2,6 +2,7 @@ import type { JoinerChecklistView } from "../../demo/data/moves-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card } from "../../ui/kit";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { Money } from "../../ui/Money";
 import { Checklist } from "./Checklist";
@@ -92,7 +93,7 @@ function JoinerRecord(p: { id: string }) {
           </>
         ) },
         { id: "hire", label: t("swHiring.jnTabHire"), render: () => (
-          <KeyValues items={[
+          <Card variant="flat" pad="md" container><KeyValues items={[
             { label: t("swHiring.gRole"), value: j.title },
             { label: t("swHiring.jnJoins"), value: j.joiningDate.display },
             { label: t("swHiring.jnOffer"), value: offer === undefined
@@ -105,7 +106,7 @@ function JoinerRecord(p: { id: string }) {
               ? t("swHiring.jnNotListed")
               : <a href={hrefOf("people", j.employeeId)}>
                 {t("swHiring.gOpenProfile")}</a> }]}
-          />
+          /></Card>
         ) }, packTab(j.employeeId ?? cand?.offerId)]} />
   );
 }

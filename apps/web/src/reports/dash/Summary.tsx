@@ -3,10 +3,15 @@ import { useRunApproval } from "../../demo/actions";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useRowLink } from "../../ui/RowLink";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../../ui/kit";
 import s from "./dash.module.css";
 import { salaryFile } from "../../tenant/say";
 
 export type Tone = "bad" | "warn" | "good" | "wait";
+
+/** Each state's kit tone: colour never stands alone (StatusChip). */
+const KIT: Record<Tone, KitTone> = { bad: "critical", warn: "attention",
+  good: "positive", wait: "neutral" };
 
 export interface Point {
   key: string;
@@ -31,16 +36,16 @@ export interface Column {
 
 /**
  * One screen before the table: what changed, what needs a decision,
- * what is at risk. Each column is a white card of short points, a
- * figure first where there is one.
+ * what is at risk. Each column is a kit Card of short points, a figure
+ * first where there is one.
  */
 export function Summary(p: { columns: Column[]; label: string }) {
   return (
     <div className={s.summary} role="group" aria-label={p.label}>
       {p.columns.map((c) => (
-        <section key={c.id} className={s.column}
-          aria-labelledby={`sum-${c.id}`}>
-          <h2 id={`sum-${c.id}`} className={s.columnTitle}>{c.title}</h2>
+        <Card as="section" key={c.id} className={s.column} pad="md"
+          labelledBy={`sum-${c.id}`}>
+          <SectionHeader id={`sum-${c.id}`} title={c.title} />
           <ul className={s.points}>
             {c.points.map((x) => {
               const body = (
@@ -50,8 +55,8 @@ export function Summary(p: { columns: Column[]; label: string }) {
                   )}
                   <span className={s.pointText}>{x.text}</span>
                   {x.state !== undefined && (
-                    <span className={s.state} data-tone={x.state.tone}>
-                      {x.state.word}</span>
+                    <StatusChip tone={KIT[x.state.tone]} quiet>
+                      {x.state.word}</StatusChip>
                   )}
                   {x.meta !== undefined && (
                     <span className={s.pointMeta}>{x.meta}</span>
@@ -71,7 +76,7 @@ export function Summary(p: { columns: Column[]; label: string }) {
               );
             })}
           </ul>
-        </section>
+        </Card>
       ))}
     </div>
   );

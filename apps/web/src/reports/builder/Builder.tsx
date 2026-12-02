@@ -188,7 +188,8 @@ function Inner(p: {
           </>)} />
       <Labelled label={w("controls")}>
       <div className={s.grid}>
-        <Card as="section" labelledBy="rb-source" className={s.span4}>
+        <Card as="section" labelledBy="rb-source" className={s.span4}
+          container>
         <div className={s.group} role="group" aria-label={w("source")}
           aria-labelledby="rb-source">
           <SectionHeader id="rb-source" level={2} title={w("source")} />
@@ -203,7 +204,8 @@ function Inner(p: {
             label)}>{w("howSource")}</ExplainLink>
         </div>
         </Card>
-        <Card as="section" labelledBy="rb-columns" className={s.span4}>
+        <Card as="section" labelledBy="rb-columns" className={s.span4}
+          container>
         <div className={s.group} role="group" aria-labelledby="rb-columns">
           <SectionHeader id="rb-columns" level={2} title={w("columns")} />
           <ul className={s.list}>
@@ -240,7 +242,7 @@ function Inner(p: {
           </ul>
         </div>
         </Card>
-        <Card as="section" labelledBy="rb-filters"
+        <Card as="section" labelledBy="rb-filters" container
           className={`${s.span12} ${s.after1}`}>
         <div className={s.group} role="group" aria-labelledby="rb-filters">
           <SectionHeader id="rb-filters" level={2} title={w("filters")} />
@@ -289,7 +291,7 @@ function Inner(p: {
             {w("filterAdd")}</button>
         </div>
         </Card>
-        <Card className={s.span4}>
+        <Card className={s.span4} container>
         <div className={s.group}>
           <label className={s.row}>
             <span>{w("group")}</span>
@@ -345,7 +347,8 @@ function Inner(p: {
         </Card>
       </div>
       </Labelled>
-      <Labelled label={w("result")}><Card as="section" labelledBy="rb-result">
+      <Labelled label={w("result")}>
+        <Card as="section" labelledBy="rb-result" container>
         <SectionHeader id="rb-result" level={2} title={w("result")} />
         {hide && (
           <p className={s.note}>

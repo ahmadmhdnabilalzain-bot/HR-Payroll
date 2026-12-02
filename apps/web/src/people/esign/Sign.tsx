@@ -13,6 +13,12 @@ import { undoable } from "../../demo/esign-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo, type Role } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import {
+  Card,
+  SectionHeader,
+  StatusChip,
+  type KitTone,
+} from "../../ui/kit";
 import { reducedMotion } from "../../demo/motion";
 import { useHeightTween } from "../../ui/heightTween";
 import {
@@ -73,8 +79,16 @@ export function useSigner(linkKey?: string): Signer {
     title: person?.role.en ?? "", role: state.role };
 }
 
+/** The tone of each paper status: the word always says it. */
+const WORD_TONE: Record<EsignRow["progress"]["word"], KitTone> = {
+  "Awaiting signature": "attention",
+  Signed: "positive",
+  Declined: "critical",
+};
+
+/** A paper's status as a kit chip: icon and word, never colour alone. */
 export function Word(p: { word: EsignRow["progress"]["word"] }) {
-  return <span className={s.word} data-word={p.word}>{p.word}</span>;
+  return <StatusChip tone={WORD_TONE[p.word]}>{p.word}</StatusChip>;
 }
 
 /** The signed stamp: the shared SignStamp (signer, role, date and
@@ -153,7 +167,7 @@ export function SignBlock(p: { docId: string; as?: Signer;
   const row = rows.find((r) => r.doc.id === p.docId);
   // A new stamp (or the row card opening into the block) eases the
   // card's height, once the sheet has gone (audit 2, item 6).
-  const card = useRef<HTMLElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   useHeightTween(card, row?.progress.lines.filter((l) => l.mark !== null)
     .length);
   if (row === undefined) return null;
@@ -171,65 +185,73 @@ export function SignBlock(p: { docId: string; as?: Signer;
   if (p.compact === true && row.progress.lines.every((l) =>
     l.mark === null)) {
     return (
-      <section className={s.rowCard} ref={card}
-        aria-label={`E-signature: ${row.doc.title}`}>
-        <span className={s.rowText}>
-          <h3 className={s.rowTitle}>{row.doc.title}</h3>
-          <span className={s.muted}>
-            {row.progress.next?.personId === who.by ? E.youSign
-              : E.turnOf(row.progress.next?.name ?? "")}</span>
-          <Word word={row.progress.word} />
-        </span>
-        {mayTap && (
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            aria-label={`${E.sign}: ${row.doc.title}`}
-            onClick={() => setOpen(true)}>{E.signShort}</button>)}
+      <div ref={card}>
+        <Card as="section" pad="md" container
+          ariaLabel={`E-signature: ${row.doc.title}`}>
+          <span className={s.rowCard}>
+            <span className={s.rowText}>
+              <h3 className={s.rowTitle}>{row.doc.title}</h3>
+              <span className={s.muted}>
+                {row.progress.next?.personId === who.by ? E.youSign
+                  : E.turnOf(row.progress.next?.name ?? "")}</span>
+              <Word word={row.progress.word} />
+            </span>
+            {mayTap && (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                aria-label={`${E.sign}: ${row.doc.title}`}
+                onClick={() => setOpen(true)}>{E.signShort}</button>)}
+          </span>
+        </Card>
         {sheet.mounted && <SignSheet open={open} row={row} who={who}
           fingerprint={fp} onClose={() => setOpen(false)} />}
-      </section>
+      </div>
     );
   }
   return (
-    <section className={s.block} ref={card}
-      aria-label={`E-signature: ${row.doc.title}`}>
-      <div className={s.blockHead}>
-        {p.heading !== false && (p.level === 2
-          ? <h2 className={s.blockTitle}>{row.doc.title}</h2>
-          : <h3 className={s.blockTitle}>{row.doc.title}</h3>)}
-        <Word word={row.progress.word} />
-      </div>
-      <Signers row={row} fingerprint={fp} styleOf={styleOf} />
-      {reminded !== null && (
-        <p className={s.note}>{E.reminded(`${data.esign.date(
-          reminded.on).display}, ${reminded.time}`)}</p>)}
-      <div className={s.row}>
-        {row.progress.word === "Awaiting signature" && (office ||
-          row.progress.next?.personId === who.by) && (
-          <button type="button" className={`${b.btn} ${b.secondary} ${
-            s.tall}`} aria-label={`${E.sign}: ${row.doc.title}`}
-            onClick={() => setOpen(true)}>{E.sign}</button>)}
-        {mine !== null && (
-          <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-            onClick={() => undo(row, mine, who)}>{E.undo}</button>)}
-        {row.progress.signed > 0 && (
-          <DownloadDoc doc={() => esignPdf(row, fp)} menu={false}
-            label={row.progress.word === "Signed"
-              ? tr("swPeopleRest.esDownloadSigned")
-              : tr("swPeopleRest.esDownloadPdf")} />)}
-        {row.progress.word === "Awaiting signature" &&
-          row.progress.next?.personId !== who.by &&
-          (state.role === "hr" || state.role === "gm") && (
-          <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-            onClick={() => {
-              dispatch({ type: "esign", entry: { kind: "remind",
-                target: row.doc.id, by: who.by, name: who.name,
-                title: who.title, role: who.role, on: data.esign.asOf } });
-              toast.show(E.remindToast(row.progress.next?.name ?? ""));
-            }}>{E.remind}</button>)}
-      </div>
+    <div ref={card}>
+      <Card as="section" pad="md" container
+        ariaLabel={`E-signature: ${row.doc.title}`}>
+        {p.heading !== false ? (
+          <SectionHeader level={p.level === 2 ? 2 : 3} title={row.doc.title}
+            sub={<Word word={row.progress.word} />} />
+        ) : (
+          <div className={s.blockHead}>
+            <Word word={row.progress.word} />
+          </div>
+        )}
+        <Signers row={row} fingerprint={fp} styleOf={styleOf} />
+        {reminded !== null && (
+          <p className={s.note}>{E.reminded(`${data.esign.date(
+            reminded.on).display}, ${reminded.time}`)}</p>)}
+        <div className={s.row}>
+          {row.progress.word === "Awaiting signature" && (office ||
+            row.progress.next?.personId === who.by) && (
+            <button type="button" className={`${b.btn} ${b.secondary} ${
+              s.tall}`} aria-label={`${E.sign}: ${row.doc.title}`}
+              onClick={() => setOpen(true)}>{E.sign}</button>)}
+          {mine !== null && (
+            <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
+              onClick={() => undo(row, mine, who)}>{E.undo}</button>)}
+          {row.progress.signed > 0 && (
+            <DownloadDoc doc={() => esignPdf(row, fp)} menu={false}
+              label={row.progress.word === "Signed"
+                ? tr("swPeopleRest.esDownloadSigned")
+                : tr("swPeopleRest.esDownloadPdf")} />)}
+          {row.progress.word === "Awaiting signature" &&
+            row.progress.next?.personId !== who.by &&
+            (state.role === "hr" || state.role === "gm") && (
+            <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
+              onClick={() => {
+                dispatch({ type: "esign", entry: { kind: "remind",
+                  target: row.doc.id, by: who.by, name: who.name,
+                  title: who.title, role: who.role, on: data.esign.asOf } });
+                toast.show(E.remindToast(row.progress.next?.name ?? ""));
+              }}>{E.remind}</button>)}
+        </div>
+      </Card>
       {sheet.mounted && <SignSheet open={open} row={row} who={who}
         fingerprint={fp} onClose={() => setOpen(false)} />}
-    </section>
+    </div>
   );
 }
 
