@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayMonth } from "../pay/derive";
 import { world } from "../payables/world";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { mayPrepare, useRecon, useWho } from "./model";
@@ -113,13 +114,14 @@ export function PayablesLink(p: { period: ReconPeriod }) {
     [state.payables]);
   if (r.loaded === null || batches.length === 0) return null;
   return (
-    <section className={s.stack} aria-label={say("pl.title")}>
-      <h2 className={s.h2}>{say("pl.title")}</h2>
+    <Card container as="section" pad="md" ariaLabel={say("pl.title")}
+      className={s.stack}>
+      <SectionHeader level={2} title={say("pl.title")} />
       <p className={s.note}>{say("pl.lede")}</p>
       {r.locked && <p className={s.note}>{say("pl.locked")}</p>}
       <ul className={s.list}>
         {batches.map((x) => <Row key={x.id} batch={x} period={p.period} />)}
       </ul>
-    </section>
+    </Card>
   );
 }

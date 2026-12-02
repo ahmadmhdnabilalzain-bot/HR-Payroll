@@ -4,7 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Status } from "../ui/Status";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import {
   mayPrepare,
   maySign,
@@ -18,9 +18,9 @@ import { useDemo } from "../demo/state";
 import { whoIs } from "../pay/derive";
 import { PayrollBank } from "../tenant/say";
 
-const TONE: Record<ReconStatus, "neutral" | "done" | "check" | "bad"> = {
-  waiting: "neutral", open: "check", ready: "check", sent: "check",
-  signed: "done" };
+const TONE: Record<ReconStatus, KitTone> = {
+  waiting: "neutral", open: "attention", ready: "attention",
+  sent: "attention", signed: "positive" };
 
 /**
  * The summary card: opening balance, what the payroll expected, what
@@ -41,10 +41,11 @@ export function Summary(p: { period: ReconPeriod }) {
   const signedBy = r.signed === null ? "" : `${whoIs(data, r.signed.by)}, ` +
     formatDate(r.signed.on, lang);
   return (
-    <section className={s.card} aria-label={tr("swRecon.sumLabel")}>
+    <Card container as="section" pad="md" ariaLabel={tr("swRecon.sumLabel")}>
       <div className={s.cardHead}>
-        <h2 className={s.h2}>{r.label}</h2>
-        <Status tone={TONE[r.status]}>{statusWord(r.status, open)}</Status>
+        <SectionHeader level={2} title={r.label} />
+        <StatusChip tone={TONE[r.status]}>
+          {statusWord(r.status, open)}</StatusChip>
       </div>
       {!loaded ? (
         <p className={s.note}>{tr("swRecon.sumNotLoaded",
@@ -132,6 +133,6 @@ export function Summary(p: { period: ReconPeriod }) {
           </div>
         </>
       )}
-    </section>
+    </Card>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { ReconException, ReconPeriod, ResolutionKind }
   from "../demo/data/recon-types";
 import { hrefOf } from "../demo/route";
@@ -9,9 +10,11 @@ import { IssuedNote, useFileIssued } from "../payrun/flow/IssuedNote";
 import { RowIban } from "../payrun/RowIban";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { useMaskText } from "../ui/mask";
+import { maskNode, useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
-import { KeyValues, RecordTabs } from "../ui/templates";
+import { PageHead } from "../ui/templates";
+import { PersonMeta } from "../ui/GradeChip";
+import { Avatar, Card, SectionHeader, StatTile } from "../ui/kit";
 import { dayMonth, whoIs } from "../pay/derive";
 import { NotFound } from "../pay/parts";
 import {
@@ -153,10 +156,10 @@ function Draft(p: { e: ReconException; period: ReconPeriod }) {
   const sent = p.e.resolution?.kind === "raised"
     ? p.e.resolution.message : undefined;
   return (
-    <section className={s.stack}
-      aria-label={t("swRecon.excMessageTo", { bank: payrollBank() })}>
-      <h2 className={s.h2}>
-        {t("swRecon.excMessageTo", { bank: payrollBank() })}</h2>
+    <Card container as="section" pad="md" className={s.stack}
+      ariaLabel={t("swRecon.excMessageTo", { bank: payrollBank() })}>
+      <SectionHeader level={2}
+        title={t("swRecon.excMessageTo", { bank: payrollBank() })} />
       {may ? (
         <>
           <label className="visually-hidden" htmlFor="bank-msg">
@@ -180,7 +183,7 @@ function Draft(p: { e: ReconException; period: ReconPeriod }) {
         </>
       ) : <p className={s.note}>{mask(sent ?? p.e.draft)}</p>}
       <p className={s.note}>{t("swRecon.excSentInside")}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -200,8 +203,9 @@ function MatchByHand(p: { e: ReconException; period: ReconPeriod }) {
     return null;
   }
   return (
-    <section className={s.stack} aria-label={t("swRecon.excMatchHand")}>
-      <h2 className={s.h2}>{t("swRecon.excMatchTitle")}</h2>
+    <Card container as="section" pad="md" className={s.stack}
+      ariaLabel={t("swRecon.excMatchHand")}>
+      <SectionHeader level={2} title={t("swRecon.excMatchTitle")} />
       <label htmlFor="match-pick" className={s.note}>
         {t("swRecon.excMatchPick")}</label>
       <select id="match-pick" className={s.pick} value={pick}
@@ -219,7 +223,7 @@ function MatchByHand(p: { e: ReconException; period: ReconPeriod }) {
               type: "recon-unmatch", period: p.period, lineId }));
           }}>{t("swRecon.excMatch")}</button>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -250,41 +254,44 @@ export function ExceptionPage(p: { period: ReconPeriod; id: string }) {
           data.recon.resolutionWord[done.kind],
         who: whoIs(data, done.by) }) }]),
   ];
+  const person = item?.employeeId == null ? undefined
+    : { id: item.employeeId, name: item.name };
   return (
-    <RecordTabs title={e.title} lede={mask(e.why)} back={back}
-      avatar={item?.employeeId == null ? undefined
-        : { id: item.employeeId, name: item.name }}
-      status={done === null ? { word: t("swRecon.excOpen"), tone: "warn" }
-        : { word: data.recon.resolutionWord[done.kind], tone: "done" }}
-      stats={[{ label: t("swRecon.excDifference"),
-        value: <Money value={e.difference}
-        size="lg" signed /> },
-      { label: t("swRecon.excKind"), value: data.recon.classWord[e.klass] }]}
-      next={done === null ? mask(e.proposal.reason)
-        : t("swRecon.excSettledNext")}
-      actions={<Actions e={e} period={p.period} />}
-      history={history}
-      tabs={[{ id: "details", label: t("swRecon.excDetails"), render: () => (
+    <div className={s.page}>
+      <PageHead title={e.title} lede={mask(e.why)} back={back}
+        face={person === undefined ? undefined
+          : <Avatar id={person.id} name={person.name} size={40} />}
+        meta={person === undefined ? undefined
+          : <PersonMeta id={person.id} name={person.name} />}
+        state={done === null ? { word: t("swRecon.excOpen"),
+          tone: "warning" }
+          : { word: data.recon.resolutionWord[done.kind],
+            tone: "success" }} />
+      <div className={s.split}>
         <div className={s.stack}>
-          <KeyValues items={[
-            { label: t("swRecon.excWhatItIs"),
-              value: data.recon.classWord[e.klass] },
-            { label: t("swRecon.excSince"), value: dayMonth(e.since, lang) },
-            { label: t("swRecon.excSuggested"), value: e.proposal.label },
-            ...(line === undefined ? [] : [
-              { label: t("swRecon.excBankLine"), value: `${line.narrative}, ` +
-                `${dayMonth(line.date, lang)}` },
-              { label: t("swRecon.excBankRef"), value: line.reference },
-              ...(line.iban === null ? [] : [{ label: t("swRecon.excAccount"),
-                value: data.recon.maskIban(line.iban) }]),
-            ]),
-            ...(item === undefined ? [] : [
-              { label: t("swRecon.excPayroll"),
-                value: `${item.name}, ${item.source}` },
-              { label: t("swRecon.excExpected"),
-                value: <Money value={item.amount} /> },
-            ]),
-          ]} />
+          <Card informational as="section" pad="md" className={s.stack}
+            ariaLabel={e.title}>
+            <Facts items={[
+              { label: t("swRecon.excWhatItIs"),
+                value: data.recon.classWord[e.klass] },
+              { label: t("swRecon.excSince"), value: dayMonth(e.since, lang) },
+              { label: t("swRecon.excSuggested"), value: e.proposal.label },
+              ...(line === undefined ? [] : [
+                { label: t("swRecon.excBankLine"),
+                  value: `${line.narrative}, ` +
+                  `${dayMonth(line.date, lang)}` },
+                { label: t("swRecon.excBankRef"), value: line.reference },
+                ...(line.iban === null ? [] : [{ label: t("swRecon.excAccount"),
+                  value: data.recon.maskIban(line.iban) }]),
+              ]),
+              ...(item === undefined ? [] : [
+                { label: t("swRecon.excPayroll"),
+                  value: `${item.name}, ${item.source}` },
+                { label: t("swRecon.excExpected"),
+                  value: <Money value={item.amount} /> },
+              ]),
+            ]} />
+          </Card>
           <MatchByHand e={e} period={p.period} />
           <Draft key={e.id + String(done === null)} e={e}
             period={p.period} />
@@ -292,6 +299,46 @@ export function ExceptionPage(p: { period: ReconPeriod; id: string }) {
             <a href={hrefOf("pay-run", "fix")}>
               {t("swRecon.excReissueLink")}</a>.</p>
         </div>
-      ) }]} />
+        <aside className={s.stack} aria-label={t("tpl.summary")}>
+          <StatTile flat label={t("swRecon.excDifference")}
+            value={<Money value={e.difference} size="lg" signed />} />
+          <StatTile flat label={t("swRecon.excKind")}
+            value={data.recon.classWord[e.klass]} />
+          <Card as="section" pad="md" container
+            ariaLabel={t("tpl.next")}>
+            {done === null ? <p className={s.note}>{mask(e.proposal.reason)}
+              </p> : <p className={s.note}>{t("swRecon.excSettledNext")}</p>}
+            <div className={s.acts}><Actions e={e} period={p.period} /></div>
+          </Card>
+          <Card informational as="section" pad="md"
+              ariaLabel={t("tpl.history")}>
+            <SectionHeader level={2} title={t("tpl.history")} />
+            <ol className={s.hist}>
+              {history.map((x, i) => (
+                <li key={i}>
+                  <span>{x.what}</span>
+                  <small>{x.when}</small>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+/** Label and value rows of the record's facts, masked while hidden. */
+function Facts(p: { items: { label: string; value: ReactNode }[] }) {
+  const mask = useMaskText();
+  return (
+    <dl className={s.facts}>
+      {p.items.map((x) => (
+        <div key={x.label}>
+          <dt>{x.label}</dt>
+          <dd>{maskNode(mask, x.value)}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
