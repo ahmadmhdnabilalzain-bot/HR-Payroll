@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Avatar } from "../ui/kit";
 import { MAX_INVITEES } from "./model";
 import type { Say } from "./words";
 import s from "./meetings.module.css";
@@ -29,6 +30,7 @@ export function PeoplePicker(p: { say: Say; options: Option[];
           <li key={id}><button type="button" className={s.chip}
             aria-label={say("form.remove", { name: name(id) })}
             onClick={() => p.onChange(chosen.filter((x) => x !== id))}>
+            <Avatar id={id} name={name(id)} size={24} />
             {name(id)} <span aria-hidden="true">x</span></button></li>))}
       </ul>
       <p className={s.muted} aria-live="polite">{say("form.count",
@@ -40,10 +42,11 @@ export function PeoplePicker(p: { say: Say; options: Option[];
         : (
           <ul className={s.pickList}>
             {hits.map((o) => (
-              <li key={o.id}><button type="button" className={s.pickBtn}
+              <li key={o.id}><button type="button" className={s.pickRow}
                 disabled={full} aria-label={say("form.add",
                   { name: o.name })}
                 onClick={() => p.onChange([...chosen, o.id])}>
+                <Avatar id={o.id} name={o.name} size={32} />
                 + {o.name}</button></li>))}
           </ul>)}
     </div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Attendees } from "./Attendees";
 import { icsOf } from "./ics";
@@ -33,18 +34,22 @@ function Cancel(p: { o: Page; m: Meeting }) {
       onClick={() => setSure(true)}>{o.say("page.cancel")}</button>;
   }
   return (
-    <div className={s.note} role="alert">
-      <p>{o.say("page.cancelSure")}</p>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => {
-            o.act({ type: "meeting-cancel", id: m.id, by: o.me,
-              on: o.stamp() });
-            toast.show(o.say("page.cancelDone"));
-          }}>{o.say("page.cancelYes")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setSure(false)}>{o.say("page.cancelNo")}</button>
-      </div>
+    <div role="alert">
+      <Card variant="tinted" tone="attention" container pad="md">
+        <div className={s.body}>
+          <p className={s.plain}>{o.say("page.cancelSure")}</p>
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => {
+                o.act({ type: "meeting-cancel", id: m.id, by: o.me,
+                  on: o.stamp() });
+                toast.show(o.say("page.cancelDone"));
+              }}>{o.say("page.cancelYes")}</button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setSure(false)}>{o.say("page.cancelNo")}</button>
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -64,11 +69,21 @@ export function MeetingPage(p: { id: string }) {
   return (
     <Wrap title={m.title}>
       <p><a href={hrefOf("meetings")}>{say("page.back")}</a></p>
-      {m.cancelled !== null && <p className={s.note}>{say("page.cancelledBy",
-        { name: o.name(m.cancelled.by), date: o.day(m.cancelled.on) })}</p>}
-      <p>{say("core.when", { date: o.day(m.date), from: hhmm(m.time),
-        to })}{" "}({say(`core.repeat.${m.repeat}`)})</p>
-      <p>{say("page.organiser", { name: o.name(m.organiserId) })}</p>
+      {m.cancelled !== null && (
+        <Card variant="tinted" tone="critical" informational pad="md">
+          <p className={s.plain}>{say("page.cancelledBy",
+            { name: o.name(m.cancelled.by), date: o.day(m.cancelled.on) })}
+          </p>
+        </Card>)}
+      <Card informational pad="md">
+        <div className={s.body}>
+          <p className={s.plain}>{say("core.when", { date: o.day(m.date),
+            from: hhmm(m.time), to })}{" "}({say(`core.repeat.${m.repeat}`)})
+          </p>
+          <p className={s.plain}>{say("page.organiser",
+            { name: o.name(m.organiserId) })}</p>
+        </div>
+      </Card>
       <Part id="mt-link" title={say("core.link")}>
         {link === "" ? <p className={s.muted}>{say("core.noLink")}</p> : (
           <a className={s.link} href={link} target="_blank"

@@ -99,11 +99,11 @@ export function MinutesPart(p: { o: Page; m: Meeting }) {
         <>
           <p className={s.muted}>{say("minutes.by", { name: o.name(x.by),
             date: o.day(x.on) })}</p>
-          <h3 className={s.h2}>{say("minutes.summary")}</h3>
+          <h3 className={s.sub}>{say("minutes.summary")}</h3>
           <Lines items={x.summary} say={say} />
-          <h3 className={s.h2}>{say("minutes.decisions")}</h3>
+          <h3 className={s.sub}>{say("minutes.decisions")}</h3>
           <Lines items={x.decisions} say={say} />
-          <h3 className={s.h2}>{say("minutes.open")}</h3>
+          <h3 className={s.sub}>{say("minutes.open")}</h3>
           <Lines items={x.open} say={say} />
           <ProposedTasks o={o} m={m} edit={edit} />
         </>)}
