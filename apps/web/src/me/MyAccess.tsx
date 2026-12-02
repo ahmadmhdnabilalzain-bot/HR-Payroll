@@ -4,10 +4,12 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { chainLine } from "../people/requests/chain";
 import b from "../ui/button.module.css";
 import { ApprovalForm, FilterList } from "../ui/templates";
-import { Stack, Status } from "../people/papers/Status";
+import { Stack } from "../people/papers/Status";
 import { accessRows } from "../people/requests/model";
 import { useRequests } from "../people/requests/useRequests";
 import { ACCESS_STATUS, VERB } from "../people/requests/words";
+import { StatusChip } from "../ui/kit";
+import { kitTone } from "./tone";
 
 /** E15: ask for access or a role change; your line manager, HR, then
  * IT sign it (demo/access-chain.ts), each step a named person. */
@@ -37,7 +39,8 @@ export function MyAccess() {
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
             const [key, tone] = ACCESS_STATUS[r.status];
             const word = t(key);
-            return <Stack main={<Status word={word} tone={tone} />}
+            return <Stack main={<StatusChip tone={kitTone(tone)}>
+              {word}</StatusChip>}
               sub={r.chain !== null ? chainLine(p, r.chain)
                 : r.step !== null
                   ? p.byLine(t(VERB[r.status] ?? key), r.step) : ""} />;

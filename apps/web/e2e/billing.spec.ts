@@ -20,10 +20,18 @@ async function signInAs(page: Page, who: string): Promise<void> {
   await expect(page.locator("main")).toBeVisible();
 }
 
-/** The figure of a tile without the explain button's hidden words. */
-const figure = async (page: Page, n: number): Promise<string> =>
-  (await page.getByTestId("tile").nth(n).locator("span").nth(1)
-    .innerText()).replace(/How this is worked out:[^\n]*/g, "").trim();
+/**
+ * The figure of a tile without the explain button's hidden words: the
+ * tile's text lines, less its label (the first) and the hidden
+ * "How this is worked out" line. Read from the text, not from a span
+ * position, so the icon chip beside the label does not move it.
+ */
+const figure = async (page: Page, n: number): Promise<string> => {
+  const text = await page.getByTestId("tile").nth(n).innerText();
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean)
+    .filter((l) => !l.startsWith("How this is worked out"));
+  return (lines[1] ?? "").trim();
+};
 
 test("HR sees the month, switches sign-off, opens the working",
   async ({ page }) => {

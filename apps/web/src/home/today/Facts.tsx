@@ -1,3 +1,4 @@
+import { Card } from "../../ui/kit/Card";
 import { IconChip } from "../../ui/kit/IconChip";
 import {
   Info, ListChecks, MessageCircleQuestion, Users, Wallet, FileText,
@@ -35,13 +36,15 @@ export interface Fact {
 export function Facts(p: { label: string; facts: readonly Fact[];
   foot?: ReactNode }) {
   return (
-    <div className={s.wrap} data-facts="">
-      <ul className={s.strip} aria-label={p.label}
-        data-n={p.facts.length}>
-        {p.facts.map((f) => <Tile key={f.id} f={f} />)}
-      </ul>
-      {p.foot !== undefined && <div className={s.foot}>{p.foot}</div>}
-    </div>
+    <Card container pad="none">
+      <div className={s.wrap} data-facts="">
+        <ul className={s.strip} aria-label={p.label}
+          data-n={p.facts.length}>
+          {p.facts.map((f) => <Tile key={f.id} f={f} />)}
+        </ul>
+        {p.foot !== undefined && <div className={s.foot}>{p.foot}</div>}
+      </div>
+    </Card>
   );
 }
 

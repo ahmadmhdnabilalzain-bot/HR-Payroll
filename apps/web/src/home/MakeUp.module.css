@@ -1,26 +1,13 @@
+/* A kit Card (pad md). The grid is on the card's own attribute, which
+ * beats the Card's block display. */
 .panel {
+  min-inline-size: 0;
+}
+
+.panel[data-variant] {
   display: grid;
   align-content: start;
   gap: var(--space-2);
-}
-
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-block-end: var(--space-3);
-  border-block-end: 1px solid var(--color-divider-strong);
-}
-
-.title {
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
-.note {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
 }
 
 .rows {
@@ -69,7 +56,7 @@
 }
 
 .sources {
-  min-block-size: 32px;
+  min-block-size: 44px;
   padding-inline: var(--space-2);
   border: 0;
   border-radius: var(--radius-control);
@@ -94,8 +81,3 @@
   background: var(--color-accent-soft);
 }
 
-@media (pointer: coarse) {
-  .sources {
-    min-block-size: 44px;
-  }
-}

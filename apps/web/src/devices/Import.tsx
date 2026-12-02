@@ -15,6 +15,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
 import { holders, keptKeys, mayAct } from "./model";
@@ -82,6 +83,7 @@ export function ImportPunches() {
         back={{ label: t("devices.title"), href: hrefOf("devices") }}
         meta={<p className={s.muted}>{t("devices.fictional")}</p>} />
       {!act ? <p className={s.muted}>{t("devices.readOnly")}</p> : (
+        <Card container pad="md">
         <div className={s.form}>
           <label className={s.field}>
             <span className={s.label}>{t("devices.format")}</span>
@@ -122,7 +124,8 @@ export function ImportPunches() {
           {note !== null && <p className={s.error} role="alert">{note}</p>}
           {checked !== null && (
             <Result c={checked} onImport={commit} />)}
-        </div>)}
+        </div>
+        </Card>)}
       <PageFoot />
     </section>
   );
@@ -132,7 +135,9 @@ function Result(p: { c: Checked; onImport(): void }) {
   const { t } = useLocale();
   const { r, d } = p.c;
   return (
-    <div className={s.block} data-testid="dev-check" role="status">
+    <div data-testid="dev-check" role="status">
+    <Card variant="flat" container pad="md">
+    <div className={s.block}>
       <p className={s.muted}>{t("devices.readAs",
         { format: formatName(r.adapterId) })}</p>
       <p>{t("devices.result", { ok: r.punches.length, bad: r.errors.length,
@@ -148,6 +153,8 @@ function Result(p: { c: Checked; onImport(): void }) {
           disabled={d.fresh.length === 0} onClick={p.onImport}>
           {t("devices.doImport", { n: d.fresh.length })}</button>
       </div>
+    </div>
+    </Card>
     </div>
   );
 }

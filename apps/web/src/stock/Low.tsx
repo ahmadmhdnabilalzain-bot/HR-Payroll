@@ -13,6 +13,7 @@ import type { StockAction } from "./state";
 import type { Stock } from "./useStock";
 import type { Say } from "./words";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader, StatTile, StatusChip } from "../ui/kit";
 import s from "./stock.module.css";
 
 const count = (n: number, say: Say) => ({ kind: "count" as const, n,
@@ -94,10 +95,12 @@ export function LowPage(p: { st: Stock }) {
       <Method say={say} />
       <p className={s.muted}>{say("low.intro")}</p>
       <p className={s.muted}>{say("reo.intro")}</p>
-      <p className={s.honest}>{say(port.present ? "reo.viaPurchase"
-        : "reo.noPurchase")}{port.present && <>{" "}
-        <a href="#/purchase/requisitions">{say("reo.purchaseLink")}</a>
-      </>}</p>
+      <Card variant="flat" container>
+        <p className={s.methodText}>{say(port.present ? "reo.viaPurchase"
+          : "reo.noPurchase")}{port.present && <>{" "}
+          <a href="#/purchase/requisitions">{say("reo.purchaseLink")}</a>
+        </>}</p>
+      </Card>
       {rows.length === 0 && <Empty compact title={say("low.none")} />}
       {rows.length > 0 && <div className={s.actions}>
         <DownloadPdf doc={doc} menu={false} label={say("reo.pdf")}
@@ -114,50 +117,52 @@ export function LowPage(p: { st: Stock }) {
             [say("reo.incoming"), r.incoming],
             [say("reo.requested"), r.requested]];
           return (
-            <LinkItem key={item.id} href={href} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={href}><strong>{item.code}</strong></a>
-                <span>{st.nameOf(item)}</span>
-                <span className={s.muted}>{say("low.line", {
-                  n: st.num(r.row.qty), level: st.num(item.reorder),
-                  unit })}</span>
-                <span className={s.muted}>{say("reo.level")}:{" "}
-                  {st.num(item.reorder)}, {say("reo.max")}: {max}</span>
-              </div>
-              <div className={s.rowSide}>
-                <Explainable explanation={suggestExplain(say, r,
-                  st.nameOf(item))}>
-                  <strong>{say("reo.suggest", { n: st.num(r.suggest),
-                    unit })}</strong></Explainable>
-              </div>
-              <dl className={s.reoFigs}>
-                {figs.map(([label, n]) => <div key={label}>
-                  <dt>{label}</dt><dd>{st.num(n)}</dd></div>)}
-              </dl>
-              <p className={s.muted}>{say(item.max > 0 ? "reo.ruleMax"
-                : "reo.ruleTwice", { max: st.num(item.max > 0 ? item.max
-                  : 2 * item.reorder) })}</p>
-              {st.canWork && <div className={s.rowActions}>
-                {covered ? <span className={s.flag}>{say("reo.raised")}
-                </span> : <button type="button"
-                  className={`${b.btn} ${b.primary}`}
-                  onClick={() => raise(r)}>{say(port.present
-                    ? "reo.raise.purchase" : "reo.raise.stock")}</button>}
-                <a className={`${b.btn} ${b.quiet}`} href={hrefOf("stock",
-                  "movements", "new", item.id, "in")}>
-                  {say("low.stockIn")}</a>
-              </div>}
-              {r.requested > 0 && <p className={s.muted}>
-                {say("reo.raisedNote", { n: st.num(r.requested), unit })}
-              </p>}
+            <LinkItem key={item.id} href={href}>
+              <Card container className={s.rowBlock}>
+                <div className={s.rowMain}>
+                  <a href={href}><strong>{item.code}</strong></a>
+                  <span>{st.nameOf(item)}</span>
+                  <span className={s.muted}>{say("low.line", {
+                    n: st.num(r.row.qty), level: st.num(item.reorder),
+                    unit })}</span>
+                  <span className={s.muted}>{say("reo.level")}:{" "}
+                    {st.num(item.reorder)}, {say("reo.max")}: {max}</span>
+                </div>
+                <div className={s.rowSide}>
+                  <Explainable explanation={suggestExplain(say, r,
+                    st.nameOf(item))}>
+                    <strong>{say("reo.suggest", { n: st.num(r.suggest),
+                      unit })}</strong></Explainable>
+                </div>
+                <div className={s.figGrid}>
+                  {figs.map(([label, n]) => <StatTile key={label} flat
+                    label={label} value={st.num(n)} />)}
+                </div>
+                <p className={s.muted}>{say(item.max > 0 ? "reo.ruleMax"
+                  : "reo.ruleTwice", { max: st.num(item.max > 0 ? item.max
+                    : 2 * item.reorder) })}</p>
+                {st.canWork && <div className={s.rowActions}>
+                  {covered ? <StatusChip tone="info">
+                    {say("reo.raised")}</StatusChip> : <button type="button"
+                    className={`${b.btn} ${b.primary}`}
+                    onClick={() => raise(r)}>{say(port.present
+                      ? "reo.raise.purchase" : "reo.raise.stock")}</button>}
+                  <a className={`${b.btn} ${b.quiet}`} href={hrefOf("stock",
+                    "movements", "new", item.id, "in")}>
+                    {say("low.stockIn")}</a>
+                </div>}
+                {r.requested > 0 && <p className={s.muted}>
+                  {say("reo.raisedNote", { n: st.num(r.requested), unit })}
+                </p>}
+              </Card>
             </LinkItem>);
         })}
       </ul>
-      <h2 className={s.h2}>{say("reo.reqs")}</h2>
+      <SectionHeader title={say("reo.reqs")} />
       {reqs.length === 0 && <Empty compact title={say("reo.reqNone")} />}
       <ul className={s.rows}>
         {reqs.map((q) => (
-          <li key={q.id} className={`${s.row} ${s.reoReq}`}>
+          <Card as="li" key={q.id} className={s.reoReq}>
             <div className={s.rowMain}>
               <strong>{say("reo.req.line", { id: q.id,
                 day: st.day(q.date), lines: q.lines.map((x) => say(
@@ -174,7 +179,7 @@ export function LowPage(p: { st: Stock }) {
                   on: st.today });
                 toast.show(say("reo.closed"));
               }}>{say("reo.close")}</button>}
-          </li>))}
+          </Card>))}
       </ul>
     </Page>
   );

@@ -34,13 +34,13 @@ export function TermsForm(p: { value: TermsDraft; disabled: boolean;
           <option value="economy">{w("economy")}</option>
           <option value="business">{w("business")}</option>
         </select></label>
-      <fieldset className={s.form}>
-        <legend>{w("covered")}</legend>
-        <label><input type="checkbox" checked={v.self}
+      <fieldset className={s.fieldset}>
+        <legend className={s.legend}>{w("covered")}</legend>
+        <label className={s.check}><input type="checkbox" checked={v.self}
           disabled={p.disabled}
           onChange={(e) => set({ self: e.target.checked })} />{" "}
         {w("self")}</label>
-        <label><input type="checkbox" checked={v.spouse}
+        <label className={s.check}><input type="checkbox" checked={v.spouse}
           disabled={p.disabled}
           onChange={(e) => set({ spouse: e.target.checked })} />{" "}
         {w("spouse")}</label>
@@ -53,7 +53,7 @@ export function TermsForm(p: { value: TermsDraft; disabled: boolean;
         <input id={id("forfeit")} type="text" inputMode="numeric"
           value={v.forfeit} disabled={p.disabled}
           onChange={(e) => set({ forfeit: e.target.value })} /></label>
-      <label><input type="checkbox" checked={v.cashInLieu}
+      <label className={s.check}><input type="checkbox" checked={v.cashInLieu}
         disabled={p.disabled}
         onChange={(e) => set({ cashInLieu: e.target.checked })} />{" "}
       {w("cash")}</label>

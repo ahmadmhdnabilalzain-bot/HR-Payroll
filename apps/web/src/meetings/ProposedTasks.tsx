@@ -2,9 +2,9 @@ import { useState } from "react";
 import { nextTaskId } from "../demo/tasks-state";
 import { TASKS_HREF } from "../tasks/model";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { isIsoDay, type Meeting, type ProposedTask } from "./model";
-import { Part } from "./pageParts";
 import s from "./page.module.css";
 import type { Page } from "./usePage";
 
@@ -48,7 +48,7 @@ function Row({ o, m, t, edit }: RowProps) {
     toast.show(say("ptask.toast.undone"));
   };
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.grid3}>
         <label className={s.field}>{say("ptask.name")}
           <input value={title} maxLength={120} disabled={!open}
@@ -67,7 +67,10 @@ function Row({ o, m, t, edit }: RowProps) {
       </div>
       <p className={s.muted}>{say("ptask.rule", { rule: t.rule })}</p>
       {t.state !== "proposed" && (
-        <p className={s.note}>{say(`ptask.state.${t.state}`)}</p>)}
+        <div>
+          <StatusChip tone={t.state === "accepted" ? "positive"
+            : "neutral"}>{say(`ptask.state.${t.state}`)}</StatusChip>
+        </div>)}
       <div className={s.actions}>
         {open && <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={!dirty || title.trim().length < 3}
@@ -87,7 +90,7 @@ function Row({ o, m, t, edit }: RowProps) {
           <a href={TASKS_HREF}>{say("ptask.open")}</a>)}
       </div>
       {open && why !== "" && <p className={s.muted}>{why}</p>}
-    </li>
+    </Card>
   );
 }
 
@@ -96,15 +99,19 @@ export function ProposedTasks(p: { o: Page; m: Meeting; edit: boolean }) {
   const tasks = p.m.minutes?.tasks ?? [];
   const { say } = p.o;
   return (
-    <Part id="mt-ptasks" title={say("ptask.title")}>
-      <p className={s.muted}>{say("ptask.lede")}</p>
-      {tasks.length === 0 ? <p className={s.muted}>{say("ptask.none")}</p>
-        : (
-          <ul className={s.cards}>
-            {tasks.map((t) => (
-              <Row key={`${t.id}-${t.title}-${t.ownerId ?? ""}-${t.due ??
-                ""}-${t.state}`} o={p.o} m={p.m} t={t} edit={p.edit} />))}
-          </ul>)}
-    </Part>
+    <Card as="section" variant="flat" pad="md" container
+      labelledBy="mt-ptasks">
+      <SectionHeader level={3} id="mt-ptasks" title={say("ptask.title")} />
+      <div className={s.body}>
+        <p className={s.muted}>{say("ptask.lede")}</p>
+        {tasks.length === 0 ? <p className={s.muted}>{say("ptask.none")}</p>
+          : (
+            <ul className={s.cards}>
+              {tasks.map((t) => (
+                <Row key={`${t.id}-${t.title}-${t.ownerId ?? ""}-${t.due ??
+                  ""}-${t.state}`} o={p.o} m={p.m} t={t} edit={p.edit} />))}
+            </ul>)}
+      </div>
+    </Card>
   );
 }

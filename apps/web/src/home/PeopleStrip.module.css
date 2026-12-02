@@ -14,31 +14,21 @@
 
 /* One column: the head, the picture right under it, the footnote
  * pinned to the bottom, so all four cards share their lines. */
+/* A kit Card (container: it holds the links, it is not one). Its
+ * surface and hairline come from Card; the flex column is set on the
+ * card's own attribute, which beats the Card's block display. */
 .card {
+  position: relative;
+  min-block-size: 136px;
+  min-inline-size: 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.card[data-variant] {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-block-size: 136px;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: background-color var(--dur-fast) ease;
-}
-
-.card {
-  position: relative;
-}
-
-@media (hover: hover) {
-  .card:hover {
-    background: var(--color-surface-secondary);
-  }
-}
-
-.card:active {
-  background: var(--color-surface-secondary);
 }
 
 /* The label's link covers the card; a figure's button sits above it. */

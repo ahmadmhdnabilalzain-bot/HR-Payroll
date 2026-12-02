@@ -6,7 +6,6 @@ import b from "../ui/button.module.css";
 import { FilterList, StatusPill } from "../ui/templates";
 import { useItActions } from "./actions";
 import { allAssets, type HeldAsset } from "./model";
-import { Card } from "../ui/kit";
 
 /**
  * `#/it/assets`: every asset record, with who holds it. Delivery makes
@@ -21,7 +20,6 @@ export function Assets() {
   const name = (id: string): string => data.people.person(id)?.name.en ??
     id;
   return (
-    <Card pad="none">
     <FilterList title={tr("swFleetIt.iaTitle")}
       lede={tr("swFleetIt.iaLede")}
       back={{ label: tr("swFleetIt.itBack"), href: hrefOf("it") }}
@@ -60,6 +58,5 @@ export function Assets() {
           {tr("swFleetIt.iaMark")}</button>
       )}
       empty={tr("swFleetIt.iaEmpty")} />
-    </Card>
   );
 }

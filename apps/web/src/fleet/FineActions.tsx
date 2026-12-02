@@ -5,12 +5,13 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { Sheet, StatusPill } from "../ui/templates";
+import { Sheet } from "../ui/templates";
+import { StatusChip } from "../ui/kit";
 import t from "../ui/templates/templates.module.css";
 import { useFleetActions, useWorld } from "./actions";
 import { FINE_TEXT, fineById, type FineView } from "./model";
-import { dayWord, momentWord, TONE } from "./words";
-import s from "../asks/asks.module.css";
+import { dayWord, KIT, momentWord, TONE } from "./words";
+import s from "./Fleet.module.css";
 
 const who = (id: string | null, name: (i: string) => string,
   tr: T): string => id === null ? tr("swFleetIt.fnNobody") : name(id);
@@ -89,8 +90,8 @@ export function FineActions(p: { id: string }) {
               seen: dayWord(f.acknowledgedOn) })}</dd>
         </div>
         <div className={s.factRow}><dt>{tr("swFleetIt.fnStatus")}</dt>
-          <dd><StatusPill tone={TONE[f.status]}>{FINE_TEXT[f.status]}
-          </StatusPill></dd></div>
+          <dd><StatusChip tone={KIT[TONE[f.status]]}>{FINE_TEXT[
+          f.status]}</StatusChip></dd></div>
       </dl>
       {f.payable !== null && f.payable.state !== "declined" && (
         <p>{f.payable.state === "waiting"

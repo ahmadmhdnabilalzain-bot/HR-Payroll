@@ -4,9 +4,11 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { StatusChip, type KitTone } from "../ui/kit";
 import type { Fils } from "./model";
 import type { Bud } from "./useBud";
 import type { Say, WordKey } from "./words";
+import b from "../ui/button.module.css";
 import s from "./budgets.module.css";
 import { PageHead, type Crumb } from "../ui/templates";
 
@@ -58,10 +60,10 @@ const TABS: [WordKey, string[]][] = [
 export function Tabs(p: { at: string; say: Say }) {
   return (
     <nav aria-label={p.say("tab.label")}>
-      <ul className={s.tabs}>
+      <ul className={`${b.seg} ${b.segWrap} ${s.tabs}`}>
         {TABS.map(([k, rest]) => (
           <li key={k}>
-            <a href={hrefOf("budgets", ...rest)}
+            <a className={b.segItem} href={hrefOf("budgets", ...rest)}
               aria-current={(rest[0] ?? "") === p.at ? "page" : undefined}>
               {p.say(k)}</a>
           </li>))}
@@ -70,8 +72,17 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** A budget's tone: the word says the state; the tone adds the colour. */
+const TONE: Record<string, KitTone> = { waiting: "attention",
+  "signed-off": "positive", booked: "positive", paid: "positive",
+  declined: "critical" };
+
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return (
+    <span className={s.status} data-state={p.state}>
+      <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.word}</StatusChip>
+    </span>
+  );
 }
 
 export const crumb = (bud: Bud, key: WordKey, rest: string[]): ReactNode => (

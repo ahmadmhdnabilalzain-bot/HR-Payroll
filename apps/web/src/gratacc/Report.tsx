@@ -15,7 +15,7 @@ import { peopleOf } from "./ledger";
 import { liabilityOf, whyNotRange } from "./model";
 import { PostingPanel } from "./Posting";
 import { useWords } from "./words";
-import s from "../otherpay/otherpay.module.css";
+import s from "./gratacc.module.css";
 
 const firstOf = (iso: string): string => `${iso.slice(0, 7)}-01`;
 
@@ -67,6 +67,7 @@ export function GratuityReport() {
       period={l === null ? say("page.lede") : say("csv.period",
         { from: day(from), to: day(to) })}
       meta={meta}
+      framed
       crumbs={[{ label: say("page.back"), href: hrefOf("reports") }]}
       {...(l === null ? {} : { figure: { label: say("sum.closing",
         { date: day(to) }), value: <Money value={fils(l.closing)}

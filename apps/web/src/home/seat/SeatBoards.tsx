@@ -6,6 +6,7 @@ import { canSee } from "../../demo/time-off";
 import { mayOpen } from "../../nav/registry";
 import { grantOf, seatOf, type GrantId } from "../../nav/seats";
 import { useReportsSource } from "../../reports/load";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Board } from "../board/Board";
 import { seatAreas, seatBoards } from "./model";
 import s from "./seat.module.css";
@@ -36,8 +37,9 @@ function Opens(p: { grant: GrantId }) {
   const g = grantOf(p.grant);
   const areas = seatAreas(data, state, p.grant);
   return (
-    <section className={s.opens} aria-label={`${g.label.en}: what it opens`}>
-      <h3 className={s.opensHead}>{t("swMisc.seatOpens")}</h3>
+    <Card as="section" container pad="md" className={s.opens}
+      ariaLabel={`${g.label.en}: what it opens`}>
+      <SectionHeader level={3} title={t("swMisc.seatOpens")} />
       <p className={s.meta}>{g.job}</p>
       {areas.length === 0 ? (
         <p className={s.meta}>{t("swMisc.seatNoPage")}</p>
@@ -53,7 +55,7 @@ function Opens(p: { grant: GrantId }) {
           (g.pay === "none" ? "No pay." : "Company totals, never one " +
             "person's salary.")}
       </p>
-    </section>
+    </Card>
   );
 }
 
@@ -85,7 +87,9 @@ export function SeatBoards() {
               tiles={b.tiles.map((t) => ({ ...t, href: open(t.href),
                 worstHref: open(t.worstHref) }))} />
           )}
-          {b.tiles.length === 0 && <h2 className={s.title}>{b.title}</h2>}
+          {b.tiles.length === 0 && (
+            <SectionHeader level={2} title={b.title} />
+          )}
           {(b.grant === "compliance_officer" ||
             b.grant === "auditor_readonly") && (
             <Suspense fallback={null}><AuditLine /></Suspense>

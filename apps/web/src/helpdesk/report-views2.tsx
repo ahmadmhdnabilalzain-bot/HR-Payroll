@@ -1,3 +1,4 @@
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { BarRow, Fig, Grid, minText, ofText, TicketLink,
   type Built } from "./report-bits";
 import { firstResponse, satisfaction, tenths, workload, type Filter,
@@ -71,31 +72,29 @@ export function buildSat(desk: Desk, f: Filter): Built {
     empty: r.asked.length === 0, tables: [dist, lows],
     body: (<>
       <p className={h.muted}>{rule[0]}</p>
-      <dl className={s.facts}>
-        <div className={s.fact}><dt>{say("rep.sat.answered")}</dt>
-          <dd className={s.factNum}><Fig desk={desk} text={asked} why={{
-            id: "rep-sat-answered", title: name, subject: asked,
-            ids: r.asked, rules: rule, result: { kind: "text",
-              text: asked } }} /></dd></div>
-        <div className={s.fact}><dt>{say("rep.sat.avg")}</dt>
-          <dd className={s.factNum}><Fig desk={desk} text={avg} why={{
-            id: "rep-sat-avg", title: name, subject: avg,
+      <div className={s.facts}>
+        <StatTile label={say("rep.sat.answered")} value={<Fig desk={desk}
+          text={asked} why={{ id: "rep-sat-answered", title: name,
+            subject: asked, ids: r.asked, rules: rule,
+            result: { kind: "text", text: asked } }} />} />
+        <StatTile label={say("rep.sat.avg")} value={<Fig desk={desk}
+          text={avg} why={{ id: "rep-sat-avg", title: name, subject: avg,
             ids: r.answered, rules: rule, result: { kind: "text",
-              text: avg } }} /></dd></div>
-      </dl>
+              text: avg } }} />} />
+      </div>
       <Grid title={dist.title} head={dist.columns}
         rows={r.dist.map((x, i) => [score(i + 1), <Fig key={i}
           desk={desk} why={{ id: `rep-sat-d${String(i + 1)}`, title: name,
             subject: score(i + 1), ids: x, rules: rule,
             result: cnt(desk, x.length) }} />])} />
-      <section aria-label={say("rep.sat.bars")} className={s.block}>
-        <h2 className={h.h2}>{say("rep.sat.bars")}</h2>
+      <Card as="section" ariaLabel={say("rep.sat.bars")} pad="md">
+        <SectionHeader level={2} title={say("rep.sat.bars")} />
         <ul className={s.bars}>{r.dist.map((x, i) => (
           <BarRow key={i} label={score(i + 1)} n={x.length} max={max}
             fig={x.length} />))}</ul>
-      </section>
-      <section aria-label={lows.title} className={s.block}>
-        <h2 className={h.h2}>{lows.title}</h2>
+      </Card>
+      <Card as="section" ariaLabel={lows.title} pad="md">
+        <SectionHeader level={2} title={lows.title} />
         {low.length === 0 ? <p className={h.empty}>{say("rep.sat.lowNone")}
         </p> : <ul className={h.list}>{low.map((t) => (
           <li key={t.id} className={h.item}>
@@ -104,7 +103,7 @@ export function buildSat(desk: Desk, f: Filter): Built {
                 : t.survey?.comment}</span>
               <span className={h.when}>{score(t.survey?.score ?? 0)}</span>
             </span><TicketLink desk={desk} id={t.id} /></li>))}</ul>}
-      </section>
+      </Card>
     </>) };
 }
 
@@ -139,12 +138,12 @@ export function buildWork(desk: Desk, f: Filter): Built {
           undefined), fig(`${String(i)}f`, who, head[3]!, r.firstIds,
           minText(desk, r.avgFirst))];
       })} />
-      <section aria-label={say("rep.work.bars")} className={s.block}>
-        <h2 className={h.h2}>{say("rep.work.bars")}</h2>
+      <Card as="section" ariaLabel={say("rep.work.bars")} pad="md">
+        <SectionHeader level={2} title={say("rep.work.bars")} />
         <ul className={s.bars}>{rows.map((r) => (
           <BarRow key={r.person} label={label(r.person)}
             n={r.open.length} max={max} fig={r.open.length} />))}</ul>
-      </section>
+      </Card>
     </>) };
 }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Empty } from "./bits";
 import type { Canned } from "./model";
@@ -24,7 +25,7 @@ function Editor(p: { desk: Desk; x: Canned; done: () => void }) {
     p.done();
   };
   return (
-    <div className={s.panel}>
+    <Card container variant="flat" pad="md">
       <div className={s.grid2}>
         <Text label={say("set.c.titleEn")} value={tEn} dir="ltr"
           onChange={setTEn} />
@@ -45,7 +46,7 @@ function Editor(p: { desk: Desk; x: Canned; done: () => void }) {
           {say("set.c.save")}</Btn>
         <Btn onClick={p.done}>{say("set.cancel")}</Btn>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -58,8 +59,9 @@ export function SetupCanned(p: { desk: Desk }) {
   const { say } = desk;
   const [edit, setEdit] = useState<Canned | null>(null);
   return (
-    <section className={c.section} id="canned" aria-labelledby="set-c">
-      <h2 className={s.h2} id="set-c">{say("set.c")}</h2>
+    <div className={c.section} id="canned">
+    <Card as="section" labelledBy="set-c" pad="md">
+      <SectionHeader level={2} id="set-c" title={say("set.c")} />
       <p className={s.muted}>{say("set.c.intro")}</p>
       {desk.w.canned.length === 0 ? <Empty text={say("set.c.none")} />
         : <ul className={s.list}>
@@ -89,6 +91,7 @@ export function SetupCanned(p: { desk: Desk }) {
         <Btn onClick={() => setEdit(BLANK)}>{say("set.c.add")}</Btn></div>
         : <Editor key={edit.id} desk={desk} x={edit}
           done={() => setEdit(null)} />}
-    </section>
+    </Card>
+    </div>
   );
 }

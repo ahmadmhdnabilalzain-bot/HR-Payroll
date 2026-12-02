@@ -1,6 +1,7 @@
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Drawer } from "../ui/Drawer";
+import { SectionHeader } from "../ui/kit";
 import { bandOf } from "./bradford";
 import { bradfordFor, bradfordSettings } from "./bradfordView";
 import { KIND_WORD } from "./rules";
@@ -39,7 +40,7 @@ export function BradfordExplain(p: { employeeId: string; name: string;
         { list: bands.join(", ") })}</p>
       <p className={s.quiet}>{t("absence.bfRule",
         { from: r.from, to: r.to })}</p>
-      <h3 className={s.title}>{t("absence.bfSpellsTitle")}</h3>
+      <SectionHeader level={3} title={t("absence.bfSpellsTitle")} />
       {r.spells.length === 0 ? <p className={s.quiet}>
         {t("absence.bfNoSpells")}</p> : (
         <ul className={s.list}>

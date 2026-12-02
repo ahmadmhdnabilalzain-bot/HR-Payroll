@@ -183,7 +183,8 @@ export function Roster(p: { where: Where; scope: Scope }) {
       </Card>
       {state.shifts.log.some((c) => c.branchId === branchId &&
         week.includes(c.date)) && (
-        <Card as="section" className={css.half} labelledBy="chg-h">
+        <Card as="section" className={css.half} labelledBy="chg-h"
+          informational>
           <SectionHeader level={2} id="chg-h" title={t("swShifts.roChgHead")} />
           <ul className={css.rows}>
             {state.shifts.log.filter((c) => c.branchId === branchId &&

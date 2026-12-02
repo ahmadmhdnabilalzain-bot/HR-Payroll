@@ -44,17 +44,17 @@
   }
 }
 
-/* The hero card: the figure, its action and the ready bar. */
+/* The hero card (a kit Card, pad lg): the figure, its action and the
+ * ready bar. The grid is on the card's own attribute, which beats the
+ * Card's block display. */
 .lead {
+  min-inline-size: 0;
+}
+
+.lead[data-variant] {
   display: grid;
   align-content: start;
   gap: var(--space-1);
-  min-inline-size: 0;
-  padding: var(--space-5) var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
 }
 
 .figure {
@@ -219,7 +219,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-block-size: 32px;
+  min-block-size: 44px;
   margin-inline-start: var(--space-3);
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);

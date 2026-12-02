@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { navigate } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
+import { StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { Consent, NeverCaptured } from "./Consent";
 import { DemoAgent } from "./DemoAgent";
@@ -18,7 +19,7 @@ function Mine() {
   return (
     <div className={s.page}>
       <PageHead title={t("wfh.myTitle")} lede={t("wfh.myLede")}
-        badge={<span className={s.label}>{t("wfh.demoLabel")}</span>} />
+        badge={<StatusChip tone="info">{t("wfh.demoLabel")}</StatusChip>} />
       <NeverCaptured />
       <Consent />
       <DemoAgent />

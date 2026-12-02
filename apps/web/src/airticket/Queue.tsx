@@ -5,8 +5,10 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { Card } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Guide, PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { atClaimsVisible, atMayAct } from "./logic";
 import { Guard, StateWord, useDay } from "./Parts";
 import type { AtClaim } from "./state";
@@ -35,7 +37,7 @@ export function Queue() {
   };
   return (
     <Guard title={w("queueTitle")}>
-      <div className={s.frame}>
+      <div className={tp.page}>
         <PageHead title={w("queueTitle")} lede={w("queueLede")} />
         <div className={s.tabs} role="group">
           {(["mine", "all"] as const).filter((k) => k === "all" ||
@@ -49,7 +51,8 @@ export function Queue() {
             steps={[w("nothingS1"), w("nothingS2"), w("nothingS3")]}
             way={{ label: w("nothingWay"), href: hrefOf("home") }} />)
           : <ul className={s.list}>{rows.map((c) => (
-            <li key={c.id} className={s.row}>
+            <Card as="li" key={c.id} pad="md" container
+              className={s.row}>
               <span className={s.cell}>
                 <a className={s.name}
                   href={hrefOf("airticket", "person", c.employeeId)}>
@@ -76,7 +79,7 @@ export function Queue() {
                     onClick={() => act("at-claim-decline", c)}>
                     {w("decline")}</button>
                 </span>)}
-            </li>))}</ul>}
+            </Card>))}</ul>}
       </div>
     </Guard>
   );

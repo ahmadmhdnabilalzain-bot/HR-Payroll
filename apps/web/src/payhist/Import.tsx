@@ -10,6 +10,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
 import { changeExplain } from "./explain";
 import { beforeOf, revisionFacts, sampleHistory } from "./facts";
 import { peopleWithHistory, type StoredRevision } from "./model";
@@ -75,24 +76,35 @@ function Result(p: { o: Hist; r: RevisionImport; onStore: () => void }) {
   const bad = new Set(r.problems.map((x) => x.line)).size;
   return (
     <>
-      <p role="status">{o.say("imp.read", { n: r.read,
+      <p role="status" className={s.muted}>{o.say("imp.read", { n: r.read,
         ok: r.rows.length, bad })}</p>
-      {r.problems.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.problems")}</h2>
-        <ul className={s.problems} role="alert">
-          {r.problems.map((x, i) =>
-            <li key={i}>{problemText(x, o.say)}</li>)}
-        </ul></>)}
-      {r.warnings.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.warnings")}</h2>
-        <ul className={s.problems}>
-          {r.warnings.map((w) => <li key={w.employeeId}>
-            {o.say(`w.${w.code}`, { name: o.name(w.employeeId) })}{" "}
-            <Amt n={w.last} /> / <Amt n={w.current} /></li>)}
-        </ul></>)}
-      {r.rows.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.preview")}</h2>
-        <HistoryTable o={o} rows={r.rows} /></>)}
+      {r.problems.length > 0 && (
+        <Card as="section" labelledBy="ph-problems" pad="md"
+          variant="tinted" tone="critical" informational>
+          <SectionHeader level={2} id="ph-problems"
+            title={o.say("imp.problems")} />
+          <ul className={s.problems} role="alert">
+            {r.problems.map((x, i) =>
+              <li key={i}>{problemText(x, o.say)}</li>)}
+          </ul>
+        </Card>)}
+      {r.warnings.length > 0 && (
+        <Card as="section" labelledBy="ph-warnings" pad="md"
+          variant="tinted" tone="attention" informational>
+          <SectionHeader level={2} id="ph-warnings"
+            title={o.say("imp.warnings")} />
+          <ul className={s.problems}>
+            {r.warnings.map((w) => <li key={w.employeeId}>
+              {o.say(`w.${w.code}`, { name: o.name(w.employeeId) })}{" "}
+              <Amt n={w.last} /> / <Amt n={w.current} /></li>)}
+          </ul>
+        </Card>)}
+      {r.rows.length > 0 && (
+        <Card as="section" labelledBy="ph-preview" pad="md" container>
+          <SectionHeader level={2} id="ph-preview"
+            title={o.say("imp.preview")} />
+          <HistoryTable o={o} rows={r.rows} />
+        </Card>)}
       {o.hr ? (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -114,7 +126,8 @@ function Files(p: { o: Hist }) {
   const people = peopleWithHistory(o.state.payHist);
   return (
     <>
-      <h2 className={s.h2}>{o.say("imp.imports")}</h2>
+      <Card as="section" labelledBy="ph-files" pad="md" container>
+      <SectionHeader level={2} id="ph-files" title={o.say("imp.imports")} />
       {files.length === 0 ? <p className={s.muted}>
         {o.say("imp.noImports")}</p> : (
         <ul className={s.rows}>
@@ -127,8 +140,8 @@ function Files(p: { o: Hist }) {
                   date: o.day(f.stored.on) })}</span>
               </span>
               <span className={s.rowSide}>
-                {f.undone !== null ? <span className={s.status}
-                  data-state="undone">{o.say("toast.undone")}</span>
+                {f.undone !== null ? <StatusChip tone="neutral">
+                  {o.say("toast.undone")}</StatusChip>
                   : o.hr && f.stored.by === o.me && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => {
@@ -139,12 +152,18 @@ function Files(p: { o: Hist }) {
               </span>
             </li>))}
         </ul>)}
-      {people.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("imp.people")}</h2>
-        <ul className={s.tabs}>
-          {people.map((id) => <li key={id}>
-            <a href={`#/payhist/person/${id}`}>{o.name(id)}</a></li>)}
-        </ul></>)}
+      {people.length > 0 && (
+        <>
+          <SectionHeader level={2} id="ph-people"
+            title={o.say("imp.people")} />
+          <ul className={`${s.tabs} ${s.gap}`}>
+            {people.map((id) => <li key={id}>
+              <a href={`#/payhist/person/${id}`}>
+                <Avatar id={id} name={o.name(id)} size={24} />
+                {o.name(id)}</a></li>)}
+          </ul>
+        </>)}
+      </Card>
     </>
   );
 }
@@ -175,9 +194,14 @@ export function ImportPage(p: { o: Hist }) {
   return (
     <div className={s.wrap}>
       <PageHead title={o.say("imp.title")} />
-      <p className={s.honest}>{o.say("imp.honest")}</p>
-      <p className={s.muted}>{o.say("imp.cols")}</p>
+      <Card pad="md" informational>
+        <div className={s.stack}>
+          <p className={s.honest}>{o.say("imp.honest")}</p>
+          <p className={s.muted}>{o.say("imp.cols")}</p>
+        </div>
+      </Card>
       {o.hidden ? <p className={s.note}>{o.say("imp.hidden")}</p> : (
+        <Card pad="md" container>
         <div className={s.form}>
           <label className={s.field}>{o.say("imp.text")}
             <textarea className={s.textarea} value={text} dir="ltr"
@@ -203,11 +227,12 @@ export function ImportPage(p: { o: Hist }) {
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => set("")}>{o.say("imp.clear")}</button>)}
           </div>
-        </div>)}
+        </div>
+        </Card>)}
       {res !== null && !o.hidden &&
         <Result o={o} r={res} onStore={save} />}
       <Files o={o} />
-      <p className={s.actions}>
+      <p className={`${s.actions} ${s.gap}`}>
         <a href="#/pay-run/more/prior">{o.say("imp.prior")}</a>
         <a href="#/payhist/banks">{o.say("bank.title")}</a>
       </p>

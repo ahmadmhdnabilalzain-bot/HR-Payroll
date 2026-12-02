@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { hrefOf } from "../demo/route";
 import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
@@ -67,12 +68,16 @@ export function Messages(p: ViewProps) {
     <div className={m.page} data-chat-pane={pane === null ? "closed"
       : "open"}>
       <div className={m.listPane} hidden={phone && pane !== null}>
-        <ConversationList active={active} />
+        <Card pad="sm" container className={m.listCard}>
+          <ConversationList active={active} />
+        </Card>
       </div>
-      <section className={m.pane} aria-label={t("swRecon.msgConversation")}
-        hidden={phone && pane === null}>
-        {pane ?? <Empty />}
-      </section>
+      <div className={m.paneSlot} hidden={phone && pane === null}>
+        <Card as="section" pad="none" container className={m.pane}
+          ariaLabel={t("swRecon.msgConversation")}>
+          {pane ?? <Empty />}
+        </Card>
+      </div>
     </div>
     </div>
   );
@@ -96,7 +101,7 @@ function Missing() {
     <div className={m.empty}>
       <p className={m.emptyTitle}>{t("swRecon.msgMissing")}</p>
       <p className={m.muted}>{t("swRecon.msgMissingLede")}</p>
-      <a className={m.linkBtn} href={hrefOf("messages")}>
+      <a className={buttonClass("primary")} href={hrefOf("messages")}>
         {t("swRecon.msgAll")}</a>
     </div>
   );

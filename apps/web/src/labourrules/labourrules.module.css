@@ -1,7 +1,7 @@
 .sub {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
   margin-block: var(--space-3);
 }
 
@@ -9,14 +9,35 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  color: inherit;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
+  text-decoration: none;
 }
 
 .subLink[aria-current="page"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+
+.subLink:focus-visible,
+.link:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+@media (hover: hover) {
+  .subLink:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+
+  .subLink[aria-current="page"]:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
 }
 
 .list {
@@ -27,29 +48,6 @@
   list-style: none;
 }
 
-.card {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  min-inline-size: 0;
-}
-
-.cardHead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.name {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
 .line {
   margin: 0;
   font-size: var(--text-sm);
@@ -58,14 +56,6 @@
 
 .muted {
   color: var(--color-text-muted);
-}
-
-.tag {
-  display: inline-block;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  font-size: var(--text-xs);
 }
 
 .actions {
@@ -81,25 +71,16 @@
   min-block-size: 44px;
 }
 
-.block {
+.entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stats {
   display: grid;
   gap: var(--space-3);
-  margin-block: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   min-inline-size: 0;
-}
-
-.kv {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1) var(--space-4);
-  margin: 0;
-  font-size: var(--text-sm);
-}
-
-.kv dd {
-  margin: 0;
-  text-align: end;
-  font-variant-numeric: tabular-nums;
 }
 
 .explain {
@@ -137,10 +118,4 @@
   margin: 0;
   padding-inline-start: var(--space-4);
   font-size: var(--text-sm);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
 }

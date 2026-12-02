@@ -33,6 +33,7 @@ export function ChartPage() {
         { label: say("c.normal") }, { label: say("c.class") },
         { label: say("c.payroll") }, { label: say("c.note") }]}
       rows={rows} note={say("c.lede")} csvName="chart-of-accounts.csv"
+      framed
       rowHref={(r) => {
         const a = list[r];
         return a === undefined ? undefined
@@ -82,6 +83,7 @@ export function AccountPage(p: { code: string }) {
         { label: say("col.side") }]}
       rows={rows} note={lines.length === 0 ? say("a.none") : a.note}
       csvName={`account-${a.code}.csv`}
+      framed
       rowHref={(r) => {
         const x = lines[r];
         return x === undefined ? undefined

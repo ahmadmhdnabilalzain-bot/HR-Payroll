@@ -4,7 +4,7 @@ import b from "../ui/button.module.css";
 import { buttonClass } from "../ui/Button";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { Amt, Page, Status, Tabs } from "./Bits";
+import { Amt, Block, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import { billTotal } from "./bills";
 import { fromReading } from "./fromReading";
@@ -51,8 +51,7 @@ export function BillList(p: { pay: Pay }) {
         : undefined}>
       <Tabs at="bills" say={say} />
       {work && (
-        <>
-          <h2 className={s.h2}>{say("bill.fromDocs")}</h2>
+        <Block title={say("bill.fromDocs")}>
           <p className={s.muted}>{say("bill.fromDocsNote")}</p>
           {ready.length === 0 && <Empty compact title={say("bill.noDocs")}
             action={<a className={buttonClass("secondary")}
@@ -86,8 +85,8 @@ export function BillList(p: { pay: Pay }) {
                 </li>);
             })}
           </ul>
-        </>)}
-      <h2 className={s.h2}>{say("bill.all")}</h2>
+        </Block>)}
+      <Block title={say("bill.all")}>
       <div className={s.actions} role="group" aria-label={say("bill.filter")}>
         {FILTERS.filter((f) => f === "all" || filter === f ||
           w.bills.some((x) => x.state === f)).map((f) => (
@@ -118,6 +117,7 @@ export function BillList(p: { pay: Pay }) {
             </div>
           </li>))}
       </ul>
+      </Block>
     </Page>
   );
 }

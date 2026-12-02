@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { shortDaysOf } from "./flags";
 import { shortItemId } from "./notes";
@@ -92,35 +93,40 @@ export function HoursBelow() {
   const rows = shortDaysOf(data, state).get(me) ?? [];
   if (rows.length === 0) return null;
   return (
-    <section className={s.panel} aria-labelledby="below-title"
-      data-testid="hours-below">
-      <h2 id="below-title" className={s.panelTitle}>
-        {t("flags.cardTitle")}</h2>
-      <p className={s.muted}>{t("flags.cardLede")}</p>
-      <ul className={s.list}>
-        {rows.map((r) => {
-          const note = state.shortNotes[shortKey(me, r.date)];
-          return (
-            <li key={r.date}>
-              <div className={s.row}>
-                <span className={s.name}>{r.date}</span>
-                <span>{t("flags.belowLine", { worked: hm(r.worked),
-                  standard: hm(r.standard) })}</span>
-                {note === undefined ? (
-                  <button type="button" className={`${b.btn} ${b.secondary}`}
-                    onClick={() => setOpen(r.date)}>
-                    {t("flags.writeToHr")}</button>
-                ) : (
-                  <a href={itemHref("shortfall", shortItemId(me, r.date))}>
-                    {t(note.decision === null ? "flags.waitingHr"
-                      : "flags.hrAnswered")}</a>)}
-              </div>
-              {open === r.date && (
-                <WriteForm employeeId={me} date={r.date}
-                  onDone={() => setOpen(null)} />)}
-            </li>);
-        })}
-      </ul>
-    </section>
+    <div data-testid="hours-below">
+      <Card as="section" labelledBy="below-title" pad="md">
+        <SectionHeader level={2} id="below-title"
+          title={t("flags.cardTitle")} />
+        <p className={s.muted}>{t("flags.cardLede")}</p>
+        <Card container pad="sm" variant="flat">
+          <ul className={s.list}>
+            {rows.map((r) => {
+              const note = state.shortNotes[shortKey(me, r.date)];
+              return (
+                <li key={r.date}>
+                  <div className={s.row}>
+                    <span className={s.name}>{r.date}</span>
+                    <span>{t("flags.belowLine", { worked: hm(r.worked),
+                      standard: hm(r.standard) })}</span>
+                    {note === undefined ? (
+                      <button type="button"
+                        className={`${b.btn} ${b.secondary}`}
+                        onClick={() => setOpen(r.date)}>
+                        {t("flags.writeToHr")}</button>
+                    ) : (
+                      <a href={itemHref("shortfall",
+                        shortItemId(me, r.date))}>
+                        {t(note.decision === null ? "flags.waitingHr"
+                          : "flags.hrAnswered")}</a>)}
+                  </div>
+                  {open === r.date && (
+                    <WriteForm employeeId={me} date={r.date}
+                      onDone={() => setOpen(null)} />)}
+                </li>);
+            })}
+          </ul>
+        </Card>
+      </Card>
+    </div>
   );
 }

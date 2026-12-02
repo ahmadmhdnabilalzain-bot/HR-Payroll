@@ -7,6 +7,7 @@ import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { mayEdit } from "./access";
@@ -72,90 +73,99 @@ export function PolicyPage() {
   const ver = inForce.version;
   return (
     <Page id="pt-h" title={w("policyTitle")} lede={w("lede")} links>
-      <div className={s.block} data-testid="pt-policy-now">
-        <h2 className={s.h2}>{w("policyIn", {
-          date: formatDate(today, lang) })}</h2>
-        <dl className={s.facts}>
-          {fact("ovMin", v.overtimeMinMinutes)}
-          {fact("ovRound", v.overtimeRoundMinutes)}
-          {fact("ovMode", w(v.overtimeRounding))}
-          {fact("cap", v.oneOffCap === null ? w("capNone")
-            : <Money value={parseAmountInput(v.oneOffCap)} size="sm" />)}
-          {fact("deduct", v.unjustifiedDeductionDays)}
-          {fact("accounts", w(v.accountsPolicy === "uae" ? "accUae"
-            : "accAny"))}
-          {fact("payAccount", pay.noAccountPolicy)}
-          {fact("cutoff", pay.cutoffDay === null ? w("cutoffNone")
-            : pay.cutoffDay)}
-        </dl>
-        <p className={s.muted}>{w("inPaySettings")}:{" "}
-          <a href={hrefOf("paypolicy")}>{w("openPaySettings")}</a></p>
-        <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setOpen(true)}>{w("explain")}</button></div>
+      <div data-testid="pt-policy-now">
+        <Card container pad="md">
+          <div className={s.stack}>
+            <SectionHeader level={2} title={w("policyIn", {
+              date: formatDate(today, lang) })} />
+            <dl className={s.facts}>
+              {fact("ovMin", v.overtimeMinMinutes)}
+              {fact("ovRound", v.overtimeRoundMinutes)}
+              {fact("ovMode", w(v.overtimeRounding))}
+              {fact("cap", v.oneOffCap === null ? w("capNone")
+                : <Money value={parseAmountInput(v.oneOffCap)} size="sm" />)}
+              {fact("deduct", v.unjustifiedDeductionDays)}
+              {fact("accounts", w(v.accountsPolicy === "uae" ? "accUae"
+                : "accAny"))}
+              {fact("payAccount", pay.noAccountPolicy)}
+              {fact("cutoff", pay.cutoffDay === null ? w("cutoffNone")
+                : pay.cutoffDay)}
+            </dl>
+            <p className={s.muted}>{w("inPaySettings")}:{" "}
+              <a href={hrefOf("paypolicy")}>{w("openPaySettings")}</a></p>
+            <div className={s.row}>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setOpen(true)}>{w("explain")}</button></div>
+          </div>
+        </Card>
       </div>
       {mayEdit(state) && (
-        <form className={s.block} aria-label={w("savePolicy")}
-          onSubmit={(e) => { e.preventDefault(); save(); }}>
-          {num("pt-min", "ovMin", "min")}
-          {num("pt-step", "ovRound", "step")}
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-mode">{w("ovMode")}
-            </label>
-            <select id="pt-mode" className={s.input} value={form.mode}
-              onChange={(e) => setForm({ ...form,
-                mode: e.target.value as PolicyEdit["overtimeRounding"] })}>
-              {(["down", "nearest", "up"] as const).map((m) => (
-                <option key={m} value={m}>{w(m)}</option>))}
-            </select>
-          </div>
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-cap">{w("capInput")}
-            </label>
-            <input id="pt-cap" className={s.input} inputMode="decimal"
-              value={hide ? MONEY_MASK : form.cap} readOnly={hide}
-              onChange={(e) => setForm({ ...form,
-                cap: e.target.value })} />
-          </div>
-          {num("pt-days", "deduct", "days")}
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-acc">{w("accounts")}
-            </label>
-            <select id="pt-acc" className={s.input} value={form.acc}
-              onChange={(e) => setForm({ ...form,
-                acc: e.target.value as PolicyEdit["accountsPolicy"] })}>
-              <option value="uae">{w("accUae")}</option>
-              <option value="any">{w("accAny")}</option>
-            </select>
-          </div>
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-from">
-              {w("effectiveOn")}</label>
-            <input id="pt-from" className={s.input} type="date"
-              value={form.from} onChange={(e) => setForm({ ...form,
-                from: e.target.value })} />
-          </div>
-          {errs.length > 0 && (
-            <ul className={s.history} role="alert">
-              {errs.map((e) => <li key={e}>{w(ERR[e])}</li>)}</ul>)}
-          <div className={s.row}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}>
-              {w("savePolicy")}</button></div>
-        </form>)}
-      <div className={s.block}>
-        <h2 className={s.h2}>{w("policyHistory")}</h2>
-        {state.ptPolicy.length === 0 ? (
-          <p className={s.muted}>{w("policyNoVersion")}</p>
-        ) : (
-          <ul className={s.list} data-testid="pt-policy-versions">
-            {state.ptPolicy.map((x) => (
-              <li key={x.version} className={s.line}>
-                {w("policyVersion", { n: x.version,
-                  date: formatDate(x.effectiveOn, lang),
-                  saved: formatDate(x.on, lang), name: who(x.by) })}
-              </li>))}
-          </ul>)}
-      </div>
+        <Card container pad="md">
+          <form className={s.stack} aria-label={w("savePolicy")}
+            onSubmit={(e) => { e.preventDefault(); save(); }}>
+            {num("pt-min", "ovMin", "min")}
+            {num("pt-step", "ovRound", "step")}
+            <div className={s.field}>
+              <label className={s.label} htmlFor="pt-mode">{w("ovMode")}
+              </label>
+              <select id="pt-mode" className={s.input} value={form.mode}
+                onChange={(e) => setForm({ ...form,
+                  mode: e.target.value as PolicyEdit["overtimeRounding"] })}>
+                {(["down", "nearest", "up"] as const).map((m) => (
+                  <option key={m} value={m}>{w(m)}</option>))}
+              </select>
+            </div>
+            <div className={s.field}>
+              <label className={s.label} htmlFor="pt-cap">{w("capInput")}
+              </label>
+              <input id="pt-cap" className={s.input} inputMode="decimal"
+                value={hide ? MONEY_MASK : form.cap} readOnly={hide}
+                onChange={(e) => setForm({ ...form,
+                  cap: e.target.value })} />
+            </div>
+            {num("pt-days", "deduct", "days")}
+            <div className={s.field}>
+              <label className={s.label} htmlFor="pt-acc">{w("accounts")}
+              </label>
+              <select id="pt-acc" className={s.input} value={form.acc}
+                onChange={(e) => setForm({ ...form,
+                  acc: e.target.value as PolicyEdit["accountsPolicy"] })}>
+                <option value="uae">{w("accUae")}</option>
+                <option value="any">{w("accAny")}</option>
+              </select>
+            </div>
+            <div className={s.field}>
+              <label className={s.label} htmlFor="pt-from">
+                {w("effectiveOn")}</label>
+              <input id="pt-from" className={s.input} type="date"
+                value={form.from} onChange={(e) => setForm({ ...form,
+                  from: e.target.value })} />
+            </div>
+            {errs.length > 0 && (
+              <ul className={`${s.history} ${s.alert}`} role="alert">
+                {errs.map((e) => <li key={e}>{w(ERR[e])}</li>)}</ul>)}
+            <div className={s.row}>
+              <button type="submit" className={`${b.btn} ${b.primary}`}>
+                {w("savePolicy")}</button></div>
+          </form>
+        </Card>
+      )}
+      <Card container pad="md">
+        <div className={s.stack}>
+          <SectionHeader level={2} title={w("policyHistory")} />
+          {state.ptPolicy.length === 0 ? (
+            <p className={s.muted}>{w("policyNoVersion")}</p>
+          ) : (
+            <ul className={s.list} data-testid="pt-policy-versions">
+              {state.ptPolicy.map((x) => (
+                <li key={x.version} className={s.item}>
+                  {w("policyVersion", { n: x.version,
+                    date: formatDate(x.effectiveOn, lang),
+                    saved: formatDate(x.on, lang), name: who(x.by) })}
+                </li>))}
+            </ul>)}
+        </div>
+      </Card>
       <Drawer open={open} onClose={() => setOpen(false)}
         title={w("policyExplainTitle")}>
         <p>{ver === null ? w("policyExplainBase")

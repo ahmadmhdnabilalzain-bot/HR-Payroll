@@ -511,9 +511,9 @@
  "suspense": [
   "home/HomeHr.tsx:93",
   "home/Kpis.tsx:49",
-  "home/PayRunHero.tsx:119",
-  "home/PeopleStrip.tsx:44",
-  "home/seat/SeatBoards.tsx:91",
+  "home/PayRunHero.tsx:120",
+  "home/PeopleStrip.tsx:45",
+  "home/seat/SeatBoards.tsx:95",
   "intel/pay/IntelPayView.tsx:49",
   "item/ItemPage.tsx:120",
   "leaveadv/LeaveAdvView.tsx:16",

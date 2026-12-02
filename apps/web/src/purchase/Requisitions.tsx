@@ -14,6 +14,8 @@ import type { PurchaseState, Requisition } from "./model";
 import { maySignReq, nextStep, reqUsed } from "./reduce-req";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 
 type Shown = Requisition["state"] | "ordered";
@@ -55,11 +57,11 @@ export function ReqList(p: { pur: Pur }) {
         { n: rows.length })}</p>
       {rows.length === 0 && <Empty compact title={say(
         pur.p.requisitions.length === 0 ? "req.none" : "req.noneMatch")} />}
-      <ul className={s.rows}>
+      <ul className={pc.rows}>
         {rows.map((r) => {
           const st = shownState(pur.p, r);
           return (
-            <li key={r.id} className={s.row}>
+            <Card as="li" key={r.id} variant="flat" pad="sm" container>
               <div className={s.rowMain}>
                 <a href={hrefOf("purchase", "requisitions", r.id)}>
                   <strong>{r.number}</strong> {r.title}</a>
@@ -71,7 +73,7 @@ export function ReqList(p: { pur: Pur }) {
                 <Status state={st} word={say(`req.s.${st}`)} />
                 <Amt n={estimateOf(r.lines)} />
               </div>
-            </li>);
+            </Card>);
         })}
       </ul>
     </Page>
@@ -97,7 +99,8 @@ export function ReqForm(p: { pur: Pur; id: string }) {
     return <Page title={say("req.title")}>
       <Tabs at="requisitions" say={say} />
       {crumb(pur, "req.back", ["requisitions"])}
-      <p className={s.note}>{say("req.gone")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{say("req.gone")}</p></Card></Page>;
   }
   const read = readLines(lines, say);
   const save = (): void => {
@@ -123,7 +126,7 @@ export function ReqForm(p: { pur: Pur; id: string }) {
       <Tabs at="requisitions" say={say} />
       {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.muted}>{say("req.formIntro")}</p>
-      <form className={s.form} noValidate onSubmit={(e) => {
+      <Card container><form className={s.form} noValidate onSubmit={(e) => {
         e.preventDefault(); save(); }}>
         <label className={s.field}>{say("req.fTitle")}
           <input value={f.title} maxLength={200} onChange={(e) =>
@@ -158,7 +161,7 @@ export function ReqForm(p: { pur: Pur; id: string }) {
             "requisitions", ...(base === undefined ? [] : [base.id]))}>
             {say("cancel")}</a>
         </div>
-      </form>
+      </form></Card>
     </Page>
   );
 }
@@ -204,7 +207,8 @@ export function ReqPage(p: { pur: Pur; id: string }) {
     return <Page title={say("req.title")}>
       <Tabs at="requisitions" say={say} />
       {crumb(pur, "req.back", ["requisitions"])}
-      <p className={s.note}>{say("req.gone")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{say("req.gone")}</p></Card></Page>;
   }
   const st = shownState(pur.p, r);
   const total = estimateOf(r.lines);
@@ -241,6 +245,7 @@ export function ReqPage(p: { pur: Pur; id: string }) {
       <div className={s.actions}>
         <Status state={st} word={say(`req.s.${st}`)} />
       </div>
+      <Card variant="flat" informational>
       <ul className={s.where}>
         <li><strong>{say("req.fTitle")}</strong>{r.title}</li>
         <li><strong>{say("req.fCentre")}</strong>
@@ -251,7 +256,8 @@ export function ReqPage(p: { pur: Pur; id: string }) {
         {r.note !== "" && <li><strong>{say("req.fNote")}</strong>{r.note}
         </li>}
       </ul>
-      <div className={s.scroll}>
+      </Card>
+      <Card container><div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("req.thDesc")}</th>
             <th className={s.num}>{say("req.thQty")}</th>
@@ -272,13 +278,15 @@ export function ReqPage(p: { pur: Pur; id: string }) {
             <td className={s.num}><Explainable explanation={ex}>
               <Amt n={total} /></Explainable></td><td /></tr></tfoot>
         </table>
-      </div>
-      <h2 className={s.h2}>{say("req.route")}</h2>
+      </div></Card>
+      <Card as="section" labelledBy="req-route" container>
+      <SectionHeader id="req-route" title={say("req.route")} />
       <Route pur={pur} r={r} />
       <p className={s.muted}><ExplainLink explanation={ex}>
         {say("req.ex.open")}</ExplainLink></p>
+      </Card>
       {r.state === "draft" && mine && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           {draftRoute.length === 0 && <p className={s.error} role="alert">
             {say("req.noRoute")}</p>}
           <div className={s.actions}>
@@ -297,11 +305,12 @@ export function ReqPage(p: { pur: Pur; id: string }) {
               navigate("purchase", "requisitions"); }}>
               {say("req.delete")}</button>
           </div>
-        </div>)}
+        </div></Card>)}
       {step !== null && (
-        <div className={s.form}>
-          <p className={s.note}>{say("req.waitingFor",
-            { role: say(`req.role.${step}`) })}</p>
+        <Card container><div className={s.form}>
+          <Card variant="tinted" tone="attention">
+            <p>{say("req.waitingFor", { role: say(`req.role.${step}`) })}</p>
+          </Card>
           {why !== null && <p className={s.muted}>{why}</p>}
           {sign && (
             <>
@@ -324,18 +333,19 @@ export function ReqPage(p: { pur: Pur; id: string }) {
                 onClick={() => act({ type: "pur-req-takeback", id: r.id,
                   by: pur.me }, say("req.takenBack"))}>
                 {say("act.takeBack")}</button></div>)}
-        </div>)}
+        </div></Card>)}
       {last !== undefined && last.by === pur.me && !used && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act({ type: "pur-req-undo", id: r.id,
               by: pur.me }, say("req.undone"))}>
             {say("act.takeBackDecision")}</button></div>)}
-      {r.state === "declined" && <p className={s.note}>
-        {say("req.declinedNote")}</p>}
+      {r.state === "declined" && <Card variant="tinted" tone="critical">
+        <p>{say("req.declinedNote")}</p></Card>}
       {r.state === "signed-off" && !used && (
         <div className={s.form}>
-          <p className={s.note}>{say("req.signedNote")}</p>
+          <Card variant="tinted" tone="positive">
+            <p>{say("req.signedNote")}</p></Card>
           {pur.can.buy && <div className={s.actions}>
             <a className={`${b.btn} ${b.primary}`} href={hrefOf("purchase",
               "rfq", "new", "from", r.id)}>{say("req.toRfq")}</a>
@@ -344,7 +354,8 @@ export function ReqPage(p: { pur: Pur; id: string }) {
               {say("req.toOrder")}</a>
           </div>}
         </div>)}
-      <h2 className={s.h2}>{say("req.where")}</h2>
+      <Card as="section" labelledBy="req-where" container>
+      <SectionHeader id="req-where" title={say("req.where")} />
       <ul className={s.where}>
         <li>{say("req.whereList")} <a href={hrefOf("purchase",
           "requisitions")}>{say("req.title")}</a></li>
@@ -357,6 +368,7 @@ export function ReqPage(p: { pur: Pur; id: string }) {
         <li>{say("req.whereAudit")} <a href={hrefOf("reports", "audit")}>
           {say("req.auditLink")}</a></li>
       </ul>
+      </Card>
     </Page>
   );
 }

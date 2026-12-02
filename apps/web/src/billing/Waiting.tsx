@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { hoursOf, sheetKey } from "./calc";
 import { monthOf } from "./dates";
 import { maySign, visibleEntries } from "./select";
@@ -27,9 +28,10 @@ export function Waiting(p: { period: string }) {
   const rows = [...by.entries()].sort((x, y) => x[0].localeCompare(y[0]));
   const me = personFor(data, state.role);
   return (
-    <section className={s.block} aria-labelledby="bill-wait">
-      <h2 id="bill-wait" className={s.title} tabIndex={-1}>
-        {t("billing.waitingTitle")} ({rows.length})</h2>
+    <Card as="section" labelledBy="bill-wait" container
+      className={s.block}>
+      <SectionHeader level={2} id="bill-wait"
+        title={t("billing.waitingTitle")} count={`(${rows.length})`} />
       <p className={s.lede}>{t("billing.waitingLede")}</p>
       {rows.length === 0 ? <p className={s.quiet}>
         {t("billing.waitingNone")}</p> : (
@@ -57,6 +59,6 @@ export function Waiting(p: { period: string }) {
         </ul>
       )}
       <p className={s.status} role="status">{said}</p>
-    </section>
+    </Card>
   );
 }

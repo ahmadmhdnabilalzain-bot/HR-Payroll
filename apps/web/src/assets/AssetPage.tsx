@@ -2,7 +2,8 @@ import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import { modeOf } from "../ledger/sources";
 import b from "../ui/button.module.css";
-import { Amt, Method, Page, Status, Tabs } from "./Bits";
+import { Amt, Block, Method, Page, Status, Tabs } from "./Bits";
+import { Card } from "../ui/kit";
 import { accountLabel, JournalTable } from "./JournalTable";
 import { Schedule } from "./Schedule";
 import { mayWork } from "./access";
@@ -47,7 +48,7 @@ export function AssetPage(p: { a: Assets; id: string }) {
           {say("reg.broughtForward")}</span>}
       </div>
       <Method say={say} />
-      <ul className={s.where}>
+      <Card container pad="md"><ul className={s.where}>
         <li><strong>{say("form.category")}</strong>
           {catName(x.category, a.lang)}, {accountLabel(cat.cost, a.lang)}
           ; {accountLabel(cat.acc, a.lang)}</li>
@@ -73,10 +74,9 @@ export function AssetPage(p: { a: Assets; id: string }) {
         {d === null && <li><strong>{say("asset.nbv")}</strong>
           <Explainable explanation={nbvWhy(say, w, x)}>
             <Amt n={nbvOf(w, x)} /></Explainable></li>}
-      </ul>
+      </ul></Card>
       {d !== null && (
-        <>
-          <h2 className={s.h2}>{say("asset.disposed")}</h2>
+        <Block title={say("asset.disposed")} container>
           <ul className={s.where}>
             <li><strong>{say("disp.date")}</strong>{a.day(d.date)}</li>
             <li><strong>{say("disp.method")}</strong>
@@ -88,7 +88,7 @@ export function AssetPage(p: { a: Assets; id: string }) {
               <Amt n={Math.abs(d.result)} /></Explainable></li>
             <li><strong>{say("disp.by")}</strong>{a.who(d.by)}</li>
           </ul>
-        </>)}
+        </Block>)}
       {d === null && work && (
         <div className={s.actions}>
           <a className={`${b.btn} ${b.secondary}`}
@@ -99,32 +99,35 @@ export function AssetPage(p: { a: Assets; id: string }) {
               href={hrefOf("assets", x.id, "dispose")}>
               {say("act.dispose")}</a>}
         </div>)}
-      <h2 className={s.h2}>{say("asset.schedule")}</h2>
-      <p className={s.muted}>{say("asset.scheduleNote")}</p>
-      <Schedule a={a} asset={x} />
-      <h2 className={s.h2}>{say("asset.journals")}</h2>
-      {x.seeded ? <p className={s.muted}>{say("asset.noAcq")}</p> : (
-        <JournalTable a={a} id={`auto:assets:acq:${x.id}`}
-          title={say("asset.acqJournal")} lines={acquisitionLines(x)} />)}
-      {x.seeded || <p className={s.muted}>{say("asset.matchNote")}</p>}
-      {runs.map((r) => (
-        <p key={r.id} className={s.muted}>
-          <a href={hrefOf("assets", "run", r.id)}>{say("asset.inRun",
-            { month: a.month(r.month) })}</a></p>))}
+      <Block title={say("asset.schedule")} informational>
+        <p className={s.muted}>{say("asset.scheduleNote")}</p>
+        <Schedule a={a} asset={x} />
+      </Block>
+      <Block title={say("asset.journals")} container>
+        {x.seeded ? <p className={s.muted}>{say("asset.noAcq")}</p> : (
+          <JournalTable a={a} id={`auto:assets:acq:${x.id}`}
+            title={say("asset.acqJournal")} lines={acquisitionLines(x)} />)}
+        {x.seeded || <p className={s.muted}>{say("asset.matchNote")}</p>}
+        {runs.map((r) => (
+          <p key={r.id} className={s.muted}>
+            <a href={hrefOf("assets", "run", r.id)}>{say("asset.inRun",
+              { month: a.month(r.month) })}</a></p>))}
+      </Block>
       {d !== null && (
         <JournalTable a={a} id={`auto:assets:disp:${x.id}`}
           title={say("asset.dispJournal")}
           lines={disposalLines(x, modeOf())} />)}
-      <h2 className={s.h2}>{say("asset.history")}</h2>
-      <ul className={s.where}>
-        <li>{say("hist.added", { who: a.who(x.by), day: a.day(x.on) })}</li>
-        {runs.map((r) => <li key={r.id}>{say("hist.run", {
-          month: a.month(r.month), who: a.who(r.decidedBy) })}</li>)}
-        {d !== null && <li>{say("hist.disposed", { who: a.who(d.by),
-          day: a.day(d.date) })}</li>}
-      </ul>
-      {runs.length > 0 && <p className={s.muted}>{say("asset.reverseNote")}
-      </p>}
+      <Block title={say("asset.history")} informational>
+        <ul className={s.where}>
+          <li>{say("hist.added", { who: a.who(x.by), day: a.day(x.on) })}</li>
+          {runs.map((r) => <li key={r.id}>{say("hist.run", {
+            month: a.month(r.month), who: a.who(r.decidedBy) })}</li>)}
+          {d !== null && <li>{say("hist.disposed", { who: a.who(d.by),
+            day: a.day(d.date) })}</li>}
+        </ul>
+        {runs.length > 0 && <p className={s.muted}>{say("asset.reverseNote")}
+        </p>}
+      </Block>
     </Page>
   );
 }

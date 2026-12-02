@@ -8,6 +8,8 @@ import { Drawer } from "../ui/Drawer";
 import { useRowLink } from "../ui/RowLink";
 import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
+import { Card, IconChip, SectionHeader } from "../ui/kit";
+import { TriangleAlert } from "../ui/kit/icons";
 import type { ViewProps } from "../views";
 import { mayReadStaffing, scopeOf, shiftMonth, staffingFlagsFor }
   from "./calc";
@@ -37,9 +39,12 @@ function Day(p: { flag: StaffingFlag; onOpen(): void }) {
     minimum: f.minimum, short: f.shortBy };
   return (
     <li {...row} className={s.day} data-testid="staffing-day">
-      <span className={s.date}>{formatDate(f.date, lang)}</span>
-      <span className={s.short}>
-        {say(lang, f.roleId === null ? "line" : "lineRole", vars)}</span>
+      <IconChip icon={TriangleAlert} tone="attention" size={28} />
+      <span className={s.text}>
+        <span className={s.date}>{formatDate(f.date, lang)}</span>
+        <span className={s.short}>
+          {say(lang, f.roleId === null ? "line" : "lineRole", vars)}</span>
+      </span>
     </li>
   );
 }
@@ -60,7 +65,7 @@ function Why(p: { flag: StaffingFlag | null; onClose(): void }) {
       lede={dept}>
       {f !== null && (
         <div data-testid="staffing-why">
-          <h3 className={s.sub}>{say(lang, "rules")}</h3>
+          <SectionHeader level={3} title={say(lang, "rules")} />
           <p>{f.roleId === null
             ? say(lang, "ruleDept", { minimum: f.minimum, dept })
             : say(lang, "ruleRole", { minimum: f.minimum, dept,
@@ -70,12 +75,12 @@ function Why(p: { flag: StaffingFlag | null; onClose(): void }) {
               on: formatDate(v.on, lang) })}</p>}
           <p>{say(lang, "sum", { rostered: f.rosteredIds.length,
             off: f.onLeaveIds.length, available: f.available })}</p>
-          <h3 className={s.sub}>{say(lang, "onLeave")}</h3>
+          <SectionHeader level={3} title={say(lang, "onLeave")} />
           <ul className={s.people}>
             {f.onLeaveIds.length === 0 ? <li>{say(lang, "nobody")}</li>
               : f.onLeaveIds.map((id) => <li key={id}>{name(id)}</li>)}
           </ul>
-          <h3 className={s.sub}>{say(lang, "rostered")}</h3>
+          <SectionHeader level={3} title={say(lang, "rostered")} />
           <ul className={s.people}>
             {f.rosteredIds.length === 0 ? <li>{say(lang, "nobody")}</li>
               : f.rosteredIds.map((id) => <li key={id}>{name(id)}</li>)}
@@ -111,27 +116,35 @@ function StaffingScreen() {
   return (
     <div className={s.frame}>
       <PageHead title={say(lang, "title")} lede={say(lang, "lede")} />
-      {state.role === "manager" && <p className={s.note}>
-        {say(lang, "ownDept")}</p>}
-      <div className={s.monthNav}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setYm(shiftMonth(ym, -1))}>
-          {say(lang, "prev")}</button>
-        <span className={s.month} aria-live="polite">{month}</span>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setYm(shiftMonth(ym, 1))}>
-          {say(lang, "next")}</button>
-      </div>
-      {flags.length === 0 ? (
-        <div data-testid="staffing-count">
-          <Empty compact title={say(lang, "none", { month })} /></div>
-      ) : (
-        <h2 className={s.sub} data-testid="staffing-count">
-          {say(lang, "count", { count: flags.length, month })}</h2>)}
-      <ul className={s.list}>
-        {flags.map((f) => <Day key={key(f)} flag={f}
-          onOpen={() => setOpen(f)} />)}
-      </ul>
+      {state.role === "manager" && (
+        <Card variant="tinted" tone="info" pad="sm" informational>
+          <p className={s.note}>{say(lang, "ownDept")}</p>
+        </Card>)}
+      <Card container pad="md">
+        <div className={s.stack}>
+          <div className={s.monthNav}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setYm(shiftMonth(ym, -1))}>
+              {say(lang, "prev")}</button>
+            <span className={s.month} aria-live="polite">{month}</span>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setYm(shiftMonth(ym, 1))}>
+              {say(lang, "next")}</button>
+          </div>
+          {flags.length === 0 ? (
+            <div data-testid="staffing-count">
+              <Empty compact title={say(lang, "none", { month })} /></div>
+          ) : (
+            <div data-testid="staffing-count">
+              <SectionHeader title={say(lang, "count", {
+                count: flags.length, month })} />
+            </div>)}
+          <ul className={s.list}>
+            {flags.map((f) => <Day key={key(f)} flag={f}
+              onOpen={() => setOpen(f)} />)}
+          </ul>
+        </div>
+      </Card>
       <Depts />
       <p className={s.muted}>{say(lang, "never")}</p>
       {scopeOf(data, state) !== null && <Why flag={open}

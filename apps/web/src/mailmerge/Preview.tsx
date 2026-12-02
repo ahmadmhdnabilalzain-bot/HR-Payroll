@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { chainFor } from "../asks/model";
 import { ChainSteps } from "../asks/parts";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { Paper } from "../ui/templates";
 import t0 from "../ui/templates/templates.module.css";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
@@ -34,6 +35,7 @@ const labelOf = (key: string, lang: "en" | "ar"): string =>
 export function Preview(p: { tpl: MergeTemplate }) {
   const { data, state } = useDemo();
   const { t, lang } = useLocale();
+  const id = useId();
   const people = data.people.people().filter((x) => x.status !== "left");
   const [who, setWho] = useState(data.people.personas().employeeId);
   const tpl = p.tpl;
@@ -52,37 +54,42 @@ export function Preview(p: { tpl: MergeTemplate }) {
   const list = (ks: string[]): string => ks.map((k) =>
     labelOf(k, lang)).join(", ");
   return (
-    <section aria-label={t("mailmerge.previewTitle")} className={s.form}>
-      <h2 className={s.sectionTitle}>{t("mailmerge.previewTitle")}</h2>
-      <label className={t0.field}>{t("mailmerge.previewFor")}
-        <select value={who} onChange={(e) => setWho(e.target.value)}>
-          {people.map((x) => (
-            <option key={x.id} value={x.id}>{x.name[lang]}</option>))}
-        </select>
-      </label>
-      <div role="status" aria-live="polite">
-        {miss.length === 0 && unk.length === 0
-          ? <p className={s.muted}>{t("mailmerge.previewOk")}</p> : null}
-        {miss.length > 0 && <p className={s.warn} data-preview="missing">
-          {t("mailmerge.previewMissing", { keys: list(miss) })}</p>}
-        {unk.length > 0 && <p className={s.warn} data-preview="unknown">
-          {t("mailmerge.previewUnknown", { keys: unk.join(", ") })}</p>}
-      </div>
-      {amountsHidden(state) && <p className={s.muted}>
-        {t("mailmerge.hideNote")}</p>}
-      <Paper label={t("mailmerge.previewTitle")} title={tpl.name}
-        company={data.companyName[tpl.lang]}
-        date={formatDate(data.signing.asOf, lang)}>
-        <div className={m.letter} dir={tpl.lang === "ar" ? "rtl" : "ltr"}
-          lang={tpl.lang} data-testid="merge-letter">
-          <p>{out.to.parts.map((x, i) => <PartView key={i} part={x} />)}</p>
-          {paragraphsOf(out.body.parts).map((para, i) => (
-            <p key={i}>{para.map((x, j) => <PartView key={j} part={x} />)}
-            </p>))}
+    <Card as="section" labelledBy={id} container pad="md">
+      <div className={m.form}>
+        <SectionHeader id={id} level={2}
+          title={t("mailmerge.previewTitle")} />
+        <label className={t0.field}>{t("mailmerge.previewFor")}
+          <select value={who} onChange={(e) => setWho(e.target.value)}>
+            {people.map((x) => (
+              <option key={x.id} value={x.id}>{x.name[lang]}</option>))}
+          </select>
+        </label>
+        <div role="status" aria-live="polite">
+          {miss.length === 0 && unk.length === 0
+            ? <p className={s.muted}>{t("mailmerge.previewOk")}</p> : null}
+          {miss.length > 0 && <p className={s.warn}
+            data-preview="missing">
+            {t("mailmerge.previewMissing", { keys: list(miss) })}</p>}
+          {unk.length > 0 && <p className={s.warn}
+            data-preview="unknown">
+            {t("mailmerge.previewUnknown", { keys: unk.join(", ") })}</p>}
         </div>
-      </Paper>
-      <h3 className={s.sectionTitle}>{t("mailmerge.chainTitle")}</h3>
-      <ChainSteps chain={chain.steps} current={1} />
-    </section>
+        {amountsHidden(state) && <p className={s.muted}>
+          {t("mailmerge.hideNote")}</p>}
+        <Paper label={t("mailmerge.previewTitle")} title={tpl.name}
+          company={data.companyName[tpl.lang]}
+          date={formatDate(data.signing.asOf, lang)}>
+          <div className={m.letter} dir={tpl.lang === "ar" ? "rtl" : "ltr"}
+            lang={tpl.lang} data-testid="merge-letter">
+            <p>{out.to.parts.map((x, i) => <PartView key={i} part={x} />)}</p>
+            {paragraphsOf(out.body.parts).map((para, i) => (
+              <p key={i}>{para.map((x, j) => <PartView key={j} part={x} />)}
+              </p>))}
+          </div>
+        </Paper>
+        <SectionHeader level={3} title={t("mailmerge.chainTitle")} />
+        <ChainSteps chain={chain.steps} current={1} />
+      </div>
+    </Card>
   );
 }

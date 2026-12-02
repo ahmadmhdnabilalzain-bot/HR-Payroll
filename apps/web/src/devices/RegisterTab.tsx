@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import type { RecordTab } from "../ui/templates";
 import { punchesOf } from "./model";
 import { atText, dirWord } from "./words";
@@ -18,6 +19,7 @@ export function useDevicePunchTabs(employeeId: string): RecordTab[] {
   if (list.length === 0) return [];
   return [{ id: "devices", label: t("devices.tabPunches",
     { n: list.length }), render: () => (
+    <Card container pad="md">
     <div className={s.block}>
       <p className={s.muted}>{t("devices.tabNote")}</p>
       <ul className={s.list} aria-label={t("devices.navPunches")}
@@ -34,5 +36,6 @@ export function useDevicePunchTabs(employeeId: string): RecordTab[] {
             <span />
           </li>))}
       </ul>
-    </div>) }];
+    </div>
+    </Card>) }];
 }

@@ -6,6 +6,7 @@ import { routeExplain } from "./setup-explain";
 import { Btn, listOf, Multi, Pick, Problems, Text } from "./setup-ui";
 import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import s from "./helpdesk.module.css";
 import c from "./setup.module.css";
@@ -37,7 +38,7 @@ function Editor(p: { desk: Desk; q: Queue; done: () => void }) {
     p.done();
   };
   return (
-    <div className={s.panel}>
+    <Card container variant="flat" pad="md">
       <div className={s.grid2}>
         <Text label={say("set.q.nameEn")} value={nameEn} dir="ltr"
           onChange={setNameEn} />
@@ -70,7 +71,7 @@ function Editor(p: { desk: Desk; q: Queue; done: () => void }) {
           {say("set.q.save")}</Btn>
         <Btn onClick={p.done}>{say("set.cancel")}</Btn>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -87,12 +88,14 @@ export function SetupQueues(p: { desk: Desk }) {
   const policyName = (id: string): string => desk.w.policies.find(
     (x) => x.id === id)?.name[desk.lang] ?? id;
   return (
-    <section className={c.section} id="queues" aria-labelledby="set-q">
-      <h2 className={s.h2} id="set-q">{say("set.q")}</h2>
+    <div className={c.section} id="queues">
+    <Card as="section" labelledBy="set-q" pad="md">
+      <SectionHeader level={2} id="set-q" title={say("set.q")} />
       <p className={s.muted}>{say("set.q.intro")}</p>
       <p><ExplainLink explanation={routeExplain(desk, "link")}>
         {say("set.how")}</ExplainLink></p>
-      <div className={s.scroll}>
+      <div className={s.scroll} role="region" tabIndex={0}
+        aria-label={say("set.q")}>
         <table className={s.table}>
           <thead><tr>
             <th scope="col">{say("set.q")}</th>
@@ -136,6 +139,7 @@ export function SetupQueues(p: { desk: Desk }) {
           {say("set.q.add")}</Btn></div>
         : <Editor key={edit.id} desk={desk} q={edit}
           done={() => setEdit(null)} />}
-    </section>
+    </Card>
+    </div>
   );
 }

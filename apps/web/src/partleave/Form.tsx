@@ -5,6 +5,7 @@ import { basicOfCompany } from "../desk/bonus/basic";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { balanceExplain, daysExplain, payExplain } from "./explain";
@@ -49,76 +50,81 @@ export function PartForm() {
     : null;
   const name = data.employee(me).name.en;
   return (
-    <form className={s.form} data-testid="partleave-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!c.ok) return;
-        dispatch({ type: "pl-raise", employeeId: me, date, kind: k,
-          from: draft.from, to: draft.to, leaveType: type, reason,
-          ctx: c.ctx, by: me, on: data.people.asOf });
-        toast.show(say("form.sent"));
-        setReason("");
-      }}>
-      <h2 className={s.panelTitle}>{say("form.title")}</h2>
-      <label>{say("form.date")}
-        <input type="date" value={date} min={data.people.asOf} required
-          onChange={(e) => setDate(e.target.value)} /></label>
-      <fieldset className={s.form}>
-        <legend><strong>{say("form.kind")}</strong></legend>
-        {kinds.map((x) => (
-          <label key={x} className={s.choice} data-on={k === x}>
-            <span><input type="radio" name="pl-kind" value={x}
-              checked={k === x} onChange={() => setKind(x)} />{" "}
-            {say(`kind.${x}`)}</span>
-          </label>))}
-      </fieldset>
-      {k === "hours" && (<>
-        <label>{say("form.from")}
-          <input type="time" value={from}
-            onChange={(e) => setFrom(e.target.value)} /></label>
-        <label>{say("form.to")}
-          <input type="time" value={to}
-            onChange={(e) => setTo(e.target.value)} /></label></>)}
-      <label>{say("form.type")}
-        <select value={type} onChange={(e) =>
-          setType(e.target.value as PartLeaveType)}>
-          <option value="annual">{say("type.annual")}</option>
-          <option value="unpaid">{say("type.unpaid")}</option>
-        </select></label>
-      <label>{say("form.reason")}
-        <textarea rows={2} value={reason} maxLength={200}
-          onChange={(e) => setReason(e.target.value)} /></label>
-      {c.minutes > 0 && (
-        <div className={s.note} data-testid="partleave-preview">
-          <Explainable explanation={daysExplain(say, name, row,
-            fx.milliDays)}>
-            <span>{say("prev.off", { time: timeText(say, c.minutes),
-              days: daysText(fx.milliDays),
-              std: timeText(say, c.ctx.standard) })}</span>
-          </Explainable>
-          {type === "annual" && (
-            <p><Explainable explanation={balanceExplain(say, name, row,
-              fx.milliDays, left)}>
-              <span>{say("prev.annual", { days:
-                daysText(fx.milliDays) })}</span>
-            </Explainable>
-            {left !== null && ` ${say(fx.enough ? "prev.left"
-              : "prev.short", { days: daysText(fx.leftMilli ?? 0) })}`}
-            </p>)}
-          {type === "unpaid" && <p>{say("prev.unpaid")}</p>}
-          {pay !== null && basic !== null && (
-            <p>{say("prev.payCut")}{" "}
-              <Explainable explanation={payExplain(say, name, row,
-                basic as Fils, pay)}>
-                <Money value={pay} size="sm" tween={false} />
-              </Explainable></p>)}
-        </div>)}
-      {!c.ok && c.reason !== null && (
-        <p className={s.refuse} role="status">
-          {say(`refuse.${c.reason}`, { min: timeText(say,
-            set.minMinutes) })}</p>)}
-      <button type="submit" className={`${b.btn} ${b.primary}`}
-        disabled={!c.ok}>{say("form.send")}</button>
-    </form>
+    <Card as="section" container pad="md" labelledBy="pl-form-title">
+      <SectionHeader level={2} id="pl-form-title"
+        title={say("form.title")} />
+      <form className={s.form} data-testid="partleave-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!c.ok) return;
+          dispatch({ type: "pl-raise", employeeId: me, date, kind: k,
+            from: draft.from, to: draft.to, leaveType: type, reason,
+            ctx: c.ctx, by: me, on: data.people.asOf });
+          toast.show(say("form.sent"));
+          setReason("");
+        }}>
+        <label>{say("form.date")}
+          <input type="date" value={date} min={data.people.asOf} required
+            onChange={(e) => setDate(e.target.value)} /></label>
+        <fieldset className={s.form}>
+          <legend><strong>{say("form.kind")}</strong></legend>
+          {kinds.map((x) => (
+            <label key={x} className={s.choice} data-on={k === x}>
+              <span><input type="radio" name="pl-kind" value={x}
+                checked={k === x} onChange={() => setKind(x)} />{" "}
+              {say(`kind.${x}`)}</span>
+            </label>))}
+        </fieldset>
+        {k === "hours" && (<>
+          <label>{say("form.from")}
+            <input type="time" value={from}
+              onChange={(e) => setFrom(e.target.value)} /></label>
+          <label>{say("form.to")}
+            <input type="time" value={to}
+              onChange={(e) => setTo(e.target.value)} /></label></>)}
+        <label>{say("form.type")}
+          <select value={type} onChange={(e) =>
+            setType(e.target.value as PartLeaveType)}>
+            <option value="annual">{say("type.annual")}</option>
+            <option value="unpaid">{say("type.unpaid")}</option>
+          </select></label>
+        <label>{say("form.reason")}
+          <textarea rows={2} value={reason} maxLength={200}
+            onChange={(e) => setReason(e.target.value)} /></label>
+        {c.minutes > 0 && (
+          <Card container variant="flat" pad="sm">
+            <div className={s.note} data-testid="partleave-preview">
+              <Explainable explanation={daysExplain(say, name, row,
+                fx.milliDays)}>
+                <span>{say("prev.off", { time: timeText(say, c.minutes),
+                  days: daysText(fx.milliDays),
+                  std: timeText(say, c.ctx.standard) })}</span>
+              </Explainable>
+              {type === "annual" && (
+                <p><Explainable explanation={balanceExplain(say, name, row,
+                  fx.milliDays, left)}>
+                  <span>{say("prev.annual", { days:
+                    daysText(fx.milliDays) })}</span>
+                </Explainable>
+                {left !== null && ` ${say(fx.enough ? "prev.left"
+                  : "prev.short", { days: daysText(fx.leftMilli ?? 0) })}`}
+                </p>)}
+              {type === "unpaid" && <p>{say("prev.unpaid")}</p>}
+              {pay !== null && basic !== null && (
+                <p>{say("prev.payCut")}{" "}
+                  <Explainable explanation={payExplain(say, name, row,
+                    basic as Fils, pay)}>
+                    <Money value={pay} size="sm" tween={false} />
+                  </Explainable></p>)}
+            </div>
+          </Card>)}
+        {!c.ok && c.reason !== null && (
+          <p className={s.refuse} role="status">
+            {say(`refuse.${c.reason}`, { min: timeText(say,
+              set.minMinutes) })}</p>)}
+        <button type="submit" className={`${b.btn} ${b.primary}`}
+          disabled={!c.ok}>{say("form.send")}</button>
+      </form>
+    </Card>
   );
 }

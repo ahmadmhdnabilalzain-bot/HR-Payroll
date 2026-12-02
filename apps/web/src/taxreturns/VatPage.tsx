@@ -68,7 +68,8 @@ function BoxRow(p: { t: Tax; v: VatView; l: VatLine; period: string }) {
 function Boxes(p: { t: Tax; v: VatView; period: string }) {
   const { say } = p.t;
   return (
-    <Card as="section" labelledBy="vat-boxes" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="vat-boxes" pad="md"
+        className={tp.full}>
       <SectionHeader id="vat-boxes" title={say("boxes.title")} />
       <p className={tp.lede}>{say("boxes.lede")}</p>
       <div className={tp.tableWrap}>
@@ -153,10 +154,10 @@ export function VatPage(p: { t: Tax }) {
         <Portal t={t} v={v} edit={edit} />
         <Boxes t={t} v={v} period={period} />
         <Notes t={t} v={v} />
-        <Card pad="md" className={tp.full}>
+        <Card container pad="md" className={tp.full}>
           <SignOff t={t} ret="vat" sign={sign} ready={vatReady(v)} />
         </Card>
-        <Card variant="flat" pad="md" className={tp.full}>
+        <Card container variant="flat" pad="md" className={tp.full}>
           <p className={tp.lede}>{say("filing.note")}</p>
           <div className={tp.actions}>
             <TaxPdf t={t} ret="vat" name={`vat-return-${v.period.start}`}

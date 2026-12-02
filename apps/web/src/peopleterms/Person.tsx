@@ -5,7 +5,8 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
-import { Empty, StatusPill, type StatusTone } from "../ui/templates";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { mayEdit, mayOpenPerson, maySign, seatOf } from "./access";
 import {
@@ -26,9 +27,9 @@ import { Outside, Page } from "./Shell";
 import { useW, type WordKey } from "./strings";
 import s from "./pterms.module.css";
 
-const ST: Record<ChangeStatus, [WordKey, StatusTone]> = {
-  proposed: ["stProposed", "warn"], signed: ["stSigned", "ok"],
-  declined: ["stDeclined", "stop"], "taken-back": ["stTaken", "neutral"] };
+const ST: Record<ChangeStatus, [WordKey, KitTone]> = {
+  proposed: ["stProposed", "attention"], signed: ["stSigned", "positive"],
+  declined: ["stDeclined", "critical"], "taken-back": ["stTaken", "neutral"] };
 const ERR: Record<TermsError, WordKey> = { hours: "errHours",
   months: "errMonths", notice: "errNotice", probationEnd: "errProbEnd",
   effective: "errEffective", backdated: "errBackdated",
@@ -85,32 +86,35 @@ function Propose(p: { employeeId: string; from: Terms }) {
         onChange={(e) => setF({ ...f, [key]: e.target.value })} />
     </div>);
   return (
-    <form className={s.block} aria-labelledby="pt-prop-h"
-      onSubmit={(e) => { e.preventDefault(); send(); }}>
-      <h2 className={s.h2} id="pt-prop-h">{w("proposeTitle")}</h2>
-      <p className={s.muted}>{w("proposeLede")}</p>
-      {input("pt-months", "fProbMonths", "months")}
-      {input("pt-end", "fProbEnd", "end", "date")}
-      {input("pt-notice", "fNotice", "notice")}
-      {input("pt-hours", "fHours", "hours")}
-      <label className={s.check}>
-        <input type="checkbox" checked={f.shift}
-          onChange={(e) => setF({ ...f, shift: e.target.checked })} />
-        {w("fShift")}</label>
-      {input("pt-on", "effectiveOn", "on", "date")}
-      <div className={s.field}>
-        <label className={s.label} htmlFor="pt-why">{w("reason")}</label>
-        <textarea id="pt-why" className={s.area} value={f.why}
-          onChange={(e) => setF({ ...f, why: e.target.value })} />
-      </div>
-      {errs.length > 0 && (
-        <ul className={s.history} role="alert">
-          {errs.map((e) => <li key={e}>{w(e === "same" ? "errSame"
-            : ERR[e])}</li>)}</ul>)}
-      <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {w("propose")}</button></div>
-    </form>
+    <Card container pad="md">
+      <form className={s.stack} aria-labelledby="pt-prop-h"
+        onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <SectionHeader level={2} id="pt-prop-h"
+          title={w("proposeTitle")} />
+        <p className={s.muted}>{w("proposeLede")}</p>
+        {input("pt-months", "fProbMonths", "months")}
+        {input("pt-end", "fProbEnd", "end", "date")}
+        {input("pt-notice", "fNotice", "notice")}
+        {input("pt-hours", "fHours", "hours")}
+        <label className={s.check}>
+          <input type="checkbox" checked={f.shift}
+            onChange={(e) => setF({ ...f, shift: e.target.checked })} />
+          {w("fShift")}</label>
+        {input("pt-on", "effectiveOn", "on", "date")}
+        <div className={s.field}>
+          <label className={s.label} htmlFor="pt-why">{w("reason")}</label>
+          <textarea id="pt-why" className={s.area} value={f.why}
+            onChange={(e) => setF({ ...f, why: e.target.value })} />
+        </div>
+        {errs.length > 0 && (
+          <ul className={`${s.history} ${s.alert}`} role="alert">
+            {errs.map((e) => <li key={e}>{w(e === "same" ? "errSame"
+              : ERR[e])}</li>)}</ul>)}
+        <div className={s.row}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {w("propose")}</button></div>
+      </form>
+    </Card>
   );
 }
 
@@ -131,8 +135,8 @@ function Line(p: { c: TermsChange }) {
     toast.show(w(k));
   };
   return (
-    <li className={s.line} data-testid={`pt-version-${c.id}`}>
-      <span className={s.stack}>
+    <li className={s.item} data-testid={`pt-version-${c.id}`}>
+      <span className={s.text}>
         <span>{w("histLine", { status: w(word),
           date: formatDate(c.effectiveOn, lang),
           proposed: formatDate(c.proposedOn, lang),
@@ -142,7 +146,7 @@ function Line(p: { c: TermsChange }) {
             name: nm(c.decidedBy), date: formatDate(c.decidedOn, lang)
           })}</span>)}
       </span>
-      <StatusPill tone={tone}>{w(word)}</StatusPill>
+      <StatusChip tone={tone}>{w(word)}</StatusChip>
       {c.status === "proposed" && (
         <span className={s.row}>
           {maySign(state) && c.proposedBy !== me && <>
@@ -181,52 +185,58 @@ function Category(p: { employeeId: string }) {
     ?? id;
   const cur = cats.find((c) => c.id === now?.categoryId);
   return (
-    <div className={s.block} data-testid="pt-category">
-      <h2 className={s.h2}>{w("assignTitle")}</h2>
-      {cur === undefined ? <p className={s.muted}>{w("noCat")}</p> : (
-        <p>{cur[lang]}{" "}
-          {cur.contingent === true && (
-            <span className={s.mark}>{w("contingent")}</span>)}</p>)}
-      {mayEdit(state) && (
-        <div className={s.row}>
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-pick">
-              {w("assignTitle")}</label>
-            <select id="pt-pick" className={s.input} value={pick}
-              onChange={(e) => setPick(e.target.value)}>
-              {cats.map((c) => <option key={c.id} value={c.id}>
-                {c[lang]}</option>)}
-            </select>
-          </div>
-          <div className={s.field}>
-            <label className={s.label} htmlFor="pt-cfrom">
-              {w("assignFrom")}</label>
-            <input id="pt-cfrom" className={s.input} type="date"
-              value={from} onChange={(e) => setFrom(e.target.value)} />
-          </div>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => {
-              dispatch({ type: "pt-cat-assign", employeeId: p.employeeId,
-                categoryId: pick, effectiveOn: from, by: me, on: today });
-              toast.show(w("assigned"));
-            }}>{w("assign")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={!lines.some((a) => a.status === "in")}
-            onClick={() => {
-              dispatch({ type: "pt-cat-undo", employeeId: p.employeeId,
-                by: me, on: today });
-              toast.show(w("undoneCat"));
-            }}>{w("undoCat")}</button>
-        </div>)}
-      {lines.length === 0 ? <p className={s.muted}>{w("noAssign")}</p> : (
-        <ul className={s.history} data-testid="pt-cat-history">
-          {lines.map((a) => (
-            <li key={a.id}>{w("catLine", {
-              cat: cats.find((c) => c.id === a.categoryId)?.[lang] ??
-                a.categoryId, date: formatDate(a.effectiveOn, lang),
-              on: formatDate(a.on, lang), name: nm(a.by),
-              state: a.status === "in" ? "" : w("takenSuffix") })}</li>))}
-        </ul>)}
+    <div data-testid="pt-category">
+      <Card container pad="md">
+        <div className={s.stack}>
+          <SectionHeader level={2} title={w("assignTitle")} />
+          {cur === undefined ? <p className={s.muted}>{w("noCat")}</p> : (
+            <p>{cur[lang]}{" "}
+              {cur.contingent === true && (
+                <StatusChip tone="neutral" quiet>
+                  {w("contingent")}</StatusChip>)}</p>)}
+          {mayEdit(state) && (
+            <div className={s.row}>
+              <div className={s.field}>
+                <label className={s.label} htmlFor="pt-pick">
+                  {w("assignTitle")}</label>
+                <select id="pt-pick" className={s.input} value={pick}
+                  onChange={(e) => setPick(e.target.value)}>
+                  {cats.map((c) => <option key={c.id} value={c.id}>
+                    {c[lang]}</option>)}
+                </select>
+              </div>
+              <div className={s.field}>
+                <label className={s.label} htmlFor="pt-cfrom">
+                  {w("assignFrom")}</label>
+                <input id="pt-cfrom" className={s.input} type="date"
+                  value={from} onChange={(e) => setFrom(e.target.value)} />
+              </div>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => {
+                  dispatch({ type: "pt-cat-assign",
+                    employeeId: p.employeeId, categoryId: pick,
+                    effectiveOn: from, by: me, on: today });
+                  toast.show(w("assigned"));
+                }}>{w("assign")}</button>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                disabled={!lines.some((a) => a.status === "in")}
+                onClick={() => {
+                  dispatch({ type: "pt-cat-undo",
+                    employeeId: p.employeeId, by: me, on: today });
+                  toast.show(w("undoneCat"));
+                }}>{w("undoCat")}</button>
+            </div>)}
+          {lines.length === 0 ? <p className={s.muted}>{w("noAssign")}</p> : (
+            <ul className={s.history} data-testid="pt-cat-history">
+              {lines.map((a) => (
+                <li key={a.id}>{w("catLine", {
+                  cat: cats.find((c) => c.id === a.categoryId)?.[lang] ??
+                    a.categoryId, date: formatDate(a.effectiveOn, lang),
+                  on: formatDate(a.on, lang), name: nm(a.by),
+                  state: a.status === "in" ? "" : w("takenSuffix") })}</li>))}
+            </ul>)}
+        </div>
+      </Card>
     </div>
   );
 }
@@ -262,27 +272,34 @@ export function PersonPage(p: { employeeId: string }) {
     lede={own ? w("mineLede") : w("personLede")}
     back={own ? undefined : { label: w("navPeople"),
       href: hrefOf("pterms", "people") }}>
-      <div className={s.block} data-testid="pt-in-force">
-        <h2 className={s.h2}>{w("asOfDate")}</h2>
-        <div className={s.row}>
-          <input className={s.input} type="date" value={on}
-            aria-label={w("asOfDate")}
-            onChange={(e) => setOn(e.target.value === "" ? today
-              : e.target.value)} />
-          <span className={s.mark}>{inForce.number === 0
-            ? w("version0") : w("versionN", { n: inForce.number })}</span>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setOpen(true)}>{w("explainTerms")}</button>
-        </div>
-        <Facts t={inForce.terms} />
+      <div data-testid="pt-in-force">
+        <Card container pad="md">
+          <div className={s.stack}>
+            <SectionHeader level={2} title={w("asOfDate")} />
+            <div className={s.row}>
+              <input className={s.input} type="date" value={on}
+                aria-label={w("asOfDate")}
+                onChange={(e) => setOn(e.target.value === "" ? today
+                  : e.target.value)} />
+              <StatusChip tone="neutral" quiet>{inForce.number === 0
+                ? w("version0") : w("versionN", { n: inForce.number })}
+              </StatusChip>
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => setOpen(true)}>{w("explainTerms")}</button>
+            </div>
+            <Facts t={inForce.terms} />
+          </div>
+        </Card>
       </div>
       <Category employeeId={p.employeeId} />
-      <div className={s.block}>
-        <h2 className={s.h2}>{w("history")}</h2>
-        {all.length === 0 ? <Empty compact title={w("noRows")} /> : (
-          <ul className={s.list} data-testid="pt-versions">
-            {all.map((x) => <Line key={x.id} c={x} />)}</ul>)}
-      </div>
+      <Card container pad="md">
+        <div className={s.stack}>
+          <SectionHeader level={2} title={w("history")} />
+          {all.length === 0 ? <Empty compact title={w("noRows")} /> : (
+            <ul className={s.list} data-testid="pt-versions">
+              {all.map((x) => <Line key={x.id} c={x} />)}</ul>)}
+        </div>
+      </Card>
       {mayEdit(state) && openChange(state.ptChanges, p.employeeId) ===
         null && <Propose key={JSON.stringify(now)}
         employeeId={p.employeeId} from={now} />}
@@ -292,7 +309,7 @@ export function PersonPage(p: { employeeId: string }) {
         title={w("explainTitle")}
         lede={`${person.name[lang]} · ${formatDate(on, lang)}`}>
         {c === null ? <p>{w("exFile")}</p> : (
-          <div className={s.block}>
+          <div className={s.stack}>
             <p>{w("exVersion", { n: inForce.number,
               date: formatDate(c.effectiveOn, lang) })}</p>
             <p>{w("exProposed", { name: nm(c.proposedBy),

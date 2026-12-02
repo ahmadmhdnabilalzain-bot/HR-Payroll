@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { Agencies } from "./Agencies";
@@ -34,27 +35,33 @@ export function TempView(p: ViewProps) {
     sheets: seesSheets(state), invoices: seesPay(state) };
   const page: Page = PAGES.includes(at) ? at : "agencies";
   return (
-    <section className={`${s.page} ${s.frame}`} aria-labelledby="tmp-h">
+    <section className={s.frame} aria-labelledby="tmp-h">
       <PageHead id="tmp-h" title={tx("title")} lede={tx("lede")} />
-      {state.role === "employee" ? (
-        <p className={s.note} role="status" data-testid="temp-outside">
-          {tx("outside")}</p>
-      ) : (<>
-        <nav className={s.tabs} aria-label={tx("title")}>
-          {PAGES.filter((x) => may[x]).map((x) => (
-            <a key={x} className={s.tab} href={x === "agencies"
-              ? hrefOf("tempstaff") : hrefOf("tempstaff", x)}
-            {...(x === page ? { "aria-current": "page" as const } : {})}>
-              {tx(`tab_${x}`)}</a>))}
-        </nav>
-        {!may[page] ? (
-          <p className={s.note} role="status" data-testid="temp-outside">
-            {tx("outsideTab")}</p>
-        ) : page === "agencies" ? <Agencies />
-          : page === "workers" ? <Workers />
-            : page === "schedule" ? <Schedule />
-              : page === "sheets" ? <Sheets /> : <Invoices />}
-      </>)}
+      <div className={s.stack}>
+        {state.role === "employee" ? (
+          <Card informational variant="tinted" tone="info" pad="md">
+            <p className={s.body} role="status" data-testid="temp-outside">
+              {tx("outside")}</p>
+          </Card>
+        ) : (<>
+          <nav className={s.tabs} aria-label={tx("title")}>
+            {PAGES.filter((x) => may[x]).map((x) => (
+              <a key={x} className={s.tab} href={x === "agencies"
+                ? hrefOf("tempstaff") : hrefOf("tempstaff", x)}
+              {...(x === page ? { "aria-current": "page" as const } : {})}>
+                {tx(`tab_${x}`)}</a>))}
+          </nav>
+          {!may[page] ? (
+            <Card informational variant="tinted" tone="info" pad="md">
+              <p className={s.body} role="status" data-testid="temp-outside">
+                {tx("outsideTab")}</p>
+            </Card>
+          ) : page === "agencies" ? <Agencies />
+            : page === "workers" ? <Workers />
+              : page === "schedule" ? <Schedule />
+                : page === "sheets" ? <Sheets /> : <Invoices />}
+        </>)}
+      </div>
       <PageFoot />
     </section>
   );

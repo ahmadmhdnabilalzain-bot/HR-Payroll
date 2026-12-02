@@ -1,4 +1,5 @@
 import b from "../ui/button.module.css";
+import { Avatar } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Pill } from "./pageParts";
 import type { Meeting } from "./model";
@@ -28,8 +29,10 @@ export function Attendees(p: { o: Page; m: Meeting }) {
         <tbody>
           {m.invitees.map((i) => (
             <tr key={i.personId}>
-              <td>{o.name(i.personId)}{i.personId === o.me
-                ? ` ${say("core.you")}` : ""}</td>
+              <td><span className={s.person}>
+                <Avatar id={i.personId} name={o.name(i.personId)} size={32} />
+                {o.name(i.personId)}{i.personId === o.me
+                  ? ` ${say("core.you")}` : ""}</span></td>
               <td><Pill reply={i.reply} say={say} /></td>
               <td>{i.proposal === null ? "" : (
                 <>

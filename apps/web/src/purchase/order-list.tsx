@@ -7,6 +7,8 @@ import type { Order, OrderState } from "./model";
 import { shownState } from "./order-state";
 import type { Pur } from "./usePur";
 import { Guide } from "../ui/templates";
+import { Card } from "../ui/kit";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
 
@@ -49,16 +51,18 @@ export function OrderList(p: { pur: Pur }) {
           way={{ label: say("po.noneWay"),
             href: hrefOf("purchase", "requisitions") }} />)
         : (<>
-          <ul className={s.tiles}>
+          <ul className={pc.figures}>
             {(["waiting", "signed-off", "sent"] as const).filter((k) =>
               state === k || count(k) > 0).map((k) => (
-              <li key={k} className={s.tile}>
-                <button type="button" className={x.tileBtn}
-                  aria-pressed={state === k} onClick={() => setState(k)}>
-                  <span className={s.tileNum}>{count(k)}</span>
-                  <span>{say(`po.st.${k}`)}</span></button></li>))}
+              <li key={k}>
+                <Card container>
+                  <button type="button" className={x.tileBtn}
+                    aria-pressed={state === k} onClick={() => setState(k)}>
+                    <span className={x.tileNum}>{count(k)}</span>
+                    <span>{say(`po.st.${k}`)}</span></button>
+                </Card></li>))}
           </ul>
-          <div className={x.filters}>
+          <Card variant="flat" pad="sm" container><div className={x.filters}>
             <label className={s.field}>{say("po.filterState")}
               <select value={state} onChange={(e) =>
                 setState(e.target.value as "all" | OrderState)}>
@@ -82,16 +86,16 @@ export function OrderList(p: { pur: Pur }) {
             <label className={s.field}>{say("po.search")}
               <input type="search" value={q}
                 onChange={(e) => setQ(e.target.value)} /></label>
-          </div>
+          </div></Card>
           <p className={s.muted} role="status">{say("po.count",
             { n: rows.length, total: st.orders.length })}</p>
           {rows.length === 0 && <p className={s.muted}>
             {say("po.noMatch")}</p>}
-          <ul className={s.rows}>
+          <ul className={pc.rows}>
             {rows.map(({ o, roll }) => {
               const shown = shownState(o, roll, pur.pay !== null);
               return (
-                <li key={o.id} className={s.row}>
+                <Card as="li" key={o.id} variant="flat" pad="sm" container>
                   <div className={s.rowMain}>
                     <a href={hrefOf("purchase", "orders", o.id)}>
                       <strong>{say("po.heading", { n: o.number,
@@ -109,7 +113,7 @@ export function OrderList(p: { pur: Pur }) {
                     <Status state={o.state} word={say(`po.st.${shown}`)} />
                     <Amt n={roll.amounts.gross} />
                   </div>
-                </li>);
+                </Card>);
             })}
           </ul>
         </>)}

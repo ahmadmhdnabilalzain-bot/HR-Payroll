@@ -1,15 +1,10 @@
+/* The cards and their titles come from the kit (Card, SectionHeader). */
 .page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   padding: var(--space-6) var(--page-pad);
   max-inline-size: 900px;
-}
-
-.block {
-  margin-block-start: var(--space-6);
-}
-
-.h2 {
-  font-size: var(--text-lg);
-  margin-block-end: var(--space-3);
 }
 
 .tap {

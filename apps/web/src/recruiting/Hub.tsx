@@ -65,7 +65,7 @@ export function Hub() {
             href={screenHref("offers")} />
         )}
       </div>
-      <Card as="section" labelledBy="rec-wait" pad="md"
+      <Card as="section" labelledBy="rec-wait" pad="md" container
         informational={rems.length + offers.length + fresh.length === 0}>
         <SectionHeader level={2} id="rec-wait"
           title={t("swRecruiting.hubWaitingTitle")} />
@@ -110,7 +110,7 @@ export function Hub() {
           </ul>
         )}
       </Card>
-      <Card as="section" labelledBy="rec-open" pad="md"
+      <Card as="section" labelledBy="rec-open" pad="md" container
         informational={reqs.length === 0}>
         <SectionHeader level={2} id="rec-open"
           title={t("swRecruiting.hubOpenPositions")} />
@@ -130,7 +130,7 @@ export function Hub() {
           </ul>
         )}
       </Card>
-      <Card as="section" pad="md">
+      <Card as="section" pad="md" container>
         <ul className={h.links} aria-label={t("swRecruiting.hubScreens")}>
           <li><a href={screenHref("board")}>{t(
             "swRecruiting.hubScrBoard")}</a></li>

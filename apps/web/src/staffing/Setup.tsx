@@ -7,6 +7,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
+import { Card } from "../ui/kit";
 import { Depts } from "./Depts";
 import { staffingSettingOf, type MinimumRow } from "./state";
 import { say } from "./words";
@@ -45,41 +46,45 @@ export function StaffingSetup() {
           on: data.people.asOf, enabled: on, minimums: rows });
         toast.show(say(lang, "saved"));
       }}>
-        <label className={s.choice} data-on={on}>
-          <span><input type="checkbox" checked={on} disabled={!may}
-            onChange={(e) => setOn(e.target.checked)} />{" "}
-          <strong>{say(lang, "switchOn")}</strong></span>
-          <span className={s.muted}>{say(lang, "switchHelp")}</span>
-        </label>
+        <Card pad="md">
+          <label className={s.choice} data-on={on}>
+            <span><input type="checkbox" checked={on} disabled={!may}
+              onChange={(e) => setOn(e.target.checked)} />{" "}
+            <strong>{say(lang, "switchOn")}</strong></span>
+            <span className={s.muted}>{say(lang, "switchHelp")}</span>
+          </label>
+        </Card>
         <div className={s.rows}>
           {rows.length === 0 && <Empty compact title={say(lang, "rowsNone")} />}
           {rows.map((r, i) => (
-            <div key={`${r.departmentId}|${r.roleKey ?? ""}|${i}`}
-              className={s.rowEdit} data-testid="staffing-row">
-              <label className={s.field}>{say(lang, "dept")}
-                <select value={r.departmentId} disabled={!may}
-                  onChange={(e) => set(i, { departmentId:
-                    e.target.value })}>
-                  {depts.map((d) => <option key={d.id} value={d.id}>
-                    {d.name[lang]}</option>)}
-                </select></label>
-              <label className={s.field}>{say(lang, "role")}
-                <select value={r.roleKey ?? ANY} disabled={!may}
-                  onChange={(e) => set(i, { roleKey: e.target.value === ANY
-                    ? null : e.target.value })}>
-                  <option value={ANY}>{say(lang, "anyRole")}</option>
-                  {roles.map((x) => <option key={x} value={x}>{x}</option>)}
-                </select></label>
-              <label className={s.field}>{say(lang, "min")}
-                <input type="number" min={0} max={500} step={1}
-                  value={r.min} disabled={!may} inputMode="numeric"
-                  onChange={(e) => set(i, { min:
-                    Math.trunc(Number(e.target.value)) })} /></label>
-              {may && <button type="button"
-                className={`${b.btn} ${b.secondary}`}
-                onClick={() => setRows(rows.filter((_, j) => j !== i))}>
-                {say(lang, "remove")}</button>}
-            </div>))}
+            <Card key={`${r.departmentId}|${r.roleKey ?? ""}|${i}`}
+              variant="flat" pad="sm" container>
+              <div className={s.rowEdit} data-testid="staffing-row">
+                <label className={s.field}>{say(lang, "dept")}
+                  <select value={r.departmentId} disabled={!may}
+                    onChange={(e) => set(i, { departmentId:
+                      e.target.value })}>
+                    {depts.map((d) => <option key={d.id} value={d.id}>
+                      {d.name[lang]}</option>)}
+                  </select></label>
+                <label className={s.field}>{say(lang, "role")}
+                  <select value={r.roleKey ?? ANY} disabled={!may}
+                    onChange={(e) => set(i, { roleKey:
+                      e.target.value === ANY ? null : e.target.value })}>
+                    <option value={ANY}>{say(lang, "anyRole")}</option>
+                    {roles.map((x) => <option key={x} value={x}>{x}</option>)}
+                  </select></label>
+                <label className={s.field}>{say(lang, "min")}
+                  <input type="number" min={0} max={500} step={1}
+                    value={r.min} disabled={!may} inputMode="numeric"
+                    onChange={(e) => set(i, { min:
+                      Math.trunc(Number(e.target.value)) })} /></label>
+                {may && <button type="button"
+                  className={`${b.btn} ${b.secondary}`}
+                  onClick={() => setRows(rows.filter((_, j) => j !== i))}>
+                  {say(lang, "remove")}</button>}
+              </div>
+            </Card>))}
         </div>
         {may && depts[0] !== undefined && (
           <button type="button" className={`${b.btn} ${b.secondary}`}

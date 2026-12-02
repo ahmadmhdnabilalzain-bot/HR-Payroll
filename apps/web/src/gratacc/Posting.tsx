@@ -9,13 +9,14 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { meOf, stampNow } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { SectionHeader, StatTile } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { mayChange } from "./access";
 import { runExplain } from "./explain";
 import { runAccrual } from "./ledger";
 import { GA_METHODS, type GaMethod } from "./model";
 import { useWords } from "./words";
-import s from "../otherpay/otherpay.module.css";
+import s from "./gratacc.module.css";
 
 /**
  * The client's setting for posting the gratuity accrual, and what this
@@ -40,8 +41,8 @@ export function PostingPanel() {
   const last = g.log.at(-1);
   const same = on === g.posting && method === g.method;
   return (
-    <section aria-labelledby="ga-post">
-      <h2 id="ga-post" className={s.h2}>{say("post.title")}</h2>
+    <section aria-labelledby="ga-post" className={s.post}>
+      <SectionHeader id="ga-post" level={2} title={say("post.title")} />
       <p className={s.muted}>{say(g.posting ? "post.on" : "post.off")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -69,16 +70,17 @@ export function PostingPanel() {
         {last !== undefined && <p className={s.muted}>{say("post.log",
           { name: name(last.by), date: day(last.on.slice(0, 10)) })}</p>}
       </form>
-      <h3 className={s.h2}>{say("post.run", { month: formatMonth(
-        a?.period ?? "2026-10", lang) })}</h3>
+      <SectionHeader level={3} title={say("post.run", { month: formatMonth(
+        a?.period ?? "2026-10", lang) })} />
       {a === null ? <p className={s.muted}>{say("post.unsigned")}</p> : (
         <>
-          <dl className={s.where}>
-            <dt>{say("post.up")}</dt>
-            <dd><Money value={fils(a.up)} size="sm" tween={false} /></dd>
-            <dt>{say("post.down")}</dt>
-            <dd><Money value={fils(a.down)} size="sm" tween={false} /></dd>
-          </dl>
+          <div className={s.tiles}>
+            <StatTile flat label={say("post.up")}
+              value={<Money value={fils(a.up)} size="md" tween={false} />} />
+            <StatTile flat label={say("post.down")}
+              value={<Money value={fils(a.down)} size="md"
+                tween={false} />} />
+          </div>
           <p className={s.muted}>
             <ExplainLink explanation={runExplain(a, day, name, say)}>
               {say("post.explain")}</ExplainLink></p>

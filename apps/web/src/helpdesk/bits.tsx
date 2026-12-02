@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, StatusChip, type KitTone } from "../ui/kit";
 import { Empty as TplEmpty, PageHead, type HeaderState }
   from "../ui/templates";
 import b from "../ui/button.module.css";
@@ -75,24 +76,34 @@ export function Tabs(p: { at: string }) {
   );
 }
 
+/** A ticket's status as a kit chip: the word, with its own mark. */
+const STATUS_TONE: Record<Status, KitTone> = { new: "info",
+  open: "attention", pending: "neutral", resolved: "positive",
+  closed: "neutral" };
+const PRIORITY_TONE: Record<Priority, KitTone> = { low: "neutral",
+  normal: "info", high: "attention", urgent: "critical" };
+const CLOCK_TONE: Record<ClockState, KitTone> = { ok: "positive",
+  warning: "attention", breached: "critical", paused: "neutral",
+  met: "positive", late: "critical" };
+
 export const StatusPill = (p: { status: Status }) => {
   const { say } = useDesk();
-  return <span className={s.pill} data-status={p.status}>
-    {say(`core.st.${p.status}` as WordKey)}</span>;
+  return <StatusChip tone={STATUS_TONE[p.status]}>
+    {say(`core.st.${p.status}` as WordKey)}</StatusChip>;
 };
 
 export const PriorityPill = (p: { priority: Priority }) => {
   const { say } = useDesk();
-  return <span className={s.pill} data-priority={p.priority}>
-    {say(`core.pr.${p.priority}` as WordKey)}</span>;
+  return <StatusChip tone={PRIORITY_TONE[p.priority]}>
+    {say(`core.pr.${p.priority}` as WordKey)}</StatusChip>;
 };
 
 /** The ticket's service badge: the worse of its two clocks. */
 export function SlaBadge(p: { desk: Desk; t: Ticket }) {
   const c = p.desk.clocks(p.t);
   const k: ClockState = c.badge;
-  return <span className={s.pill} data-state={k}>
-    {p.desk.say(`core.sla.${k}` as WordKey)}</span>;
+  return <StatusChip tone={CLOCK_TONE[k]}>
+    {p.desk.say(`core.sla.${k}` as WordKey)}</StatusChip>;
 }
 
 /** Minutes as "2 h 30 min". */
@@ -125,7 +136,9 @@ export function DemoClock() {
     type: "hd-clock-advance", minutes, by: desk.me,
     at: desk.now + minutes });
   return (
-    <section className={s.bar} aria-label={say("core.clock.title")}>
+    <Card as="section" container pad="sm"
+      ariaLabel={say("core.clock.title")}>
+      <div className={s.bar}>
       <strong>{say("core.clock.now", { at: desk.at(desk.now) })}</strong>
       {desk.canWork ? <>
         <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -142,6 +155,7 @@ export function DemoClock() {
           {say("core.clock.reset")}</button>
         <span className={s.muted}>{say("core.clock.note")}</span>
       </> : null}
-    </section>
+      </div>
+    </Card>
   );
 }

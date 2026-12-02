@@ -7,6 +7,7 @@ import { Journal } from "./b-Journals";
 import { Trial } from "./b-Trial";
 import { entityGate } from "./b-fx";
 import { useFx } from "./b-use";
+import { Card, SectionHeader } from "../ui/kit";
 import { GROUP_CHART, entityOf } from "./data";
 import { journalsOf } from "./ic";
 import s from "./fx.module.css";
@@ -37,8 +38,9 @@ export function Ledger(p: { id?: string | undefined }) {
       <p className={s.muted}>{say("b.led.base", { ccy: entity.baseCcy })}</p>
       {id === "e-bank" && <p className={s.muted}>{say("b.led.bank")}{" "}
         <a href={hrefOf("pay-run")}>{say("b.pay.bankLink")}</a></p>}
-      <section aria-label={say("b.led.chart")}>
-        <h2 className={s.h2}>{say("b.led.chart")}</h2>
+      <Card as="section" informational ariaLabel={say("b.led.chart")}
+        pad="md">
+        <SectionHeader level={2} title={say("b.led.chart")} />
         <div className={s.scroll}>
           <table className={s.table}>
             <caption className="visually-hidden">{say("b.led.chart")}
@@ -56,16 +58,17 @@ export function Ledger(p: { id?: string | undefined }) {
                 <td>{say(`b.led.t.${a.type}`)}</td></tr>))}</tbody>
           </table>
         </div>
-      </section>
-      <section aria-label={say("b.led.journals")}>
-        <h2 className={s.h2}>{say("b.led.journals")}</h2>
+      </Card>
+      <Card as="section" container ariaLabel={say("b.led.journals")}
+        pad="md">
+        <SectionHeader level={2} title={say("b.led.journals")} />
         {js.length === 0 ? (
           <p>{say("b.led.empty")}{" "}
             <a className={s.link} href={hrefOf("entities", "pay")}>
               {say("b.led.emptyLink")}</a></p>
         ) : js.map((j) => (
           <Journal key={j.id} fx={fx} j={j} base={entity.baseCcy} />))}
-      </section>
+      </Card>
       <Trial fx={fx} js={js} base={entity.baseCcy} />
     </Page>
   );

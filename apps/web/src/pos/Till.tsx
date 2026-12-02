@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Amt, Err, Page, Tabs } from "./Bits";
 import { priceCart, type CartLineIn } from "./build";
@@ -65,11 +66,11 @@ export function Till(p: { pos: Pos; t: TillState }) {
 function NoShift(p: { pos: Pos }) {
   const { say } = p.pos;
   return (
-    <section aria-labelledby="noshift">
-      <h2 id="noshift" className={s.h2}>{say("till.noShift")}</h2>
+    <Card as="section" pad="md" container labelledBy="noshift">
+      <SectionHeader id="noshift" level={2} title={say("till.noShift")} />
       <p className={s.muted}>{say("till.noShiftBody")}</p>
       <OpenShift pos={p.pos} />
-    </section>
+    </Card>
   );
 }
 
@@ -79,7 +80,8 @@ function Queue(p: { pos: Pos }) {
   const { say, w } = pos;
   const queued = w.sales.filter((x) => x.sync === "queued");
   return (
-    <section className={s.queue} aria-label={say("q.label")}>
+    <Card as="section" pad="sm" container className={s.queue}
+      ariaLabel={say("q.label")}>
       <button type="button" aria-pressed={w.offline}
         className={`${b.btn} ${w.offline ? b.primary : b.quiet}`}
         onClick={() => pos.act({ type: "pos-offline", offline: !w.offline,
@@ -91,7 +93,7 @@ function Queue(p: { pos: Pos }) {
           onClick={() => pos.act({ type: "pos-sync", by: pos.me,
             on: pos.today })}>{say("q.sync")}</button></>}
       <span className={s.muted}>{say("q.honest")}</span>
-    </section>
+    </Card>
   );
 }
 
@@ -170,8 +172,9 @@ function Products(p: { pos: Pos; state: TillState }) {
     t.setCode("");
   };
   return (
-    <section aria-labelledby="prods" className={s.products}>
-      <h2 id="prods" className={s.h2}>{say("till.products")}</h2>
+    <Card as="section" pad="md" container labelledBy="prods"
+      className={s.products}>
+      <SectionHeader id="prods" level={2} title={say("till.products")} />
       <form className={s.scan} onSubmit={(e) => { e.preventDefault();
         scan(); }}>
         <label className={s.field}>{say("till.barcode")}
@@ -204,7 +207,7 @@ function Products(p: { pos: Pos; state: TillState }) {
             </li>);
         })}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -276,8 +279,9 @@ function Basket(p: { pos: Pos; state: TillState }) {
   const change = Math.max(0, (tryAmt(t.given.trim() === "" ? "0"
     : t.given) ?? 0) - cashN);
   return (
-    <section aria-labelledby="cart" className={s.basket}>
-      <h2 id="cart" className={s.h2}>{say("till.cart")}</h2>
+    <Card as="section" pad="md" container labelledBy="cart"
+      className={s.basket}>
+      <SectionHeader id="cart" level={2} title={say("till.cart")} />
       {lines.length === 0 && <p className={s.muted}>{say("till.empty")}</p>}
       <ul className={s.cart}>
         {lines.map((x, i) => {
@@ -366,7 +370,7 @@ function Basket(p: { pos: Pos; state: TillState }) {
               say("till.title"), priced, pos.today, say)}>
               <Amt n={priced.total} /></Explainable></li>
         </ul>}
-        <h3 className={s.h3}>{say("pay.title")}</h3>
+        <SectionHeader level={3} title={say("pay.title")} />
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => { t.setCash(plainAmt(total)); t.setCard("");
@@ -399,6 +403,6 @@ function Basket(p: { pos: Pos; state: TillState }) {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={pay}>{say("pay.complete")}</button>
       </>}
-    </section>
+    </Card>
   );
 }

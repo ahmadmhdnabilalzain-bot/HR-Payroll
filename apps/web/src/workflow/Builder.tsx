@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
@@ -57,8 +58,8 @@ export function Builder(p: { type: string }) {
         </select>
       </label>
       <SwitchPanel type={p.type} dirty={dirty} />
-      <section className={w.group} aria-labelledby="wf-steps">
-        <h2 id="wf-steps" className={w.section}>{say("steps.title")}</h2>
+      <Card as="section" labelledBy="wf-steps" pad="md" className={w.block}>
+        <SectionHeader level={2} id="wf-steps" title={say("steps.title")} />
         {steps.length === 0 && <p className={w.quiet}>{say("steps.none")}</p>}
         <ol className={w.stepList}>
           {steps.map((s, i) => (
@@ -79,7 +80,7 @@ export function Builder(p: { type: string }) {
                 say("discarded")); }}>{say("btn.discard")}</button>)}
         </div>
         {error !== null && <p className={w.error} role="alert">{error}</p>}
-      </section>
+      </Card>
       <Preview type={p.type} steps={steps} />
       <RouteLog type={p.type} />
       <Drawer open={explain} onClose={() => setExplain(false)}

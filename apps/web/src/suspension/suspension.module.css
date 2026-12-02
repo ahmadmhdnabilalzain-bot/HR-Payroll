@@ -141,12 +141,13 @@
 
 .list {
   display: grid;
-  gap: var(--space-2);
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* A row in a list card (kit Card): a hairline between rows, no box. */
 .line {
   display: flex;
   flex-wrap: wrap;
@@ -154,11 +155,12 @@
   align-items: center;
   justify-content: space-between;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding-block: var(--space-2);
   font-size: var(--text-md);
+}
+
+.line + .line {
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .line a {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { downloadText } from "../lib/download";
 import { DownloadPdf, reportPdf, type PdfDoc } from "../pdf";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { deskHref, Empty, Page, Tabs } from "./bits";
 import type { Built } from "./report-bits";
 import { REPORT_IDS, tablesCsv, type Filter, type KindFilter,
@@ -36,10 +37,10 @@ export function ReportsHome(p: { desk: Desk }) {
       <ul className={s.cards}>
         {REPORT_IDS.map((id) => (
           <li key={id}>
-            <a className={s.card} href={deskHref("reports", id)}>
+            <Card href={deskHref("reports", id)} pad="md">
               <span className={s.name}>{say(nameKey(id))}</span>
               <span className={s.q}>{say(askKey(id))}</span>
-            </a>
+            </Card>
           </li>))}
       </ul>
       <p className={h.honest}>{say("rep.note")}</p>
@@ -118,7 +119,9 @@ export function ReportPage(p: { desk: Desk; id: string }) {
       <Tabs at="reports" />
       <a className={s.link} href={deskHref("reports")}>{say("rep.back")}</a>
       <p className={h.muted}>{say(askKey(p.id))}</p>
-      <Filters desk={desk} f={f} onQueue={setQueue} onKind={setKind} />
+      <Card container pad="md">
+        <Filters desk={desk} f={f} onQueue={setQueue} onKind={setKind} />
+      </Card>
       {built.empty ? <Empty text={say("rep.empty")} /> : built.body}
       <p className={h.honest}>{say("rep.note")}</p>
     </Page>

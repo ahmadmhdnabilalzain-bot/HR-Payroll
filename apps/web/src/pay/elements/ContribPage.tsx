@@ -1,3 +1,4 @@
+import { Card } from "../../ui/kit";
 import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense, useState } from "react";
 import {
@@ -114,7 +115,8 @@ function TryIt(p: { o: El; scheme: ContribScheme; ids: string[] }) {
     : tryRow(person, p.scheme, date, which,
       pensionSettingsOf(o.state).computePension);
   return (
-    <section className={s.card} aria-label={o.say("c.try")}>
+    <Card variant="flat" as="section" pad="md" container
+      ariaLabel={o.say("c.try")}>
       <h2 className={s.h2}>{o.say("c.try")}</h2>
       <p className={s.muted}>{o.say("c.tryNote")}</p>
       <div className={s.actions}>
@@ -134,10 +136,12 @@ function TryIt(p: { o: El; scheme: ContribScheme; ids: string[] }) {
           </select></label>
       </div>
       {row !== null && (
-        <ul className={s.rows}>
-          <RowView o={o} row={row} month={date.slice(0, 7)} />
-        </ul>)}
-    </section>
+        <Card variant="flat" pad="none" container>
+          <ul className={s.rows}>
+            <RowView o={o} row={row} month={date.slice(0, 7)} />
+          </ul>
+        </Card>)}
+    </Card>
   );
 }
 
@@ -172,10 +176,12 @@ function Body(p: { o: El }) {
         <>
           <h2 className={s.h2}>{o.say("c.people", {
             month: o.month(key) })}</h2>
-          <ul className={s.rows}>
-            {rows.map((r) => <RowView key={r.person.id} o={o} row={r}
-              month={key} />)}
-          </ul>
+          <Card variant="flat" pad="none" container>
+            <ul className={s.rows}>
+              {rows.map((r) => <RowView key={r.person.id} o={o} row={r}
+                month={key} />)}
+            </ul>
+          </Card>
           <TryIt o={o} scheme={scheme}
             ids={people.nationals().map((x) => x.id)} />
         </>)}

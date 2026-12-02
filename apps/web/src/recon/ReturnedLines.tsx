@@ -3,6 +3,7 @@ import type { ReconPeriod, ReturnedLine }
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayMonth } from "../pay/derive";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { RowChevron, useRowLink } from "../ui/RowLink";
 import { useMaskText } from "../ui/mask";
@@ -46,9 +47,10 @@ export function ReturnedLines(p: { period: ReconPeriod }) {
   if (r.loaded === null) return null;
   const rows = data.recon.returned(p.period);
   return (
-    <section className={s.stack} aria-label={say("ret.title")}
-      data-testid="returned-lines">
-      <h2 className={s.h2}>{say("ret.title")}</h2>
+    <div data-testid="returned-lines">
+    <Card container as="section" pad="md" ariaLabel={say("ret.title")}
+      className={s.stack}>
+      <SectionHeader level={2} title={say("ret.title")} />
       <p className={s.note}>{say("ret.sub")}</p>
       {rows.length === 0 ? (
         <p className={s.note}>{say("ret.none", { month: r.label })}</p>
@@ -62,6 +64,7 @@ export function ReturnedLines(p: { period: ReconPeriod }) {
           <p className={s.note}>{say("ret.note")}</p>
         </>
       )}
-    </section>
+    </Card>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { BradfordExplain, useBandWord } from "./BradfordExplain";
 import { bradfordFor, bradfordSettings } from "./bradfordView";
 import s from "./absence.module.css";
@@ -23,8 +24,8 @@ export function BradfordCard(p: { employeeId: string; name: string }) {
   if (!on || !may || state.role === "it") return null;
   const r = bradfordFor(data, state, p.employeeId);
   return (
-    <section className={s.block} aria-labelledby="bf-title">
-      <h2 id="bf-title" className={s.title}>{t("absence.bfTitle")}</h2>
+    <Card as="section" labelledBy="bf-title" pad="md" container>
+      <SectionHeader id="bf-title" title={t("absence.bfTitle")} />
       <p className={s.who}>{t("absence.bfPersonLine",
         { score: r.score, band: word(r.score, bands) })}</p>
       <p className={s.quiet}>{t("absence.bfNoPay")}</p>
@@ -32,6 +33,6 @@ export function BradfordCard(p: { employeeId: string; name: string }) {
         onClick={() => setOpen(true)}>{t("absence.bfWhy")}</button>
       <BradfordExplain employeeId={p.employeeId} name={p.name}
         open={open} onClose={() => setOpen(false)} />
-    </section>
+    </Card>
   );
 }

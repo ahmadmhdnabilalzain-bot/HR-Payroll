@@ -5,7 +5,9 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Unavailable } from "./Unavailable";
 import b from "../ui/button.module.css";
+import { Avatar, Card, StatusChip } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
+import t0 from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
 import { planBatch } from "./bulk";
 import { matches } from "./model";
@@ -50,7 +52,7 @@ export function Bulk(p: { id: string }) {
   };
   const by = new Map(plan.map((r) => [r.employeeId, r]));
   return (
-    <div className={`${s.page} ${s.frame}`}>
+    <div className={t0.page}>
       <PageHead title={t("mailmerge.bulkTitle", { name: tpl.name })}
         lede={t("mailmerge.bulkLede")}
         back={{ label: t("mailmerge.back"), href: hrefOf("mailmerge") }} />
@@ -74,27 +76,32 @@ export function Bulk(p: { id: string }) {
       </div>
       <p className={s.muted} role="status" data-count="selected">
         {t("mailmerge.selected", { n: picked.length })}</p>
-      <ul className={m.people} aria-label={t("mailmerge.check")}>
-        {shown.map((x) => {
-          const r = by.get(x.id);
-          const stop = r !== undefined && r.reason !== null;
-          return (
-            <li key={x.id} className={m.person} data-person={x.id}>
-              <input type="checkbox" checked={picked.includes(x.id)}
-                aria-label={x.name[lang]} onChange={() => toggle(x.id)} />
-              <span>{x.name[lang]}<span className={m.tag}>
-                {" "}{x.role[lang]}</span></span>
-              <span className={stop ? `${m.tag} ${m.tagStop}` : m.tag}
-                data-ready={r !== undefined && !stop}>
-                {r === undefined ? "" : stop
-                  ? reasonText(r.reason!, t, lang) : t("mailmerge.ready")}
-              </span>
-            </li>);
-        })}
-      </ul>
+      <Card container pad="none">
+        <ul className={m.people} aria-label={t("mailmerge.check")}>
+          {shown.map((x) => {
+            const r = by.get(x.id);
+            const stop = r !== undefined && r.reason !== null;
+            return (
+              <li key={x.id} className={m.person} data-person={x.id}>
+                <input type="checkbox" checked={picked.includes(x.id)}
+                  aria-label={x.name[lang]} onChange={() => toggle(x.id)} />
+                <Avatar id={x.id} name={x.name[lang]} size={32} />
+                <span>{x.name[lang]}<span className={m.tag}>
+                  {" "}{x.role[lang]}</span></span>
+                <span data-ready={r !== undefined && !stop}>
+                  {r === undefined ? null : (
+                    <StatusChip quiet tone={stop ? "attention" : "positive"}>
+                      {stop ? reasonText(r.reason!, t, lang)
+                        : t("mailmerge.ready")}
+                    </StatusChip>)}
+                </span>
+              </li>);
+          })}
+        </ul>
+      </Card>
       {picked.length === 0 && <p className={s.muted}>
         {t("mailmerge.chooseSome")}</p>}
-      <div className={s.actions}>
+      <div className={m.actions}>
         <button type="button" className={`${b.btn} ${b.primary}`}
           disabled={picked.length === 0} onClick={make}>
           {t("mailmerge.makeN", { n: picked.length })}</button>

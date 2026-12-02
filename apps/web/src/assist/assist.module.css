@@ -1,3 +1,9 @@
+/*
+ * The Assistant, its rules and the receipt scanner (Visual v2). Each
+ * block is a kit Card (kit.module.css); this sheet styles what sits
+ * inside one. Colours, radii and spacing come from theme/tokens.css.
+ */
+
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6,17 +12,34 @@
   margin-block-end: var(--space-6);
 }
 
+.out:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demo,
 .how {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-secondary);
   font-size: var(--text-sm);
 }
 
 .how a {
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 
@@ -39,10 +62,11 @@
   font-size: var(--text-md);
 }
 
-.h {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
+.input:focus-visible,
+.chip:focus-visible,
+.switch:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .chips {
@@ -56,7 +80,41 @@
 
 .chip {
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+}
+
+.switchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The switch is a pill with a dot: grey when off, accent when on. The
+ * state is also the word on the button, never the colour alone. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -66,23 +124,29 @@
   cursor: pointer;
 }
 
+.switch::before {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-muted);
+  content: "";
+}
+
+.switch[aria-checked="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.switch[aria-checked="true"]::before {
+  background: var(--color-accent);
+}
+
 @media (hover: hover) {
-  .chip:hover {
-    background: var(--color-surface-secondary);
+  .switch:hover {
+    background: var(--color-surface-2);
   }
-}
-
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card, var(--radius-control));
-  background: var(--color-surface);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--color-focus);
 }
 
 .answer {
@@ -109,8 +173,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  min-block-size: 44px;
   padding: var(--space-2) var(--space-3);
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--card-line);
   font-size: var(--text-sm);
 }
 
@@ -140,21 +205,39 @@
   list-style: none;
 }
 
-.ruleItem {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-}
-
-.ruleItem[data-mine="false"] {
+.rules > li[data-mine="false"] {
   color: var(--color-text-muted);
 }
 
 .id {
   font-family: var(--font-mono, monospace);
   font-size: var(--text-sm);
+}
+
+.examples {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples > li {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.examples > li + li {
+  border-block-start: 1px solid var(--card-line);
+}
+
+.examples a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  text-decoration: underline;
 }
 
 .table {
@@ -166,51 +249,7 @@
 .table th,
 .table td {
   padding: var(--space-2);
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--card-line);
   text-align: start;
-}
-
-.demo {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.switchRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-block-size: 44px;
-  min-inline-size: 44px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.switch[aria-checked="true"] {
-  background: var(--color-text);
-  color: var(--color-surface);
-}
-
-.switch:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.drawerBlock {
-  display: grid;
-  gap: var(--space-2);
-  margin-block-end: var(--space-4);
+  vertical-align: top;
 }

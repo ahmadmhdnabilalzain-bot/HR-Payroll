@@ -3,13 +3,19 @@ import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { parseAmountInput } from "../i18n/amount-input";
 import { Outside } from "../shell/Outside";
-import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { reqCosts, costOfHire } from "./calc";
-import { Explain, ExplainButton, Guard, Tag } from "./Bits";
+import {
+  Explain,
+  ExplainButton,
+  Guard,
+  NotComputed,
+  Tag,
+} from "./Bits";
 import { KIND, totalLines } from "./CostPage";
 import {
   COST_KINDS,
@@ -67,60 +73,62 @@ function AddCost(p: { reqKey: string; hires: { id: string; name: string }[] }) {
     setNote("");
   };
   return (
-    <section className={h.group} aria-labelledby="hc-add">
-      <h2 id="hc-add" className={h.section}>{say("addTitle")}</h2>
-      <label className={h.field}>
-        <span>{say("fKind")}</span>
-        <select value={kind} disabled={!o.may}
-          onChange={(e) => setKind(e.target.value)}>
-          <option value="">-</option>
-          {COST_KINDS.map((k) => (
-            <option key={k} value={k}>{say(KIND[k])}</option>))}
-        </select>
-        {kind === "visa" && <small>{say("visaHelp")}</small>}
-      </label>
-      {interview ? (
-        <label className={h.field}>
-          <span>{say("fMinutes")}</span>
-          <input inputMode="numeric" value={minutes} disabled={!o.may}
-            onChange={(e) => setMinutes(e.target.value.replace(/\D/g,
-              ""))} />
-          <small>{hc.hourlyFils === null ? say("hourlyNone")
-            : say("hourlyNow", { amount: o.money(hc.hourlyFils) })}
-            {preview === null ? "" : ` = ${o.money(preview)}`}</small>
+    <Card as="section" labelledBy="hc-add" container>
+      <SectionHeader id="hc-add" title={say("addTitle")} />
+      <div className={s.form}>
+        <label className={s.field}>
+          <span>{say("fKind")}</span>
+          <select value={kind} disabled={!o.may}
+            onChange={(e) => setKind(e.target.value)}>
+            <option value="">-</option>
+            {COST_KINDS.map((k) => (
+              <option key={k} value={k}>{say(KIND[k])}</option>))}
+          </select>
+          {kind === "visa" && <small>{say("visaHelp")}</small>}
         </label>
-      ) : (
-        <label className={h.field}>
-          <span>{say("fAmount")}</span>
-          <input inputMode="decimal" value={amount} disabled={!o.may}
-            onChange={(e) => setAmount(e.target.value)} />
-        </label>)}
-      <label className={h.field}>
-        <span>{say("fDate")}</span>
-        <input type="date" value={date} disabled={!o.may}
-          onChange={(e) => setDate(e.target.value)} />
-      </label>
-      <label className={h.field}>
-        <span>{say("fHire")}</span>
-        <select value={hire} disabled={!o.may}
-          onChange={(e) => setHire(e.target.value)}>
-          <option value="">{say("fHireReq")}</option>
-          {p.hires.map((x) => (
-            <option key={x.id} value={x.id}>{x.name}</option>))}
-        </select>
-      </label>
-      <label className={`${h.field} ${h.wide}`}>
-        <span>{say("fNote")}</span>
-        <input value={note} maxLength={200} disabled={!o.may}
-          onChange={(e) => setNote(e.target.value)} />
-      </label>
-      {why !== null && <p className={`${h.wide} ${s.line}`} role="alert">
-        {say(why)}</p>}
-      <div className={h.wide}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          disabled={!o.may} onClick={add}>{say("addGo")}</button>
+        {interview ? (
+          <label className={s.field}>
+            <span>{say("fMinutes")}</span>
+            <input inputMode="numeric" value={minutes} disabled={!o.may}
+              onChange={(e) => setMinutes(e.target.value.replace(/\D/g,
+                ""))} />
+            <small>{hc.hourlyFils === null ? say("hourlyNone")
+              : say("hourlyNow", { amount: o.money(hc.hourlyFils) })}
+              {preview === null ? "" : ` = ${o.money(preview)}`}</small>
+          </label>
+        ) : (
+          <label className={s.field}>
+            <span>{say("fAmount")}</span>
+            <input inputMode="decimal" value={amount} disabled={!o.may}
+              onChange={(e) => setAmount(e.target.value)} />
+          </label>)}
+        <label className={s.field}>
+          <span>{say("fDate")}</span>
+          <input type="date" value={date} disabled={!o.may}
+            onChange={(e) => setDate(e.target.value)} />
+        </label>
+        <label className={s.field}>
+          <span>{say("fHire")}</span>
+          <select value={hire} disabled={!o.may}
+            onChange={(e) => setHire(e.target.value)}>
+            <option value="">{say("fHireReq")}</option>
+            {p.hires.map((x) => (
+              <option key={x.id} value={x.id}>{x.name}</option>))}
+          </select>
+        </label>
+        <label className={`${s.field} ${s.wide}`}>
+          <span>{say("fNote")}</span>
+          <input value={note} maxLength={200} disabled={!o.may}
+            onChange={(e) => setNote(e.target.value)} />
+        </label>
+        {why !== null && <p className={`${s.wide} ${s.line}`} role="alert">
+          {say(why)}</p>}
+        <div className={s.wide}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            disabled={!o.may} onClick={add}>{say("addGo")}</button>
+        </div>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -131,9 +139,9 @@ function RecordRow(p: { r: CostRec; o: HcApi; hireName: string }) {
   const [reason, setReason] = useState("");
   const [need, setNeed] = useState(false);
   return (
-    <li className={h.row} data-record={r.id}
+    <li className={s.row} data-record={r.id}
       data-voided={r.voided === null ? "no" : "yes"}>
-      <span className={h.rowHead}>
+      <span className={s.rowHead}>
         {say(KIND[r.kind])}
         {r.kind === "interview" && <>{", "}{say("recInterview", {
           minutes: r.minutes, rate: o.money(r.rateFils) })}</>}
@@ -142,7 +150,7 @@ function RecordRow(p: { r: CostRec; o: HcApi; hireName: string }) {
         {r.by === "sample" && <>{" "}<Tag>{say("sampleTag")}</Tag></>}
       </span>
       <span>{o.day(r.on)}{r.note !== "" && `, ${r.note}`}</span>
-      <span className={h.rowEnd}>
+      <span className={s.rowEnd}>
         <Money value={fils(BigInt(r.fils))} size="sm" />
         {r.voided !== null ? <span>{say("recVoided",
           { reason: r.voided.reason })}</span> : (
@@ -152,14 +160,14 @@ function RecordRow(p: { r: CostRec; o: HcApi; hireName: string }) {
           </button>)}
       </span>
       {voiding && r.voided === null && (
-        <span className={h.wide}>
-          <label className={h.field}>
+        <span className={s.form}>
+          <label className={`${s.field} ${s.wide}`}>
             <span>{say("voidWhy")}</span>
             <input value={reason} maxLength={200}
               onChange={(e) => setReason(e.target.value)} />
             {need && <small role="alert">{say("voidNeed")}</small>}
           </label>
-          <span className={s.actions}>
+          <span className={`${s.actions} ${s.wide}`}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => {
                 if (reason.trim() === "") {
@@ -195,10 +203,10 @@ export function ReqCostPage(p: { reqKey: string }) {
         <PageHead title={say("reqTitle", { title: r.req.title })}
           lede={say("reqLede")}
           back={{ label: say("back"), href: hrefOf("hirecost") }} />
-        <section className={h.group} aria-labelledby="hc-tot">
-          <h2 id="hc-tot" className={h.section}>{say("byKindTitle")}</h2>
-          <div className={`${h.wide} ${h.tableWrap}`}>
-            <table className={h.table} data-kinds="">
+        <Card as="section" labelledBy="hc-tot" container>
+          <SectionHeader id="hc-tot" title={say("byKindTitle")} />
+          <div className={s.tableWrap}>
+            <table className={s.table} data-kinds="">
               <caption className="visually-hidden">{say("byKindTitle")}
               </caption>
               <tbody>
@@ -223,36 +231,35 @@ export function ReqCostPage(p: { reqKey: string }) {
                 <tr>
                   <th scope="row">{say("perHireLabel")}</th>
                   <td className={s.num}>{r.perHire === null
-                    ? <span className={s.notComputed}>
-                      {say("notComputed")}</span>
+                    ? <NotComputed>{say("notComputed")}</NotComputed>
                     : <Money value={fils(BigInt(r.perHire))}
                       size="sm" />}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          {r.perHire === null && <p className={h.quiet}>{say("noHire")}</p>}
+          {r.perHire === null && <p className={`${s.quiet} ${s.cardNote}`}>
+            {say("noHire")}</p>}
           {r.hires.length > 0 && (
-            <ul className={`${h.wide} ${h.list}`}>
+            <ul className={`${s.list} ${s.cardNote}`}>
               {r.hires.map((c) => (
                 <li key={c.id}>{c.name}{": "}
                   <Money value={fils(BigInt(costOfHire(hc.records,
                     c.id)))} size="sm" /></li>))}
             </ul>)}
-        </section>
+        </Card>
         <AddCost reqKey={r.req.key} hires={hires} />
-        <section className={h.group} aria-labelledby="hc-recs">
-          <h2 id="hc-recs" className={h.section}>{say("recordsTitle")}</h2>
+        <Card as="section" labelledBy="hc-recs" container>
+          <SectionHeader id="hc-recs" title={say("recordsTitle")} />
           {r.records.length === 0
-            ? <p className={`${h.wide} ${h.quiet}`}>{say("noRecords")}</p>
+            ? <p className={s.quiet}>{say("noRecords")}</p>
             : (
-              <ul className={`${h.wide} ${h.rows}`}
-                aria-label={say("recordsTitle")}>
+              <ul className={s.rows} aria-label={say("recordsTitle")}>
                 {r.records.map((x) => (
                   <RecordRow key={x.id} r={x} o={o}
                     hireName={nameOf(x.hire)} />))}
               </ul>)}
-        </section>
+        </Card>
         <Explain open={explain} onClose={() => setExplain(false)}
           title={say("exTitle")} lines={totalLines(o, r)} />
       </div>

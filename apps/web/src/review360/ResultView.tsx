@@ -5,6 +5,7 @@ import { competencyWord, groupExplanation, overallExplanation }
 import { COMPETENCIES, type CycleView360, type SubjectView }
   from "./model";
 import { groupWord, use360 } from "./store";
+import { Card, SectionHeader } from "../ui/kit";
 import { useW } from "./words";
 import s from "./review360.module.css";
 
@@ -48,12 +49,12 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
   const empty = a.manager === null && a.overall === null &&
     a.groups.every((g) => g.answered === 0);
   return (
-    <section className={s.block} aria-labelledby="r3x-h">
-      <h2 id="r3x-h" className={s.h2}>{w.resultHead}</h2>
+    <Card as="section" labelledBy="r3x-h" pad="md" className={s.block}>
+      <SectionHeader level={2} id="r3x-h" title={w.resultHead} />
       {p.c.state === "open" && <p className={s.muted}>{w.stillOpen}</p>}
       {empty && <p>{w.noAnswers}</p>}
       {a.overall !== null && (
-        <div className={s.card}>
+        <Card variant="flat" pad="md">
           <span className={s.muted}>{w.overall}</span>
           <ExplainLink explanation={overallExplanation(w, p.c.id,
             p.v.subjectId, who, a)}>
@@ -62,12 +63,12 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
           </ExplainLink>
           <MeanList means={a.overall} />
           <span className={s.muted}>{w.overallNote}</span>
-        </div>)}
+        </Card>)}
       <div className={s.cards}>
         {(a.manager !== null || a.managerWaiting) && (
           // Information only: the manager's answers, named by design.
-          <div className={s.card} data-static="">
-            <h3 className={s.h2}>{w.mgrHead}</h3>
+          <Card variant="flat" pad="md" informational>
+            <SectionHeader level={3} title={w.mgrHead} />
             {a.manager === null ? <p className={s.muted}>{w.mgrWaiting}</p>
               : (
                 <>
@@ -76,14 +77,14 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
                   <Quotes lines={Object.values(a.manager.answer.comments)
                     .filter((x) => x.trim() !== "")} />
                 </>)}
-          </div>)}
+          </Card>)}
         {a.groups.filter((g) => g.chosen > 0 || g.answered > 0)
           .map((g) => (
             // A group held back (fewer than the minimum) has nothing to
             // open; a shown one holds its own explain link.
-            <div key={g.group} className={s.card}
-              {...(g.shown && g.means !== null ? {} : { "data-static": "" })}>
-              <h3 className={s.h2}>{groupWord(w, g.group)}</h3>
+            <Card key={g.group} variant="flat" pad="md"
+              informational={!(g.shown && g.means !== null)}>
+              <SectionHeader level={3} title={groupWord(w, g.group)} />
               {g.shown && g.means !== null ? (
                 <>
                   <ExplainLink explanation={groupExplanation(w, p.c.id,
@@ -97,8 +98,8 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
                   <Quotes lines={g.comments} />
                 </>) : <p className={s.muted}>{f("hidden", { min: a.min })}
               </p>}
-            </div>))}
+            </Card>))}
       </div>
-    </section>
+    </Card>
   );
 }

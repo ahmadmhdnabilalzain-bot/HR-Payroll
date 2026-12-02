@@ -1,6 +1,7 @@
 import type { Fils } from "@payroll/engine";
 import { useLocale } from "../i18n/LocaleProvider";
 import p from "../pay/pay.module.css";
+import s from "./exitdocs.module.css";
 import { Money } from "../ui/Money";
 import { shown } from "./model";
 import { hintWord, lineWord, statusWord } from "./words";
@@ -15,7 +16,7 @@ import type { SettleLine } from "./state";
 export function DocLines(q: { lines: readonly SettleLine[]; total: Fils }) {
   const { t } = useLocale();
   return (
-    <ul className={p.list} aria-label={t("exitdoc.linesTitle")}>
+    <ul className={s.lines} aria-label={t("exitdoc.linesTitle")}>
       {q.lines.map((l) => {
         const amount = shown(l);
         return (

@@ -7,6 +7,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { Lang } from "../i18n/types";
 import { Unavailable } from "./Unavailable";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import t0 from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
@@ -18,6 +19,7 @@ import { blankTemplate, chainWords, signingRows } from "./model";
 import { Preview } from "./Preview";
 import { templateId, type MergeTemplate } from "./state";
 import s from "../asks/asks.module.css";
+import m from "./mailmerge.module.css";
 
 const LIB = hrefOf("mailmerge");
 
@@ -68,7 +70,7 @@ function EditForm(p: { start: MergeTemplate }) {
   const label = (k: string): string => FIELDS.find((f) => f.key === k)
     ?.label[lang] ?? k;
   return (
-    <div className={s.page}>
+    <div className={t0.page}>
       <PageHead title={isNew ? t("mailmerge.newTitle")
         : t("mailmerge.editTitle", { name: d.name })}
       back={{ label: t("mailmerge.back"), href: LIB }}
@@ -77,7 +79,9 @@ function EditForm(p: { start: MergeTemplate }) {
           href={hrefOf("mailmerge", "bulk", d.id)}>
           {t("mailmerge.make")}</a>)} />
       <div className={s.split}>
-        <section className={s.form} aria-label={t("mailmerge.fBody")}>
+        <Card as="section" container pad="md"
+          ariaLabel={t("mailmerge.fBody")}>
+          <div className={m.form}>
           <label className={t0.field}>{t("mailmerge.fName")}
             <input value={d.name} onChange={(e) =>
               set({ name: e.target.value })} />
@@ -125,7 +129,7 @@ function EditForm(p: { start: MergeTemplate }) {
           </label>
           <FieldPicker onPick={insert} />
           <section aria-label={t("mailmerge.used")}>
-            <h3 className={s.sectionTitle}>{t("mailmerge.used")}</h3>
+            <SectionHeader level={3} title={t("mailmerge.used")} />
             {used.length === 0 ? <p className={s.muted}>
               {t("mailmerge.usedNone")}</p> : (
               <ul className={s.muted}>
@@ -137,11 +141,12 @@ function EditForm(p: { start: MergeTemplate }) {
           </section>
           {error !== null && <p className={s.warn} role="alert">{error}</p>}
           <p className={s.muted}>{t("mailmerge.sampleNote")}</p>
-          <div className={s.actions}>
+          <div className={m.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={save}>{t("mailmerge.save")}</button>
           </div>
-        </section>
+          </div>
+        </Card>
         <Preview tpl={d} />
       </div>
       <PageFoot />

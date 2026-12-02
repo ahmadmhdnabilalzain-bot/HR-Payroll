@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { DownloadPdf } from "../pdf";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Amt, Back, Err, Page, Tabs } from "./Bits";
 import { planReturn } from "./plan";
@@ -32,33 +33,38 @@ export function ReturnList(p: { pos: Pos }) {
     <Page title={say("rf.title")}>
       <Tabs at="returns" say={say} office={pos.canPrice} />
       <p className={s.muted}>{say("rf.intro")}</p>
-      {openShift(w) === undefined && <p className={s.note}>
-        {say("rf.needShift")} <a href={hrefOf("pos", "till")}>
-          {say("rf.toTill")}</a></p>}
-      <form className={s.scan} onSubmit={(e) => { e.preventDefault();
-        find(); }}>
-        <label className={s.field}>{say("rf.find")}
-          <input value={text} dir="ltr" autoComplete="off"
-            onChange={(e) => setText(e.target.value)} /></label>
-        <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {say("rf.findDo")}</button>
-      </form>
+      {openShift(w) === undefined && <Card as="div" pad="sm"
+        variant="tinted" tone="attention" container>
+        <p className={s.note}>{say("rf.needShift")} <a href={hrefOf("pos",
+          "till")}>{say("rf.toTill")}</a></p></Card>}
+      <Card as="div" pad="md" container>
+        <form className={s.scan} onSubmit={(e) => { e.preventDefault();
+          find(); }}>
+          <label className={s.field}>{say("rf.find")}
+            <input value={text} dir="ltr" autoComplete="off"
+              onChange={(e) => setText(e.target.value)} /></label>
+          <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {say("rf.findDo")}</button>
+        </form>
+      </Card>
       <Err text={msg} />
-      <h2 className={s.h2}>{say("rf.made")}</h2>
+      <SectionHeader level={2} title={say("rf.made")} />
       {w.returns.length === 0 && <p className={s.muted}>{say("rf.none")}</p>}
-      <ul className={s.rows}>
-        {[...w.returns].reverse().map((r) => (
-          <li key={r.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("pos", "returns", r.id)}>
-                <strong>{r.number}</strong></a>
-              <span className={s.muted}>{say("rf.rowOf", { no:
-                saleOf(w, r.saleId)?.number ?? "" })}</span>
-              <span className={s.muted}>{pos.day(r.date)}</span>
-            </div>
-            <div className={s.rowSide}><Amt n={r.total} /></div>
-          </li>))}
-      </ul>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {[...w.returns].reverse().map((r) => (
+            <li key={r.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("pos", "returns", r.id)}>
+                  <strong>{r.number}</strong></a>
+                <span className={s.muted}>{say("rf.rowOf", { no:
+                  saleOf(w, r.saleId)?.number ?? "" })}</span>
+                <span className={s.muted}>{pos.day(r.date)}</span>
+              </div>
+              <div className={s.rowSide}><Amt n={r.total} /></div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -96,44 +102,48 @@ export function ReturnForm(p: { pos: Pos; id: string }) {
       <Tabs at="returns" say={say} office={pos.canPrice} />
       <Back say={say} k="rf.back" rest={["returns"]} />
       {sale.void !== null && <p className={s.note}>{say("why.voided")}</p>}
-      <ul className={s.rows}>
-        {sale.lines.map((l) => {
-          const done = returnedOf(w, l.id);
-          const left = l.qty - done.qty;
-          return (
-            <li key={l.id} className={s.row}>
-              <div className={s.rowMain}>
-                <strong>{pos.nameOf(l)}</strong>
-                <span className={s.muted}>{say("rf.sold", { n: l.qty,
-                  back: done.qty, left })}</span>
-              </div>
-              <div className={s.rowSide}>
-                <label className={s.field}>
-                  <span className="visually-hidden">{say("rf.units",
-                    { name: pos.nameOf(l) })}</span>
-                  <input value={qty[l.id] ?? ""} inputMode="numeric"
-                    dir="ltr" placeholder="0"
-                    aria-label={say("rf.units", { name: pos.nameOf(l) })}
-                    onChange={(e) => setQty({ ...qty, [l.id]:
-                      e.target.value })} /></label>
-              </div>
-            </li>);
-        })}
-      </ul>
-      <label className={s.field}>{say("rf.reasonIn")}
-        <input value={reason}
-          onChange={(e) => setReason(e.target.value)} /></label>
-      {plan.ok && <ul className={s.where}>
-        <li><strong>{say("rf.total")}</strong><Amt n={plan.value.total} />
-        </li>
-        {plan.value.refunds.map((x, i) => (
-          <li key={i}><strong>{x.method === "cash" ? say("rf.toCash")
-            : say("rf.toCard")}</strong><Amt n={x.amount} /></li>))}
-      </ul>}
-      <p className={s.muted}>{say("rf.rule")}</p>
-      <Err text={err} />
-      <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={refund}>{say("rf.do")}</button>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {sale.lines.map((l) => {
+            const done = returnedOf(w, l.id);
+            const left = l.qty - done.qty;
+            return (
+              <li key={l.id} className={s.row}>
+                <div className={s.rowMain}>
+                  <strong>{pos.nameOf(l)}</strong>
+                  <span className={s.muted}>{say("rf.sold", { n: l.qty,
+                    back: done.qty, left })}</span>
+                </div>
+                <div className={s.rowSide}>
+                  <label className={s.field}>
+                    <span className="visually-hidden">{say("rf.units",
+                      { name: pos.nameOf(l) })}</span>
+                    <input value={qty[l.id] ?? ""} inputMode="numeric"
+                      dir="ltr" placeholder="0"
+                      aria-label={say("rf.units", { name: pos.nameOf(l) })}
+                      onChange={(e) => setQty({ ...qty, [l.id]:
+                        e.target.value })} /></label>
+                </div>
+              </li>);
+          })}
+        </ul>
+      </Card>
+      <Card as="div" pad="md" container>
+        <label className={s.field}>{say("rf.reasonIn")}
+          <input value={reason}
+            onChange={(e) => setReason(e.target.value)} /></label>
+        {plan.ok && <ul className={s.where}>
+          <li><strong>{say("rf.total")}</strong><Amt n={plan.value.total} />
+          </li>
+          {plan.value.refunds.map((x, i) => (
+            <li key={i}><strong>{x.method === "cash" ? say("rf.toCash")
+              : say("rf.toCard")}</strong><Amt n={x.amount} /></li>))}
+        </ul>}
+        <p className={s.muted}>{say("rf.rule")}</p>
+        <Err text={err} />
+        <button type="button" className={`${b.btn} ${b.primary}`}
+          onClick={refund}>{say("rf.do")}</button>
+      </Card>
     </Page>
   );
 }
@@ -155,7 +165,7 @@ export function ReturnPage(p: { pos: Pos; id: string }) {
     <Page title={say("rf.receiptHeading", { no: r.number })}>
       <Tabs at="returns" say={say} office={pos.canPrice} />
       <Back say={say} k="rf.back" rest={["returns"]} />
-      <section className={s.receipt} aria-label={say("rf.label")}>
+      <Card as="section" pad="md" container ariaLabel={say("rf.label")}>
         <p className={s.demo}>{say("rc.demo")}</p>
         <ul className={s.where}>
           <li><strong>{say("rf.of")}</strong>
@@ -199,7 +209,7 @@ export function ReturnPage(p: { pos: Pos; id: string }) {
             filename={`refund-${r.number}.pdf`}
             doc={() => returnPdf(r, sale, names, say, pos.lang)} />
         </div>
-      </section>
+      </Card>
     </Page>
   );
 }

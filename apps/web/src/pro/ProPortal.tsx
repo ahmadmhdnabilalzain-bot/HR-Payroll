@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../views";
@@ -24,6 +25,9 @@ import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
 import { PageHeader } from "../ui/templates/PageHeader";
 import { TheEmployer, theEmployer } from "../tenant/say";
+
+type Quote = CaseView["quotes"][number];
+type Say = ReturnType<typeof useProWords>;
 
 /**
  * The PRO's page (`#/pro/<token>`): the link is the access, so it opens
@@ -71,15 +75,32 @@ export function ProPortal(p: ViewProps) {
 function NotOpen() {
   const say = useProWords();
   return (
-    <section className={s.section}>
+    <Card as="section" informational className={s.section}>
       <PageHeader crumbs={[{ label: say("pp.desk") }]}
         title={say("pp.notOpen")}
         state={{ word: say("pp.st.notOpen"), tone: "warning" }} />
       <p className={s.line}>{say("pp.notOpenBody",
         { who: theEmployer() })}</p>
       <p className={s.meta}>{say("pp.onlyOne")}</p>
-    </section>
+    </Card>
   );
+}
+
+/** The word and tone of a quotation or an invoice, as the PRO reads it. */
+function quoteState(q: Quote, m: CaseView["money"], say: Say):
+  { word: string; tone: KitTone } {
+  if (q.decision === null) {
+    return { word: say("pp.waitEmp", { who: theEmployer() }),
+      tone: "attention" };
+  }
+  if (q.decision.outcome === "declined") {
+    return { word: say("pp.declined"), tone: "critical" };
+  }
+  if (q.id !== m.accepted?.id) {
+    return { word: say("pp.signedOff"), tone: "neutral" };
+  }
+  if (m.finance === null) return { word: say("p.signed"), tone: "info" };
+  return { word: say("p.accepted"), tone: "positive" };
 }
 
 function Case(p: { c: CaseView; token: string }) {
@@ -105,7 +126,7 @@ function Case(p: { c: CaseView; token: string }) {
   const open = !c.closed;
   return (
     <>
-      <div className={s.block}>
+      <Card informational className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
         <PageHeader crumbs={[{ label: say("pp.desk") }]}
           title={`${pkg.requestType}: ${pkg.holder}`}
@@ -113,9 +134,10 @@ function Case(p: { c: CaseView; token: string }) {
             tone: c.closed ? "success" : "neutral" }} />
         <p className={s.line}>{say("p.onlyCase")}</p>
         <Steps c={c} />
-      </div>
-      <section className={s.section} aria-label={say("pp.pkg")}>
-        <h2>{say("pp.theCase")}</h2>
+      </Card>
+      <Card as="section" informational className={s.section}
+        ariaLabel={say("pp.pkg")}>
+        <SectionHeader title={say("pp.theCase")} />
         <Facts items={[
           [say("f.paper"), `${pkg.paper.kind}, ${pkg.paper.number}`],
           [say("f.issued"), day(pkg.paper.issuedOn)],
@@ -132,17 +154,18 @@ function Case(p: { c: CaseView; token: string }) {
           ...(c.case.note.trim() === "" ? []
             : [[say("f.note"), c.case.note] as [string, string]]),
         ]} />
-      </section>
-      <section className={s.section} aria-label={say("pp.docs")}>
-        <h2>{say("pp.docs")}</h2>
+      </Card>
+      <Card as="section" className={s.section} ariaLabel={say("pp.docs")}>
+        <SectionHeader title={say("pp.docs")} />
         <DocList docs={pkg.docs} sent={sent} />
         <span className={s.row}>
           <DownloadPdf doc={() => caseDoc(pkg, c.case.pro.name)}
             menu={false} label={say("pp.dlPdf")} />
         </span>
-      </section>
-      <section className={s.section} aria-label={say("pp.progress")}>
-        <h2>{say("pp.yourProg")}</h2>
+      </Card>
+      <Card as="section" className={s.section}
+        ariaLabel={say("pp.progress")}>
+        <SectionHeader title={say("pp.yourProg")} />
         <span className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={!open || c.moves.some((m) => m.step === "in-progress")}
@@ -154,21 +177,26 @@ function Case(p: { c: CaseView; token: string }) {
           </button>
         </span>
         <p className={s.meta}>{say("pp.progNote", { who: theEmployer() })}</p>
-      </section>
-      <section className={s.section} aria-label={say("bit.comments")}>
-        <h2>{say("bit.comments")}</h2>
+      </Card>
+      <Card as="section" className={s.section}
+        ariaLabel={say("bit.comments")}>
+        <SectionHeader title={say("bit.comments")} />
         <Thread c={c} as="pro" who={c.case.pro.name} readOnly={!open} />
-      </section>
-      <section className={s.section} aria-label={say("pp.requests")}>
-        <h2>{say("pp.reqTo", { who: theEmployer() })}</h2>
+      </Card>
+      <Card as="section" className={s.section}
+        ariaLabel={say("pp.requests")}>
+        <SectionHeader title={say("pp.reqTo", { who: theEmployer() })} />
         {c.requests.length > 0 && (
           <ul className={s.list}>
             {c.requests.map((r) => (
               <li key={r.id}>
                 <span>{data.pro.askWord[r.kind]}: {r.detail}</span>
-                <span className={s.chip}>{r.answer === null ? say("pp.waiting")
-                  : r.answer.outcome === "sent" ? say("pp.answered")
-                    : say("pp.declined")}</span>
+                <StatusChip tone={r.answer === null ? "neutral"
+                  : r.answer.outcome === "sent" ? "positive" : "critical"}>
+                  {r.answer === null ? say("pp.waiting")
+                    : r.answer.outcome === "sent" ? say("pp.answered")
+                      : say("pp.declined")}
+                </StatusChip>
                 {r.answer !== null && (
                   <span className={s.meta}>{r.answer.note}
                     {r.answer.fileName !== null
@@ -179,41 +207,39 @@ function Case(p: { c: CaseView; token: string }) {
           </ul>
         )}
         {open && <RequestForm c={c} docs={pkg.docs} />}
-      </section>
-      <section className={s.section} aria-label={say("pp.qiLabel")}>
-        <h2>{say("pp.qiTitle")}</h2>
+      </Card>
+      <Card as="section" className={s.section} ariaLabel={say("pp.qiLabel")}>
+        <SectionHeader title={say("pp.qiTitle")} />
         {c.quotes.length === 0 && <p className={s.meta}>
           {say("pp.noneYet")}</p>}
         <ul className={s.list}>
-          {c.quotes.map((q) => (
-            <li key={q.id}>
-              <span>{q.kind === "quotation" ? say("pp.quotation")
-                : say("pp.invoice")},
-                {" "}<Money value={q.total} /> · {q.fileName}
-                {" "}({q.fileSize})</span>
-              <span className={s.chip}>{q.decision === null
-                ? say("pp.waitEmp", { who: theEmployer() })
-                : q.decision.outcome === "declined" ? say("pp.declined")
-                  : q.id !== m.accepted?.id ? say("pp.signedOff")
-                    : m.finance === null ? say("p.signed")
-                      : say("p.accepted")}</span>
-              {q.id === m.accepted?.id && m.finance === null &&
-                m.hr !== null && <span className={s.meta}>
-                {say("p.waitFin")}</span>}
-              {q.id === m.accepted?.id && m.promisedBy !== null && (
-                <span className={s.meta}>{say("p.promisedBy",
-                  { day: dayText(m.promisedBy, lang) })}</span>
-              )}
-              {q.kind === "quotation" && q.days !== null && (
-                <span className={s.meta}>{say("p.promised",
-                  { n: q.days })}</span>
-              )}
-              {q.decision?.outcome === "declined" &&
-                q.decision.reason !== "" && (
-                <span className={s.meta}>{q.decision.reason}</span>
-              )}
-            </li>
-          ))}
+          {c.quotes.map((q) => {
+            const st = quoteState(q, m, say);
+            return (
+              <li key={q.id}>
+                <span>{q.kind === "quotation" ? say("pp.quotation")
+                  : say("pp.invoice")},
+                  {" "}<Money value={q.total} /> · {q.fileName}
+                  {" "}({q.fileSize})</span>
+                <StatusChip tone={st.tone}>{st.word}</StatusChip>
+                {q.id === m.accepted?.id && m.finance === null &&
+                  m.hr !== null && <span className={s.meta}>
+                  {say("p.waitFin")}</span>}
+                {q.id === m.accepted?.id && m.promisedBy !== null && (
+                  <span className={s.meta}>{say("p.promisedBy",
+                    { day: dayText(m.promisedBy, lang) })}</span>
+                )}
+                {q.kind === "quotation" && q.days !== null && (
+                  <span className={s.meta}>{say("p.promised",
+                    { n: q.days })}</span>
+                )}
+                {q.decision?.outcome === "declined" &&
+                  q.decision.reason !== "" && (
+                  <span className={s.meta}>{q.decision.reason}</span>
+                )}
+              </li>
+            );
+          })}
         </ul>
         {m.payment !== null && (
           <p className={s.line}>{say("p.paid", {
@@ -236,8 +262,10 @@ function Case(p: { c: CaseView; token: string }) {
           <QuoteForm c={c} />}
         {open && asking && <p className={s.meta}>{say("pp.looking",
           { who: TheEmployer() })}</p>}
-      </section>
-      <p className={s.note}>{data.pro.note}</p>
+      </Card>
+      <Card informational pad="sm">
+        <p className={s.meta}>{data.pro.note}</p>
+      </Card>
     </>
   );
 }

@@ -13,20 +13,23 @@ import {
   teamRateNow,
   waitingOnEmployee,
 } from "../../people/appraisal/progress";
-import { shortDay, Status, type Tone } from "../../people/team/common";
-import s from "../../people/team/team.module.css";
+import { shortDay } from "../../people/team/common";
 import b from "../../ui/button.module.css";
+import {
+  Avatar, Card, SectionHeader, StatusChip, type KitTone,
+} from "../../ui/kit";
 import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { REVIEWS_AR } from "../board/words-ar";
+import e from "./extra.module.css";
 import { fill, X } from "./words";
 
 const W = X.grow;
 const SCORES = ["attendance", "quality", "teamwork", "learning"] as const;
-const TONE = (r: ReviewView): Tone => r.cycle.closed ? "ok"
-  : r.selfSent && !r.managerSent ? "warn" : "plain";
+const TONE = (r: ReviewView): KitTone => r.cycle.closed ? "positive"
+  : r.selfSent && !r.managerSent ? "attention" : "neutral";
 
 /**
  * E11, Team probation and appraisal (manager): the appraisals of the
@@ -93,48 +96,55 @@ export function TeamReviews() {
         ]}
         columns={[
           { key: "p", label: W.person, render: (r) => (
-            <span className={s.name}>
-              <span>{r.name}</span>
-              <span className={s.sub}>{r.title}</span>
+            <span className={e.who}>
+              <Avatar id={r.employeeId} name={r.name} size={32} />
+              <span className={e.name}>
+                <span>{r.name}</span>
+                <span className={e.sub}>{r.title}</span>
+              </span>
             </span>) },
           { key: "s", label: W.appraisal, render: (r) => (
-            <Status tone={TONE(r)}>{teamRateNow(r) ? W.mgrTodo
+            <StatusChip tone={TONE(r)} quiet>{teamRateNow(r) ? W.mgrTodo
               : waitingOnEmployee(r) ? W.waitOnEmployee
-                : STATUS_WORD[r.status]}</Status>) },
+                : STATUS_WORD[r.status]}</StatusChip>) },
           { key: "r", label: W.ratingCol, render: (r) =>
             r.managerRating !== null ? ratingWords(r.managerRating)
               : r.suggestion.rating !== null && r.selfSent
                 ? `Suggested ${r.suggestion.rating}` : "-" },
         ]}
         empty={team.size === 0 ? W.teamEmpty : W.emptyApp} />
-      <section className={s.after} aria-labelledby="grow-prob">
-        <h2 id="grow-prob" className={s.sectionTitle}>{W.probation}</h2>
-        <ul className={s.group}>
+      <Card as="section" container pad="md" labelledBy="grow-prob"
+        className={e.after}>
+        <SectionHeader level={2} id="grow-prob" title={W.probation} />
+        <ul className={e.probList}>
           {probation.length === 0 && (
-            <li><span className={s.line}><span className={s.lineMain}>
+            <li><span className={e.probRow}><span className={e.probMain}>
               {W.noProbation}</span></span></li>)}
           {probation.map((x) => {
             const r = recordOf(x);
             return (
               <LinkItem key={x.id}
                 href={hrefOf("people", x.employeeId)}><span
-                className={s.line}>
-                <span className={s.lineMain}>
+                className={e.probRow}>
+                <Avatar id={x.employeeId} name={x.employeeName} size={32} />
+                <span className={e.probMain}>
                   <a href={hrefOf("people", x.employeeId)}>
                     {x.employeeName}</a>
                   <small>{fill(W.onProbation,
                     { date: x.probationEnd.display })}</small>
-                  <Status tone={r === undefined ? "open" : "warn"}>
+                  <StatusChip tone={r === undefined ? "info" : "attention"}
+                    quiet>
                     {r === undefined ? x.statusText : fill(W.waitingHr,
-                      { name: gmName })}</Status>
+                      { name: gmName })}
+                  </StatusChip>
                 </span>
                 {r === undefined ? (
                   <button type="button"
-                    className={`${b.btn} ${b.secondary} ${s.tall}`}
+                    className={`${b.btn} ${b.secondary} ${e.tap}`}
                     aria-label={`${W.evaluate}: ${x.employeeName}`}
                     onClick={() => setForm(x)}>{W.evaluate}</button>) : (
                   <button type="button"
-                    className={`${b.btn} ${b.quiet} ${s.tall}`}
+                    className={`${b.btn} ${b.quiet} ${e.tap}`}
                     onClick={() => {
                       dispatch({ type: "team-probation-withdraw",
                         id: x.id });
@@ -143,7 +153,7 @@ export function TeamReviews() {
               </span></LinkItem>);
           })}
         </ul>
-      </section>
+      </Card>
       {form !== null && (
         <ApprovalForm open title={fill(W.formTitle, { name:
           form.employeeName })} maker={myName} checker={gmName}

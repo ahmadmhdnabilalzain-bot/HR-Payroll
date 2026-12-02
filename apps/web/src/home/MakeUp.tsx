@@ -5,6 +5,8 @@ import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { useLocale } from "../i18n/LocaleProvider";
 import { monthName, SignedMoney } from "../payrun/Change";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { Money } from "../ui/Money";
 import { useRowLink } from "../ui/RowLink";
 import { Sources } from "./Sources";
@@ -25,11 +27,10 @@ export function MakeUp() {
   const note = notes(data)[0];
   const month = monthName(run.prevMonth, lang);
   return (
-    <section className={s.panel} aria-labelledby="makeup-title">
-      <header className={s.head}>
-        <h2 id="makeup-title" className={s.title}>{t("home.makeUp")}</h2>
-        <span className={s.note}>{t("home.vsLast", { month })}</span>
-      </header>
+    <Card as="section" labelledBy="makeup-title" pad="md" container
+      className={s.panel}>
+      <SectionHeader id="makeup-title" title={t("home.makeUp")}
+        sub={t("home.vsLast", { month })} />
       <div className={s.rows}>
         <Row label={t("home.gross")} now={h.grossTotalFils}
           prev={run.prev.gross} href={hrefOf("reports", "summary")} />
@@ -56,7 +57,7 @@ export function MakeUp() {
         </button>
       </p>
       <Sources note={note?.reason[lang] ?? null} />
-    </section>
+    </Card>
   );
 }
 

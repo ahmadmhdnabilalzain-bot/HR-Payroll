@@ -4,8 +4,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { ApprovalForm, FilterList, KeyValues, RecordTabs }
   from "../ui/templates";
-import { Status } from "../people/papers/Status";
+import { StatusChip } from "../ui/kit";
 import { myRequestItems } from "./requests-model";
+import { kitTone } from "./tone";
 import { ticketRows } from "../people/requests/model";
 import { NotFound } from "../people/papers/Outside";
 import { Thread } from "../people/requests/Thread";
@@ -48,7 +49,7 @@ export function MyAsks() {
           { key: "o", label: t("swProMeDocs.meAsksColSent"),
             render: (i) => p.when(i.on) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (i) => (
-            <Status word={i.word} tone={i.tone} />) },
+            <StatusChip tone={kitTone(i.tone)}>{i.word}</StatusChip>) },
         ]}
         empty={t("swProMeDocs.meAsksEmpty")}
         actions={(

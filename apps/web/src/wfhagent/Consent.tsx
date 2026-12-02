@@ -1,5 +1,6 @@
 import { formatDate } from "../i18n/format";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { useWfh } from "./useWfh";
 import s from "./wfhagent.module.css";
@@ -8,12 +9,13 @@ import s from "./wfhagent.module.css";
 export function NeverCaptured() {
   const { t } = useWfh();
   return (
-    <section className={`${s.card} ${s.never}`} aria-labelledby="wfh-never">
-      <h2 id="wfh-never" className={s.title}>{t("wfh.neverTitle")}</h2>
+    <Card as="section" labelledBy="wfh-never" variant="tinted" tone="info"
+      informational>
+      <SectionHeader level={2} id="wfh-never" title={t("wfh.neverTitle")} />
       <p className={s.text}>{t("wfh.neverText")}</p>
-      <h3 className={s.title}>{t("wfh.collectsTitle")}</h3>
+      <SectionHeader level={3} title={t("wfh.collectsTitle")} />
       <p className={s.text}>{t("wfh.collectsText")}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -34,8 +36,8 @@ export function Consent() {
       : c.decision === "declined" ? "wfh.consentDeclined"
         : "wfh.consentWithdrawn", { date: formatDate(c.on, lang) });
   return (
-    <section className={s.card} aria-labelledby="wfh-consent">
-      <h2 id="wfh-consent" className={s.title}>{t("wfh.consentTitle")}</h2>
+    <Card as="section" labelledBy="wfh-consent" container>
+      <SectionHeader id="wfh-consent" title={t("wfh.consentTitle")} />
       <p className={s.text}>{t("wfh.consentText",
         { version: w.noticeVersion })}</p>
       {c === undefined ? <Empty compact title={status} />
@@ -59,6 +61,6 @@ export function Consent() {
               {t("wfh.decline")}</Button>)}
         </div>
       ))}
-    </section>
+    </Card>
   );
 }

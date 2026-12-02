@@ -5,9 +5,11 @@ import { ApprovalForm, FilterList, type FormValues }
   from "../ui/templates";
 import { changeRows } from "../people/requests/model";
 import { stepBy } from "../people/requests/model";
-import { Stack, Status } from "../people/papers/Status";
+import { Stack } from "../people/papers/Status";
 import { useRequests } from "../people/requests/useRequests";
 import { CHANGE_STATUS, VERB } from "../people/requests/words";
+import { StatusChip } from "../ui/kit";
+import { kitTone } from "./tone";
 import { ITEM_HINT, ITEM_WORD, waitingFor } from "./change-item";
 
 /**
@@ -39,7 +41,8 @@ export function MyChange() {
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
             const [key, tone] = CHANGE_STATUS[r.status];
             const word = t(key);
-            return <Stack main={<Status word={word} tone={tone} />}
+            return <Stack main={<StatusChip tone={kitTone(tone)}>
+              {word}</StatusChip>}
               sub={r.step !== null
                 ? p.byLine(t(VERB[r.status] ?? key), r.step) : ""} />;
           } },

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { Card, SectionHeader } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, Back, Err, Page, Status, Tabs } from "./Bits";
@@ -57,24 +58,26 @@ export function SalesList(p: { pos: Pos }) {
             onClick={() => setHow(f)}>{say(`sh2.${f}`)}</button>))}
       </div>
       {rows.length === 0 && <Empty compact title={say("sa.none")} />}
-      <ul className={s.rows}>
-        {rows.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("pos", "sales", x.id)}>
-                <strong>{x.number}</strong></a>
-              <span>{pos.who(x.cashier)}</span>
-              <span className={s.muted}>{pos.day(x.date)}</span>
-            </div>
-            <div className={s.rowSide}>
-              {x.void !== null ? <Status state="void"
-                word={say("sa.void")} /> : x.sync === "queued"
-                ? <Status state="queued" word={say("rc.queuedShort")} />
-                : null}
-              <Amt n={x.total} />
-            </div>
-          </li>))}
-      </ul>
+      <Card as="div" pad="none" container>
+        <ul className={s.rows}>
+          {rows.map((x) => (
+            <li key={x.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("pos", "sales", x.id)}>
+                  <strong>{x.number}</strong></a>
+                <span>{pos.who(x.cashier)}</span>
+                <span className={s.muted}>{pos.day(x.date)}</span>
+              </div>
+              <div className={s.rowSide}>
+                {x.void !== null ? <Status state="void"
+                  word={say("sa.void")} /> : x.sync === "queued"
+                  ? <Status state="queued" word={say("rc.queuedShort")} />
+                  : null}
+                <Amt n={x.total} />
+              </div>
+            </li>))}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -112,8 +115,9 @@ export function SalePage(p: { pos: Pos; id: string }) {
         {x.void === null && <a className={`${b.btn} ${b.quiet}`}
           href={hrefOf("pos", "returns", x.id)}>{say("sa.return")}</a>}
       </div>
-      {canVoid && <section className={s.form} aria-labelledby="void">
-        <h2 id="void" className={s.h2}>{say("sa.voidTitle")}</h2>
+      {canVoid && <Card as="section" pad="md" container
+        labelledBy="void">
+        <SectionHeader id="void" level={2} title={say("sa.voidTitle")} />
         <p className={s.muted}>{say("sa.voidHelp")}</p>
         <label className={s.field}>{say("sa.voidReason")}
           <input value={reason}
@@ -121,7 +125,7 @@ export function SalePage(p: { pos: Pos; id: string }) {
         <Err text={err} />
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={voidIt}>{say("sa.voidDo")}</button>
-      </section>}
+      </Card>}
     </Page>
   );
 }

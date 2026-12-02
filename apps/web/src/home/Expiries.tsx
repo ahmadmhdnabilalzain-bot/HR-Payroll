@@ -3,6 +3,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { RowLink } from "../ui/RowLink";
 import s from "./Side.module.css";
 
@@ -17,13 +19,10 @@ export function Expiries() {
   const { data } = useDemo();
   const list = data.documents().filter((d) => d.daysLeft <= WINDOW_DAYS);
   return (
-    <section className={s.panel} aria-labelledby="expiries-title">
-      <header className={s.head}>
-        <h2 id="expiries-title" className={s.title}>
-          {t("home.expiriesTitle")}
-        </h2>
-        <span className={s.note}>{t("home.expiriesSub")}</span>
-      </header>
+    <Card as="section" labelledBy="expiries-title" pad="md" container
+      className={s.panel}>
+      <SectionHeader id="expiries-title" title={t("home.expiriesTitle")}
+        sub={t("home.expiriesSub")} />
       <ul className={s.list}>
         {list.map((d) => (
           <li key={d.id}>
@@ -31,7 +30,7 @@ export function Expiries() {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }
 

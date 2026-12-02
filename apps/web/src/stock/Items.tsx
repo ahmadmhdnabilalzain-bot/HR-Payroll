@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Method, Page, Tabs, WhyLine } from "./Bits";
@@ -11,6 +12,7 @@ import { lowList } from "./reorder";
 import { valuation } from "./world";
 import type { Stock } from "./useStock";
 import s from "./stock.module.css";
+import o from "./stock-ops-blocks.module.css";
 
 /** `#/stock/items`: every item, with what is on hand. */
 export function ItemList(p: { st: Stock }) {
@@ -43,34 +45,39 @@ export function ItemList(p: { st: Stock }) {
       <label className={s.field}>{say("items.search")}
         <input value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <div role="group" aria-label={say("items.catFilter")}
-        className={s.catChips}>
+        className={o.catChips}>
         {([["", say("items.catAll"), all.length],
           ...CATS.map((c) => [c.id, catName(c.id), all.filter((r) =>
             r.item.cat === c.id).length] as const)] as const)
           .map(([id, name, n]) => (
             <button key={id} type="button" aria-pressed={cat === id}
-              className={s.catChip}
+              className={o.catChip}
               onClick={() => setCat(id as CatId | "")}>
               {say("items.catChip", { name, n: st.num(n) })}</button>))}
       </div>
       {rows.length === 0 && <p className={s.muted}>{say("items.none")}</p>}
-      <ul className={s.rows}>
+      <ul className={o.list}>
         {rows.map((r) => {
           const href = hrefOf("stock", "items", r.item.id);
           const low = lowIds.has(r.item.id);
           return (
-            <LinkItem key={r.item.id} href={href} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={href}><strong>{r.item.code}</strong></a>
-                <span>{st.nameOf(r.item)}</span>
-                <span className={s.muted}>{catName(r.item.cat)}</span>
-                <span className={s.muted}>{say("items.onHand", {
-                  n: st.num(r.qty), unit: st.unitOf(r.item.unit) })}</span>
-              </div>
-              <div className={s.rowSide}>
-                {low && <span className={s.flag}>{say("items.low")}</span>}
-                <Amt n={r.value} />
-              </div>
+            <LinkItem key={r.item.id} href={href} className={o.rowItem}>
+              <Card container pad="sm">
+                <div className={o.rowBody}>
+                  <div className={o.rowMain}>
+                    <a href={href}><strong>{r.item.code}</strong></a>
+                    <span>{st.nameOf(r.item)}</span>
+                    <span className={s.muted}>{catName(r.item.cat)}</span>
+                    <span className={s.muted}>{say("items.onHand", {
+                      n: st.num(r.qty), unit: st.unitOf(r.item.unit) })}</span>
+                  </div>
+                  <div className={o.rowSide}>
+                    {low && <StatusChip tone="attention">
+                      {say("items.low")}</StatusChip>}
+                    <Amt n={r.value} />
+                  </div>
+                </div>
+              </Card>
             </LinkItem>);
         })}
       </ul>
@@ -125,50 +132,52 @@ export function ItemForm(p: { st: Stock; id: string }) {
       <Tabs at="items" say={say} />
       <Method say={say} />
       {crumb(st, "items.back", ["items"])}
-      <form className={s.form} onSubmit={(e) => { e.preventDefault();
-        save(); }}>
-        <label className={s.field}>{say("items.code")}
-          <input value={f.code} dir="ltr" onChange={(e) =>
-            setF({ ...f, code: e.target.value })} /></label>
-        <label className={s.field}>{say("items.name")}
-          <input value={f.name} onChange={(e) =>
-            setF({ ...f, name: e.target.value })} /></label>
-        <label className={s.field}>{say("items.nameAr")}
-          <input value={f.nameAr} dir="rtl" onChange={(e) =>
-            setF({ ...f, nameAr: e.target.value })} /></label>
-        <label className={s.field}>{say("items.unit")}
-          <select value={f.unit} disabled={locked} onChange={(e) =>
-            setF({ ...f, unit: e.target.value as UnitId })}>
-            {UNITS.map((u) => <option key={u.id} value={u.id}>
-              {st.unitOf(u.id)}</option>)}
-          </select></label>
-        <label className={s.field}>{say("items.cat")}
-          <select value={f.cat} onChange={(e) =>
-            setF({ ...f, cat: e.target.value as CatId })}>
-            {CATS.map((c) => <option key={c.id} value={c.id}>
-              {st.lang === "ar" ? c.ar : c.en}</option>)}
-          </select></label>
-        {locked && <p className={s.muted}>{say("items.unitLocked")}</p>}
-        <label className={s.field}>{say("items.reorder")}
-          <input value={level} inputMode="numeric" dir="ltr"
-            onChange={(e) => setLevel(e.target.value)} /></label>
-        <p className={s.muted}>{say("items.reorderNote")}</p>
-        <label className={s.field}>{say("reo.itemMax")}
-          <input value={top} inputMode="numeric" dir="ltr"
-            onChange={(e) => setTop(e.target.value)} /></label>
-        <p className={s.muted}>{say("reo.itemMaxNote")}</p>
-        <label className={s.field}>{say("items.note")}
-          <input value={f.note} onChange={(e) =>
-            setF({ ...f, note: e.target.value })} /></label>
-        <WhyLine why={touched ? why : null} say={say} />
-        <div className={s.actions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={why !== null}>{say("items.save")}</button>
-          <a className={`${b.btn} ${b.quiet}`}
-            href={hrefOf("stock", "items", ...(was === undefined ? []
-              : [was.id]))}>{say("cancel")}</a>
-        </div>
-      </form>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => { e.preventDefault();
+          save(); }}>
+          <label className={s.field}>{say("items.code")}
+            <input value={f.code} dir="ltr" onChange={(e) =>
+              setF({ ...f, code: e.target.value })} /></label>
+          <label className={s.field}>{say("items.name")}
+            <input value={f.name} onChange={(e) =>
+              setF({ ...f, name: e.target.value })} /></label>
+          <label className={s.field}>{say("items.nameAr")}
+            <input value={f.nameAr} dir="rtl" onChange={(e) =>
+              setF({ ...f, nameAr: e.target.value })} /></label>
+          <label className={s.field}>{say("items.unit")}
+            <select value={f.unit} disabled={locked} onChange={(e) =>
+              setF({ ...f, unit: e.target.value as UnitId })}>
+              {UNITS.map((u) => <option key={u.id} value={u.id}>
+                {st.unitOf(u.id)}</option>)}
+            </select></label>
+          <label className={s.field}>{say("items.cat")}
+            <select value={f.cat} onChange={(e) =>
+              setF({ ...f, cat: e.target.value as CatId })}>
+              {CATS.map((c) => <option key={c.id} value={c.id}>
+                {st.lang === "ar" ? c.ar : c.en}</option>)}
+            </select></label>
+          {locked && <p className={s.muted}>{say("items.unitLocked")}</p>}
+          <label className={s.field}>{say("items.reorder")}
+            <input value={level} inputMode="numeric" dir="ltr"
+              onChange={(e) => setLevel(e.target.value)} /></label>
+          <p className={s.muted}>{say("items.reorderNote")}</p>
+          <label className={s.field}>{say("reo.itemMax")}
+            <input value={top} inputMode="numeric" dir="ltr"
+              onChange={(e) => setTop(e.target.value)} /></label>
+          <p className={s.muted}>{say("reo.itemMaxNote")}</p>
+          <label className={s.field}>{say("items.note")}
+            <input value={f.note} onChange={(e) =>
+              setF({ ...f, note: e.target.value })} /></label>
+          <WhyLine why={touched ? why : null} say={say} />
+          <div className={s.actions}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}
+              disabled={why !== null}>{say("items.save")}</button>
+            <a className={`${b.btn} ${b.quiet}`}
+              href={hrefOf("stock", "items", ...(was === undefined ? []
+                : [was.id]))}>{say("cancel")}</a>
+          </div>
+        </form>
+      </Card>
     </Page>
   );
 }

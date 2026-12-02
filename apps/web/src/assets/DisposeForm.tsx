@@ -2,7 +2,8 @@ import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, Page, tryAmt, Tabs } from "./Bits";
+import { AmountInput, Amt, Note, Page, tryAmt, Tabs } from "./Bits";
+import { Card } from "../ui/kit";
 import type { Method } from "./model";
 import { monthOf } from "./months";
 import { unrunMonths, whyNotDispose } from "./rules";
@@ -43,7 +44,7 @@ export function DisposeForm(p: { a: Assets; id: string }) {
     <Page title={say("disp.title", { tag: x.tag })}>
       <Tabs at="register" say={say} />
       <p className={s.muted}>{say("disp.intro")}</p>
-      <div className={s.form}>
+      <Card container pad="md"><div className={s.form}>
         <div className={s.grid2}>
           <label className={s.field}>{say("disp.date")}
             <input type="date" value={date}
@@ -57,14 +58,14 @@ export function DisposeForm(p: { a: Assets; id: string }) {
         </div>
         <AmountInput label={say("disp.proceeds")} value={proceeds}
           onChange={setProceeds} />
-        <p className={s.note}>{say("disp.nbvNow")} <Amt n={nbv} />
+        <Note>{say("disp.nbvNow")} <Amt n={nbv} />
           {result !== null && <> {say(result >= 0 ? "disp.wouldGain"
-            : "disp.wouldLoss")} <Amt n={Math.abs(result)} /></>}</p>
-        {unrun.length > 0 && <p className={s.note}>
+            : "disp.wouldLoss")} <Amt n={Math.abs(result)} /></>}</Note>
+        {unrun.length > 0 && <Note linked>
           {say("why.unrun-months")} {unrun.map((m) => a.month(m))
             .join(", ")} <a href={hrefOf("assets", "run")}>
-            {say("tab.run")}</a></p>}
-        <p className={s.honest}>{say("disp.postNote")}</p>
+            {say("tab.run")}</a></Note>}
+        <Note>{say("disp.postNote")}</Note>
         {err !== "" && <p className={s.error} role="alert">{err}</p>}
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
@@ -72,7 +73,7 @@ export function DisposeForm(p: { a: Assets; id: string }) {
           <a className={`${b.btn} ${b.quiet}`}
             href={hrefOf("assets", x.id)}>{say("cancel")}</a>
         </div>
-      </div>
+      </div></Card>
     </Page>
   );
 }

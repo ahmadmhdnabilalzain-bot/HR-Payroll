@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { StatusChip, type KitTone } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
@@ -76,8 +77,12 @@ export function Tabs(p: { at: string; say: Say; office: boolean }) {
   );
 }
 
+/** A status word as an icon and a word (never colour alone). */
+const TONE: Record<string, KitTone> = { open: "info", closed: "neutral",
+  on: "positive", off: "neutral", void: "critical", queued: "attention" };
+
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.word}</StatusChip>;
 }
 
 export const Back = (p: { say: Say; k: WordKey; rest: string[] }) => (

@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useTemp } from "./ctx";
 import { mayAct, seesPay } from "./model";
@@ -25,38 +26,40 @@ function WorkerLine(p: { w: Worker }) {
   const agency = state.tmpAgencies.find((a) => a.id === w.agencyId);
   const next = rateOf(rate);
   return (
-    <li className={s.card} data-testid={`worker-${w.ref}`}>
-      <div className={s.row}>
-        <span className={s.big}>{`${w.name} · ${w.ref}`}</span>
-        <span className={s.lineEnd}>
-          {tx(w.active ? "stActive" : "stNotActive")}</span>
-      </div>
-      <dl className={s.facts}>
-        <dt>{tx("agency")}</dt><dd>{agency?.name ?? ""}</dd>
-        <dt>{tx("trade")}</dt><dd>{w.trade}</dd>
-        {seesPay(state) && (<>
-          <dt>{tx("rate")}</dt>
-          <dd><Money value={fils(BigInt(w.rateFils))} size="sm"
-            tween={false} /></dd></>)}
-      </dl>
-      {mayAct(state) && (
+    <li data-testid={`worker-${w.ref}`}>
+      <Card container pad="md">
+        <SectionHeader level={3} title={`${w.name} · ${w.ref}`} />
         <div className={s.row}>
-          <Field id={`rate-${w.id}`} label={tx("newRate")} value={rate}
-            onChange={setRate} />
-          <button type="button" disabled={next === null ||
-            next === w.rateFils} className={`${b.btn} ${b.secondary}`}
-          onClick={() => {
-            if (next === null) return;
-            dispatch({ type: "tmp-worker-rate", id: w.id, rateFils: next,
-              on, by });
-            setRate("");
-            say("toastRate");
-          }}>{tx("changeRate")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => dispatch({ type: "tmp-worker-active",
-              id: w.id, active: !w.active, on, by })}>
-            {tx(w.active ? "markNotActive" : "markActive")}</button>
-        </div>)}
+          <StatusChip tone={w.active ? "positive" : "neutral"}>
+            {tx(w.active ? "stActive" : "stNotActive")}</StatusChip>
+        </div>
+        <dl className={s.facts}>
+          <dt>{tx("agency")}</dt><dd>{agency?.name ?? ""}</dd>
+          <dt>{tx("trade")}</dt><dd>{w.trade}</dd>
+          {seesPay(state) && (<>
+            <dt>{tx("rate")}</dt>
+            <dd><Money value={fils(BigInt(w.rateFils))} size="sm"
+              tween={false} /></dd></>)}
+        </dl>
+        {mayAct(state) && (
+          <div className={s.row}>
+            <Field id={`rate-${w.id}`} label={tx("newRate")} value={rate}
+              onChange={setRate} />
+            <button type="button" disabled={next === null ||
+              next === w.rateFils} className={`${b.btn} ${b.secondary}`}
+            onClick={() => {
+              if (next === null) return;
+              dispatch({ type: "tmp-worker-rate", id: w.id, rateFils: next,
+                on, by });
+              setRate("");
+              say("toastRate");
+            }}>{tx("changeRate")}</button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => dispatch({ type: "tmp-worker-active",
+                id: w.id, active: !w.active, on, by })}>
+              {tx(w.active ? "markNotActive" : "markActive")}</button>
+          </div>)}
+      </Card>
     </li>
   );
 }
@@ -71,31 +74,33 @@ function AddWorker() {
   const ok = name.trim() !== "" && agencyId !== "" && trade.trim() !== ""
     && r !== null;
   return (
-    <form className={s.form} aria-label={tx("addWorker")}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!ok || r === null) return;
-        dispatch({ type: "tmp-worker-add", name, agencyId, trade,
-          rateFils: r, on, by });
-        say("toastWorker");
-        setName(""); setTrade(""); setRate("");
-      }}>
-      <Field id="wk-name" label={tx("workerName")} value={name}
-        onChange={setName} />
-      <Pick id="wk-agency" label={tx("agency")} value={agencyId}
-        onChange={setAgencyId} blank={tx("choose")}
-        options={state.tmpAgencies.map((a) => ({ value: a.id,
-          label: a.name }))} />
-      <Field id="wk-trade" label={tx("trade")} value={trade}
-        onChange={setTrade} />
-      <Field id="wk-rate" label={tx("rateAgreed")} value={rate}
-        onChange={setRate} hint="0.00" />
-      <p className={s.muted}>{tx("notEmployees")}</p>
-      <div className={s.row}>
-        <button type="submit" disabled={!ok}
-          className={`${b.btn} ${b.primary}`}>{tx("addWorker")}</button>
-      </div>
-    </form>
+    <Card as="section" pad="md" container>
+      <form className={s.fields} aria-label={tx("addWorker")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!ok || r === null) return;
+          dispatch({ type: "tmp-worker-add", name, agencyId, trade,
+            rateFils: r, on, by });
+          say("toastWorker");
+          setName(""); setTrade(""); setRate("");
+        }}>
+        <Field id="wk-name" label={tx("workerName")} value={name}
+          onChange={setName} />
+        <Pick id="wk-agency" label={tx("agency")} value={agencyId}
+          onChange={setAgencyId} blank={tx("choose")}
+          options={state.tmpAgencies.map((a) => ({ value: a.id,
+            label: a.name }))} />
+        <Field id="wk-trade" label={tx("trade")} value={trade}
+          onChange={setTrade} />
+        <Field id="wk-rate" label={tx("rateAgreed")} value={rate}
+          onChange={setRate} hint="0.00" />
+        <p className={`${s.muted} ${s.wide}`}>{tx("notEmployees")}</p>
+        <div className={`${s.row} ${s.wide}`}>
+          <button type="submit" disabled={!ok}
+            className={`${b.btn} ${b.primary}`}>{tx("addWorker")}</button>
+        </div>
+      </form>
+    </Card>
   );
 }
 
@@ -104,7 +109,9 @@ export function Workers() {
   const { tx, state } = useTemp();
   return (
     <div className={s.block}>
-      <p className={s.note}>{tx("notEmployees")}</p>
+      <Card informational pad="md">
+        <p className={s.body}>{tx("notEmployees")}</p>
+      </Card>
       {state.tmpWorkers.length === 0 ? (
         <p className={s.muted} data-testid="temp-no-worker">
           {tx("noWorker")}</p>

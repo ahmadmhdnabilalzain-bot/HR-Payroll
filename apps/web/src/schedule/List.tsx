@@ -2,6 +2,7 @@ import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
 import { Guide, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Actions } from "./Actions";
@@ -44,43 +45,46 @@ export function List() {
         <Guide title={say("list.none")} why={say("list.noneWhy")}
           steps={[say("list.noneS1"), say("list.noneS2"),
             say("list.noneS3")]} />) : (
-        <div className={tp.tableScroll} role="region" tabIndex={0}
-          aria-label={say("list.title")}>
-          <table className={tp.table}>
-            <thead>
-              <tr>{(["name", "report", "freq", "next", "recipients",
-                "format", "status", "owner", "runs", "actions"] as const)
-                .map((k) => <th key={k} scope="col">{say(`col.${k}`)}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.s.id}>
-                  <td><a className={tp.rowLink}
-                    href={hrefOf("schedule", "s", r.s.id)}>{r.s.name}</a>
-                  </td>
-                  <td data-label={say("col.report")}>{f.report(r)}</td>
-                  <td data-label={say("col.freq")}>{f.freq(r.s)}</td>
-                  <td data-label={say("col.next")}>{r.next === null
-                    ? say("next.paused") : f.when(r.next)}</td>
-                  <td data-label={say("col.recipients")}>
-                    {f.people(r.s.recipients)}</td>
-                  <td data-label={say("col.format")}>
-                    {say(`fmt.${r.s.format}`)}</td>
-                  <td data-label={say("col.status")}>
-                    <span className={s.status}>
-                      {say(`status.${r.status}`)}</span></td>
-                  <td data-label={say("col.owner")}>{f.owner(r.s.ownerId)}
-                  </td>
-                  <td data-label={say("col.runs")}>
-                    {r.queued + r.failed === 0 ? formatNumber(0, f.lang)
-                      : cell(r)}</td>
-                  <td><Actions row={r} sched={sched} /></td>
+        <Card pad="none">
+          <div className={tp.tableScroll} role="region" tabIndex={0}
+            aria-label={say("list.title")}>
+            <table className={tp.table}>
+              <thead>
+                <tr>{(["name", "report", "freq", "next", "recipients",
+                  "format", "status", "owner", "runs", "actions"] as const)
+                  .map((k) => <th key={k} scope="col">{say(`col.${k}`)}</th>)}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.s.id}>
+                    <td><a className={tp.rowLink}
+                      href={hrefOf("schedule", "s", r.s.id)}>{r.s.name}</a>
+                    </td>
+                    <td data-label={say("col.report")}>{f.report(r)}</td>
+                    <td data-label={say("col.freq")}>{f.freq(r.s)}</td>
+                    <td data-label={say("col.next")}>{r.next === null
+                      ? say("next.paused") : f.when(r.next)}</td>
+                    <td data-label={say("col.recipients")}>
+                      {f.people(r.s.recipients)}</td>
+                    <td data-label={say("col.format")}>
+                      {say(`fmt.${r.s.format}`)}</td>
+                    <td data-label={say("col.status")}>
+                      <StatusChip tone={r.status === "active"
+                        ? "positive" : "neutral"}>
+                        {say(`status.${r.status}`)}</StatusChip></td>
+                    <td data-label={say("col.owner")}>{f.owner(r.s.ownerId)}
+                    </td>
+                    <td data-label={say("col.runs")}>
+                      {r.queued + r.failed === 0 ? formatNumber(0, f.lang)
+                        : cell(r)}</td>
+                    <td><Actions row={r} sched={sched} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
       )}
     </div>
   );

@@ -4,6 +4,8 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, IconChip, SectionHeader } from "../ui/kit";
+import { MessageCircleQuestion } from "../ui/kit/icons";
 import { amountsHidden } from "../ui/mask";
 import { PageHead } from "../ui/templates";
 import type { Ctx } from "./answer-types";
@@ -65,10 +67,14 @@ export function Assistant(p: { question: string }) {
   return (
     <div className={s.page}>
       <PageHead title={say("a.title")} lede={say("a.lede")} />
-      <p className={s.demo} data-testid="assist-demo">{say("ai.demo")}</p>
-      <p className={s.how}><strong>{say("a.how.head")}.</strong>{" "}
-        {say("a.how.text")}{" "}
-        <a href={hrefOf("assist", "rules")}>{say("a.rulesLink")}</a></p>
+      <Card variant="tinted" tone="info" pad="sm" informational>
+        <p className={s.demo} data-testid="assist-demo">{say("ai.demo")}</p>
+      </Card>
+      <Card container pad="md">
+        <p className={s.how}><strong>{say("a.how.head")}.</strong>{" "}
+          {say("a.how.text")}{" "}
+          <a href={hrefOf("assist", "rules")}>{say("a.rulesLink")}</a></p>
+      </Card>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         if (text.trim() !== "") ask(text);
@@ -80,21 +86,27 @@ export function Assistant(p: { question: string }) {
         <button type="submit" className={`${b.btn} ${b.primary}`}
           disabled={text.trim() === ""}>{say("a.go")}</button>
       </form>
-      <section aria-labelledby="assist-chips">
-        <h2 id="assist-chips" className={s.h}>{say("a.chips")}</h2>
-        <ul className={s.chips}>
-          {suggestions(state.role, lang).map((q) => (
-            <li key={q}>
-              <button type="button" className={s.chip} onClick={() => {
-                setText(q);
-                ask(q);
-              }}>{q}</button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Card as="section" labelledBy="assist-chips" container pad="md">
+        <div className={s.body}>
+          <SectionHeader id="assist-chips" title={(
+            <span className={s.titleRow}>
+              <IconChip icon={MessageCircleQuestion} size={28} />
+              {say("a.chips")}
+            </span>)} />
+          <ul className={s.chips}>
+            {suggestions(state.role, lang).map((q) => (
+              <li key={q}>
+                <button type="button" className={s.chip} onClick={() => {
+                  setText(q);
+                  ask(q);
+                }}>{q}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
       <div ref={out} tabIndex={-1} role="status" aria-live="polite"
-        className={s.page}>
+        className={`${s.page} ${s.out}`}>
         {shown !== null && <Result turn={shown} ctx={ctx}
           onAsk={(q) => {
             setText(q);

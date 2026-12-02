@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { buttonClass } from "../ui/Button";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
@@ -42,10 +44,31 @@ export function Page(p: { title: string; children: ReactNode }) {
   );
 }
 
+/** A titled block: a card, its title row, then its content. */
+export function Block(p: { id: string; title: string; level?: 2 | 3;
+  children: ReactNode }) {
+  return (
+    <Card as="section" labelledBy={p.id} className={s.stack}>
+      <SectionHeader id={p.id} title={p.title} level={p.level ?? 2} />
+      {p.children}
+    </Card>
+  );
+}
+
+/** A note that only informs: a flat card with no control in it. */
+export function Note(p: { children: ReactNode; role?: "note" }) {
+  return (
+    <Card variant="flat" pad="sm" informational>
+      <p className={s.note} {...(p.role === undefined ? {}
+        : { role: p.role })}>{p.children}</p>
+    </Card>
+  );
+}
+
 /** The explain drawer's button: opens "Rules used" for the page. */
 export function Rules(p: { ex: Explanation; say: Say }) {
   return (
-    <Explainable explanation={p.ex} className={s.rules}>
+    <Explainable explanation={p.ex} className={buttonClass("secondary")}>
       {p.say("rules.open")}
     </Explainable>
   );
@@ -81,14 +104,23 @@ export function WhyLine(p: { why: string | null; say: Say }) {
     {p.say(`why.${p.why}` as WordKey)}</p>;
 }
 
-/** The status of a contract as a pill. */
-export function Pill(p: { state: string; label: string }) {
-  return <span className={s.status} data-state={p.state}>{p.label}</span>;
+/** The tone of each state a contract, an obligation or a step can be
+ * in. The word always comes with the chip, never the colour alone. */
+const TONE: Record<string, KitTone> = { draft: "neutral",
+  "in-review": "info", "signed-off": "positive", active: "positive",
+  expiring: "attention", expired: "critical", renewed: "info",
+  ended: "neutral", declined: "critical", open: "info", done: "positive",
+  overdue: "critical", waiting: "attention" };
+
+/** The status of a contract, an obligation or a step as a chip. */
+export function Chip(p: { state: string; label: string }) {
+  return <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.label}
+  </StatusChip>;
 }
 
 /** Said under every page that shows sign-off. */
 export function SignNote(p: { say: Say }) {
-  return <p className={s.honest}>{p.say("sign.note")}</p>;
+  return <Note>{p.say("sign.note")}</Note>;
 }
 
 export function crumb(c: Contracts, key: WordKey, rest: string[]):

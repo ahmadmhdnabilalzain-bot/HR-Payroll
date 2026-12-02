@@ -3,11 +3,12 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Guide } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { EVERYONE } from "./audience";
 import { Frame } from "./IntranetView";
-import { AudiencePicker, useAudienceText } from "./Shared";
+import { AudiencePicker, Notice, useAudienceText } from "./Shared";
 import { canWrite, menus, meOf, pageFor, seesAll, today } from "./model";
 import { Rich } from "./Rich";
 import { currentOf, pageProblem, type PageDraft, type PageVersion }
@@ -37,16 +38,20 @@ export function PageList() {
         <div data-testid="net-pages-none">
           <Guide title={say("pagesNone")} why={say("pagesWhy")}
             steps={[say("pagesS1"), say("pagesS2"), say("pagesS3")]} /></div>
-      ) : groups.map((g) => (
+      ) : groups.map((g, i) => (
         <div key={g.name} className={s.block} data-testid="net-menu">
-          <h2 className={s.h2}>{g.name}</h2>
-          <ul className={s.list}>
-            {g.pages.map((p) => (
-              <li key={p.id} className={s.line}>
-                <a href={hrefOf("intranet", "pages", p.id)}>
-                  {currentOf(p).title}</a>
-              </li>))}
-          </ul>
+          <Card as="section" container labelledBy={`net-menu-${i}`}>
+            <div className={s.block}>
+              <SectionHeader id={`net-menu-${i}`} title={g.name} />
+              <ul className={s.list}>
+                {g.pages.map((p) => (
+                  <li key={p.id} className={s.line}>
+                    <a href={hrefOf("intranet", "pages", p.id)}>
+                      {currentOf(p).title}</a>
+                  </li>))}
+              </ul>
+            </div>
+          </Card>
         </div>))}
     </Frame>
   );
@@ -58,7 +63,7 @@ function Gone() {
     <Frame id="net-h" title={say("pagesTitle")} tab="pages"
       back={{ label: say("pagesTitle"), href: hrefOf("intranet",
         "pages") }}>
-      <p className={s.note} role="status">{say("notFound")}</p>
+      <Notice live>{say("notFound")}</Notice>
     </Frame>);
 }
 
@@ -94,7 +99,9 @@ export function PageView(p: { id: string }) {
         who: who(v.by), day: formatDate(v.on, lang) })}
         {seesAll(state.role) && ` · ${say("to",
           { who: audText(v.audience) })}`}</p>
-      <Rich body={v.body} testId="net-page-body" />
+      <Card as="section" container>
+        <Rich body={v.body} testId="net-page-body" />
+      </Card>
     </Frame>
   );
 }
@@ -177,10 +184,12 @@ export function PageEdit(p: { id: string | null }) {
             {p.id === null ? say("createPage") : say("savePage")}</button>
         </div>
       </form>
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("preview")}</h2>
-        <Rich body={d.body} testId="net-page-preview" />
-      </div>
+      <Card as="section" container labelledBy="net-pprev">
+        <div className={s.block}>
+          <SectionHeader id="net-pprev" title={say("preview")} />
+          <Rich body={d.body} testId="net-page-preview" />
+        </div>
+      </Card>
     </Frame>
   );
 }
@@ -201,29 +210,32 @@ export function PageHistory(p: { id: string }) {
         href: hrefOf("intranet", "pages", p.id) }}>
       <ul className={s.list} data-testid="net-versions">
         {list.map((v) => (
-          <li key={v.n} className={s.card}>
-            <h3>{say("vBy", { n: v.n, who: who(v.by),
-              day: formatDate(v.on, lang) })}
-            {v.n === now.n && ` · ${say("vNow")}`}</h3>
-            <span className={s.muted}>
-              {say(KIND[v.kind], { from: v.from ?? 0 })}</span>
-            <details>
-              <summary className={s.label}>
-                {say("showVersion", { n: v.n })}</summary>
-              <p className={s.h2}>{v.title}</p>
-              <Rich body={v.body} />
-            </details>
-            {canWrite(state.role) && v.n !== now.n && (
-              <div className={s.row}>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => {
-                    dispatch({ type: "net-page-restore", id: p.id,
-                      n: v.n, on: today(data), by: meOf(data, state) });
-                    toast.show(say("restored", { n: v.n,
-                      m: now.n + 1 }));
-                  }}>{say("restore", { n: v.n })}</button>
-              </div>)}
-          </li>))}
+          <Card as="li" container key={v.n}>
+            <div className={s.block}>
+              <SectionHeader level={3} title={<>
+                {say("vBy", { n: v.n, who: who(v.by),
+                  day: formatDate(v.on, lang) })}
+                {v.n === now.n && ` · ${say("vNow")}`}</>} />
+              <span className={s.muted}>
+                {say(KIND[v.kind], { from: v.from ?? 0 })}</span>
+              <details>
+                <summary className={s.label}>
+                  {say("showVersion", { n: v.n })}</summary>
+                <p className={s.h2}>{v.title}</p>
+                <Rich body={v.body} />
+              </details>
+              {canWrite(state.role) && v.n !== now.n && (
+                <div className={s.row}>
+                  <button type="button" className={`${b.btn} ${b.secondary}`}
+                    onClick={() => {
+                      dispatch({ type: "net-page-restore", id: p.id,
+                        n: v.n, on: today(data), by: meOf(data, state) });
+                      toast.show(say("restored", { n: v.n,
+                        m: now.n + 1 }));
+                    }}>{say("restore", { n: v.n })}</button>
+                </div>)}
+            </div>
+          </Card>))}
       </ul>
     </Frame>
   );

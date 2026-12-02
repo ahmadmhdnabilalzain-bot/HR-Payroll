@@ -1,8 +1,13 @@
 import { PageHead } from "../ui/templates";
 import type { ReactNode } from "react";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import type { Reply } from "./model";
 import s from "./page.module.css";
 import type { Say } from "./words";
+
+/** The tone of each reply: the word says the state, the tint helps. */
+const TONE: Record<Reply, KitTone> = { pending: "neutral",
+  accepted: "positive", declined: "neutral", proposed: "attention" };
 
 export function Wrap(p: { title: string; children: ReactNode }) {
   return (
@@ -14,18 +19,18 @@ export function Wrap(p: { title: string; children: ReactNode }) {
 }
 
 export function Pill(p: { reply: Reply; say: Say }) {
-  return <span className={s.status} data-state={p.reply}>
-    {p.say(`core.reply.${p.reply}`)}</span>;
+  return <StatusChip tone={TONE[p.reply]}>
+    {p.say(`core.reply.${p.reply}`)}</StatusChip>;
 }
 
-/** A heading with its content, named for assistive tech. */
+/** A titled block on the page, named for assistive tech. */
 export function Part(p: { id: string; title: string;
   children: ReactNode }) {
   return (
-    <section aria-labelledby={p.id} className={s.wrap} style={{ padding: 0 }}>
-      <h2 className={s.h2} id={p.id}>{p.title}</h2>
-      {p.children}
-    </section>
+    <Card as="section" labelledBy={p.id} pad="md" container>
+      <SectionHeader level={2} id={p.id} title={p.title} />
+      <div className={s.body}>{p.children}</div>
+    </Card>
   );
 }
 

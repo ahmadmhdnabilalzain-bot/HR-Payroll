@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Sheet } from "../lib/xlsx";
 import { DownloadData } from "../ui/DownloadData";
 import { useToast } from "../ui/Toast";
+import { Card } from "../ui/kit";
 import { Explainable } from "../components/explain";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { balanceExplain } from "./explain";
@@ -30,14 +31,16 @@ function Steps(p: { o: Bulk; r: ResettleRun }) {
   const at = (x: { by: string; on: string }) =>
     ({ who: o.name(x.by), date: o.day(x.on) });
   return (
-    <ul className={s.where}>
-      <li>{o.say("run.made", at(r.made))}</li>
-      {r.signed !== null && <li>{o.say("run.signed", at(r.signed))}</li>}
-      {r.declined !== null && <li>{o.say("run.declined", { ...at(
-        r.declined), reason: r.declined.reason })}</li>}
-      {r.paid !== null && <li>{o.say("run.paid", { ...at(r.paid),
-        ref: r.paid.ref })}</li>}
-    </ul>
+    <Card informational pad="md">
+      <ul className={s.where}>
+        <li>{o.say("run.made", at(r.made))}</li>
+        {r.signed !== null && <li>{o.say("run.signed", at(r.signed))}</li>}
+        {r.declined !== null && <li>{o.say("run.declined", { ...at(
+          r.declined), reason: r.declined.reason })}</li>}
+        {r.paid !== null && <li>{o.say("run.paid", { ...at(r.paid),
+          ref: r.paid.ref })}</li>}
+      </ul>
+    </Card>
   );
 }
 
@@ -108,7 +111,9 @@ export function RunPage(p: { o: Bulk; id: string }) {
   if (r === undefined) {
     return (
       <Page title={o.say("run.title", { id: p.id })}>
-        <p className={s.note}>{o.say("run.notFound")}</p>
+        <Card informational pad="md">
+          <p className={s.note}>{o.say("run.notFound")}</p>
+        </Card>
         <p><a href="#/bulkexit/resettle">{o.say("rs.title")}</a></p>
       </Page>
     );
@@ -121,6 +126,7 @@ export function RunPage(p: { o: Bulk; id: string }) {
         <NotPayroll say={o.say} />
       </p>
       <Steps o={o} r={r} />
+      <Card container pad="none">
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr>
@@ -142,6 +148,7 @@ export function RunPage(p: { o: Bulk; id: string }) {
           </tr></tfoot>
         </table>
       </div>
+      </Card>
       <Actions o={o} r={r} />
       <p className={s.actions}>
         <DownloadData source={() => [runSheet(r, o.name, o.say)]}

@@ -101,8 +101,8 @@ export function List(p: { bundle?: string }) {
         </>)}
       {open.length > 0 && (
         <>
-          <Card pad="md">
-            <SectionHeader level={2}
+          <Card as="section" labelledBy="dr-to-check" pad="md" container>
+            <SectionHeader level={2} id="dr-to-check"
               title={t("swRecon.listToCheck", { n: open.length })} />
             <ul className={s.rows}>
               {open.map((r) => <ReadingRow key={r.id} r={r}
@@ -110,8 +110,8 @@ export function List(p: { bundle?: string }) {
             </ul>
           </Card>
         </>)}
-      <Card pad="md" container>
-        <SectionHeader level={2} title={t("swRecon.listDrafts",
+      <Card as="section" labelledBy="dr-drafts" pad="md" container>
+        <SectionHeader level={2} id="dr-drafts" title={t("swRecon.listDrafts",
           { n: drafts.length })} />
         {drafts.length === 0 && <Empty compact
           title={t("swW2D.listNoDraftsTitle")}

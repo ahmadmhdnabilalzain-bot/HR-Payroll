@@ -129,23 +129,3 @@ export function deadlineText(t: TaskView, asOf: string, lang: Lang,
 
 export const dueOf = (t: TaskView, asOf: string): string =>
   t.phase === "done" ? "Done" : dueWords(t.dueDate, asOf);
-
-/** The KPI strip: label, figure and an optional tone. */
-export function Strip(p: { items: { label: string; value: ReactNode;
-  tone?: "warn" | "stop" | undefined; pressed?: boolean;
-  onClick?: () => void }[]; label: string }) {
-  return (
-    <dl className={s.strip} aria-label={p.label}>
-      {p.items.map((x) => (
-        <div key={x.label} data-tone={x.tone}>
-          <dt>{x.label}</dt>
-          <dd>{x.onClick === undefined ? x.value : (
-            <button type="button" className={s.stripBtn}
-              aria-pressed={x.pressed === true} onClick={x.onClick}>
-              {x.value}</button>
-          )}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}

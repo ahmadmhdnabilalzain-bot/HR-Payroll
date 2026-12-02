@@ -9,7 +9,8 @@ import b from "../ui/button.module.css";
 import { FilterList } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { inboxTasks } from "../home/inbox/model";
-import i from "../home/inbox/inbox.module.css";
+import { StatusChip } from "../ui/kit";
+import m from "./mine.module.css";
 
 /** Fewer days than this reads "Check" (HR's own renewal window). */
 const CHECK_DAYS = 30;
@@ -33,7 +34,9 @@ export function MyDocuments() {
   const task = inboxTasks(data, state).find((x) =>
     x.source.kind === "document");
   const action = task === undefined ? undefined : task.done ? (
-    <span className={i.meta} role="status">{t("me.sentDone")}</span>
+    <span className={m.status} role="status">
+      <StatusChip tone="positive">{t("me.sentDone")}</StatusChip>
+    </span>
   ) : (
     <button type="button" className={`${b.btn} ${b.primary}`}
       onClick={() => {
@@ -62,10 +65,10 @@ export function MyDocuments() {
           `${x.expiresOn.display}, ${t("me.daysLeft", {
             count: x.daysLeft })}` },
         { key: "s", label: t("me.colStatus"), end: true, render: (x) => (
-          <span className={i.status} data-tone={x.daysLeft <= CHECK_DAYS
-            ? "warn" : "good"}>
+          <StatusChip tone={x.daysLeft <= CHECK_DAYS ? "attention"
+            : "positive"}>
             {x.daysLeft <= CHECK_DAYS ? t("me.docCheck") : t("me.docValid")}
-          </span>) }]}
+          </StatusChip>) }]}
       rowActions={(x) => isDocKind(x.kind) ? <OpenDocument kind={x.kind}
         subject={x.id} variant="button">
           {t("swProMeDocs.meOpen")}</OpenDocument> : null}

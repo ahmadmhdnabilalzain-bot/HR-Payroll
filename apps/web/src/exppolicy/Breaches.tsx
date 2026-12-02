@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { Guide, PageHead } from "../ui/templates";
@@ -39,11 +40,12 @@ function Row(p: { f: Found; own: boolean }) {
       <div className={s.head}>
         <Explainable explanation={breachExplanation(f,
           policyOf(state).version, say, word)}>
-          <span className={s.flag}>{word}</span>
+          <StatusChip tone="critical">{word}</StatusChip>
           {" "}{say("br.why")}
         </Explainable>
-        <span>{done !== undefined ? "" : f.breach.action === "block"
-          ? say("br.blocked") : say("br.open")}</span>
+        {done === undefined && (f.breach.action === "block"
+          ? <StatusChip tone="critical">{say("br.blocked")}</StatusChip>
+          : <StatusChip tone="attention">{say("br.open")}</StatusChip>)}
       </div>
       {done?.decision === "signed-off" && <p className={s.muted}>
         {p.own ? say("br.signedMine", { on: done.on })
@@ -108,16 +110,15 @@ export function Breaches(p: { mine: boolean }) {
           {claims.map((c) => {
             const mine = all.filter((f) => f.claim.id === c.id);
             return (
-              <li key={c.id} className={s.card}>
-                <div className={s.head}>
-                  <a className={s.name} href={c.href}>{say("br.claim",
-                    { who: c.name, what: c.label.split(",")[0] ?? c.label,
-                      date: c.date })}</a>
-                  <Money value={c.amount} size="sm" />
-                  <span>{say("br.count", { count: mine.length })}</span>
-                </div>
+              <Card as="li" key={c.id} pad="md">
+                <SectionHeader level={3} title={<a className={s.name}
+                  href={c.href}>{say("br.claim", { who: c.name,
+                    what: c.label.split(",")[0] ?? c.label,
+                    date: c.date })}</a>}
+                  count={say("br.count", { count: mine.length })}
+                  sub={<Money value={c.amount} size="sm" />} />
                 {mine.map((f) => <Row key={f.key} f={f} own={p.mine} />)}
-              </li>);
+              </Card>);
           })}
         </ul>)}
     </div>

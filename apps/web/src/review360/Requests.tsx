@@ -1,6 +1,7 @@
 import { Outside } from "../shell/Outside";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { maySuggest } from "./access";
 import { groupWord, reviewHref, use360 } from "./store";
@@ -27,6 +28,7 @@ export function Requests() {
   return (
     <section className={s.page} aria-labelledby="r3q-h">
       <PageHead id="r3q-h" title={w.navRequests} lede={w.reqLede} />
+      <Card container pad="none">
       <ul className={s.rows} aria-label={w.navRequests}>
         {rows.map((r) => (
           <li key={`${r.cycleId}${r.subjectId}`}>
@@ -43,6 +45,7 @@ export function Requests() {
             </RowLink>
           </li>))}
       </ul>
+      </Card>
       {rows.length === 0 && (
         <>
           <Empty compact title={w.reqNone} why={w.reqWhy}

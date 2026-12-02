@@ -6,6 +6,7 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { PensionSettingsBlock } from "../pension/SettingsBlock";
@@ -63,37 +64,43 @@ export function PaySettings(_p: ViewProps) {
         e.preventDefault();
         save();
       }}>
-        <fieldset className={s.form}>
-          <legend><strong>{t("flags.accountPolicy")}</strong></legend>
-          <p className={s.muted}>{t("flags.accountPolicyLede")}</p>
-          {NO_ACCOUNT_POLICIES.map((k) => (
-            <label key={k} className={s.choice} data-on={policy === k}>
-              <span><input type="radio" name="no-account" value={k}
-                checked={policy === k} disabled={!may}
-                onChange={() => setPolicy(k)} />{" "}
-              <strong>{t(POLICY_WORD[k][0])}</strong></span>
-              <span className={s.muted}>{t(POLICY_WORD[k][1])}</span>
-            </label>))}
-        </fieldset>
-        <fieldset className={s.form}>
-          <legend><strong>{t("flags.payTitle")}</strong></legend>
-          <label className={s.choice} data-on={payUnjust}>
-            <span><input type="checkbox" checked={payUnjust}
-              disabled={!may}
-              onChange={(e) => setPayUnjust(e.target.checked)} />{" "}
-            <strong>{t("flags.payUnjust")}</strong></span>
-            <span className={s.muted}>{t("flags.payUnjustHelp")}</span>
+        <Card pad="md">
+          <fieldset className={s.form}>
+            <legend><strong>{t("flags.accountPolicy")}</strong></legend>
+            <p className={s.muted}>{t("flags.accountPolicyLede")}</p>
+            {NO_ACCOUNT_POLICIES.map((k) => (
+              <label key={k} className={s.choice} data-on={policy === k}>
+                <span><input type="radio" name="no-account" value={k}
+                  checked={policy === k} disabled={!may}
+                  onChange={() => setPolicy(k)} />{" "}
+                <strong>{t(POLICY_WORD[k][0])}</strong></span>
+                <span className={s.muted}>{t(POLICY_WORD[k][1])}</span>
+              </label>))}
+          </fieldset>
+        </Card>
+        <Card pad="md">
+          <fieldset className={s.form}>
+            <legend><strong>{t("flags.payTitle")}</strong></legend>
+            <label className={s.choice} data-on={payUnjust}>
+              <span><input type="checkbox" checked={payUnjust}
+                disabled={!may}
+                onChange={(e) => setPayUnjust(e.target.checked)} />{" "}
+              <strong>{t("flags.payUnjust")}</strong></span>
+              <span className={s.muted}>{t("flags.payUnjustHelp")}</span>
+            </label>
+          </fieldset>
+        </Card>
+        <Card pad="md">
+          <label className={s.field}>
+            <strong>{t("flags.cutoffLabel")}</strong>
+            <select value={cutoff} disabled={!may}
+              onChange={(e) => setCutoff(e.target.value)}>
+              <option value="">{t("flags.cutoffNone")}</option>
+              {DAYS.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+            <span className={s.muted}>{t("flags.cutoffHelp")}</span>
           </label>
-        </fieldset>
-        <label>
-          <strong>{t("flags.cutoffLabel")}</strong>
-          <select value={cutoff} disabled={!may}
-            onChange={(e) => setCutoff(e.target.value)}>
-            <option value="">{t("flags.cutoffNone")}</option>
-            {DAYS.map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-          <span className={s.muted}>{t("flags.cutoffHelp")}</span>
-        </label>
+        </Card>
         <p className={s.note}>{t(into.into === "this" ? "flags.nowThis"
           : "flags.nowNext", { month: monthName(into.month) })}</p>
         {may && <button type="submit"
@@ -102,26 +109,26 @@ export function PaySettings(_p: ViewProps) {
       <p className={s.hist}>{last === undefined ? t("flags.noVersion")
         : t("flags.version", { n: last.version, on: last.on })}</p>
       <PensionSettingsBlock />
-      <section aria-labelledby="att-title">
-        <h2 id="att-title" className={s.panelTitle}>
-          {t("flags.attTitle")}</h2>
-        <dl className={s.list}>
-          <div className={s.row}><dt>{t("flags.attStd")}</dt>
-            <dd>{p.standardMinutes / 60} h</dd></div>
-          <div className={s.row}><dt>{t("flags.attBreak")}</dt>
-            <dd>{p.breakMinutes} min</dd></div>
-          <div className={s.row}><dt>{t("flags.attHalf")}</dt>
-            <dd>{p.halfDayMinutes / 60} h</dd></div>
-          <div className={s.row}><dt>{t("flags.attHalfMin")}</dt>
-            <dd>{p.halfMinMinutes / 60} h</dd></div>
-          <div className={s.row}><dt>{t("flags.attUnjust")}</dt>
-            <dd>{p.unjustifiedDays}</dd></div>
-        </dl>
+      <Card as="section" labelledBy="att-title" pad="md" container>
+        <SectionHeader level={2} id="att-title"
+          title={t("flags.attTitle")} />
+        <div className={s.tiles}>
+          <StatTile flat label={t("flags.attStd")}
+            value={`${p.standardMinutes / 60} h`} />
+          <StatTile flat label={t("flags.attBreak")}
+            value={`${p.breakMinutes} min`} />
+          <StatTile flat label={t("flags.attHalf")}
+            value={`${p.halfDayMinutes / 60} h`} />
+          <StatTile flat label={t("flags.attHalfMin")}
+            value={`${p.halfMinMinutes / 60} h`} />
+          <StatTile flat label={t("flags.attUnjust")}
+            value={p.unjustifiedDays} />
+        </div>
         <p className={s.muted}>{t("flags.attNote")}</p>
         <p><a className={`${b.btn} ${b.secondary}`}
           href={hrefOf("absence", "balances")}>
           {t("flags.attChange")}</a></p>
-      </section>
+      </Card>
     </div>
   );
 }

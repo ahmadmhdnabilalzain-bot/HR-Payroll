@@ -1,10 +1,95 @@
-/* The page tabs may shrink inside their header: nine tabs wrap onto a
- * second line on a phone instead of widening the page. */
+/* The page tabs (Tabs in Bits.tsx) and the page's own tokens. The tab
+ * strip wraps onto a second line on a phone instead of widening the
+ * page. Quiet text on a hairline; the current page takes the accent
+ * soft tint, accent text and an accent line, never a black pill.
+ * 44 px tall; the focus ring is left to the shared focus style. */
 .nav {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
 .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   min-inline-size: 0;
   max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav .tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.nav .tabs a[aria-current="page"] {
+  border-color: var(--color-accent-line);
+  border-block-end: 2px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+@media (hover: hover) {
+  .nav .tabs a:not([aria-current="page"]):hover {
+    background: var(--color-surface-secondary);
+    color: var(--color-text);
+  }
+}
+
+/* The headline figures of a page (StatTile in a grid): two by two on a
+ * phone, four in a row on a desktop. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 52rem) {
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Lists of cards (the request list) and the disclosure and legend
+ * headings of a form: text only, no box of their own. */
+.rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legend {
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.summary {
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  cursor: pointer;
+}
+.details {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* One supplier tick box in a list of suppliers: a row of text, no box
+ * of its own (the block around the list is a kit Card). 44 px tall. */
+.pick {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 44px;
 }

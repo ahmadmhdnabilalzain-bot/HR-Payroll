@@ -6,7 +6,7 @@ import {
   type Explanation,
 } from "../components/explain";
 import type { PersonRow } from "../demo/data/run-types";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Count } from "../ui/Count";
 import { joinersOf } from "../demo/people-overlay";
 import { useDemo } from "../demo/state";
@@ -69,42 +69,35 @@ export function ReviewStep() {
       </div>
       <FlagPanel kinds={["no-account", "invalid-account"]}
         title={t("flags.accountPanel")} />
-      <Card variant="flat" className={s.totalsCard}>
-        <dl className={s.totals}>
-        <div className={`${s.total} ${s.totalLead}`}>
-          <dt>{t("payrun.net")}</dt>
-          <dd className={s.leadFigure}>
-            <Explainable explanation={d.explain["run:net"]}>
-              <RollMoney value={d.totals.net} size="hero" />
-            </Explainable>
-          </dd>
-          <dd><ChangeNote now={d.totals.net} prev={d.prev.net} month={pm} />
-          </dd>
-        </div>
+      <div className={s.totals}>
+        <StatTile flat informational={false}
+          className={`${s.total} ${s.totalLead}`}
+          label={t("payrun.net")}
+          value={<Explainable explanation={d.explain["run:net"]}>
+            <RollMoney value={d.totals.net} size="hero" />
+          </Explainable>}
+          sub={<ChangeNote now={d.totals.net} prev={d.prev.net}
+            month={pm} />} />
         <Total label={t("payrun.gross")} now={d.totals.gross}
           prev={d.prev.gross} month={pm} why={d.explain["run:gross"]} />
         <Total label={t("payrun.deductions")} now={d.totals.deductions}
           prev={d.prev.deductions} month={pm}
           why={d.explain["run:deductions"]} />
-        <div className={s.total}>
-          <dt>{t("payrun.people")}</dt>
-          <dd className={s.count}>
-            <Explainable explanation={d.explain["run:people"]}
-              className={s.plainFig}>
-              <Count value={d.totals.headcount} />
-            </Explainable>
-          </dd>
-          <dd><CountChange now={d.totals.headcount}
-            prev={d.prev.headcount} month={pm} /></dd>
-        </div>
-      </dl>
+        <StatTile flat informational={false} className={s.total}
+          label={t("payrun.people")}
+          value={<Explainable explanation={d.explain["run:people"]}
+            className={s.plainFig}>
+            <Count value={d.totals.headcount} />
+          </Explainable>}
+          sub={<CountChange now={d.totals.headcount}
+            prev={d.prev.headcount} month={pm} />} />
+      </div>
       <p className={s.footnote}>
         {t("payrun.pensionShort")}{" "}
         <ExplainLink explanation={d.explain["run:net"]}>
           {t("payrun.pensionWhy")}
         </ExplainLink>
       </p>
-      </Card>
 
       <Card variant="flat" as="section" labelledBy="changed-title"
         className={s.blockCard}>
@@ -221,14 +214,11 @@ function PersonLine(p: { p: PersonRow; i: number; typo: boolean;
 function Total(p: { label: string; now: Fils; prev: Fils; month: string;
   why: Explanation | undefined }) {
   return (
-    <div className={s.total}>
-      <dt>{p.label}</dt>
-      <dd>
-        <Explainable explanation={p.why} className={s.plainFig}>
-          <RollMoney value={p.now} size="lg" />
-        </Explainable>
-      </dd>
-      <dd><ChangeNote now={p.now} prev={p.prev} month={p.month} /></dd>
-    </div>
+    <StatTile flat informational={false} className={s.total}
+      label={p.label}
+      value={<Explainable explanation={p.why} className={s.plainFig}>
+        <RollMoney value={p.now} size="lg" />
+      </Explainable>}
+      sub={<ChangeNote now={p.now} prev={p.prev} month={p.month} />} />
   );
 }

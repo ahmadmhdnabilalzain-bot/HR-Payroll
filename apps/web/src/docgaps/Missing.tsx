@@ -6,6 +6,7 @@ import { Explainable } from "../components/explain/Explain";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { Empty, Guide, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { explainCount } from "./explain";
@@ -55,11 +56,14 @@ export function Missing() {
         actions={(
           <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("docgaps", "rules")}>{say("rulesLink")}</a>)} />
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("summaryTitle")}</h2>
+      <Card as="section" container labelledBy="dg-sum">
+        <div className={s.block}>
+        <SectionHeader id="dg-sum" title={say("summaryTitle")} />
         {r.summary.length === 0 ? (
-          <p className={s.note} data-testid="dg-norules">
-            {say("noRules")}</p>
+          <Card variant="tinted" tone="info" informational>
+            <p className={s.notice} data-testid="dg-norules">
+              {say("noRules")}</p>
+          </Card>
         ) : (
           <ul className={s.list} data-testid="dg-summary">
             {r.summary.map((x) => (
@@ -81,9 +85,11 @@ export function Missing() {
                 </span>
               </li>))}
           </ul>)}
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("listTitle")}</h2>
+        </div>
+      </Card>
+      <Card as="section" container labelledBy="dg-list">
+        <div className={s.block}>
+        <SectionHeader id="dg-list" title={say("listTitle")} />
         <div className={s.filters}>
           <div className={s.field}>
             <label className={s.label} htmlFor="dg-dept">
@@ -131,7 +137,10 @@ export function Missing() {
               return (
                 <li key={key} className={s.item}>
                   <div className={s.line}>
-                    <a href={hrefOf("people", g.employeeId)}>
+                    <a className={s.who}
+                      href={hrefOf("people", g.employeeId)}>
+                      <Avatar id={g.employeeId} size={32}
+                        name={name(g.employeeId)} />
                       {name(g.employeeId)}</a>
                     <strong>{kindWord(say, g.kind)}</strong>
                     <span className={s.lineEnd}>
@@ -157,6 +166,7 @@ export function Missing() {
                       </span>)}
                   </div>
                   {act && open === key && (
+                    <Card variant="flat" container>
                     <form className={s.form} onSubmit={(e) => {
                       e.preventDefault();
                       if (why.trim() === "") return;
@@ -183,13 +193,16 @@ export function Missing() {
                           onClick={() => setOpen(null)}>
                           {say("waiveCancel")}</button>
                       </div>
-                    </form>)}
+                    </form>
+                    </Card>)}
                 </li>);
             })}
           </ul>)}
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("waivedTitle")}</h2>
+        </div>
+      </Card>
+      <Card as="section" container labelledBy="dg-waived">
+        <div className={s.block}>
+        <SectionHeader id="dg-waived" title={say("waivedTitle")} />
         {waived.length === 0 ? (
           <div data-testid="dg-waived-none">
             <Empty compact title={say("waivedNone")} /></div>
@@ -213,9 +226,11 @@ export function Missing() {
                     }}>{say("takeBack")}</button>)}
               </li>))}
           </ul>)}
-      </div>
-      <div className={s.block}>
-        <h2 className={s.h2}>{say("logTitle")}</h2>
+        </div>
+      </Card>
+      <Card as="section" informational labelledBy="dg-log">
+        <div className={s.block}>
+        <SectionHeader id="dg-log" title={say("logTitle")} />
         {state.dgReminders.length === 0 ? (
           <div data-testid="dg-log-none">
             <Empty compact title={say("logNone")} /></div>
@@ -228,7 +243,8 @@ export function Missing() {
                   { kind: kindWord(say, m.kind), day: day(m.on) })}</span>
               </li>))}
           </ul>)}
-      </div>
+        </div>
+      </Card>
       <PageFoot />
     </section>
   );

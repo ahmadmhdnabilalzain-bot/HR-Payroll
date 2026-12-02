@@ -4,13 +4,14 @@ import { PageHead } from "../ui/templates";
 import { ENTITIES } from "./data";
 import s from "./fx.module.css";
 
-/** The page frame of the rates, pay and ledger screens. */
+/** The head of the rates, pay and ledger screens; the blocks below sit
+ * in the page grid the route gives. */
 export function Page(p: { title: string; children: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <>
       <PageHead title={p.title} />
       {p.children}
-    </div>
+    </>
   );
 }
 

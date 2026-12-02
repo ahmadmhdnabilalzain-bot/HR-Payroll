@@ -86,14 +86,14 @@ export function AttendanceToday() {
         pressed: only === p,
         onClick: () => setOnly(only === p ? null : p) }))} />
       <div className={k.grid}>
-        <Card as="section" pad="md" className={k.half}>
+        <Card as="section" pad="md" className={k.half} container>
           <FlagPanel kinds={["unjustified", "below-standard"]} />
         </Card>
-        <Card as="section" pad="md" className={k.half}>
+        <Card as="section" pad="md" className={k.half} container>
           <UnexplainedPanel />
         </Card>
-        <Card pad="sm" className={k.cols}>
-          <div className={a.filters}>
+        <Card pad="sm" className={k.cols} container>
+          <div className={s.filters}>
             <label>{tr("swOkrOps.opsAttTeam")}
               <select value={dept} onChange={(e) =>
                 setDept(e.target.value)}>
@@ -109,7 +109,7 @@ export function AttendanceToday() {
             )}
           </div>
         </Card>
-        <Card as="section" pad="md" className={k.cols}
+        <Card as="section" pad="md" className={k.cols} container
           labelledBy="exc-title">
           <SectionHeader level={2} id="exc-title"
             title={tr("swOkrOps.opsAttExceptions")} />
@@ -157,14 +157,14 @@ export function AttendanceToday() {
         </Card>
       </div>
       <section aria-labelledby="teams-title" className={a.stack}>
-        <h2 id="teams-title" className={a.heading}>
-          {tr("swOkrOps.opsAttByTeam")}</h2>
+        <SectionHeader level={2} id="teams-title"
+          title={tr("swOkrOps.opsAttByTeam")} />
         {shown.length === 0 ? (
           <p className={k.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
         ) : (
           <div className={a.teams}>
             {byTeam(shown, deptOf).map(([team, people]) => (
-              <Card key={team} pad="md">
+              <Card key={team} pad="md" container>
                 <SectionHeader level={3} title={team}
                   count={people.length} />
                 <ul className={k.rows}>

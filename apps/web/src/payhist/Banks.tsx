@@ -2,6 +2,8 @@ import { PageHead } from "../ui/templates";
 import { checkSwift } from "@payroll/engine";
 import { useState } from "react";
 import { useToast } from "../ui/Toast";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { bankRow, bankSummary, type BankRow } from "./bank";
 import type { Hist } from "./useHist";
 import b from "../ui/button.module.css";
@@ -12,12 +14,15 @@ function rowsOf(o: Hist): BankRow[] {
     o.data.people.person(e.id)?.ibanMasked ?? null, e.routingCode));
 }
 
+/** The check as a status chip: its word and icon, never colour alone. */
+const TONE: Record<BankRow["state"], KitTone> = { none: "neutral",
+  ok: "positive", bad: "critical" };
+
 function Check(p: { o: Hist; r: BankRow }) {
   const { o, r } = p;
   const word = r.state === "none" ? o.say("bank.none")
     : r.state === "ok" ? o.say("bank.ok") : o.say("bank.bad");
-  return <span className={s.status} data-state={r.state === "bad"
-    ? "problem" : r.state}>{word}</span>;
+  return <StatusChip tone={TONE[r.state]}>{word}</StatusChip>;
 }
 
 /** `#/payhist/banks`: every bank record with its SWIFT code check. */
@@ -27,27 +32,37 @@ export function BanksPage(p: { o: Hist }) {
   return (
     <div className={s.wrap}>
       <PageHead title={o.say("bank.title")} />
-      <p className={s.honest}>{o.say("bank.honest")}</p>
-      <p role="status">{o.say("bank.sum", bankSummary(rows))}</p>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr>
-            {["person", "iban", "swift", "check"].map((k) =>
-              <th key={k} scope="col">{o.say(`col.${k}`)}</th>)}
-          </tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.employeeId}>
-                <td><a href={`#/payhist/banks/${r.employeeId}`}>
-                  {o.name(r.employeeId)}</a></td>
-                <td dir="ltr">{r.ending ?? o.say("bank.noIban")}</td>
-                <td dir="ltr">{r.swift === "" ? o.say("bank.none")
-                  : r.swift}</td>
-                <td><Check o={o} r={r} /></td>
-              </tr>))}
-          </tbody>
-        </table>
-      </div>
+      <Card pad="md" informational>
+        <div className={s.stack}>
+          <p className={s.honest}>{o.say("bank.honest")}</p>
+          <p role="status" className={s.muted}>
+            {o.say("bank.sum", bankSummary(rows))}</p>
+        </div>
+      </Card>
+      <Card pad="none" container>
+        <div className={s.scroll}>
+          <table className={s.table}>
+            <thead><tr>
+              {["person", "iban", "swift", "check"].map((k) =>
+                <th key={k} scope="col">{o.say(`col.${k}`)}</th>)}
+            </tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.employeeId}>
+                  <td><span className={s.person}>
+                    <Avatar id={r.employeeId} name={o.name(r.employeeId)}
+                      size={24} />
+                    <a href={`#/payhist/banks/${r.employeeId}`}>
+                    {o.name(r.employeeId)}</a></span></td>
+                  <td dir="ltr">{r.ending ?? o.say("bank.noIban")}</td>
+                  <td dir="ltr">{r.swift === "" ? o.say("bank.none")
+                    : r.swift}</td>
+                  <td><Check o={o} r={r} /></td>
+                </tr>))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
       <p><a href="#/payhist">{o.say("imp.title")}</a></p>
     </div>
   );
@@ -119,23 +134,30 @@ export function BankRecordPage(p: { o: Hist; id: string }) {
   return (
     <div className={s.wrap}>
       <PageHead title={o.say("bank.record", { name: o.name(e.id) })} />
-      <dl className={s.where}>
-        {kv.map(([k, v]) => <div key={k}><dt>{k}</dt>
-          <dd dir="ltr">{v}</dd></div>)}
-      </dl>
-      <p className={s.actions}><Check o={o} r={r} />
-        {r.problems.map((w) => <span key={w}>{o.say(`sw.${w}`)}</span>)}
-      </p>
-      {o.hr ? <Edit key={r.swift} o={o} r={r} masked={masked} />
+      <Card pad="md" informational>
+        <dl className={s.where}>
+          {kv.map(([k, v]) => <div key={k}><dt>{k}</dt>
+            <dd dir="ltr">{v}</dd></div>)}
+        </dl>
+        <p className={s.actions}><Check o={o} r={r} />
+          {r.problems.map((w) => <span key={w}>{o.say(`sw.${w}`)}</span>)}
+        </p>
+      </Card>
+      {o.hr ? <Card pad="md" container>
+        <Edit key={r.swift} o={o} r={r} masked={masked} /></Card>
         : <p className={s.muted}>{o.say("bank.hrOnly")}</p>}
-      {log.length > 0 && (<>
-        <h2 className={s.h2}>{o.say("bank.history")}</h2>
-        <ul className={s.where}>
-          {log.map((x, i) => <li key={i}>{x.code === ""
-            ? o.say("bank.cleared", { who: o.name(x.by), date: o.day(x.on) })
-            : o.say("bank.change", { code: x.code, who: o.name(x.by),
-              date: o.day(x.on) })}</li>)}
-        </ul></>)}
+      {log.length > 0 && (
+        <Card as="section" labelledBy="ph-bank-history" pad="md" informational>
+          <SectionHeader level={2} id="ph-bank-history"
+            title={o.say("bank.history")} />
+          <ul className={s.where}>
+            {log.map((x, i) => <li key={i}>{x.code === ""
+              ? o.say("bank.cleared", { who: o.name(x.by),
+                date: o.day(x.on) })
+              : o.say("bank.change", { code: x.code, who: o.name(x.by),
+                date: o.day(x.on) })}</li>)}
+          </ul>
+        </Card>)}
       <p className={s.actions}>
         <a href="#/payhist/banks">{o.say("bank.back")}</a>
         <a href={`#/people/${e.id}`}>{o.name(e.id)}</a>

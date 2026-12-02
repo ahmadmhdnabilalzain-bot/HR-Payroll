@@ -6,6 +6,7 @@ import type { MessageKey } from "../i18n/t";
 import { acceptedQuote, invoiceReady } from "../demo/pro-state";
 import { caseHref } from "../pro/model";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { MONEY_MASK } from "../ui/mask";
 import { canOpen, targetsFor } from "./access";
 import { findFine, findRow, proFees, sizeText } from "./apply";
@@ -241,102 +242,114 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               {t("swRecon.revNoPage")}</p></div>
         )}
         <div className={s.side}>
-          <h2 className={s.h2}>{t("swRecon.revDetails")}</h2>
-          <p className={s.muted}>{t("swRecon.revDetailsLede")}</p>
-          <ul className={s.fields}>
-            {rows.map(({ k, f, mark }) => {
-              const money = isMoneyKey(k);
-              const hidden = money && !canSee;
-              const label = k === "supplier" && docClass === "fine-notice"
-                ? t("swRecon.fldIssuedBy") : t(LABEL[k]);
-              const id = `f-${k}`;
-              return (
-                <li key={k} className={s.field} data-focus={p.focus === k}>
-                  <label htmlFor={id}>{label}</label>
-                  <input id={id} type="text" disabled={!editable || hidden}
-                    value={hidden ? MONEY_MASK : values[k] ?? ""}
-                    onFocus={() => p.setFocus(k)}
-                    onChange={(e) => dispatch({ type: "docread-edit",
-                      id: r.id, by: me, key: k, value: e.target.value })} />
-                  <span className={s.markRow}>
-                    <MarkDot mark={mark} />
-                    <span>{mark === "corrected" ? t("swRecon.markCorrected")
-                      : f === undefined ? t("swRecon.markNotFound")
-                        : t(WORD[mark])}</span>
-                  </span>
-                  {f !== undefined && mark !== "corrected" && (
-                    <small className={s.basis}>{f.basis}</small>)}
-                </li>
-              );
-            })}
-          </ul>
+          <Card as="section" labelledBy="rev-details" pad="md" container>
+            <SectionHeader level={2} id="rev-details"
+              title={t("swRecon.revDetails")} />
+            <p className={s.muted}>{t("swRecon.revDetailsLede")}</p>
+            <ul className={s.fields}>
+              {rows.map(({ k, f, mark }) => {
+                const money = isMoneyKey(k);
+                const hidden = money && !canSee;
+                const label = k === "supplier" && docClass === "fine-notice"
+                  ? t("swRecon.fldIssuedBy") : t(LABEL[k]);
+                const id = `f-${k}`;
+                return (
+                  <li key={k} className={s.field} data-focus={p.focus === k}>
+                    <label htmlFor={id}>{label}</label>
+                    <input id={id} type="text" disabled={!editable || hidden}
+                      value={hidden ? MONEY_MASK : values[k] ?? ""}
+                      onFocus={() => p.setFocus(k)}
+                      onChange={(e) => dispatch({ type: "docread-edit",
+                        id: r.id, by: me, key: k, value: e.target.value })} />
+                    <span className={s.markRow}>
+                      <MarkDot mark={mark} />
+                      <span>{mark === "corrected" ? t("swRecon.markCorrected")
+                        : f === undefined ? t("swRecon.markNotFound")
+                          : t(WORD[mark])}</span>
+                    </span>
+                    {f !== undefined && mark !== "corrected" && (
+                      <small className={s.basis}>{f.basis}</small>)}
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
           {lines.length > 0 && (
-            <>
-              <h2 className={s.h2}>{t("swRecon.revLines")}</h2>
+            <Card as="section" labelledBy="rev-lines" pad="md" informational>
+              <SectionHeader level={2} id="rev-lines"
+                title={t("swRecon.revLines")} />
               <ul className={s.lines}>
                 {lines.map((l, i) => (
                   <li key={i}><span>{l.description}</span>
                     <span>{l.qty === "" ? "" : `${l.qty} ×`}</span>
                     <span>{canSee ? l.amount : MONEY_MASK}</span></li>))}
               </ul>
-            </>
+            </Card>
           )}
-          <h2 className={s.h2}>{t("swRecon.revChecks")}</h2>
-          <ul className={s.checks}>
-            {finds.length === 0 && mismatch === null && dup === null &&
-              <li>{t("swRecon.revNothingFlag")}</li>}
-            {finds.map((f) => <li key={f.id}>{canSee ? f.text
-              : f.text.replace(/\d[\d,]*\.\d{2}/g, MONEY_MASK)}</li>)}
-            {mismatch !== null && <li>{mismatch}</li>}
-            {dup !== null && <li><strong>{dup.level === "near"
-              ? t("swRecon.revNearMatch")
-              : t("swRecon.revDuplicate")}.</strong> {dup.text}{" "}
-            <a href={`#/docread/r/${dup.of}`}>{t("swRecon.revOpenIt")}</a></li>}
-          </ul>
-          {blocks(dup) && (
-            <div className={s.fieldRow}>
-              <label htmlFor="dup-reason">{t("swRecon.revDupReason")}</label>
-              <input id="dup-reason" type="text" value={r.reason}
-                onChange={(e) => dispatch({ type: "docread-reason",
-                  id: r.id, by: me, reason: e.target.value })} />
-            </div>)}
+          <Card as="section" labelledBy="rev-checks" pad="md" container>
+            <SectionHeader level={2} id="rev-checks"
+              title={t("swRecon.revChecks")} />
+            <ul className={s.checks}>
+              {finds.length === 0 && mismatch === null && dup === null &&
+                <li>{t("swRecon.revNothingFlag")}</li>}
+              {finds.map((f) => <li key={f.id}>{canSee ? f.text
+                : f.text.replace(/\d[\d,]*\.\d{2}/g, MONEY_MASK)}</li>)}
+              {mismatch !== null && <li>{mismatch}</li>}
+              {dup !== null && <li><strong>{dup.level === "near"
+                ? t("swRecon.revNearMatch")
+                : t("swRecon.revDuplicate")}.</strong> {dup.text}{" "}
+              <a href={`#/docread/r/${dup.of}`}>{t("swRecon.revOpenIt")}</a>
+              </li>}
+            </ul>
+            {blocks(dup) && (
+              <div className={s.fieldRow}>
+                <label htmlFor="dup-reason">{t("swRecon.revDupReason")}</label>
+                <input id="dup-reason" type="text" value={r.reason}
+                  onChange={(e) => dispatch({ type: "docread-reason",
+                    id: r.id, by: me, reason: e.target.value })} />
+              </div>)}
+          </Card>
           {(docClass === "invoice" || docClass === "quotation") && (
-            <>
-              <h2 className={s.h2}>{t("swRecon.revSupplierVerify")}</h2>
+            <Card as="section" labelledBy="rev-supplier" pad="md" informational>
+              <SectionHeader level={2} id="rev-supplier"
+                title={t("swRecon.revSupplierVerify")} />
               <ul className={s.checks}>
                 {supplier.map((i) => <li key={i.id}>
                   <strong>{i.label}.</strong> {i.note}</li>)}
               </ul>
-            </>
+            </Card>
           )}
-          <h2 className={s.h2}>{t("swRecon.revWhere")}</h2>
-          <div className={s.fieldRow}>
-            <label htmlFor="target">{t("swRecon.revTarget")}</label>
-            <select id="target" value={r.target} onChange={(e) => {
-              p.setSubject("");
-              dispatch({ type: "docread-target", id: r.id, by: me,
-                target: e.target.value as Target, subject: null });
-            }}>
-              {allowed.map((x) => <option key={x} value={x}>
-                {TARGET_WORD[x]}</option>)}
-            </select>
-          </div>
-          {needsSubject && (
+          <Card as="section" labelledBy="rev-where" pad="md" container>
+            <SectionHeader level={2} id="rev-where"
+              title={t("swRecon.revWhere")} />
             <div className={s.fieldRow}>
-              <label htmlFor="subject">{r.target === "pro-quote"
-                ? t("swRecon.revProCase") : t("swRecon.revItRequest")}</label>
-              <select id="subject" value={chosen ?? ""}
-                onChange={(e) => {
-                  p.setSubject(e.target.value);
-                  dispatch({ type: "docread-target", id: r.id, by: me,
-                    target: r.target, subject: e.target.value === ""
-                      ? null : e.target.value });
-                }}>
-                <option value="">{t("swRecon.revChoose")}</option>
-                {subjects.map((x) => <option key={x.id} value={x.id}>
-                  {x.label}</option>)}
+              <label htmlFor="target">{t("swRecon.revTarget")}</label>
+              <select id="target" value={r.target} onChange={(e) => {
+                p.setSubject("");
+                dispatch({ type: "docread-target", id: r.id, by: me,
+                  target: e.target.value as Target, subject: null });
+              }}>
+                {allowed.map((x) => <option key={x} value={x}>
+                  {TARGET_WORD[x]}</option>)}
               </select>
-            </div>)}
+            </div>
+            {needsSubject && (
+              <div className={s.fieldRow}>
+                <label htmlFor="subject">{r.target === "pro-quote"
+                  ? t("swRecon.revProCase") : t("swRecon.revItRequest")}</label>
+                <select id="subject" value={chosen ?? ""}
+                  onChange={(e) => {
+                    p.setSubject(e.target.value);
+                    dispatch({ type: "docread-target", id: r.id, by: me,
+                      target: r.target, subject: e.target.value === ""
+                        ? null : e.target.value });
+                  }}>
+                  <option value="">{t("swRecon.revChoose")}</option>
+                  {subjects.map((x) => <option key={x.id} value={x.id}>
+                    {x.label}</option>)}
+                </select>
+              </div>)}
+          </Card>
           {p.error !== "" && <p className={s.error} role="alert">
             {p.error}</p>}
           <div className={s.actions}>

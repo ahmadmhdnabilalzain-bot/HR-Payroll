@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Empty, Page } from "./bits";
+import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit";
+import { Empty, Face, Page, Panel } from "./bits";
 import { nudgeRows, recordHref, type NudgeRow } from "./renewal-view";
 import type { Crm } from "./useCrm";
 import s from "./crm-renewals.module.css";
@@ -17,42 +20,46 @@ export function NudgeView(p: { crm: Crm }) {
   return (
     <Page title={say("nud.title")}>
       <p className={s.muted}>{say("nud.sub")}</p>
-      <section className={s.box} aria-label={say("nud.rule.title")}>
-        <h2 className={s.boxTitle}>{say("nud.rule.title")}</h2>
-        <p>{rule.enabled ? say("nud.rule.text", { after: rule.afterDays,
-          every: rule.everyDays, max: rule.max }) : say("nud.rule.off")}</p>
-        {crm.canManage
-          ? <a className={s.link} href="#/crm/templates">
-            {say("nud.rule.edit")}</a>
-          : <p className={s.muted}>{say("nud.rule.fixed")}</p>}
-      </section>
+      <Panel title={say("nud.rule.title")}>
+        <div className={s.rule}>
+          <p>{rule.enabled ? say("nud.rule.text", { after: rule.afterDays,
+            every: rule.everyDays, max: rule.max }) : say("nud.rule.off")}</p>
+          {crm.canManage
+            ? <a className={s.link} href="#/crm/templates">
+              {say("nud.rule.edit")}</a>
+            : <p className={s.muted}>{say("nud.rule.fixed")}</p>}
+        </div>
+      </Panel>
       {!crm.canWork && <p className={s.muted}>{say("nud.read")}</p>}
-      <h2 className={s.boxTitle}>{say("nud.queue")}</h2>
-      {rows.length === 0 ? <p className={s.muted}>{say("nud.empty")}</p>
-        : <ul className={s.list}>{rows.map((r) => (
-          <Item key={r.q.id} crm={crm} r={r}
-            onSend={() => setPick(r.q.id)} />))}</ul>}
+      <Panel title={say("nud.queue")}>
+        {rows.length === 0 ? <p className={s.muted}>{say("nud.empty")}</p>
+          : <ul className={s.list}>{rows.map((r) => (
+            <Item key={r.q.id} crm={crm} r={r}
+              onSend={() => setPick(r.q.id)} />))}</ul>}
+      </Panel>
       {picked !== undefined && crm.canWork && (
         <Preview crm={crm} r={picked} onClose={() => setPick(null)} />)}
-      <h2 className={s.boxTitle}>{say("nud.tasks")}</h2>
-      {tasks.length === 0 ? <Empty text={say("nud.tasks.none")} />
-        : <ul className={s.tasks}>{tasks.map((a) => (
-          <li key={a.id}>
-            <a className={s.link} href={recordHref(a)}>{a.subject}</a>
-            <span>{a.due === null ? say("nud.tasks.nodue")
-              : say("nud.tasks.due", { day: crm.day(a.due) })}</span>
-            <span>{a.doneOn === null ? say("nud.tasks.open")
-              : say("nud.tasks.done", { day: crm.day(a.doneOn) })}</span>
-          </li>))}</ul>}
-      <h2 className={s.boxTitle}>{say("nud.log")}</h2>
-      <p className={s.muted}>{say("nud.demo")}</p>
-      {log.length === 0 ? <Empty text={say("nud.log.none")} />
-        : <ul className={s.tasks}>{log.map((m) => (
-          <li key={m.id}>
-            <span>{say("nud.log.line", { day: crm.day(m.on), ref:
-              crm.w.quotes.find((q) => q.id === m.quoteId)?.ref
-              ?? m.quoteId, who: crm.who(m.by) })}</span>
-            <span>{m.text}</span></li>))}</ul>}
+      <Panel title={say("nud.tasks")}>
+        {tasks.length === 0 ? <Empty text={say("nud.tasks.none")} />
+          : <ul className={s.tasks}>{tasks.map((a) => (
+            <li key={a.id}>
+              <a className={s.link} href={recordHref(a)}>{a.subject}</a>
+              <span>{a.due === null ? say("nud.tasks.nodue")
+                : say("nud.tasks.due", { day: crm.day(a.due) })}</span>
+              <span>{a.doneOn === null ? say("nud.tasks.open")
+                : say("nud.tasks.done", { day: crm.day(a.doneOn) })}</span>
+            </li>))}</ul>}
+      </Panel>
+      <Panel title={say("nud.log")}>
+        <p className={s.muted}>{say("nud.demo")}</p>
+        {log.length === 0 ? <Empty text={say("nud.log.none")} />
+          : <ul className={s.tasks}>{log.map((m) => (
+            <li key={m.id}>
+              <span>{say("nud.log.line", { day: crm.day(m.on), ref:
+                crm.w.quotes.find((q) => q.id === m.quoteId)?.ref
+                ?? m.quoteId, who: crm.who(m.by) })}</span>
+              <span>{m.text}</span></li>))}</ul>}
+      </Panel>
     </Page>
   );
 }
@@ -66,6 +73,9 @@ function statusWord(r: NudgeRow): "nud.st.waiting" | "nud.st.due"
   return "nud.st.other";
 }
 
+const NUDGE_TONE: Record<string, KitTone> = { due: "attention",
+  waiting: "info", max: "critical", disabled: "neutral", other: "neutral" };
+
 function Item(p: { crm: Crm; r: NudgeRow; onSend: () => void }) {
   const { crm, r } = p;
   const { say } = crm;
@@ -75,8 +85,8 @@ function Item(p: { crm: Crm; r: NudgeRow; onSend: () => void }) {
       <div className={s.head}>
         <a className={s.name} href={`#/crm/quotes/${r.q.id}`}>
           {r.q.ref}</a>
-        <span className={s.pill} data-st={r.due ? "due" : "not-due"}>
-          {say(st)}</span>
+        <StatusChip tone={NUDGE_TONE[st.slice("nud.st.".length)]
+          ?? "neutral"}>{say(st)}</StatusChip>
       </div>
       <dl className={s.facts}>
         <div><dt>{say("nud.col.company")}</dt><dd>{r.company}</dd></div>
@@ -89,7 +99,7 @@ function Item(p: { crm: Crm; r: NudgeRow; onSend: () => void }) {
       </dl>
       {crm.canWork && r.due && (
         <div className={s.acts}>
-          <button type="button" className={s.btn} data-primary=""
+          <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={p.onSend}>{say("nud.send")}</button></div>)}
     </li>
   );
@@ -110,13 +120,13 @@ function Preview(p: { crm: Crm; r: NudgeRow; onClose: () => void }) {
         { ref: r.q.ref })}</h3>
       <p className={s.msg}>{text}</p>
       <div className={s.acts}>
-        <button type="button" className={s.btn} data-primary=""
+        <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => {
             crm.act({ type: "crm-nudge-send", quoteId: r.q.id,
               by: crm.me, on: crm.today });
             p.onClose();
           }}>{say("nud.msg.confirm")}</button>
-        <button type="button" className={s.btn}
+        <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={p.onClose}>{say("nud.msg.cancel")}</button>
       </div>
     </section>

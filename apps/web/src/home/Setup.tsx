@@ -1,6 +1,8 @@
 import { confirmations } from "../demo/derive";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import { RowLink } from "../ui/RowLink";
 import { issueHref } from "./IssueRow";
 import s from "./Side.module.css";
@@ -15,10 +17,9 @@ export function Setup() {
   const list = confirmations(data);
   if (list.length === 0) return null;
   return (
-    <section className={s.panel} aria-labelledby="setup-title">
-      <header className={s.head}>
-        <h2 id="setup-title" className={s.title}>{t("home.setupTitle")}</h2>
-      </header>
+    <Card as="section" labelledBy="setup-title" pad="md" container
+      className={s.panel}>
+      <SectionHeader id="setup-title" title={t("home.setupTitle")} />
       <p className={s.lede}>{t("home.setupSub")}</p>
       <ul className={s.list}>
         {list.map((i) => (
@@ -33,6 +34,6 @@ export function Setup() {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

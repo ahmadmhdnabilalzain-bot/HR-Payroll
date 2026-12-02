@@ -1,6 +1,7 @@
 import { Outside } from "../shell/Outside";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { mayRun } from "./access";
 import { nineHref, reviewHref, use360, useDo360 } from "./store";
@@ -41,6 +42,7 @@ export function CyclePage(p: { id: string }) {
           </>)} />
       {mayRun(viewer) && c.state === "open" &&
         <p className={s.muted}>{w.closeWhy}</p>}
+      <Card container pad="none">
       <ul className={s.rows} aria-label={w.subjects}>
         {subjects.map((v) => {
           const chosen = v.raters.filter((r) => r.confirmed).length +
@@ -62,6 +64,7 @@ export function CyclePage(p: { id: string }) {
             </li>);
         })}
       </ul>
+      </Card>
     </section>
   );
 }

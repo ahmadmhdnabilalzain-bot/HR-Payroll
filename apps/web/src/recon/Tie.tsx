@@ -5,6 +5,7 @@ import { money } from "../components/explain/types";
 import type { ExpectedTie, ReconPeriod } from "../demo/data/recon-types";
 import { formatMonth, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useRecon } from "./model";
 import { statementTie } from "./tie";
@@ -82,15 +83,15 @@ export function Tie(p: { period: ReconPeriod }) {
     { text: say("tie.unexplained"), value: st.unexplained, total: true },
   ];
   return (
-    <section className={s.card} aria-label={say("tie.title")}>
-      <h2 className={s.h2}>{say("tie.title")}</h2>
+    <Card container as="section" pad="md" ariaLabel={say("tie.title")}>
+      <SectionHeader level={2} title={say("tie.title")} />
       <p className={s.note}>{say("tie.lede", { month })}</p>
       <Rows rows={rows} label={say("tie.expected")} />
       <p className={s.note}>
         <ExplainLink explanation={why}>{say("tie.why")}</ExplainLink></p>
       {loaded ? (
         <>
-          <h3 className={s.h2}>{say("tie.bankTitle")}</h3>
+          <SectionHeader level={3} title={say("tie.bankTitle")} />
           <Rows rows={bankRows} label={say("tie.bankTitle")} />
           <p className={s.note}>{say("tie.open", {
             n: n(st.openCount) })}: <Money value={st.open}
@@ -98,6 +99,6 @@ export function Tie(p: { period: ReconPeriod }) {
             matched: n(st.matchedLines), exc: n(st.exceptionLines) })}</p>
         </>
       ) : <p className={s.note}>{say("tie.waiting")}</p>}
-    </section>
+    </Card>
   );
 }

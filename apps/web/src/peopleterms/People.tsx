@@ -3,7 +3,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { RowLink } from "../ui/RowLink";
-import { Empty, StatusPill } from "../ui/templates";
+import { Avatar, Card, StatusChip } from "../ui/kit";
+import { Empty } from "../ui/templates";
 import { activeIds } from "./access";
 import {
   assignmentOn,
@@ -56,29 +57,33 @@ export function PeopleList() {
         </div>
       </div>
       {rows.length === 0 ? <Empty compact title={w("noRows")} /> : (
-        <ul className={s.list} data-testid="pt-people">
-          {rows.map((r) => (
-            <li key={r.p.id} data-testid={`pt-row-${r.p.id}`}>
-              <RowLink className={s.line}
-                href={hrefOf("pterms", "person", r.p.id)}>
-                <span className={s.stack}>
-                  <strong>{r.p.name[lang]}</strong>
-                  <span className={s.lineEnd}>{r.c === null
-                    ? w("noCat") : r.c[lang]}</span>
-                </span>
-                {r.c?.contingent === true && (
-                  <span className={s.mark}>{w("contingent")}</span>)}
-                <span className={s.lineEnd}>{[r.t.probationEndDate === null
-                  ? w("noProb") : w("probUntil", { date: formatDate(
-                    r.t.probationEndDate, lang) }),
-                w("hoursDay", { n: r.t.normalHoursPerDay }),
-                w(r.t.shiftWorker ? "shift" : "notShift")].join(" · ")}
-                </span>
-                {r.open && <StatusPill tone="warn">{w("waiting")}
-                </StatusPill>}
-              </RowLink>
-            </li>))}
-        </ul>)}
+        <Card container pad="none">
+          <ul className={s.list} data-testid="pt-people">
+            {rows.map((r) => (
+              <li key={r.p.id} data-testid={`pt-row-${r.p.id}`}>
+                <RowLink className={s.item}
+                  href={hrefOf("pterms", "person", r.p.id)}>
+                  <Avatar id={r.p.id} name={r.p.name[lang]} size={32} />
+                  <span className={s.text}>
+                    <strong>{r.p.name[lang]}</strong>
+                    <span className={s.lineEnd}>{r.c === null
+                      ? w("noCat") : r.c[lang]}</span>
+                  </span>
+                  {r.c?.contingent === true && (
+                    <StatusChip tone="neutral" quiet>
+                      {w("contingent")}</StatusChip>)}
+                  <span className={s.lineEnd}>{[r.t.probationEndDate === null
+                    ? w("noProb") : w("probUntil", { date: formatDate(
+                      r.t.probationEndDate, lang) }),
+                  w("hoursDay", { n: r.t.normalHoursPerDay }),
+                  w(r.t.shiftWorker ? "shift" : "notShift")].join(" · ")}
+                  </span>
+                  {r.open && <StatusChip tone="attention">{w("waiting")}
+                  </StatusChip>}
+                </RowLink>
+              </li>))}
+          </ul>
+        </Card>)}
     </Page>
   );
 }

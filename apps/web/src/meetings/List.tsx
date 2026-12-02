@@ -1,6 +1,10 @@
 import { Guide, PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import {
+  Avatar, Card, SectionHeader, StatusChip,
+} from "../ui/kit";
+import { UserRound } from "../ui/kit/icons";
 import { RowLink } from "../ui/RowLink";
 import { mayRead } from "./access";
 import { endTime, meetsOn, type Meeting } from "./model";
@@ -22,6 +26,7 @@ function Row(p: { o: Mt; m: Meeting }) {
   return (
     <li><RowLink className={s.row} href={hrefOf("meetings", m.id)}
       data-meeting={m.id}>
+      <Avatar id={m.organiserId} name={o.person(m.organiserId)} size={32} />
       <span className={s.rowMain}>
         <span className={s.rowTitle}>{m.title}</span>
         <span>{when}</span>
@@ -30,9 +35,10 @@ function Row(p: { o: Mt; m: Meeting }) {
           ? ` ${say("core.you")}` : ""}</span>
       </span>
       <span className={s.rowSide}>
-        {m.cancelled !== null && <span className={s.badge}
-          data-dashed="true">{say("core.cancelled")}</span>}
-        {m.oneOne && <span className={s.badge}>{say("core.oneOne")}</span>}
+        {m.cancelled !== null && <StatusChip tone="critical">
+          {say("core.cancelled")}</StatusChip>}
+        {m.oneOne && <StatusChip tone="accent" icon={UserRound}>
+          {say("core.oneOne")}</StatusChip>}
         <span>{say("list.replies", { n: accepted(m),
           total: m.invitees.length })}</span>
         <span className={s.muted}>{mine !== undefined
@@ -46,11 +52,11 @@ function Row(p: { o: Mt; m: Meeting }) {
 function Group(p: { o: Mt; id: string; title: string; items: Meeting[] }) {
   if (p.items.length === 0) return null;
   return (
-    <section aria-labelledby={p.id}>
-      <h2 className={s.h2} id={p.id}>{p.title}</h2>
+    <Card as="section" labelledBy={p.id} pad="md" container>
+      <SectionHeader level={2} id={p.id} title={p.title} />
       <ul className={s.rows}>{p.items.map((m) =>
         <Row key={m.id} o={p.o} m={m} />)}</ul>
-    </section>
+    </Card>
   );
 }
 

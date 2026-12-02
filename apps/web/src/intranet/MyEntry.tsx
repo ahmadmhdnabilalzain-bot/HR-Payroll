@@ -1,5 +1,5 @@
 import { useDemo } from "../demo/state";
-import { Card } from "./Directory";
+import { Person } from "./Directory";
 import { Frame } from "./IntranetView";
 import { directoryRows, meOf, today } from "./model";
 import { useSay } from "./words";
@@ -24,7 +24,7 @@ export function MyEntry() {
       <p className={s.muted} role="status" data-testid="net-phone-state">
         {hidden ? say("phoneHidden") : say("phoneShown")}</p>
       {row !== undefined && (
-        <ul className={s.list}><Card r={row} /></ul>)}
+        <ul className={s.list}><Person r={row} /></ul>)}
     </Frame>
   );
 }

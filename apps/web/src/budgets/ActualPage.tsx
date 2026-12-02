@@ -3,6 +3,7 @@ import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Money } from "../ui/Money";
 import { ReportPage, type Cell } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { Page, Tabs } from "./Bits";
 import { cellsOf, explainFor, rowOf, type RowData } from "./actualData";
@@ -62,22 +63,27 @@ function Missing(p: { bud: Bud; r: ReportData }) {
   const { say } = bud;
   return (
     <div className={s.wrap}>
-      <h2 className={s.h2}>{say("miss.title", { n: r.missing.length })}</h2>
-      <p className={s.muted}>{say("miss.rule", {
-        pct: bud.state.budgets.settings.pct })}</p>
-      {r.missing.length === 0 && <p className={s.muted}>
-        {say("miss.none")}</p>}
-      <ul className={s.rows}>
-        {r.missing.map((l) => (
-          <li key={`${l.cc}|${l.account}`} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("budgets", "actual", "reason", l.cc,
-                l.account)}>{bud.ccName(l.cc)}, {bud.acctName(l.account)}
-              </a>
-              <span className={s.muted}>{say("act.missing")}</span>
-            </div>
-          </li>))}
-      </ul>
+      <Card as="section" pad="md" container labelledBy="bud-missing">
+        <div className={s.stack}>
+          <SectionHeader id="bud-missing"
+            title={say("miss.title", { n: r.missing.length })} />
+          <p className={s.muted}>{say("miss.rule", {
+            pct: bud.state.budgets.settings.pct })}</p>
+          {r.missing.length === 0 && <p className={s.muted}>
+            {say("miss.none")}</p>}
+          <ul className={s.rows}>
+            {r.missing.map((l) => (
+              <li key={`${l.cc}|${l.account}`} className={s.row}>
+                <div className={s.rowMain}>
+                  <a href={hrefOf("budgets", "actual", "reason", l.cc,
+                    l.account)}>{bud.ccName(l.cc)}, {bud.acctName(l.account)}
+                  </a>
+                  <span className={s.muted}>{say("act.missing")}</span>
+                </div>
+              </li>))}
+          </ul>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -153,7 +159,7 @@ export function ActualPage(p: { bud: Bud; cc?: string | undefined }) {
       }}
       rowHref={(i) => rows[i]?.href}
       note={note}
-      csvName={`budget-against-actual-${r.period}.csv`} />
+      csvName={`budget-against-actual-${r.period}.csv`} framed />
       <Missing bud={bud} r={r} />
     </>
   );

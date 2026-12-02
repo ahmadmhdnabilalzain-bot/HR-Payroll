@@ -13,7 +13,9 @@ import { AwardForm, Comparison, InviteForm, QuoteForm, SupplierPick }
 import { comparisonOf, rfqOfReq, rfqOrdered } from "./rfq-reduce";
 import type { Pur } from "./usePur";
 import { Empty, Guide } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "../payables/payables.module.css";
+import pc from "./purchase.module.css";
 
 type Shown = Rfq["state"] | "ordered";
 const FILTERS = ["all", "open", "awarded", "cancelled"] as const;
@@ -61,11 +63,11 @@ export function RfqList(p: { pur: Pur }) {
             href: hrefOf("purchase", "requisitions") }} />)}
       {rows.length === 0 && pur.p.rfqs.length > 0 && (
         <Empty compact title={say("rfq.noneMatch")} />)}
-      <ul className={s.rows}>
+      <ul className={pc.rows}>
         {rows.map((r) => {
           const st = rfqShown(pur.p, r);
           return (
-            <li key={r.id} className={s.row}>
+            <Card as="li" key={r.id} variant="flat" pad="sm" container>
               <div className={s.rowMain}>
                 <a href={hrefOf("purchase", "rfq", r.id)}>
                   <strong>{r.number}</strong> {r.title}</a>
@@ -78,7 +80,7 @@ export function RfqList(p: { pur: Pur }) {
               <div className={s.rowSide}>
                 <Status state={st} word={say(`rfq.s.${st}`)} />
               </div>
-            </li>);
+            </Card>);
         })}
       </ul>
     </Page>
@@ -103,12 +105,14 @@ export function RfqForm(p: { pur: Pur; fromReq?: string }) {
       {crumb(pur, "rfq.back", ["rfq"])}
       {body}
     </Page>);
-  if (!pur.can.buy) return head(<p className={s.note}>{say("rfq.mayNot")}</p>);
+  if (!pur.can.buy) return head(<Card variant="tinted" tone="info">
+    <p>{say("rfq.mayNot")}</p></Card>);
   const ready = req !== undefined && req.state === "signed-off" &&
     rfqOfReq(pur.p, req.id) === undefined && !pur.p.orders.some((o) =>
     o.reqId === req.id && o.state !== "cancelled");
   if (p.fromReq !== undefined && !ready) {
-    return head(<p className={s.note}>{say("rfq.reqNotReady")}</p>);
+    return head(<Card variant="tinted" tone="attention">
+      <p>{say("rfq.reqNotReady")}</p></Card>);
   }
   const read = readLines(lines, say);
   const save = (): void => {
@@ -131,15 +135,15 @@ export function RfqForm(p: { pur: Pur; fromReq?: string }) {
   return head(
     <>
       <p className={s.muted}>{say("rfq.formIntro")}</p>
-      <form className={s.form} noValidate onSubmit={(e) => {
+      <Card container><form className={s.form} noValidate onSubmit={(e) => {
         e.preventDefault(); save(); }}>
         <label className={s.field}>{say("rfq.fTitle")}
           <input value={title} maxLength={200} onChange={(e) =>
             setTitle(e.target.value)} /></label>
         {req !== undefined ? (
           <>
-            <p className={s.note}>{say("rfq.fromReqNote", { n:
-              req.number })}</p>
+            <Card variant="tinted" tone="info">
+              <p>{say("rfq.fromReqNote", { n: req.number })}</p></Card>
             <ul className={s.checks}>{req.lines.map((l) => <li key={l.id}>
               {l.description}, <span dir="ltr">{qtyText(l.qtyMilli)}</span>
             </li>)}</ul>
@@ -165,7 +169,7 @@ export function RfqForm(p: { pur: Pur; fromReq?: string }) {
           <a className={`${b.btn} ${b.quiet}`} href={hrefOf("purchase",
             "rfq")}>{say("cancel")}</a>
         </div>
-      </form>
+      </form></Card>
     </>);
 }
 
@@ -179,7 +183,8 @@ export function RfqPage(p: { pur: Pur; id: string }) {
   if (r === undefined) {
     return <Page title={say("rfq.title")}><Tabs at="rfq" say={say} />
       {crumb(pur, "rfq.back", ["rfq"])}
-      <p className={s.note}>{say("rfq.gone")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{say("rfq.gone")}</p></Card></Page>;
   }
   const st = rfqShown(pur.p, r);
   const c = comparisonOf(r, pur.today);
@@ -195,6 +200,7 @@ export function RfqPage(p: { pur: Pur; id: string }) {
       {crumb(pur, "rfq.back", ["rfq"])}
       <div className={s.actions}>
         <Status state={st} word={say(`rfq.s.${st}`)} /></div>
+      <Card variant="flat" informational>
       <ul className={s.where}>
         <li><strong>{say("rfq.fTitle")}</strong>{r.title}</li>
         <li><strong>{say("req.fCentre")}</strong>
@@ -204,7 +210,8 @@ export function RfqPage(p: { pur: Pur; id: string }) {
         <li><strong>{say("rfq.invited")}</strong>
           {r.supplierIds.map(name).join(", ")}</li>
       </ul>
-      <div className={s.scroll}>
+      </Card>
+      <Card container><div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("req.thDesc")}</th>
             <th className={s.num}>{say("req.thQty")}</th>
@@ -213,17 +220,20 @@ export function RfqPage(p: { pur: Pur; id: string }) {
             <td className={s.num} dir="ltr">{qtyText(l.qtyMilli)}</td>
             <td>{accountLabel(l.account, pur.lang)}</td></tr>)}</tbody>
         </table>
-      </div>
+      </div></Card>
       {open && <InviteForm pur={pur} r={r} />}
-      <h2 className={s.h2}>{say("rfq.compare")}</h2>
-      <Comparison pur={pur} r={r} c={c} />
+      <Card as="section" labelledBy="rfq-compare" container>
+        <SectionHeader id="rfq-compare" title={say("rfq.compare")} />
+        <Comparison pur={pur} r={r} c={c} />
+      </Card>
       {open && <QuoteForm pur={pur} r={r} />}
       {open && r.quotes.length > 0 && <AwardForm pur={pur} r={r} c={c} />}
       {r.state === "awarded" && (
         <div className={s.form}>
-          <p className={s.note}>{say("rfq.awardedNote", {
-            name: name(r.awardedTo), who: pur.who(r.decidedBy),
-            date: pur.day(r.decidedOn) })}</p>
+          <Card variant="tinted" tone="positive">
+            <p>{say("rfq.awardedNote", {
+              name: name(r.awardedTo), who: pur.who(r.decidedBy),
+              date: pur.day(r.decidedOn) })}</p></Card>
           {r.awardReason !== "" && <p className={s.muted}>
             {say("rfq.reasonWas", { r: r.awardReason })}</p>}
           {ordered ? <p className={s.muted}>{say("rfq.orderedNote")}</p>
@@ -239,11 +249,11 @@ export function RfqPage(p: { pur: Pur; id: string }) {
                 }}>{say("rfq.unaward")}</button>}
             </div>}
         </div>)}
-      {r.state === "cancelled" && <p className={s.note}>
-        {say("rfq.cancelledNote", { who: pur.who(r.decidedBy),
-          date: pur.day(r.decidedOn), r: r.awardReason })}</p>}
+      {r.state === "cancelled" && <Card variant="tinted" tone="neutral">
+        <p>{say("rfq.cancelledNote", { who: pur.who(r.decidedBy),
+          date: pur.day(r.decidedOn), r: r.awardReason })}</p></Card>}
       {open && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           <label className={s.field}>{say("rfq.cancelWhy")}
             <input value={why} maxLength={300} onChange={(e) =>
               setWhy(e.target.value)} /></label>
@@ -254,9 +264,10 @@ export function RfqPage(p: { pur: Pur; id: string }) {
                   by: pur.me, on: pur.today });
                 toast.show(say("rfq.cancelled"));
               }}>{say("rfq.cancel")}</button></div>
-        </div>)}
+        </div></Card>)}
       {!pur.can.buy && <p className={s.muted}>{say("rfq.mayNot")}</p>}
-      <h2 className={s.h2}>{say("rfq.where")}</h2>
+      <Card as="section" labelledBy="rfq-where" container>
+      <SectionHeader id="rfq-where" title={say("rfq.where")} />
       <ul className={s.where}>
         <li>{say("rfq.whereList")} <a href={hrefOf("purchase", "rfq")}>
           {say("rfq.title")}</a></li>
@@ -270,6 +281,7 @@ export function RfqPage(p: { pur: Pur; id: string }) {
         <li>{say("req.whereAudit")} <a href={hrefOf("reports", "audit")}>
           {say("req.auditLink")}</a></li>
       </ul>
+      </Card>
     </Page>
   );
 }

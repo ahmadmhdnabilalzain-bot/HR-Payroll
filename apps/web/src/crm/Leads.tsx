@@ -2,10 +2,12 @@ import { useState } from "react";
 import type { CrmField, CrmLead, CrmValues } from "../api/contract";
 import { navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Card, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit";
 import { RowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Amt, AmountInput, AttachmentsPanel, ActivitiesPanel, Page, Tabs,
-  TimelinePanel, parseAmount } from "./bits";
+  TimelinePanel, Face, parseAmount } from "./bits";
 import { mayEdit } from "./access";
 import { crmHref, emailOk, phoneOk, Problems, Row } from "./leads-bits";
 import type { Crm } from "./useCrm";
@@ -15,6 +17,11 @@ import s from "./crm-leads.module.css";
 const STATES = ["new", "working", "qualified", "disqualified",
   "converted"] as const;
 const stateKey = (st: string): WordKey => `lead.st.${st}` as WordKey;
+
+/** A lead's state as a kit status tone (the word is still the state). */
+const STATE_TONE: Record<string, KitTone> = { new: "info",
+  working: "attention", qualified: "positive", disqualified: "neutral",
+  converted: "accent" };
 
 const leadFields = (crm: Crm): CrmField[] =>
   crm.tpl.fields.filter((f) => f.appliesTo !== "opportunity");
@@ -85,10 +92,13 @@ export function LeadList(p: { crm: Crm }) {
       {shown.length === 0 ? (
         <p className={s.note}>{all.length === 0 ? say("lead.empty")
           : say("lead.noMatch")}</p>) : (
+        <Card as="section" pad="none" ariaLabel={crm.word("leads")}>
         <ul className={s.rows}>
           {shown.map((x) => (
             <li key={x.id}>
               <RowLink href={crmHref("leads", x.id)} className={s.row}>
+                <Face id={x.id} name={x.contactName === ""
+                  ? x.name : x.contactName} />
                 <span className={s.rowMain}>
                   <strong>{x.name}</strong>
                   <span className={s.muted}>{x.contactName === ""
@@ -96,11 +106,12 @@ export function LeadList(p: { crm: Crm }) {
                   <span className={s.muted}>{srcWord(x.source)}
                     {" · "}{crm.who(x.owner)}{" · "}{crm.day(x.on)}</span>
                 </span>
-                <span className={s.status} data-state={x.state}>
-                  {say(stateKey(x.state))}</span>
+                <StatusChip tone={STATE_TONE[x.state] ?? "neutral"}>
+                  {say(stateKey(x.state))}</StatusChip>
               </RowLink>
             </li>))}
-        </ul>)}
+        </ul>
+        </Card>)}
     </Page>
   );
 }

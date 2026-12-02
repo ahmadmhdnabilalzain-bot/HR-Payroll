@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Unavailable } from "./Unavailable";
 import { Card, SectionHeader } from "../ui/kit";
 import { Guide, PageFoot, PageHead } from "../ui/templates";
+import t0 from "../ui/templates/templates.module.css";
 import { reasonText } from "./ReasonText";
 import type { Batch } from "./state";
 import s from "../asks/asks.module.css";
@@ -21,7 +22,7 @@ export function BatchList() {
   const { state } = useDemo();
   const { t } = useLocale();
   return (
-    <div className={`${s.page} ${s.frame}`}>
+    <div className={t0.page}>
       <PageHead title={t("mailmerge.batches")}
         back={{ label: t("mailmerge.back"), href: hrefOf("mailmerge") }} />
       {state.mmBatches.length === 0 ? (
@@ -32,16 +33,17 @@ export function BatchList() {
           way={{ label: t("mailmerge.batchesOpen"),
             href: hrefOf("mailmerge") }} />
       ) : (
-        <ul className={s.cards}>
+        <ul className={m.cards}>
           {state.mmBatches.map((x) => (
-            <li key={x.id}>
-              <a className={s.card} href={hrefOf("mailmerge", "batch", x.id)}
-                data-batch={x.id}>
-                <span className={s.cardName}>
-                  {t("mailmerge.batchTitle", { n: x.seq })}</span>
-                <span>{t("mailmerge.batchLine", { name: x.templateName,
-                  ...counts(x) })}</span>
-              </a>
+            <li key={x.id} data-batch={x.id}>
+              <Card href={hrefOf("mailmerge", "batch", x.id)} pad="md">
+                <span className={m.stack}>
+                  <span className={m.cardName}>
+                    {t("mailmerge.batchTitle", { n: x.seq })}</span>
+                  <span>{t("mailmerge.batchLine", { name: x.templateName,
+                    ...counts(x) })}</span>
+                </span>
+              </Card>
             </li>))}
         </ul>)}
       <PageFoot />
@@ -60,7 +62,7 @@ export function BatchPage(p: { id: string }) {
   }
   const c = counts(b);
   return (
-    <div className={`${s.page} ${s.frame}`}>
+    <div className={t0.page}>
       <PageHead title={t("mailmerge.batchTitle", { n: b.seq })}
         lede={t("mailmerge.batchLede", { template: b.templateName,
           on: formatDate(b.on, lang) })}
@@ -69,30 +71,36 @@ export function BatchPage(p: { id: string }) {
       <p role="status" data-batch-counts="">
         {t("mailmerge.made")}: {c.made}. {t("mailmerge.notMade")}: {c.failed}.
       </p>
-      <Card as="section" labelledBy="batch-rows" pad="md">
-        <SectionHeader id="batch-rows" level={3}
-          title={t("mailmerge.result")} />
-        <table className={m.table} aria-label={t("mailmerge.result")}>
-          <thead><tr><th>{t("mailmerge.person")}</th>
-            <th>{t("mailmerge.result")}</th>
-            <th>{t("mailmerge.letter")}</th></tr></thead>
-          <tbody>
-            {b.rows.map((r) => {
-              const ask = r.askId === null ? null : askById(state, r.askId);
-              return (
-                <tr key={r.employeeId} data-row={r.employeeId}
-                  data-made={r.askId !== null}>
-                  <td>{r.name}</td>
-                  <td>{r.reason === null ? t("mailmerge.made")
-                    : `${t("mailmerge.notMade")}: ${reasonText(r.reason, t,
-                      lang)}`}</td>
-                  <td>{ask === null ? "" : (
-                    <a href={askHref(data, state, ask)}>
-                      {t("mailmerge.openLetter")}</a>)}</td>
-                </tr>);
-            })}
-          </tbody>
-        </table>
+      <Card as="section" labelledBy="batch-rows" pad="md" container>
+        <div className={m.stack}>
+          <SectionHeader id="batch-rows" level={3}
+            title={t("mailmerge.result")} />
+          <div className={m.scroll} role="region" tabIndex={0}
+            aria-label={t("mailmerge.result")}>
+            <table className={m.table} aria-label={t("mailmerge.result")}>
+              <thead><tr><th>{t("mailmerge.person")}</th>
+                <th>{t("mailmerge.result")}</th>
+                <th>{t("mailmerge.letter")}</th></tr></thead>
+              <tbody>
+                {b.rows.map((r) => {
+                  const ask = r.askId === null ? null
+                    : askById(state, r.askId);
+                  return (
+                    <tr key={r.employeeId} data-row={r.employeeId}
+                      data-made={r.askId !== null}>
+                      <td>{r.name}</td>
+                      <td>{r.reason === null ? t("mailmerge.made")
+                        : `${t("mailmerge.notMade")}: ${reasonText(r.reason,
+                          t, lang)}`}</td>
+                      <td>{ask === null ? "" : (
+                        <a href={askHref(data, state, ask)}>
+                          {t("mailmerge.openLetter")}</a>)}</td>
+                    </tr>);
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </Card>
       <details>
         <summary>{t("mailmerge.counts")}</summary>

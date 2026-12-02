@@ -14,17 +14,11 @@
   padding: 0 var(--page-pad) var(--space-8);
 }
 
-.card {
+/* The body of a kit card: its title is a SectionHeader. */
+.stack {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
+  min-inline-size: 0;
 }
 
 .note {

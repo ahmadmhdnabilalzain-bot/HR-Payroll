@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { LinkItem } from "../ui/RowLink";
-import { Amt, Page, Rules, Tabs } from "./Bits";
+import { Amt, Chip, Page, Rules, Tabs } from "./Bits";
 import { countExplain } from "./explain";
 import { choose, isPreset, NO_CHOICE, presetList, PRESETS, type Choice,
   type Preset } from "./filters";
@@ -41,10 +42,10 @@ export function RegisterPage(p: { c: Contracts; preset?: string }) {
           </li>))}
       </ul>
       {c.canWork && <div className={s.actions}>
-        <a className={`${b.btn} ${b.primary}`}
+        <a className={buttonClass("primary")}
           href={hrefOf("contracts", "new")}>{say("reg.new")}</a>
       </div>}
-      <div className={s.filters}>
+      <Card pad="md" className={s.filters}>
         <label className={s.field}>{say("reg.kind")}
           <select value={pick.kind} onChange={(e) =>
             setPick({ ...pick, kind: e.target.value as Kind | "" })}>
@@ -68,11 +69,12 @@ export function RegisterPage(p: { c: Contracts; preset?: string }) {
         <label className={s.field}>{say("reg.search")}
           <input value={pick.q} onChange={(e) =>
             setPick({ ...pick, q: e.target.value })} /></label>
-      </div>
+      </Card>
       <p className={s.muted} role="status">{say("reg.count",
         { n: c.num(rows.length) })}</p>
       {rows.length === 0 && <Empty compact title={say("reg.none")} />}
-      <ul className={s.rows}>
+      <Card pad="none">
+      <ul className={s.list}>
         {rows.map((x) => {
           const href = hrefOf("contracts", "contract", x.id);
           const stt = c.status(x);
@@ -86,13 +88,13 @@ export function RegisterPage(p: { c: Contracts; preset?: string }) {
                   end: c.day(x.endOn), who: c.who(x.ownerId) })}</span>
               </div>
               <div className={s.rowSide}>
-                <span className={s.status} data-state={stt}>
-                  {say(`st.${stt}` as WordKey)}</span>
+                <Chip state={stt} label={say(`st.${stt}` as WordKey)} />
                 {x.value !== null && <Amt n={x.value} />}
               </div>
             </LinkItem>);
         })}
       </ul>
+      </Card>
     </Page>
   );
 }

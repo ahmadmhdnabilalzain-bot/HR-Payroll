@@ -11,6 +11,7 @@ import { ENTITIES, GROUP_MONTH } from "./data";
 import { cutOffDate, entityNow, members } from "./pay";
 import { ALL, MAIN_ENTITY, type Entity } from "./types";
 import { useWords } from "./words";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./overview.module.css";
 
 /**
@@ -42,16 +43,18 @@ export function Profile(p: { id?: string | undefined }) {
           ))}
         </ul>
       </nav>
-      <h2>{e.name[lang]}</h2>
-      <dl className={s.facts}>
-        <dt>{say("a.pf.licence")}</dt><dd>{e.licence}</dd>
-        <dt>{say("a.pf.authority")}</dt><dd>{e.authority[lang]}</dd>
-        <dt>{say("a.pf.baseCcy")}</dt>
-        <dd><span className={s.chip}>{e.baseCcy}</span>{" "}
-          <span className={s.note}>{say("a.pf.baseFixed")}</span></dd>
-        <dt>{say("a.pf.wps")}</dt><dd>{e.wpsEstablishment}</dd>
-        <dt>{say("a.pf.bank")}</dt><dd>{e.bank}</dd>
-      </dl>
+      <Card as="section" informational ariaLabel={e.name[lang]} pad="md">
+        <SectionHeader level={2} title={e.name[lang]} />
+        <dl className={s.facts}>
+          <dt>{say("a.pf.licence")}</dt><dd>{e.licence}</dd>
+          <dt>{say("a.pf.authority")}</dt><dd>{e.authority[lang]}</dd>
+          <dt>{say("a.pf.baseCcy")}</dt>
+          <dd><span className={s.chip}>{e.baseCcy}</span>{" "}
+            <span className={s.note}>{say("a.pf.baseFixed")}</span></dd>
+          <dt>{say("a.pf.wps")}</dt><dd>{e.wpsEstablishment}</dd>
+          <dt>{say("a.pf.bank")}</dt><dd>{e.bank}</dd>
+        </dl>
+      </Card>
       <Centres e={e} />
       <SalaryCard id={id} />
       <ProfileForm key={id} e={e} />
@@ -69,8 +72,9 @@ function Centres(p: { e: Entity }) {
   const at = bank ? [] : members(state.entities, p.e.id,
     cutOffDate(GROUP_MONTH, p.e.calendar));
   return (
-    <section aria-label={say("a.pf.centres")}>
-      <h2>{say("a.pf.centres")}</h2>
+    <Card as="section" informational ariaLabel={say("a.pf.centres")}
+      pad="md">
+      <SectionHeader level={2} title={say("a.pf.centres")} />
       <table className={s.table}>
         <thead><tr><th scope="col">{say("a.pf.centre")}</th>
           <th scope="col" className={s.num}>{say("a.ov.headcount")}</th>
@@ -86,6 +90,6 @@ function Centres(p: { e: Entity }) {
         </tbody>
       </table>
       {bank && <p className={s.note}>{say("a.pf.bankCentres")}</p>}
-    </section>
+    </Card>
   );
 }

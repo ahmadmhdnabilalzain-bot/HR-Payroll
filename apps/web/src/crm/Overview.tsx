@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
-import { Amt, Page, Tabs } from "./bits";
+import { Amt, Page, Panel, Tabs } from "./bits";
+import { StatTile } from "../ui/kit";
 import { forecastExplain } from "./pipe-util";
 import type { Crm } from "./useCrm";
 import type { WordKey } from "./words";
@@ -49,20 +50,18 @@ export function Overview(p: { crm: Crm }) {
       <Tabs at="" />
       <p className={s.muted}>{say("core.ov.intro",
         { template: crm.label(tpl.name) })}</p>
-      <ul className={s.tiles}>
+      <div className={s.figures}>
         {tiles.map((t) => (
-          <li key={t.key} className={s.tile}>
-            <a href={hrefOf("crm", ...t.rest)}>{t.label}</a>
-            <span className={s.tileNum}>{t.value}</span>
-            <span className={s.muted}>{t.note}</span>
-          </li>))}
-      </ul>
+          <StatTile key={t.key} value={t.value} sub={t.note}
+            label={<a href={hrefOf("crm", ...t.rest)}>{t.label}</a>} />))}
+      </div>
       <p className={s.muted}>{say("core.ov.access",
         { access: say(`core.access.${crm.access}` as WordKey) })}</p>
-      <h2 className={s.h2}>{say("core.ov.steps")}</h2>
-      <ol className={s.steps}>
-        {STEPS.map((k) => <li key={k}>{say(k)}</li>)}
-      </ol>
+      <Panel title={say("core.ov.steps")}>
+        <ol className={s.steps}>
+          {STEPS.map((k) => <li key={k}>{say(k)}</li>)}
+        </ol>
+      </Panel>
       <p className={s.honest}>{say("core.ov.honest")}</p>
     </Page>
   );

@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import b from "../ui/button.module.css";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
 import { RowLink } from "../ui/RowLink";
+import { Avatar, Card, StatTile, StatusChip } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { activeIds } from "./access";
 import { categoriesOf, reportOf } from "./model";
@@ -20,25 +22,19 @@ export function ReportPage() {
     activeIds(data), data.people.asOf);
   return (
     <Page id="pr-h" title={w("reportTitle")} lede={w("reportLede")} links>
-      <ul className={s.list} data-testid="pt-report">
+      <ul className={s.tiles} data-testid="pt-report">
         {r.rows.map((x) => (
           <li key={x.category.id} data-testid={`pt-report-${x.category.id}`}>
-            <RowLink className={s.line}
-              href={hrefOf("pterms", "category", x.category.id)}>
-              <strong>{x.category[lang]}</strong>
-              {x.category.contingent && (
-                <span className={s.mark}>{w("contingent")}</span>)}
-              <span className={s.lineEnd}>{w("rCount", { n: x.ids.length })}
-              </span>
-            </RowLink>
+            <StatTile href={hrefOf("pterms", "category", x.category.id)}
+              label={<>{x.category[lang]}{x.category.contingent && <>
+                {" "}<StatusChip tone="neutral" quiet>
+                {w("contingent")}</StatusChip></>}</>}
+              value={w("rCount", { n: x.ids.length })} />
           </li>))}
         <li data-testid="pt-report-none">
-          <RowLink className={s.line}
-            href={hrefOf("pterms", "category", "none")}>
-            <strong>{w("rUnassigned")}</strong>
-            <span className={s.lineEnd}>{w("rCount", {
-              n: r.unassigned.length })}</span>
-          </RowLink>
+          <StatTile href={hrefOf("pterms", "category", "none")}
+            label={w("rUnassigned")}
+            value={w("rCount", { n: r.unassigned.length })} />
         </li>
       </ul>
       <p className={s.muted} data-testid="pt-counted">
@@ -70,17 +66,25 @@ export function CategoryPeople(p: { id: string }) {
     <Page id="pk-h" title={w("drillTitle", { cat: name })}
       back={{ label: w("navReport"), href: hrefOf("pterms", "report") }}>
       {ids.length === 0 ? <Empty compact title={w("noRows")} /> : (
-        <ul className={s.list} data-testid="pt-drill">
-          {ids.map((id) => (
-            <li key={id}>
-              <RowLink className={s.line}
-                href={hrefOf("pterms", "person", id)}>
-                <strong>{data.people.person(id)?.name[lang] ?? id}</strong>
-                <span className={s.lineEnd}>
-                  {data.people.person(id)?.role[lang]}</span>
-              </RowLink>
-            </li>))}
-        </ul>)}
+        <Card container pad="none">
+          <ul className={s.list} data-testid="pt-drill">
+            {ids.map((id) => {
+              const who = data.people.person(id);
+              const shown = who?.name[lang] ?? id;
+              return (
+                <li key={id}>
+                  <RowLink className={s.item}
+                    href={hrefOf("pterms", "person", id)}>
+                    <Avatar id={id} name={shown} size={32} />
+                    <span className={s.text}>
+                      <strong>{shown}</strong>
+                      <span className={s.lineEnd}>{who?.role[lang]}</span>
+                    </span>
+                  </RowLink>
+                </li>);
+            })}
+          </ul>
+        </Card>)}
     </Page>
   );
 }

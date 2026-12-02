@@ -1,15 +1,17 @@
+/* E-mail notices (notify), Visual v2: the kit cards carry each block;
+ * this file sets the page, the form rows, the tables and the mail
+ * list. Tokens only, logical properties. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
-  padding: 0 var(--page-pad) var(--space-7);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-7) var(--page-pad) var(--space-8);
 }
 
 .banner {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -17,11 +19,6 @@
 .block {
   display: grid;
   gap: var(--space-3);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
 }
 
 .muted {
@@ -58,10 +55,11 @@
 .field input,
 .field select {
   min-block-size: 44px;
+  max-inline-size: 100%;
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface, transparent);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
 }
@@ -85,18 +83,9 @@
 .table th,
 .table td {
   padding: var(--space-2) var(--space-3);
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-divider);
   text-align: start;
   vertical-align: top;
-}
-
-.mail {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  list-style: none;
 }
 
 .mails {
@@ -104,11 +93,17 @@
   gap: var(--space-3);
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.mail {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .subject {
   margin: 0;
-  font-size: var(--text-md, 17px);
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
@@ -116,29 +111,4 @@
   margin: 0;
   white-space: pre-wrap;
   font: inherit;
-}
-
-.status {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
-}
-
-.dot[data-tone="ok"] {
-  background: var(--color-success);
-}
-
-.dot[data-tone="danger"] {
-  background: var(--color-danger);
-}
-
-.dot[data-tone="warn"] {
-  background: var(--color-warning);
 }

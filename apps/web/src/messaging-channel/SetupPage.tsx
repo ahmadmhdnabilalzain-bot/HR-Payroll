@@ -10,15 +10,14 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
-import { Page } from "../ledger/bits";
 import { noticeOn, optedIn, type MsgStep } from "./model";
 import { RUN } from "../ledger/sources";
 import { SAMPLE_KINDS, whyNot, type Why } from "./rules";
 import { paramsOf, useMsg } from "./useMsg";
 import type { WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
 import x from "./messaging.module.css";
 
 const whyWord = (w: Why): WordKey => `why.${w}` as WordKey;
@@ -67,85 +66,89 @@ export function SetupPage() {
     toast.show(say("s.payslipsDone", { n }));
   };
   return (
-    <Page>
+    <div className={x.page}>
       <PageHead title={say("s.title")} lede={say("s.lede")} />
-      <section className={l.card} aria-label={say("s.channel")}>
-        <fieldset className={x.fieldset}>
-          <legend className={l.h2}>{say("s.channel")}</legend>
-          {MESSAGE_CHANNEL_IDS.map((c) => (
-            <label key={c} className={x.choice}>
-              <input type="radio" name="channel" checked={id === c}
-                onChange={() => setId(c)} />
-              <span className={x.choiceText}>
-                <span>{say(c === "demo" ? "c.demo" : "c.app")}</span>
-                <span className={l.note}>{say(c === "demo" ? "c.demoHelp"
-                  : "c.appHelp")}</span>
-              </span>
-            </label>))}
-        </fieldset>
-        <fieldset className={x.fieldset}>
-          <legend className={l.h2}>{say("s.notices")}</legend>
-          <p className={l.note}>{say("s.noticesHelp")}</p>
-          {NOTICE_KINDS.map((k: NoticeKind) => (
-            <label key={k} className={x.choice}>
-              <input type="checkbox" checked={noticeOn({ ...setting,
-                notices }, k)}
-              onChange={(e) => setNotices({ ...notices,
-                [k]: e.target.checked })} />
-              <span>{say(`k.${k}` as WordKey)}</span>
-            </label>))}
-        </fieldset>
-        <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={save}>{say("s.save")}</button>
+      <Card as="section" ariaLabel={say("s.channel")} container>
+        <div className={x.body}>
+          <fieldset className={x.fieldset}>
+            <legend className={x.legend}>{say("s.channel")}</legend>
+            {MESSAGE_CHANNEL_IDS.map((c) => (
+              <label key={c} className={x.choice}>
+                <input type="radio" name="channel" checked={id === c}
+                  onChange={() => setId(c)} />
+                <span className={x.choiceText}>
+                  <span>{say(c === "demo" ? "c.demo" : "c.app")}</span>
+                  <span className={x.note}>{say(c === "demo" ? "c.demoHelp"
+                    : "c.appHelp")}</span>
+                </span>
+              </label>))}
+          </fieldset>
+          <fieldset className={x.fieldset}>
+            <legend className={x.legend}>{say("s.notices")}</legend>
+            <p className={x.note}>{say("s.noticesHelp")}</p>
+            {NOTICE_KINDS.map((k: NoticeKind) => (
+              <label key={k} className={x.choice}>
+                <input type="checkbox" checked={noticeOn({ ...setting,
+                  notices }, k)}
+                  onChange={(e) => setNotices({ ...notices,
+                    [k]: e.target.checked })} />
+                <span>{say(`k.${k}` as WordKey)}</span>
+              </label>))}
+          </fieldset>
+          <div className={x.acts}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={save}>{say("s.save")}</button>
+          </div>
+          <p className={x.note}>{say("s.hrCannot")}</p>
         </div>
-        <p className={l.note}>{say("s.hrCannot")}</p>
-      </section>
-      <section className={l.card} aria-label={say("s.sample")}>
-        <h2 className={l.h2}>{say("s.sample")}</h2>
-        <p className={l.note}>{say("s.sampleHelp")}</p>
-        {people.length === 0 ? <Empty compact title={say("s.nobody")} />
-          : (
-            <>
-              <div className={x.row}>
-                <div className={l.field}>
-                  <label htmlFor="ms-to">{say("s.to")}</label>
-                  <select id="ms-to" className={l.select}
-                    value={who?.employee ?? ""}
-                    onChange={(e) => setTo(e.target.value)}>
-                    {people.map((c) => <option key={c.employee}
-                      value={c.employee}>{o.who(c.employee)}</option>)}
-                  </select>
+      </Card>
+      <Card as="section" ariaLabel={say("s.sample")} container>
+        <div className={x.body}>
+          <SectionHeader level={2} title={say("s.sample")} />
+          <p className={x.note}>{say("s.sampleHelp")}</p>
+          {people.length === 0 ? <Empty compact title={say("s.nobody")} />
+            : (
+              <>
+                <div className={x.row}>
+                  <div className={x.field}>
+                    <label htmlFor="ms-to">{say("s.to")}</label>
+                    <select id="ms-to" className={x.select}
+                      value={who?.employee ?? ""}
+                      onChange={(e) => setTo(e.target.value)}>
+                      {people.map((c) => <option key={c.employee}
+                        value={c.employee}>{o.who(c.employee)}</option>)}
+                    </select>
+                  </div>
+                  <div className={x.field}>
+                    <label htmlFor="ms-kind">{say("s.kind")}</label>
+                    <select id="ms-kind" className={x.select} value={kind}
+                      onChange={(e) => setKind(e.target.value as
+                        MessageKind)}>
+                      {SAMPLE_KINDS.map((k) => <option key={k} value={k}>
+                        {say(`k.${k}` as WordKey)}</option>)}
+                    </select>
+                  </div>
                 </div>
-                <div className={l.field}>
-                  <label htmlFor="ms-kind">{say("s.kind")}</label>
-                  <select id="ms-kind" className={l.select} value={kind}
-                    onChange={(e) => setKind(e.target.value as
-                      MessageKind)}>
-                    {SAMPLE_KINDS.map((k) => <option key={k} value={k}>
-                      {say(`k.${k}` as WordKey)}</option>)}
-                  </select>
+                <div className={x.acts}>
+                  <button type="button" className={`${b.btn} ${b.primary}`}
+                    onClick={sendTest}>{say("s.send")}</button>
+                  <button type="button" className={`${b.btn} ${b.secondary}`}
+                    disabled={!noticeOn(setting, "payslip-ready")}
+                    onClick={payslips}>{say("s.payslips",
+                      { month: RUN })}</button>
                 </div>
-              </div>
-              <div className={l.acts}>
-                <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={sendTest}>{say("s.send")}</button>
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  disabled={!noticeOn(setting, "payslip-ready")}
-                  onClick={payslips}>{say("s.payslips",
-                    { month: RUN })}</button>
-              </div>
-              {!noticeOn(setting, "payslip-ready") && <p className={l.note}>
-                {say("s.payslipsOff")}</p>}
-            </>)}
-        {error !== null && <p className={l.alert} role="alert">
-          {say(whyWord(error))}</p>}
-        <div className={l.acts}>
-          <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("messaging", "log")}>{say("s.openLog")}</a>
+                {!noticeOn(setting, "payslip-ready") && <p className={x.note}>
+                  {say("s.payslipsOff")}</p>}
+              </>)}
+          {error !== null && <p className={x.alert} role="alert">
+            {say(whyWord(error))}</p>}
+          <div className={x.acts}>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("messaging", "log")}>{say("s.openLog")}</a>
+          </div>
         </div>
-      </section>
+      </Card>
       <PageFoot />
-    </Page>
+    </div>
   );
 }

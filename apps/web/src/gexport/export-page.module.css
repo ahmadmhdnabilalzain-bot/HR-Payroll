@@ -1,7 +1,0 @@
-/* Journal export page (Visual v2): the stack inside each Card. */
-
-.stack {
-  display: grid;
-  gap: var(--space-4);
-  min-inline-size: 0;
-}

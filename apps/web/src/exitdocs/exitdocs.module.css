@@ -1,0 +1,7 @@
+/* The settlement lines sit on the kit Card surface, so the list needs
+   no surface of its own. The hairline between rows is kept. */
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

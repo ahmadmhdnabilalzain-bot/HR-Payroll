@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { hoursOf, sheetKey } from "./calc";
 import { PROJECTS } from "./seed";
 import { entriesOf, mayLog, seesAll } from "./select";
@@ -54,8 +55,9 @@ export function LogForm(p: { defaultProject?: string }) {
       name: name(who) }));
   };
   return (
-    <section className={s.block} aria-labelledby="bill-log">
-      <h2 id="bill-log" className={s.title}>{t("billing.logTitle")}</h2>
+    <Card as="section" labelledBy="bill-log" container
+      className={s.block}>
+      <SectionHeader level={2} id="bill-log" title={t("billing.logTitle")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -89,6 +91,6 @@ export function LogForm(p: { defaultProject?: string }) {
         </div>
       </form>
       <p className={s.status} role="status">{said}</p>
-    </section>
+    </Card>
   );
 }

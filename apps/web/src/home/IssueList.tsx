@@ -9,6 +9,8 @@ import { formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { IssueRow } from "./IssueRow";
 import { hrefOf } from "../demo/route";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import s from "./IssueList.module.css";
 import tl from "./TextLink.module.css";
 
@@ -54,21 +56,18 @@ export function IssueList() {
     return () => clearTimeout(h);
   }, []);
   return (
-    <section className={s.panel} aria-labelledby="issues-title">
-      <header className={s.head}>
-        <h2 id="issues-title" className={s.title}>
-          {fig.signedOff ? t("home.signedOffTitle")
-            : t("home.blockersTitle")}
-        </h2>
-        <span className={`${s.count} tabular`} data-zero={open.length === 0}
-          ref={countRef}>
-          {open.length === 0 ? t("home.noIssues") : (
-            // The counts open the Fix step, which lists every one.
-            <a className={tl.link} href={hrefOf("pay-run", "fix")}>
-              {counts}</a>
-          )}
-        </span>
-      </header>
+    <Card as="section" labelledBy="issues-title" pad="md" container
+      className={s.panel}>
+      <SectionHeader id="issues-title" title={fig.signedOff
+        ? t("home.signedOffTitle") : t("home.blockersTitle")}
+      count={<span className={`${s.count} tabular`}
+        data-zero={open.length === 0} ref={countRef}>
+        {open.length === 0 ? t("home.noIssues") : (
+          // The counts open the Fix step, which lists every one.
+          <a className={tl.link} href={hrefOf("pay-run", "fix")}>
+            {counts}</a>
+        )}
+      </span>} />
       {fig.signedOff ? (
         <p className={s.sub}>{t("home.signedOffNote", { month:
           formatMonthName(data.headline().runMonth, lang) })}</p>
@@ -98,6 +97,6 @@ export function IssueList() {
             : t("home.moreToReview", { count: more })}
         </button>
       )}
-    </section>
+    </Card>
   );
 }

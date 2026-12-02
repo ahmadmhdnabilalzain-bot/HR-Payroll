@@ -5,19 +5,26 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { formatDate } from "../i18n/format";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { atEnabled } from "./state";
 import { useW, type WordKey } from "./words";
 import s from "./airticket.module.css";
 
-const STATE: Record<AirticketClaimState, WordKey> = {
-  "waiting-manager": "sWaitingManager", "waiting-hr": "sWaitingHr",
-  "waiting-finance": "sWaitingFinance", "ready-to-book": "sReady",
-  booked: "sBooked", declined: "sDeclined" };
+const STATE: Record<AirticketClaimState, { key: WordKey; tone: KitTone }> = {
+  "waiting-manager": { key: "sWaitingManager", tone: "info" },
+  "waiting-hr": { key: "sWaitingHr", tone: "info" },
+  "waiting-finance": { key: "sWaitingFinance", tone: "info" },
+  "ready-to-book": { key: "sReady", tone: "accent" },
+  booked: { key: "sBooked", tone: "positive" },
+  declined: { key: "sDeclined", tone: "neutral" } };
 
 export function StateWord(p: { state: AirticketClaimState }) {
   const w = useW();
-  return <span className={s.state}>{w(STATE[p.state])}</span>;
+  const v = STATE[p.state];
+  return <StatusChip tone={v.tone} quiet>{w(v.key)}</StatusChip>;
 }
 
 export function useDay(): (iso: string) => string {
@@ -31,12 +38,15 @@ export function Wall(p: { title: string }) {
   const { state } = useDemo();
   const hr = state.role === "hr" || state.role === "gm";
   return (
-    <div className={s.frame}>
+    <div className={tp.page}>
       <PageHead title={p.title} />
-      <h2 className={s.panelTitle}>{w("offTitle")}</h2>
-      <p className={s.muted}>{w("offBody")}{hr ? ` ${w("offHr")}` : ""}</p>
-      {hr && <p><a className={`${b.btn} ${b.secondary}`}
-        href={hrefOf("airticket", "setup")}>{w("goSetup")}</a></p>}
+      <Card as="section" pad="md" container labelledBy="at-off-title">
+        <SectionHeader level={2} id="at-off-title"
+          title={w("offTitle")} />
+        <p className={s.muted}>{w("offBody")}{hr ? ` ${w("offHr")}` : ""}</p>
+        {hr && <p><a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("airticket", "setup")}>{w("goSetup")}</a></p>}
+      </Card>
     </div>
   );
 }
@@ -47,7 +57,7 @@ export function Guard(p: { title: string; children: ReactNode }) {
   const { state } = useDemo();
   if (state.role === "it") {
     return (
-      <div className={s.frame}>
+      <div className={tp.page}>
         <PageHead title={p.title} />
         <p className={s.muted}>{w("outside")}</p>
       </div>

@@ -58,10 +58,6 @@
 .late {
   font-weight: 600;
 }
-.tileNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
 /* Supplier ageing: one shrinking column, so its wide table scrolls in
  * its own box on a phone; the totals row reads as a total. */
 .age {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { WhyLine, useAcct } from "./bits";
@@ -113,8 +114,9 @@ export function MapWaiting(p: { env: MapEnv; labelOf: (code: string)
   return (
     <>
       {waiting.length > 0 && (
-        <section className={s.card} aria-label={say("em.waiting.title")}>
-          <h2 className={s.h2}>{say("em.waiting.title")}</h2>
+        <Card as="section" pad="md" container
+          ariaLabel={say("em.waiting.title")}>
+          <SectionHeader level={2} title={say("em.waiting.title")} />
           <ul className={s.list}>
             {waiting.map((a) => (
               <li key={a.seq} className={s.item}>
@@ -130,11 +132,11 @@ export function MapWaiting(p: { env: MapEnv; labelOf: (code: string)
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       )}
-      <section className={s.card} aria-label={say("em.history.title")}
-        data-static="">
-        <h2 className={s.h2}>{say("em.history.title")}</h2>
+      <Card as="section" pad="md" informational
+        ariaLabel={say("em.history.title")}>
+        <SectionHeader level={2} title={say("em.history.title")} />
         {decided.length === 0 ? (
           <Empty compact title={say("em.history.none")} />
         ) : (
@@ -162,7 +164,7 @@ export function MapWaiting(p: { env: MapEnv; labelOf: (code: string)
             })}
           </ul>
         )}
-      </section>
+      </Card>
     </>
   );
 }

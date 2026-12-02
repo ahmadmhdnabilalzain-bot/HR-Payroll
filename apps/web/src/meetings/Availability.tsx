@@ -10,6 +10,7 @@ import { endTime, type MeetingInput } from "./model";
 import type { Say } from "./words";
 import s from "./meetings.module.css";
 import b from "../ui/button.module.css";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import { useState } from "react";
 
 /** The words for a status ("Busy: Payroll cut-off review"). */
@@ -36,23 +37,28 @@ function Strip(p: { say: Say; facts: Facts; id: string; name: string;
   date: string; day: string }) {
   const cells = strip(p.facts, p.id, p.date);
   return (
-    <section className={s.stripBox} aria-label={p.say("form.availFor",
-      { name: p.name, date: p.day })}>
-      <strong>{p.name}</strong>
-      <ul className={s.strip}>
-        {cells.map((c) => (
-          <li key={c.time} className={s.cell} data-kind={c.status.kind}
-            title={statusWords(p.say, c.status)}
-            aria-label={`${c.time} ${statusWords(p.say, c.status)}`}>
-            <span>{c.time}</span>
-            <span>{p.say(`form.sc.${c.status.kind}`)}</span>
-          </li>))}
-      </ul>
-      {cells.some((c) => c.status.kind === "busy") && (
-        <p className={s.muted}>{cells.filter((c) => c.status.kind ===
-          "busy").map((c) => `${c.time} ${statusWords(p.say, c.status)}`)
-          .join("; ")}</p>)}
-    </section>
+    <Card as="section" variant="flat" pad="md" informational
+      ariaLabel={p.say("form.availFor", { name: p.name, date: p.day })}>
+      <div className={s.stack}>
+        <div className={s.stripHead}>
+          <Avatar id={p.id} name={p.name} size={32} />
+          <strong>{p.name}</strong>
+        </div>
+        <ul className={s.strip}>
+          {cells.map((c) => (
+            <li key={c.time} className={s.cell} data-kind={c.status.kind}
+              title={statusWords(p.say, c.status)}
+              aria-label={`${c.time} ${statusWords(p.say, c.status)}`}>
+              <span>{c.time}</span>
+              <span>{p.say(`form.sc.${c.status.kind}`)}</span>
+            </li>))}
+        </ul>
+        {cells.some((c) => c.status.kind === "busy") && (
+          <p className={s.muted}>{cells.filter((c) => c.status.kind ===
+            "busy").map((c) => `${c.time} ${statusWords(p.say, c.status)}`)
+            .join("; ")}</p>)}
+      </div>
+    </Card>
   );
 }
 
@@ -60,12 +66,15 @@ export function Strips(p: { say: Say; facts: Facts; ids: string[];
   name(id: string): string; date: string; day: string }) {
   if (p.ids.length === 0) return null;
   return (
-    <section aria-label={p.say("form.avail", { date: p.day })}>
-      <h2 className={s.h2}>{p.say("form.avail", { date: p.day })}</h2>
-      <p className={s.muted}>{p.say("form.availNote")}</p>
-      {p.ids.map((id) => <Strip key={id} say={p.say} facts={p.facts}
-        id={id} name={p.name(id)} date={p.date} day={p.day} />)}
-    </section>
+    <Card as="section" pad="md" informational
+      ariaLabel={p.say("form.avail", { date: p.day })}>
+      <SectionHeader level={2} title={p.say("form.avail", { date: p.day })} />
+      <div className={s.stack}>
+        <p className={s.muted}>{p.say("form.availNote")}</p>
+        {p.ids.map((id) => <Strip key={id} say={p.say} facts={p.facts}
+          id={id} name={p.name(id)} date={p.date} day={p.day} />)}
+      </div>
+    </Card>
   );
 }
 
@@ -75,7 +84,7 @@ export function Finder(p: { say: Say; facts: Facts; ids: string[];
   day(iso: string): string; use(slot: Slot): void }) {
   const [slots, setSlots] = useState<Slot[] | null>(null);
   return (
-    <div className={s.stripBox}>
+    <Card variant="flat" pad="md" container>
       <div className={s.suggest}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={p.ids.length === 0}
@@ -95,7 +104,7 @@ export function Finder(p: { say: Say; facts: Facts; ids: string[];
                 time: `${x.time}-${endTime(x.time, p.input.durationMin)}` })}
             </button></li>))}
         </ul>)}
-    </div>
+    </Card>
   );
 }
 

@@ -3,7 +3,9 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { mayRecord } from "./actions";
 import { DEFAULT_BANDS } from "./bradford";
 import { BradfordExplain, useBandWord } from "./BradfordExplain";
@@ -28,9 +30,8 @@ function BradfordSetting() {
   const [bad, setBad] = useState(false);
   const [saved, setSaved] = useState(false);
   return (
-    <section className={s.block} aria-labelledby="bfs-title">
-      <h2 id="bfs-title" className={s.title}>{t("absence.bfSetTitle")}
-      </h2>
+    <Card as="section" labelledBy="bfs-title" pad="md" container>
+      <SectionHeader id="bfs-title" title={t("absence.bfSetTitle")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         const bands = parseBands(text);
@@ -57,7 +58,7 @@ function BradfordSetting() {
         {saved && <p role="status" className={s.quiet}>
           {t("absence.bfSaved")}</p>}
       </form>
-    </section>
+    </Card>
   );
 }
 
@@ -69,7 +70,8 @@ function Row(p: { f: Flagged }) {
   const { f } = p;
   return (
     <tr>
-      <td><a href={hrefOf("absence", "person", f.employeeId)}>
+      <td><a className={s.link}
+        href={hrefOf("absence", "person", f.employeeId)}>
         {f.name}</a></td>
       <td>{f.result.s}</td>
       <td>{f.result.d}</td>
@@ -96,13 +98,13 @@ export function Bradford() {
   const { on, bands } = bradfordSettings(state);
   const rows = on ? overBand(data, state) : [];
   return (
-    <div className={s.page}>
+    <div className={tp.page}>
       <PageHead title={t("absence.bfTitle")} lede={t("absence.bfLede")}
         back={{ label: t("absence.bfBack"), href: hrefOf("absence") }} />
       {!on ? <p className={s.quiet}>{t("absence.bfOff")}</p> : (
-        <section className={s.block} aria-labelledby="bfo-title">
-          <h2 id="bfo-title" className={s.title}>
-            {t("absence.bfOverTitle")} ({rows.length})</h2>
+        <Card as="section" labelledBy="bfo-title" pad="md" container>
+          <SectionHeader id="bfo-title"
+            title={`${t("absence.bfOverTitle")} (${rows.length})`} />
           <p className={s.lede}>{t("absence.bfOverLede")} {t(
             "absence.bfBandsLine", { list: bands.join(", ") })}</p>
           {rows.length === 0 ? <p className={s.quiet}>
@@ -123,7 +125,7 @@ export function Bradford() {
               <tbody>{rows.map((f) => <Row key={f.employeeId} f={f} />)}
               </tbody>
             </table></div>)}
-        </section>)}
+        </Card>)}
       {mayRecord(state) && <BradfordSetting />}
     </div>
   );

@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { hrefOf, navigate } from "../demo/route";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Card, Timeline } from "../ui/kit";
+import { FileText } from "../ui/kit/icons";
 import { useToast } from "../ui/Toast";
 import { Attachments, Links } from "./Attach";
-import { Amt, AmountInput, crumb, Page, Pill, Rules, SignNote, WhyLine }
-  from "./Bits";
+import { Amt, AmountInput, Block, Chip, crumb, Page, Rules, SignNote,
+  WhyLine } from "./Bits";
 import { clauseOf, templateOf } from "./clauses";
 import { endOfTerm, noticeDate, renewalDefault } from "./dates";
 import { countExplain } from "./explain";
@@ -46,8 +48,7 @@ function Renew(p: { c: Contracts; id: string }) {
     navigate("contracts", "contract", id);
   };
   return (
-    <section className={s.metaBox} aria-label={say("ren.title")}>
-      <h2 className={s.h2}>{say("ren.title")}</h2>
+    <Block id="ren-title" title={say("ren.title")}>
       <p className={s.muted}>{say("ren.body")}</p>
       <div className={s.grid2}>
         <label className={s.field}>{say("ren.start")}
@@ -63,10 +64,10 @@ function Renew(p: { c: Contracts; id: string }) {
         c.day(endOfTerm(start, m)) })}</p>}
       <WhyLine why={bad ? "value" : null} say={say} />
       <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
+        <button type="button" className={buttonClass("primary")}
           disabled={!ok} onClick={go}>{say("ren.go")}</button>
       </div>
-    </section>
+    </Block>
   );
 }
 
@@ -76,19 +77,19 @@ function End(p: { c: Contracts; id: string }) {
   const toast = useToast();
   const [why, setWhy] = useState("");
   return (
-    <section className={s.metaBox} aria-label={say("end.title")}>
-      <h2 className={s.h2}>{say("end.title")}</h2>
+    <Block id="end-title" title={say("end.title")}>
       <p className={s.muted}>{say("end.body")}</p>
       <label className={s.field}>{say("end.reason")}
         <input value={why} onChange={(e) => setWhy(e.target.value)} />
       </label>
       <div className={s.actions}>
-        <button type="button" className={b.btn} disabled={!reasonOk(why)}
+        <button type="button" className={buttonClass("secondary")}
+          disabled={!reasonOk(why)}
           onClick={() => { c.act({ type: "con-end", id: p.id, reason: why,
             by: c.me, on: c.today }); toast.show(say("end.done")); }}>
           {say("end.go")}</button>
       </div>
-    </section>
+    </Block>
   );
 }
 
@@ -103,7 +104,7 @@ function Details(p: { c: Contracts; id: string }) {
     <><dt>{say(key)}</dt><dd>{v}</dd></>);
   return (
     <>
-      <dl className={s.facts}>
+      <Card pad="md"><dl className={s.facts}>
         {row("form.kind", say(`kind.${k.kind}` as WordKey))}
         {row("form.own", c.own(k))}
         {row("form.counterparty", k.counterparty)}
@@ -127,21 +128,23 @@ function Details(p: { c: Contracts; id: string }) {
           "contracts", "contract", to.id)}>{to.ref}</a>)}
         {k.reason !== "" && row("con.reason", k.reason)}
         {k.note !== "" && row("form.note", k.note)}
-      </dl>
-      <h2 className={s.h2}>{say("con.clauses")}</h2>
+      </dl></Card>
+      <Block id="con-clauses" title={say("con.clauses")}>
       <p className={s.muted}>{say("lib.note")}</p>
       <ul className={s.checks}>
         {k.clauseIds.map((x) => <li key={x}>{clauseOf(x)?.title[c.lang]
           ?? x}</li>)}
         {k.clauseIds.length === 0 && <li>{say("con.none")}</li>}
       </ul>
-      <h2 className={s.h2}>{say("con.reminders")}</h2>
+      </Block>
+      <Block id="con-reminders" title={say("con.reminders")}>
       <ul className={s.checks}>
         {rem.length === 0 && <li>{say("con.noReminders")}</li>}
         {rem.map((r) => <li key={r.kind}>{say(r.kind === "expiry"
           ? "con.remindEnd" : "con.remindNotice", { on: c.day(r.on),
           due: c.day(r.due) })}</li>)}
       </ul>
+      </Block>
     </>
   );
 }
@@ -150,17 +153,15 @@ function History(p: { c: Contracts; id: string }) {
   const { c } = p;
   const rows = c.st.history.filter((h) => h.contractId === p.id).reverse();
   return (
-    <ul className={s.rows}>
-      {rows.map((h) => (
-        <li key={h.id} className={s.row}>
-          <div className={s.rowMain}>
-            <strong>{c.say(`hist.${h.kind}` as WordKey)}</strong>
-            {h.note !== "" && <span>{h.note}</span>}
-            <span className={s.muted}>{c.say("hist.line", { who:
-              c.who(h.by), day: c.day(h.on) })}</span>
-          </div>
-        </li>))}
-    </ul>
+    <Card pad="md">
+      <Timeline label={c.say("sec.history")} items={rows.map((h) => ({
+        id: h.id, date: c.day(h.on),
+        title: c.say(`hist.${h.kind}` as WordKey), icon: FileText,
+        informational: true,
+        ...(h.note !== "" ? { body: h.note } : {}),
+        meta: c.say("hist.line", { who: c.who(h.by), day: c.day(h.on) }),
+      }))} />
+    </Card>
   );
 }
 
@@ -186,7 +187,7 @@ export function ContractPage(p: { c: Contracts; id: string;
     <Page title={`${k.ref} ${c.title(k)}`}>
       {crumb(c, "reg.back", ["register"])}
       <div className={s.head}>
-        <Pill state={stt} label={say(`st.${stt}` as WordKey)} />
+        <Chip state={stt} label={say(`st.${stt}` as WordKey)} />
         <span className={s.muted}>{k.counterparty}</span>
       </div>
       <Rules say={say} ex={countExplain({ say, id: `contract:${k.id}`,
@@ -206,7 +207,7 @@ export function ContractPage(p: { c: Contracts; id: string;
         </ul>
       </nav>
       {edit && tab === "details" && <div className={s.actions}>
-        <a className={`${b.btn} ${b.primary}`} href={hrefOf("contracts",
+        <a className={buttonClass("primary")} href={hrefOf("contracts",
           "contract", k.id, "edit")}>{say("con.edit")}</a></div>}
       {tab === "details" && <Details c={c} id={k.id} />}
       {tab === "details" && c.canWork && k.stored === "signed-off" && <>

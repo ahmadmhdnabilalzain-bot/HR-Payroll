@@ -1,5 +1,6 @@
-/* Bulk settlements and resettlement: ink, paper and greys. Type and
- * space from tokens. */
+/* Bulk settlements and resettlement. Cards and chips come from the kit
+ * (ui/kit); this file keeps the layout, the rows, the forms and the
+ * tables. Type and space from tokens. */
 .wrap {
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -13,17 +14,6 @@
     padding-inline: var(--space-4);
   }
 }
-.h1 {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.h2 {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
 .muted {
   margin: 0;
   font-size: var(--text-sm);
@@ -31,16 +21,6 @@
 }
 .note {
   margin: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-}
-.honest {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--color-divider-strong);
-  border-radius: var(--radius-control);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -49,67 +29,23 @@
   font-weight: 600;
   font-size: var(--text-sm);
 }
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.tabs a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: var(--space-4);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  text-decoration: none;
-}
-.tabs a[aria-current="page"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tile {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.tile a {
-  color: var(--color-text);
-}
-.tileNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
 .rows {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
 }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  align-items: center;
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
+}
+.row:last-child {
+  border-block-end: 0;
 }
 .rowMain {
   display: grid;
@@ -122,34 +58,6 @@
   gap: var(--space-1);
   justify-items: end;
   align-content: start;
-}
-.rowActions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
-}
-.status {
-  align-self: start;
-  padding: 2px var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-.status[data-state="booked"],
-.status[data-state="ready"],
-.status[data-state="signed-off"],
-.status[data-state="paid"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.status[data-state="declined"] {
-  border-style: dashed;
-}
-.status[data-state="waiting"] {
-  border-color: var(--color-text);
 }
 .form {
   display: grid;
@@ -178,6 +86,9 @@
   padding-block: var(--space-2);
   min-block-size: 88px;
 }
+.textarea {
+  min-block-size: 160px;
+}
 .grid2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,30 +98,6 @@
   .grid2 {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-.lineBox {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-}
-.lineGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-@media (max-width: 720px) {
-  .lineGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.checks {
-  margin: 0;
-  padding-inline-start: var(--space-5);
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
 }
 .actions {
   display: flex;
@@ -239,20 +126,6 @@
 .scroll {
   overflow-x: auto;
 }
-.pick {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  align-items: center;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.pick input {
-  inline-size: 20px;
-  block-size: 20px;
-}
 .where {
   display: grid;
   gap: var(--space-2);
@@ -267,17 +140,10 @@
   gap: var(--space-2);
   align-items: baseline;
 }
-.status[data-state="undone"],
-.status[data-state="problem"] {
-  border-style: dashed;
-}
 .problems {
   margin: 0;
   padding-inline-start: var(--space-5);
   display: grid;
   gap: var(--space-1);
   font-size: var(--text-sm);
-}
-.textarea {
-  min-block-size: 160px;
 }

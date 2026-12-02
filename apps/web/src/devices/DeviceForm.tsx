@@ -8,6 +8,8 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, StatTile } from "../ui/kit";
+import { Clock, ListChecks, Laptop } from "../ui/kit/icons";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
 import { counts, mayAct } from "./model";
@@ -86,14 +88,15 @@ export function DeviceForm(p: { code: string | null }) {
           {t(found.status === "active" ? "devices.active"
             : "devices.disabled")}</p>} />
       {mine !== null && (
-        <dl className={s.stats} data-testid="dev-stats">
-          <div><dt>{t("devices.statPunches")}</dt><dd>{mine.imported}</dd>
-          </div>
-          <div><dt>{t("devices.statMatched")}</dt><dd>{mine.matched}</dd>
-          </div>
-          <div><dt>{t("devices.statWaiting")}</dt><dd>{mine.awaiting}</dd>
-          </div>
-        </dl>)}
+        <div className={s.tiles} data-testid="dev-stats">
+          <StatTile flat icon={Laptop} label={t("devices.statPunches")}
+            value={mine.imported} />
+          <StatTile flat icon={ListChecks}
+            label={t("devices.statMatched")} value={mine.matched} />
+          <StatTile flat icon={Clock} label={t("devices.statWaiting")}
+            value={mine.awaiting} />
+        </div>)}
+      <Card container pad="md">
       <form className={s.form} onSubmit={submit} noValidate>
         <label className={s.field}>
           <span className={s.label}>{t("devices.code")}</span>
@@ -133,6 +136,7 @@ export function DeviceForm(p: { code: string | null }) {
               {t("devices.cancel")}</a>
           </div>)}
       </form>
+      </Card>
       <PageFoot />
     </section>
   );

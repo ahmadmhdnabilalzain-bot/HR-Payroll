@@ -1,4 +1,4 @@
-/* Meetings: ink, paper and greys. Type and space from tokens. */
+/* Meetings: kit cards on the page; type and space from tokens. */
 .wrap {
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -12,57 +12,41 @@
     padding-inline: var(--space-4);
   }
 }
-.h1 {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.h2 {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
 .muted {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
-.honest {
+.warn {
   margin: 0;
   padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--color-divider-strong);
+  border: 1px solid var(--color-attention-line);
   border-radius: var(--radius-control);
+  background: var(--color-attention-tint);
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 .error {
   margin: 0;
   font-weight: 600;
   font-size: var(--text-sm);
-}
-.warn {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
+  color: var(--color-critical);
 }
 .rows {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-3);
+}
+.rows > li + li {
+  border-block-start: 1px solid var(--color-divider);
 }
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
   color: var(--color-text);
 }
 .rowMain {
@@ -84,25 +68,16 @@
 }
 @media (max-width: 600px) {
   .row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
   }
   .rowSide {
+    grid-column: 2;
     justify-items: start;
   }
 }
-.badge {
-  padding: 2px var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-.badge[data-on="true"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.badge[data-dashed="true"] {
-  border-style: dashed;
+.stack {
+  display: grid;
+  gap: var(--space-4);
 }
 .form {
   display: grid;
@@ -157,6 +132,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -177,19 +154,52 @@
   cursor: pointer;
 }
 .chip {
-  background: var(--color-text);
-  color: var(--color-bg);
+  padding-inline-start: var(--space-2);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 .pickList {
   max-block-size: 220px;
   overflow-y: auto;
 }
-.stripBox {
-  display: grid;
+.pickRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-block-end: 1px solid var(--color-divider);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.pickRow:disabled {
+  color: var(--color-disabled-text);
+  cursor: default;
+}
+@media (hover: hover) {
+  .pickRow:hover:not(:disabled) {
+    background: var(--color-surface-2);
+  }
+}
+.chip:focus-visible,
+.pickBtn:focus-visible,
+.pickRow:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+.stripHead {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
 }
 .strip {
   display: grid;
@@ -218,8 +228,8 @@
   background: var(--color-surface);
 }
 .cell[data-kind="busy"] {
-  background: var(--color-text);
-  color: var(--color-bg);
+  border-color: var(--color-attention-line);
+  background: var(--color-attention-tint);
 }
 .cell:not([data-kind="free"], [data-kind="busy"]) {
   border-style: dashed;
