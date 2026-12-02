@@ -12,14 +12,25 @@ import { browserCamera, browserPlace, DeviceError, VAULT,
 import { hhmmOf, minuteOf } from "../demo/clock-state";
 import s from "./clock.module.css";
 
-/** The first-use notice: what is recorded, who sees it, how to say no. */
+/**
+ * The first-use notice: one plain sentence on what logging records, the
+ * photo as a choice, and the full text behind "How this is used". The
+ * counsel drafting note is not shown here: it is on the Setup page for
+ * HR and IT (AttendanceNoticeWording).
+ */
 export function NoticeSheet(p: { open: boolean; employeeId: string;
   onDone(agreed: boolean): void; onClose(): void }) {
   const { data, state, dispatch } = useDemo();
   const { t } = useLocale();
   const set = state.clockSetting;
+  const withPlace = set.mode === "photo+location";
   const lines = data.clock.notice(set.retentionDays ??
     data.clock.defaultRetentionDays, set.mode);
+  const [how, setHow] = useState(false);
+  const first = useRef<HTMLButtonElement>(null);
+  // The sheet opens with the first choice focused (the dialog itself
+  // would focus its close button). Its effect runs after the dialog's.
+  useEffect(() => { first.current?.focus(); }, []);
   const answer = (agreed: boolean): void => {
     dispatch({ type: "clock-consent", employeeId: p.employeeId, agreed,
       on: todayOf(data), noticeVersion: data.clock.noticeVersion });
@@ -29,19 +40,40 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
     <Sheet open={p.open} title={t("swMisc.clockNoticeTitle")}
       onClose={p.onClose}>
       <div className={s.stack}>
-        {lines.map((l) => <p key={l} className={s.muted}>{l}</p>)}
-        <p className={s.note}>{t("swMisc.clockQuestions", {
-          review: data.clock.noticeReview,
-          questions: data.clock.questions.join(" ") })}</p>
-        <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
-            onClick={() => answer(true)}>
-            {t("swMisc.clockAgree")}</button>
-          {set.mode !== "off" && (
-            <button type="button"
-              className={`${b.btn} ${b.secondary} ${s.tall}`}
-              onClick={() => answer(false)}>
-              {t("swMisc.clockWithoutPhoto")}</button>)}
+        <p className={s.lead}>{t(withPlace ? "swMisc.clockNoticeTimePlace"
+          : "swMisc.clockNoticeTime")}</p>
+        {set.mode === "off" ? (
+          <button ref={first} type="button"
+            className={`${b.btn} ${b.primary} ${s.wide}`}
+            onClick={() => answer(true)}>{t("swMisc.clockAgree")}</button>
+        ) : (
+          <fieldset className={s.choices}>
+            <legend className={s.muted}>{t("swMisc.clockPhotoChoice")}
+            </legend>
+            <div className={s.choice}>
+              <button ref={first} type="button" aria-describedby="clk-yes"
+                className={`${b.btn} ${b.primary} ${s.wide}`}
+                onClick={() => answer(true)}>
+                {t("swMisc.clockWithPhoto")}</button>
+              <p id="clk-yes" className={s.muted}>{t(withPlace
+                ? "swMisc.clockWithPhotoPlaceLine"
+                : "swMisc.clockWithPhotoLine")}</p>
+            </div>
+            <div className={s.choice}>
+              <button type="button" aria-describedby="clk-no"
+                className={`${b.btn} ${b.secondary} ${s.wide}`}
+                onClick={() => answer(false)}>
+                {t("swMisc.clockWithoutPhoto")}</button>
+              <p id="clk-no" className={s.muted}>{t(withPlace
+                ? "swMisc.clockWithoutPhotoPlaceLine"
+                : "swMisc.clockWithoutPhotoLine")}</p>
+            </div>
+          </fieldset>)}
+        <button type="button" className={`${b.btn} ${b.quiet} ${s.wide}`}
+          aria-expanded={how} aria-controls="clk-how"
+          onClick={() => setHow(!how)}>{t("swMisc.clockHowUsed")}</button>
+        <div id="clk-how" className={s.how} hidden={!how}>
+          {lines.map((l) => <p key={l} className={s.muted}>{l}</p>)}
         </div>
       </div>
     </Sheet>

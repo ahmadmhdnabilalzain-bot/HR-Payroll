@@ -101,7 +101,9 @@ export const swMisc = {
   clockPause: "Pause",
   clockResume: "Resume",
   // ---- clock/ClockCard ----
-  clockDemoControls: "Demo controls",
+  clockDemoControls: "Demo controls (demo only)",
+  clockDemoNote:
+    "For the demo only. They set the demo clock and the connection.",
   clockDemoClock: "Demo clock",
   clockOnline: "Online (untick to simulate no signal)",
   clockWithdraw: "Withdraw my agreement to the photo",
@@ -193,6 +195,22 @@ export const swMisc = {
   clockNoOvertime: "No overtime this month.",
   // ---- clock/Sheets ----
   clockNoticeTitle: "Before you log attendance",
+  clockNoticeTime: "Logging arrival records the time.",
+  clockNoticeTimePlace:
+    "Logging arrival records the time, and your location is read once.",
+  clockPhotoChoice: "Photo",
+  clockWithPhoto: "Continue with the photo",
+  clockWithPhotoLine: "A photo is taken when you log arrival and departure.",
+  clockWithPhotoPlaceLine:
+    "A photo is taken when you log arrival and departure, and your " +
+    "location is read once.",
+  clockWithoutPhotoLine:
+    "No photo is taken. HR is told why there is no photo.",
+  clockWithoutPhotoPlaceLine:
+    "No photo is taken and your location is not read. HR is told why " +
+    "there is no photo.",
+  clockHowUsed: "How this is used",
+  clockSetupNoticeTitle: "Attendance notice wording",
   clockQuestions: "{review} Questions for counsel: {questions}",
   clockAgree: "Agree and continue",
   clockWithoutPhoto: "Continue without the photo",

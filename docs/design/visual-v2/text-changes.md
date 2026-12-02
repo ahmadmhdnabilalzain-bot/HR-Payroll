@@ -25,6 +25,21 @@ regenerates it); the golden diff is listed under "Golden".
 | Phone only: clock bar (Home, Me > Attendance, Me > Time card) | the one-tap button now shows the Arabic words for its action (same words as the card) | Log arrival, Log departure, Start break, End break (unchanged) | تسجيل الوصول، تسجيل الانصراف، بدء الاستراحة، إنهاء الاستراحة | AR NEEDS NATIVE REVIEW (existing words) |
 | Clock card (Home for employees, Me > Clock) | the card's action buttons use the same translated words | (unchanged) | the Arabic words above | AR NEEDS NATIVE REVIEW (existing words) |
 | Phone only: clock bar removed from every other page | the button no longer appears on other people's records, lists, forms, Setup or other pages (desktop unchanged) | removed | removed | - |
+| Log attendance, first-use sheet (employee) | the counsel drafting note ("Provisional wording..." and "Questions for counsel...") is removed from the employee's sheet and moved to the Setup attendance page for HR and IT (same words, see next row) | removed | removed | - |
+| Log attendance, first-use sheet | new lead sentence: "Logging arrival records the time." | Logging arrival records the time. | تسجيل الحضور يسجل الوقت. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet (location on) | lead says the location is read once | Logging arrival records the time, and your location is read once. | تسجيل الحضور يسجل الوقت، ويُقرأ موقعك مرة واحدة. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | new photo choice legend "Photo" | Photo | الصورة | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | "Agree and continue" replaced by "Continue with the photo" (photo modes only; "Agree and continue" stays when the photo is off) | Continue with the photo | المتابعة مع الصورة | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | one line under "Continue with the photo" | A photo is taken when you log arrival and departure. | تُلتقط صورة عند تسجيل الحضور والانصراف. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet (location on) | line under "Continue with the photo", with location | A photo is taken when you log arrival and departure, and your location is read once. | تُلتقط صورة عند تسجيل الحضور والانصراف، ويُقرأ موقعك مرة واحدة. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | one line under "Continue without the photo" | No photo is taken. HR is told why there is no photo. | لا تُلتقط صورة. تُبلَّغ الموارد البشرية بسبب عدم وجودها. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet (location on) | line under "Continue without the photo", with location | No photo is taken and your location is not read. HR is told why there is no photo. | لا تُلتقط صورة ولا يُقرأ موقعك. تُبلَّغ الموارد البشرية بسبب عدم وجود صورة. | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | disclosure button "How this is used" (opens the full existing text, unchanged, which is now behind it) | How this is used | كيف تُستخدم هذه المعلومات | AR NEEDS NATIVE REVIEW |
+| Log attendance, first-use sheet | the nine existing disclosure lines (clockNotice in packages/demo-data) move behind "How this is used"; words unchanged, English only as before | moved | moved | Arabic not provided (existing gap) |
+| Setup, Attendance devices (HR and IT only) | new card title "Attendance notice wording" | Attendance notice wording | صياغة إشعار الحضور | AR NEEDS NATIVE REVIEW |
+| Setup, Attendance devices (HR and IT only) | the counsel drafting note, moved here, same words: "Provisional wording. Not reviewed by counsel. Questions for counsel: ..." | moved (existing words) | moved (existing words) | - |
+| Log attendance, Demo controls | summary label "Demo controls" becomes "Demo controls (demo only)" | Demo controls (demo only) | عناصر التحكم التجريبية (للعرض فقط) | AR NEEDS NATIVE REVIEW |
+| Log attendance, Demo controls | new line in the demo box | For the demo only. They set the demo clock and the connection. | للعرض فقط. تضبط الساعة التجريبية والاتصال. | AR NEEDS NATIVE REVIEW |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,
