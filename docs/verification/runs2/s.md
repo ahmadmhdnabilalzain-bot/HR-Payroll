@@ -14,6 +14,6 @@ Note: shards run sequentially in one background job, each once, with a 55-minute
 ## blank-najma (walks, listed 40 min)
 - exit: not recorded (process lost on container restart)
 - duration: not complete (stopped after about 30 min of run time)
-- counts so far (from log): passed 22, failed 0, skipped 0, did not run: 37 of 59 files-tests not reached (remaining not counted, run did not finish)
+- counts so far (from log): passed 22, failed 0; total and remaining not known (run did not finish)
 - failed tests: none in the completed portion
 - log: apps/web/e2e-progress/blank-najma.log (lost with container; last entry: test 22, no blank page: najma, gm 1280x800 part 7 of 15)
