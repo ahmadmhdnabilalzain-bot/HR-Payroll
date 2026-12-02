@@ -70,7 +70,7 @@ function RowView(p: { o: El; row: ContribRow; month: string }) {
 function Values(p: { o: El; values: readonly ContribValue[] }) {
   const { o } = p;
   return (
-    <div className={s.tableWrap}>
+    <Card pad="none" container className={s.tableWrap}>
       <table className={s.table}>
         <thead><tr>
           <th scope="col">{o.say("c.col.value")}</th>
@@ -90,7 +90,7 @@ function Values(p: { o: El; values: readonly ContribValue[] }) {
             </tr>))}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 

@@ -19,6 +19,7 @@ import { nextElId } from "./state";
 import type { El } from "./useEl";
 import b from "../../ui/button.module.css";
 import s from "./elements.module.css";
+import { Card } from "../../ui/kit";
 
 /** Whole fils from a typed amount; -1 when it is not one. */
 function filsOf(text: string): number {
@@ -69,91 +70,93 @@ function Fields(p: { o: El; start: ElInput; id: string }) {
     }
   };
   return (
-    <form className={s.form} onSubmit={(e) => {
-      e.preventDefault();
-      save();
-    }}>
-      <label className={s.field}>{o.say("form.person")}
-        <select value={i.employeeId}
-          onChange={(e) => set({ employeeId: e.target.value })}>
-          <option value="">{o.say("form.pick")}</option>
-          {people.map((x) => <option key={x.id} value={x.id}>
-            {x.name[o.lang]}</option>)}
-        </select></label>
-      <label className={s.field}>{o.say("form.label")}
-        <input value={i.label} maxLength={60}
-          onChange={(e) => set({ label: e.target.value })} /></label>
-      <label className={s.field}>{o.say("form.kind")}
-        <select value={i.kind}
-          onChange={(e) => set({ kind: e.target.value as ElKind })}>
-          {EL_KINDS.map((k) => <option key={k} value={k}>
-            {o.say(`kind.${k}`)}</option>)}
-        </select></label>
-      <label className={s.field}>{o.say(`form.amount.${i.kind}`)}
-        <input value={hidden ? MONEY_MASK : amount} readOnly={hidden}
-          inputMode="decimal" dir="ltr"
-          onChange={(e) => setAmount(e.target.value)} /></label>
-      {i.kind === "recurring" && (
-        <label className={s.field}>{o.say("form.frequency")}
-          <select value={i.frequency} onChange={(e) => set({
-            frequency: e.target.value as ElInput["frequency"] })}>
-            {FREQUENCIES.map((f) => <option key={f} value={f}>
-              {o.say(`freq.${f}`)}</option>)}
-          </select></label>)}
-      {i.kind === "unit" && (
-        <>
-          <label className={s.field}>{o.say("form.unit")}
-            <input value={i.unit} maxLength={30}
-              onChange={(e) => set({ unit: e.target.value })} /></label>
-          <label className={s.field}>{o.say("form.units")}
-            <input value={units} inputMode="decimal" dir="ltr"
-              onChange={(e) => setUnits(e.target.value)} /></label>
-        </>)}
-      {i.kind === "air-ticket" && (
-        <>
-          <label className={s.field}>{o.say("form.every")}
-            <select value={i.every} onChange={(e) => set({
-              every: e.target.value as ElInput["every"] })}>
-              <option value="yearly">{o.say("freq.yearly")}</option>
-              <option value="biennial">{o.say("freq.biennial")}</option>
-            </select></label>
-          <label className={s.field}>{o.say("form.mode")}
-            <select value={i.mode} onChange={(e) => set({
-              mode: e.target.value as ElInput["mode"] })}>
-              <option value="spread">{o.say("mode.spread")}</option>
-              <option value="in-month">{o.say("mode.in-month")}</option>
-            </select></label>
-        </>)}
-      {i.kind === "basic-from-gross" && (
-        <fieldset className={s.split}>
-          <legend>{o.say("form.split")}</legend>
-          {i.parts.map((part, n) => (
-            <label key={part.code} className={s.field}>{part.label}
-              <input value={String(part.bps / 100)} inputMode="decimal"
-                dir="ltr" onChange={(e) => {
-                  const v = hundredths(e.target.value);
-                  set({ parts: i.parts.map((x, k) => k === n
-                    ? { ...x, bps: v < 0 ? 0 : v } : x) });
-                }} /></label>))}
-        </fieldset>)}
-      <label className={s.field}>{o.say("form.start")}
-        <input type="month" value={i.start} dir="ltr"
-          onChange={(e) => set({ start: e.target.value })} /></label>
-      <label className={s.field}>{o.say("form.end")}
-        <input type="month" value={i.end ?? ""} dir="ltr"
-          onChange={(e) => set({ end: e.target.value === "" ? null
-            : e.target.value })} /></label>
-      {tried && why !== null && (
-        <p className={s.error} role="alert">{o.say(`why.${why === "ended"
-          || why === "not-found" || why === "seat" ? "amount" : why}`)}</p>)}
-      <p className={s.actions}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {o.say("act.save")}</button>
-        <a className={`${b.btn} ${b.secondary}`} href={p.id === ""
-          ? hrefOf("payelements") : hrefOf("payelements", p.id)}>
-          {o.say("act.cancel")}</a>
-      </p>
-    </form>
+    <Card pad="none" container>
+      <form className={s.form} onSubmit={(e) => {
+        e.preventDefault();
+        save();
+      }}>
+        <label className={s.field}>{o.say("form.person")}
+          <select value={i.employeeId}
+            onChange={(e) => set({ employeeId: e.target.value })}>
+            <option value="">{o.say("form.pick")}</option>
+            {people.map((x) => <option key={x.id} value={x.id}>
+              {x.name[o.lang]}</option>)}
+          </select></label>
+        <label className={s.field}>{o.say("form.label")}
+          <input value={i.label} maxLength={60}
+            onChange={(e) => set({ label: e.target.value })} /></label>
+        <label className={s.field}>{o.say("form.kind")}
+          <select value={i.kind}
+            onChange={(e) => set({ kind: e.target.value as ElKind })}>
+            {EL_KINDS.map((k) => <option key={k} value={k}>
+              {o.say(`kind.${k}`)}</option>)}
+          </select></label>
+        <label className={s.field}>{o.say(`form.amount.${i.kind}`)}
+          <input value={hidden ? MONEY_MASK : amount} readOnly={hidden}
+            inputMode="decimal" dir="ltr"
+            onChange={(e) => setAmount(e.target.value)} /></label>
+        {i.kind === "recurring" && (
+          <label className={s.field}>{o.say("form.frequency")}
+            <select value={i.frequency} onChange={(e) => set({
+              frequency: e.target.value as ElInput["frequency"] })}>
+              {FREQUENCIES.map((f) => <option key={f} value={f}>
+                {o.say(`freq.${f}`)}</option>)}
+            </select></label>)}
+        {i.kind === "unit" && (
+          <>
+            <label className={s.field}>{o.say("form.unit")}
+              <input value={i.unit} maxLength={30}
+                onChange={(e) => set({ unit: e.target.value })} /></label>
+            <label className={s.field}>{o.say("form.units")}
+              <input value={units} inputMode="decimal" dir="ltr"
+                onChange={(e) => setUnits(e.target.value)} /></label>
+          </>)}
+        {i.kind === "air-ticket" && (
+          <>
+            <label className={s.field}>{o.say("form.every")}
+              <select value={i.every} onChange={(e) => set({
+                every: e.target.value as ElInput["every"] })}>
+                <option value="yearly">{o.say("freq.yearly")}</option>
+                <option value="biennial">{o.say("freq.biennial")}</option>
+              </select></label>
+            <label className={s.field}>{o.say("form.mode")}
+              <select value={i.mode} onChange={(e) => set({
+                mode: e.target.value as ElInput["mode"] })}>
+                <option value="spread">{o.say("mode.spread")}</option>
+                <option value="in-month">{o.say("mode.in-month")}</option>
+              </select></label>
+          </>)}
+        {i.kind === "basic-from-gross" && (
+          <fieldset className={s.split}>
+            <legend>{o.say("form.split")}</legend>
+            {i.parts.map((part, n) => (
+              <label key={part.code} className={s.field}>{part.label}
+                <input value={String(part.bps / 100)} inputMode="decimal"
+                  dir="ltr" onChange={(e) => {
+                    const v = hundredths(e.target.value);
+                    set({ parts: i.parts.map((x, k) => k === n
+                      ? { ...x, bps: v < 0 ? 0 : v } : x) });
+                  }} /></label>))}
+          </fieldset>)}
+        <label className={s.field}>{o.say("form.start")}
+          <input type="month" value={i.start} dir="ltr"
+            onChange={(e) => set({ start: e.target.value })} /></label>
+        <label className={s.field}>{o.say("form.end")}
+          <input type="month" value={i.end ?? ""} dir="ltr"
+            onChange={(e) => set({ end: e.target.value === "" ? null
+              : e.target.value })} /></label>
+        {tried && why !== null && (
+          <p className={s.error} role="alert">{o.say(`why.${why === "ended"
+            || why === "not-found" || why === "seat" ? "amount" : why}`)}</p>)}
+        <p className={s.actions}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {o.say("act.save")}</button>
+          <a className={`${b.btn} ${b.secondary}`} href={p.id === ""
+            ? hrefOf("payelements") : hrefOf("payelements", p.id)}>
+            {o.say("act.cancel")}</a>
+        </p>
+      </form>
+    </Card>
   );
 }
 
