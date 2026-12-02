@@ -5,6 +5,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { dryRunBalances, BALANCE_COLUMNS, BALANCE_FIELDS,
@@ -89,13 +90,13 @@ function ResultView(p: { r: Result; fileName: string }) {
     <div className={s.block} data-testid="di-result">
       <ProblemList r={p.r} />
       <div className={s.cards}>
-        <div className={s.card}>
+        <Card pad="sm" informational className={s.card}>
           <span className={s.muted}>{say("rowsRead")}</span>
           <span className={s.big} data-testid="di-count-read">
             {p.r.counts.read}</span>
-        </div>
+        </Card>
         {STATUSES.map((k) => (
-          <div className={s.card} key={k}>
+          <Card key={k} pad="sm" container className={s.card}>
             <span className={s.muted}>{say(k)}</span>
             <span className={s.big} data-testid={`di-count-${k}`}>
               {total(p.r.counts, k)}</span>
@@ -103,29 +104,31 @@ function ResultView(p: { r: Result; fileName: string }) {
               p.r.counts, rows, p.fileName)}>
               {say("why")}<span className="visually-hidden"> {say(k)}
               </span></ExplainLink>
-          </div>))}
+          </Card>))}
       </div>
       {p.r.kind === "balances" && p.r.rows.length > 0 && (
-        <div className={s.block} data-testid="di-totals">
-          <h3 className={s.h2}>{say("totals")}</h3>
-          <ul className={s.list}>
-            {(["ytdGross", "ytdDeductions", "gratuity", "leaveDays"] as
-              const).map((f) => {
-              const t = p.r.kind === "balances" ? totalsFor(p.r, f) : 0;
-              return (
-                <li key={f} className={s.line}>
-                  <span>{say(`f.${f}` as WordKey)}</span>
-                  <strong>{f === "leaveDays" ? say("days",
-                    { n: daysPlain(t) })
-                    : <Money value={toFils(t)} tween={false} />}</strong>
-                  <ExplainLink explanation={totalExplain(lang, f,
-                    p.r.kind === "balances" ? p.r.rows : [], p.fileName)}>
-                    {say("why")}<span className="visually-hidden">
-                      {" "}{say(`f.${f}` as WordKey)}</span></ExplainLink>
-                </li>);
-            })}
-          </ul>
-        </div>)}
+        <Card pad="md" container>
+          <div className={s.block} data-testid="di-totals">
+            <h3 className={s.h2}>{say("totals")}</h3>
+            <ul className={s.list}>
+              {(["ytdGross", "ytdDeductions", "gratuity", "leaveDays"] as
+                const).map((f) => {
+                const t = p.r.kind === "balances" ? totalsFor(p.r, f) : 0;
+                return (
+                  <li key={f} className={s.line}>
+                    <span>{say(`f.${f}` as WordKey)}</span>
+                    <strong>{f === "leaveDays" ? say("days",
+                      { n: daysPlain(t) })
+                      : <Money value={toFils(t)} tween={false} />}</strong>
+                    <ExplainLink explanation={totalExplain(lang, f,
+                      p.r.kind === "balances" ? p.r.rows : [], p.fileName)}>
+                      {say("why")}<span className="visually-hidden">
+                        {" "}{say(`f.${f}` as WordKey)}</span></ExplainLink>
+                  </li>);
+              })}
+            </ul>
+          </div>
+        </Card>)}
       <div className={s.chips} role="group" aria-label={say("colResult")}>
         {(["all", ...STATUSES] as const).map((k) => (
           <button key={k} type="button" className={s.chip}
