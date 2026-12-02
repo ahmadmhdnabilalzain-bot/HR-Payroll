@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard nodead-bell pending
+STATUS: COMPLETE
 
 Runner: sA
 Commit tested: af584af8f6d9a4339d307953dcc635f0e39a0503 (fetched from claude/design-joined-c; checked out detached)
@@ -30,3 +30,9 @@ Install: pnpm install --frozen-lockfile (exit 0)
 - passed: 7, failed: 0, skipped: 7, did not run: 0
 - duration: 96s (limit 25 min + 15)
 - The 7 skipped are all [phone] project runs of e2e/no-dead-home.spec.ts (lines 156, 156, 207, 249, 249, 277, 313). The shard reports them as skipped; the log gives no reason.
+
+## nodead-bell
+- exit: 0
+- passed: 7, failed: 0, skipped: 7, did not run: 0
+- duration: 116s (limit 20 min + 15)
+- The 7 skipped are all [phone] project runs of e2e/no-dead-bell.spec.ts (lines 73 x5, 112, 128). The shard reports them as skipped; the log gives no reason.
