@@ -12,6 +12,7 @@ import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import { Sheet } from "../ui/templates/Sheet";
 import f from "../ui/templates/templates.module.css";
+import { StatTile, StatusChip } from "../ui/kit";
 import { customRoute, customRouteText } from "../workflow/asks-hook";
 import { CONNECTOR, mileageExplanation, PLACES, quoteMileage,
   type QuoteError } from "./model";
@@ -170,12 +171,16 @@ function MileageSheet(p: { asOf: string; onClose(): void }) {
           <small id="mile-why-h">{t("mileage.reasonHelp")}</small>
         </div>
         {q !== null && (
-          <p className={s.total}>{t("mileage.total")}{" "}
-            <Money value={q.total} size="sm" /></p>)}
+          <StatTile flat label={t("mileage.total")}
+            value={<Money value={q.total} size="sm" />} />)}
         {q !== null && rate.perKmFils <= 0 && (
-          <p role="status" className={s.warn}>{t("mileage.noRateNote")}</p>)}
-        {changed && <p role="status" className={s.flag}>
-          {t("mileage.flagName")}</p>}
+          <p role="status" className={s.note}>
+            <StatusChip tone="attention">{t("mileage.noRateNote")}</StatusChip>
+          </p>)}
+        {changed && (
+          <p role="status" className={s.note}>
+            <StatusChip tone="attention">{t("mileage.flagName")}</StatusChip>
+          </p>)}
         <p className={f.route}>{mask(routeText)}
           {changed && ` ${t("mileage.routeFlag")}`}</p>
         {error !== null && <p className={f.error} role="alert">{error}</p>}
