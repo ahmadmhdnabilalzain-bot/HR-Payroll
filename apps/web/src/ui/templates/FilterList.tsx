@@ -235,7 +235,7 @@ export function FilterList<T>(p: {
                 onChange={(e) => setQ(e.target.value)} />
             </label>
           )}
-          {(chipRow || p.filters !== undefined) && (
+          {p.filters !== undefined && (
             <>
               <button type="button" className={s.filterBtn}
                 popoverTarget={sheetId}>{t("tpl.filter")}</button>
@@ -249,23 +249,25 @@ export function FilterList<T>(p: {
                   </button>
                 </div>
                 {p.filters}
-                {chipRow && (
-                  <div className={s.segScroll} data-many={many}>
-                    <div className={s.segments} role="group" ref={segRow}
-                      aria-label={t("tpl.filter")}>
-                      {chips.map((x) => (
-                        <button key={x.id} type="button"
-                          aria-pressed={seg === x.id}
-                          onClick={() => setSeg(x.id)}>
-                          {x.label}
-                          <Count n={p.rows.filter(x.match).length} />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </>
+          )}
+          {/* The segment chips stay on the page (on phones too): one row
+           * that scrolls sideways inside its own box. */}
+          {chipRow && (
+            <div className={s.segScroll} data-many={many}>
+              <div className={s.segments} role="group" ref={segRow}
+                aria-label={t("tpl.filter")}>
+                {chips.map((x) => (
+                  <button key={x.id} type="button"
+                    aria-pressed={seg === x.id}
+                    onClick={() => setSeg(x.id)}>
+                    {x.label}
+                    <Count n={p.rows.filter(x.match).length} />
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
         </div>
         )}

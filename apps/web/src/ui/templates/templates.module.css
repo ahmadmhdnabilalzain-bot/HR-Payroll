@@ -828,11 +828,22 @@ li + li > .row::before {
 }
 
 /* Phones: the search and one Filter button share the header's row;
- * the chips and the extra filters open in a sheet from the bottom
- * (a popover, so they are in the DOM once). */
+ * the segment chips take the row under them, one line that scrolls
+ * sideways inside its own box (no page scroll); the extra filters open
+ * in a sheet from the bottom (a popover, so they are in the DOM once). */
 @media (max-width: 760px) {
   .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbar > .segScroll {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+
+  .toolbar > .segScroll > .segments {
     flex-wrap: nowrap;
+    max-inline-size: none;
   }
 
   .toolbar > .searchBox {
@@ -921,20 +932,6 @@ li + li > .row::before {
     cursor: pointer;
   }
 
-  .filterSheet .segScroll {
-    max-inline-size: none;
-    overflow: visible;
-  }
-
-  .filterSheet .segments {
-    display: flex;
-    inline-size: 100%;
-  }
-
-  .filterSheet .segments button {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
 }
 
 /* The same footprint as the filled list: five rows and a header. The
