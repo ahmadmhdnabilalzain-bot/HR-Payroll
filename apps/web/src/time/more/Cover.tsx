@@ -86,7 +86,8 @@ export function Cover() {
             </div>
           </form>
         </Card>
-        <Card as="section" labelledBy="cover-result" className={mo.half}
+        {/* No labelledBy on a link card: its name is its visible text. */}
+        <Card as="section" className={mo.half}
           href={shiftsHref("coverage")}>
           <SectionHeader level={2} id="cover-result" title={W.result} />
           <p className={f.hint} role="status">{check.summary}</p>
