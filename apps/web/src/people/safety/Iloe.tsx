@@ -1,4 +1,5 @@
 import type { IloeRow } from "../../demo/data/safety-types";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { FilterList } from "../../ui/templates";
 import { Stack } from "../papers/Status";
@@ -21,6 +22,7 @@ export function Iloe() {
       lede={`${data.safety.iloeBasis} ${data.safety.iloeExemptNote}`}
       rows={rows} rowKey={(x) => x.id}
       avatar={(x) => ({ id: x.employeeId, name: x.name })}
+      rowHref={(x) => hrefOf("people", x.employeeId)}
       searchText={(x) => `${x.name} ${x.jobText}`}
       segments={[
         { id: "all", label: W.all, match: () => true },
