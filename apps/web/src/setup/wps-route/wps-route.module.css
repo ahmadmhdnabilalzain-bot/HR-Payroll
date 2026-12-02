@@ -1,94 +1,158 @@
-/* Salary file route: ink, paper and greys. Type and space from tokens. */
-.wrap {
+/* Salary file route (Visual v2): the kit head, then three kit cards on
+   one column. Colours, radii and spacing come from tokens only. The
+   route choice is a list of hairline rows, each row one radio. */
+.page {
+  display: grid;
+  gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: var(--space-5) var(--page-pad) var(--space-8);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-8);
+  padding-inline: var(--page-pad);
+  min-inline-size: 0;
 }
-@media (max-width: 600px) {
-  .wrap {
-    padding-inline: var(--space-4);
-  }
-}
+
 .muted {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--color-text-muted);
 }
-.h2 {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-}
+
 .now {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  margin: 0;
+  gap: var(--space-2) var(--space-4);
+  min-inline-size: 0;
 }
+
 .nowWord {
-  font-size: var(--text-md);
+  font-size: 17px;
   font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
 }
+
+.choose {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding-block: var(--space-4);
+  padding-inline: var(--space-5);
+}
+
 .group {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  display: grid;
-  gap: var(--space-2);
 }
-.group legend {
+
+.legend {
   padding: 0;
-  font-size: var(--text-md);
+  font-size: 17px;
   font-weight: 600;
+  color: var(--color-text);
 }
-.option {
+
+.options {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
+  border-block-start: 1px solid var(--card-line);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
   gap: var(--space-3);
   min-block-size: 44px;
   box-sizing: border-box;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
+  padding-block: var(--space-3);
+  padding-inline: 0;
+  border-block-end: 1px solid var(--card-line);
   cursor: pointer;
 }
+
+.option:last-child {
+  border-block-end: 0;
+}
+
+.option:has(input:disabled) {
+  cursor: default;
+}
+
+.option:has(input:focus-visible) {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
 .option input {
   inline-size: 20px;
   block-size: 20px;
   margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--color-accent);
 }
-.option:has(input:checked) {
-  border-width: 2px;
-  padding: calc(var(--space-3) - 1px);
+
+@media (hover: hover) {
+  .option:has(input:not(:disabled)):hover {
+    background: var(--color-surface-2);
+  }
 }
-.option:has(input:disabled) {
-  cursor: default;
+
+.optionText {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
 }
+
 .optionName {
-  display: block;
   font-weight: 600;
 }
+
 .optionHelp {
-  display: block;
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--color-text-muted);
 }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
+
 .log {
+  display: grid;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
+  border-block-start: 1px solid var(--card-line);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.log li {
+  min-block-size: 44px;
+  box-sizing: border-box;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--card-line);
+  overflow-wrap: anywhere;
+}
+
+.log li:last-child {
+  border-block-end: 0;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-inline: 16px;
+  }
+
+  .choose {
+    padding-inline: var(--space-4);
+  }
 }
