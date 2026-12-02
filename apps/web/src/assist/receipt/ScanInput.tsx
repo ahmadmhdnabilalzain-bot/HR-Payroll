@@ -1,6 +1,8 @@
 import { useRef, useState, type DragEvent } from "react";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { Card, IconChip, SectionHeader } from "../../ui/kit";
+import { Receipt } from "../../ui/kit/icons";
 import { maskMoney } from "../../ui/maskText";
 import { amountsHidden } from "../../ui/mask";
 import { hrefOf } from "../../demo/route";
@@ -45,48 +47,54 @@ export function ScanInput(p: { text: string; onText(t: string): void;
     void take(e.dataTransfer.files[0]);
   };
   return (
-    <section className={a.card} aria-labelledby="scan-in">
-      <h2 id="scan-in" className={a.h}>{say("sc.text")}</h2>
-      <textarea id="scan-text" className={s.area} dir="auto"
-        aria-label={say("sc.text")} placeholder={say("sc.placeholder")}
-        value={hidden ? maskMoney(p.text) : p.text} readOnly={hidden}
-        onChange={(e) => p.onText(e.target.value)} />
-      {hidden && <p className={s.note} role="status">{say("sc.hidden")}</p>}
-      <div className={s.drop} data-over={over}
-        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-        onDragLeave={() => setOver(false)} onDrop={drop}>
-        <span>{say("sc.drop")}</span>
-        <input ref={pick} type="file" accept=".txt,text/plain" hidden
-          aria-label={say("sc.choose")} onChange={(e) => {
-            void take(e.target.files?.[0]);
-            e.target.value = "";
-          }} />
+    <Card as="section" labelledBy="scan-in" container pad="md">
+      <div className={s.body}>
+        <SectionHeader id="scan-in" title={(
+          <span className={a.titleRow}>
+            <IconChip icon={Receipt} size={28} />
+            {say("sc.text")}
+          </span>)} />
+        <textarea id="scan-text" className={s.area} dir="auto"
+          aria-label={say("sc.text")} placeholder={say("sc.placeholder")}
+          value={hidden ? maskMoney(p.text) : p.text} readOnly={hidden}
+          onChange={(e) => p.onText(e.target.value)} />
+        {hidden && <p className={s.note} role="status">{say("sc.hidden")}</p>}
+        <div className={s.drop} data-over={over}
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+          onDragLeave={() => setOver(false)} onDrop={drop}>
+          <span>{say("sc.drop")}</span>
+          <input ref={pick} type="file" accept=".txt,text/plain" hidden
+            aria-label={say("sc.choose")} onChange={(e) => {
+              void take(e.target.files?.[0]);
+              e.target.value = "";
+            }} />
+          <div className={a.actions}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => pick.current?.click()}>{say("sc.choose")}
+            </button>
+          </div>
+        </div>
+        {p.note !== "" && <p className={s.note} role="status">{p.note}
+          {" "}<a href={hrefOf("docread")}>{say("sc.readDoc")}</a></p>}
+        <SectionHeader level={3} title={say("sc.samples")} />
+        <ul className={a.chips}>
+          {SAMPLES.map((x) => (
+            <li key={x.id}>
+              <button type="button" className={a.chip} onClick={() => {
+                p.onNote("");
+                p.onText(x.text);
+                p.onRead(x.text);
+              }}>{x.title[lang === "ar" ? 1 : 0]}</button>
+            </li>))}
+        </ul>
         <div className={a.actions}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => pick.current?.click()}>{say("sc.choose")}
-          </button>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => p.onRead(p.text)}>
+            {say("sc.read")}</button>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={p.onClear}>{say("sc.clear")}</button>
         </div>
       </div>
-      {p.note !== "" && <p className={s.note} role="status">{p.note}
-        {" "}<a href={hrefOf("docread")}>{say("sc.readDoc")}</a></p>}
-      <h3 className={a.h}>{say("sc.samples")}</h3>
-      <ul className={a.chips}>
-        {SAMPLES.map((x) => (
-          <li key={x.id}>
-            <button type="button" className={a.chip} onClick={() => {
-              p.onNote("");
-              p.onText(x.text);
-              p.onRead(x.text);
-            }}>{x.title[lang === "ar" ? 1 : 0]}</button>
-          </li>))}
-      </ul>
-      <div className={a.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => p.onRead(p.text)}>
-          {say("sc.read")}</button>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={p.onClear}>{say("sc.clear")}</button>
-      </div>
-    </section>
+    </Card>
   );
 }

@@ -1,15 +1,18 @@
-.drop {
+/*
+ * The receipt scanner (Visual v2). Blocks are kit Cards and marks are
+ * StatusChips; this sheet styles the text box, the drop zone, the field
+ * rows and the notes inside them. Tokens only.
+ */
+
+.body {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
+  gap: var(--space-3);
+  min-inline-size: 0;
 }
 
-.drop[data-over="true"] {
-  border-style: solid;
-  background: var(--color-surface-secondary);
+.dup label {
+  display: grid;
+  gap: var(--space-1);
 }
 
 .area {
@@ -25,6 +28,26 @@
   resize: vertical;
 }
 
+.area:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.drop {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+}
+
+.drop[data-over="true"] {
+  border-style: solid;
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+}
+
 .fields {
   display: grid;
   gap: var(--space-3);
@@ -36,9 +59,6 @@
 .field {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
 }
 
 .row {
@@ -67,34 +87,16 @@
   font-size: var(--text-md);
 }
 
-.badge {
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-}
-
-.badge[data-c="guessed"] {
-  border-style: dashed;
-}
-
-.badge[data-c="missing"] {
-  border-width: 2px;
-  font-weight: 600;
+.control:focus-visible,
+.area:focus-visible,
+.drop a:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .basis {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.warn {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-control);
   font-size: var(--text-sm);
 }
 
