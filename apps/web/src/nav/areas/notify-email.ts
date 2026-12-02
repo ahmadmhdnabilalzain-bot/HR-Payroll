@@ -18,7 +18,7 @@ export const AREAS: readonly Area[] = [
     keywords: "email notices opt in language quiet hours بريد إشعارات" },
   { id: "me.demo-mailbox", section: "me", group: "mine",
     label: { en: "Demo mailbox", ar: "صندوق البريد التجريبي" },
-    status: "live", archetype: "LF",
+    status: "live", archetype: "LF", demoOnly: true,
     route: { section: "notify-email", rest: ["mailbox"] },
     keywords: "demo mailbox inbox email received صندوق بريد" },
 ];

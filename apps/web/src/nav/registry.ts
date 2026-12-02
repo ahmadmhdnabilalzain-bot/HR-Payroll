@@ -10,6 +10,7 @@ import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
 import { asSeat, grantsOpen, type GrantId, type Viewer } from "./seats";
 import type { Area, AreaRoute, Group, NavCtx, SectionId } from "./types";
+import { demoControlsShown } from "../demo/controls";
 
 /** The bar per role (navigation map, section 1): fixed for a session. */
 const BAR: Record<Role, readonly SectionId[]> = {
@@ -63,10 +64,16 @@ const UNLISTED: Partial<Record<Section, string>> = {
  */
 export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   const path = keyOf(r);
+  // A demo-only page's own route is closed while demo controls are off,
+  // even where a section route above it would be open.
+  if (!demoControlsShown() && ALL_AREAS.some((a) => a.demoOnly === true &&
+    typeof a.route !== "function" && keyOf(a.route).join("/") ===
+    path.join("/"))) return false;
   let best: Area[] = [];
   let len = 0;
   for (const a of ALL_AREAS) {
     if (a.status !== "live" || typeof a.route === "function") continue;
+    if (a.demoOnly === true && !demoControlsShown()) continue;
     const k = keyOf(a.route);
     if (k.length < 2 || k.length > path.length || k.length < len) continue;
     if (!k.every((x, i) => path[i] === x)) continue;
@@ -126,6 +133,7 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 /** Live, allowed for the role, and its route has a view: no dead ends. */
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
+  if (a.demoOnly === true && !demoControlsShown()) return false;
   // The tenant's module flags (spec 2.7): a module that is off for this
   // tenant leaves no panel entry, search hit or bar word.
   if (!areaOn(a.id)) return false;

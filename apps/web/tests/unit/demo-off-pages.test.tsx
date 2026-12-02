@@ -1,4 +1,4 @@
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   afterAll,
@@ -16,11 +16,19 @@ import {
   demoControlsShown,
   setDemoControlsShown,
 } from "../../src/demo/controls";
-import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
+import {
+  DemoProvider,
+  INITIAL,
+  useDemo,
+  type DemoState,
+  type Role,
+} from "../../src/demo/state";
 import { Home } from "../../src/home/Home";
 import { MyExpenses } from "../../src/home/extra/MyExpenses";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { CommandPalette } from "../../src/shell/CommandPalette";
+import { areasFor, mayOpen } from "../../src/nav/registry";
+import { seatOf } from "../../src/nav/seats";
 import { PeopleWorkspace } from "../../src/people/PeopleWorkspace";
 import { loadPay } from "../../src/pay/load";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
@@ -28,6 +36,9 @@ import { ToastProvider } from "../../src/ui/Toast";
 import { useFreshStory } from "../helpers/story";
 
 useFreshStory();
+
+/** The demo state of an employee seat, for the seat-based checks. */
+const employeeState = (): DemoState => ({ ...INITIAL, role: "employee" });
 
 // The switch is set for each test and restored after it.
 beforeEach(() => setDemoControlsShown(false));
@@ -99,10 +110,19 @@ function readable(): string {
   return bits.join(" ");
 }
 
-/** The first place the word demo appears, with its context; or null. */
-function demoWordIn(): string | null {
-  return readable().match(/.{0,40}demo.{0,40}/i)?.[0] ?? null;
+/** The controls and labels the switch removes, by their exact text. */
+const DEMO_LABELS = ["Demo controls", "Demo reader", "Try a sample",
+  "Demo: switch to", "Demo only"];
+
+/** The first of these labels still on the page; or null. */
+function demoLabelIn(): string | null {
+  const text = readable();
+  return DEMO_LABELS.find((x) => text.includes(x)) ?? null;
 }
+
+/** The shared container for demo-only controls is not rendered. */
+const containers = (): number =>
+  document.body.querySelectorAll("[data-demo-only]").length;
 
 /** Waits for the page to draw, so an empty page cannot pass. Pages load
  * their chunks lazily, so the wait allows five seconds. */
@@ -129,38 +149,66 @@ describe("demo switch", () => {
     }
   });
 
-  it("keeps the demo wording on Home with the switch on", async () => {
+  it("with the switch on, Home shows the demo box and label", async () => {
     setDemoControlsShown(true);
     mount("employee", <Home />);
     await settled();
-    expect(demoWordIn()).not.toBeNull();
+    expect(containers()).toBeGreaterThan(0);
+    expect(readable()).toContain("Demo controls");
+  });
+
+  it("with the switch on, the demo mailbox page is listed", () => {
+    setDemoControlsShown(true);
+    const ids = areasFor(seatOf(employeeState())).map((a) => a.id);
+    expect(ids).toContain("me.demo-mailbox");
   });
 });
 
+// Allowed with the switch off, by the controller's ruling: the company's
+// name and other seeded names (seed data, not controls), and the single
+// truthful footer notice that the data is fictional. Nothing else in
+// this section is exempt.
 describe("with the demo switch off", () => {
-  it("the employee's Home has no demo wording", async () => {
+  it("the employee's Home has no demo container or demo label", async () => {
     mount("employee", <Home />);
     await settled();
-    expect(demoWordIn()).toBeNull();
+    expect(containers()).toBe(0);
+    expect(demoLabelIn()).toBeNull();
   });
 
-  it("My expenses has no demo wording", async () => {
+  it("My expenses: no demo container, sample helper or reader", async () => {
     await loadPay();
     mount("employee", <MyExpenses />);
     await settled();
-    expect(demoWordIn()).toBeNull();
+    expect(containers()).toBe(0);
+    expect(demoLabelIn()).toBeNull();
   });
 
-  it("the People list has no demo wording", async () => {
+  it("the People list has no demo container or demo label", async () => {
     mount("hr", <PeopleWorkspace />);
     await settled();
-    expect(demoWordIn()).toBeNull();
+    expect(containers()).toBe(0);
+    expect(demoLabelIn()).toBeNull();
   });
 
-  it("the command bar has no demo wording", async () => {
+  it("the command bar offers no demo group and no switch command", async () => {
     mount("hr", <CommandPalette open={true} mode="go"
       onClose={() => undefined} />);
     await settled();
-    expect(demoWordIn()).toBeNull();
+    expect(demoLabelIn()).toBeNull();
+    const box = document.querySelector<HTMLInputElement>(
+      "input[role='combobox']");
+    expect(box).not.toBeNull();
+    if (box !== null) fireEvent.change(box, { target: { value: "switch" } });
+    expect(readable()).not.toContain("Demo: switch to");
+    expect(readable()).not.toContain("Demo only");
+  });
+
+  it("the demo-only page is not listed, and its route is closed", () => {
+    setDemoControlsShown(false);
+    const seat = seatOf(employeeState());
+    expect(areasFor(seat).map((a) => a.id)).not.toContain("me.demo-mailbox");
+    expect(mayOpen(seat, { section: "notify-email", rest: ["mailbox"] }))
+      .toBe(false);
   });
 });

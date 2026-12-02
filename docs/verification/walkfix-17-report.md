@@ -1,4 +1,4 @@
-STATUS: NOT DONE: the flag-off render test fails on seed data, the kept footer and the Demo mailbox page; see decisions
+STATUS: NOT DONE: the sign-in screen still shows demo wording with the switch off, the withdraw-consent decision is open, and the e2e run predates the route gate (see Not done)
 
 # Walkfix 17 report (branch claude/walkfix-17-demo-letters)
 
@@ -50,13 +50,19 @@ Tests:
 - `tests/unit/palette-demo-last.test.ts` (new, 10 pass): demo group last;
   a typed name never leads with a demo switch; the group's visibility
   rule; the flag's values.
-- `tests/unit/demo-off-pages.test.tsx` (new, FAILS, deliberately): with the
-  switch OFF, Home, My expenses, People and the command bar must have no
-  `/demo/i`. It fails on: "Zarqan Demo Bank" (Home header) and
-  "zarqan-demo.test" (People list), both seed data; "Fictional demo data.
-  Rules as we read them." on My expenses (the kept footer); and "Demo
-  mailbox" in the command bar (nav area `nav/areas/notify-email.ts:19`,
-  a real employee page). Not weakened, not skipped. Decisions needed.
+- `tests/unit/demo-off-pages.test.tsx` (new, 9 pass): with the switch OFF,
+  (a) no `[data-demo-only]` container renders on Home, My expenses, People
+  or the command bar; (b) the command bar, filtered by "switch", shows no
+  "Demo: switch to" and no "Demo only" group; (c) the labels "Demo
+  controls", "Demo reader", "Try a sample", "Demo: switch to" and "Demo
+  only" are absent; (d) the demo mailbox (`me.demo-mailbox`) is not in
+  `areasFor` and its route is closed by `mayOpen`. With the switch ON,
+  Home shows the demo box and the mailbox is listed. Allowed, per the
+  controller: seed names such as "Zarqan Demo Bank" and the kept footer.
+- Route gate: `nav/types.ts` `demoOnly`; `nav/registry.ts` `isReachable`
+  and `mayOpen` drop a demo-only area while the switch is off;
+  `nav/areas/notify-email.ts` marks the mailbox demo-only. A route to a
+  closed demo page falls through to the standard "outside your view" page.
 
 Default-page text changes: none in the default (switch ON) build.
 
@@ -99,7 +105,10 @@ Tests:
   employee-letter-open, seat-matrix, requests-wp14, asks: 11 files, 139
   tests passed (run before the last DocPage edit); palette-demo-last and
   employee-letter-open re-run after it: 16 passed.
-- `demo-off-pages.test.tsx`: exit 1 (expected, see above).
+- `demo-off-pages.test.tsx`: exit 0, 9 pass (after the controller's list).
+- `pnpm -r typecheck`: exit 0; `pnpm lines`: exit 0; touched unit files
+  (demo-off-pages, palette-demo-last, palette-actions, palette-rank,
+  employee-letter-open): 49 pass.
 - E2E (`node scripts/e2e-shard.mjs serve` on port 4273, specs
   `papers`, `asks-bb1`, `open-document`, `action-first`,
   `ux-shell-modes`, `smoke`, desktop and phone, `--workers=1 --trace off`):
@@ -110,9 +119,14 @@ Tests:
 
 ## Not done
 
-- The flag-off test needs a decision (seed data, the kept footer, and the
-  Demo mailbox nav page). Until then the branch's test suite has one
-  failing, deliberate test.
+- The sign-in screen (`shell/SignIn.tsx`, "People in the demo story",
+  "Demo sign-in") still shows demo wording with the switch off. Not in the
+  controller's list; needs a decision.
+- The "withdraw consent" button sits inside the demo box, so it is hidden
+  with the switch off (decision open).
+- The e2e run (84 passed, 12 skipped) predates the route gate in
+  `nav/registry.ts`. `notify-email.spec.ts` runs with the switch ON, so it
+  is unaffected by default, but it was not re-run.
 - The sign-in screen still shows demo wording with the switch off.
 - The "withdraw consent" button sits inside the demo box, so it is hidden
   with the switch off. Needs a decision.

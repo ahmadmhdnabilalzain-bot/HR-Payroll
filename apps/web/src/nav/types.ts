@@ -49,6 +49,10 @@ export interface Area {
   stopsPay?: boolean;
   /** Roles that see the area; all roles when left out. */
   roles?: readonly Role[];
+  /** Exists only for the demonstration (a demo page): absent from the
+   * rail, the drawer, search and the route while demo controls are off
+   * (demo/controls.ts). */
+  demoOnly?: true;
   /**
    * True for a Setup area that lists "hr" but shows people's pay or
    * records: the IT manager does not inherit it, so search never offers
