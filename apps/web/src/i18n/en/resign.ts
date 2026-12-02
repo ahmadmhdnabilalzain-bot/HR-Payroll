@@ -85,6 +85,13 @@ export const resign = {
   withdrawnToast: "Resignation withdrawn",
   stWaiting: "Waiting for {name}",
   stAccepted: "Accepted",
+  settleWhenAccept: "The final settlement is worked out once {who} " +
+    "accepts the resignation.",
+  settleWhenSignOff: "The final settlement is worked out once {who} " +
+    "signs off the resignation.",
+  roleHr: "HR",
+  roleGm: "the General manager",
+  estimateLabel: "Estimate, not final",
   stDeclined: "Declined by {name}",
   stWithdrawn: "Withdrawn",
   step: "Step {n} of {of}",

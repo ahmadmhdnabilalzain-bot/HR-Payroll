@@ -104,6 +104,8 @@ export function Endings(p: { preId?: string | undefined } = {}) {
                   : "warn"}>{r.res === undefined
                 ? t("swHiring.gWaitingFor", { name: gm?.name.en ?? "" })
                 : statusText(data, r.res, t)}</Dot>
+              {r.res === undefined && (
+                <span>{t("swHiring.gSettleWhen")}</span>)}
               {r.res !== undefined && <Decide row={r.res} />}
               {(r.res === undefined || r.res.progress.marks.length === 0) &&
                 (

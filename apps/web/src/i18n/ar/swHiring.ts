@@ -39,6 +39,9 @@ export const swHiring: ArOf<typeof en> = {
   gType: "النوع",
   gSendGm: "إرسال إلى المدير العام",
   gWaitingFor: "بانتظار {name}",
+  // NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed.
+  gSettleWhen: "تُحسب التسوية النهائية بعد أن يوقّع المدير العام " +
+    "على الاستقالة.",
   gJobDescription: "الوصف الوظيفي",
   gCriteria: "المعايير",
   gMust: "المتطلبات الأساسية",

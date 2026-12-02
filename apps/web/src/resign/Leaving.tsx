@@ -14,7 +14,7 @@ import { ApprovalForm, KeyValues } from "../ui/templates";
 import { fillW, useLife } from "./life-words";
 import { leaverItems, listIdOf, settlementExplain, settlementOf }
   from "./leaver";
-import type { Row } from "./model";
+import { settleWhen, type Row } from "./model";
 import s from "./resign.module.css";
 
 /** The leaver checklist of a resignation that is on record. */
@@ -24,6 +24,33 @@ export function LeaverTab(p: { row: Row }) {
   const r = p.row;
   const items = leaverItems(r, W, (iso) => formatDate(iso, lang));
   return <Checklist listId={listIdOf(r)} items={items} subject={r.name} />;
+}
+
+/**
+ * The engine's own working for a resignation still waiting, labelled
+ * as an estimate. It is the same calculation the settlement uses; the
+ * figure is final only once the resignation is accepted.
+ */
+export function EstimateTab(p: { row: Row }) {
+  const { lang, t } = useLocale();
+  const W = useLife();
+  const { data, state } = useDemo();
+  const r = p.row;
+  if (!canSeePay(data, state, r.employeeId)) {
+    return <p className={s.muted}>{W.settleNoPay}</p>;
+  }
+  const x = settlementOf(data, state, r);
+  if (x === null) return <p className={s.muted}>{W.settleNone}</p>;
+  return (
+    <div className={s.block} data-testid="resign-estimate">
+      <h2 className={s.h2}>{t("resign.estimateLabel")}</h2>
+      <p className={s.row}>
+        <span>{W.settleTotal}</span>
+        <Money value={x.settle.total} size="lg" />
+      </p>
+      <p className={s.muted}>{settleWhen(r, t)}</p>
+    </div>
+  );
 }
 
 /** The settlement figure, with its working one press away. */

@@ -18,6 +18,10 @@ regenerates it); the golden diff is listed under "Golden".
 | Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
 | Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
 | Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
+| Resignations list, row (waiting) | new line under the status: when the final settlement exists, from the chain's last step | The final settlement is worked out once HR accepts the resignation. | تُحسب التسوية النهائية بعد أن يقبل الموارد البشرية الاستقالة. | AR NEEDS NATIVE REVIEW |
+| Resignation record (waiting) | "next" line adds the same sentence after the step line | (same sentence) | (same sentence) | AR NEEDS NATIVE REVIEW |
+| Resignation record, Settlement tab (waiting; pay seats only) | new tab showing the engine's working as an estimate; final only once accepted | Estimate, not final | تقدير، وليس نهائيًا | AR NEEDS NATIVE REVIEW |
+| Endings (HR records, waiting) | new line under "Waiting for ..." with the rule for an ending HR records | The final settlement is worked out once the General manager signs off the resignation. | تُحسب التسوية النهائية بعد أن يوقّع المدير العام على الاستقالة. | AR NEEDS NATIVE REVIEW |
 | People, header (HR, GM; every tab) | new action "Record a leaver": links to the existing Resignations flow (no new flow) | Record a leaver | تسجيل موظف مغادر | AR NEEDS NATIVE REVIEW |
 | Person record, More actions (HR, GM; person still employed) | new item "End employment": opens the existing flow with that person chosen | End employment | إنهاء الخدمة | AR NEEDS NATIVE REVIEW |
 

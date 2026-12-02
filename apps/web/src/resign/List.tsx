@@ -11,6 +11,7 @@ import {
   chainFor,
   rowHref,
   startBlock,
+  settleWhen,
   statusText,
   visibleRows,
   waitingFor,
@@ -59,8 +60,12 @@ export function ResignList() {
           render: (r) => day(r.sentOn) },
         { key: "s", label: t("resign.colStatus"), end: true,
           render: (r) => (
-            <StatusPill tone={TONE[r.progress.phase]}>
-              {statusText(data, r, t)}</StatusPill>) }]}
+            <>
+              <StatusPill tone={TONE[r.progress.phase]}>
+                {statusText(data, r, t)}</StatusPill>
+              {r.progress.phase === "waiting" && (
+                <span className={s.muted}>{settleWhen(r, t)}</span>)}
+            </>) }]}
       empty={t("resign.empty")}
       emptyAction={first === undefined || last === undefined ? undefined : (
         <ul className={s.list}>

@@ -35,6 +35,8 @@ export const swHiring = {
   gType: "Type",
   gSendGm: "Send to the General manager",
   gWaitingFor: "Waiting for {name}",
+  gSettleWhen: "The final settlement is worked out once the General " +
+    "manager signs off the resignation.",
   gJobDescription: "Job description",
   gCriteria: "Criteria",
   gMust: "Must have",
