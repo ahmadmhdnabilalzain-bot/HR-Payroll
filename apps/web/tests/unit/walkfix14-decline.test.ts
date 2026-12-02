@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoSource } from "../../src/demo/data/adapter";
-import { INITIAL, reduce, type Action, type DemoState } from "../../src/demo/state";
-import { keyOf } from "../../src/talentx/payprop/state";
+import {
+  INITIAL,
+  reduce,
+  type Action,
+  type DemoState,
+} from "../../src/demo/state";
+import type { LearnEvent } from "../../src/learning/state";
 import { reduceResidency } from "../../src/residency/state";
 import { bulkRunWaiting, contractSent, GM, HR, PROBE_DAY, payPropWaiting,
   residencyPending, sickStatement, suspensionOpen, verifyReady }
@@ -36,7 +41,6 @@ describe("payroll: performance pay proposal decline", () => {
     expect(audit(decide(TEXT), s)).not.toContain(WORDS);
     const back = reduce(next, { type: "payprop-undecide", key } as Action);
     expect(back.ppProposals[key]?.decision).toBeNull();
-    expect(keyOf("a", "b")).toBe("a:b");
   });
 });
 
@@ -67,6 +71,23 @@ describe("residency: the GM declines a proposed change", () => {
     expect(next.residency.pending).toBeNull();
     expect(reduceResidency(s, decline(TEXT)).residency.pending).toBeNull();
     expect(audit(decline(TEXT), s)).not.toContain(WORDS);
+  });
+});
+
+describe("learning: a completion is declined", () => {
+  it("refuses a short note, keeps the trimmed note, undo takes it off", () => {
+    const s = INITIAL;
+    const decide = (note: string): Action => ({ type: "learn-log", event: {
+      kind: "decide", personId: "emp-010", courseId: "c-lead",
+      decision: "decline", note, by: HR, on: PROBE_DAY } } as Action);
+    expect(reduce(s, decide(SHORT))).toBe(s);
+    const next = reduce(s, decide(TEXT));
+    const last = next.learnLog.at(-1) as LearnEvent;
+    expect(last.kind === "decide" && last.note).toBe(WORDS);
+    expect(audit(decide(TEXT), s)).toContain("A reason was given.");
+    expect(audit(decide(TEXT), s)).not.toContain(WORDS);
+    const undone = reduce(next, { type: "learn-unlog", seq: last.seq });
+    expect(undone.learnLog).toHaveLength(s.learnLog.length);
   });
 });
 

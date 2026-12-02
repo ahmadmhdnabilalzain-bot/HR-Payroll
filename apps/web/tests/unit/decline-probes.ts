@@ -8,6 +8,9 @@ import { financeHolder } from "../../src/payrun/flow/view";
 import { sampleIban } from "../../src/demo/data/governance";
 import type { PayAcct } from "../../src/payables/model";
 import { splitEvenly } from "../../src/budgets/calc";
+import { claimId } from "../../src/airticket/state";
+import { addDays, mondayOf } from "../../src/tempstaff/dates";
+import { siteOfSeat } from "../../src/tempstaff/model";
 import { vatView } from "../../src/taxreturns/vat";
 import { DEFAULT_SETTINGS } from "../../src/budgets/model";
 import { buildDemoData } from "../../src/demo/data/adapter";
@@ -115,6 +118,16 @@ const TAX_DAY = TAX_DATA.payCalendar().asOf;
 /** A tax-return action, as the taxreturns module takes it. */
 const taxAct = (by: string, a: object): Action =>
   ({ ...a, asOf: TAX_DAY, by, on: `${TAX_DAY}T10:00:00+04:00` }) as Action;
+
+const AT_DATA = buildDemoSource().at({});
+const AT_DAY = AT_DATA.people.asOf;
+const AT_TERMS = { everyMonths: 12, cabin: "economy" as const,
+  route: "Dubai - Manila", allowance: 360000, self: true, spouse: true,
+  children: 1, forfeitAfterMonths: null, cashInLieu: false };
+
+const TMP_DATA = buildDemoSource().at({});
+const TMP_DAY = TMP_DATA.people.asOf;
+const TMP_HR = TMP_DATA.people.personas().hrId;
 
 export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   // The generic decision (an approval, a claim or a request in any
@@ -523,5 +536,44 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
     decline: (reason) => ({ type: "fa-cat-decide", id: "chg-1",
       verdict: "decline", by: PAY_CHECKER, on: PAY_DAY, reason }),
   },
+  // Air tickets: a claim by an employee, waiting for the chain.
+  "at-claim-decline": {
+    start: () => {
+      const hr = personFor(AT_DATA, "hr");
+      const emp = personFor(AT_DATA, "employee");
+      const who = AT_DATA.people.people().find((p) => !p.uaeNational &&
+        p.leftOn === null && p.id !== hr)?.id ?? emp;
+      let s: DemoState = { ...INITIAL, role: "hr" };
+      s = reduce(s, { type: "at-settings", by: hr, on: AT_DAY,
+        enabled: true, bands: [{ minGrade: 1, terms: AT_TERMS }] });
+      return reduce(s, { type: "at-claim", employeeId: who, by: who,
+        on: AT_DAY, date: AT_DAY, route: "Dubai - Manila", amount: 100_000,
+        fileName: "r.pdf", requestId: "req-1" });
+    },
+    decline: (reason) => ({ type: "at-claim-decline", id: claimId(1),
+      by: personFor(AT_DATA, "hr"), on: AT_DAY, role: "hr", reason }),
+  },
+  // Temporary staff: a submitted timesheet the HR side can decline.
+  "tmp-sheet-decline": {
+    start: () => {
+      const week = addDays(mondayOf(TMP_DAY), -7);
+      const site = siteOfSeat(TMP_DATA, { ...INITIAL, role: "manager" })
+        ?? "hq";
+      const who = { on: TMP_DAY, by: TMP_HR };
+      let s: DemoState = { ...INITIAL, role: "hr" };
+      s = reduce(s, { type: "tmp-agency-add", name: "Zarqan Demo Staffing",
+        licenceNo: "L-1", checkedOn: TMP_DAY, checkedBy: "HR",
+        reviewOn: addDays(TMP_DAY, 365), ...who } as Action);
+      s = reduce(s, { type: "tmp-worker-add", name: "Demo Temp",
+        agencyId: "ag-1", trade: "Painter", rateFils: 1250, ...who } as
+        Action);
+      s = reduce(s, { type: "tmp-place", workerId: "wk-1", date: week,
+        siteId: site, ...who } as Action);
+      return reduce(s, { type: "tmp-sheet-enter", workerId: "wk-1",
+        weekStart: week, days: [{ date: week, start: "08:00", end: "16:30",
+          breakMin: 30 }], ...who } as Action);
+    },
+    decline: (reason) => ({ type: "tmp-sheet-decline", id: "ts-1", reason,
+      on: TMP_DAY, by: TMP_HR } as Action),
+  },
 };
-

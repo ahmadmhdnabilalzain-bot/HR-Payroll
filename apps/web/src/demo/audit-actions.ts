@@ -92,14 +92,6 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "paper-decline": return make("people.paper-declined", "people",
       { kind: "request", id: a.id, label: "Staff request" },
       `${who} declined a staff request.` + GIVEN);
-    case "dsr-decide": {
-      if (a.decision.outcome !== "declined") {
-        return gapAudit(a, { s, d, make, who });
-      }
-      return make("setup.data-request-decided", "setup",
-        { kind: "data-request", id: a.id, label: "Data request" },
-        `${who} declined a data request. A reason was given.`);
-    }
     case "req-decline": return make("people.request-declined", "people",
       { kind: "request", id: a.id, label: "Request" },
       `${who} declined a request.` + GIVEN);

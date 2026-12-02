@@ -265,7 +265,8 @@ const GAPS = {
     sub("data-request", a.id, "Data request"), `${c.who} ` +
     `${a.decision.outcome === "answered" ? "answered"
       : a.decision.outcome === "declined" ? "declined"
-        : "closed, for a legal duty,"} a data request.`),
+        : "closed, for a legal duty,"} a data request.` +
+    (a.decision.outcome === "declined" ? " A reason was given." : "")),
   "dsr-undo": (a, c) => c.make("setup.data-request-undone", "setup",
     sub("data-request", a.id, "Data request"),
     `${c.who} took back the decision on a data request.`),

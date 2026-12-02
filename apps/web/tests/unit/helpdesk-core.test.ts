@@ -389,6 +389,25 @@ describe("the reducer", () => {
       site: "x", from: "2026-10-28", to: "2026-10-28", note: "",
       by: "emp-011", at: NOW })).toBe(staff);
   });
+  it("a declined site visit needs its reason, kept on the visit", () => {
+    const s = create(hr, { queueId: "q-s1" });
+    const id = last(s).id;
+    const v = run(s, { type: "hd-visit-request", id, site: "Al Ain branch",
+      from: "2026-10-28", to: "2026-10-29", note: "", by: "emp-011",
+      at: NOW });
+    const vid = last(v).visitId!;
+    const set = (reason: string, state: "declined" | "requested") =>
+      ({ type: "hd-visit-set", id: vid, state, assignee: null,
+        by: "emp-011", at: NOW + 1, reason });
+    expect(run(v, set("", "declined"))).toBe(v);
+    expect(run(v, set("ab", "declined"))).toBe(v);
+    const d = run(v, set("  Customer cancelled the visit.  ", "declined"));
+    expect(d.helpdesk.visits[0]).toMatchObject({ state: "declined",
+      declineReason: "Customer cancelled the visit." });
+    const back = run(d, { type: "hd-visit-set", id: vid, state: "requested",
+      assignee: null, by: "emp-011", at: NOW + 2 });
+    expect(back.helpdesk.visits[0]!.declineReason).toBeUndefined();
+  });
   it("only a manager changes setup; checks hold", () => {
     const q = { ...SEED_QUEUES[0]!, name: { en: "Care", ar: "عناية" } };
     const m = run(hr, { type: "hd-queue-save", queue: q, by: "x", at: NOW });

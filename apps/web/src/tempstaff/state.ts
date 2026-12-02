@@ -1,3 +1,4 @@
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import { addDays, dayNumber, isIso, isMonday, weekDates } from "./dates";
 import { daysProblem, sheetMinutes, type DayEntry } from "./hours";
 import { agencyUsable, workingFor } from "./model";
@@ -311,9 +312,10 @@ export function reduceTemp<S extends TempSlice>(s: S, a: TempAction): S {
               by: a.by }] };
       });
     case "tmp-sheet-decline":
+      // The one rule for every decline: no valid reason, no decline.
       return patchSheet(s, a.id, (x) => x.status !== "submitted" ||
-        blank(a.reason) ? null : { ...x, status: "declined",
-        reason: a.reason.trim(), events: [...x.events,
+        !isDeclineReason(a.reason) ? null : { ...x, status: "declined",
+        reason: cleanReason(a.reason), events: [...x.events,
           { kind: "declined", on: a.on, by: a.by }] });
     case "tmp-sheet-reopen":
       return patchSheet(s, a.id, (x) => x.status !== "signed" ||

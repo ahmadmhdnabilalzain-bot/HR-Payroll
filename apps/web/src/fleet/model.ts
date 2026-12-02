@@ -7,6 +7,7 @@ import type {
   VehicleStatus,
 } from "../demo/data/fleet-types";
 import type { DemoData } from "../demo/data/types";
+import { cleanReason, isDeclineReason } from "../demo/decline-reason";
 import type { FleetEvent } from "../demo/fleet-state";
 import type { DemoState } from "../demo/state";
 
@@ -41,6 +42,8 @@ export interface Payable {
   madeOn: string;
   signer: string | null;
   signedOn: string | null;
+  /** Why the company payment was declined; "" when not declined. */
+  declineReason: string;
 }
 
 export interface Recovery {
@@ -51,6 +54,8 @@ export interface Recovery {
   madeOn: string;
   signer: string | null;
   signedOn: string | null;
+  /** Why the recovery was declined; "" when not declined. */
+  declineReason: string;
 }
 
 export interface Dispute { note: string; by: string; on: string;
@@ -239,14 +244,16 @@ function fineView(d: DemoData, x: FleetFine, vehicle: VehicleView,
           w.dispute === null) {
           w.payable = { id: `pay-${x.id}`, fineId: x.id,
             payee: x.authority, amount: x.amount, state: "waiting",
-            maker: me, madeOn: e.on, signer: null, signedOn: null };
+            maker: me, madeOn: e.on, signer: null, signedOn: null,
+            declineReason: "" };
         } else skip(e, "cannot pay this fine now");
         break;
       case "recover":
         if (e.role === "hr" && driver() !== null && !active() &&
           !recovering() && w.dispute === null) {
           w.recovery = { fineId: x.id, state: "waiting", maker: me,
-            madeOn: e.on, signer: null, signedOn: null };
+            madeOn: e.on, signer: null, signedOn: null,
+            declineReason: "" };
         } else skip(e, "cannot propose recovery now");
         break;
       case "sign": {
@@ -254,9 +261,16 @@ function fineView(d: DemoData, x: FleetFine, vehicle: VehicleView,
         const ok = t !== null && t.state === "waiting" && e.role === "gm" &&
           me !== t.maker && me !== driver() && w.dispute === null;
         if (!ok) { skip(e, "not allowed to sign this"); continue; }
+        // The one rule for every decline: no valid reason, no decline.
+        if (e.verdict === "decline" && !isDeclineReason(e.reason)) {
+          skip(e, "a decline needs a reason");
+          continue;
+        }
         t.state = e.verdict === "sign" ? "signed" : "declined";
         t.signer = me;
         t.signedOn = e.on;
+        t.declineReason = e.verdict === "decline" && isDeclineReason(e.reason)
+          ? cleanReason(e.reason) : "";
         break;
       }
       case "recovered":
