@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
@@ -6,16 +6,26 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import type { AuditData } from "../../reports/inspection/data";
 import { useAuditDataSoft } from "../../reports/inspection/load";
-import a from "../../reports/inspection/audit.module.css";
 import b from "../../ui/button.module.css";
-import { Sheet, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit";
+import { maskNode, useMaskText } from "../../ui/mask";
+import { Sheet } from "../../ui/templates";
+import { PageFoot } from "../../ui/templates/PageFoot";
+import { PageHead } from "../../ui/templates/PageHead";
 import { useToast } from "../../ui/Toast";
-import { Loading, Status, stampText } from "../access/ui";
+import { Loading, stampText } from "../access/ui";
 import type { Stamp } from "../access/state";
+import s from "./AuditorAccess.module.css";
 
 const ROLE_KEY: Record<string, MessageKey> = { hr: "shell.roleHr",
   gm: "shell.roleGm", it: "shell.roleIt", manager: "shell.roleManager",
   employee: "shell.roleEmployee" };
+
+/** The access status's tone, on the kit's tones (the word still says it). */
+const KIT_TONE: Record<"ok" | "warn" | "none", KitTone> = {
+  ok: "positive", warn: "attention", none: "neutral",
+};
 
 /** Who is acting, for the stamp on every change. */
 function useStamp(asOfText: string): { make(): Stamp; canGrant: boolean } {
@@ -78,39 +88,39 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
   };
   return (
     <Sheet open={p.open} title={p.title} onClose={p.onClose}>
-      <form className={a.form} onSubmit={submit} noValidate>
+      <form className={s.form} onSubmit={submit} noValidate>
         {p.mode === "grant" && (
           <>
             <button type="button" className={`${b.btn} ${b.secondary} ${
-              a.tap}`} onClick={fill}>{t("swSetup.audFill")}
+              s.tap}`} onClick={fill}>{t("swSetup.audFill")}
             </button>
-            <label className={a.field}><span>{t("swSetup.audName")}</span>
+            <label className={s.field}><span>{t("swSetup.audName")}</span>
               <input value={v.name} autoComplete="off"
                 onChange={(e) => set("name", e.target.value)} /></label>
-            <label className={a.field}><span>{t("swSetup.audFirm")}</span>
+            <label className={s.field}><span>{t("swSetup.audFirm")}</span>
               <input value={v.firm} autoComplete="off"
                 onChange={(e) => set("firm", e.target.value)} /></label>
-            <label className={a.field}><span>{t("swSetup.audEmail")}</span>
+            <label className={s.field}><span>{t("swSetup.audEmail")}</span>
               <input type="email" value={v.email} autoComplete="off"
                 onChange={(e) => set("email", e.target.value)} /></label>
-            <label className={a.field}><span>{t("swSetup.audStarts")}</span>
+            <label className={s.field}><span>{t("swSetup.audStarts")}</span>
               <input type="date" value={v.from}
                 onChange={(e) => set("from", e.target.value)} /></label>
           </>
         )}
-        <label className={a.field}><span>{t("swSetup.audEnds")}</span>
+        <label className={s.field}><span>{t("swSetup.audEnds")}</span>
           <input type="date" value={v.to}
             onChange={(e) => set("to", e.target.value)} />
           <small>{t("swSetup.audRequired", { note: d.maxNote })}</small></label>
-        <p className={a.sub}>{t("swSetup.audRoleNote",
+        <p className={s.sub}>{t("swSetup.audRoleNote",
           { role: d.sample.roleLabel })}</p>
-        {error !== null && <p className={a.error} role="alert">{error}</p>}
-        <div className={a.formActions}>
-          <button type="submit" className={`${b.btn} ${b.primary} ${a.tap}`}>
+        {error !== null && <p className={s.error} role="alert">{error}</p>}
+        <div className={s.formActions}>
+          <button type="submit" className={`${b.btn} ${b.primary} ${s.tap}`}>
             {p.mode === "grant" ? t("swSetup.audGive")
               : t("swSetup.audSaveEnd")}
           </button>
-          <button type="button" className={`${b.btn} ${b.quiet} ${a.tap}`}
+          <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
             onClick={p.onClose}>{t("swSetup.shCancel")}</button>
         </div>
       </form>
@@ -119,10 +129,25 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
 }
 
 function List(p: { items: string[]; empty?: string }) {
-  return p.items.length === 0 ? <p className={a.empty}>{p.empty}</p> : (
-    <ul className={a.panel}>
-      {p.items.map((x) => <li key={x} className={a.row}>{x}</li>)}
+  return p.items.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
+    <ul className={s.list}>
+      {p.items.map((x) => <li key={x} className={s.row}>{x}</li>)}
     </ul>
+  );
+}
+
+/** The access details as label and value pairs (masked like KeyValues). */
+function Facts(p: { items: { label: string; value: ReactNode }[] }) {
+  const mask = useMaskText();
+  return (
+    <dl className={s.facts}>
+      {p.items.map((x) => (
+        <div key={x.label}>
+          <dt>{x.label}</dt>
+          <dd>{maskNode(mask, x.value)}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -133,6 +158,7 @@ export function AuditorAccess() {
   const toast = useToast();
   const { t } = useLocale();
   const [sheet, setSheet] = useState<"grant" | "end-date" | null>(null);
+  const [tab, setTab] = useState("access");
   const who = useStamp(d?.asOfText ?? "");
   if (d === null) return <Loading />;
   const g = state.auditorGrant;
@@ -143,18 +169,18 @@ export function AuditorAccess() {
   const tone = status === "active" ? "ok" : status === null ? "none"
     : "warn";
   const actions = g === null ? (
-    <button type="button" className={`${b.btn} ${b.primary} ${a.tap}`}
+    <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
       disabled={!who.canGrant} onClick={() => setSheet("grant")}>
       {t("swSetup.audGive")}</button>
   ) : status === "active" ? (
     <>
-      <a className={`${b.btn} ${b.primary} ${a.tap}`}
+      <a className={`${b.btn} ${b.primary} ${s.tap}`}
         href={hrefOf("reports", "inspection", "room")}>
         {t("swSetup.audOpenView")}</a>
-      <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
+      <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
         disabled={!who.canGrant} onClick={() => setSheet("end-date")}>
         {t("swSetup.audChangeEnd")}</button>
-      <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
+      <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
         disabled={!who.canGrant} onClick={() => {
           dispatch({ type: "auditor-end", stamp: who.make() });
           toast.show(t("swSetup.audEndedToast"),
@@ -163,11 +189,11 @@ export function AuditorAccess() {
     </>
   ) : (
     <>
-      <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
+      <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
         disabled={!who.canGrant} onClick={() => setSheet("end-date")}>
         {t("swSetup.audChangeEnd")}</button>
       {status === "ended" && (
-        <button type="button" className={`${b.btn} ${b.quiet} ${a.tap}`}
+        <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
           disabled={!who.canGrant}
           onClick={() => dispatch({ type: "auditor-reinstate" })}>
           {t("swSetup.audUndoEnd")}</button>
@@ -175,72 +201,116 @@ export function AuditorAccess() {
     </>
   );
   const views = state.auditorViews;
+  const tabs = [
+    { id: "access", label: t("swSetup.audTabAccess"), render: () => (
+      <div className={s.stack}>
+        <Card as="section" labelledBy="aud-access" pad="none" informational>
+          <div className={s.head}>
+            <SectionHeader level={2} id="aud-access"
+              title={t("swSetup.audTabAccess")} />
+          </div>
+          {g === null ? (
+            <p className={s.empty}>{t("swSetup.audNoneGiven")}</p>
+          ) : (
+            <Facts items={[{ label: t("swSetup.shPerson"),
+              value: g.name },
+            { label: t("swSetup.audFirm"), value: g.firm },
+            { label: t("swSetup.audEmail"), value: g.email },
+            { label: t("swSetup.shRole"),
+              value: d.sample.roleLabel },
+            { label: t("swSetup.audWindow"),
+              value: d.windowText(g.fromIso, g.toIso) },
+            { label: t("swSetup.audLooksAt"),
+              value: d.sample.scope },
+            { label: t("swSetup.audGivenBy"),
+              value: stampText(g.stamp) }]} />
+          )}
+        </Card>
+        <div className={s.lists}>
+          <Card as="section" labelledBy="aud-can" pad="none" informational>
+            <div className={s.head}>
+              <SectionHeader level={2} id="aud-can"
+                title={t("swSetup.audCanOpen")} />
+            </div>
+            <List items={d.sample.can} />
+          </Card>
+          <Card as="section" labelledBy="aud-cannot" pad="none"
+            informational>
+            <div className={s.head}>
+              <SectionHeader level={2} id="aud-cannot"
+                title={t("swSetup.audCannot")} />
+            </div>
+            <List items={d.sample.cannot} />
+          </Card>
+          {state.auditorChanges.length > 0 && (
+            <Card as="section" labelledBy="aud-changes" pad="none"
+              informational>
+              <div className={s.head}>
+                <SectionHeader level={2} id="aud-changes"
+                  title={t("swSetup.shChanges")} />
+              </div>
+              <List items={state.auditorChanges.map((c) =>
+                `${c.what}: ${stampText(c.stamp)}`)} />
+            </Card>
+          )}
+        </div>
+      </div>) },
+    { id: "log", label: t("swSetup.audTabLog"), render: () => (
+      <section className={s.stack}>
+        <p className={s.sub}>{t("swSetup.audLogNote")}</p>
+        <Card pad="none" informational>
+          {views.length === 0 ? (
+            <p className={s.empty}>{t("swSetup.audNoViews")}</p>
+          ) : (
+            <ul className={s.list} aria-label={t("swSetup.audTabLog")}>
+              {[...views].reverse().map((x) => (
+                <li key={x.id} className={s.logRow}>
+                  <span className={s.main}><span>{x.label}</span>
+                    <small className={s.sub}>{t("swSetup.audOpenedBy",
+                      { by: x.by })}</small>
+                  </span>
+                  <span className={s.end}>{t("swSetup.audViewN",
+                    { n: x.n, on: x.on })}</span>
+                </li>
+              ))}
+            </ul>)}
+        </Card>
+      </section>) },
+  ];
+  const current = tabs.find((x) => x.id === tab) ?? tabs[0];
   return (
     <>
-      <RecordTabs title={t("swSetup.audTitle")}
-        lede={t("swSetup.audLede", { note: who.canGrant ? ""
-          : t("swSetup.audLedeNote") }).trim()}
-        stats={[{ label: t("swSetup.shStatus"), value: (
-          <Status tone={tone}>{word}</Status>) },
-        { label: t("swSetup.audEnds"), value: g === null
-          ? t("swSetup.audNotSet") : d.dateText(g.toIso) },
-        { label: t("swSetup.audPagesViewed"), value: views.length }]}
-        actions={actions}
-        tabs={[{ id: "access", label: t("swSetup.audTabAccess"), render: () => (
-          <div className={a.stack}>
-            {g === null ? (
-              <p className={a.empty}>{t("swSetup.audNoneGiven")}</p>
-            ) : (
-              <KeyValues items={[{ label: t("swSetup.shPerson"),
-                value: g.name },
-                { label: t("swSetup.audFirm"), value: g.firm },
-                { label: t("swSetup.audEmail"), value: g.email },
-                { label: t("swSetup.shRole"),
-                  value: d.sample.roleLabel },
-                { label: t("swSetup.audWindow"),
-                  value: d.windowText(g.fromIso, g.toIso) },
-                { label: t("swSetup.audLooksAt"),
-                  value: d.sample.scope },
-                { label: t("swSetup.audGivenBy"),
-                  value: stampText(g.stamp) }]} />
-            )}
-            <div className={a.lists}>
-            <section>
-              <h2 className={a.sectionTitle}>{t("swSetup.audCanOpen")}</h2>
-              <List items={d.sample.can} />
-            </section>
-            <section>
-              <h2 className={a.sectionTitle}>{t("swSetup.audCannot")}</h2>
-              <List items={d.sample.cannot} />
-            </section>
-            {state.auditorChanges.length > 0 && (
-              <section>
-                <h2 className={a.sectionTitle}>{t("swSetup.shChanges")}</h2>
-                <List items={state.auditorChanges.map((c) =>
-                  `${c.what}: ${stampText(c.stamp)}`)} />
-              </section>
-            )}
-            </div>
-          </div>) },
-        { id: "log", label: t("swSetup.audTabLog"), render: () => (
-          <section>
-            <p className={a.sub}>{t("swSetup.audLogNote")}</p>
-            {views.length === 0 ? (
-              <p className={a.empty}>{t("swSetup.audNoViews")}</p>
-            ) : (
-              <ul className={a.panel} aria-label={t("swSetup.audTabLog")}>
-                {[...views].reverse().map((x) => (
-                  <li key={x.id} className={a.row}>
-                    <span className={a.main}><span>{x.label}</span>
-                      <small className={a.sub}>{t("swSetup.audOpenedBy",
-                        { by: x.by })}</small>
-                    </span>
-                    <span className={a.end}>{t("swSetup.audViewN",
-                      { n: x.n, on: x.on })}</span>
-                  </li>
-                ))}
-              </ul>)}
-          </section>) }]} />
+      <div className={s.page}>
+        <PageHead title={t("swSetup.audTitle")}
+          lede={t("swSetup.audLede", { note: who.canGrant ? ""
+            : t("swSetup.audLedeNote") }).trim()}
+          state={{ word: t("tpl.stateOpen") }} actions={actions} />
+        <section className={s.figures} aria-label={t("tpl.summary")}>
+          <StatTile flat label={t("swSetup.shStatus")} value={
+            <StatusChip tone={KIT_TONE[tone]}>{word}</StatusChip>} />
+          <StatTile flat label={t("swSetup.audEnds")} value={g === null
+            ? t("swSetup.audNotSet") : d.dateText(g.toIso)} />
+          <StatTile flat label={t("swSetup.audPagesViewed")}
+            value={views.length} />
+        </section>
+        <div className={s.tabs} role="tablist">
+          {tabs.map((x) => (
+            <button key={x.id} type="button" role="tab" id={`tab-${x.id}`}
+              className={s.tab} aria-selected={x.id === current?.id}
+              aria-controls={`tabpanel-${x.id}`}
+              onClick={() => setTab(x.id)}>
+              {x.label}
+            </button>
+          ))}
+        </div>
+        {current !== undefined && (
+          <div role="tabpanel" id={`tabpanel-${current.id}`}
+            aria-labelledby={`tab-${current.id}`}>
+            {current.render()}
+          </div>
+        )}
+        <PageFoot />
+      </div>
       {sheet !== null && (
         <GrantSheet d={d} open title={sheet === "grant" ?
           t("swSetup.audGiveTitle")
