@@ -5,11 +5,19 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import {
+  Avatar, Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import {
+  Bell, CalendarDays, Clock, Plane, TriangleAlert,
+  type LucideIcon,
+} from "../../ui/kit/icons";
 import { Empty } from "../../ui/templates/Empty";
 import { isOffice, useDeskLite, type DeskCtx } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import r from "./residence.module.css";
 import { residenceDoc } from "./doc";
 import { daysOf, declareProblem, IDEA, picture, problemOf, stepsOf,
   tripRef, visible, type Picture, type Row, type Setting, type Trip }
@@ -48,23 +56,28 @@ export function Residence() {
   const away = mine?.away ?? 0;
   const left = mine?.left ?? x.limit;
   const trips: Item = [say("r.s.trips"),
-    <>{pic.trips} <TripsWhy pic={pic} /></>];
+    <>{pic.trips} <TripsWhy pic={pic} /></>, Plane];
   const items: Item[] = office ? [
     [say("r.s.alerts"), <>{pic.alerts} <AlertsWhy pic={pic} c={c}
-      day={day} /></>],
-    [say("r.s.over"), <>{pic.over} <OverWhy pic={pic} c={c} /></>],
+      day={day} /></>, Bell],
+    [say("r.s.over"), <>{pic.over} <OverWhy pic={pic} c={c} /></>,
+      TriangleAlert],
     trips] : [
     [say("r.s.away", { look: x.look }), <>{away}{" "}
-      <AwayWhy row={mine} x={x} c={c} day={day} /></>],
+      <AwayWhy row={mine} x={x} c={c} day={day} /></>, CalendarDays],
     [say("r.s.left"), <>{Math.max(left, 0)} <LeftWhy row={mine} x={x} />
-    </>], trips];
+    </>, Clock], trips];
   return (
     <Page id="residence" title={say("r.title")}
       lede={say(office ? "r.lede.hr" : "r.lede.me")} state={state}
       back={{ label: say("r.back"), href: hrefOf("home") }}
       actions={office ? <DownloadDoc filename="days-outside-uae"
         doc={() => residenceDoc(pic, c.name, c.asOf)} /> : undefined}>
-      <Strip items={items} />
+      <div className={r.stats}>
+        {items.map(([label, value, icon]) => (
+          <StatTile key={label} flat icon={icon} label={label}
+            value={value} informational={false} />))}
+      </div>
       <Declare pic={full} />
       {office && <SettingForm key={`${x.limit}|${x.steps.join("+")}|` +
         `${x.look}|${String(x.edges)}|${String(x.demo)}`} setting={x} />}
@@ -75,16 +88,21 @@ export function Residence() {
         <Empty compact title={say("r.empty.title")}
           why={say("r.empty.why")} />
       ) : (
-        <ul className={s.list} aria-label={say("r.list")}>
-          {pic.rows.map((r) => <Card key={r.personId} r={r} x={x} c={c}
-            day={day} />)}
+        <ul className={r.list} aria-label={say("r.list")}>
+          {pic.rows.map((row) => <Person key={row.personId} r={row}
+            x={x} c={c} day={day} />)}
         </ul>)}
       <Basis>{say("r.basis")}</Basis>
     </Page>
   );
 }
 
-type Item = [string, ReactNode];
+type Item = [string, ReactNode, LucideIcon];
+
+/** The colour of a level: over is critical, near attention, clear ok. */
+const toneOf = (r: Row): "critical" | "attention" | "positive" =>
+  r.level === "over" ? "critical"
+    : r.level === "near" ? "attention" : "positive";
 
 const ruleOf = (say: Say, x: Setting): string =>
   say(x.edges ? "r.x.edge2" : "r.x.edge1");
@@ -163,26 +181,30 @@ function TripsWhy(p: { pic: Picture }) {
       say("r.x.t2", { n: sample })]} />;
 }
 
-function Card(p: { r: Row; x: Setting; c: DeskCtx;
+function Person(p: { r: Row; x: Setting; c: DeskCtx;
   day(iso: string): string }) {
-  const { r, x, c } = p;
+  const { r: row, x, c } = p;
   const say = useWords();
-  const own = r.personId === c.viewer.me;
+  const own = row.personId === c.viewer.me;
+  const name = c.name(row.personId);
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{c.name(r.personId)}</h2>
-        <Pill strong={r.level !== "clear"}>{levelWord(say, r)}</Pill>
-      </div>
-      <p className={s.meta}>{say("r.row.away", { n: r.away })}{" "}
-        <AwayWhy row={r} x={x} c={c} day={p.day} />{" "}
-        {r.left < 0 ? say("r.row.overby", { n: -r.left })
-          : say("r.row.left", { n: r.left })}{" "}
-        <LeftWhy row={r} x={x} />
-        {r.onTrip ? ` ${say("r.row.ontrip")}.` : ""}</p>
-      <ul>
-        {r.trips.map((t) => (
-          <li key={t.ref}>
+    <Card as="li" container>
+      <SectionHeader level={2} title={(
+        <span className={r.who}>
+          <Avatar id={row.personId} name={name} size={32} />
+          {name}
+        </span>)}
+      action={<StatusChip tone={toneOf(row)}>
+        {levelWord(say, row)}</StatusChip>} />
+      <p className={s.meta}>{say("r.row.away", { n: row.away })}{" "}
+        <AwayWhy row={row} x={x} c={c} day={p.day} />{" "}
+        {row.left < 0 ? say("r.row.overby", { n: -row.left })
+          : say("r.row.left", { n: row.left })}{" "}
+        <LeftWhy row={row} x={x} />
+        {row.onTrip ? ` ${say("r.row.ontrip")}.` : ""}</p>
+      <ul className={r.trips}>
+        {row.trips.map((t) => (
+          <li key={t.ref} className={r.trip}>
             <a href={itemHref("desk", deskItemId("residence", t.ref))}>
               {t.to === null ? say("r.trip.open", { from: p.day(t.from),
                 n: daysOf(t, x, c.asOf) }) : say("r.trip", {
@@ -192,7 +214,7 @@ function Card(p: { r: Row; x: Setting; c: DeskCtx;
             {own && t.to === null && <Return t={t} />}
           </li>))}
       </ul>
-    </li>
+    </Card>
   );
 }
 
@@ -226,8 +248,8 @@ function Declare(p: { pic: Picture }) {
   const bad = from === "" && to === "" && !away ? null
     : declareProblem(from, to, away, c.viewer.me, have, p.pic.setting);
   return (
-    <section className={s.section} aria-labelledby="res-declare">
-      <h2 id="res-declare" className={s.h}>{say("r.declare")}</h2>
+    <Card as="section" labelledBy="res-declare" pad="md">
+      <SectionHeader level={2} id="res-declare" title={say("r.declare")} />
       <p className={s.muted}>{say("r.declare.lede")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -257,7 +279,7 @@ function Declare(p: { pic: Picture }) {
         <p><button type="submit" className={`${b.btn} ${b.primary}`}>
           {say("r.declare.go")}</button></p>
       </form>
-    </section>
+    </Card>
   );
 }
 
@@ -272,8 +294,8 @@ function SettingForm(p: { setting: Setting }) {
     look: Number(look), edges, demo: false };
   const bad = problemOf(next);
   return (
-    <section className={s.section} aria-labelledby="res-set">
-      <h2 id="res-set" className={s.h}>{say("r.setting")}</h2>
+    <Card as="section" labelledBy="res-set" pad="md">
+      <SectionHeader level={2} id="res-set" title={say("r.setting")} />
       <p className={s.muted}>{say("r.setting.lede")} {p.setting.demo
         ? say("r.tag.demo") : say("r.tag.own")}</p>
       <form className={s.form} onSubmit={(e) => {
@@ -303,6 +325,6 @@ function SettingForm(p: { setting: Setting }) {
         <p><button type="submit" className={`${b.btn} ${b.primary}`}>
           {say("r.save")}</button></p>
       </form>
-    </section>
+    </Card>
   );
 }
