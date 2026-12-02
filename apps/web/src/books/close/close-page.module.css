@@ -1,7 +1,8 @@
 /*
- * The close page's layout (Visual v2): a 12-column grid with 24 px
- * gutters for the cards, one column on phone. Rows are at least 44 px
- * tall with a hairline between them. Colours come from tokens only.
+ * The month-end close (Visual v2): kit cards on a 12-column grid with
+ * 24 px gutters; rows are at least 44 px tall with a hairline between
+ * them. The page frame is the shared template; forms are local. Colours
+ * and sizes come from tokens only.
  */
 .grid {
   display: grid;
@@ -58,17 +59,74 @@
   min-inline-size: 0;
 }
 
+.note {
+  margin: 0;
+  max-inline-size: 72ch;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.link {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.field label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.area {
+  inline-size: 100%;
+  min-block-size: 88px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+/* A name that is text, not a link: no underline, no pointer. */
+.name {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.alert {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-critical);
+}
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
   min-inline-size: 0;
-}
-
-.tiles > .tile {
-  background: var(--color-surface-2);
-  border-color: var(--color-divider);
-  box-shadow: none;
 }
 
 @media (max-width: 760px) {

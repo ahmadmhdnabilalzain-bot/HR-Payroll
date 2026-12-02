@@ -4,7 +4,6 @@ import b from "../ui/button.module.css";
 import { Card, SectionHeader } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
 import tp from "./tax-pages.module.css";
 import type { CtView } from "./ct";
 import type { Effect, Sbr } from "./model";
@@ -26,27 +25,28 @@ export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
   const n = tryAmt(amount);
   const ok = label.trim().length >= 3 && n !== null && n > 0;
   return (
-    <Card as="section" labelledBy="ct-adj" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="ct-adj" pad="md"
+        className={tp.full}>
       <SectionHeader id="ct-adj" title={say("adj.title")} />
       <p className={tp.lede}>{say("adj.lede")}</p>
       {v.adjs.length === 0 ? <Empty compact title={say("adj.none")} />
-        : <ul className={s.rows}>{v.adjs.map((a) => (
-          <li key={a.id} className={s.row}>
-            <div className={s.rowMain}><strong>{a.label}</strong>
-              <span className={s.muted}>{say(`adj.${a.effect}`)}</span></div>
-            {p.edit && <div className={s.rowSide}>
+        : <ul className={tp.rows}>{v.adjs.map((a) => (
+          <li key={a.id} className={tp.row}>
+            <div className={tp.rowMain}><strong>{a.label}</strong>
+              <span className={tp.muted}>{say(`adj.${a.effect}`)}</span></div>
+            {p.edit && <div className={tp.rowSide}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => t.act({ type: "tax-adj-remove", id: a.id })}>
                 {say("act.adj.remove")}</button></div>}
           </li>))}</ul>}
       {p.edit && (
         <div className={tp.stack}>
-          <label className={s.field}>{say("adj.label")}
+          <label className={tp.field}>{say("adj.label")}
             <input value={label} maxLength={120}
               onChange={(e) => setLabel(e.target.value)} /></label>
           <AmountInput label={say("adj.amount")} value={amount}
             onChange={setAmount} />
-          <label className={s.field}>{say("adj.effect")}
+          <label className={tp.field}>{say("adj.effect")}
             <select value={effect} onChange={(e) =>
               setEffect(e.target.value === "deduct" ? "deduct" : "add")}>
               <option value="add">{say("adj.add")}</option>
@@ -75,7 +75,7 @@ export function SbrForm(p: { t: Tax; v: CtView; edit: boolean }) {
   const { say } = t;
   const set = (x: Sbr): void => t.act({ type: "tax-sbr", sbr: x });
   const q = (k: "priorWithin" | "freeZoneOrMne") => (
-    <label className={s.field}>{say(`sbr.q.${k}`)}
+    <label className={tp.field}>{say(`sbr.q.${k}`)}
       <select value={tri(v.sbr[k])} disabled={!p.edit}
         onChange={(e) => set({ ...v.sbr, [k]: fromTri(e.target.value) })}>
         <option value="">{say("sbr.notEntered")}</option>
@@ -83,11 +83,12 @@ export function SbrForm(p: { t: Tax; v: CtView; edit: boolean }) {
         <option value="no">{say("sbr.no")}</option>
       </select></label>);
   return (
-    <Card as="section" labelledBy="ct-sbr" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="ct-sbr" pad="md"
+        className={tp.full}>
       <SectionHeader id="ct-sbr" title={say("sbr.title")} />
       <p className={tp.lede}>{say("sbr.lede")}</p>
       <div className={tp.stack}>
-        <label className={s.field}>{say("sbr.q.elected")}
+        <label className={tp.field}>{say("sbr.q.elected")}
           <select value={v.sbr.elected ? "yes" : "no"} disabled={!p.edit}
             onChange={(e) => set({ ...v.sbr,
               elected: e.target.value === "yes" })}>

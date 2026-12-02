@@ -8,7 +8,7 @@ import { GroupPay } from "./GroupPay";
 import { Ledger } from "./Ledger";
 import { Rates } from "./Rates";
 import { Moves } from "./Moves";
-import s from "./frame.module.css";
+import tpl from "../ui/templates/templates.module.css";
 import { Recharges } from "./Recharges";
 
 /**
@@ -20,7 +20,7 @@ import { Recharges } from "./Recharges";
 export function EntitiesView(p: ViewProps) {
   const [a, ...rest] = p.rest;
   if (a === "setup") {
-    return <div className={s.frame}><SetupSwitch /></div>;
+    return <div className={tpl.page}><SetupSwitch /></div>;
   }
   const page = (() => {
     switch (a) {
@@ -35,5 +35,5 @@ export function EntitiesView(p: ViewProps) {
     }
   })();
   if (page === null) return <Outside missing />;
-  return <div className={s.frame}><GroupGate>{page}</GroupGate></div>;
+  return <div className={tpl.page}><GroupGate>{page}</GroupGate></div>;
 }

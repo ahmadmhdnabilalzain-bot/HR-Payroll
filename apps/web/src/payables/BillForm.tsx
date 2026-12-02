@@ -3,6 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, Tabs } from "./Bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { whereOf } from "./where";
 import { billNet, billTotal, billVat, duplicatesOf, findingsOf,
   workOutVat } from "./bills";
@@ -98,6 +99,7 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
       <Tabs at="bills" say={say} />
       {crumb(pay, "form.back", ["bills"])}
       <p className={s.muted}>{say("form.intro")}</p>
+      <Card container>
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         save(); }}>
         <label className={s.field}>{say("form.supplier")}
@@ -120,9 +122,10 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
             <input type="date" value={f.dueDate} onChange={(e) =>
               setF({ ...f, dueDate: e.target.value })} /></label>
         </div>
-        <h2 className={s.h2}>{say("form.lines")}</h2>
+        <SectionHeader title={say("form.lines")} />
         {lines.map((l, i) => (
-          <div key={l.key} className={s.lineBox}>
+          <Card key={l.key} variant="flat" container>
+          <div className={s.lines}>
             <div className={s.lineGrid}>
               <label className={s.field}>{say("form.desc", { n: i + 1 })}
                 <input value={l.description} onChange={(e) =>
@@ -152,7 +155,7 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
                 onClick={() => setLines(lines.filter((x) =>
                   x.key !== l.key))}>{say("form.removeLine")}</button>
             </div>}
-          </div>))}
+          </div></Card>))}
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setLines([...lines, blank()])}>
@@ -186,6 +189,7 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
             href={hrefOf("payables", "bills")}>{say("cancel")}</a>
         </div>
       </form>
+      </Card>
     </Page>
   );
 }

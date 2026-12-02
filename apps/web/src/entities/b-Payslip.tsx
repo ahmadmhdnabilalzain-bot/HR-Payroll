@@ -8,6 +8,7 @@ import { PaySet } from "./b-PaySet";
 import { findPayLine, usedRate } from "./b-fx";
 import { useFx } from "./b-use";
 import { ForeignMoney } from "./ForeignMoney";
+import { Card } from "../ui/kit";
 import { GROUP_EMPLOYEES, GROUP_MONTH } from "./data";
 import { allRates, rateText } from "./money";
 import { entityNow, members } from "./pay";
@@ -38,7 +39,8 @@ export function Payslip(p: { id: string }) {
   return (
     <Page title={say("b.slip.title", { who: name(p.id) })}>
       {back}
-      <article className={s.slip} aria-label={say("b.slip.label")}>
+      <Card as="article" informational ariaLabel={say("b.slip.label")}
+        pad="lg">
         <header className={s.head}>
           <strong>{lh.line1[lang]}</strong>
           <span className={s.muted}>{lh.line2[lang]}</span>
@@ -60,7 +62,7 @@ export function Payslip(p: { id: string }) {
             source: u.row.source })}{" "}
             <ForeignMoney minor={line.paid} ccy={pay.base} /></p>)}
         <footer className={s.muted}>{lh.footer[lang]}</footer>
-      </article>
+      </Card>
       <p>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           aria-haspopup="dialog" onClick={() => setOpen(true)}>

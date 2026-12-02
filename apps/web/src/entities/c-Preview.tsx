@@ -8,6 +8,7 @@ import { Working } from "./c-Working";
 import type { RechargeInput } from "./ic";
 import { entityNow } from "./pay";
 import type { GJournal } from "./types";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./moves.module.css";
 
 /** One half of the pair: its two lines, the rate used, the working. */
@@ -18,7 +19,7 @@ export function Half(p: { j: GJournal; i: RechargeInput; c: C }) {
   const w = workingOf(c.e, j.entityId, i);
   const f = j.lines[0]?.foreign ?? null;
   return (
-    <div className={s.half}>
+    <Card as="div" variant="flat" container pad="sm" className={s.half}>
       <h4 className={s.h3}>{say("c.v.in", { entity: c.entity(j.entityId),
         ccy: base })}</h4>
       <ul className={s.plain}>
@@ -35,7 +36,7 @@ export function Half(p: { j: GJournal; i: RechargeInput; c: C }) {
           ccy: f.ccy, row: f.rateRow ?? "-", date: c.day(f.rateDate) })}
         {" "}<ForeignMoney minor={f.amount} ccy={f.ccy} /></p>)}
       <Working w={w} c={c} />
-    </div>
+    </Card>
   );
 }
 
@@ -45,8 +46,8 @@ export function PreviewPair(p: { pv: Preview | null; i: RechargeInput;
   const { pv, i, c } = p;
   const { say } = c;
   return (
-    <section className={s.panel} aria-labelledby="c-prev">
-      <h3 className={s.h3} id="c-prev">{say("c.v.title")}</h3>
+    <Card as="section" container pad="md" labelledBy="c-prev">
+      <SectionHeader level={3} id="c-prev" title={say("c.v.title")} />
       {pv === null && <p className={s.muted}>{say("c.v.wait")}</p>}
       {pv?.kind === "none" && pv.missing === null && (
         <p className={s.muted}>{sayWhy(say, pv.reason)}</p>)}
@@ -64,6 +65,6 @@ export function PreviewPair(p: { pv: Preview | null; i: RechargeInput;
             {say(pairBalances(pv.journals) ? "c.v.balanced"
               : "c.v.unbalanced")}</p>
         </>)}
-    </section>
+    </Card>
   );
 }

@@ -12,6 +12,7 @@ import { groupRows, mainFigures, type Which } from "./a-consol";
 import { accessOf } from "./access";
 import type { ConsolRow, Consolidated } from "./consolidate";
 import { ENTITIES, GROUP_MONTH, entityOf } from "./data";
+import { Card, SectionHeader } from "../ui/kit";
 import { ForeignMoney } from "./ForeignMoney";
 import { allRates, rateText } from "./money";
 import { entityNow, payDate } from "./pay";
@@ -47,7 +48,7 @@ export function Overview() {
       <PageHead title={say("a.ov.title")} />
       <p className={s.note}>{say("a.ov.month", { month: GROUP_MONTH })}</p>
       {active === ALL ? <AllTable c={g.c} open={setWhich} />
-        : <Card c={g.c} id={active} open={setWhich}
+        : <EntityCard c={g.c} id={active} open={setWhich}
           all={acc.consolidated} />}
       <Drawer open={which !== null} onClose={() => setWhich(null)}
         title={which === null ? "" : titleOf(which, say, name(which.id))}
@@ -92,59 +93,61 @@ function AllTable(p: { c: Consolidated; open: Open }) {
   const say = useWords();
   const rates = allRates(state.entities);
   return (
-    <div className={s.scroll}>
-      <table className={s.table}>
-        <caption className="visually-hidden">{say("a.ov.title")}</caption>
-        <thead><tr>
-          <th scope="col">{say("a.ov.entity")}</th>
-          <th scope="col" className={s.num}>{say("a.ov.headcount")}</th>
-          <th scope="col" className={s.num}>{say("a.ov.costOwn")}</th>
-          <th scope="col" className={s.num}>{say("a.ov.costAed")}</th>
-          <th scope="col">{say("a.ov.payDate")}</th>
-          <th scope="col">{say("a.ov.rate")}</th>
-        </tr></thead>
-        <tbody>
-          {p.c.rows.map((r) => {
-            const e = entityNow(state.entities, r.entityId)!;
-            const n = e.name[lang];
-            return (
-              <tr key={r.entityId} data-entity={r.entityId}>
-                <th scope="row"><a href={hrefOf("entities", "profile",
-                  r.entityId)}>{n}</a></th>
-                <td className={s.num}><Figure what={`${say("a.ov.headcount")
-                  } ${n}`} w={{ kind: "head", id: r.entityId }}
-                open={p.open}>{r.headcount}</Figure></td>
-                <td className={s.num}><Figure what={`${say("a.ov.costOwn")
-                  } ${n}`} w={{ kind: "own", id: r.entityId }}
-                open={p.open}><ForeignMoney minor={r.costBase}
-                    ccy={r.baseCcy as Ccy} /></Figure></td>
-                <td className={s.num}><Figure what={`${say("a.ov.costAed")
-                  } ${n}`} w={{ kind: "aed", id: r.entityId }}
-                open={p.open}><ForeignMoney minor={r.costAed}
-                    ccy="AED" /></Figure></td>
-                <td>{formatDate(payDate(p.c.month, e.calendar), lang)}</td>
-                <td className={s.note}>{rateLine(r, say, lang, rates)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-        <tfoot><tr>
-          <th scope="row">{say("a.ov.total")}</th>
-          <td className={s.num}><Figure what={say("a.ov.totalHead")}
-            w={{ kind: "head", id: ALL }} open={p.open}>
-            {p.c.headcount}</Figure></td>
-          <td className={s.num}>{"—"}</td>
-          <td className={s.num}><Figure what={say("a.ov.totalAed")}
-            w={{ kind: "aed", id: ALL }} open={p.open}>
-            <ForeignMoney minor={p.c.costAed} ccy="AED" /></Figure></td>
-          <td /><td />
-        </tr></tfoot>
-      </table>
-    </div>
+    <Card as="div" container pad="sm">
+      <div className={s.scroll}>
+        <table className={s.table}>
+          <caption className="visually-hidden">{say("a.ov.title")}</caption>
+          <thead><tr>
+            <th scope="col">{say("a.ov.entity")}</th>
+            <th scope="col" className={s.num}>{say("a.ov.headcount")}</th>
+            <th scope="col" className={s.num}>{say("a.ov.costOwn")}</th>
+            <th scope="col" className={s.num}>{say("a.ov.costAed")}</th>
+            <th scope="col">{say("a.ov.payDate")}</th>
+            <th scope="col">{say("a.ov.rate")}</th>
+          </tr></thead>
+          <tbody>
+            {p.c.rows.map((r) => {
+              const e = entityNow(state.entities, r.entityId)!;
+              const n = e.name[lang];
+              return (
+                <tr key={r.entityId} data-entity={r.entityId}>
+                  <th scope="row"><a href={hrefOf("entities", "profile",
+                    r.entityId)}>{n}</a></th>
+                  <td className={s.num}><Figure what={`${say("a.ov.headcount")
+                    } ${n}`} w={{ kind: "head", id: r.entityId }}
+                  open={p.open}>{r.headcount}</Figure></td>
+                  <td className={s.num}><Figure what={`${say("a.ov.costOwn")
+                    } ${n}`} w={{ kind: "own", id: r.entityId }}
+                  open={p.open}><ForeignMoney minor={r.costBase}
+                      ccy={r.baseCcy as Ccy} /></Figure></td>
+                  <td className={s.num}><Figure what={`${say("a.ov.costAed")
+                    } ${n}`} w={{ kind: "aed", id: r.entityId }}
+                  open={p.open}><ForeignMoney minor={r.costAed}
+                      ccy="AED" /></Figure></td>
+                  <td>{formatDate(payDate(p.c.month, e.calendar), lang)}</td>
+                  <td className={s.note}>{rateLine(r, say, lang, rates)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+          <tfoot><tr>
+            <th scope="row">{say("a.ov.total")}</th>
+            <td className={s.num}><Figure what={say("a.ov.totalHead")}
+              w={{ kind: "head", id: ALL }} open={p.open}>
+              {p.c.headcount}</Figure></td>
+            <td className={s.num}>{"—"}</td>
+            <td className={s.num}><Figure what={say("a.ov.totalAed")}
+              w={{ kind: "aed", id: ALL }} open={p.open}>
+              <ForeignMoney minor={p.c.costAed} ccy="AED" /></Figure></td>
+            <td /><td />
+          </tr></tfoot>
+        </table>
+      </div>
+    </Card>
   );
 }
 
-function Card(p: { c: Consolidated; id: string; open: Open;
+function EntityCard(p: { c: Consolidated; id: string; open: Open;
   all: boolean }) {
   const { state, dispatch } = useDemo();
   const { lang } = useLocale();
@@ -153,9 +156,9 @@ function Card(p: { c: Consolidated; id: string; open: Open;
   const r = p.c.rows.find((x) => x.entityId === e.id);
   const n = e.name[lang];
   return (
-    <article className={s.card} aria-label={n} data-entity={e.id}>
-      <h2>{n}</h2>
-      <dl className={s.facts}>
+    <Card as="article" container ariaLabel={n} pad="md">
+      <SectionHeader level={2} title={n} />
+      <dl className={s.facts} data-entity={e.id}>
         <dt>{say("a.pf.licence")}</dt><dd>{e.licence}</dd>
         <dt>{say("a.pf.authority")}</dt><dd>{e.authority[lang]}</dd>
         <dt>{say("a.pf.baseCcy")}</dt>
@@ -180,6 +183,6 @@ function Card(p: { c: Consolidated; id: string; open: Open;
           onClick={() => dispatch({ type: "ent-active", id: ALL })}>
           {say("a.ov.showAll")}</button>}
       </div>
-    </article>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Loading } from "../ui/templates";
 import { ActualPage } from "./ActualPage";
 import { ApprovalPage } from "./ApprovalPage";
@@ -34,18 +35,21 @@ function Overview(p: { bud: Bud }) {
       <p className={s.muted}>{say("ov.intro")}</p>
       <ul className={s.tiles}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("budgets", ...rest)}>{label}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{note}</span>
+          <li key={label} className={s.tileItem}>
+            <StatTile label={label} value={n} sub={note} ariaLabel={label}
+              href={hrefOf("budgets", ...rest)} />
           </li>))}
       </ul>
-      <h2 className={s.h2}>{say("ov.steps")}</h2>
-      <ol className={s.checks}>
-        {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5"] as const)
-          .map((k) => <li key={k}>{say(k)}</li>)}
-      </ol>
-      <p className={s.honest}>{say("ov.honest")}</p>
+      <Card as="section" pad="md" informational labelledBy="bud-steps">
+        <SectionHeader id="bud-steps" title={say("ov.steps")} />
+        <ol className={s.checks}>
+          {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5"] as const)
+            .map((k) => <li key={k}>{say(k)}</li>)}
+        </ol>
+      </Card>
+      <Card pad="md" informational>
+        <p className={s.muted}>{say("ov.honest")}</p>
+      </Card>
     </Page>
   );
 }

@@ -6,7 +6,6 @@ import b from "../ui/button.module.css";
 import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
 import { docLabel } from "./explain-vat";
 import { PORTAL_BOXES, type PortalBox } from "./model";
 import tp from "./tax-pages.module.css";
@@ -40,27 +39,28 @@ export function Claims(p: { t: Tax; v: VatView; edit: boolean }) {
   const toast = useToast();
   const buys = v.docs.filter((d) => d.direction === "purchase");
   return (
-    <Card as="section" labelledBy="vat-claims" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="vat-claims" pad="md"
+        className={tp.full}>
       <SectionHeader id="vat-claims" title={say("claims.title")} />
       <p className={tp.lede}>{say("claims.lede")}</p>
-      {buys.length === 0 ? <p className={s.note}>{say("claims.none")}</p>
-        : <ul className={s.rows}>{buys.map((d) => {
+      {buys.length === 0 ? <p className={tp.note}>{say("claims.none")}</p>
+        : <ul className={tp.rows}>{buys.map((d) => {
           const canClaim = d.treatment === "standard";
           return (
-            <li key={d.id} className={s.row}>
-              <div className={s.rowMain}>
+            <li key={d.id} className={tp.row}>
+              <div className={tp.rowMain}>
                 <a href={hrefOf("payables", "bills", d.ref)}>
                   {docLabel(d, say)}</a>
-                <span className={s.muted}>{t.day(d.date)}{", "}
+                <span className={tp.muted}>{t.day(d.date)}{", "}
                   {say(`tr.${d.treatment}`)}</span>
               </div>
-              <div className={s.rowSide}>
+              <div className={tp.rowSide}>
                 <Money value={fils(BigInt(d.net))} size="sm" tween={false} />
-                <span className={s.muted}>{say("col.vat")}{" "}
+                <span className={tp.muted}>{say("col.vat")}{" "}
                   <Money value={fils(BigInt(d.vat))} size="sm"
                     tween={false} /></span>
               </div>
-              <div className={s.rowActions}>
+              <div className={tp.rowActions}>
                 <Chip state={d.claim ?? "waiting"}>{say(canClaim
                   ? `claim.${d.claim ?? "undecided"}`
                   : "claim.notApplicable")}</Chip>
@@ -110,21 +110,21 @@ function PortalRow(p: { t: Tax; v: VatView; box: PortalBox;
   const [typing, setTyping] = useState(false);
   const e = v.portal[box];
   return (
-    <li className={s.row}>
-      <div className={s.rowMain}>
+    <li className={tp.row}>
+      <div className={tp.rowMain}>
         <strong>{say("box.title", { n: box, label: say(`box.${box}`) })}
         </strong>
-        <span className={s.muted}>{e.kind === "not-entered"
+        <span className={tp.muted}>{e.kind === "not-entered"
           ? say("portal.wait") : say("ex.portalBy", { name: t.who(e.by),
             date: t.day(e.on) })}</span>
       </div>
-      <div className={s.rowSide}>
+      <div className={tp.rowSide}>
         <Chip state={e.kind}>{say(`st.${e.kind}`)}</Chip>
         {e.kind === "entered" && <Money value={fils(BigInt(e.vat))}
           size="sm" tween={false} />}
       </div>
       {p.edit && (
-        <div className={s.rowActions}>
+        <div className={tp.rowActions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-pressed={e.kind === "none"} onClick={() => {
               t.act({ type: "tax-portal", box, entry: { kind: "none" } });
@@ -150,10 +150,11 @@ function PortalRow(p: { t: Tax; v: VatView; box: PortalBox;
 export function Portal(p: { t: Tax; v: VatView; edit: boolean }) {
   const { say } = p.t;
   return (
-    <Card as="section" labelledBy="vat-portal" pad="md" className={tp.full}>
+    <Card container as="section" labelledBy="vat-portal" pad="md"
+        className={tp.full}>
       <SectionHeader id="vat-portal" title={say("portal.title")} />
       <p className={tp.lede}>{say("portal.lede")}</p>
-      <ul className={s.rows}>
+      <ul className={tp.rows}>
         {PORTAL_BOXES.map((x) => <PortalRow key={x} t={p.t} v={p.v} box={x}
           edit={p.edit} />)}
       </ul>

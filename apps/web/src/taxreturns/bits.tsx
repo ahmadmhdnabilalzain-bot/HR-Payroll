@@ -5,8 +5,8 @@ import { hrefOf } from "../demo/route";
 import { DownloadPdf, type PdfDoc } from "../pdf";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import s from "../otherpay/otherpay.module.css";
 import type { RetKind } from "./model";
+import tp from "./tax-pages.module.css";
 import type { Tax } from "./useTax";
 import type { Say } from "./words";
 
@@ -15,12 +15,12 @@ export function Page(p: { say: Say; on: RetKind; title: string;
   /** The one state word in the head (the return's stage). */
   state?: string; children: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <div className={tp.wrap}>
       <nav aria-label={p.say("tabs.label")}>
-        <ul className={s.tabs}>
+        <ul className={tp.tabs}>
           {(["vat", "ct"] as const).map((k) => (
             <li key={k}>
-              <a href={hrefOf("taxreturns", k)}
+              <a className={tp.tab} href={hrefOf("taxreturns", k)}
                 aria-current={p.on === k ? "page" : undefined}>
                 {p.say(`tabs.${k}`)}</a>
             </li>))}
@@ -43,12 +43,6 @@ export function Fig(p: { value: Fils | null; ex: Explanation;
         : <Money value={p.value} size={p.size ?? "sm"} tween={false} />}
     </Explainable>
   );
-}
-
-/** A plain-word pill: a stage or a line's status. */
-export function Pill(p: { state: string; children: ReactNode }) {
-  return <span className={s.status} data-state={p.state}>{p.children}
-  </span>;
 }
 
 /** The return as a PDF on the letterhead, in the page's language. The

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, Block, crumb, Page, Status, Tabs } from "./Bits";
+import { Card } from "../ui/kit";
 import { whereOf } from "./where";
 import { BillForm } from "./BillForm";
 import { maySign, mayWork } from "./access";
@@ -81,6 +82,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
           {billConfirmed(w, pay.rec, bill.id) ? say("bill.confirmed")
             : say("bill.notOnStatement")}</span>}
       </div>
+      <Card container>
       <ul className={s.where}>
         <li><strong>{say("form.supplier")}</strong>
           {sup === undefined ? "-" : <a href={hrefOf("payables", "suppliers",
@@ -98,6 +100,8 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
         {bill.dupReason !== "" && <li><strong>{say("bill.dupReason")}
         </strong>{bill.dupReason}</li>}
       </ul>
+      </Card>
+      <Card informational>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("bill.line")}</th><th>{say("form.account")}</th>
@@ -122,6 +126,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
             </td></tr></tfoot>
         </table>
       </div>
+      </Card>
       {dups.length > 0 && bill.state !== "paid" && (
         <p className={s.note}>{say("bill.dupNote", { n: dups.map((d) =>
           billOf(w, d.of)?.number ?? "").join(", ") })}</p>)}
@@ -133,7 +138,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
               ` (${whereOf(x.path, say)})`}</li>)}
         </ul>)}
       {canSend && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           {dups.length > 0 && <label className={s.field}>
             {say("bill.dupAsk")}<input value={dupWhy}
               onChange={(e) => setDupWhy(e.target.value)} /></label>}
@@ -148,9 +153,9 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
           </div>
           {stop.length > 0 && <p className={s.muted}>{say("bill.cannotSend")}
           </p>}
-        </div>)}
+        </div></Card>)}
       {bill.state === "waiting" && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           <p className={s.note}>{say("bill.waitingNote", { name:
             pay.who(bill.submittedBy ?? bill.by) })}</p>
           {sign && (
@@ -175,7 +180,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
                 onClick={() => pay.act({ type: "pay-bill-takeback",
                   id: bill.id, by: pay.me })}>{say("act.takeBack")}</button>
             </div>)}
-        </div>)}
+        </div></Card>)}
       {(bill.state === "booked" || bill.state === "declined") && mine &&
         bill.decidedBy === pay.me && batch === undefined && (
         <div className={s.actions}>
@@ -189,7 +194,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
             {say("bill.toBatch")}</a></div>)}
       {bill.state === "booked" && hold !== null && hold !== "not-booked" && (
         <p className={s.note}>{say(`hold.${hold}`)}</p>)}
-      <h2 className={s.h2}>{say("where.title")}</h2>
+      <Block title={say("where.title")}>
       <ul className={s.where}>
         <li>{say("where.list")} <a href={hrefOf("payables", "bills")}>
           {say("tab.bills")}</a></li>
@@ -205,9 +210,9 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
         <li>{say(events === undefined ? "where.ledgerNo" : "where.ledgerYes")}
         </li>
       </ul>
+      </Block>
       {events !== undefined && events.kind === "bill-booked" && (
-        <>
-          <h2 className={s.h2}>{say("where.journal")}</h2>
+        <Block title={say("where.journal")} info>
           <p className={s.muted}>{say("where.journalNote")}</p>
           <div className={s.scroll}>
             <table className={s.table}>
@@ -225,7 +230,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
               </tbody>
             </table>
           </div>
-        </>)}
+        </Block>)}
     </Page>
   );
 }

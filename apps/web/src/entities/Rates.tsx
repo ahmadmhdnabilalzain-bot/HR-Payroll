@@ -4,6 +4,7 @@ import { RateForm } from "./b-RateForm";
 import { RateTable } from "./b-RateTable";
 import { RATE_CCYS, filterRates, latestPerCurrency } from "./b-fx";
 import { useFx } from "./b-use";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { allRates, rateText } from "./money";
 import s from "./fx.module.css";
 
@@ -20,18 +21,18 @@ export function Rates() {
   const latest = latestPerCurrency(all, today);
   return (
     <Page title={say("b.rate.title")}>
-      <p className={s.honest}>{say("b.rate.honest")}</p>
-      <h2 className={s.h2}>{say("b.rate.latest")}</h2>
+      <Card as="div" variant="tinted" tone="info" pad="sm" informational>
+        <p className={s.line}>{say("b.rate.honest")}</p>
+      </Card>
+      <SectionHeader level={2} title={say("b.rate.latest")} />
       <ul className={s.strip} aria-label={say("b.rate.latest")}>
         {latest.map(({ ccy: c, row }) => (
-          <li key={c} className={s.card}>
-            <span>{c}</span>
-            {row === null ? <span className={s.muted}>
-              {say("b.rate.none")}</span> : <>
-              <span className={s.big} dir="ltr">{rateText(row.rateMicro)}
-              </span>
-              <span className={s.muted}>{say("b.rate.asOf",
-                { date: day(row.date) })}</span></>}
+          <li key={c}>
+            <StatTile flat label={c} value={row === null
+              ? <span className={s.muted}>{say("b.rate.none")}</span>
+              : <span dir="ltr">{rateText(row.rateMicro)}</span>}
+              {...(row === null ? {} : { sub: say("b.rate.asOf",
+                { date: day(row.date) }) })} />
           </li>))}
       </ul>
       {access.money ? <RateForm fx={fx} />

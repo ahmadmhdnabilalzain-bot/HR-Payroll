@@ -5,6 +5,7 @@ import { PersonLink } from "./c-bits";
 import { signed, whereEveryone, type Where } from "./c-moves";
 import type { C } from "./c-use";
 import { MAIN_ENTITY } from "./types";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "./moves.module.css";
 
 /** Who is counted in one entity, with the working in words. */
@@ -44,8 +45,8 @@ export function Headcount(p: { c: C }) {
   const rows = whereEveryone(c.e, bank, date);
   const shown = rows.find((r) => r.entityId === open);
   return (
-    <section className={s.panel} aria-labelledby="c-where">
-      <h2 className={s.h2} id="c-where">{say("c.w.title")}</h2>
+    <Card as="section" container pad="md" labelledBy="c-where">
+      <SectionHeader level={2} id="c-where" title={say("c.w.title")} />
       <label className={s.field}>{say("c.w.date")}
         <input type="date" value={date}
           onChange={(e) => e.target.value !== "" && setDate(e.target.value)} />
@@ -64,10 +65,12 @@ export function Headcount(p: { c: C }) {
               </span></button>
           </li>))}
       </ul>
-      <p className={s.honest}>{say("c.w.note")}</p>
+      <Card as="div" variant="tinted" tone="info" pad="sm" informational>
+        <p className={s.line}>{say("c.w.note")}</p>
+      </Card>
       {shown !== undefined && (
         <WhoDrawer w={shown} date={date} c={c}
           onClose={() => setOpen(null)} />)}
-    </section>
+    </Card>
   );
 }

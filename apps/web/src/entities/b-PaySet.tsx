@@ -4,6 +4,7 @@ import b from "../ui/button.module.css";
 import { useDemo } from "../demo/state";
 import { parseMinorText, whyNotPaySet } from "./b-fx";
 import type { Fx } from "./b-use";
+import { Card, SectionHeader } from "../ui/kit";
 import { CURRENCIES, isCcy } from "./types";
 import s from "./fx.module.css";
 
@@ -40,36 +41,39 @@ export function PaySet(p: { fx: Fx; personId: string;
     p.onDone();
   };
   return (
-    <form className={s.form} onSubmit={(e) => { e.preventDefault(); save(); }}
-      aria-label={say("b.set.title")}>
-      <h2 className={s.h2}>{say("b.set.for", { who: name(p.personId) })}</h2>
-      <div className={s.grid4}>
-        <label className={s.field}>{say("b.set.ccy")}
-          <select value={v.ccy} onChange={(e) => set("ccy")(e.target.value)}>
-            {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select></label>
-        <Amount label={say("b.set.basic")} value={v.basic}
-          onChange={set("basic")} />
-        <Amount label={say("b.set.housing")} value={v.housing}
-          onChange={set("housing")} />
-        <Amount label={say("b.set.transport")} value={v.transport}
-          onChange={set("transport")} />
-      </div>
-      <div className={s.grid2}>
-        <label className={s.field}>{say("b.set.from")}
-          <input type="date" value={v.from}
-            onChange={(e) => set("from")(e.target.value)} /></label>
-        <label className={s.field}>{say("b.set.reason")}
-          <input value={v.reason}
-            onChange={(e) => set("reason")(e.target.value)} /></label>
-      </div>
-      {err !== null && <p role="alert" className={s.alert}>{say(err)}</p>}
-      <span>
-        <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {say("b.set.save")}</button>{" "}
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={p.onDone}>{say("b.cancel")}</button>
-      </span>
-    </form>
+    <Card as="section" container pad="md">
+      <form className={s.form} onSubmit={(e) => { e.preventDefault(); save(); }}
+        aria-label={say("b.set.title")}>
+        <SectionHeader level={2}
+          title={say("b.set.for", { who: name(p.personId) })} />
+        <div className={s.grid4}>
+          <label className={s.field}>{say("b.set.ccy")}
+            <select value={v.ccy} onChange={(e) => set("ccy")(e.target.value)}>
+              {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select></label>
+          <Amount label={say("b.set.basic")} value={v.basic}
+            onChange={set("basic")} />
+          <Amount label={say("b.set.housing")} value={v.housing}
+            onChange={set("housing")} />
+          <Amount label={say("b.set.transport")} value={v.transport}
+            onChange={set("transport")} />
+        </div>
+        <div className={s.grid2}>
+          <label className={s.field}>{say("b.set.from")}
+            <input type="date" value={v.from}
+              onChange={(e) => set("from")(e.target.value)} /></label>
+          <label className={s.field}>{say("b.set.reason")}
+            <input value={v.reason}
+              onChange={(e) => set("reason")(e.target.value)} /></label>
+        </div>
+        {err !== null && <p role="alert" className={s.alert}>{say(err)}</p>}
+        <span>
+          <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {say("b.set.save")}</button>{" "}
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={p.onDone}>{say("b.cancel")}</button>
+        </span>
+      </form>
+    </Card>
   );
 }
