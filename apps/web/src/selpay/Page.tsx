@@ -218,8 +218,10 @@ function Body() {
               </div>))}
           </div>
           </Card>)}
-        <p className={s.note}>{t("selpay.fileNote")}{" "}
-          {t("selpay.carryNote")}</p>
+        <Card variant="flat" pad="sm" informational>
+          <p className={s.note}>{t("selpay.fileNote")}{" "}
+            {t("selpay.carryNote")}</p>
+        </Card>
         <Carried rows={rows} />
       </section>
     </div>
