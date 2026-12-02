@@ -1,8 +1,9 @@
 import { Button } from "../../ui/Button";
+import { Avatar, StatusChip } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { nextAction, planOf, stageOf, type Plan } from "./model";
-import { href, PlanRow, Section } from "./parts";
+import { href, PlanRow, Section, STAGE_KIT } from "./parts";
 import { useDev, type DevApi } from "./use";
 import s from "./devplan.module.css";
 
@@ -33,7 +34,10 @@ export function DevList() {
           <ul className={s.list}>
             {open.map((p) => (
               <li key={p.id} className={s.row}>
-                <span className={s.head}>{o.name(p.id)}</span>
+                <span className={s.person}>
+                  <Avatar id={p.id} name={o.name(p.id)} size={32} />
+                  <span className={s.head}>{o.name(p.id)}</span>
+                </span>
                 <span className={s.muted}>{o.roleOf(p.id)}</span>
                 <Button variant="secondary" onClick={() => {
                   o.act({ kind: "open", personId: p.id }, say("opened"));
@@ -48,14 +52,20 @@ export function DevList() {
 function PlanLine(p: { o: DevApi; plan: Plan }) {
   const { o, plan } = p;
   const next = nextAction(plan);
+  const stage = stageOf(plan);
   return (
     <PlanRow to={href("person", plan.personId)}>
-      <span className={s.text}>
-        <span className={s.head}>{o.name(plan.personId)}</span>
-        <span className={s.muted}>{o.roleOf(plan.personId)}</span>
-        <span className={s.muted}>{o.stageWord(stageOf(plan))}</span>
-        <span className={s.muted}>{next === null ? o.say("noDue")
-          : o.say("nextDue", { title: next.title, date: o.day(next.due) })}
+      <span className={s.person}>
+        <Avatar id={plan.personId} name={o.name(plan.personId)} size={32} />
+        <span className={s.text}>
+          <span className={s.head}>{o.name(plan.personId)}</span>
+          <span className={s.muted}>{o.roleOf(plan.personId)}</span>
+          <span><StatusChip tone={STAGE_KIT[stage]}>
+            {o.stageWord(stage)}</StatusChip></span>
+          <span className={s.muted}>{next === null ? o.say("noDue")
+            : o.say("nextDue", { title: next.title,
+              date: o.day(next.due) })}
+          </span>
         </span>
       </span>
     </PlanRow>
