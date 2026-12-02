@@ -79,6 +79,8 @@ export const DEMO_LABELS_EN = {
   "issue.settlementNotice": "Final settlement needs notice pay",
   "issue.pensionConfirm": "Pension: confirm the fund",
   "issue.payrollCheck": "Payroll check",
+  "meeting.standup": "Weekly team stand-up",
+  "meeting.oneOne": "One-to-one: Arjun and Jose",
 } as const;
 
 export type DemoLabelKey = keyof typeof DEMO_LABELS_EN;

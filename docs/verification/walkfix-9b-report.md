@@ -1,4 +1,4 @@
-STATUS: NOT DONE: the seeded-node detector fails on Arabic composites that mix Arabic templates with English names, dates and seeded labels; the named K2 items are not yet keyed (see Round 2)
+STATUS: NOT DONE: Home seats still show interface English (K1 and the clock word Log arrival); the named K2 items for requests, tickets, change fields, visa task, notice-001, shift label, HR reason codes and document issue titles are not keyed (see Round 3)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -333,3 +333,57 @@ Residual after part 1 (from a debug run, since removed):
 - Seeded sentences not in the walked set (notice bodies, meeting titles,
   "Weekly team stand-up", "One-to-one: ...", "October salary date and cut-off").
 Part 2 and part 3 follow.
+
+## Round 3, part 2: word-file layer (done)
+
+tests/unit/arabic-interface-words.test.ts (new): collects the keys the Home
+sources (src/home), Checks before pay (src/pay/gate) and sign-in
+(src/shell/SignIn.tsx) name as literals, and fails when any Arabic value for
+them has a Latin run of three or more letters after {placeholders} and the
+named tokens are removed. Passes: 2 of 2. The keys come from the Arabic
+catalogue's own namespaces, so no word list is hand-written.
+
+## Round 3, part 3: named K2 items (partly done)
+
+Done (labels-en/labels-ar mechanism, labelKey/titleKey through demoLabel):
+- Meeting names: "Weekly team stand-up" (meeting.standup) and "One-to-one:
+  Arjun and Jose" (meeting.oneOne). apps/web/src/meetings/model.ts (SEED
+  titleKey, meetingTitle), feed.ts, List.tsx, MeetingPage.tsx. The Arabic
+  one-to-one title keeps the seeded first names Arjun and Jose (they have no
+  Arabic form in the brief); for native review.
+- Issue titles on Home and Checks: the ten static titles (round 1). The
+  document titles and the salary-file check title are still English (below).
+- fullNameAr for Jose Reyes, James Whitfield, Vikram Rao (round 1).
+
+Not done (named in the brief, not yet keyed):
+- Request and ticket titles and change-field names on Home: CHANGE_FIELDS
+  (packages/demo-data/src/wpe-requests.ts) and the ticket subjects
+  (TICKETS). Needs a key per title and the consumer to call demoLabel.
+- Visa task: "Send your {kind} papers to HR" (wp10.ts, mkTask title, kind from
+  DOC_TEXT). Template needs a placeholder key.
+- Notice-001 title and text (wp10.ts n("notice-001")): HomeNotice has no
+  bilingual or key shape; text is built with dates.
+- Shift label: tenant word hqWord() + " day" (time.ts shifts(), read in
+  clock/ClockCard.tsx). The head-office word is tenant-configurable, so a
+  fixed key would not follow it. Needs a decision.
+- HR reason codes (apps/web demo/data/pay.ts reword, and the pay reasons).
+- Document issue titles and the salary-file check title (issues.ts, built
+  from document kind and SalaryFile()).
+
+Also still open from part 1: K1 hard-coded English on Home (listed there),
+and the clock word "Log arrival" (brief: leave clock/useClock.tsx alone).
+
+Status: NOT DONE. The detector (arabic-shell) still fails on the Home seats,
+for the K1 strings and the clock word listed in part 1. The remaining named
+K2 items above are not keyed.
+
+## Checks (round 3)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| apps/web vitest: arabic-interface-words (2 tests) | 0 |
+| apps/web vitest: arabic-shell (25 tests; 5 Home seats fail as above) | 1 |
+| apps/web vitest: meeting-work, meeting-ics, meeting-page-words, meeting-assistant, meeting-availability, meeting-state, i18n (91 tests) | 0 |

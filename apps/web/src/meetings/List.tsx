@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { RowLink } from "../ui/RowLink";
 import { mayRead } from "./access";
-import { endTime, meetsOn, type Meeting } from "./model";
+import { endTime, meetingTitle, meetsOn, type Meeting } from "./model";
 import { useMeetings, type Mt } from "./useMeetings";
 import s from "./meetings.module.css";
 
@@ -23,7 +23,7 @@ function Row(p: { o: Mt; m: Meeting }) {
     <li><RowLink className={s.row} href={hrefOf("meetings", m.id)}
       data-meeting={m.id}>
       <span className={s.rowMain}>
-        <span className={s.rowTitle}>{m.title}</span>
+        <span className={s.rowTitle}>{meetingTitle(m, o.lang)}</span>
         <span>{when}</span>
         <span className={s.muted}>{say("list.by",
           { name: o.person(m.organiserId) })}{m.organiserId === o.me

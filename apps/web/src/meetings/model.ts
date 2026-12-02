@@ -1,3 +1,4 @@
+import { demoLabel, type DemoLabelKey } from "@payroll/demo-data";
 /**
  * Meetings (LEDGER 24dd, 24dc): a person schedules a meeting with
  * colleagues from the portal. The app sends the invite (in-app bell and
@@ -52,9 +53,18 @@ export interface Minutes {
   on: string;
 }
 
+/** A meeting's title in the language: a seeded title follows the demo
+ * labels, a title the user typed is shown as it was written. */
+export function meetingTitle(m: Meeting, lang: "en" | "ar"): string {
+  return m.titleKey === undefined ? m.title : demoLabel(m.titleKey, lang);
+}
+
 export interface Meeting {
   id: string;
   title: string;
+  /** Set on a seeded meeting: its title is a demo label (see
+   * `meetingTitle`), so it follows the chosen language. */
+  titleKey?: DemoLabelKey;
   agenda: string;
   organiserId: string;
   date: string;
@@ -114,7 +124,8 @@ const invitee = (personId: string, reply: Reply = "pending"): Invitee =>
 
 /** Three seeded meetings around the demo's today (27 Oct 2026). */
 const SEED: Meeting[] = [
-  { id: idOf(1), title: "Weekly team stand-up", oneOne: false,
+  { id: idOf(1), title: "Weekly team stand-up", titleKey: "meeting.standup",
+    oneOne: false,
     agenda: "Open tasks this week.\nAnything blocked.\nCover for Thursday.",
     organiserId: "emp-016", date: "2026-10-27", time: "09:00",
     durationMin: 30, link: "https://meet.example.test/zarqan-standup",
@@ -122,7 +133,8 @@ const SEED: Meeting[] = [
       invitee("emp-019", "accepted"), invitee("emp-020", "accepted")],
     repeat: "weekly", remindMin: 15, cancelled: null, minutes: null,
     made: false, by: "emp-016", on: "2026-10-20T09:00" },
-  { id: idOf(2), title: "One-to-one: Arjun and Jose", oneOne: true,
+  { id: idOf(2), title: "One-to-one: Arjun and Jose",
+    titleKey: "meeting.oneOne", oneOne: true,
     agenda: "Goals for the quarter.\nTraining request.",
     organiserId: "emp-016", date: "2026-10-27", time: "14:00",
     durationMin: 30, link: "", invitees: [invitee("emp-017", "accepted")],

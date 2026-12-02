@@ -85,4 +85,6 @@ export const DEMO_LABELS_AR: Record<DemoLabelKey, string> = {
   "issue.settlementNotice": "التسوية النهائية تحتاج إلى بدل الإشعار",
   "issue.pensionConfirm": "المعاش: أكِّد الصندوق",
   "issue.payrollCheck": "فحص الرواتب",
+  "meeting.standup": "وقفة الفريق الأسبوعية",
+  "meeting.oneOne": "لقاء فردي: Arjun و Jose",
 };

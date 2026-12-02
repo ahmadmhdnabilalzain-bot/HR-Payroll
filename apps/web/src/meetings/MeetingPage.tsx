@@ -5,7 +5,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Attendees } from "./Attendees";
 import { icsOf } from "./ics";
-import { endTime, type Meeting } from "./model";
+import { endTime, meetingTitle, type Meeting } from "./model";
 import { MinutesPart } from "./Minutes";
 import { ReplyPanel } from "./Reply";
 import { hhmm, Part, Wrap } from "./pageParts";
@@ -62,7 +62,7 @@ export function MeetingPage(p: { id: string }) {
   const brief = m.invitees[0]?.personId ?? "";
   const other = o.me === m.organiserId ? brief : m.organiserId;
   return (
-    <Wrap title={m.title}>
+    <Wrap title={meetingTitle(m, o.lang)}>
       <p><a href={hrefOf("meetings")}>{say("page.back")}</a></p>
       {m.cancelled !== null && <p className={s.note}>{say("page.cancelledBy",
         { name: o.name(m.cancelled.by), date: o.day(m.cancelled.on) })}</p>}

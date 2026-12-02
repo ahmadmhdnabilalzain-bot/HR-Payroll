@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
-import { attendees, meetingsOn, type Meeting } from "./model";
+import { attendees, meetingsOn, meetingTitle, type Meeting }
+  from "./model";
 import { sayIn } from "./words";
 
 export interface FeedEntry { day: string; label: string; href: string }
@@ -16,5 +17,6 @@ export function feedEntries(items: readonly Meeting[], me: string,
   return days.flatMap((day) => meetingsOn(items, me, day)
     .filter((m) => attendees(m).includes(me)).map((m) => ({
     day, href: hrefOf("meetings", m.id),
-    label: `${say("today.feed", { title: m.title })}, ${m.time}` })));
+    label: `${say("today.feed", { title: meetingTitle(m, lang) })}, ` +
+      `${m.time}` })));
 }
