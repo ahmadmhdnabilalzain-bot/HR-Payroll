@@ -60,7 +60,8 @@ test("add an endpoint: the secret shows once, then only masked", async ({
     name: "Add endpoint", exact: true }).click();
   await expect(page.getByText(/This secret is shown once/)).toBeVisible();
   const secret = (await page.getByText(/^whsec_demo_/).textContent()) ?? "";
-  expect(secret).toMatch(/^whsec_demo_hook-n\d+$/);
+  // Random per endpoint: 32 CSPRNG bytes, hex encoded (sec-5, hookSign.ts).
+  expect(secret).toMatch(/^whsec_demo_[0-9a-f]{64}$/);
   await page.getByRole("checkbox", { name: "I have saved this secret" })
     .check();
   await page.getByRole("button", { name: "Done", exact: true }).click();

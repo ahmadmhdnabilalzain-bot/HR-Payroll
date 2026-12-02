@@ -1,4 +1,4 @@
-STATUS: NOT DONE: work in progress (group B being written)
+STATUS: NOT DONE: work in progress (group C being written)
 
 # Fix run 2 (m): three groups of failing browser tests
 
@@ -134,3 +134,47 @@ Decision: narrow the locator to the two accounting rows. No app change.
   --project=desktop --workers=1 --trace off`: exit 1, 1 failed
   (`toHaveCount(0)` expected 0, received 3, at the Setup check), 2 passed.
 - After the fix, desktop and phone: exit 0, 6 passed.
+
+## Group C: `e2e/c4-webhooks.spec.ts` (shard `setup`)
+
+### Cause (evidence first)
+
+The app is right; the test is out of date.
+
+- Commit `01f5428b` (sec-5, "Fix guessable secrets, tokens and unsafe links")
+  made the webhook signing secret random: `newWebhookSecret()` returns
+  `whsec_demo_` plus `randomHex(32)` (`src/setup/access/hookSign.ts:21-24`).
+  The old form, `demoSecretFor(endpointId)`, derived the secret from the
+  endpoint id (`whsec_demo_hook-n<digits>`). Its header comment said the secret
+  was "derived from the endpoint id" and "never shown". The sec-5 change is
+  stated in its commit message.
+- Failure: `expect(secret).toMatch(/^whsec_demo_hook-n\d+$/)`. Received
+  `whsec_demo_5cc492b9...` (64 hex characters).
+- The endpoint URL assertion (`hook-n\d+`, line 67) is not stale: the endpoint
+  id format is unchanged, and the test passes with it.
+- Unit tests: no unit test pins the old pattern. `tests/unit/sec5-secrets.test.ts:54-55`
+  already asserts `^whsec_demo_[0-9a-f]{64}$` for two calls. `webhook-secret.test.ts`
+  and `webhook-demo.test.ts` use `newWebhookSecret()` and `maskSecret()`, so they
+  do not depend on a fixed value.
+
+Decision: update the expectation to the new format. No app change.
+
+### What changed (test only: `apps/web/e2e/c4-webhooks.spec.ts`)
+
+- Lines 63-64 (test "add an endpoint: the secret shows once, then only masked").
+  - Old: `expect(secret).toMatch(/^whsec_demo_hook-n\d+$/);`
+  - New: `expect(secret).toMatch(/^whsec_demo_[0-9a-f]{64}$/);` (prefix, then
+    exactly 64 lowercase hex characters), with a comment naming the source.
+- The rest of the test already asserts the other two points. The "This secret is
+  shown once" text is visible on the add panel, and after Done and the Settings
+  tab only the masked `whsec_…<last four>` is visible, with the full secret
+  count 0.
+- No unit test file touched (none pins the old pattern).
+
+### Exit codes (group C)
+
+- Before the fix, desktop, run with the B7 spec in one command
+  (`npx playwright test e2e/b7-finance-switch.spec.ts e2e/c4-webhooks.spec.ts
+  --project=desktop --workers=1 --trace off`): exit 1. The C4 spec: 1 failed
+  (`toMatch` at the secret check), 5 passed.
+- After the fix, desktop and phone: exit 0, 12 passed.
