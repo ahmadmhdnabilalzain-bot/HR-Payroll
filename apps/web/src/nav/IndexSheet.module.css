@@ -13,7 +13,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-block-end: 2px solid var(--color-text);
+  border-block-end: 1px solid var(--color-divider-strong);
   background: var(--color-bg);
   color: var(--color-text);
   overflow-y: auto;
@@ -92,7 +92,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  border-block-end: 2px solid var(--color-text);
+  border-block-end: 1px solid var(--color-divider-strong);
   color: var(--color-text-muted);
 }
 
@@ -195,7 +195,7 @@
 .groupName {
   margin: 0;
   padding-block-end: var(--space-2);
-  border-block-end: 2px solid var(--color-text);
+  border-block-end: 1px solid var(--color-divider-strong);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 400;

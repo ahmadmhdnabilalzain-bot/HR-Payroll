@@ -22,7 +22,7 @@
 }
 
 .step[data-state="done"]:not(:last-child)::after {
-  border-block-start: 2px solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider-strong);
   inset-block-start: 10px;
 }
 
