@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
+import tp from "../../ui/templates/templates.module.css";
 import { examples, interpret } from "./interpret";
 import { useAskContext } from "./useAsk";
 import s from "./Ask.module.css";
@@ -45,16 +46,18 @@ export function AskBox(p: { autoFocus?: boolean;
         e.preventDefault();
         go(text);
       }}>
-        <input id="ask-report-input" className={s.input} type="text"
-          value={text} autoFocus={p.autoFocus === true}
-          autoComplete="off" enterKeyHint="go"
-          aria-label={t("swReports.askSay")}
-          aria-describedby="ask-report-note"
-          placeholder={t("swReports.askPlaceholder")}
-          onChange={(e) => {
-            setText(e.target.value);
-            setMiss(false);
-          }} />
+        <div className={[tp.field, s.fieldWrap].join(" ")}>
+          <input id="ask-report-input" type="text"
+            value={text} autoFocus={p.autoFocus === true}
+            autoComplete="off" enterKeyHint="go"
+            aria-label={t("swReports.askSay")}
+            aria-describedby="ask-report-note"
+            placeholder={t("swReports.askPlaceholder")}
+            onChange={(e) => {
+              setText(e.target.value);
+              setMiss(false);
+            }} />
+        </div>
         <button type="submit" className={[b.btn, b.secondary].join(" ")}>
           {t("swReports.askShow")}
         </button>

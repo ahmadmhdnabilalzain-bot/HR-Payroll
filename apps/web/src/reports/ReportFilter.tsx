@@ -1,3 +1,4 @@
+import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import s from "./ReportFilter.module.css";
 
@@ -17,9 +18,10 @@ export function ReportFilter<K extends string>(p: { label: string;
   shown: number; total: number }) {
   return (
     <div className={s.bar}>
-      <div className={s.segments} role="group" aria-label={p.label}>
+      <div className={[b.seg, s.segments].join(" ")} role="group"
+        aria-label={p.label}>
         {p.options.map((o) => (
-          <button key={o.id} type="button" className={s.segment}
+          <button key={o.id} type="button" className={b.segItem}
             aria-pressed={o.id === p.value}
             onClick={() => p.onChange(o.id)}>
             {o.label} <span className="tabular">{o.count}</span>
