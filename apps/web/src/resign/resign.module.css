@@ -9,7 +9,7 @@
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-7) var(--page-pad) var(--space-8);
 }
 
 .split {
@@ -28,12 +28,6 @@
 .block {
   display: grid;
   gap: var(--space-3);
-}
-
-.h2 {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
 }
 
 .muted {
@@ -86,13 +80,12 @@
   outline-offset: 2px;
 }
 
-/* The letter: paper on the page, then the same box as a text field. */
+/* The letter: an inset panel in the card, then the same box as a field. */
 .letter {
   margin: 0;
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font-family: inherit;
   font-size: var(--text-md);
@@ -105,8 +98,8 @@
   inline-size: 100%;
   min-block-size: 360px;
   padding: var(--space-5);
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
@@ -125,15 +118,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
-}
-
-.note {
-  margin: 0;
-  padding: var(--space-3);
-  border: var(--hw, 1px) solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-  font-size: var(--text-sm);
 }
 
 /* The chain as a stepper: one row per step, a line between them. */
@@ -175,17 +159,20 @@
 }
 
 .step[data-state="done"] .mark {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-surface);
+  border-color: var(--color-positive-line);
+  background: var(--color-positive-tint);
+  color: var(--color-positive);
 }
 
 .step[data-state="now"] .mark {
-  border-color: var(--color-text);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .step[data-state="stop"] .mark {
+  border-color: var(--color-critical-line);
   border-style: dashed;
+  color: var(--color-critical);
 }
 
 .stepBody {
@@ -207,32 +194,29 @@
   font-size: var(--text-sm);
 }
 
-.card {
+/* The request card's body: one column, the name over its lines. */
+.cardBody {
   display: grid;
   gap: var(--space-2);
   align-content: start;
   min-block-size: 44px;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.card:hover {
-  border-color: var(--color-divider-strong);
-  background: var(--color-surface-2);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 .cardName {
   font-size: var(--text-md);
   font-weight: 600;
+}
+
+/* The settlement total: the label on the left, the figure on the right. */
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .list {

@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { StatusPill } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { endOf, rowsOf, startBlock, statusText } from "./model";
 import s from "./resign.module.css";
 
@@ -19,9 +19,9 @@ export function ResignBadge(p: { id: string }) {
   if (e === null) return null;
   return (
     <a className={s.status} href={hrefOf("resign", e.id)}>
-      <StatusPill tone={e.word === "accepted" ? "done" : "warn"} pill>
+      <StatusChip tone={e.word === "accepted" ? "positive" : "attention"}>
         {e.word === "accepted" ? t("resign.statusAccepted")
-          : t("resign.statusSubmitted")}</StatusPill>
+          : t("resign.statusSubmitted")}</StatusChip>
       <span>{t("resign.lastDayOn", { day: formatDate(e.lastDay, lang) })}
       </span>
     </a>
@@ -51,20 +51,23 @@ export function ResignCard() {
     r.source === "employee");
   const open = startBlock(data, state, me) === null;
   return (
-    <section className={s.block} aria-labelledby="ask-g-resign">
-      <h2 id="ask-g-resign" className={s.h2}>{t("resign.groupTitle")}</h2>
+    <Card as="section" labelledBy="ask-g-resign" pad="md" container>
+      <SectionHeader level={2} id="ask-g-resign"
+        title={t("resign.groupTitle")} />
       <ul className={s.list}>
         <li>
-          <a className={s.card}
+          <Card variant="flat" pad="md"
             href={hrefOf("resign", open || own === undefined ? "new"
               : own.id)}>
-            <span className={s.cardName}>{t("resign.cardName")}</span>
-            <span className={s.muted}>{t("resign.cardText")}</span>
-            <span className={s.muted}>{own === undefined
-              ? t("resign.cardRoute") : statusText(data, own, t)}</span>
-          </a>
+            <span className={s.cardBody}>
+              <span className={s.cardName}>{t("resign.cardName")}</span>
+              <span className={s.muted}>{t("resign.cardText")}</span>
+              <span className={s.muted}>{own === undefined
+                ? t("resign.cardRoute") : statusText(data, own, t)}</span>
+            </span>
+          </Card>
         </li>
       </ul>
-    </section>
+    </Card>
   );
 }

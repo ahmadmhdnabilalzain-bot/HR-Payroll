@@ -9,6 +9,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Checklist } from "../people/moves/Checklist";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { ApprovalForm, KeyValues } from "../ui/templates";
 import { fillW, useLife } from "./life-words";
@@ -42,24 +43,26 @@ export function SettleTab(p: { row: Row }) {
   const e = settlementExplain(r, x, W, person?.name[lang] ?? r.name, day,
     person?.joinedOn ?? r.sentOn);
   return (
-    <div className={s.block} data-testid="resign-settlement">
-      <h2 className={s.h2}>{W.settleTitle}</h2>
-      <KeyValues items={[
-        { label: W.settleGratuity, value: <Money value={x.settle.gratuity}
-          /> },
-        { label: W.settleLeave, value: <Money value={x.settle.leavePay}
-          /> }]} />
-      <p className={s.row}>
-        <span>{W.settleTotal}</span>
-        <Explainable explanation={e}>
-          <Money value={x.settle.total} size="lg" />
-        </Explainable>
-      </p>
-      <p className={s.muted}>{fillW(W.settleDays,
-        { days: x.settle.unusedDays })}</p>
-      <p className={s.muted}>{fillW(W.settleGrade,
-        { reason: x.settle.reason })}</p>
-      <p className={s.muted}>{W.settleNote}</p>
+    <div data-testid="resign-settlement">
+      <Card container pad="md" className={s.block}>
+        <SectionHeader level={2} title={W.settleTitle} />
+        <KeyValues items={[
+          { label: W.settleGratuity, value: <Money value={x.settle.gratuity}
+            /> },
+          { label: W.settleLeave, value: <Money value={x.settle.leavePay}
+            /> }]} />
+        <p className={s.total}>
+          <span>{W.settleTotal}</span>
+          <Explainable explanation={e}>
+            <Money value={x.settle.total} size="lg" />
+          </Explainable>
+        </p>
+        <p className={s.muted}>{fillW(W.settleDays,
+          { days: x.settle.unusedDays })}</p>
+        <p className={s.muted}>{fillW(W.settleGrade,
+          { reason: x.settle.reason })}</p>
+        <p className={s.muted}>{W.settleNote}</p>
+      </Card>
     </div>
   );
 }
@@ -117,38 +120,42 @@ export function NoticeTab(p: { row: Row }) {
     return null;
   };
   return (
-    <div className={s.block} data-testid="resign-notice">
-      <h2 className={s.h2}>{W.changeTitle}</h2>
-      <KeyValues items={[
-        { label: W.changeFrom, value: day(r.noticeFrom) },
-        { label: W.changeLast, value: day(r.lastDay) }]} />
-      {c === null ? <p className={s.muted}>{W.changeNone}</p> : (
-        <p className={s.note} data-testid="resign-change-line">
-          {fillW(W.changeSummary, { kind: kindWord(c.kind),
-            from: day(c.noticeFrom), to: day(c.lastDay),
-            days: r.noticeDays, who: nm(c.agreedBy) })}</p>)}
-      {may && (
-        <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setKind("shorter")}>{W.changeShorter}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setKind("start")}>{W.changeStart}</button>
-          {c !== null && (
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => {
-                dispatch({ type: "resign-change-undo", target: r.id });
-                toast.show(W.changeUndone);
-              }}>{W.changeUndo}</button>)}
-        </div>)}
-      {kind !== null && (
-        <ApprovalForm open key={kind}
-          title={kind === "shorter" ? W.changeShorter : W.changeStart}
-          maker={nm(me)} checker={nm(r.employeeId)}
-          route={fillW(W.changeRoute, { maker: nm(me),
-            who: nm(people[0] ?? me) })}
-          submitLabel={W.changeSubmit} fields={fields(kind)}
-          onSubmit={(v) => submit(kind, v)}
-          onClose={() => setKind(null)} />)}
+    <div data-testid="resign-notice">
+      <Card container pad="md" className={s.block}>
+        <SectionHeader level={2} title={W.changeTitle} />
+        <KeyValues items={[
+          { label: W.changeFrom, value: day(r.noticeFrom) },
+          { label: W.changeLast, value: day(r.lastDay) }]} />
+        {c === null ? <p className={s.muted}>{W.changeNone}</p> : (
+          <Card informational variant="flat" pad="sm">
+            <p data-testid="resign-change-line">
+              {fillW(W.changeSummary, { kind: kindWord(c.kind),
+                from: day(c.noticeFrom), to: day(c.lastDay),
+                days: r.noticeDays, who: nm(c.agreedBy) })}</p>
+          </Card>)}
+        {may && (
+          <div className={s.row}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setKind("shorter")}>{W.changeShorter}</button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => setKind("start")}>{W.changeStart}</button>
+            {c !== null && (
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => {
+                  dispatch({ type: "resign-change-undo", target: r.id });
+                  toast.show(W.changeUndone);
+                }}>{W.changeUndo}</button>)}
+          </div>)}
+        {kind !== null && (
+          <ApprovalForm open key={kind}
+            title={kind === "shorter" ? W.changeShorter : W.changeStart}
+            maker={nm(me)} checker={nm(r.employeeId)}
+            route={fillW(W.changeRoute, { maker: nm(me),
+              who: nm(people[0] ?? me) })}
+            submitLabel={W.changeSubmit} fields={fields(kind)}
+            onSubmit={(v) => submit(kind, v)}
+            onClose={() => setKind(null)} />)}
+      </Card>
     </div>
   );
 }
