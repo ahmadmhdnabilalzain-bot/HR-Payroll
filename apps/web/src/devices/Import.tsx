@@ -97,7 +97,9 @@ export function ImportPunches() {
           {chosen !== null && (
             <div className={s.field}>
               <span className={s.label}>{t("devices.sample")}</span>
-              <pre className={s.sample}>{chosen.sample.join("\n")}</pre>
+              <Card pad="sm" informational>
+                <pre className={s.sample}>{chosen.sample.join("\n")}</pre>
+              </Card>
             </div>)}
           <label className={s.field}>
             <span className={s.label}>{t("devices.lines")}</span>
