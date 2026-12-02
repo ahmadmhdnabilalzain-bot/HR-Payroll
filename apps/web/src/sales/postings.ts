@@ -46,11 +46,12 @@ export function salesPostings(s: DemoState, mode: Mode): BooksPosting[] {
 }
 
 /** Seeded invoices a step made in the demo touches: a receipt against
- * one, or a void of one. Their issue posts with that step, not in the
- * opening, so each journal posts once. */
+ * one, or a signed-off void of one. Their issue posts with that step, not
+ * in the opening, so each journal posts once. A credit note still waiting
+ * for sign-off posts nothing, so it does not touch the invoice. */
 const touchedOf = (p: SalesState): Set<string> => new Set([
   ...p.receipts.flatMap((r) => r.allocs.map((x) => x.invoiceId)),
-  ...Object.keys(p.voids)]);
+  ...Object.keys(p.voids).filter((id) => p.voids[id]!.state === "done")]);
 
 export function postingsOf(p: SalesState, mode: Mode): BooksPosting[] {
   const w = world(p);
@@ -64,10 +65,10 @@ export function postingsOf(p: SalesState, mode: Mode): BooksPosting[] {
     out.push({ id: `auto:sales:inv:${i.id}`, date: i.date,
       by: i.signedBy ?? i.by, detail: `${name(i.customerId)} ${i.number}`,
       lines, source: "sales", ruleId: "sales-invoice" });
-    if (i.void === null || i.void.creditNo === "" ||
-      p.voids[i.id] === undefined) continue;
+    if (i.void === null || i.void.creditNo === "") continue;
     out.push({ id: `auto:sales:cn:${i.id}`, date: i.void.date,
-      by: i.void.by, detail: `${name(i.customerId)} ${i.void.creditNo}, ` +
+      by: i.void.decidedBy ?? i.void.by,
+      detail: `${name(i.customerId)} ${i.void.creditNo}, ` +
         `credits ${i.number}`, lines: swapped(lines), source: "sales",
       ruleId: "sales-credit-note" });
   }
@@ -77,6 +78,11 @@ export function postingsOf(p: SalesState, mode: Mode): BooksPosting[] {
     out.push({ id: `auto:sales:rcpt:${r.id}`, date: r.date, by: r.by,
       detail: `${r.ref}, ${r.reference}`, lines: [dr(cashAccount(mode), n),
         cr(RECEIVABLES, n)], source: "sales", ruleId: "sales-receipt" });
+    if (r.reversal === null) continue;
+    out.push({ id: `auto:sales:rcptrev:${r.id}`, date: r.reversal.date,
+      by: r.reversal.by, detail: `${r.ref}, reversed`,
+      lines: [dr(RECEIVABLES, n), cr(cashAccount(mode), n)], source: "sales",
+      ruleId: "sales-receipt-reversal" });
   }
   return out;
 }
@@ -104,7 +110,8 @@ export function salesOpening(p: SalesState, mode: Mode): OpeningPosting[] {
       lines, part: "sales", ruleId: "sales-invoice" });
     const v = SEED_VOIDS[i.id];
     if (v === undefined || v.creditNo === "") continue;
-    out.push({ id: `open:sales:cn:${i.id}`, date: v.date, by: v.by,
+    out.push({ id: `open:sales:cn:${i.id}`, date: v.date,
+      by: v.decidedBy ?? v.by,
       detail: `${name(i.customerId)} ${v.creditNo}, credits ${i.number}`,
       lines: swapped(lines), part: "sales", ruleId: "sales-credit-note" });
   }

@@ -20,6 +20,7 @@ import { hrefOf } from "../demo/route";
 import { type DirMapping, mappingOf } from "./model";
 import { useDir } from "./useDir";
 import { FeatureRow } from "../feature-switch/FeatureRow";
+import { featureSectionOn } from "../feature-switch/mirror";
 import fs from "../feature-switch/switch.module.css";
 import type { DirWhy } from "./rules";
 import { WHY_KEY } from "./why";
@@ -174,14 +175,16 @@ export function SetupPage() {
             disabled={!edit} onClick={() => run({ kind: "mapping",
               attrs: map.attrs, groupSeats: map.groupSeats,
               winners: map.winners })}>{tk("directorySync.save")}</button>
-          {/* The run and log pages are walls while the switch is off, so
-              their links show only when the switch is on. */}
-          {setting.on && <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("directory-sync", "run")}>
-            {tk("directorySync.toRun")}</a>}
-          {setting.on && <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("directory-sync", "log")}>
-            {tk("directorySync.toLog")}</a>}
+          {/* Each link shows only where its page opens: the same gate
+            the view uses (views), so a link never leads to "not on". */}
+          {featureSectionOn("directory-sync", ["run"]) && (
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("directory-sync", "run")}>
+              {tk("directorySync.toRun")}</a>)}
+          {featureSectionOn("directory-sync", ["log"]) && (
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("directory-sync", "log")}>
+              {tk("directorySync.toLog")}</a>)}
         </div>
       </Card>
       {why !== null && (

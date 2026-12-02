@@ -141,6 +141,10 @@ function decide(p: SalesState, a: Extract<SalesAction,
       state: "draft", submittedBy: null,
       returnReason: clean(a.reason, 300) })) };
   }
+  // Issuing posts the journal, so the VAT must be worked out and the
+  // day open; if either fails nothing is issued and nothing posts.
+  const w = world(p);
+  if (whyNotDoc(w, i.customerId, i.date, i.lines) !== null) return p;
   if (whyNotDated(log, i.date) !== null) return p;
   const number = docNo("INV", SEED_INV_NUMBERS + p.next.invNo);
   return { ...p, invoices: swap(p.invoices, a.id, (x) => ({ ...x,
