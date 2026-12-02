@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: contract, time-client and api suites still running
+STATUS: INCOMPLETE: time-client and api suites still running
 
 # Run 7 verification (runner pk)
 
@@ -10,4 +10,10 @@ Command per suite: `pnpm vitest run` in the package directory.
 - Exit code: 0
 - Test files: 126 passed, 0 failed
 - Tests: 1824 passed, 0 failed, 0 skipped
+- Failing tests: none
+
+## packages/contract
+- Exit code: 0
+- Test files: 36 passed, 0 failed
+- Tests: 321 passed, 0 failed, 0 skipped
 - Failing tests: none
