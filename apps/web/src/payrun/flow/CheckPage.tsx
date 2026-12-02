@@ -55,7 +55,8 @@ export function CheckPage() {
         <Card variant="flat" className={f.card}>
           <ChainList label={say("chain.label")} rows={runRows(api)} />
         </Card>
-        <Card as="section" labelledBy="check-figures" container className={f.panel}>
+        <Card as="section" labelledBy="check-figures" container
+          className={f.panel}>
           <SectionHeader id="check-figures"
             title={say("check.figures")} />
           <div className={f.figures}>

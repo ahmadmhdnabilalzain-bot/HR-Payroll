@@ -32,3 +32,7 @@ dashboards-d3, taxreturns, otherpay-rules, runkey, paycorr-words,
 crm-boundary, module-boundary, mock-rules, contract-map,
 mock-pay-corrections, mock-pay, mock-mirror, http-client, mock-client):
 all pass (16 + 22 files, 189 + 319 tests).
+
+Note: the payrun commit first went up with `pnpm lines` at exit 1 (one line
+of 81 characters in flow/CheckPage.tsx). A follow-up commit wraps that line;
+`pnpm lines` now exits 0.
