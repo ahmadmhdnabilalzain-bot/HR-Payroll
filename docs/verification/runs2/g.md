@@ -1,7 +1,15 @@
-STATUS: INCOMPLETE: shards in progress
+STATUS: INCOMPLETE: shards einvoice, crm, helpdesk not yet run
 
 Runner g: browser test run.
-Tested commit: fbbe732eff689f6d58cabb01aed4a968ff1742be (claude/integration-final, detached)
-Shards: payables, einvoice, crm, helpdesk (run one after another, each once, from apps/web).
+Commit tested: fbbe732eff689f6d58cabb01aed4a968ff1742be (claude/integration-final, detached HEAD; this commit existed, no fallback needed).
+Setup: `pnpm install --frozen-lockfile` succeeded.
+Run method: `node scripts/e2e-shard.mjs <name> > /tmp/<name>.log 2>&1` in apps/web, foreground, one run per shard.
+Time limit note: the foreground tool caps a command at 600000 ms (10 min). Shards with listed minutes above 10 (payables lists 20) cannot be given the full minutes+15 limit in a foreground call; they are run with the 10-minute cap and the result is reported as is.
 
-Shard results will be added below after each shard completes.
+## payables
+- exit code: 0
+- counts: passed 22, failed 0, skipped 10, did not run 0 (script: "passed" with exit 0)
+- duration: 179 s (script), 3.0 min in Playwright
+- failed tests: none
+- skipped: all 10 are phone-project tests that the specs skip by design with test.skip(info.project.name === "phone") ("role menu is an avatar", "role menu: laptop only"); they are not WebKit and not environment failures.
+- log: /tmp/payables.log (not committed)
