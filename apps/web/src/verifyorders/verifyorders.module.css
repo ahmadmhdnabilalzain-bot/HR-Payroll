@@ -1,0 +1,87 @@
+/*
+ * Background-check order screens (Visual v2). The list rows use the
+ * stretched-link pattern: the title is the one link and its ::after
+ * covers the whole row, so the row is a target and nothing else is.
+ * Colour, type and space come from the tokens only.
+ */
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row:first-child {
+  border-block-start: 0;
+}
+
+.rowLink {
+  min-block-size: 44px;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowLink:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+@media (hover: hover) {
+  .rowLink:hover {
+    text-decoration: underline;
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
