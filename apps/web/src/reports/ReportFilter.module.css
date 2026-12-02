@@ -7,37 +7,9 @@
   padding-block-start: var(--space-2);
 }
 
+/* The segments sit in the kit's segmented control (b.seg, b.segItem). */
 .segments {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-}
-
-.segment {
-  min-block-size: 44px;
-  padding-inline: var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.segment[aria-pressed="true"] {
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 600;
-  border-color: var(--color-border);
-}
-
-.segment:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  --ctl-h: 50px;
 }
 
 .state {
