@@ -44,9 +44,41 @@ function declineTypesInSource(): string[] {
   return [...found].sort();
 }
 
+/**
+ * The two stores that name a decline by an `op` or an event `kind`
+ * rather than a `type`: the files store and the intel log. Read from
+ * those files only, so a `kind:` elsewhere (an audit line, a notice) is
+ * never taken for a decline. Each name is `<action type>:<op or kind>`.
+ */
+const STORE_DECLINES: readonly { file: string; type: string }[] = [
+  { file: "demo/files-state.ts", type: "files" },
+  { file: "demo/intel-ops-state.ts", type: "ops-log" },
+];
+
+function storeDeclineTypes(): string[] {
+  const found = new Set<string>();
+  const re = /(?:op|kind): "([a-z][a-z0-9-]*)"/g;
+  for (const { file, type } of STORE_DECLINES) {
+    const text = readFileSync(join(SRC, file), "utf8");
+    for (const m of text.matchAll(re)) {
+      const name = m[1] ?? "";
+      if (/decline/.test(name)) found.add(`${type}:${name}`);
+    }
+  }
+  return [...found].sort();
+}
+
 describe("decline rule: every decline needs a valid reason", () => {
+  it("the files store and the intel log declare the declines we walk", () => {
+    expect(storeDeclineTypes()).toEqual([
+      "files:ask-decline", "ops-log:bf-decline", "ops-log:cr-decline",
+      "ops-log:ct-decline",
+    ]);
+  });
+
   it("every decline action type in the source has a probe", () => {
-    const declared = declineTypesInSource();
+    const declared = [...declineTypesInSource(), ...storeDeclineTypes()]
+      .sort();
     const probed = Object.keys(DECLINE_PROBES).sort();
     const missing = declared.filter((t) => !probed.includes(t));
     const stale = probed.filter((t) => !declared.includes(t));
