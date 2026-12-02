@@ -1,5 +1,8 @@
-/* The accountant workspace: the few pieces the templates leave to us. */
-
+/*
+ * The accountant workspace (Visual v2): the page grid, the tabs, the
+ * shared-item rows, the comment thread and the forms in its sheets.
+ * Surfaces are kit Cards; colours, type and space come from tokens.
+ */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7,21 +10,33 @@
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: var(--space-5) var(--page-pad) var(--space-8);
-}
-
-.card {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   min-inline-size: 0;
 }
 
-.h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+@media (min-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
 }
 
 .note {
@@ -33,39 +48,70 @@
 
 .alert {
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-critical);
   font-size: var(--text-sm);
   font-weight: 600;
-}
-
-.acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
 }
 
 .tap {
   min-block-size: 44px;
 }
 
+/* The tabs: a track with the chosen tab lifted on its surface. */
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  max-inline-size: 100%;
+}
+
+.tab {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--color-text);
+  }
+}
+
 .list {
-  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
+  min-inline-size: 0;
 }
 
 .item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-4);
   align-items: center;
+  min-block-size: 44px;
   padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
 }
 
-.item + .item {
-  border-block-start: 1px solid var(--color-divider);
+.list > li:first-child {
+  border-block-start: 0;
 }
 
 .itemMain {
@@ -78,20 +124,21 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  color: var(--color-text);
-  font-weight: 600;
-  text-decoration: none;
-  background: none;
-  border: 0;
   padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
   font: inherit;
   font-weight: 600;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
 }
 
 .count {
@@ -102,14 +149,18 @@
 
 .field {
   display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
 }
 
-.field span,
+.field span {
+  color: var(--color-text);
+}
+
 .field small {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-2xs);
 }
 
 .input,
@@ -117,25 +168,26 @@
 .select {
   inline-size: 100%;
   min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
 }
 
 .area {
-  min-block-size: 88px;
-  resize: vertical;
+  min-block-size: 96px;
 }
 
 .form {
   display: grid;
   gap: var(--space-4);
+  min-inline-size: 0;
 }
 
+/* The comment thread: oldest first, each with who and when. */
 .thread {
   display: grid;
   gap: var(--space-3);
@@ -148,11 +200,13 @@
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  border-inline-start: 2px solid var(--color-divider-strong);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
 }
 
 .comment[data-side="finance"] {
-  border-inline-start-color: var(--color-text);
+  background: var(--color-accent-tint);
 }
 
 .who {
@@ -166,12 +220,23 @@
   overflow-wrap: anywhere;
 }
 
-.choices {
+/* Facts of an item or a period: label and value, in a grid. */
+.facts {
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
   margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 720px) {

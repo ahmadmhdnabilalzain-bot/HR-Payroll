@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { ItemBody, useItemLabel } from "./ItemBody";
@@ -27,7 +28,7 @@ export function Room() {
     return (
       <div className={s.page}>
         <PageHead title={say("r.title")} back={back} />
-        <div className={s.card}>
+        <Card pad="md" container>
           <p role="status"><strong>{w.status === "none" ? say("r.none")
             : w.status === "upcoming" ? say("r.upcoming")
               : say("r.ended")}</strong></p>
@@ -35,7 +36,7 @@ export function Room() {
           {w.manage && (
             <a className={`${b.btn} ${b.primary} ${s.tap}`}
               href={hrefOf("accountant")}>{say("r.openSetup")}</a>)}
-        </div>
+        </Card>
       </div>
     );
   }
@@ -51,7 +52,7 @@ export function Room() {
       <PageHead title={say("r.title")} back={back} lede={say("r.lede", {
         name: g.name, firm: g.firm, date: w.date(g.toIso) })} />
       {cur === undefined ? (
-        <div className={s.card}>
+        <Card pad="md" container>
           <p className={s.note}>{list.length === 0 ? say("r.nothing")
             : say("r.choose")}</p>
           <ul className={s.list} aria-label={say("tab.shared")}>
@@ -67,7 +68,7 @@ export function Room() {
                   state.acctComments, state.acctResolved, x.id) })}</span>
               </li>))}
           </ul>
-        </div>
+        </Card>
       ) : (
         <>
           <button type="button" className={`${b.btn} ${b.secondary} ${

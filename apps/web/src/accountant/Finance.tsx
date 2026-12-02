@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { Status, type Tone } from "../setup/access/ui";
+import { Card, SectionHeader, StatTile, StatusChip, type KitTone }
+  from "../ui/kit";
 import b from "../ui/button.module.css";
-import { Guide, KeyValues, RecordTabs } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { Facts } from "./Facts";
 import { useItemLabel } from "./ItemBody";
 import { openCount, type Status as Win } from "./model";
 import { ShareSheet } from "./ShareSheet";
+import { Tabs } from "./Tabs";
 import { TimeSheet } from "./TimeSheet";
 import { useWork } from "./useWork";
 import s from "./accountant.module.css";
 
-const TONE: Record<Win, Tone> = { none: "none", upcoming: "warn",
-  active: "ok", ended: "warn", revoked: "warn" };
+const TONE: Record<Win, KitTone> = { none: "neutral", upcoming: "attention",
+  active: "positive", ended: "attention", revoked: "attention" };
 
 /** `#/accountant`: the finance officer's page for the workspace. */
 export function Finance() {
@@ -60,61 +63,67 @@ export function Finance() {
     </>
   );
   return (
-    <>
-      <RecordTabs title={say("title")}
+    <div className={s.page}>
+      <PageHead title={say("title")}
         lede={`${say("lede")} ${w.manage ? "" : say("ledeRead")}`.trim()}
-        stats={[{ label: say("status"), value: (
-          <Status tone={TONE[w.status]}>{word}</Status>) },
-        { label: say("ends"), value: g === null ? say("notSet")
-          : w.date(g.toIso) },
-        { label: say("sharedCount"), value: shares.filter((x) =>
-          x.withdrawn === null).length },
-        { label: say("openCount"), value: open }]}
-        actions={actions}
-        tabs={[{ id: "shared", label: say("tab.shared"), render: () =>
-          shares.length === 0 ? (
-            <Guide title={say("sh.empty")} why={say("sh.emptyWhy")}
-              steps={[say("sh.emptyS1"), say("sh.emptyS2"),
-                say("sh.emptyS3")]} />) : (
-              <ul className={s.list} aria-label={say("tab.shared")}>
-                {shares.map((x) => (
-                  <li key={x.id} className={s.item}>
-                    <span className={s.itemMain}>
-                      <a className={s.link} href={hrefOf("accountant",
-                        "item", x.id)}>{label(x)}</a>
-                      <span className={s.note}>{say(`k.${x.kind}`)}.{" "}
-                        {say("sh.by", { name: w.who(x.stamp.by),
-                          date: w.day(x.stamp.on) })}{x.note === "" ? ""
-                          : `. ${x.note}`}</span>
-                    </span>
-                    <span className={s.acts}>
-                      <span className={s.count}>{x.withdrawn !== null
-                        ? say("sh.withdrawn") : say("c.count", { n:
-                          openCount(state.acctComments, state.acctResolved,
-                            x.id) })}</span>
-                      {x.withdrawn === null && (
-                        <button type="button" className={btn("quiet")}
-                          disabled={!w.manage} onClick={() => dispatch({
-                            type: "acct-withdraw", id: x.id,
-                            stamp: w.stamp() })}>{say("sh.takeBack")}
-                        </button>)}
-                    </span>
-                  </li>))}
-              </ul>) },
+        actions={actions} />
+      <div className={s.stats}>
+        <StatTile flat label={say("status")} value={
+          <StatusChip tone={TONE[w.status]}>{word}</StatusChip>} />
+        <StatTile flat label={say("ends")} value={g === null
+          ? say("notSet") : w.date(g.toIso)} />
+        <StatTile flat label={say("sharedCount")} value={shares.filter((x) =>
+          x.withdrawn === null).length} />
+        <StatTile flat label={say("openCount")} value={open} />
+      </div>
+      <Tabs tabs={[{ id: "shared", label: say("tab.shared"), render: () =>
+          <Card pad="md" container>
+            {shares.length === 0 ? (
+              <Guide title={say("sh.empty")} why={say("sh.emptyWhy")}
+                steps={[say("sh.emptyS1"), say("sh.emptyS2"),
+                  say("sh.emptyS3")]} />) : (
+                <ul className={s.list} aria-label={say("tab.shared")}>
+                  {shares.map((x) => (
+                    <li key={x.id} className={s.item}>
+                      <span className={s.itemMain}>
+                        <a className={s.link} href={hrefOf("accountant",
+                          "item", x.id)}>{label(x)}</a>
+                        <span className={s.note}>{say(`k.${x.kind}`)}.{" "}
+                          {say("sh.by", { name: w.who(x.stamp.by),
+                            date: w.day(x.stamp.on) })}{x.note === "" ? ""
+                            : `. ${x.note}`}</span>
+                      </span>
+                      <span className={s.acts}>
+                        <span className={s.count}>{x.withdrawn !== null
+                          ? say("sh.withdrawn") : say("c.count", { n:
+                            openCount(state.acctComments, state.acctResolved,
+                              x.id) })}</span>
+                        {x.withdrawn === null && (
+                          <button type="button" className={btn("quiet")}
+                            disabled={!w.manage} onClick={() => dispatch({
+                              type: "acct-withdraw", id: x.id,
+                              stamp: w.stamp() })}>{say("sh.takeBack")}
+                          </button>)}
+                      </span>
+                    </li>))}
+                </ul>)}
+          </Card> },
         { id: "time", label: say("tab.time"), render: () => g === null
           ? (
-            <Guide title={say("tb.empty")} why={say("tb.emptyWhy")}
-              steps={[say("tb.emptyS1"), say("tb.emptyS2"),
-                say("tb.emptyS3")]} />) : (
-            <div className={s.card}>
-              <KeyValues items={[{ label: say("tb.person"),
+            <Card pad="md" container>
+              <Guide title={say("tb.empty")} why={say("tb.emptyWhy")}
+                steps={[say("tb.emptyS1"), say("tb.emptyS2"),
+                  say("tb.emptyS3")]} />
+            </Card>) : (
+            <Card pad="md" container>
+              <Facts items={[{ label: say("tb.person"),
                 value: `${g.name}, ${g.firm}` },
               { label: say("f.email"), value: g.email },
               { label: say("tb.window"), value: say("tb.windowText",
                 { from: w.date(g.fromIso), to: w.date(g.toIso) }) },
               { label: say("tb.givenBy"), value: `${w.who(g.stamp.by)}, ${
                 w.roleWord(g.stamp.role)}, ${w.day(g.stamp.on)}` }]} />
-              <h2 className={s.h2}>{say("tb.changes")}</h2>
+              <SectionHeader level={2} title={say("tb.changes")} />
               <ul className={s.list}>
                 {state.acctChanges.map((c) => (
                   <li key={c.id} className={s.item}>
@@ -124,30 +133,32 @@ export function Finance() {
                     on: w.day(c.stamp.on) })}
                   </li>))}
               </ul>
-            </div>) },
+            </Card>) },
         { id: "log", label: say("tab.log"), render: () => (
-          state.acctViews.length === 0
-            ? (
-              <Guide title={say("lg.empty")} why={say("lg.emptyWhy")}
-                steps={[say("lg.emptyS1"), say("lg.emptyS2"),
-                  say("lg.emptyS3")]} />) : (
-              <ul className={s.list} aria-label={say("tab.log")}>
-                {[...state.acctViews].reverse().map((x) => (
-                  <li key={x.id} className={s.item}>
-                    <span className={s.itemMain}>
-                      <span>{label(state.acctShares.find((h) =>
-                        h.id === x.shareId) ?? { kind: "report",
-                        ref: "" })}</span>
-                      <span className={s.note}>{say("lg.by",
-                        { by: w.who(x.by) })}</span>
-                    </span>
-                    <span className={s.count}>{say("lg.line",
-                      { n: x.n, on: w.day(x.on) })}</span>
-                  </li>))}
-              </ul>)) }]} />
+          <Card pad="md" container>
+            {state.acctViews.length === 0
+              ? (
+                <Guide title={say("lg.empty")} why={say("lg.emptyWhy")}
+                  steps={[say("lg.emptyS1"), say("lg.emptyS2"),
+                    say("lg.emptyS3")]} />) : (
+                <ul className={s.list} aria-label={say("tab.log")}>
+                  {[...state.acctViews].reverse().map((x) => (
+                    <li key={x.id} className={s.item}>
+                      <span className={s.itemMain}>
+                        <span>{label(state.acctShares.find((h) =>
+                          h.id === x.shareId) ?? { kind: "report",
+                          ref: "" })}</span>
+                        <span className={s.note}>{say("lg.by",
+                          { by: w.who(x.by) })}</span>
+                      </span>
+                      <span className={s.count}>{say("lg.line",
+                        { n: x.n, on: w.day(x.on) })}</span>
+                    </li>))}
+                </ul>)}
+          </Card>) }]} />
       {(sheet === "give" || sheet === "extend") && (
         <TimeSheet mode={sheet} onClose={() => setSheet(null)} />)}
       {sheet === "share" && <ShareSheet onClose={() => setSheet(null)} />}
-    </>
+    </div>
   );
 }

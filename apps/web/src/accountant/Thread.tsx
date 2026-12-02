@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useDemo } from "../demo/state";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { commentWhy, isResolved, threadOf, type Side } from "./model";
@@ -36,11 +37,11 @@ export function Thread(p: { shareId: string; side: Side }) {
     setError(null);
   };
   return (
-    <section className={s.card} aria-label={say("c.title")}>
+    <Card container as="section" pad="md" ariaLabel={say("c.title")}>
       <div className={s.acts}>
-        <h2 className={s.h2}>{say("c.title")}</h2>
-        <span className={s.count}>{resolved ? say("c.resolved")
-          : say("c.open")}</span>
+        <SectionHeader level={2} title={say("c.title")} count={
+          <StatusChip tone={resolved ? "positive" : "attention"}>
+            {resolved ? say("c.resolved") : say("c.open")}</StatusChip>} />
         {p.side === "finance" && w.manage && all.length > 0 && (
           <button type="button" className={`${b.btn} ${b.secondary} ${
             s.tap}`} onClick={() => {
@@ -79,6 +80,6 @@ export function Thread(p: { shareId: string; side: Side }) {
           </div>
         </form>
       )}
-    </section>
+    </Card>
   );
 }
