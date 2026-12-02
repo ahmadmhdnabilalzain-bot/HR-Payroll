@@ -15,7 +15,9 @@ export interface PickerOption {
 export function Picker(p: { label: string; value: string;
   options: PickerOption[]; onChange(v: string): void;
   /** Shown but fixed (a budgeted position's grade). */
-  disabled?: boolean }) {
+  disabled?: boolean;
+  /** The id of the line that says what is missing, if any. */
+  describedBy?: string | undefined }) {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -45,6 +47,7 @@ export function Picker(p: { label: string; value: string;
         aria-haspopup="listbox" aria-expanded={open}
         aria-label={`${p.label}: ${current?.label ?? ""}`}
         disabled={p.disabled === true}
+        aria-describedby={p.describedBy}
         onClick={() => setOpen(!open)}>
         <span className={s.value}>{current?.label}</span>
         <Icon name="chevronDown" size={16} />

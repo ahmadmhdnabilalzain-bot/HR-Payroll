@@ -178,6 +178,17 @@ export const swHiring = {
   rfDraftSaved: "Draft saved. Only you can see it.",
   rfSaveDraft: "Save draft",
   rfSendSign: "Send for sign-off",
+  rfPickRole: "Choose a role",
+  rfPickGrade: "Choose a grade",
+  rfPickReason: "Choose a reason",
+  rfMissingRole: "Choose a role before sending.",
+  rfMissingGrade: "Choose a grade before sending.",
+  rfMissingReason: "Choose a reason before sending.",
+  rfNeedCost: "Choose a role and a grade to see the cost",
+  rfConfirmTitle: "Send this request?",
+  rfConfirmLede: "Check the details. The request goes on once it is sent.",
+  rfConfirmSend: "Send request",
+  rfConfirmBack: "Back",
   rfVerdictOver:
     "Over budget by {gap}. Lower the headcount, or ask the General manager " +
     "to change the budget.",

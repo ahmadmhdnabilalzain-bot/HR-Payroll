@@ -17,6 +17,22 @@ async function go(page: Page, hash: string): Promise<void> {
   await page.evaluate((h) => { location.hash = h; }, hash);
 }
 
+/** Chooses the Role, Grade and Reason, which the form needs to send.
+ * Pass null when a template has already chosen the role. The grade is
+ * the first one the role allows. */
+async function chooseRequired(page: Page,
+  role: string | null = "Archive clerk"): Promise<void> {
+  if (role !== null) {
+    await page.getByRole("button", { name: /^Role: / }).click();
+    await page.getByRole("option", { name: role, exact: true }).click();
+  }
+  await page.getByRole("button", { name: /^Grade: / }).click();
+  await page.getByRole("option").nth(1).click();
+  await page.getByRole("button", { name: /^Reason: / }).click();
+  await page.getByRole("option", { name: "A new role", exact: true })
+    .click();
+}
+
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 test("a manager raises a hire with a package; the post draft has the " +
@@ -29,6 +45,8 @@ test("a manager raises a hire with a package; the post draft has the " +
   await expect(h1(page)).toHaveText("Request a hire");
   await expect(page.getByRole("heading", { name: "Package and requirements" }))
     .toBeVisible();
+  await expect(page.getByRole("button", { name: "Send for sign-off" }))
+    .toHaveAttribute("aria-disabled", "true");
 
   // The library: a starter template fills the text, the criteria, the years.
   await page.getByRole("button", { name: /^Start from a template/ }).click();
@@ -36,6 +54,12 @@ test("a manager raises a hire with a package; the post draft has the " +
   await expect(page.getByRole("textbox", { name: "Job description" }))
     .toHaveValue(/Drive the company's vehicles/);
   await expect(page.getByLabel("Years of experience")).toHaveValue("3");
+
+  // The form needs its Role, Grade and Reason before it can be sent; the
+  // template already chose the role and its 3 years.
+  await expect(page.getByRole("button", { name: /^Role: Archive clerk/ }))
+    .toBeVisible();
+  await chooseRequired(page, null);
 
   // The allowance breakdown, the nationality (a pick with "Does not
   // matter" first), and a bad amount is refused in words.
@@ -50,6 +74,7 @@ test("a manager raises a hire with a package; the post draft has the " +
     .toHaveText("Does not matter");
   await page.getByRole("option", { name: "United Arab Emirates" }).click();
   await page.getByRole("button", { name: "Send for sign-off" }).click();
+  await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("With HR").first()).toBeVisible();
 
   // The request carries the package, the years and the nationality.
@@ -116,7 +141,9 @@ test("the General Manager sets the chain and the post line; HR edits a "
   // A new request waits for Finance; the General manager cannot sign yet.
   await asRole(page, "Team manager");
   await go(page, "#/people/hiring/requests/new");
+  await chooseRequired(page);
   await page.getByRole("button", { name: "Send for sign-off" }).click();
+  await page.getByRole("button", { name: "Send request" }).click();
   await asRole(page, "HR manager");
   await go(page, "#/people/hiring/requests/hreq-new-1");
   await page.getByRole("button", { name: "Send for sign-off" }).click();
@@ -157,7 +184,9 @@ test("the one-step chain: HR alone signs a request off", async (
   await go(page, "#/people/hiring/requests/new");
   await expect(page.getByText(/HR reviews it and signs it off alone/)
     .first()).toBeVisible();
+  await chooseRequired(page);
   await page.getByRole("button", { name: "Send for sign-off" }).click();
+  await page.getByRole("button", { name: "Send request" }).click();
   await asRole(page, "HR manager");
   await go(page, "#/people/hiring/requests/hreq-new-1");
   await expect(page.getByText(/signs it off\./).first()).toBeVisible();

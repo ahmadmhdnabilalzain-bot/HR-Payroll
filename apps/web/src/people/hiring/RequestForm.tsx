@@ -2,7 +2,12 @@ import type { Fils } from "@payroll/engine";
 import { useState } from "react";
 import { Explainable } from "../../components/explain";
 import type { Urgency } from "../../demo/data/hiring-types";
-import { nextRequestId, type HiringDraft } from "../../demo/hiring-state";
+import {
+  nextRequestId,
+  type HiringDraft,
+  type ReasonChoice,
+  type SavedDraft,
+} from "../../demo/hiring-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
@@ -31,12 +36,31 @@ import {
   requestsNow,
   type HireCost,
 } from "./model";
+import { RequestConfirm } from "./RequestConfirm";
+import {
+  gradeSpan,
+  keptGrade,
+  missingFields,
+  NOT_GRADE,
+  type RequiredField,
+} from "./requestGaps";
 import h from "./hiring.module.css";
 
 const lines = (s: string): string[] => s.split("\n").map((x) => x.trim())
   .filter((x) => x !== "");
 
 const HEADS = [1, 2, 3, 4, 5];
+
+/** The line said next to a field that is not chosen yet. */
+const GAP_WORD = {
+  role: "swHiring.rfMissingRole",
+  grade: "swHiring.rfMissingGrade",
+  reason: "swHiring.rfMissingReason",
+} as const;
+
+/** A saved draft, or the form's start: role, grade and reason are not
+ * chosen at the start (jobKey "", grade 0, reason ""). */
+type FormStart = Omit<SavedDraft, "on"> & { fromDraft: boolean };
 
 /**
  * "Request a hire": a hiring manager, HR or the General manager asks
@@ -70,7 +94,7 @@ export function RequestForm(p: { budgetId: string | null }) {
     const xs = allRoles.filter((r) => r.departmentIds.includes(d));
     return xs.length > 0 ? xs : allRoles;
   };
-  const [init] = useState((): HiringDraft & { fromDraft: boolean } => {
+  const [init] = useState((): FormStart => {
     if (saved !== undefined && (p.budgetId === null ||
       saved.budgetId === p.budgetId)) {
       // A position taken since the draft was saved: a new position.
@@ -80,18 +104,20 @@ export function RequestForm(p: { budgetId: string | null }) {
     }
     const pick0 = free.find((x) => x.id === p.budgetId) ?? null;
     const dept0 = pick0?.departmentId ?? (manager ? own : depts[0]!.id);
-    const job0 = pick0?.jobKey ?? rolesIn(dept0)[0]!.jobKey;
+    const job0 = pick0?.jobKey ?? "";
     const boss0 = pick0?.ownerId ?? (manager ? me
       : data.hiring.hiringManagerFor(dept0));
-    const crit0 = data.hiring.criteria(job0);
+    const crit0 = job0 === "" ? { mustHave: [], niceToHave: [] }
+      : data.hiring.criteria(job0);
     return { fromDraft: false, budgetId: pick0?.id ?? null,
-      departmentId: dept0, jobKey: job0, grade: pick0?.grade ??
-        allRoles.find((r) => r.jobKey === job0)!.gradeMin,
-      reason: "new", replacesName: "", headcount: 1,
+      departmentId: dept0, jobKey: job0,
+      grade: pick0?.grade ?? NOT_GRADE,
+      reason: "", replacesName: "", headcount: 1,
       startIso: pick0 !== null && pick0.startIso > asOf ? pick0.startIso
         : data.hiring.addDays(asOf, 69), urgency: "normal",
       timeToFillDays: 45,
-      jobDescription: data.hiring.jobDescription(job0, dept0),
+      jobDescription: job0 === "" ? ""
+        : data.hiring.jobDescription(job0, dept0),
       mustHave: crit0.mustHave, niceToHave: crit0.niceToHave,
       stages: data.hiring.stages(boss0), hiringManagerId: boss0 };
   });
@@ -101,6 +127,10 @@ export function RequestForm(p: { budgetId: string | null }) {
   const [jobKey, setJobKey] = useState(init.jobKey);
   const [grade, setGrade] = useState(init.grade);
   const [reason, setReason] = useState(init.reason);
+  /** Set by the first press of "Send for sign-off": the missing fields
+   * are said next to each field from then on. */
+  const [attempted, setAttempted] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [replaces, setReplaces] = useState(init.replacesName);
   const [headcount, setHeadcount] = useState(init.headcount);
   const [start, setStart] = useState(init.startIso);
@@ -116,9 +146,23 @@ export function RequestForm(p: { budgetId: string | null }) {
   const [ex, setEx] = useState<ExtrasForm>(() => formOf(
     saved?.extras ?? null, entryOfRole(lib, init.jobKey)));
 
-  const role = allRoles.find((r) => r.jobKey === jobKey) ?? allRoles[0]!;
-  const band = data.hiring.band(grade);
+  const role = allRoles.find((r) => r.jobKey === jobKey) ?? null;
+  const band = grade === NOT_GRADE ? null : data.hiring.band(grade);
+  const floor = band === null ? 0 : Number(band.min);
+  const gaps = missingFields({ jobKey, grade, reason });
+  const gapOf = (f: RequiredField): string | undefined =>
+    attempted && gaps.includes(f) ? `hf-gap-${f}` : undefined;
+  const gapText = (f: RequiredField) => attempted &&
+    gaps.includes(f) ? <small id={`hf-gap-${f}`} className={h.gapText}>
+      {t(GAP_WORD[f])}</small> : null;
   const locked = budgetId !== null;
+  /** No role chosen: the text, criteria and extras from a role go too. */
+  const clearTemplate = (): void => {
+    if (!jdOwn) setJd("");
+    setMust("");
+    setNice("");
+    setEx((x) => ({ ...x, templateId: "", title: "" }));
+  };
   const retemplate = (k: string, d: string): void => {
     const e = entryOfRole(lib, k);
     if (!jdOwn) {
@@ -140,8 +184,8 @@ export function RequestForm(p: { budgetId: string | null }) {
     if (e === undefined) return;
     if (!locked) {
       setJobKey(e.jobKey);
-      setGrade(allRoles.find((r) => r.jobKey === e.jobKey)?.gradeMin ??
-        grade);
+      setGrade(keptGrade(allRoles.find((r) => r.jobKey === e.jobKey) ??
+        null, grade));
     }
     setJd(e.description);
     setJdOwn(false);
@@ -153,17 +197,21 @@ export function RequestForm(p: { budgetId: string | null }) {
   const offered = (): LibEntry[] => lib.filter((e) => locked
     ? e.jobKey === jobKey : e.kind !== "role" ||
       rolesIn(dept).some((r) => r.jobKey === e.jobKey));
+  /** "" clears the role (the placeholder); the grade is kept only when
+   * the new role allows it. */
   const setRole = (k: string, d = dept): void => {
     setJobKey(k);
-    setGrade(allRoles.find((r) => r.jobKey === k)?.gradeMin ?? grade);
-    retemplate(k, d);
+    setGrade(keptGrade(allRoles.find((r) => r.jobKey === k) ?? null,
+      grade));
+    if (k === "") clearTemplate();
+    else retemplate(k, d);
   };
   const setDepartment = (d: string): void => {
     setDept(d);
     const hm = data.hiring.hiringManagerFor(d);
     setBoss(hm);
     setStages(data.hiring.stages(hm));
-    setRole(rolesIn(d)[0]!.jobKey, d);
+    setRole("", d);
   };
   const choosePosition = (id: string): void => {
     const x = free.find((y) => y.id === id) ?? null;
@@ -178,33 +226,60 @@ export function RequestForm(p: { budgetId: string | null }) {
     retemplate(x.jobKey, x.departmentId);
   };
   const soon = data.hiring.tooSoon(start, Number(ttf));
-  const cost = hireCost(data, state, { grade, startIso: start, headcount,
-    budgetId });
+  /** Priced only once a role and a grade are chosen: no figure before. */
+  const priced = !gaps.includes("role") && !gaps.includes("grade");
+  const cost = priced ? hireCost(data, state, { grade, startIso: start,
+    headcount, budgetId }) : null;
 
-  const draftNow = (): HiringDraft => ({ jobKey, departmentId: dept,
-    budgetId, reason, replacesName: replaces.trim(), headcount,
-    startIso: start, urgency, timeToFillDays: Number(ttf), grade,
+  const draftNow = (): Omit<SavedDraft, "on"> => ({ jobKey,
+    departmentId: dept, budgetId, reason, replacesName: replaces.trim(),
+    headcount, startIso: start, urgency, timeToFillDays: Number(ttf), grade,
     jobDescription: jd, mustHave: lines(must), niceToHave: lines(nice),
     stages: stages.filter((x) => x.name.trim() !== ""),
-    hiringManagerId: boss, extras: rawExtras(ex, pol.chain,
-      Number(band.min)) });
-  const submit = (): void => {
-    const x = extrasOf(ex, pol.chain, Number(band.min));
-    const draft = { ...draftNow(), ...(x.ok ? { extras: x.extras } : {}) };
-    const found = data.hiring.check(draft);
+    hiringManagerId: boss, extras: rawExtras(ex, pol.chain, floor) });
+  /** The request as HR gets it; null while a required field is open. */
+  const sendable = (): HiringDraft | null => {
+    if (reason === "" || gaps.length > 0) return null;
+    return { ...draftNow(), reason };
+  };
+  /** What stops the request, as the form says it (the same checks the
+   * request is held to at the desk). */
+  const problemsOf = (draft: HiringDraft): string[] => {
+    const x = extrasOf(ex, pol.chain, floor);
+    const found = data.hiring.check({ ...draft, ...(x.ok
+      ? { extras: x.extras } : {}) });
     if (!x.ok) found.push(say(`why.${x.why}`));
-    if (reason === "replacement" && replaces.trim() === "") {
+    if (draft.reason === "replacement" && replaces.trim() === "") {
       found.push(t("swHiring.rfProblemWho"));
     }
     if (draft.stages.length === 0) found.push(t("swHiring.rfProblemStage"));
+    return found;
+  };
+  /** "Send for sign-off": a missing field is said; otherwise the checks
+   * run and the confirmation opens. Nothing is sent from here. */
+  const review = (): void => {
+    setAttempted(true);
+    const draft = sendable();
+    if (draft === null) {
+      setProblems([]);
+      return;
+    }
+    const found = problemsOf(draft);
     setProblems(found);
-    if (found.length > 0) return;
+    if (found.length === 0) setConfirming(true);
+  };
+  /** "Send request" in the confirmation: the only place it is sent. */
+  const send = (): void => {
+    const draft = sendable();
+    const x = extrasOf(ex, pol.chain, floor);
+    if (draft === null || !x.ok) return;
     const id = nextRequestId(state);
-    dispatch({ type: "hiring-raise", draft, who: { by: actor.id,
-      role: actor.role, on: actor.on },
-    n: data.hiring.requests().length + state.hiringNew.length + 1 });
+    setConfirming(false);
+    dispatch({ type: "hiring-raise", draft: { ...draft, extras: x.extras },
+      who: { by: actor.id, role: actor.role, on: actor.on },
+      n: data.hiring.requests().length + state.hiringNew.length + 1 });
     toast.show(say(`form.sent.${pol.chain}`, { title: ex.title !== ""
-      ? ex.title : role.title }), () => dispatch({
+      ? ex.title : role?.title ?? "" }), () => dispatch({
       type: "hiring-raise-undo", id }));
     location.hash = requestHref(id);
   };
@@ -221,9 +296,10 @@ export function RequestForm(p: { budgetId: string | null }) {
     dispatch({ type: "hiring-draft-clear", by: me });
     location.hash = hrefOf("people", "hiring", "requests");
   };
-  const grades = Array.from({ length: role.gradeMax - role.gradeMin + 1 },
-    (_, i) => role.gradeMin + i);
-  if (!grades.includes(grade)) grades.push(grade);
+  const span = gradeSpan(allRoles, role);
+  const grades = Array.from({ length: span.hi - span.lo + 1 },
+    (_, i) => span.lo + i);
+  if (grade !== NOT_GRADE && !grades.includes(grade)) grades.push(grade);
 
   return (
     <div className={tp.page}>
@@ -247,7 +323,7 @@ export function RequestForm(p: { budgetId: string | null }) {
           id="hire-form"
           onSubmit={(e) => {
             e.preventDefault();
-            submit();
+            review();
           }}>
           <Card as="section" className={h.group} labelledBy="hf-g1">
             <h2 id="hf-g1" className={h.section}>
@@ -274,21 +350,28 @@ export function RequestForm(p: { budgetId: string | null }) {
             <div className={h.field}>
               <span>{t("swHiring.gRole")}</span>
               <Picker label={t("swHiring.gRole")} value={jobKey}
-                disabled={locked}
+                disabled={locked} describedBy={gapOf("role")}
                 onChange={(k) => setRole(k)}
-                options={rolesIn(dept).map((r) => ({ value: r.jobKey,
-                  label: r.title }))} />
+                options={[{ value: "", label: t("swHiring.rfPickRole") },
+                  ...rolesIn(dept).map((r) => ({ value: r.jobKey,
+                    label: r.title }))]} />
+              {gapText("role")}
             </div>
             <div className={h.field}>
               <span>{t("swHiring.gGrade")}</span>
-              <Picker label={t("swHiring.gGrade")} value={String(grade)}
-                disabled={locked}
-                onChange={(g) => setGrade(Number(g))}
-                options={grades.map((g) => ({ value: String(g),
-                  label: t("swHiring.gGradeN", { grade: g }) }))} />
-              <small>{t("swHiring.rfBandLabel")} <Money value={band.min}
-                size="sm" tween={false} /> {t("swHiring.gTo")} <Money
-                value={band.max} size="sm" tween={false} /></small>
+              <Picker label={t("swHiring.gGrade")}
+                value={grade === NOT_GRADE ? "" : String(grade)}
+                disabled={locked} describedBy={gapOf("grade")}
+                onChange={(g) => setGrade(g === "" ? NOT_GRADE : Number(g))}
+                options={[{ value: "", label: t("swHiring.rfPickGrade") },
+                  ...grades.map((g) => ({ value: String(g),
+                    label: t("swHiring.gGradeN", { grade: g }) }))]} />
+              {gapText("grade")}
+              {band !== null && (
+                <small>{t("swHiring.rfBandLabel")} <Money value={band.min}
+                  size="sm" tween={false} /> {t("swHiring.gTo")} <Money
+                  value={band.max} size="sm" tween={false} /></small>
+              )}
             </div>
             <div className={h.field}>
               <span>{t("swHiring.rfHowMany")}</span>
@@ -301,10 +384,13 @@ export function RequestForm(p: { budgetId: string | null }) {
             <div className={h.field}>
               <span>{t("swHiring.gReason")}</span>
               <Picker label={t("swHiring.gReason")} value={reason}
-                onChange={(v) => setReason(v as "new" | "replacement")}
-                options={[{ value: "new", label: t("swHiring.gNewRole") },
+                describedBy={gapOf("reason")}
+                onChange={(v) => setReason(v as ReasonChoice)}
+                options={[{ value: "", label: t("swHiring.rfPickReason") },
+                  { value: "new", label: t("swHiring.gNewRole") },
                   { value: "replacement",
                     label: t("swHiring.gReplaces") }]} />
+              {gapText("reason")}
             </div>
             {reason === "replacement" && (
               <label className={h.field}>
@@ -429,15 +515,16 @@ export function RequestForm(p: { budgetId: string | null }) {
             <p className={h.problems} role="alert">{problems.join(" ")}</p>
           )}
         </form>
-        <CostSummary cost={cost} title={role.title} staff={staff}
+        <CostSummary cost={cost} title={role?.title ?? ""} staff={staff}
           locked={locked} />
       </div>
       <div className={h.bar} role="group" aria-label={t("swHiring.rfActions")}>
         <p className={h.barText}>
-          <span className={h.barCost}>{t("swHiring.gFirstYearCost")} <Money
-            value={cost.firstYear} size="sm" />
-          {cost.leftAfter < 0n && (staff || locked) && (
-            <strong>{t("swHiring.rfBarOver")}</strong>)}</span>
+          {cost !== null && (
+            <span className={h.barCost}>{t("swHiring.gFirstYearCost")}{" "}
+              <Money value={cost.firstYear} size="sm" />
+              {cost.leftAfter < 0n && (staff || locked) && (
+                <strong>{t("swHiring.rfBarOver")}</strong>)}</span>)}
           <span className={h.barHint} data-saved={savedNow}
             role="status">{savedNow ? t("swHiring.rfDraftSaved")
               : say(`form.hint.${pol.chain}`)}
@@ -448,10 +535,17 @@ export function RequestForm(p: { budgetId: string | null }) {
             onClick={saveDraft}>
             {t("swHiring.rfSaveDraft")}</button>
           <button type="submit" form="hire-form"
+            aria-disabled={gaps.length > 0}
             className={`${b.btn} ${b.primary}`}>
             {t("swHiring.rfSendSign")}</button>
         </div>
       </div>
+      {cost !== null && reason !== "" && (
+        <RequestConfirm open={confirming} title={role?.title ?? ""}
+          grade={grade} people={cost.headcount} reason={reason}
+          firstYear={cost.firstYear} onBack={() => setConfirming(false)}
+          onSend={send} />
+      )}
     </div>
   );
 }
@@ -462,10 +556,22 @@ export function RequestForm(p: { budgetId: string | null }) {
  * is said in words, never by colour alone. A manager sees the cost of
  * their own request, not the company's budget.
  */
-function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
-  locked: boolean }) {
+function CostSummary(p: { cost: HireCost | null; title: string;
+  staff: boolean; locked: boolean }) {
   const { data } = useDemo();
   const { t } = useLocale();
+  if (p.cost === null) {
+    return (
+      <aside className={h.summary} aria-labelledby="hf-sum">
+        <h2 id="hf-sum" className={h.summaryTitle}>
+          {t("swHiring.rfSumTitle")}</h2>
+        <p className={h.summaryLede} role="status">
+          {t("swHiring.rfNeedCost")}</p>
+        <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
+          : t("swHiring.rfCostedFree")}</p>
+      </aside>
+    );
+  }
   const c = p.cost;
   const ex = data.hiring.explain;
   const over = c.leftAfter < 0n;

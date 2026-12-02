@@ -184,6 +184,17 @@ export const swHiring: ArOf<typeof en> = {
   rfDraftSaved: "حُفظت المسودة. لا يراها غيرك.",
   rfSaveDraft: "حفظ المسودة",
   rfSendSign: "إرسال للتوقيع",
+  rfPickRole: "اختر الدور الوظيفي",
+  rfPickGrade: "اختر الدرجة",
+  rfPickReason: "اختر السبب",
+  rfMissingRole: "اختر الدور الوظيفي قبل الإرسال.",
+  rfMissingGrade: "اختر الدرجة قبل الإرسال.",
+  rfMissingReason: "اختر السبب قبل الإرسال.",
+  rfNeedCost: "اختر الدور الوظيفي والدرجة لرؤية التكلفة",
+  rfConfirmTitle: "إرسال هذا الطلب؟",
+  rfConfirmLede: "راجع التفاصيل. يمضي الطلب بعد إرساله.",
+  rfConfirmSend: "إرسال الطلب",
+  rfConfirmBack: "رجوع",
   rfVerdictOver:
     "تجاوز الميزانية بمقدار {gap}. خفّض عدد الأشخاص، أو اطلب من المدير العام " +
     "تغيير الميزانية.",
