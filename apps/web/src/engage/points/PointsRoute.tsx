@@ -2,10 +2,12 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
 import { MIN_GROUP, suppressRows } from "../../intel/people/data";
 import { staffOf } from "../people";
-import { NotAvailable, Page, Pill, Problems, Strip } from "../parts";
+import { NotAvailable, Page, Problems } from "../parts";
 import s from "../engage.module.css";
+import f from "./points.module.css";
 import {
   allowanceLeft, availableOf, balanceOf, grantsTo, heldOf, itemOf,
   receivedOf, requestsOf,
@@ -37,6 +39,18 @@ const ptsText = (say: SayPoint, n: number): string =>
 const sumOf = (gs: readonly PraiseGrant[]): number =>
   gs.reduce((n, g) => n + g.points, 0);
 
+/** A row of figures: each one a flat tile, its label and its value. */
+function Figures(p: { items: readonly [string, string | number][] }) {
+  return (
+    <ul className={f.figures}>
+      {p.items.map(([label, value]) => (
+        <li key={label}>
+          <StatTile flat label={label} value={value} />
+        </li>))}
+    </ul>
+  );
+}
+
 /** My points: allowance, balance, praise received, my requests. */
 function MyPoints({ e }: { e: Points }) {
   const { pts, me, today, say, lang, nameOf, canAct } = e;
@@ -48,31 +62,32 @@ function MyPoints({ e }: { e: Points }) {
       actions={canAct ? <a className={`${b.btn} ${b.primary}`}
         href={hrefOf("engage", "redeem")}>{say("pt.toRedeem")}</a>
         : undefined}>
-      <Strip items={[[say("pt.left"), allowanceLeft(pts, me, today)],
+      <Figures items={[[say("pt.left"), allowanceLeft(pts, me, today)],
         [say("pt.received"), receivedOf(pts, me)],
         [say("pt.balance"), balanceOf(pts, me)],
         [say("pt.held"), heldOf(pts, me)]]} />
-      <section className={s.section} aria-labelledby="pt-praise">
-        <h2 id="pt-praise" className={s.h2}>{say("pt.praise")}</h2>
+      <Card as="section" labelledBy="pt-praise" pad="md">
+        <SectionHeader id="pt-praise" title={say("pt.praise")} />
         {praise.length === 0 ? <p className={s.muted}>
           {say("pt.praiseNone")}</p> : (
           <ul className={s.list}>
             {praise.map((g) => (
-              <li key={g.id} className={s.card}>
+              <Card as="li" key={g.id} variant="flat" pad="md"
+                informational>
                 <span className={s.meta}>{say("pt.from", {
                   name: nameOf(g.from), points: ptsText(say, g.points),
                   date: formatDate(g.on, lang) })}</span>
-              </li>))}
+              </Card>))}
           </ul>)}
-      </section>
-      <section className={s.section} aria-labelledby="pt-req">
-        <h2 id="pt-req" className={s.h2}>{say("pt.requests")}</h2>
+      </Card>
+      <Card as="section" labelledBy="pt-req" pad="md">
+        <SectionHeader id="pt-req" title={say("pt.requests")} />
         {asks.length === 0 ? <p className={s.muted}>
           {say("pt.requestsNone")}</p> : (
           <ul className={s.list}>
             {asks.map((r) => <RequestLine key={r.id} e={e} r={r} />)}
           </ul>)}
-      </section>
+      </Card>
       <p className={s.actions}>
         <a className={`${b.btn} ${b.secondary}`}
           href={hrefOf("engage", "wall")}>{say("pt.toWall")}</a>
@@ -86,18 +101,19 @@ function RequestLine({ e, r }: { e: Points; r: Redemption }) {
   const { pts, say, lang } = e;
   const item = itemOf(pts, r.itemId);
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" informational>
       <span className={s.cardHead}>
         <span className={s.cardTitle}>{item?.name ?? r.itemId}</span>
-        <Pill strong={r.status === "signed-off"}>
-          {say(`rs.${r.status}`)}</Pill>
+        <StatusChip
+          tone={r.status === "signed-off" ? "attention" : "neutral"}>
+          {say(`rs.${r.status}`)}</StatusChip>
       </span>
       <span className={s.meta}>{ptsText(say, r.points)}{" · "}
         {formatDate(r.on, lang)}</span>
       {r.reason !== undefined && r.reason !== "" && (
         <span className={s.meta}>{say("rs.reason", { reason: r.reason })}
         </span>)}
-    </li>
+    </Card>
   );
 }
 
@@ -117,11 +133,12 @@ function Redeem({ e }: { e: Points }) {
           {items.map((x) => {
             const short = x.points - left;
             return (
-              <li key={x.id} className={s.card}>
+              <Card as="li" key={x.id} variant="flat" pad="md" container>
                 <span className={s.cardHead}>
                   <span className={s.cardTitle}>{x.name}</span>
-                  <Pill>{say("rd.cost", { points: ptsText(say, x.points) })}
-                  </Pill>
+                  <StatusChip tone="neutral">
+                    {say("rd.cost", { points: ptsText(say, x.points) })}
+                  </StatusChip>
                 </span>
                 <span className={s.meta}>{x.description}</span>
                 {short > 0 && <span className={s.meta} role="status">
@@ -133,7 +150,7 @@ function Redeem({ e }: { e: Points }) {
                         type: "points-redeem", by: me, itemId: x.id, today },
                       "rd.sent")}>{say("rd.request")}</button>
                   </div>)}
-              </li>);
+              </Card>);
           })}
         </ul>)}
     </Page>
@@ -158,11 +175,11 @@ function Rewards({ e }: { e: Points }) {
         {say("rw.none")}</p> : (
         <ul className={s.list}>
           {pts.catalogue.map((x) => (
-            <li key={x.id} className={s.card}>
+            <Card as="li" key={x.id} variant="flat" pad="md" container>
               <span className={s.cardHead}>
                 <span className={s.cardTitle}>{x.name}</span>
-                <Pill strong={x.active}>{say(x.active ? "rw.on"
-                  : "rw.off")}</Pill>
+                <StatusChip tone={x.active ? "attention" : "neutral"}>
+                  {say(x.active ? "rw.on" : "rw.off")}</StatusChip>
               </span>
               <span className={s.meta}>{ptsText(say, x.points)}</span>
               <span className={s.meta}>{x.description}</span>
@@ -170,22 +187,22 @@ function Rewards({ e }: { e: Points }) {
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => setEditing(x.id)}>{say("rw.edit")}</button>
               </div>
-            </li>))}
+            </Card>))}
         </ul>)}
-      <section className={s.section} aria-labelledby="pt-form">
-        <h2 id="pt-form" className={s.h2}>{say(item === undefined
-          ? "rw.formNew" : "rw.formEdit")}</h2>
+      <Card as="section" labelledBy="pt-form" pad="md">
+        <SectionHeader id="pt-form" title={say(item === undefined
+          ? "rw.formNew" : "rw.formEdit")} />
         <CatalogueForm key={editing} e={e} item={item}
           onDone={() => setEditing("new")} />
-      </section>
-      <section className={s.section} aria-labelledby="pt-open">
-        <h2 id="pt-open" className={s.h2}>{say("rw.open")}</h2>
+      </Card>
+      <Card as="section" labelledBy="pt-open" pad="md">
+        <SectionHeader id="pt-open" title={say("rw.open")} />
         {open.length === 0 ? <p className={s.muted}>{say("rw.openNone")}</p>
           : (
           <ul className={s.list}>
             {open.map((r) => <RedeemRow key={r.id} e={e} r={r} />)}
           </ul>)}
-      </section>
+      </Card>
     </Page>
   );
 }
@@ -259,10 +276,10 @@ function RedeemRow({ e, r }: { e: Points; r: Redemption }) {
       by: me, today, reason: reason.trim() }, "toast.declined");
   };
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" container>
       <span className={s.cardHead}>
         <span className={s.cardTitle}>{item?.name ?? r.itemId}</span>
-        <Pill>{ptsText(say, r.points)}</Pill>
+        <StatusChip tone="neutral">{ptsText(say, r.points)}</StatusChip>
       </span>
       <span className={s.meta}>{say("rq.line", { who: nameOf(r.by),
         item: item?.name ?? r.itemId, points: ptsText(say, r.points),
@@ -290,7 +307,7 @@ function RedeemRow({ e, r }: { e: Points; r: Redemption }) {
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setDeclining(true)}>{say("rw.decline")}</button>
         </div>)}
-    </li>
+    </Card>
   );
 }
 
@@ -314,14 +331,14 @@ function Company({ e }: { e: Points }) {
   const posts = new Set(pts.grants.map((g) => g.kudoId)).size;
   return (
     <Page id="pt-report" title={say("rp.title")} lede={say("rp.lede")}>
-      <Strip items={[[say("rp.given"), sumOf(pts.grants)],
+      <Figures items={[[say("rp.given"), sumOf(pts.grants)],
         [say("rp.received"), sumOf(pts.grants)],
         [say("rp.signed"), signed],
         [say("rp.posts"), posts],
         [say("rp.reports"), open]]} />
       <p className={s.basis}>{say("rp.basis", { n: MIN_GROUP })}</p>
-      <section className={s.section} aria-labelledby="pt-dept">
-        <h2 id="pt-dept" className={s.h2}>{say("rp.byDept")}</h2>
+      <Card as="section" labelledBy="pt-dept" pad="md">
+        <SectionHeader id="pt-dept" title={say("rp.byDept")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <thead><tr><th>{say("rp.dept")}</th><th>{say("rp.people")}</th>
@@ -346,7 +363,7 @@ function Company({ e }: { e: Points }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
       {role === "hr" && canAct && <Misuse e={e} />}
     </Page>
   );
@@ -356,8 +373,8 @@ function Company({ e }: { e: Points }) {
 function Misuse({ e }: { e: Points }) {
   const { pts, say, nameOf, lang } = e;
   return (
-    <section className={s.section} aria-labelledby="pt-misuse">
-      <h2 id="pt-misuse" className={s.h2}>{say("rp.misuse")}</h2>
+    <Card as="section" labelledBy="pt-misuse" pad="md">
+      <SectionHeader id="pt-misuse" title={say("rp.misuse")} />
       {pts.reports.length === 0 ? <p className={s.muted}>
         {say("rp.misuseNone")}</p> : (
         <ul className={s.list}>
@@ -368,7 +385,7 @@ function Misuse({ e }: { e: Points }) {
               say("rp.reason", { reason: x.reason })]}
               resolution={x.resolution} />))}
         </ul>)}
-    </section>
+    </Card>
   );
 }
 
@@ -379,7 +396,7 @@ function ReportRow(p: { e: Points; id: string;
   const [note, setNote] = useState("");
   const [bad, setBad] = useState<string[]>([]);
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" container>
       {p.text.map((t) => <span key={t} className={s.meta}>{t}</span>)}
       {p.status === "resolved" ? (
         <span className={s.meta}>{say("rp.resolved",
@@ -402,7 +419,7 @@ function ReportRow(p: { e: Points; id: string;
               }}>{say("rp.resolve")}</button>
           </div>
         </>)}
-    </li>
+    </Card>
   );
 }
 
@@ -419,7 +436,7 @@ function TeamView({ e }: { e: Points }) {
   return (
     <Page id="pt-report" title={say("rp.title")}
       lede={say("rp.teamBasis", { n: MIN_GROUP })}>
-      {ok ? <Strip items={[[say("rp.given"), sumOf(pts.grants.filter((g) =>
+      {ok ? <Figures items={[[say("rp.given"), sumOf(pts.grants.filter((g) =>
           team.has(g.from)))],
         [say("rp.received"), sumOf(pts.grants.filter((g) =>
           team.has(g.to)))],

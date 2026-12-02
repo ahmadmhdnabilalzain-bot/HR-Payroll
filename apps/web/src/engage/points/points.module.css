@@ -1,0 +1,15 @@
+/* Figures row on points pages: 2 by 2 on a phone, one row on a wide screen. */
+.figures {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 48rem) {
+  .figures {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
