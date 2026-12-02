@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (1 of 10 folders)
+STATUS: NOT DONE: all 10 folders restyled in code; screenshots, visual review, conformance rows and self-tests not done
 
 # Restyle report, w21 (Visual v2)
 
@@ -10,15 +10,15 @@ Brief: docs/briefs/RESTYLE.md and RESTYLE2.md on claude/controller-briefs.
 | # | Folder | State |
 |---|---|---|
 | 1 | review360/ | done, pushed (5881a441) |
-| 2 | resign/ | in progress |
-| 3 | exitdocs/ | in progress |
-| 4 | bulkexit/ | in progress |
-| 5 | suspension/ | in progress |
-| 6 | warnings/ | in progress |
-| 7 | hrflags/ | in progress |
-| 8 | second-step/ | in progress |
-| 9 | workflow/ | in progress |
-| 10 | security-review/ | in progress |
+| | 2 | resign/ | in progress |
+| | 3 | exitdocs/ | in progress |
+| | 4 | bulkexit/ | in progress |
+| | 5 | suspension/ | in progress |
+| | 6 | warnings/ | in progress |
+| | 7 | hrflags/ | in progress |
+| | 8 | second-step/ | in progress |
+| | 9 | workflow/ | in progress |
+| | 10 | security-review/ | in progress |
 
 ## review360/
 
