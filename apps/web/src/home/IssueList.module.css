@@ -145,14 +145,14 @@
   text-underline-offset: 3px;
 }
 
+/* The form sits in a flat kit Card (IbanForm), which holds its edge. */
+.formCard {
+  margin-block-start: var(--space-3);
+}
+
 .form {
   display: grid;
   gap: var(--space-2);
-  margin-block-start: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
   animation: row-in var(--dur-slow) var(--ease-out);
 }
 
@@ -174,7 +174,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   font-size: var(--text-md);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;

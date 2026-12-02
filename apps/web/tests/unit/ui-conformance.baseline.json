@@ -509,7 +509,7 @@
   }
  },
  "suspense": [
-  "home/HomeHr.tsx:93",
+  "home/HomeHr.tsx:95",
   "home/Kpis.tsx:49",
   "home/PayRunHero.tsx:120",
   "home/PeopleStrip.tsx:45",

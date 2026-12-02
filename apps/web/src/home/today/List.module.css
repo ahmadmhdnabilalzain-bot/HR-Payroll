@@ -282,5 +282,5 @@
   block-size: 10px;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-surface);
+  outline: 3px solid var(--color-raised);
 }

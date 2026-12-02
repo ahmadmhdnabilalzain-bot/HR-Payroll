@@ -6,6 +6,7 @@ import { formatMonthName, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Spine } from "../ui/Spine";
 import { PageHeader } from "../ui/templates/PageHeader";
+import { Card } from "../ui/kit";
 import { Approvals } from "./Approvals";
 import { HomeBoard } from "./board/HomeBoard";
 import { useRunApproval } from "../demo/actions";
@@ -76,7 +77,8 @@ export function HomeHr() {
       {/* On a phone the everyday jobs sit under the hero, as a 2 by 3
         grid of tiles. */}
       {phone && <EverydayTiles />}
-      <section className={s.spine} aria-labelledby="spine-title">
+      <Card as="section" labelledBy="spine-title" pad="none"
+        className={s.spine}>
         <div className={s.spineHead}>
           <h2 id="spine-title" className={s.spineTitle}>
             {t("home.spineTitle", { month })}
@@ -88,7 +90,7 @@ export function HomeHr() {
           </span>
         </div>
         <Spine steps={steps} label={t("home.progress")} />
-      </section>
+      </Card>
       {phone && (
         <Suspense fallback={<div className={nt.placeholder} />}>
           <div className={s.trend}><NetTrend /></div>
@@ -100,6 +102,7 @@ export function HomeHr() {
           {columnOrder(mode).map((id) => column(id, openAll, mode))}
         </div>
       </div>
+      <Card container pad="none">
       <details ref={rest} id="all-priorities" className={s.rest}
         open={all} onToggle={(e) => setAll(e.currentTarget.open)}>
         <summary className={s.summary}>{t("home.restTitle")}</summary>
@@ -122,6 +125,7 @@ export function HomeHr() {
           <Departments />
         </div>
       </details>
+      </Card>
     </div>
   );
 }

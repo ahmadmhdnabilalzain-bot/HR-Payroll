@@ -6,6 +6,7 @@ import { suggestIban } from "../autofix/iban";
 import { FixChip } from "../autofix/FixChip";
 import b from "../ui/button.module.css";
 import s from "./IssueList.module.css";
+import { Card } from "../ui/kit";
 
 /** Groups of four, as printed on a bank letter. */
 export function groupIban(raw: string): string {
@@ -37,6 +38,7 @@ export function IbanForm(p: { employeeId: string; name: string;
   // After the file is issued the account number is a rectification.
   if (issued) return <IssuedNote />;
   return (
+    <Card variant="flat" container pad="sm" className={s.formCard}>
     <form className={s.form} onSubmit={submit} noValidate>
       <label className={s.formLabel} htmlFor={id}>
         {t("home.ibanLabel", { name: p.name })}
@@ -74,5 +76,6 @@ export function IbanForm(p: { employeeId: string; name: string;
         </div>
       </div>
     </form>
+    </Card>
   );
 }

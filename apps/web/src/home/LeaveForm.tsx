@@ -8,6 +8,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import s from "./Self.module.css";
+import { Card } from "../ui/kit";
 
 /** A civil date `days` after `iso` (no clock, no zone). */
 function plusDays(iso: string, days: number): string {
@@ -57,6 +58,7 @@ export function LeaveForm(p: { employeeId: string; onDone(): void }) {
     p.onDone();
   };
   return (
+    <Card variant="flat" container pad="lg">
     <form className={s.form} onSubmit={submit} noValidate>
       <div className={s.fields}>
         <label className={s.field}>
@@ -105,5 +107,6 @@ export function LeaveForm(p: { employeeId: string; onDone(): void }) {
           onClick={p.onDone}>{t("timeoff.cancel")}</button>
       </div>
     </form>
+    </Card>
   );
 }
