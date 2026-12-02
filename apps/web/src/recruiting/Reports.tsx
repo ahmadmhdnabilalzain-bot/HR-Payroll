@@ -78,16 +78,16 @@ export function Reports() {
           filename="recruiting-report" />} />
       <p className={s.note}>{t("swRecruiting.repAllNote")}</p>
       <div className={r.stats}>
-        <StatTile icon={BarChart3} label={t("swRecruiting.repAvgHire",
+        <StatTile flat icon={BarChart3} label={t("swRecruiting.repAvgHire",
           { count: a.hires.length })} value={a.avgDays === null
           ? t("swRecruiting.repNoneYet") : t("swRecruiting.repDaysValue",
           { n: a.avgDays })} />
-        <StatTile icon={HandCoins} label={t(
+        <StatTile flat icon={HandCoins} label={t(
           "swRecruiting.repOffersAccepted")} value={a.offers.rate === null
           ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`} />
-        <StatTile icon={Briefcase} label={t("swRecruiting.hubInPipeline")}
+        <StatTile flat icon={Briefcase} label={t("swRecruiting.hubInPipeline")}
           value={a.open} />
-        <StatTile icon={CircleDashed} label={t(
+        <StatTile flat icon={CircleDashed} label={t(
           "swRecruiting.repOffersWaiting")} value={a.offers.waiting} />
       </div>
       <Card as="section" labelledBy="rep-conv" pad="md">

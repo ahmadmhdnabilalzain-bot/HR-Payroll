@@ -57,7 +57,7 @@ export function SurveyPage() {
         [t("swIntelPeople.surveyStatWaiting"),
           i.is.surveyLinks.filter((l) => !l.used).length]]}
       />
-      <Card as="section" labelledBy="sv-why">
+      <Card as="section" labelledBy="sv-why" informational>
         <SectionHeader level={2} id="sv-why"
           title={t("swIntelPeople.surveyWhyHead")} />
         {all < min ? <p className={s.muted}>

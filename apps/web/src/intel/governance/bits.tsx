@@ -43,10 +43,19 @@ export function Strip(p: { items: readonly (readonly [string,
   );
 }
 
+/**
+ * A titled block. `informational` marks a block that only shows
+ * information (nothing in it opens anything); `container` marks a block
+ * that holds real controls in some states (the dead-click check then
+ * tests its contents, not the block).
+ */
 export function Block(p: { id: string; title: string;
-  children: ReactNode }) {
+  children: ReactNode; informational?: boolean | undefined;
+  container?: boolean | undefined }) {
   return (
-    <Card as="section" labelledBy={p.id}>
+    <Card as="section" labelledBy={p.id}
+      informational={p.informational === true}
+      container={p.container === true}>
       <SectionHeader level={2} id={p.id} title={p.title} />
       {p.children}
     </Card>

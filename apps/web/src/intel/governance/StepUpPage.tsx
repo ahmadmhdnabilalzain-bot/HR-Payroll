@@ -65,7 +65,7 @@ export function StepUpPage(p: { id?: string | undefined }) {
         [t("swIntelGov.stepClosed"), all.length - open]]} />
       <p className={s.note}>{OUTSIDE_NOTE}</p>
       {p.id === undefined && canAct(v, "stepup") && <NewRequest />}
-      <Block id="step-list" title={p.id === undefined
+      <Block id="step-list" container title={p.id === undefined
         ? t("swIntelGov.stepRequests") : t("swIntelGov.stepThis")}>
         {shown.length === 0 ? <Empty compact
           title={t("swW2B.stepNoReqTitle")} />

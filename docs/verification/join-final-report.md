@@ -1,4 +1,4 @@
-STATUS: NOT DONE: desktop no-dead-clicks is red for the HR and GM roles on feature-line intel, people and documents pages (10 failing tests in the part that ran); the run was stopped before it finished.
+STATUS: IN PROGRESS (join 3: no-dead-clicks fixes, rerunning the failing HR and GM slices; then merge walkfix-b and walkfix-c)
 
 # Join final: claude/integration-final + claude/v2-integration on claude/join-final
 
@@ -65,3 +65,34 @@ Component files that exist on the feature line and not on the design line (180 .
 1. Fix the no-dead-clicks failures (intel tiles and alumni rows; the dedbasis/doc, leave/loan, parttime/payables and people groups) or get the design owner to rule on them. Then rerun the desktop no-dead-clicks spec in full.
 2. Decide whether to merge claude/v2-walkfix-b when it has a DONE report.
 3. Restyle feature-only pages (listed above).
+
+## Join 3
+
+### Dead clicks (desktop no-dead-clicks, bank tenant, roles hr and gm)
+Walk: 6 slices per role (`--grep "spec.ts <role>: " --shard=K/6`), one at a time, port 4731.
+First full pass: HR slices 1, 5, 6 passed; 2, 3, 4 failed. GM slices 1, 5, 6 passed; 2, 3, 4 failed.
+
+Dead elements found (page | element | why | fix):
+- #/docread, Drafts (0) card (`div._card_`): empty-state card with no control | `container` on the card (docread/List.tsx).
+- #/directory-sync/setup, "Open run" and "Open log" links: they go to pages that answer "not on for your company" while the switch is off | links rendered only when the switch is on (directory-sync/SetupPage.tsx).
+- #/intel/alumni, matches card rows: information only | `informational` (intel/people/Alumni.tsx).
+- #/intel/merge, "Your drafts" card: empty state | `container` (intel/workforce/OrgMerge.tsx).
+- #/intel/one-on-one, "Meetings held" card: information only | `informational` (intel/ops/OneOnOnePage.tsx).
+- #/intel/routing, "The live sign-offs" block: information only | `informational` on Block (intel/governance/RoutingPage.tsx, bits.tsx Block prop).
+- #/intel/step-up, "Requests" block: rows may open a request | `container` on Block (intel/governance/StepUpPage.tsx).
+- #/intel/survey, "Why people left" card: bars, information only | `informational` (intel/people/Survey.tsx).
+- #/intel/concerns, "Concern cases" table card: information only | `informational` (intel/people/Concerns.tsx).
+- #/mailmerge, "Your templates" card: empty state | `container` (mailmerge/Library.tsx).
+- #/payelements, "The next pay run" card: switch off, text only | `container` (pay/elements/ElementsView.tsx).
+- #/people/growth/appraisals (overview and outcomes), "Progress" panel: information only | `informational` on Panel (people/appraisal/pieces.tsx, OverviewTab.tsx).
+- #/people/recruiting/reports, four headline figures: information only | `flat` StatTile (recruiting/Reports.tsx).
+- #/people/talent/skills, three headline figures: information only | `flat` StatTile (people/talent/Skills.tsx).
+- #/people/safety/iloe, person rows: named people with no link | rows link to the person's record via FilterList rowHref (people/safety/Iloe.tsx).
+
+No exclusion, allow-list entry or spec/helper change was made. The golden directory was not touched.
+
+### Expectations changed
+None so far.
+
+### Checks
+(to be filled at the end)

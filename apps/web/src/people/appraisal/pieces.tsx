@@ -12,11 +12,12 @@ import s from "./appraisal.module.css";
  * the kit Card takes no aria-label, so the name sits on the wrapper.
  */
 export function Panel(p: { title: string; label?: string | undefined;
-  children: ReactNode; className?: string | undefined }) {
+  children: ReactNode; className?: string | undefined;
+  informational?: boolean | undefined }) {
   const id = useId();
   return (
     <Card as="section" ariaLabel={p.label ?? p.title} pad="md"
-      className={p.className}>
+      className={p.className} informational={p.informational === true}>
       <SectionHeader level={2} id={id} title={p.title} />
       <div className={s.block}>{p.children}</div>
     </Card>
