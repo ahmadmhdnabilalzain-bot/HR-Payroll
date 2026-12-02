@@ -2,6 +2,7 @@ import { useState } from "react";
 import { addDays } from "./calc";
 import { CLIENTS, PROJECTS as BILLING } from "../billing/seed";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { MAX_HOURS, standing, validDates, validHours } from "./state";
 import { useP } from "./parts";
 import type { Project } from "./types";
@@ -37,8 +38,8 @@ export function NewProject() {
     setName("");
   };
   return (
-    <section className={s.block} aria-labelledby="prj-new">
-      <h2 id="prj-new" className={s.title}>{say("p.new")}</h2>
+    <Card as="section" labelledBy="prj-new" pad="md" container>
+      <SectionHeader level={2} id="prj-new" title={say("p.new")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -77,7 +78,7 @@ export function NewProject() {
         </div>
       </form>
       <Said text={said} />
-    </section>
+    </Card>
   );
 }
 

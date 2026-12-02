@@ -2,6 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import type { ProviderState } from "@payroll/engine";
 import type { SendEvent } from "./model";
@@ -55,8 +56,10 @@ export function OffPage(p: { title: string; lede: string }) {
   return (
     <div className={css.page}>
       <PageHead title={p.title} lede={p.lede} />
-      <p className={css.note} role="status">
-        {t("esignProvider.offLine")}</p>
+      <Card informational pad="md">
+        <p className={css.note} role="status">
+          {t("esignProvider.offLine")}</p>
+      </Card>
       <PageFoot />
     </div>
   );

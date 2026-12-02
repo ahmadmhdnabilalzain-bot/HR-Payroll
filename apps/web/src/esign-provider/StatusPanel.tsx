@@ -3,6 +3,7 @@ import { esignRows } from "../people/esign/model";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
 import { canSee, OffPage, statusHref, useEp } from "./Parts";
@@ -73,7 +74,8 @@ export function StatusPanel({ docId }: { docId: string }) {
   return (
     <div className={css.page}>
       <PageHead title={last.title} back={back} />
-      <section className={css.card} aria-label={t("esignProvider.panelState")}>
+      <Card as="section" container pad="md"
+        ariaLabel={t("esignProvider.panelState")}>
         <dl className={css.dl}>
           <dt>{t("esignProvider.panelProvider")}</dt>
           <dd>{env === null ? t("esignProvider.routeBuiltIn")
@@ -113,19 +115,19 @@ export function StatusPanel({ docId }: { docId: string }) {
               href={hrefOf("me", "sign")}>
               {t("esignProvider.openBuiltIn")}</a>)}
         </div>
-      </section>
+      </Card>
       {signed !== null && (
         <>
-          <section className={css.card}
-            aria-label={t("esignProvider.signedFile")}>
-            <h2 className={css.h2}>{t("esignProvider.signedFile")}</h2>
+          <Card as="section" informational pad="md"
+            ariaLabel={t("esignProvider.signedFile")}>
+            <SectionHeader level={2} title={t("esignProvider.signedFile")} />
             <p className={css.note}>{t("esignProvider.signedFileNote")}</p>
             <p className={css.muted}>{signed.file.fileName}</p>
             <pre className={css.pre}>{signed.file.text}</pre>
-          </section>
-          <section className={css.card}
-            aria-label={t("esignProvider.certTitle")}>
-            <h2 className={css.h2}>{t("esignProvider.certTitle")}</h2>
+          </Card>
+          <Card as="section" informational pad="md"
+            ariaLabel={t("esignProvider.certTitle")}>
+            <SectionHeader level={2} title={t("esignProvider.certTitle")} />
             <p className={css.note}>{t("esignProvider.certNote")}</p>
             <dl className={css.dl}>
               <dt>{t("esignProvider.colDocument")}</dt>
@@ -144,7 +146,7 @@ export function StatusPanel({ docId }: { docId: string }) {
             <p className={css.note}>{t("esignProvider.certRecorded", {
               date: data.esign.date(signed.certificate.recordedOn).display,
               time: signed.certificate.recordedTime })}</p>
-            <h3 className={css.h2}>{t("esignProvider.certSigners")}</h3>
+            <SectionHeader level={3} title={t("esignProvider.certSigners")} />
             <ol className={css.ordered}>
               {signed.certificate.signers.map((x) => (
                 <li key={x.order}>{x.name}, {x.role}: {t(
@@ -152,11 +154,11 @@ export function StatusPanel({ docId }: { docId: string }) {
                     date: data.esign.date(x.signedOn).display,
                     time: x.signedTime })}</li>))}
             </ol>
-          </section>
+          </Card>
         </>)}
-      <section className={css.card}
-        aria-label={t("esignProvider.historyTitle")}>
-        <h2 className={css.h2}>{t("esignProvider.historyTitle")}</h2>
+      <Card as="section" informational pad="md"
+        ariaLabel={t("esignProvider.historyTitle")}>
+        <SectionHeader level={2} title={t("esignProvider.historyTitle")} />
         <p className={css.note}>{t("esignProvider.historyNote")}</p>
         <ul className={css.list}>
           {history.map((e, i) => (
@@ -172,7 +174,7 @@ export function StatusPanel({ docId }: { docId: string }) {
                 : t("esignProvider.superseded")}</span>
             </li>))}
         </ul>
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );
