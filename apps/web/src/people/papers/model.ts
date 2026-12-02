@@ -1,4 +1,9 @@
-import { askRows, isLetter, type AskState } from "../../asks/model";
+import {
+  askRows,
+  isLetter,
+  stepsFor,
+} from "../../asks/model";
+import type { RequestTypeId } from "../../demo/data/signing-types";
 import type {
   LetterKind,
   PaperLetter,
@@ -12,6 +17,12 @@ import type { PaperStep } from "../../demo/papers-state";
 import type { DemoState, Section } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { sessionRequests } from "./session-requests";
+import {
+  askLetterState,
+  needsSignatory,
+  paperLetterState,
+  type LetterState,
+} from "./letter-status";
 
 /**
  * The papers rows as the screens read them: the package's records
@@ -100,21 +111,20 @@ export function queueRows(d: DemoData, s: DemoState): QueueRow[] {
 
 // Letters --------------------------------------------------------------
 
-const ASK_LETTER: Record<AskState, LetterStatus> = { waiting: "pending",
-  ready: "issued", returned: "returned", declined: "declined",
-  withdrawn: "withdrawn" };
-
-export type LetterStatus = "draft" | "pending" | "issued" | "withdrawn" |
-  "returned" | "declined";
+export type LetterStatus = LetterState;
 
 export interface LetterRow extends Omit<PaperLetter, "base"> {
   status: LetterStatus;
   step: PaperStep | null;
   isNew: boolean;
-  /** Who signs (the step waiting now, or the last to sign). */
+  /** Who signs next (the step waiting now, or the last to sign). */
   signerId: string;
   /** A request from the catalogue: its chain and steps (asks/). */
   askId: string | null;
+  /** The issue date, only once issued; never the request date. */
+  issuedOn: string | null;
+  /** The template has a step for someone other than HR. */
+  needsSignatory: boolean;
 }
 
 export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
@@ -122,21 +132,27 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
   const row = (l: PaperLetter, isNew: boolean, signer: string): LetterRow => {
     const step = stepOf(s, l.id);
     const { base: b, ...rest } = l;
-    return { ...rest, status: (step?.status ?? b) as LetterStatus, step,
-      isNew, signerId: signer, askId: null };
+    const status = paperLetterState(step?.status ?? b);
+    return { ...rest, status, step, isNew, signerId: signer, askId: null,
+      issuedOn: status === "issued" ? (step?.on ?? l.requestedOn) : null,
+      needsSignatory: needsSignatory(stepsFor(d, s,
+        l.kind as RequestTypeId)) };
   };
   const asked = askRows(s).filter((a) => isLetter(a.type))
     .map((a): LetterRow => {
       const p = a.progress;
       const m = p.last;
+      const status = askLetterState({ state: p.state,
+        issuedOn: p.issuedOn });
       return { id: a.id, kind: a.type as LetterKind,
         employeeId: a.employeeId, requestedOn: a.sentOn,
         purpose: a.choices.purpose ?? "", addressee: a.addressee,
         reference: a.reference, monthlySalary: a.showsPay
           ? d.papers.contractSalary(a.employeeId) : null,
-        status: ASK_LETTER[p.state],
-        step: m === null ? null : { status: ASK_LETTER[p.state], by: m.by,
-          role: m.role, on: m.on },
+        status, issuedOn: p.issuedOn, needsSignatory: needsSignatory(
+          a.chain),
+        step: m === null ? null : { status, by: m.by, role: m.role,
+          on: m.on },
         isNew: true, askId: a.id,
         signerId: p.current?.personId ?? p.signed.at(-1)?.by ??
           a.chain[0]?.personId ?? "" };
@@ -145,8 +161,10 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
     ...d.papers.letters().map((l) => row(l, false, gm))];
 }
 
+/** Open means someone still has to act: send, sign or issue. */
 export const letterIsOpen = (l: LetterRow): boolean =>
-  l.status === "draft" || l.status === "pending";
+  l.status === "draft" || l.status === "for-signature" ||
+  l.status === "signed";
 
 // Visa cases -----------------------------------------------------------
 

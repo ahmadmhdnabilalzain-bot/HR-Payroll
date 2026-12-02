@@ -127,9 +127,16 @@ const GAPS = {
       MOVE_WORD[kind] ?? "A step"), `${c.who} took back a step on ` +
       `${MOVE_WORD[kind] ?? "a step"}.`);
   },
-  "paper-step": (a, c) => c.make("people.paper-step", "people",
-    sub("paper", a.id, "Staff paper"), `${c.who} set a staff request, ` +
-    `letter or visa step to ${word(a.step.status)}.`),
+  "paper-step": (a, c) => a.step.status === "issued"
+    ? c.make("people.letter-issued", "people",
+      sub("paper", a.id, "Letter"), `${c.who} issued a letter to the ` +
+      "employee.")
+    : c.make("people.paper-step", "people",
+      sub("paper", a.id, "Staff paper"), `${c.who} set a staff request, ` +
+      `letter or visa step to ${word(a.step.status)}.`),
+  "paper-remind": (a, c) => c.make("people.letter-reminded", "people",
+    sub("paper", a.id, "Letter"), `${c.who} sent a reminder on a letter ` +
+    "waiting for signature."),
   "paper-undo": (a, c) => c.make("people.paper-step-undone", "people",
     sub("paper", a.id, "Staff paper"),
     `${c.who} took back a step on a staff request, letter or visa case.`),

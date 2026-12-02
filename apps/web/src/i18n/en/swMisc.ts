@@ -37,6 +37,13 @@ export const swMisc = {
   asksSentAgainTo: "Sent again to {name}.",
   asksWithdraw: "Withdraw",
   asksWithdrawn: "Withdrawn.",
+  asksIssueTo: "Issue to {name}",
+  asksIssuedMsg: "Letter issued to the employee.",
+  asksRemind: "Remind",
+  asksRemindedMsg: "Reminder sent to the person who signs.",
+  asksSignedNote: "Signed. HR issues it next; then you can download it.",
+  asksSignedHrNote: "Signed. Issue it to the employee; until then a download " +
+    "is marked as a draft.",
   asksDownloadRecordPdf: "Download record PDF",
   asksStatSent: "Sent",
   asksStatWaitingFor: "Waiting for",

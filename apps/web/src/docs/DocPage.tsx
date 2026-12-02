@@ -14,6 +14,7 @@ import { DocFinder } from "./DocFinder";
 import { longDate } from "./facts";
 import { pagesToPng, saveBlob } from "./images";
 import { fieldPage, isDocKind } from "./kinds";
+import type { DocTake } from "./docs-state";
 import { numberFor } from "./port";
 import { recordPdf } from "./record-pdf";
 import { useOpenDoc } from "./useDoc";
@@ -108,7 +109,7 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
   const me = p.viewer.readOnly ? CHAIRMAN.name[lang]
     : data.employee(p.viewer.id).name[lang];
   const on = data.expiry.asOf;
-  const take = (how: "original" | "watermarked" | "print"): void => {
+  const take = (how: DocTake): void => {
     dispatch({ type: "doc", op: { op: "take", docId: doc.id,
       by: p.viewer.id, how, on } });
     if (how === "print") {
@@ -117,17 +118,26 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
       opener: me }), state), `${doc.id.replace("/", "-")}-record.pdf`);
       return;
     }
+    // A draft is a copy marked across every page: it is never final.
     const get = how === "original" ? Promise.resolve(p.grant)
-      : p.copy(`Copy for ${me}, ${longDate(on)}`);
+      : p.copy(how === "draft" ? `Draft, not issued, ${longDate(on)}`
+        : `Copy for ${me}, ${longDate(on)}`);
     void get.then(async (r) => {
       if (!r.ok) return;
       const png = await pagesToPng(r.grant.pages);
       if (png !== null) await saveBlob(png, doc.fileName.replace(
-        /\.png$/, how === "original" ? ".png" : "-copy.png"));
+        /\.png$/, how === "original" ? ".png"
+          : how === "draft" ? "-draft.png" : "-copy.png"));
     });
   };
   const mark = doc.sensitive && !mayOriginal(p.viewer);
-  const items = [
+  // A letter not yet issued downloads only as a draft (never the
+  // original), so it cannot pass as a final letter.
+  const items = doc.draft ? [
+    { label: t("swProMeDocs.docPageDownloadDraft"),
+      onSelect: () => take("draft") },
+    { label: t("swProMeDocs.docPagePrint"), onSelect: () => take("print") },
+  ] : [
     ...(mark ? [] : [{ label: t("swProMeDocs.docPageDownloadOrig"),
       onSelect: () => take("original") }]),
     ...(doc.sensitive || mark ? [{ label: t("swProMeDocs.docPageDownloadMark"),

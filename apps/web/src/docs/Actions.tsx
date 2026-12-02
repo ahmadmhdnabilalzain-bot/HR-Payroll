@@ -125,8 +125,8 @@ export function Share(p: { doc: DocRecord; viewer: Viewer }) {
           <option value="">{t("swProMeDocs.docActChoose")}</option>
           {people.map((x) => (
             <option key={x.id} value={x.id} disabled={!x.ok}>
-              {x.name}{x.ok ? ""
-              : ` ${t("swProMeDocs.docActNoOpen")}`}</option>
+              {x.name} ({x.ok ? t("swProMeDocs.docActCanOpen")
+                : t("swProMeDocs.docActCannotOpen")})</option>
           ))}
         </select>
       </div>

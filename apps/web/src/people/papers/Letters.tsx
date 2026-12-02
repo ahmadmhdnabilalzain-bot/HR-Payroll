@@ -20,6 +20,7 @@ import { OpenDocument } from "../../docs/OpenDocument";
 import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
 import { LETTER_KIND, LETTER_STATUS, VERB } from "./words";
+import { actionsFor, type LetterAction } from "./letter-status";
 import { signTab } from "../esign/Sign";
 import { AskRecord } from "../../asks/AskRecord";
 import { askById } from "../../asks/model";
@@ -31,31 +32,69 @@ import { letterPdf } from "./letter-pdf";
 const LIST = hrefOf("people", "papers", "letters");
 
 /** One message with the amount drawn by a component in its place. */
-const MARK = "\uE000";
+const MARK = "";
 const withMoney = (text: string, node: ReactNode): ReactNode => {
   const [head = "", tail = ""] = text.split(MARK);
   return <>{head}{node}{tail}</>;
 };
 
-/** P33: letters and salary certificates, and asking for one. */
+/**
+ * P33: letters and salary certificates, and asking for one. HR prepares
+ * and issues; the signatory signs (who signs is the signing table's
+ * rule). A status is one word on every screen (letter-status.ts).
+ */
 export function Letters() {
   const p = usePapers();
   const { t } = useLocale();
   const rows = letterRows(p.data, p.state);
-  const gm = p.data.people.personas().gmId;
   const me = personFor(p.data, p.state.role);
+  const hr = p.data.people.personas().hrId;
   const person = p.data.people.person(me);
-  /** Sign off a catalogue letter's waiting step from the list. */
-  const signNext = (id: string): void => {
-    const a = askById(p.state, id);
-    const at = a?.progress.current;
-    if (a === null || at == null || at.personId !== me) return;
-    p.dispatch({ type: "ask-mark", mark: { askId: id, order: at.order,
-      verdict: "signed", by: me, name: person?.name.en ?? me,
-      title: person?.role.en ?? "", role: p.state.role,
-      on: p.data.signing.asOf, comment: null } });
-    p.toast.show(t("swRequests.letSignedOff"), () =>
-      p.dispatch({ type: "ask-unmark", askId: id }));
+  const acts = (l: LetterRow): LetterAction[] => actionsFor({
+    state: l.status, role: p.state.role, needsSignatory: l.needsSignatory,
+    myTurn: l.signerId === me });
+  /** The one step this row offers the viewer (the first of its actions). */
+  const primary = (l: LetterRow): { label: string; run: () => void }
+    | null => {
+    const a = acts(l)[0];
+    if (a === undefined || a === "remind" || a === "withdraw" ||
+      a === "reopen") return null;
+    return a === "sign" ? { label: t("swRequests.letSignOff"),
+      run: () => sign(l) }
+      : a === "send" ? { label: t("swRequests.letSendSignature"),
+        run: () => send(l) }
+        : { label: t("swRequests.letIssueTo", { name: p.nameOf(
+          l.employeeId) }), run: () => issue(l) };
+  };
+  /** Sign off a catalogue letter's waiting step, or a paper letter. */
+  const sign = (l: LetterRow): void => {
+    if (l.askId !== null) {
+      const a = askById(p.state, l.askId);
+      const at = a?.progress.current;
+      if (a === null || at == null || at.personId !== me) return;
+      p.dispatch({ type: "ask-mark", mark: { askId: l.askId,
+        order: at.order, verdict: "signed", by: me,
+        name: person?.name.en ?? me, title: person?.role.en ?? "",
+        role: p.state.role, on: p.data.signing.asOf, comment: null } });
+      p.toast.show(t("swRequests.letSignedOff"), () =>
+        p.dispatch({ type: "ask-unmark", askId: l.askId! }));
+      return;
+    }
+    p.record(l.id, "signed", t("swRequests.letSignedOff"), l.step);
+  };
+  const send = (l: LetterRow): void =>
+    p.record(l.id, "pending", t("swRequests.letSentMsg"), l.step);
+  const issue = (l: LetterRow): void => {
+    if (l.askId !== null) {
+      p.dispatch({ type: "ask-mark", mark: { askId: l.askId, order: 0,
+        verdict: "issued", by: me, name: person?.name.en ?? me,
+        title: person?.role.en ?? "", role: p.state.role,
+        on: p.data.signing.asOf, comment: null } });
+      p.toast.show(t("swRequests.letIssuedMsg"), () =>
+        p.dispatch({ type: "ask-unmark", askId: l.askId! }));
+      return;
+    }
+    p.record(l.id, "issued", t("swRequests.letIssuedMsg"), l.step);
   };
   return (
     <>
@@ -66,25 +105,20 @@ export function Letters() {
           ${l.purpose}`}
         rowHref={(l) => hrefOf("people", "papers", "letters", l.id)}
         avatar={(l) => ({ id: l.employeeId, name: p.nameOf(l.employeeId) })}
-        rowActions={(l) => l.askId !== null ? (
-          <RowDecision open={l.status === "pending"}
-            mine={personFor(p.data, p.state.role) === l.signerId}
-            waitingFor={p.nameOf(l.signerId)}
-            yes={{ label: t("swRequests.letSignOff"),
-              run: () => signNext(l.askId!) }} />
-        ) : (
-          <RowDecision open={l.status === "pending"}
-            mine={p.state.role === "gm"} waitingFor={p.nameOf(gm)}
-            yes={{ label: t("swRequests.letSignIssue"),
-              run: () => p.record(l.id, "issued",
-                t("swRequests.letIssuedMsg"), l.step) }} />
-        )}
+        rowActions={(l) => {
+          const go = primary(l);
+          const waiting = l.status === "for-signature" ? l.signerId : hr;
+          return (
+            <RowDecision open={letterIsOpen(l)} mine={go !== null}
+              waitingFor={p.nameOf(waiting)}
+              yes={{ label: go?.label ?? "", run: () => go?.run() }} />
+          );
+        }}
         segments={[
           { id: "todo", label: t("swRequests.segToDo"),
             match: letterIsOpen },
           { id: "issued", label: t("swRequests.letSegIssued"),
-            match: (l) =>
-            l.status === "issued" },
+            match: (l) => l.status === "issued" },
           { id: "all", label: t("swRequests.segAll"),
             match: () => true },
         ]}
@@ -119,10 +153,8 @@ function historyOf(p: Papers, l: LetterRow, t: T): HistoryItem[] {
   if (l.step !== null) {
     const [word, tone] = LETTER_STATUS[l.status];
     out.push({ text: p.byLine(l.status === "issued"
-      ? t("swRequests.letHistSignedIssued")
+      ? t("swRequests.letHistIssuedBy")
       : VERB[l.status] ?? word, l.step), tone });
-  } else if (l.status === "issued") {
-    out.push({ text: t("swRequests.letHistIssued"), tone: "ok" });
   }
   return out;
 }
@@ -134,17 +166,19 @@ function LetterPage(props: { p: Papers; l: LetterRow }) {
   const e = p.data.people.person(l.employeeId);
   const joined = e === null ? "" : p.when(e.joinedOn);
   const company = p.data.companyName[p.lang];
+  const issued = l.status === "issued";
   return (
     <PaperDesk pdf={() => letterPdf(p, l)}
-      {...(l.status === "issued" ? {}
-        : { label: t("swRequests.letDownloadDraft") })}>
+      {...(issued ? {} : { label: t("swRequests.letDownloadDraft") })}>
     <Paper label={t("swRequests.letColLetter")} company={company}
       title={LETTER_KIND[l.kind]}
-      reference={l.reference} date={p.when(l.step?.on ?? l.requestedOn)}
-      {...(l.status === "issued" ? { stamp: t("tpl.paperSignedOff") } : {})}
-      sign={l.status === "issued" && l.step !== null
+      reference={l.reference}
+      date={p.when(l.issuedOn ?? l.requestedOn)}
+      {...(issued ? { stamp: t("tpl.paperSignedOff") } : {})}
+      sign={issued && l.step !== null
         ? p.byLine(t("swRequests.letSigned"), l.step)
-        : l.status === "issued" ? t("swRequests.letHistSignedIssued")
+        : l.status === "signed" && l.step !== null
+          ? p.byLine(t("swRequests.letSigned"), l.step)
           : t("swRequests.letToBeSigned", { name: p.nameOf(l.signerId),
             role: p.roleOf(l.signerId) })}>
       <p>{l.addressee}</p>
@@ -182,43 +216,66 @@ export function LetterRecord(props: { id: string }) {
       href={LIST} />;
   }
   const [word] = LETTER_STATUS[l.status];
-  const mayIssue = p.state.role === "gm";
+  const me = personFor(p.data, p.state.role);
+  const hr = p.data.people.personas().hrId;
   const act = (status: string, msg: string): void =>
     p.record(l.id, status, msg, l.step);
-  const actions = l.status === "draft" ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
-      onClick={() => act("pending", t("swRequests.letSentMsg"))}>
-      {t("swRequests.letSendSignature")}</button>
-  ) : l.status === "pending" ? (mayIssue ? (
-    <>
-      <button type="button" className={`${b.btn} ${b.primary}`}
+  const remind = (): void => {
+    p.dispatch({ type: "paper-remind", id: l.id, by: me,
+      role: p.state.role, on: p.data.signing.asOf });
+    p.toast.show(t("swRequests.letRemindedMsg"));
+  };
+  const button = (a: LetterAction): ReactNode => {
+    if (a === "send") return (
+      <button key={a} type="button" className={`${b.btn} ${b.primary}`}
+        onClick={() => act("pending", t("swRequests.letSentMsg"))}>
+        {t("swRequests.letSendSignature")}</button>);
+    if (a === "issue") return (
+      <button key={a} type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => act("issued", t("swRequests.letIssuedMsg"))}>
-        {t("swRequests.letSignIssue")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => act("withdrawn",
-          t("swRequests.letWithdrawnMsg"))}>
-        {t("swRequests.letWithdraw")}</button>
-    </>
-  ) : (
+        {t("swRequests.letIssueTo", { name: p.nameOf(l.employeeId) })}
+      </button>);
+    if (a === "sign") return (
+      <button key={a} type="button" className={`${b.btn} ${b.primary}`}
+        onClick={() => act("signed", t("swRequests.letSignedOff"))}>
+        {t("swRequests.letSignOff")}</button>);
+    if (a === "remind") return (
+      <button key={a} type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={remind}>{t("swRequests.letRemind")}</button>);
+    if (a === "withdraw") return (
+      <button key={a} type="button" className={`${b.btn} ${b.quiet}`}
+        onClick={() => act("withdrawn", t("swRequests.letWithdrawnMsg"))}>
+        {t("swRequests.letWithdraw")}</button>);
+    return (
+      <button key={a} type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={() => p.dispatch({ type: "paper-undo", id: l.id })}>
+        {t("swRequests.btnReopen")}</button>);
+  };
+  const todo = actionsFor({ state: l.status, role: p.state.role,
+    needsSignatory: l.needsSignatory, myTurn: l.signerId === me });
+  // A letter waiting for signature offers the signer's seat to anyone
+  // who is not the signer (HR included), as before.
+  const others = l.status === "for-signature" && !todo.includes("sign");
+  const actions = (
     <>
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => switchRole("gm")}>{switchLabel(p.data, "gm")}</button>
-      <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => act("withdrawn",
-          t("swRequests.letWithdrawnMsg"))}>
-        {t("swRequests.letWithdraw")}</button>
+      {todo.map(button)}
+      {others && (
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={() => switchRole("gm")}>
+          {switchLabel(p.data, "gm")}</button>
+      )}
     </>
-  )) : l.status === "issued" ? null : l.step !== null ? (
-    <button type="button" className={`${b.btn} ${b.secondary}`}
-      onClick={() => p.dispatch({ type: "paper-undo", id: l.id })}>
-      {t("swRequests.btnReopen")}</button>
-  ) : null;
+  );
+  const waiting = l.status === "for-signature" || l.status === "signed"
+    ? p.nameOf(l.status === "for-signature" ? l.signerId : hr) : null;
   return (
     <RecordTabs title={LETTER_KIND[l.kind]}
       back={{ label: t("swRequests.letTitle"), href: LIST }}
       lede={`${p.nameOf(l.employeeId)}, ` +
       p.roleOf(l.employeeId)}
     stats={[{ label: t("swRequests.colStatus"), value: word },
+      ...(waiting === null ? [] : [{ label: t("swRequests.letStatWaiting"),
+        value: waiting }]),
       { label: t("swRequests.letColRequested"),
         value: p.when(l.requestedOn) },
       l.monthlySalary !== null && l.kind === "salary-certificate"

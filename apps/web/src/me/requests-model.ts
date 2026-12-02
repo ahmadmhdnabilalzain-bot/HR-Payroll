@@ -2,7 +2,7 @@ import { askRows, isLetter, STATE_TONE } from "../asks/model";
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
-import { letterRows } from "../people/papers/model";
+import { letterIsOpen, letterRows } from "../people/papers/model";
 import { LETTER_KIND, LETTER_STATUS, type Tone }
   from "../people/papers/words";
 import {
@@ -47,7 +47,7 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
     .map((l): MyRequestItem => ({ id: l.id, kind: "Letter",
       on: l.requestedOn, title: LETTER_KIND[l.kind],
       word: LETTER_STATUS[l.status][0], tone: LETTER_STATUS[l.status][1],
-      open: l.status === "draft" || l.status === "pending",
+      open: letterIsOpen(l),
       ...(l.askId === null ? {} : { href: hrefOf("me", "ask", l.askId) }) }));
   const others = askRows(s).filter((a) => a.employeeId === me &&
     !isLetter(a.type)).map((a): MyRequestItem => ({ id: a.id,

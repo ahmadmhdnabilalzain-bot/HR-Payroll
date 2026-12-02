@@ -84,7 +84,8 @@ describe("the request catalogue", () => {
     expect(a.stepText).toBe("Step 1 of 2");
     expect(a.statusText).toBe("Waiting for Fatima Al Ketbi");
     const row = letterRows(d, s).find((l) => l.askId === a.id)!;
-    expect(row.status).toBe("pending");
+    // "for signature" is the one status word (was the internal "pending").
+    expect(row.status).toBe("for-signature");
     expect(row.signerId).toBe(FATIMA);
   });
 
@@ -105,16 +106,19 @@ describe("the request catalogue", () => {
       s = sign(s, "gm");
       const a = askById(s, s.catAsks[0]!.id)!;
       expect(a.progress.state).toBe("ready");
-      expect(a.statusText).toBe("Ready: download");
+      // Signed, not issued: the employee downloads only after HR issues.
+      expect(a.statusText).toBe("Signed");
       expect(open(s, "gm").some((t) => t.id.startsWith("ask:")))
         .toBe(false);
       const row = letterRows(d, s).find((l) => l.askId === a.id)!;
-      expect(row.status).toBe("issued");
-      expect(codeRows(d, s).some((c) => c.id === a.id)).toBe(true);
+      // Signed by every step; HR issues it next (not issued yet). The
+      // verification code exists once the letter is issued, not before.
+      expect(row.status).toBe("signed");
+      expect(codeRows(d, s).some((c) => c.id === a.id)).toBe(false);
       const notes = inboxNotes(d, as(s, "employee"))
         .filter((n) => n.id.startsWith("ask-note:"));
       expect(notes.map((n) => n.title)).toContain(
-        "Your salary certificate is ready");
+        "Your salary certificate is signed");
     });
 
   it("a return goes back to the requester; a resend starts again", () => {

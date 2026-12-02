@@ -27,7 +27,7 @@ export interface DocsSlice {
   docTaken: { docId: string; by: string; how: DocTake; on: string }[];
 }
 
-export type DocTake = "original" | "watermarked" | "print";
+export type DocTake = "original" | "watermarked" | "print" | "draft";
 
 export type DocOp =
   | { op: "open"; open: DocOpen }

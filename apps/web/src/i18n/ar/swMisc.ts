@@ -41,6 +41,13 @@ export const swMisc: ArOf<typeof en> = {
   asksSentAgainTo: "أُعيد الإرسال إلى {name}.",
   asksWithdraw: "سحب",
   asksWithdrawn: "تم سحب الطلب.",
+  asksIssueTo: "إصدار إلى {name}",
+  asksIssuedMsg: "صدر الخطاب إلى الموظف.",
+  asksRemind: "تذكير",
+  asksRemindedMsg: "أُرسل تذكير إلى الشخص الذي يوقّع.",
+  asksSignedNote: "تم التوقيع. تصدره الموارد البشرية بعد ذلك، ثم يمكنك تنزيله.",
+  asksSignedHrNote: "تم التوقيع. أصدره إلى الموظف؛ وحتى ذلك الحين يُعلَّم " +
+    "التنزيل بأنه مسودة.",
   asksDownloadRecordPdf: "تنزيل سجل الطلب PDF",
   asksStatSent: "مُرسل",
   asksStatWaitingFor: "بانتظار",
