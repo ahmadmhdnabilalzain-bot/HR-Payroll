@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { hrefOf, parseHash, type Route } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { pageLabel } from "../../nav/IndexSheet";
 import { seatOf } from "../../nav/seats";
+import { onPageHeading } from "../pageHeading";
 import { clearDirty, pageIsDirty, watchTyping } from "./dirty";
 import { guessTitle } from "./titles";
 import { close, cycle, follow, HOME_ID, initTabs, open, parseTabs,
@@ -78,9 +78,8 @@ export function useTabs(route: Route, on: boolean): TabsApi {
   useEffect(() => {
     if (!on) return undefined;
     setS((x) => follow(x, href, guess(route)));
-    const id = setTimeout(() => setS((x) => retitle(x, href, pageLabel())),
-      300);
-    return () => clearTimeout(id);
+    return onPageHeading((label) => setS((x) => retitle(x, href, label)),
+      { first: 300, every: 100, tries: 50 });
   }, [href, on]);
 
   const go = (to: string): void => {
