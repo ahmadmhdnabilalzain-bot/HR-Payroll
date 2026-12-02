@@ -115,7 +115,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10ch, 1fr));
   gap: var(--space-3);
-  align-items: end;
+  align-items: stretch;
+}
+
+/* The rating name is centred on the whole row, not sat on its foot. */
+.grid > .strong {
+  display: flex;
+  align-items: center;
 }
 
 /* A rating row after the first: a hairline, not a second gap. */

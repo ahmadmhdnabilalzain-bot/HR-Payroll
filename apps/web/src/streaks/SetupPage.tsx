@@ -7,6 +7,7 @@ import b from "../ui/button.module.css";
 import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { maySwitch } from "./state";
 import s from "./streaks.module.css";
+import tp from "../ui/templates/templates.module.css";
 
 /**
  * `#/streaks/setup`: the two switches. HR and the General manager see
@@ -18,7 +19,7 @@ export function SetupPage() {
   const { t } = useLocale();
   if (state.role !== "hr" && state.role !== "gm") {
     return (
-      <section className={s.page}>
+      <section className={tp.page}>
         <Outside />
         <PageFoot />
       </section>
@@ -29,7 +30,7 @@ export function SetupPage() {
   const on = state.streakOn;
   const board = state.boardOn;
   return (
-    <section className={s.page}>
+    <section className={tp.page}>
       <PageHead title={t("streaks.setupTitle")}
         lede={t("streaks.setupLede")} />
       <Card as="section" labelledBy="sw-streak" pad="md" container>

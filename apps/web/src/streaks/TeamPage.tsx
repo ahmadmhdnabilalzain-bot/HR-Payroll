@@ -9,6 +9,7 @@ import { Avatar, Card } from "../ui/kit";
 import { currentExplain } from "./explain";
 import { boardOf, mayOpenBoard, streaksOf, teamOf } from "./model";
 import s from "./streaks.module.css";
+import tp from "../ui/templates/templates.module.css";
 
 /**
  * `#/streaks/team`: the team leaderboard, ranked by current on-time
@@ -23,7 +24,7 @@ export function TeamPage() {
   const time = useTimeData();
   if (!mayOpenBoard(state.role)) {
     return (
-      <section className={s.page}>
+      <section className={tp.page}>
         <Outside />
         <PageFoot />
       </section>
@@ -37,7 +38,7 @@ export function TeamPage() {
   const byId = new Map(rows.map((r) => [r.id, r]));
   const board = boardOf(rows);
   return (
-    <section className={s.page}>
+    <section className={tp.page}>
       <PageHead title={t("streaks.boardTitle")}
         lede={t("streaks.boardLede")} />
       {!live ? <Card informational>

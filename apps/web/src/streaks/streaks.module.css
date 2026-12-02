@@ -1,14 +1,6 @@
 /* Attendance streaks (Visual v2): the kit's Card, SectionHeader,
  * StatTile, StatusChip and IconChip do the surfaces and titles. Tokens
  * only; logical properties; no hover styling here. */
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  min-inline-size: 0;
-  padding-block-end: var(--space-6);
-}
-
 .stack {
   display: grid;
   gap: var(--space-3);
