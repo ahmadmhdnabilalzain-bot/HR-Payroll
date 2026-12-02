@@ -22,6 +22,7 @@ import { useDecide } from "./useDecide";
 import type { Go } from "./PayRun";
 import g from "./Sign.module.css";
 import s from "./PayRun.module.css";
+import { Card } from "../ui/kit";
 
 /** A list of names in a sentence: "A", "A and B", "A, B and C". */
 function names(xs: string[]): string {
@@ -86,117 +87,119 @@ export function ApproveStep(p: { go: Go }) {
       </div>
       <aside className={`${g.side} ${s.sideCard}`}
         aria-labelledby="step-title">
-        <p className={g.eyebrowSide}>{t("payrun.nextStep")}</p>
-        <h2 id="step-title" className={g.sideTitle}>
-          {verdict === "approve" ? t("payrun.signedTitle")
-            : t("payrun.signNextTitle")}
-        </h2>
-        <p className={g.sideText}>
-          {verdict === "approve"
-            ? t("payrun.signedText", { name: checker.name[lang] })
-            : t("payrun.signNextText", { name: checker.name[lang] })}
-        </p>
-        <ol className={s.chain} aria-label={t("payrun.chainLabel")}>
-          <li className={s.chainItem} data-state="done">
-            <span className={s.chainNode} aria-hidden="true">
-              <Icon name="check" size={14} />
-            </span>
-            <div className={s.chainText}>
-              <p className={s.chainLabel}>{t("payrun.prepared")}</p>
-              <p className={s.chainWho}>{maker.name[lang]}</p>
-              <p className={s.chainRole}>{maker.role[lang]}</p>
-              <p className={s.chainWhen}>
-                {t("payrun.preparedWhen", { date: formatDate(
-                  detail.preparedOn, lang), time: detail.preparedAt })}
-              </p>
-              <a className={s.inlineLink} href={hrefOf("pay-run", "review")}>
-                {t("payrun.seePrepared")}</a>
-            </div>
-          </li>
-          {fin !== null && <ChainItem row={fin} />}
-          {/* The step being acted on here: its stamp and Undo are the
-              controls, so the item itself is information only. */}
-          <li className={s.chainItem} data-static=""
-            data-state={verdict === "approve" ? "done"
-              : verdict === "decline" ? "bad" : "now"}>
-            <span className={s.chainNode} aria-hidden="true">
-              {verdict === "approve" ? <Icon name="check" size={14} />
-                : verdict === "decline" ? <Icon name="x" size={14} /> : null}
-            </span>
-            {verdict === "approve" ? (
-              <SignStamp className={s.stamp} seal={false}
-                label={t("payrun.chainRecorded")}
-                name={checker.name[lang]} role={checker.role[lang]}
-                when={decidedAt} fresh={fresh}>
-                <ScriptSignature name={checker.name[lang]} />
-              </SignStamp>
-            ) : null}
-            {verdict === "approve" && undoBtn}
-            {verdict !== "approve" && (
+        <Card pad="none" container className={s.sideCard}>
+          <p className={g.eyebrowSide}>{t("payrun.nextStep")}</p>
+          <h2 id="step-title" className={g.sideTitle}>
+            {verdict === "approve" ? t("payrun.signedTitle")
+              : t("payrun.signNextTitle")}
+          </h2>
+          <p className={g.sideText}>
+            {verdict === "approve"
+              ? t("payrun.signedText", { name: checker.name[lang] })
+              : t("payrun.signNextText", { name: checker.name[lang] })}
+          </p>
+          <ol className={s.chain} aria-label={t("payrun.chainLabel")}>
+            <li className={s.chainItem} data-state="done">
+              <span className={s.chainNode} aria-hidden="true">
+                <Icon name="check" size={14} />
+              </span>
               <div className={s.chainText}>
-                <p className={s.chainLabel}>
-                  {verdict === "decline" ? t("payrun.chainDeclined")
-                    : t("payrun.chainWaiting")}
-                </p>
-                <p className={s.chainWho}>{checker.name[lang]}</p>
-                <p className={s.chainRole}>{checker.role[lang]}</p>
+                <p className={s.chainLabel}>{t("payrun.prepared")}</p>
+                <p className={s.chainWho}>{maker.name[lang]}</p>
+                <p className={s.chainRole}>{maker.role[lang]}</p>
                 <p className={s.chainWhen}>
-                  {waiting ? t("payrun.notYet") : decidedAt}
+                  {t("payrun.preparedWhen", { date: formatDate(
+                    detail.preparedOn, lang), time: detail.preparedAt })}
                 </p>
-                {undoBtn}
+                <a className={s.inlineLink} href={hrefOf("pay-run", "review")}>
+                  {t("payrun.seePrepared")}</a>
               </div>
-            )}
-          </li>
-        </ol>
-        <ReleaseStatus released={verdict === "approve"}
-          fresh={verdict === "approve" && fresh} />
-        {reason !== null && (
-          <div className={s.why} data-tone={blocked ? "bad" : "info"}
-            role="status">
-            <span className={s.dot8} aria-hidden="true"
-              data-tone={blocked ? "bad" : "info"} />
-            <div className={s.whyText}>
-              <p id="approve-why">{reason}</p>
-              {blocked && (
-                <a href="#/pay-run/fix" className={s.inlineLink}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    p.go("fix");
-                  }}>{t("payrun.goFix")}</a>
+            </li>
+            {fin !== null && <ChainItem row={fin} />}
+            {/* The step being acted on here: its stamp and Undo are the
+                controls, so the item itself is information only. */}
+            <li className={s.chainItem} data-static=""
+              data-state={verdict === "approve" ? "done"
+                : verdict === "decline" ? "bad" : "now"}>
+              <span className={s.chainNode} aria-hidden="true">
+                {verdict === "approve" ? <Icon name="check" size={14} />
+                  : verdict === "decline" ? <Icon name="x" size={14} /> : null}
+              </span>
+              {verdict === "approve" ? (
+                <SignStamp className={s.stamp} seal={false}
+                  label={t("payrun.chainRecorded")}
+                  name={checker.name[lang]} role={checker.role[lang]}
+                  when={decidedAt} fresh={fresh}>
+                  <ScriptSignature name={checker.name[lang]} />
+                </SignStamp>
+              ) : null}
+              {verdict === "approve" && undoBtn}
+              {verdict !== "approve" && (
+                <div className={s.chainText}>
+                  <p className={s.chainLabel}>
+                    {verdict === "decline" ? t("payrun.chainDeclined")
+                      : t("payrun.chainWaiting")}
+                  </p>
+                  <p className={s.chainWho}>{checker.name[lang]}</p>
+                  <p className={s.chainRole}>{checker.role[lang]}</p>
+                  <p className={s.chainWhen}>
+                    {waiting ? t("payrun.notYet") : decidedAt}
+                  </p>
+                  {undoBtn}
+                </div>
               )}
-              {!blocked && !a.isChecker && canSwitchSeatInPage(state) && (
-                <button type="button"
-                  className={`${b.btn} ${b.secondary} ${s.act}`}
-                  onClick={() => switchRole("gm")}>
-                  {switchLabel(data, "gm")}
-                </button>
-              )}
+            </li>
+          </ol>
+          <ReleaseStatus released={verdict === "approve"}
+            fresh={verdict === "approve" && fresh} />
+          {reason !== null && (
+            <div className={s.why} data-tone={blocked ? "bad" : "info"}
+              role="status">
+              <span className={s.dot8} aria-hidden="true"
+                data-tone={blocked ? "bad" : "info"} />
+              <div className={s.whyText}>
+                <p id="approve-why">{reason}</p>
+                {blocked && (
+                  <a href="#/pay-run/fix" className={s.inlineLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      p.go("fix");
+                    }}>{t("payrun.goFix")}</a>
+                )}
+                {!blocked && !a.isChecker && canSwitchSeatInPage(state) && (
+                  <button type="button"
+                    className={`${b.btn} ${b.secondary} ${s.act}`}
+                    onClick={() => switchRole("gm")}>
+                    {switchLabel(data, "gm")}
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        )}
-        {waiting && a.isChecker && (
-          <label className={g.ack}>
-            <input type="checkbox" checked={ack}
-              onChange={(e) => setAck(e.target.checked)} />
-            <span>{t("payrun.ackText")}</span>
-          </label>
-        )}
-        <ApproveAction go={p.go} acked={ack || !waiting} />
-        {waiting && a.isChecker && !ack && (
-          <p className={g.need}>{t("payrun.ackNeed")}</p>
-        )}
-        <div className={g.acts}>
-          <a className={`${b.btn} ${b.quiet}`} href="#/home">
-            {t("payrun.saveLeave")}
-          </a>
-          {waiting && a.isChecker && (
-            <button type="button" className={`${b.btn} ${b.danger}`}
-              disabled={!a.canDecide} onClick={() => decide("decline")}>
-              {t("payrun.declineBtn")}
-            </button>
           )}
-        </div>
-        <p className={g.sideText}>{t("payrun.signNote")}</p>
+          {waiting && a.isChecker && (
+            <label className={g.ack}>
+              <input type="checkbox" checked={ack}
+                onChange={(e) => setAck(e.target.checked)} />
+              <span>{t("payrun.ackText")}</span>
+            </label>
+          )}
+          <ApproveAction go={p.go} acked={ack || !waiting} />
+          {waiting && a.isChecker && !ack && (
+            <p className={g.need}>{t("payrun.ackNeed")}</p>
+          )}
+          <div className={g.acts}>
+            <a className={`${b.btn} ${b.quiet}`} href="#/home">
+              {t("payrun.saveLeave")}
+            </a>
+            {waiting && a.isChecker && (
+              <button type="button" className={`${b.btn} ${b.danger}`}
+                disabled={!a.canDecide} onClick={() => decide("decline")}>
+                {t("payrun.declineBtn")}
+              </button>
+            )}
+          </div>
+          <p className={g.sideText}>{t("payrun.signNote")}</p>
+        </Card>
       </aside>
     </div>
   );

@@ -151,16 +151,18 @@ export function FixStep() {
       </p>
 
       <div className={s.fileNow} aria-live="polite">
-        <span className={s.fileNowLabel}>{t("payrun.fileNow")}</span>
-        <span className={s.fileNowFigure} ref={figure}>
-          <RollDigits value={shown.total} size="lg" />
-        </span>
-        <span className={s.fileNowMeta} ref={heldBox}>
-          {t("payrun.fileLine", { count: shown.people })},{" "}
-          {noneHeld ? t("payrun.noneHeld") : <>
-            <RollMoney value={shown.held} size="sm" />{" "}
-            {t("payrun.heldNow")}</>}
-        </span>
+        <Card pad="none" container className={s.fileNowBox}>
+          <span className={s.fileNowLabel}>{t("payrun.fileNow")}</span>
+          <span className={s.fileNowFigure} ref={figure}>
+            <RollDigits value={shown.total} size="lg" />
+          </span>
+          <span className={s.fileNowMeta} ref={heldBox}>
+            {t("payrun.fileLine", { count: shown.people })},{" "}
+            {noneHeld ? t("payrun.noneHeld") : <>
+              <RollMoney value={shown.held} size="sm" />{" "}
+              {t("payrun.heldNow")}</>}
+          </span>
+        </Card>
       </div>
 
       <Card variant="flat" as="section" labelledBy="tofix-title"

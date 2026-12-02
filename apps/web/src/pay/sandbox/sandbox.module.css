@@ -26,7 +26,6 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .presets {
@@ -40,7 +39,7 @@
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
   text-align: start;
@@ -80,7 +79,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font-size: var(--text-md);
   font-weight: 400;
@@ -126,7 +125,7 @@
   list-style: none;
 }
 
-.planList li {
+.planCard[data-pad] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -134,7 +133,6 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
 .planList li > div {

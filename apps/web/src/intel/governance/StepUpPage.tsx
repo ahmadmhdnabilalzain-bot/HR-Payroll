@@ -63,7 +63,9 @@ export function StepUpPage(p: { id?: string | undefined }) {
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.stepOpen"), open],
         [t("swIntelGov.stepClosed"), all.length - open]]} />
-      <p className={s.note}>{OUTSIDE_NOTE}</p>
+      <Card variant="tinted" informational pad="none">
+        <p className={s.note}>{OUTSIDE_NOTE}</p>
+      </Card>
       {p.id === undefined && canAct(v, "stepup") && <NewRequest />}
       <Block id="step-list" container title={p.id === undefined
         ? t("swIntelGov.stepRequests") : t("swIntelGov.stepThis")}>
@@ -169,32 +171,34 @@ export function RequestActions(p: { requestId: string }) {
         t("swIntelGov.stepConfirmToast"));
     };
     return (
-      <form className={s.sheet} aria-label={t("swIntelGov.stepSecondLabel")}
-        onSubmit={(e) => { e.preventDefault(); check(); }}>
-        <strong>{t("swIntelGov.stepOwnPhone")}</strong>
-        <p className={s.muted}>{STEP_DEMO_NOTE}</p>
-        <div className={s.device} aria-label={t("swIntelGov.stepPhoneSim")}>
-          <span className={s.muted}>{t("swIntelGov.stepPhoneShows")}</span>
-          <span className={s.code} data-testid="device-code">
-            {shown.slice(0, 3)} {shown.slice(3)}</span>
-        </div>
-        <label className={s.field} htmlFor={`${id}-c`}>
-          <span>{t("swIntelGov.stepTypeCode")}</span>
-          <input id={`${id}-c`} className={s.input} inputMode="numeric"
-            autoComplete="one-time-code" value={code} aria-invalid={bad}
-            onChange={(e) => setCode(e.target.value)} />
-        </label>
-        {bad && <p className={s.error} role="alert">
-          {t("swIntelGov.stepBadCode")}</p>}
-        <div className={s.row}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}>
-            {t("swIntelGov.stepConfirm")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => r.decideSeq !== null && dispatch({
-              type: "gov-unlog", seq: r.decideSeq })}>
-            {t("swIntelGov.stepTakeSignoff")}</button>
-        </div>
-      </form>
+      <Card pad="none" container>
+        <form className={s.sheet} aria-label={t("swIntelGov.stepSecondLabel")}
+          onSubmit={(e) => { e.preventDefault(); check(); }}>
+          <strong>{t("swIntelGov.stepOwnPhone")}</strong>
+          <p className={s.muted}>{STEP_DEMO_NOTE}</p>
+          <div className={s.device} aria-label={t("swIntelGov.stepPhoneSim")}>
+            <span className={s.muted}>{t("swIntelGov.stepPhoneShows")}</span>
+            <span className={s.code} data-testid="device-code">
+              {shown.slice(0, 3)} {shown.slice(3)}</span>
+          </div>
+          <label className={s.field} htmlFor={`${id}-c`}>
+            <span>{t("swIntelGov.stepTypeCode")}</span>
+            <input id={`${id}-c`} className={s.input} inputMode="numeric"
+              autoComplete="one-time-code" value={code} aria-invalid={bad}
+              onChange={(e) => setCode(e.target.value)} />
+          </label>
+          {bad && <p className={s.error} role="alert">
+            {t("swIntelGov.stepBadCode")}</p>}
+          <div className={s.row}>
+            <button type="submit" className={`${b.btn} ${b.primary}`}>
+              {t("swIntelGov.stepConfirm")}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => r.decideSeq !== null && dispatch({
+                type: "gov-unlog", seq: r.decideSeq })}>
+              {t("swIntelGov.stepTakeSignoff")}</button>
+          </div>
+        </form>
+      </Card>
     );
   }
   return (r.stage === "declined" && r.decideSeq !== null &&
@@ -299,7 +303,11 @@ function NewRequest() {
             </label>
           ))}
         </fieldset>
-        {outsideApp(channel) && <p className={s.note}>{OUTSIDE_NOTE}</p>}
+        {outsideApp(channel) && (
+          <Card variant="tinted" informational pad="none">
+            <p className={s.note}>{OUTSIDE_NOTE}</p>
+          </Card>
+        )}
         <label className={s.field} htmlFor={`${id}-r`}>
           <span>{t("swIntelGov.reason")}</span>
           <textarea id={`${id}-r`} className={`${s.input} ${s.area}`}

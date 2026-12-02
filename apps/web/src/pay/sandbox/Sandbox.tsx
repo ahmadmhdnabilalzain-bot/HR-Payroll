@@ -90,20 +90,22 @@ export function Sandbox() {
         <ul className={s.planList}>
           {state.sandboxPlans.map((p) => (
             <li key={p.id} data-key={p.id}>
-              <div>
-                <strong>{mask(p.title)}</strong>
-                <span className={s.muted}>
-                  {t("swPay.sbxPlanLead", { count: p.people })}{" "}
-                  <Money value={p.net} size="sm" tween={false} signed />
-                  {t("swPay.sbxPlanTail", { by: p.by,
-                    date: formatDate(p.on, lang) })}
-                </span>
-              </div>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => {
-                  dispatch({ type: "sandbox-unsave", id: p.id });
-                  toast.show(t("swPay.sbxToastBack"));
-                }}>{t("swPay.shTakeBack")}</button>
+              <Card pad="none" container className={s.planCard}>
+                <div>
+                  <strong>{mask(p.title)}</strong>
+                  <span className={s.muted}>
+                    {t("swPay.sbxPlanLead", { count: p.people })}{" "}
+                    <Money value={p.net} size="sm" tween={false} signed />
+                    {t("swPay.sbxPlanTail", { by: p.by,
+                      date: formatDate(p.on, lang) })}
+                  </span>
+                </div>
+                <button type="button" className={`${b.btn} ${b.quiet}`}
+                  onClick={() => {
+                    dispatch({ type: "sandbox-unsave", id: p.id });
+                    toast.show(t("swPay.sbxToastBack"));
+                  }}>{t("swPay.shTakeBack")}</button>
+              </Card>
             </li>
           ))}
         </ul>

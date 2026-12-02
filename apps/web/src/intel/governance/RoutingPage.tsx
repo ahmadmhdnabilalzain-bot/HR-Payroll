@@ -47,8 +47,10 @@ export function RoutingPage() {
       <Strip items={[[t("swIntelGov.routeSamples"), rows.length],
         [t("swIntelGov.routeRerouted"), moved],
         [t("swIntelGov.routeNeedDecision"), todo]]} />
-      <p className={s.note}>{t("swIntelGov.routeRule", { rule: ROUTE_RULE,
+      <Card variant="tinted" informational pad="none">
+        <p className={s.note}>{t("swIntelGov.routeRule", { rule: ROUTE_RULE,
         sla })}</p>
+      </Card>
       <Block id="route-live" title={t("swIntelGov.routeLiveTitle")}
         informational>
         <p className={s.muted}>{t("swIntelGov.routeLive", { n: live.length,

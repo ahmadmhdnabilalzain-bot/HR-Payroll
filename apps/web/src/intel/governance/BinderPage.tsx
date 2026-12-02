@@ -198,7 +198,9 @@ function Dossier(p: { person: string; caseSeq: number }) {
                 code: doc.code }, t("swIntelGov.binderDlToast"), false)} />
           </div>
         )}
-        <p className={s.note}>{BINDER_DISCLAIMER}</p>
+        <Card variant="tinted" informational pad="none">
+          <p className={s.note}>{BINDER_DISCLAIMER}</p>
+        </Card>
       </Block>
       {compiled && (
         <>
@@ -216,7 +218,7 @@ function Dossier(p: { person: string; caseSeq: number }) {
               {x.paragraphs.map((para) => <p key={para} className={s.muted}>
                 {mask(para)}</p>)}
               {x.table !== undefined && (
-                <div className={s.scroll}>
+                <Card as="div" pad="none" container className={s.scroll}>
                   <table className={s.table}>
                     <caption className="visually-hidden">{x.title}
                     </caption>
@@ -228,7 +230,7 @@ function Dossier(p: { person: string; caseSeq: number }) {
                           <td key={j}>{mask(c)}</td>))}</tr>))}
                     </tbody>
                   </table>
-                </div>)}
+                </Card>)}
             </Block>
           ))}
         </>

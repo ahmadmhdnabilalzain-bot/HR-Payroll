@@ -156,10 +156,7 @@
   gap: var(--space-3);
   max-inline-size: 560px;
   padding: var(--space-5);
-  border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
 }
 .field {
   display: grid;
@@ -204,16 +201,13 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   font-weight: 600;
 }
 .tableWrap {
   max-block-size: 60vh;
   overflow: auto;
-  border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: none;
 }
 .total {
   display: flex;

@@ -286,7 +286,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
-  background: var(--color-surface);
+  background: var(--color-surface-2);
 }
 
 .person {

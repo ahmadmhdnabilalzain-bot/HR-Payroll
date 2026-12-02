@@ -47,7 +47,9 @@ export function LawPage() {
       <Strip items={[[t("swIntelGov.lawSources"), LAW_SOURCES.length],
         [t("swIntelGov.lawDrafts"), drafts.length],
         [t("swIntelGov.lawWaiting"), waiting]]} />
-      <p className={s.note}>{REDLINE_NOTE} {t("swIntelGov.lawNoWeb")}</p>
+      <Card variant="tinted" container pad="none">
+        <p className={s.note}>{REDLINE_NOTE} {t("swIntelGov.lawNoWeb")}</p>
+      </Card>
       <Sources may={canAct(v, "lawwatch")} />
       {canAct(v, "lawwatch") && <NewNote />}
       <Block id="law-drafts" title={t("swIntelGov.lawSuggested")}>
@@ -242,7 +244,9 @@ function Draft(p: { d: LawDraft }) {
         published: formatDate(e.note.published, lang) })}{" · "}
         <a href={e.note.link} target="_blank" rel="noopener noreferrer">
           {t("swIntelGov.lawTheSource")}</a></p>
-      <blockquote className={s.note}>{e.note.quote}</blockquote>
+      <Card variant="tinted" informational pad="none">
+        <blockquote className={s.note}>{e.note.quote}</blockquote>
+      </Card>
       <p aria-label={t("swIntelGov.lawRedline")} data-testid="redline">
         {parts.map((x, i) => x.type === "same" ? <span key={i}>{x.text}{" "}
         </span> : x.type === "del"

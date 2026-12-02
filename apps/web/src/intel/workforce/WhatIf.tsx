@@ -110,7 +110,9 @@ export function WhatIf() {
           doc={() => whatIfDoc(person, out, mode === "end" ? kindWord
             : t("swIntelGov.wiChangePay"), asOf)} />} />
       <Nav current="whatif" />
-      <p className={s.note}>{t("swIntelGov.wfBasis")}</p>
+      <Card variant="flat" informational pad="none">
+        <p className={s.note}>{t("swIntelGov.wfBasis")}</p>
+      </Card>
       <div className={s.split}>
         <Card as="section" labelledBy="wi-change" pad="md" container>
           <SectionHeader level={2} id="wi-change"

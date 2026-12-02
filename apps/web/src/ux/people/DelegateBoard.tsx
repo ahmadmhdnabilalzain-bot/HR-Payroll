@@ -7,6 +7,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useDemo } from "../../demo/state";
 import { canAct, viewerOf } from "../../intel/governance/access";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { SAMPLES, ctxFor, parseKey, stepKey, trayOf } from "./board";
 import { standInExplain } from "./explain";
@@ -151,7 +152,7 @@ export function DelegateBoard() {
         <p className={s.refusal} role="alert" data-refusal="">{refusal}</p>)}
       <ul className={s.cardList}>
         {SAMPLES.map((x) => (
-          <Card key={x.id} sample={x} may={may} picked={pick.picked}
+          <ChainCard key={x.id} sample={x} may={may} picked={pick.picked}
             over={over} tray={tray} name={name} say={say} lang={lang}
             onDrop={(k) => run({ kind: "drop", step: k })}
             onMenu={(person, k) => attempt(person, k)} />))}
@@ -166,7 +167,7 @@ function whyText(say: Say, r: Extract<Check, { ok: false }>,
     standIn: SIGN_ROLE_TEXT[r.standIn], holder: name(r.holder) });
 }
 
-function Card(p: { sample: RouteSample; may: boolean;
+function ChainCard(p: { sample: RouteSample; may: boolean;
   picked: string | null; over: string | null; tray: string[];
   name: (id: string | null) => string; say: Say; lang: "en" | "ar";
   onDrop: (key: string) => void;
@@ -177,70 +178,72 @@ function Card(p: { sample: RouteSample; may: boolean;
   const ctx = ctxFor(data, state, sample.aboutId);
   const [menu, setMenu] = useState<Record<string, string>>({});
   return (
-    <li className={s.card} data-sample={sample.id}>
-      <h3 className={s.cardTitle}>{sample.title}</h3>
-      <ol className={s.steps}>
-        {sample.chain.map((role, i) => {
-          const key = stepKey(sample.id, role);
-          const del = delegationOf(state.uxPeople, sample.id, role);
-          const now = holderNow(state.uxPeople, sample, role, ctx);
-          const standIn = ctx.holderOf(DELEGATE_OF[role]);
-          const ex = standInExplain({ stepId: sample.id, title:
-            sample.title, role, holder: standIn === null ? null
-              : name(standIn), say });
-          const chosen = menu[key] ?? "";
-          return (
-            <li key={key} className={s.step} data-drop-step={key}
-              data-over={p.over === key || undefined}>
-              <div className={s.stepHead}>
-                <strong>{say("del.step", { n: i + 1,
-                  role: SIGN_ROLE_TEXT[role] })}</strong>
-                <span>{say("del.signs", { name: name(now) })}</span>
-              </div>
-              <p className={s.muted}>{standIn === null
-                ? say("del.tableNone") : say("del.table",
-                  { name: name(standIn) })}{" "}
-              <ExplainLink explanation={ex}>
-                {say("del.explain")}</ExplainLink></p>
-              {del !== null && (
-                <div className={s.row} data-delegation={del.seq}>
-                  <span>{say("del.by", { name: name(del.to),
-                    by: name(del.by),
-                    date: formatDate(del.on, p.lang) })}</span>
-                  {p.may && <button type="button"
-                    className={`${b.btn} ${b.quiet}`}
-                    onClick={() => {
-                      dispatch({ type: "ux-undelegate", seq: del.seq });
-                      toast.show(say("del.undone"));
-                    }}>{say("del.take")}</button>}
-                </div>)}
-              {p.may && p.picked !== null && (
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  data-drop-button={key}
-                  onClick={() => p.onDrop(key)}>
-                  {say("del.dropHere", { name: name(p.picked) })}</button>)}
-              {p.may && (
-                <div className={s.row}>
-                  <label>
-                    <span className={s.muted}>{say("del.menu")}</span>{" "}
-                    <select className={s.select} value={chosen}
-                      data-menu={key}
-                      onChange={(e) => setMenu({ ...menu,
-                        [key]: e.target.value })}>
-                      <option value="">{say("del.menuChoose")}</option>
-                      {p.tray.map((id) => (
-                        <option key={id} value={id}>{name(id)}</option>))}
-                    </select>
-                  </label>
+    <li data-sample={sample.id}>
+      <Card pad="none" container className={s.card}>
+        <h3 className={s.cardTitle}>{sample.title}</h3>
+        <ol className={s.steps}>
+          {sample.chain.map((role, i) => {
+            const key = stepKey(sample.id, role);
+            const del = delegationOf(state.uxPeople, sample.id, role);
+            const now = holderNow(state.uxPeople, sample, role, ctx);
+            const standIn = ctx.holderOf(DELEGATE_OF[role]);
+            const ex = standInExplain({ stepId: sample.id, title:
+              sample.title, role, holder: standIn === null ? null
+                : name(standIn), say });
+            const chosen = menu[key] ?? "";
+            return (
+              <li key={key} className={s.step} data-drop-step={key}
+                data-over={p.over === key || undefined}>
+                <div className={s.stepHead}>
+                  <strong>{say("del.step", { n: i + 1,
+                    role: SIGN_ROLE_TEXT[role] })}</strong>
+                  <span>{say("del.signs", { name: name(now) })}</span>
+                </div>
+                <p className={s.muted}>{standIn === null
+                  ? say("del.tableNone") : say("del.table",
+                    { name: name(standIn) })}{" "}
+                <ExplainLink explanation={ex}>
+                  {say("del.explain")}</ExplainLink></p>
+                {del !== null && (
+                  <div className={s.row} data-delegation={del.seq}>
+                    <span>{say("del.by", { name: name(del.to),
+                      by: name(del.by),
+                      date: formatDate(del.on, p.lang) })}</span>
+                    {p.may && <button type="button"
+                      className={`${b.btn} ${b.quiet}`}
+                      onClick={() => {
+                        dispatch({ type: "ux-undelegate", seq: del.seq });
+                        toast.show(say("del.undone"));
+                      }}>{say("del.take")}</button>}
+                  </div>)}
+                {p.may && p.picked !== null && (
                   <button type="button" className={`${b.btn} ${b.secondary}`}
-                    disabled={chosen === ""}
-                    onClick={() => p.onMenu(chosen, key)}>
-                    {say("del.menuGo")}</button>
-                </div>)}
+                    data-drop-button={key}
+                    onClick={() => p.onDrop(key)}>
+                    {say("del.dropHere", { name: name(p.picked) })}</button>)}
+                {p.may && (
+                  <div className={s.row}>
+                    <label>
+                      <span className={s.muted}>{say("del.menu")}</span>{" "}
+                      <select className={s.select} value={chosen}
+                        data-menu={key}
+                        onChange={(e) => setMenu({ ...menu,
+                          [key]: e.target.value })}>
+                        <option value="">{say("del.menuChoose")}</option>
+                        {p.tray.map((id) => (
+                          <option key={id} value={id}>{name(id)}</option>))}
+                      </select>
+                    </label>
+                    <button type="button" className={`${b.btn} ${b.secondary}`}
+                      disabled={chosen === ""}
+                      onClick={() => p.onMenu(chosen, key)}>
+                      {say("del.menuGo")}</button>
+                  </div>)}
             </li>
           );
         })}
-      </ol>
+        </ol>
+      </Card>
     </li>
   );
 }
