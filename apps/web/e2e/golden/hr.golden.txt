@@ -2624,6 +2624,148 @@ Your rating
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/forecast
+, HR manager
+/
+10
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Go to Home
+HR switches modules on in Setup. Nothing here has been deleted.
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+Open
+Operations
+Pay
+People
+Reports
+Revenue forecast is not on for your company
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] Loading
+[aria-label] Location
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/projects/pj-credit
+, HR manager
+/
+10
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Go to Home
+HR switches modules on in Setup. Nothing here has been deleted.
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+Open
+Operations
+Pay
+People
+Project management is not on for your company
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] Loading
+[aria-label] Location
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/pro/c1-92d3ku
 /
 Back to the bank (demo)
@@ -3757,6 +3899,7 @@ Expense claim
 Experience letter
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 General manager
@@ -3903,6 +4046,7 @@ Checklist templates
 Custom fields
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Experience letter
 FK
@@ -3913,6 +4057,7 @@ Grades and levels
 HR manager
 HR manager, then General manager
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 IT and equipment
@@ -3935,6 +4080,7 @@ Other IT request
 PRO
 Pay
 People
+Performance extras
 Printer or meeting-room problem
 Proof of address
 Proof of employment
@@ -6131,17 +6277,25 @@ VAT return
 ⌘K
 ## #/books/recurring
 , HR manager
+. Runs so far: 0
+1,250.00
 10
 29
 3
+300.00
 7
+AED
+AED 1,250.00
+AED 300.00
 Accountant workspace
+Active
 Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Asset categories
 Asset register report
+Bank account charges accrual
 Bank feeds
 Books integrity
 Budget against actual
@@ -6154,8 +6308,11 @@ Count variances
 Customer receipts
 Customers
 Data room
+Depreciation on computer equipment
 Depreciation run
 E-invoicing readiness
+Each run:
+End
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense reports
 FK
@@ -6166,6 +6323,7 @@ Fold the rail
 Gratuity liability
 Hide amounts
 Home
+How this is worked out: Next recurring journal
 Inbox
 Invoice checks
 Invoice export
@@ -6175,19 +6333,24 @@ Journals
 Journals that repeat each month, quarter or year. Each run prepares a manual journal that waits for a second person to sign it off, so nothing posts on its own.
 Low stock
 Month-end close
+Monthly. Last day of the period. From 2027-01
 MubinFlow demo: fictional data
 New recurring journal
-No recurring journal yet.
+Next due: 2027-01, dated 31 January 2027
+Next due: 2027-01, dated 31 March 2027
+No run yet.
 Nothing here
 Nothing is due.
 Open
 Operations
+Pause
 Pay
 Payroll forecast
 Payroll journal
 People
 Periods and close
 Posting matrix
+Quarterly. Last day of the period. From 2027-01 to 2027-12
 Quotes
 Recurring journals
 Reports
@@ -7924,6 +8087,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Documents read switched on
 Every change to the company's settings is kept as a numbered version. Nothing is overwritten or deleted. This page is read only. Each version is linked to the one before by a hash, so a changed or missing version is found. The versions are not signed. The chain of 5 versions is sound.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -7958,6 +8122,7 @@ Retention run
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 Version
@@ -8017,6 +8182,7 @@ c704a41432
 API keys
 Account mapping
 Accounting
+Accounting connectors
 Accounting package A
 Accounting package B
 Accounting package C
@@ -8026,12 +8192,14 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Calendar feeds
 Chat messages
+Chat notices
 Client mapping or starter
 Connector
 Decisions by message
 Demo adapter
 Demo adapter: the file layout is a generic stand-in, not any vendor's own format. Nothing is sent to any system.
 Direction
+E-invoicing exchange
 E-mail notifications
 ERP connection
 ERP system A
@@ -8060,6 +8228,7 @@ Operations
 Pay
 People
 Reports
+Reports by SFTP
 Search people and actions
 Setup
 Signed in as
@@ -8650,6 +8819,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -8688,6 +8858,7 @@ Save settings
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 Templates and clauses
@@ -9891,6 +10062,7 @@ Data location
 Data requests
 Data residency
 Date
+Directory sync
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Existing customer
 Extra facts to ask for on a lead or an opportunity.
@@ -10013,6 +10185,7 @@ Search people and actions
 Security review
 Setup
 Sign-off tiers
+Signature providers
 Signed in as
 Signed off by (1)
 Signed off by (2)
@@ -10165,6 +10338,7 @@ Data import
 Data location
 Data requests
 Data residency
+Directory sync
 Each import is kept as a batch that can be read and rolled back.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -10198,6 +10372,7 @@ Retention run
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 The batch is listed here with its state.
@@ -11182,7 +11357,7 @@ Waiting for sign-off
 ## #/desk/building
 , HR manager
 10
-10188 Why this figure
+10188 kWh Why this figure
 19 Why this figure
 2 Why this figure
 2 to look at
@@ -11190,17 +11365,17 @@ Waiting for sign-off
 3
 4 Why this figure
 7
-A2 Open floor 29.9 Why this figure 53 Why this figure 4556 Why this figure 8.0 Why this figure
+A2 Open floor 29.9 Why this figure 53 Why this figure 4556 kWh Why this figure 8.0 Why this figure
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 B3 Project floor
-B3 Project floor 8.1 Why this figure 23 Why this figure 2968 Why this figure 19.3 Why this figure
+B3 Project floor 8.1 Why this figure 23 Why this figure 2968 kWh Why this figure 19.3 Why this figure
 B3 Project floor is used under 30% of its seats on Wednesdays, Thursdays, Fridays: consider closing it that day.
 Book the review
 Building and energy
 C1 Meeting rooms
-C1 Meeting rooms 7.6 Why this figure 15 Why this figure 1430 Why this figure 9.9 Why this figure
+C1 Meeting rooms 7.6 Why this figure 15 Why this figure 1430 kWh Why this figure 9.9 Why this figure
 C1 Meeting rooms is used under 30% of its seats on Fridays: consider closing it that day.
 Case binder
 Corporate tax flags
@@ -11220,7 +11395,7 @@ Hiring return
 Home
 How much each zone is used and what it costs in energy, as counts and kWh. No one is identified.
 Inbox
-L0 Lobby and reception 7.5 Why this figure 13 Why this figure 1234 Why this figure 8.7 Why this figure
+L0 Lobby and reception 7.5 Why this figure 13 Why this figure 1234 kWh Why this figure 8.7 Why this figure
 Leave as it is
 Midday-break evidence
 MubinFlow demo: fictional data
@@ -14616,6 +14791,180 @@ Wed 28 Oct None Plan the appraisal timeline (open)
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/directory-sync/setup
+, HR manager
+10
+29
+3
+7
+A seat is an access role from the access model. Each group gives at most one seat.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attribute mapping
+Auditor, read only
+CRM templates
+Chat cards
+Choose the directory to read. Both are Demo connectors with fictional data.
+Company
+Compare old payroll
+Configuration versions
+Conflict rules
+Connectors
+Contract reminders
+Culture modules
+Data location
+Data requests
+Data residency
+Demo connectors only: fictional directory traffic. Nothing is sent to a real directory.
+Department
+Directory A (Demo connector) Demo connector
+Directory B (Demo connector) Demo connector
+Directory groups to seats
+Directory sync
+Directory sync (Demo connector)
+Directory wins
+Display name
+Email
+Employee
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Field Side that wins
+Finance clerk
+Finance manager
+Finance, read only
+Flag, do not apply
+Fold the rail
+General manager
+Groups
+HR manager
+HR officer
+HR wins
+Help
+Hide amounts
+Home
+IT administrator
+IT support
+Import
+Inbox
+Job title
+Join key: the staff number, fixed. Every account is matched on it.
+Keep people and groups in step with the company directory. Nothing changes until IT signs off the preview.
+Keeps people and groups in step with the company's directory through two Demo connectors. A preview is signed off by IT before it is applied. Nothing is ever deleted.
+Line manager
+Line manager (staff number)
+Mail
+Manager
+MubinFlow demo: fictional data
+Name
+Not changed yet.
+Not mapped
+Not synced
+Off
+Off by default. While it is off, nothing is read, previewed or changed.
+Open
+Operations
+Pay
+People
+People import
+Personal data kept
+Photo privacy
+Privacy and retention
+Purchase settings
+Queues and SLA
+Reports
+Retention run
+Save mapping
+Search people and actions
+Seat
+Security review
+Setup
+Signature providers
+Signed in as
+Skip to the page
+When a field differs, the side that wins is copied across. A field with no winner is flagged and never applied.
+Which directory attribute fills which employee field.
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Attribute mapping
+[aria-label] Connectors
+[aria-label] Department
+[aria-label] Directory sync (Demo connector): Off
+[aria-label] Directory sync setup switch
+[aria-label] Display and language
+[aria-label] Display name
+[aria-label] Email
+[aria-label] Groups
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Job title
+[aria-label] Line manager (staff number)
+[aria-label] Loading
+[aria-label] Mail
+[aria-label] Manager
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Name
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Seat
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] zarqan-grp-auditor
+[aria-label] zarqan-grp-employee
+[aria-label] zarqan-grp-finance-clerk
+[aria-label] zarqan-grp-finance-manager
+[aria-label] zarqan-grp-finance-read-only
+[aria-label] zarqan-grp-general-manager
+[aria-label] zarqan-grp-hr-manager
+[aria-label] zarqan-grp-hr-officer
+[aria-label] zarqan-grp-it-administrator
+[aria-label] zarqan-grp-it-support
+[aria-label] zarqan-grp-line-manager
+[aria-label] zarqan-grp-pilot
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+zarqan-grp-auditor
+zarqan-grp-employee
+zarqan-grp-finance-clerk
+zarqan-grp-finance-manager
+zarqan-grp-finance-read-only
+zarqan-grp-general-manager
+zarqan-grp-hr-manager
+zarqan-grp-hr-officer
+zarqan-grp-it-administrator
+zarqan-grp-it-support
+zarqan-grp-line-manager
+zarqan-grp-pilot
+العربية
+⌘K
 ## #/docgaps
 , HR manager
 0
@@ -16331,6 +16680,206 @@ Youssef Adel
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/engage-extras
+, HR manager
+10
+29
+3
+7
+A one-question poll to a group you choose, single or several choices, anonymous if you want, with results hidden until enough people have voted.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Candidate data retention
+Changes
+Checklist templates
+Custom fields
+Document types
+Employee categories
+Engagement extras
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Grades and levels
+Hide amounts
+Hiring extras
+Hiring setup
+Home
+Inbox
+Insight and operations
+Jobs and grades
+KPI library
+Letter templates
+MubinFlow demo: fictional data
+No changes yet.
+Nothing here
+Off
+Open
+Operations
+PRO
+Pay
+People
+Performance extras
+Polls
+Public thanks between colleagues with a monthly allowance of points to give, a small rewards catalogue that HR keeps, and HR sign-off for every redemption. Points are not money.
+Recognition points and rewards
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+Switch on
+Talent extras
+Two optional features. Both are off until HR or the General manager switches them on. Switching one off hides its pages.
+Workforce intelligence
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Engagement extras
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/esign-provider/setup
+, HR manager
+10
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM templates
+Chat cards
+Company
+Compare old payroll
+Configuration versions
+Contract reminders
+Culture modules
+Data location
+Data requests
+Data residency
+Demo connector
+Demo signature provider
+Directory sync
+Documents can be signed through an outside signature service. Built-in signing stays the default and the fallback.
+Each provider is listed with the kind of connection it uses.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Help
+Hide amounts
+Home
+Import
+Inbox
+MubinFlow demo: fictional data
+Not changed yet.
+Off
+Open
+Operations
+Pay
+People
+People import
+Personal data kept
+Photo privacy
+Privacy and retention
+Provider registry
+Purchase settings
+Queues and SLA
+Reports
+Retention run
+Search people and actions
+Security review
+Sends documents for signature through a Demo signature provider. Built-in signing stays the default and the fallback.
+Setup
+Signature providers
+Signature providers (Demo connector)
+Signed in as
+Skip to the page
+The Demo connector reaches no signature service. Envelopes, status and signed files are fictional.
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Provider registry
+[aria-label] Sections
+[aria-label] Signature providers (Demo connector): Off
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/exitdoc
 , HR manager
 10
@@ -16717,6 +17266,436 @@ VAT return
 [aria-label] Display and language
 [aria-label] Download as
 [aria-label] Expenses by person, category and cost centre
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/feature-switches
+, HR manager
+10
+29
+3
+7
+A catalogue of benefits, who is eligible, and a company report.
+A demo identity provider and a sign-in log, for HR and the General manager. Nothing is linked to a real company directory.
+A read-only forecast by month from the sales pipeline and project hours: best, expected and worst.
+Access requests
+Access review
+Adds a Sign in with UAE Pass (Demo connector) button to the sign-in screen. No UAE Pass service is contacted.
+Adds a one-time code step after a person is chosen at sign-in. Uses the demo SMS connector: no text message is sent.
+All pages
+An employee asks to split net pay between accounts; HR signs off the split and a second person signs off bank changes. Demo data only.
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Auditor access
+Benefits and perks
+Bonus pool drafts
+Candidate portal
+Candidates see their status, interview times and offers through a private link.
+Change sign-off
+Clock-in is placed against the work sites. A clock-in outside a site is recorded and flagged for HR review, not refused, unless HR turns refusal on. No coordinates are kept in the audit.
+DIFC savings scheme (DEWS)
+Decision cover
+Demo connectors
+Demo webhooks: event types, an endpoint form, and signed deliveries with replay. Nothing is sent outside the app.
+Direct bank payment status
+Draft bonus pools on the bonus page, for the sign-off trail. Nothing is paid from a draft.
+Duties
+Each feature is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Feature switches
+Fold the rail
+Four sign-in seats for the sales and service desk teams: sales manager, sales representative, service desk manager and service desk agent. Off: the role menu offers the default seats only.
+Geofence rules for clock-in
+Hide amounts
+Home
+Inbox
+Joiners upload papers and fill in details before day one.
+MubinFlow demo: fictional data
+Not changed yet.
+Notice preferences by kind, a daily digest and the demo mailbox. Chat is a Demo connector and is not connected.
+Notices by e-mail and chat
+Off
+Open
+Operations
+Pay
+Pay to several accounts
+Pension rate table and journal
+People
+Permissions
+Pre-boarding
+Project management
+Projects with phases and tasks, people planned on them, a week grid and a status page. Records hours; posts and pays nothing.
+Refuse outside the site: off (turn on)
+Reports
+Revenue forecast
+Roles
+Sales and service desk seats
+Search people and actions
+Second step
+Setup
+Shows the dated GPSSA rate table and a monthly pension journal for sign off. Shows only while Compute pension is also on.
+Sign-in
+Sign-in networks
+Sign-in with a mobile code
+Sign-off levels
+Sign-off rules
+Signed in as
+Single sign-on
+Skip to the page
+Support access
+The DIFC employer setting for the savings scheme on the pay run. Off, the pay run is unchanged.
+The page where IT and HR list the networks people may sign in from. Off hides the page and keeps the list as it is.
+The payment status tab, with a Demo connector. Nothing is sent to a real bank.
+Time-limited seats for a support vendor, each with its own scopes. Pay is never open to support. Off: no seat can be granted or opened.
+Two labelled demo connectors with fictional data: a sales system and an issue tracker, each with a run log. Nothing leaves the app.
+UAE Pass sign-in
+Users
+Webhooks
+Who signs what
+Workflow builder
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Benefits and perks: Off
+[aria-label] Bonus pool drafts: Off
+[aria-label] Candidate portal: Off
+[aria-label] DIFC savings scheme (DEWS): Off
+[aria-label] Demo connectors: Off
+[aria-label] Direct bank payment status: Off
+[aria-label] Display and language
+[aria-label] Feature switches
+[aria-label] Geofence rules for clock-in: Off
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notices by e-mail and chat: Off
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay to several accounts: Off
+[aria-label] Pension rate table and journal: Off
+[aria-label] Pre-boarding: Off
+[aria-label] Project management: Off
+[aria-label] Revenue forecast: Off
+[aria-label] Sales and service desk seats: Off
+[aria-label] Sections
+[aria-label] Sign-in networks: Off
+[aria-label] Sign-in with a mobile code: Off
+[aria-label] Single sign-on: Off
+[aria-label] Suggested next steps
+[aria-label] Support access: Off
+[aria-label] UAE Pass sign-in: Off
+[aria-label] Undo history
+[aria-label] Webhooks: Off
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/fin-switch/connectors
+, HR manager
+10
+29
+3
+7
+A demo drop folder that sends report files to a demo SFTP server on a schedule. Nothing leaves the demo.
+A demo exchange that packs invoices for the demo network and tracks each one's status. No live network is called.
+API keys
+Accounting
+Accounting connectors
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Changes
+Chat messages
+Chat notices
+Decisions by message
+Demo connectors that write journal files in one generic layout for eight demo accounting packages and ERP systems, and check supplier and customer files. No live system is called.
+E-invoicing exchange
+E-mail notifications
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Finance features
+Fold the rail
+Hide amounts
+Home
+Inbox
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+No changes yet.
+Nothing here
+Off
+Open
+Operations
+Pay
+People
+Reports
+Reports by SFTP
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Switch on
+Three optional finance features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Webhooks
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Finance features
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/fin-switch/filedrop
+, HR manager
+10
+29
+3
+7
+A demo drop folder that sends report files to a demo SFTP server on a schedule. Nothing leaves the demo.
+A demo exchange that packs invoices for the demo network and tracks each one's status. No live network is called.
+API keys
+Accounting
+Accounting connectors
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Changes
+Chat messages
+Chat notices
+Decisions by message
+Demo connectors that write journal files in one generic layout for eight demo accounting packages and ERP systems, and check supplier and customer files. No live system is called.
+E-invoicing exchange
+E-mail notifications
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Finance features
+Fold the rail
+Hide amounts
+Home
+Inbox
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+No changes yet.
+Nothing here
+Off
+Open
+Operations
+Pay
+People
+Reports
+Reports by SFTP
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Switch on
+Three optional finance features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Webhooks
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Finance features
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/fin-switch/einvx
+, HR manager
+10
+29
+3
+7
+A demo drop folder that sends report files to a demo SFTP server on a schedule. Nothing leaves the demo.
+A demo exchange that packs invoices for the demo network and tracks each one's status. No live network is called.
+API keys
+Accounting
+Accounting connectors
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Changes
+Chat messages
+Chat notices
+Decisions by message
+Demo connectors that write journal files in one generic layout for eight demo accounting packages and ERP systems, and check supplier and customer files. No live system is called.
+E-invoicing exchange
+E-mail notifications
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Finance features
+Fold the rail
+Hide amounts
+Home
+Inbox
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+No changes yet.
+Nothing here
+Off
+Open
+Operations
+Pay
+People
+Reports
+Reports by SFTP
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Switch on
+Three optional finance features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Webhooks
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Finance features
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -18627,6 +19606,7 @@ Data location
 Data requests
 Data residency
 Digital banking support Customer James Whitfield, Latifa Al Hammadi James Whitfield Least loaded
+Directory sync
 Each queue has people who work it, a lead, a rule for who gets a new ticket and a service policy.
 Edit
 Ends at
@@ -18682,6 +19662,7 @@ Save working hours
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Site visits
 Skip to the page
@@ -19141,12 +20122,14 @@ Decisions recorded
 Document types
 Emiratisation plan
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fold the rail
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 How long the company keeps candidate data after a requisition closes, and the candidates past that date. Every action records a decision. Nothing is deleted.
@@ -19165,6 +20148,7 @@ PRO
 Past the retention date Explain
 Pay
 People
+Performance extras
 Reports
 Request templates
 Retention period not set: choose one
@@ -19223,6 +20207,112 @@ Workforce intelligence
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/hire-extras
+, HR manager
+10
+29
+3
+7
+A meeting link per interview slot from a Demo meeting connector, shown to the candidate and the panel.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check provider link
+Background check settings
+Candidate data retention
+Candidate tags and saved searches
+Change log
+Checklist templates
+Custom fields
+Custom hiring stages
+Document types
+Employee categories
+Engagement extras
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Grades and levels
+Hide amounts
+Hiring extras
+Hiring setup
+Home
+Inbox
+Insight and operations
+Internal job board
+Job boards (Demo connectors)
+Jobs and grades
+KPI library
+Letter templates
+MubinFlow demo: fictional data
+No changes yet.
+Nothing here
+Off
+One posting screen for four labelled Demo connectors: publish, update, close and applications into the pipeline.
+Open
+Open positions shown to current staff first, and an 'I am interested' application tracked on the pipeline.
+Operations
+Order a check for a candidate or a new joiner from a labelled Demo provider, after consent. HR only sees the results.
+PRO
+Pay
+People
+Performance extras
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Six optional hiring features. All are off until HR or the General manager turns one on. Turning one off hides its screens; the data it kept stays in the company's records.
+Skip to the page
+Stages and their order per requisition template, each with its scorecard and who decides.
+Suspension pay policy
+Tags on candidates to group and search, and searches you can save and open again.
+Talent extras
+Turn on
+Video interview links
+Workforce intelligence
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] Hiring extras
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/hirepol
 , HR manager
 10
@@ -19251,6 +20341,7 @@ Customer service officer
 Document types
 Driver
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive assistant
 FK
@@ -19267,6 +20358,7 @@ HR reviews, Finance checks the cost, then the General Manager signs off
 HR reviews, then the General Manager signs off
 Head of corporate banking
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 IT manager
@@ -19290,6 +20382,7 @@ PRO
 Pay
 Payments officer
 People
+Performance extras
 Position name
 Relationship manager
 Relationship officer
@@ -23721,6 +24814,7 @@ Demo company (holds back nothing; a real tenant starts the modules marked gated 
 Document types
 Emergency roll-call
 Employee categories
+Engagement extras
 Enter each official date with where you read it (the announcement). Nothing is built in: with no date entered, the calendar check says nothing about holidays.
 Enter the number your municipality sets and where you read it. With none entered, housing shows no warning.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -23732,6 +24826,7 @@ Friday prayer window
 From
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Housing and bed-space
@@ -23752,6 +24847,7 @@ PRO
 Pay
 People
 People per room, at most
+Performance extras
 Public holidays your company follows
 Ramadan dates
 Remove
@@ -26796,6 +27892,7 @@ Data room link lifetime (hours)
 Decision post-mortem log
 Defaults of a company type
 Demo tenant
+Directory sync
 ESG workforce report
 Each module is switched on or off for this company. Where a module carries a legal risk it is off by default for a real company, with the risk beside the switch.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -26848,6 +27945,7 @@ Security review
 Security review reference (concerns channel)
 Settings these modules add
 Setup
+Signature providers
 Signed in as
 Skip to the page
 Small or medium company
@@ -27596,6 +28694,7 @@ Emiratisation
 Emiratisation and regulated roles
 Emiratisation optimiser Default for a real company: on. Targets as read (CBUAE release 22 April 2026); the fine is a planning estimate from a secondary figure, never an amount owed (register SP04); class and fee tables entered by a person.
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -27603,6 +28702,7 @@ Fold the rail
 GCC and pension
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Inbox
@@ -27622,6 +28722,7 @@ Pay
 Pay equity
 Pay equity Default for a real company: off. No text read: aggregates only, groups under five hidden, no person flagged.
 People
+Performance extras
 Reports
 Request templates
 Risk: A sector target is not a quota for one company; the counting rule is the client's to confirm.
@@ -32270,14 +33371,17 @@ A notice goes out only when its type is on here and the person has turned notice
 A real messaging app is not connected. Choosing it makes every message stop with a clear reason until a connection is built.
 API keys
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Calendar feeds
 Channel
 Chat messages
+Chat notices
 Decisions by message
 Demo channel: nothing is sent to anyone
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -32308,6 +33412,7 @@ Payslip ready
 People
 Pick someone who turned notices on and a kind. The message is queued in the delivery log. Nothing is sent to anyone.
 Reports
+Reports by SFTP
 Salaries sent for payment
 Save notices
 Search people and actions
@@ -32369,15 +33474,18 @@ Webhooks
 7
 API keys
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Calendar feeds
 Chat messages
+Chat notices
 Consent record
 Decisions by message
 Delivery log
 Demo channel: nothing is sent to anyone
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -32402,6 +33510,7 @@ Pay
 People
 Read delivery status
 Reports
+Reports by SFTP
 Search people and actions
 Setup
 Signed in as
@@ -35485,6 +36594,7 @@ Workforce ESG report
 A pay run is signed off on screen, where the checks are shown. It is never answered by message.
 API keys
 Accounting
+Accounting connectors
 All pages
 Always
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -35492,7 +36602,9 @@ Ask, search or run a command
 Calendar feeds
 Changes
 Chat messages
+Chat notices
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Edit
@@ -35526,6 +36638,7 @@ Pay
 Pay run
 People
 Reports
+Reports by SFTP
 Sample message
 Search people and actions
 Setup
@@ -35600,6 +36713,7 @@ A calendar can read a feed. It cannot change anything in the records.
 API keys
 About a feed
 Accounting
+Accounting connectors
 All pages
 Always
 Anyone with the address can read it, so keep it secret. Turn a feed off to stop it, then on again for a new address.
@@ -35609,9 +36723,11 @@ Built on
 Calendar feeds
 Changes
 Chat messages
+Chat notices
 Counts are as of the date above.
 Decisions by message
 Document renewals
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Edit
@@ -35641,6 +36757,7 @@ People
 Public holidays
 Read only
 Reports
+Reports by SFTP
 Search people and actions
 Setup
 Show leave, holidays and dates in a phone or desktop calendar. Nothing is connected yet. No feed is published.
@@ -35702,6 +36819,7 @@ Who can read it
 A person decides. Nothing is filed by guess.
 API keys
 Accounting
+Accounting connectors
 Address
 All pages
 An example address on a .test domain. It does not exist.
@@ -35714,8 +36832,10 @@ Bank letter from Priya Nair
 Calendar feeds
 Changes
 Chat messages
+Chat notices
 Company only
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Edit
@@ -35753,6 +36873,7 @@ Pay
 People
 Receiving address
 Reports
+Reports by SFTP
 Resignation letter from James Whitfield
 Sample messages, not received
 Search people and actions
@@ -35948,6 +37069,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Expense claims over AED 1,000.00, the pay run and pay changes
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hamdan Al Dhaheri
@@ -36186,6 +37308,102 @@ Your days this month as the clocks recorded them. 19 days present of 19; overtim
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/notice-channels/setup
+, HR manager
+10
+29
+3
+7
+API keys
+Accounting
+Accounting connectors
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Chat and messaging notices
+Chat and messaging notices (Demo connector)
+Chat and messaging notices are off for the company. HR turns them on in Setup.
+Chat messages
+Chat notices
+Decisions by message
+Demo connectors only: nothing is sent to anyone.
+E-invoicing exchange
+E-mail notifications
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+HR cannot turn a connector on for anyone. Each person turns it on for their own address, after a confirmation, and can turn it off at any time.
+Hide amounts
+Home
+Inbox
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+Not changed yet.
+Notices and sign-off requests can reach a chat tool, a messaging app or SMS. Every connector here is a Demo connector: nothing reaches anyone.
+Off
+Open
+Operations
+Pay
+People
+Reports
+Reports by SFTP
+Search people and actions
+Sends notices and sign-off requests to Demo connectors for chat tools, a messaging app and SMS. Each person opts in for their own address.
+Setup
+Signed in as
+Skip to the page
+Switch
+Webhooks
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Chat and messaging notices (Demo connector): Off
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Switch
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/notify-cards
 , HR manager
 10
@@ -36217,6 +37435,7 @@ Decisions posted
 Decisions waiting
 Decline
 Demo: press Sign off
+Directory sync
 Document
 Due
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -36270,6 +37489,7 @@ Setting
 Setup
 Show the JSON
 Sign off
+Signature providers
 Signed in as
 Skip to the page
 Slack
@@ -36334,18 +37554,21 @@ A paper is about to expire
 A test message from the Demo mailbox
 API keys
 Accounting
+Accounting connectors
 Address for the test
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Calendar feeds
 Chat messages
+Chat notices
 Choose whether the company sends e-mail notices and which kinds. Every message goes to the Demo mailbox. Each person opts in to the kinds they want. A notice never carries an amount.
 Decision waiting
 Decisions by message
 Delivery log
 Demo mailbox: nothing is sent to a real address
 Demo time of day (UAE)
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -36380,6 +37603,7 @@ People
 Preview language
 Release held mails for this time
 Reports
+Reports by SFTP
 Sample events
 Search people and actions
 Send a test to the Demo mailbox
@@ -42678,6 +43902,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -42724,6 +43949,7 @@ Second export, records brought up to date
 Security review
 Setup
 Show the file, current-system-october-2026-first-export.csv
+Signature providers
 Signed in as
 Skip to the page
 The old system's October net pay as first exported, before its records were brought up to date. Old system total AED 396,031.68. Each likely cause is the difference we get when we run the person's month on the old system's assumption, as set up in this sample. Nothing is imported.
@@ -42792,6 +44018,7 @@ Custom fields
 Document types
 Emergency contact
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Extra employee fields
 Extra fields never go in the salary file and never change a payslip figure. They are kept with the employee record and can be added to reports. No values are held yet (as of 27 Oct 2026).
@@ -42803,6 +44030,7 @@ Fold the rail
 Grades and levels
 Health insurance card number
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Inbox
@@ -42821,6 +44049,7 @@ PRO
 Parking bay
 Pay
 People
+Performance extras
 Profile
 Profile, Attendance
 Profile, Branch staffing
@@ -48539,6 +49768,7 @@ Duties
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Finance, read only
 Fold the rail
@@ -48656,6 +49886,7 @@ Duties
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hamdan Al Dhaheri
@@ -51748,6 +52979,7 @@ Custom fields
 Customer service officer · Retail and branches
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive assistant · Executive office
 Experienced work: guiding newer colleagues and handling the exceptions.
@@ -51784,6 +53016,7 @@ HR officer · Human resources
 Head of corporate banking · Corporate banking
 Heads a department and sets how its work is done.
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 IT manager · Information technology
@@ -51814,6 +53047,7 @@ PRO
 Pay
 Payments officer · Operations
 People
+Performance extras
 Relationship manager · Corporate banking
 Relationship officer · Corporate banking
 Reports
@@ -52127,6 +53361,7 @@ Expiry list
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
+File it
 Filed to
 Fitness certificate.jpg
 Fold the rail
@@ -52724,6 +53959,7 @@ Counts in the headcount reports shown here
 Custom fields
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -52731,6 +53967,7 @@ Fictional demo data. Rules as we read them.
 Fold the rail
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Inbox
@@ -52749,6 +53986,7 @@ Pay
 Payroll policy
 People
 People and terms
+Performance extras
 Receives gratuity accrual, per client policy
 Receives leave
 Reports
@@ -52929,6 +54167,108 @@ Workforce ESG report
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/perf-extras
+, HR manager
+10
+29
+3
+7
+A written plan for one employee: reason, goals with measures and dates, review meetings, their written reply and a sign-off chain. Visible to the person, their manager and HR.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Candidate data retention
+Changes
+Checklist templates
+Competencies with levels and behaviours, mapped to job families and grades, with self and manager assessment and gap views for each person and team.
+Competency framework
+Continuous feedback
+Core values
+Custom fields
+Document types
+Employee categories
+Engagement extras
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Four optional features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Grades and levels
+Hide amounts
+Hiring extras
+Hiring setup
+Home
+Inbox
+Insight and operations
+Jobs and grades
+KPI library
+Letter templates
+MubinFlow demo: fictional data
+No changes yet.
+Nothing here
+Off
+Open
+Operations
+PRO
+Pay
+People
+Performance extras
+Performance improvement plans
+Praise and suggestions between colleagues outside review cycles, private or shared with the manager. Concerns about misuse go to HR.
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+Switch on
+Talent extras
+The company's values with their behaviours. Recognition, feedback and appraisal sections can refer to them, with a values report.
+Workforce intelligence
+[aria-label] 10 waiting
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Performance extras
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/photo-privacy
 , HR manager
 0 tried, 0 with a location removed
@@ -52952,6 +54292,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -52984,6 +54325,7 @@ Retention run
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 The result shows here once a picture is tried
@@ -54260,6 +55602,7 @@ Demo: no email leaves this browser
 Document types
 Email
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -54271,6 +55614,7 @@ Gulf Gate Document Services
 Hamdan Karim
 Handles
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Inbox
@@ -54285,6 +55629,7 @@ Operations
 PRO
 Pay
 People
+Performance extras
 Phone
 Reports
 Request templates
@@ -55347,6 +56692,7 @@ Data location
 Data requests
 Data residency
 Department head
+Directory sync
 Each rule is a ladder of tiers, smallest amount first: an order's net total picks the first tier that covers it. The last tier has no limit. The rule for every other cost centre must stay.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -55392,6 +56738,7 @@ Security review
 Settings
 Setup
 Sign-off routes
+Signature providers
 Signed in as
 Skip to the page
 Suppliers
@@ -58115,6 +59462,7 @@ Duties
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Give access
@@ -61091,6 +62439,7 @@ Current setting
 Data location
 Data requests
 Data residency
+Directory sync
 Either way the product needs Postgres 16, its database roles, a list of outbound hosts, and a place for backups. The ops notes list them.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -61132,6 +62481,7 @@ Search people and actions
 Security review
 Setting
 Setup
+Signature providers
 Signed in as
 Skip to the page
 The demonstration host is not for client data. Do not enter real company or staff records into it.
@@ -62954,6 +64304,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Explain
 FK
 Fatima Al Ketbi
+Feature switches
 Fold the rail
 From 1 to 120
 From 1 to 480
@@ -63075,6 +64426,7 @@ Data location
 Data requests
 Data residency
 Deployment only
+Directory sync
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -63104,6 +64456,7 @@ Rows by status
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 This is an in-house review and a mapping. It is not a certification and no authority or bank has accepted it. Independent testing is planned.
@@ -63329,6 +64682,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Everyone
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Finance manager
 Finance, read only
@@ -63449,6 +64803,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Everyone: own payslips, leave and documents.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Finance clerk
 Finance manager
@@ -63577,6 +64932,7 @@ Everyone
 Export data
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 General manager
@@ -63693,6 +65049,7 @@ Expense claims over AED 1,000.00
 Expense claims up to AED 1,000.00
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 General manager
@@ -63797,6 +65154,7 @@ Duties kept apart
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hide amounts
@@ -63896,6 +65254,7 @@ Duties
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hamdan Al Dhaheri, Arjun Menon, Emily Carter. None of them holds an admin role.
@@ -64012,6 +65371,7 @@ Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Finance manager
 Finance, read only
@@ -64119,6 +65479,7 @@ Workflow builder
 7
 API keys
 Accounting
+Accounting connectors
 Active
 All
 All pages
@@ -64128,7 +65489,9 @@ Calendar feeds
 Calls, 30 days
 Can
 Chat messages
+Chat notices
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -64156,6 +65519,7 @@ People
 Read only: see pay runs, see reports
 Read only: see reports
 Reports
+Reports by SFTP
 Revoke
 Search people and actions
 Setup
@@ -64222,12 +65586,15 @@ zbk_demo_****************a91f
 7
 API keys
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Calendar feeds
 Chat messages
+Chat notices
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -64255,6 +65622,7 @@ Pay
 Pay run signed off, to the finance system
 People
 Reports
+Reports by SFTP
 Search people and actions
 Sends
 Setup
@@ -64339,6 +65707,7 @@ Data location
 Data requests
 Data residency
 Department
+Directory sync
 Download the sample file
 E-mail
 Employee number
@@ -64411,6 +65780,7 @@ Security review
 Setup
 Shamma Al Zaabi
 Shamma Al Zaabi, line 7
+Signature providers
 Signed in as
 Skip to the page
 To fix
@@ -64489,6 +65859,7 @@ Data location
 Data location and export
 Data requests
 Data residency
+Directory sync
 Download
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -64522,6 +65893,7 @@ Role limits in the demo are a filter in your browser. Enforcement belongs to the
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 The 12-row file the import screen checks.
@@ -64584,12 +65956,15 @@ Where it runs
 7
 API keys
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Calendar feeds
 Chat messages
+Chat notices
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -64612,6 +65987,7 @@ Operations
 Pay
 People
 Reports
+Reports by SFTP
 Search people and actions
 Setup
 Signed in as
@@ -64805,6 +66181,7 @@ API keys
 Account Name Cost centre Debit Credit
 Account mapping
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -64812,10 +66189,12 @@ Calendar feeds
 Change
 Changes made
 Chat messages
+Chat notices
 Debits and credits are equal.
 Decisions by message
 Download payroll-posting-october-2026.csv
 Dry run
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Email in
@@ -64843,6 +66222,7 @@ Pay
 People
 Posting preview, October 2026
 Reports
+Reports by SFTP
 Rows (code, name)
 Search people and actions
 Setup
@@ -64946,6 +66326,7 @@ AED
 AED 933,730.94
 API keys
 Accounting
+Accounting connectors
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -64955,9 +66336,11 @@ Cards it would send
 Changes
 Channel address
 Chat messages
+Chat notices
 Connection
 Decide later
 Decisions by message
+E-invoicing exchange
 E-mail notifications
 ERP connection
 Edit
@@ -64993,6 +66376,7 @@ Prepared by Fatima Al Ketbi. To decide: Khalid Al Nuaimi. Sent 27 October.
 Prepared by Noora Al Shamsi. To decide: Hamdan Al Dhaheri. Sent 27 October.
 Prepared by Rafiq Hossain. To decide: Arjun Menon. Sent 27 October.
 Reports
+Reports by SFTP
 Requests waiting for a decision
 Sample .test address
 Search people and actions
@@ -65081,6 +66465,7 @@ Data location
 Data requests
 Data residency
 Days to answer a request
+Directory sync
 Documents
 Edit
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -65119,6 +66504,7 @@ Search people and actions
 Security review
 Setup
 Sick-leave certificates and fitness-for-work notes. Sample, to confirm with counsel. Type a number of months.
+Signature providers
 Signed in as
 Skip to the page
 This page lists what the company keeps and the requests it has logged. It does not say the company meets any law. The retention periods and the days to answer a request are the company's own choices, shown as samples to confirm with counsel. Nothing is deleted.
@@ -65197,6 +66583,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Documents
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -65237,6 +66624,7 @@ Seen by HR manager, General manager, Line manager
 Sensitive: health
 Setup
 Sick-leave certificates and fitness-for-work notes.
+Signature providers
 Signed in as
 Skip to the page
 This page lists what the company keeps and the requests it has logged. It does not say the company meets any law. The retention periods and the days to answer a request are the company's own choices, shown as samples to confirm with counsel. Nothing is deleted. The ground for each is how we read Article 4 of the UAE personal data law, to confirm with counsel.
@@ -65314,6 +66702,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Due
 Due in 21 days
 Due in 24 days
@@ -65351,6 +66740,7 @@ Retention run
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 Status
@@ -65425,6 +66815,7 @@ Culture modules
 Data location
 Data requests
 Data residency
+Directory sync
 Documents
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
@@ -65463,6 +66854,7 @@ Search people and actions
 Security review
 Setup
 Sign off the run
+Signature providers
 Signed in as
 Skip to the page
 Time and attendance
@@ -66834,6 +68226,7 @@ Data location
 Data requests
 Data residency
 Departments
+Directory sync
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -66872,6 +68265,7 @@ Saved
 Search people and actions
 Security review
 Setup
+Signature providers
 Signed in as
 Skip to the page
 Zarqan Demo Bank
@@ -66988,6 +68382,7 @@ Custom fields
 Customer service officer
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive assistant
 Executive office. Grade 10, 1 person
@@ -67006,6 +68401,7 @@ HR manager
 HR officer
 Head of corporate banking
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Human resources. Grade 4, 1 person
@@ -67033,6 +68429,7 @@ Pay
 Payments officer
 People
 People in a job
+Performance extras
 Relationship manager
 Relationship officer
 Reports
@@ -67117,6 +68514,7 @@ Employee categories
 Employment contract
 Ends 21 November 2026
 Ends 8 November 2026
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expatriate staff. 2 copies on file; 1 ending soon
 FK
@@ -67125,6 +68523,7 @@ Fictional demo data. Rules as we read them.
 Fold the rail
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Inbox
@@ -67143,6 +68542,7 @@ PRO
 Passport
 Pay
 People
+Performance extras
 Qualification record
 Reminders at 90 and 30 days before it ends
 Reminders coming up
@@ -67222,6 +68622,7 @@ Checklist templates
 Custom fields
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Experience letter
 FK
@@ -67231,6 +68632,7 @@ Fictional demo data. Rules as we read them.
 Fold the rail
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 In this list
@@ -67246,6 +68648,7 @@ Operations
 PRO
 Pay
 People
+Performance extras
 Reports
 Request templates
 Salary certificate
@@ -67323,6 +68726,7 @@ Checklist templates
 Custom fields
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -67330,6 +68734,7 @@ Fictional demo data. Rules as we read them.
 Fold the rail
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 In this list
@@ -67346,6 +68751,7 @@ Operations
 PRO
 Pay
 People
+Performance extras
 Reports
 Request templates
 Search people and actions
@@ -67436,6 +68842,7 @@ Custom fields
 Customer queries solved the same day
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office. Target 100 %
 Executive office. Target 75 %
@@ -67450,6 +68857,7 @@ Fold the rail
 Goals in the library
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Human resources. Target 100 %
@@ -67482,6 +68890,7 @@ Pay
 Pay runs signed off before the cut-off
 Payments sent before the daily cut-off
 People
+Performance extras
 Periods
 Reconciliation breaks cleared in 2 days
 Regulator queries answered in 5 days
@@ -67576,6 +68985,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Expense claims
 FK
 Fatima Al Ketbi
+Feature switches
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hide amounts
@@ -71548,6 +72958,7 @@ Custom fields
 Days in a month for a day's rate
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -71557,6 +72968,7 @@ Full pay
 Grades and levels
 Half pay
 Hide amounts
+Hiring extras
 Hiring setup
 Hold pay for review
 Home
@@ -71573,6 +72985,7 @@ Pay
 Pay during a suspension
 Pay stays as it is (the client has not chosen)
 People
+Performance extras
 Reports
 Request templates
 Save policy
@@ -72972,6 +74385,7 @@ Workforce ESG report
 3
 7
 A case record per candidate with a document checklist and a labelled demo provider.
+A plan per person with goals, skills to grow, dated actions, check-ins and a sign-off by the manager and the employee.
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -72982,8 +74396,10 @@ Changes
 Checklist templates
 Critical roles, successors with readiness, bench strength and reports. HR and the General manager only.
 Custom fields
+Development plans
 Document types
 Employee categories
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -72991,8 +74407,10 @@ Fold the rail
 Four optional features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
+Impact of loss, development actions with due dates, readiness bands, bench by department, nine-box placement, pool review dates and requisition matches. Needs succession on. HR and the General manager only.
 Inbox
 Insight and operations
 Interviews and assessments
@@ -73003,12 +74421,14 @@ Meeting links per interview slot, scorecards and skill question sets with an aut
 MubinFlow demo: fictional data
 No changes yet.
 Nothing here
+Off
 On
 Open
 Operations
 PRO
 Pay
 People
+Performance extras
 Performance pay proposals
 Proposed revisions from appraisal ratings, a budget pool and a sign-off chain. Never changes pay by itself.
 Reports
@@ -73017,9 +74437,11 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Succession and pool extras
 Succession and talent pools
 Suspension pay policy
 Switch off
+Switch on
 Talent extras
 Workforce intelligence
 [aria-label] 10 waiting
@@ -73227,6 +74649,7 @@ Document types
 Education certificate
 Employee categories
 Employment history
+Engagement extras
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -73234,6 +74657,7 @@ Fold the rail
 For now the only provider is the Demo provider. No live call is made and nothing it returns is a real finding.
 Grades and levels
 Hide amounts
+Hiring extras
 Hiring setup
 Home
 Identity document check
@@ -73254,6 +74678,7 @@ Operations
 PRO
 Pay
 People
+Performance extras
 Provider
 Reference check
 Reports
@@ -75551,6 +76976,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Expense claim
 FK
 Fatima Al Ketbi
+Feature switches
 Fixed chain (no route built)
 Fold the rail
 Hide amounts
