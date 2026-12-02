@@ -1,6 +1,7 @@
-import { useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { cleanReason } from "../demo/decline-reason";
+import { DeclineControl } from "../ui/decline/DeclineControl";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
@@ -50,41 +51,23 @@ function Decide(p: { seq: number; env: MapEnv }) {
   const { env, seq } = p;
   const say = useSay();
   const toast = useToast();
-  const [declining, setDeclining] = useState(false);
-  const [note, setNote] = useState("");
   if (!env.canDecide) return null;
   const claims = claimsOf(env.d, env.s, null).map((c) => c.id);
   const base = { of: seq, by: env.me, on: env.today, claims };
   const sign = whyNot(env.s.ledgerLog, { kind: "map-decide", ...base,
     verdict: "sign", note: "" });
-  const decline = whyNot(env.s.ledgerLog, { kind: "map-decide", ...base,
-    verdict: "decline", note });
-  if (declining) {
-    return (
-      <div className={s.field}>
-        <label htmlFor={`em-why-${seq}`}>{say("em.declineWhy")}</label>
-        <textarea id={`em-why-${seq}`} className={s.area} value={note}
-          onChange={(e) => setNote(e.target.value)} />
-        <div className={s.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={decline !== null} onClick={() => {
-              env.log({ kind: "map-decide", of: seq, verdict: "decline",
-                note: note.trim(), claims });
-              toast.show(say("em.declined"));
-              setDeclining(false);
-            }}>{say("em.declineSend")}</button>
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setDeclining(false)}>{say("em.cancel")}</button>
-        </div>
-        <WhyLine why={note === "" ? null : decline} say={say} />
-      </div>
-    );
-  }
   return (
     <>
       <div className={s.acts}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setDeclining(true)}>{say("em.decline")}</button>
+        <DeclineControl label={say("em.decline")}
+          className={`${b.btn} ${b.secondary}`}
+          title={say("em.declineTitle")}
+          submitLabel={say("em.declineSubmit")}
+          onDecline={(reason) => {
+            env.log({ kind: "map-decide", of: seq, verdict: "decline",
+              note: cleanReason(reason), claims });
+            toast.show(say("em.declined"));
+          }} />
         <button type="button" className={`${b.btn} ${b.primary}`}
           disabled={sign !== null} onClick={() => {
             env.log({ kind: "map-decide", of: seq, verdict: "sign",
