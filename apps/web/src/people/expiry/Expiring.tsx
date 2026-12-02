@@ -10,7 +10,6 @@ import {
   FilterList,
   PageFoot,
   PageHead,
-  StatusPill,
   type StatusTone,
 } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -33,15 +32,17 @@ import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
 import {
   CalendarCheck, CalendarDays, Clock, OctagonAlert, TriangleAlert,
 } from "../../ui/kit/icons";
+import { StatusChip } from "../../ui/kit";
 import { CountTiles, type CountItem } from "./CountTiles";
+import { chipTone } from "./tone";
 
 const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
   "60": "neutral", "90": "neutral", later: "done" };
 
 /** The bucket as a dot and a word ("Expired", "Within 30 days"). */
 export function BucketPill(p: { row: ExpiryView }) {
-  return <StatusPill tone={TONE[p.row.bucket] ?? "neutral"}>
-    {p.row.display.bucket}</StatusPill>;
+  return <StatusChip tone={chipTone(TONE[p.row.bucket] ?? "neutral")}>
+    {p.row.display.bucket}</StatusChip>;
 }
 
 /** The fictional file name an upload stands for (no bytes). */

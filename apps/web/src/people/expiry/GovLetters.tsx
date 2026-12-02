@@ -13,7 +13,6 @@ import {
   PageHead,
   Paper,
   RecordTabs,
-  StatusPill,
   type StatusTone,
 } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -22,6 +21,8 @@ import { dayText } from "../words";
 import s from "./expiry.module.css";
 import { CountTiles } from "./CountTiles";
 import { CalendarCheck, FolderOpen, OctagonAlert } from "../../ui/kit/icons";
+import { StatusChip } from "../../ui/kit";
+import { chipTone } from "./tone";
 import {
   GOV_FLOW,
   governmentLetterCounts,
@@ -39,8 +40,8 @@ const TONE: Record<string, StatusTone> = { new: "warn",
   "in-progress": "neutral", replied: "done", closed: "done" };
 
 function GovPill(p: { l: GovView; words: Record<string, string> }) {
-  return <StatusPill tone={p.l.overdue ? "stop"
-    : TONE[p.l.status] ?? "neutral"}>{p.words[p.l.status]}</StatusPill>;
+  return <StatusChip tone={chipTone(p.l.overdue ? "stop"
+    : TONE[p.l.status] ?? "neutral")}>{p.words[p.l.status]}</StatusChip>;
 }
 
 /**
