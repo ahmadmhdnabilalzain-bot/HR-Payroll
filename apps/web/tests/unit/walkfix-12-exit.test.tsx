@@ -1,7 +1,14 @@
 import { cleanup, configure, render, screen, waitFor, fireEvent }
   from "@testing-library/react";
 import { useEffect, useRef, useState, Suspense } from "react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from "vitest";
 import { loadAbsenceFx } from "../../src/absence/load";
 import { loadExtras } from "../../src/demo/data/payroll-extras-load";
 import { loadRunSource } from "../../src/demo/data/run-load";
@@ -32,6 +39,12 @@ import { d } from "../helpers/desk";
 
 configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);
+
+// A DemoProvider test can leave the demo story in sessionStorage for the
+// next test (see story-isolation.test.ts).
+beforeEach(() => {
+  sessionStorage.clear();
+});
 beforeAll(async () => {
   await Promise.all([loadAbsenceFx(), loadTimeSource(), loadExtras(),
     loadRunSource(), loadPayFx(), loadPay()]);
