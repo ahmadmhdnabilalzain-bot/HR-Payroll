@@ -138,7 +138,7 @@
   padding-inline-start: var(--space-3);
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
 }
 
 .actions {
