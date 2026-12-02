@@ -232,9 +232,11 @@ export function ChatCards(_p: ViewProps) {
             </div>);
         })}
       </Card>
-      <Card as="section" labelledBy="cc-log" pad="md" informational
-        className={s.block}>
-        <SectionHeader id="cc-log" level={2} title={t("log")} />
+      {/* No name on the card: the log's scroll region below is named
+       * "log", and a card named the same would be a second landmark
+       * of that name. */}
+      <Card pad="md" informational className={s.block}>
+        <SectionHeader level={2} title={t("log")} />
         {nc.posts.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
           <div className={s.scroll} tabIndex={0} role="region"
             aria-label={t("log")}>
@@ -255,8 +257,7 @@ export function ChatCards(_p: ViewProps) {
                     <td><StatusChip tone={POST_TONE[p.state]} quiet>
                       {t(p.state)}</StatusChip>
                       {p.reason !== "" && <><br />
-                        <span className={s.muted}>{text(p.reason)}</span>
-                      </>}</td>
+                        {text(p.reason)}</>}</td>
                     <td>{p.on}</td>
                   </tr>))}
               </tbody>
