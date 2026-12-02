@@ -1,4 +1,4 @@
-STATUS: NOT DONE: folders in progress (7 of 7 committed)
+STATUS: NOT DONE: all seven folders are NEW by the script, but one desk unit test (desk-render-building, Hide amounts) fails the same way on the base commit; needs an owner decision
 
 Finisher F07 (branch claude/finish-f07, base origin/claude/design-joined-c).
 Measure: `python3 /tmp/modaudit.py` (modaudit.py from claude/controller-briefs).
@@ -25,3 +25,17 @@ Measure: `python3 /tmp/modaudit.py` (modaudit.py from claude/controller-briefs).
 - entities: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; `vitest run` on the 31 entities unit files, 386 tests passed (exit 0).
 - Note: I could not reach the letterhead preview in the demo (the `letterhead-en` block did not render on `#/entities/profile/e-gulf`, `e-digital`); the change there is markup only, so I looked at the profile and ledger pages instead. Left for a look by the owner.
 - insights: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; `vitest run` on the 18 insights unit files, 254 tests passed (exit 0).
+
+## Final measure (modaudit.py on the final commit)
+
+books NEW 0, crm NEW 0, perf NEW 0, talentx NEW 0, desk NEW 0, entities NEW 0, insights NEW 0 (old-CSS count 0 in every folder).
+
+## Scope and notes
+
+- Only files under apps/web/src/{books,crm,perf,talentx,desk,entities,insights} and docs/verification/finish-F07.md changed. Nothing in ui, shell, nav, demo or i18n.
+- No test was changed, skipped, or deleted; no allow-list, baseline or golden file was touched.
+- No new strings, so no text-changes.md or word-file edits; no visible wording changed.
+- Shared pieces that look old but are not mine (reported, not edited): `ui/templates/Empty` draws a hairline box inside cards (seen in books recurring and crm); `ui/RowLink` is used as is for the desk link rows.
+- Inputs have no kit component, so form fields use the inset token `--color-surface-2`; row hairlines use `--color-divider`; the sticky competency cell uses `--color-raised`; the entity menu uses `--color-raised` (its menu token).
+- The remote answered "This repository moved" on every push (to MubinFlow.git). Pushes still landed on claude/finish-f07 (ls-remote matches HEAD).
+- Screenshots were taken to a scratchpad folder and not committed.
