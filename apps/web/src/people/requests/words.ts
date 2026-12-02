@@ -4,6 +4,8 @@ import type {
   TicketStatus,
   TravelStatus,
 } from "./model";
+import type { LetterStatus } from "../papers/model";
+import type { LetterKind } from "../../demo/data/papers-types";
 import type { Tone } from "../papers/words";
 import type { MessageKey, T } from "../../i18n/t";
 
@@ -39,6 +41,31 @@ export const ACCESS_STATUS: Record<AccessStatus, [MessageKey, Tone]> = {
   open: ["swRequests.colWaiting", "warn"],
   granted: ["swRequests.accHistGiven", "ok"],
   declined: ["swRequests.wordDeclined", "quiet"],
+};
+
+/**
+ * Letter kinds and statuses as message keys, for the requests list
+ * (me/requests-model.ts). The papers screens keep LETTER_KIND and
+ * LETTER_STATUS in people/papers/words.ts; the wording is the same.
+ */
+export const LETTER_KIND_KEY: Record<LetterKind, MessageKey> = {
+  "salary-certificate": "swRequests.letterSalaryCert",
+  noc: "swRequests.letterNoc",
+  experience: "swRequests.letterExperience",
+  "employment-proof": "swRequests.letterEmploymentProof",
+  "bank-letter": "swRequests.letterBank",
+  "visa-letter": "swRequests.letterVisa",
+  "address-proof": "swRequests.letterAddress",
+};
+
+export const LETTER_STATUS_KEY: Record<LetterStatus,
+  [MessageKey, Tone]> = {
+  draft: ["swRequests.letterDraft", "quiet"],
+  pending: ["swRequests.letterForSignature", "warn"],
+  issued: ["swRequests.letterIssued", "ok"],
+  withdrawn: ["swRequests.letterWithdrawn", "quiet"],
+  returned: ["swRequests.letterReturned", "warn"],
+  declined: ["swRequests.letterDeclined", "quiet"],
 };
 
 /** What a step is called in a history line ("Declined by ..."). */

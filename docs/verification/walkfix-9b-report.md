@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (3 of 7)
+STATUS: IN PROGRESS (4 of 7)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -39,6 +39,22 @@ Arabic only: the other words in X remain English (out of scope for this step).
 Note: the pay view records (demo/data/pay.ts) are built once, so their month
 text stays the English name. Those strings are listed under "Left" below.
 
+## Step 4: request labels and statuses (done)
+
+Already keyed in the first part, with Arabic entries checked: change of
+details (swRequests.kindChange), waiting (colWaiting), record updated
+(wordRecordUpdated), air ticket (swIntelPay.depAirTicket), IT request
+(swRecon.revItRequest), question to HR (swRequests.kindQuestion).
+
+| File | Change |
+|---|---|
+| me/requests-model.ts:52-63 | "Letter" and "Expense claim" kinds via tr(); letter title and status via tr(LETTER_KIND_KEY / LETTER_STATUS_KEY) |
+| people/requests/words.ts | LETTER_KIND_KEY and LETTER_STATUS_KEY added (same wording as the papers words) |
+| i18n/en|ar/swRequests.ts | kindLetter, kindExpense, letterSalaryCert ... letterDeclined (16 keys) |
+
+The papers screens still use LETTER_KIND and LETTER_STATUS in
+people/papers/words.ts (English). See "Left".
+
 ## Checks (step 1)
 
 | Check | Exit |
@@ -68,3 +84,12 @@ text stays the English name. Those strings are listed under "Left" below.
 | rm -rf apps/web/e2e-progress | 0 |
 | pnpm lines | 0 |
 | apps/web vitest: home-trend-drivers, arabic-audit, arabic-parity, arabic-shell, arabic-surfaces, i18n, and the pay view tests that import demo/data/pay (explain-figures, arabic-docs-g2, pay-effects-golden, exitdocs-page, pay-wp6, ledger, payslips-list) (13 files, 165 tests) | 0 |
+
+## Checks (step 4)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| apps/web vitest: reflect-where, arabic-audit, arabic-parity, arabic-shell, i18n (5 files, 56 tests) | 0 |

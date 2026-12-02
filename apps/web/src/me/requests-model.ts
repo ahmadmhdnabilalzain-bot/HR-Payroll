@@ -4,8 +4,7 @@ import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { createT, type T } from "../i18n/t";
 import { letterRows } from "../people/papers/model";
-import { LETTER_KIND, LETTER_STATUS, type Tone }
-  from "../people/papers/words";
+import type { Tone } from "../people/papers/words";
 import {
   accessRows,
   changeRows,
@@ -17,6 +16,8 @@ import {
   CHANGE_STATUS,
   TICKET_STATUS,
   TRAVEL_STATUS,
+  LETTER_KIND_KEY,
+  LETTER_STATUS_KEY,
 } from "../people/requests/words";
 
 /**
@@ -49,14 +50,17 @@ const ASK_TONE: Record<string, Tone> = { warn: "warn", ok: "ok",
 export function myRequestItems(d: DemoData, s: DemoState, me: string,
   tr: T = createT("en")): MyRequestItem[] {
   const letters = letterRows(d, s).filter((l) => l.employeeId === me)
-    .map((l): MyRequestItem => ({ id: l.id, kind: "Letter",
-      on: l.requestedOn, title: LETTER_KIND[l.kind],
-      word: LETTER_STATUS[l.status][0], tone: LETTER_STATUS[l.status][1],
+    .map((l): MyRequestItem => ({ id: l.id,
+      kind: tr("swRequests.kindLetter"),
+      on: l.requestedOn, title: tr(LETTER_KIND_KEY[l.kind]),
+      word: tr(LETTER_STATUS_KEY[l.status][0]),
+      tone: LETTER_STATUS_KEY[l.status][1],
       open: l.status === "draft" || l.status === "pending",
       ...(l.askId === null ? {} : { href: hrefOf("me", "ask", l.askId) }) }));
   const others = askRows(s).filter((a) => a.employeeId === me &&
     !isLetter(a.type)).map((a): MyRequestItem => ({ id: a.id,
-    kind: a.type === "expense" ? "Expense claim" : a.type === "access"
+    kind: a.type === "expense" ? tr("swRequests.kindExpense")
+      : a.type === "access"
       ? tr("home.kindAccess") : tr("swRecon.revItRequest"),
     on: a.sentOn, title: a.name,
     word: a.statusText, tone: ASK_TONE[STATE_TONE[a.progress.state]] ??
