@@ -1,151 +1,164 @@
-STATUS: NOT DONE: undo and the other Setup save kinds write no configuration version, the audit trail is not newest first, and the golden walk was not run (see "Not done").
+STATUS: NOT DONE: undo and the config-versions scope are done, but Setup saves on connections, signing, access review and the intel module flag still write no version, the intel flag audit is still written by the component, and the golden shard was not run.
 
-# walkfix-10: Setup leave change is recorded and findable
+# walkfix-10: Setup changes are recorded and findable
 
-Branch: claude/walkfix-10-setup-record (from c85585e, the v2-integration head).
+Branch: claude/walkfix-10-setup-record (from c85585e). Commits: 838f7a4
+(first pass), 5a523e1 (report), e12370d (controller follow-up).
 
 ## 1. Facts (step 1)
 
-Reproduced on a fresh build (port 4290), HR seat, Setup > Leave policies >
-Annual leave > Edit > 31 > Save, before the change:
+Reproduced on a fresh build, HR seat, Setup > Leave policies > Annual leave
+> Edit > 31 > Save (before the change):
 
-- The drawer closes; the inline status says "Saved"; a toast says
-  "Annual leave set to 31 days. It applies from the next pay month; October
-  does not change. Undo". The toast had no link.
-- Save path: `setup/rules/RuleSettings.tsx` `onSave` dispatches `rule-edit`
-  (`setup/rules/state.ts`, reducer `reduceRules`). Nothing else.
-- Audit: `demo/audit-actions.ts` `rule-edit` writes `setup.rule-changed`,
-  summary "<who> changed a rule: Annual leave set to 31 days." This line
-  DID exist. Searching "leave" on `#/reports/audit` finds it. It is appended
-  at the end of an oldest-first trail, so a user who looks at the top of
-  the list does not see it. (The filter was not broken.)
+- The toast said "Annual leave set to 31 days ... October does not change.
+  Undo", with no link. The inline status said "Saved".
+- Save path: `setup/rules/RuleSettings.tsx` `onSave` dispatched `rule-edit`
+  (`setup/rules/state.ts`). Nothing else.
+- Audit: `demo/audit-actions.ts` wrote `setup.rule-changed`, "<who> changed a
+  rule: Annual leave set to 31 days." The line existed. Searching "leave" on
+  `#/reports/audit` finds it. It sat at the bottom of an oldest-first trail.
 - Versions: no action wrote a configuration version. `#/config-versions` read
-  the static seed `config-versions/seed.ts` (five versions). Newest was
-  version 5, dated 2 November 2026.
-- The seeded 2 November date is a seed mistake: the demo day is 27 October
-  2026, and the row has no scheduled-change label. Fixed to 27 October 2026.
+  the static seed (`config-versions/seed.ts`): five versions, newest dated
+  2 November 2026.
+- The 2 November date was a seed mistake: the demo day is 27 October 2026
+  and the row was not labelled as scheduled. Now 27 October 2026.
 
-Other Setup save kinds (traced by a read-only agent, checked against the
-code):
+Setup save kinds (read-only trace, then checked):
 
-| Kind | Page / save | Action | Audit line | Version |
+| Kind | Save | Action | Audit line | Version now |
 |---|---|---|---|---|
-| Pay setting (overtime uplift) | Working hours / Pay rules, `RuleSettings` | rule-edit | setup.rule-changed | yes (now) |
-| Pay connection setting | Connect, Erp | connect-edit | setup.connection-changed | no |
-| Working hours (normal day) | Working hours, `RuleSettings` | rule-edit | setup.rule-changed | yes (now) |
-| Shift / schedule | none in Setup (no dispatch) | - | - | - |
-| Holiday dates | Holidays, read only (no dispatch) | - | - | - |
-| Holiday pay | Holidays, `RuleSettings` | rule-edit | setup.rule-changed | yes (now) |
-| Feature switch (intel module) | Intel people settings, `useIntel` | flag | setup.intel-module (written by component) | no |
-| Approval chain (who signs) | Signing, WhoSigns | signing-edit / signing-undo | setup.who-signs-changed / -undone | no |
-| Access review sign-off | Access, Review | access-signoff | access.review-signed-off | no |
-| Privacy removal | Privacy, Removal | removal | NONE found (not traced further) | no |
+| Pay setting (overtime uplift) | Pay rules (RuleSettings) | rule-edit / rule-undo | setup.rule-changed / setup.rule-change-undone | yes |
+| Working hours (normal day) | Working hours (RuleSettings) | rule-edit / rule-undo | same | yes |
+| Holiday pay | Holidays (RuleSettings) | rule-edit / rule-undo | same | yes |
+| Leave policy | Leave policies (RuleSettings) | rule-edit / rule-undo | same | yes |
+| Pay connection setting | Connect / ERP | connect-edit / connect-undo | setup.connection-changed / -undone | no (audit only) |
+| Approval chain (who signs) | Signing, WhoSigns | signing-edit / signing-undo | setup.who-signs-changed / -undone | no (audit only) |
+| Access review sign-off | Access, Review | access-signoff / access-unsign | access.review-signed-off / -sign-off-undone | no (audit only) |
+| Privacy removal on request | Privacy, Removal | removal (policy-ask, policy-decide, step, anonymise) | setup.removal-*, setup.person-anonymised, from setup/privacy/removal-audit.ts | no (audit only) |
+| Feature switch (intel people module) | Intel people settings | flag, then the component appends its line | setup.intel-module (component, see below) | no (audit only) |
+| Shift / schedule | no Setup save | - | - | - |
+| Holiday dates | read only | - | - | - |
 
-Undo (`rule-undo`) writes an audit line but no version.
+Correction to the first pass: privacy removal does have an audit line. It
+is written by the setup/privacy module (`removal-audit.ts`, registered at
+`setup/privacy/module.ts:45`). The line names the request id and never the
+removed data. The first pass said "NONE found"; that was wrong.
 
 ## 2. What changed (file:line)
 
-- `apps/web/src/setup/record/record.ts` (new): one helper, `recordSetting`,
-  and the list `SETUP_SAVE_TYPES = ["rule-edit", "rule-undo"]`. Adds a
-  version through `appendVersion` (packages/tenant). Secret values
-  (value null) are stored as "changed" only.
-- `apps/web/src/config-versions/history.ts` (new): `currentHistory(d, added)`
-  = seeded history + versions made in Setup. Pure.
-- `apps/web/src/setup/rules/RuleSettings.tsx:115-146`: `onSave` records the
-  version through `recordSetting`, dispatches `rule-edit` and `setup-version`,
-  and shows the toast with the link `#/config-versions/<n>`.
-- `apps/web/src/setup/rules/state.ts`: `setupVersions` in `RulesSlice`,
-  action `setup-version` (appends), `RULES_INITIAL.setupVersions = []`.
-- `apps/web/src/setup/rules/module.ts:20`: `"setup-version": true`.
-- `apps/web/src/setup/rules/kernel.expect.ts` (new): declares the added
-  reducer and state key for `tests/unit/kernel-registry.test.ts` (no test
-  expectation was edited).
-- `apps/web/src/demo/audit-coverage.ts`: exemption for `setup-version`
-  (its audit is the same save's `rule-edit` line).
-- `apps/web/src/ui/Toast.tsx`: optional `link` on `show`, rendered after the
-  message.
-- `apps/web/src/config-versions/ConfigVersionsView.tsx:useHistory`: reads
-  `currentHistory(data, state.setupVersions)`.
+- `apps/web/src/setup/record/record.ts` (new): `SETUP_SAVE_TYPES` (nine
+  types, section 4); `recordSetting` (adds one version through
+  `appendVersion`; a secret value is stored as "changed"); `versionsOf(seed,
+  edits)`: a pure replay of the recorded rule edits in order. An edit adds a
+  version with its value. An undo adds a version with the value then in force
+  (the law's own, "default", when none), reason "Undone: <what>", by the person
+  who undid it. A step that changes nothing adds no version.
+- Versions are NOT stored: no second list in the store.
+- `apps/web/src/config-versions/history.ts` (new): `currentHistory(d, edits)`
+  = `versionsOf(seedHistory(...), edits)`.
+- `apps/web/src/setup/rules/state.ts`: `RuleEdit` gains `undoneSeq`,
+  `undoneBy`, `undoneOn`; `rule-undo` takes `who` and `on`, and takes its place
+  in the same counter as edit ids (ordering). No new state key, no new action.
+- `apps/web/src/setup/rules/RuleSettings.tsx` `onSave`: builds the new edit,
+  replays with it, refuses a save that adds no version, dispatches the single
+  `rule-edit`, shows the toast with "Saved as version N. See the change"
+  (link to `#/config-versions/N`). Undo dispatches `rule-undo` with who and day.
+- `apps/web/src/setup/rules/module.ts`: the `setup-version` entry is removed.
+- `apps/web/src/setup/rules/kernel.expect.ts`: removed (no new reducer or key).
+- `apps/web/src/demo/audit-coverage.ts`: the `setup-version` exemption is
+  removed. No exemption or allow entry was added.
+- `apps/web/src/config-versions/ConfigVersionsView.tsx`: reads
+  `currentHistory(data, state.ruleEdits)`; adds a link to `#/reports/audit`.
 - `apps/web/src/config-versions/seed.ts:51`: "Warnings switched on" dated
   2026-10-27 (was 2026-11-02).
-- `apps/web/src/config-versions/copy.ts`: lede now says which changes are
-  versioned (see text changes).
+- `apps/web/src/config-versions/copy.ts`: the lede now states the scope;
+  adds `toAudit`.
+- `apps/web/src/reports/screens/Audit.tsx`: the trail rows are reversed so the
+  newest line is first (the chain itself is unchanged, still checked oldest to
+  newest).
+- `apps/web/src/ui/Toast.tsx`: optional `link` on `show`.
+- `apps/web/src/i18n/{en,ar}/swSetup.ts`: `rsToast` adds "Saved as version
+  {n}."; `rsSeeChange` new.
 
-## 3. Text changed (every default-page line)
+## 3. Text changed (default pages)
 
-English and Arabic (`apps/web/src/i18n/{en,ar}/swSetup.ts`):
+- Audit trail page (#/reports/audit): order of rows reversed, newest first.
+  This is deliberate (controller decision). Every audit row's position moves.
+- Versions page lede (English): "Company rules and policies, as set on the Setup
+  rule pages (leave, working hours, pay and holiday pay), are kept as numbered
+  versions. Nothing is overwritten or deleted. Every other settings change is
+  in the audit trail. This page is read only." (Arabic rewritten to match;
+  NEEDS NATIVE REVIEW.)
+- Versions page: new link "Open the audit trail" (en) / "افتح سجل المراجعة"
+  (ar), under "How to read this".
+- Version 5 date: "2 November 2026" -> "27 October 2026".
+- Toast after a Save (not on the default walk): adds "Saved as version N.
+  See the change" and a link. Arabic strings need native review.
 
-- `rsToast` (shown after a Save): "... October does not change." becomes
-  "... October does not change. Saved as version {n}." Arabic: appended
-  "حُفظ كالإصدار رقم {n}." (NEEDS NATIVE REVIEW).
-- `rsSeeChange` (new): "See the change" / "اطّلع على التغيير" (NEEDS NATIVE
-  REVIEW).
-- Versions lede (`config-versions/copy.ts` `lede`), English: "Each change
-  made on the Setup rule pages (leave, working hours, pay and holiday pay)
-  is kept as a numbered version. Nothing is overwritten or deleted. Other
-  Setup changes are in the audit trail only. This page is read only."
-  Arabic rewritten to match (NEEDS NATIVE REVIEW).
-- Version 5 date: "2 November 2026" becomes "27 October 2026".
-
-Golden lines that change (NOT edited; the controller must regenerate):
-- hr.golden.txt:7900 "2 November 2026" -> "27 October 2026"
-- hr.golden.txt:7928 the versions lede paragraph (text above)
-- gm.golden.txt:7908 and :7936, the same two changes.
-
-The toast text appears only after a Save, so it is not on the default walk.
-The golden shard was NOT run (see below).
+Golden files: NOT edited and NOT run. Expected changes for the controller to
+regenerate: hr.golden.txt and gm.golden.txt: the versions lede paragraph, the
+"2 November 2026" version row, the new "Open the audit trail" link, and the
+audit trail row order (every row's position).
 
 ## 4. Tests
 
-New: `apps/web/tests/unit/setup-record.test.ts` (7 tests):
-- adds version 6 after the seeded five; chain verifies; value 31 stored
-- records a secret as "changed" only
-- refuses a save that changes nothing
-- the reducer appends the version it is given
-- has a sample for each listed Setup save type
-- rule-edit adds an audit entry (area setup)
-- rule-undo adds an audit entry (area setup)
-
-Existing tests: no expectation was changed. `kernel-registry` needed the new
-`kernel.expect.ts`, not an edited test.
+- `apps/web/tests/unit/setup-record.test.ts` (18 tests, all pass):
+  - recordSetting adds version 6, chain verifies; a secret is "changed" only;
+    a no-change refused
+  - one edit adds one version; an undo restores "default" and names who undid it
+  - an undo restores the value before it; undoing a superseded edit adds no
+    version
+  - the reducer records who undid, when, and the counter place
+  - "has a sample for each listed type"; one test per listed type:
+    "<type> adds an audit entry" for rule-edit, rule-undo, connect-edit,
+    connect-undo, signing-edit, signing-undo, access-signoff, access-unsign,
+    removal. This is the test that fails if a listed Setup save loses its
+    audit line.
+- `apps/web/tests/unit/setup-rules.test.ts`: the rule-undo call in "records a
+  choice and undoes it" now passes `who` and `on` (the action's new fields;
+  the expectations are unchanged).
+- No test was skipped, deleted or weakened.
 
 ## 5. Checks (real exit codes)
 
-- `pnpm install --frozen-lockfile`: exit 0
-- `pnpm -r typecheck > /tmp/tc.log 2>&1; echo $?`: exit 0 (rerun after last
-  edit: exit 0)
-- `rm -rf apps/web/e2e-progress` ran; `pnpm lines`: exit 0 (rerun: exit 0)
-- full unit suite `npx vitest run tests/unit`: 597 files passed, 7205 tests
-  passed, 1 skipped, exit 0 (the skipped test was already skipped; none added)
-- targeted: audit-coverage, config-versions, setup-rules, rule-change,
-  module-state, audit-actions, persist, setup-record, kernel-registry: pass
-- e2e (preview on port 4290, shard runner `serve`):
+- `pnpm install --frozen-lockfile`: exit 0.
+- `pnpm -r typecheck > /tmp/tc.log 2>&1; echo $?`: exit 0 (final run).
+- `rm -rf apps/web/e2e-progress; pnpm lines`: exit 0 (final run).
+- Full web unit suite (`npx vitest run tests/unit`, background): 597 files
+  passed, 7216 tests passed, 1 skipped (already skipped), UNIT_EXIT=0.
+- Browser check on the new build: Save shows "Saved as version 6. See the
+  change"; Undo adds version 7 "Undone: Annual leave set to 31 days" by the
+  same HR user; the audit trail's first row is the undo line.
+- e2e (preview on 4290, shard runner), final run:
 
-| Shard | Desktop | Phone | Same failures on base c85585e? |
+| Shard | Desktop | Phone | Failures, same on base c85585e? |
 |---|---|---|---|
-| setup | exit 0 (6 passed) | exit 1: setup-rules (No source yet), setup-structure (Pension) | yes, same two specs |
-| security-platform | exit 1: notify-email (axe color-contrast) | exit 1: security-review-hr, -it (timeout) | yes, same |
-| requests | exit 1: audit-room inspection pack (axe landmark-unique) | exit 1: same | yes, same |
+| setup | exit 0 (6 passed) | exit 1: setup-rules, setup-structure | yes |
+| security-platform | exit 1: notify-cards chat-cards-flow (axe color-contrast) | exit 1: security-review-hr, -it | yes (contrast check is flaky across runs; notify-email failed in the first run and passed here) |
+| requests | exit 1: audit-room inspection pack (axe) | exit 1: same | yes |
 
-The base comparison ran the same specs on a worktree of c85585e (build on
-port 4291); the same tests fail there. These failures are not caused by this
-change, but they are still failing and are not fixed here.
+config-versions spec passed (security-platform desktop). Base comparison was
+run in the first pass (worktree of c85585e on port 4291) with the same
+failing tests.
 
-- golden shard: NOT run.
-- `leak-bank-hidden`: NOT run.
+- golden shard: NOT run (controller asked for it not to be touched).
+- leak-bank-hidden: NOT run.
 
 ## 6. Not done
 
-- Undo (`rule-undo`) writes no configuration version.
-- Setup changes outside the rule pages (connections, signing chain, access
-  review, privacy removal, module switches) write no version; some have no
-  audit line (privacy removal).
-- The audit trail is still oldest first. Newest-first was requested; I did
-  not reorder the chain-ordered trail because that moves every default-page
-  row and the golden walk. The new line is at the end; the search finds it.
-- The "Saved" inline status is unchanged; the link is on the toast only.
-- Arabic strings need native review.
-- Money and personal-data masking: the rule-edit summary already contains
-  the amount, and the Audit page masks amounts while Hide amounts is on. No
-  new masking rule was added.
-- `apps/web/e2e/golden` untouched; golden to be regenerated by the controller.
+- Setup saves on connections, signing chain, access review sign-off and
+  privacy removal write an audit line but no configuration version (controller
+  scope: versions cover rules and policies only; the versions page says so).
+- The intel people module flag (`intel/people/Settings.tsx:64-69`) still writes
+  its audit line from the component after `i.do`, and it fires even if the flag
+  is refused. Moving it into the store path is not a small change: the flag
+  lives in the separate intel store (`intel/people/state.ts`) and `act` does
+  not reach the demo reducer that writes audit lines. Listed here, not moved.
+  Not in SETUP_SAVE_TYPES because it is not a demo-store action.
+- Undoing an edit that a later edit has replaced adds no version (nothing in
+  force changed); its audit line is still written.
+- Golden regeneration (section 3).
+- Arabic native review of the new strings.
+- Money and personal-data masking: the rule-edit audit summary includes the
+  amount; the Audit page masks amounts while Hide amounts is on (existing rule).
+  The removal line names no personal data.
