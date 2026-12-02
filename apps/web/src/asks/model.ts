@@ -309,6 +309,15 @@ const note = (me: string, id: string, title: string, body: string,
   agoText: "Today", source: { kind: "request", id }, target: href, href });
 
 /** The choices a template's drop-downs start on (nothing typed). */
+/**
+ * A new request's form starts with nothing chosen: the person picks
+ * every drop-down (purpose, embassy, bank, addressee, ...). Send stays
+ * off until each one is set. firstChoices is only for seeded history.
+ */
+export function noChoices(): Partial<Record<AskField, string>> {
+  return {};
+}
+
 export function firstChoices(d: DemoData, t: RequestTemplate)
   : Partial<Record<AskField, string>> {
   const out: Partial<Record<AskField, string>> = {};

@@ -10,7 +10,7 @@ import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
 import { LeavePicker } from "../ux/flow/LeavePicker";
 import { typesFor } from "./eligibility";
-import { daysOf, needsProof, nextWeek, plusDays, problemOf, YEAR,
+import { daysOf, needsProof, plusDays, problemOf, YEAR,
   yearsBetween } from "./draft";
 import p from "../people/page.module.css";
 import s from "./timeoff.module.css";
@@ -24,10 +24,7 @@ import s from "./timeoff.module.css";
 const NO_DAYS = { halves: 0, weekendDays: 0, holidayDays: 0 };
 
 export function RequestSheet(q: { open: boolean; onClose(): void;
-  onSent(id: string): void;
-  /** First and last day to start from, days after today (else the
-   * next working week). */
-  from?: [number, number] }) {
+  onSent(id: string): void }) {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
@@ -35,17 +32,20 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
   const [leaving, setLeaving] = useState(false);
   const me = personFor(data, state.role);
   const asOf = data.people.asOf;
-  const first = q.from === undefined ? nextWeek(asOf)
-    : { start: plusDays(asOf, q.from[0]), end: plusDays(asOf, q.from[1]) };
+  // Type keeps its default (annual leave). The dates and the reason
+  // start empty: the person chooses them, so nothing is sent unseen.
   const [type, setType] = useState<LeaveTypeId>("lt-annual");
-  const [start, setStart] = useState(first.start);
-  const [end, setEnd] = useState(first.end);
-  const [reason, setReason] = useState("reason.travel");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [file, setFile] = useState<string | null>(null);
+  const [tried, setTried] = useState(false);
   const ids = { start: useId(), end: useId(), reason: useId(),
     note: useId(), title: useId(), type: useId(), sum: useId(),
-    rule: useId() };
+    rule: useId(), needStart: useId(), needEnd: useId(),
+    needReason: useId() };
+  const hasDates = start !== "" && end !== "";
   useEffect(() => {
     const d = ref.current;
     if (d === null) return;
@@ -80,8 +80,10 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
       serviceYears: yearsBetween(joined, asOf) });
   // A missing file holds Send back; the file row says what it needs,
   // so the summary only shows the other problems.
-  const problem = check(true);
-  const blocked = check(file !== null) !== null;
+  const problem = hasDates ? check(true) : null;
+  // Missing dates or reason: Send stays off and says what is missing.
+  const missing = !hasDates || reason === "";
+  const blocked = missing || (hasDates && check(file !== null) !== null);
   const used = rule === undefined || start === "" || end === "" ||
     end < start ? 0 : daysOf(rule, start, end, count);
   const short = rule !== undefined && rule.noticeDays > 0 &&
@@ -90,7 +92,7 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
     needsProof(rule, start, end, count);
   const left = bal === null ? null : bal.availableDays - count.halves / 2;
   const send = (): void => {
-    if (blocked || approver === null) return;
+    if (approver === null) return;
     const n = state.nextRequest;
     dispatch({ type: "request-leave", draft: { employeeId: me,
       leaveTypeId: type, startDate: start, endDate: end,
@@ -111,8 +113,12 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
         e.preventDefault();
         close();
       }}>
-      <form className={s.form} method="dialog" onSubmit={(e) => {
+      <form className={s.form} method="dialog" noValidate
+        onSubmit={(e) => {
         e.preventDefault();
+        // Send is aria-disabled, not removed: a tap explains what is
+        // missing instead of doing nothing.
+        if (blocked) return setTried(true);
         send();
       }}>
         <header className={s.sheetHead}>
@@ -163,6 +169,7 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
             </label>
             <input id={ids.start} type="date" className={s.input}
               value={start} required aria-describedby={ids.sum}
+              aria-invalid={tried && start === "" || undefined}
               min={`${YEAR}-01-01`} max={`${YEAR}-12-31`}
               onChange={(e) => {
                 setStart(e.target.value);
@@ -176,16 +183,25 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
             <input id={ids.end} type="date" className={s.input}
               value={end} min={start} max={`${YEAR}-12-31`} required
               aria-describedby={ids.sum}
+              aria-invalid={tried && end === "" || undefined}
               onChange={(e) => setEnd(e.target.value)} />
           </div>
         </div>
+        {tried && start === "" && (
+          <p id={ids.needStart} className={s.problem}>
+            {t("timeoff.needStart")}</p>)}
+        {tried && end === "" && (
+          <p id={ids.needEnd} className={s.problem}>
+            {t("timeoff.needEnd")}</p>)}
         <LeavePicker start={start} end={end} onChange={(a, z) => {
           setStart(a);
           setEnd(z);
         }} />
         <div id={ids.sum} className={s.summary} aria-live="polite"
           data-problem={problem !== null}>
-          {problem === null ? (
+          {!hasDates ? (
+            <p className={s.countSub}>{t("timeoff.pickDates")}</p>
+          ) : problem === null ? (
             <>
               <p className={`${s.count} tabular`}>
                 {rule?.basis === "calendar" ? t("timeoff.calendarDays",
@@ -260,11 +276,18 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
             {t("timeoff.reason")}
           </label>
           <select id={ids.reason} className={s.input} value={reason}
+            aria-invalid={tried && reason === "" || undefined}
+            aria-describedby={tried && reason === "" ? ids.needReason
+              : undefined}
             onChange={(e) => setReason(e.target.value)}>
+            <option value="" disabled>{t("timeoff.pickReason")}</option>
             {data.people.reasons().map((r) => (
               <option key={r.key} value={r.key}>{r.text[lang]}</option>
             ))}
           </select>
+          {tried && reason === "" && (
+            <p id={ids.needReason} className={s.problem}>
+              {t("timeoff.needReason")}</p>)}
         </div>
         {approver !== null && (
           <div className={s.field}>
@@ -291,7 +314,7 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
           <button type="button" className={`${b.btn} ${b.secondary} ${p.tall}`}
             onClick={close}>{t("timeoff.cancel")}</button>
           <button type="submit" className={`${b.btn} ${b.primary} ${p.tall}`}
-            disabled={blocked}>{t("timeoff.send")}</button>
+            aria-disabled={blocked || undefined}>{t("timeoff.send")}</button>
         </div>
       </form>
     </dialog>

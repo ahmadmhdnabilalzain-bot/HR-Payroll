@@ -27,6 +27,8 @@ test("salary certificate: employee asks, HR then the GM sign off",
     await expect(page.locator("main input[type=text], main textarea"))
       .toHaveCount(0);
     await page.getByLabel("What it is for").selectOption("Personal loan");
+    await page.getByLabel("Addressed to")
+      .selectOption("To whom it may concern");
     await page.getByLabel("I have read the letter as it will be sent")
       .check();
     await page.getByRole("button", { name: "Send to Fatima Al Ketbi" })
@@ -101,6 +103,9 @@ test("access request: the line manager returns it with a comment",
     await page.goto("/");
     await asRole(page, /^Employee/);
     await go(page, "#/me/ask/new/tpl-access");
+    await page.getByLabel("Access needed").selectOption("View");
+    await page.getByLabel("System").selectOption("Core banking (read only)");
+    await page.getByLabel("What it is for").selectOption("New duties");
     await page.getByRole("button", { name: /^Send to / }).click();
     await expect(page.getByText("Step 1 of 3").first()).toBeVisible();
     // The demo starts with finished requests, so the new one is not

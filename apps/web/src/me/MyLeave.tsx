@@ -35,7 +35,7 @@ export function MyLeave() {
           onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
       </section>
       <RequestSheet open={asking} onClose={() => setAsking(false)}
-        onSent={() => undefined} from={[20, 21]} />
+        onSent={() => undefined} />
       <RequestList title={t("me.upcoming")} rows={mine}
         empty={t("timeoff.requestsEmpty")} />
       <Footnote />

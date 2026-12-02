@@ -47,6 +47,10 @@ test("a leave request: sent by the employee, booked by the manager",
     await roleAs(page, /^Employee/);
     await go(page, "#/time-off");
     await page.getByRole("button", { name: "Request time off" }).click();
+    await page.getByLabel("First day", { exact: true }).fill("2026-11-02");
+    await page.getByLabel("Last day", { exact: true }).fill("2026-11-06");
+    await page.getByLabel("Reason", { exact: true })
+      .selectOption({ label: "Travel" });
     await page.getByRole("button", { name: "Send request" }).click();
     await expect(page.getByText("Sent to Arjun Menon")).toBeVisible();
     await expect(main(page)).toContainText(
