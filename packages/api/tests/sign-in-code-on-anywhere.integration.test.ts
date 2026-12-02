@@ -8,9 +8,17 @@ import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
  * send asks "is the switch on for any company?" with no tenant set. That
  * session must get the answer from sign_in_code_on_anywhere() and must not
  * be able to read any row of security_sign_in_code_settings.
+ *
+ * Every application query runs in withTenant, which switches to payroll_app
+ * (SET LOCAL ROLE), as signInOnAnywhere does. A bare query on the runtime
+ * login has no USAGE on the schema and would not see the objects at all.
  */
 const C1 = "00000000-0000-4000-8000-0000000000c1";
 const C2 = "00000000-0000-4000-8000-0000000000c2";
+
+/** A null-tenant transaction as the application role. */
+const nullTenant = <T>(db: Db, fn: (tx: Db) => Promise<T>): Promise<T> =>
+  withTenant(db, { companyId: null, userId: null }, fn);
 
 describe.skipIf(!ADMIN_URL)("sign-in code switch on real PostgreSQL", () => {
   afterAll(closeAll);
@@ -27,8 +35,8 @@ describe.skipIf(!ADMIN_URL)("sign-in code switch on real PostgreSQL", () => {
   it("answers false when no company has the switch on", async () => {
     const { db, admin } = await freshPgPair();
     await companyWith(admin, C1, false);
-    const rows = await db.query<{ on: boolean }>(
-      "SELECT sign_in_code_on_anywhere() AS on");
+    const rows = await nullTenant(db, (tx) => tx.query<{ on: boolean }>(
+      "SELECT sign_in_code_on_anywhere() AS on"));
     expect(rows).toEqual([{ on: false }]);
   });
 
@@ -37,8 +45,8 @@ describe.skipIf(!ADMIN_URL)("sign-in code switch on real PostgreSQL", () => {
       const { db, admin } = await freshPgPair();
       await companyWith(admin, C1, false);
       await companyWith(admin, C2, true);
-      const rows = await db.query<{ on: boolean }>(
-        "SELECT sign_in_code_on_anywhere() AS on");
+      const rows = await nullTenant(db, (tx) => tx.query<{ on: boolean }>(
+        "SELECT sign_in_code_on_anywhere() AS on"));
       expect(rows).toEqual([{ on: true }]);
     });
 
@@ -47,11 +55,11 @@ describe.skipIf(!ADMIN_URL)("sign-in code switch on real PostgreSQL", () => {
       const { db, admin } = await freshPgPair();
       await companyWith(admin, C1, true);
       await companyWith(admin, C2, true);
-      const rows = await db.query(
-        "SELECT company_id, enabled FROM security_sign_in_code_settings");
+      const rows = await nullTenant(db, (tx) => tx.query(
+        "SELECT company_id, enabled FROM security_sign_in_code_settings"));
       expect(rows).toEqual([]);
-      const count = await db.query<{ n: string }>(
-        "SELECT count(*)::text AS n FROM security_sign_in_code_settings");
+      const count = await nullTenant(db, (tx) => tx.query<{ n: string }>(
+        "SELECT count(*)::text AS n FROM security_sign_in_code_settings"));
       expect(count).toEqual([{ n: "0" }]);
     });
 
@@ -86,7 +94,9 @@ describe.skipIf(!ADMIN_URL)("sign-in code switch on real PostgreSQL", () => {
              LIKE '%search_path=%', false) AS pinned,
            has_function_privilege('public', p.oid, 'EXECUTE') AS pub,
            has_function_privilege('payroll_app', p.oid, 'EXECUTE') AS app
-         FROM pg_proc p WHERE p.proname = 'sign_in_code_on_anywhere'`);
+         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+        WHERE p.proname = 'sign_in_code_on_anywhere'
+          AND n.nspname = current_schema()`);
       expect(rows).toEqual([{ definer: true, pinned: true, pub: false,
         app: true }]);
     });
