@@ -1455,7 +1455,7 @@
 .group {
   border-radius: 0;
   background: transparent;
-  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .stepTitle {
