@@ -1,5 +1,7 @@
 import type { SupportDecisionCode } from "@payroll/contract";
 import type { Db } from "../db/db";
+import type { HandlerDeps } from "../deps";
+import { refusalAuditedFor } from "../http/auth-throttle";
 import { ApiError } from "../http/errors";
 import { hrAudit } from "../audit/hr-audit";
 import { SUPPORT_ROUTE_MAP } from "./support-routes";
@@ -69,24 +71,37 @@ async function audit(tx: Db, r: SeatRequest, now: Date,
 
 /**
  * The seat gate for one request. With no seat named, only a holder is
- * refused (NO_SEAT). With a seat named, the seat rules decide.
+ * refused (NO_SEAT). With a seat named, the seat rules decide. A refusal's
+ * audit row is written once per (account, seat, route) per hour; the rest
+ * of that hour's refusals are counted only (support finding 2). Each
+ * attempt under a seat still leaves its access-log row (see
+ * gateSupportRequest), which the request limit bounds.
  */
-export async function supportRequestRefusal(tx: Db, r: SeatRequest,
-  now: Date): Promise<ApiError | null> {
+export async function supportRequestRefusal(tx: Db, deps: HandlerDeps,
+  r: SeatRequest, now: Date): Promise<ApiError | null> {
   if (r.seatId === null) {
     if (!await holdsSupportSeat(tx, r.companyId, r.email)) return null;
-    await audit(tx, r, now, "support.request-refused", "NO_SEAT");
-    return new ApiError("FORBIDDEN", undefined, { reason: "NO_SEAT" });
+    return refused(tx, deps, r, now, "NO_SEAT");
   }
   const at = now.getTime();
   const ws = await openSupportWorkspace(tx, r.companyId, at, false);
   const d = gateSupportRequest(ws.store, r.seatId, r.email, r.routeId, at,
     SUPPORT_ROUTE_MAP);
   await ws.flush(tx, r.companyId);
-  await audit(tx, r, now, d.allowed ? "support.request-opened"
-    : "support.request-refused", d.reason);
-  if (d.allowed) return null;
-  return new ApiError("FORBIDDEN", undefined, { reason: d.reason });
+  if (d.allowed) {
+    await audit(tx, r, now, "support.request-opened", d.reason);
+    return null;
+  }
+  return refused(tx, deps, r, now, d.reason);
+}
+
+async function refused(tx: Db, deps: HandlerDeps, r: SeatRequest, now: Date,
+  reason: SupportDecisionCode): Promise<ApiError> {
+  const parts = `${r.userId}|${r.seatId ?? "none"}|${r.routeId}`;
+  if (await refusalAuditedFor(tx, deps, "support-refuse", parts)) {
+    await audit(tx, r, now, "support.request-refused", reason);
+  }
+  return new ApiError("FORBIDDEN", undefined, { reason });
 }
 
 /**
@@ -95,11 +110,11 @@ export async function supportRequestRefusal(tx: Db, r: SeatRequest,
  * A key names no seat (keys never read X-Support-Seat), so it is refused
  * outright. Runs in the key's company transaction.
  */
-export async function keyHolderRefusal(tx: Db, companyId: string,
-  keyUserId: string, creatorId: string, routeId: string, now: Date)
-  : Promise<ApiError | null> {
+export async function keyHolderRefusal(tx: Db, deps: HandlerDeps,
+  companyId: string, keyUserId: string, creatorId: string, routeId: string,
+  now: Date): Promise<ApiError | null> {
   const rows = await tx.query<{ email: string }>(
     "SELECT email FROM users WHERE id = $1", [creatorId]);
-  return supportRequestRefusal(tx, { companyId, userId: keyUserId,
+  return supportRequestRefusal(tx, deps, { companyId, userId: keyUserId,
     email: rows[0]?.email ?? "", seatId: null, routeId }, now);
 }

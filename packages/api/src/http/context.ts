@@ -370,21 +370,22 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
     const tenant = await resolveTenant(tx, auth, companyId);
     checkRole(def, tenant);
     checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
-    // A request under a support seat, or made by a seat holder, is gated
-    // here, before the handler. Its refusal is returned, so the refusal
-    // row commits with it.
-    const seatRefusal = await supportRequestRefusal(tx, {
-      companyId, userId: auth.user.id, email: auth.user.email,
-      seatId, routeId: def.id }, deps.now());
-    if (seatRefusal !== null) return seatRefusal;
     const { db: _db, ...handlerDeps } = deps;
     const who = { companyId, userId: auth.user.id };
-    // The request limit comes first: a caller over it is refused here,
-    // before the network list can count or audit anything.
+    // The request limit comes first, and it counts every request: a caller
+    // over it is refused here, before the seat gate or the network list
+    // can write an audit or access-log row (support finding 2).
     const cls = limitClassOf(def, c.req.query("format") === "csv");
     const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
       requestLimitsOf(handlerDeps)[cls]);
     if (over !== null) return over;
+    // A request under a support seat, or made by a seat holder, is gated
+    // here, before the handler. Its refusal is returned, so the refusal
+    // row commits with it.
+    const seatRefusal = await supportRequestRefusal(tx, handlerDeps, {
+      companyId, userId: auth.user.id, email: auth.user.email,
+      seatId, routeId: def.id }, deps.now());
+    if (seatRefusal !== null) return seatRefusal;
     // Sign-in network list (off by default): one read, then a refusal.
     const notOnList = await ipRefusalFor(tx, handlerDeps, who,
       clientAddressOf(c, deps.trustProxyHops ?? 0));
@@ -449,7 +450,7 @@ async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
   // service user acts with role hr, outside any seat.
   const holderRefusal = await withTenant(deps.db,
     { companyId: k.companyId, userId: k.user.id }, (tx) =>
-      keyHolderRefusal(tx, k.companyId, k.user.id, k.createdBy, def.id,
+      keyHolderRefusal(tx, hd, k.companyId, k.user.id, k.createdBy, def.id,
         deps.now()));
   if (holderRefusal !== null) throw holderRefusal;
   return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },

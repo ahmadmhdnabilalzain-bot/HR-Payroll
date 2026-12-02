@@ -468,17 +468,32 @@ export async function codeHeld(tx: Db, deps: HandlerDeps,
  */
 export async function refusalAudited(tx: Db, deps: HandlerDeps,
   userId: string, address: string | null): Promise<boolean> {
+  return refusalAuditedFor(tx, deps, "ip-refuse",
+    `${userId}|${address ?? "none"}`);
+}
+
+/**
+ * The same one-row-per-hour rule for any refusal family. `kind` names the
+ * counter family (at most 20 characters) and `parts` is what one hour's
+ * row is keyed on; it is digested, so no id is stored in clear. Support
+ * refusals key on (account, seat, route) (support finding 2).
+ */
+export async function refusalAuditedFor(tx: Db, deps: HandlerDeps,
+  kind: RefusalKind, parts: string): Promise<boolean> {
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  const key = digest(`${userId}|${address ?? "none"}`);
-  const w = await claim(tx, "ip-refuse", key,
+  const key = digest(parts);
+  const w = await claim(tx, kind, key,
     { start: now, span: HOUR, n: 0, max: 1, until: 0 },
     (s) => now - s.start >= HOUR,
-    () => room(tx, "ip-refuse", now, l.maxKeys, true));
+    () => room(tx, kind, now, l.maxKeys, true));
   // No room for a new key: fail closed, so the refusal is audited rather
   // than silently dropped. The request limit still bounds how often that
   // can happen for one caller.
   if (w === null) return true;
-  await bump(tx, "ip-refuse", key, w.n + 1);
+  await bump(tx, kind, key, w.n + 1);
   return w.n === 0;
 }
+
+/** The counter families of refusal audits (each at most 20 characters). */
+export type RefusalKind = "ip-refuse" | "support-refuse";

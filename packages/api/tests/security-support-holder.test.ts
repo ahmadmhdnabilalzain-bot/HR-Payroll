@@ -32,8 +32,9 @@ type World = Awaited<ReturnType<typeof world>>;
  * A company with its owner (MFA), an HR seat grantor, a holder (a member
  * with role hr who is also named on a seat) and an ordinary HR member.
  */
-async function world(name: string) {
-  const ctx = await makeApp();
+async function world(name: string,
+  opts: Parameters<typeof makeApp>[0] = {}) {
+  const ctx = await makeApp(opts);
   const s: Seeded = await seedCompany(ctx, name);
   // The helpdesk module is off by default; its routes answer MODULE_OFF.
   await setHelpdeskModule(ctx, s.companyId, s.owner.userId, true);
@@ -180,5 +181,37 @@ describe("an ordinary member (finding 1)", () => {
     expect(help.status, help.text).toBe(200);
     const pay = await req(w, PAY, w.ordinary.token);
     expect(pay.status, pay.text).toBe(200);
+  });
+});
+
+describe("seat refusals: limited and audited once (finding 2)", () => {
+  const HOUR = 60 * 60 * 1000;
+
+  it("100 refused requests in a loop leave one audit row, then 429",
+    async () => {
+    const w = await world("loop", { requestLimits: {
+      read: { name: "req-read", perUser: 50, perCompany: 1e9 } } });
+    const statuses: number[] = [];
+    for (let i = 0; i < 100; i++) {
+      const r = await req(w, SETUP, w.ordinary.token, {}, undefined,
+        seatHeader("ghost-seat"));
+      statuses.push(r.status);
+    }
+    expect(statuses.filter((s) => s === 403)).toHaveLength(50);
+    expect(statuses.filter((s) => s === 429)).toHaveLength(50);
+    expect(await refusals(w)).toHaveLength(1);
+  });
+
+  it("a new hour writes one more audit row for the same caller", async () => {
+    const w = await world("loop-hour", { requestLimits: {
+      read: { name: "req-read", perUser: 1000, perCompany: 1e9 } } });
+    const get = () => req(w, SETUP, w.ordinary.token, {}, undefined,
+      seatHeader("ghost-seat"));
+    expect((await get()).status).toBe(403);
+    expect((await get()).status).toBe(403);
+    expect(await refusals(w)).toHaveLength(1);
+    w.ctx.clock.advance(HOUR + 1_000);
+    expect((await get()).status).toBe(403);
+    expect(await refusals(w)).toHaveLength(2);
   });
 });
