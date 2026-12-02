@@ -1,8 +1,8 @@
-STATUS: IN PROGRESS (2 merged, waiting for group A: walkfix-6-no-preset; group B not yet on the remote: walkfix-6b-no-preset, walkfix-9b-arabic, walkfix-15-nav, walkfix-16-manager-rest, walkfix-17-demo-letters)
+STATUS: IN PROGRESS (3 merged, waiting for group B: walkfix-6b-no-preset, walkfix-9b-arabic, walkfix-15-nav, walkfix-16-manager-rest, walkfix-17-demo-letters; none is on the remote yet)
 
 # v2-walkfix-c: integration report
 
-Branch `claude/v2-walkfix-c`, built from `claude/v2-walkfix-b` (c3dc4eb). Each
+Branch `claude/v2-walkfix-c`, built from `claude/v2-walkfix-b` (3dc4eb). Each
 merge is `--no-ff`. Exit codes are real exit codes, read directly.
 
 ## Branch rows
@@ -11,6 +11,7 @@ merge is `--no-ff`. Exit codes are real exit codes, read directly.
 | --- | --- | --- | --- | --- | --- |
 | 1 | claude/walkfix-13-documents (5fb074a) | Merged with resolution. Report says NOT DONE (golden shard not run; full unit suite not re-run; phone renewal spec fails on its starting commit); merged as instructed. | 355fbc9 | apps/web/src/home/board/tiles.ts, apps/web/src/people/expiry/Expiring.tsx, docs/design/visual-v2/text-changes.md | install 0; typecheck 0; lines 0; 3 unit files (home-board, expiry-home-agree, ui-conformance), 24 tests passed |
 | 2 | claude/walkfix-14-decline-all (a059465, contains walkfix-1) | Merged with resolution. Report says NOT DONE (e2e decline specs not updated; two declines still on the files store); merged as instructed. | this commit | apps/web/src/demo/asks-state.ts, audit-actions.ts, audit-coverage.ts, papers-state.ts (2 hunks); docread/List.tsx; people/hiring/Budget.tsx (2); people/papers/kernel.expect.ts, module.ts; people/requests/Changes.tsx (2), Travel.tsx (2), kernel.expect.ts, module.ts; text-changes.md | lock unchanged; typecheck 0; lines 0; 76 unit files (every test file the branch touched that exists on this branch), 1279 tests passed |
+| 3 | claude/walkfix-6-no-preset (51cf89c) | Merged clean. Report says NOT DONE (about 35 pre-chosen values left, listed in its section 4); merged as instructed. | cc1da94 | none | lock unchanged; typecheck 0; lines 0; walkfix6-defaults.test.tsx, 6 tests passed |
 
 ## Resolutions
 
