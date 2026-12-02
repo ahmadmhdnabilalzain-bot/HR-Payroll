@@ -42,9 +42,9 @@
   align-items: center;
   min-block-size: 44px;
   padding-inline: var(--space-4);
-  border: 1px solid var(--card-line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: transparent;
   font-size: var(--text-sm);
   color: var(--color-text);
   text-decoration: none;
@@ -154,7 +154,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -174,9 +174,4 @@
 .total th {
   font-weight: 600;
   border-block-start: 2px solid var(--color-text);
-}
-
-/* An empty state sits flat on its hairline, with no resting shadow. */
-.flatEmpty > div {
-  box-shadow: none;
 }
