@@ -29,7 +29,7 @@ Note on the chat-card reason line: it is no longer muted grey (it is plain text 
 - `ui/*`, `shell`, `nav`, `demo`, `theme`, `i18n`: not touched.
 
 ## Suggested fix for the remaining two (for the controller)
-In `ui/templates/FilterList.tsx`, on the phone the chips are only in the "Filter" popover. Either show the chip row inline on the phone for lists that have few segments (the old look did this), or accept a rewrite of the spec to open the Filter sheet first. Changing the spec is not my call. The same template choice may affect other phone specs that click a segment chip; the other FilterList phone specs in the security-platform shard pass.
+In `ui/templates/FilterList.tsx`, on the phone the chips are only in the "Filter" popover. Either show the chip row inline on the phone for lists that have few segments (the old look did this), or accept a rewrite of the spec to open the Filter sheet first. Changing the spec is not my call. The same template choice may affect other phone specs that click a segment chip; I did not check those.
 
 ## Test results (real exit codes)
 - `pnpm -r typecheck`: exit 0 (log in the session; web `tsc --noEmit`: exit 0).
