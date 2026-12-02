@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { actorOf } from "../setup/rules/actor";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Drawer } from "../ui/Drawer";
 import { Empty, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
@@ -58,8 +59,8 @@ export function SecondStepPage(_p: ViewProps) {
       <PageHead title={say("title")} lede={say("lede")} />
       <p className={s.note}>{say("testNote")}</p>
       {!canEdit && <p className={s.note}>{say("readOnly")}</p>}
-      <section className={s.block} aria-labelledby="ss-on">
-        <h2 id="ss-on" className={s.blockTitle}>{say("switchLabel")}</h2>
+      <Card as="section" labelledBy="ss-on" pad="md" className={s.block}>
+        <SectionHeader level={2} id="ss-on" title={say("switchLabel")} />
         <label className={s.check}>
           <input type="checkbox" checked={cfg.enabled} disabled={!canEdit}
             onChange={() => save({ ...cfg, enabled: !cfg.enabled },
@@ -67,10 +68,10 @@ export function SecondStepPage(_p: ViewProps) {
           <span>{say(cfg.enabled ? "on" : "off")}</span>
         </label>
         <p className={s.note}>{say(cfg.enabled ? "onNote" : "offNote")}</p>
-      </section>
-      <section className={s.block} aria-labelledby="ss-acts">
-        <h2 id="ss-acts" className={s.blockTitle}>
-          {say("actionsTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="ss-acts" pad="md" className={s.block}>
+        <SectionHeader level={2} id="ss-acts"
+          title={say("actionsTitle")} />
         <ul className={s.list}>
           {ACTIONS.map((a) => (
             <li key={a.id} className={s.item}>
@@ -92,10 +93,9 @@ export function SecondStepPage(_p: ViewProps) {
             </li>
           ))}
         </ul>
-      </section>
-      <section className={s.block} aria-labelledby="ss-nums">
-        <h2 id="ss-nums" className={s.blockTitle}>
-          {say("numsTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="ss-nums" pad="md" className={s.block}>
+        <SectionHeader level={2} id="ss-nums" title={say("numsTitle")} />
         {NUMS.map((n) => (
           <NumberField key={n.key} k={n.key} label={say(n.word)}
             value={cfg[n.key]} canEdit={canEdit}
@@ -106,10 +106,9 @@ export function SecondStepPage(_p: ViewProps) {
               ar: sayIn("ar", "cfgNumber", { n: v,
                 label: sayIn("ar", n.word) }) })} />
         ))}
-      </section>
-      <section className={s.block} aria-labelledby="ss-clock">
-        <h2 id="ss-clock" className={s.blockTitle}>
-          {say("clockTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="ss-clock" pad="md" className={s.block}>
+        <SectionHeader level={2} id="ss-clock" title={say("clockTitle")} />
         <p>{say("clockNow", { time: clockText(state.secondStepClock) })}</p>
         <div className={s.row}>
           {[5, 15].map((n) => (
@@ -121,9 +120,10 @@ export function SecondStepPage(_p: ViewProps) {
               }}>{say("clockMove", { n })}</button>
           ))}
         </div>
-      </section>
-      <section className={s.block} aria-labelledby="ss-log">
-        <h2 id="ss-log" className={s.blockTitle}>{say("logTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="ss-log" pad="md" informational
+        className={s.block}>
+        <SectionHeader level={2} id="ss-log" title={say("logTitle")} />
         {state.secondStepLog.length === 0
           ? <Empty compact title={say("logEmpty")} /> : (
             <ul className={s.list}>
@@ -137,10 +137,10 @@ export function SecondStepPage(_p: ViewProps) {
               ))}
             </ul>
           )}
-      </section>
-      <section className={s.block} aria-labelledby="ss-chg">
-        <h2 id="ss-chg" className={s.blockTitle}>
-          {say("changesTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="ss-chg" pad="md" informational
+        className={s.block}>
+        <SectionHeader level={2} id="ss-chg" title={say("changesTitle")} />
         {state.secondStepChanges.length === 0
           ? <Empty compact title={say("changesEmpty")} /> : (
             <ul className={s.list}>
@@ -152,7 +152,7 @@ export function SecondStepPage(_p: ViewProps) {
               ))}
             </ul>
           )}
-      </section>
+      </Card>
       <Drawer open={why !== null} onClose={() => setWhy(null)}
         title={say("explainWindow")}>
         {why !== null && <p>{say(why)}</p>}
