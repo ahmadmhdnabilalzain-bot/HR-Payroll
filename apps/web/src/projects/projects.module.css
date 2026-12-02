@@ -1,4 +1,7 @@
-/* Projects: ink, paper, grey. Type tokens only. */
+/* Projects: layout only. Surfaces, figures and status chips come from
+   the Visual v2 kit (Card, StatTile, SectionHeader, StatusChip). Type
+   and spacing tokens only. */
+
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6,18 +9,6 @@
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: 40px var(--page-pad) var(--space-8);
-}
-
-.block {
-  display: grid;
-  gap: var(--space-3);
-  margin-block-start: var(--space-4);
-}
-
-.title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
 }
 
 .quiet {
@@ -33,37 +24,39 @@
   font-weight: 600;
 }
 
+/* A card's padding sits on its inner blocks, so rows reach the
+   hairline edge of the card and the title keeps its inset. */
+.pad {
+  padding-inline: var(--space-5);
+  padding-block-end: var(--space-4);
+}
+
+.head {
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.tile {
+/* Each tile's wrapper is a grid, so its card fills the row's height and
+   the tiles in a row end level even when one carries a chip. */
+.tiles > div {
   display: grid;
-  gap: 4px;
-  padding: var(--space-3) var(--space-4);
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
-.tileLabel {
-  color: var(--color-text-muted);
-  font-size: var(--text-2xs);
-}
-
-.tileValue {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+@media (min-width: 641px) {
+  .tiles {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
 }
 
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
 .row {
@@ -72,8 +65,8 @@
     minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  min-block-size: 56px;
-  padding: var(--space-2) var(--space-4);
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-5);
   font-size: var(--text-sm);
 }
 
@@ -121,7 +114,7 @@
 
 .field {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   font-size: var(--text-sm);
 }
 
@@ -145,11 +138,9 @@
   min-block-size: 44px;
 }
 
-/* The week grid: a plain table that scrolls inside its box. */
+/* The week grid: a plain table that scrolls inside its own region. */
 .gridBox {
   overflow-x: auto;
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
 .grid {

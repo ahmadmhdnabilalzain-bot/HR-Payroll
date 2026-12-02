@@ -1,0 +1,44 @@
+/* The tabs of a record's panel (Visual v2): an underline row of
+   44 px tabs, then one panel. Ink, paper and grey from the tokens. */
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.tab {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tab:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: calc(var(--focus-gap) * -1);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--color-text);
+  }
+}
+
+.tab[aria-selected="true"] {
+  border-block-end-color: var(--color-accent);
+  color: var(--color-text);
+}

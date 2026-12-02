@@ -2,6 +2,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { buttonClass } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import s from "./SmsCodeSetup.module.css";
 
@@ -19,9 +20,9 @@ export function SmsCodeSetup() {
     <div className={s.page}>
       <PageHead title={t("secSignCode.setupTitle")}
         lede={t("secSignCode.setupLede")} />
-      <section aria-labelledby="sms-setup-head" className={s.card}>
-        <h2 id="sms-setup-head" className={s.head}>
-          {t("secSignCode.setupHead")}</h2>
+      <Card as="section" container labelledBy="sms-setup-head">
+        <SectionHeader level={2} id="sms-setup-head"
+          title={t("secSignCode.setupHead")} />
         <p className={s.muted}>
           {t("secSignCode.featureStatus", { state: t(on
             ? "secSignCode.setupOn" : "secSignCode.setupOff") })}</p>
@@ -31,7 +32,7 @@ export function SmsCodeSetup() {
             href={hrefOf("feature-switches")}>
             {t("secSignCode.featureLink")}</a>
         </p>
-      </section>
+      </Card>
     </div>
   );
 }

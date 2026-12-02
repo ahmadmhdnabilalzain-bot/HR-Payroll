@@ -1,11 +1,19 @@
 import { useState } from "react";
 import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import {
+  Card,
+  type KitTone,
+  ProgressBar,
+  SectionHeader,
+  StatusChip,
+} from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import {
   type DocKind,
+  type DocState,
   type PrePack,
   linkLive,
   progressOf,
@@ -22,6 +30,10 @@ import s from "./board.module.css";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** The mark and tint of each paper's state; the word says it too. */
+const DOC_TONE: Record<DocState, KitTone> = { missing: "attention",
+  uploaded: "info", verified: "positive", rejected: "critical" };
+
 /** `#/preboarding/board`. HR and the general manager only: View refuses
  * every other seat before this renders. */
 export function Board() {
@@ -29,14 +41,14 @@ export function Board() {
   const { state } = useDemo();
   const on = preEnabled(state);
   return (
-    <div className={s.frame}>
+    <div className={s.page}>
       <PageHead title={w("title")} lede={w("lede")} />
       <Switch on={on} />
       {on ? <Packs /> : (
-        <div className={s.item}>
-          <p>{w("offTitle")}</p>
+        <Card informational pad="md">
+          <SectionHeader level={2} title={w("offTitle")} />
           <p className={s.muted}>{w("offBody")}</p>
-        </div>
+        </Card>
       )}
     </div>
   );
@@ -53,12 +65,14 @@ function Switch({ on }: { on: boolean }) {
     toast.show(w("saved"));
   };
   return (
-    <div className={s.row}>
-      <button type="button" className={`${b.btn} ${b.secondary} ${s.hit}`}
-        aria-pressed={on} onClick={flip} disabled={state.readOnly}>
-        {on ? w("switchOff") : w("switchOn")}
-      </button>
-    </div>
+    <Card container pad="md">
+      <div className={s.row}>
+        <Button variant="secondary" aria-pressed={on} onClick={flip}
+          disabled={state.readOnly}>
+          {on ? w("switchOff") : w("switchOn")}
+        </Button>
+      </div>
+    </Card>
   );
 }
 
@@ -66,11 +80,14 @@ function Packs() {
   const w = useW();
   const { state } = useDemo();
   return (
-    <div className={s.frame}>
+    <div className={s.page}>
       <StartForm />
-      <h2>{w("packsTitle")}</h2>
-      {state.prePacks.length === 0 ? <p className={s.muted}>
-        {w("packsEmpty")}</p> : (
+      <SectionHeader level={2} title={w("packsTitle")} />
+      {state.prePacks.length === 0 ? (
+        <Card informational pad="md">
+          <p className={s.muted}>{w("packsEmpty")}</p>
+        </Card>
+      ) : (
         <ul className={s.list}>
           {state.prePacks.map((p) => <PackRow key={p.id} pack={p} />)}
         </ul>
@@ -106,8 +123,8 @@ function StartForm() {
     toast.show(w("saved"));
   };
   return (
-    <div className={s.frame}>
-      <h2>{w("startTitle")}</h2>
+    <Card as="section" labelledBy="pre-start" pad="md" container>
+      <SectionHeader level={2} id="pre-start" title={w("startTitle")} />
       <p className={s.muted}>{w("startLede")}</p>
       <div className={s.row}>
         <label className={s.field}>{w("joiner")}
@@ -121,12 +138,12 @@ function StartForm() {
           <input value={start} onChange={(e) => setStart(e.target.value)}
             className={s.hit} inputMode="numeric" />
         </label>
-        <button type="button" className={`${b.btn} ${b.primary} ${s.hit}`}
-          onClick={submit} disabled={state.readOnly}>{w("start")}</button>
+        <Button variant="primary" onClick={submit}
+          disabled={state.readOnly}>{w("start")}</Button>
       </div>
       {err !== null && <p role="alert">{err}</p>}
       {link !== null && <LinkOnce token={link} />}
-    </div>
+    </Card>
   );
 }
 
@@ -136,13 +153,13 @@ function LinkOnce({ token }: { token: string }) {
   const base = globalThis.location?.href.split("#")[0] ?? "";
   const url = `${base}#/preboarding/join/${token}`;
   return (
-    <div className={s.item}>
+    <Card variant="flat" container pad="md">
       <p>{w("linkShownOnce")}</p>
       <label className={s.field}>{w("linkLabel")}
         <input readOnly value={url} className={s.hit}
           onFocus={(e) => e.currentTarget.select()} />
       </label>
-    </div>
+    </Card>
   );
 }
 
@@ -155,8 +172,9 @@ function PackRow({ pack }: { pack: PrePack }) {
   const by = personFor(data, state.role);
   const on = data.people.asOf;
   const live = linkLive(pack, on);
+  const progressText = w("progress", { done: pr.done, of: pr.required });
   const figures = [
-    { text: w("progress", { done: pr.done, of: pr.required }),
+    { text: progressText,
       why: w("whyProgress", { of: pr.required }) },
     { text: w("signs", { done: pr.signsDone, of: pr.signsTotal }),
       why: w("whySigns", { of: pr.signsTotal }) },
@@ -165,9 +183,12 @@ function PackRow({ pack }: { pack: PrePack }) {
     { text: w("reminded", { n: pack.reminders.length }),
       why: w("whyReminders") },
   ];
+  const head = `pre-pack-${pack.id}`;
   return (
-    <li className={s.item}>
-      <h3>{name}</h3>
+    <Card as="li" container pad="md" labelledBy={head}>
+      <SectionHeader level={3} id={head} title={name} />
+      <ProgressBar label={progressText} max={pr.required}
+        value={pr.done} />
       <ul className={s.list}>
         {figures.map((f) => (
           <li key={f.text}>
@@ -183,13 +204,13 @@ function PackRow({ pack }: { pack: PrePack }) {
         {requiredKinds(tpl).map((k) => {
           const d = pack.docs[k];
           return (
-            <li key={k} className={s.row}>
-              <span>{kindWord(w, k)}: {stateWord(w, d.state)}</span>
+            <li key={k} className={s.doc}>
+              <span>{kindWord(w, k)}: <StatusChip tone={DOC_TONE[d.state]}>
+                {stateWord(w, d.state)}</StatusChip></span>
               {d.state === "uploaded" && (
                 <>
-                  <button type="button" className={`${b.btn} ${b.small}`}
-                    onClick={() => dispatch({ type: "pre-verify",
-                      id: pack.id, kind: k, by, on })}>{w("verify")}</button>
+                  <Button onClick={() => dispatch({ type: "pre-verify",
+                    id: pack.id, kind: k, by, on })}>{w("verify")}</Button>
                   <RejectButton id={pack.id} kind={k} />
                 </>
               )}
@@ -201,20 +222,18 @@ function PackRow({ pack }: { pack: PrePack }) {
       </ul>
       <div className={s.row}>
         {live && (
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={state.readOnly}
+          <Button variant="quiet" disabled={state.readOnly}
             onClick={() => dispatch({ type: "pre-remind", id: pack.id,
-              by, on, note: w("remindNote") })}>{w("remind")}</button>
+              by, on, note: w("remindNote") })}>{w("remind")}</Button>
         )}
         {!pack.revoked && (
-          <button type="button" className={`${b.btn} ${b.quiet}`}
-            disabled={state.readOnly}
+          <Button variant="quiet" disabled={state.readOnly}
             onClick={() => dispatch({ type: "pre-revoke", id: pack.id, by,
-              on })}>{w("revoke")}</button>
+              on })}>{w("revoke")}</Button>
         )}
       </div>
       <p className={s.muted}>{w("dayOneNotYet")}</p>
-    </li>
+    </Card>
   );
 }
 
@@ -234,8 +253,7 @@ function RejectButton({ id, kind }: { id: string; kind: DocKind }) {
     <span className={s.row}>
       <input aria-label={w("reason")} value={reason}
         onChange={(e) => setReason(e.target.value)} className={s.hit} />
-      <button type="button" className={`${b.btn} ${b.small}`}
-        onClick={go}>{w("reject")}</button>
+      <Button onClick={go}>{w("reject")}</Button>
       {err && <span role="alert">{w("reasonNeeded")}</span>}
     </span>
   );

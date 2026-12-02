@@ -5,9 +5,11 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Outside } from "../shell/Outside";
 import { useTimeData } from "../time/shared";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Avatar, Card } from "../ui/kit";
 import { currentExplain } from "./explain";
 import { boardOf, mayOpenBoard, streaksOf, teamOf } from "./model";
 import s from "./streaks.module.css";
+import tp from "../ui/templates/templates.module.css";
 
 /**
  * `#/streaks/team`: the team leaderboard, ranked by current on-time
@@ -22,7 +24,7 @@ export function TeamPage() {
   const time = useTimeData();
   if (!mayOpenBoard(state.role)) {
     return (
-      <section className={s.page}>
+      <section className={tp.page}>
         <Outside />
         <PageFoot />
       </section>
@@ -36,26 +38,30 @@ export function TeamPage() {
   const byId = new Map(rows.map((r) => [r.id, r]));
   const board = boardOf(rows);
   return (
-    <section className={s.page}>
+    <section className={tp.page}>
       <PageHead title={t("streaks.boardTitle")}
         lede={t("streaks.boardLede")} />
-      {!live ? <p className={s.muted}>{t("streaks.boardOff")}</p>
-        : board.length === 0 ? <p className={s.muted}>
-          {t("streaks.boardEmpty")}</p> : (
-          <ol className={s.list} aria-label={t("streaks.boardTitle")}>
-            {board.map((r) => {
-              const x = byId.get(r.id);
-              return (
-                <li key={r.id} className={s.row}>
-                  <span className={s.place}>{r.rank}</span>
-                  <span className={s.name}>{r.name}</span>
-                  <span>{t("streaks.streakDays", { n: r.current })}</span>
-                  {x !== undefined && <ExplainLink explanation={
-                    currentExplain(x.id, x.name, x.marks, t)}>
-                    {t("streaks.why")}</ExplainLink>}
-                </li>);
-            })}
-          </ol>)}
+      {!live ? <Card informational>
+          <p className={s.muted}>{t("streaks.boardOff")}</p></Card>
+        : board.length === 0 ? <Card informational>
+          <p className={s.muted}>{t("streaks.boardEmpty")}</p></Card> : (
+          <Card container>
+            <ol className={s.list} aria-label={t("streaks.boardTitle")}>
+              {board.map((r) => {
+                const x = byId.get(r.id);
+                return (
+                  <li key={r.id} className={s.row}>
+                    <span className={s.place}>{r.rank}</span>
+                    <Avatar id={r.id} name={r.name} size={32} />
+                    <span className={s.name}>{r.name}</span>
+                    <span>{t("streaks.streakDays", { n: r.current })}</span>
+                    {x !== undefined && <ExplainLink explanation={
+                      currentExplain(x.id, x.name, x.marks, t)}>
+                      {t("streaks.why")}</ExplainLink>}
+                  </li>);
+              })}
+            </ol>
+          </Card>)}
       <PageFoot />
     </section>
   );

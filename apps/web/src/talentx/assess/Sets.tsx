@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { ScoreView } from "./blocks";
 import { scoreOf, setProblem, type Assign, type QSet, type Question }
   from "./model";
@@ -39,13 +40,15 @@ function PassMark() {
     void n;
   };
   return (
-    <div className={s.row}>
-      <label className={s.field}>{say("set.pass")}
-        <input className={s.input} inputMode="numeric" value={v}
-          onChange={(e) => setV(e.target.value)} /></label>
-      <Button onClick={save}>{say("set.passSave")}</Button>
-      {err && <p className={s.error} role="alert">{say("set.passBad")}</p>}
-    </div>
+    <Card container pad="md">
+      <div className={s.row}>
+        <label className={s.field}>{say("set.pass")}
+          <input className={s.input} inputMode="numeric" value={v}
+            onChange={(e) => setV(e.target.value)} /></label>
+        <Button onClick={save}>{say("set.passSave")}</Button>
+        {err && <p className={s.error} role="alert">{say("set.passBad")}</p>}
+      </div>
+    </Card>
   );
 }
 
@@ -58,35 +61,40 @@ function SetCard(p: { set: QSet }) {
   const assigns = world.assigns.filter((x) => x.setId === set.id);
   const seq = seqOf(set.id);
   return (
-    <li className={s.card} data-set={set.id}>
-      <div className={s.head}>
-        <h2 className={s.h2}>{set.title}</h2>
-        <span className={s.muted}>{say("set.count", {
-          n: set.questions.length, points: total })}</span>
-      </div>
-      <ul className={s.list}>
-        {assigns.map((x) => {
-          const c = data.recruiting.candidates().find((k) =>
-            k.id === x.candidateId);
-          return (
-            <li key={x.id} className={s.question} data-assign={x.id}>
-              <span className={s.text}>{c === undefined ? x.candidateId
-                : c.name}</span>
-              {x.answers === null ? (
-                <>
-                  <p className={s.muted}>{say("set.waiting")}</p>
-                  {hr && <AnswerForm set={set} assign={x} />}
-                </>
-              ) : <ScoreView say={say} mark={world.passMark}
-                score={scoreOf(set, x.answers, world.passMark)} />}
-            </li>);
-        })}
-      </ul>
-      {hr && <AssignForm set={set} />}
-      {seq !== null && a.canUndo(seq) && (
-        <Button variant="quiet" size="s" onClick={() => a.takeBack(seq)}>
-          {say("undo.last")}</Button>)}
-      <span hidden>{nameOf(a.me)}</span>
+    <li data-set={set.id}>
+      <Card container pad="md">
+        <div className={s.stack}>
+          <SectionHeader title={set.title} sub={say("set.count", {
+            n: set.questions.length, points: total })} />
+          <ul className={s.list}>
+            {assigns.map((x) => {
+              const c = data.recruiting.candidates().find((k) =>
+                k.id === x.candidateId);
+              return (
+                <li key={x.id} data-assign={x.id}>
+                  <Card variant="flat" container pad="sm">
+                    <div className={s.stack}>
+                      <span className={s.text}>{c === undefined
+                        ? x.candidateId : c.name}</span>
+                      {x.answers === null ? (
+                        <>
+                          <p className={s.muted}>{say("set.waiting")}</p>
+                          {hr && <AnswerForm set={set} assign={x} />}
+                        </>
+                      ) : <ScoreView say={say} mark={world.passMark}
+                        score={scoreOf(set, x.answers, world.passMark)} />}
+                    </div>
+                  </Card>
+                </li>);
+            })}
+          </ul>
+          {hr && <AssignForm set={set} />}
+          {seq !== null && a.canUndo(seq) && (
+            <Button variant="quiet" size="s" onClick={() => a.takeBack(seq)}>
+              {say("undo.last")}</Button>)}
+          <span hidden>{nameOf(a.me)}</span>
+        </div>
+      </Card>
     </li>
   );
 }
@@ -127,23 +135,25 @@ function AnswerForm(p: { set: QSet; assign: Assign }) {
       ? (on ? [...cur, id] : cur.filter((x) => x !== id)) : [id] });
   };
   return (
-    <div className={s.card}>
-      <h3 className={s.h3}>{say("set.enter")}</h3>
-      {p.set.questions.map((q, i) => (
-        <fieldset key={q.id} className={s.question}>
-          <legend className={s.text}>{i + 1}. {q.text}</legend>
-          {q.options.map((o) => (
-            <label key={o.id} className={s.choice}>
-              <input type={q.multiple ? "checkbox" : "radio"}
-                name={`${p.assign.id}-${q.id}`}
-                checked={(ans[q.id] ?? []).includes(o.id)}
-                onChange={(e) => toggle(q, o.id, e.target.checked)} />
-              {o.text}</label>))}
-        </fieldset>))}
-      <Button variant="primary" onClick={() => run({ kind: "answers",
-        assignId: p.assign.id, answers: ans }, "set.entered")}>
-        {say("set.enter")}</Button>
-    </div>
+    <Card variant="flat" container pad="md">
+      <div className={s.stack}>
+        <SectionHeader level={3} title={say("set.enter")} />
+        {p.set.questions.map((q, i) => (
+          <fieldset key={q.id} className={s.question}>
+            <legend className={s.text}>{i + 1}. {q.text}</legend>
+            {q.options.map((o) => (
+              <label key={o.id} className={s.choice}>
+                <input type={q.multiple ? "checkbox" : "radio"}
+                  name={`${p.assign.id}-${q.id}`}
+                  checked={(ans[q.id] ?? []).includes(o.id)}
+                  onChange={(e) => toggle(q, o.id, e.target.checked)} />
+                {o.text}</label>))}
+          </fieldset>))}
+        <Button variant="primary" onClick={() => run({ kind: "answers",
+          assignId: p.assign.id, answers: ans }, "set.entered")}>
+          {say("set.enter")}</Button>
+      </div>
+    </Card>
   );
 }
 
@@ -181,49 +191,51 @@ function Builder() {
     }
   };
   return (
-    <section className={s.card}>
-      <label className={s.field}>{say("set.name")}
-        <input className={`${s.input} ${s.wide}`} value={title}
-          onChange={(e) => setTitle(e.target.value)} /></label>
-      {qs.map((q, i) => (
-        <fieldset key={i} className={s.question}>
-          <legend className={s.h3}>{say("set.q", { n: i + 1 })}</legend>
-          <input className={`${s.input} ${s.wide}`}
-            aria-label={say("set.q", { n: i + 1 })} value={q.text}
-            onChange={(e) => patch(i, { text: e.target.value })} />
-          {q.options.map((o, j) => (
-            <div key={j} className={s.row}>
-              <input className={`${s.input} ${s.wide}`}
-                aria-label={say("set.opt", { n: j + 1 })} value={o}
-                onChange={(e) => patch(i, { options: q.options.map(
-                  (x, m) => m === j ? e.target.value : x) })} />
+    <Card as="section" container pad="md">
+      <div className={s.stack}>
+        <label className={s.field}>{say("set.name")}
+          <input className={`${s.input} ${s.wide}`} value={title}
+            onChange={(e) => setTitle(e.target.value)} /></label>
+        {qs.map((q, i) => (
+          <fieldset key={i} className={s.question}>
+            <legend className={s.h3}>{say("set.q", { n: i + 1 })}</legend>
+            <input className={`${s.input} ${s.wide}`}
+              aria-label={say("set.q", { n: i + 1 })} value={q.text}
+              onChange={(e) => patch(i, { text: e.target.value })} />
+            {q.options.map((o, j) => (
+              <div key={j} className={s.row}>
+                <input className={`${s.input} ${s.wide}`}
+                  aria-label={say("set.opt", { n: j + 1 })} value={o}
+                  onChange={(e) => patch(i, { options: q.options.map(
+                    (x, m) => m === j ? e.target.value : x) })} />
+                <label className={s.choice}>
+                  <input type="checkbox" checked={q.correct.includes(j)}
+                    onChange={(e) => patch(i, { correct: e.target.checked
+                      ? (q.multiple ? [...q.correct, j] : [j])
+                      : q.correct.filter((x) => x !== j) })} />
+                  {say("set.correct")}</label>
+              </div>))}
+            <div className={s.row}>
               <label className={s.choice}>
-                <input type="checkbox" checked={q.correct.includes(j)}
-                  onChange={(e) => patch(i, { correct: e.target.checked
-                    ? (q.multiple ? [...q.correct, j] : [j])
-                    : q.correct.filter((x) => x !== j) })} />
-                {say("set.correct")}</label>
-            </div>))}
-          <div className={s.row}>
-            <label className={s.choice}>
-              <input type="checkbox" checked={q.multiple}
-                onChange={(e) => patch(i, { multiple: e.target.checked,
-                  correct: e.target.checked ? q.correct
-                    : q.correct.slice(0, 1) })} />
-              {say("set.multi")}</label>
-            <label className={s.field}>{say("set.points")}
-              <input className={s.input} inputMode="numeric"
-                value={q.points}
-                onChange={(e) => patch(i, { points: e.target.value })} />
-            </label>
-          </div>
-        </fieldset>))}
-      <div className={s.row}>
-        <Button onClick={() => setQs([...qs, blank()])}>
-          {say("set.addQ")}</Button>
-        <Button variant="primary" onClick={save}>{say("set.save")}</Button>
-        {err && <p className={s.error} role="alert">{say("set.bad")}</p>}
+                <input type="checkbox" checked={q.multiple}
+                  onChange={(e) => patch(i, { multiple: e.target.checked,
+                    correct: e.target.checked ? q.correct
+                      : q.correct.slice(0, 1) })} />
+                {say("set.multi")}</label>
+              <label className={s.field}>{say("set.points")}
+                <input className={s.input} inputMode="numeric"
+                  value={q.points}
+                  onChange={(e) => patch(i, { points: e.target.value })} />
+              </label>
+            </div>
+          </fieldset>))}
+        <div className={s.row}>
+          <Button onClick={() => setQs([...qs, blank()])}>
+            {say("set.addQ")}</Button>
+          <Button variant="primary" onClick={save}>{say("set.save")}</Button>
+          {err && <p className={s.error} role="alert">{say("set.bad")}</p>}
+        </div>
       </div>
-    </section>
+    </Card>
   );
 }

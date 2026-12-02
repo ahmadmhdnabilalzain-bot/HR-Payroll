@@ -4,6 +4,7 @@ import { emirateName } from "../emirati/data";
 import { sitesOf } from "../emirati/model";
 import { useEmirati } from "../emirati/useEmirati";
 import s from "../intel/workforce/intel.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { pensionExplain } from "./explain";
@@ -29,10 +30,12 @@ function fundWord(code: string | null): WordKey {
 function Status(p: { row: PensionRow; say: Say; lang: "en" | "ar" }) {
   const o = p.row.pension;
   const mask = useMaskText();
-  if (o.status === "computed") return <>{p.say("st.computed")}</>;
+  if (o.status === "computed") return (
+    <StatusChip tone="positive" quiet>{p.say("st.computed")}</StatusChip>);
   return (
     <span data-not-computed="">
-      <strong>{p.say("st.notComputed")}</strong>
+      <StatusChip tone="attention" quiet>{p.say("st.notComputed")}
+      </StatusChip>
       {o.status === "not-computed" && <span className={s.muted}>
         {" "}{mask(o.reason[p.lang])}</span>}
     </span>);
@@ -64,7 +67,8 @@ export function PensionRecords() {
   const t = view.totals;
   return (
     <section aria-labelledby="pr-h" data-pension-records="">
-      <h3 id="pr-h" className={s.cardTitle}>{say("rec.title")}</h3>
+      <Card container pad="md">
+      <SectionHeader level={3} id="pr-h" title={say("rec.title")} />
       {!on && <p className={s.warn} role="note" data-pension-off="">
         {say("rec.off")}</p>}
       <p className={s.muted}>{say("rec.asRead")}</p>
@@ -109,6 +113,7 @@ export function PensionRecords() {
             <td className={s.num}><Money value={t.govSupport} size="sm"
               tween={false} /></td></tr></tfoot>}
         </table></div>}
+      </Card>
     </section>
   );
 }

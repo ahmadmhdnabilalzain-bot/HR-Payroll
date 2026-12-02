@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ACCOUNTS } from "../ledger/accounts";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
+import { Banner } from "./Banner";
 import { resolveAccount, whyNotMap, type ConnectorInfo, type Source,
   type Why } from "./model";
 import { useConn } from "./useConn";
@@ -10,6 +12,11 @@ import l from "../ledger/ledger.module.css";
 import s from "./connectors.module.css";
 
 type Draft = { code: string; name: string };
+
+/** The tone of each source of a row; the word says it too. */
+const SRC_TONE: Record<Source, KitTone> = {
+  own: "accent", client: "info", starter: "neutral",
+};
 
 /**
  * The chart-of-accounts mapping of one connector. A row set here is used
@@ -50,18 +57,18 @@ export function MappingPanel(p: { info: ConnectorInfo }) {
     set(ours, undefined);
   };
   return (
-    <section className={l.card} aria-label={say("d.mapping")}>
-      <h2 className={l.h2}>{say("d.mapping")}</h2>
-      <p className={l.note}>{say("d.mapLede", { name: info.name })}</p>
-      {why !== null && <p className={l.alert} role="alert">
-        {say(whyWord(why))}</p>}
+    <Card as="section" ariaLabel={say("d.mapping")}>
+      <SectionHeader title={say("d.mapping")} />
+      <p className={s.note}>{say("d.mapLede", { name: info.name })}</p>
+      {why !== null && <Banner tone="attention" role="alert">
+        {say(whyWord(why))}</Banner>}
       <div className={s.scroll} role="region" tabIndex={0}
         aria-label={say("d.mapping")}>
         <table className={`${l.table} ${s.mapTable}`}>
           <thead><tr>
             {(["ours", "code", "acctName", "source"] as const).map((k) => (
               <th key={k} scope="col">{say(`d.${k}` as WordKey)}</th>))}
-            <th scope="col"><span className={l.note}> </span></th>
+            <th scope="col"><span className={s.note}> </span></th>
           </tr></thead>
           <tbody>
             {rows.map((a) => {
@@ -90,7 +97,8 @@ export function MappingPanel(p: { info: ConnectorInfo }) {
                       onChange={(e) => set(a.code, { ...shown,
                         name: e.target.value })} />
                   </td>
-                  <td>{say(`d.src.${src}` as WordKey)}</td>
+                  <td><StatusChip tone={SRC_TONE[src]} quiet>
+                    {say(`d.src.${src}` as WordKey)}</StatusChip></td>
                   <td>
                     <div className={s.acts}>
                       <button type="button" className={`${b.btn} ${b.primary}`}
@@ -112,11 +120,11 @@ export function MappingPanel(p: { info: ConnectorInfo }) {
           </tbody>
         </table>
       </div>
-      <div className={l.acts}>
+      <div className={s.acts}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           aria-pressed={all} onClick={() => setAll(!all)}>
           {say(all ? "d.showPay" : "d.showAll")}</button>
       </div>
-    </section>
+    </Card>
   );
 }

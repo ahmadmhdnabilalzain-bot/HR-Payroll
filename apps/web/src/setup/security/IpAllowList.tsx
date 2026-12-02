@@ -8,9 +8,9 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import type { EnCatalog } from "../../i18n/en";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { buttonClass } from "../../ui/Button";
+import { Button, buttonClass } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
-import access from "../access/access.module.css";
 import {
   canSaveSignIn,
   SIGNIN_DEMO_INSIDE,
@@ -69,8 +69,8 @@ export function IpAllowList() {
     <>
       <PageHead title={say("title")} lede={say("lede")}
         back={{ label: say("back"), href: hrefOf("setup") }} />
-      <div className={access.group}>
-        <section aria-label={say("featureLink")}>
+      <div className={s.stack}>
+        <Card as="section" container ariaLabel={say("featureLink")}>
           <p className={s.quiet}>
             {say("featureStatus", { state: state.featureOn["ip-allow-list"]
               ? say("switchOn") : say("switchOff") })}</p>
@@ -80,59 +80,52 @@ export function IpAllowList() {
               href={hrefOf("feature-switches")}>
               {say("featureLink")}</a>
           </p>
-        </section>
+        </Card>
 
-        <section aria-labelledby="signin-net-switch-title">
-          <h2 id="signin-net-switch-title" className={access.blockTitle}>
-            {say("switchLabel")}
-          </h2>
-          <ul className={access.panel}>
-            <li className={access.item}>
-              <div className={access.itemMain}>
-                <button type="button" role="switch"
-                  className={s.switch}
-                  aria-checked={draft.enabled}
-                  aria-label={say("switchLabel")}
-                  onClick={() => dispatch({ type: "signin-net-toggle",
-                    enabled: !draft.enabled })}>
-                  {draft.enabled ? say("switchOn") : say("switchOff")}
-                </button>
-              </div>
-              <p className={s.quiet}>{say("switchNote")}</p>
-            </li>
-          </ul>
-        </section>
+        <Card as="section" container labelledBy="signin-net-switch-title">
+          <SectionHeader level={2} id="signin-net-switch-title"
+            title={say("switchLabel")} />
+          <div className={s.row}>
+            <button type="button" role="switch"
+              className={s.switch}
+              aria-checked={draft.enabled}
+              aria-label={say("switchLabel")}
+              onClick={() => dispatch({ type: "signin-net-toggle",
+                enabled: !draft.enabled })}>
+              {draft.enabled ? say("switchOn") : say("switchOff")}
+            </button>
+          </div>
+          <p className={s.quiet}>{say("switchNote")}</p>
+        </Card>
 
-        <section aria-labelledby="signin-net-list-title">
-          <h2 id="signin-net-list-title" className={access.blockTitle}>
-            {say("listTitle")}
-          </h2>
+        <Card as="section" container labelledBy="signin-net-list-title">
+          <SectionHeader level={2} id="signin-net-list-title"
+            title={say("listTitle")} />
           {draft.entries.length === 0 ? (
             <p className={s.quiet}>{say("empty")}</p>
           ) : (
-            <ul className={access.panel}>
+            <ul className={s.list}>
               {draft.entries.map((r) => (
-                <li key={r.id} className={access.item}>
-                  <div className={access.itemMain}>
+                <li key={r.id} className={s.item}>
+                  <div className={s.entry}>
                     <span>{r.label}</span>
                     <small className={s.mono}>{r.cidr}</small>
                   </div>
-                  <button type="button" className={s.button}
+                  <Button variant="secondary"
                     aria-label={say("removeNamed", { name: r.label })}
                     onClick={() => dispatch({ type: "signin-net-remove",
                       id: r.id, label: r.label })}>
                     {say("removeNamed", { name: "" }).trim()}
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </Card>
 
-        <section aria-labelledby="signin-net-add-title">
-          <h2 id="signin-net-add-title" className={access.blockTitle}>
-            {say("addTitle")}
-          </h2>
+        <Card as="section" container labelledBy="signin-net-add-title">
+          <SectionHeader level={2} id="signin-net-add-title"
+            title={say("addTitle")} />
           <form className={s.form} onSubmit={add}>
             <label className={s.field}>
               {say("rangeLabel")}
@@ -153,25 +146,23 @@ export function IpAllowList() {
               <p role="alert" className={s.alert}>{say("badName")}</p>
             )}
             <div className={s.row}>
-              <button type="submit" className={buttonClass("secondary")}
+              <Button type="submit" variant="secondary"
                 disabled={!addable}>
                 {say("add")}
-              </button>
+              </Button>
             </div>
           </form>
-        </section>
+        </Card>
 
-        <section aria-labelledby="signin-net-test-title">
-          <h2 id="signin-net-test-title" className={access.blockTitle}>
-            {say("testTitle")}
-          </h2>
+        <Card as="section" informational labelledBy="signin-net-test-title">
+          <SectionHeader level={2} id="signin-net-test-title"
+            title={say("testTitle")} />
           <p className={s.quiet}>{testText}</p>
-        </section>
+        </Card>
 
-        <section aria-labelledby="signin-net-save-title">
-          <h2 id="signin-net-save-title" className={access.blockTitle}>
-            {say("save")}
-          </h2>
+        <Card as="section" container labelledBy="signin-net-save-title">
+          <SectionHeader level={2} id="signin-net-save-title"
+            title={say("save")} />
           {lockedOut && (
             <p role="alert" className={s.alert}>
               {say("lockOut", { address: SIGNIN_DEMO_INSIDE })}
@@ -181,24 +172,21 @@ export function IpAllowList() {
             <p role="alert" className={s.alert}>{say("needNetwork")}</p>
           )}
           <div className={s.row}>
-            <button type="button" className={buttonClass("primary")}
-              disabled={!saveOk || !dirty}
+            <Button variant="primary" disabled={!saveOk || !dirty}
               onClick={() => dispatch({ type: "signin-net-save" })}>
               {say("save")}
-            </button>
-            <button type="button" className={buttonClass("quiet")}
-              disabled={!dirty}
+            </Button>
+            <Button variant="quiet" disabled={!dirty}
               onClick={() => dispatch({ type: "signin-net-discard" })}>
               {say("discard")}
-            </button>
+            </Button>
           </div>
           <p className={s.quiet}>{say("changes")}</p>
-        </section>
+        </Card>
 
-        <section aria-labelledby="signin-net-demo-title">
-          <h2 id="signin-net-demo-title" className={access.blockTitle}>
-            <span className={s.badge}>{say("demoLabel")}</span>
-          </h2>
+        <Card as="section" container labelledBy="signin-net-demo-title">
+          <SectionHeader level={2} id="signin-net-demo-title"
+            title={<span className={s.badge}>{say("demoLabel")}</span>} />
           <div className={s.row}>
             <button type="button" role="switch" className={s.switch}
               aria-checked={demo}
@@ -207,12 +195,11 @@ export function IpAllowList() {
             </button>
           </div>
           {demo && (
-            <div className={access.panel}
-              aria-labelledby="signin-net-out-title">
-              <div className={s.form}>
-                <h3 id="signin-net-out-title" className={access.blockTitle}>
-                  {say("outsideTitle")}
-                </h3>
+            <Card variant="flat" informational
+              labelledBy="signin-net-out-title">
+              <div className={s.stack}>
+                <SectionHeader level={3} id="signin-net-out-title"
+                  title={say("outsideTitle")} />
                 <p className={s.quiet}>
                   {say("demoNote", { address: SIGNIN_DEMO_OUTSIDE })}
                 </p>
@@ -222,9 +209,9 @@ export function IpAllowList() {
                   <p role="alert" className={s.alert}>{say("refused")}</p>
                 )}
               </div>
-            </div>
+            </Card>
           )}
-        </section>
+        </Card>
       </div>
     </>
   );

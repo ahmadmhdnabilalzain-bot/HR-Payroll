@@ -7,7 +7,6 @@ import { MappingPanel } from "./MappingPanel";
 import type { ConnectorInfo } from "./model";
 import { RunPanel } from "./RunPanel";
 import { useSay } from "./words";
-import l from "../ledger/ledger.module.css";
 
 /** `#/setup/connectors/<id>`: the mapping, the demo run, the import
  * check and the two logs of one connector. */
@@ -19,7 +18,7 @@ export function DetailPage(p: { info: ConnectorInfo }) {
       <PageHead title={say("d.title", { name: info.name })}
         lede={say("d.layout", { layout: info.layout })}
         back={{ label: say("d.back"), href: "#/setup/connectors" }} />
-      <section className={l.card}><Notice /></section>
+      <Notice />
       <MappingPanel info={info} />
       <RunPanel info={info} />
       <ImportPanel info={info} />

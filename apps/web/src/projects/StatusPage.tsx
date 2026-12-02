@@ -3,9 +3,12 @@ import { hrefOf } from "../demo/route";
 import { canSee } from "../demo/time-off";
 import { RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
-import { Empty, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatTile, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { monthOf } from "../billing/dates";
 import { tasksInPhase, phaseState, progressOf, usedByPerson } from "./calc";
+import type { PhaseState } from "./calc";
 import { hoursExplain, overdueExplain, plannedExplain, progressExplain }
   from "./explain";
 import { AddPhase, AddTask, AssignPerson } from "./Forms";
@@ -15,6 +18,10 @@ import { hoursOf, mayPlan, metricsOf, phasesOf, projectOf } from "./select";
 import type { ProjectStatus } from "./types";
 import type { WordKey } from "./words";
 import s from "./projects.module.css";
+
+/** A phase's state as a chip: current is positive, past is info. */
+const PHASE_TONE: Record<PhaseState, KitTone> = { current: "positive",
+  past: "info", upcoming: "neutral" };
 
 const NEXT: Record<ProjectStatus, readonly [ProjectStatus, WordKey][]> = {
   planning: [["active", "p.resume"]],
@@ -64,18 +71,16 @@ export function StatusPage(p: { id: string }) {
           </span>) : undefined}
         meta={<a href={resourcesHref()}>{say("p.resources")}</a>} />
       <div className={s.tiles}>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{say("p.tileProgress")}</span>
-          <span className={s.tileValue}>
+        <div data-testid="tile">
+          <StatTile label={say("p.tileProgress")} value={
             <Explainable explanation={progressExplain(ex, { id: pj.id,
               project: name, progress: m.progress })}>
               {say("p.progressOf", { done: m.progress.done,
                 total: m.progress.total, pct: m.progress.pct })}
-            </Explainable></span>
+            </Explainable>} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{say("p.tileHours")}</span>
-          <span className={s.tileValue}>
+        <div data-testid="tile">
+          <StatTile label={say("p.tileHours")} value={
             <Explainable explanation={hoursExplain(ex, { id: pj.id,
               project: name, plan: m.plan, perPerson: used.map((u) => ({
                 name: w.name(u.employeeId), minutes: u.minutes })) })}>
@@ -83,21 +88,20 @@ export function StatusPage(p: { id: string }) {
                 { planned: w.hrs(m.plan.planned) })
                 : say("p.hoursOf", { used: w.hrs(m.plan.used),
                   planned: w.hrs(m.plan.planned) })}
-            </Explainable></span>
-          <PlanPill state={m.plan.state} />
+            </Explainable>} sub={<PlanPill state={m.plan.state} />} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{say("p.tileOverdueOne")}</span>
-          <span className={s.tileValue}>
+        <div data-testid="tile">
+          <StatTile label={say("p.tileOverdueOne")} value={
             <Explainable explanation={overdueExplain(ex, { id: pj.id,
               project: name, today,
               titles: m.overdue.map((t) => t.task.title) })}>
-              {m.overdue.length}</Explainable></span>
+              {m.overdue.length}</Explainable>} />
         </div>
       </div>
-      <section className={s.block} aria-labelledby="prj-phases">
-        <h2 id="prj-phases" className={s.title}>{say("p.sec.phases")}</h2>
-        {phases.length === 0 ? <p className={s.quiet}>
+      <Card as="section" labelledBy="prj-phases" pad="none" container>
+        <SectionHeader level={2} id="prj-phases" title={say("p.sec.phases")}
+          className={s.head} />
+        {phases.length === 0 ? <p className={`${s.quiet} ${s.pad}`}>
           {say("p.phasesNone")}</p> : (
           <ul className={s.list}>
             {phases.map((ph) => {
@@ -112,21 +116,20 @@ export function StatusPage(p: { id: string }) {
                   <span className={s.figure}>{inside.total === 0
                     ? say("p.phaseNoTasks") : say("p.phaseTasks",
                       { done: inside.done, total: inside.total })}</span>
-                  <StatusPill tone={st === "current" ? "ok"
-                    : st === "past" ? "done" : "neutral"}>
-                    {say(`p.phaseState.${st}` as WordKey)}</StatusPill>
+                  <StatusChip tone={PHASE_TONE[st]}>
+                    {say(`p.phaseState.${st}` as WordKey)}</StatusChip>
                 </li>);
             })}
           </ul>
         )}
-        {act && <AddPhase project={pj} />}
-      </section>
-      <section className={s.block} aria-labelledby="prj-people">
-        <h2 id="prj-people" className={s.title}>
-          <Explainable explanation={plannedExplain(ex, { id: pj.id,
+        {act && <div className={s.pad}><AddPhase project={pj} /></div>}
+      </Card>
+      <Card as="section" labelledBy="prj-people" pad="none" container>
+        <SectionHeader level={2} id="prj-people" className={s.head}
+          title={<Explainable explanation={plannedExplain(ex, { id: pj.id,
             project: name, list: planRows })}>
-            {say("p.sec.people")}</Explainable></h2>
-        {m.staff.length === 0 ? <p className={s.quiet}>
+            {say("p.sec.people")}</Explainable>} />
+        {m.staff.length === 0 ? <p className={`${s.quiet} ${s.pad}`}>
           {say("p.peopleNone")}</p> : (
           <ul className={s.list}>
             {m.staff.map((a) => (
@@ -156,12 +159,16 @@ export function StatusPage(p: { id: string }) {
             ))}
           </ul>
         )}
-        {act && <AssignPerson project={pj} />}
-      </section>
-      <section className={s.block} aria-labelledby="prj-tasks">
-        <h2 id="prj-tasks" className={s.title}>{say("p.sec.tasks")}</h2>
+        {act && <div className={s.pad}><AssignPerson project={pj} />
+        </div>}
+      </Card>
+      <Card as="section" labelledBy="prj-tasks" pad="none" container>
+        <SectionHeader level={2} id="prj-tasks" className={s.head}
+          title={say("p.sec.tasks")} />
         {m.tasks.length === 0 ? (
-          <Empty compact title={say("p.tasksNone")} />
+          <div className={s.pad}>
+            <Empty compact title={say("p.tasksNone")} />
+          </div>
         ) : (
           <ul className={s.list}>
             {m.tasks.map((t) => {
@@ -175,9 +182,10 @@ export function StatusPage(p: { id: string }) {
                       who: w.name(t.task.assigneeId),
                       date: w.date(t.dueDate) })}</span>
                   </span>
-                  <StatusPill tone={t.done ? "done" : late ? "stop" : "ok"}>
+                  <StatusChip tone={t.done ? "positive" : late
+                    ? "critical" : "info"}>
                     {say(t.done ? "p.task.done" : late ? "p.task.overdue"
-                      : "p.task.open")}</StatusPill>
+                      : "p.task.open")}</StatusChip>
                   <span />
                   {act && !t.done && (
                     <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -196,10 +204,11 @@ export function StatusPage(p: { id: string }) {
             })}
           </ul>
         )}
-        {act && <AddTask project={pj} people={people} />}
-      </section>
-      <section className={s.block} aria-labelledby="prj-bill">
-        <h2 id="prj-bill" className={s.title}>{say("p.sec.billing")}</h2>
+        {act && <div className={s.pad}><AddTask project={pj}
+          people={people} /></div>}
+      </Card>
+      <Card as="section" labelledBy="prj-bill" pad="md" container>
+        <SectionHeader level={2} id="prj-bill" title={say("p.sec.billing")} />
         {pj.billingProjectId === null ? (
           <p className={s.quiet}>{say("p.billingNone")}</p>
         ) : (
@@ -209,7 +218,7 @@ export function StatusPage(p: { id: string }) {
               {say("p.billingLink")}</a>
           </div>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

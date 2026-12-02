@@ -5,16 +5,16 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Page } from "../ledger/bits";
 import { TASKS_HREF } from "../tasks/model";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { RowChevron, RowLink } from "../ui/RowLink";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import type { Connector, IssueStatus } from "./connector";
 import { countsExplain, valueExplain, type ValueLine } from "./explain";
 import { Notice } from "./ListPage";
 import type { RunLog } from "./state";
 import { useDc, type DcApi } from "./useDc";
 import type { WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
 import s from "./demo-connectors.module.css";
 
 const COUNTS = ["created", "updated", "skipped", "failed"] as const;
@@ -32,12 +32,12 @@ export function ConnectorPage(p: { connector: Connector }) {
       <PageHead title={name} lede={say(`c.lede.${c.target}` as WordKey)}
         badge={<span className={s.tag}>{say("tag")}</span>}
         back={{ label: say("c.back"), href: "#/demo-connectors" }} />
-      <section className={l.card} aria-label={say("c.runTitle")}>
-        <h2 className={l.h2}>{say("c.runTitle")}</h2>
+      <Card as="section" ariaLabel={say("c.runTitle")} pad="md">
+        <SectionHeader title={say("c.runTitle")} />
         <Notice />
-        <p className={l.note}>{say("c.runLede")}</p>
-        {!dc.mayAct && <p className={l.note}>{say("c.readOnly")}</p>}
-        <div className={l.acts}>
+        <p className={s.note}>{say("c.runLede")}</p>
+        {!dc.mayAct && <p className={s.note}>{say("c.readOnly")}</p>}
+        <div className={s.acts}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!dc.mayAct} onClick={() => dc.run(c)}>
             {say("c.run")}</button>
@@ -46,7 +46,7 @@ export function ConnectorPage(p: { connector: Connector }) {
           <a className={`${b.btn} ${b.secondary}`} href={`${here}/runs`}>
             {say("c.runsLink")}</a>
         </div>
-      </section>
+      </Card>
       <LastRun dc={dc} c={c} name={name} last={last} />
       {c.target === "pipe" ? <Opportunities dc={dc} c={c} name={name} />
         : <Issues dc={dc} c={c} />}
@@ -60,26 +60,26 @@ function LastRun(p: { dc: DcApi; c: Connector; name: string;
   const { dc, last } = p;
   const { say } = dc;
   return (
-    <section className={l.card} aria-label={say("c.lastTitle")}>
-      <h2 className={l.h2}>{say("c.lastTitle")}</h2>
-      {last === undefined ? <p className={l.note}>{say("c.lastNone")}</p> : (
-        <div role="status">
-          <p className={l.note}>{say("c.lastOn", { date: dc.day(last.on),
-            name: dc.name(last.by) })}</p>
-          <ul className={s.tiles}>
-            {COUNTS.map((k) => (
-              <li key={k} className={s.tile}>
-                <span className={s.tileLabel}>{say(`t.${k}`)}</span>
-                <span className={s.figure}>{last[k]}</span>
-                <ExplainLink explanation={countsExplain(say, p.name, last,
-                  k)}>{say("x.link")}</ExplainLink>
-              </li>))}
-          </ul>
-          <p className={l.note}>{say("t.rows", { n: last.rows })}</p>
-          <a className={s.sub} href={`#/demo-connectors/${p.c.id}/runs`}>
-            {say("c.runsLink")}</a>
-        </div>)}
-    </section>
+    <Card as="section" ariaLabel={say("c.lastTitle")} pad="md">
+      <SectionHeader title={say("c.lastTitle")} />
+      {last === undefined
+        ? <Empty compact kicker="" title={say("c.lastNone")} /> : (
+          <div role="status">
+            <p className={s.note}>{say("c.lastOn", { date: dc.day(last.on),
+              name: dc.name(last.by) })}</p>
+            <ul className={s.tiles}>
+              {COUNTS.map((k) => (
+                <li key={k}>
+                  <StatTile label={say(`t.${k}`)} value={last[k]}
+                    sub={<ExplainLink explanation={countsExplain(say,
+                      p.name, last, k)}>{say("x.link")}</ExplainLink>} />
+                </li>))}
+            </ul>
+            <p className={s.note}>{say("t.rows", { n: last.rows })}</p>
+            <a className={s.textLink} href={`#/demo-connectors/${p.c.id}/runs`}>
+              {say("c.runsLink")}</a>
+          </div>)}
+    </Card>
   );
 }
 
@@ -97,18 +97,16 @@ function Opportunities(p: { dc: DcApi; c: Connector; name: string }) {
     value: o.value }));
   const total = rows.reduce((a, o) => a + o.value, 0);
   return (
-    <section className={l.card} aria-label={say("c.keptTitle.pipe")}>
-      <h2 className={l.h2}>{say("c.keptTitle.pipe")}</h2>
-      {rows.length === 0 ? <p className={l.note}>{say("c.keptNone")}</p>
+    <Card as="section" ariaLabel={say("c.keptTitle.pipe")} pad="md">
+      <SectionHeader title={say("c.keptTitle.pipe")} />
+      {rows.length === 0
+        ? <Empty compact kicker="" title={say("c.keptNone")} />
         : (
           <>
-            <div className={s.tile}>
-              <span className={s.tileLabel}>{say("c.keptTotal")}</span>
-              <span className={s.figure}>
-                <Money value={fils(BigInt(total))} tween={false} /></span>
-              <ExplainLink explanation={valueExplain(say, p.name, lines)}>
-                {say("x.link")}</ExplainLink>
-            </div>
+            <StatTile label={say("c.keptTotal")}
+              value={<Money value={fils(BigInt(total))} tween={false} />}
+              sub={<ExplainLink explanation={valueExplain(say, p.name,
+                lines)}>{say("x.link")}</ExplainLink>} />
             <ul className={s.list}>
               {rows.map((o) => (
                 <li key={o.id}>
@@ -128,7 +126,7 @@ function Opportunities(p: { dc: DcApi; c: Connector; name: string }) {
                 </li>))}
             </ul>
           </>)}
-    </section>
+    </Card>
   );
 }
 
@@ -143,9 +141,10 @@ function Issues(p: { dc: DcApi; c: Connector }) {
     return id === undefined || task === undefined ? [] : [{ r, task }];
   });
   return (
-    <section className={l.card} aria-label={say("c.keptTitle.tasks")}>
-      <h2 className={l.h2}>{say("c.keptTitle.tasks")}</h2>
-      {linked.length === 0 ? <p className={l.note}>{say("c.keptNone")}</p>
+    <Card as="section" ariaLabel={say("c.keptTitle.tasks")} pad="md">
+      <SectionHeader title={say("c.keptTitle.tasks")} />
+      {linked.length === 0
+        ? <Empty compact kicker="" title={say("c.keptNone")} />
         : (
           <ul className={s.list}>
             {linked.map(({ r, task }) => {
@@ -170,6 +169,6 @@ function Issues(p: { dc: DcApi; c: Connector }) {
                 </li>);
             })}
           </ul>)}
-    </section>
+    </Card>
   );
 }

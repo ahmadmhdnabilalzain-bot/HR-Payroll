@@ -5,8 +5,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import type { CandView } from "../recruiting/log";
 import { reqByKey } from "../recruiting/reqs";
-import s from "../recruiting/recruiting.module.css";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
+import css from "./Stages.module.css";
 import { placesOf, type Stage } from "./model";
 import { customFor, inStage } from "./view";
 import { DECIDER, fill, pick, W } from "./words";
@@ -33,7 +34,7 @@ export function StageColumns(p: { reqKey: string; cands: CandView[] }) {
   };
   const hr = state.role === "hr";
   return (
-    <>
+    <div className={css.region}>
       {stages.map((st, i) => {
         const here = inStage(p.cands, places, stages, st.id);
         return (
@@ -42,7 +43,7 @@ export function StageColumns(p: { reqKey: string; cands: CandView[] }) {
             scoreText={scoreList(st, comps, lang)} />
         );
       })}
-    </>
+    </div>
   );
 }
 
@@ -65,35 +66,39 @@ function Column(p: { st: Stage; i: number; stages: Stage[];
   const owner = [st.owner, pick(DECIDER[st.decider], lang)]
     .filter((x) => x !== "").join(" · ");
   return (
-    <div className={s.col} role="group" aria-label={`${label}, ` +
+    <div className={css.col} role="group" aria-label={`${label}, ` +
       `${here.length}`}>
-      <div className={s.colHead}><span>{label}</span>
-        <span>{here.length}</span></div>
-      <span className={s.colMeta}>{owner}</span>
-      <span className={s.colMeta}>{p.scoreText === ""
-        ? pick(W.noScorecard, lang) : p.scoreText}</span>
-      {here.map((c) => (
-        <div key={c.id} className={s.card}>
-          <a className={s.cardName} href={itemHref("rec-candidate", c.id)}>
-            {c.name}</a>
-          {p.hr && (
-            <div className={s.row}>
-              {prev !== undefined && (
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => p.move(c.id, prev.id)}>{fill(pick(
-                  W.moveBack, lang), { stage: pick(prev.label, lang) })}
-                </button>)}
-              {next !== undefined && (
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => p.move(c.id, next.id)}>{fill(pick(
-                  W.moveNext, lang), { stage: pick(next.label, lang) })}
-                </button>)}
-            </div>
-          )}
+      <Card variant="flat" pad="md" container>
+        <SectionHeader level={3} title={label} count={here.length} />
+        <span className={css.meta}>{owner}</span>
+        <span className={css.meta}>{p.scoreText === ""
+          ? pick(W.noScorecard, lang) : p.scoreText}</span>
+        <div className={css.cands}>
+          {here.map((c) => (
+            <Card key={c.id} variant="flat" pad="sm" container
+              className={css.cand}>
+              <a className={css.candName} href={itemHref("rec-candidate",
+                c.id)}>{c.name}</a>
+              {p.hr && (
+                <div className={css.candActions}>
+                  {prev !== undefined && (
+                    <Button variant="secondary"
+                      onClick={() => p.move(c.id, prev.id)}>{fill(pick(
+                      W.moveBack, lang), { stage: pick(prev.label, lang) })}
+                    </Button>)}
+                  {next !== undefined && (
+                    <Button variant="secondary"
+                      onClick={() => p.move(c.id, next.id)}>{fill(pick(
+                      W.moveNext, lang), { stage: pick(next.label, lang) })}
+                    </Button>)}
+                </div>
+              )}
+            </Card>
+          ))}
+          {here.length === 0 && <span className={css.quiet}>{pick(
+            W.nobody, lang)}</span>}
         </div>
-      ))}
-      {here.length === 0 && <span className={s.quiet}>{pick(W.nobody,
-        lang)}</span>}
+      </Card>
     </div>
   );
 }

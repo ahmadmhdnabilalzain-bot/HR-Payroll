@@ -2,8 +2,9 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { Button } from "../../ui/Button";
 import { Drawer, useDrawerParam } from "../../ui/Drawer";
-import { Guide, PageHead, StatusPill, type StatusTone }
-  from "../../ui/templates";
+import { Guide, PageHead } from "../../ui/templates";
+import { Avatar, Card, SectionHeader, StatusChip, type KitTone }
+  from "../../ui/kit/index";
 import tp from "../../ui/templates/templates.module.css";
 import { isCleared, PROVIDER_LABEL, STATUS_IDS, statusOf, type StatusId }
   from "./model";
@@ -11,9 +12,9 @@ import { useVerify, type V } from "./view";
 import { Outside } from "../../shell/Outside";
 import s from "./verify.module.css";
 
-export const TONE: Record<StatusId, StatusTone> = { open: "neutral",
-  waiting: "warn", provider: "neutral", results: "neutral",
-  cleared: "ok", flagged: "stop", closed: "done" };
+export const TONE: Record<StatusId, KitTone> = { open: "neutral",
+  waiting: "attention", provider: "info", results: "info",
+  cleared: "positive", flagged: "critical", closed: "neutral" };
 
 /** The hiring manager's view: a one-word chip, never a detail. */
 function Chips({ v }: { v: V }) {
@@ -27,19 +28,29 @@ function Chips({ v }: { v: V }) {
         steps={[say("chip.s1"), say("chip.s2"), say("chip.s3")]}
         way={{ label: say("chip.way"),
           href: hrefOf("people", "recruiting") }} /> : (
-        <ul className={s.list} aria-label={say("chip.title")}>
-          {mine.map((c) => {
-            const k = v.fold.cases.find((x) => x.candidateId === c.id &&
-              isCleared(x));
-            return (
-              <li key={c.id} className={s.row}>
-                <span>{v.nameOf(c.id)}</span>
-                <span className={s.tag}>{say(k !== undefined
-                  ? "chip.cleared" : "chip.not")}</span>
-              </li>
-            );
-          })}
-        </ul>
+        <Card as="section" pad="sm" informational>
+          <ul className={s.list} aria-label={say("chip.title")}>
+            {mine.map((c) => {
+              const k = v.fold.cases.find((x) => x.candidateId === c.id &&
+                isCleared(x));
+              return (
+                <li key={c.id} className={s.row}>
+                  <span className={s.who}>
+                    <Avatar id={c.id} name={v.nameOf(c.id)} size={32} />
+                    <span>{v.nameOf(c.id)}</span>
+                  </span>
+                  {k !== undefined ? (
+                    <StatusChip tone="positive">{say("chip.cleared")}
+                    </StatusChip>
+                  ) : (
+                    <StatusChip tone="neutral">{say("chip.not")}
+                    </StatusChip>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
       )}
     </div>
   );
@@ -55,14 +66,14 @@ function OpenForm({ v }: { v: V }) {
   const [picked, setPicked] = useState<string[]>([]);
   const ok = cand !== "" && picked.length > 0;
   return (
-    <form className={s.block} onSubmit={(e) => {
+    <Card container pad="md"><form className={s.stack} onSubmit={(e) => {
       e.preventDefault();
       if (!ok) return;
       v.act({ type: "verify-open", candidateId: cand, checks: picked,
         st: v.stamp() });
       setCand(""); setPicked([]);
     }}>
-      <h2 className={s.h2}>{say("open.title")}</h2>
+      <SectionHeader title={say("open.title")} />
       <label className={s.field}>{say("open.cand")}
         <select className={s.input} value={cand}
           onChange={(e) => setCand(e.target.value)}>
@@ -87,7 +98,7 @@ function OpenForm({ v }: { v: V }) {
         <Button type="submit" variant="primary" disabled={!ok}>
           {say("open.go")}</Button>
       </div>
-    </form>
+    </form></Card>
   );
 }
 
@@ -119,19 +130,27 @@ export function Cases() {
           {say("list.howCounts")}</Button>
       </div>
       {rows.length === 0 ? <p className={s.muted}>{say("list.none")}</p> : (
-        <ul className={s.list} aria-label={say("list.title")}>
-          {rows.map((c) => (
-            <li key={c.id} className={s.row}>
-              <a className={s.link}
-                href={hrefOf("talent-verify", "case", c.id)}>
-                {v.nameOf(c.candidateId)}</a>
-              <span className={s.muted}>{say("list.checks",
-                { n: c.checks.length })}, {PROVIDER_LABEL}</span>
-              <StatusPill tone={TONE[statusOf(c)]}>
-                {say(`status.${statusOf(c)}`)}</StatusPill>
-            </li>
-          ))}
-        </ul>
+        <Card container pad="sm">
+          <ul className={s.list} aria-label={say("list.title")}>
+            {rows.map((c) => (
+              <li key={c.id} className={s.row}>
+                <span className={s.who}>
+                  <Avatar id={c.candidateId} name={v.nameOf(c.candidateId)}
+                    size={32} />
+                  <a className={s.link}
+                    href={hrefOf("talent-verify", "case", c.id)}>
+                    {v.nameOf(c.candidateId)}</a>
+                </span>
+                <span className={s.meta}>
+                  <span className={s.muted}>{say("list.checks",
+                    { n: c.checks.length })}, {PROVIDER_LABEL}</span>
+                  <StatusChip tone={TONE[statusOf(c)]}>
+                    {say(`status.${statusOf(c)}`)}</StatusChip>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
       {v.rights.edit && <OpenForm v={v} />}
       <Drawer open={why} onClose={() => setWhy(false)}

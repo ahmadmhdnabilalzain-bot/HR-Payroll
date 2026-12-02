@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { nameOf, viewerOf } from "./common";
@@ -55,6 +56,7 @@ export function Report(p: { kind: string; id: string }) {
       {filed ? (
         <p className={css.text} role="status">{pick(W.filed, lang)}</p>
       ) : (
+        <Card pad="md" container>
         <form className={css.form} onSubmit={submit} noValidate>
           <label className={css.field}>
             <span>{pick(W.concernText, lang)}</span>
@@ -69,6 +71,7 @@ export function Report(p: { kind: string; id: string }) {
             </Button>
           </div>
         </form>
+        </Card>
       )}
     </div>
   );

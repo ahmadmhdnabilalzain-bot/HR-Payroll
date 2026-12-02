@@ -1,13 +1,14 @@
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import type { IntView } from "../recruiting/log";
-import s from "../recruiting/recruiting.module.css";
 import { useRec } from "../recruiting/useRec";
 import { linkRights } from "./access";
 import { connectorLink, isConnectorLink } from "./connector";
 import { remindersOf, type ReminderRow } from "./log";
 import type { ReminderState } from "./reminders";
+import s from "./videomeet.module.css";
 import { useVideo } from "./useVideo";
 import { say, type VKey } from "./words";
 
@@ -40,8 +41,8 @@ export function VideoBlock(p: { iv: IntView }) {
     when: tx(r.key), date: formatDate(r.at.iso, lang), time: r.at.time,
     state: tx(STATE[r.state]) });
   return (
-    <div className={s.group} aria-labelledby={`vm-${id}`}>
-      <h3 id={`vm-${id}`} className={s.h3}>{tx("head")}</h3>
+    <Card as="div" labelledBy={`vm-${id}`} variant="flat" container>
+      <SectionHeader level={3} id={`vm-${id}`} title={tx("head")} />
       {isConnectorLink(p.iv.meetingLink) && (
         <p className={s.quiet}>{tx("madeBy")}</p>
       )}
@@ -52,8 +53,8 @@ export function VideoBlock(p: { iv: IntView }) {
         </div>
       )}
       {booked && p.iv.meetingLink !== "" && (
-        <div className={s.group}>
-          <h3 className={s.h3}>{tx("remHead")}</h3>
+        <Card as="div" variant="flat" pad="sm" container>
+          <SectionHeader level={3} title={tx("remHead")} />
           {rem.scheduled ? (
             <>
               <p className={s.quiet}>{tx("remNote")}</p>
@@ -84,8 +85,8 @@ export function VideoBlock(p: { iv: IntView }) {
                 {tx("schedule")}</Button>
             </div>
           )}
-        </div>
+        </Card>
       )}
-    </div>
+    </Card>
   );
 }

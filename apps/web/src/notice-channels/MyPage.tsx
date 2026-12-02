@@ -9,6 +9,8 @@ import {
 import { useState } from "react";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
@@ -55,62 +57,69 @@ function Connector(p: { id: NcChannelId; o: Nc }) {
   const label = c.state === "on" ? t("noticeChannels.mOn", { when: o.day(
     c.since) }) : c.state === "pending" ? t("noticeChannels.mPending")
     : c.state === "off" ? t("noticeChannels.mOff") : t("noticeChannels.mNone");
+  const tone: KitTone = c.state === "on" ? "positive"
+    : c.state === "pending" ? "attention" : "neutral";
   return (
-    <section className={l.card} aria-label={t(chKey(id))}>
-      <h2 className={l.h2}>{t(chKey(id))}</h2>
-      <p className={l.note}>{t(helpKey(id))}</p>
-      <p role="status" className={x.state} data-testid="nc-mine">{label}</p>
-      {(c.state === "none" || c.state === "off") && (
-        <>
-          <div className={l.field}>
-            <label htmlFor={`nc-addr-${id}`}>
-              {t(chat ? "noticeChannels.mAddrChat"
-                : "noticeChannels.mAddrPhone")}
+    <Card as="section" ariaLabel={t(chKey(id))} container>
+      <SectionHeader title={t(chKey(id))} />
+      <div className={x.body}>
+        <p className={l.note}>{t(helpKey(id))}</p>
+        <p role="status" className={x.state} data-testid="nc-mine">
+          <StatusChip tone={tone}>{label}</StatusChip>
+        </p>
+        {(c.state === "none" || c.state === "off") && (
+          <>
+            <div className={l.field}>
+              <label htmlFor={`nc-addr-${id}`}>
+                {t(chat ? "noticeChannels.mAddrChat"
+                  : "noticeChannels.mAddrPhone")}
+              </label>
+              <input id={`nc-addr-${id}`} className={l.input}
+                autoComplete="off"
+                placeholder={chat ? "CH-0001" : "+971 50 000 0001"}
+                value={addr} onChange={(e) => setAddr(e.target.value)} />
+              <span className={l.note}>{t(chat ? "noticeChannels.mHelpChat"
+                : "noticeChannels.mHelpPhone")}</span>
+            </div>
+            <label className={x.choice}>
+              <input type="checkbox" checked={agree}
+                onChange={(e) => setAgree(e.target.checked)} />
+              <span>{t("noticeChannels.mAgree")}</span>
             </label>
-            <input id={`nc-addr-${id}`} className={l.input} autoComplete="off"
-              placeholder={chat ? "CH-0001" : "+971 50 000 0001"}
-              value={addr} onChange={(e) => setAddr(e.target.value)} />
-            <span className={l.note}>{t(chat ? "noticeChannels.mHelpChat"
-              : "noticeChannels.mHelpPhone")}</span>
-          </div>
-          <label className={x.choice}>
-            <input type="checkbox" checked={agree}
-              onChange={(e) => setAgree(e.target.checked)} />
-            <span>{t("noticeChannels.mAgree")}</span>
-          </label>
+            <div className={l.acts}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={!agree || addr.trim() === ""} onClick={turnOn}>
+                {t("noticeChannels.mTurnOn")}</button>
+            </div>
+          </>)}
+        {c.state === "pending" && (
+          <>
+            <h3 className={x.h3}>{t("noticeChannels.mConfirmTitle")}</h3>
+            <p className={l.note}>{t("noticeChannels.mConfirmHelp")}</p>
+            <div className={l.field}>
+              <label htmlFor={`nc-typed-${id}`}>
+                {t("noticeChannels.mLast4")}</label>
+              <input id={`nc-typed-${id}`} className={l.input}
+                autoComplete="off" maxLength={4} value={typed}
+                onChange={(e) => setTyped(e.target.value)} />
+            </div>
+            <div className={l.acts}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={typed.trim().length !== 4} onClick={confirm}>
+                {t("noticeChannels.mConfirm")}</button>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={turnOff}>{t("noticeChannels.mTurnOff")}</button>
+            </div>
+          </>)}
+        {c.state === "on" && (
           <div className={l.acts}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={!agree || addr.trim() === ""} onClick={turnOn}>
-              {t("noticeChannels.mTurnOn")}</button>
-          </div>
-        </>)}
-      {c.state === "pending" && (
-        <>
-          <h3 className={x.h3}>{t("noticeChannels.mConfirmTitle")}</h3>
-          <p className={l.note}>{t("noticeChannels.mConfirmHelp")}</p>
-          <div className={l.field}>
-            <label htmlFor={`nc-typed-${id}`}>
-              {t("noticeChannels.mLast4")}</label>
-            <input id={`nc-typed-${id}`} className={l.input} autoComplete="off"
-              maxLength={4} value={typed}
-              onChange={(e) => setTyped(e.target.value)} />
-          </div>
-          <div className={l.acts}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={typed.trim().length !== 4} onClick={confirm}>
-              {t("noticeChannels.mConfirm")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={turnOff}>{t("noticeChannels.mTurnOff")}</button>
-          </div>
-        </>)}
-      {c.state === "on" && (
-        <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={turnOff}>{t("noticeChannels.mTurnOff")}</button>
-        </div>)}
-      {error !== null && <p className={l.alert} role="alert">
-        {t(whyKey(error))}</p>}
-    </section>
+          </div>)}
+        {error !== null && <p className={l.alert} role="alert">
+          {t(whyKey(error))}</p>}
+      </div>
+    </Card>
   );
 }
 
@@ -144,62 +153,72 @@ export function MyPage() {
       <PageHead title={t("noticeChannels.mTitle")}
         lede={t("noticeChannels.mLede")} />
       {!o.on ? (
-        <section className={l.card} aria-label={t("noticeChannels.mTitle")}>
+        <Card as="section" ariaLabel={t("noticeChannels.mTitle")}
+          informational>
           <p className={l.note}>{t("noticeChannels.off")}</p>
-        </section>
+        </Card>
       ) : (
         <>
-          <section className={l.card} aria-label={t("noticeChannels.mOnlyYou")}>
-            <p className={l.note}>{t("noticeChannels.mOnlyYou")}</p>
-            <p className={l.note}>{t("noticeChannels.demoLine")}</p>
-          </section>
-          {NC_CHANNEL_IDS.map((id) => (
-            <Connector key={id} id={id} o={o} />))}
-          <section className={l.card} aria-label={t("noticeChannels.mQuiet")}>
-            <h2 className={l.h2}>{t("noticeChannels.mQuiet")}</h2>
-            <p className={l.note}>{t("noticeChannels.mQuietHelp")}</p>
-            <fieldset className={x.fieldset}>
-              <label className={x.choice}>
-                <input type="radio" name="nc-quiet-mode" checked={mode ===
-                  "company"} onChange={() => setMode("company")} />
-                <span>{t("noticeChannels.mUseCompany")}</span>
-              </label>
-              <label className={x.choice}>
-                <input type="radio" name="nc-quiet-mode" checked={mode ===
-                  "own"} onChange={() => setMode("own")} />
-                <span>{t("noticeChannels.mOwnHours")}</span>
-              </label>
-            </fieldset>
-            {mode === "own" && (
-              <div className={x.row}>
-                <div className={l.field}>
-                  <label htmlFor="nc-own-from">
-                    {t("noticeChannels.quietFrom")}</label>
-                  <input id="nc-own-from" type="time" className={l.input}
-                    value={quiet.from} onChange={(e) => setQuiet({ ...quiet,
-                      from: e.target.value })} />
-                </div>
-                <div className={l.field}>
-                  <label htmlFor="nc-own-to">
-                    {t("noticeChannels.quietTo")}</label>
-                  <input id="nc-own-to" type="time" className={l.input}
-                    value={quiet.to} onChange={(e) => setQuiet({ ...quiet,
-                      to: e.target.value })} />
-                </div>
-              </div>)}
-            <div className={l.acts}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={saveQuiet}>{t("noticeChannels.saveQuiet")}</button>
+          <Card as="section" ariaLabel={t("noticeChannels.mOnlyYou")}
+            informational>
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.mOnlyYou")}</p>
+              <p className={l.note}>{t("noticeChannels.demoLine")}</p>
             </div>
-            {error !== null && <p className={l.alert} role="alert">
-              {t(whyKey(error))}</p>}
-          </section>
-          <section className={l.card}
-            aria-label={t("noticeChannels.mReplyTitle")}>
-            <h2 className={l.h2}>{t("noticeChannels.mReplyTitle")}</h2>
-            <p className={l.note}>{t("noticeChannels.mReplyHelp")}</p>
-            <p className={l.note}>{t("noticeChannels.mMenu")}</p>
-          </section>
+          </Card>
+          <div className={x.cols}>
+            {NC_CHANNEL_IDS.map((id) => (
+              <Connector key={id} id={id} o={o} />))}
+          </div>
+          <Card as="section" ariaLabel={t("noticeChannels.mQuiet")} container>
+            <SectionHeader title={t("noticeChannels.mQuiet")} />
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.mQuietHelp")}</p>
+              <fieldset className={x.fieldset}>
+                <label className={x.choice}>
+                  <input type="radio" name="nc-quiet-mode" checked={mode ===
+                    "company"} onChange={() => setMode("company")} />
+                  <span>{t("noticeChannels.mUseCompany")}</span>
+                </label>
+                <label className={x.choice}>
+                  <input type="radio" name="nc-quiet-mode" checked={mode ===
+                    "own"} onChange={() => setMode("own")} />
+                  <span>{t("noticeChannels.mOwnHours")}</span>
+                </label>
+              </fieldset>
+              {mode === "own" && (
+                <div className={x.row}>
+                  <div className={l.field}>
+                    <label htmlFor="nc-own-from">
+                      {t("noticeChannels.quietFrom")}</label>
+                    <input id="nc-own-from" type="time" className={l.input}
+                      value={quiet.from} onChange={(e) => setQuiet({ ...quiet,
+                        from: e.target.value })} />
+                  </div>
+                  <div className={l.field}>
+                    <label htmlFor="nc-own-to">
+                      {t("noticeChannels.quietTo")}</label>
+                    <input id="nc-own-to" type="time" className={l.input}
+                      value={quiet.to} onChange={(e) => setQuiet({ ...quiet,
+                        to: e.target.value })} />
+                  </div>
+                </div>)}
+              <div className={l.acts}>
+                <button type="button" className={`${b.btn} ${b.primary}`}
+                  onClick={saveQuiet}>{t("noticeChannels.saveQuiet")}</button>
+              </div>
+              {error !== null && <p className={l.alert} role="alert">
+                {t(whyKey(error))}</p>}
+            </div>
+          </Card>
+          <Card as="section" ariaLabel={t("noticeChannels.mReplyTitle")}
+            informational>
+            <SectionHeader title={t("noticeChannels.mReplyTitle")} />
+            <div className={x.body}>
+              <p className={l.note}>{t("noticeChannels.mReplyHelp")}</p>
+              <p className={l.note}>{t("noticeChannels.mMenu")}</p>
+            </div>
+          </Card>
         </>)}
       <PageFoot />
     </Page>

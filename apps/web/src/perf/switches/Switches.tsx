@@ -2,11 +2,12 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Button } from "../../ui/Button";
+import { Button, buttonClass } from "../../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import s from "../../talentx/switch/switch.module.css";
 import { PERF_IDS, type PerfId } from "./mirror";
+import s from "./switches.module.css";
 import { FEATURE, pick, W } from "./words";
 
 /**
@@ -33,25 +34,31 @@ export function PerfSwitches() {
           const on = state.perfOn[id];
           const f = FEATURE[id];
           return (
-            <li key={id} className={s.row} data-feature={id}>
-              <div className={s.text}>
-                <h2 className={s.h2}>{pick(f.title, lang)}</h2>
-                <p className={s.muted}>{pick(f.what, lang)}</p>
-                <p className={s.state}>{pick(on ? W.on : W.off, lang)}</p>
-              </div>
-              <div className={s.actions}>
-                {on && <a className={s.link} href={f.href}>
-                  {pick(W.open, lang)}</a>}
-                {may && <Button variant={on ? "secondary" : "primary"}
-                  onClick={() => flip(id, !on)}>
-                  {pick(on ? W.turnOff : W.turnOn, lang)}</Button>}
-              </div>
+            <li key={id} data-feature={id}>
+              <Card container pad="md">
+                <SectionHeader id={`pf-${id}`}
+                  title={pick(f.title, lang)} />
+                <div className={s.body}>
+                  <p className={s.muted}>{pick(f.what, lang)}</p>
+                  <p className={s.state}>
+                    <StatusChip tone={on ? "positive" : "neutral"}>
+                      {pick(on ? W.on : W.off, lang)}</StatusChip>
+                  </p>
+                </div>
+                <div className={s.actions}>
+                  {on && <a className={buttonClass("quiet")} href={f.href}>
+                    {pick(W.open, lang)}</a>}
+                  {may && <Button variant={on ? "secondary" : "primary"}
+                    onClick={() => flip(id, !on)}>
+                    {pick(on ? W.turnOff : W.turnOn, lang)}</Button>}
+                </div>
+              </Card>
             </li>
           );
         })}
       </ul>
-      <section aria-labelledby="pf-log">
-        <h2 id="pf-log" className={s.h2}>{pick(W.log, lang)}</h2>
+      <Card as="section" labelledBy="pf-log" pad="md" container>
+        <SectionHeader id="pf-log" title={pick(W.log, lang)} />
         {state.perfLog.length === 0 ? (
           <Empty compact title={pick(W.none, lang)} />
         ) : (
@@ -72,7 +79,7 @@ export function PerfSwitches() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

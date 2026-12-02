@@ -1,0 +1,295 @@
+/* Hiring stages (Visual v2): kit cards on the page frame. Rows are at
+   least 44 px with a hairline between them. The stage columns scroll
+   inside their own region, never the page. Tokens only. */
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding-block-end: var(--space-4);
+  padding-inline: var(--space-5);
+}
+
+.head {
+  padding-block: var(--space-4) var(--space-2);
+  padding-inline: var(--space-5);
+}
+
+.meta {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.quiet {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.actions > * {
+  min-block-size: 44px;
+}
+
+/* Lists: one hairline between rows, no bullets. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+  min-inline-size: 0;
+}
+
+.listRow:last-child {
+  border-block-end: 0;
+}
+
+.rowText {
+  display: grid;
+  flex: 1 1 200px;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The whole row is one link: the anchor stretches over the row. */
+.rowLink {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .listRow:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+/* One stage of a set: its names and its controls, with HR's edit form
+   opened below it. */
+.stageRow {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+}
+
+.stageRow:last-child {
+  border-block-end: 0;
+}
+
+.stageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  min-inline-size: 0;
+}
+
+.stageHead strong {
+  font-size: var(--text-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.logRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--card-line);
+  font-size: var(--text-sm);
+}
+
+.logRow:last-child {
+  border-block-end: 0;
+}
+
+/* Forms: labels above inputs, every control 44 px or taller. */
+.form {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.field > span {
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-block-end: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* The stage columns: one scroll region across the board, each column a
+   flat card, candidates as flat cards inside it. */
+.region {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block-end: var(--space-2);
+}
+
+.col {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.cands {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.cand {
+  min-inline-size: 0;
+}
+
+.candName {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.candName:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.candActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.candActions > * {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .field input,
+  .field select {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  .body,
+  .head,
+  .stageRow,
+  .logRow,
+  .listRow {
+    padding-inline: var(--space-4);
+  }
+}

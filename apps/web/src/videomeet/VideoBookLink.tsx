@@ -1,7 +1,7 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
-import s from "../recruiting/recruiting.module.css";
 import { connectorLink } from "./connector";
+import s from "./videomeet.module.css";
 import { useVideo } from "./useVideo";
 import { say } from "./words";
 

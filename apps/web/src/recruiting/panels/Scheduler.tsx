@@ -4,10 +4,12 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useTimeData } from "../../time/shared";
 import b from "../../ui/button.module.css";
+import { Card, KitIcon } from "../../ui/kit";
+import { Check } from "../../ui/kit/icons";
 import { bookings, intViews, nameOf } from "../log";
 import { DAY_KEY, dayState, scheduleEnd, suggestSlots, type Slot }
   from "../slots";
-import s from "../recruiting.module.css";
+import s from "./Scheduler.module.css";
 
 /**
  * Interview slots for a panel, from the people's own schedules. The
@@ -41,7 +43,7 @@ export function Scheduler(p: { panelIds: readonly string[];
   const chosen = p.picked;
   const text = (x: Slot): string => `${formatDate(x.iso, lang)}, ${x.time}`;
   return (
-    <div className={s.group}>
+    <div className={s.wrap}>
       <p className={s.quiet}>
         {t("swRecruiting.schIntro", { count: p.panelIds.length,
           names: p.panelIds.map((id) => nameOf(data, id)).join(", "),
@@ -49,19 +51,25 @@ export function Scheduler(p: { panelIds: readonly string[];
           date: formatDate(end, lang) })}
       </p>
       {slots.length === 0 ? (
-        <p className={s.warn} role="status">{t("swRecruiting.schNoSlot",
-          { date: formatDate(end, lang) })}</p>
+        <Card variant="tinted" tone="attention" pad="sm" informational>
+          <p role="status" className={s.quiet}>{t("swRecruiting.schNoSlot",
+            { date: formatDate(end, lang) })}</p>
+        </Card>
       ) : (
         <ul className={s.slots} aria-label={t("swRecruiting.schSuggested")}>
-          {slots.map((x) => (
-            <li key={`${x.iso}-${x.time}`}>
-              <button type="button" className={s.slot}
-                aria-pressed={chosen !== null && chosen.iso === x.iso &&
-                  chosen.time === x.time} onClick={() => p.onPick(x)}>
-                {text(x)}{x.draft ? t("swRecruiting.schDraft") : ""}
-              </button>
-            </li>
-          ))}
+          {slots.map((x) => {
+            const on = chosen !== null && chosen.iso === x.iso &&
+              chosen.time === x.time;
+            return (
+              <li key={`${x.iso}-${x.time}`}>
+                <button type="button" className={s.slot} aria-pressed={on}
+                  onClick={() => p.onPick(x)}>
+                  {on && <KitIcon icon={Check} size={16} />}
+                  {text(x)}{x.draft ? t("swRecruiting.schDraft") : ""}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
       {slots.length >= count && (
@@ -72,14 +80,16 @@ export function Scheduler(p: { panelIds: readonly string[];
         </div>
       )}
       {chosen !== null && (
-        <ul className={s.quiet} aria-label={t("swRecruiting.schCheck")}>
-          {p.panelIds.map((id) => (
-            <li key={id}>{t("swRecruiting.schDayOn", {
-              name: nameOf(data, id), state: t(DAY_KEY[dayState(sch.rows,
-                id, chosen.iso)]), date: formatDate(chosen.iso, lang) })}
-            </li>
-          ))}
-        </ul>
+        <Card pad="sm" informational>
+          <ul className={s.check} aria-label={t("swRecruiting.schCheck")}>
+            {p.panelIds.map((id) => (
+              <li key={id}>{t("swRecruiting.schDayOn", {
+                name: nameOf(data, id), state: t(DAY_KEY[dayState(sch.rows,
+                  id, chosen.iso)]), date: formatDate(chosen.iso, lang) })}
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
     </div>
   );

@@ -1,0 +1,328 @@
+/* Competency pages (Visual v2): rows, levels, tables and forms. The
+ * cards come from the kit; this file only lays out what is inside
+ * them. Tokens only; logical properties; hover only under
+ * (hover: hover). */
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The framework list: one whole-row link per competency. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li + li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 56px;
+  padding-block: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.rowMain {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.rowName {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.rowSub {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.rowEnd {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* The detail page: levels and the rules that expect them. */
+.levels {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.levels > li:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.levelName {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.behav {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-md);
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.rules > li:first-child {
+  border-block-start: 0;
+}
+
+/* Links that name a competency or a person. */
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-divider-strong);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.person,
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}
+
+/* Tables: a region that scrolls inside itself. */
+.scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table thead th {
+  min-inline-size: 112px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+.table thead th:first-child,
+.table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  min-inline-size: 180px;
+  background: var(--color-surface);
+  font-weight: 500;
+}
+
+.table td {
+  min-block-size: 44px;
+  white-space: nowrap;
+}
+
+.table small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+/* A table on a phone, reflowed: each row stacks as a block, each cell
+ * names its column (data-label), and nothing scrolls sideways. The
+ * header row is only moved out of sight; the rows stay for a screen
+ * reader. */
+@media (max-width: 720px) {
+  .reflow {
+    overflow: visible;
+  }
+
+  .reflow .table,
+  .reflow .table tbody,
+  .reflow .table tr,
+  .reflow .table th,
+  .reflow .table td {
+    display: block;
+    position: static;
+    min-inline-size: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .reflow .table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .reflow .table tr {
+    padding: var(--space-3) 0;
+    border-block-end: 1px solid var(--color-divider);
+  }
+
+  .reflow .table td {
+    min-block-size: 44px;
+    padding: var(--space-1) 0;
+  }
+
+  .reflow .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .reflow .table tbody th {
+    padding: var(--space-2) 0;
+    font-weight: 500;
+  }
+}
+
+/* The disclosure that says why the gaps are shown. */
+.disclosure summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.disclosure summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.disclosure p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* The editor's forms: one block per level, the rules, the fields. */
+.form,
+.fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: var(--color-text);
+}
+
+.field input,
+.field textarea,
+.field select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  padding-block: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  min-block-size: 88px;
+}
+
+.field select {
+  inline-size: auto;
+  min-inline-size: 120px;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tools .field {
+  min-inline-size: 140px;
+}

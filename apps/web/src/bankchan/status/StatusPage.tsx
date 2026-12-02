@@ -6,13 +6,15 @@ import { ExplainLink } from "../../components/explain";
 import { world } from "../../payables/world";
 import { salaryChannel } from "../../payrun/flow/demo";
 import { useRunFlow } from "../../payrun/flow/useRunFlow";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { RowLink } from "../../ui/RowLink";
 import b from "../../ui/button.module.css";
-import s from "../../payables/payables.module.css";
 import { batchSent, runChannel, salarySent, sentBatch,
   type ChanReport, type NamedLine } from "../match";
 import { directOn, mayUse, sendOf } from "../state";
+import { lineTone, stageTone } from "../tones";
+import m from "../bankchan.module.css";
 import { useWords } from "../words";
 import { returnedRows, rowsOf, stageOf, totalExplain, totalsOf,
   type Stage, type StatusRow } from "./model";
@@ -80,57 +82,65 @@ export function StatusPage() {
 
   return (
     <>
-      <p className={s.muted}>{say("stat.intro")}</p>
-      <p role="status">{say(on ? "stat.on" : "stat.off")}</p>
-      <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => dispatch({ type: "bc-direct", value: !on,
-            by: api.v.me, on: api.stamp() })}>
-          {say(on ? "stat.turnOff" : "stat.turnOn")}</button></div>
-      {on && shown.length === 0 && <p className={s.muted}>
+      <p className={m.muted}>{say("stat.intro")}</p>
+      <Card pad="md" container>
+        <div className={m.stack}>
+          <p role="status">{say(on ? "stat.on" : "stat.off")}</p>
+          <div className={m.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => dispatch({ type: "bc-direct", value: !on,
+                by: api.v.me, on: api.stamp() })}>
+              {say(on ? "stat.turnOff" : "stat.turnOn")}</button></div>
+        </div>
+      </Card>
+      {on && shown.length === 0 && <p className={m.muted}>
         {say("stat.none")}</p>}
       {on && shown.map((x) => {
         const t = totalsOf(x.rows);
         const c = x.report?.report.counts;
         const back = returnedRows(x.rows);
         return (
-          <section key={x.key} aria-label={x.title} className={s.form}>
-            <h2 className={s.h2}>{x.title}</h2>
-            <p role="status"><strong>{say(`stat.stage.${x.stage}`)}
-            </strong></p>
-            <p className={s.muted}>{say("stat.counts", {
-              matched: c?.matched ?? 0, returned: (c?.rejected ?? 0) +
-                (c?.missing ?? 0), review: c?.unexpected ?? 0 })}</p>
-            <ul className={s.where}>
-              <li><strong>{say("stat.sent")}</strong>{" "}
-                <Money value={t.sent} size="sm" />{" "}
-                <ExplainLink explanation={totalExplain(x.title, t, say,
-                  x.key)}>{say("stat.why.title")}</ExplainLink></li>
-              <li><strong>{say("stat.matchedAmt")}</strong>{" "}
-                <Money value={t.matched} size="sm" /></li>
-              <li><strong>{say("stat.returnedAmt")}</strong>{" "}
-                <Money value={t.returned} size="sm" /></li>
-              <li><strong>{say("stat.reviewAmt")}</strong>{" "}
-                <Money value={t.review} size="sm" /></li>
-            </ul>
-            <p className={s.muted}>{say("stat.sumNote")}</p>
-            <ul className={s.rows}>{x.rows.map((r) => (
-              <li key={r.key}>
-                <RowLink href={x.href(r)} className={s.row}>
-                  <span className={s.rowMain}><strong>{r.line === null
-                    ? "" : `${r.line}. `}{r.name}</strong>
-                  <span className={s.muted} dir="ltr">{r.account === ""
-                    ? "" : maskIbanTail(r.account)}</span></span>
-                  <span className={s.num}><Money value={r.fils}
-                    size="sm" /></span>
-                  <span>{say(`st.${r.state}`)}</span>
-                </RowLink></li>))}</ul>
-            {back.length > 0 && x.salary && (
-              <p role="status">{say("rect.open", { n: back.length })}{" "}
-                <a href={hrefOf("otherpay", "new")}>{say("rect.go")}</a></p>)}
-            {back.length > 0 && !x.salary && (
-              <p className={s.note}>{say("stat.supplierReturn")}</p>)}
-          </section>);
+          <Card as="section" key={x.key} ariaLabel={x.title} pad="md"
+            container>
+            <div className={m.stack}>
+              <SectionHeader level={2} title={x.title} />
+              <p role="status"><StatusChip tone={stageTone(x.stage)}>
+                {say(`stat.stage.${x.stage}`)}</StatusChip></p>
+              <p className={m.muted}>{say("stat.counts", {
+                matched: c?.matched ?? 0, returned: (c?.rejected ?? 0) +
+                  (c?.missing ?? 0), review: c?.unexpected ?? 0 })}</p>
+              <div className={m.tiles}>
+                <StatTile flat label={say("stat.sent")}
+                  value={<Money value={t.sent} size="lg" />} />
+                <StatTile flat label={say("stat.matchedAmt")}
+                  value={<Money value={t.matched} size="lg" />} />
+                <StatTile flat label={say("stat.returnedAmt")}
+                  value={<Money value={t.returned} size="lg" />} />
+                <StatTile flat label={say("stat.reviewAmt")}
+                  value={<Money value={t.review} size="lg" />} />
+              </div>
+              <p><ExplainLink explanation={totalExplain(x.title, t, say,
+                x.key)}>{say("stat.why.title")}</ExplainLink></p>
+              <p className={m.muted}>{say("stat.sumNote")}</p>
+              <ul className={m.rows}>{x.rows.map((r) => (
+                <li key={r.key}>
+                  <RowLink href={x.href(r)} className={m.row}>
+                    <span className={m.rowMain}><strong>{r.line === null
+                      ? "" : `${r.line}. `}{r.name}</strong>
+                    <span className={m.muted} dir="ltr">{r.account === ""
+                      ? "" : maskIbanTail(r.account)}</span></span>
+                    <span className={m.num}><Money value={r.fils}
+                      size="sm" /></span>
+                    <StatusChip tone={lineTone(r.state)} quiet>
+                      {say(`st.${r.state}`)}</StatusChip>
+                  </RowLink></li>))}</ul>
+              {back.length > 0 && x.salary && (
+                <p role="status">{say("rect.open", { n: back.length })}{" "}
+                  <a href={hrefOf("otherpay", "new")}>{say("rect.go")}</a></p>)}
+              {back.length > 0 && !x.salary && (
+                <p className={m.note}>{say("stat.supplierReturn")}</p>)}
+            </div>
+          </Card>);
       })}
     </>
   );

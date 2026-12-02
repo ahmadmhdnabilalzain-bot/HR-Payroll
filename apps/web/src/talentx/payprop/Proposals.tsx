@@ -7,7 +7,10 @@ import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
 import { amountsHidden } from "../../ui/mask";
 import { Money } from "../../ui/Money";
-import { PageHead, StatusPill } from "../../ui/templates";
+import {
+  Avatar, Card, ProgressBar, SectionHeader, StatusChip,
+} from "../../ui/kit";
+import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { CyclePick } from "./CyclePick";
 import { proposalCsv } from "./csv";
@@ -43,57 +46,63 @@ export function Proposals() {
         <CyclePick choices={choices} value={cycleId} onChange={setCycle} />
         <Button variant="secondary" onClick={csv}>CSV</Button>
       </div>
-      <div className={s.bar}>
-        <strong className={s.strong}>{say("budget")}</strong>
-        <div className={s.track} role="img" aria-label={say("poolBar", {
-          used: `${pct}%`, pool: "100%" })}>
-          <div className={b.over ? s.fillOver : s.fill}
-            style={{ inlineSize: `${Math.min(100, pct)}%` }} />
-        </div>
-        <span className={s.bits}>
+      <Card as="section" labelledBy="pp-budget" pad="md" container
+        className={s.block}>
+        <SectionHeader level={3} id="pp-budget" title={say("budget")} />
+        <ProgressBar label={say("poolBar", {
+          used: `${pct}%`, pool: "100%" })} max={100}
+          value={Math.min(100, pct)} tone={b.over ? "critical" : "accent"}
+          size="md" />
+        <div className={s.bits}>
           <Money value={fils(b.used)} size="sm" /><span>/</span>
           <Money value={fils(b.pool)} size="sm" />
           {b.over && <span className={s.flag}>{say("overPool")}</span>}
-        </span>
+        </div>
         {b.seeded && <p className={s.note}>{say("poolSeed")}</p>}
         <div className={s.bits}>
           <Button variant="secondary" onClick={() => setPool(true)}>
             {say("poolExplain")}</Button>
         </div>
-      </div>
+      </Card>
       {b.rows.length === 0 ? <p className={s.note}>{say("none")}</p> : (
-        <ul className={s.list} aria-label={say("title")}>
-          {b.rows.map((r) => (
-            <li key={r.key} className={s.row}>
-              <div className={s.who}>
-                <strong className={s.strong}>{r.who.name}</strong>
-                <span className={s.muted}>{say("rating")} {r.who.rating}
-                </span>
-              </div>
-              <div className={s.figs}>
-                <div className={s.fig}><span className={s.muted}>
-                  {say("basic")}</span>
-                <Money value={fils(r.basic)} size="sm" /></div>
-                <div className={s.fig}><span className={s.muted}>
-                  {say("percent")}</span><span>{percentText(r.bp)}</span>
+        <Card container pad="md" className={s.block}>
+          <ul className={s.list} aria-label={say("title")}>
+            {b.rows.map((r) => (
+              <li key={r.key} className={s.row}>
+                <div className={s.who}>
+                  <Avatar id={r.who.employeeId} name={r.who.name} size={32} />
+                  <div className={s.whoText}>
+                    <strong className={s.strong}>{r.who.name}</strong>
+                    <span className={s.muted}>{say("rating")} {r.who.rating}
+                    </span>
+                  </div>
                 </div>
-                <div className={s.fig}><span className={s.muted}>
-                  {say("newBasic")}</span>
-                <Money value={fils(r.newBasic)} size="sm" /></div>
-                <div className={s.fig}><span className={s.muted}>
-                  {say("diff")}</span>
-                <Money value={fils(r.increment)} size="sm" signed /></div>
-              </div>
-              <div className={s.bits}>
-                <StatusPill tone={TONE[r.status]}>
-                  {say(`st.${r.status}` as WordKey)}</StatusPill>
-                {r.over && <span className={s.flag}>{say("overPool")}</span>}
-                <Button variant="secondary" onClick={() => setOpen(r.key)}
-                  aria-label={`${say("explain")}: ${r.who.name}`}>
-                  {say("explain")}</Button>
-              </div>
-            </li>))}
-        </ul>)}
+                <div className={s.figs}>
+                  <div className={s.fig}><span className={s.muted}>
+                    {say("basic")}</span>
+                  <Money value={fils(r.basic)} size="sm" /></div>
+                  <div className={s.fig}><span className={s.muted}>
+                    {say("percent")}</span><span>{percentText(r.bp)}</span>
+                  </div>
+                  <div className={s.fig}><span className={s.muted}>
+                    {say("newBasic")}</span>
+                  <Money value={fils(r.newBasic)} size="sm" /></div>
+                  <div className={s.fig}><span className={s.muted}>
+                    {say("diff")}</span>
+                  <Money value={fils(r.increment)} size="sm" signed /></div>
+                </div>
+                <div className={s.bits}>
+                  <StatusChip tone={TONE[r.status]}>
+                    {say(`st.${r.status}` as WordKey)}</StatusChip>
+                  {r.over && <span className={s.flag}>{say("overPool")}
+                  </span>}
+                  <Button variant="secondary" onClick={() => setOpen(r.key)}
+                    aria-label={`${say("explain")}: ${r.who.name}`}>
+                    {say("explain")}</Button>
+                </div>
+              </li>))}
+          </ul>
+        </Card>)}
       <Drawer open={shown !== undefined} onClose={() => setOpen(null)}
         title={shown?.who.name ?? say("title")} lede={say("explain")}>
         {shown !== undefined && <Panel row={shown} board={b}
@@ -106,4 +115,3 @@ export function Proposals() {
     </div>
   );
 }
-

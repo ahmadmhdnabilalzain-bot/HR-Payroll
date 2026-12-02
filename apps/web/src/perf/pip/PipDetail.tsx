@@ -7,6 +7,8 @@ import { Button } from "../../ui/Button";
 import { Outside } from "../../shell/Outside";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { Avatar, Card, SectionHeader, StatusChip, type KitTone }
+  from "../../ui/kit";
 import { mayAnswer, mayManage, seesPlan, signBlock, type SignStep,
   type Who } from "./rules";
 import { CloseForm, GoalForm, ReplyForm, ReviewForm } from "./PipForms";
@@ -15,8 +17,15 @@ import { pipStatus, type PipHistory, type PipOutcome, type PipPlan }
 import type { Lang } from "../../i18n/types";
 import { pipLetter } from "./pdf";
 import s from "./pip.module.css";
+import { STATUS_TONE } from "./PipList";
 import { nameOf, useWho } from "./view";
 import { BLOCK, EVENT, fill, OUTCOME, pick, STATUS, SUPPORT, W } from "./words";
+
+const OUTCOME_TONE: Record<PipOutcome, KitTone> = {
+  met: "positive",
+  extended: "attention",
+  "not-met": "critical",
+};
 
 /** `#/perf-pip/<id>`: one plan, its goals, reviews, reply, outcome and
  * sign-off, and its history. A seat that may not see it reads it as
@@ -39,51 +48,65 @@ export function PipDetail(p: { id: string }) {
     by: who.by, role: who.role, at: asOf });
   const canManage = live && mayManage(plan, who);
   const canAnswer = live && mayAnswer(plan, who);
+  // Which boxes can hold a control for this seat (a box with none is
+  // informational, so no control is expected in it).
+  const canReview = canManage && plan.reviews.some((r) =>
+    r.heldOn === null && r.due <= asOf);
+  const canReply = canAnswer && (plan.ack === null || plan.reply === null);
+  const canClose = canManage && plan.outcome === null;
+  const canSign = live && (["manager", "hr"] as const).some((step) =>
+    plan.signoffs.every((x) => x.step !== step) &&
+    signBlock(plan, step, who) === null);
   return (
     <div className={t.page}>
       <PageHead title={emp} lede={pick(STATUS[pipStatus(plan)], lang)}
+        face={<Avatar id={plan.employeeId} name={emp} size={40} />}
         crumbs={[{ label: pick(W.title, lang),
           href: hrefOf("perf-pip") }]}
         actions={<DownloadPdf doc={() => pipLetter(data, plan, lang)} />} />
       <div className={s.block}>
         {who.role === "employee" && plan.employeeId === who.by &&
           <p className={s.muted}>{pick(W.mine, lang)}</p>}
-        <section className={s.section} aria-labelledby="pip-reason">
-          <h2 id="pip-reason" className={s.h2}>
-            {pick(W.sectReason, lang)}</h2>
-          <p className={s.text}>{plan.reason}</p>
-          <p className={s.muted}>{pick(W.pdfStart, lang)}:{" "}
-            {formatDate(plan.startOn, lang)}</p>
-          {plan.support.length > 0 && <>
-            <h3 className={s.h2}>{pick(W.sectSupport, lang)}</h3>
-            <ul className={s.log}>
-              {plan.support.map((k) => <li key={k}>{pick(
-                SUPPORT[k] ?? { en: k, ar: k }, lang)}</li>)}
-            </ul>
-          </>}
-        </section>
-        <section className={s.section} aria-labelledby="pip-goals">
-          <h2 id="pip-goals" className={s.h2}>{pick(W.sectGoals, lang)}</h2>
-          {plan.goals.length === 0
-            ? <p className={s.muted}>{pick(W.goalNone, lang)}</p>
-            : <ul className={s.list}>
-              {plan.goals.map((g) => (
-                <li key={g.id} className={s.item}>
-                  <strong>{g.title}</strong>
-                  <span className={s.muted}>{g.measure}</span>
-                  <span className={s.muted}>{pick(W.goalDue, lang)}:{" "}
-                    {formatDate(g.due, lang)}</span>
-                </li>
-              ))}
-            </ul>}
-          {canManage && <>
-            <h3 className={s.h2}>{pick(W.goalAdd, lang)}</h3>
-            <GoalForm {...ctx} />
-          </>}
-        </section>
-        <section className={s.section} aria-labelledby="pip-reviews">
-          <h2 id="pip-reviews" className={s.h2}>
-            {pick(W.sectReviews, lang)}</h2>
+        <Card as="section" labelledBy="pip-reason" pad="md" informational>
+          <SectionHeader id="pip-reason" title={pick(W.sectReason, lang)} />
+          <div className={s.stack}>
+            <p className={s.text}>{plan.reason}</p>
+            <p className={s.muted}>{pick(W.pdfStart, lang)}:{" "}
+              {formatDate(plan.startOn, lang)}</p>
+            {plan.support.length > 0 && <>
+              <SectionHeader level={3} title={pick(W.sectSupport, lang)} />
+              <ul className={s.log}>
+                {plan.support.map((k) => <li key={k}>{pick(
+                  SUPPORT[k] ?? { en: k, ar: k }, lang)}</li>)}
+              </ul>
+            </>}
+          </div>
+        </Card>
+        <Card as="section" labelledBy="pip-goals" pad="md"
+          informational={!canManage}>
+          <SectionHeader id="pip-goals" title={pick(W.sectGoals, lang)} />
+          <div className={s.stack}>
+            {plan.goals.length === 0
+              ? <p className={s.muted}>{pick(W.goalNone, lang)}</p>
+              : <ul className={s.list}>
+                {plan.goals.map((g) => (
+                  <li key={g.id} className={s.item}>
+                    <strong>{g.title}</strong>
+                    <span className={s.muted}>{g.measure}</span>
+                    <span className={s.muted}>{pick(W.goalDue, lang)}:{" "}
+                      {formatDate(g.due, lang)}</span>
+                  </li>
+                ))}
+              </ul>}
+            {canManage && <>
+              <SectionHeader level={3} title={pick(W.goalAdd, lang)} />
+              <GoalForm {...ctx} />
+            </>}
+          </div>
+        </Card>
+        <Card as="section" labelledBy="pip-reviews" pad="md"
+          informational={!canReview}>
+          <SectionHeader id="pip-reviews" title={pick(W.sectReviews, lang)} />
           <ul className={s.list}>
             {plan.reviews.map((r) => (
               <li key={r.id} className={s.item}>
@@ -99,44 +122,50 @@ export function PipDetail(p: { id: string }) {
               </li>
             ))}
           </ul>
-        </section>
-        <section className={s.section} aria-labelledby="pip-reply">
-          <h2 id="pip-reply" className={s.h2}>
-            {pick(W.sectReply, lang)}</h2>
-          <p className={s.text}>{plan.ack === null
-            ? pick(W.ackWait, lang)
-            : fill(pick(W.ackDone, lang), { date: formatDate(plan.ack.on,
-              lang) })}</p>
-          {canAnswer && plan.ack === null && <div>
-            <Button variant="primary" onClick={answer}>
-              {pick(W.ackDo, lang)}</Button></div>}
-          {plan.reply !== null ? <>
-            <p className={s.text}>{plan.reply.text}</p>
-            <p className={s.muted}>{fill(pick(W.replyDone, lang), {
-              date: formatDate(plan.reply.on, lang) })}</p>
-          </> : <p className={s.muted}>{pick(W.replyNone, lang)}</p>}
-          {canAnswer && plan.reply === null &&
-            <ReplyForm {...ctx} />}
-        </section>
-        <section className={s.section} aria-labelledby="pip-outcome">
-          <h2 id="pip-outcome" className={s.h2}>
-            {pick(W.sectOutcome, lang)}</h2>
-          {plan.outcome === null ? <>
-            <p className={s.muted}>{pick(W.outcomeNone, lang)}</p>
-            {canManage && <CloseForm {...ctx} />}
-          </> : <>
-            <p className={s.state}>{pick(OUTCOME[plan.outcome], lang)}</p>
-            <p className={s.text}>{plan.outcomeNote}</p>
-          </>}
-          {(["manager", "hr"] as const).map((step) => (
-            <SignStepRow key={step} plan={plan} step={step}
-              who={who} live={live} asOf={asOf} name={(id) =>
-                nameOf(data, id, lang)} onSign={() => sign(step)} />
-          ))}
-        </section>
-        <section className={s.section} aria-labelledby="pip-history">
-          <h2 id="pip-history" className={s.h2}>
-            {pick(W.sectHistory, lang)}</h2>
+        </Card>
+        <Card as="section" labelledBy="pip-reply" pad="md"
+          informational={!canReply}>
+          <SectionHeader id="pip-reply" title={pick(W.sectReply, lang)} />
+          <div className={s.stack}>
+            <p className={s.text}>{plan.ack === null
+              ? pick(W.ackWait, lang)
+              : fill(pick(W.ackDone, lang), { date: formatDate(plan.ack.on,
+                lang) })}</p>
+            {canAnswer && plan.ack === null && <div>
+              <Button variant="primary" onClick={answer}>
+                {pick(W.ackDo, lang)}</Button></div>}
+            {plan.reply !== null ? <>
+              <p className={s.text}>{plan.reply.text}</p>
+              <p className={s.muted}>{fill(pick(W.replyDone, lang), {
+                date: formatDate(plan.reply.on, lang) })}</p>
+            </> : <p className={s.muted}>{pick(W.replyNone, lang)}</p>}
+            {canAnswer && plan.reply === null &&
+              <ReplyForm {...ctx} />}
+          </div>
+        </Card>
+        <Card as="section" labelledBy="pip-outcome" pad="md"
+          informational={!(canClose || canSign)}>
+          <SectionHeader id="pip-outcome" title={pick(W.sectOutcome, lang)} />
+          <div className={s.stack}>
+            {plan.outcome === null ? <>
+              <p className={s.muted}>{pick(W.outcomeNone, lang)}</p>
+              {canManage && <CloseForm {...ctx} />}
+            </> : <>
+              <div>
+                <StatusChip tone={OUTCOME_TONE[plan.outcome]}>
+                  {pick(OUTCOME[plan.outcome], lang)}</StatusChip>
+              </div>
+              <p className={s.text}>{plan.outcomeNote}</p>
+            </>}
+            {(["manager", "hr"] as const).map((step) => (
+              <SignStepRow key={step} plan={plan} step={step}
+                who={who} live={live} asOf={asOf} name={(id) =>
+                  nameOf(data, id, lang)} onSign={() => sign(step)} />
+            ))}
+          </div>
+        </Card>
+        <Card as="section" labelledBy="pip-history" pad="md" informational>
+          <SectionHeader id="pip-history" title={pick(W.sectHistory, lang)} />
           <ul className={s.log}>
             {plan.history.map((h, i) => (
               <li key={i}>
@@ -147,7 +176,7 @@ export function PipDetail(p: { id: string }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       </div>
     </div>
   );

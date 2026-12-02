@@ -1,12 +1,5 @@
-/* Revenue forecast: ink, paper, grey. Type tokens only. */
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
-}
+/* Revenue forecast: the page shell, cards and figures come from the kit
+   and the templates. This file holds the table and the working lines. */
 
 .quiet {
   margin: 0;
@@ -15,18 +8,7 @@
   font-size: var(--text-sm);
 }
 
-.block {
-  display: grid;
-  gap: var(--space-3);
-  margin-block-start: var(--space-4);
-}
-
-.title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
+/* The month figures: one row of tiles, two or more per row on phone. */
 .strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -37,29 +19,18 @@
 }
 
 .tile {
-  display: grid;
-  gap: 4px;
+  min-inline-size: 0;
+}
+
+/* The "Why this figure" controls: a 44 px tap target. */
+.hit {
+  display: inline-flex;
+  align-items: center;
   min-block-size: 44px;
-  padding: var(--space-3) var(--space-4);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.tileLabel {
-  color: var(--color-text-muted);
-  font-size: var(--text-2xs);
-}
-
-.tileValue {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .tableWrap {
   overflow-x: auto;
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
 .table {

@@ -9,6 +9,8 @@ import b from "../ui/button.module.css";
 import { AmountInput } from "../ui/AmountInput";
 import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
+import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { CONNECTOR, PLACES } from "./model";
 import { mileageOf } from "./state";
@@ -49,35 +51,44 @@ export function MileageSetup() {
   return (
     <div className={s.frame}>
       <PageHead title={t("mileage.title")} lede={t("mileage.lede")} />
-      <form className={s.form} onSubmit={(e) => {
-        e.preventDefault();
-        save();
-      }}>
-        <label className={s.check}>
-          <input type="checkbox" checked={on} disabled={!may}
-            onChange={(e) => setOn(e.target.checked)} />
-          <span><strong>{t("mileage.switchLabel")}</strong></span>
-        </label>
-        <p className={s.muted}>{t("mileage.switchHelp")}</p>
-        <AmountInput className={s.field} label={t("mileage.rateLabel")}
-          value={rate} disabled={!may} onChange={setRate} />
-        <p className={s.muted}>{t("mileage.rateHelp")}</p>
-        {perKm === 0 && !bad && (
-          <p role="status" className={s.warn}>{t("mileage.rateWarn")}</p>)}
-        {may && (
-          <div className={s.actions}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}>
-              {t("mileage.save")}</button>
-          </div>)}
-        {err !== null && <p role="alert" className={s.error}>{err}</p>}
-      </form>
-      <section aria-labelledby="mile-conn">
-        <h2 id="mile-conn">{t("mileage.connectorTitle")}</h2>
+      <Card container>
+        <form className={s.form} onSubmit={(e) => {
+          e.preventDefault();
+          save();
+        }}>
+          <label className={s.check}>
+            <input type="checkbox" checked={on} disabled={!may}
+              onChange={(e) => setOn(e.target.checked)} />
+            <span><strong>{t("mileage.switchLabel")}</strong></span>
+          </label>
+          <p className={s.muted}>{t("mileage.switchHelp")}</p>
+          <AmountInput className={s.field} label={t("mileage.rateLabel")}
+            value={rate} disabled={!may} onChange={setRate} />
+          <p className={s.muted}>{t("mileage.rateHelp")}</p>
+          {perKm === 0 && !bad && (
+            <p role="status" className={s.note}>
+              <StatusChip tone="attention">{t("mileage.rateWarn")}</StatusChip>
+            </p>)}
+          {may && (
+            <div className={s.actions}>
+              <Button type="submit" variant="primary">
+                {t("mileage.save")}</Button>
+            </div>)}
+          {err !== null && (
+            <p role="alert">
+              <StatusChip tone="critical">{err}</StatusChip>
+            </p>)}
+        </form>
+      </Card>
+      <Card as="section" labelledBy="mile-conn" informational>
+        <SectionHeader level={2} id="mile-conn"
+          title={t("mileage.connectorTitle")} />
         <p className={s.muted}>{t("mileage.connectorText", {
           label: CONNECTOR.label, count: PLACES.length })}</p>
-      </section>
-      <section aria-labelledby="mile-vers">
-        <h2 id="mile-vers">{t("mileage.versions")}</h2>
+      </Card>
+      <Card as="section" labelledBy="mile-vers" informational>
+        <SectionHeader level={2} id="mile-vers"
+          title={t("mileage.versions")} />
         {state.mileageSettings.length === 0
           ? <p className={s.muted}>{t("mileage.noVersion")}</p> : (
             <ul className={s.hist}>
@@ -87,7 +98,7 @@ export function MileageSetup() {
                     BigInt(v.perKmFils))), state: t(v.enabled
                     ? "mileage.stateOn" : "mileage.stateOff") }))}</li>))}
             </ul>)}
-      </section>
+      </Card>
     </div>
   );
 }

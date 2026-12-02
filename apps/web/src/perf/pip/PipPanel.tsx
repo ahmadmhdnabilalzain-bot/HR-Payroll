@@ -1,10 +1,12 @@
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { LinkItem } from "../../ui/RowLink";
 import { seesPlan } from "./rules";
 import { pipStatus } from "./state";
 import s from "./pip.module.css";
+import { STATUS_TONE } from "./PipList";
 import { useWho } from "./view";
 import { pick, STATUS, W } from "./words";
 
@@ -22,18 +24,20 @@ export function PipPanel(p: { employeeId: string }) {
     && seesPlan(x, who));
   if (rows.length === 0) return null;
   return (
-    <section className={s.section} aria-labelledby="pip-panel-h">
-      <h2 id="pip-panel-h" className={s.h2}>{pick(W.panelTitle, lang)}</h2>
+    <Card as="section" labelledBy="pip-panel-h" pad="md" container>
+      <SectionHeader id="pip-panel-h" title={pick(W.panelTitle, lang)} />
       <ul className={s.list}>
         {rows.map((x) => (
           <LinkItem key={x.id} className={s.item}
             href={hrefOf("perf-pip", String(x.id))}>
-            <span className={s.row}><span>{pick(W.panelOpen, lang)}</span>
-              <span className={s.state}>{pick(STATUS[pipStatus(x)],
-                lang)}</span></span>
+            <span className={s.row}>
+              <span>{pick(W.panelOpen, lang)}</span>
+              <StatusChip tone={STATUS_TONE[pipStatus(x)]}>
+                {pick(STATUS[pipStatus(x)], lang)}</StatusChip>
+            </span>
           </LinkItem>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { benchByDept, impactOf, roleRows, type Risk } from "./model";
@@ -37,8 +38,9 @@ export function SuccessionMap() {
   return (
     <div className={`${t.page} ${s.page}`}>
       <PageHead title={say("title")} lede={say("lede")} />
-      <section className={s.section} aria-labelledby="sx-roles">
-        <h2 id="sx-roles" className={s.h2}>{say("roles")}</h2>
+      <Card as="section" labelledBy="sx-roles" container pad="md"
+        className={s.section}>
+        <SectionHeader id="sx-roles" title={say("roles")} />
         {rows.length === 0 ? <p className={s.muted}>{say("noRoles")}</p> : (
           <ul className={s.list}>
             {rows.map(({ role, strength }) => (
@@ -62,10 +64,11 @@ export function SuccessionMap() {
                 </span>
               </li>))}
           </ul>)}
-      </section>
+      </Card>
       {ext && (
-        <section className={s.section} aria-labelledby="sx-dept">
-          <h2 id="sx-dept" className={s.h2}>{say("deptBench")}</h2>
+        <Card as="section" labelledBy="sx-dept" container pad="md"
+          className={s.section}>
+          <SectionHeader id="sx-dept" title={say("deptBench")} />
           <p className={s.muted}>{say("deptLede")}</p>
           {depts.length === 0 ? <p className={s.muted}>{say("noRoles")}</p>
             : <DeptBenchList rows={depts} />}
@@ -73,10 +76,11 @@ export function SuccessionMap() {
             <Button variant="quiet" onClick={() => setDeptOpen(true)}>
               {say("why")}</Button>
           </div>
-        </section>)}
+        </Card>)}
       {edit && (
-        <section className={s.form} aria-labelledby="sx-mark">
-          <h2 id="sx-mark" className={s.h2}>{say("markTitle")}</h2>
+        <Card as="section" labelledBy="sx-mark" container pad="md"
+          className={`${s.section} ${s.form}`}>
+          <SectionHeader id="sx-mark" title={say("markTitle")} />
           {free.length === 0 ? <p className={s.muted}>{say("allMarked")}</p>
             : (<>
               <Field label={say("pickRole")} value={pick} onChange={setJob}
@@ -106,9 +110,10 @@ export function SuccessionMap() {
                 }
               }}>{say("mark")}</Button>
             </>)}
-        </section>)}
-      <section className={s.form} aria-labelledby="sx-look">
-        <h2 id="sx-look" className={s.h2}>{say("lookup")}</h2>
+        </Card>)}
+      <Card as="section" labelledBy="sx-look" container pad="md"
+        className={`${s.section} ${s.form}`}>
+        <SectionHeader id="sx-look" title={say("lookup")} />
         <div className={s.inline}>
           <Field label={say("person")} value={who} onChange={setWho}
             options={[["", say("pickPerson")], ...o.people.map((p) =>
@@ -116,7 +121,7 @@ export function SuccessionMap() {
           {who !== "" && <a className={s.link}
             href={href("person", who)}>{say("go")}</a>}
         </div>
-      </section>
+      </Card>
       <Steps o={o} />
       <BenchDrawer open={open !== null} onClose={() => setOpen(null)}
         counts={shown?.strength.counts}

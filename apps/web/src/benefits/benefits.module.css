@@ -1,5 +1,7 @@
-/* Benefits pages: plain layout on the shared templates. Type sizes are
- * 12, 13, 15, 17, 22, 28 or 56 px; every control is at least 44 px. */
+/* Benefits pages: the page head, the cards, the headers, the status
+ * chips and the headline figures come from the Visual v2 kit. This file
+ * holds only the list rows, the form and the report table. Type sizes
+ * are 12, 13, 15, 17, 22, 28 or 56 px; every control is at least 44 px. */
 .list {
   list-style: none;
   margin: 0;
@@ -11,64 +13,117 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--color-divider);
+  gap: var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
   font-size: 15px;
 }
 
+.row:last-child {
+  border-block-end: 0;
+}
+
+.rowText {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.rowText strong {
+  font-weight: 600;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .meta {
+  margin: 0;
   font-size: 13px;
   color: var(--color-text-muted);
 }
 
 .form {
   display: grid;
-  gap: 12px;
-  max-width: 640px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
 }
 
 .field {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
+  min-inline-size: 0;
   font-size: 13px;
+  color: var(--color-text-muted);
 }
 
 .input {
-  min-height: 44px;
-  padding: 0 12px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0 var(--space-3);
   font-size: 15px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+}
+
+.input:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.input:disabled {
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-bg);
 }
 
 .actions {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .error {
+  grid-column: 1 / -1;
+  margin: 0;
   font-size: 15px;
-  color: var(--color-danger);
+  color: var(--color-critical);
+}
+
+.stats {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.scroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.scroll:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }
 
 .table {
-  width: 100%;
+  inline-size: 100%;
   border-collapse: collapse;
   font-size: 15px;
 }
 
 .table th,
 .table td {
-  padding: 8px;
+  padding: var(--space-3);
   text-align: start;
-  border-bottom: 1px solid var(--color-divider);
   vertical-align: top;
-}
-
-.heading {
-  font-size: 17px;
-  margin: 24px 0 8px;
+  border-block-end: 1px solid var(--color-divider);
 }

@@ -2,6 +2,7 @@ import { latestConsent } from "@payroll/time-client/clock";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import { consentWord, timeText } from "./model";
 import { Indicator, PrivacyNote } from "./Parts";
@@ -25,6 +26,7 @@ export function Consent() {
     date: formatDate(last.at.slice(0, 10), lang) };
   const go = (decision: "agree" | "withdraw") => dispatch({
     type: "lt-consent", employeeId: me, decision, date });
+  const agreed = word === "agreed";
   return (
     <div className={s.page}>
       <PageHead title={t("locationtrail.consentTitle")}
@@ -32,39 +34,46 @@ export function Consent() {
         actions={<a className={s.link} href={hrefOf("trail", "me")}>
           {t("locationtrail.toTrail")}</a>} />
       <Indicator />
-      <section className={s.card} aria-labelledby="lt-consent">
-        <h2 id="lt-consent" className={s.title}>
-          {t("locationtrail.title")}</h2>
-        <p className={s.text}>{t("locationtrail.consentText")}</p>
-        <p className={s.text} role="status">{when === null
-          ? t("locationtrail.consentNone")
-          : t(word === "agreed" ? "locationtrail.consentAgreed"
-            : "locationtrail.consentWithdrawn", when)}</p>
-        {!w.companyOn && <p className={s.muted}>
-          {t("locationtrail.companyOffNote")}</p>}
-        {!readOnly && (
-          <div className={s.row}>
-            {word === "agreed"
-              ? <Button variant="secondary" onClick={() => go("withdraw")}>
-                {t("locationtrail.withdraw")}</Button>
-              : <Button variant="primary" onClick={() => go("agree")}>
-                {t("locationtrail.agree")}</Button>}
-          </div>)}
-        {events.length > 0 && (
-          <>
-            <h3 className={s.title}>{t("locationtrail.historyTitle")}</h3>
-            <ul className={s.list} data-testid="lt-history">
-              {events.map((e, i) => (
-                <li key={`${e.at}-${i}`} className={s.muted}>
-                  {t("locationtrail.historyLine", {
-                    decision: t(e.decision === "agree"
-                      ? "locationtrail.decAgree"
-                      : "locationtrail.decWithdraw"),
-                    time: timeText(e.at),
-                    date: formatDate(e.at.slice(0, 10), lang) })}</li>))}
-            </ul>
-          </>)}
-      </section>
+      <Card as="section" labelledBy="lt-consent" container>
+        <div className={s.body}>
+          <SectionHeader level={2} id="lt-consent"
+            title={t("locationtrail.title")} />
+          <p className={s.text}>{t("locationtrail.consentText")}</p>
+          <p role="status">
+            <StatusChip tone={agreed ? "positive" : "neutral"}>{when === null
+              ? t("locationtrail.consentNone")
+              : t(agreed ? "locationtrail.consentAgreed"
+                : "locationtrail.consentWithdrawn", when)}</StatusChip>
+          </p>
+          {!w.companyOn && <p className={s.muted}>
+            {t("locationtrail.companyOffNote")}</p>}
+          {!readOnly && (
+            <div className={s.row}>
+              {agreed
+                ? <Button variant="secondary" onClick={() => go("withdraw")}>
+                  {t("locationtrail.withdraw")}</Button>
+                : <Button variant="primary" onClick={() => go("agree")}>
+                  {t("locationtrail.agree")}</Button>}
+            </div>)}
+          {events.length > 0 && (
+            <>
+              <SectionHeader level={3}
+                title={t("locationtrail.historyTitle")} />
+              <ul className={s.list} data-testid="lt-history">
+                {events.map((e, i) => (
+                  <Card as="li" key={`${e.at}-${i}`} variant="flat" pad="sm"
+                    informational>
+                    <span className={s.muted}>{t("locationtrail.historyLine", {
+                      decision: t(e.decision === "agree"
+                        ? "locationtrail.decAgree"
+                        : "locationtrail.decWithdraw"),
+                      time: timeText(e.at),
+                      date: formatDate(e.at.slice(0, 10), lang) })}</span>
+                  </Card>))}
+              </ul>
+            </>)}
+        </div>
+      </Card>
       <PrivacyNote />
     </div>
   );

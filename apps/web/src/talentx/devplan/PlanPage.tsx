@@ -1,5 +1,6 @@
 import { DownloadPdf } from "../../pdf";
 import { Button } from "../../ui/Button";
+import { StatusChip } from "../../ui/kit";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Outside } from "../../shell/Outside";
@@ -72,8 +73,12 @@ function Agreement(p: { o: DevApi; plan: Plan }) {
         {sides.map(([who, label, sign]) => (
           <li key={who} className={s.item}>
             <span className={s.head}>{label}</span>
-            <span>{sign === null ? say("notSigned") : say("signedBy", {
-              name: o.name(sign.by), date: o.day(sign.on) })}</span>
+            {sign === null ? (
+              <StatusChip tone="attention">{say("notSigned")}</StatusChip>
+            ) : (
+              <StatusChip tone="positive">{say("signedBy", {
+                name: o.name(sign.by), date: o.day(sign.on) })}</StatusChip>
+            )}
             {sign === null && o.signHere(plan.personId, who) ? (
               <Button variant="primary" onClick={() => {
                 o.act({ kind: "sign", personId: plan.personId, who },

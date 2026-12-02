@@ -4,10 +4,11 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { CandView } from "../recruiting/log";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
-import s from "../recruiting/recruiting.module.css";
 import { tagsOn, tagRights } from "./access";
 import { ChangeRows } from "./ChangeRows";
+import ct from "./candtags.module.css";
 import { tagsOf, type TagEntry } from "./entries";
 import { cleanTag, tagProblem, type TagProblem } from "./rules";
 import { sayIn, type WordKey } from "./words";
@@ -51,35 +52,45 @@ export function CandTagSection(p: { c: CandView }) {
   const mine: TagEntry[] = state.candTagLog.filter((e) => "candId" in e &&
     e.candId === p.c.id);
   return (
-    <div className={s.group} aria-labelledby="ct-panel">
-      <h3 id="ct-panel" className={s.h3}>{say("panel.title")}</h3>
-      {tags.length === 0 ? <p className={s.quiet}>{say("panel.none")}</p> : (
-        <ul className={s.chain} aria-label={say("panel.title")}>
-          {tags.map((tag) => (
-            <li key={tag}><span>{tag}</span>{r.edit && (
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                aria-label={say("panel.removeAria", { tag })}
-                onClick={() => remove(tag)}>{say("panel.remove")}</button>
-            )}</li>
-          ))}
-        </ul>
-      )}
-      {r.edit ? (
-        <form className={s.row} onSubmit={add}>
-          <label className={s.field}>{say("panel.add")}
-            <input value={draft} autoComplete="off"
-              aria-describedby="ct-help" onChange={(e) => setDraft(
-                e.target.value)} /></label>
-          <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={draft.trim() === "" || problem !== null}>{say(
-            "panel.addButton")}</button>
-          <p id="ct-help" className={problem === null ? s.quiet : s.warn}>
-            {problem === null ? say("panel.help") : say(ERR[problem])}</p>
-        </form>
-      ) : <p className={s.quiet}>{say("panel.readOnly")}</p>}
-      <p className={s.quiet}>{say("changes.tags")}</p>
-      <ChangeRows log={state.candTagLog} entries={mine} who={who}
-        canUndo={r.edit} onUndo={undo} />
-    </div>
+    <Card as="section" variant="flat" container labelledBy="ct-panel">
+      <div className={ct.body}>
+        <SectionHeader level={3} id="ct-panel" title={say("panel.title")} />
+        {tags.length === 0 ? <p className={ct.quiet}>{say("panel.none")}</p>
+          : (
+          <ul className={ct.list} aria-label={say("panel.title")}>
+            {tags.map((tag) => (
+              <li key={tag} className={ct.item}>
+                <span className={ct.itemText}>{tag}</span>
+                {r.edit && (
+                  <span className={ct.itemActions}>
+                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                      aria-label={say("panel.removeAria", { tag })}
+                      onClick={() => remove(tag)}>{say(
+                      "panel.remove")}</button>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {r.edit ? (
+          <form className={ct.addForm} onSubmit={add}>
+            <label className={ct.field}>{say("panel.add")}
+              <input value={draft} autoComplete="off"
+                aria-describedby="ct-help" onChange={(e) => setDraft(
+                  e.target.value)} /></label>
+            <button type="submit" className={`${b.btn} ${b.secondary}`}
+              disabled={draft.trim() === "" || problem !== null}>{say(
+              "panel.addButton")}</button>
+            <p id="ct-help" className={`${ct.help} ${problem === null
+              ? ct.quiet : ct.warn}`}>
+              {problem === null ? say("panel.help") : say(ERR[problem])}</p>
+          </form>
+        ) : <p className={ct.quiet}>{say("panel.readOnly")}</p>}
+        <p className={ct.quiet}>{say("changes.tags")}</p>
+        <ChangeRows log={state.candTagLog} entries={mine} who={who}
+          canUndo={r.edit} onUndo={undo} />
+      </div>
+    </Card>
   );
 }

@@ -8,10 +8,12 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../kernel/ui";
 import { HirePlusGate } from "../hireplus/Gate";
 import { Outside } from "../shell/Outside";
+import { Button } from "../ui/Button";
+import { Card, IconChip, KitIcon, SectionHeader } from "../ui/kit";
+import { ChevronRight, ListChecks } from "../ui/kit/icons";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
-import s from "../recruiting/recruiting.module.css";
-import b from "../ui/button.module.css";
+import css from "./Stages.module.css";
 import { stageSeat, type StageSeat } from "./access";
 import {
   canUndo,
@@ -57,19 +59,27 @@ function RoleList() {
   return (
     <div className={t.page}>
       <PageHead title={pick(W.title, lang)} lede={pick(W.roles, lang)} />
-      <ul className={s.chain}>
-        {data.hiring.roles().map((r) => {
-          const set = sets[r.jobKey];
-          return (
-            <li key={r.jobKey}>
-              <a href={hrefOf("hire-stages", r.jobKey)}>{r.title}</a>
-              <span className={s.quiet}>{set === undefined
-                ? pick(W.defaultLine, lang)
-                : fill(pick(W.customLine, lang), { n: set.length })}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <Card container pad="none">
+        <ul className={css.list}>
+          {data.hiring.roles().map((r) => {
+            const set = sets[r.jobKey];
+            return (
+              <li key={r.jobKey} className={css.listRow}>
+                <IconChip icon={ListChecks} tone="accent" size={36} />
+                <span className={css.rowText}>
+                  <a className={css.rowLink}
+                    href={hrefOf("hire-stages", r.jobKey)}>{r.title}</a>
+                  <span className={css.meta}>{set === undefined
+                    ? pick(W.defaultLine, lang)
+                    : fill(pick(W.customLine, lang), { n: set.length })}
+                  </span>
+                </span>
+                <KitIcon icon={ChevronRight} size={16} flip />
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
     </div>
   );
 }
@@ -91,28 +101,36 @@ function RoleStages(p: { jobKey: string; title: string;
     <div className={t.page}>
       <PageHead title={p.title} lede={pick(W.lede, lang)} back={{
         label: pick(W.allRoles, lang), href: hrefOf("hire-stages") }} />
-      {!hr && <p className={s.note}>{pick(W.readOnly, lang)}</p>}
+      {!hr && (
+        <Card variant="tinted" tone="info" pad="sm" informational>
+          <p className={css.note}>{pick(W.readOnly, lang)}</p>
+        </Card>
+      )}
       {stages === null ? (
-        <div className={s.col}>
-          <p>{pick(W.defaultLine, lang)}</p>
-          <p className={s.quiet}>{pick(W.startLede, lang)}</p>
-          {hr && (
-            <div className={s.row}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => act({ k: "start", seed: seedOf(data) })}>
-                {pick(W.start, lang)}</button>
-            </div>
-          )}
-        </div>
+        <Card container pad="md">
+          <div className={css.stack}>
+            <p>{pick(W.defaultLine, lang)}</p>
+            <p className={css.quiet}>{pick(W.startLede, lang)}</p>
+            {hr && (
+              <div className={css.actions}>
+                <Button variant="primary"
+                  onClick={() => act({ k: "start", seed: seedOf(data) })}>
+                  {pick(W.start, lang)}</Button>
+              </div>
+            )}
+          </div>
+        </Card>
       ) : (
         <>
-          <ol className={s.chain} aria-label={p.title}>
-            {stages.map((st, i) => (
-              <StageRow key={st.id} st={st} stages={stages} i={i}
-                occupied={occ[st.id] ?? 0} hr={hr} comps={comps}
-                act={act} />
-            ))}
-          </ol>
+          <Card container pad="none">
+            <ol className={css.list} aria-label={p.title}>
+              {stages.map((st, i) => (
+                <StageRow key={st.id} st={st} stages={stages} i={i}
+                  occupied={occ[st.id] ?? 0} hr={hr} comps={comps}
+                  act={act} />
+              ))}
+            </ol>
+          </Card>
           {hr && <AddStage stages={stages} act={act} />}
         </>
       )}
@@ -139,20 +157,27 @@ function ChangeLog(p: { jobKey: string; hr: boolean }) {
   const rows = state.stageLog.filter((e) => e.key === p.jobKey)
     .slice(-10).reverse();
   return (
-    <section aria-labelledby="stage-log-h">
-      <h2 id="stage-log-h" className={s.h3}>{pick(W.log, lang)}</h2>
-      {rows.length === 0 ? <p className={s.quiet}>{pick(W.none, lang)}</p>
-        : <ul className={s.chain}>{rows.map((e) => (
-          <li key={e.id}>
-            <span>{logLine(data, e, lang)}</span>
+    <Card container as="section" labelledBy="stage-log-h" pad="none">
+      <div className={css.head}>
+        <SectionHeader level={2} id="stage-log-h" title={pick(W.log,
+          lang)} />
+      </div>
+      {rows.length === 0 ? (
+        <div className={css.body}><p className={css.quiet}>{pick(W.none,
+          lang)}</p></div>
+      ) : (
+        <ul className={css.list}>{rows.map((e) => (
+          <li key={e.id} className={css.logRow}>
+            <span className={css.rowText}>{logLine(data, e, lang)}</span>
             {p.hr && !e.undone && canUndo(e, state.stageLog) && (
-              <button type="button" className={`${b.btn} ${b.quiet}`}
+              <Button variant="quiet"
                 onClick={() => dispatch({ type: "stages-undo", id: e.id,
                   by: personFor(data, state.role), role: state.role,
-                  on: data.hiring.asOf })}>{pick(W.undo, lang)}</button>
+                  on: data.hiring.asOf })}>{pick(W.undo, lang)}</Button>
             )}
-          </li>))}</ul>}
-    </section>
+          </li>))}</ul>
+      )}
+    </Card>
   );
 }
 

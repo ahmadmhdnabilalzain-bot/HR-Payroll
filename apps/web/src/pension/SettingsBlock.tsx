@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import s from "../hrflags/flags.module.css";
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { pensionSettingsOf } from "./state";
 import { usePensionSteps } from "./use";
@@ -22,6 +23,7 @@ export function PensionSettingsBlock() {
   if (state.role !== "hr" && state.role !== "gm") return null;
   const last = state.pension.settings.at(-1);
   return (
+    <Card container pad="md">
     <form className={s.form} data-pension-settings="" onSubmit={(e) => {
       e.preventDefault();
       steps.saveSettings({ computePension: compute, difcEmployer: difc });
@@ -49,5 +51,6 @@ export function PensionSettingsBlock() {
       <p className={s.hist}>{last === undefined ? say("set.none")
         : say("set.version", { n: last.version, on: last.on })}</p>
     </form>
+    </Card>
   );
 }
