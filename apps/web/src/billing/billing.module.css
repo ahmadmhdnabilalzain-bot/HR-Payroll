@@ -88,6 +88,11 @@
   min-inline-size: 0;
 }
 
+/* A figure stays on one line, "191.5 h" never breaks at the space. */
+.figure {
+  white-space: nowrap;
+}
+
 @media (min-width: 900px) {
   .tiles {
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));

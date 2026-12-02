@@ -68,8 +68,9 @@ export function Overview(p: { period: string }) {
       <div className={s.tiles}>
         <div className={s.tileCell} data-testid="tile">
           <StatTile icon={Clock} label={t("billing.tileHours")}
-            value={<Explainable explanation={rollupExplain("hours",
-              p.period, parts, ex)}>{hours(minutes)}</Explainable>} />
+            value={<span className={s.figure}><Explainable
+              explanation={rollupExplain("hours", p.period, parts, ex)}>
+              {hours(minutes)}</Explainable></span>} />
         </div>
         <div className={s.tileCell} data-testid="tile">
           <StatTile icon={Banknote} label={t("billing.tileValue")}
@@ -80,7 +81,7 @@ export function Overview(p: { period: string }) {
         <RowLink className={s.tileCell} data-testid="tile"
           onActivate={showWaiting}>
           <StatTile icon={AlarmClock} label={t("billing.tileWaiting")}
-            value={hours(waiting)} />
+            value={<span className={s.figure}>{hours(waiting)}</span>} />
         </RowLink>
         <div className={s.tileCell} data-testid="tile">
           <StatTile icon={FileText} label={t("billing.tileDrafts")}

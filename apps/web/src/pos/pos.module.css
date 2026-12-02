@@ -258,6 +258,11 @@
   font-size: var(--text-xl);
   font-weight: 600;
 }
+/* The overview tiles: the figure and its note each on their own line. */
+.tiles > li > .big,
+.tiles > li > .muted {
+  display: block;
+}
 .form {
   display: grid;
   gap: var(--space-3);

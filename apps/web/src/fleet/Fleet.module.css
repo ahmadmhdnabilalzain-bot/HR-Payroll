@@ -10,6 +10,7 @@
   min-inline-size: 0;
   max-inline-size: var(--container);
   margin-inline: auto;
+  padding-inline: var(--space-6);
   padding-block-end: var(--space-6);
 }
 
