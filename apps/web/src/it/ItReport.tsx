@@ -80,8 +80,10 @@ export function ItReport() {
           title={tr("swFleetIt.irpStatusH")} />
         <ul className={s.mine}>
           {byStatus(data, state).map((x) => (
-            <li key={x.view} className={s.mineRow}>
-              <span>{STATUS_TEXT[x.view]}</span><span>{x.n}</span></li>))}
+            <li key={x.view}>
+              <a className={s.mineRow} href={hrefOf("it", "requests")}>
+                <span>{STATUS_TEXT[x.view]}</span><span>{x.n}</span></a>
+            </li>))}
         </ul>
         {office && (
           <p className={s.muted}>{tr("swFleetIt.irpCommitted")}{" "}
