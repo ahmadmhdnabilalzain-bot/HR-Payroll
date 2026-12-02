@@ -128,8 +128,8 @@ function AddAgency() {
           onChange={setWho} />
         <Field id="ag-until" label={tx("reviewOn")} type="date"
           value={until} onChange={setUntil} />
-        <p className={s.muted}>{tx("addAgencyHint")}</p>
-        <div className={s.row}>
+        <p className={`${s.muted} ${s.wide}`}>{tx("addAgencyHint")}</p>
+        <div className={`${s.row} ${s.wide}`}>
           <button type="submit" disabled={!ok}
             className={`${b.btn} ${b.primary}`}>{tx("addAgency")}</button>
         </div>

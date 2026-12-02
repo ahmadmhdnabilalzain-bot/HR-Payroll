@@ -1,10 +1,10 @@
-import h from "../recruiting/recruiting.module.css";
 import { hrefOf } from "../demo/route";
 import type { CandView } from "../recruiting/log";
 import { reqByKey } from "../recruiting/reqs";
 import { closedOn, lastActivity } from "./calc";
 import { addMonths } from "./model";
 import { useHc } from "./use";
+import s from "./hirecost.module.css";
 
 /**
  * A candidate's retention line on the Data tab: the date under the
@@ -27,7 +27,7 @@ export function CandRetention(p: { c: CandView }) {
   }
   if (!o.staff) return null;
   return (
-    <p className={h.quiet} data-cand-retention="">{text}{" "}
+    <p className={s.quiet} data-cand-retention="">{text}{" "}
       <a href={hrefOf("hirecost", "retention")}>{say("candRetLink")}</a>
     </p>
   );
