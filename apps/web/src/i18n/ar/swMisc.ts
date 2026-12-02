@@ -37,6 +37,7 @@ export const swMisc: ArOf<typeof en> = {
   asksReturnWithComment: "إعادة مع تعليق",
   asksDecline: "رفض",
   asksDownload: "تنزيل",
+  asksDownloadDraft: "تنزيل مسودة",
   asksSendAgain: "إرسال مرة أخرى",
   asksSentAgainTo: "أُعيد الإرسال إلى {name}.",
   asksWithdraw: "سحب",

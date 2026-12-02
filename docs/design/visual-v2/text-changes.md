@@ -133,3 +133,13 @@ Default-page text: none (the form is not on the golden walk).
 | Request a hire, Send | missing start date line | Choose a start date before sending. | اختر تاريخ البدء قبل الإرسال. | AR NEEDS NATIVE REVIEW |
 | Request a hire, cost summary | waits for a start date | Choose a start date to see the cost | اختر تاريخ البدء لرؤية التكلفة | AR NEEDS NATIVE REVIEW |
 | Request a hire, confirmation | start row (reuses "Target start date") | Target start date | تاريخ البدء المستهدف | existing words |
+
+## Walkfix 18: an unissued letter says "Download draft" to everyone
+Only the label of the download button on a request record that holds an
+unissued letter changes; it is shown to HR and the General manager, as before.
+The file is still marked as a draft. Print keeps its label; the draft mark is
+on the printed file too. No default-page line moves (no golden line).
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Request record (asks), unissued letter, Download | label (new key) | Download draft | تنزيل مسودة | AR NEEDS NATIVE REVIEW |

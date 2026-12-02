@@ -149,9 +149,11 @@ export function AskRecord(p: { id: string; back?: { label: string;
           {tr("swMisc.asksIssueTo", { name: data.people.person(a.employeeId)
             ?.name.en ?? "" })}</button>
       )}
-      <DownloadPdf menu={false} label={tr("swMisc.asksDownload")}
-        doc={letterDoc}
-        onRun={printed} />
+      {/* Until HR issues it, the file is a draft for every viewer, the
+       * GM included, and the label says so. */}
+      <DownloadPdf menu={false} doc={letterDoc} onRun={printed}
+        label={tr(issued ? "swMisc.asksDownload"
+          : "swMisc.asksDownloadDraft")} />
       <PrintPdf doc={letterDoc} onRun={printed}
         className={`${b.btn} ${b.secondary}`} />
     </>

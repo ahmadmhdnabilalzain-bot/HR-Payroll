@@ -33,6 +33,7 @@ export const swMisc = {
   asksReturnWithComment: "Return with comment",
   asksDecline: "Decline",
   asksDownload: "Download",
+  asksDownloadDraft: "Download draft",
   asksSendAgain: "Send again",
   asksSentAgainTo: "Sent again to {name}.",
   asksWithdraw: "Withdraw",
