@@ -21,7 +21,9 @@ test("ops-attendance-today-board", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 }))
     .toHaveText("Attendance today");
   await expect(page.getByText("Late: Omar Farouk")).toBeVisible();
-  await expect(page.getByText("Absent: Nimal Perera")).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ has: page.getByRole(
+    "link", { name: "Nimal Perera", exact: true }) }))
+    .toContainText("Not recorded");
   await expect(page.getByText(/Overtime: Rafiq Hossain/)).toBeVisible();
 });
 
