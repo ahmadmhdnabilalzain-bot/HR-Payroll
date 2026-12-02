@@ -74,7 +74,8 @@ function toIssue(x: DemoIssue, n: number): Issue {
   return { id: `${x.code}:${x.subjectId ?? x.employeeId ?? n}`,
     code: x.code, kind: x.kind, severity: x.severity,
     employeeId: x.employeeId, subjectId: x.subjectId, fixKind: x.fixKind,
-    title: both(x.title), reason: both(x.plainReason.en, x.plainReason.ar),
+    title: x.titleKey === undefined ? both(x.title) : label(x.titleKey),
+    reason: both(x.plainReason.en, x.plainReason.ar),
     suggestedFix: both(x.suggestedFix.en, x.suggestedFix.ar) };
 }
 

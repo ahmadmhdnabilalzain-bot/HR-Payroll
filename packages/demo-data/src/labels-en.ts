@@ -69,6 +69,16 @@ export const DEMO_LABELS_EN = {
   "pension.title": "Not computed",
   "nationality.label": "Headcount by nationality only. Not confirmed " +
     "yet.",
+  "issue.sickProbation": "Sick day in probation",
+  "issue.sickProbationUnpaid": "Sick day in probation is unpaid",
+  "issue.overtimeDaily": "Overtime above the daily limit",
+  "issue.loanCapped": "Loan deduction capped",
+  "issue.bankCode": "Bank code not listed",
+  "issue.bankTypo": "Bank account number has a typo",
+  "issue.bankMissing": "Bank details missing",
+  "issue.settlementNotice": "Final settlement needs notice pay",
+  "issue.pensionConfirm": "Pension: confirm the fund",
+  "issue.payrollCheck": "Payroll check",
 } as const;
 
 export type DemoLabelKey = keyof typeof DEMO_LABELS_EN;

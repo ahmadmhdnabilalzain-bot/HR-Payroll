@@ -75,4 +75,14 @@ export const DEMO_LABELS_AR: Record<DemoLabelKey, string> = {
   "pension.title": "لم يُحتسب",
   "nationality.label": "عدد الموظفين حسب الجنسية فقط. قواعد البنوك " +
     "لم تُؤكد بعد.",
+  "issue.sickProbation": "يوم مرض أثناء فترة التجربة",
+  "issue.sickProbationUnpaid": "يوم مرض أثناء التجربة بدون راتب",
+  "issue.overtimeDaily": "وقت إضافي يتجاوز الحد اليومي",
+  "issue.loanCapped": "خصم القرض مقيّد بالحد الأقصى",
+  "issue.bankCode": "رمز البنك غير مدرج",
+  "issue.bankTypo": "رقم الحساب البنكي به خطأ إملائي",
+  "issue.bankMissing": "بيانات البنك ناقصة",
+  "issue.settlementNotice": "التسوية النهائية تحتاج إلى بدل الإشعار",
+  "issue.pensionConfirm": "المعاش: أكِّد الصندوق",
+  "issue.payrollCheck": "فحص الرواتب",
 };

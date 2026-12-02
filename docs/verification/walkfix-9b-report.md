@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (5 of 7)
+STATUS: IN PROGRESS (7 of 7; step 6 partly done, step 7 red)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -67,6 +67,88 @@ people/papers/words.ts (English). See "Left".
 
 English output is unchanged (the English keys carry the same sentences).
 
+## Step 6: K2 demo content (partly done)
+
+Done, through the existing mechanism (labels-en.ts / labels-ar.ts, label()
+in the app adapter):
+
+| File | Change |
+|---|---|
+| packages/demo-data/src/roster-data.ts:52,57,80 | fullNameAr: James Whitfield "جيمس ويتفيلد", Jose Reyes "خوسيه رييس", Vikram Rao "فيكرام راو" (transliterations, NEEDS NATIVE REVIEW) |
+| packages/demo-data/src/issues.ts | DemoIssue.titleKey (optional); Make carries titleKey; 10 static titles keyed: sick day in probation (and unpaid), overtime above the daily limit, loan deduction capped, payroll check, bank code not listed, bank account typo, bank details missing, final settlement, pension |
+| apps/web/src/demo/data/adapter.ts (toIssue) | title = label(titleKey) when keyed, else both(title) |
+| packages/demo-data/src/labels-en.ts, labels-ar.ts | issue.* keys (10), with Arabic |
+
+Not done (K2 still English on Home, Checks or sign-in): meeting names;
+request and ticket titles and ticket threads; change-field names
+(CHANGE_FIELDS in wpe-requests.ts); the visa task (dynamic text in
+wp10.ts); notice-001 title and text (HomeNotice has no bilingual shape;
+notice text is built with dates); shift label "Head office" (ShiftTemplate
+label, read as a string in clock/ClockCard.tsx); HR reason codes in
+demo/data/pay.ts; document issue titles (built from the document kind);
+the salary-file check title (SalaryFile()); and the issue reasons,
+persona job lines, plan notes and other seeded sentences the detector finds
+(see Step 7).
+
+## Step 7: the Latin-word detector (red by design)
+
+tests/unit/arabic-shell.test.tsx gains a describe block "no English words on
+an Arabic page": Home for the employee, manager, HR, finance (employee with
+finance_officer grant) and GM seats, Checks before pay (#/pay-run/gate) and
+the sign-in page. Each draws in Arabic and must show no run of three or more
+Latin letters in its visible text (text nodes joined with a space at each
+element, so side-by-side boxes do not glue). Permitted tokens, each named in
+the test with its reason: AED (currency code), IBAN (bank account standard),
+WPS (Wage Protection System), MubinFlow (product name), e-mail addresses,
+record codes letters-dash-digits (PR-0001, MT-0001). No other token was added.
+
+The detector fails today. Latin words still on the Arabic pages (242 distinct,
+seed content, from the run at this commit):
+
+Persons' names without Arabic forms (not in the brief's three): Priya Nair,
+Juma Zaabi, Arjun Menon, Rafiq Hossain, Jose Reyes, Nimal Perera, Emily Carter,
+Maria Santos, Kavya Iyer, Grace Wanjiru, Omar Farouk, Lina Khoury, Youssef
+Adel, Hamdan Dhaheri, Khalid Nuaimi, Sara Haddad, Hessa Mheiri, James
+Whitfield, Fatima Ketbi, Ayesha Siddiqui, Shamma Zaabi, and others. The
+controller decides whether these get Arabic forms: no token exists for names.
+
+Seeded English sentences and labels (not in the list of step 6): issue
+reasons, ticket threads, leave and request text, notice bodies, pension and
+gratuity notes, the "Department cost" lines, pay-run and review wording.
+
+The 242 words, sorted:
+AML Abu Adel Air Annual Archive Arjun Ayesha Bank Branch Carter Changes
+Compliance Corporate Crew Dec Department Dhabi Dhaheri Documents Done Due
+Emergency Emily Emirates Every Executive Experience Farouk Fatima Finish
+General Grace Haddad Hamdan Head Held Hessa Hossain Human Information Iyer
+James Joined Jose Juma Kavya Ketbi Khalid Khoury Labour Left Lina Loan Log
+Manager Managers Maria Medical Menon Mheiri Mobile Nair Nationals Net New
+Nimal Nov November Nuaimi Oct October Officer Omar One Open Operations
+Overtime Passport Payday Payments Pension People Perera Priya Rafiq Recent
+Relationship Residence Review Reyes Santos Sara Send September Shamma
+Siddiqui Sign Taxi The Trade UAE Vehicle Waiting Wanjiru Was Weekly What
+Whitfield Youssef Zaabi above account add after ago analyst and annual
+application arrival assessment bank banking belong biometrics budget card
+certificate change clerk client code confirmed contact cost cut daily date
+day days decision deduction details digit division does due equipment
+expiring federal file for fund has held here hiring home hour hours include
+insurance issued last leave licence limit line list manager may minute
+minutes mistyped month nationals not note number off office officer once
+one open out overtime ownership paid papers parking pay payment payslip
+pension people planned probably problem rather recognition registration
+renewal request residence resources return review routing run salary self
+sent set sick signed soon stand still team technology than thanked thanks
+the their this ticket unpaid usable visa visits wall whole without worked
+working would yet you your
+
+Note: the brief's permitted list does not cover these. "UAE" appears in
+seeded sentences and is not on the list; it needs a decision too.
+
+Tests: the existing seven-plus-ten screen tests in this file are unchanged
+and pass (17 of 24 tests). The seven new detector tests fail, as designed.
+tests/unit/payroll-extras.test.ts (part 1) is still weaker than the original
+(see the earlier report); not changed here.
+
 ## Checks (step 1)
 
 | Check | Exit |
@@ -118,3 +200,15 @@ English output is unchanged (the English keys carry the same sentences).
 
 Note on tests: tests/unit/payroll-extras.test.ts (from part 1) still asserts
 the parameter, not the rendered sentence. Not changed here; see "Left".
+
+## Checks (step 6 and 7)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| packages/demo-data vitest: issues, roster, labels tests (8 files, 91 tests) | 0 |
+| packages/demo-data vitest: 22 files touching issuesOf / roster / fullNameAr | 0 (294 tests) |
+| apps/web vitest: home-board, home-inbox, arabic-audit, arabic-parity, arabic-surfaces, i18n, hrflags, figures, payroll-extras, tenant-words-follow (10 files, 104 tests) | 0 |
+| apps/web vitest: tests/unit/arabic-shell.test.tsx | 1 (7 new detector tests fail; 17 existing pass) |

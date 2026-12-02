@@ -9,6 +9,7 @@ import {
   type DisplayDate,
 } from "./display";
 import { FIX, GENERIC, type Bilingual, type FixKind } from "./issue-fixes";
+import type { DemoLabelKey } from "./labels-en";
 import type { DemoCompany, DemoPayslip } from "./types";
 import { payrollBank, PayrollBank, SalaryFile, salaryFile } from "./workforce";
 
@@ -39,6 +40,8 @@ export interface DemoIssue {
   count: number;
   /** Short, sentence case. */
   title: string;
+  /** The label key of the title, when the title is a fixed demo label. */
+  titleKey?: DemoLabelKey;
   /** A human sentence; no codes, raw dates or citations. */
   plainReason: Bilingual;
   suggestedFix: Bilingual;
@@ -53,7 +56,8 @@ export interface DemoIssue {
 }
 
 type Make = Pick<DemoIssue, "code" | "source" | "employeeId" |
-  "subjectId" | "title"> & { en: string; kind?: IssueKind;
+  "subjectId" | "title"> & { titleKey?: DemoLabelKey; en: string;
+  kind?: IssueKind;
   severity?: IssueSeverity; count?: number; date?: DisplayDate | null;
   sif?: SifPlace | null; raisedAs?: string | null; ar?: string;
   sourceStatus?: DemoIssue["sourceStatus"] };
@@ -63,7 +67,9 @@ function issue(x: Make): DemoIssue {
   return { code: x.code, kind: x.kind ?? "issue",
     severity: x.severity ?? "warning", source: x.source,
     employeeId: x.employeeId, subjectId: x.subjectId, count: x.count ?? 1,
-    title: x.title, plainReason: { en: x.en, ar: x.ar ?? x.en },
+    title: x.title,
+    ...(x.titleKey === undefined ? {} : { titleKey: x.titleKey }),
+    plainReason: { en: x.en, ar: x.ar ?? x.en },
     suggestedFix: f.fix, fixKind: f.kind, date: x.date ?? null,
     sif: x.sif ?? null, raisedAs: x.raisedAs ?? null,
     sourceStatus: x.sourceStatus ?? null };
@@ -83,7 +89,7 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   if (f.code === "SICK_LEAVE_IN_PROBATION") {
     return [issue({ code: f.code, kind: "note", severity: "info",
       source: "engine", employeeId: s.employeeId, subjectId: s.id,
-      title: "Sick day in probation",
+      title: "Sick day in probation", titleKey: "issue.sickProbation",
       raisedAs: f.message, en: `${possessive(nameOf(c, s.employeeId))} ` +
         "sick leave fell in the probation period. The unpaid days are " +
         "listed as their own item." })];
@@ -91,6 +97,7 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   if (f.code !== "OVERTIME_DAILY_CAP_EXCEEDED") {
     return [issue({ code: f.code, source: "engine",
       employeeId: s.employeeId, subjectId: s.id, title: "Payroll check",
+        titleKey: "issue.payrollCheck",
       raisedAs: f.message, en: `${possessive(nameOf(c, s.employeeId))} ` +
         "payslip needs a look before sign-off." })];
   }
@@ -99,6 +106,7 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   const max = Number(f.detail["maxMinutes"]);
   return [issue({ code: f.code, source: "engine", employeeId: s.employeeId,
     subjectId: s.id, title: "Overtime above the daily limit",
+      titleKey: "issue.overtimeDaily",
     raisedAs: f.message, date: dateOf(day),
     en: `${nameOf(c, s.employeeId)} worked ${duration(mins)} of ` +
       `overtime on ${dateOf(day).display}, above the ` +
@@ -119,7 +127,8 @@ function deferred(c: DemoCompany): DemoIssue[] {
   return c.payRun.payslips.flatMap((s) => s.payslip.deferred.map((d) =>
     issue({ code: "DEDUCTION_DEFERRED", source: "engine",
       employeeId: s.employeeId, subjectId: d.ref,
-      title: "Loan deduction capped", sourceStatus: "secondary",
+      title: "Loan deduction capped",
+        titleKey: "issue.loanCapped", sourceStatus: "secondary",
       raisedAs: s.payslip.flags.find((f) => f.code ===
         "DEDUCTION_DEFERRED")?.message ?? null,
       en: `${possessive(nameOf(c, s.employeeId))} loan instalment is ` +
@@ -140,6 +149,7 @@ function probationSick(c: DemoCompany): DemoIssue[] {
     return [issue({ code: "SICK_UNPAID_PROBATION", severity: "info",
       source: "engine", employeeId: s.employeeId, subjectId: s.id,
       title: "Sick day in probation is unpaid",
+        titleKey: "issue.sickProbationUnpaid",
       date: days.length === 1 ? dateOf(days[0]!.date) : null,
       raisedAs: `${line.label}: ${n} unpaid in probation`,
       en: `${nameOf(c, s.employeeId)} was off sick ${when} while on ` +
@@ -168,12 +178,13 @@ function sifFindings(c: DemoCompany): DemoIssue[] {
     if (f.code === "ROUTING_UNKNOWN") {
       return issue({ ...at, code: f.code, kind: "note",
         severity: "info", title: "Bank code not listed",
+          titleKey: "issue.bankCode",
         en: `${PayrollBank()}'s routing code is not in the code list, so ` +
           "this line is a note, not a problem." });
     }
     if (f.code === "IBAN_CHECKSUM" && employeeId !== null) {
       return issue({ ...at, code: f.code,
-        title: "Bank account number has a typo",
+        title: "Bank account number has a typo", titleKey: "issue.bankTypo",
         en: `${possessive(nameOf(c, employeeId))} IBAN does not add up: ` +
           `one digit is probably mistyped, so ${payrollBank()} would return ` +
           "this payment." });
@@ -187,7 +198,7 @@ function held(c: DemoCompany): DemoIssue[] {
   return c.payRun.payslips.flatMap((s) => s.sif.included ? []
     : [issue({ code: "SIF_HELD_NO_IBAN", severity: "error",
       source: "sif-batch", employeeId: s.employeeId, subjectId: s.id,
-      title: "Bank details missing",
+      title: "Bank details missing", titleKey: "issue.bankMissing",
       en: `${nameOf(c, s.employeeId)} has no bank account number on ` +
         `file, so the October pay of ${formatAed(s.payslip.net)} is ` +
         `held out of the ${salaryFile()}.` })]);
@@ -216,6 +227,7 @@ function settlements(c: DemoCompany): DemoIssue[] {
   return c.payRun.settlements.map((s) => issue({
     code: "SETTLEMENT_PARTIAL", source: "engine", employeeId: s.employeeId,
     subjectId: null, title: "Final settlement needs notice pay",
+      titleKey: "issue.settlementNotice",
     raisedAs: s.result.notComputed.join(", "),
     en: `${possessive(nameOf(c, s.employeeId))} gratuity and unused ` +
       "leave pay are worked out. Notice pay and any deductions still " +
@@ -227,6 +239,7 @@ function pension(c: DemoCompany): DemoIssue[] {
   return [issue({ code: "PENSION_NOT_COMPUTED", kind: "needs-confirmation",
     severity: "info", source: "demo-scope", employeeId: null,
     subjectId: c.payRun.id, count: n, title: "Pension: confirm the fund",
+      titleKey: "issue.pensionConfirm",
     en: `Pension for the ${plural(n, "UAE national", "UAE nationals")} ` +
       "is set up once the fund is confirmed. Nationals working in Abu " +
       "Dhabi may belong to the Abu Dhabi pension fund rather than the " +
