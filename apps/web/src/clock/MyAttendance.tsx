@@ -3,10 +3,10 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { hrefOf } from "../demo/route";
 import { fill, X } from "../home/extra/words";
-import { Status } from "../people/team/common";
 import { dayText } from "../people/words";
 import { useTimeData } from "../time/shared";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile, StatusChip } from "../ui/kit";
 import { ApprovalForm, Loading, PageHead, Sheet } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { meOf, todayOf } from "./model";
@@ -66,62 +66,68 @@ function Month() {
           `${month}-01T00:00:00Z`).toLocaleString("en-GB",
           { month: "long", year: "numeric", timeZone: "UTC" }) })}
       />
-      <div className={s.sums}>
-        <div className={s.sum}><span
-          className={s.muted}>{tr("swMisc.clockWorked")}</span>
-          <strong>{hm(worked)}</strong></div>
-        <div className={s.sum}><span
-          className={s.muted}>{tr("swMisc.clockScheduledSoFar")}
-        </span><strong>{hm(sched)}</strong></div>
-        <div className={s.sum}><span
-          className={s.muted}>{tr("swMisc.clockOvertimeAccrued")}
-        </span><strong>{hm(ot)}</strong>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => setExplain(true)}>
-          {tr("swMisc.clockHowWorkedOut")}</button>
+      <div className={s.stack}>
+        <div className={s.sums}>
+          <StatTile flat label={tr("swMisc.clockWorked")}
+            value={hm(worked)} />
+          <StatTile flat label={tr("swMisc.clockScheduledSoFar")}
+            value={hm(sched)} />
+          <StatTile flat label={tr("swMisc.clockOvertimeAccrued")}
+            value={hm(ot)} />
+        </div>
+        <div className={s.row}>
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => setExplain(true)}>
+            {tr("swMisc.clockHowWorkedOut")}</button>
         </div>
       </div>
       <StreakBlock days={days} today={todayOf(data)} me={me} />
-      <ul className={s.legend} aria-label={tr("swMisc.clockKey")}>
-        {(["present", "late", "leave", "holiday", "rest", "absent"] as
-          const).map((k) => <li key={k}>{MARK[k][0]} {MARK[k][1]}</li>)}
-      </ul>
-      <ol className={s.cal} aria-label={tr("swMisc.clockDaysOfMonth")}>
-        {LETTER.map((l) => <li key={l} className={s.calHead}>{l}</li>)}
-        {Array.from({ length: pad }, (_, i) => (
-          <li key={`p${String(i)}`} className={s.empty} />))}
-        {days.map((x) => (
-          <li key={x.date}>
-            <button type="button" className={s.cell} data-kind={x.mark}
-              aria-haspopup="dialog"
-              data-today={x.date === todayOf(data)}
-              aria-label={`${dayText(x.date, "en")}: ${MARK[x.mark][1]}${
-                x.lateMinutes > 0 ? `, ${String(x.lateMinutes)} minutes late`
-                  : ""}`}
-              onClick={() => setOpen(x)}>
-              <span className={s.cellNum}>{Number(x.date.slice(8))}</span>
-              <span>{MARK[x.mark][0]} {MARK[x.mark][1]}</span>
-            </button>
-          </li>))}
-      </ol>
-      <section aria-labelledby="fixes-h" className={s.stack}>
-        <h2 id="fixes-h"
-          className={s.title}>{tr("swMisc.clockCorrections")}</h2>
-        {fixes.length === 0 ? <p
-          className={s.muted}>{tr("swMisc.clockNoneYet")}</p> : (
-          <ul className={s.events}>
-            {fixes.map((f) => (
-              <li key={f.id}><span>{dayText(f.date, "en")}: {f.reason}
-              </span><Status tone={state.decided[f.approvalId] === undefined
-                ? "warn" : state.decided[f.approvalId] === "approve"
-                  ? "ok" : "plain"}>
-                {state_(f.approvalId) === "Waiting"
-                  ? `Waiting for ${nameOf(f.checkerId)}`
-                  : state_(f.approvalId)}</Status></li>))}
-          </ul>)}
-        <a className={`${b.btn} ${b.quiet}`} href={hrefOf("me", "clock")}>
-          {tr("swMisc.clockBackToClock")}</a>
-      </section>
+      <Card pad="md" className={s.stack}>
+        <ul className={s.legend} aria-label={tr("swMisc.clockKey")}>
+          {(["present", "late", "leave", "holiday", "rest", "absent"] as
+            const).map((k) => <li key={k}>{MARK[k][0]} {MARK[k][1]}</li>)}
+        </ul>
+        <ol className={s.cal} aria-label={tr("swMisc.clockDaysOfMonth")}>
+          {LETTER.map((l) => <li key={l} className={s.calHead}>{l}</li>)}
+          {Array.from({ length: pad }, (_, i) => (
+            <li key={`p${String(i)}`} className={s.empty} />))}
+          {days.map((x) => (
+            <li key={x.date}>
+              <button type="button" className={s.cell} data-kind={x.mark}
+                aria-haspopup="dialog"
+                data-today={x.date === todayOf(data)}
+                aria-label={`${dayText(x.date, "en")}: ${MARK[x.mark][1]}${
+                  x.lateMinutes > 0 ? `, ${String(x.lateMinutes)} minutes late`
+                    : ""}`}
+                onClick={() => setOpen(x)}>
+                <span className={s.cellNum}>{Number(x.date.slice(8))}</span>
+                <span>{MARK[x.mark][0]} {MARK[x.mark][1]}</span>
+              </button>
+            </li>))}
+        </ol>
+      </Card>
+      <Card as="section" labelledBy="fixes-h" pad="md">
+        <div className={s.stack}>
+          <SectionHeader level={2} id="fixes-h"
+            title={tr("swMisc.clockCorrections")} />
+          {fixes.length === 0 ? <p
+            className={s.muted}>{tr("swMisc.clockNoneYet")}</p> : (
+            <ul className={s.events}>
+              {fixes.map((f) => (
+                <li key={f.id}><span>{dayText(f.date, "en")}: {f.reason}
+                </span><StatusChip tone={state.decided[f.approvalId] ===
+                  undefined ? "attention" : state.decided[f.approvalId] ===
+                  "approve" ? "positive" : "neutral"}>
+                  {state_(f.approvalId) === "Waiting"
+                    ? `Waiting for ${nameOf(f.checkerId)}`
+                    : state_(f.approvalId)}</StatusChip></li>))}
+            </ul>)}
+          <div className={s.row}>
+            <a className={`${b.btn} ${b.quiet}`} href={hrefOf("me", "clock")}>
+              {tr("swMisc.clockBackToClock")}</a>
+          </div>
+        </div>
+      </Card>
       <Sheet open={open !== null} title={open === null ? "" :
         dayText(open.date, "en")} onClose={() => setOpen(null)}>
         {open !== null && (
@@ -155,7 +161,7 @@ function Month() {
           {overtimeDays.map((x) => {
             const sheet = sheetFor(data, me, x);
             return (
-              <div key={x.date} className={s.note}>
+              <Card key={x.date} variant="flat" pad="sm">
                 <strong>{dayText(x.date, "en")}: {hm(x.overtimeMinutes)}
                 </strong>
                 <ul className={s.events}>
@@ -166,7 +172,7 @@ function Month() {
                       <li key={l.id}><span>{l.label}: {l.formula}</span>
                         <span>{l.result}</span></li>))}
                 </ul>
-              </div>);
+              </Card>);
           })}
         </div>
       </Sheet>

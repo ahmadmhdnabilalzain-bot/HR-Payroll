@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { dayView, meOf, todayOf } from "./model";
 import { useClockActions } from "./useClock";
@@ -73,63 +74,65 @@ export function ClockCard() {
   const sh = v.shift;
   if (!checksInInApp(data, c.me)) {
     return (
-      <section className={s.card} aria-labelledby="clock-title"
-        data-testid="office-attendance">
-        <h2 id="clock-title"
-          className={s.title}>{t("swMisc.clockYourAttendance")}</h2>
-        <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
-        <p className={s.muted}>{t("swMisc.clockOfficeNote")}</p>
-      </section>
+      <Card as="section" labelledBy="clock-title" pad="md" informational>
+        <div className={s.stack} data-testid="office-attendance">
+          <SectionHeader level={2} id="clock-title"
+            title={t("swMisc.clockYourAttendance")} />
+          <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
+          <p className={s.muted}>{t("swMisc.clockOfficeNote")}</p>
+        </div>
+      </Card>
     );
   }
   return (
-    <section className={s.card} aria-labelledby="clock-title">
-      <div className={s.head}>
-        <h2 id="clock-title"
-          className={s.title}>{t("swMisc.clockLogAttendance")}</h2>
-        {waiting > 0 && <span className={s.badge}>
-          {t("swMisc.clockWaitingCount", { count: waiting })}</span>}
+    <Card as="section" labelledBy="clock-title" pad="md">
+      <div className={s.stack}>
+        <SectionHeader level={2} id="clock-title"
+          title={t("swMisc.clockLogAttendance")} action={waiting > 0 ? (
+            <StatusChip tone="attention">
+              {t("swMisc.clockWaitingCount", { count: waiting })}
+            </StatusChip>) : undefined} />
+        {v.phase === "not-in"
+          ? <Empty compact title={t(STATUS[v.phase]!)} />
+          : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
+        <p className={s.muted}>
+          {sh === null || !sh.working ? t("swMisc.clockNoShift")
+            : `Your shift today: ${sh.label}, ${sh.hours}.`}
+          {v.inMinute !== null && ` In at ${hhmmOf(v.inMinute)}.`}
+          {v.phase !== "not-in" && ` Worked so far: ${hm(workedMinutes(
+            v.events.map((e) => ({ kind: e.kind, minute: e.minute })),
+            now))}.`}
+          {v.flags.lateMinutes > 0 && ` Late: ${v.flags.lateMinutes} min.`}
+          {v.flags.earlyMinutes > 0 &&
+            ` Early out: ${v.flags.earlyMinutes} min.`}
+        </p>
+        <div className={s.row}>
+          {c.kinds.map((k, i) => (
+            <button key={k} type="button" className={`${b.btn} ${
+              i === 0 ? b.primary : b.secondary} ${s.tall}`}
+            onClick={() => c.begin(k)}>{t(ACTION_WORD[k])}</button>))}
+          {c.undo !== null && (
+            <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
+              onClick={c.takeBack}>
+              {t("swMisc.clockUndo", { seconds: c.undo.seconds })}</button>)}
+        </div>
+        {v.overtime !== null && (
+          <p className={s.note}>{t("swMisc.clockOvertimeNote",
+            { minutes: v.overtime.entry.minutes })}</p>)}
+        {v.events.length > 0 && (
+          <ul className={s.events} aria-label={t("swMisc.clockTodayEvents")}>
+            {v.events.map((e) => (
+              <li key={e.id}><span>{t(KIND[e.kind])} {hhmmOf(e.minute)}
+                {e.placeName !== null ? `, at ${e.placeName}` : ""}
+                {e.away ? t("swMisc.clockAway") : ""}
+                {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
+              {e.queued && <StatusChip tone="attention" quiet>
+                {t("swMisc.clockWaitingToSend")}</StatusChip>}
+              </li>))}
+          </ul>)}
+        <DemoControls />
+        {c.sheets}
       </div>
-      {v.phase === "not-in"
-        ? <Empty compact title={t(STATUS[v.phase]!)} />
-        : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
-      <p className={s.muted}>
-        {sh === null || !sh.working ? t("swMisc.clockNoShift")
-          : `Your shift today: ${sh.label}, ${sh.hours}.`}
-        {v.inMinute !== null && ` In at ${hhmmOf(v.inMinute)}.`}
-        {v.phase !== "not-in" && ` Worked so far: ${hm(workedMinutes(
-          v.events.map((e) => ({ kind: e.kind, minute: e.minute })),
-          now))}.`}
-        {v.flags.lateMinutes > 0 && ` Late: ${v.flags.lateMinutes} min.`}
-        {v.flags.earlyMinutes > 0 &&
-          ` Early out: ${v.flags.earlyMinutes} min.`}
-      </p>
-      <div className={s.row}>
-        {c.kinds.map((k, i) => (
-          <button key={k} type="button" className={`${b.btn} ${
-            i === 0 ? b.primary : b.secondary} ${s.tall}`}
-          onClick={() => c.begin(k)}>{t(ACTION_WORD[k])}</button>))}
-        {c.undo !== null && (
-          <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-            onClick={c.takeBack}>
-            {t("swMisc.clockUndo", { seconds: c.undo.seconds })}</button>)}
-      </div>
-      {v.overtime !== null && (
-        <p className={s.note}>{t("swMisc.clockOvertimeNote",
-          { minutes: v.overtime.entry.minutes })}</p>)}
-      {v.events.length > 0 && (
-        <ul className={s.events} aria-label={t("swMisc.clockTodayEvents")}>
-          {v.events.map((e) => (
-            <li key={e.id}><span>{t(KIND[e.kind])} {hhmmOf(e.minute)}
-              {e.placeName !== null ? `, at ${e.placeName}` : ""}
-              {e.away ? t("swMisc.clockAway") : ""}
-              {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
-            {e.queued && <span className={s.badge}>
-              {t("swMisc.clockWaitingToSend")}</span>}
-            </li>))}
-        </ul>)}
-      <DemoControls />
-      {c.sheets}
-    </section>
+    </Card>
   );
 }
