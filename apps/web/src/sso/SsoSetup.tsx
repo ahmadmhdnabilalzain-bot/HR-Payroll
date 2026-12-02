@@ -5,8 +5,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { seatOf } from "../nav/seats";
 import { Outside } from "../shell/Outside";
+import { Card, SectionHeader } from "../ui/kit";
+import { Button } from "../ui/Button";
 import { useToast } from "../ui/Toast";
-import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { newSsoNonce, parseDomains } from "./flow";
 import { ssoPageOpen } from "./gate";
@@ -46,81 +47,94 @@ function SsoPage() {
   return (
     <div className={s.page}>
       <PageHead title={t("sso.setupTitle")} lede={t("sso.setupLede")} />
-      <section className={s.block} aria-label={t("sso.switchOn")}>
-        <h2 className={s.blockTitle}>{t("sso.onTitle")}</h2>
-        <label className={s.check}>
-          <input type="checkbox" checked={set.on} disabled={!canEdit}
-            onChange={(e) => change({ on: e.target.checked },
-              e.target.checked ? "sso.toastOn" : "sso.toastOff")} />
-          <span>{t("sso.switchOn")}</span>
-        </label>
-        <p className={s.muted}>{set.on ? t("sso.switchOnHelp")
-          : t("sso.switchOffHelp")}</p>
-      </section>
-      <section className={s.block} aria-label={t("sso.idpSection")}>
-        <h2 className={s.blockTitle}>{t("sso.idpSection")}</h2>
-        <form className={s.form} onSubmit={(e) => {
-          e.preventDefault();
-          change({ issuer: issuer.trim(), claim,
-            domains: parseDomains(domains) }, "sso.saved");
-        }}>
-          <label className={s.field}>{t("sso.issuer")}
-            <input value={issuer} dir="ltr" disabled={!canEdit}
-              onChange={(e) => setIssuer(e.target.value)} /></label>
-          <p className={s.muted}>{t("sso.clientRefHelp", {
-            ref: set.clientRef })}</p>
-          <label className={s.field}>{t("sso.claim")}
-            <select value={claim} disabled={!canEdit} onChange={(e) =>
-              setClaim(e.target.value === "upn" ? "upn" : "email")}>
-              <option value="email">{t("sso.claimEmail")}</option>
-              <option value="upn">{t("sso.claimUpn")}</option>
-            </select></label>
-          <p className={s.muted}>{t("sso.claimHelp")}</p>
-          <label className={s.field}>{t("sso.domains")}
-            <input value={domains} dir="ltr" disabled={!canEdit}
-              onChange={(e) => setDomains(e.target.value)} /></label>
-          <p className={s.muted}>{t("sso.domainsHelp")}</p>
-          <div className={s.row}>
-            <button type="submit" disabled={!canEdit}
-              className={`${b.btn} ${b.secondary} ${s.tap}`}>
-              {t("sso.save")}</button>
-          </div>
-        </form>
-      </section>
-      <section className={s.block} aria-label={t("sso.requireSection")}>
-        <h2 className={s.blockTitle}>{t("sso.requireSection")}</h2>
-        <label className={s.field}>{t("sso.breakGlass")}
-          <select value={set.breakGlassId ?? ""} disabled={!canEdit}
-            onChange={(e) => change({ breakGlassId: e.target.value === ""
-              ? null : e.target.value })}>
-            <option value="">{t("sso.breakGlassNone")}</option>
-            <option value={hrId}>{hrName}</option>
-          </select></label>
-        <p className={s.muted}>{t("sso.breakGlassHelp")}</p>
-        <label className={s.check}>
-          <input type="checkbox" checked={set.require}
-            disabled={!canEdit || set.breakGlassId === null}
-            onChange={(e) => change({ require: e.target.checked })} />
-          <span>{t("sso.requireOn")}</span>
-        </label>
-        <p className={s.muted}>{t("sso.requireHelp")}</p>
-      </section>
-      <section className={s.block} aria-label={t("sso.testSection")}>
-        <h2 className={s.blockTitle}>{t("sso.testSection")}</h2>
-        {!set.on && <p className={s.muted}>{t("sso.testNeedsOn")}</p>}
-        <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
-            disabled={!canEdit || !set.on}
-            onClick={() => dispatch({ type: "sso-start", origin: "setup",
-              nonce: newSsoNonce() })}>
-            {t("sso.test")}</button>
+      <Card as="section" container pad="md"
+        ariaLabel={t("sso.switchOn")}>
+        <div className={s.body}>
+          <SectionHeader level={2} title={t("sso.onTitle")} />
+          <label className={s.check}>
+            <input type="checkbox" checked={set.on} disabled={!canEdit}
+              onChange={(e) => change({ on: e.target.checked },
+                e.target.checked ? "sso.toastOn" : "sso.toastOff")} />
+            <span>{t("sso.switchOn")}</span>
+          </label>
+          <p className={s.muted}>{set.on ? t("sso.switchOnHelp")
+            : t("sso.switchOffHelp")}</p>
         </div>
-        <DemoIdp origin="setup" />
-      </section>
-      <section className={s.block} aria-label={t("sso.log")}>
-        <h2 className={s.blockTitle}>{t("sso.log")}</h2>
-        <SsoLog />
-      </section>
+      </Card>
+      <Card as="section" container pad="md"
+        ariaLabel={t("sso.idpSection")}>
+        <div className={s.body}>
+          <SectionHeader level={2} title={t("sso.idpSection")} />
+          <form className={s.form} onSubmit={(e) => {
+            e.preventDefault();
+            change({ issuer: issuer.trim(), claim,
+              domains: parseDomains(domains) }, "sso.saved");
+          }}>
+            <label className={s.field}>{t("sso.issuer")}
+              <input value={issuer} dir="ltr" disabled={!canEdit}
+                onChange={(e) => setIssuer(e.target.value)} /></label>
+            <p className={s.muted}>{t("sso.clientRefHelp", {
+              ref: set.clientRef })}</p>
+            <label className={s.field}>{t("sso.claim")}
+              <select value={claim} disabled={!canEdit} onChange={(e) =>
+                setClaim(e.target.value === "upn" ? "upn" : "email")}>
+                <option value="email">{t("sso.claimEmail")}</option>
+                <option value="upn">{t("sso.claimUpn")}</option>
+              </select></label>
+            <p className={s.muted}>{t("sso.claimHelp")}</p>
+            <label className={s.field}>{t("sso.domains")}
+              <input value={domains} dir="ltr" disabled={!canEdit}
+                onChange={(e) => setDomains(e.target.value)} /></label>
+            <p className={s.muted}>{t("sso.domainsHelp")}</p>
+            <div className={s.row}>
+              <Button type="submit" variant="secondary"
+                disabled={!canEdit}>{t("sso.save")}</Button>
+            </div>
+          </form>
+        </div>
+      </Card>
+      <Card as="section" container pad="md"
+        ariaLabel={t("sso.requireSection")}>
+        <div className={s.body}>
+          <SectionHeader level={2} title={t("sso.requireSection")} />
+          <label className={s.field}>{t("sso.breakGlass")}
+            <select value={set.breakGlassId ?? ""} disabled={!canEdit}
+              onChange={(e) => change({ breakGlassId: e.target.value === ""
+                ? null : e.target.value })}>
+              <option value="">{t("sso.breakGlassNone")}</option>
+              <option value={hrId}>{hrName}</option>
+            </select></label>
+          <p className={s.muted}>{t("sso.breakGlassHelp")}</p>
+          <label className={s.check}>
+            <input type="checkbox" checked={set.require}
+              disabled={!canEdit || set.breakGlassId === null}
+              onChange={(e) => change({ require: e.target.checked })} />
+            <span>{t("sso.requireOn")}</span>
+          </label>
+          <p className={s.muted}>{t("sso.requireHelp")}</p>
+        </div>
+      </Card>
+      <Card as="section" container pad="md"
+        ariaLabel={t("sso.testSection")}>
+        <div className={s.body}>
+          <SectionHeader level={2} title={t("sso.testSection")} />
+          {!set.on && <p className={s.muted}>{t("sso.testNeedsOn")}</p>}
+          <div className={s.row}>
+            <Button variant="primary" disabled={!canEdit || !set.on}
+              onClick={() => dispatch({ type: "sso-start", origin: "setup",
+                nonce: newSsoNonce() })}>
+              {t("sso.test")}</Button>
+          </div>
+          <DemoIdp origin="setup" />
+        </div>
+      </Card>
+      <Card as="section" informational pad="md"
+        ariaLabel={t("sso.log")}>
+        <div className={s.body}>
+          <SectionHeader level={2} title={t("sso.log")} />
+          <SsoLog />
+        </div>
+      </Card>
     </div>
   );
 }
