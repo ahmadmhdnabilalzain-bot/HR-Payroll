@@ -68,6 +68,9 @@ export interface DemoState {
   tasksDone: string[];
   /** Notifications marked read in the demo (notification ids). */
   notesRead: string[];
+  /** Notifications cleared from the bell (notification ids). Cleared
+   * items can be shown again and restored; see home/inbox/clear.ts. */
+  notesCleared: string[];
 }
 
 /** The actions the base state handles itself. */
@@ -88,7 +91,9 @@ export type BaseAction =
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
-  | { type: "notes-unread"; ids: string[] };
+  | { type: "notes-unread"; ids: string[] }
+  | { type: "notes-clear"; ids: string[] }
+  | { type: "notes-restore"; ids: string[] };
 
 /**
  * The actions of the modules: each `module.ts` adds its own with
@@ -103,6 +108,7 @@ const BASE_INITIAL = {
   hideAmounts: false, ibans: {},
   resolved: {}, decided: {},
   focusIssue: null, sourcesOpen: false, tasksDone: [], notesRead: [],
+  notesCleared: [],
 };
 
 /** The base state plus every module's slice (kernel/registry.ts). */
@@ -174,6 +180,10 @@ export function reduce(s: DemoState, a: Action): DemoState {
       return { ...s, notesRead: [...new Set([...s.notesRead, ...a.ids])] };
     case "notes-unread": return { ...s,
       notesRead: s.notesRead.filter((x) => !a.ids.includes(x)) };
+    case "notes-clear": return { ...s,
+      notesCleared: [...new Set([...s.notesCleared, ...a.ids])] };
+    case "notes-restore": return { ...s,
+      notesCleared: s.notesCleared.filter((x) => !a.ids.includes(x)) };
     default: {
       const reg = registry();
       const slice = reg.slices().reducers.get(a.type);

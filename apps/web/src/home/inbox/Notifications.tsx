@@ -11,14 +11,18 @@ import { itemHref } from "../../item/href";
 import { textIn, titleIn } from "./lang";
 import { RedFlag } from "../../hrflags/RedFlag";
 import { hrefOf } from "../../demo/route";
-import { inboxNotes } from "./model";
+import { bellNotes, inboxNotes } from "./model";
+import { clearPlan } from "./clear";
 import pg from "./inbox-pages.module.css";
 import s from "./inbox.module.css";
 
 /**
  * The bell at the right of the bar (navigation map, section 2): the
  * role's notifications in a side sheet, newest first. Opening one marks
- * it read; "Mark all as read" has an undo.
+ * it read. "Clear all" removes the informational ones from the bell (see
+ * home/inbox/clear.ts): it asks once first when unread items still need
+ * an action, and those stay until they are decided. Cleared items can be
+ * shown again and restored.
  */
 export function NotificationsButton(p: { className: string }) {
   const [open, setOpen] = useState(false);
@@ -42,7 +46,7 @@ export function NotificationsButton(p: { className: string }) {
 export function useUnread(): { label: string; unread: number } {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  const n = inboxNotes(data, state).filter((x) => x.unread).length;
+  const n = bellNotes(data, state).filter((x) => x.unread).length;
   return { unread: n, label: n === 0 ? t("inbox.notes")
     : t("inbox.notesUnread", { count: n }) };
 }
@@ -52,61 +56,110 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
   const { t, lang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const [showCleared, setShowCleared] = useState(false);
+  const [asking, setAsking] = useState(false);
   const setOpen = (v: boolean): void => {
     if (!v) p.onClose();
   };
-  const notes = inboxNotes(data, state);
-  const unread = notes.filter((x) => x.unread).map((x) => x.id);
+  const all = inboxNotes(data, state);
+  const clearedIds = new Set(state.notesCleared);
+  const live = all.filter((x) => !clearedIds.has(x.id));
+  const clearedCount = all.length - live.length;
+  const shown = showCleared ? all : live;
+  const plan = clearPlan(live);
+  const clearNow = (): void => {
+    setAsking(false);
+    if (plan.clear.length === 0) return;
+    dispatch({ type: "notes-clear", ids: plan.clear });
+    toast.show(t("inbox.clearToast"), () =>
+      dispatch({ type: "notes-restore", ids: plan.clear }));
+  };
   return (
     <>
       <Sheet open={p.open} title={t("inbox.notes")}
         onClose={() => setOpen(false)}>
-        {notes.length === 0
+        {shown.length === 0
           ? <p className={pg.empty}>{t("inbox.notesEmpty")}</p>
           : (
             <Card pad="md">
               <ul className={pg.notes}>
-                {notes.map((x) => (
-                  <li key={x.id} data-unread={x.unread}
-                    className={`${pg.note} ${pg.rowLink}`}>
-                    {/* The title's link covers the whole notification. */}
-                    <a className={`${pg.noteTitle} ${pg.stretched}`}
-                      href={itemHref("notification", x.id)} onClick={() => {
-                        dispatch({ type: "notes-read", ids: [x.id] });
-                        setOpen(false);
-                      }}>{titleIn(x, lang)}</a>
-                    {x.source.kind === "issue" &&
-                      x.href === hrefOf("pay-run", "fix") && (
-                      <RedFlag>{t("flags.wStop")}</RedFlag>)}
-                    <span className={pg.body}>{amountsHidden(state)
-                      ? maskMoney(textIn(x, x.body, lang))
-                      : textIn(x, x.body, lang)}</span>
-                    {x.via !== null && (
-                      <span className={pg.meta}>{x.via}</span>
-                    )}
-                    <span className={pg.meta}>
-                      {x.agoText}
-                      {x.unread && (
-                        <span className="visually-hidden">
-                          {`, ${t("inbox.unread")}`}
-                        </span>
+                {shown.map((x) => {
+                  const cleared = clearedIds.has(x.id);
+                  return (
+                    <li key={x.id} data-unread={x.unread}
+                      data-cleared={cleared}
+                      className={`${pg.note} ${pg.rowLink}`}>
+                      {/* The title's link covers the whole notification. */}
+                      <a className={`${pg.noteTitle} ${pg.stretched}`}
+                        href={itemHref("notification", x.id)} onClick={() => {
+                          dispatch({ type: "notes-read", ids: [x.id] });
+                          setOpen(false);
+                        }}>{titleIn(x, lang)}</a>
+                      {x.source.kind === "issue" &&
+                        x.href === hrefOf("pay-run", "fix") && (
+                        <RedFlag>{t("flags.wStop")}</RedFlag>)}
+                      <span className={pg.body}>{amountsHidden(state)
+                        ? maskMoney(textIn(x, x.body, lang))
+                        : textIn(x, x.body, lang)}</span>
+                      {x.via !== null && (
+                        <span className={pg.meta}>{x.via}</span>
                       )}
-                    </span>
-                  </li>
-                ))}
+                      <span className={pg.meta}>
+                        {x.agoText}
+                        {x.unread && (
+                          <span className="visually-hidden">
+                            {`, ${t("inbox.unread")}`}
+                          </span>
+                        )}
+                      </span>
+                      {cleared && (
+                        <button type="button"
+                          className={`${b.btn} ${b.secondary}`}
+                          onClick={() => dispatch({ type: "notes-restore",
+                            ids: [x.id] })}>
+                          {t("inbox.restore")}
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </Card>
           )}
-        {unread.length > 0 && (
+        {(plan.clear.length > 0 || clearedCount > 0) && (
           <div className={pg.sheetFoot}>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => {
-                dispatch({ type: "notes-read", ids: unread });
-                toast.show(t("inbox.readToast"), () =>
-                  dispatch({ type: "notes-unread", ids: unread }));
-              }}>
-              {t("inbox.markAllRead")}
-            </button>
+            {asking && (
+              <p className={pg.body} role="alert">
+                {t("inbox.clearAsk", { count: plan.stayingUnread.length })}
+              </p>
+            )}
+            {plan.clear.length > 0 && !asking && (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => (plan.stayingUnread.length > 0
+                  ? setAsking(true) : clearNow())}>
+                {t("inbox.clearAll")}
+              </button>
+            )}
+            {asking && (
+              <>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={clearNow}>
+                  {t("inbox.clearGo")}
+                </button>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={() => setAsking(false)}>
+                  {t("inbox.clearCancel")}
+                </button>
+              </>
+            )}
+            {clearedCount > 0 && (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                aria-pressed={showCleared}
+                onClick={() => setShowCleared(!showCleared)}>
+                {showCleared ? t("inbox.hideCleared")
+                  : t("inbox.showCleared")}
+              </button>
+            )}
           </div>
         )}
       </Sheet>

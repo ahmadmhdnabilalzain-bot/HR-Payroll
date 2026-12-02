@@ -20,7 +20,7 @@ test("employee-sends-papers-from-home-and-reads-notes", async ({ page }) => {
     await page.getByRole("menuitem", { name: /Notifications, \d+ unread/ })
       .click();
   } else await bell.click();
-  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await page.getByRole("button", { name: "Clear all" }).click();
   await page.getByRole("button", { name: "Close" }).click();
   if (phone) {
     await menu.click();

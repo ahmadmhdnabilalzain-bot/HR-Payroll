@@ -222,7 +222,7 @@ describe("messages: the session slice", () => {
 });
 
 describe("messages: the bell", () => {
-  it("unread chats ring the bell and Mark all as read clears it", () => {
+  it("unread chats ring the bell and reading them clears the count", () => {
     for (const role of ROLES) {
       const s = as(role);
       const ids = inboxNotes(d, s).filter((n) => n.unread).map((n) => n.id);

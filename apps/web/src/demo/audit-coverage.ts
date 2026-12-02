@@ -63,6 +63,10 @@ export const AUDIT_EXEMPT: Readonly<Record<string, string>> = {
     "belong to one person; they change no record.",
   "notes-unread": "The bell's read marks (home/inbox/Notifications.tsx) " +
     "belong to one person; they change no record.",
+  "notes-clear": "The bell's clear (home/inbox/Notifications.tsx) " +
+    "removes a notice from one person's bell; it changes no record.",
+  "notes-restore": "Showing a cleared notice again " +
+    "(home/inbox/Notifications.tsx) changes no record.",
   "audit-append": "The trail's own action (audit/module.ts): a line " +
     "about writing a line would never end.",
   "audit-check": "Checking the chain (demo/audit-state.ts) changes " +

@@ -310,6 +310,12 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
 export const unreadCount = (d: DemoData, s: DemoState): number =>
   inboxNotes(d, s).filter((n) => n.unread).length;
 
+/** The bell's list: the role's notes that are not cleared. A cleared
+ * note is still in `inboxNotes` and can be shown again. */
+export function bellNotes(d: DemoData, s: DemoState): InboxNote[] {
+  return inboxNotes(d, s).filter((n) => !s.notesCleared.includes(n.id));
+}
+
 /**
  * Pinned first, then newest (as the data orders them). Each opens its
  * related record where the role may open it, else its own page.

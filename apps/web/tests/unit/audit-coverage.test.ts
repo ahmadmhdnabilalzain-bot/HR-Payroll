@@ -31,7 +31,8 @@ const BASE: Record<BaseAction["type"], true> = { role: true,
   "sign-in": true, "sign-out": true, "toggle-amounts": true, iban: true,
   "unset-iban": true, resolve: true, reopen: true, decide: true,
   undecide: true, "focus-issue": true, sources: true, "task-done": true,
-  "task-undone": true, "notes-read": true, "notes-unread": true };
+  "task-undone": true, "notes-read": true, "notes-unread": true,
+  "notes-clear": true, "notes-restore": true };
 
 const types = [...Object.keys(BASE), ...registry().slices().list
   .flatMap((x) => [...x.types])];
