@@ -42,7 +42,7 @@
   padding-inline: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
@@ -102,7 +102,7 @@ button.month {
   margin: 0;
   padding: 0;
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  background: transparent;
   list-style: none;
   overflow: hidden;
 }
@@ -149,7 +149,7 @@ button.month {
 .scroll {
   overflow-x: auto;
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  background: transparent;
 }
 
 .table {
@@ -181,7 +181,7 @@ button.month {
   margin: 0;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -203,7 +203,7 @@ button.month {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: transparent;
   font-size: var(--text-md);
   font-weight: 400;
 }
