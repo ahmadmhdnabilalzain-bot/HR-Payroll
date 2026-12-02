@@ -193,7 +193,7 @@ function Inner(p: {
         <div className={s.group} role="group" aria-label={w("source")}
           aria-labelledby="rb-source">
           <SectionHeader id="rb-source" level={2} title={w("source")} />
-          <div className={[b.seg, s.pills].join(" ")}>
+          <div className={[b.seg, b.segWrap, s.pills].join(" ")}>
             {p.sets.map((d) => (
               <button key={d.id} type="button" aria-pressed={d.id === ds.id}
                 className={b.segItem} onClick={() => p.pick(d.id)}>
