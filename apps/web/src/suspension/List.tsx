@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Empty, Guide, PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
 import { mayRun, shownOn, visibleCases, type Shown }
@@ -30,8 +31,8 @@ export function SuspensionList() {
   const past = all.filter((k) => k.status !== "open" &&
     k.status !== "signed");
   const block = (title: string, rows: Suspension[], id: string) => (
-    <div className={s.block}>
-      <h2 className={s.h2}>{title}</h2>
+    <Card as="section" labelledBy={`sl-${id}`} pad="md" className={s.block}>
+      <SectionHeader level={2} id={`sl-${id}`} title={title} />
       {rows.length === 0 ? <Empty compact title={x("none")} /> : (
         <ul className={s.list} data-testid={id}>
           {rows.map((k) => (
@@ -45,7 +46,7 @@ export function SuspensionList() {
                 {x(STATUS_KEY[shownOn(k, today)])}</StatusPill>
             </li>))}
         </ul>)}
-    </div>);
+    </Card>);
   return (
     <section className={`${s.page} ${s.frame}`} aria-labelledby="sl-h">
       <PageHead id="sl-h" title={x("title")} lede={x("lede")}
