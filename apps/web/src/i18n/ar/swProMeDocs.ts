@@ -195,7 +195,7 @@ export const swProMeDocs: ArOf<typeof en> = {
   meChangeBtn: "طلب تغيير",
   meChangeWhat: "ما الذي يجب تغييره",
   meChangeNewValue: "القيمة الجديدة",
-  meChangeHintMobile: "الرقم بالصيغة الدولية، مثل +971 5x xxx xxxx.",
+  meChangeHintMobile: "الرقم بالصيغة الدولية، مثل +971 50 000 0000.",
   meChangeHintAddress: "المبنى والمنطقة والإمارة.",
   meChangeHintEmergency: "الاسم وصلة القرابة والرقم بالصيغة الدولية.",
   meChangeHintMarital: "الحالة كما هي الآن، مثل متزوج.",
