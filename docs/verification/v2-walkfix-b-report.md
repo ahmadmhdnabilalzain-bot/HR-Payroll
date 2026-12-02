@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (4 merged)
+STATUS: DONE
 
 # v2-walkfix-b: integration report
 
@@ -73,4 +73,17 @@ from a branch that was merged as it was.
 
 ## Suite and shard numbers
 
-(filled in after the final run)
+- Full web unit suite (`apps/web`, `pnpm vitest run tests/unit`): 612 files
+  passed, 7339 tests passed, 1 skipped, 0 failed (on 335c111).
+- `node scripts/e2e-shard.mjs verify`: exit 0. It lists 11 specs that run
+  in more than one shard (for example waiting-count.spec.ts and
+  devices.spec.ts); these are the script's own notes, not failures.
+- `pnpm -r typecheck`: exit 0. `pnpm lines`: exit 0.
+- e2e specs and the golden walk were not run in this integration.
+
+## Fix made during the final run
+
+- The three walkfix-12 unit files (exit, leave, settle) mounted
+  DemoProvider without clearing sessionStorage; story-isolation.test.ts
+  failed on them. Each now clears it in a beforeEach (commit 335c111). No
+  assertion was changed.
