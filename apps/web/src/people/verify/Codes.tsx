@@ -44,7 +44,8 @@ export function Codes() {
           <PersonLine id={l.employeeId} name={nameOf(l.employeeId)}
             main={l.display.kind} sub={nameOf(l.employeeId)} />) },
         { key: "c", label: V.code, render: (l) => (
-          <span className={v.code}>{l.code}</span>) },
+          <a className={`${v.code} ${v.codeLink}`}
+            href={hrefOf("people", "verify", "letters", l.id)}>{l.code}</a>) },
         { key: "i", label: V.issued,
           render: (l) => whenOf(l.issuedOn.iso, lang) },
         { key: "s", label: V.status, render: (l) => (
