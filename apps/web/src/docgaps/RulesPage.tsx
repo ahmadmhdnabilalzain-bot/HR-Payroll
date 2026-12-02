@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { mayAct } from "./model";
@@ -112,12 +113,17 @@ export function RulesPage() {
         lede={say("rulesLede")} actions={(
           <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("docgaps")}>{say("title")}</a>)} />
-      {!act && <p className={s.note} role="status">
-        {say("readOnly")}</p>}
+      {!act && (
+        <Card variant="tinted" tone="info" informational>
+          <p className={s.notice} role="status">{say("readOnly")}</p>
+        </Card>)}
       {state.dgRules.length === 0 && (
-        <p className={s.note} data-testid="dg-norules">
-          {say("noRules")}</p>)}
+        <Card variant="tinted" tone="info" informational>
+          <p className={s.notice} data-testid="dg-norules">
+            {say("noRules")}</p>
+        </Card>)}
       {act && (
+        <Card container>
         <div className={s.block}>
           <p className={s.muted}>{say("starterNote")}</p>
           <div className={s.row}>
@@ -127,10 +133,11 @@ export function RulesPage() {
                 toast.show(say("toastStarter"));
               }}>{say("starter")}</button>
           </div>
-        </div>)}
+        </div>
+        </Card>)}
       <ul className={s.list} data-testid="dg-rules">
         {state.dgRules.map((r) => (
-          <li key={r.id} className={s.item}>
+          <Card as="li" container key={r.id} className={s.item}>
             <div className={s.line}>
               <strong className={r.active ? "" : s.off}>
                 {kindWord(say, r.kind)}, {scopeWord(say, r.scope)}</strong>
@@ -164,17 +171,19 @@ export function RulesPage() {
                   toast.show(say("toastRule"));
                   setEdit(null);
                 }} />)}
-          </li>))}
+          </Card>))}
       </ul>
       {act && (
+        <Card as="section" container labelledBy="dg-add">
         <div className={s.block}>
-          <h2 className={s.h2}>{say("addRule")}</h2>
+          <SectionHeader id="dg-add" title={say("addRule")} />
           <RuleForm rule={null} today={today} grades={grades}
             roles={roles} onSave={(kind, scope, from) => {
               dispatch({ type: "dg-rule-add", kind, scope, from, ...base });
               toast.show(say("toastRule"));
             }} />
-        </div>)}
+        </div>
+        </Card>)}
       <PageFoot />
     </section>
   );
