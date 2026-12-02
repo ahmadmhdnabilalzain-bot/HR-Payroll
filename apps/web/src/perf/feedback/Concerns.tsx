@@ -3,6 +3,7 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { Card } from "../../ui/kit";
 import { Empty, PageHead, StatusPill } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { nameOf, viewerOf } from "./common";
@@ -58,7 +59,7 @@ function ConcernItem(p: { c: FeedbackConcern; data: DemoData;
       at: data.people.asOf });
   };
   return (
-    <li className={css.item}>
+    <Card as="li" variant="flat" pad="md" container>
       <p className={css.meta}>
         <StatusPill tone={c.status === "open" ? "warn" : "done"}>
           {pick(c.status === "open" ? W.open : W.closed, lang)}
@@ -89,7 +90,7 @@ function ConcernItem(p: { c: FeedbackConcern; data: DemoData;
           </div>
         </form>
       )}
-    </li>
+    </Card>
   );
 }
 
