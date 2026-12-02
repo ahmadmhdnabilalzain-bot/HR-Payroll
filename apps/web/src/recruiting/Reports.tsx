@@ -78,19 +78,19 @@ export function Reports() {
           filename="recruiting-report" />} />
       <p className={s.note}>{t("swRecruiting.repAllNote")}</p>
       <div className={r.stats}>
-        <StatTile icon={BarChart3} label={t("swRecruiting.repAvgHire",
+        <StatTile flat icon={BarChart3} label={t("swRecruiting.repAvgHire",
           { count: a.hires.length })} value={a.avgDays === null
           ? t("swRecruiting.repNoneYet") : t("swRecruiting.repDaysValue",
           { n: a.avgDays })} />
-        <StatTile icon={HandCoins} label={t(
+        <StatTile flat icon={HandCoins} label={t(
           "swRecruiting.repOffersAccepted")} value={a.offers.rate === null
           ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`} />
-        <StatTile icon={Briefcase} label={t("swRecruiting.hubInPipeline")}
+        <StatTile flat icon={Briefcase} label={t("swRecruiting.hubInPipeline")}
           value={a.open} />
-        <StatTile icon={CircleDashed} label={t(
+        <StatTile flat icon={CircleDashed} label={t(
           "swRecruiting.repOffersWaiting")} value={a.offers.waiting} />
       </div>
-      <Card as="section" labelledBy="rep-conv" pad="md">
+      <Card as="section" labelledBy="rep-conv" pad="md" informational>
         <SectionHeader level={2} id="rep-conv"
           title={t("swRecruiting.repConvTitle")} />
         <Scroll label={t("swRecruiting.repConvTable")}><table
@@ -116,7 +116,7 @@ export function Reports() {
           </tbody>
         </table></Scroll>
       </Card>
-      <Card as="section" labelledBy="rep-src" pad="md">
+      <Card as="section" labelledBy="rep-src" pad="md" informational>
         <SectionHeader level={2} id="rep-src"
           title={t("swRecruiting.repSrcTitle")} />
         <Scroll label={t("swRecruiting.repSrcTable")}><table
@@ -141,7 +141,7 @@ export function Reports() {
           </tbody>
         </table></Scroll>
       </Card>
-      <Card as="section" labelledBy="rep-time" pad="md">
+      <Card as="section" labelledBy="rep-time" pad="md" informational>
         <SectionHeader level={2} id="rep-time"
           title={t("swRecruiting.repTimeHeading")} />
         <Scroll label={t("swRecruiting.repTimeTable")}><table
@@ -163,7 +163,7 @@ export function Reports() {
           </tbody>
         </table></Scroll>
       </Card>
-      <Card as="section" labelledBy="rep-em" pad="md">
+      <Card as="section" labelledBy="rep-em" pad="md" informational>
         <SectionHeader level={2} id="rep-em"
           title={t("swRecruiting.repEmTitle")} />
         <dl className={s.facts}>
@@ -204,39 +204,39 @@ function Settings() {
     rec.run({ kind: "setting", key, value, before }, say);
   };
   return (
-    <Card as="section" labelledBy="set-h" pad="md">
-    <form className={r.form} onSubmit={(e) => e.preventDefault()}
-      aria-labelledby="set-h">
-      <SectionHeader level={2} id="set-h" title={t(
-        "swRecruiting.repSetTitle")} />
-      <p className={s.quiet}>{t("swRecruiting.repSetNote", {
-        employer: theEmployer() })}</p>
-      <div className={s.grid2}>
-        <label className={s.field}>{t("swRecruiting.repSetTarget")}
-          <input inputMode="decimal" value={tg} onChange={(e) => setTg(
-            e.target.value.replace(/[^\d.]/g, ""))} /></label>
-        <label className={s.field}>{t("swRecruiting.repSetKeep")}
-          <input inputMode="numeric" value={k} onChange={(e) => setK(
-            e.target.value.replace(/\D/g, ""))} /></label>
-        <label className={s.field}>{t("swRecruiting.repSetPool")}
-          <input inputMode="numeric" value={p} onChange={(e) => setP(
-            e.target.value.replace(/\D/g, ""))} /></label>
-      </div>
-      <div className={s.row}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => set("emiratisationTargetBps", Math.round(Number(
-            tg) * 100), bps, t("swRecruiting.repSavedTarget"))}>{t(
-          "swRecruiting.repSaveTarget")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => set("keepMonths", Number(k), keep,
-            t("swRecruiting.repSavedKeep"))}>{t(
-          "swRecruiting.repSaveKeep")}</button>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => set("poolMonths", Number(p), pool,
-            t("swRecruiting.repSavedPool"))}>{t(
-          "swRecruiting.repSavePool")}</button>
-      </div>
-    </form>
+    <Card as="section" labelledBy="set-h" pad="md" container>
+      <form className={r.form} onSubmit={(e) => e.preventDefault()}
+        aria-labelledby="set-h">
+        <SectionHeader level={2} id="set-h" title={t(
+          "swRecruiting.repSetTitle")} />
+        <p className={s.quiet}>{t("swRecruiting.repSetNote", {
+          employer: theEmployer() })}</p>
+        <div className={s.grid2}>
+          <label className={s.field}>{t("swRecruiting.repSetTarget")}
+            <input inputMode="decimal" value={tg} onChange={(e) => setTg(
+              e.target.value.replace(/[^\d.]/g, ""))} /></label>
+          <label className={s.field}>{t("swRecruiting.repSetKeep")}
+            <input inputMode="numeric" value={k} onChange={(e) => setK(
+              e.target.value.replace(/\D/g, ""))} /></label>
+          <label className={s.field}>{t("swRecruiting.repSetPool")}
+            <input inputMode="numeric" value={p} onChange={(e) => setP(
+              e.target.value.replace(/\D/g, ""))} /></label>
+        </div>
+        <div className={s.row}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => set("emiratisationTargetBps", Math.round(Number(
+              tg) * 100), bps, t("swRecruiting.repSavedTarget"))}>{t(
+            "swRecruiting.repSaveTarget")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => set("keepMonths", Number(k), keep,
+              t("swRecruiting.repSavedKeep"))}>{t(
+            "swRecruiting.repSaveKeep")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => set("poolMonths", Number(p), pool,
+              t("swRecruiting.repSavedPool"))}>{t(
+            "swRecruiting.repSavePool")}</button>
+        </div>
+      </form>
     </Card>
   );
 }

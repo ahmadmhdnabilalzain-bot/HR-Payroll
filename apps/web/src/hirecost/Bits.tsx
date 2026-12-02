@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { StatusChip } from "../ui/kit";
 import { Drawer } from "../ui/Drawer";
 import { Outside } from "../shell/Outside";
 import { useHc } from "./use";
@@ -58,5 +59,10 @@ export function Guard(p: { children: ReactNode }) {
 export const pct = (bps: number): string =>
   `${(bps / 100).toFixed(bps % 100 === 0 ? 0 : 1)}%`;
 
+/** A marked word beside a row or a figure (the sample set). */
 export const Tag = (p: { children: ReactNode }) =>
-  <span className={s.tag}>{p.children}</span>;
+  <StatusChip tone="info">{p.children}</StatusChip>;
+
+/** A status the pack gives no answer to: the word, with its mark. */
+export const NotComputed = (p: { children: ReactNode }) =>
+  <StatusChip tone="neutral" quiet>{p.children}</StatusChip>;

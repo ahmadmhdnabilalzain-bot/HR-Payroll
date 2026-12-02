@@ -6,7 +6,7 @@
   gap: var(--space-4);
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-7) var(--page-pad) var(--space-8);
 }
 
 .panel {
@@ -238,27 +238,6 @@
   color: var(--color-danger);
 }
 
-.kpis {
-  display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-}
-
-.kpi {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.kpiNum {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
 .bar {
   block-size: 8px;
   border-radius: var(--radius-pill);
@@ -274,6 +253,6 @@
 
 @media (max-width: 640px) {
   .page {
-    padding-block-start: 24px;
+    padding-block-start: var(--space-5);
   }
 }

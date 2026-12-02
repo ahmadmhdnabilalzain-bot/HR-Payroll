@@ -11,7 +11,7 @@ export function Page(p: { id: string; title: string; lede?: string | undefined;
   children: ReactNode }) {
   const { w } = useW();
   return (
-    <section className={`${s.page} ${s.frame}`} aria-labelledby={p.id}>
+    <section className={s.page} aria-labelledby={p.id}>
       <PageHead id={p.id} title={p.title} lede={p.lede}
         back={p.back} actions={p.links === true ? (
           <div className={s.row}>

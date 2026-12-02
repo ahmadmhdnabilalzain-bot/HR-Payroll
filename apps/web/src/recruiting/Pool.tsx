@@ -36,7 +36,7 @@ export function Pool() {
       <PageHead id="pool-h" title={t("swRecruiting.poolTitle")}
         lede={t("swRecruiting.poolLede")}
         back={{ label: t("swRecruiting.listBack"), href: hubHref() }} />
-      <Card pad="md">
+      <Card pad="md" container informational={pool.length === 0}>
         {pool.length === 0 ? <p className={s.quiet}>{t(
           "swRecruiting.poolEmpty")}</p> : (
           <Scroll label={t("swRecruiting.poolTableLabel")}>
@@ -133,7 +133,7 @@ export function Referrals() {
           : { label: t("swRecruiting.listBack"), href: hubHref() }} />
       {vacancies.length === 0 ? <p className={s.quiet}>{t(
         "swRecruiting.refNoPosition", { employer: theEmployer() })}</p> : (
-        <Card as="section" labelledBy="ref-f" pad="md">
+        <Card as="section" labelledBy="ref-f" pad="md" container>
           <SectionHeader id="ref-f" title={t("swRecruiting.refSomeone")} />
           <form className={s.group} onSubmit={(e) => { e.preventDefault();
             send(); }} aria-labelledby="ref-f">
@@ -160,7 +160,7 @@ export function Referrals() {
           </form>
         </Card>
       )}
-      <Card as="section" labelledBy="ref-list" pad="md"
+      <Card as="section" labelledBy="ref-list" pad="md" container
         informational={shown.length === 0}>
         <SectionHeader id="ref-list" title={role === "hr" || role === "gm"
           ? t("swRecruiting.refAll") : t("swRecruiting.refYours")} />

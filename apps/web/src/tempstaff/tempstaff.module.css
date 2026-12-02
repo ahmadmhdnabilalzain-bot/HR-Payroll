@@ -1,15 +1,31 @@
 /* Temp staffing (ATT-026): ink, paper and grey only. */
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  padding-block-end: var(--space-6);
-}
-
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
   padding: 40px var(--page-pad) var(--space-8);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-end: var(--space-6);
+}
+
+.body {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .block {
@@ -40,16 +56,30 @@
   align-items: center;
   min-block-size: 44px;
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-control);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-md);
   text-decoration: none;
 }
 
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .tab[aria-current="page"] {
-  border-color: var(--color-text);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
   font-weight: 600;
+}
+
+@media (hover: hover) {
+  .tab:not([aria-current="page"]):hover {
+    background: var(--color-surface-2);
+  }
 }
 
 .field {

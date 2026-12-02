@@ -2,7 +2,8 @@ import { useState } from "react";
 import { addMonths } from "./dates";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { Empty, StatusPill } from "../ui/templates";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import { Empty } from "../ui/templates";
 import { useTemp } from "./ctx";
 import { agencyUsable, mayAct } from "./model";
 import { Field } from "./parts";
@@ -21,7 +22,7 @@ function CheckForm(p: { a: Agency; done: () => void }) {
   const ok = no.trim() !== "" && who.trim() !== "" && day !== "" &&
     day <= on && until >= day;
   return (
-    <form className={s.form} onSubmit={(e) => {
+    <form className={s.fields} onSubmit={(e) => {
       e.preventDefault();
       if (!ok) return;
       dispatch({ type: "tmp-agency-check", id: p.a.id, licenceNo: no,
@@ -54,37 +55,39 @@ function AgencyLine(p: { a: Agency }) {
   const day = (iso: string | null): string => iso === null
     ? tx("notRecorded") : formatDate(iso, lang);
   return (
-    <li className={s.card} data-testid={`agency-${a.ref}`}>
-      <div className={s.row}>
-        <span className={s.big}>{`${a.name} · ${a.ref}`}</span>
-        <StatusPill tone={u.ok ? "ok" : "warn"}>
-          {u.ok ? tx("canSchedule") : tx(`why_${u.why ?? "no-check"}`)}
-        </StatusPill>
-      </div>
-      <dl className={s.facts}>
-        <dt>{tx("licenceNo")}</dt><dd>{a.licenceNo}</dd>
-        <dt>{tx("checkedOn")}</dt><dd>{day(a.checkedOn)}</dd>
-        <dt>{tx("checkedBy")}</dt>
-        <dd>{a.checkedBy === "" ? tx("notRecorded") : a.checkedBy}</dd>
-        <dt>{tx("reviewOn")}</dt><dd>{day(a.reviewOn)}</dd>
-        <dt>{tx("status")}</dt>
-        <dd>{tx(a.status === "active" ? "stActive" : "stSuspended")}</dd>
-      </dl>
-      {act && (
+    <li data-testid={`agency-${a.ref}`}>
+      <Card container pad="md">
+        <SectionHeader level={3} title={`${a.name} · ${a.ref}`} />
         <div className={s.row}>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            aria-expanded={open} onClick={() => setOpen(!open)}>
-            {tx("recordCheck")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => {
-              dispatch({ type: "tmp-agency-status", id: a.id, by, on,
-                status: a.status === "active" ? "suspended" : "active" });
-              say(a.status === "active" ? "toastSuspended"
-                : "toastReinstated");
-            }}>
-            {tx(a.status === "active" ? "suspend" : "reinstate")}</button>
-        </div>)}
-      {act && open && <CheckForm a={a} done={() => setOpen(false)} />}
+          <StatusChip tone={u.ok ? "positive" : "attention"}>
+            {u.ok ? tx("canSchedule") : tx(`why_${u.why ?? "no-check"}`)}
+          </StatusChip>
+        </div>
+        <dl className={s.facts}>
+          <dt>{tx("licenceNo")}</dt><dd>{a.licenceNo}</dd>
+          <dt>{tx("checkedOn")}</dt><dd>{day(a.checkedOn)}</dd>
+          <dt>{tx("checkedBy")}</dt>
+          <dd>{a.checkedBy === "" ? tx("notRecorded") : a.checkedBy}</dd>
+          <dt>{tx("reviewOn")}</dt><dd>{day(a.reviewOn)}</dd>
+          <dt>{tx("status")}</dt>
+          <dd>{tx(a.status === "active" ? "stActive" : "stSuspended")}</dd>
+        </dl>
+        {act && (
+          <div className={s.row}>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              aria-expanded={open} onClick={() => setOpen(!open)}>
+              {tx("recordCheck")}</button>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => {
+                dispatch({ type: "tmp-agency-status", id: a.id, by, on,
+                  status: a.status === "active" ? "suspended" : "active" });
+                say(a.status === "active" ? "toastSuspended"
+                  : "toastReinstated");
+              }}>
+              {tx(a.status === "active" ? "suspend" : "reinstate")}</button>
+          </div>)}
+        {act && open && <CheckForm a={a} done={() => setOpen(false)} />}
+      </Card>
     </li>
   );
 }
@@ -100,35 +103,38 @@ function AddAgency() {
   const ok = name.trim() !== "" && no.trim() !== "" && (!checked ||
     (who.trim() !== "" && day <= on && until >= day));
   return (
-    <form className={s.form} aria-label={tx("addAgency")} onSubmit={(e) => {
-      e.preventDefault();
-      if (!ok) return;
-      dispatch({ type: "tmp-agency-add", name, licenceNo: no,
-        checkedOn: checked ? day : null, checkedBy: who,
-        reviewOn: checked ? until : null, on, by });
-      say("toastAgency");
-      setName(""); setNo(""); setDay(""); setWho(""); setUntil("");
-    }}>
-      <Field id="ag-name" label={tx("agencyName")} value={name}
-        onChange={setName} />
-      <Field id="ag-no" label={tx("licenceNo")} value={no}
-        onChange={setNo} />
-      <Field id="ag-day" label={tx("checkedOn")} type="date" value={day}
-        onChange={(v) => {
-          setDay(v);
-          if (v !== "" && until === "") setUntil(addMonths(v, 12));
-          if (v !== "" && who === "") setWho(data.employee(by).name.en);
-        }} />
-      <Field id="ag-who" label={tx("checkedBy")} value={who}
-        onChange={setWho} />
-      <Field id="ag-until" label={tx("reviewOn")} type="date"
-        value={until} onChange={setUntil} />
-      <p className={s.muted}>{tx("addAgencyHint")}</p>
-      <div className={s.row}>
-        <button type="submit" disabled={!ok}
-          className={`${b.btn} ${b.primary}`}>{tx("addAgency")}</button>
-      </div>
-    </form>
+    <Card as="section" pad="md" container>
+      <form className={s.fields} aria-label={tx("addAgency")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!ok) return;
+          dispatch({ type: "tmp-agency-add", name, licenceNo: no,
+            checkedOn: checked ? day : null, checkedBy: who,
+            reviewOn: checked ? until : null, on, by });
+          say("toastAgency");
+          setName(""); setNo(""); setDay(""); setWho(""); setUntil("");
+        }}>
+        <Field id="ag-name" label={tx("agencyName")} value={name}
+          onChange={setName} />
+        <Field id="ag-no" label={tx("licenceNo")} value={no}
+          onChange={setNo} />
+        <Field id="ag-day" label={tx("checkedOn")} type="date" value={day}
+          onChange={(v) => {
+            setDay(v);
+            if (v !== "" && until === "") setUntil(addMonths(v, 12));
+            if (v !== "" && who === "") setWho(data.employee(by).name.en);
+          }} />
+        <Field id="ag-who" label={tx("checkedBy")} value={who}
+          onChange={setWho} />
+        <Field id="ag-until" label={tx("reviewOn")} type="date"
+          value={until} onChange={setUntil} />
+        <p className={s.muted}>{tx("addAgencyHint")}</p>
+        <div className={s.row}>
+          <button type="submit" disabled={!ok}
+            className={`${b.btn} ${b.primary}`}>{tx("addAgency")}</button>
+        </div>
+      </form>
+    </Card>
   );
 }
 
@@ -137,8 +143,10 @@ function AddAgency() {
 export function Agencies() {
   const { tx, state } = useTemp();
   return (
-    <div className={s.block}>
-      <p className={s.note} data-testid="temp-rule">{tx("rule")}</p>
+    <div className={s.stack}>
+      <Card informational pad="md">
+        <p className={s.body} data-testid="temp-rule">{tx("rule")}</p>
+      </Card>
       {state.tmpAgencies.length === 0 ? (
         <div data-testid="temp-no-agency">
           <Empty compact title={tx("noAgency")} /></div>
