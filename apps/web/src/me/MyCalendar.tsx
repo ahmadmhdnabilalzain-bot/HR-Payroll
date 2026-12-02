@@ -8,6 +8,7 @@ import { MonthCalendar, type CalEvent } from "../ui/templates";
 import { feedEntries } from "../meetings/feed";
 import { History } from "../people/papers/History";
 import { useRequests } from "../people/requests/useRequests";
+import { Card } from "../ui/kit";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -89,16 +90,18 @@ export function MyCalendar() {
         holiday: t("swProMeDocs.meCalLegendHoliday"),
         shift: t("swProMeDocs.meCalLegendShift") }}
       onMonth={(step) => setMonth(shift(month, step))}>
-      {list.length === 0 ? <p>{t("swProMeDocs.meCalNothing")}</p> : (
-        <History items={list.map((e) => ({ text: e.rowId === me ||
-          e.rowId === "company" || e.rowId === "pay" ? e.label
-          : `${p.nameOf(e.rowId)}: ${e.label}`,
-        when: e.start === e.end ? p.when(e.start)
-          : t("swProMeDocs.meCalRange", { from: p.when(e.start),
-          to: p.when(e.end) }),
-        tone: e.tone === "booked" ? "ok" : e.tone === "waiting" ? "warn"
-          : "info", href: e.href }))} />
-      )}
+      <Card container pad="md">
+        {list.length === 0 ? <p>{t("swProMeDocs.meCalNothing")}</p> : (
+          <History items={list.map((e) => ({ text: e.rowId === me ||
+            e.rowId === "company" || e.rowId === "pay" ? e.label
+            : `${p.nameOf(e.rowId)}: ${e.label}`,
+          when: e.start === e.end ? p.when(e.start)
+            : t("swProMeDocs.meCalRange", { from: p.when(e.start),
+            to: p.when(e.end) }),
+          tone: e.tone === "booked" ? "ok" : e.tone === "waiting" ? "warn"
+            : "info", href: e.href }))} />
+        )}
+      </Card>
     </MonthCalendar>
   );
 }

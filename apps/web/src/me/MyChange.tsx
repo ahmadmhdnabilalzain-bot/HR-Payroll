@@ -3,9 +3,11 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { ApprovalForm, FilterList } from "../ui/templates";
 import { changeRows } from "../people/requests/model";
-import { Stack, Status } from "../people/papers/Status";
+import { Stack } from "../people/papers/Status";
 import { useRequests } from "../people/requests/useRequests";
 import { CHANGE_STATUS, VERB } from "../people/requests/words";
+import { StatusChip } from "../ui/kit";
+import { kitTone } from "./tone";
 
 /**
  * E06: change my details (and add or remove a dependant). The form goes
@@ -33,7 +35,8 @@ export function MyChange() {
             render: (r) => p.when(r.raisedOn) },
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
             const [word, tone] = CHANGE_STATUS[r.status];
-            return <Stack main={<Status word={word} tone={tone} />}
+            return <Stack main={<StatusChip tone={kitTone(tone)}>
+              {word}</StatusChip>}
               sub={r.step !== null ? p.byLine(VERB[r.status] ?? word, r.step)
                 : ""} />;
           } },

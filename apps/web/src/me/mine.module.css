@@ -1,0 +1,130 @@
+/*
+ * The viewer's own pages (me/): what the kit and the shared templates
+ * do not give. Tokens only; logical properties throughout (RTL).
+ */
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.muted,
+.small,
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.figure {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  font-feature-settings: var(--nums);
+  line-height: 34px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.search {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 400;
+}
+
+.search:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+    minmax(min(100%, 300px), 1fr));
+  gap: var(--space-4);
+}
+
+.helpHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.helpHead > * {
+  min-inline-size: 0;
+}
+
+.helpSteps {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: 1.25em;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: 44px;
+  color: var(--color-accent-text);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.go:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.goal {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (hover: hover) {
+  .go:hover {
+    text-decoration: underline;
+  }
+}

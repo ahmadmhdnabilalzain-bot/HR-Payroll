@@ -5,14 +5,15 @@ import { personFor } from "../../demo/time-off";
 import { dayText } from "../../people/words";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
-import s from "../../people/requests/requests.module.css";
 import tpl from "../../ui/templates/templates.module.css";
 import { Footnote } from "../../components/explain";
 import { ackKey } from "../../demo/policies-state";
 import { Answer } from "./Answer";
 import { PolicyPage } from "./PolicyPage";
 import p from "./policies.module.css";
+import m from "../mine.module.css";
 
 /** `#/me/policies[/<policy>[/<section>]]`: the library and the asking. */
 export function Policies(props: { rest: string[] }) {
@@ -37,22 +38,23 @@ function Library() {
     <div className={tpl.page}>
       <PageHead title={t("swProMeDocs.polTitle")}
         lede={t("swProMeDocs.polLede")} />
-      <div className={s.stack}>
+      <div className={m.stack}>
         <form className={p.ask} onSubmit={run} role="search">
-          <label className={s.field}>
+          <label className={m.field}>
             <span>{t("swProMeDocs.polYourQuestion")}</span>
-            <input type="search" className={s.search} value={text}
+            <input type="search" className={m.search} value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder={t("swProMeDocs.polExample")} />
           </label>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
             {t("swProMeDocs.polFind")}</button>
         </form>
-        <p className={s.muted}>{data.policies.note}</p>
+        <p className={m.muted}>{data.policies.note}</p>
         {asked === null ? null : (
           <Answer question={asked} key={asked} />)}
-        <section aria-labelledby="lib" className={s.stack}>
-          <h2 id="lib" style={{ margin: 0 }}>{t("swProMeDocs.polAll")}</h2>
+        <Card as="section" labelledBy="lib" container pad="md">
+          <SectionHeader level={2} id="lib"
+            title={t("swProMeDocs.polAll")} />
           <ul className={p.list}>
             {lib.map((x) => {
               const ack = state.policyAcks[ackKey(me, x.id)];
@@ -61,19 +63,21 @@ function Library() {
                 <li key={x.id} className={p.row}>
                   <div>
                     <a href={hrefOf("me", "policies", x.id)}>{x.title}</a>
-                    <p className={s.small}>
+                    <p className={m.small}>
                       {t("swProMeDocs.polRow", { summary: x.summary,
                         version: x.version,
                         date: dayText(x.reviewed, lang) })}
                     </p>
                   </div>
-                  <span className={s.small}>{done ? t("swProMeDocs.polAcked")
-                    : t("swProMeDocs.polNotAcked")}</span>
+                  <StatusChip tone={done ? "positive" : "attention"}>
+                    {done ? t("swProMeDocs.polAcked")
+                      : t("swProMeDocs.polNotAcked")}
+                  </StatusChip>
                 </li>
               );
             })}
           </ul>
-        </section>
+        </Card>
       </div>
       <Footnote />
     </div>
