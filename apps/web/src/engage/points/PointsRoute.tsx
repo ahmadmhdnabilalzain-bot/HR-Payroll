@@ -72,8 +72,8 @@ function MyPoints({ e }: { e: Points }) {
           {say("pt.praiseNone")}</p> : (
           <ul className={s.list}>
             {praise.map((g) => (
-              <Card as="li" key={g.id} variant="flat" pad="md"
-                informational>
+              <Card as="li" className={f.stack}
+                  key={g.id} variant="flat" pad="md" informational>
                 <span className={s.meta}>{say("pt.from", {
                   name: nameOf(g.from), points: ptsText(say, g.points),
                   date: formatDate(g.on, lang) })}</span>
@@ -101,7 +101,7 @@ function RequestLine({ e, r }: { e: Points; r: Redemption }) {
   const { pts, say, lang } = e;
   const item = itemOf(pts, r.itemId);
   return (
-    <Card as="li" variant="flat" pad="md" informational>
+    <Card as="li" className={f.stack} variant="flat" pad="md" informational>
       <span className={s.cardHead}>
         <span className={s.cardTitle}>{item?.name ?? r.itemId}</span>
         <StatusChip
@@ -133,7 +133,8 @@ function Redeem({ e }: { e: Points }) {
           {items.map((x) => {
             const short = x.points - left;
             return (
-              <Card as="li" key={x.id} variant="flat" pad="md" container>
+              <Card as="li" className={f.stack}
+                  key={x.id} variant="flat" pad="md" container>
                 <span className={s.cardHead}>
                   <span className={s.cardTitle}>{x.name}</span>
                   <StatusChip tone="neutral">
@@ -175,7 +176,8 @@ function Rewards({ e }: { e: Points }) {
         {say("rw.none")}</p> : (
         <ul className={s.list}>
           {pts.catalogue.map((x) => (
-            <Card as="li" key={x.id} variant="flat" pad="md" container>
+            <Card as="li" className={f.stack}
+                key={x.id} variant="flat" pad="md" container>
               <span className={s.cardHead}>
                 <span className={s.cardTitle}>{x.name}</span>
                 <StatusChip tone={x.active ? "attention" : "neutral"}>
@@ -276,7 +278,7 @@ function RedeemRow({ e, r }: { e: Points; r: Redemption }) {
       by: me, today, reason: reason.trim() }, "toast.declined");
   };
   return (
-    <Card as="li" variant="flat" pad="md" container>
+    <Card as="li" className={f.stack} variant="flat" pad="md" container>
       <span className={s.cardHead}>
         <span className={s.cardTitle}>{item?.name ?? r.itemId}</span>
         <StatusChip tone="neutral">{ptsText(say, r.points)}</StatusChip>
@@ -396,7 +398,7 @@ function ReportRow(p: { e: Points; id: string;
   const [note, setNote] = useState("");
   const [bad, setBad] = useState<string[]>([]);
   return (
-    <Card as="li" variant="flat" pad="md" container>
+    <Card as="li" className={f.stack} variant="flat" pad="md" container>
       {p.text.map((t) => <span key={t} className={s.meta}>{t}</span>)}
       {p.status === "resolved" ? (
         <span className={s.meta}>{say("rp.resolved",

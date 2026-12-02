@@ -10,6 +10,7 @@ import { NotAvailable } from "../parts";
 import { XTRA_IDS, type XtraId } from "./mirror";
 import { pick, XTRA_TITLE, XTRA_W, XTRA_WHAT } from "./words";
 import s from "../engage.module.css";
+import x from "./xtra.module.css";
 
 /**
  * The Setup section for the two Engagement extras: one switch each, with a
@@ -40,7 +41,7 @@ export function XtraSwitches() {
           const on = state.xtraOn[id];
           return (
             <li key={id} data-feature={id}>
-              <Card as="div" variant="flat" pad="md"
+              <Card as="div" variant="flat" pad="md" className={x.stack}
                 informational={!may} container={may}>
                 <SectionHeader title={pick(XTRA_TITLE[id], lang)} />
                 <p className={s.muted}>{pick(XTRA_WHAT[id], lang)}</p>
@@ -68,7 +69,7 @@ export function XtraSwitches() {
             <ul className={s.list}>
               {state.xtraLog.map((e) => (
                 <li key={e.id} data-edit={e.id}>
-                <Card as="div" variant="flat" pad="md"
+                <Card as="div" variant="flat" pad="md" className={x.stack}
                   informational={!may} container={may}>
                   <span>{pick(XTRA_TITLE[e.feature], lang)}{" — "}
                     {pick(e.on ? XTRA_W.on : XTRA_W.off, lang)}</span>
