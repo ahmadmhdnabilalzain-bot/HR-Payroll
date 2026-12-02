@@ -16,6 +16,7 @@ import {
 import { ctxOf, money, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
@@ -43,7 +44,7 @@ export function Commitments(p: { pur: Pur }) {
   const pick = choices(built.all);
   const total = sumOf(rows);
   const meta = (
-    <div className={r.bar}>
+    <Card variant="flat" pad="sm" container className={r.bar}>
       <Tabs at="commitments" say={c.say} />
       <label>{c.say("rep.f.supplier")}
         <select value={f.supplier} onChange={(e) =>
@@ -63,7 +64,7 @@ export function Commitments(p: { pur: Pur }) {
         <input type="checkbox" checked={f.overdue} onChange={(e) =>
           setF({ ...f, overdue: e.target.checked })} />
         {c.say("rep.f.overdue")}</label>
-    </div>
+    </Card>
   );
   return (
     <>
@@ -93,6 +94,7 @@ export function Commitments(p: { pur: Pur }) {
           : rows.length === 0 ? c.say("rep.commit.noneMatch")
             : c.say("rep.commit.note")}
         csvName={c.say("rep.commit.file")}
+        framed
         pdf={commitExtra(c, groups, by, built.ws)} />
       <div className={`${s.wrap} ${r.below}`}>
         <Groups c={c} by={by} setBy={setBy} groups={groups}
@@ -108,9 +110,9 @@ function Groups(p: { c: RepCtx; by: GroupBy; setBy: (b: GroupBy) => void;
   groups: ReturnType<typeof groupRows>; open: (key: string) => void }) {
   const { c } = p;
   return (
-    <section aria-labelledby="pur-groups">
-      <h2 className={s.h2} id="pur-groups">{c.say(p.by === "supplier"
-        ? "rep.bySupplier" : "rep.byCentre")}</h2>
+    <Card as="section" labelledBy="pur-groups" container>
+      <SectionHeader id="pur-groups" title={c.say(p.by === "supplier"
+        ? "rep.bySupplier" : "rep.byCentre")} />
       <div className={r.bar}>
         <label>{c.say("rep.f.group")}
           <select value={p.by} onChange={(e) =>
@@ -141,7 +143,7 @@ function Groups(p: { c: RepCtx; by: GroupBy; setBy: (b: GroupBy) => void;
                 </Explainable></td>)}
             </tr>))}
           </tbody></table></div>}
-    </section>
+    </Card>
   );
 }
 
@@ -149,8 +151,8 @@ function NoOrder(p: { c: RepCtx; ws: ReturnType<typeof signedNoOrder> }) {
   const { c } = p;
   const cols = reqColumns(c);
   return (
-    <section aria-labelledby="pur-no-order">
-      <h2 className={s.h2} id="pur-no-order">{c.say("rep.noOrder")}</h2>
+    <Card as="section" labelledBy="pur-no-order" container>
+      <SectionHeader id="pur-no-order" title={c.say("rep.noOrder")} />
       <p className={s.muted}>{c.say("rep.noOrderNote")}</p>
       {p.ws.length === 0
         ? <p className={s.muted}>{c.say("rep.noOrderNone")}</p>
@@ -167,6 +169,6 @@ function NoOrder(p: { c: RepCtx; ws: ReturnType<typeof signedNoOrder> }) {
               <td className={s.num}><Amt n={w.estimate} /></td>
             </tr>))}
           </tbody></table></div>}
-    </section>
+    </Card>
   );
 }

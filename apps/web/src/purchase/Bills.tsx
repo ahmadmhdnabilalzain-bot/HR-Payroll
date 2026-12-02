@@ -16,7 +16,9 @@ import { acctLabel } from "./receipt-explain";
 import { qtyOf, qtyText } from "./receipt-qty";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import g from "./purchase-gr.module.css";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 
 /** Bills to match (area 4): three-way match and the hand-over. */
@@ -25,7 +27,8 @@ function Off(p: { pur: Pur }) {
   return (
     <Page title={p.pur.say("inv.title")}>
       <Tabs at="bills" say={p.pur.say} />
-      <p className={s.note}>{p.pur.say("inv.off")}</p>
+      <Card variant="tinted" tone="attention">
+        <p>{p.pur.say("inv.off")}</p></Card>
     </Page>
   );
 }
@@ -42,8 +45,8 @@ function InvoiceRow(p: { pur: Pur; i: Invoice }) {
   const row = useRowLink({ href });
   const st = i.state === "entered" ? matchStatusOf(pur, i) : null;
   return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
+    <li {...row} className={row.className}>
+      <Card variant="flat" pad="sm" container><div className={s.rowMain}>
         <a href={href}><strong>{i.number}</strong></a>
         <span>{pur.say("inv.refOf", { ref: i.supplierRef })}</span>
         <span>{o?.number ?? ""} {o === undefined ? ""
@@ -56,7 +59,7 @@ function InvoiceRow(p: { pur: Pur; i: Invoice }) {
           word={pur.say(stateWord(i))} />
         {st !== null && <span className={s.muted}>
           {pur.say(`inv.st.${st}`)}</span>}
-      </div>
+      </div></Card>
     </li>
   );
 }
@@ -67,8 +70,8 @@ function ToBillRow(p: { pur: Pur; o: Order }) {
     : hrefOf("purchase", "orders", o.id);
   const row = useRowLink({ href });
   return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
+    <li {...row} className={row.className}>
+      <Card variant="flat" pad="sm" container><div className={s.rowMain}>
         <strong>{o.number}</strong>
         <span>{pur.supplier(o.supplierId)}</span>
         <span className={s.muted}>{pur.say("inv.receivedNotBilled")}</span>
@@ -77,7 +80,7 @@ function ToBillRow(p: { pur: Pur; o: Order }) {
         <a className={`${b.btn} ${pur.can.match ? b.primary : b.quiet}`}
           href={href}>{pur.say(pur.can.match ? "inv.enter"
             : "gr.openOrder")}</a>
-      </div>
+      </div></Card>
     </li>
   );
 }
@@ -110,12 +113,15 @@ export function MatchList(p: { pur: Pur }) {
     <Page title={say("inv.title")}>
       <Tabs at="bills" say={say} />
       <p className={s.muted}>{say("inv.intro")}</p>
-      <h2 className={s.h2}>{say("inv.ready")}</h2>
-      {ready.length === 0 && <Empty compact title={say("inv.noneReady")} />}
-      <ul className={s.rows}>
-        {ready.map((o) => <ToBillRow key={o.id} pur={pur} o={o} />)}
-      </ul>
-      <h2 className={s.h2}>{say("inv.all")}</h2>
+      <Card as="section" labelledBy="inv-ready" container>
+        <SectionHeader id="inv-ready" title={say("inv.ready")} />
+        {ready.length === 0 && <Empty compact title={say("inv.noneReady")} />}
+        <ul className={pc.rows}>
+          {ready.map((o) => <ToBillRow key={o.id} pur={pur} o={o} />)}
+        </ul>
+      </Card>
+      <Card as="section" labelledBy="inv-all" container>
+        <SectionHeader id="inv-all" title={say("inv.all")} />
       <div className={`${b.seg} ${b.segWrap}`} role="group"
         aria-label={say("inv.filter")}>
         {FILTERS.map((f) => (
@@ -131,9 +137,10 @@ export function MatchList(p: { pur: Pur }) {
       {pur.p.invoices.length === 0 && <Empty compact title={say("inv.none")} />}
       {pur.p.invoices.length > 0 && rows.length === 0 && (
         <Empty compact title={say("gr.noMatch")} />)}
-      <ul className={s.rows}>
-        {rows.map((i) => <InvoiceRow key={i.id} pur={pur} i={i} />)}
-      </ul>
+        <ul className={pc.rows}>
+          {rows.map((i) => <InvoiceRow key={i.id} pur={pur} i={i} />)}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -189,7 +196,7 @@ function InvoiceEditor(p: { pur: Pur; o: Order; base?: Invoice;
   };
   return (
     <>
-      <div className={s.form}>
+      <Card container><div className={s.form}>
         <label className={s.field}>{say("inv.ref")}
           <input value={ref} maxLength={80}
             onChange={(e) => setRef(e.target.value)} /></label>
@@ -199,8 +206,8 @@ function InvoiceEditor(p: { pur: Pur; o: Order; base?: Invoice;
         <label className={s.field}>{say("inv.due")}
           <input type="date" value={due} min={issue}
             onChange={(e) => setDue(e.target.value)} /></label>
-      </div>
-      <div className={s.scroll}>
+      </div></Card>
+      <Card container><div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("inv.line")}</th>
             <th className={s.num}>{say("inv.left")}</th>
@@ -220,9 +227,11 @@ function InvoiceEditor(p: { pur: Pur; o: Order; base?: Invoice;
               </tr>))}
           </tbody>
         </table>
-      </div>
-      <h2 className={s.h2}>{say("inv.three")}</h2>
-      <MatchTable pur={pur} inv={draft} />
+      </div></Card>
+      <Card as="section" labelledBy="inv-three-new" container>
+        <SectionHeader id="inv-three-new" title={say("inv.three")} />
+        <MatchTable pur={pur} inv={draft} />
+      </Card>
       <div className={s.form}>
         {tried && problems.length > 0 && (
           <ul className={s.checks} role="alert">
@@ -255,8 +264,9 @@ export function MatchForm(p: { pur: Pur; orderId: string }) {
   if (!pur.can.match || !mayBillOn(o)) {
     return <Page title={head}><Tabs at="bills" say={say} />
       {crumb(pur, "inv.back", ["bills"])}
-      <p className={s.note}>{say(pur.can.match ? "inv.orderNotOpen"
-        : "inv.cannotMatch")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{say(pur.can.match ? "inv.orderNotOpen"
+          : "inv.cannotMatch")}</p></Card></Page>;
   }
   return (
     <Page title={head}>
@@ -318,6 +328,7 @@ export function MatchPage(p: { pur: Pur; id: string }) {
         <Status state={i.state === "entered" ? "draft" : "booked"}
           word={say(stateWord(i))} />
       </div>
+      <Card variant="flat" container>
       <ul className={s.where}>
         <li><strong>{say("inv.ref")}</strong> {i.supplierRef}</li>
         <li><strong>{say("gr.order")}</strong> <a href={hrefOf("purchase",
@@ -333,13 +344,17 @@ export function MatchPage(p: { pur: Pur; id: string }) {
         {i.exceptionReason !== "" && <li><strong>{say("inv.exReason")}
         </strong> {i.exceptionReason}</li>}
       </ul>
+      </Card>
       {i.state === "handed-off" && i.billId !== null && (
-        <p className={s.note}>{say("inv.payNow", { st: bill === undefined
-          ? say("inv.payGone") : say(`inv.ps.${bill.state}`) })}{" "}
+        <Card variant="tinted" tone="info"><p>{say("inv.payNow", {
+          st: bill === undefined ? say("inv.payGone")
+            : say(`inv.ps.${bill.state}`) })}{" "}
           <a href={hrefOf("payables", "bills", i.billId)}>
-            {say("inv.openPay")}</a></p>)}
-      <h2 className={s.h2}>{say("inv.three")}</h2>
-      <MatchTable pur={pur} inv={i} />
+            {say("inv.openPay")}</a></p></Card>)}
+      <Card as="section" labelledBy="inv-three" container>
+        <SectionHeader id="inv-three" title={say("inv.three")} />
+        <MatchTable pur={pur} inv={i} />
+      </Card>
       {i.state === "entered" && mine && pur.can.match && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -352,7 +367,7 @@ export function MatchPage(p: { pur: Pur; id: string }) {
             }}>{say("inv.delete")}</button>
         </div>)}
       {again && pur.can.match && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           <p className={s.muted}>{say(i.state === "entered" ? "inv.handNote"
             : "inv.handAgain")}</p>
           {ex && mayException(pur.seat) && (
@@ -366,8 +381,9 @@ export function MatchPage(p: { pur: Pur; id: string }) {
               disabled={stop !== null} onClick={hand}>
               {say(ex ? "inv.handEx" : "inv.hand")}</button>
           </div>
-        </div>)}
-      <h2 className={s.h2}>{say("gr.where")}</h2>
+        </div></Card>)}
+      <Card as="section" labelledBy="inv-where" container>
+      <SectionHeader id="inv-where" title={say("gr.where")} />
       <ul className={s.where}>
         <li>{say("inv.whereList")} <a href={hrefOf("purchase", "bills")}>
           {say("tab.bills")}</a></li>
@@ -380,6 +396,7 @@ export function MatchPage(p: { pur: Pur; id: string }) {
             cr: journal.lines.filter((l) => l.credit > 0n).map((l) =>
               acctLabel(l.account, pur.lang)).join(", ") })}</li>
       </ul>
+      </Card>
     </Page>
   );
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { StatusChip, type KitTone } from "../ui/kit";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import s from "../payables/payables.module.css";
 import pc from "./purchase.module.css";
@@ -54,7 +55,7 @@ const TABS: [WordKey, string[]][] = [
 export function Tabs(p: { at: string; say: Say }) {
   return (
     <nav aria-label={p.say("tab.label")} className={pc.nav}>
-      <ul className={`${s.tabs} ${pc.tabs}`}>
+      <ul className={pc.tabs}>
         {TABS.map(([k, rest]) => (
           <li key={k}>
             <a href={hrefOf("purchase", ...rest)}
@@ -66,8 +67,22 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** The tone of each state word: the word itself says the status. */
+const STATE_TONE: Record<string, KitTone> = {
+  draft: "neutral", entered: "neutral", cancelled: "neutral",
+  closed: "positive", booked: "positive", awarded: "positive",
+  ordered: "positive", received: "positive", closedAtReceipt: "positive",
+  "signed-off": "positive", matched: "positive", waiting: "attention",
+  declined: "critical", mismatch: "critical", open: "info", sent: "info",
+  "within-tolerance": "attention",
+};
+
+/** A state word as a StatusChip (the word is the state; the tone and
+ * icon repeat it). */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <span data-state={p.state}>
+    <StatusChip tone={STATE_TONE[p.state] ?? "neutral"}>{p.word}
+    </StatusChip></span>;
 }
 
 export const crumb = (pur: Pur, key: WordKey, rest: string[]): ReactNode => (

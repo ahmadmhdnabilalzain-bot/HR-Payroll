@@ -6,7 +6,9 @@ import { overviewFigures, type OverviewFigures } from "./report-overview";
 import type { Pur } from "./usePur";
 import { centreHeads, waitingFor } from "./work";
 import type { WordKey } from "./words";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import s from "../payables/payables.module.css";
+import pc from "./purchase.module.css";
 
 const STEPS: WordKey[] = ["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5",
   "ov.s6"];
@@ -41,20 +43,24 @@ export function Overview(p: { pur: Pur }) {
     <Page title={say("ov.title")}>
       <Tabs at="" say={say} />
       <p className={s.muted}>{say("ov.intro")}</p>
-      {empty && <p className={s.note}>{say("ov.empty")}</p>}
-      <ul className={s.tiles}>
+      {empty && <Card variant="tinted" tone="info">
+        <p>{say("ov.empty")}</p></Card>}
+      <ul className={pc.figures}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("purchase", ...rest)}>{say(label)}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{say(note)}</span>
+          <li key={label}>
+            <StatTile label={say(label)} value={n} sub={say(note)}
+              href={hrefOf("purchase", ...rest)} />
           </li>))}
       </ul>
-      <h2 className={s.h2}>{say("ov.steps")}</h2>
-      <ol className={s.checks}>
-        {STEPS.map((k) => <li key={k}>{say(k)}</li>)}
-      </ol>
-      <p className={s.honest}>{say("ov.honest")}</p>
+      <Card as="section" labelledBy="ov-steps" container>
+        <SectionHeader id="ov-steps" title={say("ov.steps")} />
+        <ol className={s.checks}>
+          {STEPS.map((k) => <li key={k}>{say(k)}</li>)}
+        </ol>
+      </Card>
+      <Card variant="flat" informational>
+        <p>{say("ov.honest")}</p>
+      </Card>
     </Page>
   );
 }

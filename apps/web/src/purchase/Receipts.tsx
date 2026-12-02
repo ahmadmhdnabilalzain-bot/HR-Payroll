@@ -16,7 +16,9 @@ import { qtyOf, qtyText } from "./receipt-qty";
 import { stockIntents } from "./stock-intents";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import g from "./purchase-gr.module.css";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 
 /** Goods receipt (area 4): the list, the form and one receipt. */
@@ -26,8 +28,8 @@ function ReceiptRow(p: { pur: Pur; r: Receipt }) {
   const o = pur.p.orders.find((x) => x.id === r.orderId);
   const row = useRowLink({ href: hrefOf("purchase", "receipts", r.id) });
   return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
+    <li {...row} className={row.className}>
+      <Card variant="flat" pad="sm" container><div className={s.rowMain}>
         <a href={hrefOf("purchase", "receipts", r.id)}>
           <strong>{r.number}</strong></a>
         <span>{o?.number ?? ""} {o === undefined ? ""
@@ -36,7 +38,7 @@ function ReceiptRow(p: { pur: Pur; r: Receipt }) {
           date: pur.day(r.date), who: pur.who(r.by) })}</span>
         {r.deliveryNote !== "" && <span className={s.muted}>
           {pur.say("gr.noteNo", { n: r.deliveryNote })}</span>}
-      </div>
+      </div></Card>
     </li>
   );
 }
@@ -49,8 +51,8 @@ function WaitingRow(p: { pur: Pur; o: Order }) {
   const got = receivedBy(pur.p, o.id);
   const any = o.lines.some((l) => (got[l.id] ?? 0) > 0);
   return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
+    <li {...row} className={row.className}>
+      <Card variant="flat" pad="sm" container><div className={s.rowMain}>
         <strong>{o.number}</strong>
         <span>{pur.supplier(o.supplierId)}</span>
         <span className={s.muted}>{pur.say(any ? "gr.partly"
@@ -60,7 +62,7 @@ function WaitingRow(p: { pur: Pur; o: Order }) {
         <a className={`${b.btn} ${pur.can.buy ? b.primary : b.quiet}`}
           href={href}>{pur.say(pur.can.buy ? "gr.record"
             : "gr.openOrder")}</a>
-      </div>
+      </div></Card>
     </li>
   );
 }
@@ -93,12 +95,16 @@ export function ReceiptList(p: { pur: Pur }) {
       <Tabs at="receipts" say={say} />
       <p className={s.muted}>{say(pur.pay === null ? "gr.introOff"
         : "gr.intro")}</p>
-      <h2 className={s.h2}>{say("gr.waiting")}</h2>
-      {waiting.length === 0 && <Empty compact title={say("gr.noneWaiting")} />}
-      <ul className={s.rows}>
-        {waiting.map((o) => <WaitingRow key={o.id} pur={pur} o={o} />)}
-      </ul>
-      <h2 className={s.h2}>{say("gr.all")}</h2>
+      <Card as="section" labelledBy="gr-waiting" container>
+        <SectionHeader id="gr-waiting" title={say("gr.waiting")} />
+        {waiting.length === 0 &&
+          <Empty compact title={say("gr.noneWaiting")} />}
+        <ul className={pc.rows}>
+          {waiting.map((o) => <WaitingRow key={o.id} pur={pur} o={o} />)}
+        </ul>
+      </Card>
+      <Card as="section" labelledBy="gr-all" container>
+        <SectionHeader id="gr-all" title={say("gr.all")} />
       <div className={g.filters}>
         <label className={s.field}>{say("gr.byOrder")}
           <select value={order} onChange={(e) => setOrder(e.target.value)}>
@@ -119,9 +125,10 @@ export function ReceiptList(p: { pur: Pur }) {
       {pur.p.receipts.length === 0 && <Empty compact title={say("gr.none")} />}
       {pur.p.receipts.length > 0 && rows.length === 0 && (
         <Empty compact title={say("gr.noMatch")} />)}
-      <ul className={s.rows}>
-        {rows.map((r) => <ReceiptRow key={r.id} pur={pur} r={r} />)}
-      </ul>
+        <ul className={pc.rows}>
+          {rows.map((r) => <ReceiptRow key={r.id} pur={pur} r={r} />)}
+        </ul>
+      </Card>
     </Page>
   );
 }
@@ -148,8 +155,9 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
   if (!pur.can.buy || !mayReceiveOn(pur.p, o, pur.pay)) {
     return <Page title={head}><Tabs at="receipts" say={say} />
       {crumb(pur, "gr.back", ["receipts"])}
-      <p className={s.note}>{say(pur.can.buy ? "gr.orderNotOpen"
-        : "gr.cannotBuy")}</p>
+      <Card variant="tinted" tone="attention">
+        <p>{say(pur.can.buy ? "gr.orderNotOpen" : "gr.cannotBuy")}</p>
+      </Card>
       <p><a href={hrefOf("purchase", "orders", o.id)}>{say("gr.openOrder")}
       </a></p></Page>;
   }
@@ -184,15 +192,15 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
       {crumb(pur, "gr.back", ["receipts"])}
       <p className={s.muted}>{say("gr.formIntro", { sup:
         pur.supplier(o.supplierId) })}</p>
-      <div className={s.form}>
+      <Card container><div className={s.form}>
         <label className={s.field}>{say("gr.date")}
           <input type="date" value={date} max={pur.today} min={o.on}
             onChange={(e) => setDate(e.target.value)} /></label>
         <label className={s.field}>{say("gr.dn")}
           <input value={dn} maxLength={80}
             onChange={(e) => setDn(e.target.value)} /></label>
-      </div>
-      <div className={s.scroll}>
+      </div></Card>
+      <Card container><div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("gr.line")}</th>
             <th className={s.num}>{say("gr.ordered")}</th>
@@ -210,7 +218,7 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
                       ...qty, [l.id]: e.target.value })} /></td></tr>))}
           </tbody>
         </table>
-      </div>
+      </div></Card>
       <p className={s.muted}>{say("gr.capNote", {
         pct: (cap / 100).toFixed(1) })}</p>
       {stockPort().on && <p className={s.muted}>{say("gr.stockOn")}</p>}
@@ -269,6 +277,7 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
       <div className={s.actions}>
         <Status state="signed-off" word={say("gr.recorded")} />
       </div>
+      <Card variant="flat" container>
       <ul className={s.where}>
         <li><strong>{say("gr.order")}</strong> <a href={hrefOf("purchase",
           "orders", o.id)}>{o.number}</a></li>
@@ -280,7 +289,8 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
         {r.note !== "" && <li><strong>{say("gr.noteLabel")}</strong> {r.note}
         </li>}
       </ul>
-      <div className={s.scroll}>
+      </Card>
+      <Card container><div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("gr.line")}</th>
             <th className={s.num}>{say("gr.ordered")}</th>
@@ -299,16 +309,17 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
             <td className={s.num}><Explainable explanation={why}>
               <Amt n={receivedValue(ls)} /></Explainable></td></tr></tfoot>
         </table>
-      </div>
-      {stock.on && <p className={s.note}>{say("gr.stockEffect", {
-        n: moves.length })}</p>}
+      </div></Card>
+      {stock.on && <Card variant="tinted" tone="info">
+        <p>{say("gr.stockEffect", { n: moves.length })}</p></Card>}
       {stop === null && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={undo}>{say("gr.undo")}</button></div>)}
       {stop !== null && stop !== "not-yours" && r.by === pur.me && (
         <p className={s.muted}>{say(STOP_WORD[stop])}</p>)}
-      <h2 className={s.h2}>{say("gr.where")}</h2>
+      <Card as="section" labelledBy="gr-where" container>
+      <SectionHeader id="gr-where" title={say("gr.where")} />
       <ul className={s.where}>
         <li>{say("gr.whereList")} <a href={hrefOf("purchase", "receipts")}>
           {say("tab.receipts")}</a></li>
@@ -321,6 +332,7 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
         {pur.pay !== null && <li>{say("gr.whereBills")} <a href={hrefOf(
           "purchase", "bills")}>{say("tab.bills")}</a></li>}
       </ul>
+      </Card>
     </Page>
   );
 }

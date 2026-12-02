@@ -1,6 +1,7 @@
 import { matchWithTolerance, type MatchLineIn } from "@payroll/engine";
 import { Explainable } from "../components/explain/Explain";
 import { Amt, Status } from "./Bits";
+import { Card } from "../ui/kit";
 import { matchInputs } from "./derive";
 import { matchExplain } from "./match-explain";
 import type { Invoice } from "./model";
@@ -28,9 +29,9 @@ export function MatchTable(p: { pur: Pur; inv: Invoice }) {
   const out = matchWithTolerance(ins, t);
   return (
     <>
-      <p className={s.note}>{say("inv.overall", {
+      <Card variant="tinted" tone="info"><p>{say("inv.overall", {
         st: say(`inv.st.${out.status}`) })} {say(`inv.stw.${out.status}`)}
-      </p>
+      </p></Card>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("inv.line")}</th>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { EXPENSE_ACCOUNTS } from "../payables/chart";
 import { newKey } from "../payables/util";
 import { AmountInput, plainAmt, tryAmt } from "./Bits";
@@ -58,9 +59,9 @@ export function LinesEditor(p: { pur: Pur; lines: LineText[];
     p.onChange(p.lines.map((l) => l.key === key ? { ...l, ...patch } : l));
   return (
     <>
-      <h2 className={s.h2}>{say("req.lines")}</h2>
+      <SectionHeader title={say("req.lines")} />
       {p.lines.map((l, i) => (
-        <div key={l.key} className={s.lineBox}>
+        <Card key={l.key} variant="flat" container>
           <label className={s.field}>{say("req.lDesc", { n: i + 1 })}
             <input value={l.description} maxLength={200} onChange={(e) =>
               set(l.key, { description: e.target.value })} /></label>
@@ -87,7 +88,7 @@ export function LinesEditor(p: { pur: Pur; lines: LineText[];
               onClick={() => p.onChange(p.lines.filter((x) =>
                 x.key !== l.key))}>{say("req.lRemove", { n: i + 1 })}
             </button></div>}
-        </div>))}
+        </Card>))}
       {p.lines.length < MAX_LINES && <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => p.onChange([...p.lines, blankLine()])}>

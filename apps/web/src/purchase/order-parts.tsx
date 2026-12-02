@@ -2,6 +2,7 @@ import { useState } from "react";
 import b from "../ui/button.module.css";
 import { accountLabel } from "../payables/chart";
 import { Amt } from "./Bits";
+import { Card } from "../ui/kit";
 import { lineNet } from "./derive";
 import type { Order, OrderLine, OrderTerms } from "./model";
 import { diffOf, type DiffItem } from "./order-diff";
@@ -17,10 +18,10 @@ export function RouteView(p: { pur: Pur; o: Order }) {
   const declined = o.signs.find((g) => g.verdict === "decline");
   if (o.route.length === 0) {
     return <>
-      {declined !== undefined && <p className={s.note}>{say(
-        "po.step.declined", { name: pur.who(declined.by),
+      {declined !== undefined && <Card variant="tinted" tone="critical">
+        <p>{say("po.step.declined", { name: pur.who(declined.by),
           role: say(`po.role.${declined.role}`),
-          date: pur.day(declined.on), reason: declined.reason })}</p>}
+          date: pur.day(declined.on), reason: declined.reason })}</p></Card>}
       <p className={s.muted}>{say("po.routeNone")}</p></>;
   }
   return (
@@ -113,7 +114,8 @@ export function Versions(p: { pur: Pur; o: Order }) {
         const diff = diffOf(v, after);
         const shown = open === v.version;
         return (
-          <section key={v.version} className={x.version}>
+          <Card as="section" key={v.version} variant="flat" pad="sm"
+            container>
             <strong>{say("po.v.row", { v: v.version })}</strong>
             <span className={s.muted}>{say("po.v.replaced", {
               date: pur.day(v.on), name: pur.who(v.by), reason: v.reason,
@@ -135,7 +137,7 @@ export function Versions(p: { pur: Pur; o: Order }) {
               <LinesTable pur={pur} lines={v.lines} />
               <TermsView pur={pur} terms={v.terms} />
             </>}
-          </section>);
+          </Card>);
       })}
     </div>
   );

@@ -13,6 +13,7 @@ import {
 import { ageColumns, waitingText } from "./perf-table";
 import type { RepCtx } from "./report-ctx";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -38,14 +39,15 @@ function Shown(p: { c: RepCtx; sort: AgeSort;
       return { ok: false as const };
     }
   }, [c.pay, c.today, c.lang, sort]);
-  const head = <h2 className={s.h2}>{c.say("age.title")}</h2>;
+  const head = <SectionHeader title={c.say("age.title")} />;
   if (!a.ok) {
-    return <section className={r.age}>{head}
-      <p className={s.error} role="alert">{c.say("rep.error")}</p></section>;
+    return <Card as="section" container className={r.age}>{head}
+      <p className={s.error} role="alert">{c.say("rep.error")}</p></Card>;
   }
   if (a.v === null) {
-    return <section className={r.age}>{head}
-      <p className={s.note}>{c.say("age.off")}</p></section>;
+    return <Card as="section" container className={r.age}>{head}
+      <Card variant="tinted" tone="info"><p>{c.say("age.off")}</p></Card>
+    </Card>;
   }
   const g = a.v;
   const cols = ageColumns(c);
@@ -59,7 +61,8 @@ function Shown(p: { c: RepCtx; sort: AgeSort;
   </>;
   const wait = waitingText(c, g);
   return (
-    <section className={r.age} aria-label={c.say("age.title")}>
+    <Card as="section" container className={r.age}
+      ariaLabel={c.say("age.title")}>
       {head}
       <p className={s.muted}>
         {c.say("age.note", { date: c.day(c.today) })}</p>
@@ -72,7 +75,8 @@ function Shown(p: { c: RepCtx; sort: AgeSort;
           </select></label>
       </div>
       {g.rows.length === 0
-        ? <p className={s.note}>{c.say("age.empty")}</p>
+        ? <Card variant="tinted" tone="info"><p>{c.say("age.empty")}</p>
+        </Card>
         : <div className={s.scroll}><table className={s.table}>
           <thead><tr>{cols.map((x) => <th key={x.label}
             className={x.end === true ? s.num : undefined}>{x.label}</th>)}
@@ -97,7 +101,7 @@ function Shown(p: { c: RepCtx; sort: AgeSort;
       {wait !== null && <p className={s.muted}>
         <Explainable explanation={explainWaiting(c, g.waiting)}>
           {wait}</Explainable></p>}
-    </section>
+    </Card>
   );
 }
 
@@ -111,7 +115,8 @@ function Drill(p: { c: RepCtx; x: AgeRow }) {
   const { c, x } = p;
   return (
     <div className={s.form}>
-      <h3 className={s.h2}>{c.say("age.d.bills", { name: x.name })}</h3>
+      <SectionHeader level={3} title={c.say("age.d.bills",
+        { name: x.name })} />
       <ul>{x.bills.map((b) => <li key={b.bill.id}>
         <a href={hrefOf("payables", "bills", b.bill.id)}>
           {b.bill.number || b.bill.id}</a>{" "}

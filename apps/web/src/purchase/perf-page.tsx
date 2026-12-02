@@ -16,6 +16,7 @@ import { ageingPart, perfColumns, perfDoc } from "./perf-table";
 import { ctxOf, money, qtyText, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -52,7 +53,7 @@ export function Performance(p: { pur: Pur }) {
       <p className={s.muted}>
         {c.say("rep.asOf", { date: c.day(c.today) })}</p>
       <p className={s.muted}>{c.say("rep.perf.note")}</p>
-      <div className={r.bar}>
+      <Card variant="flat" pad="sm" container className={r.bar}>
         <label>{c.say("rep.f.sortPerf")}
           <select value={sort} onChange={(e) =>
             setSort(e.target.value as PerfSort)}>
@@ -62,7 +63,8 @@ export function Performance(p: { pur: Pur }) {
           </select></label>
         <DownloadPdf doc={doc} />
         <DownloadData source={doc} filename={c.say("rep.perf.file")} />
-      </div>
+      </Card>
+      <Card pad="sm" container>
       {rows.length === 0
         ? <Empty compact title={c.say("rep.perf.empty")} />
         : <div className={s.scroll}><table className={s.table}>
@@ -91,8 +93,11 @@ export function Performance(p: { pur: Pur }) {
                 <td colSpan={cols.length}><Drill c={c} x={x} /></td></tr>}
             </Fragment>))}
           </tbody></table></div>}
+      </Card>
       <AgeingSection c={c} seat={p.pur.seat} sort={age} onSort={setAge} />
-      <p className={s.honest}>{c.say("rep.perf.honest")}</p>
+      <Card variant="flat" informational>
+        <p>{c.say("rep.perf.honest")}</p>
+      </Card>
     </Page>
   );
 }
@@ -101,8 +106,10 @@ function Drill(p: { c: RepCtx; x: PerfRow }) {
   const { c, x } = p;
   const del = new Map(x.deliveries.map((d) => [d.order.id, d]));
   return (
+    <Card variant="flat" pad="sm" container>
     <div className={s.form}>
-      <h3 className={s.h2}>{c.say("rep.d.orders", { name: x.name })}</h3>
+      <SectionHeader level={3} title={c.say("rep.d.orders",
+        { name: x.name })} />
       <ul>{x.orders.map((o) => {
         const d = del.get(o.id);
         const said = d === undefined ? c.say("rep.d.notDue")
@@ -115,7 +122,7 @@ function Drill(p: { c: RepCtx; x: PerfRow }) {
           {" "}<span className={d?.late === true ? r.late : undefined}>
             {said}</span></li>;
       })}</ul>
-      <h3 className={s.h2}>{c.say("rep.d.bills")}</h3>
+      <SectionHeader level={3} title={c.say("rep.d.bills")} />
       {x.prices.length === 0
         ? <p className={s.muted}>{c.say("rep.d.noBills")}</p>
         : <ul>{x.prices.map((b, i) => <li key={`${b.invoice}:${i}`}>
@@ -125,5 +132,6 @@ function Drill(p: { c: RepCtx; x: PerfRow }) {
             qty: qtyText(b.billedMilli) })}{" "}
           <Amt n={b.billedUnit} /> / <Amt n={b.orderUnit} /></li>)}</ul>}
     </div>
+    </Card>
   );
 }
