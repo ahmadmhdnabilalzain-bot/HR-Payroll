@@ -8,3 +8,13 @@
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
+
+/* Room under the journal, the last block of the page, for the phone's
+ * bottom bars (App.module.css --phone-nav-h, --phone-bar-h), so its
+ * button can scroll fully above them. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .journalRoom {
+    padding-block-end: calc(var(--phone-bar-h) + var(--phone-nav-h) +
+      env(safe-area-inset-bottom));
+  }
+}

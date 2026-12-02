@@ -59,7 +59,8 @@ export function PensionContributionsScreen() {
     pdf={gcc.off ? undefined : { sections: gccPdfSections(gcc, lang) }} />
   {!gcc.off && <GccSection t={gcc} title={say("g.title")}
     csv={`pension-contributions-gcc-${stamp}.csv`} />}
-  {state.featureOn["pension-extras"] && <PensionJournal />}</>;
+  {state.featureOn["pension-extras"] && (
+    <div className={pn.journalRoom}><PensionJournal /></div>)}</>;
 }
 
 /** GCC nationals: a section of its own, with its own totals line. */
