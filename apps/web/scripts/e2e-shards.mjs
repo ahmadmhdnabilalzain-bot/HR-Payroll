@@ -64,7 +64,7 @@ const quick = [
   // The phone matrix's known-answer checks and a smoke walk; the whole
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
   q("devices", 10, { project: "desktop" }),
-  q("pay-extras", 15),
+  q("scenarios", 20), q("pay-extras", 15),
   q("perf", 25),
   q("projects", 10), q("forecast", 10), q("demo-connectors", 10),
   // LEDGER b7: the three finance features behind their Setup switches.
