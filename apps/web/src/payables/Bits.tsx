@@ -1,12 +1,14 @@
 import { fils } from "@payroll/engine";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
+import { PageHead, type Crumb, type HeaderState } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import type { Fils } from "./model";
 import type { Pay } from "./usePay";
-import { PageHead, type Crumb, type HeaderState } from "../ui/templates";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "./payables.module.css";
 
@@ -41,7 +43,7 @@ export function Page(p: { title: string; state?: HeaderState;
   children: ReactNode }) {
   const say = useWords();
   return (
-    <div className={s.wrap}>
+    <div className={tpl.page}>
       <PageHead title={p.title}
         crumbs={p.crumbs ?? [{ label: say("ov.title"),
           href: hrefOf("payables") }]}
@@ -50,6 +52,24 @@ export function Page(p: { title: string; state?: HeaderState;
         {...(p.actions === undefined ? {} : { actions: p.actions })} />
       {p.children}
     </div>
+  );
+}
+
+/**
+ * A titled block on the page: a kit card whose title row is the kit's
+ * SectionHeader, named by it. `info` marks a block that only shows
+ * information (no control in it); otherwise it holds real controls.
+ */
+export function Block(p: { title: string; info?: boolean;
+  children: ReactNode }) {
+  const id = useId();
+  const info = p.info === true;
+  return (
+    <Card as="section" labelledBy={id} pad="md" className={s.stack}
+      informational={info} container={!info}>
+      <SectionHeader id={id} title={p.title} />
+      {p.children}
+    </Card>
   );
 }
 
@@ -75,12 +95,22 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** The tone of each bill, batch and account state (never colour alone:
+ * StatusChip keeps the word and its own mark). */
+const TONE: Record<string, KitTone> = { draft: "neutral",
+  waiting: "attention", "signed-off": "info", booked: "positive",
+  paid: "positive", declined: "critical" };
+
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return (
+    <span data-state={p.state}>
+      <StatusChip tone={TONE[p.state] ?? "neutral"}>{p.word}</StatusChip>
+    </span>
+  );
 }
 
 export const crumb = (pay: Pay, key: WordKey, rest: string[]): ReactNode => (
-  <p className={s.muted}>
+  <p className={s.back}>
     <a href={hrefOf("payables", ...rest)}>{pay.say(key)}</a>
   </p>
 );

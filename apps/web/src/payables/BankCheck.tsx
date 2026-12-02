@@ -3,7 +3,10 @@ import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
+import {
+  AmountInput, Amt, Block, Page, Status, Tabs,
+} from "./Bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
 import { proRefOfBatch } from "../pro/money";
@@ -48,7 +51,7 @@ export function BankCheck(p: { pay: Pay }) {
       <Tabs at="statement" say={say} />
       <p className={s.honest}>{say("stm.honest")}</p>
       <PayLinkNote />
-      <h2 className={s.h2}>{say("stm.matched")}</h2>
+      <Block title={say("stm.matched")}>
       {rec.matched.length === 0 && <Empty compact
         title={say("stm.noneMatched")} />}
       <ul className={s.rows}>
@@ -70,7 +73,8 @@ export function BankCheck(p: { pay: Pay }) {
             </li>);
         })}
       </ul>
-      <h2 className={s.h2}>{say("stm.notOn")}</h2>
+      </Block>
+      <Block title={say("stm.notOn")}>
       {rec.notOnStatement.length === 0 && <Empty compact
         title={say("stm.noneMissing")} />}
       <ul className={s.rows}>
@@ -91,7 +95,8 @@ export function BankCheck(p: { pay: Pay }) {
             </li>);
         })}
       </ul>
-      <h2 className={s.h2}>{say("stm.unexplained")}</h2>
+      </Block>
+      <Block title={say("stm.unexplained")} info>
       <p className={s.muted}>{say("stm.unexplainedNote")}</p>
       {rec.unexplained.length === 0 && <Empty compact
         title={say("stm.noneUnexplained")} />}
@@ -103,10 +108,11 @@ export function BankCheck(p: { pay: Pay }) {
             <div className={s.rowSide}><Amt n={l.amount} /></div>
           </li>))}
       </ul>
+      </Block>
       {mayWork(pay.seat) && (
-        <form className={s.form} onSubmit={(e) => { e.preventDefault();
-          add(); }}>
-          <h2 className={s.h2}>{say("stm.addTitle")}</h2>
+        <Card container><form className={s.form} onSubmit={(e) => {
+          e.preventDefault(); add(); }}>
+          <SectionHeader title={say("stm.addTitle")} />
           <p className={s.muted}>{say("pay.stmtNote")}</p>
           <div className={s.grid2}>
             <label className={s.field}>{say("stm.date")}
@@ -122,7 +128,7 @@ export function BankCheck(p: { pay: Pay }) {
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
               {say("stm.add")}</button></div>
-        </form>)}
+        </form></Card>)}
     </Page>
   );
 }

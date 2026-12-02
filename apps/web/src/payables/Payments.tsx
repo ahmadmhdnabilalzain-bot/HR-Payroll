@@ -4,7 +4,10 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, crumb, Page, Status, Tabs } from "./Bits";
+import {
+  AmountInput, Amt, Block, crumb, Page, Status, Tabs,
+} from "./Bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { maySign, mayWork } from "./access";
 import { billTotal } from "./bills";
 import type { Pay } from "./usePay";
@@ -52,8 +55,7 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
         : { word: say("ps.upToDate"), tone: "success" }}>
       <Tabs at="payments" say={say} />
       {work && (
-        <>
-          <h2 className={s.h2}>{say("pay.ready")}</h2>
+        <Block title={say("pay.ready")}>
           {ready.length === 0 && <Empty compact title={say("pay.noneReady")} />}
           <ul className={s.rows}>
             {ready.map((x) => (
@@ -78,8 +80,8 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={pick.length === 0} onClick={create}>
               {say("pay.propose")}</button></div>
-        </>)}
-      <h2 className={s.h2}>{say("pay.batches")}</h2>
+        </Block>)}
+      <Block title={say("pay.batches")}>
       <ul className={s.rows}>
         {w.batches.map((x) => (
           <li key={x.id} className={s.row}>
@@ -101,6 +103,7 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
             </div>
           </li>))}
       </ul>
+      </Block>
     </Page>
   );
 }
@@ -155,6 +158,7 @@ export function BatchPage(p: { pay: Pay; id: string }) {
           {confirmed ? say("pay.confirmed") : say("pay.notOnStatement")}
         </span>}
       </div>
+      <Card informational>
       <ul className={s.where}>
         <li><strong>{say("pay.proposedBy")}</strong>{pay.who(batch.by)},
           {" "}{pay.day(batch.on)}</li>
@@ -165,6 +169,8 @@ export function BatchPage(p: { pay: Pay; id: string }) {
         {batch.paidBy !== null && <li><strong>{say("pay.paidBy")}</strong>
           {pay.who(batch.paidBy)}, {pay.day(batch.paidOn)}</li>}
       </ul>
+      </Card>
+      <Card container>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead><tr><th>{say("form.supplier")}</th><th>{say("bill.number")}
@@ -191,11 +197,12 @@ export function BatchPage(p: { pay: Pay; id: string }) {
           </tfoot>
         </table>
       </div>
+      </Card>
       <p className={s.honest}>{say("pay.noFile")}</p>
       {stop !== null && batch.state !== "paid" && <p className={s.note}>
         {say("pay.stopped")}</p>}
       {batch.state === "waiting" && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           <p className={s.note}>{say("pay.waitingNote", { name:
             pay.who(batch.by) })}</p>
           {sign && (
@@ -215,9 +222,9 @@ export function BatchPage(p: { pay: Pay; id: string }) {
             </>)}
           {batch.by === pay.me && <p className={s.muted}>
             {say("pay.notYours")}</p>}
-        </div>)}
+        </div></Card>)}
       {batch.state === "signed-off" && mayWork(pay.seat) && (
-        <div className={s.form}>
+        <Card container><div className={s.form}>
           <p className={s.muted}>{say("pay.markNote")}</p>
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
@@ -231,16 +238,16 @@ export function BatchPage(p: { pay: Pay; id: string }) {
                 onClick={() => pay.act({ type: "pay-batch-undo", id: batch.id,
                   by: pay.me })}>{say("act.takeBackDecision")}</button>)}
           </div>
-        </div>)}
+        </div></Card>)}
       {batch.state === "declined" && mine && batch.decidedBy === pay.me && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => pay.act({ type: "pay-batch-undo", id: batch.id,
               by: pay.me })}>{say("act.takeBackDecision")}</button></div>)}
       {batch.state === "paid" && !confirmed && mayWork(pay.seat) && (
-        <form className={s.form} onSubmit={(e) => { e.preventDefault();
-          add(); }}>
-          <h2 className={s.h2}>{say("pay.stmtTitle")}</h2>
+        <Card container><form className={s.form} onSubmit={(e) => {
+          e.preventDefault(); add(); }}>
+          <SectionHeader title={say("pay.stmtTitle")} />
           <p className={s.muted}>{say("pay.stmtNote")}</p>
           <div className={s.grid2}>
             <label className={s.field}>{say("stm.date")}
@@ -261,7 +268,7 @@ export function BatchPage(p: { pay: Pay; id: string }) {
               }}>{say("pay.stmtShortcut")}</button>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
               {say("stm.add")}</button></div>
-        </form>)}
+        </form></Card>)}
       {batch.state === "paid" && confirmed && <p className={s.note}>
         {say("pay.confirmedNote")} <a href={hrefOf("payables", "statement")}>
           {say("tab.stmt")}</a></p>}

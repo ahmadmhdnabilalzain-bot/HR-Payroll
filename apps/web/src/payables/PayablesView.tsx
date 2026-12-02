@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
-import { Page, Tabs } from "./Bits";
+import { Block, Page, Tabs } from "./Bits";
+import { StatTile } from "../ui/kit";
 import { BankCheck } from "./BankCheck";
 import { BillForm } from "./BillForm";
 import { BillList } from "./Bills";
@@ -36,17 +37,17 @@ function Overview(p: { pay: Pay }) {
       <p className={s.muted}>{say("ov.intro")}</p>
       <ul className={s.tiles}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("payables", ...rest)}>{label}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{note}</span>
+          <li key={label}>
+            <StatTile label={label} value={n} sub={note} ariaLabel={label}
+              href={hrefOf("payables", ...rest)} />
           </li>))}
       </ul>
-      <h2 className={s.h2}>{say("ov.steps")}</h2>
-      <ol className={s.checks}>
-        {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5", "ov.s6"] as const)
-          .map((k) => <li key={k}>{say(k)}</li>)}
-      </ol>
+      <Block title={say("ov.steps")} info>
+        <ol className={s.checks}>
+          {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5", "ov.s6"] as const)
+            .map((k) => <li key={k}>{say(k)}</li>)}
+        </ol>
+      </Block>
       <p className={s.honest}>{say("ov.honest")}</p>
     </Page>
   );

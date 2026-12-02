@@ -5,7 +5,8 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { buttonClass } from "../ui/Button";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, Block, crumb, Page, Status, Tabs } from "./Bits";
+import { Card, SectionHeader } from "../ui/kit";
 import { mayWork } from "./access";
 import { billTotal } from "./bills";
 import type { SupplierFields } from "./model";
@@ -38,6 +39,7 @@ export function SupplierList(p: { pay: Pay }) {
         href={hrefOf("payables", "suppliers", "new")}>{say("sup.add")}</a>
         : undefined}>
       <Tabs at="suppliers" say={say} />
+      <Card container>
       <ul className={s.rows}>
         {w.suppliers.map((x) => {
           const bills = w.bills.filter((y) => y.supplierId === x.id);
@@ -60,6 +62,7 @@ export function SupplierList(p: { pay: Pay }) {
             </li>);
         })}
       </ul>
+      </Card>
     </Page>
   );
 }
@@ -107,6 +110,7 @@ export function SupplierForm(p: FormProps) {
       <Tabs at="suppliers" say={say} />
       {crumb(pay, "sup.back", ["suppliers"])}
       {seed !== undefined && <p className={s.note}>{say("sup.fromDoc")}</p>}
+      <Card container>
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         save(); }}>
         <label className={s.field}>{say("sup.name")}
@@ -122,7 +126,7 @@ export function SupplierForm(p: FormProps) {
         <label className={s.field}>{say("sup.address")}
           <input value={f.address} onChange={(e) =>
             setF({ ...f, address: e.target.value })} /></label>
-        <h2 className={s.h2}>{say("sup.acctTitle")}</h2>
+        <SectionHeader title={say("sup.acctTitle")} />
         <p className={s.muted}>{say("sup.acctRule")}</p>
         <label className={s.field}>{say("sup.iban")}
           <input value={iban} onChange={(e) => setIban(e.target.value)}
@@ -150,6 +154,7 @@ export function SupplierForm(p: FormProps) {
             href={hrefOf("payables", "suppliers")}>{say("cancel")}</a>
         </div>
       </form>
+      </Card>
     </Page>
   );
 }
@@ -212,6 +217,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
       <Tabs at="suppliers" say={say} />
       {crumb(pay, "sup.back", ["suppliers"])}
       {!edit && (
+        <Card informational>
         <ul className={s.where}>
           <li><strong>{say("sup.trn")}</strong>
             {sup.trn === "" ? say("sup.noTrn") : fmtTrn(sup.trn)}</li>
@@ -219,11 +225,13 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
             {sup.address === "" ? "-" : sup.address}</li>
           <li><strong>{say("sup.addedBy")}</strong>
             {pay.who(sup.by)}, {pay.day(sup.on)}</li>
-        </ul>)}
+        </ul>
+        </Card>)}
       {work && !edit && <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => setEdit(true)}>{say("sup.edit")}</button></div>}
       {edit && (
+        <Card container>
         <form className={s.form} onSubmit={(e) => { e.preventDefault();
           saveEdit(); }}>
           <label className={s.field}>{say("sup.name")}
@@ -246,8 +254,9 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setEdit(false)}>{say("cancel")}</button>
           </div>
-        </form>)}
-      <h2 className={s.h2}>{say("sup.acctTitle")}</h2>
+        </form>
+        </Card>)}
+      <Block title={say("sup.acctTitle")}>
       <p>{now === null ? say("sup.noAcct") : `${now.bankName}, ${
         maskIbanTail(now.iban)}`}</p>
       <p className={s.muted}>{say("sup.acctRule")}</p>
@@ -271,7 +280,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
       {work && wait === undefined && (
         <form className={s.form} onSubmit={(e) => { e.preventDefault();
           requestChange(); }}>
-          <h2 className={s.h2}>{say("sup.changeTitle")}</h2>
+          <SectionHeader title={say("sup.changeTitle")} />
           <label className={s.field}>{say("sup.iban")}
             <input value={iban} dir="ltr" onChange={(e) =>
               setIban(e.target.value)} /></label>
@@ -291,8 +300,9 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
               {say("sup.changeSend")}</button></div>
         </form>)}
+      </Block>
       {err !== "" && edit && <p className={s.error} role="alert">{err}</p>}
-      <h2 className={s.h2}>{say("sup.history")}</h2>
+      <Block title={say("sup.history")}>
       {history.length === 0 && <p className={s.muted}>{say("sup.noHistory")}
       </p>}
       <ul className={s.rows}>
@@ -312,7 +322,8 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
                 : "st.declined")} />
           </li>))}
       </ul>
-      <h2 className={s.h2}>{say("sup.bills")}</h2>
+      </Block>
+      <Block title={say("sup.bills")}>
       {bills.length === 0 && <p className={s.muted}>{say("sup.noBills")}</p>}
       <ul className={s.rows}>
         {bills.map((x) => (
@@ -326,6 +337,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
               word={say(`bs.${x.state}`)} /><Amt n={billTotal(x)} /></div>
           </li>))}
       </ul>
+      </Block>
     </Page>
   );
 }
