@@ -13,7 +13,8 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { Empty, StatusPill } from "../../ui/templates";
+import { Empty } from "../../ui/templates";
+import { Card, StatusChip } from "../../ui/kit";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -73,10 +74,10 @@ function Sources(p: { may: boolean }) {
         {LAW_SOURCES.map((x) => {
           const c = lastChecked(state, x.id);
           return (
-            <li key={x.id} className={s.card}>
+            <Card as="li" variant="flat" pad="md" key={x.id}>
               <div className={s.cardHead}>
                 <h3 className={s.cardTitle}>{x.title}</h3>
-                <span className={s.tag}>{x.body}</span>
+                <StatusChip tone="neutral" quiet>{x.body}</StatusChip>
               </div>
               <p className={s.muted}>
                 <a href={x.url} target="_blank" rel="noopener noreferrer">
@@ -89,7 +90,7 @@ function Sources(p: { may: boolean }) {
                 : t("swIntelGov.lawChecked", { date: formatDate(c.on, lang),
                   note: CHECK_NOW_NOTE })}</p>
               {p.may && <CheckButton src={x} run={run} />}
-            </li>);
+            </Card>);
         })}
       </ul>
     </Block>
@@ -226,13 +227,14 @@ function Draft(p: { d: LawDraft }) {
   const so = p.d.signoff;
   const may = canAct(v, "lawwatch") && v.me !== e.by && so === null;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{e.note.title}</h3>
-        <StatusPill tone={so === null ? "warn" : so.verdict === "approve"
-          ? "done" : "stop"}>{so === null ? t("swIntelGov.lawStWaiting")
+        <StatusChip tone={so === null ? "attention" : so.verdict === "approve"
+          ? "positive" : "critical"}>{so === null
+          ? t("swIntelGov.lawStWaiting")
           : so.verdict === "approve" ? t("swIntelGov.lawStSigned")
-            : t("swIntelGov.lawStDeclined")}</StatusPill>
+            : t("swIntelGov.lawStDeclined")}</StatusChip>
       </div>
       <p className={s.muted}>{t("swIntelGov.lawDraftMeta", {
         policy: policy?.title ?? "", section: section?.number ?? "",
@@ -269,6 +271,6 @@ function Draft(p: { d: LawDraft }) {
         {so === null && v.me === e.by && <span className={s.muted}>
           {t("swIntelGov.lawSomeoneElse")}</span>}
       </div>
-    </li>
+    </Card>
   );
 }

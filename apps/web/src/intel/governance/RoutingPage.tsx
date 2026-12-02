@@ -8,7 +8,7 @@ import { useDemo } from "../../demo/state";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill } from "../../ui/templates";
+import { StatusChip, Card } from "../../ui/kit";
 import { awayToday } from "../../okr/store";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
@@ -78,17 +78,18 @@ function Step(p: { r: RouteRow; may: boolean }) {
   const chain = sample.chain.map((x) => SIGN_ROLE_TEXT[x])
     .join(` ${t("swIntelGov.routeThen")} `);
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{sample.title}</h3>
-        <StatusPill tone={verdict.kind === "ok" ? "ok" : applied !== null
-          || confirmed !== null ? "done" : "warn"}>
+        <StatusChip tone={verdict.kind === "ok" ? "positive"
+          : applied !== null || confirmed !== null ? "positive"
+            : "attention"}>
           {verdict.kind === "ok" ? t("swIntelGov.routeOnTrack")
             : applied !== null ? t("swIntelGov.routeRerouted")
               : confirmed !== null ? t("swIntelGov.routeConfirmed")
                 : verdict.kind === "reroute"
                   ? t("swIntelGov.routeNeedsStandIn")
-                  : t("swIntelGov.routeNeedsOwner")}</StatusPill>
+                  : t("swIntelGov.routeNeedsOwner")}</StatusChip>
       </div>
       <p className={s.muted}>{t("swIntelGov.routeSigns", { chain,
         role: SIGN_ROLE_TEXT[role], hours: sample.waitingHours })}</p>
@@ -153,6 +154,6 @@ function Step(p: { r: RouteRow; may: boolean }) {
             </div>)}
         </>
       )}
-    </li>
+    </Card>
   );
 }

@@ -22,7 +22,8 @@ import type { MessageKey } from "../../i18n/t";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
-import { Empty, StatusPill } from "../../ui/templates";
+import { Empty } from "../../ui/templates";
+import { Card, StatusChip } from "../../ui/kit";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -89,15 +90,16 @@ function Row(p: { r: StepReq }) {
     : t("swIntelGov.stepWhatPay",
       { amount: r.draft.amount.toLocaleString("en-US") });
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>
           <a href={itemHref("gov", stepItemId(r.id))}>
             {t("swIntelGov.stepKindFor", { kind: STEP_KIND_WORD[r.draft.kind],
               who: name(r.draft.personId) })}</a>
         </h3>
-        <StatusPill tone={r.stage === "done" ? "done" : r.stage ===
-          "declined" ? "stop" : "warn"}>{t(STAGE_WORD[r.stage])}</StatusPill>
+        <StatusChip tone={r.stage === "done" ? "positive" : r.stage ===
+          "declined" ? "critical" : "attention"}>
+          {t(STAGE_WORD[r.stage])}</StatusChip>
       </div>
       <p className={s.muted}>{mask(what)} {t("swIntelGov.stepAsked", {
         who: name(r.makerId), date: formatDate(r.raisedOn, lang) })}{" "}
@@ -109,7 +111,7 @@ function Row(p: { r: StepReq }) {
       {r.stage === "done" && r.draft.kind === "off-cycle" && (
         <p>{t("swIntelGov.stepPayNormal")}</p>)}
       <RequestActions requestId={r.id} />
-    </li>
+    </Card>
   );
 }
 

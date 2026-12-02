@@ -2,13 +2,13 @@ import { FRAUD_NOTE, FRAUD_TIER_WORD } from "../../demo/data/governance";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
-import { Empty, StatusPill } from "../../ui/templates";
+import { Empty } from "../../ui/templates";
 import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { findingRows, namedIn } from "./model";
 import { findingItemId } from "./ids";
 import s from "./gov.module.css";
-import { Card } from "../../ui/kit";
+import { Card, StatusChip } from "../../ui/kit";
 
 /**
  * `#/intel/fraud`: payroll records that need a person's look, ranked,
@@ -48,12 +48,13 @@ export function FraudPage() {
                       {f.title}</a>
                   </h3>
                   <span className={s.row}>
-                    <span className={`${s.tag} ${f.tier === "first"
-                      ? s.tagStrong : ""}`}>{FRAUD_TIER_WORD[f.tier]}</span>
-                    <StatusPill tone={done === null ? "warn" : "done"}>
+                    <StatusChip tone={f.tier === "first" ? "attention"
+                      : "neutral"} quiet>{FRAUD_TIER_WORD[f.tier]}</StatusChip>
+                    <StatusChip tone={done === null ? "attention"
+                      : "positive"}>
                       {done === null ? t("swIntelGov.fraudNeeds")
                         : t("swIntelGov.fraudSettled")}
-                    </StatusPill>
+                    </StatusChip>
                   </span>
                 </div>
                 <p className={s.muted}>{f.people.map(name).join(" and ")}
