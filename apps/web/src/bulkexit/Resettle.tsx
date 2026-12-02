@@ -110,7 +110,8 @@ function Payments(p: { o: Bulk }) {
   const b2 = o.state.bulkExit;
   const list = b2.payments.filter((x) => x.undone === null);
   return (
-    <Card as="section" labelledBy="rs-payments" pad="md">
+    <Card as="section" labelledBy="rs-payments" pad="md"
+      informational={list.length === 0}>
       <SectionHeader level={2} id="rs-payments"
         title={o.say("rs.payments")} />
       {list.length === 0 ? <p className={s.muted}>
@@ -159,7 +160,8 @@ function Owed(p: { o: Bulk }) {
     setPick([]);
   };
   return (
-    <Card as="section" labelledBy="rs-owed" pad="md">
+    <Card as="section" labelledBy="rs-owed" pad="md"
+      informational={owed.length === 0}>
       <SectionHeader level={2} id="rs-owed" title={o.say("rs.owed")} />
       {owed.length === 0 ? <p className={s.muted}>{o.say("rs.noOwed")}</p>
         : (
@@ -236,7 +238,8 @@ function Runs(p: { o: Bulk }) {
   const { o } = p;
   const list = [...o.state.bulkExit.runs].reverse();
   return (
-    <Card as="section" labelledBy="rs-runs" pad="md">
+    <Card as="section" labelledBy="rs-runs" pad="md"
+      informational={list.length === 0}>
       <SectionHeader level={2} id="rs-runs" title={o.say("rs.runs")} />
       {list.length === 0 ? <p className={s.muted}>{o.say("rs.noRuns")}</p>
         : (
