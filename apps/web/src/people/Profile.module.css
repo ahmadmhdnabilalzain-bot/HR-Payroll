@@ -11,7 +11,7 @@ div.page {
   block-size: 120px;
   margin-block-end: var(--space-4);
   overflow: hidden;
-  border: 1px solid var(--card-line);
+  border: 1px solid var(--color-divider);
   border-radius: var(--radius-card-lg);
   background: var(--color-accent-tint);
 }
@@ -49,7 +49,7 @@ div.page {
   transform: translateY(-50%);
   margin: 0;
   box-sizing: border-box;
-  border: 3px solid var(--color-surface);
+  border: 3px solid var(--color-raised);
   border-radius: 50%;
 }
 
