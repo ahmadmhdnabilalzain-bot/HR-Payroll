@@ -116,7 +116,9 @@ function Cell(p: { r: ZoneRow; fig: Fig; say: Say; onWhy(w: Why): void;
 /** An energy figure with its unit after it: "kWh", or "ك.و.س" in Arabic. */
 function KwhFig(p: { value: number; say: Say }) {
   return (
-    <>{p.value} <span data-unit="kWh">{p.say("bld.unit.kwh")}</span></>
+    // The trailing space keeps the unit a word of its own when the
+    // tile's text is read in one run (screen readers, text scans).
+    <>{p.value} <span data-unit="kWh">{p.say("bld.unit.kwh")}</span>{" "}</>
   );
 }
 
