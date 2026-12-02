@@ -2,13 +2,14 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref, type ItemKind } from "../../item/href";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { intViews, nameOf, reminders } from "../log";
 import { useRec } from "../useRec";
 import { CandidatePanel } from "./CandidatePanel";
 import { InterviewPanel } from "./InterviewPanel";
 import { OfferPanel } from "./OfferPanel";
 import { ReqPanel } from "./ReqPanel";
-import s from "../recruiting.module.css";
+import s from "./RecPanel.module.css";
 
 /**
  * What the item page shows under "How to fix it" for a recruiting
@@ -37,16 +38,18 @@ function ReminderPanel(p: { id: string }) {
   const iv = intViews(data, state).find((i) => i.id === r.interviewId);
   return (
     <div className={s.panel}>
-      <dl className={s.facts}>
-        <dt>{t("swRecruiting.rpFrom")}</dt><dd>{nameOf(data,
-          r.interviewerId)}</dd>
-        <dt>{t("swRecruiting.rpDue")}</dt><dd className={r.overdue ? s.late
-          : undefined}>{formatDate(r.dueIso, lang)}{r.overdue ? t(
-          "swRecruiting.rpLate") : ""}</dd>
-        <dt>{t("swRecruiting.rpSent")}</dt><dd>{r.sent}{r.lastSentIso ===
-          null ? "" : t("swRecruiting.rpLastOn", { date: formatDate(
-            r.lastSentIso, lang) })}</dd>
-      </dl>
+      <Card pad="md" informational>
+        <dl className={s.facts}>
+          <dt>{t("swRecruiting.rpFrom")}</dt><dd>{nameOf(data,
+            r.interviewerId)}</dd>
+          <dt>{t("swRecruiting.rpDue")}</dt><dd className={r.overdue ? s.late
+            : undefined}>{formatDate(r.dueIso, lang)}{r.overdue ? t(
+            "swRecruiting.rpLate") : ""}</dd>
+          <dt>{t("swRecruiting.rpSent")}</dt><dd>{r.sent}{r.lastSentIso ===
+            null ? "" : t("swRecruiting.rpLastOn", { date: formatDate(
+              r.lastSentIso, lang) })}</dd>
+        </dl>
+      </Card>
       <p className={s.quiet}>{t("swRecruiting.rpRule")}</p>
       <div className={s.row}>
         {iv !== undefined && (

@@ -3,6 +3,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { itemHref } from "../../item/href";
+import { Card, SectionHeader } from "../../ui/kit";
 import { candViews, intViews, nameOf, reminders, type IntView }
   from "../log";
 import { reqByKey } from "../reqs";
@@ -16,7 +17,7 @@ import { withVideoLink } from "../../videomeet/invite";
 import { useVideo } from "../../videomeet/useVideo";
 import { Scheduler } from "./Scheduler";
 import { MeetingFact } from "../ats/MeetingFact";
-import s from "../recruiting.module.css";
+import s from "./InterviewPanel.module.css";
 
 /**
  * An interview: when, who, the scorecards. HR moves, cancels, marks it
@@ -64,23 +65,25 @@ export function InterviewPanel(p: { id: string }) {
     : plain;
   return (
     <div className={s.panel}>
-      <dl className={s.facts}>
-        <dt>{t("swRecruiting.ipWhen")}</dt><dd>{t("swRecruiting.ipWhenLine",
-          { date: formatDate(iv.iso, lang), time: iv.time,
-            minutes: data.recruiting.defaults.interviewMinutes })}</dd>
-        <dt>{t("swRecruiting.ipPanel")}</dt><dd>{iv.panelIds.map((x) =>
-          nameOf(data, x)).join(", ")}</dd>
-        <dt>{t("swRecruiting.ipStatus")}</dt><dd>{{
-          booked: t("swRecruiting.ivWordBooked"),
-          held: t("swRecruiting.ipHeld"), done: t("swRecruiting.ipDone"),
-          cancelled: t("swRecruiting.ivWordCancelled") }[iv.status]}{
-          iv.rescheduled > 0 ? t("swRecruiting.ipMovedTimes",
-            { count: iv.rescheduled }) : ""}</dd>
-        <dt>{t("swRecruiting.ipCandidate")}</dt><dd><a href={itemHref(
-          "rec-candidate",
-          iv.candidateId)}>{cand?.name ?? iv.candidateId}</a></dd>
-        <MeetingFact link={iv.meetingLink} />
-      </dl>
+      <Card pad="md" container>
+        <dl className={s.facts}>
+          <dt>{t("swRecruiting.ipWhen")}</dt><dd>{t("swRecruiting.ipWhenLine",
+            { date: formatDate(iv.iso, lang), time: iv.time,
+              minutes: data.recruiting.defaults.interviewMinutes })}</dd>
+          <dt>{t("swRecruiting.ipPanel")}</dt><dd>{iv.panelIds.map((x) =>
+            nameOf(data, x)).join(", ")}</dd>
+          <dt>{t("swRecruiting.ipStatus")}</dt><dd>{{
+            booked: t("swRecruiting.ivWordBooked"),
+            held: t("swRecruiting.ipHeld"), done: t("swRecruiting.ipDone"),
+            cancelled: t("swRecruiting.ivWordCancelled") }[iv.status]}{
+            iv.rescheduled > 0 ? t("swRecruiting.ipMovedTimes",
+              { count: iv.rescheduled }) : ""}</dd>
+          <dt>{t("swRecruiting.ipCandidate")}</dt><dd><a href={itemHref(
+            "rec-candidate",
+            iv.candidateId)}>{cand?.name ?? iv.candidateId}</a></dd>
+          <MeetingFact link={iv.meetingLink} />
+        </dl>
+      </Card>
       <VideoBlock iv={iv} />
       {hr && open && (
         <div className={s.row}>
@@ -100,20 +103,24 @@ export function InterviewPanel(p: { id: string }) {
         </div>
       )}
       {moving && (
-        <div className={s.group}>
-          <h3 className={s.h3}>{t("swRecruiting.ipPickNew")}</h3>
-          <Scheduler panelIds={iv.panelIds} excludeId={iv.id}
-            picked={slot} onPick={setSlot} />
-          <div className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={slot === null} onClick={move}>{t(
-              "swRecruiting.ipMoveBtn")}</button>
+        <Card as="section" container pad="md"
+          ariaLabel={t("swRecruiting.ipPickNew")}>
+          <SectionHeader level={3} title={t("swRecruiting.ipPickNew")} />
+          <div className={s.form}>
+            <Scheduler panelIds={iv.panelIds} excludeId={iv.id}
+              picked={slot} onPick={setSlot} />
+            <div className={s.row}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={slot === null} onClick={move}>{t(
+                "swRecruiting.ipMoveBtn")}</button>
+            </div>
           </div>
-        </div>
+        </Card>
       )}
       {hr && cand !== undefined && iv.status === "booked" && (
-        <div className={s.group}>
-          <h3 className={s.h3}>{t("swRecruiting.ipMessageFor")}</h3>
+        <Card as="section" container pad="md"
+          ariaLabel={t("swRecruiting.ipMessageFor")}>
+          <SectionHeader level={3} title={t("swRecruiting.ipMessageFor")} />
           <div className={s.draft}>{invite}</div>
           <p className={s.quiet}>{notSentText(t)}</p>
           <div className={s.row}>
@@ -123,12 +130,13 @@ export function InterviewPanel(p: { id: string }) {
                 t("swRecruiting.ipInviteSaved"))}>{t(
                 "swRecruiting.ipSaveMessage")}</button>
           </div>
-        </div>
+        </Card>
       )}
       {iv.status === "held" && rems.length > 0 && (
-        <div className={s.group}>
-          <h3 className={s.h3}>{t("swRecruiting.ipFeedbackDue")}</h3>
-          <ul className={s.chain}>
+        <Card as="section" container pad="md"
+          ariaLabel={t("swRecruiting.ipFeedbackDue")}>
+          <SectionHeader level={3} title={t("swRecruiting.ipFeedbackDue")} />
+          <ul className={s.list}>
             {rems.map((r) => (
               <li key={r.id}>
                 <a href={itemHref("rec-reminder", r.id)}>{nameOf(data,
@@ -148,7 +156,7 @@ export function InterviewPanel(p: { id: string }) {
             ))}
           </ul>
           <p className={s.quiet}>{t("swRecruiting.ipReminderRule")}</p>
-        </div>
+        </Card>
       )}
       {mine && (iv.status === "held" || iv.status === "done" ||
         iv.status === "booked") && (
@@ -165,14 +173,19 @@ function ScoresBlock(p: { iv: IntView; basis: ReturnType<typeof scoreOf>;
   const { data } = useRec();
   const { t } = useLocale();
   if (!p.canSee) {
-    return <p className={s.note}>{t("swRecruiting.ipOthersLater")}</p>;
+    return (
+      <Card variant="flat" pad="sm" informational>
+        <p className={s.body}>{t("swRecruiting.ipOthersLater")}</p>
+      </Card>
+    );
   }
   if (p.iv.cards.length === 0) {
     return <p className={s.quiet}>{t("swRecruiting.ipNoCards")}</p>;
   }
   return (
-    <div className={s.group}>
-      <h3 className={s.h3}>{t("swRecruiting.ipScorecards")}</h3>
+    <Card as="section" pad="md" informational
+      ariaLabel={t("swRecruiting.ipScorecards")}>
+      <SectionHeader level={3} title={t("swRecruiting.ipScorecards")} />
       <Scroll label={t("swRecruiting.ipCardsTable")}>
         <table className={s.table}>
           <caption className="visually-hidden">{t(
@@ -193,11 +206,12 @@ function ScoresBlock(p: { iv: IntView; basis: ReturnType<typeof scoreOf>;
           </tbody>
         </table>
       </Scroll>
-      <p>{t("swRecruiting.ipWeightedLabel")} <strong>{p.basis.score ===
-        null ? t("swRecruiting.repNoneYet") : t("swRecruiting.cpScoreOf5",
-        { score: p.basis.score.toFixed(1) })}</strong></p>
+      <p className={s.body}>{t("swRecruiting.ipWeightedLabel")} <strong
+        className={s.score}>{p.basis.score === null
+          ? t("swRecruiting.repNoneYet") : t("swRecruiting.cpScoreOf5",
+            { score: p.basis.score.toFixed(1) })}</strong></p>
       <p className={s.quiet}>{p.basis.text}</p>
-      <ul className={s.chain}>
+      <ul className={s.list}>
         {p.iv.cards.map((c) => (
           <li key={c.id}><strong>{nameOf(data, c.interviewerId)}</strong>
             <span>{t("swRecruiting.ipRecommends", { rec: {
@@ -207,7 +221,7 @@ function ScoresBlock(p: { iv: IntView; basis: ReturnType<typeof scoreOf>;
             <span className={s.quiet}>{c.comment}</span></li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 }
 
@@ -231,44 +245,46 @@ function Scorecard(p: { iv: IntView; comps: { id: string; label: string;
       comment: text.trim() }, t("swRecruiting.ipFiled"));
   };
   return (
-    <form className={s.group} onSubmit={(e) => { e.preventDefault();
-      submit(); }} aria-labelledby="sc-h">
-      <h3 id="sc-h" className={s.h3}>{mine === undefined
-        ? t("swRecruiting.ipYourCard") : t("swRecruiting.ipYourCardFiled")}
-      </h3>
-      <p className={s.quiet}>{t("swRecruiting.ipRateHelp")}</p>
-      {p.comps.map((k) => (
-        <fieldset key={k.id} className={s.field}>
-          <legend>{k.label} ({k.weight}%)</legend>
-          <div className={s.rate}>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <label key={n}><input type="radio" name={`r-${k.id}`}
-                checked={ratings[k.id] === n}
-                onChange={() => setRatings({ ...ratings, [k.id]: n })} />
-                {n}</label>
-            ))}
-          </div>
-        </fieldset>
-      ))}
-      <label className={s.field}>{t("swRecruiting.ipRecommendation")}
-        <select value={pick} onChange={(e) => setPick(e.target.value as
-          Pick)}>
-          <option value="">{t("swRecruiting.ipChoose")}</option>
-          <option value="yes">{t("swRecruiting.ipGoAhead")}</option>
-          <option value="maybe">{t("swRecruiting.ipUndecided")}</option>
-          <option value="no">{t("swRecruiting.ipNotThisTime")}</option>
-        </select></label>
-      <label className={s.field}>{t("swRecruiting.ipWhatSaw")}
-        <textarea value={text} onChange={(e) => setText(e.target.value)} />
-      </label>
-      <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!full}>{mine === undefined
-            ? t("swRecruiting.ipFile") : t("swRecruiting.ipSaveChange")}
-        </button>
-        {!full && <span className={s.quiet}>{t(
-          "swRecruiting.ipRateAll")}</span>}
-      </div>
-    </form>
+    <Card as="section" container pad="md" labelledBy="sc-h">
+      <form className={s.form} onSubmit={(e) => { e.preventDefault();
+        submit(); }} aria-labelledby="sc-h">
+        <SectionHeader id="sc-h" level={3} title={mine === undefined
+          ? t("swRecruiting.ipYourCard")
+          : t("swRecruiting.ipYourCardFiled")} />
+        <p className={s.quiet}>{t("swRecruiting.ipRateHelp")}</p>
+        {p.comps.map((k) => (
+          <fieldset key={k.id} className={s.fieldset}>
+            <legend>{k.label} ({k.weight}%)</legend>
+            <div className={s.rate}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <label key={n}><input type="radio" name={`r-${k.id}`}
+                  checked={ratings[k.id] === n}
+                  onChange={() => setRatings({ ...ratings, [k.id]: n })} />
+                  {n}</label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <label className={s.field}>{t("swRecruiting.ipRecommendation")}
+          <select value={pick} onChange={(e) => setPick(e.target.value as
+            Pick)}>
+            <option value="">{t("swRecruiting.ipChoose")}</option>
+            <option value="yes">{t("swRecruiting.ipGoAhead")}</option>
+            <option value="maybe">{t("swRecruiting.ipUndecided")}</option>
+            <option value="no">{t("swRecruiting.ipNotThisTime")}</option>
+          </select></label>
+        <label className={s.field}>{t("swRecruiting.ipWhatSaw")}
+          <textarea value={text} onChange={(e) => setText(e.target.value)} />
+        </label>
+        <div className={s.row}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}
+            disabled={!full}>{mine === undefined
+              ? t("swRecruiting.ipFile") : t("swRecruiting.ipSaveChange")}
+          </button>
+          {!full && <span className={s.quiet}>{t(
+            "swRecruiting.ipRateAll")}</span>}
+        </div>
+      </form>
+    </Card>
   );
 }
