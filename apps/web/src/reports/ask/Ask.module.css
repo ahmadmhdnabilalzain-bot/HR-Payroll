@@ -13,17 +13,9 @@
   gap: var(--space-2);
 }
 
-.input {
+.fieldWrap {
   flex: 1 1 280px;
   min-inline-size: 0;
-  min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-md);
 }
 
 .note,
@@ -51,7 +43,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-sm);
