@@ -64,7 +64,10 @@ function Tile(p: { id: string; label: string; figure: string;
     </>
   );
   return (
-    <li className={it.tile}>
+    // A seat that may not open the page gets a tile that is plainly
+    // information: no link, and marked static.
+    <li className={it.tile}
+      data-static={p.href === null ? "" : undefined}>
       {p.href === null ? <div className={it.tileHead}>{body}</div> : (
         <a className={it.tileHead} href={p.href}>
           {body}
