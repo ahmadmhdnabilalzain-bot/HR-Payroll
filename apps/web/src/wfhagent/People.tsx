@@ -1,6 +1,13 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
+import {
+  Avatar,
+  Card,
+  SectionHeader,
+  StatusChip,
+  type KitTone,
+} from "../ui/kit";
 import { Empty, PageHead } from "../ui/templates";
 import { NeverCaptured } from "./Consent";
 import { Evidence } from "./Evidence";
@@ -15,6 +22,10 @@ const DECISION: Record<WfhConsentRow["decision"], MessageKey> = {
   withdrawn: "wfh.decisionWithdrawn",
 };
 
+const DECISION_TONE: Record<WfhConsentRow["decision"], KitTone> = {
+  granted: "positive", declined: "neutral", withdrawn: "attention",
+};
+
 /**
  * `#/wfh-agent/people` (HR and the General manager): everyone who has
  * decided, with their decision and stored days; each opens that
@@ -27,21 +38,25 @@ export function People() {
     <div className={s.page}>
       <PageHead title={t("wfh.peopleTitle")} lede={t("wfh.peopleLede")} />
       <NeverCaptured />
-      {/* Each person row below links to their page; the tile is a list. */}
-      <section className={s.card} aria-labelledby="wfh-people"
-        data-static="">
-        <h2 id="wfh-people" className={s.title}>{t("wfh.back")}</h2>
+      {/* Each person row below links to their page; the card is a list. */}
+      <Card as="section" labelledBy="wfh-people" container>
+        <SectionHeader id="wfh-people" title={t("wfh.back")} />
         {rows.length === 0
           ? <Empty compact title={t("wfh.peopleEmpty")} /> : (
-          <ul className={s.days}>
-            {rows.map((r) => (
-              <li key={r.employeeId} className={s.day}>
-                <a className={s.barLink} href={hrefOf("wfh-agent", "person",
-                  r.employeeId)}>{data.employee(r.employeeId).name[lang]}
+          <ul className={s.people}>
+            {rows.map((r) => {
+              const name = data.employee(r.employeeId).name[lang];
+              return (
+              <li key={r.employeeId} className={s.person}>
+                <a className={s.personLink} href={hrefOf("wfh-agent",
+                  "person", r.employeeId)}>
+                  <Avatar id={r.employeeId} name={name} size={32} />
+                  <span>{name}</span>
                 </a>
-                <dl className={s.figures}>
+                <dl className={s.personFigures}>
                   <div><dt>{t("wfh.colDecision")}</dt>
-                    <dd>{t(DECISION[r.consent.decision])},{" "}
+                    <dd><StatusChip tone={DECISION_TONE[r.consent.decision]}
+                      quiet>{t(DECISION[r.consent.decision])}</StatusChip>,{" "}
                       {formatDate(r.consent.on, lang)}</dd></div>
                   <div><dt>{t("wfh.colDays")}</dt><dd>{r.days}</dd></div>
                   <div><dt>{t("wfh.colActive")}</dt>
@@ -50,9 +65,10 @@ export function People() {
                   <div><dt>{t("wfh.colSource")}</dt>
                     <dd>{t("wfh.demoLabel")}</dd></div>
                 </dl>
-              </li>))}
+              </li>);
+            })}
           </ul>)}
-      </section>
+      </Card>
       <Retention edit />
     </div>
   );

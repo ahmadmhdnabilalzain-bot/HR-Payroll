@@ -204,7 +204,7 @@ export function Schedules() {
             ))}
           </ul>
         )} />
-      <Card pad="sm" className={k.cols}>
+      <Card pad="sm" className={k.cols} container>
       <div className={s.filters}>
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary} ` +
@@ -229,7 +229,7 @@ export function Schedules() {
       </div>
       </Card>
       <div className={s.weekView}>
-        <Card pad="none" className={`${k.cols} ${a.gridCard}`}>
+        <Card pad="none" className={`${k.cols} ${a.gridCard}`} container>
         <div className={`${s.gridScroll} ${a.scroll}`} role="region"
           tabIndex={0} aria-label={tr("swOkrOps.opsSchedGridAria")}>
           <table className={s.grid}>
@@ -275,7 +275,7 @@ export function Schedules() {
         </Card>
       </div>
       <div className={s.dayView} {...swipe}>
-      <Card pad="md" className={k.cols}>
+      <Card pad="md" className={k.cols} container>
         <div className={s.days} role="group"
           aria-label={tr("swOkrOps.opsSchedDayAria")}>
           {days.map((x, i) => (
@@ -289,7 +289,7 @@ export function Schedules() {
           today={t.asOf} />
       </Card>
       </div>
-      <Card as="section" pad="md" className={k.cols}
+      <Card as="section" pad="md" className={k.cols} container
         labelledBy="swaps-title">
         <SectionHeader level={2} id="swaps-title"
           title={tr("swOkrOps.opsSchedSwaps")} />

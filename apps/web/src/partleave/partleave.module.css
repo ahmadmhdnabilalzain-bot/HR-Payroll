@@ -1,10 +1,6 @@
-/* Part-day leave (LEA-020): ink, paper, grey. A status is a word and
- * a dot, never colour alone. */
-.frame {
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
-}
+/* Part-day leave (LEA-020), Visual v2. The page shell, cards, chips
+ * and headers come from the kit; this file is the form, the sub-tabs
+ * and the request rows. Colour comes from tokens only. */
 
 .form {
   display: grid;
@@ -20,11 +16,18 @@
   box-sizing: border-box;
 }
 
+.form > label:not(.choice) {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* The in-page tabs (who may open what): the kit's tab look, a soft
+ * pill for the current page, never a filled black one or an underline.
+ * Every tab is at least 44 px tall. */
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block: var(--space-3);
+  gap: var(--space-1);
 }
 
 .nav a {
@@ -32,45 +35,54 @@
   align-items: center;
   min-block-size: 44px;
   padding-inline: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
-  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--color-text);
+  }
+}
+
+.nav a:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
 }
 
 .nav a[aria-current="page"] {
-  border: 2px solid var(--color-text);
-  font-weight: 700;
+  background: var(--color-button-secondary);
+  color: var(--color-text);
 }
 
-.panel {
-  margin-block: var(--space-3);
-  padding: var(--space-4);
-  border: 2px solid var(--color-text);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.panelTitle {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-lg);
-  font-weight: 700;
-}
-
-.list {
-  margin: var(--space-2) 0 0;
+.rows {
+  margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: var(--space-3);
 }
 
+/* A request: a row of 44 px at least, a hairline above each but the
+ * first. */
 .item {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.rows > .item:first-child {
+  border-block-start: 0;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .line {
@@ -86,15 +98,19 @@
 }
 
 .muted {
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
 .note {
-  margin-block: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: var(--hw, 1px) solid var(--color-divider-strong);
+  display: grid;
+  gap: var(--space-2);
   font-size: var(--text-sm);
+}
+
+.note p {
+  margin: 0;
 }
 
 .stack {
@@ -104,26 +120,24 @@
   align-items: center;
 }
 
+/* A choice is a hairline box around a checkbox or radio. */
 .choice {
   display: grid;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  gap: var(--space-1);
   min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
 }
 
 .choice[data-on="true"] {
-  border-color: var(--color-text);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
 }
 
 .refuse {
+  margin: 0;
+  color: var(--color-attention);
   font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-@media (max-width: 640px) {
-  .frame {
-    padding-block-start: var(--space-4);
-  }
+  font-weight: 600;
 }

@@ -5,6 +5,7 @@ import {
 } from "@payroll/time-client/agent";
 import type { MessageKey } from "../i18n/t";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Sheet } from "../ui/templates";
 import { hhmm } from "./model";
 import { useWfh } from "./useWfh";
@@ -21,22 +22,20 @@ export function PauseSheet(p: { open: boolean; onClose(): void }) {
   const [reason, setReason] = useState<PauseReason>("break");
   return (
     <Sheet open={p.open} title={t("wfh.pauseTitle")} onClose={p.onClose}>
-      <div className={s.card}>
-        <label className={s.field}>{t("wfh.pauseReason")}
-          <select value={reason} onChange={(e) =>
-            setReason(e.target.value as PauseReason)}>
-            {PAUSE_REASONS.map((r) => (
-              <option key={r} value={r}>{t(REASON[r])}</option>))}
-          </select></label>
-        <div className={s.row}>
-          <Button variant="primary" onClick={() => {
-            dispatch({ type: "wfha-pause", employeeId: me, reason,
-              on: asOf });
-            p.onClose();
-          }}>{t("wfh.pauseConfirm")}</Button>
-          <Button variant="secondary" onClick={p.onClose}>
-            {t("wfh.cancel")}</Button>
-        </div>
+      <label className={s.field}>{t("wfh.pauseReason")}
+        <select value={reason} onChange={(e) =>
+          setReason(e.target.value as PauseReason)}>
+          {PAUSE_REASONS.map((r) => (
+            <option key={r} value={r}>{t(REASON[r])}</option>))}
+        </select></label>
+      <div className={s.row}>
+        <Button variant="primary" onClick={() => {
+          dispatch({ type: "wfha-pause", employeeId: me, reason,
+            on: asOf });
+          p.onClose();
+        }}>{t("wfh.pauseConfirm")}</Button>
+        <Button variant="secondary" onClick={p.onClose}>
+          {t("wfh.cancel")}</Button>
       </div>
     </Sheet>
   );
@@ -58,17 +57,19 @@ export function DemoAgent() {
     dispatch({ type, employeeId: me, on: asOf });
   const state = session.phase === "running" ? t("wfh.stateRunning")
     : session.phase === "paused" ? t("wfh.statePaused") : t("wfh.stateOff");
+  const stateTone: KitTone = session.phase === "running" ? "positive"
+    : session.phase === "paused" ? "attention" : "neutral";
   return (
-    <section className={s.card} aria-labelledby="wfh-demo">
-      <div className={s.row}>
-        <h2 id="wfh-demo" className={s.title}>{t("wfh.demoLabel")}</h2>
-        <span className={s.label}>{state}</span>
-      </div>
+    <Card as="section" labelledBy="wfh-demo" container>
+      <SectionHeader id="wfh-demo" title={t("wfh.demoLabel")}
+        action={<StatusChip tone={stateTone}>{state}</StatusChip>} />
       <p className={s.muted}>{t("wfh.demoNote")}</p>
       {!agreed && <p className={s.text}>{t("wfh.needConsent")}</p>}
       {session.refusal !== null && (
-        <p className={s.text} role="alert">{t("wfh.refused",
-          { reason: session.refusal })}</p>)}
+        <Card variant="tinted" tone="critical" pad="sm" informational>
+          <p role="alert" className={s.text}>{t("wfh.refused",
+            { reason: session.refusal })}</p>
+        </Card>)}
       {today !== undefined && (
         <p className={s.muted}>{today.open
           ? t("wfh.cursor", { time: hhmm(w.cursor[me] ?? today.clockIn),
@@ -92,6 +93,6 @@ export function DemoAgent() {
         </div>)}
       {agreed && <p className={s.muted}>{t("wfh.historyNote")}</p>}
       <PauseSheet open={pausing} onClose={() => setPausing(false)} />
-    </section>
+    </Card>
   );
 }

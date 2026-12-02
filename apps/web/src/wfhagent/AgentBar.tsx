@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { indicatorRequired } from "@payroll/time-client/agent";
 import { hrefOf } from "../demo/route";
+import { Button } from "../ui/Button";
 import { PauseSheet } from "./DemoAgent";
 import { useWfh } from "./useWfh";
 import s from "./wfhagent.module.css";
@@ -24,10 +25,10 @@ export function AgentBar() {
       <span className={s.barLinks}>
         <a className={s.barLink} href={hrefOf("wfh-agent", "me")}>
           {t("wfh.demoLabel")}</a>
-        <button type="button" className={s.barBtn} onClick={() => paused
+        <Button variant="secondary" onClick={() => paused
           ? dispatch({ type: "wfha-resume", employeeId: me, on: asOf })
           : setPausing(true)}>
-          {t(paused ? "wfh.resume" : "wfh.pause")}</button>
+          {t(paused ? "wfh.resume" : "wfh.pause")}</Button>
       </span>
       <PauseSheet open={pausing} onClose={() => setPausing(false)} />
     </div>
