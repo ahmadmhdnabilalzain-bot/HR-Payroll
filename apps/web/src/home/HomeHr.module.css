@@ -14,14 +14,12 @@
   margin-block-end: 0;
 }
 
-.spine {
+/* The spine is a kit Card (pad none). The grid sits on the card's own
+ * attribute, which beats the Card's block display. */
+.spine[data-variant] {
   display: grid;
   gap: var(--space-4);
   padding: var(--space-5) var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
 }
 
 .spineHead {
@@ -42,12 +40,8 @@
   font-size: var(--text-xs);
 }
 
-/* The rest of the old Home, one disclosure. */
+/* The rest of the old Home, one disclosure, inside a kit Card. */
 .rest {
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
   padding-inline: var(--space-6);
 }
 

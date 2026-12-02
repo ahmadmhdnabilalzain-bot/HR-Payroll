@@ -138,7 +138,8 @@ function ReadyBar(p: { total: number; file: Fils; held: Fils }) {
   const blocked = run.blockedBy.length;
   const ready = p.total - blocked;
   return (
-    <div className={s.ready}>
+    <Card as="div" container variant="flat" pad="sm"
+      className={s.ready}>
       <div className={s.bar} aria-hidden="true">
         <span className={s.barHeld} style={{ "--h":
           p.total === 0 ? 0 : blocked / p.total } as object} />
@@ -168,7 +169,7 @@ function ReadyBar(p: { total: number; file: Fils; held: Fils }) {
           <span className={s.v}><HeldOut value={p.held} /></span>
         </Total>
       </div>
-    </div>
+    </Card>
   );
 }
 

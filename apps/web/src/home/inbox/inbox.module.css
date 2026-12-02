@@ -189,7 +189,7 @@ a.what:active {
   block-size: 8px;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
-  box-shadow: 0 0 0 2px var(--color-bg);
+  outline: 2px solid var(--color-bg);
   pointer-events: none;
 }
 
@@ -273,7 +273,7 @@ a.noteTitle:active {
   padding-inline: var(--space-4);
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
 }
 
 .todo .list > .row:last-child {

@@ -5,6 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { hasMessage, type T } from "../../i18n/t";
 import type { Chip, HrHandling, Tile } from "./tiles";
 import { K, STATUS_KEY } from "./words";
+import { Card } from "../../ui/kit";
 import s from "./Board.module.css";
 
 /**
@@ -100,6 +101,7 @@ function TileCard(p: { tile: Tile; mask: (t: string) => string;
   return (
     <article className={s.tile} data-status={t.status}
       aria-labelledby={`tile-${t.id}`}>
+      <Card as="div" container pad="none" className={s.face}>
       <div className={s.top}>
         <h3 id={`tile-${t.id}`} className={s.name}>
           {main === null ? t.title : (
@@ -131,6 +133,7 @@ function TileCard(p: { tile: Tile; mask: (t: string) => string;
           {t.link}
         </a>
       )}
+      </Card>
     </article>
   );
 }
