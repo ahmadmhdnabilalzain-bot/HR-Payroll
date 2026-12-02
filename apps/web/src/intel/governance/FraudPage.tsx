@@ -34,7 +34,9 @@ export function FraudPage() {
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.fraudNeeds"), open.length],
         [t("swIntelGov.fraudSettled"), rows.length - open.length]]} />
-      <p className={s.note}>{FRAUD_NOTE}</p>
+      <Card variant="tinted" informational pad="none">
+        <p className={s.note}>{FRAUD_NOTE}</p>
+      </Card>
       <Block id="fraud-list" title={t("swIntelGov.fraudRanked")}>
         {rows.length === 0 ? <Empty compact
           title={t("swW2B.fraudNoneTitle")}

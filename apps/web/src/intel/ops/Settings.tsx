@@ -11,6 +11,7 @@ import { defaultOn, enabled, OPS_MODULES, type OpsModuleId }
   from "./ops-modules";
 import { NotAvailable, Page, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card } from "../../ui/kit";
 
 const SECTORS: readonly { id: OpsSector; label: MessageKey }[] = [
   { id: "bank", label: "swIntelOps.setSectorBank" },
@@ -91,7 +92,7 @@ function Switches() {
           const on = enabled(c.set, m.id);
           const def = defaultOn(m, c.set);
           return (
-            <li key={m.id} className={s.card}>
+            <Card as="li" pad="none" container key={m.id} className={s.card}>
               <label className={s.check}>
                 <input type="checkbox" checked={on}
                   onChange={(e) => flip(m.id, e.target.checked)} />
@@ -106,7 +107,7 @@ function Switches() {
                   { list: m.needsConnector.join(", ") }) : ""]
                   .filter((x) => x !== "").join(" ")}
               </p>
-            </li>);
+            </Card>);
         })}
       </ul>
     </section>
@@ -147,7 +148,7 @@ function Holidays() {
       <p className={s.muted}>{t("swIntelOps.setHolidaysNote")}</p>
       <ul className={s.list}>
         {rows.map((h) => (
-          <li key={h.id} className={s.card}>
+          <Card as="li" pad="none" container key={h.id} className={s.card}>
             <div className={s.cardHead}>
               <strong>{h.date}: {h.name}</strong>
               <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -156,7 +157,7 @@ function Holidays() {
             </div>
             <p className={s.meta}>{t("swIntelOps.setSource",
               { source: h.source })}</p>
-          </li>))}
+          </Card>))}
         {rows.length === 0 && (
           <li className={s.muted}>{t("swIntelOps.cmnNoDates")}</li>)}
       </ul>

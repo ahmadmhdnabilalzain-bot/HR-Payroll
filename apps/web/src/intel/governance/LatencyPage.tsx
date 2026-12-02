@@ -13,6 +13,7 @@ import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { settingNow } from "./model";
 import s from "./gov.module.css";
+import { Card } from "../../ui/kit";
 
 const level = (m: number | null, max: number): number =>
   m === null || max <= 0 ? 0 : Math.min(4, Math.max(1, Math.ceil(
@@ -48,7 +49,9 @@ export function LatencyPage() {
       <Strip items={[[t("swIntelGov.latCounted"), records.length],
         [t("swIntelGov.latFromTrail"), trail],
         [t("swIntelGov.latSmallest"), min]]} />
-      <p className={s.note}>{LATENCY_NOTE}</p>
+      <Card variant="tinted" informational pad="none">
+        <p className={s.note}>{LATENCY_NOTE}</p>
+      </Card>
       <div className={s.row} role="group"
         aria-label={t("swIntelGov.latGroupBy")}>
         <button type="button" aria-pressed={by === "dept"}
@@ -101,7 +104,7 @@ function Heat(p: { grid: LatencyGrid; max: number; min: number;
   corner: string }) {
   const { t } = useLocale();
   return (
-    <div className={s.scroll}>
+    <Card as="div" pad="none" container className={s.scroll}>
       <table className={s.table}>
         <caption className="visually-hidden">
           {t("swIntelGov.latCaption")}</caption>
@@ -127,6 +130,6 @@ function Heat(p: { grid: LatencyGrid; max: number; min: number;
               min={p.min} /></tr>
         </tfoot>
       </table>
-    </div>
+    </Card>
   );
 }
