@@ -9,7 +9,7 @@
 .frame {
   max-inline-size: var(--container);
   margin-inline: auto;
-  padding: 40px var(--page-pad) var(--space-8);
+  padding: var(--space-7) var(--page-pad) var(--space-8);
 }
 
 .split {
@@ -213,4 +213,38 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   overflow-wrap: anywhere;
+}
+
+/* Kit cards hold these rows: a hairline between rows, no box of their
+   own. (The old .line and .list stay for the screens not yet restyled.) */
+.cardList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-md);
+}
+
+.cardRow + .cardRow {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.cardRow a {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.notice {
+  margin: 0;
+  font-size: var(--text-sm);
 }
