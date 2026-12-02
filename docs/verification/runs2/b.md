@@ -1,13 +1,23 @@
-STATUS: INCOMPLETE: shard "requests" not yet run (people shard done; requests pending)
+STATUS: COMPLETE
 
 Commit tested: fbbe732e (claude/integration-final, fetched and checked out detached; commit present, no substitution)
 Setup: pnpm install --frozen-lockfile succeeded.
+Shards run once each, in order: people, requests. No retries. No code, test, golden or allow-list changes.
 
 ## people
 - exit: 0
 - passed: 337
 - failed: 0
 - skipped: 55
-- did not run: 0 (WebKit not requested; no browser install performed)
-- duration: 997s (~16.6 min) per shard script; the foreground call exceeded the 600s tool limit and was moved to background by the harness, then completed with exit 0.
+- did not run: 0 (no WebKit tests requested; nothing installed)
+- duration: 997s (~16.6 min). The foreground call hit the 600s tool limit and was moved to background by the harness; it then completed with exit 0.
+- failed tests: none
+
+## requests
+- exit: 0
+- passed: 111
+- failed: 0
+- skipped: 21
+- did not run: 0
+- duration: 339s (~5.7 min)
 - failed tests: none
