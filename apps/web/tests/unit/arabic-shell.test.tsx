@@ -325,19 +325,44 @@ function seededStrings(source: DemoSource): Set<string> {
   return out;
 }
 
+const MONTH = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*";
+/** Dates and times the app's own date formatter writes in Latin script:
+ * "30 Oct 2026", "Oct 30", "Oct 2026", "08:00". */
+const FORMATTED: readonly RegExp[] = [
+  new RegExp(`\\b\\d{1,2} ${MONTH}\\.?(?: \\d{4})?\\b`, "g"),
+  new RegExp(`\\b${MONTH}\\.? \\d{1,2}(?:, \\d{4})?\\b`, "g"),
+  new RegExp(`\\b${MONTH}\\.? \\d{4}\\b`, "g"),
+  /\b\d{1,2}:\d{2}\b/g,
+];
+
+/** One pattern for every seeded string: the longest first, each only as
+ * a whole run (not inside a longer Latin word). */
+function seededPattern(seeded: ReadonlySet<string>): RegExp | null {
+  const parts = [...seeded].filter((x) => /[A-Za-z]/.test(x))
+    .sort((a, b) => b.length - a.length)
+    .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (parts.length === 0) return null;
+  return new RegExp(`(?<![A-Za-z])(?:${parts.join("|")})(?![A-Za-z])`,
+    "g");
+}
+
 /**
- * The Latin runs of three or more letters on the page. A visible text
- * node that equals a seeded string is permitted (a seeded title, name
- * or label); otherwise the named tokens are removed and what is left
- * must have no Latin run.
+ * The Latin runs of three or more letters that remain on the page. Per
+ * visible text node: every seeded display string is removed (longest
+ * first), then the named tokens, then the app's formatted dates and
+ * times, then digits and punctuation. What is left must have no Latin
+ * run; an Arabic sentence that embeds a seeded name or title passes,
+ * and a hard-coded English label or template fragment still fails.
  */
 function latinLeft(nodes: readonly string[],
   seeded: ReadonlySet<string>): string[] {
+  const seed = seededPattern(seeded);
   const found: string[] = [];
   for (const node of nodes) {
-    if (seeded.has(node)) continue;
-    let rest = node;
+    let rest = seed === null ? node : node.replace(seed, " ");
     for (const [token] of NOT_TRANSLATED) rest = rest.replace(token, " ");
+    for (const date of FORMATTED) rest = rest.replace(date, " ");
+    rest = rest.replace(/[\d\p{P}\p{S}]+/gu, " ");
     found.push(...(rest.match(/[A-Za-z]{3,}/g) ?? []));
   }
   return found;
@@ -458,11 +483,16 @@ describe("the Latin check itself", () => {
       .toEqual(["Demo", "Pay", "run"]);
     expect(latinLeft(["نص عربي مع Ok"], none)).toEqual([]);
   });
-  it("permits a whole text node that is seeded, and only that", () => {
-    const seeded = new Set(["Priya Nair"]);
+  it("removes seeded strings and formatted dates, and no more", () => {
+    const seeded = new Set(["Priya Nair", "Fatima Al Ketbi"]);
     expect(latinLeft(["Priya Nair"], seeded)).toEqual([]);
-    expect(latinLeft(["Priya Nair, due"], seeded))
-      .toEqual(["Priya", "Nair", "due"]);
+    expect(latinLeft(["يوقّعه Fatima Al Ketbi، 15 Oct 2026"], seeded))
+      .toEqual([]);
+    expect(latinLeft(["Priya Nair, due 30 Oct"], seeded))
+      .toEqual(["due"]);
+    expect(latinLeft(["Priyanka"], seeded)).toEqual(["Priyanka"]);
+    expect(latinLeft(["Review the request"], seeded))
+      .toEqual(["Review", "the", "request"]);
   });
 });
 

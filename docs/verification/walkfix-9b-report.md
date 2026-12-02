@@ -305,3 +305,31 @@ What still fails, and why (not fixed in this round):
 
 Status stays NOT DONE until those K1 and named K2 items are keyed and the
 name and date decision is made.
+
+## Round 3, part 1: composites (done in code; detector still red)
+
+tests/unit/arabic-shell.test.tsx latinLeft now, per visible text node: removes
+every seeded display string (one combined pattern, longest first, whole runs
+only), then the named tokens, then the app's formatted dates and times
+(d MMM yyyy, MMM d, MMM yyyy, hh:mm), then digits and punctuation; any Latin
+run of three or more letters left fails. Self-tests: seeded name embedded in
+Arabic passes; "Priyanka" and "Review the request" fail.
+
+Result: Checks before pay passes; sign-in passes; five Home seats fail.
+Residual after part 1 (from a debug run, since removed):
+- Hard-coded English interface (K1), still to key: "Left", "Loan deduction",
+  "Recent recognition", "Waiting for you", "Done: signed off", "Open the
+  wall", "thanks in the last 30 days", "Joined, sick day unpaid", template
+  fragments "Sign off a budget change for", "Sign off the hiring request for",
+  "Review the hiring request for", "Send your residence visa papers to HR",
+  "Review X's self-assessment", "Finish your self-assessment by ... Managers
+  review by", "Bank details: ... without a usable bank account", the Arabic
+  "طريقة الحساب:" formula line with English labels ("Department cost", "Net pay,
+  whole run", "Held out of the salary file", "People paid this month",
+  "Documents expiring soon", "Waiting for a decision").
+- "Log arrival": the clock word on Home. Brief says leave clock/useClock.tsx
+  alone (another branch translates it). The Home seats stay red until it is
+  merged; the controller must decide.
+- Seeded sentences not in the walked set (notice bodies, meeting titles,
+  "Weekly team stand-up", "One-to-one: ...", "October salary date and cut-off").
+Part 2 and part 3 follow.
