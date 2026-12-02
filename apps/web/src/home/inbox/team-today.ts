@@ -3,6 +3,7 @@ import type { TeamTodayRow } from "../../demo/data/home-types";
 import type { DemoData } from "../../demo/data/types";
 import type { DemoState } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
+import { K, tr } from "../board/words";
 
 /**
  * The manager's people today: the attendance record, with the clock
@@ -15,10 +16,9 @@ export function teamTodayRows(d: DemoData, s: DemoState): TeamTodayRow[] {
     const live = liveRow(d, s, r.employeeId);
     if (live === null) return r;
     if (live.presence === "present" || live.presence === "late") {
-      return { ...r, status: "present", statusText: `At work since ${
-        live.clockIn ?? ""}` };
+      return { ...r, status: "present", statusText: tr(K.atWorkSince,
+        { time: live.clockIn ?? "" }) };
     }
-    return { ...r, status: "no-record", statusText:
-      "No attendance logged yet" };
+    return { ...r, status: "no-record", statusText: tr(K.noAttendance) };
   });
 }

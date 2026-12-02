@@ -163,7 +163,7 @@ export const K = {
   readyToRate: "home.boardReadyToRate",
   noReviewsDue: "home.boardNoReviewsDue",
   myReviewWorst: "home.boardMyReviewWorst",
-};
+} as const satisfies Record<string, MessageKey>;
 
 /**
  * The two titles HomeBoard.tsx passes (as keys, which Board looks up),
