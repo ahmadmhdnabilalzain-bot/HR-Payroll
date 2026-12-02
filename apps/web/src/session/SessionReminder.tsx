@@ -63,6 +63,14 @@ export function SessionReminder(p: {
 
   const idle = useIdle(cfg, on ? clock : null, onEnd);
   const warning = on && idle.phase === "warning";
+  // "Stay signed in" (and Escape) restores the amounts in the same event
+  // that closes the dialog, so both change in one render. Left to the
+  // effect below, the amounts came back one whole-app render later, which
+  // on the phone layout was long enough to read as still hidden.
+  const stay = (): void => {
+    unmask();
+    idle.stay();
+  };
   useEffect(() => {
     if (warning) {
       if (!hide.current) {
@@ -82,7 +90,7 @@ export function SessionReminder(p: {
   }, [state.signedIn, clock]);
 
   return warning ? (
-    <IdleDialog secs={idle.secs} said={idle.said} onStay={idle.stay}
+    <IdleDialog secs={idle.secs} said={idle.said} onStay={stay}
       onSignOut={idle.signOutNow} />
   ) : null;
 }
