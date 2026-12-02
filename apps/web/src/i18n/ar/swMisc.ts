@@ -414,6 +414,7 @@ export const swMisc: ArOf<typeof en> = {
   // ---- home ----
   homeClaimReady: "مطالبة جاهزة من مستند.",
   homeOpenClaim: "فتح المطالبة",
+  homeFromReceipt: "البدء من إيصال",
   homeExpenseClaim: "مطالبة مصروفات",
   seatAuditTrail: "سجل التدقيق",
   seatEntries: "عدد القيود: {count}",

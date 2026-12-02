@@ -176,6 +176,8 @@ test("an employee's receipt fills the claim form; sending is the usual chain",
     await page.goto("/");
     await asRole(page, /Employee/);
     await go(page, "#/me/expenses");
+    // The reader is a secondary action, collapsed until opened.
+    await page.getByText("Start from a receipt").click();
     await page.getByLabel("Try a sample").selectOption("stationery");
     await expect(page.getByLabel("Invoice number")).toHaveValue("DR-5530");
     await page.getByRole("button", { name: "Prepare draft" }).click();

@@ -320,6 +320,7 @@ export const swRequests = {
   kindQuestion: "Question to HR",
   kindChange: "Change of details",
   wordDeclined: "Declined",
+  wordWithdrawn: "Withdrawn",
   wordProofAsked: "Proof asked",
   wordRecordUpdated: "Record updated",
   vbMarkedSolved: "Marked solved",

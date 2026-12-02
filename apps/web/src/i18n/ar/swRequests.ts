@@ -315,6 +315,7 @@ export const swRequests: ArOf<typeof en> = {
   kindQuestion: "سؤال إلى الموارد البشرية",
   kindChange: "تغيير البيانات",
   wordDeclined: "مرفوض",
+  wordWithdrawn: "مسحوب", // NEEDS NATIVE REVIEW
   wordProofAsked: "طُلب إثبات",
   wordRecordUpdated: "تم تحديث السجل",
   vbMarkedSolved: "تم تعليمه كمحلول",

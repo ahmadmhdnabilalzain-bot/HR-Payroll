@@ -20,6 +20,7 @@ export const CHANGE_STATUS: Record<ChangeStatus, [MessageKey, Tone]> = {
   proof: ["swRequests.wordProofAsked", "info"],
   done: ["swRequests.wordRecordUpdated", "ok"],
   declined: ["swRequests.wordDeclined", "quiet"],
+  withdrawn: ["swRequests.wordWithdrawn", "quiet"],
 };
 
 export const TRAVEL_STATUS: Record<TravelStatus, [MessageKey, Tone]> = {
