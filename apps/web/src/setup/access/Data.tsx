@@ -9,6 +9,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import type { AccessData } from "./data";
 import { Status, type Tone } from "./ui";
 import s from "./access.module.css";
@@ -77,25 +78,26 @@ export function Import(p: { d: AccessData }) {
         empty={t("swSetup.importEmpty")} />
       <div className={s.below}>
         <h2 className={s.blockTitle}>{t("swSetup.importFound")}</h2>
-        <ul className={s.panel}>
-          {fixes.map((r) => (
-            <li key={r.line} className={s.item}>
-              <span className={s.itemMain}>
-                <span>{t("swSetup.importNameLine",
-                  { name: r.values.name ?? "", line: r.line })}</span>
-                {r.problems.map((x) => (
-                  <small key={x.column} className={s.wrap}>
-                    {x.severity === "error" ? t("swSetup.importFixLabel")
-                      : t("swSetup.importCheckLabel")}
-                    {mask(x.message)} <span className={s.fix}>
-                      {mask(x.fix)}</span>
-                  </small>
-                ))}
-              </span>
-              <Status tone={tone(r.status)}>{r.statusText}</Status>
-            </li>
-          ))}
-        </ul>
+        <Card pad="none" variant="flat" informational>
+          <ul className={s.list}>
+            {fixes.map((r) => (
+              <li key={r.line} className={s.item}>
+                <span className={s.itemMain}>
+                  <span>{t("swSetup.importNameLine",
+                    { name: r.values.name ?? "", line: r.line })}</span>
+                  {r.problems.map((x) => (
+                    <small key={x.column} className={s.wrap}>
+                      {x.severity === "error" ? t("swSetup.importFixLabel")
+                        : t("swSetup.importCheckLabel")}
+                      {mask(x.message)} <span className={s.fix}>
+                        {mask(x.fix)}</span>
+                    </small>
+                  ))}
+                </span>
+                <Status tone={tone(r.status)}>{r.statusText}</Status>
+              </li>
+            ))}
+          </ul></Card>
         <p className={s.note}>{sample.note}</p>
       </div>
     </div>
