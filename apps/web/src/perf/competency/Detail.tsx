@@ -1,9 +1,10 @@
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { buttonClass } from "../../ui/Button";
+import { Card, SectionHeader } from "../../ui/kit";
 import { PageFoot, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import s from "../../people/talent/talent.module.css";
+import css from "./competency.module.css";
 import { Outside } from "../../shell/Outside";
 import { familiesOf } from "./families";
 import { fill, pick, W } from "./words";
@@ -30,32 +31,32 @@ export function Detail(p: { id: string }) {
         actions={may ? <a className={buttonClass("primary")}
           href={`#/perf-competency/${c.id}/edit`}>{pick(W.edit, lang)}</a>
           : null} />
-      <p className={s.note}>{pick(W.demo, lang)}</p>
-      <section aria-labelledby="cmp-levels">
-        <h2 id="cmp-levels">{pick(W.levels, lang)}</h2>
-        <ol className={s.plain}>
+      <p className={css.note}>{pick(W.demo, lang)}</p>
+      <Card as="section" labelledBy="cmp-levels" pad="md" informational>
+        <SectionHeader level={2} id="cmp-levels"
+          title={pick(W.levels, lang)} />
+        <ol className={css.levels}>
           {c.levels.map((l) => (
-            <li key={l.level} className={s.line}>
-              <div className={s.main}>
-                <span className={s.name}>
-                  {fill(W.level, lang, { n: l.level })}: {pick(l.label,
-                    lang)}
-                </span>
-                <ul>
-                  {l.behaviours.map((b) => (
-                    <li key={b.en}>{pick(b, lang)}</li>))}
-                </ul>
-              </div>
+            <li key={l.level} className={css.level}>
+              <span className={css.levelName}>
+                {fill(W.level, lang, { n: l.level })}: {pick(l.label,
+                  lang)}
+              </span>
+              <ul className={css.behav}>
+                {l.behaviours.map((b) => (
+                  <li key={b.en}>{pick(b, lang)}</li>))}
+              </ul>
             </li>))}
         </ol>
-      </section>
-      <section aria-labelledby="cmp-rules">
-        <h2 id="cmp-rules">{pick(W.expected, lang)}</h2>
-        {c.expected.length === 0 ? <p className={s.note}>
+      </Card>
+      <Card as="section" labelledBy="cmp-rules" pad="md" informational>
+        <SectionHeader level={2} id="cmp-rules"
+          title={pick(W.expected, lang)} />
+        {c.expected.length === 0 ? <p className={css.note}>
           {pick(W.noRules, lang)}</p> : (
-          <ul className={s.plain}>
+          <ul className={css.rules}>
             {c.expected.map((r, i) => (
-              <li key={i} className={s.line}>
+              <li key={i} className={css.rule}>
                 {r.familyId === null ? fill(W.rule, lang, {
                   from: r.gradeFrom, to: r.gradeTo, level: r.level })
                   : fill(W.ruleFamily, lang, { family: family(r.familyId),
@@ -63,7 +64,7 @@ export function Detail(p: { id: string }) {
               </li>))}
           </ul>
         )}
-      </section>
+      </Card>
       <PageFoot />
     </div>
   );
