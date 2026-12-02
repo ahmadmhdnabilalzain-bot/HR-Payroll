@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Problems } from "./ImportPanel";
 import { errorLog, runsOf, type ConnectorInfo } from "./model";
 import { useConn } from "./useConn";
@@ -19,10 +20,10 @@ export function Logs(p: { info: ConnectorInfo }) {
   const errors = errorLog(api.conn, info.id);
   return (
     <>
-      <section className={l.card} aria-label={say("l.title")}>
-        <h2 className={l.h2}>{say("l.title")}</h2>
-        <p className={l.note}>{say("l.lede")}</p>
-        {runs.length === 0 ? <p className={l.note}>{say("l.none")}</p> : (
+      <Card as="section" ariaLabel={say("l.title")} informational>
+        <SectionHeader title={say("l.title")} />
+        <p className={s.note}>{say("l.lede")}</p>
+        {runs.length === 0 ? <p className={s.note}>{say("l.none")}</p> : (
           <div className={s.scroll} role="region" tabIndex={0}
             aria-label={say("l.title")}>
             <table className={l.table}>
@@ -46,18 +47,19 @@ export function Logs(p: { info: ConnectorInfo }) {
                     <td>{r.what === "journal" ? <Money tween={false}
                       value={fils(BigInt(r.credit))} /> : ""}</td>
                     <td className={s.hash}>{r.hash}</td>
-                    <td>{r.ok ? say("l.pass")
-                      : say("l.fail", { n: r.problems.length })}</td>
+                    <td><StatusChip tone={r.ok ? "positive" : "attention"}
+                      quiet>{r.ok ? say("l.pass")
+                        : say("l.fail", { n: r.problems.length })}
+                    </StatusChip></td>
                   </tr>))}
               </tbody>
             </table>
           </div>)}
-      </section>
-      <section className={l.card} aria-label={say("e.title")}>
-        <h2 className={l.h2}>{say("e.title")}</h2>
-        {errors.length === 0 ? <p className={l.note}>{say("e.none")}</p>
+      </Card>
+      <Card as="section" ariaLabel={say("e.title")} informational>
+        {errors.length === 0 ? <p className={s.note}>{say("e.none")}</p>
           : <Problems list={errors.map((e) => e.problem)} />}
-      </section>
+      </Card>
     </>
   );
 }
