@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shards ui-conformance and intel still running (pos, security-platform and setup done)
+STATUS: INCOMPLETE: shard intel still running (pos, security-platform, setup and ui-conformance done)
 
 Runner: sD
 Commit tested: af584af8f6d9a4339d307953dcc635f0e39a0503 (fetched from claude/design-joined-c; checked out detached)
@@ -38,3 +38,12 @@ Task: shards pos, security-platform, setup, ui-conformance, intel (in that order
 - Exit code: 0
 - Counts: passed 34, failed 0, skipped 0, did not run 0
 - Duration: 162s (shard reports 2.7m)
+
+## ui-conformance
+- Command: `node scripts/e2e-shard.mjs ui-conformance` (detached, polled to completion)
+- Exit code: 0
+- Counts: passed 9, failed 0, skipped 9, did not run 0
+- Duration: 517s (8.6m)
+
+### Skipped (9, phone project)
+- `e2e/ui-conformance.spec.ts:56` "D template: <role> screens keep the checklist" for each of: hr, branch_manager, employee, it, gm, sales_manager, sales_rep, service_agent, service_manager
