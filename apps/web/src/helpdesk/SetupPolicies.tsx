@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain";
+import { Card, SectionHeader } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { span } from "./bits";
 import { PRIORITIES, type Priority, type SlaPolicy } from "./model";
@@ -61,7 +62,7 @@ function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
     p.done();
   };
   return (
-    <div className={s.panel}>
+    <Card container variant="flat" pad="md">
       <div className={s.grid2}>
         <Text label={say("set.p.nameEn")} value={nameEn} dir="ltr"
           onChange={setNameEn} />
@@ -88,7 +89,7 @@ function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
           {say("set.p.save")}</Btn>
         <Btn onClick={p.done}>{say("set.cancel")}</Btn>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -96,17 +97,16 @@ function Policy(p: { desk: Desk; pol: SlaPolicy; edit: () => void }) {
   const { desk, pol } = p;
   const { say } = desk;
   return (
-    <div className={s.panel}>
-      <div className={s.head}>
-        <h3 className={s.h2}>{pol.name[desk.lang]}</h3>
+    <Card container variant="flat" pad="md">
+      <SectionHeader level={3} title={pol.name[desk.lang]} action={
         <button type="button" className={`${b.btn} ${b.secondary}`}
           aria-label={say("set.p.editFor", { name: pol.name[desk.lang] })}
-          onClick={p.edit}>{say("set.edit")}</button>
-      </div>
+          onClick={p.edit}>{say("set.edit")}</button>} />
       <p className={s.muted}>{say("set.p.calLine", { cal: say(
         pol.calendar === "always" ? "set.cal.always"
           : "set.cal.business") })}</p>
-      <div className={s.scroll}>
+      <div className={s.scroll} role="region" tabIndex={0}
+        aria-label={pol.name[desk.lang]}>
         <table className={s.table}>
           <thead><tr>
             <th scope="col">{say("set.p.priority")}</th>
@@ -126,7 +126,7 @@ function Policy(p: { desk: Desk; pol: SlaPolicy; edit: () => void }) {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -143,8 +143,9 @@ export function SetupPolicies(p: { desk: Desk }) {
   const { say } = desk;
   const [edit, setEdit] = useState<SlaPolicy | null>(null);
   return (
-    <section className={c.section} id="policies" aria-labelledby="set-p">
-      <h2 className={s.h2} id="set-p">{say("set.p")}</h2>
+    <div className={c.section} id="policies">
+    <Card as="section" labelledBy="set-p" pad="md">
+      <SectionHeader level={2} id="set-p" title={say("set.p")} />
       <p className={s.muted}>{say("set.p.intro")}</p>
       {desk.w.policies.map((x) => edit?.id === x.id && x.id !== ""
         ? <Editor key={x.id} desk={desk} pol={edit}
@@ -156,6 +157,7 @@ export function SetupPolicies(p: { desk: Desk }) {
         : <div className={s.actions}>
           <Btn onClick={() => setEdit(BLANK)}>{say("set.p.add")}</Btn>
         </div>}
-    </section>
+    </Card>
+    </div>
   );
 }

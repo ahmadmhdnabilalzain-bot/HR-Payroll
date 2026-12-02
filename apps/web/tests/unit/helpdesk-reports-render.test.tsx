@@ -75,7 +75,8 @@ describe("Overview", () => {
       for (const [label, n] of tiles) {
         const li = screen.getAllByRole("link", { name: label })
           .map((a) => a.closest("li")!).find((l) =>
-            l.className.includes("tile"))!;
+            l.querySelector("a")!.getAttribute("href") ===
+            "#/helpdesk/tickets")!;
         expect(li.querySelector("a")!.getAttribute("href")).toBe(
           "#/helpdesk/tickets");
         expect(li.textContent).toMatch(new RegExp(`^${label}${n}`));

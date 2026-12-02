@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { deskHref, DemoClock, Empty, Page, span, Tabs } from "./bits";
 import { figures } from "./overview-data";
 import { Fig, ofText } from "./report-bits";
@@ -53,20 +54,22 @@ export function Overview(p: { desk: Desk }) {
       <p className={h.muted}>{say("ov.lede")}</p>
       <ul className={h.tiles}>
         {tiles.map((t) => (
-          <li key={t.key} className={h.tile}>
-            <a href={deskHref("tickets")}>{t.label}</a>
-            <span className={h.tileNum}>{figure(t, undefined)}</span>
-            <span className={h.muted}>{t.note}</span>
+          <li key={t.key}>
+            <StatTile label={<a className={s.link}
+              href={deskHref("tickets")}>{t.label}</a>}
+              value={figure(t, undefined)} sub={t.note} />
           </li>))}
-        <li className={h.tile}>
-          <a href={deskHref("reports", "satisfaction")}>{say("ov.t.sat")}</a>
-          <span className={h.tileNum}>{figure({ key: "sat",
+        <li>
+          <StatTile label={<a className={s.link}
+            href={deskHref("reports", "satisfaction")}>{say("ov.t.sat")}
+          </a>} value={figure({ key: "sat",
             label: say("ov.t.sat"), ids: x.sat.answered, note: "",
-            rule: say("rep.sat.rule") }, avg)}</span>
-          <span className={h.muted}>{say("ov.n.sat", { x: sat })}</span>
+            rule: say("rep.sat.rule") }, avg)}
+            sub={say("ov.n.sat", { x: sat })} />
         </li>
       </ul>
-      <h2 className={h.h2}>{say("ov.q.title")}</h2>
+      <Card pad="md">
+      <SectionHeader level={2} id="ov-queues" title={say("ov.q.title")} />
       {x.queues.length === 0 ? <Empty text={say("ov.q.empty")} /> : (
         <div className={h.scroll} role="region" tabIndex={0}
           aria-label={say("ov.q.title")}>
@@ -98,15 +101,18 @@ export function Overview(p: { desk: Desk }) {
             })}</tbody>
           </table>
         </div>)}
+      </Card>
       <p className={h.muted}>{say("ov.my")} <a className={s.link}
         href={deskHref("my")}>{say("core.tab.my")}</a></p>
-      <section className={s.how} aria-label={say("ov.how.title")}>
-        <h2 className={h.h2}>{say("ov.how.title")}</h2>
+      <Card as="section" labelledBy="ov-how" pad="md">
+        <SectionHeader level={2} id="ov-how" title={say("ov.how.title")} />
         <ol className={h.steps}>
           {HOW.map((k) => <li key={k}>{say(k)}</li>)}
         </ol>
-      </section>
-      <p className={h.honest}>{say("core.honest")}</p>
+      </Card>
+      <Card variant="flat" pad="sm" informational>
+        <p className={h.muted}>{say("core.honest")}</p>
+      </Card>
     </Page>
   );
 }
