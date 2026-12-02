@@ -18,6 +18,7 @@ import { defOf, fillTemplate, layoutDoc, periodText, viewerFrom,
 import { allTemplates, FIXED_NOTE, type StatutoryTemplate }
   from "./statutory/templates";
 import { fillWords, useWS, WS } from "./words-statutory";
+import tp from "../../ui/templates/templates.module.css";
 import s from "./statutory.module.css";
 
 /** #/reports/statutory: layouts filled from the records. */
@@ -59,10 +60,10 @@ function Statutory() {
   const href = `#/reports/builder?def=${encodeURIComponent(
     JSON.stringify(defOf(t, sel)))}`;
   return (
-    <section className={s.page}>
+    <div className={tp.page}>
       <PageHead title={ws("title")} lede={ws("lede")} />
       <div className={s.cols}>
-        <Card className={s.side}>
+        <Card className={s.side} container>
         <ul className={s.list} aria-label={ws("listLabel")}>
           {list.map((x) => (
             <li key={x.id}>
@@ -75,7 +76,8 @@ function Statutory() {
           ))}
         </ul>
         </Card>
-        <Card as="section" labelledBy="stat-title" className={s.main}>
+        <Card as="section" labelledBy="stat-title" className={s.main}
+          container>
           <SectionHeader id="stat-title" level={2}
             title={t.layout.title[lang]} />
           <p className={s.line}>{t.shows[lang]}</p>
@@ -168,6 +170,6 @@ function Statutory() {
         <h3 className={s.h3}>{ws("fixedNote")}</h3>
         <p>{FIXED_NOTE[lang]}</p>
       </Drawer>
-    </section>
+    </div>
   );
 }

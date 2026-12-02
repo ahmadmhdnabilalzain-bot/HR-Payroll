@@ -78,7 +78,8 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
   };
 
   return (
-    <Labelled label={w("title")}><Card as="section" labelledBy="rb-views-title">
+    <Labelled label={w("title")}>
+      <Card as="section" labelledBy="rb-views-title" container>
       <SectionHeader id="rb-views-title" level={2} title={w("title")} />
       <div className={s.saveRow}>
         <label className={s.field}>

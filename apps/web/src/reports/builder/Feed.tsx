@@ -8,7 +8,8 @@ import { downloadText } from "../../lib/download";
 import { useMakerChecker } from "../../demo/makerChecker";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
+import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { datasetsFor } from "./datasets";
 import { viewerOf } from "./engine";
@@ -43,7 +44,7 @@ function FeedBody() {
     <div className={t.page}>
       <PageHead title={w("title")} lede={w("lede")} />
       <Labelled label={w("ruleHead")}>
-        <Card as="section" labelledBy="feed-rules">
+        <Card as="section" labelledBy="feed-rules" informational>
         <SectionHeader id="feed-rules" level={2} title={w("ruleHead")} />
         <ul className={s.rules}>
           {RULES.map((k) => (
@@ -62,7 +63,7 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   const { w } = p;
   return (
     <Labelled label={w("datasetsHead")}>
-      <Card as="section" labelledBy="feed-datasets">
+      <Card as="section" labelledBy="feed-datasets" informational>
       <SectionHeader id="feed-datasets" level={2}
         title={w("datasetsHead")} />
       {p.sets.length === 0 ? <p className={s.note}>{w("dsNone")}</p> : (
@@ -107,6 +108,9 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   const who = (by: string): string => {
     try { return data.employee(by).name[lang]; } catch { return w("tokSeat"); }
   };
+  const known = (by: string): boolean => {
+    try { data.employee(by); return true; } catch { return false; }
+  };
   const ok = client.trim() !== "" && picked.length > 0 && !state.readOnly;
   const add = (): void => {
     if (!ok) return;
@@ -126,7 +130,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   };
   return (
     <Labelled label={w("tokensHead")}>
-      <Card as="section" labelledBy="feed-tokens">
+      <Card as="section" labelledBy="feed-tokens" container>
       <SectionHeader id="feed-tokens" level={2}
         title={w("tokensHead")} />
       <div className={s.form}>
@@ -151,8 +155,8 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
         </fieldset>
         {!ok && <p className={s.note}>{w("tokenNeed")}</p>}
         <div className={s.row}>
-          <button type="button" className={s.btn} disabled={!ok}
-            onClick={add}>{w("tokenAdd")}</button>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            disabled={!ok} onClick={add}>{w("tokenAdd")}</button>
         </div>
       </div>
       {fresh !== null && (
@@ -163,7 +167,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
           <span className={s.tag}>{w("demoToken")}</span>
           <span className={s.note}>{w("secretOnce")}</span>
           <div className={s.row}>
-            <button type="button" className={s.btn}
+            <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => setFresh(null)}>{w("secretClose")}</button>
           </div>
         </div>)}
@@ -184,13 +188,17 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
                   <th scope="row">{k.client}</th>
                   <td><span className={s.ltr}>…{k.hint}</span></td>
                   <td>{k.datasets.map(name).join(", ")}</td>
-                  <td>{who(k.by)}</td>
+                  <td><span className={s.who}>
+                    {known(k.by) && (
+                      <Avatar id={k.by} name={who(k.by)} size={32} />)}
+                    {who(k.by)}</span></td>
                   <td><span className={s.ltr}>{k.on}</span></td>
                   <td>
                     <span>{k.revoked ? w("tokRevoked")
                       : w("tokActive")}</span>{" "}
                     {!k.revoked && (
-                      <button type="button" className={s.btn}
+                      <button type="button"
+                        className={`${b.btn} ${b.secondary}`}
                         disabled={state.readOnly}
                         aria-label={w("tokRevoke", { client: k.client })}
                         onClick={() => revoke(k)}>
@@ -234,7 +242,8 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
     `  "https://<your-host>/v1/bi/feed/${ds.id}?format=${fmt}&limit=1000"`,
   ].join("\n");
   return (
-    <Labelled label={w("demoHead")}><Card as="section" labelledBy="feed-demo">
+    <Labelled label={w("demoHead")}>
+      <Card as="section" labelledBy="feed-demo" container>
       <SectionHeader id="feed-demo" level={2} title={w("demoHead")} />
       <p className={s.note}>{w("demoLede", { n: PREVIEW_ROWS })}</p>
       <label className={s.field}>
@@ -245,9 +254,10 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             <option key={d.id} value={d.id}>{d.label[lang]}</option>))}
         </select>
       </label>
-      <div className={s.row} role="group" aria-label={w("demoFormat")}>
+      <div className={s.segments} role="group"
+        aria-label={w("demoFormat")}>
         {(["csv", "json"] as const).map((f) => (
-          <button key={f} type="button" className={s.btn}
+          <button key={f} type="button" className={s.segment}
             aria-pressed={fmt === f} onClick={() => setFmt(f)}>
             {f === "csv" ? w("demoCsv") : w("demoJson")}</button>))}
       </div>
@@ -262,9 +272,9 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
       <ExplainLink explanation={explain(ds, page, w, lang, label)}>
         {w("howRows")}</ExplainLink>
       <div className={s.row}>
-        <button type="button" className={s.btn}
+        <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => download("csv")}>{w("dlCsv")}</button>
-        <button type="button" className={s.btn}
+        <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => download("json")}>{w("dlJson")}</button>
       </div>
       <h3 className={s.h}>{w("curlHead")}</h3>
