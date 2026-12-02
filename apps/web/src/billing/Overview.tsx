@@ -6,6 +6,8 @@ import { Money } from "../ui/Money";
 import { RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { AlarmClock, Banknote, Clock, FileText } from "../ui/kit/icons";
 import { billable, hoursOf, usedMinutes } from "./calc";
 import { monthOf } from "./dates";
 import { hoursExplain, rollupExplain, valueExplain } from "./explain";
@@ -64,32 +66,31 @@ export function Overview(p: { period: string }) {
       </div>
       <p className={s.quiet}>{t("billing.signedOnlyHelp")}</p>
       <div className={s.tiles}>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{t("billing.tileHours")}</span>
-          <span className={s.tileValue}>
-            <Explainable explanation={rollupExplain("hours", p.period,
-              parts, ex)}>{hours(minutes)}</Explainable></span>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={Clock} label={t("billing.tileHours")}
+            value={<Explainable explanation={rollupExplain("hours",
+              p.period, parts, ex)}>{hours(minutes)}</Explainable>} />
         </div>
-        <div className={s.tile} data-testid="tile">
-          <span className={s.tileLabel}>{t("billing.tileValue")}</span>
-          <span className={s.tileValue}>
-            <Explainable explanation={rollupExplain("value", p.period,
-              parts, ex)}><Money value={F(value)} /></Explainable></span>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={Banknote} label={t("billing.tileValue")}
+            value={<Explainable explanation={rollupExplain("value",
+              p.period, parts, ex)}><Money value={F(value)} />
+            </Explainable>} />
         </div>
-        <RowLink className={s.tile} data-testid="tile"
+        <RowLink className={s.tileCell} data-testid="tile"
           onActivate={showWaiting}>
-          <span className={s.tileLabel}>{t("billing.tileWaiting")}</span>
-          <span className={s.tileValue}>{hours(waiting)}</span>
+          <StatTile icon={AlarmClock} label={t("billing.tileWaiting")}
+            value={hours(waiting)} />
         </RowLink>
-        <RowLink className={s.tile} data-testid="tile"
-          href={draftsHref(p.period)}>
-          <span className={s.tileLabel}>{t("billing.tileDrafts")}</span>
-          <span className={s.tileValue}>{drafts}</span>
-        </RowLink>
+        <div className={s.tileCell} data-testid="tile">
+          <StatTile icon={FileText} label={t("billing.tileDrafts")}
+            value={drafts} href={draftsHref(p.period)} />
+        </div>
       </div>
-      <section className={s.block} aria-labelledby="bill-proj">
-        <h2 id="bill-proj" className={s.title}>
-          {t("billing.projectsTitle")}</h2>
+      <Card as="section" labelledBy="bill-proj" container
+        className={s.block}>
+        <SectionHeader level={2} id="bill-proj"
+          title={t("billing.projectsTitle")} />
         {rows.length === 0 ? <p className={s.quiet}>
           {t("billing.projectsNone")}</p> : (
           <ul className={s.list}>
@@ -129,7 +130,7 @@ export function Overview(p: { period: string }) {
             })}
           </ul>
         )}
-      </section>
+      </Card>
       <Waiting period={p.period} />
     </div>
   );

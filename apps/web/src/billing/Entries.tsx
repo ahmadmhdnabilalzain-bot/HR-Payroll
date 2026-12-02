@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { StatusChip } from "../ui/kit";
 import { sheetKey } from "./calc";
 import { projectOf, seesAll } from "./select";
 import { isSigned } from "./state";
@@ -52,7 +53,9 @@ export function Entries(p: { entries: readonly BillEntry[];
               <span>{t(e.billable ? "billing.billable"
                 : "billing.internal")}</span>
               <span className={s.actions}>
-                {signed ? t("billing.signed") : t("billing.notSigned")}
+                <StatusChip tone={signed ? "positive" : "attention"}>
+                  {signed ? t("billing.signed") : t("billing.notSigned")}
+                </StatusChip>
                 {mayTake ? (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => {
