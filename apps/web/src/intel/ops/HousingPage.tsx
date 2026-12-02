@@ -5,9 +5,11 @@ import { mayAct } from "./access";
 import { MOVE_STEPS, stepBooked, suggestBed, unitRows, waiting,
   type BedRow, type UnitRow } from "./housing";
 import { addDaysIso } from "./source";
-import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
+import { Basis, Page, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import {
+  Avatar, Card, SectionHeader, StatusChip,
+} from "../../ui/kit";
 
 /**
  * `#/intel/housing`: units, beds, who sleeps where, lease and utility
@@ -49,15 +51,18 @@ function Incoming() {
   const can = mayAct(c.viewer);
   if (rows.length === 0) return null;
   return (
-    <Card as="section" labelledBy="hs-in">
+    <Card as="section" labelledBy="hs-in" container>
       <SectionHeader level={2} id="hs-in" title={t("swIntelOps.hsIncoming")} />
       <ul className={s.list}>
         {rows.map((h) => {
           const sg = suggestBed(c, h);
           return (
-            <Card as="li" variant="flat" pad="md" key={h.id}>
+            <Card as="li" variant="flat" pad="md" key={h.id} container>
               <div className={s.cardHead}>
-                <strong>{h.name}</strong>
+                <div className={s.personHead}>
+                  <Avatar id={h.id} name={h.name} size={32} />
+                  <SectionHeader level={3} title={h.name} />
+                </div>
                 <span className={s.meta}>{t("swIntelOps.hsStarts", {
                   date: h.startsOn, site: c.d.intelOps.sites.find((x) =>
                     x.id === h.siteId)?.name ?? h.siteId })}</span>
@@ -89,20 +94,22 @@ function Unit(p: { u: UnitRow }) {
   const { t } = useLocale();
   const lease = c.d.intelOps.units.find((x) => x.id === u.id)!.monthlyLease;
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{u.name}</h2>
-        <Pill>{t("swIntelOps.hsBedsOpen", { open: String(u.open),
-          beds: String(u.beds.length) })}</Pill>
+        <SectionHeader level={3} title={u.name} />
+        <StatusChip tone="neutral">{t("swIntelOps.hsBedsOpen",
+          { open: String(u.open), beds: String(u.beds.length) })}</StatusChip>
       </div>
       <p className={s.meta}>{t("swIntelOps.hsUnitMeta", {
         site: u.siteName, ends: u.leaseEndsOn,
         days: String(u.leaseDaysLeft), kind: u.utilityKind,
         due: u.utilityDueOn })}{" "}<Money value={lease} /></p>
       {u.overLimit.map((r) => (
-        <p key={r.room} className={s.warn} role="status">
-          {t("swIntelOps.hsOverLimit", { room: r.room,
-            n: String(r.people) })}</p>))}
+        <Card key={r.room} variant="tinted" tone="attention" pad="sm"
+          informational>
+          <p role="status">{t("swIntelOps.hsOverLimit", { room: r.room,
+            n: String(r.people) })}</p>
+        </Card>))}
       <ul className={s.list}>
         {u.beds.map((bed) => <Bed key={bed.id} bed={bed} />)}
       </ul>
@@ -138,12 +145,14 @@ function Bed(p: { bed: BedRow }) {
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => book("move-in")}>
               {t("swIntelOps.hsBookMoveIn")}</button>)
-            : <Pill>{t("swIntelOps.hsMoveInBooked")}</Pill>}
+            : <StatusChip tone="positive">
+              {t("swIntelOps.hsMoveInBooked")}</StatusChip>}
           {bookOut === null ? (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => book("move-out")}>
               {t("swIntelOps.hsMoveOut")}</button>)
-            : <Pill>{t("swIntelOps.hsMoveOutBooked")}</Pill>}
+            : <StatusChip tone="positive">
+              {t("swIntelOps.hsMoveOutBooked")}</StatusChip>}
         </span>)}
     </li>
   );

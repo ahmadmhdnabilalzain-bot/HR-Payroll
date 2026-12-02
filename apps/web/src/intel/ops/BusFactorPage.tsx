@@ -5,8 +5,8 @@ import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { bookedDone, risksOf, visibleRisks, type CapKind, type Risk }
   from "./busfactor";
-import { Card } from "../../ui/kit";
-import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../../ui/kit";
+import { Basis, Page, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
 const KINDS: readonly { id: CapKind | "all"; label: MessageKey }[] = [
@@ -20,6 +20,9 @@ const KINDS: readonly { id: CapKind | "all"; label: MessageKey }[] = [
 const LEVEL: Record<Risk["level"], MessageKey> = {
   uncovered: "swIntelOps.bfLevelNone", single: "swIntelOps.bfLevelSingle",
   thin: "swIntelOps.bfLevelThin" };
+
+const LEVEL_TONE: Record<Risk["level"], KitTone> = {
+  uncovered: "critical", single: "attention", thin: "neutral" };
 
 /**
  * `#/intel/bus-factor`: who alone holds a skill, an approval or a
@@ -80,10 +83,10 @@ function Row(p: { r: Risk; can: boolean; done: boolean;
   const r = p.r;
   const { t } = useLocale();
   return (
-    <Card as="li" variant="flat" pad="md">
+    <Card as="li" variant="flat" pad="md" container>
       <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{r.label}</h2>
-        <Pill strong={r.level !== "thin"}>{t(LEVEL[r.level])}</Pill>
+        <SectionHeader level={3} title={r.label} />
+        <StatusChip tone={LEVEL_TONE[r.level]}>{t(LEVEL[r.level])}</StatusChip>
       </div>
       <p className={s.meta}>
         {r.holders.length === 0 ? t("swIntelOps.bfNobody")

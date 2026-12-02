@@ -48,7 +48,7 @@ export function ClashPage() {
         rules.prayer.start !== "" ? t("swIntelOps.cmnRange",
           { from: rules.prayer.start, to: rules.prayer.end })
         : t("swIntelOps.clashNotSet")]]} />
-      <Card as="section" labelledBy="clash-try">
+      <Card as="section" labelledBy="clash-try" container>
         <SectionHeader level={2} id="clash-try"
           title={t("swIntelOps.clashTry")} />
         <div className={s.row}>
@@ -88,7 +88,7 @@ export function ClashPage() {
             <p role="status">{t("swIntelOps.clashNothing")}</p>)
             : <ClashNotes warnings={warnings} name={c.name} />}
       </Card>
-      <Basis>{c.viewer.role === "hr" ? (
+      <Basis linked={c.viewer.role === "hr"}>{c.viewer.role === "hr" ? (
         <>{basisA}<a href={hrefOf("intel", "ops-settings")}>{setupWord}</a>
           {basisB}</>)
         : t("swIntelOps.clashBasis", { setup: setupWord })}</Basis>
