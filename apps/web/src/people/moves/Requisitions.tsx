@@ -5,6 +5,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
+import { Card } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, Sheet } from "../../ui/templates";
 import { Dot } from "./Dot";
@@ -82,6 +83,7 @@ export function Requisitions() {
         onClose={() => setOpen(null)}>
         {r !== null && (
           <div className={s.sheetStack}>
+            <Card variant="flat" pad="md" informational>
             <KeyValues items={[
               { label: t("swHiring.gDepartment"), value: r.departmentText },
               { label: t("swHiring.gPlace"), value: r.locationText },
@@ -93,6 +95,7 @@ export function Requisitions() {
               { label: t("swHiring.gBasicBand"), value: <Band r={r} /> },
               { label: t("swHiring.rqAdvertised"), value: r.published
                 ? t("swHiring.gYes") : t("swHiring.gNo") }]} />
+            </Card>
             <p className={s.quiet}>{r.note}</p>
             {step !== undefined && (
               <p className={s.quiet}>

@@ -105,7 +105,7 @@ export function Transfers() {
         onClose={() => setOpen(null)}>
         {m !== null && (
           <div className={s.sheetStack}>
-            <Card variant="flat" pad="md"><KeyValues items={[
+            <Card variant="flat" pad="md" informational><KeyValues items={[
               { label: t("swHiring.gType"), value: t(KIND[m.kind]) },
               { label: t("swHiring.trFrom"), value: seatText(m.from.text) },
               { label: t("swHiring.trTo"), value: seatText(m.to.text) },
