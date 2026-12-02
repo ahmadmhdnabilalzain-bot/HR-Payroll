@@ -65,6 +65,26 @@ in this branch. A dry run (git merge-tree) on the earlier heads showed
 conflicts in home/board/words.ts, HomeBoard.tsx, team-today.ts, ApprovalForm.tsx,
 LeaveFor.tsx, text-changes.md and audit-coverage.test.ts.
 
+## Browser checks (after the last merge, walkfix-6, on cc1da94)
+
+Preview server on port 4411 (`node scripts/e2e-shard.mjs serve`, `--trace off`, `--workers=1`).
+
+| Check | Result |
+| --- | --- |
+| e2e/phone-no-sideways.spec.ts (phone) | 24 passed, exit 0 |
+| e2e/arabic-rtl.spec.ts (desktop and phone) | 34 passed, exit 0 |
+| e2e/no-dead-clicks.spec.ts (desktop) | NOT COMPLETE: the run hit the 30-minute background limit after about 630 of 1464 tests. 29 distinct groups failed in what ran (intel, people, doc, mailmerge, payelements and others, for several seats). |
+
+The dead-click failures are PRE-EXISTING. Two groups were re-run on the base
+commit 3dc4eb in a separate worktree (same port scheme, own install and build):
+- `gm: ... [intel]`: base fails with 5 dead, the same tiles as this branch.
+- `hr: ... [people 1/2]`: base fails with 2 dead and 34 dead, the same
+  elements as this branch (appraisal overview cards, skills tiles, safety list rows).
+The other failing groups were not re-run on the base, so their origin is not
+proven here. Fixing these is outside this integration (they are the
+visual-v2 cards without a link or `data-static` marker), and no test was
+changed to make them pass.
+
 ## Test expectations changed
 
 None so far.
