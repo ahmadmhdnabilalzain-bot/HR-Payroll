@@ -156,7 +156,7 @@ export interface ClockAlert {
   detail: string;
 }
 
-const alertId = (k: AlertKind, e: string, date: string): string =>
+export const alertId = (k: AlertKind, e: string, date: string): string =>
   `${k}:${e}:${date}`;
 
 /** Parse an alert id back; null when it is not one. */
@@ -167,31 +167,4 @@ export function parseAlert(id: string): { kind: AlertKind;
     date === undefined) return null;
   if (!["late", "missing", "away", "gap"].includes(kind)) return null;
   return { kind: kind as AlertKind, employeeId, date };
-}
-
-/** Who has an alert today. Late and missing are for the manager and
- * HR; away and gap (photo or place missing) are HR's exceptions. */
-export function alertsToday(d: DemoData, s: DemoState,
-  people: readonly string[]): ClockAlert[] {
-  if (!mayReadClock(s.role)) return [];
-  const date = todayOf(d);
-  const out: ClockAlert[] = [];
-  for (const id of people) {
-    const row = liveRow(d, s, id);
-    if (row?.presence === "late") out.push({ id: alertId("late", id, date),
-      kind: "late", employeeId: id, date, detail: `In at ${row.clockIn ??
-        ""}, ${row.lateMinutes} minutes after the shift start.` });
-    if (row?.presence === "absent") out.push({ id: alertId("missing", id,
-      date), kind: "missing", employeeId: id, date,
-    detail: "No attendance logged yet, and no leave booked." });
-    if (s.role !== "hr" && s.role !== "gm") continue;
-    const evs = dayView(d, s, id, date, true).events;
-    if (evs.some((e) => e.away)) out.push({ id: alertId("away", id, date),
-      kind: "away", employeeId: id, date,
-      detail: "Attendance logged away from a site, with a reason." });
-    if (evs.some((e) => e.gaps.length > 0)) out.push({ id: alertId("gap",
-      id, date), kind: "gap", employeeId: id, date,
-    detail: "A wanted photo or place is missing, with a reason." });
-  }
-  return out;
 }

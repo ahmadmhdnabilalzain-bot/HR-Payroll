@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
-import { alertsToday, type ClockAlert } from "./model";
+import { alertsToday } from "./alerts";
+import type { ClockAlert } from "./model";
 
 /** The Time boards' clock alerts. Empty for a role that may not read
  * them. Statuses on the screens come from clock/team-status.ts. */

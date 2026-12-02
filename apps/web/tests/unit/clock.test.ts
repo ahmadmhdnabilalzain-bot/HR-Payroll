@@ -3,7 +3,6 @@ import { indicatorBar, type ClockKind } from "@payroll/time-client/clock";
 import { captureOnce } from "../../src/clock/flow";
 import { clockAlert } from "../../src/clock/item";
 import {
-  alertsToday,
   captureRules,
   dayView,
   liveRow,
@@ -12,6 +11,7 @@ import {
   sessionOf,
   todayOf,
 } from "../../src/clock/model";
+import { alertsToday } from "../../src/clock/alerts";
 import { DeviceError, memoryFileService, type CameraSession }
   from "../../src/clock/ports";
 import type { ClockDraft } from "../../src/demo/clock-state";
