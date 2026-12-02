@@ -48,11 +48,11 @@
 }
 
 .ok .dot {
-  background: var(--color-success);
+  background: var(--color-positive);
 }
 
 .broken .dot {
-  background: var(--color-danger);
+  background: var(--color-critical);
 }
 
 .what {
