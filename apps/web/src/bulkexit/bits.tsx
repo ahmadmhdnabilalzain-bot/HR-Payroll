@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { StatusChip, type KitTone } from "../ui/kit";
 import type { Say } from "./words";
 import s from "./bulk.module.css";
 
@@ -39,11 +40,21 @@ export function Page(p: { title: string; children: ReactNode }) {
 
 /** The label on every screen and file of a resettlement run. */
 export function NotPayroll(p: { say: Say }) {
-  return <span className={s.status} data-state="not-payroll">
-    {p.say("not.payroll")}</span>;
+  return <span data-state="not-payroll">
+    <StatusChip tone="neutral">{p.say("not.payroll")}</StatusChip>
+  </span>;
 }
 
+/** The tone of each state word: the word says it, the tone helps. */
+const TONE: Record<string, KitTone> = {
+  booked: "positive", paid: "positive", waiting: "attention",
+  "signed-off": "info", declined: "critical", problem: "critical",
+  undone: "neutral",
+};
+
 export function Status(p: { state: string; say: Say }) {
-  return <span className={s.status} data-state={p.state}>
-    {p.say(`st.${p.state}`)}</span>;
+  return <span data-state={p.state}>
+    <StatusChip tone={TONE[p.state] ?? "neutral"}>
+      {p.say(`st.${p.state}`)}</StatusChip>
+  </span>;
 }

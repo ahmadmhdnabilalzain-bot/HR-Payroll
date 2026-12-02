@@ -6,6 +6,7 @@ import {
   type SettlementResult,
 } from "@payroll/engine";
 import { useToast } from "../ui/Toast";
+import { Card } from "../ui/kit";
 import { Page, Status } from "./bits";
 import { factsFor } from "./facts";
 import { RowsTable } from "./Import";
@@ -43,7 +44,9 @@ export function BatchPage(p: { o: Bulk; id: string }) {
   if (x === undefined) {
     return (
       <Page title={o.say("batch.title", { id: p.id })}>
-        <p className={s.note}>{o.say("batch.notFound")}</p>
+        <Card informational pad="md">
+          <p className={s.note}>{o.say("batch.notFound")}</p>
+        </Card>
         <p><a href="#/bulkexit">{o.say("batch.back")}</a></p>
       </Page>
     );
@@ -63,7 +66,9 @@ export function BatchPage(p: { o: Bulk; id: string }) {
       {x.undone !== null && (
         <p className={s.muted}>{o.say("batch.undone", {
           who: o.name(x.undone.by), date: o.day(x.undone.on) })}</p>)}
-      <RowsTable o={o} rows={x.rows.map((r, i) => rowOf(o, r, i))} />
+      <Card container pad="none">
+        <RowsTable o={o} rows={x.rows.map((r, i) => rowOf(o, r, i))} />
+      </Card>
       {mayUndo && (locked
         ? <p className={s.muted}>{o.say("batch.cannotUndo")}</p>
         : <p><button type="button" className={`${b.btn} ${b.quiet}`}

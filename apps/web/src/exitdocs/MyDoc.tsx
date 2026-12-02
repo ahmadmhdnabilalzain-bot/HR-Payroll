@@ -3,7 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../kernel/ui";
 import { DownloadPdf } from "../pdf";
 import p from "../pay/pay.module.css";
-import { Status, type Tone } from "../ui/Status";
+import { Card, SectionHeader, StatusChip, type KitTone } from "../ui/kit";
 import { Outside } from "../shell/Outside";
 import { Guide, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
@@ -14,8 +14,8 @@ import { settlementDocPdf } from "./pdf";
 import { SignBox } from "./SignBox";
 import { basisWord, routeWord } from "./words";
 
-const TONE: Record<DocState, Tone> = { none: "neutral", waiting: "check",
-  refused: "bad", signed: "done" };
+const TONE: Record<DocState, KitTone> = { none: "neutral",
+  waiting: "attention", refused: "critical", signed: "positive" };
 
 /**
  * `#/exitdoc`: the signed-in person's OWN settlement document, where
@@ -51,16 +51,23 @@ export function MyDocView(q: ViewProps) {
             tr("exitdoc.myS3")]} />)}
       {doc !== null && (
         <div className={p.stack}>
-          <p><Status tone={TONE[st]}>{st === "signed"
-            ? tr("exitdoc.docSigned") : st === "refused"
-              ? tr("exitdoc.docRefused") : tr("exitdoc.docWaiting")}
-          </Status></p>
-          <p>{routeWord(tr, doc.route)}</p>
-          <p className={p.note}>{basisWord(tr, doc.route)}</p>
-          <h2 className={p.rowText}>{tr("exitdoc.linesTitle")}</h2>
-          <DocLines lines={doc.lines} total={doc.total} />
-          <p className={p.note}>{tr("exitdoc.myHonest")}</p>
-          <SignBox doc={doc} name={name} own />
+          <Card informational pad="md">
+            <p><StatusChip tone={TONE[st]}>{st === "signed"
+              ? tr("exitdoc.docSigned") : st === "refused"
+                ? tr("exitdoc.docRefused") : tr("exitdoc.docWaiting")}
+            </StatusChip></p>
+            <p>{routeWord(tr, doc.route)}</p>
+            <p className={p.note}>{basisWord(tr, doc.route)}</p>
+          </Card>
+          <Card as="section" labelledBy="exit-my-lines" pad="md">
+            <SectionHeader level={2} id="exit-my-lines"
+              title={tr("exitdoc.linesTitle")} />
+            <DocLines lines={doc.lines} total={doc.total} />
+            <p className={p.note}>{tr("exitdoc.myHonest")}</p>
+          </Card>
+          <Card container pad="md">
+            <SignBox doc={doc} name={name} own />
+          </Card>
           <div>
             <DownloadPdf label={tr("swMisc.exitDownloadPdf")} menu={false}
               doc={() => settlementDocPdf(data, doc, lang)} />

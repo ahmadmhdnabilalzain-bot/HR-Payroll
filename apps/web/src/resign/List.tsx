@@ -4,7 +4,8 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
+import { StatusChip, type KitTone } from "../ui/kit";
+import { FilterList } from "../ui/templates";
 import { noticeFor } from "./notice";
 import s from "./resign.module.css";
 import {
@@ -18,8 +19,8 @@ import {
   type Row,
 } from "./model";
 
-const TONE: Record<Row["progress"]["phase"], StatusTone> = {
-  waiting: "warn", accepted: "done", declined: "stop",
+const TONE: Record<Row["progress"]["phase"], KitTone> = {
+  waiting: "attention", accepted: "positive", declined: "critical",
   withdrawn: "neutral" };
 
 /**
@@ -61,8 +62,8 @@ export function ResignList() {
         { key: "s", label: t("resign.colStatus"), end: true,
           render: (r) => (
             <>
-              <StatusPill tone={TONE[r.progress.phase]}>
-                {statusText(data, r, t)}</StatusPill>
+              <StatusChip tone={TONE[r.progress.phase]}>
+                {statusText(data, r, t)}</StatusChip>
               {r.progress.phase === "waiting" && (
                 <span className={s.muted}>{settleWhen(r, t)}</span>)}
             </>) }]}

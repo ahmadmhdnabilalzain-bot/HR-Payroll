@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { maySettings } from "./model";
@@ -26,7 +27,9 @@ export function SuspensionSettings() {
     return (
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={x("setTitle")} />
-        <p className={s.note} role="status">{x("outside")}</p>
+        <Card informational>
+          <p role="status">{x("outside")}</p>
+        </Card>
         <PageFoot />
       </section>
     );
@@ -42,29 +45,31 @@ export function SuspensionSettings() {
       }}>
       <PageHead id="ss-h" title={x("setTitle")} lede={x("setLede")}
         back={{ label: x("back"), href: hrefOf("suspension") }} />
-      <p className={s.muted} data-testid="susp-version">
-        {x("setVersion", { n: pol.version })}</p>
-      <div className={s.field}>
-        <label className={s.label} htmlFor="susp-mode">{x("setMode")}
-        </label>
-        <select id="susp-mode" className={s.input} value={mode}
-          disabled={!may}
-          onChange={(e) => setMode(e.target.value as PayMode)}>
-          {PAY_MODES.map((m) => (
-            <option key={m} value={m}>{x(MODE_KEY[m])}</option>))}
-        </select>
-      </div>
-      <div className={s.field}>
-        <label className={s.label} htmlFor="susp-div">{x("setDivisor")}
-        </label>
-        <input id="susp-div" className={s.input} type="number" min={20}
-          max={31} value={divisor} disabled={!may}
-          onChange={(e) => setDivisor(e.target.value)} />
-      </div>
-      <p className={s.muted}>{x("setNote")}</p>
-      {may && <div className={s.row}>
-        <button type="submit" className={`${b.btn} ${b.primary}`}>
-          {x("setSave")}</button></div>}
+      <Card pad="md" className={s.block}>
+        <p className={s.muted} data-testid="susp-version">
+          {x("setVersion", { n: pol.version })}</p>
+        <div className={s.field}>
+          <label className={s.label} htmlFor="susp-mode">{x("setMode")}
+          </label>
+          <select id="susp-mode" className={s.input} value={mode}
+            disabled={!may}
+            onChange={(e) => setMode(e.target.value as PayMode)}>
+            {PAY_MODES.map((m) => (
+              <option key={m} value={m}>{x(MODE_KEY[m])}</option>))}
+          </select>
+        </div>
+        <div className={s.field}>
+          <label className={s.label} htmlFor="susp-div">{x("setDivisor")}
+          </label>
+          <input id="susp-div" className={s.input} type="number" min={20}
+            max={31} value={divisor} disabled={!may}
+            onChange={(e) => setDivisor(e.target.value)} />
+        </div>
+        <p className={s.muted}>{x("setNote")}</p>
+        {may && <div className={s.row}>
+          <button type="submit" className={`${b.btn} ${b.primary}`}>
+            {x("setSave")}</button></div>}
+      </Card>
       <PageFoot />
     </form>
   );

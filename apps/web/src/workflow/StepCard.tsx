@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Condition, StepDef } from "./types";
 import { useWorkflow } from "./useWorkflow";
@@ -36,9 +37,9 @@ export function StepCard(p: { step: StepDef; n: number; last: boolean;
         ? c.departmentId : "" }
       : { kind: "amount", op: k === "ge" ? ">=" : "<", fils: filsOf(text) } });
   return (
-    <li className={w.card} aria-labelledby={`${base}-head`}>
-      <h3 id={`${base}-head`} className={w.sub}>
-        {say("step.head", { n: p.n })}</h3>
+    <Card as="li" pad="md" labelledBy={`${base}-head`} className={w.block}>
+      <SectionHeader level={3} id={`${base}-head`}
+        title={say("step.head", { n: p.n })} />
       <WhoPick value={s.who} idBase={base} label={say("step.who")}
         onChange={(who) => p.onChange({ who })} />
       <CondFields step={s} base={base} amount={amount}
@@ -64,7 +65,7 @@ export function StepCard(p: { step: StepDef; n: number; last: boolean;
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={p.onRemove}>{say("btn.remove", { n: p.n })}</button>
       </div>
-    </li>
+    </Card>
   );
 }
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatDate } from "../i18n/format";
+import { Card } from "../ui/kit";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
@@ -57,7 +58,7 @@ export function Give(p: { cycleId: string; subjectId: string }) {
       </p>
       {closed && <p className={s.flag}>{w.closedAlready}</p>}
       {!editing || closed ? (
-        <div className={s.block}>
+        <Card pad="md">
           <p>{w.sent}</p>
           <p className={s.muted}>{f("sentOn", { date: formatDate(
             was?.on ?? d.people.asOf, lang) })}</p>
@@ -66,7 +67,8 @@ export function Give(p: { cycleId: string; subjectId: string }) {
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => setEditing(true)}>{w.change}</button>
             </div>)}
-        </div>) : (
+        </Card>) : (
+        <Card pad="md">
         <form className={s.block} onSubmit={(e) => {
           e.preventDefault();
           send();
@@ -99,7 +101,8 @@ export function Give(p: { cycleId: string; subjectId: string }) {
             <button type="submit" className={`${b.btn} ${b.primary}`}
               disabled={!complete}>{w.send}</button>
           </div>
-        </form>)}
+        </form>
+        </Card>)}
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import type { WfKey } from "./words";
 import { useWorkflow } from "./useWorkflow";
@@ -21,9 +22,12 @@ export function SwitchPanel(p: { type: string; dirty: boolean }) {
     toast.show(say(next ? "sw.doneOn" : "sw.doneOff"));
   };
   return (
-    <section className={w.group} aria-labelledby="wf-switch">
-      <h2 id="wf-switch" className={w.section}>{say("sw.title")}</h2>
-      <p className={w.state} data-on={on}>{say(on ? "sw.on" : "sw.off")}</p>
+    <Card as="section" labelledBy="wf-switch" pad="md" className={w.block}>
+      <SectionHeader level={2} id="wf-switch" title={say("sw.title")} />
+      <p>
+        <StatusChip tone={on ? "positive" : "neutral"}>
+          {say(on ? "sw.on" : "sw.off")}</StatusChip>
+      </p>
       <p className={w.quiet}>{say("sw.frozen")}</p>
       {def === undefined || def.steps.length === 0
         ? <p className={w.quiet}>{say("sw.needSave")}</p> : (
@@ -34,7 +38,7 @@ export function SwitchPanel(p: { type: string; dirty: boolean }) {
           </div>)}
       {p.dirty && def !== undefined && (
         <p className={w.quiet} role="status">{say("sw.dirty")}</p>)}
-    </section>
+    </Card>
   );
 }
 
@@ -44,14 +48,15 @@ export function RouteLog(p: { type: string }) {
   const rows = o.state.wfLog.filter((x) => x.type === p.type).reverse();
   if (rows.length === 0) return null;
   return (
-    <section className={w.group} aria-labelledby="wf-log">
-      <h2 id="wf-log" className={w.section}>{o.say("log.title")}</h2>
+    <Card as="section" labelledBy="wf-log" pad="md" informational
+      className={w.block}>
+      <SectionHeader level={2} id="wf-log" title={o.say("log.title")} />
       <ul className={w.rule}>
         {rows.map((x) => (
           <li key={x.seq}>{o.say(`log.${x.kind}` as WfKey, {
             name: o.words.person(x.by), v: x.version,
             date: o.day(x.on) })}</li>))}
       </ul>
-    </section>
+    </Card>
   );
 }
