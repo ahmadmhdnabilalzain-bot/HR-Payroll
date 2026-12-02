@@ -218,15 +218,17 @@ export function OrgChart(q0: { focus?: string | undefined }) {
           </div>
         </Card>
       ) : (
-        <div className={s.card} ref={box} onKeyDown={onKey}
-          role="group" aria-label={w.tree}>
-          <ul className={s.tree}>
-            <Branch node={root} depth={0} parentPlace={null} keep={keep}
-              hit={hit} isOpen={isOpen} toggle={toggle} tone={tone}
-              lead={filtered} me={me} focus={focus} path={path}
-              onRole={setSheet} />
-          </ul>
-        </div>
+        <Card as="div" container pad="none">
+          <div className={s.card} ref={box} onKeyDown={onKey}
+            role="group" aria-label={w.tree}>
+            <ul className={s.tree}>
+              <Branch node={root} depth={0} parentPlace={null} keep={keep}
+                hit={hit} isOpen={isOpen} toggle={toggle} tone={tone}
+                lead={filtered} me={me} focus={focus} path={path}
+                onRole={setSheet} />
+            </ul>
+          </div>
+        </Card>
       )}
       <RoleSheet jobKey={sheet === null ? null
         : data.grades.roleOf(sheet)?.jobKey ?? null} personId={sheet}
