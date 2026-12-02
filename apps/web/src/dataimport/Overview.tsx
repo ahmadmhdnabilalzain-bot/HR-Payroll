@@ -5,6 +5,8 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { CircleDashed, ListChecks, Users, Wallet } from "../ui/kit/icons";
 import { Money } from "../ui/Money";
 import { RowLink } from "../ui/RowLink";
 import { Guide, PageFoot, PageHead } from "../ui/templates";
@@ -43,34 +45,33 @@ export function Overview() {
           href={hrefOf("dimport", "balances")}>{say("balancesFile")}</a>
       </div>
       <div className={s.cards}>
-        <div className={s.card} data-testid="di-live">
-          <span className={s.muted}>{say("liveBatches")}</span>
-          <span className={s.big}>{live.length}</span>
-          <ExplainLink explanation={batchExplain(lang, "live", batches)}>
-            {say("why")}</ExplainLink>
+        <div className={s.tile} data-testid="di-live">
+          <StatTile label={say("liveBatches")} value={live.length}
+            icon={ListChecks} sub={<ExplainLink
+              explanation={batchExplain(lang, "live", batches)}>
+              {say("why")}</ExplainLink>} />
         </div>
-        <div className={s.card} data-testid="di-rolled">
-          <span className={s.muted}>{say("rolledBack")}</span>
-          <span className={s.big}>{rolled}</span>
-          <ExplainLink explanation={batchExplain(lang, "rolled", batches)}>
-            {say("why")}</ExplainLink>
+        <div className={s.tile} data-testid="di-rolled">
+          <StatTile label={say("rolledBack")} value={rolled}
+            icon={CircleDashed} sub={<ExplainLink
+              explanation={batchExplain(lang, "rolled", batches)}>
+              {say("why")}</ExplainLink>} />
         </div>
-        <div className={s.card} data-testid="di-people-held">
-          <span className={s.muted}>{say("importedPeople")}</span>
-          <span className={s.big}>{people.length}</span>
-          <ExplainLink explanation={heldExplain(lang, "people",
-            perBatch("people"), people.length)}>{say("why")}</ExplainLink>
+        <div className={s.tile} data-testid="di-people-held">
+          <StatTile label={say("importedPeople")} value={people.length}
+            icon={Users} sub={<ExplainLink explanation={heldExplain(lang,
+              "people", perBatch("people"), people.length)}>{say("why")}
+            </ExplainLink>} />
         </div>
-        <div className={s.card} data-testid="di-balances-held">
-          <span className={s.muted}>{say("balanceRows")}</span>
-          <span className={s.big}>{held.length}</span>
-          <ExplainLink explanation={heldExplain(lang, "balances",
-            perBatch("balances"), held.length)}>{say("why")}
-          </ExplainLink>
+        <div className={s.tile} data-testid="di-balances-held">
+          <StatTile label={say("balanceRows")} value={held.length}
+            icon={Wallet} sub={<ExplainLink explanation={heldExplain(lang,
+              "balances", perBatch("balances"), held.length)}>
+              {say("why")}</ExplainLink>} />
         </div>
       </div>
-      <section className={s.block} aria-labelledby="di-batches">
-        <h2 className={s.h2} id="di-batches">{say("batches")}</h2>
+      <Card as="section" labelledBy="di-batches" container>
+        <SectionHeader id="di-batches" title={say("batches")} />
         {batches.length === 0
           ? (
             <div data-testid="di-none">
@@ -93,10 +94,10 @@ export function Overview() {
                   </RowLink>
                 </li>))}
             </ul>)}
-      </section>
+      </Card>
       {people.length > 0 && (
-        <section className={s.block} aria-labelledby="di-overlay">
-          <h2 className={s.h2} id="di-overlay">{say("overlayHead")}</h2>
+        <Card as="section" labelledBy="di-overlay" informational>
+          <SectionHeader id="di-overlay" title={say("overlayHead")} />
           <p className={s.muted}>{say("overlayNote")}</p>
           <div className={s.scroll}>
             <table className={s.table} data-testid="di-overlay">
@@ -117,10 +118,10 @@ export function Overview() {
               </tbody>
             </table>
           </div>
-        </section>)}
+        </Card>)}
       {held.length > 0 && (
-        <section className={s.block} aria-labelledby="di-held">
-          <h2 className={s.h2} id="di-held">{say("balancesHead")}</h2>
+        <Card as="section" labelledBy="di-held" informational>
+          <SectionHeader id="di-held" title={say("balancesHead")} />
           <div className={s.scroll}>
             <table className={s.table} data-testid="di-held">
               <thead><tr><th>{say("colId")}</th>
@@ -143,7 +144,7 @@ export function Overview() {
               </tbody>
             </table>
           </div>
-        </section>)}
+        </Card>)}
       <PageFoot />
     </div>
   );

@@ -7,8 +7,8 @@ import { seatOfSession } from "../payrun/flow/model";
 import { meOf, stampNow } from "../payrun/flow/view";
 import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
+import { Card, SectionHeader } from "../ui/kit";
 import tp from "../ui/templates/templates.module.css";
-import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import {
@@ -56,13 +56,13 @@ function Page() {
   return (
     <div className={tp.page}>
       <PageHead title={say("title")} lede={say("lede")} />
-      <section className={h.group} aria-labelledby="rs-does">
-        <h2 id="rs-does" className={h.section}>{say("does.title")}</h2>
+      <Card as="section" labelledBy="rs-does" informational>
+        <SectionHeader id="rs-does" title={say("does.title")} />
         <p className={r.quiet}>{say("does.yes")}</p>
         <p className={r.quiet}>{say("does.no")}</p>
-      </section>
-      <section className={h.group} aria-labelledby="rs-now">
-        <h2 id="rs-now" className={h.section}>{say("now.title")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rs-now" informational>
+        <SectionHeader id="rs-now" title={say("now.title")} />
         <dl className={r.facts}>
           <dt>{say("now.value")}</dt>
           <dd>{say(`v.${res.value}`)}</dd>
@@ -73,10 +73,10 @@ function Page() {
             ? say("now.unset")
             : `${who(res.setBy)}, ${day(res.setOn)}`}</dd>
         </dl>
-      </section>
+      </Card>
       {pending !== null && (
-        <section className={h.group} aria-labelledby="rs-pend">
-          <h2 id="rs-pend" className={h.section}>{say("p.title")}</h2>
+        <Card as="section" labelledBy="rs-pend" container>
+          <SectionHeader id="rs-pend" title={say("p.title")} />
           <p className={r.quiet}>{say("p.text", { name: who(pending.by),
             value: say(`v.${pending.value}`), date: day(pending.on) })}
             {pending.note === "" ? "" : ` ${pending.note}`}</p>
@@ -97,11 +97,11 @@ function Page() {
             {seat !== "gm" && seat !== "hr" && (
               <span className={r.quiet}>{say("p.wait")}</span>)}
           </div>
-        </section>
+        </Card>
       )}
-      <section className={h.group} aria-labelledby="rs-form">
-        <h2 id="rs-form" className={h.section}>{say("form.title")}</h2>
-        <label className={h.field}>
+      <Card as="section" labelledBy="rs-form" container>
+        <SectionHeader id="rs-form" title={say("form.title")} />
+        <label className={r.field}>
           <span>{say("form.value")}</span>
           <select value={value} disabled={!staff || pending !== null}
             onChange={(e) => {
@@ -113,7 +113,7 @@ function Page() {
               <option key={v} value={v}>{say(`v.${v}`)}</option>))}
           </select>
         </label>
-        <label className={h.field}>
+        <label className={r.field}>
           <span>{say("form.note")}</span>
           <textarea rows={3} maxLength={NOTE_MAX} value={note}
             readOnly={!staff || pending !== null}
@@ -135,16 +135,16 @@ function Page() {
         {staff && pending !== null && (
           <p className={r.quiet}>{say("form.blocked")}</p>)}
         {!staff && <p className={r.quiet}>{say("form.itRead")}</p>}
-      </section>
-      <section className={h.group} aria-labelledby="rs-host">
-        <h2 id="rs-host" className={h.section}>{say("host.title")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rs-host" informational>
+        <SectionHeader id="rs-host" title={say("host.title")} />
         <p className={r.quiet}>{say("host.demo")}</p>
         <p className={r.quiet}>{say("host.shapes")}</p>
         <p className={r.quiet}>{say("host.needs")}</p>
         <p className={r.quiet}>{say("host.none")}</p>
-      </section>
-      <section className={h.group} aria-labelledby="rs-hist">
-        <h2 id="rs-hist" className={h.section}>{say("h.title")}</h2>
+      </Card>
+      <Card as="section" labelledBy="rs-hist" informational>
+        <SectionHeader id="rs-hist" title={say("h.title")} />
         {res.history.length === 0 ? (
           <Empty compact title={say("h.none")} />) : (
           <ol className={r.history} aria-label={say("h.title")}>
@@ -154,7 +154,7 @@ function Page() {
                   "h.set", { name: who(e.by), value: say(`v.${e.value}`) })}
                 {" "}{day(e.on)}</li>))}
           </ol>)}
-      </section>
+      </Card>
     </div>
   );
 }
