@@ -67,10 +67,13 @@ test("switch-off-keeps-the-default-clock-in-story", async ({ page }) => {
 test("geofence-180m-outside-is-refused-when-company-refusal-is-on",
   async ({ page }) => {
     await geofenceOn(page);
-    // Ruling 12: refusal is the company setting, off by default.
-    await hop(page, "#/time-off/work-sites");
-    await page.getByTestId("geo-refuse").click();
-    await expect(page.getByTestId("geo-refuse"))
+    // Ruling 12: refusal is the company setting, off by default. It is
+    // switched on the geofence row of Feature switches, beside the switch.
+    const row = page.locator('[data-feature="geofence"]');
+    await row.getByRole("button", {
+      name: "Refuse outside the site: off (turn on)" }).click();
+    await expect(row.getByRole("button", {
+      name: "Refuse outside the site: on (turn off)" }))
       .toHaveAttribute("aria-pressed", "true");
     await roleAs(page, /Employee/);
     await hop(page, "#/me/clock");
@@ -79,7 +82,7 @@ test("geofence-180m-outside-is-refused-when-company-refusal-is-on",
     await sheet.getByLabel("Demo location").selectOption({
       label: "Head office, 180 m outside" });
     await expect(sheet.getByText(
-      "You are outside Head office, 50 to 200 m away."))
+      "You are outside Head office, 200 to 500 m away."))
       .toBeVisible();
     await expect(sheet.getByText(/Logging here is refused/)).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Request a correction" }))
@@ -89,26 +92,28 @@ test("geofence-180m-outside-is-refused-when-company-refusal-is-on",
       .toBeDisabled();
   });
 
-test("a-reason-rule-asks-for-a-reason-before-the-clock-in",
+test("an-outside-clock-in-is-flagged-for-hr-while-refusal-is-off",
   async ({ page }) => {
+    // One rule for every site (no per-site rule): with the company refusal
+    // setting off, the outside clock-in is allowed, flagged, and no reason
+    // is asked for.
     await geofenceOn(page);
-    // HR sets the head office rule to ask for a reason, then flag.
-    await hop(page, "#/time-off/work-sites");
-    await page.getByLabel("Rule for Head office").selectOption({
-      label: "Ask for a reason, then flag" });
     await roleAs(page, /Employee/);
     await hop(page, "#/me/clock");
     await clockIn(page);
     const sheet = page.getByRole("dialog");
     await sheet.getByLabel("Demo location").selectOption({
       label: "Head office, 180 m outside" });
+    await expect(sheet.getByText(
+      "You are outside Head office, 200 to 500 m away."))
+      .toBeVisible();
+    await expect(sheet.getByText("This will be flagged for HR.",
+      { exact: true })).toBeVisible();
+    await expect(sheet.getByText(/Logging here is refused/)).toHaveCount(0);
+    await expect(sheet.getByLabel(/Why you are away from Head office/))
+      .toHaveCount(0);
     await takePhoto(sheet).click();
     const confirm = sheet.getByRole("button", { name: /Confirm: log arrival/ });
-    await expect(sheet.getByLabel(/Why you are away from Head office/))
-      .toBeVisible();
-    await expect(confirm).toBeDisabled();
-    await sheet.getByLabel(/Why you are away from Head office/).selectOption({
-      label: "At a client or partner" });
     await expect(confirm).toBeEnabled();
     await confirm.click();
     await expect(page.getByText("You are working.")).toBeVisible();
@@ -130,10 +135,9 @@ test("work-sites-page-is-reachable-by-hr-only", async ({ page }) => {
 
 test("the-register-filters-outside-the-site-with-a-count",
   async ({ page }) => {
+    // Refusal is off (the company default), so the outside clock-in is
+    // recorded and flagged for HR. There is no per-site rule to set.
     await geofenceOn(page);
-    await hop(page, "#/time-off/work-sites");
-    await page.getByLabel("Rule for Head office").selectOption({
-      label: "Allow and flag for HR" });
     await roleAs(page, /Employee/);
     await hop(page, "#/me/clock");
     await clockIn(page);
@@ -147,6 +151,7 @@ test("the-register-filters-outside-the-site-with-a-count",
     await page.getByRole("button", { name: "Outside the site",
       exact: true }).click();
     await expect(page.getByText(/1 outside a site/)).toBeVisible();
+    await expect(page.getByText(/1 flagged for HR/)).toBeVisible();
     await expect(page.getByText(/outside Head office/).first())
       .toBeVisible();
     await page.getByRole("button", { name: "Add an override note" }).first()
