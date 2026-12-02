@@ -1,12 +1,5 @@
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  max-inline-size: var(--container);
-  margin-inline: auto;
-  padding: var(--space-4) var(--space-6) var(--space-8);
-}
-
+/* The team manager's Home: the requests waiting and team today, side by
+ * side on a desktop and one under the other on a phone. */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
@@ -15,38 +8,8 @@
   margin-block-start: var(--space-3);
 }
 
-.below {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
-  gap: var(--space-6);
-  align-items: start;
-  margin-block-start: var(--space-6);
-}
-
 @media (max-width: 1000px) {
-  .grid,
-  .below {
+  .grid {
     grid-template-columns: 1fr;
   }
-}
-
-@media (max-width: 760px) {
-  .page {
-    gap: var(--space-5);
-    padding: var(--space-4) var(--space-4)
-      calc(var(--space-8) + 40px + env(safe-area-inset-bottom));
-  }
-}
-
-.side {
-  display: grid;
-  gap: var(--space-6);
-  min-inline-size: 0;
-}
-
-/* Phones: the chart, below the strip, as a card. */
-.trend {
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }

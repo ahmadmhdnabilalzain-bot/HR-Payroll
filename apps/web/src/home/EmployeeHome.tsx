@@ -9,6 +9,7 @@ import {
 } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
 import { AskField } from "../shell/AskField";
@@ -71,19 +72,25 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
             onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
         </section>
       </div>
-      <section className={s.tiles} aria-labelledby="self-jobs">
-        <h2 id="self-jobs" className={s.label}>{t("home.jobsTitle")}</h2>
+      <Card as="section" container pad="md" labelledBy="self-jobs"
+        className={s.jobs}>
+        <SectionHeader id="self-jobs" level={2}
+          title={t("home.jobsTitle")} />
         <EverydayTiles />
         <AskField />
-      </section>
+      </Card>
       <ClockCard />
       <TodayMeetings />
-      <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
-        <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>
-        <a className={`${b.btn} ${b.secondary}`}
-          href={hrefOf("me", "schedule")}>{t("inbox.mySchedule")}</a>
-        <a className={`${b.btn} ${b.secondary}`}
-          href={hrefOf("me", "tasks")}>{t("inbox.myTasks")}</a>
+      <nav aria-label={t("inbox.todayAtWork")}>
+        <Card container pad="md" className={s.jobs}>
+          <SectionHeader level={2} title={t("inbox.todayAtWork")} />
+          <div className={s.links}>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("me", "schedule")}>{t("inbox.mySchedule")}</a>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("me", "tasks")}>{t("inbox.myTasks")}</a>
+          </div>
+        </Card>
       </nav>
       <RequestSheet open={asking} onClose={() => setAsking(false)}
         onSent={() => undefined} from={[20, 21]} />

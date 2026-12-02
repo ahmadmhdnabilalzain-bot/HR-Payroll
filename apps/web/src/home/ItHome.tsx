@@ -3,7 +3,13 @@ import { useDemo } from "../demo/state";
 import { formatDayMonth, formatLongDay, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { Icon } from "../ui/Icon";
+import {
+  Card, ProgressBar, SectionHeader, StatTile, StatusChip,
+} from "../ui/kit";
+import type { KitTone } from "../ui/kit";
+import {
+  IdCard, ListChecks, ShieldCheck, Wrench,
+} from "../ui/kit/icons";
 import { useToast } from "../ui/Toast";
 import { Inbox } from "./inbox/Inbox";
 import { areaHref } from "./inbox/model";
@@ -33,48 +39,29 @@ const fill = (t: string, v: Record<string, string | number>): string =>
 
 type Tone = "bad" | "good" | "wait";
 
+/** The kit tone of each check state: a word and an icon, never colour. */
+const TONE: Record<Tone, KitTone> = { bad: "critical", good: "positive",
+  wait: "neutral" };
+
+/** A link that is absent when the role may not open the area. */
+const hrefOrNone = (h: string | null): string | undefined =>
+  h ?? undefined;
+
+/** A figure, large, with its unit beside it. */
+function Figure(p: { figure: string; unit?: string | undefined }) {
+  return (
+    <>
+      <span className="tabular">{p.figure}</span>
+      {p.unit !== undefined && <span className={it.unit}>{p.unit}</span>}
+    </>
+  );
+}
+
 /** The chain's words: they open the audit trail when the role may. */
 function ChainText(p: { href: string | null; children: ReactNode }) {
   return p.href === null ? <div className={it.chainText}>{p.children}</div>
     : <a className={`${it.chainText} ${it.chainLink}`} href={p.href}>
       {p.children}</a>;
-}
-
-/** A tile: a 13 px label, a 34 px figure with its unit, a line under. */
-function Tile(p: { id: string; label: string; figure: string;
-  unit?: string; sub?: string; state?: { tone: Tone; word: string };
-  meter?: number; href: string | null; children?: ReactNode }) {
-  const body = (
-    <>
-      <span className={it.label} id={`${p.id}-label`}>{p.label}</span>
-      <span className={it.figure}>
-        <span className="tabular">{p.figure}</span>
-        {p.unit !== undefined && <span className={it.unit}>{p.unit}</span>}
-      </span>
-      {p.state !== undefined && (
-        <span className={it.state} data-tone={p.state.tone}>
-          {p.state.word}</span>
-      )}
-      {p.sub !== undefined && <span className={it.sub}>{p.sub}</span>}
-      {p.meter !== undefined && (
-        <span className={it.meter} aria-hidden="true">
-          <span style={{ inlineSize: `${Math.round(p.meter * 100)}%` }} />
-        </span>
-      )}
-    </>
-  );
-  return (
-    <li className={it.tile}>
-      {p.href === null ? <div className={it.tileHead}>{body}</div> : (
-        <a className={it.tileHead} href={p.href}>
-          {body}
-          <span className={it.go} aria-hidden="true">
-            <Icon name="chevronEnd" size={16} /></span>
-        </a>
-      )}
-      {p.children}
-    </li>
-  );
 }
 
 /**
@@ -100,6 +87,8 @@ export function ItHome() {
       { count: chain.checked }) }
       : { tone: "bad", word: t("inbox.itChainBroken",
         { at: chain.brokenAt ?? 0 }) };
+  const importFigure = `${formatNumber(imp.ready, lang)} ` +
+    fill(W.of, { n: formatNumber(imp.rows, lang) });
   return (
     <div className={s.page}>
       <header className={s.lead}>
@@ -114,67 +103,88 @@ export function ItHome() {
         </h1>
       </header>
       <ul className={it.tiles} aria-label={W.tiles}>
-        <Tile id="it-hooks" label={t("inbox.itConnections")}
-          figure={formatNumber(failing.length, lang)}
-          unit={`${fill(W.of, { n: o.hooks.length })} ${W.failing}`}
-          href={areaHref(c, "setup.hooks")}>
-          <ul className={it.hooks}>
-            {o.hooks.map((h) => (
-              <li key={h.id}>
-                <span className={it.state} data-tone={h.status === "failing"
-                  ? "bad" : "good"}>
-                  {h.status === "failing" ? t("inbox.hookFailing")
-                    : t("inbox.hookWorking")}</span>
-                <span className={it.hookName}>{h.name}</span>
-              </li>
-            ))}
-          </ul>
-        </Tile>
-        <Tile id="it-review" label={W.reviewLabel}
-          figure={formatDayMonth(o.review.on, lang)}
-          sub={fill(W.reviewSub, { checked: o.review.checked,
-            narrowed: o.review.narrowed })}
-          href={areaHref(c, "setup.review")} />
-        <Tile id="it-keys" label={W.keysLabel}
-          figure={formatNumber(o.keys.length, lang)} unit={W.keysUnit}
-          {...(key === undefined ? {} : { sub: t("inbox.itKeyUsed",
-            { when: key.lastUsedText }) })}
-          href={areaHref(c, "setup.keys")} />
-        <Tile id="it-import" label={t("inbox.itImport")}
-          figure={`${formatNumber(imp.ready, lang)} ` +
-            fill(W.of, { n: formatNumber(imp.rows, lang) })}
-          unit={W.importUnit} meter={imp.rows === 0 ? 0
-            : imp.ready / imp.rows}
-          sub={fill(W.importSub, { warn: imp.warnings, err: imp.errors })}
-          href={areaHref(c, "setup.import")} />
+        <li className={it.tile}>
+          <StatTile icon={Wrench} label={t("inbox.itConnections")}
+            value={<Figure figure={formatNumber(failing.length, lang)}
+              unit={`${fill(W.of, { n: o.hooks.length })} ${W.failing}`} />}
+            href={hrefOrNone(areaHref(c, "setup.hooks"))}
+            sub={(
+              <span className={it.hooks}>
+                {o.hooks.map((h) => (
+                  <span key={h.id} className={it.hook}>
+                    <StatusChip quiet tone={h.status === "failing"
+                      ? TONE.bad : TONE.good}>
+                      {h.status === "failing" ? t("inbox.hookFailing")
+                        : t("inbox.hookWorking")}</StatusChip>
+                    <span className={it.hookName}>{h.name}</span>
+                  </span>
+                ))}
+              </span>
+            )} />
+        </li>
+        <li className={it.tile}>
+          <StatTile icon={ShieldCheck} label={W.reviewLabel}
+            value={<Figure figure={formatDayMonth(o.review.on, lang)} />}
+            sub={fill(W.reviewSub, { checked: o.review.checked,
+              narrowed: o.review.narrowed })}
+            href={hrefOrNone(areaHref(c, "setup.review"))} />
+        </li>
+        <li className={it.tile}>
+          <StatTile icon={IdCard} label={W.keysLabel}
+            value={<Figure figure={formatNumber(o.keys.length, lang)}
+              unit={W.keysUnit} />}
+            sub={key === undefined ? undefined
+              : t("inbox.itKeyUsed", { when: key.lastUsedText })}
+            href={hrefOrNone(areaHref(c, "setup.keys"))} />
+        </li>
+        <li className={it.tile}>
+          <StatTile icon={ListChecks} label={t("inbox.itImport")}
+            value={<Figure figure={importFigure} unit={W.importUnit} />}
+            sub={(
+              <>
+                <span className={it.bar}>
+                  <ProgressBar label={importFigure} max={imp.rows}
+                    value={imp.ready} />
+                </span>
+                <span>{fill(W.importSub, { warn: imp.warnings,
+                  err: imp.errors })}</span>
+              </>
+            )}
+            href={hrefOrNone(areaHref(c, "setup.import"))} />
+        </li>
       </ul>
-      <section className={it.chain} aria-labelledby="it-chain">
-        <ChainText href={areaHref(c, "reports.audit")}>
-          <h2 id="it-chain" className={it.label}>{W.chainTitle}</h2>
-          <p className={it.figure}>
-            <span className="tabular">
-              {formatNumber(o.auditCount + state.auditAdded.length, lang)}
-            </span>
-            <span className={it.unit}>
-              {t("inbox.itAuditBig", { count: o.auditCount +
-              state.auditAdded.length })
-                .replace(/^\S+\s/, "")}</span>
-          </p>
-          <p className={it.state} data-tone={chainState.tone} role="status">
-            {chainState.word}</p>
-          <p className={it.sub}>{W.chainSub}</p>
-        </ChainText>
-        <button type="button"
-          className={`${b.btn} ${b.primary} ${b.large} ${it.check}`}
-          onClick={() => {
-            const r = o.verifyChain(state.auditAdded, state.auditTampered);
-            dispatch({ type: "audit-check", result: r });
-            // Said again even when nothing changed: it did check.
-            toast.show(W.checkedAgain);
-          }}>
-          {chain === null ? t("inbox.itCheck") : t("inbox.itCheckAgain")}
-        </button>
-      </section>
+      <Card as="section" container pad="md" labelledBy="it-chain"
+        className={it.chain}>
+        <SectionHeader id="it-chain" level={2} title={W.chainTitle} />
+        <div className={it.chainRow}>
+          <ChainText href={areaHref(c, "reports.audit")}>
+            <p className={it.figure}>
+              <span className="tabular">
+                {formatNumber(o.auditCount + state.auditAdded.length, lang)}
+              </span>
+              <span className={it.unit}>
+                {t("inbox.itAuditBig", { count: o.auditCount +
+                state.auditAdded.length })
+                  .replace(/^\S+\s/, "")}</span>
+            </p>
+            <p className={it.state} role="status">
+              <StatusChip tone={TONE[chainState.tone]}>
+                {chainState.word}</StatusChip>
+            </p>
+            <p className={it.sub}>{W.chainSub}</p>
+          </ChainText>
+          <button type="button"
+            className={`${b.btn} ${b.primary} ${b.large} ${it.check}`}
+            onClick={() => {
+              const r = o.verifyChain(state.auditAdded, state.auditTampered);
+              dispatch({ type: "audit-check", result: r });
+              // Said again even when nothing changed: it did check.
+              toast.show(W.checkedAgain);
+            }}>
+            {chain === null ? t("inbox.itCheck") : t("inbox.itCheckAgain")}
+          </button>
+        </div>
+      </Card>
       <Inbox />
     </div>
   );
