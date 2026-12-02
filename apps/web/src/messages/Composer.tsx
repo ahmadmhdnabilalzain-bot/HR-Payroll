@@ -9,6 +9,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import type { T } from "../i18n/t";
 import { canSeePay } from "../demo/time-off";
+import { Card } from "../ui/kit";
 import { Icon } from "../ui/Icon";
 import { myTickets } from "./items";
 import { nameOf } from "./cross";
@@ -128,6 +129,7 @@ export function Composer(p: { announce: boolean; to: string;
         </ul>
       )}
       {menu !== null && (
+        <Card pad="sm">
         <ul className={m.menu} id={`${id}-menu`}
           aria-label={menu === "attach" ? t("swRecon.msgSampleFiles")
             : t("swRecon.msgYourItems")}>
@@ -144,6 +146,7 @@ export function Composer(p: { announce: boolean; to: string;
             </li>
           ))}
         </ul>
+        </Card>
       )}
       <div className={m.composeRow}>
         <button type="button" className={m.iconBtn}
