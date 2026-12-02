@@ -48,31 +48,12 @@
   min-inline-size: 0;
 }
 
-.explain {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: var(--space-2);
-  border: 0;
-  background: none;
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-xs);
-  text-decoration: underline dotted;
-  cursor: pointer;
-}
-
-.explain:focus-visible,
 .link:focus-visible {
   outline: var(--focus-w) solid var(--color-focus);
   outline-offset: var(--focus-gap);
 }
 
 @media (hover: hover) {
-  .explain:hover {
-    color: var(--color-accent-text);
-  }
-
   .link:hover {
     color: var(--color-accent-text);
   }

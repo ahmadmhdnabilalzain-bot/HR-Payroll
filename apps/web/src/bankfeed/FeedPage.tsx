@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Page } from "../ledger/bits";
 import { periodHref } from "../recon/model";
 import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
 import { Drawer } from "../ui/Drawer";
 import {
   Card,
@@ -92,11 +93,11 @@ function FeedCard(p: { f: FeedFigures; account: string;
           <li key={fig}>
             <StatTile label={say(figWord(fig))} icon={ICON[fig]}
               value={value(say, lang, p.f, fig, p.matched)}
-              sub={<button type="button" className={pg.explain}
+              sub={<Button variant="quiet"
                 aria-label={`${say("f.explain")}: ${say(figWord(fig))}, ` +
                   name}
                 onClick={() => p.onExplain(fig)}>
-                {say("f.explain")}</button>} />
+                {say("f.explain")}</Button>} />
           </li>))}
       </ul>
       {p.canRead && (

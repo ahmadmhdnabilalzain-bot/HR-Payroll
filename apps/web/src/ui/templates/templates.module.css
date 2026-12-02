@@ -1021,7 +1021,6 @@ li + li > .row::before {
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
 }
 
 .recordMain {
@@ -1039,7 +1038,6 @@ li + li > .row::before {
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
 }
 
 /* The history: under the panel on desktop, after the tabs on phones. */
@@ -1130,18 +1128,28 @@ li + li > .row::before {
   list-style: none;
 }
 
+/* The rail is drawn as a hairline (as the kit's Timeline does), not a
+ * side border: the content keeps the 2 px the border used to take. */
 .timeline li {
   position: relative;
   display: grid;
   gap: 2px;
-  padding-inline-start: var(--space-5);
-  border-inline-start: 2px solid var(--color-divider);
+  padding-inline-start: calc(var(--space-5) + 2px);
+}
+
+.timeline li::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  background: var(--color-divider);
+  content: "";
 }
 
 .timeline li::before {
   position: absolute;
   inset-block-start: 4px;
-  inset-inline-start: -7px;
+  inset-inline-start: -5px;
   inline-size: 12px;
   block-size: 12px;
   border: 2px solid var(--color-surface);
@@ -1150,8 +1158,8 @@ li + li > .row::before {
   content: "";
 }
 
-.timeline li:last-child {
-  border-inline-start-color: transparent;
+.timeline li:last-child::after {
+  display: none;
 }
 
 .timeline li:last-child::before {
