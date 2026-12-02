@@ -18,8 +18,22 @@ export function reasonLength(text: string): number {
   return Array.from(cleanReason(text)).length;
 }
 
-/** True when the text may be stored as the reason for a decline. */
-export function isDeclineReason(text: string): boolean {
+/**
+ * True when the text may be stored as the reason for a decline. Anything
+ * that is not a string (a caller that left the reason out) is refused.
+ */
+export function isDeclineReason(text: unknown): text is string {
+  if (typeof text !== "string") return false;
   const n = reasonLength(text);
   return n >= DECLINE_REASON_MIN && n <= DECLINE_REASON_MAX;
+}
+
+/**
+ * The reason stored for an item, or null when it has none. Seeded
+ * declines carry no reason and show none: never invent one.
+ */
+export function reasonOf(reasons: Readonly<Record<string, string>>,
+  id: string): string | null {
+  return Object.prototype.hasOwnProperty.call(reasons, id)
+    ? reasons[id] ?? null : null;
 }

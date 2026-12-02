@@ -12,7 +12,6 @@ import type { Action } from "./state";
 /** The types `auditFor` (audit-actions.ts) names in its own switch. */
 export const LEGACY_AUDITED = {
   "iban": true, "unset-iban": true, "decide": true, "undecide": true,
-  "decline-leave": true,
   "time-decide": true, "request-leave": true, "withdraw-leave": true,
   "restore-leave": true, "esign": true, "req-new": true,
   "req-chain-step": true, "req-chain-undo": true, "req-new-undo": true,

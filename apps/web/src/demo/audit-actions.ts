@@ -45,7 +45,6 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       `${who} cleared the bank account for ${nameOf(a.employeeId)}.`);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
-    case "decline-leave": return declinedLeave(a, s, d, make, who);
     case "time-decide": return make(a.verdict === "accept"
       ? "time.overtime-accepted" : "time.overtime-declined", "time",
     { kind: "approval", id: a.id, label: "Overtime" },
@@ -495,19 +494,23 @@ function sessionItem(s: DemoState, id: string): {
 }
 
 /** A leave decline says that a reason was given, never what it said. */
-function declinedLeave(a: Extract<Action, { type: "decline-leave" }>,
-  s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
-  const item = approvalItems(d, s).find((x) => x.id === a.id);
+function declinedLeave(id: string, s: DemoState, d: DemoData, make: Make,
+  who: string): AuditAddition {
+  const item = approvalItems(d, s).find((x) => x.id === id);
   const forId = item?.employeeId ?? item?.makerId;
   const forName = forId === undefined ? ""
     : ` for ${d.employee(forId).name.en}`;
   return make("leave.declined", "time",
-    { kind: "approval", id: a.id, label: "Time off request" },
+    { kind: "approval", id, label: "Time off request" },
     `${who} declined time off${forName}. A reason was given.`);
 }
 
+/** Every decline says that a reason was given, never what it said. */
+const GIVEN = " A reason was given.";
+
 function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
+  const declined = a.type === "decide" && a.verdict === "decline";
   const hire = s.newHires.find((x) => x.approvalId === a.id);
   if (hire !== undefined) {
     const subject = { kind: "approval", id: a.id,
@@ -520,18 +523,22 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
     const ok = a.verdict === "approve";
     return make(`people.hire-${ok ? "signed-off" : "declined"}`, "people",
       subject, `${who} ${ok ? "signed off" : "declined"} the new ` +
-      `employee record for ${hire.name}.`);
+      `employee record for ${hire.name}.` + (declined ? GIVEN : ""));
   }
   const item: Approval | undefined = approvalItems(d, s)
     .find((x) => x.id === a.id);
+  if (item?.kind === "leave" && declined) {
+    return declinedLeave(a.id, s, d, make, who);
+  }
   if (item !== undefined && isPayApproval(item.id)) {
     const ok = a.type === "decide" && a.verdict === "approve";
     return make(a.type === "undecide" ? "pay.request-decision-undone"
       : ok ? "pay.request-signed-off" : "pay.request-declined", "pay",
     { kind: "approval", id: a.id, label: item.title.en },
     a.type === "undecide" ? `${who} took back the decision on ` +
-      `${item.title.en}.` : `${who} ${ok ? "signed off" : "declined"} ` +
-      `${item.title.en}.`);
+      `${item.title.en}.` : `${who} ` +
+      `${ok ? "signed off" : "declined"} ${item.title.en}.` +
+      (declined ? GIVEN : ""));
   }
   const mine = sessionItem(s, a.id);
   const [code, yes, what, area] = mine?.words ?? (item === undefined
@@ -548,7 +555,7 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   const forName = mine?.name ?? (forId ? d.employee(forId).name.en : null);
   return make(`${code}.${ok ? "signed-off" : "declined"}`, area2, subject,
     `${who} ${ok ? yes : "declined"} ${what}` +
-    (forName ? ` for ${forName}.` : "."));
+    (forName ? ` for ${forName}.` : ".") + (declined ? GIVEN : ""));
 }
 
 function esign(e: Extract<Action, { type: "esign" }>["entry"],

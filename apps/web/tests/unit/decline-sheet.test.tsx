@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
-import { DeclineSheet } from "../../src/timeoff/DeclineSheet";
+import { DeclineSheet } from "../../src/ui/decline/DeclineSheet";
 
 // jsdom has no modal dialog: stand in for it.
 HTMLDialogElement.prototype.showModal = function show() {
@@ -16,7 +16,8 @@ afterEach(cleanup);
 function Sheet(p: { onCancel(): void; onDecline(r: string): void }) {
   return (
     <LocaleProvider>
-      <DeclineSheet open name="Jose Reyes" onCancel={p.onCancel}
+      <DeclineSheet open title="Decline Jose Reyes's request"
+        submitLabel="Decline request" onCancel={p.onCancel}
         onDecline={p.onDecline} />
     </LocaleProvider>
   );

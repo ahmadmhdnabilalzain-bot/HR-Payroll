@@ -84,10 +84,10 @@ export type BaseAction =
   | { type: "unset-iban"; employeeId: string }
   | { type: "resolve"; id: string; how: Resolution }
   | { type: "reopen"; id: string }
-  | { type: "decide"; id: string; verdict: Verdict }
+  | { type: "decide"; id: string; verdict: "approve" }
+  /** A decline is recorded only with its reason (decline-reason.ts). */
+  | { type: "decide"; id: string; verdict: "decline"; reason: string }
   | { type: "undecide"; id: string }
-  /** A leave decline: refused without a valid reason (decline-reason.ts). */
-  | { type: "decline-leave"; id: string; reason: string }
   | { type: "focus-issue"; id: string | null }
   | { type: "sources"; open: boolean }
   | { type: "task-done"; id: string }
@@ -165,15 +165,20 @@ export function reduce(s: DemoState, a: Action): DemoState {
       if (a.verdict === "approve" && s.runFlow.hold === a.id) return s;
       // A sign-off is not changed once the file exists (LEDGER 24bq).
       if (decisionLocked(s, a.id)) return s;
-      return { ...s, decided: { ...s.decided, [a.id]: a.verdict } };
-    // A leave decline is recorded only with its reason, and a request
-    // that is already decided is not declined again.
-    case "decline-leave":
-      if (!isDeclineReason(a.reason) || s.decided[a.id] !== undefined ||
-        decisionLocked(s, a.id)) return s;
-      return { ...s, decided: { ...s.decided, [a.id]: "decline" },
-        declineReasons: { ...s.declineReasons,
-          [a.id]: cleanReason(a.reason) } };
+      // The one rule for every decline: no valid reason, no decline.
+      if (a.verdict === "decline") {
+        // A request already decided is not declined again (as before).
+        if (!isDeclineReason(a.reason) || s.decided[a.id] !== undefined) {
+          return s;
+        }
+        return { ...s, decided: { ...s.decided, [a.id]: "decline" },
+          declineReasons: { ...s.declineReasons,
+            [a.id]: cleanReason(a.reason) } };
+      }
+      // A sign-off carries no reason (a decline's reason never outlives
+      // a change of decision).
+      return { ...s, decided: { ...s.decided, [a.id]: "approve" },
+        declineReasons: without(s.declineReasons, a.id) };
     // No recall once the pay file is issued (LEDGER 24bf, 24bq). Taking
     // a decision back takes its decline reason back too.
     case "undecide": return decisionLocked(s, a.id) ? s

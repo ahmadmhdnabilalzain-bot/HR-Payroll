@@ -18,7 +18,7 @@ describe("leave decline reason", () => {
     const s = as("manager");
     for (const reason of ["", "   ", "ab", "  a  ", "x".repeat(
       DECLINE_REASON_MAX + 1)]) {
-      const next = reduce(s, { type: "decline-leave", id: ID, reason });
+      const next = reduce(s, { type: "decide", id: ID, verdict: "decline", reason });
       expect(next).toBe(s);
       expect(next.decided[ID]).toBeUndefined();
     }
@@ -27,8 +27,8 @@ describe("leave decline reason", () => {
   });
 
   it("stores a valid reason, trimmed, and shows it on the request", () => {
-    const s = reduce(as("manager"), { type: "decline-leave", id: ID,
-      reason: `  ${GOOD}  ` });
+    const s = reduce(as("manager"), { type: "decide", id: ID,
+      verdict: "decline", reason: `  ${GOOD}  ` });
     expect(s.decided[ID]).toBe("decline");
     expect(s.declineReasons[ID]).toBe(GOOD);
     expect(row(s)?.state).toBe("declined");
@@ -38,13 +38,13 @@ describe("leave decline reason", () => {
   it("refuses a second decision on a request already decided", () => {
     const booked = reduce(as("manager"), { type: "decide", id: ID,
       verdict: "approve" });
-    expect(reduce(booked, { type: "decline-leave", id: ID,
+    expect(reduce(booked, { type: "decide", id: ID, verdict: "decline",
       reason: GOOD })).toBe(booked);
   });
 
   it("undo takes the decline and its reason back", () => {
-    const declined = reduce(as("manager"), { type: "decline-leave",
-      id: ID, reason: GOOD });
+    const declined = reduce(as("manager"), { type: "decide", id: ID,
+      verdict: "decline", reason: GOOD });
     const undone = reduce(declined, { type: "undecide", id: ID });
     expect(undone.decided[ID]).toBeUndefined();
     expect(undone.declineReasons[ID]).toBeUndefined();
@@ -53,7 +53,7 @@ describe("leave decline reason", () => {
   });
 
   it("the audit line says a reason was given, not what it said", () => {
-    const entry = auditFor({ type: "decline-leave", id: ID,
+    const entry = auditFor({ type: "decide", id: ID, verdict: "decline",
       reason: GOOD }, as("manager"), d);
     expect(entry?.action).toBe("leave.declined");
     expect(entry?.summary).toContain("A reason was given.");
