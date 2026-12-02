@@ -419,7 +419,7 @@ export const home = {
   boardStopPayUnit: "stop pay",
   boardPhaseBank: "Bank details hold the run",
   boardPhaseApprove: "Ready for sign-off",
-  boardPhaseFile: "Signed off: the salary file is next",
+  boardPhaseFile: "Signed off: the {salaryFile} is next",
   boardPhaseDeclined: "Sent back to HR",
   boardSignedOffFile: "Signed off: the {file} is {stage}",
   boardStageIssued: "issued",

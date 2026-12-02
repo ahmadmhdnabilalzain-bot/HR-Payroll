@@ -464,7 +464,7 @@ export const home: ArOf<typeof en> = {
   boardStopPayUnit: "توقف الصرف",
   boardPhaseBank: "البيانات البنكية توقف الدورة",
   boardPhaseApprove: "جاهزة للتوقيع",
-  boardPhaseFile: "تم التوقيع: ملف الرواتب هو التالي",
+  boardPhaseFile: "تم التوقيع: {salaryFile} هو التالي",
   boardPhaseDeclined: "أُعيدت إلى الموارد البشرية",
   boardSignedOffFile: "تم التوقيع: {file} حالته {stage}",
   boardStageIssued: "صادر",
