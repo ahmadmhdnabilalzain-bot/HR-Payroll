@@ -11,6 +11,7 @@ import { browserCamera, browserPlace, DeviceError, VAULT,
   type CameraSession } from "./ports";
 import { hhmmOf, minuteOf } from "../demo/clock-state";
 import s from "./clock.module.css";
+import { demoControlsShown } from "../demo/controls";
 
 /**
  * The first-use notice: one plain sentence on what logging records, the
@@ -155,7 +156,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   return (
     <Sheet open title={t(ACTION_WORD[p.kind])} onClose={p.onClose}>
       <div className={s.stack}>
-        <p className={s.muted}>{t(online ? "swMisc.clockPhotoTimeDemo"
+        <p className={s.muted}>{t(online ? (demoControlsShown()
+          ? "swMisc.clockPhotoTimeDemo" : "swMisc.clockPhotoTimeProduct")
           : "swMisc.clockPhotoTimeNoSignal", { time })}</p>
         {wantsCamera && taken === null && (
           <>

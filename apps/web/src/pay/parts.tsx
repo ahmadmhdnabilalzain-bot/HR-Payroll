@@ -16,6 +16,7 @@ import { Loading as Skeleton, PageHead, RowDecision }
 import { dayMonth, requestState, type RequestState, whoIs } from "./derive";
 import type { PayRequest } from "./pay-state";
 import s from "./pay.module.css";
+import { DemoOnly } from "../demo/DemoOnly";
 
 export type { Tone };
 export { Status };
@@ -130,10 +131,10 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
         <div className={s.decide}>
           <p>{t("swPay.partsOnlyDecides",
             { name: data.employee(p.r.checkerId).name.en })}</p>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
+          <DemoOnly><button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => switchRole(gmDecides ? "gm" : "hr")}>
             {switchLabel(data, gmDecides ? "gm" : "hr")}
-          </button>
+          </button></DemoOnly>
           {me === p.r.makerId && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {

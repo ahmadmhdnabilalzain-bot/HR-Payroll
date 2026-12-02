@@ -25,6 +25,7 @@ import { usePay } from "./load";
 import { NotFound, Status, type Tone } from "./parts";
 import s from "./pay.module.css";
 import type { ExpenseView } from "./types";
+import { DemoOnly } from "../demo/DemoOnly";
 
 const LIST = hrefOf("pay-run", "expenses");
 
@@ -202,9 +203,12 @@ function ClaimPage(p: { x: ExpenseView }) {
               <p>{t("swPay.expOnlyDecides",
                 { name: data.employee(a.checkerId).name.en })}</p>
               {a.checkerId === data.runPeople().checkerId && (
-                <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => switchRole("gm")}>
-                  {switchLabel(data, "gm")}</button>
+                <DemoOnly>
+                  <button type="button"
+                    className={`${b.btn} ${b.secondary}`}
+                    onClick={() => switchRole("gm")}>
+                    {switchLabel(data, "gm")}</button>
+                </DemoOnly>
               )}
             </div>
           )}

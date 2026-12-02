@@ -1,0 +1,17 @@
+/* A quiet inset for demo-only controls: the flat surface, no shadow. */
+.inset {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--card-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.tag {
+  margin: 0;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}

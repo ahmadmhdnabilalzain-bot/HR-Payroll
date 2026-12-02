@@ -16,6 +16,7 @@ import { Missing } from "./Missing";
 import { offerNow, OFFER_SHORT, OFFER_WORD, stepWho, useActor, type OfferNow,
   type Tone } from "./view";
 import { signTab } from "../esign/Sign";
+import { DemoOnly } from "../../demo/DemoOnly";
 
 const TONE: Record<OfferNow, Tone> = { draft: "neutral", waiting: "warn",
   sent: "info", accepted: "ok", declined: "neutral" };
@@ -107,8 +108,8 @@ function OfferRecord(p: { id: string }) {
           go("sent", t("swHiring.ofToastSentTo",
             { name: o.candidateName })))}
       {now === "waiting" && actor.role !== "gm" &&
-        btn("secondary", switchLabel(data, "gm"),
-          () => switchRole("gm"))}
+        <DemoOnly>{btn("secondary", switchLabel(data, "gm"),
+          () => switchRole("gm"))}</DemoOnly>}
       {now === "sent" && btn("primary", t("swHiring.ofRecAccepted"), () =>
         go("accepted", t("swHiring.ofToastAccepted",
           { name: o.candidateName })))}

@@ -26,7 +26,7 @@ import { Money } from "../ui/Money";
 import { useModal } from "../ui/presence";
 import { commands, ranked, type Command, type Group } from "./commands";
 import { OPEN_COMMAND, type CommandMode } from "./commandBus";
-import { groupsFor, scopeOf, type Scope } from "./scope";
+import { demoGroupWanted, groupsFor, scopeOf, type Scope } from "./scope";
 import { lastInputWasKey } from "./openedBy";
 import { openInNewTab } from "./tabs/TabStrip";
 import { DensityApply } from "../prefs/useDensity";
@@ -95,7 +95,8 @@ export function CommandPalette(p: { open: boolean; onClose(): void;
 
 const GROUP_KEY: Record<Group, MessageKey> = { go: "nav.cmdJump",
   actions: "nav.cmdDo", people: "nav.cmdPeople", answer: "nav.cmdAnswer",
-  recent: "nav.cmdRecent" };
+  recent: "nav.cmdRecent", demo: "demo.cmdGroup" };
+
 
 const SCOPE_KEY: Record<Exclude<Scope, "all">, MessageKey> = {
   actions: "nav.cmdScopeActions", people: "nav.cmdScopePeople",
@@ -164,11 +165,18 @@ function Palette(p: { onClose(): void; mode: CommandMode;
       id: `recent:${r.href}`, group: "recent", icon: "file",
       label: r.label, hint: ago(r.at, lang), keywords: "", href: r.href,
       run: () => { location.hash = r.href; } }));
+  const hits = ranked(all, text);
+  // Demo switches come last, and only when asked for by name or when
+  // the real results are few: a typed person's name never leads with one.
+  const realShown = answer.length + act.commands.length +
+    hits.filter((c) => c.group !== "demo").length;
+  const demoWanted = demoGroupWanted(text, realShown);
   const byGroup: Record<Group, Command[]> = { answer,
-    actions: [...act.commands, ...ranked(all, text)
+    actions: [...act.commands, ...hits
       .filter((c) => c.group === "actions")],
-    people: ranked(all, text).filter((c) => c.group === "people"),
-    go: ranked(all, text).filter((c) => c.group === "go"), recent };
+    people: hits.filter((c) => c.group === "people"),
+    go: hits.filter((c) => c.group === "go"), recent,
+    demo: demoWanted ? hits.filter((c) => c.group === "demo") : [] };
   const order = groupsFor(scope, text, act.commands.length > 0);
   const ordered = order.flatMap((g) => byGroup[g]);
   const shown = ordered;

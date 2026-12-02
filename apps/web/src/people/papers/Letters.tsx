@@ -28,6 +28,7 @@ import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import { letterPdf } from "./letter-pdf";
+import { DemoOnly } from "../../demo/DemoOnly";
 
 const LIST = hrefOf("people", "papers", "letters");
 
@@ -260,9 +261,9 @@ export function LetterRecord(props: { id: string }) {
     <>
       {todo.map(button)}
       {others && (
-        <button type="button" className={`${b.btn} ${b.secondary}`}
+        <DemoOnly><button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => switchRole("gm")}>
-          {switchLabel(p.data, "gm")}</button>
+          {switchLabel(p.data, "gm")}</button></DemoOnly>
       )}
     </>
   );

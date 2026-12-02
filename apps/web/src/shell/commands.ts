@@ -1,4 +1,5 @@
 import { personaOf } from "../demo/sign-in";
+import { demoControlsShown } from "../demo/controls";
 import type { DemoData } from "../demo/data/types";
 import { decisionsFor } from "../demo/approvals";
 import { openIssues, personOf } from "../demo/derive";
@@ -16,7 +17,8 @@ import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
 import { uxShellCommands } from "../ux/shell/commands";
 
-export type Group = "go" | "actions" | "people" | "answer" | "recent";
+export type Group = "go" | "actions" | "people" | "answer" | "recent" |
+  "demo";
 
 /** One palette entry: only things that work in this build. */
 export interface Command {
@@ -129,14 +131,7 @@ function actions(e: Env): Command[] {
       run: e.toggleTheme },
     { id: "amounts", group: "actions", label: e.t("shell.actHide"),
       hint: "", icon: "eyeOff", keywords: "salary mask privacy amounts",
-      run: () => e.dispatch({ type: "toggle-amounts" }) },
-    ...ROLES.filter((r) => r !== e.state.role).map((r): Command => ({
-      id: `role:${r}`, group: "actions",
-      label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]),
-        name: e.data.employee(personaOf(e.data, r)).name[e.lang] }),
-      hint: "", icon: "user",
-      keywords: "demo switch person role sign in view as",
-      run: () => e.switchRole(r) })));
+      run: () => e.dispatch({ type: "toggle-amounts" }) });
   if (e.timeOffShown && !company) {
     list.push({ id: "request-leave", group: "actions",
       label: e.t("shell.actRequestLeave"), hint: "", icon: "calendar",
@@ -162,6 +157,21 @@ function actions(e: Env): Command[] {
     hint: "", icon: "chevronEnd", keywords: "arabic english language",
     run: e.toggleLang });
   return [...doFirst(e, company), ...list];
+}
+
+/**
+ * The demo seat switches ("Demo: switch to <name>, <role>"). They sit in
+ * their own last group, "Demo only", never ahead of a real result, and
+ * only while the demo-controls switch is on (demo/controls.ts).
+ */
+function demoSwitches(e: Env): Command[] {
+  return ROLES.filter((r) => r !== e.state.role).map((r): Command => ({
+    id: `role:${r}`, group: "demo",
+    label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]),
+      name: e.data.employee(personaOf(e.data, r)).name[e.lang] }),
+    hint: "", icon: "user",
+    keywords: "demo switch person role sign in view as",
+    run: () => e.switchRole(r) }));
 }
 
 function people(e: Env): Command[] {
@@ -219,8 +229,9 @@ function people(e: Env): Command[] {
     ...messages];
 }
 
-/** Do, then people with open items, then the pages to go to. */
-export const GROUP_ORDER: Group[] = ["actions", "people", "go"];
+/** Do, then people with open items, then the pages to go to, and the
+ * demo-only switches last of all. */
+export const GROUP_ORDER: Group[] = ["actions", "people", "go", "demo"];
 
 export function commands(e: Env): Command[] {
   // Things made in this session, so a client can find what they sent.
@@ -228,8 +239,9 @@ export function commands(e: Env): Command[] {
     id: r.id, group: "go", label: r.label, hint: r.hint, icon: "file",
     keywords: r.keywords, href: r.href,
     run: () => { location.hash = r.href; } }));
+  const demo = demoControlsShown() ? demoSwitches(e) : [];
   const all = [...actions(e), ...uxShellCommands(e), ...people(e),
-    ...made];
+    ...made, ...demo];
   return GROUP_ORDER.flatMap((g) => all.filter((c) => c.group === g));
 }
 

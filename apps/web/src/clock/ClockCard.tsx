@@ -10,6 +10,7 @@ import { dayView, meOf, todayOf } from "./model";
 import { useClockActions } from "./useClock";
 import { ACTION_WORD } from "./words";
 import s from "./clock.module.css";
+import { DemoOnly } from "../demo/DemoOnly";
 
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
   m % 60).padStart(2, "0")} min`;
@@ -128,7 +129,7 @@ export function ClockCard() {
               {t("swMisc.clockWaitingToSend")}</span>}
             </li>))}
         </ul>)}
-      <DemoControls />
+      <DemoOnly><DemoControls /></DemoOnly>
       {c.sheets}
     </section>
   );

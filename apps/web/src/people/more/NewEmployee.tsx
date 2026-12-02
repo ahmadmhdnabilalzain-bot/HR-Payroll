@@ -20,6 +20,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { PackLine } from "../esign/PackLine";
 import { packKeyOf } from "../esign/model";
 import { Card } from "../../ui/kit";
+import { DemoOnly } from "../../demo/DemoOnly";
 
 const W = M.hire;
 
@@ -99,10 +100,10 @@ export function NewEmployee() {
         actions={state.role === "hr" ? (
           <span className={s.btnRow}>
             {waiting && (
-              <button type="button"
+              <DemoOnly><button type="button"
                 className={`${b.btn} ${b.secondary} ${s.tall}`}
                 onClick={() => switchRole("gm")}>{switchLabel(data, "gm")}
-                </button>)}
+                </button></DemoOnly>)}
             <button type="button"
               className={`${b.btn} ${b.primary} ${s.tall}`}
               onClick={() => setTarget({ start: null })}>{W.add}</button>

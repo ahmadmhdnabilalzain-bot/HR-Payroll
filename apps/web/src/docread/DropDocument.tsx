@@ -6,6 +6,8 @@ import s from "./docread.module.css";
 import type { Incoming } from "./ingest";
 import { DEMO_STATEMENT, type Target } from "./types";
 import { useDocread } from "./useDocread";
+import { DemoOnly } from "../demo/DemoOnly";
+import { demoControlsShown } from "../demo/controls";
 
 async function fromFiles(files: Iterable<File>): Promise<Incoming[]> {
   const out: Incoming[] = [];
@@ -88,7 +90,7 @@ export function DropDocument(p: { target: Target; subject?: string | null;
         <button type="button" className={`${b.btn} ${b.quiet}`}
           disabled={busy} onClick={() => cam.current?.click()}>
           {t("swRecon.dropPhoto")}</button>
-        <label className={s.sample}>
+        <DemoOnly><label className={s.sample}>
           <span>{t("swRecon.dropTrySample")}</span>
           <select value="" disabled={busy} onChange={(e) => {
             const f = samples.find((x) => x.id === e.target.value);
@@ -105,7 +107,7 @@ export function DropDocument(p: { target: Target; subject?: string | null;
               {rest.map((x) => <option key={x.id} value={x.id}>
                 {x.title}</option>)}</optgroup>
           </select>
-        </label>
+        </label></DemoOnly>
       </div>
       <input ref={input} type="file" multiple hidden
         accept=".pdf,.zip,application/pdf,application/zip,image/*"
@@ -118,7 +120,7 @@ export function DropDocument(p: { target: Target; subject?: string | null;
           void runFiles(Array.from(e.target.files ?? []));
           e.target.value = "";
         }} />
-      <p className={s.honest}>{DEMO_STATEMENT}</p>
+      {demoControlsShown() && <p className={s.honest}>{DEMO_STATEMENT}</p>}
       <p role="status" className={s.muted}>
         {busy ? t("swRecon.dropReading") : note}</p>
     </section>

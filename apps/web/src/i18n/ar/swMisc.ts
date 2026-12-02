@@ -226,6 +226,8 @@ export const swMisc: ArOf<typeof en> = {
   clockPhotoTimeDemo:
     "الوقت على الصورة: {time}. تُستخدم هنا الساعة التجريبية؛ ويستخدم " +
     "المنتج الفعلي وقت الخادم.",
+  clockPhotoTimeProduct:
+    "الوقت على الصورة: {time}. يُستخدم وقت الخادم عند الاتصال.",
   clockPhotoTimeNoSignal:
     "الوقت على الصورة: {time}. لا توجد إشارة: هذا وقت الجهاز إلى حين " +
     "الإرسال.",

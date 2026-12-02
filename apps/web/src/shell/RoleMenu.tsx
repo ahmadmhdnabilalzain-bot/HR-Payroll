@@ -3,6 +3,7 @@ import { useSignIn, useSignOut, useSwitchRole } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { accessChains } from "../demo/access-chain";
 import { personaOf } from "../demo/sign-in";
+import { DemoOnly } from "../demo/DemoOnly";
 import { seatOf, seatWords, type Viewer } from "../nav/seats";
 import { seatHolders, seatRole } from "../demo/seats";
 import { mayOpen } from "../nav/registry";
@@ -184,6 +185,7 @@ export function RoleMenu() {
               <span className={s.menuText}>{t("shell.signOut")}</span>
             </button>
           </div>
+          <DemoOnly>
           <div role="group" aria-labelledby="switch-person-head">
             <p className={s.menuHead} id="switch-person-head">
               {t("shell.switchPerson")}</p>
@@ -211,8 +213,9 @@ export function RoleMenu() {
               );
             })}
           </div>
+          </DemoOnly>
           {Object.keys(held).length > 0 && (
-            <div role="group" aria-labelledby="switch-seat-head">
+            <DemoOnly><div role="group" aria-labelledby="switch-seat-head">
               <p className={s.menuHead} id="switch-seat-head">
                 {t("shell.switchSeat")}</p>
               {Object.entries(held).map(([id, grants]) => {
@@ -234,8 +237,9 @@ export function RoleMenu() {
                   </button>
                 );
               })}
-            </div>
+            </div></DemoOnly>
           )}
+          <DemoOnly>
           <button type="button" role="menuitem" className={s.menuItem}
             onClick={() => {
               setOpen(false);
@@ -244,6 +248,7 @@ export function RoleMenu() {
             <Icon name="undo" size={18} />
             <span className={s.menuText}>{t("shell.resetStory")}</span>
           </button>
+          </DemoOnly>
         </div>
       )}
       <NotificationsSheet open={notes} onClose={() => setNotes(false)} />

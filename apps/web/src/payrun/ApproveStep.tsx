@@ -21,6 +21,7 @@ import { useDecide } from "./useDecide";
 import type { Go } from "./PayRun";
 import g from "./Sign.module.css";
 import s from "./PayRun.module.css";
+import { DemoOnly } from "../demo/DemoOnly";
 
 /** A list of names in a sentence: "A", "A and B", "A, B and C". */
 function names(xs: string[]): string {
@@ -164,11 +165,11 @@ export function ApproveStep(p: { go: Go }) {
                   }}>{t("payrun.goFix")}</a>
               )}
               {!blocked && !a.isChecker && (
-                <button type="button"
+                <DemoOnly><button type="button"
                   className={`${b.btn} ${b.secondary} ${s.act}`}
                   onClick={() => switchRole("gm")}>
                   {switchLabel(data, "gm")}
-                </button>
+                </button></DemoOnly>
               )}
             </div>
           </div>

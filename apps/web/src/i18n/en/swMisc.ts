@@ -228,6 +228,8 @@ export const swMisc = {
   clockPhotoTimeDemo:
     "Time on the photo: {time}. The demo clock is used here; the real " +
     "product uses the server's time.",
+  clockPhotoTimeProduct:
+    "Time on the photo: {time}. The server's time is used when online.",
   clockPhotoTimeNoSignal:
     "Time on the photo: {time}. No signal: this is the device's time until " +
     "it is sent.",

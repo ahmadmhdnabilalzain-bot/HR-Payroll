@@ -16,6 +16,7 @@ import { DisplayMenu } from "./DisplayMenu";
 import { RoleMenu } from "./RoleMenu";
 import { Wordmark } from "./Wordmark";
 import s from "./TopBar.module.css";
+import { demoControlsShown } from "../demo/controls";
 
 export function Ribbon() {
   const { lang, t } = useLocale();
@@ -41,7 +42,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
   const { lang, t } = useLocale();
   return (
     <header className={s.bar} data-vt="bar">
-      <Ribbon />
+      {demoControlsShown() && <Ribbon />}
       <div className={s.inner}>
         <a className={s.brand} href={hrefOf("home")}>
           <Wordmark label={PRODUCT_NAME[lang]} />

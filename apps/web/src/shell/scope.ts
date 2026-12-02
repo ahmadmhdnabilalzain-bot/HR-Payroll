@@ -20,8 +20,8 @@ export function scopeOf(query: string): { scope: Scope; text: string } {
 
 /** The groups a scope shows. */
 const GROUPS: Readonly<Record<Scope, readonly Group[]>> = {
-  all: ["answer", "actions", "people", "go", "recent"],
-  actions: ["actions"],
+  all: ["answer", "actions", "people", "go", "recent", "demo"],
+  actions: ["actions", "demo"],
   people: ["people"],
   pages: ["go", "recent"],
   ask: ["answer", "actions"],
@@ -35,10 +35,19 @@ export function groupsFor(scope: Scope, text: string, offers = false)
   // Words that name an action ("renew Aisha's visa") put the action's
   // offer first: Enter runs what was typed, the answer follows it.
   if (scope === "all" && offers && text.trim() !== "") {
-    return ["actions", "answer", "people", "go", "recent"];
+    return ["actions", "answer", "people", "go", "recent", "demo"];
   }
   if (scope === "all" && text.trim() === "") {
     return ["recent", "actions", "people", "go"];
   }
   return g;
+}
+
+/** The demo-only group shows when the words name a demo or a switch, or
+ * when the real results are few (fewer than four). */
+const DEMO_WORD = /\b(demo|switch)/i;
+const DEMO_SHORT = 4;
+
+export function demoGroupWanted(text: string, realShown: number): boolean {
+  return DEMO_WORD.test(text) || realShown < DEMO_SHORT;
 }
