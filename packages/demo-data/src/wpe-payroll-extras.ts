@@ -728,7 +728,11 @@ export const VARIANCE_LIMIT_TEXT = `${VARIANCE_SAMPLE_LIMIT_PCT}% of last ` +
   "month's net pay (a sample limit you can change)";
 
 export interface ContractMismatch { employeeId: string; name: string;
-  text: string }
+  text: string;
+  /** Which rule failed; `values` holds the amounts it shows (formatted),
+   * so a screen can say the sentence in its own language. */
+  reason: "basic-differs" | "outside-band" | "allowances";
+  values: Record<string, string> }
 
 export interface ContractCheck { checked: number;
   mismatches: ContractMismatch[] }
@@ -748,11 +752,16 @@ export function contractCheck(c: DemoCompany): ContractCheck {
     if (paid !== e.basicMonthly) {
       out.push({ employeeId: e.id, name: e.fullName, text: "Basic salary " +
         `on the payslip is ${formatAed(paid)}; the contract says ` +
-        `${formatAed(e.basicMonthly)}.` });
+        `${formatAed(e.basicMonthly)}.`, reason: "basic-differs",
+        values: { paid: formatAed(paid),
+          contract: formatAed(e.basicMonthly) } });
     } else if (paid < floor || paid > top) {
       out.push({ employeeId: e.id, name: e.fullName, text: "Basic salary " +
         `${formatAed(paid)} is outside the grade ${e.grade} band, ` +
-        `${formatAed(fils(floor))} to ${formatAed(fils(top))}.` });
+        `${formatAed(fils(floor))} to ${formatAed(fils(top))}.`,
+        reason: "outside-band", values: { paid: formatAed(paid),
+          grade: String(e.grade), floor: formatAed(fils(floor)),
+          top: formatAed(fils(top)) } });
     }
     const contract = new Map(e.allowances.map((a) => [a.code, a.monthly]));
     const onSlip = s.input.employee.allowances.filter((a) =>
@@ -761,7 +770,8 @@ export function contractCheck(c: DemoCompany): ContractCheck {
       contract.get(a.code) === a.monthly);
     if (!same) {
       out.push({ employeeId: e.id, name: e.fullName, text: "Allowances " +
-        "on the payslip are not the ones in the contract." });
+        "on the payslip are not the ones in the contract.",
+        reason: "allowances", values: {} });
     }
   }
   return { checked: c.payRun.payslips.length, mismatches: out };

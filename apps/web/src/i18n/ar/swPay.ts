@@ -451,6 +451,15 @@ export const swPay: ArOf<typeof en> = {
   gateLabelBank: "تفاصيل الحساب البنكي لكل من يُصرف له",
   gateLabelVariance: "التغييرات التي تتجاوز الحد المعتاد",
   gateLabelCorrections: "تصحيحات الرواتب المفتوحة",
+  gateLabelNotFull: "أشخاص لم يُصرف لهم كامل راتبهم",
+  gateLabelContracts: "الراتب مطابق لكل عقد",
+  gateLabelHolds: "حجوزات الرواتب",
+  gateDetailBasicDiffers: "{name}: الراتب الأساسي في كشف الراتب {paid}، " +
+    "والعقد ينص على {contract}.",
+  gateDetailBasicBand: "{name}: الراتب الأساسي {paid} خارج نطاق الدرجة " +
+    "{grade}، من {floor} إلى {top}.",
+  gateDetailAllowances: "{name}: البدلات في كشف الراتب ليست البدلات الواردة " +
+    "في العقد.",
   gateDetailBankAll: "نجحت كل أرقام الآيبان ({count}) في فحصها.",
   gateDetailBankBlocked: "{names}: رقم الآيبان مفقود أو مكتوب بخطأ.",
   gateDetailNoneMoved: "لم يتحرك صافي راتب أي أحد أكثر من {limit}.",

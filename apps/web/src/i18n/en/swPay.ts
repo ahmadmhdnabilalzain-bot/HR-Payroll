@@ -407,6 +407,15 @@ export const swPay = {
   gateLabelBank: "Bank details for everyone paid",
   gateLabelVariance: "Changes over the usual limit",
   gateLabelCorrections: "Open pay corrections",
+  gateLabelNotFull: "People not paid in full",
+  gateLabelContracts: "Pay matches each contract",
+  gateLabelHolds: "Salary holds",
+  gateDetailBasicDiffers: "{name}: Basic salary on the payslip is {paid}; " +
+    "the contract says {contract}.",
+  gateDetailBasicBand: "{name}: Basic salary {paid} is outside the grade " +
+    "{grade} band, {floor} to {top}.",
+  gateDetailAllowances: "{name}: Allowances on the payslip are not the ones " +
+    "in the contract.",
   gateDetailBankAll: "All {count} IBANs pass their check.",
   gateDetailBankBlocked: "{names}: IBAN missing or mistyped.",
   gateDetailNoneMoved: "No one's net pay moved more than {limit}.",

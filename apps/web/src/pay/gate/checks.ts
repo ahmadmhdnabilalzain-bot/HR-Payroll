@@ -1,6 +1,14 @@
-import type { ContractCheck } from "../../demo/data/payroll-extras-types";
+import type { ContractCheck, ContractMismatch }
+  from "../../demo/data/payroll-extras-types";
 import type { PersonRow } from "../../demo/data/run-types";
 import type { MessageKey, Vars } from "../../i18n/t";
+
+/** The sentence for each contract finding (values from the package). */
+const MISMATCH_KEY: Record<ContractMismatch["reason"], MessageKey> = {
+  "basic-differs": "swPay.gateDetailBasicDiffers",
+  "outside-band": "swPay.gateDetailBasicBand",
+  allowances: "swPay.gateDetailAllowances",
+};
 
 /** One line of the pre-pay gate: pass or stop, with what it found. */
 export interface GateCheck {
@@ -9,11 +17,12 @@ export interface GateCheck {
   /** Word-file key for the label; the page translates it when set. */
   labelKey?: MessageKey;
   pass: boolean;
-  /** Plain text found, for data that has no sentence of its own. */
-  detail?: string;
   /** Word-file key for the detail sentence, and its values. */
   detailKey?: MessageKey;
   detailParams?: Vars;
+  /** One keyed sentence per finding, joined with a space (contract
+   * mismatches). Used instead of detailKey when set. */
+  detailParts?: { key: MessageKey; params: Vars }[];
   /** Where to put it right: [section, ...rest] for hrefOf. */
   to: string[];
   /** A stop-level item shown as a big red flag when it does not
@@ -35,7 +44,7 @@ export interface GateInput {
   holds: number;
   /** People below their full month, and unexplained absences still
    * open (absence/impact.ts); null until the notice is ready. */
-  notFull?: { people: number; decide: number; text: string };
+  notFull?: { people: number; decide: number };
   list(names: string[]): string;
 }
 
@@ -82,15 +91,23 @@ export function gateChecks(g: GateInput): GateCheck[] {
         : { detailKey: "swPay.gateDetailWaiting",
           detailParams: { count: g.correctionsWaiting } }) },
     { id: "contracts", label: "Pay matches each contract",
+      labelKey: "swPay.gateLabelContracts",
       pass: mism.length === 0, to: ["people"],
       ...(mism.length === 0 ? { detailKey: "swPay.gateDetailContractsOk",
         detailParams: { count: g.contracts.checked } }
-        : { detail: mism.map((m) => `${m.name}: ${m.text}`).join(" ") }) },
+        : { detailParts: mism.map((m) => ({ key: MISMATCH_KEY[m.reason],
+          params: { name: m.name, ...m.values } })) }) },
     ...(g.notFull === undefined ? [] : [{ id: "not-full",
-      label: "People not paid in full", pass: true,
-      to: ["pay-run", "review"], detail: g.notFull.text }]),
-    { id: "holds", label: "Salary holds", pass: true,
-      to: ["pay-run", "gate", "holds"],
+      label: "People not paid in full",
+      labelKey: "swPay.gateLabelNotFull" as MessageKey,
+      pass: true, to: ["pay-run", "review"],
+      ...(g.notFull.people === 0
+        ? { detailKey: "absence.checkNotFullNone" as MessageKey }
+        : { detailKey: "absence.checkNotFullSome" as MessageKey,
+          detailParams: { n: g.notFull.people, m: g.notFull.decide } }) }]),
+    { id: "holds", label: "Salary holds",
+      labelKey: "swPay.gateLabelHolds" as MessageKey,
+      pass: true, to: ["pay-run", "gate", "holds"],
       ...(g.holds === 0 ? { detailKey: "swPay.gateDetailHoldsNone" }
         : { detailKey: "swPay.gateDetailHoldsSome",
           detailParams: { count: g.holds } }) },

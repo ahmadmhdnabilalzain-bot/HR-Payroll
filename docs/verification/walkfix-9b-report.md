@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (4 of 7)
+STATUS: IN PROGRESS (5 of 7)
 
 # WALKFIX-9b: Arabic on Home, Checks and sign-in
 
@@ -55,6 +55,18 @@ details (swRequests.kindChange), waiting (colWaiting), record updated
 The papers screens still use LETTER_KIND and LETTER_STATUS in
 people/papers/words.ts (English). See "Left".
 
+## Step 5: checks before pay, detail sentences (done)
+
+| File | Change |
+|---|---|
+| packages/demo-data/src/wpe-payroll-extras.ts:730-756 | ContractMismatch gets `reason` and `values` (formatted amounts); `text` kept |
+| packages/demo-data/src/index types: demo/data/payroll-extras-types.ts | ContractMismatch re-exported |
+| pay/gate/checks.ts | MISMATCH_KEY; detailParts (one keyed sentence per finding); not-full uses absence.checkNotFullNone / checkNotFullSome with {n} {m}; `detail` (plain text) field removed; labelKey on not-full, contracts, holds |
+| pay/gate/Checks.tsx | detail rendered from detailParts or detailKey; notFull passes counts, not a translated sentence |
+| i18n/en|ar/swPay.ts | gateLabelNotFull, gateLabelContracts, gateLabelHolds, gateDetailBasicDiffers, gateDetailBasicBand, gateDetailAllowances |
+
+English output is unchanged (the English keys carry the same sentences).
+
 ## Checks (step 1)
 
 | Check | Exit |
@@ -93,3 +105,16 @@ people/papers/words.ts (English). See "Left".
 | rm -rf apps/web/e2e-progress | 0 |
 | pnpm lines | 0 |
 | apps/web vitest: reflect-where, arabic-audit, arabic-parity, arabic-shell, i18n (5 files, 56 tests) | 0 |
+
+## Checks (step 5)
+
+| Check | Exit |
+|---|---|
+| pnpm -r typecheck | 0 |
+| rm -rf apps/web/e2e-progress | 0 |
+| pnpm lines | 0 |
+| apps/web vitest: payroll-extras, hrflags, hrflags-render, pay-effects-render, payfx-cutoff-review, flow-render, figures, explain-figures, arabic-audit, arabic-parity, arabic-shell, i18n (12 files, 149 tests) | 0 |
+| packages/demo-data vitest: wpe-payroll-extras (16 tests) | 0 |
+
+Note on tests: tests/unit/payroll-extras.test.ts (from part 1) still asserts
+the parameter, not the rendered sentence. Not changed here; see "Left".

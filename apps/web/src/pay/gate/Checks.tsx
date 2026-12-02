@@ -41,10 +41,7 @@ export function Checks() {
     contracts: x.contracts, holds: state.salaryHolds.length,
     list: (names) => formatList(names, lang),
     notFull: { people: impact.rows.length,
-      decide: impact.decideFirst.length,
-      text: impact.rows.length === 0 ? t("absence.checkNotFullNone")
-        : t("absence.checkNotFullSome", { n: impact.rows.length,
-          m: impact.decideFirst.length }) },
+      decide: impact.decideFirst.length },
   });
   const policy = useAccountPolicyText();
   const stop = checks.find((c) => !c.pass);
@@ -81,8 +78,10 @@ export function Checks() {
           <Status tone={c.pass ? "done" : "bad"}>
             {c.pass ? t("swPay.chkPass") : t("swPay.chkStop")}</Status>)) },
         { key: "detail", label: t("swPay.chkFound"), render: (c) =>
-          c.detailKey === undefined ? c.detail ?? ""
-            : t(c.detailKey, c.detailParams) },
+          c.detailParts !== undefined
+            ? c.detailParts.map((p) => t(p.key, p.params)).join(" ")
+            : c.detailKey === undefined ? ""
+              : t(c.detailKey, c.detailParams) },
       ]}
       empty={t("swPay.chkEmpty")} />
     </Card>
