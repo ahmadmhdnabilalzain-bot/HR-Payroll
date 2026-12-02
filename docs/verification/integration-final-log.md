@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (integrator 6, 0 of 4)
+STATUS: NOT DONE: merge 3 (fix-e2e-deadclicks) aborted because it loosens an IT guard the integration head refuses on purpose; the IT dead links it fixes stay dead; the real-PostgreSQL migrate files fail on local password auth
 
 # Integration final log
 
@@ -64,3 +64,56 @@ Setup: `pnpm install --frozen-lockfile` was run for real before the first check 
 | 2 | claude/sec-3b-login-gate | 115a6826 | 8276f88e | packages/contract/tests/routes-security.test.ts (route-count expectation) | typecheck 0; lines 0; contract routes-security 4 pass; shard verify 0; api 11 files 125 pass (the nine sign-in files, conformance, pg.integration); contract routes-security test 4 pass | Migrations 2145 and 2146 are free (no rename). Route count: `ROUTES.length` = 541 (counted with tsx on packages/contract/src/routes.ts), so 538 + 3 new sign-in phone routes (sendSignInPhoneCode, confirmSignInPhone, clearSignInPhone). Test wording changed by the integrator to name them: "the API has 541 routes: the prior 538 plus three sign-in phone routes". The branch's SELF_ROLES (IT included, for a person's own phone number) is the branch's own rule, not a conflict; noted for review |
 | 3 | claude/fix-e2e-deadclicks | 55e0ef61 | NOT MERGED (aborted) | none textual; stopped at the guard, see note | not run to completion | ABORTED by the integrator. The merge was clean, but it loosens a guard that the integration head refuses on purpose: `apps/web/src/setup/access/hookGate.ts` adds `HOOK_LIST_SEATS = ["hr","gm","it"]` so the IT seat opens the webhook endpoint list and record (and their deliveries tab with resend). The head refuses IT by design (C4 review item 5, comments in `webhook-gate.test.ts`). The branch's `webhook-gate.test.ts` expectations were rewritten to allow IT, the reversal of that review item. The stricter side wins, so I could not accept it. The IT dead links it fixes (#/home tile, #/monitor/rules, #/setup/more/whatsapp, #/setup/connections/hooks) depend on that access, so a partial merge would leave them dead too. The directory-sync and notifications fixes can come back as one reviewed change once the controller decides how IT's links should resolve (for example: hide the links for IT, instead of granting access). The local merge commit was discarded (never pushed; head reset to d0a03a22, the pushed head). |
 | 4 | claude/fix-review360-blank | 1378b6bd | 0da16f7c | none (auto-merged) | typecheck 0; lines 0; shard verify 0; web 11 files 87 pass (review360 unit tests, route-guard, ui-conformance, module-state, blank-allow, arabic-parity, arabic-audit, audit-approved-wording, tokens) | Guard change TIGHTENS: IT and read-only seats are refused `#/review360/requests` (`<Outside />`); employee and manager see the standard empty state. Words added (en and ar): reqWhy, reqHow, reqSuggest, cyclesWhy, cyclesHow (Arabic marked for native review by the file's header). Not yet run: the blank-pages shard for the eight seats (the branch ran it; the integrator will run the focused blank-pages check in the final E2E step) |
+
+### Final whole-suite numbers (head fbbe732e, after merges 1, 2, 4)
+
+Each suite in its own directory with its own exit code. The API run was re-run once after a container restart (the first run's runner was lost with it); its final result is the one below.
+
+| Package | Command | Exit | Test files | Tests |
+|---|---|---|---|---|
+| packages/engine | `pnpm vitest run` | 0 | 126 passed | 1824 passed |
+| packages/contract | `pnpm vitest run` | 0 | 36 passed | 321 passed |
+| packages/time-client | `pnpm vitest run` | 0 | 8 passed | 121 passed |
+| apps/web | `pnpm vitest run tests/unit` | 0 | 738 passed | 9188 passed, 1 skipped |
+| packages/api | `pnpm vitest run` | 0 | 320 passed | 2865 passed, 50 skipped (of 2915) |
+
+Every suite exits 0. The 50 skipped API tests are the real-PostgreSQL files, which skip themselves when DATABASE_URL is unset (see below). Not verified in this pass: those 50.
+
+### Final route count
+
+`ROUTES.length` = 541 (counted with tsx on packages/contract/src/routes.ts): 538 prior, plus three sign-in phone routes from merge 2 (sendSignInPhoneCode, confirmSignInPhone, clearSignInPhone). routes-security.test.ts asserts 541.
+
+### Migrate findings (real PostgreSQL)
+
+- Migrations 2145 and 2146 (merge 2): numbers were free, so no rename.
+- With DATABASE_URL unset (as in the suite run), the 50 real-PostgreSQL tests skip. That is why the API suite reports 50 skipped.
+- Local cluster: PostgreSQL 16, `pg_ctlcluster 16 main start` (it was down at the start of this pass). Started with DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres (the CI value).
+- Results, all the same error:
+  - `tests/migrate-runner.integration.test.ts` alone: 3 of 3 failed.
+  - `tests/migrate-upgrade.integration.test.ts` alone: 2 of 2 failed.
+  - Both files in sequence (`--no-file-parallelism`): 5 of 5 failed.
+  - Error text in every run: `error: password authentication failed for user "postgres"`.
+- Cause (environmental): CI runs these against a throwaway container with POSTGRES_HOST_AUTH_METHOD=trust, and the harness logs the plan3_owner and plan3_runtime roles in without a password (packages/api/tests/helpers/pg-env.ts). This sandbox's cluster requires passwords. Switching pg_hba to trust is the change the previous integrator tried and was refused; I did not retry it. Running them needs a trust-auth throwaway PostgreSQL, as in CI, or the owner's approval for that change.
+- Parallel-run flakes were not reproduced here, because the files never got past login.
+- Local cluster stopped again at the end of this pass.
+
+### Browser checks (desktop, E2E_PORT=4399, served from this checkout's build)
+
+- `node scripts/e2e-shard.mjs nodead-bell`: exit 0, passed 7 (phone project skipped by the laptop guard).
+- `blank-ratchet`, grep `finance_officer|auditor_readonly` (blank-pages.spec.ts): exit 0, 32 passed, 0 failed (21 finance_officer rows and 13 auditor_readonly rows among the matched names).
+- `nodead-clicks`, grep `it: every link` (no-dead-clicks.spec.ts): 16 failing checks, all on the IT seat (elnilein, najma, mirsal, and the "it" seat) across the pages home+intel+intranet+it, assist+config-versions+devices+directory-sync+doc+docread, monitor+notify-cards+notify-email+okr, setup 1/2 and setup 2/2. These are the IT dead links that the aborted merge 3 was to fix. They are red on this head, as expected.
+- Not run: no-dead-clicks for hr and gm seats on #/directory-sync/setup, the directory-sync link checks (also in merge 3), and the golden shard (not in the brief; apps/web/e2e/golden untouched).
+
+### Merge 3 (aborted) and the IT links
+
+Merge 3 (claude/fix-e2e-deadclicks 55e0ef61) is NOT on this branch; see its row above. The IT dead links are still dead. A decision is needed from the controller: whether the IT seat should see the webhook list and record (the branch's choice, which reverses C4 review item 5), or whether the IT links should be hidden for that seat (stricter). Once decided, the directory-sync and notification fixes can come back as a reviewed change.
+
+### Security review finding (merge 2, packages/api/src/auth/login.ts) — acknowledged, not changed
+
+A background security review flagged an authentication oracle: a correct password from an address outside the sign-in allowlist gets IP_NOT_ALLOWED, while a wrong password gets INVALID_CREDENTIALS, so a guesser learns when a password is right from any address. The check() step also resets failed_logins before the network gate runs. This is deliberate product behaviour in the branch: six tests in packages/api/tests/security-sign-in-gate.test.ts pin IP_NOT_ALLOWED for a right password from outside. Changing it means rewriting those expectations, which the brief does not allow for an integrator. Controller decision needed: keep the disclosure (and accept it), or return INVALID_CREDENTIALS for right-password-outside, log the real reason in the audit row, and do not reset the counters on a refused sign-in.
+
+### Notes
+
+- Commit trailers: no model identifier in commits or this log.
+- Merges 1, 2 and 4 pushed; push target claude/integration-final only. No PR, no deploy.
+- Setup: `pnpm install --frozen-lockfile` was run for real in this checkout before the first check.
