@@ -18,19 +18,24 @@ export function Panel(p: { id: string; title: string; note?: string;
   children: ReactNode; wide?: boolean;
   /** The page behind the panel: the title opens it. */
   href?: string }) {
+  // The section is the press target (data-href, the whole-panel click);
+  // the kit Card is its surface. Both keep the pressable hooks the
+  // dead-click check reads: section[data-href] and its title and note.
   return (
-    <Card as="section" pad="md" labelledBy={p.id}
-      {...(p.href === undefined ? { container: true } : {})}
-      className={p.wide === true ? `${s.panel} ${s.wide}` : s.panel}>
-      <div className={s.panelBody} data-reveal-part=""
-        onClick={rowClick(p.href)} data-href={p.href}>
-        <SectionHeader id={p.id} className={s.panelHead}
-          title={p.href === undefined ? p.title
-            : <a className={s.panelLink} href={p.href}>{p.title}</a>}
-          sub={p.note} />
-        {p.children}
-      </div>
-    </Card>
+    <section className={p.wide === true ? `${s.panel} ${s.wide}` : s.panel}
+      aria-labelledby={p.id} onClick={rowClick(p.href)} data-href={p.href}>
+      <Card pad="md" className={s.panelCard}
+        {...(p.href === undefined ? { container: true } : {})}>
+        <div className={s.panelBody} data-reveal-part="">
+          <SectionHeader id={p.id} className={s.panelHead}
+            title={p.href === undefined ? p.title
+              : <a className={s.panelLink} href={p.href}>{p.title}</a>}
+            sub={p.note === undefined ? undefined
+              : <span className={s.panelNote}>{p.note}</span>} />
+          {p.children}
+        </div>
+      </Card>
+    </section>
   );
 }
 
