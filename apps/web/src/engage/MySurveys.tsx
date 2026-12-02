@@ -36,22 +36,22 @@ export function MySurveys() {
               <LinkItem key={r.def.id} href={href}
                 data-static={href === undefined ? "" : undefined}>
                 <Card container pad="md" className={s.card}>
-                <div className={s.cardHead}>
-                  <h2 className={s.cardTitle}>{r.def.title}</h2>
-                  <Pill strong={r.phase === "open" && !done}>
-                    {done ? say("my.done") : r.phase === "open"
-                      ? say("my.todo") : say("my.closed")}</Pill>
-                </div>
-                <p className={s.meta}>{say("my.until", {
-                  date: formatDate(r.def.closesOn, lang) })}
-                {" · "}{r.def.anonymous ? say("my.anon") : say("my.named")}
-                </p>
-                {r.phase === "open" && !done && !viewer.readOnly && (
-                  <div className={s.actions}>
-                    <a className={`${b.btn} ${b.primary}`}
-                      href={hrefOf("engage", "answer", r.def.id)}>
-                      {say("my.answer")}</a>
-                  </div>)}
+                  <div className={s.cardHead}>
+                    <h2 className={s.cardTitle}>{r.def.title}</h2>
+                    <Pill strong={r.phase === "open" && !done}>
+                      {done ? say("my.done") : r.phase === "open"
+                        ? say("my.todo") : say("my.closed")}</Pill>
+                  </div>
+                  <p className={s.meta}>{say("my.until", {
+                    date: formatDate(r.def.closesOn, lang) })}
+                  {" · "}{r.def.anonymous ? say("my.anon") : say("my.named")}
+                  </p>
+                  {r.phase === "open" && !done && !viewer.readOnly && (
+                    <div className={s.actions}>
+                      <a className={`${b.btn} ${b.primary}`}
+                        href={hrefOf("engage", "answer", r.def.id)}>
+                        {say("my.answer")}</a>
+                    </div>)}
                 </Card>
               </LinkItem>);
           })}
