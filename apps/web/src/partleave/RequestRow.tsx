@@ -4,9 +4,9 @@ import { useDemo } from "../demo/state";
 import { canSeePay, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Avatar, StatusChip, type KitTone } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { StatusPill, type StatusTone } from "../ui/templates";
 import { balanceExplain, daysExplain, payExplain } from "./explain";
 import { annualLeftMilli, effectOf, payEffectOf }
   from "./model";
@@ -15,8 +15,8 @@ import { daysText, timeText, useWords } from "./words";
 import s from "./partleave.module.css";
 import { basicOfCompany } from "../desk/bonus/basic";
 
-const TONE: Record<PartStatus, StatusTone> = { raised: "warn",
-  "signed-off": "warn", booked: "ok", declined: "stop",
+const TONE: Record<PartStatus, KitTone> = { raised: "attention",
+  "signed-off": "attention", booked: "positive", declined: "critical",
   withdrawn: "neutral" };
 
 /** One part-day request: what, when, who, the figures with their
@@ -55,11 +55,14 @@ export function RequestRow(p: { r: PartRequest }) {
     <li className={s.item} data-testid="partleave-row" data-id={r.id}
       data-status={r.status}>
       <div className={s.line}>
-        <span className={s.name}>{name(r.employeeId)}</span>
+        <span className={s.person}>
+          <Avatar id={r.employeeId} name={name(r.employeeId)} size={32} />
+          <span className={s.name}>{name(r.employeeId)}</span>
+        </span>
         <span>{say("list.type", { kind: window, date: r.date,
           type: say(`type.${r.leaveType}`) })}</span>
-        <StatusPill tone={TONE[r.status]}>
-          {say(`status.${r.status}`)}</StatusPill>
+        <StatusChip tone={TONE[r.status]}>
+          {say(`status.${r.status}`)}</StatusChip>
       </div>
       <div className={s.line}>
         <span>{timeText(say, r.minutes)}</span>

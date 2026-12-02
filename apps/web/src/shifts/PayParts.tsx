@@ -4,6 +4,7 @@ import { item } from "../demo/shifts-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { useShiftsAct } from "./act";
@@ -25,38 +26,40 @@ export function FileSplit() {
   const file = rows.filter((r) => r.inFile);
   const held = rows.filter((r) => !r.inFile);
   return (
-    <section className={s.section} aria-labelledby="split-h">
-      <h2 className={s.h2} id="split-h">{t("swShifts.ppSplitHead", {
-        file: salaryFile() })}</h2>
+    <Card as="section" labelledBy="split-h">
+      <SectionHeader level={2} id="split-h" title={t("swShifts.ppSplitHead", {
+        file: salaryFile() })} />
       <p className={s.muted}>{t("swShifts.ppSplitHelp", {
         bank: payrollBank() })}</p>
       {d.shifts.branches.map((br) => {
         const mine = rows.filter((r) => r.branchId === br.id);
         return (
-          <details key={br.id} className={s.panel}>
-            <summary><strong>{br.name}</strong>{t(
-              "swShifts.ppSumInFile")} <Money
-              value={sum(mine.filter((r) => r.inFile))} size="sm"
-              tween={false} />{t("swShifts.ppSumHeld")} <Money value={sum(
-                mine.filter((r) => !r.inFile))} size="sm" tween={false} />
-            </summary>
-            <ul className={s.why}>
-              {mine.map((r) => (
-                <li key={r.employeeId}>{name(r.employeeId)}: <Money
-                  value={r.net} size="sm" tween={false} />,{" "}
-                {r.inFile ? t("swShifts.ppRowInFile")
-                  : t("swShifts.ppRowHeld", { reason: r.reason ?? "" })}
-                </li>
-              ))}
-            </ul>
-          </details>
+          <Card key={br.id} variant="flat" pad="sm" container>
+            <details>
+              <summary><strong>{br.name}</strong>{t(
+                "swShifts.ppSumInFile")} <Money
+                value={sum(mine.filter((r) => r.inFile))} size="sm"
+                tween={false} />{t("swShifts.ppSumHeld")} <Money value={sum(
+                  mine.filter((r) => !r.inFile))} size="sm" tween={false} />
+              </summary>
+              <ul className={s.why}>
+                {mine.map((r) => (
+                  <li key={r.employeeId}>{name(r.employeeId)}: <Money
+                    value={r.net} size="sm" tween={false} />,{" "}
+                  {r.inFile ? t("swShifts.ppRowInFile")
+                    : t("swShifts.ppRowHeld", { reason: r.reason ?? "" })}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </Card>
         );
       })}
       <p>{t("swShifts.ppFileTotal", { file: SalaryFile() })} <Money
         value={sum(file)} size="sm" tween={false} />. {t(
           "swShifts.ppHeldOut")} <Money value={sum(held)} size="sm"
         tween={false} />.</p>
-    </section>
+    </Card>
   );
 }
 
@@ -87,8 +90,8 @@ export function Loans(p: { where: Where; scope: Scope }) {
     "Loan recorded. The cost is split by days.");
   };
   return (
-    <section className={s.section} aria-labelledby="loan-h">
-      <h2 className={s.h2} id="loan-h">{t("swShifts.ppLoansHead")}</h2>
+    <Card as="section" labelledBy="loan-h">
+      <SectionHeader level={2} id="loan-h" title={t("swShifts.ppLoansHead")} />
       <p className={s.muted}>{t("swShifts.ppLoansHelp")}</p>
       <div className={s.scroll}><table className={s.grid}>
         <caption className="visually-hidden">{t(
@@ -111,9 +114,9 @@ export function Loans(p: { where: Where; scope: Scope }) {
           <td className={s.num}><Money value={a.cost} size="sm"
             tween={false} /></td></tr>))}</tbody>
       </table></div>
-      <ul className={s.list}>
+      <ul className={s.rows}>
         {v.loans.map((l) => (
-          <li key={l.id} className={s.item}>
+          <li key={l.id}>
             <div className={s.itemHead}>
               <span><strong>{name(l.employeeId)}</strong>{t(
                 "swShifts.ppLoanLine", {
@@ -159,6 +162,6 @@ export function Loans(p: { where: Where; scope: Scope }) {
         </div>
       )}
       <span hidden>{p.where.tab}</span>
-    </section>
+    </Card>
   );
 }

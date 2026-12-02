@@ -172,9 +172,9 @@ export function PersonSheet(p: { row: PersonToday | undefined;
             {r.next === null ? tr("swOkrOps.opsTaskNothingOpen")
               : `${r.next.title}, ` +
               dueOf(r.next, t.asOf).toLowerCase()}</p>
-          <ul className={s.list}>
+          <ul className={k.rows}>
             {r.tasks.map((x) => (
-              <li key={x.id} className={s.item}>
+              <li key={x.id} className={k.row}>
                 <span className={s.itemMain}>
                   <ItemLink type="task" id={x.id}
                     href={taskHref(state.role, x.id)}>{x.title}</ItemLink>

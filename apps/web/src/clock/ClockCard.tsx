@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { Empty } from "../ui/templates";
 import { dayView, meOf, todayOf } from "./model";
 import { useClockActions } from "./useClock";
@@ -73,23 +74,25 @@ export function ClockCard() {
   const sh = v.shift;
   if (!checksInInApp(data, c.me)) {
     return (
-      <section className={s.card} aria-labelledby="clock-title"
+      <Card as="section" labelledBy="clock-title" pad="md" informational
         data-testid="office-attendance">
-        <h2 id="clock-title"
-          className={s.title}>{t("swMisc.clockYourAttendance")}</h2>
-        <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
-        <p className={s.muted}>{t("swMisc.clockOfficeNote")}</p>
-      </section>
+        <div className={s.stack}>
+          <SectionHeader level={2} id="clock-title"
+            title={t("swMisc.clockYourAttendance")} />
+          <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
+          <p className={s.muted}>{t("swMisc.clockOfficeNote")}</p>
+        </div>
+      </Card>
     );
   }
   return (
-    <section className={s.card} aria-labelledby="clock-title">
-      <div className={s.head}>
-        <h2 id="clock-title"
-          className={s.title}>{t("swMisc.clockLogAttendance")}</h2>
-        {waiting > 0 && <span className={s.badge}>
-          {t("swMisc.clockWaitingCount", { count: waiting })}</span>}
-      </div>
+    <Card as="section" labelledBy="clock-title" pad="md">
+      <div className={s.stack}>
+        <SectionHeader level={2} id="clock-title"
+          title={t("swMisc.clockLogAttendance")} action={waiting > 0 ? (
+            <StatusChip tone="attention">
+              {t("swMisc.clockWaitingCount", { count: waiting })}
+            </StatusChip>) : undefined} />
       {v.phase === "not-in"
         ? <Empty compact title={t(STATUS[v.phase]!)} />
         : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
@@ -128,12 +131,13 @@ export function ClockCard() {
               {e.placeName !== null ? `, at ${e.placeName}` : ""}
               {e.away ? t("swMisc.clockAway") : ""}
               {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
-            {e.queued && <span className={s.badge}>
-              {t("swMisc.clockWaitingToSend")}</span>}
+            {e.queued && <StatusChip tone="attention" quiet>
+              {t("swMisc.clockWaitingToSend")}</StatusChip>}
             </li>))}
         </ul>)}
       <DemoControls />
       {c.sheets}
-    </section>
+      </div>
+    </Card>
   );
 }

@@ -4,6 +4,7 @@ import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Recipients } from "./Recipients";
+import { Card } from "../ui/kit";
 import { useFmt } from "./bits";
 import { areaOf, clockNow } from "./derive";
 import { nextRun } from "./dates";
@@ -61,10 +62,11 @@ export function Form(p: { source: string | undefined }) {
     <div className={tp.page}>
       <PageHead title={say("f.title")} lede={say("f.lede")}
         crumbs={[{ label: say("detail.back"), href: hrefOf("schedule") }]} />
-      <form className={s.card} onSubmit={(e) => {
+      <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         save();
       }}>
+        <Card as="section" className={s.group}>
         <div className={tp.field}>
           <label htmlFor="sc-report">{say("f.report")}</label>
           <select id="sc-report" value={pick}
@@ -83,6 +85,8 @@ export function Form(p: { source: string | undefined }) {
           <input id="sc-name" type="text" value={name}
             onChange={(e) => setName(e.target.value)} />
         </div>
+        </Card>
+        <Card as="section" className={s.group}>
         <div className={s.row2}>
           <div className={tp.field}>
             <label htmlFor="sc-freq">{say("f.freq")}</label>
@@ -127,13 +131,16 @@ export function Form(p: { source: string | undefined }) {
             </select>
           </div>
         </div>
+        </Card>
         {ctx.role === "manager" && <p className={s.note}>{say("f.team")}</p>}
         {areaId !== null && carriesPay(areaId) &&
           <p className={s.note}>{say("f.pay")}</p>}
         <Recipients ctx={ctx} value={to} onChange={setTo} />
         {why !== null && (
-          <p className={s.alert} role="alert">
-            {say(`why.${why.code}`, { who: why.who ?? "" })}</p>)}
+          <Card variant="tinted" tone="attention" pad="sm">
+            <p className={s.alertText} role="alert">
+              {say(`why.${why.code}`, { who: why.who ?? "" })}</p>
+          </Card>)}
         {why === null && src !== null && (
           <p className={s.note}>{say("f.next", { when: f.when(nextRun(draft,
             time, clockNow(data))) })}</p>)}

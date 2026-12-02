@@ -168,7 +168,7 @@ export function ClockLog() {
         <SectionHeader level={2} id="clk-rows" title={t("swMisc.clockToday")} />
         {rows.length === 0 ? <p className={s.muted}>
           {t("swMisc.clockNoEvents")}</p> : (
-          <ul className={`${s.events} ${v.list}`}>
+          <ul className={v.list}>
             {rows.map((e) => (
               <LinkItem key={e.id} className={v.row}
                 href={hrefOf("time-off", "attendance")}>

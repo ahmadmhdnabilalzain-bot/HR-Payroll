@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { DEFAULT_DRAFT, draftOf, termsOf, type TermsDraft } from "./draft";
 import { atBandsOf, atEnabled } from "./state";
 import { TermsForm } from "./TermsForm";
@@ -19,14 +21,14 @@ export function Setup() {
   const { data, state } = useDemo();
   if (state.role !== "hr" && state.role !== "gm") {
     return (
-      <div className={s.frame}>
+      <div className={tp.page}>
         <PageHead title={w("setTitle")} />
         <p className={s.muted}>{w("outside")}</p>
       </div>
     );
   }
   return (
-    <div className={s.frame}>
+    <div className={tp.page}>
       <PageHead title={w("setTitle")} lede={w("setLede")} />
       <Company key={state.atSettings.length} />
       <Person key={`p${Object.keys(state.atEntitlements).length}`}
@@ -63,32 +65,42 @@ function Company() {
   const patch = (i: number, o: Partial<BandDraft>): void =>
     setBands(bands.map((x, j) => j === i ? { ...x, ...o } : x));
   return (
-    <form className={s.form} onSubmit={(e) => {
+    <form className={s.stack} onSubmit={(e) => {
       e.preventDefault();
       save();
     }}>
-      <label className={s.choice} data-on={on}>
-        <span><input type="checkbox" checked={on} disabled={!may}
-          onChange={(e) => setOn(e.target.checked)} />{" "}
-        <strong>{w("enabled")}</strong></span>
-        <span className={s.muted}>{w("enabledHelp")}</span>
-      </label>
-      <h2 className={s.panelTitle}>{w("bands")}</h2>
-      <p className={s.muted}>{w("bandsLede")}</p>
-      {bands.map((x, i) => (
-        <fieldset key={i} className={s.panel}>
-          <legend>{w("band", { n: i + 1 })}</legend>
-          <label className={s.field}>{w("fromGrade")}
-            <input type="text" inputMode="numeric" value={x.grade}
-              disabled={!may}
-              onChange={(e) => patch(i, { grade: e.target.value })} />
-          </label>
-          <TermsForm prefix={`band${i}`} value={x.terms} disabled={!may}
-            onChange={(v) => patch(i, { terms: v })} />
-          {may && <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setBands(bands.filter((_, j) => j !== i))}>
-            {w("removeBand", { n: i + 1 })}</button>}
-        </fieldset>))}
+      <Card as="section" pad="md" container>
+        <label className={s.choice} data-on={on}>
+          <span className={s.check}><input type="checkbox" checked={on}
+            disabled={!may}
+            onChange={(e) => setOn(e.target.checked)} />{" "}
+          <strong>{w("enabled")}</strong></span>
+          <span className={s.muted}>{w("enabledHelp")}</span>
+        </label>
+      </Card>
+      <div className={s.stack}>
+        <SectionHeader level={2} title={w("bands")} />
+        <p className={s.muted}>{w("bandsLede")}</p>
+        {bands.map((x, i) => (
+          <Card key={i} as="section" pad="md" container>
+            <fieldset className={s.fieldset}>
+              <legend className={s.legend}>
+                {w("band", { n: i + 1 })}</legend>
+              <label className={s.field}>{w("fromGrade")}
+                <input type="text" inputMode="numeric" value={x.grade}
+                  disabled={!may}
+                  onChange={(e) => patch(i, { grade: e.target.value })} />
+              </label>
+              <TermsForm prefix={`band${i}`} value={x.terms}
+                disabled={!may}
+                onChange={(v) => patch(i, { terms: v })} />
+              {may && <button type="button"
+                className={`${b.btn} ${b.secondary}`}
+                onClick={() => setBands(bands.filter((_, j) => j !== i))}>
+                {w("removeBand", { n: i + 1 })}</button>}
+            </fieldset>
+          </Card>))}
+      </div>
       {may && <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => setBands([...bands, { grade: "1",
           terms: DEFAULT_DRAFT }])}>{w("addBand")}</button>}
@@ -131,25 +143,27 @@ function Person(p: { people: { id: string; name: string }[] }) {
       ?? who, n: (state.atEntitlements[who]?.length ?? 0) + 1 }));
   };
   return (
-    <form className={s.form} onSubmit={(e) => {
-      e.preventDefault();
-      save();
-    }}>
-      <h2 className={s.panelTitle}>{w("personSet")}</h2>
-      <p className={s.muted}>{w("personSetLede")}</p>
-      <label className={s.field}>{w("person")}
-        <select value={who} onChange={(e) => pick(e.target.value)}>
-          {p.people.map((x) => <option key={x.id} value={x.id}>
-            {x.name}</option>)}
-        </select></label>
-      <label className={s.field}>{w("start")}
-        <input type="date" value={start} disabled={!may}
-          onChange={(e) => setStart(e.target.value)} /></label>
-      <TermsForm prefix="person" value={draft} disabled={!may}
-        onChange={setDraft} />
-      {err && <p role="alert" className={s.error}>{w("badTerms")}</p>}
-      {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
-        {w("savePerson")}</button>}
-    </form>
+    <Card as="section" pad="md" container>
+      <form className={s.form} onSubmit={(e) => {
+        e.preventDefault();
+        save();
+      }}>
+        <SectionHeader level={2} title={w("personSet")} />
+        <p className={s.muted}>{w("personSetLede")}</p>
+        <label className={s.field}>{w("person")}
+          <select value={who} onChange={(e) => pick(e.target.value)}>
+            {p.people.map((x) => <option key={x.id} value={x.id}>
+              {x.name}</option>)}
+          </select></label>
+        <label className={s.field}>{w("start")}
+          <input type="date" value={start} disabled={!may}
+            onChange={(e) => setStart(e.target.value)} /></label>
+        <TermsForm prefix="person" value={draft} disabled={!may}
+          onChange={setDraft} />
+        {err && <p role="alert" className={s.error}>{w("badTerms")}</p>}
+        {may && <button type="submit" className={`${b.btn} ${b.primary}`}>
+          {w("savePerson")}</button>}
+      </form>
+    </Card>
   );
 }

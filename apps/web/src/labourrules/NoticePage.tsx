@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createT } from "../i18n/t";
 import h from "../people/hiring/hiring.module.css";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Guard, SubNav, Why } from "./Bits";
@@ -73,43 +74,46 @@ export function NoticePage() {
             <input type="date" value={agreed}
               onChange={(e) => setAgreed(e.target.value)} />
           </label>)}
-        <section className={s.block} aria-labelledby="lr-res"
-          data-notice-result="">
-          <h2 id="lr-res" className={s.name}>{say("resHead")}</h2>
-          {out === null ? null : !out.ok
-            ? <p className={s.line} role="alert">{out.text}</p> : (() => {
-              const v = out.res.value;
-              const basis = v.startBasis === "day-after-notice"
-                ? say("basisDay") : v.startBasis === "agreed-by-both-parties"
-                  ? say("basisAgreed")
-                  : say("basisReturn", { date: o.day(out.returnOn ?? "") });
-              const lines = [basis, say("exNotice1"), say("exNotice2"),
-                say("exNotice3"), say("art35")];
-              return (
-                <>
-                  <p className={s.line} data-basis={v.startBasis}>
-                    {basis}</p>
-                  <dl className={s.kv}>
-                    <dt>{say("resStart")}</dt>
-                    <dd data-start="">{o.day(v.noticeStartDate)}</dd>
-                    <dt>{say("resDays")}</dt>
-                    <dd>{out.base.noticeDays}</dd>
-                    <dt>{say("resLast")}</dt>
-                    <dd data-last="">{o.day(v.lastWorkingDate)}</dd>
-                    <dt>{say("resNoLeave")}</dt>
-                    <dd>{o.day(out.base.lastDay)}</dd>
-                    <dt>{say("resDue")}</dt>
-                    <dd>{o.day(v.settlementDueDate)}</dd>
-                  </dl>
-                  <p className={s.line}>{say("art35")}</p>
-                  <div className={s.actions}>
-                    <Why label={say("resLast")} title={say("exNoticeTitle")}
-                      lines={lines} trace={out.res.trace} />
-                  </div>
-                </>
-              );
-            })()}
-        </section>
+        <Card as="section" container labelledBy="lr-res" pad="md">
+          <div data-notice-result="">
+            <SectionHeader id="lr-res" title={say("resHead")} />
+            {out === null ? null : !out.ok
+              ? <p className={s.line} role="alert">{out.text}</p> : (() => {
+                const v = out.res.value;
+                const basis = v.startBasis === "day-after-notice"
+                  ? say("basisDay") : v.startBasis === "agreed-by-both-parties"
+                    ? say("basisAgreed")
+                    : say("basisReturn", { date: o.day(out.returnOn ?? "") });
+                const lines = [basis, say("exNotice1"), say("exNotice2"),
+                  say("exNotice3"), say("art35")];
+                return (
+                  <>
+                    <p className={s.line} data-basis={v.startBasis}>
+                      {basis}</p>
+                    <div className={s.stats}>
+                      <StatTile flat label={say("resStart")} value={
+                        <span data-start="">
+                          {o.day(v.noticeStartDate)}</span>} />
+                      <StatTile flat label={say("resDays")}
+                        value={out.base.noticeDays} />
+                      <StatTile flat label={say("resLast")} value={
+                        <span data-last="">{o.day(v.lastWorkingDate)}</span>} />
+                      <StatTile flat label={say("resNoLeave")}
+                        value={o.day(out.base.lastDay)} />
+                      <StatTile flat label={say("resDue")}
+                        value={o.day(v.settlementDueDate)} />
+                    </div>
+                    <p className={s.line}>{say("art35")}</p>
+                    <div className={s.actions}>
+                      <Why label={say("resLast")}
+                        title={say("exNoticeTitle")}
+                        lines={lines} trace={out.res.trace} />
+                    </div>
+                  </>
+                );
+              })()}
+          </div>
+        </Card>
       </div>
     </Guard>
   );

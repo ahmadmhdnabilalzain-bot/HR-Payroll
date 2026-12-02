@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card, SectionHeader } from "../ui/kit";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
 import { reportDoc } from "./docs";
@@ -10,19 +11,18 @@ import { Frame } from "./parts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
 
+/** One report: a card with its title, the download and the table. */
 function Block(p: { id: string; title: string; note: string;
   doc: ReactNode; children: ReactNode }) {
   const { t } = useLocale();
   return (
-    <section className={s.section} aria-labelledby={p.id}>
-      <div className={s.bar}>
-        <h2 className={s.h2} id={p.id}>{p.title}</h2>{p.doc}
-      </div>
+    <Card as="section" labelledBy={p.id}>
+      <SectionHeader level={2} id={p.id} title={p.title} action={p.doc} />
       <p className={s.muted}>{p.note}</p>
       <div className={s.scroll} role="region" tabIndex={0}
         aria-label={t("swShifts.rpScrolls", { title: p.title })}>
         {p.children}</div>
-    </section>
+    </Card>
   );
 }
 

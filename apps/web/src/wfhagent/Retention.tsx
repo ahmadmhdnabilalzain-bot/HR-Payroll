@@ -5,6 +5,7 @@ import {
 } from "@payroll/time-client/agent";
 import { formatDate } from "../i18n/format";
 import { Button } from "../ui/Button";
+import { Card, SectionHeader } from "../ui/kit";
 import { purgeCount } from "./model";
 import { useWfh } from "./useWfh";
 import s from "./wfhagent.module.css";
@@ -22,10 +23,12 @@ export function Retention(p: { edit: boolean }) {
   const ok = text.trim() !== "" && retentionStatus(days) === "ok";
   const preview = ok ? purgeCount(w, asOf, days) : null;
   const may = p.edit && !state.readOnly;
+  // Information only, unless the limit can be set here (then the card
+  // holds real controls: a container).
   return (
-    // Information (and one field to set the limit): no page behind it.
-    <section className={s.card} aria-labelledby="wfh-ret" data-static="">
-      <h2 id="wfh-ret" className={s.title}>{t("wfh.retentionTitle")}</h2>
+    <Card as="section" labelledBy="wfh-ret" informational={!may}
+      container={may}>
+      <SectionHeader id="wfh-ret" title={t("wfh.retentionTitle")} />
       <p className={s.text}>{t("wfh.retentionText", {
         days: w.retentionDays, default: RETENTION_DEFAULT_DAYS })}</p>
       {may && (
@@ -48,6 +51,6 @@ export function Retention(p: { edit: boolean }) {
           </div>
         </>
       )}
-    </section>
+    </Card>
   );
 }
