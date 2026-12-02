@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { mayRun } from "./access";
 import { OpenCycle } from "./OpenCycle";
 import { reviewHref, use360 } from "./store";
@@ -45,8 +45,11 @@ export function Cycles() {
               </RowLink>
             </li>);
         })}
-        {seen.length === 0 && <li className={s.row}>{w.none}</li>}
       </ul>
+      {seen.length === 0 && (<>
+        <Empty compact title={w.none} why={w.cyclesWhy} />
+        <p className={s.muted}>{w.cyclesHow}</p>
+      </>)}
       {mayRun(viewer) && (
         <OpenCycle open={opening} onClose={() => setOpening(false)} />)}
     </section>
