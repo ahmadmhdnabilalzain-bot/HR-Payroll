@@ -36,3 +36,30 @@ Brief: docs/briefs/RESTYLE.md and RESTYLE2.md on claude/controller-briefs.
 - Checks: `pnpm -r typecheck` exit 0; `pnpm lines` exit 0; unit tests (review360-requests, review360-logic, kit-container) 38 passed; e2e/review360.spec.ts 11 passed on desktop and 11 passed on phone.
 - Screenshots: docs/design/visual-v2/restyle/w21/review360-*-1440x900.jpg and -390x844.jpg (subject, requests, list).
 - Conformance rows (apps/web/tests/unit/ui-conformance.baseline.json) not changed; the measures were not re-run.
+
+## E2E results (owned pages, against this branch's build)
+
+Specs: resign, exit-settlement, exit-sign, exit-files, bulk-settle,
+suspension, warnings, demo-warnings, second-step, security-review,
+workflow-builder, checks-wp, golden-text.
+
+- Desktop: 22 passed, 3 failed.
+- Phone: 5 passed, 3 failed.
+
+Failures, checked against the base branch (claude/join-final e11d7b85):
+
+| Test | This branch | Base branch |
+|---|---|---|
+| golden-text: demo bank text, hr (desktop) | fails | fails (same) |
+| golden-text: demo bank text, gm (desktop) | fails | not run on base |
+| exit-files (desktop) | fails | not run on base |
+| exit-files (phone) | fails | fails (same) |
+| security-review hr (phone) | fails | fails (same) |
+| security-review it (phone) | fails | fails (same) |
+
+The golden-text failures show rail labels and lines from pages
+outside these folders. No golden file was edited.
+
+Not yet done: screenshots of the restyled screens at 1440 and 390 px,
+and a visual review of each; the ui-conformance rows; the
+phone-no-sideways and no-dead-clicks self-tests on the new markup.
