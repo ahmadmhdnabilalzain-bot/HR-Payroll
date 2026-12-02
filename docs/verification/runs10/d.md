@@ -1,4 +1,4 @@
-STATUS: INCOMPLETE: shard nodead-home still running (shard 2 of 2)
+STATUS: COMPLETE
 
 Runner: d
 Branch under test: claude/design-joined-c
@@ -16,4 +16,9 @@ Note: docs/briefs/RUNNER.md is not on claude/design-joined-c or at 5950dd1f. The
 - Failed tests: none
 
 ## Shard 2: nodead-home
-- Pending
+- Command: `node scripts/e2e-shard.mjs nodead-home` (limit 25 min + 15 = 40 min), run under nohup from apps/web
+- Exit code: 0
+- Counts: passed 7, failed 0, skipped 7, did not run 0
+- Duration: 92 s (1.5 min) for the Playwright run
+- Skipped: the 7 `[phone]` variants of `e2e/no-dead-home.spec.ts` (lines 156, 207, 249, 277, 313). Playwright reports them as skipped; the cause was not investigated.
+- Failed tests: none
