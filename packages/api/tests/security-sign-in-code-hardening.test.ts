@@ -198,7 +198,8 @@ describe("refusals write no audit row (B)", () => {
       const r = await ask(ctx, { email: "someone-b@example.com" });
       expect(r.status).toBe(200);
       const touched = (table: string) => sql.some((q) => q.includes(table));
-      expect(touched("security_sign_in_code_settings")).toBe(true);
+      // The switch is read by sign_in_code_on_anywhere() (migration 2147).
+      expect(touched("sign_in_code_on_anywhere")).toBe(true);
       expect(touched("audit_events")).toBe(false);
       expect(touched("memberships")).toBe(false);
       expect(touched("security_sign_in_phones")).toBe(false);
