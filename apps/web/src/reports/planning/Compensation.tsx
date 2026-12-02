@@ -16,7 +16,7 @@ import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
-import { Card, SectionHeader, StatusChip } from "../../ui/kit";
+import { Avatar, Card, SectionHeader, StatusChip } from "../../ui/kit";
 import type { KitTone } from "../../ui/kit";
 import { useMaskText } from "../../ui/mask";
 import { useMoney } from "../fmt";
@@ -155,7 +155,10 @@ export function CompensationScreen() {
             codeOf(r) === "none" },
         ]}
         columns={[
-          { key: "who", label: t("swReports.shPerson"), render: (r) => r.name },
+          { key: "who", label: t("swReports.shPerson"), render: (r) => (
+            <span className={s.person}>
+              <Avatar id={r.employeeId} name={r.name} size={32} />
+              {maskText(r.name)}</span>) },
           { key: "rate", label: t("swReports.cpColRating"),
             render: (r) => r.ratingText },
           { key: "basic", label: t("swReports.cpColBasic"), end: true,
@@ -196,7 +199,7 @@ export function CompensationScreen() {
         actions={<>{primary}<SheetToggle on={false}
           onChange={setSheet} /></>} />
       <div className={s.wrap}>
-        <Card as="section" pad="md" labelledBy="cp-pools">
+        <Card as="section" pad="md" labelledBy="cp-pools" informational>
         <SectionHeader level={3} id="cp-pools" title={t(
           "swReports.cpPoolsCaption", { step: money(m.step) })} />
         <div className={s.scroll} tabIndex={0} role="region"
@@ -239,7 +242,7 @@ export function CompensationScreen() {
         <p className={s.basis}>{maskText(m.basis)}</p>
       </div>
       {hasNotes && (
-      <Card as="section" pad="md" className={s.block}>
+      <Card as="section" pad="md" className={s.block} container>
         <div className={s.notes}>
         {m.left.map((l) => (
           <p key={l.name} className={s.basis}>

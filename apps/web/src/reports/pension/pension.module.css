@@ -2,3 +2,9 @@
 .head {
   padding: var(--space-4) var(--space-5) 0;
 }
+
+/* The table's scroll region takes focus by keyboard: show where. */
+.scroll:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
