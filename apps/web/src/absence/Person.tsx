@@ -4,8 +4,10 @@ import { useDemo } from "../demo/state";
 import { leaveIds, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { Empty, PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import { mayRecord, recordDraft } from "./actions";
 import { BalanceTable } from "./Balances";
 import { BradfordCard } from "./BradfordCard";
@@ -116,23 +118,21 @@ export function PersonAbsence(p: { employeeId: string }) {
   const records = state.absences.filter((r) =>
     r.employeeId === p.employeeId);
   return (
-    <div className={s.page}>
+    <div className={tp.page}>
       <PageHead title={person.name.en} lede={t("absence.personLede")}
         actions={<FlagsFor employeeId={p.employeeId} />}
         back={{ label: t("absence.title"), href: hrefOf("absence") }} />
       <BalanceTable employeeId={p.employeeId} />
       <BradfordCard employeeId={p.employeeId} name={person.name.en} />
-      <section className={s.block} aria-labelledby="rec-title">
-        <h2 id="rec-title" className={s.title}>
-          {t("absence.recordsTitle")}</h2>
+      <Card as="section" labelledBy="rec-title" pad="md" container>
+        <SectionHeader id="rec-title" title={t("absence.recordsTitle")} />
         <RecordList records={records} />
-      </section>
+      </Card>
       {mayRecord(state) && (
-        <section className={s.block} aria-labelledby="new-title">
-          <h2 id="new-title" className={s.title}>
-            {t("absence.recordNew")}</h2>
+        <Card as="section" labelledBy="new-title" pad="md" container>
+          <SectionHeader id="new-title" title={t("absence.recordNew")} />
           <RecordForm employeeId={p.employeeId} />
-        </section>)}
+        </Card>)}
       {me === p.employeeId && <p className={s.quiet}>
         {t("absence.privacy")}</p>}
     </div>

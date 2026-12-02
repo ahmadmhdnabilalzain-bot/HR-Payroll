@@ -4,8 +4,10 @@ import { useDemo } from "../demo/state";
 import { leaveIds, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Outside } from "../shell/Outside";
 import { Guide, PageHead } from "../ui/templates";
+import tp from "../ui/templates/templates.module.css";
 import type { ViewProps } from "../views";
 import { mayRecord } from "./actions";
 import { Balances } from "./Balances";
@@ -23,9 +25,8 @@ function Settings() {
   const [cutoff, setCutoff] = useState(set.cutoff);
   const provider = set.callsProvider ?? "off";
   return (
-    <section className={s.block} aria-labelledby="set-title">
-      <h2 id="set-title" className={s.title}>{t("absence.settingsTitle")}
-      </h2>
+    <Card as="section" labelledBy="set-title" pad="md" container>
+      <SectionHeader id="set-title" title={t("absence.settingsTitle")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         dispatch({ type: "absence-settings", settings: {
@@ -50,7 +51,7 @@ function Settings() {
           {t("absence.save")}</button>
       </form>
       <p className={s.quiet}>{t("absence.callsNote")}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -62,30 +63,30 @@ function Overview() {
   const awaited = all.filter((r) => !r.voided &&
     proofStateOf(r) === "awaited");
   return (
-    <div className={s.page}>
+    <div className={tp.page}>
       <PageHead title={t("absence.title")} lede={t("absence.lede")}
         actions={(
           <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("absence", "balances")}>
             {t("absence.balancesTitle")}</a>)} />
       <UnexplainedPanel />
-      {all.length > 0 && (<section className={s.block}
-        aria-labelledby="await-title">
-        <h2 id="await-title" className={s.title}>
-          {t("absence.awaitedTitle")} ({awaited.length})</h2>
+      {all.length > 0 && (<Card as="section" labelledBy="await-title"
+        pad="md" container>
+        <SectionHeader id="await-title"
+          title={`${t("absence.awaitedTitle")} (${awaited.length})`} />
         <p className={s.lede}>{t("absence.awaitedLede")}</p>
         {awaited.length === 0 ? <p className={s.quiet}>
           {t("absence.awaitedNone")}</p> : (
           <RecordList records={awaited} />)}
-      </section>)}
-      <section className={s.block} aria-labelledby="all-title">
-        <h2 id="all-title" className={s.title}>
-          {t("absence.recordsTitle")} ({all.length})</h2>
+      </Card>)}
+      <Card as="section" labelledBy="all-title" pad="md" container>
+        <SectionHeader id="all-title"
+          title={`${t("absence.recordsTitle")} (${all.length})`} />
         {all.length === 0 ? (
           <Guide title={t("absence.gT")} why={t("absence.gW")}
             steps={[t("absence.g1"), t("absence.g2"), t("absence.g3")]} />
         ) : <RecordList records={all} />}
-      </section>
+      </Card>
       {mayRecord(state) && <Settings />}
     </div>
   );

@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { hhmmOf } from "../demo/clock-state";
 import { FlagsFor } from "../hrflags/RedFlag";
+import { Card, SectionHeader } from "../ui/kit";
 import { itemIdOf, unexplainedToday } from "./detect";
 import { Resolve } from "./Resolve";
 import s from "./absence.module.css";
@@ -21,9 +22,9 @@ export function UnexplainedPanel(p: { compact?: boolean }) {
   const rows = unexplainedToday(data, state);
   const cutoff = state.absenceSettings.cutoff;
   return (
-    <section className={s.block} aria-labelledby="unx-title">
-      <h2 id="unx-title" className={s.title}>
-        {t("absence.unexplainedTitle")} ({rows.length})</h2>
+    <Card as="section" labelledBy="unx-title" pad="md" container>
+      <SectionHeader id="unx-title"
+        title={`${t("absence.unexplainedTitle")} (${rows.length})`} />
       <p className={s.lede}>{t("absence.unexplainedLede", { cutoff })}</p>
       {rows.length === 0 ? (
         <p className={s.quiet}>{t("absence.unexplainedNone", { cutoff })}
@@ -32,7 +33,7 @@ export function UnexplainedPanel(p: { compact?: boolean }) {
         <ul className={s.list}>
           {rows.map((u) => (
             <li key={u.key} className={s.item}>
-              <a className={s.who}
+              <a className={`${s.who} ${s.link}`}
                 href={itemHref("absence", itemIdOf(u))}>
                 {data.people.person(u.employeeId)?.name.en}</a>
               <FlagsFor employeeId={u.employeeId} />
@@ -46,6 +47,6 @@ export function UnexplainedPanel(p: { compact?: boolean }) {
                 <a href={hrefOf("absence")}>{t("absence.open")}</a>)}
             </li>))}
         </ul>)}
-    </section>
+    </Card>
   );
 }
