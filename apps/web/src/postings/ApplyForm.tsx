@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { Card } from "../ui/kit";
 import b from "../ui/button.module.css";
 import { EMPTY, LIMITS, problems, type Form, type Problem, type Vacancy }
   from "./careers";
@@ -21,9 +22,11 @@ export function ApplyForm(p: { v: Vacancy; company: string }) {
   const set = (k: keyof Form) => (e: { target: { value: string } }): void =>
     setF({ ...f, [k]: e.target.value });
   if (sent) return (
-    <div className={s.thanks} role="status">
-      <h2 className={s.h2}>{t("postings.thanksTitle")}</h2>
-      <p>{t("postings.thanksBody", { role: p.v.title })}</p>
+    <div role="status">
+      <Card variant="tinted" tone="positive" pad="md" informational>
+        <h2 className={s.h2}>{t("postings.thanksTitle")}</h2>
+        <p>{t("postings.thanksBody", { role: p.v.title })}</p>
+      </Card>
     </div>);
   const submit = (): void => {
     const found = problems(f, data, state, p.v.key);
