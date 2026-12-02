@@ -47,7 +47,7 @@ Nothing blocking. Gaps noted by the workers:
 ## Checks run (exit codes)
 
 - `pnpm -r typecheck`: 0
-- `pnpm lines`: 0 (after `rm -rf apps/web-e2e-progress`, path apps/web/e2e-progress)
+- `pnpm lines`: 0 (after `rm -rf apps/web/e2e-progress`)
 - `pnpm vitest run` on 25 unit files covering the touched folders
   (config-versions, photo-privacy, dataimport, residency, docread, docs,
   kit-informational, kit-container, ui-conformance, leak-routes, pro-*,
