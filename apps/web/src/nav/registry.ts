@@ -11,6 +11,7 @@ import { xtraAreaOn } from "../engage/xtra/mirror";
 import { perfAreaOn } from "../perf/switches/mirror";
 import { finAreaOn } from "../finswitch/mirror";
 import { areaOn } from "../tenant/modules";
+import { hookRouteAllowed } from "../setup/access/hookGate";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
@@ -194,6 +195,20 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 }
 
 /** Live, allowed for the role, and its route has a view: no dead ends. */
+/**
+ * The Setup page's own gate, where the page refuses a seat by its
+ * address (setup/access/hookGate.ts, the webhook pages). An area is
+ * listed only where that gate would open the page, so no panel entry,
+ * tile, link or search hit leads a seat to "does not exist". The route
+ * guard (mayOpen) is not changed by this: it still judges by roleAllows.
+ */
+function pageGateOpen(a: Area, role: Viewer): boolean {
+  if (typeof a.route === "function" || a.route.section !== "setup") {
+    return true;
+  }
+  return hookRouteAllowed(asSeat(role).role, a.route.rest ?? []);
+}
+
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
   // The tenant's module flags (spec 2.7): a module that is off for this
@@ -209,6 +224,7 @@ export function isReachable(a: Area, role: Viewer): boolean {
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;
+  if (!pageGateOpen(a, role)) return false;
   const section = typeof a.route === "function" ? null : a.route.section;
   return section === null || VIEWS[section] !== undefined;
 }
