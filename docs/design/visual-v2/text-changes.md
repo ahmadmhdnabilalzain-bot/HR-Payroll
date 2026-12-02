@@ -73,3 +73,21 @@ home/board/words-ar.ts (REVIEWS_AR).
 Only the badge numbers move (no wording): HR Operations 7 → 6; General
 manager Operations 14 → 4; employee Operations 3 → 0 and Me 5 → 0. Home
 headline and HR's "Waiting for a decision" (4) are unchanged.
+
+## Walk fix 15: navigation (rail, phone bar, Me, More sheet, pay run)
+
+Visible text that changes, per seat. The rail and the phone bar appear on
+every page, so each change is said once per seat here. Labels for the
+other seats (HR, GM, IT, manager, finance) do not change.
+
+| Screen | Change | EN | AR | Status |
+| --- | --- | --- | --- | --- |
+| Rail and phone bar, employee | "Operations" becomes "Time off" (it opens #/time-off, titled Time off) | Time off | الإجازات (existing page title) | - |
+| Rail and phone bar, employee | "Pay" becomes "My payslips" (it opens the employee's payslips, titled My payslips) | My payslips | قسائم راتبي (existing page title) | - |
+| Me landing page (#/me), employee, manager, finance | new page: heading "Me" (existing word) | Me | أنا (existing word) | - |
+| Me landing page | new group headings | My pay / My time / My requests / My record / My team | رواتبي / وقتي / طلباتي / سجلي / فريقي | AR NEEDS NATIVE REVIEW |
+| Me landing page | links are existing page names; a count beside a link says "N waiting" (existing words) | (existing) | (existing) | - |
+| Phone More sheet, every seat with personal pages | opens on the personal groups above, with a line "Your pages" and an "All pages" button before the full list and its filter | Your pages / All pages | صفحاتك / كل الصفحات | AR NEEDS NATIVE REVIEW (All pages is existing) |
+| Pay run page (review, fix, approve, pay), HR and General manager | one link under the step bar: "Checks before pay" (existing page title) | Checks before pay | فحوصات قبل الدفع (existing) | - |
+| Rail badges, every seat | the badge's accessible name says what it counts (not visible): "N decisions waiting", "N leave requests waiting", "N waiting in <section>" | as stated | as stated | AR NEEDS NATIVE REVIEW |
+| Rail, every seat | the "All pages in <section>" button is always shown (it was hover only); no visible words | (no new words) | (no new words) | - |
