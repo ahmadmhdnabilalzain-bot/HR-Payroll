@@ -370,10 +370,7 @@ function Row<T>(q: { p: RowProps<T>; r: T; k: string }) {
   const mask = useMaskText();
   const href = p.rowHref?.(r);
   const who = p.avatar?.(r);
-  const opens = href !== undefined;
   const current = href !== undefined && href === lastRecord();
-  // The row is never a link: its first cell holds the one link, which
-  // stretches over the row (.rowOpen::after); other cell links sit above.
   const cells = p.columns.map((c, i) => {
     const body = maskNode(mask, c.render(r));
     if (i > 0) return (
@@ -382,25 +379,24 @@ function Row<T>(q: { p: RowProps<T>; r: T; k: string }) {
         {body}
       </span>
     );
-    const main = (
-      <>
-        {who !== undefined && <FaceWithGrade id={who.id} name={who.name} />}
-        <span className={s.cellText}>{body}</span>
-      </>
-    );
     return (
       <span key={c.key} className={s.cellMain} data-row-main="">
-        {href === undefined ? main : (
-          <a className={s.rowOpen} href={href} data-row=""
-            aria-current={current ? "true" : undefined}
-            data-row-name={who?.name}>{main}</a>
-        )}
+        {who !== undefined && <FaceWithGrade id={who.id} name={who.name} />}
+        <span className={s.cellText}>{body}</span>
       </span>
     );
   });
-  const row = (
-    <div className={s.row} data-linked={opens ? "" : undefined}
-      data-current={current ? "true" : undefined}>{cells}</div>
+  // A linked row is one link around every visible column, as before the
+  // restyle, so its name holds all of them and a click anywhere on the
+  // row (outside a control inside it) opens the record. A cell's own
+  // link sits above the row link and keeps its own target (.row CSS).
+  const row = href === undefined ? (
+    <div className={s.row}>{cells}</div>
+  ) : (
+    <a className={s.row} href={href} data-row="" data-linked=""
+      aria-current={current ? "true" : undefined}
+      data-current={current ? "true" : undefined}
+      data-row-name={who?.name}>{cells}</a>
   );
   if (p.rowActions === undefined) return <li data-key={q.k}>{row}</li>;
   return (

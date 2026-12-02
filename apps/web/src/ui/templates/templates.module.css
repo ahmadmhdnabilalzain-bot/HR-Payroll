@@ -592,29 +592,15 @@
   text-decoration: none;
 }
 
-/* The row's one link covers the row (::after); other links in the
- * cells sit above it, so no link is ever inside another link. */
-/* The face and the name sit side by side inside the link: the link is
- * the flex box, so the gap between them holds (no overlap). */
-.rowOpen {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-inline-size: 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.rowOpen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
+/* A cell's own link sits above the row's link, so it keeps its own
+ * target. Its box is only its text line: a tall box would cover the
+ * middle of the row, and a click there must open the row. */
 .row[data-linked] .cell a,
-.row[data-linked] .cellMain a:not(.rowOpen) {
+.row[data-linked] .cellMain a {
   position: relative;
   z-index: 1;
+  min-block-size: 0;
+  padding-block: 0;
 }
 
 /* The hairline between rows sits inset and widens to full bleed on
