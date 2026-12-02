@@ -69,6 +69,9 @@ export interface RequestsSlice {
 export type RequestsAction =
   | { type: "req-step"; id: string; step: ReqStep }
   | { type: "req-undo"; id: string }
+  /** The person took a waiting change back (to send a replacement). */
+  | { type: "req-withdraw"; id: string; step: ReqStep; employeeId: string;
+    field: string }
   | { type: "req-new"; draft: Omit<ReqMade, "id"> }
   | { type: "req-new-undo"; id: string }
   | { type: "req-reply"; draft: Omit<ReqReply, "id"> }
@@ -98,6 +101,8 @@ export function reduceRequests<S extends RequestsSlice>(s: S,
     case "req-step":
       return { ...s, reqSteps: { ...s.reqSteps, [a.id]: a.step } };
     case "req-undo": return { ...s, reqSteps: without(s.reqSteps, a.id) };
+    case "req-withdraw":
+      return { ...s, reqSteps: { ...s.reqSteps, [a.id]: a.step } };
     case "req-new":
       return { ...s, reqMade: [{ ...a.draft,
         id: `${PREFIX[a.draft.kind]}-new-${String(s.nextReq)}` },

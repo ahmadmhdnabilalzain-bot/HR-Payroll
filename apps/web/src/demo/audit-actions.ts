@@ -87,6 +87,9 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
           emp(a.draft.employeeId), `${who2} asked HR about a payslip ` +
           `line: ${line}.`);
     }
+    case "req-withdraw": return make("people.request-withdrawn", "people",
+      emp(a.employeeId), `${nameOf(a.employeeId)} took back a change of ` +
+      `details (${a.field}) so that a replacement can be sent.`);
     case "req-chain-step":
     case "req-chain-undo": return chainStep(a, s, d, make, who);
     case "req-new-undo": {

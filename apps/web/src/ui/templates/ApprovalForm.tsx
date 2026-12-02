@@ -17,12 +17,21 @@ export interface FormField {
   required?: boolean;
   options?: { value: string; label: string }[];
   help?: string;
+  /** Help that depends on the other values (wins over `help`). */
+  helpFor?(values: FormValues): string;
   initial?: string;
   /** A money field: shows the mask, read-only, while amounts hide. */
   money?: true;
 }
 
 export type FormValues = Record<string, string>;
+
+/** A line the sheet shows before sending, and the submit label it
+ * changes to (for example "Replace it" when the item is already waiting). */
+export interface FormNotice {
+  text: string;
+  submitLabel: string;
+}
 
 /**
  * FA, form with approval: a side sheet whose submit sends the request
@@ -41,6 +50,8 @@ export function ApprovalForm(p: {
   /** Replaces the "Prepared by, decides" line (a chain of steps). */
   route?: string;
   submitLabel: string;
+  /** Read from the current values; shows a line before sending. */
+  notice?(values: FormValues): FormNotice | null;
   onSubmit(values: FormValues): string | null | Promise<string | null>;
   onClose(): void;
 }) {
@@ -74,6 +85,7 @@ export function ApprovalForm(p: {
     setSaving(true);
     void trackWork(out).then(done, () => done(t("tpl.saveFailed")));
   };
+  const notice = p.notice?.(values) ?? null;
   const set = (k: string, v: string): void => {
     setValues({ ...values, [k]: v });
     setError(null);
@@ -102,18 +114,22 @@ export function ApprovalForm(p: {
                 required={f.required}
                 onChange={(e) => set(f.key, e.target.value)} />
             )}
-            {f.help !== undefined && <small>{f.help}</small>}
+            {f.helpFor !== undefined ? <small>{f.helpFor(values)}</small>
+              : f.help !== undefined && <small>{f.help}</small>}
           </label>
         ))}
         <p className={s.route} id={`${id}-route`}>
           {p.route ?? t("tpl.makerChecker", { maker: p.maker,
             checker: p.checker })}
         </p>
+        {notice !== null && <p className={s.notice} role="status">
+          {notice.text}</p>}
         {error !== null && <p className={s.error} role="alert">{error}</p>}
         <div className={s.formActions}>
           <Button type="submit" variant="primary" loading={saving}
             working={`${t("tpl.saving")}…`}
-            aria-describedby={`${id}-route`}>{p.submitLabel}</Button>
+            aria-describedby={`${id}-route`}>
+            {notice?.submitLabel ?? p.submitLabel}</Button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={p.onClose}>{t("tpl.cancel")}</button>
         </div>

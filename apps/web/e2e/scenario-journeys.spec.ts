@@ -144,8 +144,13 @@ test("J5 a changed detail: employee asks, HR sees the request",
     await page.getByRole("button", { name: "Ask for a change" }).click();
     const sheet = page.getByRole("dialog");
     await sheet.getByLabel("The new value").fill("+971 50 123 4567");
-    await sheet.getByRole("button", { name: /Send to/ }).click();
-    await expect(page.getByText("Change sent to HR.")).toBeVisible();
+    // Jose already has a mobile change waiting: the sheet says so and
+    // offers to replace it, rather than sending a second request.
+    await expect(sheet).toContainText("A change to your mobile number is " +
+      "already waiting with HR, sent 26 October.");
+    await sheet.getByRole("button", { name: "Replace it" }).click();
+    await expect(page.getByText("The waiting request is withdrawn and " +
+      "the new one is sent to HR.")).toBeVisible();
     await roleAs(page, /^HR manager/);
     await go(page, "#/people/requests/changes");
     await expect(main(page)).toContainText("Jose Reyes");

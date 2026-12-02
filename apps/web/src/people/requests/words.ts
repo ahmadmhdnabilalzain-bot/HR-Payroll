@@ -17,6 +17,7 @@ export { ROLE_WORD } from "../papers/words";
 export const CHANGE_STATUS: Record<ChangeStatus, [string, Tone]> = {
   open: ["Waiting", "warn"], proof: ["Proof asked", "info"],
   done: ["Record updated", "ok"], declined: ["Declined", "quiet"],
+  withdrawn: ["Withdrawn", "quiet"],
 };
 
 export const TRAVEL_STATUS: Record<TravelStatus, [string, Tone]> = {
