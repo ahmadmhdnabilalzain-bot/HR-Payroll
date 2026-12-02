@@ -11,7 +11,7 @@ import { useLivePack } from "./live";
 import { useMaskText } from "../../ui/mask";
 import s from "./audit.module.css";
 import { SalaryFile, salaryFile } from "../../tenant/say";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 
 /**
  * One month of evidence, all on one page so it prints as one PDF. It
@@ -22,7 +22,8 @@ function Section(p: { title: string; children: ReactNode }) {
   const id = useId();
   return (
     <Labelled label={p.title}>
-      <Card as="section" pad="md" labelledBy={id} className={s.card}>
+      <Card as="section" pad="md" labelledBy={id} className={s.card}
+        informational>
       <SectionHeader level={2} id={id} title={p.title} />
       <div className={s.cardBody}>{p.children}</div>
     </Card></Labelled>
@@ -59,21 +60,24 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
     <article className={s.pack} aria-label={pack.title}>
       <header className={s.packHead}>
         <h2 className={s.packTitle}>{pack.title}</h2>
-        <p className={s.banner} role="note">{pack.note}</p>
+        <Card as="div" variant="tinted" tone="info" pad="sm"
+          informational>
+          <p className={s.banner} role="note">{pack.note}</p>
+        </Card>
       </header>
       <Section title={t("swReports.pkRegister")}>
-        <dl className={s.figures}>
-          <div><dt>{t("swReports.shStatus")}</dt>
-            <dd>{pack.statusText}</dd></div>
-          <div><dt>{t("swReports.pkPeoplePaid")}</dt>
-            <dd>{r.display.headcount}</dd></div>
-          <div><dt>{t("swReports.pkGrossPay")}</dt>
-            <dd><Money value={r.gross} /></dd></div>
-          <div><dt>{t("swReports.pkDeductions")}</dt>
-            <dd><Money value={r.deductions} /></dd></div>
-          <div><dt>{t("swReports.pkNetPay")}</dt>
-            <dd><Money value={r.net} /></dd></div>
-        </dl>
+        <div className={s.figures}>
+          <StatTile flat label={t("swReports.shStatus")}
+            value={pack.statusText} />
+          <StatTile flat label={t("swReports.pkPeoplePaid")}
+            value={r.display.headcount} />
+          <StatTile flat label={t("swReports.pkGrossPay")}
+            value={<Money value={r.gross} />} />
+          <StatTile flat label={t("swReports.pkDeductions")}
+            value={<Money value={r.deductions} />} />
+          <StatTile flat label={t("swReports.pkNetPay")}
+            value={<Money value={r.net} />} />
+        </div>
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.pkRegisterAria",
             { title: pack.title })}>

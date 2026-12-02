@@ -1,14 +1,19 @@
 import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
 import { Money } from "../../ui/Money";
-import { Status } from "../../setup/access/ui";
 import { useAuditData } from "./load";
 import type { AuditData } from "./data";
 import { useLiveRemedies } from "./live";
 import { useMaskText } from "../../ui/mask";
 import { remediesPdf } from "../../pdf/checks";
+import { StatusChip, type KitTone } from "../../ui/kit";
 
 type Row = AuditData["remedies"][number];
+
+/** The tone of a remedy's pay status (the rules are unchanged). */
+const remedyTone = (r: Row): KitTone => r.paidIn === "Not paid until fixed"
+  ? "critical" : r.source !== "Salary file check" ? "attention"
+    : r.open ? "neutral" : "positive";
 
 /** X37: each payroll error, who found it, the fix and the run that pays. */
 export function RemediesList(p: { d: AuditData }) {
@@ -41,9 +46,7 @@ export function RemediesList(p: { d: AuditData }) {
             size="sm" tween={false} /> },
         { key: "s", label: t("swReports.rmColPaysIn"), end: true,
           render: (r) => (
-          <Status tone={r.paidIn === "Not paid until fixed" ? "danger"
-            : r.source !== "Salary file check" ? "warn" : r.open ? "none"
-              : "ok"}>{r.paidIn}</Status>) }]}
+          <StatusChip tone={remedyTone(r)}>{r.paidIn}</StatusChip>) }]}
       empty={t("swReports.rmEmpty")} />
   );
 }
