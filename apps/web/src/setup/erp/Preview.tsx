@@ -5,7 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
 import { DownloadData } from "../../ui/DownloadData";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import type { SetupErpSource } from "./source";
@@ -36,7 +36,7 @@ function Table(p: { label: string; head: string[]; ends?: number[];
 function Block(p: { title: string; hint?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Card as="section">
+    <Card as="section" labelledBy={id} className={s.block}>
       <SectionHeader id={id} title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
       <div className={s.body}>{p.children}</div>
@@ -103,9 +103,10 @@ export function PostingPreviewBlock(p: { src: SetupErpSource }) {
           filename={posting.fileName}
           source={() => [sheetOfCsv("Posting preview",
             hide ? p.src.csvMasked : p.src.csv)]} />
-        <span className={s.result}>{posting.balanced ? t("swSetup.erpBalanced")
-          : t("swSetup.erpUnbalanced")}
-        </span>
+        <StatusChip tone={posting.balanced ? "positive" : "critical"}>
+          {posting.balanced ? t("swSetup.erpBalanced")
+            : t("swSetup.erpUnbalanced")}
+        </StatusChip>
       </div>
     </Block>
   );
@@ -119,18 +120,22 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
   return (
     <Block title={t("swSetup.erpCardsTitle")}
       hint={t("swSetup.erpCardsHint")}>
-      {p.src.cards.map((c) => (
-        <article key={c.id} className={s.card} aria-label={c.title}
-          data-static="">
-          <strong>{m(c.title)}</strong>
-          {c.amount !== null && (
-            <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
-              size="md" tween={false} />)}
-          <small>{m(c.detail)}</small>
-          <div className={s.buttons}>{c.buttons.map((x) => (
-            <span key={x} className={s.fake}>{x}</span>))}</div>
-        </article>
-      ))}
+      <div className={s.cards}>
+        {p.src.cards.map((c) => (
+          <Card key={c.id} as="article" variant="flat" informational
+            ariaLabel={c.title} className={s.teamsCard}>
+            <div className={s.teamsBody}>
+              <strong>{m(c.title)}</strong>
+              {c.amount !== null && (
+                <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
+                  size="md" tween={false} />)}
+              <small>{m(c.detail)}</small>
+              <div className={s.buttons}>{c.buttons.map((x) => (
+                <span key={x} className={s.option}>{x}</span>))}</div>
+            </div>
+          </Card>
+        ))}
+      </div>
     </Block>
   );
 }
