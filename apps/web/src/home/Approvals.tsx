@@ -24,6 +24,7 @@ import { waitingRows } from "./waiting";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { SignOffSheet } from "../ux/flow/SignOffSheet";
+import { DeclineLeave } from "../timeoff/DeclineLeave";
 
 const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
@@ -162,10 +163,15 @@ function ApprovalRow(p: { a: Approval }) {
           <span className={s.waitingFor}>{t("home.notSent")}</span>
         ) : mine ? (
           <div className={s.buttons}>
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              disabled={blocked} onClick={decide("decline")}>
-              {t("home.decline")}
-            </button>
+            {a.kind === "leave" ? (
+              <DeclineLeave approvalId={a.id} name={who}
+                className={`${b.btn} ${b.secondary}`} />
+            ) : (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                disabled={blocked} onClick={decide("decline")}>
+                {t("home.decline")}
+              </button>
+            )}
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={blocked} title={why}
               onClick={() => setConfirming(true)}>

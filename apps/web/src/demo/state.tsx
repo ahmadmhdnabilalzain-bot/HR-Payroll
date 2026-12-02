@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { DemoData, DemoSource } from "./data/types";
 import { seatHolders } from "./seats";
+import { cleanReason, isDeclineReason } from "./decline-reason";
 import { readSignedIn, signInStaff, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
@@ -61,6 +62,8 @@ export interface DemoState {
   resolved: Record<string, Resolution>;
   /** Approval id to the decision recorded for it. */
   decided: Record<string, Verdict>;
+  /** Approval id to the reason a leave request was declined with. */
+  declineReasons: Record<string, string>;
   /** Issue id to open and focus (from the palette or primary action). */
   focusIssue: string | null;
   sourcesOpen: boolean;
@@ -83,6 +86,8 @@ export type BaseAction =
   | { type: "reopen"; id: string }
   | { type: "decide"; id: string; verdict: Verdict }
   | { type: "undecide"; id: string }
+  /** A leave decline: refused without a valid reason (decline-reason.ts). */
+  | { type: "decline-leave"; id: string; reason: string }
   | { type: "focus-issue"; id: string | null }
   | { type: "sources"; open: boolean }
   | { type: "task-done"; id: string }
@@ -101,7 +106,7 @@ export type Action = BaseAction | ActionMap[keyof ActionMap];
 const BASE_INITIAL = {
   role: "hr", signedIn: false, meId: null, seatGrants: [], readOnly: false,
   hideAmounts: false, ibans: {},
-  resolved: {}, decided: {},
+  resolved: {}, decided: {}, declineReasons: {},
   focusIssue: null, sourcesOpen: false, tasksDone: [], notesRead: [],
 };
 
@@ -161,9 +166,19 @@ export function reduce(s: DemoState, a: Action): DemoState {
       // A sign-off is not changed once the file exists (LEDGER 24bq).
       if (decisionLocked(s, a.id)) return s;
       return { ...s, decided: { ...s.decided, [a.id]: a.verdict } };
-    // No recall once the pay file is issued (LEDGER 24bf, 24bq).
+    // A leave decline is recorded only with its reason, and a request
+    // that is already decided is not declined again.
+    case "decline-leave":
+      if (!isDeclineReason(a.reason) || s.decided[a.id] !== undefined ||
+        decisionLocked(s, a.id)) return s;
+      return { ...s, decided: { ...s.decided, [a.id]: "decline" },
+        declineReasons: { ...s.declineReasons,
+          [a.id]: cleanReason(a.reason) } };
+    // No recall once the pay file is issued (LEDGER 24bf, 24bq). Taking
+    // a decision back takes its decline reason back too.
     case "undecide": return decisionLocked(s, a.id) ? s
-      : { ...s, decided: without(s.decided, a.id) };
+      : { ...s, decided: without(s.decided, a.id),
+        declineReasons: without(s.declineReasons, a.id) };
     case "focus-issue": return { ...s, focusIssue: a.id };
     case "sources": return { ...s, sourcesOpen: a.open };
     case "task-done": return s.tasksDone.includes(a.id) ? s

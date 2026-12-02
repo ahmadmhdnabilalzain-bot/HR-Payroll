@@ -20,6 +20,7 @@ import { useToast } from "../ui/Toast";
 import p from "../people/page.module.css";
 import { useItemLink } from "../ui/RowLink";
 import { kitTone } from "../time/more/kitTone";
+import { DeclineLeave } from "./DeclineLeave";
 import { lengthHalves } from "./draft";
 import { leaveHref } from "./leaveHref";
 import s from "./timeoff.module.css";
@@ -161,6 +162,11 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
         {q.mine && q.overlap !== "" && (
           <span className={s.reqReason} data-overlap="">{q.overlap}</span>
         )}
+        {r.declineReason !== null && (
+          <span className={s.reqReason} data-decline-reason="">
+            {t("timeoff.reasonShown", { reason: r.declineReason })}
+          </span>
+        )}
         {(r.reason.en !== "" || r.note !== "") && (
           <span className={s.reqReason}>
             {[r.reason[lang], r.note].filter((x) => x !== "").join(" · ")}
@@ -174,9 +180,10 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
         </StatusChip>
         {q.mine && (
           <div className={s.buttons}>
-            <button type="button"
-              className={`${b.btn} ${b.secondary} ${p.tall}`}
-              onClick={decide("decline")}>{t("timeoff.decline")}</button>
+            {r.approvalId !== null && (
+              <DeclineLeave approvalId={r.approvalId} name={name}
+                className={`${b.btn} ${b.secondary} ${p.tall}`} />
+            )}
             <button type="button" className={`${b.btn} ${b.primary} ${p.tall}`}
               onClick={decide("approve")}>{t("timeoff.approve")}</button>
           </div>

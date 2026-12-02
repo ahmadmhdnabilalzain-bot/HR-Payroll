@@ -45,6 +45,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       `${who} cleared the bank account for ${nameOf(a.employeeId)}.`);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
+    case "decline-leave": return declinedLeave(a, s, d, make, who);
     case "time-decide": return make(a.verdict === "accept"
       ? "time.overtime-accepted" : "time.overtime-declined", "time",
     { kind: "approval", id: a.id, label: "Overtime" },
@@ -491,6 +492,18 @@ function sessionItem(s: DemoState, id: string): {
   return grant === undefined ? null : { words: ["leavegrant",
     "signed off", "a one-off leave grant", "time"],
   employeeId: grant.employeeId, name: null, label: "Leave grant" };
+}
+
+/** A leave decline says that a reason was given, never what it said. */
+function declinedLeave(a: Extract<Action, { type: "decline-leave" }>,
+  s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
+  const item = approvalItems(d, s).find((x) => x.id === a.id);
+  const forId = item?.employeeId ?? item?.makerId;
+  const forName = forId === undefined ? ""
+    : ` for ${d.employee(forId).name.en}`;
+  return make("leave.declined", "time",
+    { kind: "approval", id: a.id, label: "Time off request" },
+    `${who} declined time off${forName}. A reason was given.`);
 }
 
 function decision(a: Extract<Action, { type: "decide" | "undecide" }>,

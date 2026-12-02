@@ -30,7 +30,8 @@ const last = (s: DemoState): string => s.auditAdded.at(-1)?.summary ?? "";
 const BASE: Record<BaseAction["type"], true> = { role: true,
   "sign-in": true, "sign-out": true, "toggle-amounts": true, iban: true,
   "unset-iban": true, resolve: true, reopen: true, decide: true,
-  undecide: true, "focus-issue": true, sources: true, "task-done": true,
+  undecide: true, "decline-leave": true,
+  "focus-issue": true, sources: true, "task-done": true,
   "task-undone": true, "notes-read": true, "notes-unread": true };
 
 const types = [...Object.keys(BASE), ...registry().slices().list

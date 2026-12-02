@@ -166,10 +166,12 @@ describe("time off", () => {
   });
 
   it("package-pending-requests-follow-the-decision", () => {
-    const s = reduce(as("manager"), { type: "decide", id: "ap-002",
-      verdict: "decline" });
+    // A leave decline needs its reason: the sheet sends it with one.
+    const s = reduce(as("manager"), { type: "decline-leave", id: "ap-002",
+      reason: "Team cover is needed that week." });
     const r = requestRows(d, s).find((x) => x.approvalId === "ap-002");
     expect(r?.state).toBe("declined");
+    expect(r?.declineReason).toBe("Team cover is needed that week.");
     expect(annualNow(d, s, "emp-018")?.pendingHalves).toBe(0);
   });
 

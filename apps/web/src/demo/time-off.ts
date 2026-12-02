@@ -77,6 +77,15 @@ export interface RequestRow {
   isNew: boolean;
   /** Decided during this demo: the date is the demo's today. */
   decidedOn: string | null;
+  /** Why it was declined (leave declined in this demo), else null. */
+  declineReason: string | null;
+}
+
+/** The decline reason of a request, when it is declined. */
+function reasonOf(s: DemoState, approvalId: string | null,
+  state: RequestState): string | null {
+  if (approvalId === null || state !== "declined") return null;
+  return s.declineReasons[approvalId] ?? null;
 }
 
 function fromDecision(s: DemoState, approvalId: string | null,
@@ -99,19 +108,22 @@ export function requestRows(d: DemoData, s: DemoState): RequestRow[] {
     approverId: r.checkerId, approvalId: r.approvalId,
     reason: reasons.find((x) => x.key === r.reasonKey)?.text
       ?? { en: "", ar: "" }, note: r.note, isNew: true,
-    decidedOn: s.decided[r.approvalId] === undefined ? null : asOf }));
+    decidedOn: s.decided[r.approvalId] === undefined ? null : asOf,
+    declineReason: reasonOf(s, r.approvalId, r.withdrawn ? "withdrawn"
+      : fromDecision(s, r.approvalId, "waiting")) }));
   const base = d.people.leaveRequests().map((r): RequestRow => {
     const fallback: RequestState = r.status === "approved" ? "booked"
       : r.status === "rejected" ? "declined" : "waiting";
     const decided = r.approvalId !== null &&
       s.decided[r.approvalId] !== undefined;
+    const state = fromDecision(s, r.approvalId, fallback);
     return { id: r.id, employeeId: r.employeeId,
       leaveTypeId: r.leaveTypeId, startDate: r.startDate,
-      endDate: r.endDate, halves: r.halves,
-      state: fromDecision(s, r.approvalId, fallback),
+      endDate: r.endDate, halves: r.halves, state,
       approverId: r.approverId, approvalId: r.approvalId,
       reason: r.reason, note: "", isNew: false,
-      decidedOn: decided ? asOf : null };
+      decidedOn: decided ? asOf : null,
+      declineReason: reasonOf(s, r.approvalId, state) };
   });
   return [...made, ...base.sort((a, b) =>
     b.startDate.localeCompare(a.startDate))];
