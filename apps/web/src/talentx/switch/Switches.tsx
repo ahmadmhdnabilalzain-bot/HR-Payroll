@@ -2,12 +2,29 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Button } from "../../ui/Button";
+import { Button, buttonClass } from "../../ui/Button";
+import {
+  Card, IconChip, SectionHeader, StatusChip,
+} from "../../ui/kit";
+import {
+  ChartPie, FileCheck2, GraduationCap, ListChecks, type LucideIcon,
+  Users, Wallet,
+} from "../../ui/kit/icons";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
-import { TALENT_IDS } from "./mirror";
+import { TALENT_IDS, type TalentId } from "./mirror";
 import { FEATURE, pick, W } from "./words";
 import s from "./switch.module.css";
+
+/** The icon beside each feature's title (decorative: the title names it). */
+const ICON: Record<TalentId, LucideIcon> = {
+  assess: ListChecks,
+  verify: FileCheck2,
+  succession: Users,
+  devplan: GraduationCap,
+  succext: ChartPie,
+  payprop: Wallet,
+};
 
 /**
  * `#/talent-extras`: the four optional talent features and their
@@ -32,31 +49,39 @@ export function Switches() {
           const on = state.talentOn[id];
           const f = FEATURE[id];
           return (
-            <li key={id} className={s.row} data-feature={id}>
-              <div className={s.text}>
-                <h2 className={s.h2}>{pick(f.title, lang)}</h2>
-                <p className={s.muted}>{pick(f.what, lang)}</p>
-                <p className={s.state}>{pick(on ? W.on : W.off, lang)}</p>
-              </div>
-              <div className={s.actions}>
-                {on && <a className={s.link} href={f.href}>
-                  {pick(W.open, lang)}</a>}
-                {may && <Button variant={on ? "secondary" : "primary"}
-                  onClick={() => flip(id, !on)}>
-                  {pick(on ? W.turnOff : W.turnOn, lang)}</Button>}
-              </div>
+            <li key={id} data-feature={id}>
+              <Card pad="md" container>
+                <div className={s.kitHead}>
+                  <IconChip icon={ICON[id]} tone="accent" />
+                  <div className={s.kitTitle}>
+                    <SectionHeader title={pick(f.title, lang)} />
+                    <p className={s.kitWhat}>{pick(f.what, lang)}</p>
+                  </div>
+                </div>
+                <div className={s.kitFoot}>
+                  <StatusChip tone={on ? "positive" : "neutral"}>
+                    {pick(on ? W.on : W.off, lang)}</StatusChip>
+                  <div className={s.kitActions}>
+                    {on && <a className={buttonClass("quiet")} href={f.href}>
+                      {pick(W.open, lang)}</a>}
+                    {may && <Button variant={on ? "secondary" : "primary"}
+                      onClick={() => flip(id, !on)}>
+                      {pick(on ? W.turnOff : W.turnOn, lang)}</Button>}
+                  </div>
+                </div>
+              </Card>
             </li>
           );
         })}
       </ul>
-      <section aria-labelledby="tx-log">
-        <h2 id="tx-log" className={s.h2}>{pick(W.log, lang)}</h2>
+      <Card as="section" labelledBy="tx-log" pad="md" container>
+        <SectionHeader id="tx-log" title={pick(W.log, lang)} />
         {state.talentLog.length === 0 ? (
           <Empty compact title={pick(W.none, lang)} />
         ) : (
-          <ul className={s.log}>
+          <ul className={s.kitLog}>
             {state.talentLog.map((e) => (
-              <li key={e.id} className={s.logRow}>
+              <li key={e.id} className={s.kitLogRow}>
                 <span>{formatDate(e.at, lang)}: {data.employee(e.by).name[
                   lang]}, {pick(FEATURE[e.feature].title, lang)} {pick(
                   e.on ? W.switchedOn : W.switchedOff, lang)}
@@ -72,7 +97,7 @@ export function Switches() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
     </div>
   );
 }
