@@ -404,6 +404,9 @@ export const swPay = {
   chkResult: "Result",
   chkFound: "What it found",
   chkEmpty: "Nothing stops pay. Choose All to see every check.",
+  gateLabelBank: "Bank details for everyone paid",
+  gateLabelVariance: "Changes over the usual limit",
+  gateLabelCorrections: "Open pay corrections",
   // ---- gate/Holds.tsx ----
   holdWhyAway: "Not at work and not in touch",
   holdWhyDocs: "Waiting for documents to be returned",

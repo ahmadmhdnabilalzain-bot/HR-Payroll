@@ -448,6 +448,9 @@ export const swPay: ArOf<typeof en> = {
   chkResult: "النتيجة",
   chkFound: "ما وجده",
   chkEmpty: "لا شيء يوقف الدفع. اختر الكل لعرض كل الفحوصات.",
+  gateLabelBank: "تفاصيل الحساب البنكي لكل من يُصرف له",
+  gateLabelVariance: "التغييرات التي تتجاوز الحد المعتاد",
+  gateLabelCorrections: "تصحيحات الرواتب المفتوحة",
   // ---- gate/Holds.tsx ----
   holdWhyAway: "غير موجود في العمل ولا يمكن التواصل معه",
   holdWhyDocs: "بانتظار إعادة المستندات",

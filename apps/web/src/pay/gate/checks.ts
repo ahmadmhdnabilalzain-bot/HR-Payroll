@@ -1,10 +1,13 @@
 import type { ContractCheck } from "../../demo/data/payroll-extras-types";
 import type { PersonRow } from "../../demo/data/run-types";
+import type { MessageKey } from "../../i18n/t";
 
 /** One line of the pre-pay gate: pass or stop, with what it found. */
 export interface GateCheck {
   id: string;
   label: string;
+  /** Word-file key for the label; the page translates it when set. */
+  labelKey?: MessageKey;
   pass: boolean;
   detail: string;
   /** Where to put it right: [section, ...rest] for hrefOf. */
@@ -50,11 +53,13 @@ export function gateChecks(g: GateInput): GateCheck[] {
   const mism = g.contracts.mismatches;
   return [
     { id: "iban", label: "Bank details for everyone paid",
+      labelKey: "swPay.gateLabelBank",
       pass: g.blocked.length === 0, to: ["pay-run", "fix"], flag: true,
       detail: g.blocked.length === 0 ? `All ${g.filePeople} IBANs pass ` +
         "their check." : `${g.list(g.blocked)}: IBAN missing or ` +
         "mistyped." },
     { id: "variance", label: "Changes over the usual limit",
+      labelKey: "swPay.gateLabelVariance",
       pass: unexplained.length === 0, to: ["pay-run", "review"],
       detail: big.length === 0 ? "No one's net pay moved more than " +
         `${g.limitText}.` : unexplained.length === 0
@@ -63,6 +68,7 @@ export function gateChecks(g: GateInput): GateCheck[] {
         : `${g.list(unexplained.map((p) => p.name))}: over ` +
           `${g.limitPct}% with no reason.` },
     { id: "corrections", label: "Open pay corrections",
+      labelKey: "swPay.gateLabelCorrections",
       pass: g.correctionsWaiting === 0, to: ["pay-run", "corrections"],
       detail: g.correctionsWaiting === 0 ? "None waiting. " +
         `${g.correctionsBooked} signed off earlier are paid in ${g.nextRun}.`

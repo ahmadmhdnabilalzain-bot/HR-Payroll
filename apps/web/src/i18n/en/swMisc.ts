@@ -130,6 +130,11 @@ export const swMisc = {
   clockKindOut: "Out",
   clockKindBreakStart: "Break starts",
   clockKindBreakEnd: "Break ends",
+  clockShiftToday: "Your shift today: {label}, {hours}.",
+  clockInAt: "In at {time}.",
+  clockWorkedSoFar: "Worked so far: {time}.",
+  clockLate: "Late: {count} min.",
+  clockEarlyOut: "Early out: {count} min.",
   // ---- clock/ClockLog ----
   clockModeOff: "Off",
   clockModePhoto: "Photo when attendance is logged",

@@ -90,14 +90,18 @@ export function ClockCard() {
         : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
       <p className={s.muted}>
         {sh === null || !sh.working ? t("swMisc.clockNoShift")
-          : `Your shift today: ${sh.label}, ${sh.hours}.`}
-        {v.inMinute !== null && ` In at ${hhmmOf(v.inMinute)}.`}
-        {v.phase !== "not-in" && ` Worked so far: ${hm(workedMinutes(
-          v.events.map((e) => ({ kind: e.kind, minute: e.minute })),
-          now))}.`}
-        {v.flags.lateMinutes > 0 && ` Late: ${v.flags.lateMinutes} min.`}
-        {v.flags.earlyMinutes > 0 &&
-          ` Early out: ${v.flags.earlyMinutes} min.`}
+          : t("swMisc.clockShiftToday", { label: sh.label,
+            hours: sh.hours })}
+        {v.inMinute !== null && ` ${t("swMisc.clockInAt", {
+          time: hhmmOf(v.inMinute) })}`}
+        {v.phase !== "not-in" && ` ${t("swMisc.clockWorkedSoFar", {
+          time: hm(workedMinutes(
+            v.events.map((e) => ({ kind: e.kind, minute: e.minute })),
+            now)) })}`}
+        {v.flags.lateMinutes > 0 && ` ${t("swMisc.clockLate", {
+          count: v.flags.lateMinutes })}`}
+        {v.flags.earlyMinutes > 0 && ` ${t("swMisc.clockEarlyOut", {
+          count: v.flags.earlyMinutes })}`}
       </p>
       <div className={s.row}>
         {c.kinds.map((k, i) => (
