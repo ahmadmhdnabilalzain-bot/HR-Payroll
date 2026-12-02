@@ -4,8 +4,9 @@
   justify-items: start;
   gap: var(--space-3);
   padding: var(--space-6) var(--space-5);
-  border-block-start: var(--rule-w, 2px) solid var(--color-text);
-  border-radius: var(--radius-panel);
+  /* The kit card's frame: a hairline all round, no dark rule. */
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
