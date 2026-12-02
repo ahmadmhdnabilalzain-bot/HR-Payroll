@@ -7,6 +7,16 @@
   max-inline-size: 900px;
 }
 
+/* On the phone the page's last control must scroll clear of the two
+ * docked bars (the tab bar and the clock bar) and the home indicator,
+ * as App.module.css describes for every page. */
+@media (max-width: 760px) {
+  .page {
+    padding-block-end: calc(var(--space-6) + var(--phone-nav-h) +
+      var(--phone-bar-h) + env(safe-area-inset-bottom));
+  }
+}
+
 .tap {
   min-inline-size: 44px;
   min-block-size: 44px;

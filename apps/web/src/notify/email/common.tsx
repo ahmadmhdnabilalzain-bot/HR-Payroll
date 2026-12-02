@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -49,13 +49,14 @@ export function StateWord(p: { state: keyof typeof TONE }) {
 }
 
 /** A titled block of the page: a kit card with its heading. The card
- * holds form controls, so it is a container, not a control itself. */
+ * holds form controls, so it is a container, not a control itself. It
+ * takes no accessible name of its own: the heading is its title, and a
+ * name copied from the heading would clash with a field or a table
+ * inside it of the same label (one name, two elements). */
 export function Block(p: { title: string; children: ReactNode }) {
-  const id = useId();
   return (
-    <Card as="section" labelledBy={id} pad="md" container
-      className={s.block}>
-      <SectionHeader id={id} level={2} title={p.title} />
+    <Card pad="md" container className={s.block}>
+      <SectionHeader level={2} title={p.title} />
       {p.children}
     </Card>
   );
