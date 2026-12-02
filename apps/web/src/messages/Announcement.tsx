@@ -2,6 +2,7 @@ import type { ChatMessage } from "../demo/data/messages-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
 import { Files, Refs } from "./Bubble";
@@ -29,8 +30,8 @@ export function Announcement(p: { msg: ChatMessage;
   const votes = poll?.reduce((n, o) => n + o.votes, 0) ?? 0;
   const poster = state.role === "hr" || state.role === "gm";
   return (
-    <article className={m.announce} data-pinned={x.pinned}
-      aria-label={t("swRecon.msgAnnouncementFrom",
+    <Card as="article" container className={m.announce}
+      ariaLabel={t("swRecon.msgAnnouncementFrom",
         { name: from.name.en })}>
       <header className={m.announceHead}>
         <span className={m.from}>{from.name.en}</span>
@@ -83,6 +84,6 @@ export function Announcement(p: { msg: ChatMessage;
           }}>{t("swRecon.msgAcknowledge")}</button>
         ))}
       </footer>
-    </article>
+    </Card>
   );
 }

@@ -1,13 +1,14 @@
 import type { GoalView } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
-import { Status } from "../../people/team/common";
-import s from "../../people/team/team.module.css";
+import m from "../../me/mine.module.css";
+import { Avatar, ProgressBar, StatusChip } from "../../ui/kit";
 import { FilterList } from "../../ui/templates";
 import { X } from "./words";
 
 const W = X.kpi;
-const TONE = { done: "ok", "on-track": "plain", "at-risk": "warn" } as const;
+const TONE = { done: "positive", "on-track": "neutral",
+  "at-risk": "attention" } as const;
 
 /**
  * E13, My KPIs: the viewer's own goals for the year, their
@@ -42,22 +43,24 @@ export function MyKpis() {
       segments={segs}
       columns={[
         { key: "g", label: W.goal, render: (g) => (
-          <span className={s.name}>
-            <span>{g.title}</span>
-            <span className={s.sub}>
-              {g.employeeName ?? g.departmentText}, {W.due} {
-                g.dueOn.display}</span>
-          </span>) },
-        { key: "p", label: W.progress, render: (g) => (
-          <span className={s.name}>
-            <span>{g.progressText}</span>
-            <span className={s.track} role="img"
-              aria-label={`${g.progressPct}%`}>
-              <i style={{ inlineSize: `${g.progressPct}%` }} />
+          <span className={m.person}>
+            {g.employeeId !== null && g.employeeName !== null && (
+              <Avatar id={g.employeeId} name={g.employeeName} size={32} />)}
+            <span className={m.goal}>
+              <span>{g.title}</span>
+              <span className={m.sub}>
+                {g.employeeName ?? g.departmentText}, {W.due} {
+                  g.dueOn.display}</span>
             </span>
           </span>) },
+        { key: "p", label: W.progress, render: (g) => (
+          <span className={m.goal}>
+            <span>{g.progressText}</span>
+            <ProgressBar label={`${g.progressPct}%`} max={100}
+              value={g.progressPct} size="sm" />
+          </span>) },
         { key: "s", label: W.status, render: (g) => (
-          <Status tone={TONE[g.status]}>{g.statusText}</Status>) },
+          <StatusChip tone={TONE[g.status]}>{g.statusText}</StatusChip>) },
       ]}
       empty={W.none} />
   );

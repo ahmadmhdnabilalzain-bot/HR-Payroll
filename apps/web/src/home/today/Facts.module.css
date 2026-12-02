@@ -1,14 +1,11 @@
-/* The facts as one card: four tiles (icon chip, label, figure with its
- * sparkline, context line) in cells, and the source line as its footer.
- * Same surface, radius and shadow as the hero card. */
+/* The facts as one card (a kit Card, which draws the surface and the
+ * hairline): four tiles (icon chip, label, figure with its sparkline,
+ * context line) in cells, and the source line as its footer. */
 .wrap {
   display: grid;
   min-inline-size: 0;
   overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius-card-lg);
-  box-shadow: var(--elev-1);
+  border-radius: inherit;
 }
 
 .foot {

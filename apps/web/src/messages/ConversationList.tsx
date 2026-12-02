@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { T } from "../i18n/t";
 import { Avatar } from "../ui/Avatar";
+import { SectionHeader } from "../ui/kit";
 import { Icon } from "../ui/Icon";
 import { useMaskText } from "../ui/mask";
 import { inboxTasks } from "../home/inbox/model";
@@ -45,7 +46,7 @@ export function ConversationList(p: { active: string | null }) {
           ))}
         </ul>
       )}
-      <p className={m.sub}>{t("swRecon.msgThreads")}</p>
+      <SectionHeader title={t("swRecon.msgThreads")} />
       <ul className={m.rows} aria-label={t("swRecon.msgThreads")}>
         <li>
           <a className={m.row} href={hrefOf("messages", "requests")}
@@ -105,7 +106,7 @@ function Row(p: { row: ConvRow; active: boolean; preview: string }) {
       data-unread={r.unread > 0}>
       {r.otherId !== null ? (
         <Avatar id={r.otherId} name={nameOf(data, r.otherId)}
-          size="sm" />
+          size={32} />
       ) : (
         <span className={m.glyph} aria-hidden="true">
           <Icon name={r.conv.kind === "announcements" ? "bell"

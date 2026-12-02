@@ -8,14 +8,14 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { parseAmountInput } from "../../i18n/amount-input";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { Status, type Tone } from "../../people/team/common";
-import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { useMaskText } from "../../ui/mask";
+import { Card, StatusChip, type KitTone } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
+import e from "./extra.module.css";
 import { fill, X } from "./words";
 import { customRoute, customRouteText } from "../../workflow/asks-hook";
 import { MileageClaimButton } from "../../mileage";
@@ -23,8 +23,8 @@ import { MileageClaimButton } from "../../mileage";
 const W = X.claim;
 
 type Now = "waiting" | "agreed" | "declined" | "closed";
-const TONE: Record<Now, Tone> = { waiting: "warn", agreed: "ok",
-  declined: "plain", closed: "plain" };
+const TONE: Record<Now, KitTone> = { waiting: "attention", agreed: "positive",
+  declined: "neutral", closed: "neutral" };
 
 interface Row {
   id: string;
@@ -94,11 +94,13 @@ export function MyExpenses() {
   return (
     <>
       {pending !== undefined && !open && (
-        <p className={s.note} role="status">
-          {t("swMisc.homeClaimReady")} <button type="button"
-            className={`${b.btn} ${b.secondary}`}
-            onClick={() => setOpen(true)}>
-            {t("swMisc.homeOpenClaim")}</button></p>)}
+        <Card container pad="md">
+          <p className={e.note} role="status">
+            {t("swMisc.homeClaimReady")} <button type="button"
+              className={`${b.btn} ${b.secondary}`}
+              onClick={() => setOpen(true)}>
+              {t("swMisc.homeOpenClaim")}</button></p>
+        </Card>)}
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => r.title}
         segments={[
@@ -111,19 +113,19 @@ export function MyExpenses() {
         actions={(
           <>
             <MileageClaimButton />
-            <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
+            <button type="button" className={`${b.btn} ${b.primary} ${e.tap}`}
               onClick={() => setOpen(true)}>{W.add}</button>
           </>)}
         columns={[
           { key: "c", label: W.title, render: (r) => (
-            <span className={s.name}>
+            <span className={e.name}>
               <span>{r.title}</span>
-              <span className={s.sub}>{dayText(r.date, "en")}</span>
+              <span className={e.sub}>{dayText(r.date, "en")}</span>
             </span>) },
           { key: "a", label: W.amount, end: true, render: (r) =>
             <Money value={r.amount} size="sm" /> },
           { key: "s", label: W.status, render: (r) => (
-            <Status tone={TONE[r.now]}>{r.word}</Status>) },
+            <StatusChip tone={TONE[r.now]} quiet>{r.word}</StatusChip>) },
         ]}
         empty={W.empty} />
       {/* The receipt reader is a secondary action, collapsed by default:

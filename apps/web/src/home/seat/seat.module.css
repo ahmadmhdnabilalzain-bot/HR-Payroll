@@ -10,32 +10,16 @@
   min-inline-size: 0;
 }
 
-.title {
-  margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
 .line {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
+/* The "what it opens" container card: a title, the job, the areas. */
 .opens {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.opensHead {
-  margin: 0;
-  font-size: var(--text-base);
-  font-weight: 600;
 }
 
 .meta {
@@ -44,16 +28,22 @@
   font-size: var(--text-sm);
 }
 
+/* Each area is a row of at least 44 px, with a hairline between. */
 .areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.areas li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
 .areas a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
   color: var(--color-text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -61,6 +51,6 @@
 
 .areas a:focus-visible,
 .line a:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: var(--focus-gap);
 }

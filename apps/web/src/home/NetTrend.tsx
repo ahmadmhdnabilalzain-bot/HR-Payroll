@@ -12,6 +12,8 @@ import type { PastRunView } from "../pay/types";
 import { Money } from "../ui/Money";
 import { Avatar } from "../ui/Avatar";
 import { useChartMotion } from "../ui/chartMotion";
+import { Card } from "../ui/kit/Card";
+import { SectionHeader } from "../ui/kit/SectionHeader";
 import s from "./NetTrend.module.css";
 import tl from "./TextLink.module.css";
 
@@ -83,16 +85,14 @@ export function NetTrend() {
   const solid = pts.slice(0, Math.max(paid, 1));
   const tail = pts.slice(Math.max(paid - 1, 0));
   return (
-    <section className={s.trend} aria-labelledby="trend-title">
-      <div className={s.head}>
-        <h2 id="trend-title" className={s.title}>
-          {t("home.trendTitle", { from: formatMonthName(first.id, lang),
-            to: formatMonthName(last.id, lang) })}
-        </h2>
-        <a className={`${s.note} ${tl.link}`}
+    <Card as="section" labelledBy="trend-title" pad="md" container
+      className={s.trend}>
+      <SectionHeader id="trend-title"
+        title={t("home.trendTitle", { from: formatMonthName(first.id, lang),
+          to: formatMonthName(last.id, lang) })}
+        action={<a className={`${s.note} ${tl.link}`}
           href={hrefOf("pay-run", "review")}>{t(payStage(state) === "paid"
-            ? "home.trendPaidNote" : "home.trendNote")}</a>
-      </div>
+            ? "home.trendPaidNote" : "home.trendNote")}</a>} />
       <figure className={s.figure} ref={fig}>
         <svg className={s.chart} viewBox={`0 0 ${W} ${H}`}
           aria-hidden="true" focusable="false">
@@ -172,7 +172,7 @@ export function NetTrend() {
           </li>
         )}
       </ul>
-    </section>
+    </Card>
   );
 }
 

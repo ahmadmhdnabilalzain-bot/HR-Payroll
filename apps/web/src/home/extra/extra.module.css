@@ -1,0 +1,89 @@
+/*
+ * Extra Home, Me and Time pages (Visual v2): the cells of the list
+ * template, the blocks around it and the probation rows. Tokens only;
+ * sides are logical (inline and block) so Arabic reads right to left.
+ */
+
+/* A person in a cell: the face, then the words beside it. */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.name {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+/* The second line of a cell (a title, a date, a range). */
+.sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A button that is a full 44 px target. */
+.tap {
+  min-block-size: 44px;
+}
+
+/* Buttons on one line that wraps on a phone. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A line of text in a block (a note, a status sentence). */
+.note {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+/* The gap between the list and a block under it. */
+.after {
+  margin-block-start: var(--space-5);
+}
+
+/* Probation rows: a 44 px row with a hairline between rows. */
+.probList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.probList > li {
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.probList > li:last-child {
+  border-block-end: 0;
+}
+
+.probRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+}
+
+.probMain {
+  display: grid;
+  flex: 1 1 220px;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.probMain small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

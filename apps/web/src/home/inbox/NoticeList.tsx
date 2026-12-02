@@ -13,7 +13,7 @@ export function NoticeList(p: { limit: number }) {
   const all = inboxNotices(data, state);
   const shown = all.slice(0, p.limit);
   return (
-    <Card as="section" labelledBy="notices-title" pad="md">
+    <Card as="section" labelledBy="notices-title" pad="md" container>
       <SectionHeader id="notices-title" title={t("inbox.notices")}
         action={all.length > shown.length ? (
           <a className={s.more} href={hrefOf("home", "notices")}>
