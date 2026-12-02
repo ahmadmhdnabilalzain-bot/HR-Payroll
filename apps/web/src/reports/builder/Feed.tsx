@@ -79,7 +79,9 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
               {p.sets.map((d) => (
                 <tr key={d.id}>
                   <th scope="row">{d.label[lang]}</th>
-                  <td><span className={s.ltr}>{d.id}</span></td>
+                  <td>
+                    <span className={`${s.ltr} ${s.noWrap}`}>{d.id}</span>
+                  </td>
                   <td>{d.columns.filter((c) => c.pay !== true)
                     .map((c) => c.label[lang]).join(", ")}</td>
                   <td>{d.columns.filter((c) => c.pay === true)

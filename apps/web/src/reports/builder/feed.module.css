@@ -63,6 +63,12 @@
   unicode-bidi: isolate;
 }
 
+/* A dataset id (leave-balances) stays on one line: it is not broken at
+ * its hyphen. The cell scrolls inside the table's box instead. */
+.noWrap {
+  white-space: nowrap;
+}
+
 .form {
   display: grid;
   gap: var(--space-3);

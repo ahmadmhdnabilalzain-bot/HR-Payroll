@@ -22,8 +22,9 @@ import { useWords } from "./words";
 /** Both settings' empty state: a plain line and no figure. */
 function Off(p: { title: string; line: string }) {
   const crumbs = useReportCrumbs();
+  // The same page padding as a report, so the head clears the tab strip.
   return (
-    <div>
+    <div className={g.page}>
       <PageHead title={p.title} crumbs={crumbs} />
       <Card pad="md" informational><p>{p.line}</p></Card>
     </div>
