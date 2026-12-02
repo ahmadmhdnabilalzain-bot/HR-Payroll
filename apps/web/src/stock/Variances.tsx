@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Money } from "../ui/Money";
+import { StatTile } from "../ui/kit";
 import { ReportPage, type Cell } from "../ui/templates";
 import { Method, Tabs } from "./Bits";
 import { countLines, countVarianceValue } from "./counts";
@@ -45,16 +46,14 @@ export function VariancesPage(p: { st: Stock; rest: string[] }) {
         <div className={s.metaBox}>
           <Tabs at="variances" say={say} />
           <Method say={say} />
-          <div className={s.bridge} role="group"
+          <div className={s.bridgeGrid} role="group"
             aria-label={say("rep.vrSummary")}>
-            <div><span>{say("rep.vrGained", { n: st.num(
-              sums.gainUnits) })}</span>
-            <Money value={fils(BigInt(sums.gainValue))} size="sm"
-              tween={false} /></div>
-            <div><span>{say("rep.vrLost", { n: st.num(
-              sums.lostUnits) })}</span>
-            <Money value={fils(BigInt(sums.lostValue))} size="sm"
-              tween={false} /></div>
+            <StatTile flat label={say("rep.vrGained", { n: st.num(
+              sums.gainUnits) })} value={<Money value={fils(
+              BigInt(sums.gainValue))} size="sm" tween={false} />} />
+            <StatTile flat label={say("rep.vrLost", { n: st.num(
+              sums.lostUnits) })} value={<Money value={fils(
+              BigInt(sums.lostValue))} size="sm" tween={false} />} />
           </div>
         </div>)}
       columns={[{ label: say("rep.vrCount") }, { label: say("rep.vrDay") },

@@ -9,7 +9,9 @@ import { compareExplain } from "./explain-req";
 import type { LineInput } from "./lines-req";
 import type { Fils, Rfq } from "./model";
 import type { Pur } from "./usePur";
+import { Card, SectionHeader } from "../ui/kit";
 import s from "../payables/payables.module.css";
+import pc from "./purchase.module.css";
 
 /**
  * The working parts of a request for quotes: who is asked, a quote as
@@ -24,18 +26,20 @@ export function SupplierPick(p: { pur: Pur; value: string[];
   onChange: (v: string[]) => void; locked?: readonly string[] }) {
   const { pur } = p;
   const { say } = pur;
-  if (pur.pay === null) return <p className={s.note}>{say("rfq.payOff")}</p>;
+  if (pur.pay === null) return <Card variant="tinted" tone="attention">
+    <p>{say("rfq.payOff")}</p></Card>;
   const all = pur.pay.suppliers;
   return (
+    <Card container>
     <fieldset className={s.form}>
-      <legend className={s.h2}>{say("rfq.suppliers")}</legend>
+      <legend className={pc.legend}>{say("rfq.suppliers")}</legend>
       {all.length === 0 && <p className={s.muted}>{say("rfq.noSuppliers")}
       </p>}
       {all.map((x) => {
         const on = p.value.includes(x.id);
         const locked = p.locked?.includes(x.id) === true;
         return (
-          <label key={x.id} className={s.pick}>
+          <label key={x.id} className={pc.pick}>
             <input type="checkbox" checked={on} disabled={locked}
               onChange={() => p.onChange(on ? p.value.filter((y) =>
                 y !== x.id) : [...p.value, x.id])} />
@@ -45,6 +49,7 @@ export function SupplierPick(p: { pur: Pur; value: string[];
       <p className={s.muted}><a href={hrefOf("payables", "suppliers", "new")}>
         {say("rfq.addSupplier")}</a></p>
     </fieldset>
+    </Card>
   );
 }
 
@@ -65,8 +70,9 @@ export function InviteForm(p: { pur: Pur; r: Rfq }) {
     toast.show(say("rfq.inviteSaved"));
   };
   return (
-    <details>
-      <summary className={s.h2}>{say("rfq.invite")}</summary>
+    <Card container>
+    <details className={pc.details}>
+      <summary className={pc.summary}>{say("rfq.invite")}</summary>
       <div className={s.form}>
         <p className={s.muted}>{say("rfq.inviteNote")}</p>
         <SupplierPick pur={pur} value={ids} onChange={setIds}
@@ -77,6 +83,7 @@ export function InviteForm(p: { pur: Pur; r: Rfq }) {
             onClick={save}>{say("rfq.inviteSave")}</button></div>
       </div>
     </details>
+    </Card>
   );
 }
 
@@ -122,9 +129,10 @@ export function QuoteForm(p: { pur: Pur; r: Rfq }) {
     setF(blank);
   };
   return (
+    <Card container>
     <form className={s.form} noValidate onSubmit={(e) => {
       e.preventDefault(); save(); }}>
-      <h2 className={s.h2}>{say("rfq.record")}</h2>
+      <SectionHeader title={say("rfq.record")} />
       <label className={s.field}>{say("rfq.qSupplier")}
         <select value={f.supplierId} onChange={(e) => pick(e.target.value)}>
           <option value="">{say("req.pick")}</option>
@@ -154,6 +162,7 @@ export function QuoteForm(p: { pur: Pur; r: Rfq }) {
         <button type="submit" className={`${b.btn} ${b.primary}`}>
           {say("rfq.qSave")}</button></div>
     </form>
+    </Card>
   );
 }
 
@@ -207,10 +216,12 @@ export function Comparison(p: { pur: Pur; r: Rfq; c: QuoteComparison }) {
           </tfoot>
         </table>
       </div>
-      <p className={s.note}>
-        {rec === null ? say("rfq.cNoRec") : <Explainable explanation={ex}>
-          {say("rfq.cRecommended", { name: name(rec) })}</Explainable>}
-      </p>
+      <Card variant="tinted" tone="info">
+        <p>
+          {rec === null ? say("rfq.cNoRec") : <Explainable explanation={ex}>
+            {say("rfq.cRecommended", { name: name(rec) })}</Explainable>}
+        </p>
+      </Card>
       <p className={s.muted}><ExplainLink explanation={ex}>
         {say("rfq.cWhy")}</ExplainLink></p>
     </>
@@ -243,8 +254,9 @@ export function AwardForm(p: { pur: Pur; r: Rfq; c: QuoteComparison }) {
       pur.act({ type: "pur-rfq-unaward", id: r.id, by: pur.me }));
   };
   return (
+    <Card container>
     <div className={s.form}>
-      <h2 className={s.h2}>{say("rfq.award")}</h2>
+      <SectionHeader title={say("rfq.award")} />
       <label className={s.field}>{say("rfq.aPick")}
         <select value={pick} onChange={(e) => setPick(e.target.value)}>
           <option value="">{say("req.pick")}</option>
@@ -259,5 +271,6 @@ export function AwardForm(p: { pur: Pur; r: Rfq; c: QuoteComparison }) {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={award}>{say("rfq.aSave")}</button></div>
     </div>
+    </Card>
   );
 }

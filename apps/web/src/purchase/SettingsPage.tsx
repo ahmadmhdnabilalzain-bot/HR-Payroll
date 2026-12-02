@@ -2,6 +2,7 @@ import { signOffRoute, type RouteRule } from "@payroll/engine";
 import { useState } from "react";
 import { newKey } from "../payables/util";
 import b from "../ui/button.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Page, plainAmt, Tabs, tryAmt } from "./Bits";
 import { DEFAULT_SETTINGS, type PurchaseRole } from "./model";
@@ -12,6 +13,7 @@ import type { Pur } from "./usePur";
 import type { WordKey } from "./words";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
+import pc from "./purchase.module.css";
 
 const ROLES: PurchaseRole[] = ["department-head", "finance-officer", "gm"];
 
@@ -46,7 +48,8 @@ export function SettingsPage(p: { pur: Pur }) {
   const { say } = pur;
   if (!pur.can.setUp) {
     return <Page title={say("na.title")}>
-      <p className={s.muted}>{say("set.na")}</p></Page>;
+      <Card variant="tinted" tone="attention">
+        <p>{say("set.na")}</p></Card></Page>;
   }
   return <Settings pur={pur} />;
 }
@@ -129,7 +132,8 @@ function Settings(p: { pur: Pur }) {
     <Page title={say("set.title")}>
       <Tabs at="settings" say={say} />
       <p className={s.muted}>{say("set.intro")}</p>
-      <h2 className={s.h2}>{say("set.tol")}</h2>
+      <Card as="section" labelledBy="set-tol" container>
+      <SectionHeader id="set-tol" title={say("set.tol")} />
       <p className={s.muted}>{say("set.tolIntro")}</p>
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         saveTol(); }}>
@@ -147,12 +151,15 @@ function Settings(p: { pur: Pur }) {
           <button type="submit" className={`${b.btn} ${b.primary}`}>
             {say("set.saveTol")}</button></div>
       </form>
-      <h2 className={s.h2}>{say("set.routes")}</h2>
+      </Card>
+      <Card as="section" labelledBy="set-routes" container>
+      <SectionHeader id="set-routes" title={say("set.routes")} />
       <p className={s.muted}>{say("set.routesIntro")}</p>
       <form className={s.form} onSubmit={(e) => { e.preventDefault();
         saveRoutes(); }}>
         {rules.map((r) => (
-          <fieldset key={r.key} className={s.lineBox}>
+          <Card key={r.key} variant="flat" container>
+          <fieldset className={pc.rule}>
             <legend><strong>{say("set.ruleFor",
               { c: centreName(r.centre) })}</strong></legend>
             {r.tiers.map((t, i) => (
@@ -193,7 +200,7 @@ function Settings(p: { pur: Pur }) {
                   setRules(rules.filter((z) => z.key !== r.key))}>
                 {say("set.removeRule")}</button>}
             </div>
-          </fieldset>))}
+          </fieldset></Card>))}
         {free.length > 0 && <label className={s.field}>{say("set.addRule")}
           <select value="" onChange={(e) => e.target.value !== "" &&
             setRules([...rules, { key: newKey(), centre: e.target.value,
@@ -213,7 +220,9 @@ function Settings(p: { pur: Pur }) {
             onClick={reset}>{say("set.reset")}</button>
         </div>
       </form>
-      <h2 className={s.h2}>{say("set.sample")}</h2>
+      </Card>
+      <Card as="section" labelledBy="set-sample" container>
+      <SectionHeader id="set-sample" title={say("set.sample")} />
       <div className={s.grid2}>
         <AmountInput label={say("set.sampleAmount")} value={sample.amount}
           onChange={(v) => setSample({ ...sample, amount: v })} />
@@ -225,7 +234,7 @@ function Settings(p: { pur: Pur }) {
               {`${c.id}: ${c.name}`}</option>)}
           </select></label>
       </div>
-      <div className={s.note} role="status">
+      <Card variant="tinted" tone="info"><div role="status">
         {amt === null ? say("set.sampleBad") : <>
           <p><Amt n={amt} />{" "}{say("set.sampleFor",
             { c: centreName(sample.centre) })}</p>
@@ -234,7 +243,8 @@ function Settings(p: { pur: Pur }) {
           <p>{steps === null || steps.length === 0 ? say("set.sampleNone")
             : say("set.sampleOut", { steps: steps.map((k) =>
               say(`po.role.${k}` as WordKey)).join(", ") })}</p></>}
-      </div>
+      </div></Card>
+      </Card>
     </Page>
   );
 }

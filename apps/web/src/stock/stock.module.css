@@ -64,12 +64,70 @@
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
-  color: var(--color-text);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
+.tabs a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .tabs a:hover:not([aria-current="page"]) {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
 .tabs a[aria-current="page"] {
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-line);
+  border-block-end: 2px solid var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+.methodText {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.blockText {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 600px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bridgeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+.rowBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  min-inline-size: 0;
+}
+@media (max-width: 600px) {
+  .rowBlock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.figGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-2);
 }
 .tiles {
   display: grid;
@@ -310,25 +368,6 @@
 }
 
 /* ---- Reorder rules and receipts (reo.*, rcv.*) ---- */
-.reoFigs {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: var(--space-2) var(--space-3);
-  margin: 0;
-  font-size: var(--text-sm);
-}
-.reoFigs div {
-  display: grid;
-  gap: var(--space-1);
-}
-.reoFigs dt {
-  color: var(--color-text-muted);
-}
-.reoFigs dd {
-  margin: 0;
-  font-weight: 600;
-}
 .reoReq {
   display: flex;
   flex-wrap: wrap;
