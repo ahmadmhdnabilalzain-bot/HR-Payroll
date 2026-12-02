@@ -3,7 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
-import { StatTile } from "../../ui/kit";
+import { StatTile, StatusChip, type KitTone } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { moduleOn } from "./flags";
 import type { ModuleId } from "./types";
@@ -53,20 +53,32 @@ export function Closed(p: { off: boolean }) {
   );
 }
 
-export function Strip(p: { items: [string, ReactNode][] }) {
+/**
+ * A row of headline figures. `flat` for figures that only inform (no
+ * control inside); leave it off when a figure holds a control (an
+ * explanation link), so the tile is not marked as information only.
+ */
+export function Strip(p: { items: [string, ReactNode][];
+  flat?: boolean | undefined }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
         <li key={label}>
-          <StatTile label={label} value={value} />
+          {p.flat === true ? <StatTile flat label={label} value={value} />
+            : <StatTile label={label} value={value} />}
         </li>))}
     </ul>
   );
 }
 
+const SOURCE_TONE: Record<SourceStatus, KitTone> = {
+  official: "info", secondary: "info", convention: "neutral",
+  unsourced: "attention" };
+
 export function StatusMark(p: { status: SourceStatus }) {
   return (
-    <span className={s.mark}>{STATUS_WORD[p.status]}</span>
+    <StatusChip tone={SOURCE_TONE[p.status]} quiet>
+      {STATUS_WORD[p.status]}</StatusChip>
   );
 }
 
@@ -75,11 +87,14 @@ const STATE_WORD: Record<CheckState, MessageKey> = {
   required: "swIntelGov.wfStRequired", info: "swIntelGov.wfStNote",
   blocked: "swIntelGov.wfStBlocked" };
 
+const STATE_TONE: Record<CheckState, KitTone> = {
+  entered: "positive", missing: "attention", required: "info",
+  info: "neutral", blocked: "critical" };
+
 export function StateMark(p: { state: CheckState }) {
   const { t } = useLocale();
-  const strong = p.state === "missing" || p.state === "blocked";
   return (
-    <span className={`${s.mark} ${strong ? s.markStrong : ""}`}>
-      {t(STATE_WORD[p.state])}</span>
+    <StatusChip tone={STATE_TONE[p.state]} quiet>
+      {t(STATE_WORD[p.state])}</StatusChip>
   );
 }

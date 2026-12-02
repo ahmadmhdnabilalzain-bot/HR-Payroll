@@ -37,9 +37,10 @@
 }
 
 .tab[aria-current="page"] {
-  background: var(--color-accent);
+  background: var(--color-accent-soft);
   border-color: var(--color-accent);
-  color: var(--color-on-accent);
+  color: var(--color-accent-text);
+  font-weight: 600;
 }
 
 .section {
@@ -242,21 +243,19 @@
   gap: var(--space-3);
 }
 
-.unit {
+/* The body of a unit card (a kit Card holds it): the drop area. */
+.unitBody {
   min-inline-size: 0;
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   min-block-size: 120px;
 }
 
-.unit[data-over="true"] {
-  border-color: var(--color-text);
-  background: var(--color-surface-2);
+.unitBody[data-over="true"] {
+  outline: var(--focus-w) dashed var(--color-accent);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-control);
 }
 
 .unitHead {
@@ -276,6 +275,9 @@
   border-radius: var(--radius-control);
   background: var(--color-bg);
   font-size: var(--text-sm);
+}
+
+.person[draggable="true"] {
   cursor: grab;
 }
 
@@ -319,4 +321,54 @@
 
 .after {
   margin-inline-start: var(--space-2);
+}
+
+/* Kit cards hold these: a stack of blocks, a line of information,
+   the method list and hairline rows (44 px, one per line). */
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.infoText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.methodList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+}
+
+.line:last-child {
+  border-block-end: 0;
+}
+
+@media (max-width: 720px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

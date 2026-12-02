@@ -11,7 +11,7 @@ import { Nav } from "./Nav";
 import { Closed, href } from "./parts";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
-import { Card, SectionHeader } from "../../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../../ui/kit";
 
 /** `#/intel/merge[/<draft>]`: HR's private structure drafts. */
 export function OrgMerge(p: { draftId?: string | undefined }) {
@@ -37,7 +37,9 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
               t("swIntelGov.omDeleted")); location.hash = href("merge"); }}>
             {t("swIntelGov.omDelete")}</button>} />
         <Nav current="merge" />
-        <p className={s.note}>{t("swIntelGov.omPrivate")}</p>
+        <Card variant="flat" informational pad="sm">
+          <p className={s.infoText}>{t("swIntelGov.omPrivate")}</p>
+        </Card>
         <DraftBoard draft={draft} mode="edit" />
       </section>
     );
@@ -54,12 +56,14 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
       <PageHead id="om-h" title={t("swIntelGov.navSandbox")}
         lede={t("swIntelGov.omLede")} />
       <Nav current="merge" />
-      <p className={s.note}>{t("swIntelGov.omPrivate")}</p>
-      <Card as="section" labelledBy="om-start">
+      <Card variant="flat" informational pad="sm">
+        <p className={s.infoText}>{t("swIntelGov.omPrivate")}</p>
+      </Card>
+      <Card as="section" labelledBy="om-start" pad="md" container>
+        <SectionHeader level={2} id="om-start"
+          title={t("swIntelGov.omStart")} />
         <form className={s.form} aria-label={t("swIntelGov.omStart")}
           onSubmit={(e) => { e.preventDefault(); start(); }}>
-          <SectionHeader level={2} id="om-start"
-            title={t("swIntelGov.omStart")} />
           <label className={s.field}><span>{t("swIntelGov.omName")}</span>
             <input className={s.input} value={name}
               onChange={(e) => setName(e.target.value)}
@@ -71,18 +75,19 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
           </div>
         </form>
       </Card>
-      <Card as="section" labelledBy="om-yours">
+      <Card as="section" labelledBy="om-yours" pad="md" container>
         <SectionHeader level={2} id="om-yours"
           title={t("swIntelGov.omYours")} />
         {intel.drafts.length === 0 ? (
           <p className={s.muted}>{t("swIntelGov.lawNoDrafts")}</p>) : (
-          <ul className={s.list}>
+          <ul className={s.lines}>
             {intel.drafts.map((d) => (
-              <li key={d.id} className={s.item}>
+              <li key={d.id} className={s.line}>
                 <a href={href("merge", d.id)}>{d.name}</a>
-                <span className={s.mark}>{d.shared
-                  ? t("swIntelGov.omSharedRo") : t("swIntelGov.omPrivateTag")}
-                </span>
+                <StatusChip tone={d.shared ? "info" : "neutral"}>
+                  {d.shared
+                    ? t("swIntelGov.omSharedRo") : t("swIntelGov.omPrivateTag")}
+                </StatusChip>
               </li>))}
           </ul>)}
       </Card>
@@ -116,17 +121,20 @@ export function SharedDrafts(p: { draftId?: string | undefined }) {
           : { label: t("swIntelGov.navShared"),
             href: href("merge-shared") }} />
       <Nav current="merge-shared" />
-      <p className={s.note}>{t("swIntelGov.omDraftNote")}</p>
+      <Card variant="flat" informational pad="sm">
+        <p className={s.infoText}>{t("swIntelGov.omDraftNote")}</p>
+      </Card>
       {draft !== undefined ? (
         <DraftBoard draft={draft} mode={totals ? "totals" : "read"} />
       ) : shared.length === 0 ? (
         <p className={s.muted}>{t("swIntelGov.omNothing")}</p>) : (
-        <Card pad="none">
-          <ul className={s.list}>
+        <Card pad="sm" container>
+          <ul className={s.lines}>
             {shared.map((d) => (
-              <li key={d.id} className={s.item}>
+              <li key={d.id} className={s.line}>
                 <a href={hrefOf("intel", "merge-shared", d.id)}>{d.name}</a>
-                <span className={s.mark}>{t("swIntelGov.omReadOnly")}</span>
+                <StatusChip tone="neutral">{t("swIntelGov.omReadOnly")}
+                </StatusChip>
               </li>))}
           </ul>
         </Card>)}

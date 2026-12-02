@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { amountsHidden, MONEY_MASK } from "../../ui/mask";
 import { PageHead } from "../../ui/templates";
 import { isHr } from "./access";
@@ -70,12 +71,15 @@ export function Settings() {
         lede={t("swIntelGov.wsLede")}
         back={{ label: t("swIntelGov.wsSetup"), href: "#/setup" }} />
       <Nav current="settings" />
-      <p className={s.note}>{t("swIntelGov.wsNote")}</p>
-      <div className={s.section}>
-        <h2 className={s.h2}>{t("swIntelGov.setModules")}</h2>
-        <ul className={s.list}>
+      <Card variant="flat" informational pad="sm">
+        <p className={s.infoText}>{t("swIntelGov.wsNote")}</p>
+      </Card>
+      <Card as="section" labelledBy="st-mods" pad="md" container>
+        <SectionHeader level={2} id="st-mods"
+          title={t("swIntelGov.setModules")} />
+        <ul className={s.lines}>
           {WORKFORCE_MODULES.map((m) => (
-            <li key={m.id} className={s.item}>
+            <li key={m.id} className={s.line}>
               <span><strong>{m.title}</strong>
                 <span className={s.muted}> {t("swIntelGov.wsDefault", {
                   state: m.defaults.real ? t("swIntelGov.wsOn")
@@ -93,11 +97,13 @@ export function Settings() {
                   : t("swIntelGov.setSelOff")}</label>
             </li>))}
         </ul>
-      </div>
-      <form className={`${s.card} ${s.form}`}
+      </Card>
+      <Card as="section" labelledBy="st-em" pad="md" container>
+        <SectionHeader level={2} id="st-em"
+          title={t("swIntelGov.wsEmHead")} />
+      <form className={s.form}
         aria-label={t("swIntelGov.navSettings")}
         onSubmit={(e) => { e.preventDefault(); if (!blocked) save(); }}>
-        <h2 className={s.cardTitle}>{t("swIntelGov.wsEmHead")}</h2>
         <div className={s.row}>
           {PROFILES.map(([pr, label]) => (
             <button key={pr} type="button" className={`${b.btn} ${
@@ -148,15 +154,18 @@ export function Settings() {
               regulatedRolesOn: e.target.checked })} />
           {t("swIntelGov.wsRegulated")}</label>
         {blocked && (
-          <p className={s.warn} role="alert">{bad
-            ? t("swIntelGov.wsErrShare")
-            : badFee ? t("swIntelGov.wsErrFee")
-              : t("swIntelGov.wsErrSource")}</p>)}
+          <Card variant="tinted" tone="attention" pad="sm">
+            <p role="alert" className={s.infoText}>{bad
+              ? t("swIntelGov.wsErrShare")
+              : badFee ? t("swIntelGov.wsErrFee")
+                : t("swIntelGov.wsErrSource")}</p>
+          </Card>)}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
             disabled={blocked}>{t("swIntelGov.wsSave")}</button>
         </div>
       </form>
+      </Card>
     </section>
   );
 }
