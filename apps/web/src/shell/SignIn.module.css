@@ -1,130 +1,125 @@
-/* The sign-in screen: ink on paper, greys, one column on a phone. */
+/*
+ * The sign-in screen (Visual v2). Markup and every check live in
+ * SignIn.tsx; this file only sets the look: the kit's tinted canvas,
+ * one kit card per person (Card in the markup), type sizes from the
+ * scale, one column on a phone. Tokens only.
+ */
 .page {
-  min-height: 100dvh;
+  min-block-size: 100dvh;
   background: var(--color-bg);
   color: var(--color-text);
-  padding: var(--space-7) 16px var(--space-8);
+  padding: var(--space-7) var(--space-5) var(--space-8);
 }
 
 .inner {
-  max-width: 760px;
-  margin: 0 auto;
+  max-inline-size: 760px;
+  margin-inline: auto;
 }
 
 .brand {
   color: var(--color-text);
-  margin-bottom: var(--space-6);
+  margin-block-end: var(--space-6);
 }
 
 .title {
-  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-3xl);
   line-height: var(--text-title-lh);
   font-weight: 600;
-  margin: 0 0 var(--space-2);
+  letter-spacing: -0.02em;
 }
 
 .lede {
-  color: var(--color-text-muted);
+  max-inline-size: 60ch;
   margin: 0 0 var(--space-3);
-  max-width: 60ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
 }
 
+/* A notice: the information tint, never a dark outline. */
 .note {
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  background: var(--color-surface-secondary);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-control);
-  padding: var(--space-2) var(--space-3);
   margin: 0 0 var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-info-line);
+  border-radius: var(--radius-card);
+  background: var(--color-info-tint);
+  color: var(--color-text);
+  font-size: var(--text-sm);
 }
 
 .note svg {
   flex: none;
-  margin-top: 2px;
+  margin-block-start: 2px;
+  color: var(--color-info);
 }
 
+/* The kit SectionHeader's title sits in the scale; this sets the gap. */
 .head {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text-muted);
-  margin: var(--space-5) 0 var(--space-2);
+  margin: var(--space-5) 0 var(--space-3);
 }
 
 .list {
-  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-2);
+  list-style: none;
 }
 
-/* Cards rise in, one after another (--i), on the motion tokens. */
-.item {
-  animation: sign-in-rise var(--dur-slow, 320ms)
-    var(--ease-out, cubic-bezier(0.2, 0, 0, 1))
-    calc(var(--i, 0) * 40ms) both;
-}
-
-@keyframes sign-in-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
+/* The whole card is the button: it fills the kit card and takes its
+ * radius, so the focus ring follows the card's edge. */
 .card {
   inline-size: 100%;
-  min-height: 44px;
+  min-block-size: 44px;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  text-align: start;
-  font: inherit;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
   color: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  padding: var(--space-3);
+  font: inherit;
+  text-align: start;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-w, 2px));
 }
 
 .card:active {
-  transform: scale(0.99);
+  background: var(--color-surface-2);
 }
 
 @media (hover: hover) {
   .card:hover {
-    border-color: var(--color-divider-strong);
+    background: var(--color-surface-2);
   }
 }
 
 .text {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .name {
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 .job {
-  font-size: var(--text-sm);
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .tags {
@@ -132,14 +127,15 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-  margin-top: 2px;
+  margin-block-start: 2px;
   font-size: var(--text-xs);
 }
 
+/* The grade: a quiet kit pill, no outline. */
 .chip {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
   padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
@@ -148,18 +144,19 @@
   color: var(--color-text-muted);
 }
 
+.card > svg {
+  flex: none;
+  color: var(--color-text-faint);
+}
+
 @media (max-width: 760px) {
   .list {
     grid-template-columns: 1fr;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .item {
-    animation: none;
-  }
-
-  .card {
-    transition: none;
+@media (max-width: 560px) {
+  .page {
+    padding-inline: var(--space-4);
   }
 }

@@ -11,6 +11,7 @@ import { ssoSignInShown } from "../sso/gate";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
+import { Card, SectionHeader } from "../ui/kit";
 import { ROLE_KEY, ROLES } from "./RoleMenu";
 import { SmsCodeStep } from "./SmsCodeStep";
 import { useSignInGate } from "./sign-in-gate";
@@ -70,7 +71,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const face = (f: { id: string; name: string; nameEn: string;
     job: string; grade: string | null; role: string }, who: SignedIn,
   i: number) => (
-    <li key={f.id} className={s.item} style={{ "--i": i } as object}>
+    <Card key={f.id} as="li" pad="none" rise={i}>
       <button type="button" className={s.card} onClick={pick(who)}>
         <Avatar id={f.id} name={f.nameEn} size="md" />
         <span className={s.text}>
@@ -88,7 +89,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
         </span>
         <Icon name="chevronEnd" size={18} />
       </button>
-    </li>
+    </Card>
   );
   const staff = otherStaff(data).filter((id) => !(id in seatHolders(data)));
   const leaving = leaversToSignIn(data);
@@ -120,7 +121,8 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
         <UaePassSignIn data={data} locked={gate.rules.lock}
           enter={(who) => enter("uae-pass", who)} />
         {shown && (<>
-          <h2 className={s.head}>{t("sso.signInHead")}</h2>
+          <SectionHeader level={2} className={s.head}
+            title={t("sso.signInHead")} />
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "sso-start",
               origin: "sign-in", nonce: newSsoNonce() })}>
@@ -128,19 +130,22 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           <DemoIdp origin="sign-in"
             onAccept={(who) => { enter("sso", who); }} />
         </>)}
-        <h2 className={s.head}>{t("shell.signInMain")}</h2>
+        <SectionHeader level={2} className={s.head}
+          title={t("shell.signInMain")} />
         <ul className={s.list}>
           {ROLES.map((r, i) => card(personaOf(data, r), r,
             { role: r, meId: null }, i))}
         </ul>
-        <h2 className={s.head}>{t("shell.signInOthers")}</h2>
+        <SectionHeader level={2} className={s.head}
+          title={t("shell.signInOthers")} />
         <ul className={s.list}>
           {staff.map((id, i) => card(id, "employee",
             { role: "employee", meId: id }, ROLES.length + i))}
         </ul>
         {leaving.length > 0 && (
           <>
-            <h2 className={s.head}>{t("shell.signInLeaving")}</h2>
+            <SectionHeader level={2} className={s.head}
+              title={t("shell.signInLeaving")} />
             <p className={s.lede}>{t("shell.signInLeavingLede")}</p>
             <ul className={s.list}>
               {leaving.map((id, i) => card(id, "employee",
@@ -148,14 +153,16 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
                   + i))}
             </ul>
           </>)}
-        <h2 className={s.head}>{t("shell.signInSeats")}</h2>
+        <SectionHeader level={2} className={s.head}
+          title={t("shell.signInSeats")} />
         <p className={s.lede}>{t("shell.signInSeatsLede")}</p>
         <ul className={s.list}>
           {seats.map(([id, grants], i) => card(id, seatRole(grants),
             { role: seatRole(grants), meId: id, grants },
             ROLES.length + staff.length + i, seatWords(grants, lang)))}
         </ul>
-        <h2 className={s.head}>{t("shell.signInBoard")}</h2>
+        <SectionHeader level={2} className={s.head}
+          title={t("shell.signInBoard")} />
         <ul className={s.list}>
           {!locked(CHAIRMAN.word) && face({ id: CHAIRMAN.word,
             name: CHAIRMAN.name[lang], nameEn: CHAIRMAN.name.en,
