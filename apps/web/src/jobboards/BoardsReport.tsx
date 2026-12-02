@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { Button } from "../ui/Button";
+import { Card } from "../ui/kit";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
 import { reportRows } from "./log";
@@ -30,39 +31,42 @@ export function BoardsReport() {
     <section className={c.page} aria-labelledby="jb-r">
       <PageHead id="jb-r" title={pick(W.reportTitle, lang)} back={back}
         lede={pick(W.reportLede, lang)} />
-      <div className={c.scroll} role="region" tabIndex={0}
-        aria-label={pick(W.reportTable, lang)}>
-        <table className={c.table}>
-          <caption className="visually-hidden">
-            {pick(W.reportTitle, lang)}</caption>
-          <thead><tr>
-            <th scope="col">{pick(W.colBoard, lang)}</th>
-            <th scope="col">{pick(W.colPostings, lang)}</th>
-            <th scope="col">{pick(W.colApps, lang)}</th>
-            <th scope="col">{pick(W.colPipeline, lang)}</th>
-            <th scope="col">{pick(W.colCost, lang)}</th>
-            <th scope="col">{pick(W.colPerApp, lang)}</th>
-          </tr></thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.connectorId}>
-                <th scope="row">{row.name[lang]}
-                  <div className={c.quiet}>{pick(W.demo, lang)}</div></th>
-                <td>{row.postings} {whyBtn(W.colPostings, W.whyPostings)}</td>
-                <td>{row.applications} {whyBtn(W.colApps, W.whyApps)}</td>
-                <td>{row.onPipeline} {whyBtn(W.colPipeline,
-                  W.whyPipeline)}</td>
-                <td>{row.costed === 0 ? pick(W.notEntered, lang)
-                  : <Money value={row.cost} size="sm" />}{" "}
-                {whyBtn(W.colCost, W.whyCost)}</td>
-                <td>{row.perApplication === null ? pick(W.none, lang)
-                  : <Money value={row.perApplication} size="sm" />}{" "}
-                {whyBtn(W.colPerApp, W.whyPerApp)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Card container pad="none" className={c.full}>
+        <div className={c.scroll} role="region" tabIndex={0}
+          aria-label={pick(W.reportTable, lang)}>
+          <table className={c.table}>
+            <caption className="visually-hidden">
+              {pick(W.reportTitle, lang)}</caption>
+            <thead><tr>
+              <th scope="col">{pick(W.colBoard, lang)}</th>
+              <th scope="col">{pick(W.colPostings, lang)}</th>
+              <th scope="col">{pick(W.colApps, lang)}</th>
+              <th scope="col">{pick(W.colPipeline, lang)}</th>
+              <th scope="col">{pick(W.colCost, lang)}</th>
+              <th scope="col">{pick(W.colPerApp, lang)}</th>
+            </tr></thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.connectorId}>
+                  <th scope="row">{row.name[lang]}
+                    <div className={c.quiet}>{pick(W.demo, lang)}</div></th>
+                  <td>{row.postings} {whyBtn(W.colPostings,
+                    W.whyPostings)}</td>
+                  <td>{row.applications} {whyBtn(W.colApps, W.whyApps)}</td>
+                  <td>{row.onPipeline} {whyBtn(W.colPipeline,
+                    W.whyPipeline)}</td>
+                  <td>{row.costed === 0 ? pick(W.notEntered, lang)
+                    : <Money value={row.cost} size="sm" />}{" "}
+                  {whyBtn(W.colCost, W.whyCost)}</td>
+                  <td>{row.perApplication === null ? pick(W.none, lang)
+                    : <Money value={row.perApplication} size="sm" />}{" "}
+                  {whyBtn(W.colPerApp, W.whyPerApp)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
       <WhyDrawer open={why} onClose={() => setWhy(null)} />
     </section>
   );
