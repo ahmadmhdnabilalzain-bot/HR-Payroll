@@ -1,63 +1,31 @@
-/* The UAE Pass demo switch: one row, a 44px tap target. */
+/* The UAE Pass demo switch status: a kit card holds the notes. Tokens
+   only; the gutter drops to 16 px on a phone. */
 .page {
-  padding: var(--space-4) 16px var(--space-8);
-  max-width: 760px;
+  padding-block: var(--space-5) var(--space-8);
+  padding-inline: var(--space-5);
+  max-inline-size: 760px;
   margin: 0 auto;
 }
 
-.card {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-control);
-  padding: var(--space-3);
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.stack {
   display: grid;
   gap: var(--space-3);
 }
 
-.note {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.switch {
-  min-height: 44px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  font: inherit;
-  font-size: var(--text-md);
-  color: var(--color-text);
-  background: var(--color-bg);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-}
-
-.switch:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .switch:hover {
-    background: var(--color-surface-secondary);
+@media (max-width: 600px) {
+  .page {
+    padding-inline: var(--space-4);
   }
-}
-
-.switchLabel {
-  text-align: start;
-}
-
-.value {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.status {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin: 0;
 }
