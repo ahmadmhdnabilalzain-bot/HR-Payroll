@@ -53,6 +53,7 @@ test("comp-off: earned, lapsed, asked, signed off, taken from the balance",
 
     // Ask for a day off; a day past the balance is refused.
     await page.getByLabel("Day off", { exact: true }).fill("2026-11-02");
+    await page.getByLabel("Length").selectOption("2");
     await page.getByLabel("Reason").fill("Family");
     await page.getByRole("button", { name: "Send for sign-off" }).click();
     await expect(page.getByText("Waiting for sign-off").first())

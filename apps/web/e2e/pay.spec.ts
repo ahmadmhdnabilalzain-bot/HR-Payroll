@@ -7,6 +7,12 @@ test("loan-request-is-decided-by-the-gm", async ({ page }) => {
   await page.getByRole("button", { name: "New loan" })
     .click();
   const sheet = page.getByRole("dialog");
+  // Nothing is pre-chosen: the person, kind, months and first month are
+  // picked first (the same values the form used to start on).
+  await sheet.getByLabel("Person").selectOption({ index: 1 });
+  await sheet.getByLabel("Kind").selectOption("loan");
+  await sheet.getByLabel(/Months to repay/).fill("3");
+  await sheet.getByLabel(/First deduction/).selectOption({ index: 1 });
   await sheet.getByLabel("Amount (AED)").fill("abc");
   await sheet.getByRole("button", { name: "Send for a decision" }).click();
   await expect(sheet.getByRole("alert")).toContainText("Enter the amount");

@@ -71,6 +71,16 @@ export const fixPick: ArOf<typeof en> = {
   // ---- compoff/Forms (comp-off day request) ----
   compDate: "اختر اليوم",
   compLength: "اختر المدة",
+  // ---- home/extra/Cover (manager cover request) ----
+  coverPick: "اختر من يغطي",
+  coverConfirmLabel: "تأكيد التغطية",
+  coverConfirm: "ضع علامة لتأكيد التغطية",
+  // ---- it/ItAskForm (IT requests) ----
+  itModel: "اختر الطراز",
+  itReason: "اختر سبب الحاجة",
+  itTarget: "اختر النظام أو المجلد",
+  itRights: "اختر الصلاحيات المطلوبة",
+  itTopic: "اختر موضوع الطلب",
 };
 
 declare module "../types" {

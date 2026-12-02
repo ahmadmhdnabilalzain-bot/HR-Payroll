@@ -8,7 +8,8 @@ import { Sheet } from "./Sheet";
 import s from "./templates.module.css";
 import { trackWork } from "../work";
 
-export type FieldKind = "text" | "number" | "date" | "select" | "textarea";
+export type FieldKind = "text" | "number" | "date" | "select" | "textarea" |
+  "check";
 
 export interface FormField {
   key: string;
@@ -103,7 +104,12 @@ export function ApprovalForm(p: {
           <Fragment key={f.key}>
             <label className={s.field}>
               <span>{f.label}</span>
-              {f.kind === "select" ? (
+              {f.kind === "check" ? (
+                <input type="checkbox" checked={values[f.key] === "yes"}
+                  aria-invalid={showPick(f) || undefined}
+                  onChange={(e) => set(f.key, e.target.checked ? "yes"
+                    : "")} />
+              ) : f.kind === "select" ? (
                 <select value={values[f.key]} required={f.required}
                   aria-invalid={showPick(f) || undefined}
                   onChange={(e) => set(f.key, e.target.value)}>

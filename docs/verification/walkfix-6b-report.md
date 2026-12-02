@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (5 of 7 groups)
+STATUS: IN PROGRESS (7 of 7 groups; e2e not yet run)
 
 # Walk-fix 6b: no form starts on a value the person did not choose
 
@@ -44,6 +44,8 @@ New strings: `apps/web/src/i18n/en/fixPick.ts` and `ar/fixPick.ts`
 | 5h | justify an unauthorised absence | `absence/Justify.tsx:29` | Fixed: kind starts on a placeholder; Save is aria-disabled and each missing field names itself. |
 | 5i | unexplained day, "other" kind | `absence/Resolve.tsx:35` | Fixed: kind starts on a placeholder. Save stays native-disabled (it already was), so no message is shown beside it (deviation). The day and "until" dates are the row's own day and are left as they are. |
 | 5j | leave by pasted text (`#/desk/paste`) | `desk/paste/model.ts:72` (silent "travel" reason), `desk/paste/Paste.tsx` | Fixed: the reason is shown as a select that starts unchosen; Send waits for it. The words no longer set a reason. |
+| 6 | `#/me/cover` (manager cover request) | `home/extra/Cover.tsx:152-155` (suggested cover pre-selected), `wpe-more.ts:288` (the suggestion; left in the data package) | Fixed: the cover starts on "Choose who covers"; the suggestion stays visible as the field's help text; a new "Confirm the cover" checkbox must be ticked. Send waits for both. The From and To dates stay prefilled from the person's leave (see section 6). |
+| 7 | `#/me/ask/new/tpl-it-*` (IT requests) | `it/ItAskForm.tsx` (model, reason, target, rights, topic; the defaults were `options[0]`) | Fixed: model, reason, system or folder, rights and topic start unchosen and Send waits, each naming itself. Kind, device held, fault, urgency (Normal), needed-by and site keep their suggestions. |
 | 3f | travel ticket (`#/people/requests/travel`) | `people/requests/Travel.tsx:79` (traveller), `:82-87` (dates) | Fixed: traveller and both dates start unchosen and gate Send. |
 | 2 | `#/me/access-request` | `me/MyAccess.tsx:60` (`wp9.ts:60` is a data default, unused here) | Fixed: role starts on "Choose a role"; reason gated too. |
 
@@ -52,6 +54,8 @@ New strings: `apps/web/src/i18n/en/fixPick.ts` and `ar/fixPick.ts`
 | Test file | Covers | Result |
 |---|---|---|
 | `tests/unit/walkfix6b-corrections.test.tsx` (new, 3 tests) | opens with nothing chosen; Send disabled and messages on tap; Send enabled once chosen | pass |
+| `tests/unit/walkfix6b-cover.test.tsx` (new, 1 test) | group 6: cover unchosen, suggestion shown as help, Send off | pass |
+| `tests/unit/walkfix6b-it.test.tsx` (new, 2 tests) | group 7: model and reason unchosen, urgency keeps Normal; Send off until both are chosen | pass |
 | `tests/unit/walkfix6b-leave-pay.test.tsx` (new, 10 tests) | part-day leave, comp-off day, pasted text reason, HR loan, leave advance, absence record, unexplained-day kind, justify kind, bonus scope, other payment type | pass |
 | `tests/unit/walkfix6b-revision.test.tsx` (new, 2 tests) | group 4: person, new basic and effective date start empty; Send on only when all three are chosen | pass |
 | `tests/unit/walkfix6b-persons.test.tsx` (new, 7 tests) | group 3: each person-chosen form opens unchosen; Send off; Send on once chosen | pass |
@@ -66,4 +70,5 @@ New strings: `apps/web/src/i18n/en/fixPick.ts` and `ar/fixPick.ts`
 - Group 3: typecheck exit 0; lines exit 0; vitest `walkfix6b-persons` 7 of 7.
 - Group 4: typecheck exit 0; lines exit 0; vitest `walkfix6b-revision` 2 of 2. The revision form has no e2e spec (mid-month change is a different form).
 - Group 5: typecheck exit 0; lines exit 0 (after wrapping two lines); vitest: `walkfix6b-leave-pay` 10 of 10, plus 25 related unit files (313 tests) pass, including `walkfix6-defaults`, `amount-fields-hidden`, `absence-render`, `partleave-flow`, `leaveadv`, `compoff`, `desk-paste`, `sign-in-access`, `paycorr-render`, `desk-render`, `desk-render-cashflow`, `module-boundary`.
+- Groups 6 and 7: typecheck exit 0; lines exit 0; vitest `walkfix6b-cover` 1 of 1, `walkfix6b-it` 2 of 2; all walk-fix unit files 36 of 36.
 - e2e: not yet run (run at the end with `node scripts/e2e-shard.mjs serve`).

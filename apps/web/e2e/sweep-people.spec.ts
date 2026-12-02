@@ -42,6 +42,11 @@ test("cover: a manager asks, HR agrees", async ({ page }) => {
   await page.getByRole("button", { name: /Set cover: Arjun/ }).click();
   await page.getByLabel("From", { exact: true }).fill("2026-11-02");
   await page.getByLabel("To", { exact: true }).fill("2026-11-06");
+  // The suggested cover is shown as help; the manager picks and confirms.
+  const cover = page.getByLabel(/Who decides while they are away/);
+  await cover.selectOption(await cover.locator("option",
+    { hasText: "Fatima" }).getAttribute("value") ?? "");
+  await page.getByLabel("Confirm the cover").check();
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await expect(page.getByText(/Waiting for Fatima/)).toBeVisible();
   await roleAs(page, "HR manager");

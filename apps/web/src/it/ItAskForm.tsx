@@ -1,5 +1,5 @@
 import { fils } from "@payroll/engine";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { stepsFor, templateById } from "../asks/model";
 import { routeText } from "../asks/Catalogue";
 import { ChainSteps, longDate } from "../asks/parts";
@@ -21,6 +21,10 @@ import s from "../asks/asks.module.css";
 
 const LIST = hrefOf("me", "ask");
 const NONE = "Not on my list";
+/* Nothing is pre-chosen for these: the person picks each one. The kit
+ * kind, the device held and the fault stay as visible suggestions. */
+const GATED: readonly AskField[] = ["model", "reason", "target", "rights",
+  "topic"];
 
 /**
  * One IT request's form: drop-downs only, the employee's details come
@@ -50,18 +54,12 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
     const urgency = data.signing.options("urgency", "it-other")[0]!;
     const need = data.it.needed();
     const c: Partial<Record<AskField, string>> = {
-      kind: data.it.kindText[m.kind], model: m.name,
-      reason: data.signing.options("reason", tpl?.signing ?? "")[0] ?? "",
+      kind: data.it.kindText[m.kind], model: "", reason: "",
       urgency, needed: need[1] ?? "", site,
       held: old === undefined ? mine[0] === undefined ? NONE
         : heldLabel(mine[0]) : heldLabel(old),
       fault: data.signing.options("fault", "it-replace")[0] ?? "",
-      target: data.signing.options("target", "it-access")[0] ?? "",
-      rights: data.signing.options("rights", "it-access")[0] ?? "",
-      topic: data.signing.options("topic", "it-other")[0] ?? "" };
-    if (tpl?.signing === "it-software") {
-      c.model = data.it.software[0]!.name;
-    }
+      target: "", rights: "", topic: "" };
     if (tpl?.signing === "it-fault") {
       c.kind = data.signing.options("kind", "it-fault")[0] ?? "";
     }
@@ -70,6 +68,7 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
   }, [p.templateId]);
   const [choices, setChoices] = useState(start.c);
   const [note, setNote] = useState("");
+  const [tried, setTried] = useState(false);
   if (tpl === null) {
     return <NotFound what="request" back={tr("swFleetIt.ikBack")}
       href={LIST} />;
@@ -98,12 +97,18 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
   };
   const pick = (f: AskField, v: string): void => setChoices((c) => {
     const next = { ...c, [f]: v };
-    if (f === "kind" && tpl.signing === "it-equipment") {
-      const k = data.it.kinds.find((x) => data.it.kindText[x] === v);
-      next.model = k === undefined ? "" : data.it.modelsOf(k)[0]!.name;
-    }
+    if (f === "kind" && tpl.signing === "it-equipment") next.model = "";
     return next;
   });
+  const unpicked = tpl.fields.filter((f) => GATED.includes(f) &&
+    (choices[f] ?? "") === "");
+  const pickWord = (f: AskField): string => {
+    if (f === "model") return tr("fixPick.itModel");
+    if (f === "reason") return tr("fixPick.itReason");
+    if (f === "target") return tr("fixPick.itTarget");
+    if (f === "rights") return tr("fixPick.itRights");
+    return tr("fixPick.itTopic");
+  };
   const cost = data.it.costOf(choices);
   const withCost = tpl.signing === "it-equipment" ||
     tpl.signing === "it-software";
@@ -112,6 +117,10 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
   const klass = withCost && cost > 0n ? data.it.classOf(cost) : null;
   const send = (): void => {
     if (chain.steps.length === 0) return;
+    if (unpicked.length > 0) {
+      setTried(true);
+      return;
+    }
     const out = { ...choices, ...(note.trim() === "" ? {}
       : { note: note.trim() }) };
     dispatch({ type: "ask-new", draft: { templateId: tpl.id,
@@ -154,14 +163,21 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
                 model: mine.find((a) => a.old)!.model.name.toLowerCase(),
                 years: Math.floor(mine.find((a) => a.old)!.years) })}</p>)}
             {tpl.fields.map((f) => (
-              <label key={f} className={t.field}>
-                {data.signing.fieldText[f]}
-                <select value={choices[f] ?? ""} onChange={(e) =>
-                  pick(f, e.target.value)}>
-                  {opts(f).map((o) => (
-                    <option key={o} value={o}>{label(f, o)}</option>))}
-                </select>
-              </label>
+              <Fragment key={f}>
+                <label className={t.field}>
+                  {data.signing.fieldText[f]}
+                  <select value={choices[f] ?? ""}
+                    aria-invalid={tried && unpicked.includes(f) || undefined}
+                    onChange={(e) => pick(f, e.target.value)}>
+                    {GATED.includes(f) && (
+                      <option value="" disabled>{pickWord(f)}</option>)}
+                    {opts(f).map((o) => (
+                      <option key={o} value={o}>{label(f, o)}</option>))}
+                  </select>
+                </label>
+                {tried && unpicked.includes(f) && (
+                  <p className={s.warn} role="alert">{pickWord(f)}</p>)}
+              </Fragment>
             ))}
             <label className={t.field}>
               {data.signing.fieldText["note"]}
@@ -189,7 +205,9 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
           </section>
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={chain.steps.length === 0} onClick={send}>
+              disabled={chain.steps.length === 0}
+              aria-disabled={unpicked.length > 0 || undefined}
+              onClick={send}>
               {tr("swFleetIt.ikSend", {
                 name: chain.steps[0]?.name ?? "IT" })}</button>
             <a className={`${b.btn} ${b.quiet}`} href={LIST}>

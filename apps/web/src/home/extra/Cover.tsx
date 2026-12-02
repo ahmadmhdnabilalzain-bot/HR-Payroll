@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { CoverRow } from "../../demo/data/more-types";
 import type { CoverReq } from "../../demo/more-state";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useMaskText } from "../../ui/mask";
 import { personFor } from "../../demo/time-off";
 import { Outside } from "../../shell/Outside";
@@ -27,6 +28,7 @@ const TONE: Record<Now, Tone> = { none: "plain", waiting: "warn",
  */
 export function Cover() {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const mask = useMaskText();
   const toast = useToast();
   const [target, setTarget] = useState<CoverRow | null>(null);
@@ -148,14 +150,20 @@ export function Cover() {
           maker={nameOf(me)} checker={nameOf(checkerFor())}
           submitLabel={W.submit} onClose={() => setTarget(null)}
           fields={[
+            /* The suggestion stays visible as help; nothing is chosen
+             * until the manager picks the cover and ticks to confirm. */
             { key: "cover", label: W.coverField, kind: "select",
-              required: true, initial: target.suggested.id,
+              required: true, pick: t("fixPick.coverPick"), initial: "",
+              help: fill(W.suggested, { name: target.suggested.name }),
               options: target.candidates.map((c) => ({ value: c.id,
                 label: `${c.name}, ${c.title}` })) },
             { key: "from", label: W.from, kind: "date", required: true,
               initial: target.away?.from.iso ?? "" },
             { key: "to", label: W.to, kind: "date", required: true,
               initial: target.away?.to.iso ?? "" },
+            { key: "confirm", label: t("fixPick.coverConfirmLabel"),
+              kind: "check", required: true, pick: t("fixPick.coverConfirm"),
+              initial: "" },
           ]}
           onSubmit={(v) => {
             const [cv, from, to] = [v["cover"] ?? "", v["from"] ?? "",

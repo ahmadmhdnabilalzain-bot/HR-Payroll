@@ -71,6 +71,16 @@ export const fixPick = {
   // ---- compoff/Forms (comp-off day request) ----
   compDate: "Choose the day",
   compLength: "Choose the length",
+  // ---- home/extra/Cover (manager cover request) ----
+  coverPick: "Choose who covers",
+  coverConfirmLabel: "Confirm the cover",
+  coverConfirm: "Tick to confirm the cover",
+  // ---- it/ItAskForm (IT requests) ----
+  itModel: "Choose the model",
+  itReason: "Choose why you need it",
+  itTarget: "Choose the system or folder",
+  itRights: "Choose the rights needed",
+  itTopic: "Choose what it is about",
 } as const;
 
 declare module "../types" {

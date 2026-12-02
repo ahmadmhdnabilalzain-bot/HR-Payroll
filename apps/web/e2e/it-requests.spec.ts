@@ -25,6 +25,8 @@ test("a monitor request: pick, sign off, deliver, then it is held",
     await page.getByLabel("What you need").selectOption("Monitor");
     await page.getByLabel("Model").selectOption(
       "Vista 27-inch monitor");
+    await page.getByLabel("Why you need it").selectOption(
+      "New joiner");
     await expect(page.getByText(/Your line manager signs above class A/))
       .toBeVisible();
     await page.getByRole("button", { name: /^Send to Arjun Menon/ })
