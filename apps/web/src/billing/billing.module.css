@@ -93,6 +93,13 @@
   white-space: nowrap;
 }
 
+/* A project's budget line is a sentence: it wraps inside its column, and on
+ * a phone it takes the row's full width so it never runs into the hours. */
+.budget {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 900px) {
   .tiles {
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
@@ -229,6 +236,10 @@
 @media (max-width: 640px) {
   .row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .budget {
+    grid-column: 1 / -1;
   }
 
   .line {

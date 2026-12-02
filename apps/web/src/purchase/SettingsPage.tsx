@@ -13,7 +13,6 @@ import type { Pur } from "./usePur";
 import type { WordKey } from "./words";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
-import pc from "./purchase.module.css";
 
 const ROLES: PurchaseRole[] = ["department-head", "finance-officer", "gm"];
 
@@ -159,7 +158,7 @@ function Settings(p: { pur: Pur }) {
         saveRoutes(); }}>
         {rules.map((r) => (
           <Card key={r.key} variant="flat" container>
-          <fieldset className={pc.rule}>
+          <fieldset className={x.rule}>
             <legend><strong>{say("set.ruleFor",
               { c: centreName(r.centre) })}</strong></legend>
             {r.tiers.map((t, i) => (

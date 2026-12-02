@@ -82,7 +82,11 @@
   display: grid;
   gap: var(--space-1);
   min-inline-size: 0;
-  overflow-wrap: anywhere;
+  /* Words wrap between words only; an asset tag ("FA-0001") stays whole. */
+  overflow-wrap: break-word;
+}
+.rowMain strong {
+  white-space: nowrap;
 }
 .rowSide {
   display: grid;
@@ -174,4 +178,12 @@
 .total th {
   font-weight: 600;
   border-block-start: 2px solid var(--color-text);
+}
+
+/* On a phone the table keeps a readable width and scrolls inside its own
+ * box; its cells never share the narrow width and break inside words. */
+@media (max-width: 720px) {
+  .table {
+    min-inline-size: 36rem;
+  }
 }

@@ -42,6 +42,22 @@
 .route li[data-done="true"] {
   border-inline-start-color: var(--color-text);
 }
+/* One rule's fieldset: no browser box inside the card; its title is a
+ * plain legend, its tiers stacked on the card's own surface. */
+.rule {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.rule > legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+}
+
 .tier {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));

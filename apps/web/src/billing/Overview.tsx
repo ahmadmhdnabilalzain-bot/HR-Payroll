@@ -113,7 +113,7 @@ export function Overview(p: { period: string }) {
                       <span className={s.sub}>{w.clientName(r.pj)}</span>
                     </span>
                     <ProjectStatusPill status={r.pj.status} />
-                    <span className={s.figure}>
+                    <span className={s.budget}>
                       {t(r.used > r.pj.budgetMinutes ? "billing.budgetOver"
                         : "billing.budgetOf", { used: hoursOf(r.used),
                         budget: hoursOf(r.pj.budgetMinutes) })}</span>
