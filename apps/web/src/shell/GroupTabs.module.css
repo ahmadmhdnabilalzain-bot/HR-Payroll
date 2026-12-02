@@ -121,10 +121,6 @@
   animation: more-in var(--dur-fast) var(--ease-out);
 }
 
-.moreList[hidden] {
-  display: none;
-}
-
 @keyframes more-in {
   from {
     opacity: 0;
@@ -170,6 +166,14 @@
 .measure .tabs {
   inline-size: max-content;
   overflow: visible;
+}
+
+/* The copy's labels are drawn from data-label by CSS, so they are not
+ * text in the page: a finder never matches a hidden label, and the copy
+ * holds no text that could sit past the window edge. Same font, same
+ * width: the split is measured from these boxes. */
+.measure [data-label]::before {
+  content: attr(data-label);
 }
 
 /* Never a pointer, whatever the tab styles say (the "More" tab sets

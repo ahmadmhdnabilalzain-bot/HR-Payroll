@@ -15,10 +15,6 @@ import { seatOf } from "../nav/seats";
 /** Pages with their own step control: the pay run's four steps. */
 const OWN_STEPS = /^pay-run\/(review|fix|approve|pay)$/;
 
-/** Below this width the phone's bottom bar takes over (as the rail
- * does): the row then scrolls sideways inside its own box. */
-const WIDE = "(min-width: 760px)";
-
 /**
  * The group tabs shown at `route`, or null: the one rule GroupTabs
  * draws by and PageHead reads, so a page under tabs drops its
@@ -47,38 +43,22 @@ export function GroupTabs(p: { route: Route }) {
     section={p.route.section} />;
 }
 
-/** Whether the viewport is at least the wide breakpoint. */
-function useWide(): boolean {
-  const [wide, setWide] = useState(() => typeof matchMedia !== "function" ||
-    matchMedia(WIDE).matches);
-  useEffect(() => {
-    if (typeof matchMedia !== "function") return undefined;
-    const mq = matchMedia(WIDE);
-    const on = (): void => setWide(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return wide;
-}
-
 const sameWidths = (a: number[] | null, b: number[]): boolean =>
   a !== null && a.length === b.length && a.every((x, i) => x === b[i]);
 
 /**
- * The row. On a wide screen every tab that fits sits on one line and the
- * rest fold into "More" (tabFit.ts decides which; the current tab always
- * shows). Each tab is measured once in a hidden copy of the row, so the
- * split is exact, and it is redone when the width, the labels or the
- * language change. On a phone the whole row scrolls sideways inside
- * itself, with the current tab brought into view. The chosen pill glides
- * (ui/glide.ts).
+ * The row. Every tab that fits sits on one line and the rest fold into
+ * "More", on a phone as on a wide screen (tabFit.ts decides which; the
+ * current tab always shows). Each tab is measured once in a hidden copy
+ * of the row, so the split is exact, and it is redone when the width, the
+ * labels or the language change. The row never scrolls sideways. The
+ * chosen pill glides (ui/glide.ts).
  */
 function Tabs(p: { found: NonNullable<ReturnType<typeof tabsAt>>;
   label: string; section: string }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const c = { data, state };
-  const wide = useWide();
   const row = useRef<HTMLUListElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLUListElement>(null);
@@ -134,15 +114,7 @@ function Tabs(p: { found: NonNullable<ReturnType<typeof tabsAt>>;
     return () => ro.disconnect();
   }, []);
 
-  // A phone row scrolls: bring the current tab into view.
-  useLayoutEffect(() => {
-    if (wide) return;
-    const now = row.current?.querySelector<HTMLElement>(
-      "[aria-current='page']");
-    now?.scrollIntoView?.({ block: "nearest", inline: "center" });
-  }, [wide, at.id, key]);
-
-  const fit = wide && widths !== null && widths.length === sibs.length &&
+  const fit = widths !== null && widths.length === sibs.length &&
     avail > 0 ? fitTabs(widths, current, avail, gap, moreW) : null;
   const shownIx = new Set(fit === null ? sibs.map((_, i) => i) : fit.shown);
   const hidden = fit === null ? [] : fit.hidden;
@@ -171,12 +143,13 @@ function Tabs(p: { found: NonNullable<ReturnType<typeof tabsAt>>;
         <ul className={s.tabs} ref={measure}>
           {sibs.map((a, i) => (
             <li key={a.id}>
-              <span className={s.tab} data-tab="">{labels[i]}</span>
+              <span className={s.tab} data-tab=""
+                data-label={labels[i]} />
             </li>
           ))}
           <li>
-            <span className={`${s.tab} ${s.moreTab}`} data-more="">
-              {t("shell.groupMore")}
+            <span className={`${s.tab} ${s.moreTab}`} data-more=""
+              data-label={t("shell.groupMore")}>
               <span className={s.chev}>
                 <Icon name="chevronDown" size={16} />
               </span>
@@ -190,9 +163,11 @@ function Tabs(p: { found: NonNullable<ReturnType<typeof tabsAt>>;
 
 /**
  * "More": a disclosure with the folded tabs as links. Its accessible
- * name carries the count of tabs under it. Esc or a click away closes
- * it and focus returns to the button; it fades in on --dur-fast
- * (static under reduced motion, through the tokens).
+ * name carries the count of tabs under it. The list is in the page only
+ * while it is open, so a closed "More" adds no links to the page and no
+ * text a finder can match. Esc or a click away closes it and focus
+ * returns to the button; it fades in on --dur-fast (static under reduced
+ * motion, through the tokens).
  */
 function MoreTabs(p: { label: string; hiddenLabel: string;
   items: { id: string; label: string; href: string }[] }) {
@@ -221,21 +196,23 @@ function MoreTabs(p: { label: string; hiddenLabel: string;
     <div className={s.more} ref={box}>
       <button ref={btn} type="button" className={`${s.tab} ${s.moreTab}`}
         aria-label={p.hiddenLabel}
-        aria-expanded={open} aria-controls={id}
+        aria-expanded={open} aria-controls={open ? id : undefined}
         onClick={() => setOpen((o) => !o)}>
         {p.label}
         <span className={s.chev} aria-hidden="true">
           <Icon name="chevronDown" size={16} />
         </span>
       </button>
-      <ul id={id} className={s.moreList} hidden={!open}>
-        {p.items.map((x) => (
-          <li key={x.id}>
-            <a className={s.moreLink} href={x.href}
-              onClick={() => setOpen(false)}>{x.label}</a>
-          </li>
-        ))}
-      </ul>
+      {open && (
+        <ul id={id} className={s.moreList}>
+          {p.items.map((x) => (
+            <li key={x.id}>
+              <a className={s.moreLink} href={x.href}
+                onClick={() => setOpen(false)}>{x.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
