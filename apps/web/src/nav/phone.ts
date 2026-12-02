@@ -18,7 +18,7 @@ export const PHONE_MORE: Record<Role, readonly string[]> = {
     "reports.dashboard-hr", "reports.all", "reports.audit",
     "reports.sign-offs", "setup.help"],
   it: ["setup.users", "setup.review", "setup.access-requests",
-    "setup.signin", "setup.keys", "setup.hooks", "setup.erp",
+    "setup.signin", "setup.keys", "setup.erp",
     "setup.privacy", "setup.company", "setup.help"],
   manager: ["me.payslips", "me.leave", "me.team-reviews", "me.sign",
     "me.policies", "me.expenses", "me.documents", "me.profile",
