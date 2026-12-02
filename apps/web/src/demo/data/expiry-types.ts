@@ -1,6 +1,5 @@
 import type {
   BucketCounts,
-  ExpiryBand,
   ExpiryBucket,
   ExpiryCounts,
   ExpiryKind,
@@ -15,6 +14,9 @@ import type {
   WaitingRow,
   WaitingType,
 } from "@payroll/demo-data";
+import type { ExpiryBand } from "@payroll/demo-data/expiry-bands";
+
+export type { ExpiryBand };
 
 /**
  * bb6: the one expiry feed, the government letters register and the
@@ -24,7 +26,6 @@ import type {
  */
 export type {
   BucketCounts,
-  ExpiryBand,
   ExpiryBucket,
   ExpiryCounts,
   ExpiryKind,

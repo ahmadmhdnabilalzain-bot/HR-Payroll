@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  BAND_BUCKETS,
-  bandCount,
-  bucketOf,
-  inBand,
-  type BucketCounts,
-} from "../src/wpe-expiry";
+import { bucketOf, type BucketCounts } from "../src/wpe-expiry";
+import { BAND_BUCKETS, bandCount, inBand } from "../src/expiry-bands";
 
 /**
  * The bands on Documents expiring and on Home: one rule, no overlap.

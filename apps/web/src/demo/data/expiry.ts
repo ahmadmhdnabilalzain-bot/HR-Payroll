@@ -1,7 +1,6 @@
 import {
   AS_OF,
   BUCKET_WORD,
-  bandCount,
   bucketOf,
   countExpiries,
   countGov,
@@ -14,13 +13,13 @@ import {
   GOV_STATUS_WORD,
   govDueWords,
   governmentLetters,
-  inBand,
   sortGov,
   sortWaiting,
   waitingOnHr,
   waitingRow,
   type DemoCompany,
 } from "@payroll/demo-data";
+import { bandCount, inBand } from "@payroll/demo-data/expiry-bands";
 import {
   byDueDate,
   regulatedRoleRows,
