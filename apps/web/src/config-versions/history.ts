@@ -1,15 +1,17 @@
-import type { ConfigVersion, VersionHistory } from "@payroll/tenant";
+import type { VersionHistory } from "@payroll/tenant";
 import type { DemoData } from "../demo/data/types";
 import { personFor } from "../demo/time-off";
+import type { RuleEdit } from "../setup/rules/state";
+import { versionsOf } from "../setup/record/record";
 import { seedHistory } from "./seed";
 
 /**
- * The company's versions: the seeded history, then the versions made
- * in Setup during the demo (setup/record/record.ts). Pure.
+ * The company's configuration versions: the seeded history, then the
+ * versions the Setup rule edits make (setup/record/record.ts). Pure.
  */
 export function currentHistory(d: DemoData,
-  added: readonly ConfigVersion[]): VersionHistory {
+  edits: readonly RuleEdit[]): VersionHistory {
   const name = (r: "hr" | "gm"): string =>
     d.people.person(personFor(d, r))?.name.en ?? r;
-  return [...seedHistory(name("hr"), name("gm")), ...added];
+  return versionsOf(seedHistory(name("hr"), name("gm")), edits);
 }

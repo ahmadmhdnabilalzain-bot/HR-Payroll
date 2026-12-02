@@ -54,9 +54,6 @@ export const AUDIT_EXEMPT: Readonly<Record<string, string>> = {
   "focus-issue": "View state in demo/state.tsx: which row to scroll to.",
   "sources": "View state in demo/state.tsx: whether the sources panel " +
     "is open.",
-  "setup-version": "The configuration version a Setup save makes " +
-    "(setup/record/record.ts). The same save's rule-edit line is its " +
-    "audit entry (demo/audit-actions.ts).",
   "task-done": "A Home to-do ticked off (home/inbox/TaskList.tsx); the " +
     "action behind it (the sign-off, the document) writes its own line.",
   "task-undone": "A Home to-do ticked back on " +

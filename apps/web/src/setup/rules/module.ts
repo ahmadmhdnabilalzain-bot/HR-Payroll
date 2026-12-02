@@ -17,7 +17,7 @@ export default defineModule({
   slices: () => [
     slice<RulesAction>({ id: "rules", initial: RULES_INITIAL,
       types: {
-        "rule-edit": true, "rule-undo": true, "setup-version": true,
+        "rule-edit": true, "rule-undo": true,
       },
       reduce: reduceRules }),
   ],

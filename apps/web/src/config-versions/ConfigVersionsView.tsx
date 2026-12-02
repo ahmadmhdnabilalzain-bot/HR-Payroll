@@ -22,8 +22,8 @@ const prefix = (v: ConfigVersion): string => v.hash.slice(0, 10);
 
 function useHistory() {
   const { data, state } = useDemo();
-  const history = useMemo(() => currentHistory(data, state.setupVersions),
-    [data, state.setupVersions]);
+  const history = useMemo(() => currentHistory(data, state.ruleEdits),
+    [data, state.ruleEdits]);
   return { history, role: state.role, asOf: data.people.asOf };
 }
 
@@ -116,6 +116,8 @@ export function ConfigVersionsView(p: ViewProps) {
       <section className={s.block} aria-labelledby="cv-how">
         <h2 id="cv-how" className={s.h2}>{say(C.explain, lang)}</h2>
         <p>{say(C.explainBody, lang)}</p>
+        <p><a className={s.tap} href="#/reports/audit">{say(C.toAudit,
+          lang)}</a></p>
       </section>
       <p><a className={`${b.btn} ${b.secondary} ${s.tap}`}
         href={base()}>{say(C.back, lang)}</a></p>

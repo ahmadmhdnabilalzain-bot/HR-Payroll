@@ -7,14 +7,15 @@ export interface Pair { en: string; ar: string }
 export const C = {
   title: { en: "Configuration versions",
     ar: "إصدارات الإعدادات" },
-  lede: { en: "Each change made on the Setup rule pages (leave, working " +
-    "hours, pay and holiday pay) is kept as a numbered version. Nothing " +
-    "is overwritten or deleted. Other Setup changes are in the audit " +
-    "trail only. This page is read only.",
-  ar: "كل تغيير يُجرى في صفحات قواعد الإعداد (الإجازات وساعات العمل " +
-    "والرواتب وأجر العطلات) محفوظ كإصدار مرقّم. لا يُستبدل شيء ولا يُحذف. " +
-    "التغييرات الأخرى في الإعداد مسجّلة في سجل المراجعة فقط. هذه الصفحة " +
-    "للقراءة فقط." },
+  lede: { en: "Company rules and policies, as set on the Setup rule " +
+    "pages (leave, working hours, pay and holiday pay), are kept as " +
+    "numbered versions. Nothing is overwritten or deleted. Every other " +
+    "settings change is in the audit trail. This page is read only.",
+  ar: "تُحفظ قواعد الشركة وسياساتها، كما تُضبط في صفحات قواعد الإعداد " +
+    "(الإجازات وساعات العمل والرواتب وأجر العطلات)، كإصدارات مرقّمة. " +
+    "لا يُستبدل شيء ولا يُحذف. كل تغيير آخر في الإعدادات مسجّل في سجل " +
+    "المراجعة. هذه الصفحة للقراءة فقط." },
+  toAudit: { en: "Open the audit trail", ar: "افتح سجل المراجعة" },
   chainNote: { en: "Each version is linked to the one before by a " +
     "hash, so a changed or missing version is found. The versions are " +
     "not signed.", ar: "كل إصدار مرتبط بالذي قبله برمز تجزئة، فيُكتشف " +

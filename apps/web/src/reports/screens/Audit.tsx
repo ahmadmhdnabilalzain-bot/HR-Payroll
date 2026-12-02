@@ -53,7 +53,9 @@ export function Audit() {
     shortHash: t("swReports.auNotChained"), shortPrev: "" })).reverse();
   // Amounts in entry text are masked for display only; the chain is
   // checked on the entries as written.
-  const rows: AuditView[] = [...shown, ...trail.rows.map((r) => ({ ...r,
+  // The chain is kept oldest first; the newest line is shown first.
+  const rows: AuditView[] = [...shown,
+    ...[...trail.rows].reverse().map((r) => ({ ...r,
     summary: mask(tampered && r.seq === TAMPER_AT
       ? t("swReports.auEditedSuffix", { summary: r.summary })
       : r.summary), subject: mask(r.subject) }))];
