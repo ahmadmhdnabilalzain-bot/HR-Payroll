@@ -94,7 +94,7 @@ function doFirst(e: Env, company: boolean): Command[] {
     list.push({ id: "approve-run", group: "actions",
       label: e.t("shell.actApprove", { month: e.month }), hint: "",
       icon: "check", keywords: "approve pay run sign off",
-      run: () => e.run.decide("approve") });
+      run: () => e.run.decide({ verdict: "approve" }) });
   }
   const iban = !company ? [] : openIssues(e.data, e.state)
     .filter((i) => i.fixKind === "enter-iban");

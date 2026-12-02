@@ -112,7 +112,7 @@ export function StatusAction(p: { onIban?(issue: Issue): void }) {
               if (!run.canDecide) { setTried(true); return; }
               const id = runApprovalId(data);
               if (id !== null) recordDecision(id);
-              run.decide("approve");
+              run.decide({ verdict: "approve" });
             }}>
             {t("home.primaryApprove", { month })}
           </button>

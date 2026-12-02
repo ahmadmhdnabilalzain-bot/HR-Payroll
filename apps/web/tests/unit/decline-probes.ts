@@ -129,6 +129,9 @@ const TMP_DATA = buildDemoSource().at({});
 const TMP_DAY = TMP_DATA.people.asOf;
 const TMP_HR = TMP_DATA.people.personas().hrId;
 
+/** The ids the last probe start made: a probe's decline acts on them. */
+const made = { req: "", po: "", quote: "" };
+
 export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   // The generic decision (an approval, a claim or a request in any
   // module that goes through `decided`).
@@ -158,29 +161,36 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   },
   // Buying: requisitions and purchase orders (purchase).
   "pur-req-decide": {
-    start: () => ({ ...after(
-      { type: "pur-req-save", by: PAY_MAKER, on: PAY_DAY, req: {
-        id: "", title: "Laptops for new joiners", costCentre: "CC-110",
-        neededBy: "2026-12-20", note: "", lines: [{ description: "Laptops",
-          qtyMilli: 2000, estUnitFils: 100_000, account: "6110",
-          itemId: null }] } },
-      { type: "pur-req-submit", id: "req-1", by: PAY_MAKER, on: PAY_DAY }),
-    role: "manager" }),
-    decline: (reason) => ({ type: "pur-req-decide", id: "req-1",
+    start: () => {
+      const saved = after({ type: "pur-req-save", by: PAY_MAKER,
+        on: PAY_DAY, req: { id: "", title: "Laptops for new joiners",
+          costCentre: "CC-110", neededBy: "2026-12-20", note: "",
+          lines: [{ description: "Laptops", qtyMilli: 2000,
+            estUnitFils: 100_000, account: "6110", itemId: null }] } });
+      made.req = saved.purchase.requisitions.at(-1)?.id ?? "";
+      const s = reduce(saved, { type: "pur-req-submit", id: made.req,
+        by: PAY_MAKER, on: PAY_DAY });
+      return { ...s, role: "manager" };
+    },
+    decline: (reason) => ({ type: "pur-req-decide", id: made.req,
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
   "pur-po-decide": {
-    start: () => ({ ...after(
-      { type: "pur-po-save", by: PAY_MAKER, on: PAY_DAY, order: {
-        id: "", supplierId: "sup-s1", costCentre: "CC-110", reqId: null,
-        rfqId: null, lines: [{ id: "", description: "Laptops",
-          qtyMilli: 2000, unitFils: 100_000, taxCode: "SR", account: "6110",
-          itemId: null }], terms: { payDays: 30,
-          deliveryDate: "2026-12-20", deliverTo: "Head office",
-          notes: "" } } },
-      { type: "pur-po-submit", id: "po-1", by: PAY_MAKER, on: PAY_DAY }),
-    role: "manager" }),
-    decline: (reason) => ({ type: "pur-po-decide", id: "po-1",
+    start: () => {
+      const saved = after({ type: "pur-po-save", by: PAY_MAKER,
+        on: PAY_DAY, order: { id: "", supplierId: "sup-s1",
+          costCentre: "CC-110", reqId: null, rfqId: null,
+          lines: [{ id: "", description: "Laptops", qtyMilli: 2000,
+            unitFils: 100_000, taxCode: "SR", account: "6110",
+            itemId: null }], terms: { payDays: 30,
+            deliveryDate: "2026-12-20", deliverTo: "Head office",
+            notes: "" } } });
+      made.po = saved.purchase.orders.at(-1)?.id ?? "";
+      const s = reduce(saved, { type: "pur-po-submit", id: made.po,
+        by: PAY_MAKER, on: PAY_DAY });
+      return { ...s, role: "manager" };
+    },
+    decline: (reason) => ({ type: "pur-po-decide", id: made.po,
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
   // Rota: a swap a person asked for (`sw-new-1`), declined by the manager
@@ -417,17 +427,22 @@ export const DECLINE_PROBES: Readonly<Record<string, DeclineProbe>> = {
   },
   // Customers: a quotation signed off by a sales manager (crm).
   "crm-quote-decide": {
-    start: () => after({ type: "crm-opp-save", by: PAY_MAKER, on: PAY_DAY,
-      opp: { id: "", name: "Cafe cards", companyId: null, contactId: null,
-        offerType: "card", value: 500_000, closeBy: "2026-12-01",
-        values: {}, note: "", termMonths: null } },
-    { type: "crm-quote-save", by: PAY_MAKER, on: PAY_DAY, quote: { id: "",
-      oppId: "opp-0001", validUntil: "", note: "", lines: [{
-        offerType: "card", description: "Card set-up", qtyMilli: 1000,
-        unit: 100_000, discountBp: 0 }] } },
-    { type: "crm-quote-submit", id: "quote-0001", by: PAY_MAKER,
-      on: PAY_DAY }),
-    decline: (reason) => ({ type: "crm-quote-decide", id: "quote-0001",
+    start: () => {
+      const s = after({ type: "crm-opp-save", by: PAY_MAKER, on: PAY_DAY,
+        opp: { id: "", name: "Cafe cards", companyId: null, contactId: null,
+          offerType: "card", value: 500_000, closeBy: "2026-12-01",
+          values: {}, note: "", termMonths: null } },
+      { type: "crm-quote-save", by: PAY_MAKER, on: PAY_DAY, quote: { id: "",
+        oppId: "opp-0001", validUntil: "", note: "", lines: [{
+          offerType: "card", description: "Card set-up", qtyMilli: 1000,
+          unit: 60_000_000, discountBp: 0 }] } });
+      const id = s.crm.quotes.at(-1)?.id ?? "";
+      made.quote = id;
+      const sent = reduce(s, { type: "crm-quote-submit", id, by: PAY_MAKER,
+        on: PAY_DAY });
+      return { ...sent, role: "gm", seatGrants: [] };
+    },
+    decline: (reason) => ({ type: "crm-quote-decide", id: made.quote,
       verdict: "decline", reason, by: PAY_CHECKER, on: PAY_DAY }),
   },
   // The till: a discount a manager is asked to sign off (pos).
