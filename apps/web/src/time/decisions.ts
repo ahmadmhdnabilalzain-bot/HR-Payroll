@@ -1,10 +1,25 @@
+import type { DemoData } from "../demo/data/types";
 import type { ClaimRow, CrewRequest } from "../demo/data/time-types";
 import type { DemoState } from "../demo/state";
 import type { TimeDecision } from "../demo/time-state";
+import { personFor } from "../demo/time-off";
 import type { Tone } from "../people/words";
 import type { Who } from "./shared";
 
 export type Phase = "paid" | "waiting" | "accepted" | "declined";
+
+/**
+ * May this viewer decide a time item about this person? Never their own
+ * item; HR may decide any; everyone else decides their direct reports'.
+ * One rule for the pages (useWho) and for the counts (time/counts.ts),
+ * so a badge never counts what its page would not let the viewer decide.
+ */
+export function canDecideTime(d: DemoData, s: Pick<DemoState, "role">,
+  forId: string): boolean {
+  const me = personFor(d, s.role);
+  return forId !== me && (s.role === "hr" ||
+    d.people.approverOf(forId) === me);
+}
 
 /** Where a claim stands: the package's phase plus what was decided. */
 export function phaseOf(c: ClaimRow, s: DemoState): Phase {

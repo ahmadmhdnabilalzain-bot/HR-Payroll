@@ -112,7 +112,9 @@ test("the-manager-reviews-with-a-suggested-rating-and-its-basis",
     await page.goto("/");
     await asRole(page, "Team manager");
     await go(page, "#/me/team-reviews");
-    await expect(page.getByText(/Reviews to do: 2/)).toBeVisible();
+    // Updated (walkfix-4): the reviews page and Home both say "2 to rate
+    // now" (the same count); the old "Reviews to do" line is gone.
+    await expect(page.getByText(/2 to rate now/)).toBeVisible();
     await page.getByRole("link", { name: /Jose Reyes/ }).first().click();
     const card = page.locator("[data-suggest]");
     await expect(card).toContainText("Suggested rating");

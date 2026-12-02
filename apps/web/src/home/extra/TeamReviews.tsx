@@ -1,19 +1,26 @@
 import { useState } from "react";
+import type { DemoData } from "../../demo/data/types";
 import type { ProbationEvaluationView } from "../../demo/data/team-types";
 import type { ProbationRecord } from "../../demo/team-state";
 import { hrefOf } from "../../demo/route";
-import { useDemo } from "../../demo/state";
+import { useDemo, type DemoState } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { cycleViews, reviewViews, STATUS_WORD, type ReviewView }
   from "../../people/appraisal/model";
 import { ratingWords } from "../../people/appraisal/pieces";
-import { reviewsToDo } from "../../people/appraisal/progress";
+import {
+  reviewsToDo,
+  teamRateNow,
+  waitingOnEmployee,
+} from "../../people/appraisal/progress";
 import { shortDay, Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
 import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { REVIEWS_AR } from "../board/words-ar";
 import { fill, X } from "./words";
 
 const W = X.grow;
@@ -28,10 +35,13 @@ const TONE = (r: ReviewView): Tone => r.cycle.closed ? "ok"
  * manager through the same record HR's Probation screen reads. Ratings
  * stay with the appraisal cycle: nothing is rated here.
  */
-export function TeamReviews() {
-  const { data, state, dispatch } = useDemo();
-  const toast = useToast();
-  const [form, setForm] = useState<ProbationEvaluationView | null>(null);
+/**
+ * The page's rows and counts, read the same way Home's "Reviews due"
+ * card reads them: `rateNow` is the Home count (reviews to rate now),
+ * `toDo` the rows marked to rate, `waiting` the reviews the employee has
+ * not started (shown as waiting on them, not counted as the manager's).
+ */
+export function teamReviewCounts(data: DemoData, state: DemoState) {
   const me = personFor(data, state.role);
   const team = new Set(data.people.people().filter((p) =>
     p.approverId === me).map((p) => p.id));
@@ -40,6 +50,20 @@ export function TeamReviews() {
   const rows = cycle === undefined ? []
     : reviewViews(data, state, cycle.spec.id)
       .filter((r) => team.has(r.employeeId));
+  return { team, cycle, rows,
+    rateNow: reviewsToDo(data, state, "team"),
+    toDo: rows.filter(teamRateNow).length,
+    waiting: rows.filter(waitingOnEmployee).length };
+}
+
+export function TeamReviews() {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const { lang } = useLocale();
+  const [form, setForm] = useState<ProbationEvaluationView | null>(null);
+  const me = personFor(data, state.role);
+  const { team, cycle, rows, rateNow: rateNowCount } =
+    teamReviewCounts(data, state);
   const probation = data.team.probation().filter((x) =>
     x.status === "in-progress" && team.has(x.employeeId));
   const { gmId } = data.people.personas();
@@ -48,20 +72,24 @@ export function TeamReviews() {
   const recordOf = (x: ProbationEvaluationView): ProbationRecord | undefined =>
     state.probationRecords[x.id]?.withdrawn === true ? undefined
       : state.probationRecords[x.id];
+  // The same count Home's "Reviews due" card shows (reviewsToDo, team):
+  // reviews to rate now. Reviews the employee has not started are shown
+  // as waiting on them and are not counted here.
+  const rateNow = fill(lang === "ar" ? REVIEWS_AR.rateNow : W.rateNow,
+    { n: rateNowCount });
+  const cycleLine = cycle === undefined ? W.lede : `${W.lede} ${fill(W.cycle,
+    { name: cycle.spec.name })}. ${fill(W.managerDue,
+    { date: shortDay(cycle.spec.dates.managerDue) })}.`;
   return (
     <>
       <FilterList title={W.title}
-        lede={cycle === undefined ? W.lede : `${W.lede} ${fill(W.cycle,
-          { name: cycle.spec.name })}. ${fill(W.managerDue,
-          { date: shortDay(cycle.spec.dates.managerDue) })}. ` +
-          `Reviews to do: ${reviewsToDo(data, state)}.`}
+        lede={`${cycleLine} ${rateNow}.`}
         rows={rows} rowKey={(r) => r.id}
         searchText={(r) => `${r.name} ${r.title}`}
         rowHref={(r) => hrefOf("people", "appraisal", r.id)}
         segments={[
           { id: "all", label: W.all, match: () => true },
-          { id: "todo", label: W.needs, match: (r) =>
-            r.selfSent && !r.managerSent },
+          { id: "todo", label: W.needs, match: (r) => teamRateNow(r) },
         ]}
         columns={[
           { key: "p", label: W.person, render: (r) => (
@@ -70,8 +98,9 @@ export function TeamReviews() {
               <span className={s.sub}>{r.title}</span>
             </span>) },
           { key: "s", label: W.appraisal, render: (r) => (
-            <Status tone={TONE(r)}>{r.selfSent && !r.managerSent
-              ? W.mgrTodo : STATUS_WORD[r.status]}</Status>) },
+            <Status tone={TONE(r)}>{teamRateNow(r) ? W.mgrTodo
+              : waitingOnEmployee(r) ? W.waitOnEmployee
+                : STATUS_WORD[r.status]}</Status>) },
           { key: "r", label: W.ratingCol, render: (r) =>
             r.managerRating !== null ? ratingWords(r.managerRating)
               : r.suggestion.rating !== null && r.selfSent

@@ -123,6 +123,25 @@ export function candidates(d: DemoData, c: CycleView,
 export type ToDoPart = "own" | "team" | "cycle" | "all";
 
 /**
+ * A team review the manager can rate now: the employee's self review is
+ * in, the manager's is not, and the open cycle still lets the manager
+ * edit. The one rule behind "to rate now" on Home, on the reviews page
+ * and in the Me count. A self review not yet sent is not the manager's
+ * work (see `waitingOnEmployee`).
+ */
+export function teamRateNow(r: ReviewView): boolean {
+  return r.cycle.stage !== "draft" && !r.cycle.closed && r.selfSent &&
+    !r.managerSent && apprMay("manager-edit", { stage: r.cycle.stage,
+      locked: r.cycle.locked, selfSubmitted: r.selfSent,
+      managerSubmitted: r.managerSent }).ok;
+}
+
+/** A team review the employee has not started yet: the manager waits. */
+export const waitingOnEmployee = (r: ReviewView): boolean =>
+  r.cycle.stage !== "draft" && !r.cycle.closed && !r.selfSent &&
+  !r.managerSent;
+
+/**
  * "Reviews to do" for the person the role stands for: their own self
  * review, the team reviews waiting for them, calibration for HR and the
  * sign-off for the General manager. Appraisals only: never part of the
@@ -141,8 +160,7 @@ export function reviewsToDo(d: DemoData, s: DemoState,
         selfSubmitted: r.selfSent, managerSubmitted: r.managerSent };
       if (want("own") && r.employeeId === me && !r.selfSent &&
         apprMay("self-edit", ctx).ok) n += 1;
-      if (want("team") && r.managerId === me && r.selfSent &&
-        !r.managerSent && apprMay("manager-edit", ctx).ok) n += 1;
+      if (want("team") && r.managerId === me && teamRateNow(r)) n += 1;
     }
     if (want("cycle") && s.role === "hr" && c.stage === "calibration") {
       n += 1;

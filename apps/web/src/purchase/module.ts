@@ -5,6 +5,7 @@ import type { PurchaseSlice } from "./model";
 import { PURCHASE_INITIAL } from "./model";
 import { PURCHASE_TYPES, reducePurchase, type PurchaseAction } from
   "./state";
+import { purchaseHomeTile } from "./homeTile";
 import { purchaseNotes, purchaseTasks } from "./work";
 
 declare module "../demo/state" {
@@ -44,5 +45,9 @@ export default defineModule({
   ],
   tasks: () => [
     { id: "purchase", provide: (d, s) => purchaseTasks(d, s) },
+  ],
+  tiles: () => [
+    { id: "my-purchase", boards: ["manager"], decision: true,
+      provide: (d, s, lang) => purchaseHomeTile(d, s, lang) },
   ],
 });

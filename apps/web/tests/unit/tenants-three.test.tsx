@@ -266,10 +266,13 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
     it("the inbox and the providers leave it out", () => {
       const r = registry();
       const off = (m: string): boolean => !INSURER_ONLY.includes(m as never);
-      // Only these stay: they belong to no tenant flag.
+      // Only these stay: they belong to no tenant flag. (Updated for
+      // walkfix-4: Purchase and OKR each add a manager card, "my-purchase"
+      // and "my-checkins"; neither is hidden by this tenant's flags.)
       expect(r.tiles(off).map((t) => t.id).sort())
-        .toEqual(["recognition", "resignations"]);
-      expect(r.tiles()).toHaveLength(4);
+        .toEqual(["my-checkins", "my-purchase", "recognition",
+          "resignations"]);
+      expect(r.tiles()).toHaveLength(6);
       use("zarqan");
       expect(sectionOn("commissions")).toBe(false);
       expect(areaOn("commissions.report")).toBe(false);

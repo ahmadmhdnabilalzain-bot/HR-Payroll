@@ -4,12 +4,16 @@ import { personFor, requestRows } from "../../demo/time-off";
 import { expiryCounts, urgentCount } from "../../people/expiry/model";
 import type { Area, NavCtx } from "../types";
 
-/** Leave requests waiting for the viewer (HR sees every waiting one). */
-function waitingLeave(c: NavCtx): number {
-  const me = personFor(c.data, c.state.role);
-  const all = c.state.role === "hr" || c.state.role === "gm";
-  return requestRows(c.data, c.state).filter((r) => r.state === "waiting" &&
-    (all || r.approverId === me || r.employeeId === me)).length;
+/**
+ * Leave requests waiting for the viewer's decision, for HR and the
+ * General manager (they decide every one). A manager's leave decisions
+ * are counted once, under Requests (requests.waiting), so this entry
+ * does not count them again; other seats decide no leave here.
+ */
+function waitingLeave(c: NavCtx): number | null {
+  if (c.state.role !== "hr" && c.state.role !== "gm") return null;
+  return requestRows(c.data, c.state).filter((r) => r.state === "waiting")
+    .length;
 }
 
 const HR_GM = ["hr", "gm"] as const;
