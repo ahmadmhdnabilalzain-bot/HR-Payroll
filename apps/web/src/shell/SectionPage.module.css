@@ -1,3 +1,7 @@
+/*
+ * The "All pages" index (`#/s/all`) and a phone section page: one
+ * column of word blocks, each a SectionHeader over its kit cards.
+ */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9,7 +13,10 @@
 }
 
 .title {
+  margin: 0;
+  color: var(--color-text);
   font-size: var(--text-3xl);
+  line-height: var(--text-title-lh);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -19,7 +26,7 @@
   gap: var(--space-3);
 }
 
+/* A word's title (Work, Money, ...): the kit section title. */
 .word {
   font-size: var(--text-lg);
-  font-weight: 600;
 }
