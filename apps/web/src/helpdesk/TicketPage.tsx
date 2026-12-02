@@ -14,6 +14,7 @@ import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
 import { threadOf, ticketOf } from "./world";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 import x from "./tickets.module.css";
 
 function Clocks(p: { desk: Desk; t: Ticket }) {
@@ -50,9 +51,11 @@ function Line(p: { desk: Desk; t: Ticket; m: Message }) {
   const by = m.kind === "customer" ? requesterOf(desk, t) : desk.who(m.by);
   return (
     <li className={s.msg} data-kind={m.kind}>
-      <strong>{desk.say(`core.msg.${m.kind}` as WordKey)}</strong>
-      <span className={s.when}>{by} · {desk.at(m.at)}</span>
-      <span>{m.text}</span>
+      <Card pad="none" informational className={s.bubble}>
+        <strong>{desk.say(`core.msg.${m.kind}` as WordKey)}</strong>
+        <span className={s.when}>{by} · {desk.at(m.at)}</span>
+        <span>{m.text}</span>
+      </Card>
     </li>
   );
 }

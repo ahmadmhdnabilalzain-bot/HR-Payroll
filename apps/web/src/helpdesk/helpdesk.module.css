@@ -129,7 +129,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
   inline-size: 100%;
@@ -159,9 +159,6 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
 }
 .list {
   list-style: none;
@@ -251,20 +248,20 @@
 .msg {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
-.msg[data-kind="note"] {
+/* The message box: a kit Card that holds the text of one entry. */
+.bubble {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+.msg[data-kind="note"] > .bubble {
   border-style: dashed;
   border-color: var(--color-divider-strong);
 }
 .msg[data-kind="system"] {
-  background: transparent;
-  border: 0;
   padding-block: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);

@@ -7,6 +7,7 @@ import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
 import { visitOf } from "./world";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 import x from "./tickets.module.css";
 
 /** Make a task from the ticket, once. */
@@ -111,10 +112,11 @@ function VisitHand(p: { desk: Desk; t: Ticket; can: boolean }) {
 /** Hand-offs: a task for a colleague, a visit to a site. */
 export function HandOffs(p: { desk: Desk; t: Ticket; can: boolean }) {
   return (
-    <section className={s.panel} aria-label={p.desk.say("tk.hand.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={p.desk.say("tk.hand.title")}>
       <h2 className={x.sub}>{p.desk.say("tk.hand.title")}</h2>
       <TaskHand {...p} />
       <VisitHand {...p} />
-    </section>
+    </section></Card>
   );
 }

@@ -5,6 +5,7 @@ import type { Ticket } from "./model";
 import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 import x from "./tickets.module.css";
 
 type Then = "open" | "pending" | "resolved";
@@ -36,7 +37,8 @@ export function ReplyBox(p: { desk: Desk; t: Ticket }) {
     setText(""); setCanned(""); setDone(true);
   };
   return (
-    <section className={s.panel} aria-label={say("tk.reply.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={say("tk.reply.title")}>
       <h2 className={x.sub}>{say("tk.reply.title")}</h2>
       <p className={s.honest}>{say("tk.reply.honest")}</p>
       <Field label={say("tk.reply.canned")}>
@@ -59,7 +61,7 @@ export function ReplyBox(p: { desk: Desk; t: Ticket }) {
               : b.secondary}`} onClick={() => send(then)}>{say(k)}</button>
         ))}
       </div>
-    </section>
+    </section></Card>
   );
 }
 
@@ -77,7 +79,8 @@ export function NoteBox(p: { desk: Desk; t: Ticket }) {
     setText(""); setDone(true);
   };
   return (
-    <section className={s.panel} aria-label={desk.say("tk.note.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={desk.say("tk.note.title")}>
       <h2 className={x.sub}>{desk.say("tk.note.title")}</h2>
       <Field label={desk.say("core.msg.note")}>
         <textarea value={text} onChange={(e) => {
@@ -90,7 +93,7 @@ export function NoteBox(p: { desk: Desk; t: Ticket }) {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={save}>{desk.say("tk.note.save")}</button>
       </div>
-    </section>
+    </section></Card>
   );
 }
 
@@ -111,7 +114,8 @@ export function CustomerBox(p: { desk: Desk; t: Ticket; own: boolean }) {
     setText(""); setDone(true);
   };
   return (
-    <section className={s.panel} aria-label={w("title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={w("title")}>
       <h2 className={x.sub}>{w("title")}</h2>
       <Field label={w("text")}>
         <textarea value={text} onChange={(e) => {
@@ -123,6 +127,6 @@ export function CustomerBox(p: { desk: Desk; t: Ticket; own: boolean }) {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={send}>{w("send")}</button>
       </div>
-    </section>
+    </section></Card>
   );
 }

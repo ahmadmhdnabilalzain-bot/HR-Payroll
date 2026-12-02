@@ -7,6 +7,7 @@ import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
 import { queueOf } from "./world";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 import x from "./tickets.module.css";
 
 const NEXT: Record<Status, Status[]> = { new: ["open", "pending",
@@ -21,7 +22,8 @@ export function StatusPanel(p: { desk: Desk; t: Ticket }) {
   const key = (to: Status): WordKey => to === "open" && t.status ===
     "resolved" ? "tk.act.reopen" : `tk.act.${to}` as WordKey;
   return (
-    <section className={s.panel} aria-label={desk.say("tk.status.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={desk.say("tk.status.title")}>
       <h2 className={x.sub}>{desk.say("tk.status.title")}</h2>
       <div className={s.actions}>
         {NEXT[t.status].map((to) => (
@@ -29,7 +31,7 @@ export function StatusPanel(p: { desk: Desk; t: Ticket }) {
             to === "closed" ? b.primary : b.secondary}`}
           onClick={() => go(to)}>{desk.say(key(to))}</button>))}
       </div>
-    </section>
+    </section></Card>
   );
 }
 
@@ -43,7 +45,8 @@ export function AssignPanel(p: { desk: Desk; t: Ticket }) {
   const assign = (to: string | null): void => desk.act({
     type: "hd-ticket-assign", id: t.id, to, by: desk.me, at: desk.now });
   return (
-    <section className={s.panel} aria-label={say("tk.assign.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={say("tk.assign.title")}>
       <h2 className={x.sub}>{say("tk.assign.title")}</h2>
       <Field label={say("tk.assign.to")}>
         <select value={t.assignee ?? ""} onChange={(e) => {
@@ -78,7 +81,7 @@ export function AssignPanel(p: { desk: Desk; t: Ticket }) {
           {PRIORITIES.map((v) => <option key={v} value={v}>
             {say(`core.pr.${v}`)}</option>)}
         </select></Field>
-    </section>
+    </section></Card>
   );
 }
 
@@ -101,7 +104,8 @@ export function EscalatePanel(p: { desk: Desk; t: Ticket }) {
     setReason("");
   };
   return (
-    <section className={s.panel} aria-label={say("tk.esc.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={say("tk.esc.title")}>
       <h2 className={x.sub}>{say("tk.esc.title")}</h2>
       {t.escalatedTo === null ? null : <p className={s.muted}>
         {say("tk.esc.done", { who: desk.who(t.escalatedTo),
@@ -118,6 +122,6 @@ export function EscalatePanel(p: { desk: Desk; t: Ticket }) {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={go}>{say("tk.esc.go")}</button>
       </div>
-    </section>
+    </section></Card>
   );
 }

@@ -7,6 +7,7 @@ import type { Desk } from "./useDesk";
 import type { WordKey } from "./words";
 import { queueOf, ticketByRef } from "./world";
 import s from "./helpdesk.module.css";
+import { Card } from "../ui/kit";
 
 function whyText(desk: Desk, why: string): string {
   return why.startsWith("word:")
@@ -41,13 +42,14 @@ export function TicketPreview(p: { desk: Desk; kind: Kind; subject: string;
   body: string; qSel: string; pSel: string }) {
   const { desk } = p;
   return (
-    <section className={s.panel} aria-label={desk.say("intake.pv.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={desk.say("intake.pv.title")}>
       <h2 className={s.h2}>{desk.say("intake.pv.title")}</h2>
       <ul className={s.steps}>
         {routeLines(desk, p.kind, `${p.subject} ${p.body}`, p.qSel, p.pSel)
           .map((l) => <li key={l}>{l}</li>)}
       </ul>
-    </section>
+    </section></Card>
   );
 }
 
@@ -81,7 +83,8 @@ export function MailPreview(p: { desk: Desk; mail: Mail }) {
   const plan = mailPlan(desk, mail);
   const v = readMail(mail);
   return (
-    <section className={s.panel} aria-label={desk.say("intake.pv.title")}>
+    <Card pad="none" container>
+      <section className={s.panel} aria-label={desk.say("intake.pv.title")}>
       <h2 className={s.h2}>{desk.say("intake.pv.title")}</h2>
       <p role="status"><strong>{plan.head}</strong></p>
       {plan.lines.length === 0 ? null : <ul className={s.steps}>
@@ -91,6 +94,6 @@ export function MailPreview(p: { desk: Desk; mail: Mail }) {
           plan.lines)}>
           <span>{desk.say("intake.ex.open")}</span></Explainable>
       </p>
-    </section>
+    </section></Card>
   );
 }
