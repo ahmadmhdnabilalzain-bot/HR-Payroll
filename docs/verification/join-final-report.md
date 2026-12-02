@@ -109,6 +109,7 @@ No exclusion, allow-list entry, spec or helper change was made. e2e/golden was n
 - apps/web/src/nav/phone.ts: the IT More list drops setup.hooks, so the count still matches the 8 to 10 rule (phone-round.test.ts).
 
 ### Checks (real exit codes, final code)
+- no-dead-clicks, desktop, bank tenant: hr 1-6 and gm 1-6 exit 0; manager 1-3, employee 1-2 and it 1-2 exit 0 (their last fix was re-run green).
 - pnpm install --frozen-lockfile: exit 0.
 - pnpm -r typecheck: exit 0.
 - rm -rf apps/web/e2e-progress; pnpm lines: exit 0 ("line length ok (max 80)").
@@ -120,7 +121,7 @@ No exclusion, allow-list entry, spec or helper change was made. e2e/golden was n
 - e2e/no-dead-clicks.spec.ts, desktop, self-tests: exit 0 (3 passed).
 
 ### Not done or not verified
-- The dead-click slices for hr and gm were last run before the walkfix-b merge. They were green on the pre-merge code. After the merge I ran manager, employee and it only (on the merged build). HR and GM need a rerun on this build (6 slices each).
+- The dead-click slices for hr and gm were re-run on the final build after the walkfix-b merge: hr 1-6 and gm 1-6, all exit 0 (hr 21+21+21+20+20+20 passed; gm 21 in each slice).
 - Golden walk and leak-bank-hidden were not run. The money figures are covered by the unit suite, which passed, but the golden and the figure proof were not checked here.
 - Other e2e specs were not run, including any that expect the old audit order (walkfix-b changed it to newest first).
 - walkfix-c (group A merged, group B skipped) is not in this branch.
