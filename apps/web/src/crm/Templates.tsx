@@ -47,7 +47,7 @@ function Orphans(p: { crm: Crm }) {
   const known = new Set(crm.tpl.stages.map((x) => x.id));
   const lost = crm.w.opps.filter((o) => !known.has(o.stage));
   return (
-    <Panel title={say("set.orphans")}>
+    <Panel title={say("set.orphans")} informational={lost.length === 0}>
       {lost.length === 0 ? <Empty text={say("set.orphansNone")} />
         : (
           <>

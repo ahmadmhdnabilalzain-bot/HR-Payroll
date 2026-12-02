@@ -78,12 +78,18 @@ export function Empty(p: { text: string }) {
   );
 }
 
-/** A titled block on a kit card: the title row, then the body. */
+/**
+ * A titled block on a kit card: the title row, then the body. Pass
+ * `informational` when the body holds no control (an empty state, a
+ * read-only figure), so the dead-click check does not expect one.
+ */
 export function Panel(p: { title: string; children: ReactNode;
-  count?: ReactNode; sub?: ReactNode; action?: ReactNode }) {
+  count?: ReactNode; sub?: ReactNode; action?: ReactNode;
+  informational?: boolean }) {
   const id = useId();
   return (
-    <Card as="section" labelledBy={id} pad="md">
+    <Card as="section" labelledBy={id} pad="md"
+      informational={p.informational === true}>
       <SectionHeader level={3} id={id} title={p.title}
         {...(p.count === undefined ? {} : { count: p.count })}
         {...(p.sub === undefined ? {} : { sub: p.sub })}

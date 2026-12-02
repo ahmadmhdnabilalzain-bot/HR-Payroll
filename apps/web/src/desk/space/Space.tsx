@@ -81,7 +81,8 @@ export function Space(p: { rest: string[] }) {
       <Days pic={pic} say={say} />
       <Teams pic={pic} say={say} />
       <Zones pic={pic} say={say} />
-      <Card as="section" labelledBy="space-prop" pad="md">
+      <Card as="section" labelledBy="space-prop" pad="md"
+        informational={co.saving <= 0}>
         <SectionHeader level={2} id="space-prop" title={say("sec.prop")} />
         {co.saving <= 0 ? (
           <Empty compact title={say("pr.noneTitle")}
@@ -107,7 +108,7 @@ export function Space(p: { rest: string[] }) {
 function Days(p: { pic: Picture; say: Say }) {
   const { say, pic } = p;
   return (
-    <Card as="section" labelledBy="space-days" pad="md">
+    <Card as="section" labelledBy="space-days" pad="md" informational>
       <SectionHeader level={2} id="space-days" title={say("sec.days")} />
       <div className={s.tableWrap}>
         <table className={`${s.table} ${r.rows}`}
@@ -133,7 +134,7 @@ function Teams(p: { pic: Picture; say: Say }) {
   const { say } = p;
   const { lang } = useLocale();
   return (
-    <Card as="section" labelledBy="space-teams" pad="md">
+    <Card as="section" labelledBy="space-teams" pad="md" informational>
       <SectionHeader level={2} id="space-teams" title={say("sec.teams")} />
       <div className={s.tableWrap}>
         <table className={`${s.table} ${r.rows}`}
@@ -162,7 +163,7 @@ function Zones(p: { pic: Picture; say: Say }) {
   const { say } = p;
   const { lang } = useLocale();
   return (
-    <Card as="section" labelledBy="space-zones" pad="md">
+    <Card as="section" labelledBy="space-zones" pad="md" informational>
       <SectionHeader level={2} id="space-zones" title={say("sec.zones")} />
       <div className={s.tableWrap}>
         <table className={`${s.table} ${r.rows}`}

@@ -48,12 +48,11 @@ export function Safety(p: { rest: string[] }) {
         doc={() => confirmationsDoc(all, c.asOf)} /> : undefined}>
       <div className={r.stats}>
         <StatTile flat icon={GraduationCap}
-          label={t("swDesk.safetyStatTrainings")} value={all.length}
-          informational={false} />
+          label={t("swDesk.safetyStatTrainings")} value={all.length} />
         <StatTile flat icon={ShieldCheck}
           label={t("swDesk.safetyStatMine")}
           value={t("swDesk.safetyOf", { n: String(mineDone),
-            total: String(all.length) })} informational={false} />
+            total: String(all.length) })} />
       </div>
       <ul className={r.list} aria-label={t("swDesk.safetyStatTrainings")}>
         {shown.map((x) => <Training key={x.training.id} x={x}
