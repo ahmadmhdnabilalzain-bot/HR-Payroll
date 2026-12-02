@@ -1,3 +1,4 @@
+import { Card } from "../ui/kit";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { BankRecordPage, BanksPage } from "./Banks";
@@ -15,7 +16,9 @@ export function PayHistView(p: ViewProps) {
     return (
       <div className={s.wrap}>
         <PageHead title={o.say("na.title")} />
-        <p className={s.note}>{o.say("na.body")}</p>
+        <Card informational pad="md">
+          <p className={s.note}>{o.say("na.body")}</p>
+        </Card>
       </div>
     );
   }
