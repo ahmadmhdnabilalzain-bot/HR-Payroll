@@ -97,7 +97,10 @@ export async function supportRequestRefusal(tx: Db, deps: HandlerDeps,
 
 async function refused(tx: Db, deps: HandlerDeps, r: SeatRequest, now: Date,
   reason: SupportDecisionCode): Promise<ApiError> {
-  const parts = `${r.userId}|${r.seatId ?? "none"}|${r.routeId}`;
+  // The counters are global, so the company is part of the key: a refusal
+  // in one company never suppresses another company's audit row.
+  const seat = r.seatId ?? "none";
+  const parts = `${r.companyId}|${r.userId}|${seat}|${r.routeId}`;
   if (await refusalAuditedFor(tx, deps, "support-refuse", parts)) {
     await audit(tx, r, now, "support.request-refused", reason);
   }
