@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (3 merged, waiting for group B: walkfix-6b-no-preset, walkfix-9b-arabic, walkfix-15-nav, walkfix-16-manager-rest, walkfix-17-demo-letters; none is on the remote yet)
+STATUS: NOT DONE: group B skipped (none of walkfix-6b, walkfix-9b, walkfix-15, walkfix-16, walkfix-17 reported STATUS: DONE within 75 minutes of group A)
 
 # v2-walkfix-c: integration report
 
@@ -48,6 +48,22 @@ merge is `--no-ff`. Exit codes are real exit codes, read directly.
   and compoff-bradford give a reason before they decline. meetings.spec.ts
   clicks "Decline" on a meeting invite (an attendee reply, not a decision), so
   it is not a decline the rule covers. No expectation was changed.
+
+## Group B (skipped, all five)
+
+| Branch | Head checked | Report at deadline | Result |
+| --- | --- | --- | --- |
+| claude/walkfix-6b-no-preset | 45b0862 | none on the branch | skipped |
+| claude/walkfix-9b-arabic | a446392 | none on the branch | skipped |
+| claude/walkfix-15-nav | d3f01b5 | none on the branch | skipped |
+| claude/walkfix-16-manager-rest | 8b51b99 | none on the branch | skipped |
+| claude/walkfix-17-demo-letters | c04bd1f | none on the branch | skipped |
+
+Each was polled every 5 minutes for 75 minutes after group A; their heads
+moved during the wait, but no report reached STATUS: DONE. Their work is not
+in this branch. A dry run (git merge-tree) on the earlier heads showed
+conflicts in home/board/words.ts, HomeBoard.tsx, team-today.ts, ApprovalForm.tsx,
+LeaveFor.tsx, text-changes.md and audit-coverage.test.ts.
 
 ## Test expectations changed
 
