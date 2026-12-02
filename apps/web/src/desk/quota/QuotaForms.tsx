@@ -1,5 +1,6 @@
 import { useState } from "react";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import s from "../desk.module.css";
 import { useDo } from "../ui";
 import { parseFils } from "./alloc";
@@ -48,8 +49,8 @@ export function QuotaForms(p: { pic: Picture; say: Say }) {
       .map((r) => present1(r.id, BigInt(SAMPLE_PRESENT_FILS[r.id]!)))],
   say("said.sample"));
   return (
-    <section className={s.section} aria-label={say("set.title")}>
-      <h2 className={s.h2}>{say("set.title")}</h2>
+    <Card as="section" ariaLabel={say("set.title")}>
+      <SectionHeader title={say("set.title")} />
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         saveTarget();
@@ -84,6 +85,6 @@ export function QuotaForms(p: { pic: Picture; say: Say }) {
           </div>
         </form>)}
       <p className={s.muted}>{say("set.note")}</p>
-    </section>
+    </Card>
   );
 }
