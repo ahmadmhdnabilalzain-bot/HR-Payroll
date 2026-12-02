@@ -1,4 +1,5 @@
 import { Outside } from "../shell/Outside";
+import { Card } from "../ui/kit";
 import { FilterList } from "../ui/templates";
 import { canSee, OffPage, statusHref, useEp } from "./Parts";
 import {
@@ -41,14 +42,14 @@ export function StatusPage() {
     <FilterList title={t("esignProvider.statusTitle")}
       lede={t("esignProvider.statusLede")}
       meta={(
-        <div className={css.card}>
+        <Card container pad="md">
           <p className={css.note}>
             {t("esignProvider.outCount")}: {out}</p>
           <details className={css.figure}>
             <summary>{t("esignProvider.outWhy")}</summary>
             <p className={css.note}>{t("esignProvider.outWhyText")}</p>
           </details>
-        </div>)}
+        </Card>)}
       rows={rows} rowKey={(r) => r.id} searchText={(r) => r.title}
       rowHref={(r) => statusHref(r.id)}
       columns={[
