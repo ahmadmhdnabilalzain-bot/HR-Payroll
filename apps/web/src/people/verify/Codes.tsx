@@ -5,15 +5,16 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
-import { Card } from "../../ui/kit";
+import { Card, StatusChip } from "../../ui/kit";
 import { QrCode } from "../../ui/QrCode";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
-import { Stack, Status } from "../papers/Status";
 import { personFor } from "../../demo/time-off";
 import { type PdfDoc } from "../../pdf";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { checkUrl, codeRows, whenOf, type CodeRow } from "./model";
+import { KIT_TONE, checkUrl, codeRows, whenOf, type CodeRow }
+  from "./model";
+import { PersonLine } from "./Person";
 import v from "./verify.module.css";
 import { STATUS_TONE, V } from "./words";
 
@@ -27,40 +28,39 @@ export function Codes() {
   const nameOf = (id: string): string =>
     data.people.person(id)?.name[lang] ?? id;
   return (
-    <Card pad="sm">
-      <FilterList title={V.codesTitle} lede={V.codesLede} rows={rows}
-        rowKey={(l) => l.id}
-        searchText={(l) => `${l.display.kind} ${nameOf(l.employeeId)} ${
-          l.code}`}
-        rowHref={(l) => hrefOf("people", "verify", "letters", l.id)}
-        segments={[
-          { id: "all", label: V.all, match: () => true },
-          { id: "valid", label: V.valid, match: (l) => l.status === "valid" },
-          { id: "withdrawn", label: V.withdrawn, match: (l) =>
-            l.status === "withdrawn" },
-        ]}
-        columns={[
-          { key: "k", label: V.letter, render: (l) => (
-            <Stack main={l.display.kind} sub={nameOf(l.employeeId)} />) },
-          { key: "c", label: V.code, render: (l) => (
-            <span className={v.code}>{l.code}</span>) },
-          { key: "i", label: V.issued,
-            render: (l) => whenOf(l.issuedOn.iso, lang) },
-          { key: "s", label: V.status, render: (l) => (
-            <Status word={l.display.status}
-              tone={STATUS_TONE[l.status]} />) },
-        ]}
-        empty={V.codesEmpty}
-        pdf={(shown): PdfDoc => ({ kind: "list", title: V.codesTitle,
-          subtitle: V.codesLede, sections: [{ table: { columns: [V.letter,
-            "Person", V.code, V.issued, V.status], rows: shown.map((l) => [
-            l.display.kind, nameOf(l.employeeId), l.code,
-            whenOf(l.issuedOn.iso, lang), l.display.status]) } }] })}
-        actions={(
-          <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("people", "verify", "check")}>{V.checkOpen}</a>
-        )} />
-    </Card>
+    <FilterList title={V.codesTitle} lede={V.codesLede} rows={rows}
+      rowKey={(l) => l.id}
+      searchText={(l) => `${l.display.kind} ${nameOf(l.employeeId)} ${
+        l.code}`}
+      rowHref={(l) => hrefOf("people", "verify", "letters", l.id)}
+      segments={[
+        { id: "all", label: V.all, match: () => true },
+        { id: "valid", label: V.valid, match: (l) => l.status === "valid" },
+        { id: "withdrawn", label: V.withdrawn, match: (l) =>
+          l.status === "withdrawn" },
+      ]}
+      columns={[
+        { key: "k", label: V.letter, render: (l) => (
+          <PersonLine id={l.employeeId} name={nameOf(l.employeeId)}
+            main={l.display.kind} sub={nameOf(l.employeeId)} />) },
+        { key: "c", label: V.code, render: (l) => (
+          <span className={v.code}>{l.code}</span>) },
+        { key: "i", label: V.issued,
+          render: (l) => whenOf(l.issuedOn.iso, lang) },
+        { key: "s", label: V.status, render: (l) => (
+          <StatusChip tone={KIT_TONE[STATUS_TONE[l.status]]}>
+            {l.display.status}</StatusChip>) },
+      ]}
+      empty={V.codesEmpty}
+      pdf={(shown): PdfDoc => ({ kind: "list", title: V.codesTitle,
+        subtitle: V.codesLede, sections: [{ table: { columns: [V.letter,
+          "Person", V.code, V.issued, V.status], rows: shown.map((l) => [
+          l.display.kind, nameOf(l.employeeId), l.code,
+          whenOf(l.issuedOn.iso, lang), l.display.status]) } }] })}
+      actions={(
+        <a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("people", "verify", "check")}>{V.checkOpen}</a>
+      )} />
   );
 }
 
@@ -119,12 +119,14 @@ export function CodeRecord(props: { id: string }) {
       actions={actions}
       tabs={[
         { id: "bank", label: V.preview, render: () => (
-          <Card pad="lg">
-            <div className={v.result}>
+          <Card pad="lg" informational>
+            <Card pad="md" informational variant="tinted"
+              tone={l.status === "valid" ? "positive" : "neutral"}
+              className={v.result}>
               <h2>{l.status === "valid" ? V.validTitle
                 : V.withdrawnTitle}</h2>
               <p>{l.statement}</p>
-            </div>
+            </Card>
             <QrCode value={checkUrl(l.code)} caption={t("tpl.verifyQr")} />
             <p className={v.note}>{V.previewHelp}</p>
           </Card>) },

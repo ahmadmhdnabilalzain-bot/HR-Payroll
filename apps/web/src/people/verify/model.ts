@@ -9,6 +9,12 @@ import { hrefOf } from "../../demo/route";
 import { dayText } from "../words";
 import { letterRows } from "../papers/model";
 import type { Lang } from "../../i18n/types";
+import type { Tone } from "../papers/words";
+import type { KitTone } from "../../ui/kit/tone";
+
+/** The kit's tone for each status tone the lists use (word always set). */
+export const KIT_TONE: Record<Tone, KitTone> = { ok: "positive",
+  warn: "attention", danger: "critical", info: "info", quiet: "neutral" };
 
 /**
  * The letter codes and intake rows as the screens read them: the
