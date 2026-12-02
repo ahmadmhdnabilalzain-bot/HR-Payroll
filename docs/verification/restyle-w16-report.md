@@ -1,4 +1,4 @@
-STATUS: NOT DONE: all five folders restyled and committed, but two shell/shared-template defects remain on fleet pages and fleet/mine is not visually verified (details below).
+STATUS: NOT DONE: all five folders restyled and committed. Open items: two fleet defects in shared template and shell (fines avatar, report tab overlap), fleet/mine not visually verified, and the golden text test fails on join-final as well (pre-existing, not this restyle).
 
 # Restyle W16 report: pos, assets, fleet, contracts, billing
 
@@ -66,7 +66,7 @@ No visible strings were added or changed. No word files were edited.
 - Desktop e2e, pos + assets + fleet + contracts specs: 0 (23 passed). Billing desktop: 0 (7 passed). Billing phone: 0 (6 passed).
 - Phone no-sideways spec (run before the last fixes): 24 passed, 0 failed.
 - No-dead-clicks, desktop: the run was cut off by the 25 minute limit (exit 124). Every group that ran for assets, billing, contracts, fleet and pos passed. Seven failures occurred, all in other modules: dedbasis+dimport+directory-sync+doc+docgaps+docread+einvoice, intel, leaveadv+loanask+mailmerge+me, parttime+payables+payelements, and people 1/2 and 2/2. Not in this restyle's scope; not investigated.
-- Golden shard (desktop): see the line at the end of this report.
+- Golden shard (desktop), `e2e/golden-text.spec.ts` (hr and gm): FAILED on both personas, exit 1. The same test fails identically on the base commit a8cfc09f (checked in a separate worktree, which has now been removed). The added text is shell rail text ("Work", "Z", "6 waiting"): HR section identical on both branches (7, 7, and 6 lines). Golden files were not changed. So this failure is pre-existing on join-final, not caused by this restyle. GM was not separately compared against base.
 - UI conformance (`scripts/ui-conformance.mjs --hash` over the 24 owned routes, plus fleet): 0 screens with a failing check after the empty-state fix. No owned screen had a row in `apps/web/tests/unit/ui-conformance.baseline.json`, so no baseline or latest-file rows were changed. No allow-list or baseline entries were added.
 
 ## Screenshots
@@ -94,7 +94,7 @@ No visible strings were added or changed. No word files were edited.
 
 - Fleet mine: visual review at both widths with a manager persona.
 - Defects 1 and 2 above (shared template and shell).
-- Golden shard result (below).
+- Golden shard: pre-existing failure on join-final (see Checks); needs a golden update decided by the controller.
 - Per the brief, the lead should decide the two kit gaps.
 
-Golden shard result: PENDING_GOLDEN_RESULT
+Golden shard result: FAILED on join-final too; not a regression from this restyle (see Checks).
