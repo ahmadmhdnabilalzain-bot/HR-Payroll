@@ -6,10 +6,15 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { Target, Wallet } from "../../ui/kit/icons";
 import { financeOf, useDeskLite } from "../ctx";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Pill, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import own from "./Cashflow.module.css";
 import { demoBalance, demoReceivables } from "./demo-adapter";
 import { cashflowDoc } from "./doc";
 import { Explain } from "./Explain";
@@ -60,37 +65,33 @@ export function Cashflow(_p: { rest: string[] }) {
         doc={() => cashflowDoc(f, say, lang)} />}>
       <p className={s.warn} role="note">{say("scope")}</p>
       <PortNote adapter={bal.adapter} />
-      <div className={s.tableWrap}>
-      <table className={s.table} aria-label={say("balanceLine",
-        { date: day(f.balanceAsOf) })}>
-        <tbody>
-          <tr><th scope="row">{say("balanceLine",
-            { date: day(f.balanceAsOf) })}</th>
-          <td><Money value={f.balance} size="sm" /></td>
-          <td>{why(say("ex.balance"),
-            { kind: "balance" })}</td></tr>
-          <tr><th scope="row">{say("marginLine")}</th>
-            <td><Money value={f.margin} size="sm" /></td>
-            <td>{why(say("ex.margin"), { kind: "margin" })}</td></tr>
-        </tbody>
-      </table>
-      </div>
-      {!f.marginSet && <p className={s.meta}>{say("marginNone")}</p>}
-      <div className={s.row}>
-        <label className={s.field}>{say("marginLabel")}
-          <input className={s.input} inputMode="decimal" value={draft}
-            onChange={(e) => setDraft(e.target.value)} /></label>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={save}>{say("marginSave")}</button>
-        <label className={s.field}>{say("runs")}
-          <select className={s.input} value={runs}
-            onChange={(e) => setRuns(Number(e.target.value))}>
-            {Array.from({ length: MAX_RUNS }, (_x, i) => i + 1).map((n) =>
-              <option key={n} value={n}>{n}</option>)}
-          </select></label>
-      </div>
+      <ul className={own.totals}>
+        <li><StatTile icon={Wallet}
+          label={say("balanceLine", { date: day(f.balanceAsOf) })}
+          value={<Money value={f.balance} size="md" />}
+          sub={why(say("ex.balance"), { kind: "balance" })} /></li>
+        <li><StatTile icon={Target} label={say("marginLine")}
+          value={<Money value={f.margin} size="md" />}
+          sub={why(say("ex.margin"), { kind: "margin" })} /></li>
+      </ul>
+      {!f.marginSet && <p className={own.meta}>{say("marginNone")}</p>}
+      <Card container>
+        <div className={own.row}>
+          <label className={s.field}>{say("marginLabel")}
+            <input className={s.input} inputMode="decimal" value={draft}
+              onChange={(e) => setDraft(e.target.value)} /></label>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={save}>{say("marginSave")}</button>
+          <label className={s.field}>{say("runs")}
+            <select className={s.input} value={runs}
+              onChange={(e) => setRuns(Number(e.target.value))}>
+              {Array.from({ length: MAX_RUNS }, (_x, i) => i + 1).map((n) =>
+                <option key={n} value={n}>{n}</option>)}
+            </select></label>
+        </div>
+      </Card>
       {bad && <p className={s.warn} role="alert">{say("marginBad")}</p>}
-      <ul className={s.list} aria-label={say("title")}>
+      <ul className={own.list} aria-label={say("title")}>
         {f.runs.map((r) => (
           <RunCard key={r.date} r={r} day={day} why={why} />))}
       </ul>
@@ -116,15 +117,13 @@ function RunCard(p: { r: Run; day(iso: string): string;
     { idea: IDEA, kind: "cash-book", ref: r.date }, say("toastBooked"));
   };
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>{say("date",
-          { date: p.day(r.date) })}</h2>
-        <Pill strong={r.state === "short"}>{say(r.state === "short"
-          ? "pillShort" : "pillOk")}</Pill>
-      </div>
-      <div className={s.tableWrap}>
-      <table className={s.table} aria-label={say("date",
+    <Card as="li" container>
+      <SectionHeader title={say("date", { date: p.day(r.date) })}
+        action={<StatusChip tone={r.state === "short" ? "attention"
+          : "positive"}>{say(r.state === "short" ? "pillShort"
+          : "pillOk")}</StatusChip>} />
+      <div className={own.tableWrap}>
+      <table className={own.table} aria-label={say("date",
         { date: p.day(r.date) })}>
         <tbody>
           {row(say("need"), <Money value={r.need} size="sm" />,
@@ -139,15 +138,18 @@ function RunCard(p: { r: Run; day(iso: string): string;
       </table>
       </div>
       {r.state === "short" && (
-        <div className={s.warn} role="status">
-          <p>{say("alert", { date: p.day(r.date) })}</p>
-          <p>{say("alertMore")}</p>
-          {r.booked ? <p><Pill>{say("booked")}</Pill></p> : (
-            <div className={s.actions}>
-              <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={book}>{say("book")}</button>
-            </div>)}
+        <div role="status">
+          <Card variant="tinted" tone="attention" container>
+            <p>{say("alert", { date: p.day(r.date) })}</p>
+            <p>{say("alertMore")}</p>
+            {r.booked ? <p><StatusChip tone="info">{say("booked")}
+              </StatusChip></p> : (
+              <div className={own.actions}>
+                <button type="button" className={`${b.btn} ${b.primary}`}
+                  onClick={book}>{say("book")}</button>
+              </div>)}
+          </Card>
         </div>)}
-    </li>
+    </Card>
   );
 }
