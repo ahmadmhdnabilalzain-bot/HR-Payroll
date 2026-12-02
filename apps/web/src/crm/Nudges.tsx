@@ -39,7 +39,7 @@ export function NudgeView(p: { crm: Crm }) {
       </Panel>
       {picked !== undefined && crm.canWork && (
         <Preview crm={crm} r={picked} onClose={() => setPick(null)} />)}
-      <Panel title={say("nud.tasks")}>
+      <Panel title={say("nud.tasks")} informational={tasks.length === 0}>
         {tasks.length === 0 ? <Empty text={say("nud.tasks.none")} />
           : <ul className={s.tasks}>{tasks.map((a) => (
             <li key={a.id}>
@@ -50,14 +50,15 @@ export function NudgeView(p: { crm: Crm }) {
                 : say("nud.tasks.done", { day: crm.day(a.doneOn) })}</span>
             </li>))}</ul>}
       </Panel>
-      <Panel title={say("nud.log")}>
+      <Panel title={say("nud.log")} informational={log.length === 0}>
         <p className={s.muted}>{say("nud.demo")}</p>
         {log.length === 0 ? <Empty text={say("nud.log.none")} />
           : <ul className={s.tasks}>{log.map((m) => (
             <li key={m.id}>
-              <span>{say("nud.log.line", { day: crm.day(m.on), ref:
-                crm.w.quotes.find((q) => q.id === m.quoteId)?.ref
-                ?? m.quoteId, who: crm.who(m.by) })}</span>
+              <a className={s.link} href={`#/crm/quotes/${m.quoteId}`}>
+                {say("nud.log.line", { day: crm.day(m.on), ref:
+                  crm.w.quotes.find((q) => q.id === m.quoteId)?.ref
+                  ?? m.quoteId, who: crm.who(m.by) })}</a>
               <span>{m.text}</span></li>))}</ul>}
       </Panel>
     </Page>
