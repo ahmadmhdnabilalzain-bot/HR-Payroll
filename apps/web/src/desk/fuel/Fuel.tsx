@@ -7,10 +7,14 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { Clock, ChartPie, ListChecks, Receipt } from "../../ui/kit/icons";
 import { useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Msg, Page, useDo } from "../ui";
+import s from "./Fuel.module.css";
 import { fuelDoc } from "./doc";
 import { askTask, fleetOn, flagged, IDEA, picture, REASON_WORD, TWO_FILLS_DAYS,
   type Fill } from "./model";
@@ -47,22 +51,31 @@ export function Fuel(p: { rest: string[] }) {
       actions={<DownloadDoc filename="fuel-fills"
         doc={() => fuelDoc(pic, name, c.asOf)} />}>
       {!fleetOn() ? (
-        <p className={s.warn} role="status">{t("swDesk.fuelOff")}</p>
+        <Card variant="tinted" tone="attention" informational>
+          <p role="status">{t("swDesk.fuelOff")}</p>
+        </Card>
       ) : (
         <>
-          <Strip items={[[t("swDesk.fuelStatFills"), pic.fills.length],
-            [t("swDesk.fuelStatLook"), list.filter((x) =>
-              x.state === "to-look-at").length],
-            [t("swDesk.fuelStatDone"), list.filter((x) =>
-              x.state !== "to-look-at").length],
-            [t("swDesk.fuelStatTie"), t("swDesk.fuelOf", {
-              n: String(pic.tie.filter((q) => q.equal).length),
-              total: String(pic.tie.length) })]]} />
+          <div className={s.totals}>
+            <StatTile flat icon={Receipt}
+              label={t("swDesk.fuelStatFills")} value={pic.fills.length} />
+            <StatTile flat icon={Clock} tone="attention"
+              label={t("swDesk.fuelStatLook")} value={list.filter((x) =>
+                x.state === "to-look-at").length} />
+            <StatTile flat icon={ListChecks}
+              label={t("swDesk.fuelStatDone")} value={list.filter((x) =>
+                x.state !== "to-look-at").length} />
+            <StatTile flat icon={ChartPie}
+              label={t("swDesk.fuelStatTie")} value={t("swDesk.fuelOf", {
+                n: String(pic.tie.filter((q) => q.equal).length),
+                total: String(pic.tie.length) })} />
+          </div>
           {shown.length === 0 ? (
             <p className={s.muted}>{t("swDesk.fuelEmpty")}</p>
           ) : (
             <ul className={s.list} aria-label={t("swDesk.fuelStatLook")}>
-              {shown.map((x) => <Card key={x.fill.id} x={x} day={day} />)}
+              {shown.map((x) => <FillCard key={x.fill.id} x={x}
+                day={day} />)}
             </ul>)}
           <FillTable fills={pic.fills} name={name} day={day} />
         </>)}
@@ -71,28 +84,32 @@ export function Fuel(p: { rest: string[] }) {
   );
 }
 
-function Card(p: { x: Fill; day(iso: string): string }) {
+function FillCard(p: { x: Fill; day(iso: string): string }) {
   const { x } = p;
   const { t } = useLocale();
   const c = useDeskLite();
   const act = useDo();
   const task = askTask(x, c.asOf, p.day);
+  const tone = x.state === "to-look-at" ? "attention"
+    : x.state === "fine" ? "positive" : "info";
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
+    <Card as="li" container variant="flat">
+      <SectionHeader
+        title={(
           <a href={itemHref("desk", deskItemId("fuel", x.fill.id))}>
-            {x.carName}, {p.day(x.fill.on)}</a></h2>
-        <Pill strong={x.state === "to-look-at"}>{x.state === "to-look-at"
+            {x.carName}, {p.day(x.fill.on)}</a>)}
+        action={<StatusChip tone={tone}>{x.state === "to-look-at"
           ? t("swDesk.fuelPillLook") : x.state === "fine"
-            ? t("swDesk.fuelPillFine") : t("swDesk.fuelPillAsked")}</Pill>
-      </div>
+            ? t("swDesk.fuelPillFine") : t("swDesk.fuelPillAsked")}
+        </StatusChip>} />
       <p className={s.meta}>{x.driverId === null
         ? t("swDesk.fuelNoDriver")
         : t("swDesk.fuelHeldBy", { name: c.name(x.driverId) })}.{" "}
       <Msg k="swDesk.fuelFill" nodes={{ amount:
         <Money value={x.amount} size="sm" /> }} />.</p>
-      <ul>{x.reasons.map((r) => <li key={r}>{REASON_WORD[r]}</li>)}</ul>
+      <ul className={s.reasons}>
+        {x.reasons.map((r) => <li key={r}>{REASON_WORD[r]}</li>)}
+      </ul>
       {x.state === "to-look-at" && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -109,7 +126,7 @@ function Card(p: { x: Fill; day(iso: string): string }) {
               : t("swDesk.fuelAskDriver")}
           </button>
         </div>)}
-    </li>
+    </Card>
   );
 }
 
@@ -117,25 +134,27 @@ function FillTable(p: { fills: readonly Fill[];
   name(id: string | null): string; day(iso: string): string }) {
   const { t } = useLocale();
   return (
-    <div className={s.tableWrap}>
-      <table className={s.table} aria-label={t("swDesk.fuelAllFills")}>
-        <thead><tr><th>{t("swDesk.fuelColDay")}</th>
-          <th>{t("swDesk.fuelColCar")}</th>
-          <th>{t("swDesk.fuelColHeld")}</th>
-          <th>{t("swDesk.fuelColFill")}</th>
-          <th>{t("swDesk.fuelColNote")}</th></tr></thead>
-        <tbody>
-          {p.fills.map((x) => (
-            <tr key={x.fill.id}>
-              <td>{p.day(x.fill.on)}</td><td>{x.carName}</td>
-              <td>{x.driverId === null ? t("swDesk.fuelNone")
-                : p.name(x.driverId)}</td>
-              <td><Money value={x.amount} size="sm" /></td>
-              <td>{x.reasons.length === 0 ? ""
-                : t("swDesk.fuelPillLook")}</td>
-            </tr>))}
-        </tbody>
-      </table>
-    </div>
+    <Card as="section" informational ariaLabel={t("swDesk.fuelAllFills")}>
+      <div className={s.tableWrap}>
+        <table className={s.table} aria-label={t("swDesk.fuelAllFills")}>
+          <thead><tr><th>{t("swDesk.fuelColDay")}</th>
+            <th>{t("swDesk.fuelColCar")}</th>
+            <th>{t("swDesk.fuelColHeld")}</th>
+            <th>{t("swDesk.fuelColFill")}</th>
+            <th>{t("swDesk.fuelColNote")}</th></tr></thead>
+          <tbody>
+            {p.fills.map((x) => (
+              <tr key={x.fill.id}>
+                <td>{p.day(x.fill.on)}</td><td>{x.carName}</td>
+                <td>{x.driverId === null ? t("swDesk.fuelNone")
+                  : p.name(x.driverId)}</td>
+                <td><Money value={x.amount} size="sm" /></td>
+                <td>{x.reasons.length === 0 ? ""
+                  : t("swDesk.fuelPillLook")}</td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }
