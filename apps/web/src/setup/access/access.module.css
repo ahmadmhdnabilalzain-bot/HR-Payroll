@@ -43,14 +43,12 @@
   font-weight: 500;
 }
 
-.panel {
+/* The list sits inside a kit Card, which supplies the surface. */
+.list {
   display: grid;
   margin: 0;
   padding: 0;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
   list-style: none;
-  overflow: hidden;
 }
 
 .item {

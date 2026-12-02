@@ -7,6 +7,7 @@ import type { MessageKey, T } from "../../i18n/t";
 import { featureOn } from "../../feature-switch/mirror";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import type { AccessData } from "./data";
 import { eventInfo } from "./hookEvents";
 import { ReceiverPanel, SignedDelivery } from "./HookSigned";
@@ -162,55 +163,56 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
       onTab={p.onTab}
       tabs={[{ id: "deliveries", label: t("swSetup.hookStatDeliveries"),
         render: () => (
-        <ul className={s.panel}>
-          {[...h.deliveries].reverse().map((x) => {
-            const again = state.hooksResent[x.id];
-            const replayed = state.hooksReplayed[x.id];
-            return (
-              <li key={x.id} className={s.item}>
-                <span className={s.itemMain}>
-                  <span>{t("swSetup.hookEvAt", {
-                    event: eventText(x.eventAction, t),
-                    at: x.atText })}</span>
-                  <small>
-                    {x.note} {x.attempts > 1
-                      ? t("swSetup.hookAttempts", { count: x.attempts })
-                      : ""}
-                    {again !== undefined && t("swSetup.hookSentAgain",
-                      { stamp: stampText(again) })}
-                    {replayed !== undefined && " " + t(
-                      "webhookDemo.replayStamp",
-                      { stamp: stampText(replayed) })}
-                    {x.outcome === "failed" && " " + t(RETRY_NOTE)}
-                  </small>
-                </span>
-                <span className={s.itemEnd}>
-                  <Status tone={x.outcome === "failed" ? "danger"
-                    : "ok"}>{outcomeText(x.outcome, t)}</Status>
-                  {x.outcome === "failed" && (again === undefined ? (
-                    <button type="button" className={BTN2}
+        <Card pad="none" variant="flat" container>
+          <ul className={s.list}>
+            {[...h.deliveries].reverse().map((x) => {
+              const again = state.hooksResent[x.id];
+              const replayed = state.hooksReplayed[x.id];
+              return (
+                <li key={x.id} className={s.item}>
+                  <span className={s.itemMain}>
+                    <span>{t("swSetup.hookEvAt", {
+                      event: eventText(x.eventAction, t),
+                      at: x.atText })}</span>
+                    <small>
+                      {x.note} {x.attempts > 1
+                        ? t("swSetup.hookAttempts", { count: x.attempts })
+                        : ""}
+                      {again !== undefined && t("swSetup.hookSentAgain",
+                        { stamp: stampText(again) })}
+                      {replayed !== undefined && " " + t(
+                        "webhookDemo.replayStamp",
+                        { stamp: stampText(replayed) })}
+                      {x.outcome === "failed" && " " + t(RETRY_NOTE)}
+                    </small>
+                  </span>
+                  <span className={s.itemEnd}>
+                    <Status tone={x.outcome === "failed" ? "danger"
+                      : "ok"}>{outcomeText(x.outcome, t)}</Status>
+                    {x.outcome === "failed" && (again === undefined ? (
+                      <button type="button" className={BTN2}
+                        onClick={() => {
+                          dispatch({ type: "hook-resend", id: x.id,
+                            stamp: actor.stamp() });
+                          toast.show(t("swSetup.hookQueued"), () => dispatch(
+                            { type: "hook-unresend", id: x.id }));
+                        }}>{t("swSetup.hookSendAgain")}</button>
+                    ) : (
+                      <button type="button" className={BTNQ}
+                        onClick={() => dispatch({ type: "hook-unresend",
+                          id: x.id })}>{t("swSetup.shUndo")}</button>
+                    ))}
+                    {webhooksOn && <button type="button" className={BTNQ}
                       onClick={() => {
-                        dispatch({ type: "hook-resend", id: x.id,
+                        dispatch({ type: "hook-replay", id: x.id,
                           stamp: actor.stamp() });
-                        toast.show(t("swSetup.hookQueued"), () => dispatch(
-                          { type: "hook-unresend", id: x.id }));
-                      }}>{t("swSetup.hookSendAgain")}</button>
-                  ) : (
-                    <button type="button" className={BTNQ}
-                      onClick={() => dispatch({ type: "hook-unresend",
-                        id: x.id })}>{t("swSetup.shUndo")}</button>
-                  ))}
-                  {webhooksOn && <button type="button" className={BTNQ}
-                    onClick={() => {
-                      dispatch({ type: "hook-replay", id: x.id,
-                        stamp: actor.stamp() });
-                      toast.show(t("webhookDemo.replayDone"));
-                    }}>{t("webhookDemo.replayBtn")}</button>}
-                </span>
-              </li>
-            );
-          })}
-        </ul>) },
+                        toast.show(t("webhookDemo.replayDone"));
+                      }}>{t("webhookDemo.replayBtn")}</button>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul></Card>) },
       ...(webhooksOn ? [{ id: "signed", label: t("webhookDemo.signTab"),
         render: () => (
         <>

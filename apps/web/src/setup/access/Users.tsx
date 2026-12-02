@@ -3,6 +3,7 @@ import type { MessageKey, T } from "../../i18n/t";
 import { Outside } from "../../shell/Outside";
 import { hrefOf } from "../../demo/route";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import type { AccessData, PermissionView } from "./data";
 import { EXTERNAL_ID } from "../auditor/external";
 import { useExternalUsers } from "../auditor/useExternal";
@@ -37,11 +38,12 @@ function ByArea(p: { d: AccessData; ids: string[] }) {
         return rows.length === 0 ? null : (
           <section key={area} aria-label={areaText(area, t)}>
             <h2 className={s.blockTitle}>{areaText(area, t)}</h2>
-            <ul className={s.panel}>
-              {rows.map((x) => (
-                <li key={x.id} className={s.item}>{x.label}</li>
-              ))}
-            </ul>
+            <Card pad="none" variant="flat" informational>
+              <ul className={s.list}>
+                {rows.map((x) => (
+                  <li key={x.id} className={s.item}>{x.label}</li>
+                ))}
+              </ul></Card>
           </section>
         );
       })}
@@ -161,17 +163,18 @@ export function RoleRecord(p: { d: AccessData; id: string; tab: string;
       ) : r.holders.length === 0 ? (
         <p className={s.note}>{t("swSetup.roleNoOne")}</p>
       ) : (
-        <ul className={s.panel}>
-          {r.holders.map((u) => (
-            <li key={u.id}>
-              <a className={s.item} href={base("users", u.id)}>
-                <span className={s.itemMain}>
-                  <span>{u.name}</span><small>{u.jobText}</small>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>) }]} />
+        <Card pad="none" variant="flat" container>
+          <ul className={s.list}>
+            {r.holders.map((u) => (
+              <li key={u.id}>
+                <a className={s.item} href={base("users", u.id)}>
+                  <span className={s.itemMain}>
+                    <span>{u.name}</span><small>{u.jobText}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul></Card>) }]} />
   );
 }
 
@@ -219,22 +222,24 @@ export function PermissionRecord(p: { d: AccessData; id: string }) {
       tabs={[{ id: "people", label: t("swSetup.shPeople"), render: () => all ? (
         <p className={s.note}>{t("swSetup.whoSelf")}</p>
       ) : (
-        <ul className={s.panel}>
-          {x.people.map((w) => (
-            <li key={w.employeeId}>
-              <a className={s.item} href={base("users", `usr-${
-                w.employeeId.slice(4)}`)}>
-                <span className={s.itemMain}>
-                  <span>{w.name}</span><small>{w.rolesText}</small>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>) },
+        <Card pad="none" variant="flat" container>
+          <ul className={s.list}>
+            {x.people.map((w) => (
+              <li key={w.employeeId}>
+                <a className={s.item} href={base("users", `usr-${
+                  w.employeeId.slice(4)}`)}>
+                  <span className={s.itemMain}>
+                    <span>{w.name}</span><small>{w.rolesText}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul></Card>) },
       { id: "roles", label: t("swSetup.shRoles"), render: () => (
-        <ul className={s.panel}>
-          {x.roleLabels.map((l) => <li key={l} className={s.item}>{l}</li>)}
-        </ul>) }]} />
+        <Card pad="none" variant="flat" informational>
+          <ul className={s.list}>
+            {x.roleLabels.map((l) => <li key={l} className={s.item}>{l}</li>)}
+          </ul></Card>) }]} />
   );
 }
 

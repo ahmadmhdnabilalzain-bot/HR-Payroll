@@ -40,7 +40,7 @@
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-text);
   font: inherit;
 }
@@ -135,7 +135,7 @@
   min-block-size: 44px;
   padding-block: var(--space-3);
   padding-inline: var(--space-5);
-  border-block-start: 1px solid var(--card-line);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .row:first-child {
