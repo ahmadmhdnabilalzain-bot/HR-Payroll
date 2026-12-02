@@ -70,7 +70,9 @@
   color: var(--color-text);
 }
 
-@media (pointer: coarse) {
+/* 44 px to press on touch, and on a phone-width window whatever the
+   pointer: "More" is a button there, and a button is pressed. */
+@media (pointer: coarse), (max-width: 760px) {
   .tab {
     min-block-size: 44px;
   }
@@ -145,7 +147,7 @@
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 760px) {
   .moreLink {
     min-block-size: 44px;
   }
