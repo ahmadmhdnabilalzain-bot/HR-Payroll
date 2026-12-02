@@ -91,10 +91,14 @@ function Tile(p: { t: TileModel; why?: Explanation | undefined;
   const label = p.labelHref === undefined ? t.label : (
     <a className={`${s.tileLabel} ${s.tileLink}`} href={p.labelHref}>
       {t.label}</a>);
+  // A tile holding a control (its working, its label or change link) is
+  // not informational; only a plain figure is a flat, static tile.
+  const holds = p.why !== undefined || p.labelHref !== undefined
+    || (p.changeHref !== undefined && t.change !== null);
   return (
     <StatTile label={label} icon={ICON[t.id] ?? BarChart3}
-      {...(p.href === undefined ? { flat: true as const }
-        : { href: p.href })}
+      {...(p.href !== undefined ? { href: p.href }
+        : !holds ? { flat: true as const } : {})}
       value={p.why === undefined ? figure : (
         <Explainable explanation={p.why}>{figure}</Explainable>)}
       sub={(
