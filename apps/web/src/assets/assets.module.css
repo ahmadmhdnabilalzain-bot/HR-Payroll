@@ -175,3 +175,8 @@
   font-weight: 600;
   border-block-start: 2px solid var(--color-text);
 }
+
+/* An empty state sits flat on its hairline, with no resting shadow. */
+.flatEmpty > div {
+  box-shadow: none;
+}

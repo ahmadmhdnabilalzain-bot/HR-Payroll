@@ -71,7 +71,9 @@ export function AssetReport(p: { a: Assets }) {
         <Grid title={say("rep.disposals")} columns={m.disposals.columns}
           rows={m.disposals.rows} from={3} />
         {m.disposals.rows.length === 0 && (
-          <Empty compact title={say("rep.noDisposals")} />)}
+          <div className={s.flatEmpty}>
+            <Empty compact title={say("rep.noDisposals")} />
+          </div>)}
         <Grid title={say("rep.agree")} columns={m.agree.columns}
           rows={m.agree.rows} total={m.agree.total} from={1} />
         <p className={s.muted}>{say("rep.agreeNote")}</p>

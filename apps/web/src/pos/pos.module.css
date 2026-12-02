@@ -406,3 +406,8 @@
 .wrap a[class*="btn"] {
   min-block-size: 44px;
 }
+
+/* An empty state sits flat on its hairline, with no resting shadow. */
+.flatEmpty > div {
+  box-shadow: none;
+}

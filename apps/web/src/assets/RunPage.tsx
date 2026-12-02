@@ -70,7 +70,10 @@ export function RunList(p: { a: Assets }) {
         })}
       </ul>
       <Block title={say("run.all")} container>
-      {w.runs.length === 0 && <Empty compact title={say("run.none")} />}
+      {w.runs.length === 0 && (
+        <div className={s.flatEmpty}>
+          <Empty compact title={say("run.none")} />
+        </div>)}
       <ul className={s.rows}>
         {w.runs.map((r) => (
           <Card as="li" key={r.id} container pad="md" className={s.row}>

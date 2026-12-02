@@ -125,8 +125,10 @@ export function Categories(p: { a: Assets }) {
           </div>
         </Block>)}
       <Block title={say("cat.history")} informational>
-        {w.changes.length === 0 && <Empty compact
-          title={say("cat.noHistory")} />}
+        {w.changes.length === 0 && (
+          <div className={s.flatEmpty}>
+            <Empty compact title={say("cat.noHistory")} />
+          </div>)}
         <ul className={s.rows}>
           {w.changes.map((c) => (
             <Card as="li" key={c.id} pad="md" informational
