@@ -1,0 +1,76 @@
+/*
+ * Share plans (desk/equity). The kit draws the cards, figures, avatars
+ * and chips; these rules place the figures row, the holders table and
+ * its hairline rows. Tokens only.
+ */
+.figures {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-block-start: var(--space-3);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.table th {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-align: start;
+}
+
+.table td {
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}

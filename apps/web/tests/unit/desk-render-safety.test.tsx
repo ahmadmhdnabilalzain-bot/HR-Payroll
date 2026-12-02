@@ -15,8 +15,8 @@ describe("short trainings, rendered", () => {
     expect(await screen.findByText("Confirmed. Thank you.")).toBeTruthy();
     expect(within(list).getAllByRole("button",
       { name: "I have read this" }).length).toBe(3);
-    expect(screen.getByText("You have confirmed").previousSibling
-      ?.textContent).toBe("1 of 4");
+    expect(screen.getByText("You have confirmed").closest("dt")
+      ?.nextElementSibling?.textContent).toBe("1 of 4");
   });
 
   it("shows HR counts by department and who has not confirmed",

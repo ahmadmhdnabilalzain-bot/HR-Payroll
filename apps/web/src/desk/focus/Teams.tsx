@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useDo } from "../ui";
-import s from "../desk.module.css";
+import d from "../desk.module.css";
+import s from "./Focus.module.css";
 import { filsFromText, IDEA, SMALL_TEAM, type Picture } from "./model";
 import { useWords } from "./words";
 
@@ -13,8 +15,8 @@ export function Teams(p: { pic: Picture; cost: boolean }) {
   const { lang } = useLocale();
   const hours = (m: number): string => (m / 60).toFixed(1);
   return (
-    <section className={s.section} aria-labelledby="focus-teams">
-      <h2 className={s.h2} id="focus-teams">{say("s.teams")}</h2>
+    <Card as="section" labelledBy="focus-teams">
+      <SectionHeader id="focus-teams" title={say("s.teams")} />
       <div className={s.tableWrap}>
         <table className={s.table} aria-label={say("s.teams")}>
           <thead><tr>
@@ -36,7 +38,7 @@ export function Teams(p: { pic: Picture; cost: boolean }) {
         </table>
       </div>
       <p className={s.muted}>{say("tm.note", { n: SMALL_TEAM })}</p>
-    </section>
+    </Card>
   );
 }
 
@@ -56,8 +58,8 @@ export function Rates(p: { pic: Picture }) {
       data: { fils: Number(v) } }, say("r.said"));
   };
   return (
-    <section className={s.section} aria-labelledby="focus-rates">
-      <h2 className={s.h2} id="focus-rates">{say("s.rates")}</h2>
+    <Card as="section" labelledBy="focus-rates">
+      <SectionHeader id="focus-rates" title={say("s.rates")} />
       <div className={s.tableWrap}>
         <table className={s.table} aria-label={say("s.rates")}>
           <thead><tr><th>{say("r.grade")}</th><th>{say("r.rate")}</th>
@@ -73,23 +75,23 @@ export function Rates(p: { pic: Picture }) {
           </tbody>
         </table>
       </div>
-      <div className={s.form}>
-        <div className={s.row}>
-          <label className={s.field}>{say("r.pick")}
-            <select className={s.input} value={grade}
+      <div className={d.form}>
+        <div className={d.row}>
+          <label className={d.field}>{say("r.pick")}
+            <select className={d.input} value={grade}
               onChange={(e) => setGrade(Number(e.target.value))}>
               {p.pic.rates.map((r) => (
                 <option key={r.grade} value={r.grade}>{r.grade}</option>))}
             </select></label>
-          <label className={s.field}>{say("r.amount")}
-            <input className={s.input} inputMode="decimal" value={text}
+          <label className={d.field}>{say("r.amount")}
+            <input className={d.input} inputMode="decimal" value={text}
               onChange={(e) => setText(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={set}>{say("r.set")}</button>
         </div>
-        {err && <p className={s.warn} role="alert">{say("r.err")}</p>}
+        {err && <p className={d.warn} role="alert">{say("r.err")}</p>}
         <p className={s.muted}>{say("r.note")}</p>
       </div>
-    </section>
+    </Card>
   );
 }

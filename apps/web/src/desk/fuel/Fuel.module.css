@@ -1,0 +1,78 @@
+/*
+ * Fuel card fills (desk/fuel). The kit draws the cards, chips and
+ * figures; these rules only place the figures row, the list of fills
+ * to look at, the actions and the table of every fill. Tokens only.
+ */
+.totals {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-5);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.meta {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.reasons {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: start;
+}
+
+.table td {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-3);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  block-size: 44px;
+}
+
+.table tbody tr + tr {
+  border-block-start: 1px solid var(--color-divider);
+}

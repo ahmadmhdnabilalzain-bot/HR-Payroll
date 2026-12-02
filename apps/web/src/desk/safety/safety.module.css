@@ -1,0 +1,50 @@
+/*
+ * Short trainings (desk/safety). The kit draws the cards, headers, chips
+ * and figures; these rules place the figures row, the training list, the
+ * text steps and the department table rows. Tokens only.
+ */
+.stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-block-end: var(--space-5);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-5);
+}
+
+.points li {
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+}
+
+.points li + li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.rows {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.rows th,
+.rows td {
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  vertical-align: middle;
+  text-align: start;
+}
+
+.rows tr + tr > * {
+  border-block-start: 1px solid var(--color-divider);
+}

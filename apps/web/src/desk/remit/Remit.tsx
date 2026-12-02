@@ -3,11 +3,15 @@ import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import {
+  Card, SectionHeader, StatTile,
+} from "../../ui/kit";
+import { ScrollText, Users } from "../../ui/kit/icons";
 import { Money } from "../../ui/Money";
 import { Empty } from "../../ui/templates";
 import { useDeskLite } from "../ctx";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, Pill, useDo } from "../ui";
 import s from "../desk.module.css";
 import { demoPartner } from "./demo-adapter";
 import { Explain, type Pick } from "./Explain";
@@ -67,15 +71,18 @@ export function Remit(_p: { rest: string[] }) {
     <Page id="remit" title={say("title")} lede={say("lede")}
       state={rows.length === 0 ? { word: say("stateNone") }
         : { word: say("stateN", { n: rows.length }) }}>
-      <div className={s.warn} role="note">
-        <p>{say("scope")}</p>
-        <p>{say("counsel")}</p>
-        <p>{say("privacy")}</p>
-      </div>
+      <Card variant="tinted" tone="attention" informational>
+        <div role="note">
+          <p>{say("scope")}</p>
+          <p>{say("counsel")}</p>
+          <p>{say("privacy")}</p>
+        </div>
+      </Card>
       <PortNote adapter={port.info} />
       <p className={r.sample}>{say("sample")}</p>
-      <section className={s.section} aria-labelledby="remit-new">
-        <h2 id="remit-new" className={s.h}>{say("formTitle")}</h2>
+      <Card as="section" labelledBy="remit-new" pad="md">
+        <SectionHeader level={2} id="remit-new"
+          title={say("formTitle")} />
         <div className={s.form}>
           <label className={s.field}>{say("label")}
             <input className={s.input} value={draft.label}
@@ -109,18 +116,19 @@ export function Remit(_p: { rest: string[] }) {
               onClick={save}>{say("save")}</button>
           </div>
         </div>
-      </section>
-      <section className={s.section} aria-labelledby="remit-mine">
-        <h2 id="remit-mine" className={s.h}>{say("listTitle")}</h2>
+      </Card>
+      <Card as="section" labelledBy="remit-mine" pad="md">
+        <SectionHeader level={2} id="remit-mine"
+          title={say("listTitle")} />
         {net === null && rows.some((x) => x.split.mode === "percent") && (
           <p className={s.meta}>{say("noNet")}</p>)}
         {rows.length === 0 ? (
           <Empty compact title={say("emptyTitle")}
             why={say("emptyWhy")} />
         ) : (
-          <ul className={s.list} aria-label={say("listTitle")}>
+          <ul className={r.list} aria-label={say("listTitle")}>
             {rows.map((x) => (
-              <Card key={x.split.ref} x={x} why={why}
+              <Instruction key={x.split.ref} x={x} why={why}
                 onEnd={() => act.log({ idea: IDEA, kind: "split-end",
                   ref: x.split.ref }, say("ended"))}
                 ref0={port.instruct({ currency: x.split.currency,
@@ -128,14 +136,19 @@ export function Remit(_p: { rest: string[] }) {
                   ref: x.split.ref })
                   .reference} />))}
           </ul>)}
-      </section>
+      </Card>
       {seesCounts(c.viewer) && (
-        <section className={s.section} aria-labelledby="remit-counts">
-          <h2 id="remit-counts" className={s.h}>{say("countsTitle")}</h2>
-          <Strip items={[[say("countPeople"), n.people],
-            [say("countInst"), n.instructions]]} />
+        <Card as="section" labelledBy="remit-counts" pad="md">
+          <SectionHeader level={2} id="remit-counts"
+            title={say("countsTitle")} />
+          <div className={r.stats}>
+            <StatTile flat icon={Users} label={say("countPeople")}
+              value={n.people} />
+            <StatTile flat icon={ScrollText} label={say("countInst")}
+              value={n.instructions} />
+          </div>
           <p className={s.meta}>{say("countsNote")}</p>
-        </section>)}
+        </Card>)}
       <Basis>{say("basis")}</Basis>
       <Explain rows={rows} net={net} pick={pick}
         onClose={() => setPick(null)} />
@@ -143,7 +156,7 @@ export function Remit(_p: { rest: string[] }) {
   );
 }
 
-function Card(p: { x: Priced; ref0: string;
+function Instruction(p: { x: Priced; ref0: string;
   why(what: string, k: Pick): React.ReactNode; onEnd(): void }) {
   const { x } = p;
   const say = useWords();
@@ -155,14 +168,12 @@ function Card(p: { x: Priced; ref0: string;
     <tr><th scope="row">{label}</th><td>{v}</td>
       <td>{k === null ? null : p.why(label, k)}</td></tr>);
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>{say("cardTitle",
-          { label: sp.label, cur: sp.currency })}</h3>
-        <Pill>{how}</Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader level={3} title={say("cardTitle",
+        { label: sp.label, cur: sp.currency })}
+      action={<Pill>{how}</Pill>} />
       <div className={s.tableWrap}>
-      <table className={s.table} aria-label={sp.label}>
+      <table className={`${s.table} ${r.rows}`} aria-label={sp.label}>
         <tbody>
           {row(say("amount"), x.amount === null ? "-"
             : <Money value={x.amount} size="sm" />,
@@ -185,6 +196,6 @@ function Card(p: { x: Priced; ref0: string;
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={p.onEnd}>{say("end")}</button>
       </div>
-    </li>
+    </Card>
   );
 }

@@ -9,11 +9,16 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, StatTile, StatusChip } from "../../ui/kit";
+import {
+  ChartPie, Target, TrendingDown, TrendingUp, Users, Wallet,
+} from "../../ui/kit/icons";
 import { Empty } from "../../ui/templates/Empty";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Page, useDo } from "../ui";
 import s from "../desk.module.css";
+import q from "./Quota.module.css";
 import { quotaDoc } from "./doc";
 import { rowExplain, totalExplain } from "./explain";
 import { QuotaForms } from "./QuotaForms";
@@ -71,26 +76,34 @@ function Top(p: { pic: Picture; say: Say }) {
   const r = pic.records;
   return (
     <>
-      <Strip items={[
-        [say("strip.target", { period: pic.period.key }),
-          pic.target === null ? say("strip.notEntered")
-            : <Money value={pic.target} size="md" />],
-        [say("strip.capacity"), pic.totalCapacity],
-        [say("strip.proposed"), pic.status !== "proposal" ? "–" : (
-          <span>
-            <Money value={fils(pic.rows.reduce((n, x) => n + x.share, 0n))}
-              size="md" />{" "}
-            <ExplainLink explanation={totalExplain(say, pic)}>
-              {say("why")}</ExplainLink>
-          </span>)],
-        [say("strip.present"), pic.presentSum === null
-          ? say("strip.notEntered") : <Money value={pic.presentSum}
-            size="md" />],
-        ...(r === null ? [] : [
-          [say("strip.won"), <span key="w">{r.wonCount}{" "}
-            <Money value={r.wonNet} size="sm" /></span>] as const,
-          [say("strip.open"), <span key="o">{r.openCount}{" "}
-            <Money value={r.openNet} size="sm" /></span>] as const])]} />
+      <div className={q.totals}>
+        <StatTile flat icon={Target}
+          label={say("strip.target", { period: pic.period.key })}
+          value={pic.target === null ? say("strip.notEntered")
+            : <Money value={pic.target} size="md" />} />
+        <StatTile flat icon={Users} label={say("strip.capacity")}
+          value={pic.totalCapacity} />
+        <StatTile flat icon={ChartPie} informational={false}
+          label={say("strip.proposed")}
+          value={pic.status !== "proposal" ? "–" : (
+            <span>
+              <Money value={fils(pic.rows.reduce((n, x) => n + x.share, 0n))}
+                size="md" />{" "}
+              <ExplainLink explanation={totalExplain(say, pic)}>
+                {say("why")}</ExplainLink>
+            </span>)} />
+        <StatTile flat icon={Wallet} label={say("strip.present")}
+          value={pic.presentSum === null ? say("strip.notEntered")
+            : <Money value={pic.presentSum} size="md" />} />
+        {r !== null && (
+          <StatTile flat icon={TrendingUp} label={say("strip.won")}
+            value={<span>{r.wonCount}{" "}
+              <Money value={r.wonNet} size="sm" /></span>} />)}
+        {r !== null && (
+          <StatTile flat icon={TrendingDown} label={say("strip.open")}
+            value={<span>{r.openCount}{" "}
+              <Money value={r.openNet} size="sm" /></span>} />)}
+      </div>
       <p className={s.muted}>{r === null ? say("records.off")
         : say("records", { won: r.wonCount, open: r.openCount,
           team: r.onTeam, other: r.elsewhere })}</p>
@@ -107,9 +120,9 @@ function Proposal(p: { pic: Picture; say: Say }) {
     assigneeId: headOf(c, pic) ?? personFor(c.d, "gm"),
     dueDate: addDaysIso(c.asOf, 7), note: say("task.note") };
   return (
-    <section className={s.section}>
-      <div className={s.tableWrap}>
-        <table className={s.table} aria-label={say("table.label")}>
+    <Card as="section" ariaLabel={say("table.label")}>
+      <div className={q.wrap}>
+        <table className={q.table} aria-label={say("table.label")}>
           <thead><tr><th>{say("table.person")}</th>
             <th>{say("table.work")}</th><th>{say("table.leave")}</th>
             <th>{say("table.capacity")}</th><th>{say("table.part")}</th>
@@ -127,10 +140,10 @@ function Proposal(p: { pic: Picture; say: Say }) {
             <td /><td /></tr></tfoot>
         </table>
       </div>
-      <div className={s.actions}>
-        {pic.reviewed === "current" ? <Pill strong>
+      <div className={q.actions}>
+        {pic.reviewed === "current" ? <StatusChip tone="positive">
           {say("act.reviewedOn", { date: formatDate(c.asOf, lang) })}
-        </Pill> : (
+        </StatusChip> : (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => act.log({ idea: IDEA, kind: "quota-reviewed",
               ref: pic.period.key, data: { sig: pic.sig } },
@@ -140,14 +153,14 @@ function Proposal(p: { pic: Picture; say: Say }) {
             onClick={() => act.book(task, { idea: IDEA, kind: "quota-task",
               ref: pic.period.key }, say("said.booked"))}>
             {say("act.book")}</button>
-        ) : <Pill>{say("act.booked")}</Pill>}
+        ) : <StatusChip tone="info">{say("act.booked")}</StatusChip>}
         <a className={`${b.btn} ${b.secondary}`}
           href={itemHref("desk", deskItemId("quota", pic.period.key))}>
           {say("item.open")}</a>
       </div>
       {pic.reviewed === "changed" && (
         <p className={s.warn} role="status">{say("act.changedNote")}</p>)}
-    </section>
+    </Card>
   );
 }
 

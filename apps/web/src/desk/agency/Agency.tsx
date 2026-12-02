@@ -9,11 +9,17 @@ import { useReferrals } from "../../people/referrals/load";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import {
+  Avatar, Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import {
+  Briefcase, HandCoins, LogOut, ShieldCheck,
+} from "../../ui/kit/icons";
 import { personFor } from "../../demo/time-off";
 import { useDesk } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Msg, Page, useDo } from "../ui";
+import s from "./Agency.module.css";
 import { placementsDoc } from "./doc";
 import {
   claimTask,
@@ -55,24 +61,34 @@ export function Agency(p: { rest: string[] }) {
         href: hrefOf("desk", "agency") } })}
       actions={<DownloadDoc filename="agency-placements"
         doc={() => placementsDoc(all, c.asOf)} />}>
-      <Strip items={[[t("swDesk.agencyStatPlacements"), all.length],
-        [t("swDesk.agencyStatInside"), all.filter((x) =>
-          x.state === "inside").length],
-        [t("swDesk.agencyStatLeft"), all.filter((x) =>
-          x.state === "left-inside").length],
-        [t("swDesk.agencyStatHold"), <Money key="h" value={totalOnHold(all)}
-          size="md" />]]} />
+      <ul className={s.totals}>
+        <li><StatTile flat icon={Briefcase}
+          label={t("swDesk.agencyStatPlacements")} value={all.length} />
+        </li>
+        <li><StatTile flat icon={ShieldCheck}
+          label={t("swDesk.agencyStatInside")}
+          value={all.filter((x) => x.state === "inside").length} />
+        </li>
+        <li><StatTile flat icon={LogOut}
+          label={t("swDesk.agencyStatLeft")}
+          value={all.filter((x) => x.state === "left-inside").length} />
+        </li>
+        <li><StatTile flat icon={HandCoins}
+          label={t("swDesk.agencyStatHold")}
+          value={<Money value={totalOnHold(all)} size="md" />} />
+        </li>
+      </ul>
       {list.length === 0 ? <p className={s.muted}>{t("swDesk.agencyEmpty")}</p>
         : (
           <ul className={s.list} aria-label={t("swDesk.agencyStatPlacements")}>
-            {list.map((x) => <Card key={x.key} p={x} />)}
+            {list.map((x) => <PlacementCard key={x.key} p={x} />)}
           </ul>)}
       <Basis>{t("swDesk.agencyBasis")}</Basis>
     </Page>
   );
 }
 
-function Card(p: { p: Placement }) {
+function PlacementCard(p: { p: Placement }) {
   const x = p.p;
   const { t } = useLocale();
   const c = useDesk();
@@ -81,13 +97,16 @@ function Card(p: { p: Placement }) {
   const task = claimTask(x, c.asOf);
   const assignee = personFor(c.d, "hr");
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
-          <a href={itemHref("desk", deskItemId("agency", x.key))}>
-            {x.name}</a></h2>
-        <Pill strong={x.state === "left-inside"}>{STATE_WORD[x.state]}</Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader
+        title={(
+          <span className={s.who}>
+            <Avatar id={x.employeeId ?? x.key} name={x.name} size={32} />
+            <a href={itemHref("desk", deskItemId("agency", x.key))}>
+              {x.name}</a>
+          </span>)}
+        action={<StatusChip tone={x.state === "left-inside"
+          ? "attention" : "neutral"}>{STATE_WORD[x.state]}</StatusChip>} />
       <p className={s.meta}>{[t("swDesk.agencyMeta", { role: x.role,
         agency: x.agency, start: day(x.startOn),
         days: String(x.guaranteeDays), end: day(x.guaranteeEnds),
@@ -128,6 +147,6 @@ function Card(p: { p: Placement }) {
                 {t("swDesk.agencyReplaceBtn")}</button>
             </>)}
         </div>)}
-    </li>
+    </Card>
   );
 }

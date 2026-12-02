@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -6,12 +6,16 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatTile, StatusChip } from "../../ui/kit";
+import type { KitTone } from "../../ui/kit";
+import { CalendarDays, Clock, HandCoins, Target } from "../../ui/kit/icons";
+import type { LucideIcon } from "../../ui/kit/icons";
 import { Empty } from "../../ui/templates/Empty";
 import { useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page, useDo } from "../ui";
+import s from "./Focus.module.css";
 import { Blocks } from "./Blocks";
 import { demoCalendar } from "./demo-adapter";
 import { focusDoc } from "./doc";
@@ -43,17 +47,20 @@ export function Focus(p: { rest: string[] }) {
   const pending = pic.proposals.filter((x) => x.state === "open");
   const shown = ref === undefined ? pic.proposals
     : pic.proposals.filter((x) => x.event.ref === ref);
-  const fig = (id: FigureId, label: string)
-    : [string, ReactNode] => [label, (
-    <>
-      <span>{id === "cost" ? pic.totalCost === null
-        ? say("f.notComputed") : <Money value={pic.totalCost} size="md" />
-        : id === "events" ? pic.events.length : id === "cuts"
-          ? pic.proposals.length : pic.proposals.reduce((n, x) =>
-            n + x.minutes, 0)}</span>
-      <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig: label,
-        lines: whyOf(id, pic, day) })} />
-    </>)];
+  // Each figure carries a "Why" button, a control, so it is not static.
+  const fig = (id: FigureId, label: string, icon: LucideIcon) => (
+    <StatTile flat key={id} icon={icon} informational={false}
+      label={label} value={(
+        <>
+          <span>{id === "cost" ? pic.totalCost === null
+            ? say("f.notComputed") : <Money value={pic.totalCost} size="md" />
+            : id === "events" ? pic.events.length : id === "cuts"
+              ? pic.proposals.length : pic.proposals.reduce((n, x) =>
+                n + x.minutes, 0)}</span>
+          <WhyButton say={say} fig={label} onOpen={() => setOpen({ fig:
+            label, lines: whyOf(id, pic, day) })} />
+        </>)} />
+  );
   return (
     <Page id="focus" title={say("t.title")} lede={say("t.lede")}
       state={pending.length > 0 ? { word: say("t.stateSome",
@@ -63,21 +70,23 @@ export function Focus(p: { rest: string[] }) {
         href: hrefOf("desk", "focus") } })}
       actions={seesTeams(c.viewer) ? <DownloadDoc filename="calendar-focus"
         doc={() => focusDoc(pic, cost, c.asOf, lang)} /> : null}>
-      <Strip items={[
-        fig("events", say("f.events", { days: 14 })),
-        fig("cuts", say("f.cuts")), fig("minutes", say("f.minutes")),
-        ...(cost ? [fig("cost", say("f.cost"))] : [])]} />
-      <section className={s.section} aria-labelledby="focus-prop">
-        <h2 className={s.h2} id="focus-prop">{say("s.proposals")}</h2>
+      <div className={s.figures}>
+        {fig("events", say("f.events", { days: 14 }), CalendarDays)}
+        {fig("cuts", say("f.cuts"), Target)}
+        {fig("minutes", say("f.minutes"), Clock)}
+        {cost && fig("cost", say("f.cost"), HandCoins)}
+      </div>
+      <Card as="section" labelledBy="focus-prop">
+        <SectionHeader id="focus-prop" title={say("s.proposals")} />
         {shown.length === 0 ? (
           <Empty compact title={say("p.emptyTitle")}
             why={say("p.emptyWhy")} />
         ) : (
           <ul className={s.list} aria-label={say("s.proposals")}>
             {shown.map((x) => (
-              <Card key={x.event.ref} x={x} say={say} day={day} />))}
+              <ProposalCard key={x.event.ref} x={x} say={say} day={day} />))}
           </ul>)}
-      </section>
+      </Card>
       {seesTeams(c.viewer) && <Teams pic={pic} cost={cost} />}
       <Blocks c={c} />
       {cost && <Rates pic={pic} />}
@@ -88,7 +97,7 @@ export function Focus(p: { rest: string[] }) {
   );
 }
 
-function Card(p: { x: Proposal; say: Say; day(iso: string): string }) {
+function ProposalCard(p: { x: Proposal; say: Say; day(iso: string): string }) {
   const { x, say } = p;
   const c = useDeskLite();
   const act = useDo();
@@ -98,6 +107,8 @@ function Card(p: { x: Proposal; say: Say; day(iso: string): string }) {
     end: e.end });
   const teams = [...new Set(x.cuts.map((k) => c.person(k.personId)
     ?.department[lang] ?? ""))].sort().join(", ");
+  const tone: KitTone = x.state === "open" ? "attention"
+    : x.state === "asked" ? "info" : "positive";
   const ask = (): void => { act.book({
     title: say("p.taskTitle", { date: p.day(e.date), start: e.start }),
     assigneeId: e.organiserId, dueDate: c.asOf,
@@ -105,15 +116,12 @@ function Card(p: { x: Proposal; say: Say; day(iso: string): string }) {
       end: e.end, n: x.cuts.length, min: x.minutes }) },
   { idea: IDEA, kind: "focus-ask", ref: e.ref }, say("p.saidAsk")); };
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h3 className={s.cardTitle}>
-          <a href={itemHref("desk", deskItemId("focus", e.ref))}>{when}</a>
-        </h3>
-        <Pill strong={x.state === "open"}>{say(x.state === "open"
+    <Card as="li" variant="flat" container>
+      <SectionHeader level={3} title={(
+        <a href={itemHref("desk", deskItemId("focus", e.ref))}>{when}</a>)}
+        action={<StatusChip tone={tone}>{say(x.state === "open"
           ? "p.stOpen" : x.state === "asked" ? "p.stAsked"
-            : "p.stKept")}</Pill>
-      </div>
+            : "p.stKept")}</StatusChip>} />
       <p className={s.meta}>{say("p.cut", { n: x.cuts.length,
         min: x.minutes })} {say("p.teams", { list: teams })}</p>
       <p className={s.meta}>{x.mine ? say("p.you") : say("p.organiser",
@@ -127,6 +135,6 @@ function Card(p: { x: Proposal; say: Say; day(iso: string): string }) {
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={ask}>{say("p.ask")}</button>)}
         </div>)}
-    </li>
+    </Card>
   );
 }

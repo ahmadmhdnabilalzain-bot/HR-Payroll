@@ -6,10 +6,14 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { personFor } from "../../demo/time-off";
+import {
+  Card, SectionHeader, StatTile, StatusChip,
+} from "../../ui/kit";
+import { Clock, ListChecks, Mail } from "../../ui/kit/icons";
 import { addDaysIso, useDesk } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page, useDo } from "../ui";
+import s from "./Courier.module.css";
 import { queueDoc, runSheetDoc } from "./doc";
 import { ACTION_WORD, IDEA, jobsOf, readyToSend, stepEntry, stepWord,
   type Job } from "./model";
@@ -57,14 +61,19 @@ export function Courier(p: { rest: string[] }) {
         href: hrefOf("desk", "courier") } })}
       actions={<DownloadDoc filename="paper-letters"
         doc={() => queueDoc(c, jobs)} />}>
-      <Strip items={[[t("swDesk.courierStatQueue"), jobs.filter((j) =>
-        j.state !== "delivered").length],
-      [t("swDesk.courierStatLate"), jobs.filter((j) =>
-        j.state === "late").length],
-      [t("swDesk.courierStatReady"), ready.length]]} />
+      <div className={s.totals}>
+        <StatTile flat icon={Mail} label={t("swDesk.courierStatQueue")}
+          value={jobs.filter((j) => j.state !== "delivered").length} />
+        <StatTile flat icon={Clock} tone="attention"
+          label={t("swDesk.courierStatLate")}
+          value={jobs.filter((j) => j.state === "late").length} />
+        <StatTile flat icon={ListChecks}
+          label={t("swDesk.courierStatReady")} value={ready.length} />
+      </div>
       {id === undefined && ready.length > 0 && (
-        <section className={s.card} aria-label={t("swDesk.courierStatReady")}>
-          <h2 className={s.cardTitle}>{t("swDesk.courierStatReady")}</h2>
+        <Card as="section" labelledBy="courier-ready" container>
+          <SectionHeader id="courier-ready"
+            title={t("swDesk.courierStatReady")} />
           <p className={s.meta}>{t("swDesk.courierReadyNote",
             { count: ready.length })}</p>
           <div className={s.actions}>
@@ -80,47 +89,48 @@ export function Courier(p: { rest: string[] }) {
             <DownloadDoc filename="paper-run-sheet"
               doc={() => runSheetDoc(c, ready)} />
           </div>
-        </section>)}
+        </Card>)}
       {shown.length === 0 ? (
         <p className={s.muted}>{t("swDesk.courierEmpty")}</p>
       ) : (
         <ul className={s.list} aria-label={t("swDesk.courierTitle")}>
-          {shown.map((j) => <Card key={j.id} j={j} day={day} />)}
+          {shown.map((j) => <JobCard key={j.id} j={j} day={day} />)}
         </ul>)}
       <Basis>{t("swDesk.courierBasis")}</Basis>
     </Page>
   );
 }
 
-function Card(p: { j: Job; day(iso: string): string }) {
+function JobCard(p: { j: Job; day(iso: string): string }) {
   const { j } = p;
   const { t } = useLocale();
   const c = useDesk();
   const act = useDo();
   const entry = stepEntry(j);
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
-          <a href={itemHref("desk", deskItemId("courier", j.id))}>
-            {j.title}</a></h2>
-        <Pill strong={j.state === "late"}>{j.state === "delivered"
-          ? t("swDesk.courierDelivered") : j.state === "late"
-            ? t("swDesk.courierStatLate") : t("swDesk.courierStatQueue")}
-        </Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader
+        title={<a href={itemHref("desk", deskItemId("courier", j.id))}>
+          {j.title}</a>}
+        action={<StatusChip tone={j.state === "delivered" ? "positive"
+          : j.state === "late" ? "attention" : "info"}>
+          {j.state === "delivered"
+            ? t("swDesk.courierDelivered") : j.state === "late"
+              ? t("swDesk.courierStatLate") : t("swDesk.courierStatQueue")}
+        </StatusChip>} />
       <p className={s.meta}>{t(j.by === "hand" ? "swDesk.courierMetaHand"
         : "swDesk.courierMetaCourier", { name: c.name(j.employeeId),
         dest: j.destination, signer: j.signer,
         due: p.day(j.dueOn) })}</p>
-      <ol className={s.names} aria-label={t("swDesk.courierSteps")}>
+      <ol className={s.steps} aria-label={t("swDesk.courierSteps")}>
         {PAPER_STEPS.map((x) => {
           const hit = j.done.find((d) => d.step === x.id);
           return (
             <li key={x.id}>
-              <Pill strong={hit !== undefined}>
+              <StatusChip tone={hit !== undefined ? "positive" : "neutral"}
+                quiet>
                 {hit === undefined ? x.word : `${x.word} ${p.day(hit.on)}`}
-              </Pill>
+              </StatusChip>
             </li>);
         })}
       </ol>
@@ -130,6 +140,6 @@ function Card(p: { j: Job; day(iso: string): string }) {
             onClick={() => act.log(entry, `${stepWord(entry.data.step)}.`)}>
             {ACTION_WORD[entry.data.step]}</button>
         </div>)}
-    </li>
+    </Card>
   );
 }

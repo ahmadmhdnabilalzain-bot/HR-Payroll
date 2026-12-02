@@ -8,11 +8,14 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Avatar, Card, SectionHeader, StatTile, StatusChip }
+  from "../../ui/kit";
+import { BadgeCheck, FileText, HandCoins, Users } from "../../ui/kit/icons";
 import { addDaysIso, financeOf, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
-import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Msg, Page, useDo } from "../ui";
 import type { T } from "../../i18n/t";
-import s from "../desk.module.css";
+import s from "./Equity.module.css";
 import { planDoc } from "./doc";
 import { IDEA, plansOf, type PlanView } from "./model";
 
@@ -69,25 +72,35 @@ function Plan(p: { x: PlanView }) {
       `${day(x.plan.priceOn)} by ${x.plan.priceBy}. Please confirm it ` +
       "is still the one to use." };
   return (
-    <li className={s.card}>
-      <div className={s.cardHead}>
-        <h2 className={s.cardTitle}>
-          <a href={itemHref("desk", deskItemId("equity", x.plan.id))}>
-            {x.plan.name}</a></h2>
-        <Pill strong={x.reviewedOn !== null}>{x.reviewedOn === null
-          ? t("swDesk.equityNotReviewed")
-          : t("swDesk.equityReviewed", { day: day(x.reviewedOn) })}</Pill>
-      </div>
+    <Card as="li" container>
+      <SectionHeader title={(
+        <a href={itemHref("desk", deskItemId("equity", x.plan.id))}>
+          {x.plan.name}</a>)}
+        action={x.reviewedOn === null ? (
+          <StatusChip tone="attention">
+            {t("swDesk.equityNotReviewed")}</StatusChip>
+        ) : (
+          <StatusChip tone="positive">
+            {t("swDesk.equityReviewed", { day: day(x.reviewedOn) })}
+          </StatusChip>)} />
       <p className={s.meta}><Msg k="swDesk.equityPrice" vars={{
         day: day(x.plan.priceOn), by: x.plan.priceBy,
         months: String(x.plan.vestMonths),
         cliff: String(x.plan.cliffMonths) }} nodes={{ amount:
         <Money value={fils(BigInt(x.plan.unitPrice))} size="sm" /> }} /></p>
-      <Strip items={[[t("swDesk.equityStatHolders"), x.holders.length],
-        [t("swDesk.equityStatGranted"), units(x.totalUnits, t)],
-        [t("swDesk.equityStatVested"), units(x.totalVested, t)],
-      [t("swDesk.equityStatValue"), <Money key="v" value={x.totalValue}
-        size="md" />]]} />
+      <div className={s.figures}>
+        <StatTile flat icon={Users} label={t("swDesk.equityStatHolders")}
+          value={x.holders.length} />
+        <StatTile flat icon={FileText}
+          label={t("swDesk.equityStatGranted")}
+          value={units(x.totalUnits, t)} />
+        <StatTile flat icon={BadgeCheck}
+          label={t("swDesk.equityStatVested")}
+          value={units(x.totalVested, t)} />
+        <StatTile flat icon={HandCoins}
+          label={t("swDesk.equityStatValue")}
+          value={<Money value={x.totalValue} size="md" />} />
+      </div>
       <div className={s.tableWrap}>
         <table className={s.table} aria-label={t("swDesk.equityHolders",
           { name: x.plan.name })}>
@@ -101,7 +114,10 @@ function Plan(p: { x: PlanView }) {
           <tbody>
             {x.holders.map((h) => (
               <tr key={h.employeeId}>
-                <td>{h.name}</td><td>{h.granted}</td><td>{h.vested}</td>
+                <td><span className={s.who}>
+                  <Avatar id={h.employeeId} name={h.name} size={32} />
+                  {h.name}</span></td>
+                <td>{h.granted}</td><td>{h.vested}</td>
                 <td><Money value={h.value} size="sm" /></td>
                 <td>{h.next === null ? t("swDesk.equityFull")
                   : t("swDesk.equityNext", { units: String(h.next.units),
@@ -128,10 +144,10 @@ function Plan(p: { x: PlanView }) {
             onClick={() => act.book(task, { idea: IDEA, kind: "share-ask",
               ref: x.plan.id }, t("swDesk.equityToastAsk"))}>
             {t("swDesk.equityAskBtn")}</button>
-        ) : <Pill>{t("swDesk.equityAsked")}</Pill>}
+        ) : <StatusChip tone="info">{t("swDesk.equityAsked")}</StatusChip>}
         <DownloadDoc filename={`share-plan-${x.plan.id}`}
           doc={() => planDoc(x, c.asOf)} />
       </div>
-    </li>
+    </Card>
   );
 }

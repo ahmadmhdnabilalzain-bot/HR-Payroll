@@ -1,0 +1,42 @@
+/*
+ * Leave request from own words (desk/paste). The kit draws the cards and
+ * the chip; these rules place the example buttons, the facts rows and
+ * the actions. Tokens only.
+ */
+.wrap {
+  overflow-x: auto;
+}
+
+.facts {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.facts th,
+.facts td {
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  padding-inline: 0 var(--space-3);
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.facts th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.facts tr + tr th,
+.facts tr + tr td {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}

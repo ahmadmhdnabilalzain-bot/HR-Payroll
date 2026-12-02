@@ -7,13 +7,16 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
+import { HandCoins, Landmark, UserPlus, Users, Wallet }
+  from "../../ui/kit/icons";
 import { Empty } from "../../ui/templates/Empty";
 import { useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { deskOn } from "../flags";
 import { PortNote } from "../PortNote";
-import { Basis, Page, Strip } from "../ui";
-import s from "../desk.module.css";
+import { Basis, Page } from "../ui";
+import s from "./Hiroi.module.css";
 import { demoRevenue } from "./demo-adapter";
 import { hiroiDoc } from "./doc";
 import { costExplain, payExplain, revExplain } from "./explain";
@@ -59,15 +62,20 @@ function Top(p: { pic: Picture; say: Say }) {
   const co = pic.company;
   return (
     <>
-      <Strip items={[
-        [say("strip.heads"), co.heads],
-        [say("strip.cost"), <Money key="m" value={fils(monthly)}
-          size="md" />],
-        [say("strip.company"), co.revenue === null ? say("strip.notGiven")
-          : <Money value={co.revenue} size="md" />],
-        [say("strip.perHead"), co.perHead === null
-          ? say("strip.notGiven") : <Money value={co.perHead} size="md" />],
-        [say("strip.open"), pic.hires.length]]} />
+      <div className={s.totals}>
+        <StatTile flat icon={Users} label={say("strip.heads")}
+          value={co.heads} />
+        <StatTile flat icon={Wallet} label={say("strip.cost")}
+          value={<Money value={fils(monthly)} size="md" />} />
+        <StatTile flat icon={Landmark} label={say("strip.company")}
+          value={co.revenue === null ? say("strip.notGiven")
+            : <Money value={co.revenue} size="md" />} />
+        <StatTile flat icon={HandCoins} label={say("strip.perHead")}
+          value={co.perHead === null ? say("strip.notGiven")
+            : <Money value={co.perHead} size="md" />} />
+        <StatTile flat icon={UserPlus} label={say("strip.open")}
+          value={pic.hires.length} />
+      </div>
       <PortNote adapter={pic.reading.adapter} />
     </>
   );
@@ -78,8 +86,8 @@ function Departments(p: { pic: Picture; say: Say }) {
   const { lang } = useLocale();
   const gap = say("dept.notGiven");
   return (
-    <section className={s.section}>
-      <h2 className={s.h2}>{say("dept.label")}</h2>
+    <Card as="section" container labelledBy="hiroi-dept">
+      <SectionHeader id="hiroi-dept" title={say("dept.label")} />
       <div className={s.tableWrap}>
         <table className={s.table} aria-label={say("dept.label")}>
           <thead><tr><th>{say("dept.name")}</th><th>{say("dept.heads")}</th>
@@ -106,7 +114,7 @@ function Departments(p: { pic: Picture; say: Say }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -125,8 +133,8 @@ function Hires(p: { pic: Picture; say: Say }) {
   const { pic, say } = p;
   const { lang } = useLocale();
   return (
-    <section className={s.section}>
-      <h2 className={s.h2}>{say("hire.title")}</h2>
+    <Card as="section" container labelledBy="hiroi-hires">
+      <SectionHeader id="hiroi-hires" title={say("hire.title")} />
       {pic.hires.length === 0 ? (
         <Empty compact title={say("empty.title")} why={say("empty.why")} />
       ) : (
@@ -158,6 +166,6 @@ function Hires(p: { pic: Picture; say: Say }) {
             </tbody>
           </table>
         </div>)}
-    </section>
+    </Card>
   );
 }
