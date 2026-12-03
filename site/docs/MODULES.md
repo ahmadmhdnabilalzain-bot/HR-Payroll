@@ -35,6 +35,12 @@ modules.
 
 None of this is in production. There are no customers.
 
+Owner's ruling, 3 December 2026: these states are an internal record
+and are NOT shown on the website. The page presents every module the
+same way (icon, name, what it does) under the single product status
+"In development". The states live in `src/lib/modules.ts` (`state`).
+All 23 modules have code in the tree; none is planned only.
+
 ## Modules
 
 | # | Group | Module | What it does | State | Evidence |
@@ -46,7 +52,7 @@ None of this is in production. There are no customers.
 | 5 | people | Leaving and end of service | Resignation requests with a decision chain, clearance tasks, exit letters and the final settlement. | Built | `apps/web/src/resign`, `apps/web/src/exitdocs`, `packages/api/src/exits`, `packages/engine/src/settlement.ts` |
 | 6 | people | Performance and learning | Objectives and key results with check-ins, 360 feedback, anonymous engagement surveys, and a course catalogue with certificates. | Objectives built; the rest runs in the demo only | `apps/web/src/okr`, `apps/web/src/review360`, `apps/web/src/engage`, `apps/web/src/learning`, `packages/api/src/goals` |
 | 7 | pay | Payroll | A pay run in four steps with a sign-off chain. Part months, overtime, loans, bonuses, one-off payments, corrections and extra runs. | Built | `apps/web/src/payrun`, `apps/web/src/pay`, `apps/web/src/otherpay`, `packages/api/src/payroll`, `packages/engine/src/payroll` |
-| 8 | pay | Salary file and payment | Writes the WPS salary information file (SIF) from the pay run and checks any SIF before it is uploaded to the bank. | Salary file built; direct bank payment planned | `packages/wps`, `apps/web/src/bankchan` |
+| 8 | pay | WPS salary file | Writes the WPS salary information file (SIF) from the pay run and checks any SIF before it is uploaded to the bank. | Salary file built; direct bank payment planned | `packages/wps`, `apps/web/src/bankchan` |
 | 9 | pay | Expenses and benefits | Expense claims with receipts, limits per role, and approval chains by amount. Air ticket entitlements and claims. | Expenses built; air tickets run in the demo only | `apps/web/src/exppolicy`, `apps/web/src/airticket`, `packages/api/src/expenses`, `packages/api/src/receipts` |
 | 10 | finance | Books and ledger | Chart of accounts, journals, financial statements and month-end for a small company, across more than one legal entity. | Ledger built; the rest runs in the demo only | `apps/web/src/ledger`, `apps/web/src/books`, `apps/web/src/budgets`, `apps/web/src/assets`, `apps/web/src/entities`, `packages/api/src/ledger` |
 | 11 | finance | Payables and banking | Supplier bills, credit notes and a payment file. Bank reconciliation against statement lines. | Payables built; reconciliation in the demo; bank feeds partly | `apps/web/src/payables`, `apps/web/src/recon`, `apps/web/src/bankfeed`, `packages/api/src/payables` |

@@ -8,10 +8,12 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section class="wrap proof" id="payslip">
+<section class="proof" id="payslip">
+  <div class="wrap">
   <div class="proof__intro">
     <h2>{t.proof.title}</h2>
     <p>{t.proof.body}</p>
   </div>
   <Payslip t={t} />
+  </div>
 </section>

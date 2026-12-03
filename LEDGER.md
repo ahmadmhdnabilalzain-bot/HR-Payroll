@@ -7011,3 +7011,23 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Unrelated to this branch: CI "lint (line length)" is red on the base
   too, from `docs/ops/new-client-fork.md` line 58. Left alone, noted on
   the pull request.
+
+### 29b. Website after the owner's look (3 Dec 2026, owner rulings)
+- Accent #f7c948: approved. IBM Plex Sans Arabic for Arabic: approved.
+- Build states are NOT shown to visitors ("no of course dont mention
+  that"). Removed from the page in both languages: the label under each
+  module, the "where the build stands" table and the "planned, not
+  built" line. Every module is shown the same way: icon, name, what it
+  does. The one product status "In development" stays. The states stay
+  as an internal record in `site/docs/MODULES.md` and in the `state`
+  field of `site/src/lib/modules.ts`, which no page renders.
+- All 23 modules have code in the tree; none is planned only, so none
+  needed the lead's ruling. The planned items (shipping, logistics,
+  manufacturing, service, direct bank payment, store apps) are simply
+  not on the page. The module once named "Salary file and payment" is
+  now "WPS salary file": direct bank payment has no code.
+- Lead's review applied: module icons at 72 px (48 on phones); sections
+  told apart by surface (paper, a deeper paper, ink) instead of rules;
+  the page closes on ink with the contact form and footer; the contact
+  wording no longer says "payroll".
+- Still two pages. Not deployed. Pages stay noindex.

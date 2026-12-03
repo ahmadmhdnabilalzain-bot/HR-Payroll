@@ -47,11 +47,12 @@ MubinFlow has none of these to show and the page says "In development".
 | text-2 | `#434c59` | secondary text on paper |
 | text-3 | `#5b6471` | muted text on paper |
 | rule | ink at 12% | hairlines |
-| mark | `#f7c948` | the highlighter mark. PROPOSED: the brand files define no accent |
+| surface-2 | `#e9edf1` | every other module group and the worked example |
+| mark | `#f7c948` | the highlighter mark. Approved by the owner, 3 December 2026 |
 
 Type: Montserrat Variable for Latin, in the wordmark's two voices (600
-for headings, 400 for text). IBM Plex Sans Arabic for Arabic, PROPOSED:
-Montserrat has no Arabic and the brand files name no Arabic face. IBM
+for headings, 400 for text). IBM Plex Sans Arabic for Arabic (approved by
+the owner, 3 December 2026; Montserrat has no Arabic). IBM
 Plex Mono only for file contents and file names, where the fixed pitch
 is what the bank sees.
 
@@ -80,8 +81,13 @@ system and each entry links to its section. Each group is one ruled
 block with its name held at the side, which makes the sections read as
 parts of one list instead of separate cards.
 
+Sections are told apart by surface, not by lines: module groups
+alternate paper and a slightly deeper paper, the salary file sits on
+ink, and the page closes on ink with the contact form and footer.
+
 The icons are drawn for this site in `src/components/ModuleIcon.astro`:
-a 24 px grid, a 1.5 px round stroke, ink, no fills. One picture per
+a 24 px grid and a round stroke in ink, no fills, shown at 72 px beside
+each module (48 px on phones) and at 20 px in the hero index. One picture per
 module (a ledger book for the books, a bank front for the salary file,
 a door with an arrow for leaving). No icon pack is used.
 

@@ -58,8 +58,9 @@ const paths: Record<ModuleId, string> = {
   stroke-width="1.5"
   stroke-linecap="round"
   stroke-linejoin="round"
+  vector-effect="non-scaling-stroke"
   aria-hidden="true"
   focusable="false"
 >
-  <path d={paths[id]}></path>
+  <path d={paths[id]} vector-effect="non-scaling-stroke"></path>
 </svg>

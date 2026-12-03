@@ -264,7 +264,7 @@ test("every module has a section with an icon, and the index reaches it", async 
     for (const href of links) await expect(page.locator(href)).toHaveCount(1);
     const empty = await sections.evaluateAll(
       (els) =>
-        els.filter((el) => (el.querySelector(".module__text")?.textContent ?? "").trim().length < 40)
+        els.filter((el) => (el.querySelector(".module__body")?.textContent ?? "").trim().length < 40)
           .length,
     );
     expect(empty).toBe(0);

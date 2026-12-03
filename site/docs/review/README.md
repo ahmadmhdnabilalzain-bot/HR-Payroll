@@ -21,15 +21,20 @@ site in headless Chromium at device scale 1.
 | Third-party requests, cookies, storage | none |
 | Inline script, inline style | none (the CSP in `public/_headers` holds) |
 
-## Second round, same day
+## Rounds after the first
 
-The owner ruled that the page must present every module, not only
-payroll, with one section per module (an icon and a description beside
-it) and no page per module. The page was reworked: the hero now names
-the whole product and carries an index of the 23 modules; the module
-sections follow; the payslip became the worked example below them. The
-inventory and its evidence are in `../MODULES.md`. The captures here
-are of this second version. Two pages exist, one per language.
+Second round: the owner ruled that the page must present every module
+with one section each (an icon and a description beside it) and no page
+per module. The hero now names the whole product and indexes the 23
+modules; the payslip became the worked example below them.
+
+Third round, after the owner saw the page: build states are no longer
+shown (no per-module label, no build table); the accent and the Arabic
+typeface are approved; icons are larger; sections are separated by
+surface, with the salary file and the closing contact section on ink.
+
+The captures here are of the third version. Two pages exist, one per
+language.
 
 ## Not verified
 
@@ -42,9 +47,9 @@ are of this second version. Two pages exist, one per language.
 - Screen-reader behaviour with a real reader. axe passes, but the
   working panel changes by CSS and is not announced as a live update.
 - The Arabic copy has had no native review.
-- Module states come from `docs/catalogue/mubinflow-baseline.md`, which
-  judged "built" by matching folders and asks for a re-check before
-  sales use. No module was run to confirm its state.
+- The page describes all 23 modules in the present tense with no state
+  beside them. Six of them run only in the demo and two are partly
+  built (`../MODULES.md`). No module was run to confirm its state.
 - WPS wording was checked against the repository's research notes
   (`docs/research/2026-11-25-wps-primary-sources.md`). The official
   pages could not be re-read from this session (the network blocks
@@ -54,9 +59,8 @@ are of this second version. Two pages exist, one per language.
 - `_headers` (CSP, noindex) is a Cloudflare Pages file and was not
   exercised by the local server.
 
-## Proposals the owner should rule on
+## Ruled by the owner, 3 December 2026
 
-- Accent `#f7c948`, used only as the highlighter mark. The brand files
-  define no accent.
-- IBM Plex Sans Arabic for Arabic text. Montserrat has no Arabic.
-- IBM Plex Mono for file contents only.
+- Accent `#f7c948`: approved.
+- IBM Plex Sans Arabic for Arabic text: approved.
+- Build states are not shown to visitors.

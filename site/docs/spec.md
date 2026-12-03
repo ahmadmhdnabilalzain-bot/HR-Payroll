@@ -22,7 +22,6 @@ Every product statement on the page comes from the repository:
 | SIF lines and validator report | `packages/wps` (`payslipToSifEmployee`, `generateSif`, `validateSif`, `renderReport`) |
 | Source statuses and the no-default rule | `HANDOVER.md`, "WPS layout" section, last paragraph |
 | "Layout matches two bank guides. Not confirmed by MOHRE or a bank test." | printed by `renderReport`; `docs/research/2026-11-25-wps-primary-sources.md` |
-| Build state of each part | `HANDOVER.md`, "Program status (plans)" |
 | Modules, their descriptions and states | `docs/MODULES.md` (from `docs/catalogue/mubinflow-baseline.md` and the folders it names) |
 | Company name, licence, sister products | the owner's brief |
 
@@ -51,8 +50,9 @@ Two pages exist today, one per language.
    one text link, the status line. Below it an index of all 23 modules
    in their five groups, each with its icon, linking down the page.
 3. Modules: one section per module, grouped. Each has its icon, its
-   name and build state, a description, and one concrete detail from the
-   repository. The inventory and evidence are in `docs/MODULES.md`.
+   name, a description, and one concrete detail from the repository.
+   Build states are not shown (owner's ruling); the inventory, evidence
+   and states are in `docs/MODULES.md`.
 4. Worked example: a payslip. Choose a line and its working, the
    engine's own sentence and the rules it used appear beside it.
 5. The salary file: the same payslip as SIF lines. Choose a field to
@@ -60,9 +60,8 @@ Two pages exist today, one per language.
    shows the validator's real finding.
 6. What it will not guess: the five source statuses and the "not
    computed" list the engine prints on every payslip.
-7. Where the build stands: a plain table of parts and states.
-8. Contact form: name, e-mail, message.
-9. Footer: company facts, sister products, language.
+7. Contact form on ink: name, e-mail, message.
+8. Footer: company facts, sister products, language.
 
 ## Engineering decisions
 

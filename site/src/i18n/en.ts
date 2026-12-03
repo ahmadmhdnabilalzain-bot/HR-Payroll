@@ -14,7 +14,7 @@ export const en = {
     label: "Main",
     modules: "Modules",
     payslip: "Worked example",
-    status: "Status",
+    sources: "Sources",
     cta: "Get in touch",
     other: "العربية",
     otherHref: "/ar/",
@@ -35,8 +35,7 @@ export const en = {
     body:
       "{n} modules in five groups. They share one set of records, so a " +
       "leave day reaches the payslip and a payslip reaches the ledger " +
-      "without being typed twice. Each state below is the state of the " +
-      "build today.",
+      "without being typed twice.",
     indexLabel: "Modules",
     groups: {
       people: "People",
@@ -55,7 +54,6 @@ export const en = {
     items: {
       people: {
         name: "People and records",
-        state: "Built",
         text:
           "One record per employee: profile, employment and pay terms, " +
           "history, and the company they belonged to on any date. Emirati " +
@@ -66,7 +64,6 @@ export const en = {
       },
       documents: {
         name: "Documents and letters",
-        state: "Built",
         text:
           "Employee documents with expiry dates, a company library, and " +
           "letters from templates with mail merge and signing.",
@@ -74,7 +71,6 @@ export const en = {
       },
       leave: {
         name: "Leave and attendance",
-        state: "Built; live device readers not yet connected",
         text:
           "Leave balances, requests and decisions. Clock-in from web, phone " +
           "or kiosk. Shifts, rotations, part-day leave and time off earned " +
@@ -85,7 +81,6 @@ export const en = {
       },
       hiring: {
         name: "Hiring",
-        state: "Built",
         text:
           "Requisitions, a pipeline board, interviews with scorecards, " +
           "offers, job postings and a public careers page.",
@@ -95,7 +90,6 @@ export const en = {
       },
       exits: {
         name: "Leaving and end of service",
-        state: "Built",
         text:
           "Resignation requests with a decision chain, clearance tasks, " +
           "exit letters and the final settlement.",
@@ -105,7 +99,6 @@ export const en = {
       },
       performance: {
         name: "Performance and learning",
-        state: "Objectives built; the rest runs in the demo only",
         text:
           "Objectives and key results with check-ins, 360 feedback, " +
           "anonymous engagement surveys, and a course catalogue with " +
@@ -114,7 +107,6 @@ export const en = {
       },
       payroll: {
         name: "Payroll",
-        state: "Built",
         text:
           "A pay run in four steps with a sign-off chain. Part months, " +
           "overtime, loans, bonuses, one-off payments, corrections and " +
@@ -124,8 +116,7 @@ export const en = {
           "it. There is a worked example further down this page.",
       },
       salaryfile: {
-        name: "Salary file and payment",
-        state: "Salary file built; direct bank payment planned",
+        name: "WPS salary file",
         text:
           "Writes the WPS salary information file (SIF) from the pay run " +
           "and checks any SIF before it is uploaded to the bank.",
@@ -135,7 +126,6 @@ export const en = {
       },
       expenses: {
         name: "Expenses and benefits",
-        state: "Expenses built; air tickets run in the demo only",
         text:
           "Expense claims with receipts, limits per role, and approval " +
           "chains by amount. Air ticket entitlements and claims.",
@@ -145,7 +135,6 @@ export const en = {
       },
       books: {
         name: "Books and ledger",
-        state: "Ledger built; the rest runs in the demo only",
         text:
           "Chart of accounts, journals, financial statements and month-end " +
           "for a small company, across more than one legal entity.",
@@ -155,7 +144,6 @@ export const en = {
       },
       payables: {
         name: "Payables and banking",
-        state: "Payables built; reconciliation in the demo; bank feeds partly",
         text:
           "Supplier bills, credit notes and a payment file. Bank " +
           "reconciliation against statement lines.",
@@ -163,7 +151,6 @@ export const en = {
       },
       tax: {
         name: "Tax",
-        state: "Runs in the demo only; e-invoicing partly built",
         text:
           "Prepares the VAT 201 figures and a corporate tax worksheet from " +
           "the books, and checks invoices for e-invoicing readiness.",
@@ -171,7 +158,6 @@ export const en = {
       },
       sales: {
         name: "Sales and CRM",
-        state: "CRM built; invoicing runs in the demo only",
         text:
           "Leads, companies, contacts, opportunities and a pipeline. " +
           "Quotations, sales invoices and receivables.",
@@ -181,7 +167,6 @@ export const en = {
       },
       inventory: {
         name: "Inventory",
-        state: "Runs in the demo only",
         text: "Items, stock levels, valuation and every movement in or out.",
         detail:
           "Stock by location, transfers between places, counts with " +
@@ -189,7 +174,6 @@ export const en = {
       },
       procurement: {
         name: "Procurement",
-        state: "Runs in the demo only",
         text:
           "Purchase requisitions, supplier quotes, purchase orders and " +
           "goods receipts.",
@@ -199,7 +183,6 @@ export const en = {
       },
       projects: {
         name: "Projects and services",
-        state: "Runs in the demo only",
         text:
           "Project and timesheet billing at client rates. Site crews with " +
           "their papers. Temp-worker schedules, timesheets and invoices.",
@@ -207,7 +190,6 @@ export const en = {
       },
       requests: {
         name: "Requests, tasks and messages",
-        state: "Built; intranet runs in the demo only",
         text:
           "Request templates that say who signs what, tasks and notes, " +
           "direct messages, company news and an intranet.",
@@ -215,7 +197,6 @@ export const en = {
       },
       reports: {
         name: "Reports",
-        state: "Runs in the demo only",
         text:
           "A report library and a report builder, reports sent to named " +
           "people on a schedule, and what-if views of pay and workforce cost.",
@@ -223,7 +204,6 @@ export const en = {
       },
       access: {
         name: "Access, audit and privacy",
-        state: "Built",
         text:
           "Roles per seat, a second-step code before sensitive actions, " +
           "and an audit trail of who did what.",
@@ -233,7 +213,6 @@ export const en = {
       },
       integrations: {
         name: "Integrations and import",
-        state: "Built; outside providers not yet connected",
         text:
           "Two-way Google and Outlook calendar sync, single sign-on, " +
           "webhooks, API keys and an open API.",
@@ -243,7 +222,6 @@ export const en = {
       },
       operations: {
         name: "Assets, fleet and PRO",
-        state: "Runs in the demo only",
         text:
           "Company cars with traffic fines and reminders, IT requests and " +
           "equipment, and PRO cases with government letters.",
@@ -253,25 +231,19 @@ export const en = {
       },
       mobile: {
         name: "Phone app",
-        state: "Partly built; store release later",
         text:
           "Today, leave, payslips, papers and expiries, approvals, tasks " +
           "and messages on the phone.",
-        detail: "Anything the app cannot do yet opens on the web.",
+        detail: "Anything the app does not cover opens on the web.",
       },
       assistant: {
         name: "Assistant",
-        state: "Partly built; runs on a demo model",
         text:
           "Answers questions from the company's own records and rules, " +
           "and reads receipts.",
         detail: "Personal data is masked before a question leaves, and each use is audited.",
       },
     },
-    plannedTitle: "Planned, not built: ",
-    planned:
-      "shipping, logistics, manufacturing and service modules; direct " +
-      "bank payment; live attendance readers; iOS and Android store apps.",
   },
   proof: {
     title: "It shows its working",
@@ -418,59 +390,11 @@ export const en = {
     ncAll: "All {n} items, as the engine prints them",
     ncAllNote: "",
   },
-  build: {
-    title: "Where the build stands",
-    body:
-      "MubinFlow is in development. No launch date or price has been " +
-      "set. The state of each part in December 2026:",
-    cols: ["Part", "State", "What it does"],
-    rows: [
-      [
-        "End-of-service settlement",
-        "Built and reviewed",
-        "Gratuity and unused leave pay, with a line-by-line trace.",
-      ],
-      [
-        "Monthly payslip",
-        "Built and reviewed",
-        "Part months, sick and maternity pay, overtime, rest-day work, " +
-          "deduction limits and loans.",
-      ],
-      [
-        "WPS salary file",
-        "Built and reviewed",
-        "Writes a SIF from payslips and checks any SIF. Layout from two " +
-          "bank guides.",
-      ],
-      [
-        "API and database",
-        "Built; review fixes in progress",
-        "Row-level security, sealed salary and bank fields, a " +
-          "hash-chained audit log.",
-      ],
-      [
-        "English and Arabic",
-        "Built; Arabic awaits native review",
-        "The engine explains every line in both languages.",
-      ],
-      [
-        "Web app",
-        "Built as a demo on sample data",
-        "The screens for every module above. Not yet running for a " +
-          "customer.",
-      ],
-      [
-        "Phone app",
-        "Partly built",
-        "Leave, payslips, approvals and tasks. Store release comes later.",
-      ],
-    ],
-  },
   contact: {
     title: "Get in touch",
     body:
-      "Tell us about your company and what you need from payroll. We " +
-      "reply by e-mail.",
+      "Tell us about your company and what you want MubinFlow to do for " +
+      "it. We reply by e-mail.",
     name: "Name",
     email: "E-mail",
     message: "Message",
