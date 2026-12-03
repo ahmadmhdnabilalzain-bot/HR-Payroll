@@ -11,7 +11,7 @@ site in headless Chromium at device scale 1.
 | Build | 2 pages, no warnings |
 | Typecheck (`astro check`, `tsc`) | 0 errors, 0 warnings, 0 hints |
 | Lint (ESLint strict) | clean |
-| Unit tests | 29 passed |
+| Unit tests | 30 passed |
 | Browser checks | 37 passed |
 | axe, WCAG 2.0 to 2.2 A and AA, English and Arabic, default and changed states, 1280 and 375 px | 0 violations |
 | Horizontal scroll at 320, 375, 768, 1280, 1440 px | none; no element crosses the viewport edge |
@@ -54,7 +54,8 @@ first screen is a centred statement and one action; the module grid is
 the module section, with bold two-tone icons, group chips and a
 description panel that opens under the chosen tile; three product
 moments follow; "Built for the UAE" is six cards; the closing carries
-two reassurances. About 4,900 px tall at 1440. Extra captures:
+two reassurances. Each tile has a descriptor of at most seven words.
+About 5,200 px tall at 1440. Extra captures:
 `grid-open-payroll-{en,ar}-1440.png` and `grid-open-exits-en-375.png`.
 
 The captures here are of the sixth version. Two pages exist, one per

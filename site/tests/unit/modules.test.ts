@@ -18,6 +18,14 @@ describe("modules", () => {
     }
   });
 
+  it("every tile descriptor is at most seven words", () => {
+    for (const d of Object.values(dictionaries)) {
+      for (const item of Object.values(d.modules.items)) {
+        expect(item.tag.split(/\s+/).length, item.tag).toBeLessThanOrEqual(7);
+      }
+    }
+  });
+
   it("every module sits in a known group and no id repeats", () => {
     const ids = MODULES.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);

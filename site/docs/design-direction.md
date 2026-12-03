@@ -96,7 +96,8 @@ icon pack is used and no other site's icons were referenced.
 
 The grid is the module section: choosing a tile opens its description
 under that row. The earlier wall of 23 descriptions is gone, which
-brings the page to about 4,900 px at 1440.
+brings the page to about 5,200 px at 1440. Each tile carries its
+name and one descriptor of at most seven words.
 
 ## Why the worked example is a payslip
 

@@ -7093,3 +7093,9 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Page height at 1440 px: about 4,900 (was about 7,100, before that
   about 10,200). Real screens of the web demo are not used; that is
   still open with the owner.
+- Addendum the same day (lead, from the competitor's "all apps" page):
+  every tile now carries its name and one descriptor of at most seven
+  words, written from the repository's facts in English and Arabic; a
+  unit test enforces the word limit. Group chips were kept and group
+  headings not added (one of the two). The grid is six tiles per row on
+  desktop; the page is about 5,200 px at 1440.

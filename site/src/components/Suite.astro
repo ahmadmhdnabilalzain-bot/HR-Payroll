@@ -52,7 +52,8 @@ const settlementLines = [2, 3, 6, 7].map((i) => settlement[i] ?? "");
             />
             <label class="tile" for={`m-${m.id}`} data-group={m.group}>
               <ModuleIcon id={m.id} size={52} />
-              <span>{copy.name}</span>
+              <span class="tile__name">{copy.name}</span>
+              <span class="tile__tag">{copy.tag}</span>
             </label>
             <div class="panel" id={`module-${m.id}`} data-group={m.group}>
               <div class="panel__text">

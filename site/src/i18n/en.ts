@@ -47,6 +47,7 @@ export const en = {
     items: {
       people: {
         name: "People and records",
+        tag: "One record for every employee",
         text:
           "One record per employee: profile, employment and pay terms, " +
           "history, and the company they belonged to on any date. Emirati " +
@@ -57,6 +58,7 @@ export const en = {
       },
       documents: {
         name: "Documents and letters",
+        tag: "Employee papers, expiry dates and letters",
         text:
           "Employee documents with expiry dates, a company library, and " +
           "letters from templates with mail merge and signing.",
@@ -64,6 +66,7 @@ export const en = {
       },
       leave: {
         name: "Leave and attendance",
+        tag: "Leave, clock-in, shifts and time off",
         text:
           "Leave balances, requests and decisions. Clock-in from web, phone " +
           "or kiosk. Shifts, rotations, part-day leave and time off earned " +
@@ -74,6 +77,7 @@ export const en = {
       },
       hiring: {
         name: "Hiring",
+        tag: "From requisition to signed offer",
         text:
           "Requisitions, a pipeline board, interviews with scorecards, " +
           "offers, job postings and a public careers page.",
@@ -83,6 +87,7 @@ export const en = {
       },
       exits: {
         name: "Leaving and end of service",
+        tag: "Resignation, clearance and final settlement",
         text:
           "Resignation requests with a decision chain, clearance tasks, " +
           "exit letters and the final settlement.",
@@ -92,6 +97,7 @@ export const en = {
       },
       performance: {
         name: "Performance and learning",
+        tag: "Objectives, reviews, surveys and courses",
         text:
           "Objectives and key results with check-ins, 360 feedback, " +
           "anonymous engagement surveys, and a course catalogue with " +
@@ -100,6 +106,7 @@ export const en = {
       },
       payroll: {
         name: "Payroll",
+        tag: "Pay runs that show their working",
         text:
           "A pay run in four steps with a sign-off chain. Part months, " +
           "overtime, loans, bonuses, one-off payments, corrections and " +
@@ -110,6 +117,7 @@ export const en = {
       },
       salaryfile: {
         name: "WPS salary file",
+        tag: "The salary file your bank takes",
         text:
           "Writes the WPS salary information file (SIF) from the pay run " +
           "and checks any SIF before it is uploaded to the bank.",
@@ -119,6 +127,7 @@ export const en = {
       },
       expenses: {
         name: "Expenses and benefits",
+        tag: "Claims, receipts, limits and air tickets",
         text:
           "Expense claims with receipts, limits per role, and approval " +
           "chains by amount. Air ticket entitlements and claims.",
@@ -128,6 +137,7 @@ export const en = {
       },
       books: {
         name: "Books and ledger",
+        tag: "Accounts, journals, statements and month-end",
         text:
           "Chart of accounts, journals, financial statements and month-end " +
           "for a small company, across more than one legal entity.",
@@ -137,6 +147,7 @@ export const en = {
       },
       payables: {
         name: "Payables and banking",
+        tag: "Supplier bills and bank reconciliation",
         text:
           "Supplier bills, credit notes and a payment file. Bank " +
           "reconciliation against statement lines.",
@@ -144,6 +155,7 @@ export const en = {
       },
       tax: {
         name: "Tax",
+        tag: "VAT 201 and corporate tax worksheets",
         text:
           "Prepares the VAT 201 figures and a corporate tax worksheet from " +
           "the books, and checks invoices for e-invoicing readiness.",
@@ -151,6 +163,7 @@ export const en = {
       },
       sales: {
         name: "Sales and CRM",
+        tag: "Leads, quotations, invoices and receivables",
         text:
           "Leads, companies, contacts, opportunities and a pipeline. " +
           "Quotations, sales invoices and receivables.",
@@ -160,6 +173,7 @@ export const en = {
       },
       inventory: {
         name: "Inventory",
+        tag: "Stock, locations, counts and valuation",
         text: "Items, stock levels, valuation and every movement in or out.",
         detail:
           "Stock by location, transfers between places, counts with " +
@@ -167,6 +181,7 @@ export const en = {
       },
       procurement: {
         name: "Procurement",
+        tag: "Requisitions, orders and three-way match",
         text:
           "Purchase requisitions, supplier quotes, purchase orders and " +
           "goods receipts.",
@@ -176,6 +191,7 @@ export const en = {
       },
       projects: {
         name: "Projects and services",
+        tag: "Bill projects, crews and temp staff",
         text:
           "Project and timesheet billing at client rates. Site crews with " +
           "their papers. Temp-worker schedules, timesheets and invoices.",
@@ -183,6 +199,7 @@ export const en = {
       },
       requests: {
         name: "Requests, tasks and messages",
+        tag: "Who signs what, tasks and messages",
         text:
           "Request templates that say who signs what, tasks and notes, " +
           "direct messages, company news and an intranet.",
@@ -190,6 +207,7 @@ export const en = {
       },
       reports: {
         name: "Reports",
+        tag: "Library, builder and scheduled reports",
         text:
           "A report library and a report builder, reports sent to named " +
           "people on a schedule, and what-if views of pay and workforce cost.",
@@ -197,6 +215,7 @@ export const en = {
       },
       access: {
         name: "Access, audit and privacy",
+        tag: "Roles, second-step codes and audit trail",
         text:
           "Roles per seat, a second-step code before sensitive actions, " +
           "and an audit trail of who did what.",
@@ -206,6 +225,7 @@ export const en = {
       },
       integrations: {
         name: "Integrations and import",
+        tag: "Calendar sync, sign-on, API and import",
         text:
           "Two-way Google and Outlook calendar sync, single sign-on, " +
           "webhooks, API keys and an open API.",
@@ -215,6 +235,7 @@ export const en = {
       },
       operations: {
         name: "Assets, fleet and PRO",
+        tag: "Company cars, IT equipment, PRO cases",
         text:
           "Company cars with traffic fines and reminders, IT requests and " +
           "equipment, and PRO cases with government letters.",
@@ -224,6 +245,7 @@ export const en = {
       },
       mobile: {
         name: "Phone app",
+        tag: "Leave, payslips and sign-offs on phone",
         text:
           "Today, leave, payslips, papers and expiries, approvals, tasks " +
           "and messages on the phone.",
@@ -231,6 +253,7 @@ export const en = {
       },
       assistant: {
         name: "Assistant",
+        tag: "Answers from your own records",
         text:
           "Answers questions from the company's own records and rules, " +
           "and reads receipts.",
