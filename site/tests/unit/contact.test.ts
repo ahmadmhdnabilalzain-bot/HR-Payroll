@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LIMITS, normalise, validate } from "../../src/lib/contact";
 import { onRequestPost } from "../../functions/api/contact";
+import type { Env } from "../../functions/_shared/types";
 
 const good = { name: "Sara", email: "sara@example.ae", message: "Hello" };
 
@@ -27,7 +28,7 @@ describe("contact validation", () => {
   });
 });
 
-const post = (body: unknown, env: { CONTACT_TO?: string } = {}) =>
+const post = (body: unknown, env: Env = {}) =>
   onRequestPost({
     request: new Request("https://mubinflow.com/api/contact", {
       method: "POST",
@@ -45,9 +46,9 @@ describe("POST /api/contact", () => {
   it("answers 400 for a body that is not JSON", async () => {
     expect((await post("{")).status).toBe(400);
   });
-  it("answers 503 until a receiving address and sender are configured", async () => {
+  it("answers 503 until the sender binding is configured", async () => {
     expect((await post(good)).status).toBe(503);
-    expect((await post(good, { CONTACT_TO: "set" })).status).toBe(503);
+    expect((await post(good, {})).status).toBe(503);
   });
   it("swallows honeypot submissions without sending", async () => {
     const res = await post({ ...good, website: "http://spam" });

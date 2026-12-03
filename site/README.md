@@ -37,29 +37,91 @@ the page stops matching the engine's result.
 - Set `ASTRO_TELEMETRY_DISABLED=1` in the build environment.
 - `dist/_headers` is written at build time by `astro.config.mjs` and
   carries `noindex` (until launch) and the Content-Security-Policy.
-- `functions/api/contact.ts` is the contact endpoint ("Book a demo").
-  It is NOT wired to a mail provider. Today a submission fails: with the
-  function deployed it answers 503; on a static deploy without it the
-  host answers 404 or 405. Either way the visitor sees "Could not send
-  your request. Please try again in a few minutes." and nothing is
-  delivered. To connect it:
-  1. Choose a provider and write its call inside `deliver`. Two options
-     that need no server of ours: Cloudflare Email Routing's send
-     binding (the destination must be a verified address on the
-     account), or a transactional mail API such as Resend over HTTPS.
-  2. Set these in the Pages project (Settings, Variables and Secrets,
-     encrypted), never in the repository or in client code:
-     `CONTACT_TO` (the receiving address), `CONTACT_FROM` (a sender on a
-     verified domain) and, for an API provider, its key.
-  3. Deploy with `site` as the root directory so Pages picks up
-     `functions/`. Add rate limiting or Turnstile before launch; the
-     honeypot field is the only spam guard today.
+- The contact endpoint ("Book a demo") is `functions/api/contact.ts`. It
+  hands each message to the `mubinflow-contact` Worker. Until the steps in
+  "Contact form delivery" below are done, the visitor sees "Could not send
+  your request" and nothing is delivered.
+- Spam guard today: the honeypot field only. There is no rate limit yet.
 - At launch: set `"launched": true` in `launch.json` and rebuild. That
   one switch removes the `noindex` meta from every page, drops the
   `X-Robots-Tag` line from the generated `dist/_headers`, and adds the
   sitemap line to `robots.txt`. Nothing else needs editing.
 - `public/og.png` is the share image; `node scripts/make-og.mjs`
   rebuilds it from the brand wordmark.
+
+## Contact form delivery
+
+The form posts to `functions/api/contact.ts`, a Cloudflare Pages Function.
+Pages Functions cannot declare a `send_email` binding, so a separate Worker,
+`workers/contact-sender`, owns that binding. The Function reaches it through
+the `CONTACT_SENDER` service binding. The sender sends one e-mail:
+
+- from `demo@mubinflow.com` ("MubinFlow website") to the secret `CONTACT_TO`;
+- `replyTo` the visitor's address; subject "Demo request: <name>", with line
+  breaks and control characters removed and the length capped;
+- plain text and HTML bodies, every visitor value HTML-escaped; the page
+  language and a UTC timestamp.
+
+Answers from the Function: 200 `{ok:true}`; 422 invalid fields; 400
+`bad-request`; 413 `too-large` (over 16 KiB); 415 `unsupported-media-type`;
+405 for any method but POST; 503 `not-configured` (no `CONTACT_SENDER`
+binding, or no valid `CONTACT_TO` on the sender); 502 `send-failed`.
+The sender validates again and logs only Cloudflare's error code, never the
+message text or the recipient.
+
+The page language comes from the Referer path (`/ar` is Arabic, anything
+else English); with no Referer it is `unknown`.
+
+Send only to the owner's inbox. The binding has no recipient restriction in
+its configuration, and once the sending domain is onboarded it can send to
+any address. So `to` is set from `CONTACT_TO` only; the unit tests check that the
+visitor's address appears only as `replyTo`. Do not rely on the plan to stop
+it.
+
+### Build
+
+```bash
+pnpm build:functions   # dist/functions/: Functions artefacts (see below)
+pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no upload)
+```
+
+`build:functions` runs `wrangler pages functions build` (Wrangler 4.165.0,
+pinned) with `--outfile` for the bundle and `--output-config-path` for the
+routing file, then writes `_routes.json` itself with `/api/*`. Wrangler
+resolves `--outdir` relative to the config file, which is why the sender
+writes into its own folder. Verified in the installed Wrangler source and
+by running both builds; nothing is deployed.
+
+### Set-up for the lead (not done by the code)
+
+1. Sender Worker `mubinflow-contact`: upload `workers/contact-sender/dist/
+   index.js` as module `index.js` with `compatibility_date` 2026-10-15 and
+   bindings `{"type":"send_email","name":"EMAIL"}` and
+   `{"type":"secret_text","name":"CONTACT_TO","text":"<owner inbox>"}`.
+   Keep the workers.dev subdomain off. Not verified: the exact API call for
+   the subdomain setting.
+2. Pages project: add the service binding in Settings, Bindings, Add,
+   Service binding, variable name `CONTACT_SENDER`, service
+   `mubinflow-contact`. Redeploy afterwards; the Pages docs say the binding
+   takes effect only after a redeploy. Not verified: the exact
+   `deployment_configs` JSON for a Direct Upload project.
+3. Pages deployment, "create deployment" multipart form (field names
+   verified in Wrangler 4.165.0's deploy code):
+
+   | Field | File |
+   | --- | --- |
+   | `manifest` | JSON map of static paths to hashes (the static upload) |
+   | `_worker.bundle` | `dist/functions/_worker.bundle` (multipart Worker body) |
+   | `_routes.json` | `dist/functions/_routes.json` |
+   | `functions-filepath-routing-config.json` | `dist/functions/functions-filepath-routing-config.json` |
+   | `_headers`, `_redirects` | the site build output, as before |
+
+### Not in place: rate limit
+
+The Workers Rate Limiting binding was not implemented. Its window is 10 or
+60 seconds only (so "5 per 10 minutes" needs another design), its counts
+are approximate and per Cloudflare location, and I could not confirm it for
+this plan. Turnstile is the lead's decision.
 
 ## Tooling note
 
