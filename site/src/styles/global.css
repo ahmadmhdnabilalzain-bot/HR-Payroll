@@ -726,6 +726,81 @@ html[lang="ar"] .lede {
   max-inline-size: 46rem;
 }
 
+/* With a real screen: text (and any worked output) beside the screen. */
+.panel.panel--shot {
+  justify-self: stretch;
+  max-inline-size: none;
+}
+
+@media (min-width: 900px) {
+  .panel.panel--shot {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .panel--shot > * {
+    grid-column: 1;
+  }
+
+  .panel--shot > .shot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.shot {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.shot img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+}
+
+.shot figcaption {
+  margin-block-start: 10px;
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+
+.hero .shot {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: center;
+    text-align: start;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 0.6rem + 2.9vw, 3.125rem);
+    margin-inline: 0;
+  }
+
+  .hero .lede {
+    margin-inline: 0;
+  }
+
+  .hero .actions {
+    justify-content: flex-start;
+  }
+
+  .hero .shot {
+    display: block;
+    grid-column: auto;
+  }
+}
+
 @media (min-width: 900px) {
   .panel--wide {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);

@@ -45,8 +45,26 @@ for (const width of widths) {
     if (!name.startsWith("home") && ![375, 1440].includes(width)) continue;
     await page.goto(base + path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+    // Lazy images load only near the viewport: walk the page once.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForLoadState("networkidle");
     await page.screenshot({ path: `${out}${name}-${width}.png`, fullPage: true });
     await page.screenshot({ path: `${out}${name}-${width}-fold.png` });
+    if (name.startsWith("home") && [375, 1440].includes(width)) {
+      // One module panel that carries both a real screen and worked output.
+      await page.locator('label[for="m-payroll"]').click();
+      const panel = page.locator("#module-payroll");
+      await panel.scrollIntoViewIfNeeded();
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(300);
+      await panel.screenshot({ path: `${out}${name}-${width}-panel-payroll.png` });
+    }
     console.log(`${name}-${width}`);
   }
   await context.close();

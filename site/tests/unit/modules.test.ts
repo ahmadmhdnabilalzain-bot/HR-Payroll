@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { dictionaries } from "../../src/i18n";
 import { GROUPS, MODULES, modulesIn } from "../../src/lib/modules";
+import data from "../../src/data/screens.json";
 
 const repo = join(import.meta.dirname, "..", "..", "..");
 
@@ -45,4 +46,28 @@ describe("modules", () => {
       }
     },
   );
+
+  // A real screen is shown only for a module the inventory marks as
+  // built (in whole or in the part the screen shows), never for one that
+  // runs in the demo only or is partly built.
+  it("only built modules have a screen, and every image file exists", () => {
+    const site = join(repo, "site");
+    for (const [id, s] of Object.entries(data.screens)) {
+      if (id !== "home") {
+        const m = MODULES.find((x) => x.id === id);
+        expect(m, id).toBeDefined();
+        expect(m?.state, id).toMatch(/^(Built|\w+ built)/);
+      }
+      expect(s.route).toMatch(/^#\//);
+      for (const lang of ["en", "ar"] as const) {
+        expect(s.title[lang], `${id} ${lang}`).not.toBe("");
+        for (const file of [
+          ...data.widths.map((w) => `${id}-${lang}-${w}.avif`),
+          `${id}-${lang}-${data.widths[0]}.webp`,
+        ]) {
+          expect(existsSync(join(site, "public", "product", file)), file).toBe(true);
+        }
+      }
+    }
+  });
 });

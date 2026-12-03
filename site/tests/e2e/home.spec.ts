@@ -330,7 +330,7 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
 test("questions open and close with native details", async ({ page }) => {
   await open(page, "/");
   const items = page.locator(".faq details");
-  await expect(items).toHaveCount(7);
+  await expect(items).toHaveCount(8);
   await expect(items.first().locator("p")).toBeHidden();
   await items.first().locator("summary").click();
   await expect(items.first().locator("p")).toBeVisible();
@@ -410,4 +410,37 @@ test("the language link switches between the two pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/ar\/$/);
   await page.locator(".site-header .lang").click();
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+});
+
+test("real screens: the first one loads on a laptop, none on a phone's first view, each has text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "/");
+  const lead = page.locator(".hero .shot img");
+  await expect(lead).toBeVisible();
+  await expect
+    .poll(() => lead.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+    .toBe(true);
+  for (const img of await page.locator(".shot img").all()) {
+    expect(await img.getAttribute("alt")).toMatch(/fictional demo data/);
+    expect(await img.getAttribute("width")).toBe("1280");
+    expect(await img.getAttribute("height")).toBe("800");
+  }
+  // The chosen module's panel shows its screen under the text.
+  await page.locator('label[for="m-hiring"]').click();
+  const shot = page.locator("#module-hiring .shot img");
+  await shot.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => shot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+    .toBe(true);
+  // A module that is not built throughout shows no screen.
+  await expect(page.locator("#module-inventory .shot")).toHaveCount(0);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await open(page, "/");
+  await expect(page.locator(".hero .shot")).toBeHidden();
+  expect(requests.filter((u) => u.includes("/product/home-"))).toHaveLength(0);
 });

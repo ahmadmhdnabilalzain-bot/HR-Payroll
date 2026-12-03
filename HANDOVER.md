@@ -696,3 +696,8 @@ draft pull request, not merged, not deployed.
   a native review of the Arabic copy, the mail sender for the contact
   form, real Safari, Edge and device checks, a privacy notice before
   launch. Decisions are in LEDGER.md section 29.
+
+Website, 3 December 2026 (later): real product screens are in
+`site/public/product/`, captured from `apps/web` by
+`site/scripts/capture-product.mjs`; see `site/README.md` and LEDGER 29k.
+

@@ -65,3 +65,17 @@ the page stops matching the engine's result.
 
 The site pins TypeScript 6.0.3, not the repo's 7.0.2: `astro check` and
 `typescript-eslint` do not support TypeScript 7 yet.
+
+## Real product screens
+
+`public/product/` holds real screens of the product, captured from the
+repository's own web demo with its fictional sample data. To refresh
+them, from the repository root:
+
+    pnpm --filter @payroll/web build
+    (cd apps/web && npx vite preview --port 4173 --strictPort)
+    (cd site && node scripts/capture-product.mjs)
+
+The script writes AVIF (1280 and 2000 wide) and WebP (1280) per screen
+and language, and `src/data/screens.json`. Which modules get a screen,
+and why the others do not, is in `docs/MODULES.md`.

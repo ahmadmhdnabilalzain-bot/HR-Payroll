@@ -497,6 +497,10 @@ export const en = {
       ],
     ],
   },
+  screens: {
+    alt: "MubinFlow screen: {n}, with fictional demo data.",
+    caption: "A real screen of MubinFlow. The company and the people are fictional demo data.",
+  },
   faq: {
     title: "Questions buyers ask",
     items: [
@@ -527,6 +531,10 @@ export const en = {
       [
         "Can we bring our existing records?",
         "Employees and opening balances come in from a file, and an import can be rolled back.",
+      ],
+      [
+        "Where is our data hosted?",
+        "Where you choose. You can run MubinFlow on your own servers, or with a cloud provider that has data centres in the UAE; we help you set it up.",
       ],
     ],
   },

@@ -177,7 +177,7 @@ current state after the review; `src/i18n/ar.ts` is the source of truth.
 | performance.text | استبيانات مجهولة الهوية |
 | IBAN check digits (two places) | رقمي التحقق |
 | file.typoNote | يسجّل فشل التحقق من IBAN تحذيرًا |
-| sales.detail | الإشعار الدائن ينتظر موافقة شخص ثانٍ |
+| sales.detail (corrected to the glossary, 3 December) | الإشعار الدائن ينتظر توقيع شخص ثانٍ |
 | integrations.text | تقويم Google وتقويم Outlook |
 | assistant.detail | قبل إرسال السؤال |
 | rules.roundingMode | يُقرَّب المبلغ مرة واحدة، إلى أقرب فلس |
@@ -189,10 +189,14 @@ current state after the review; `src/i18n/ar.ts` is the source of truth.
 | Form failure | تعذّر إرسال الطلب. يُرجى المحاولة مرة أخرى بعد دقائق. |
 | Engine sentence labels, display only | "البدل housing" shown as بدل السكن; "البدل transport" shown as بدل المواصلات |
 
-Note on one accepted fix: sales.detail now uses "موافقة". The repo's
-glossary of 30 November forbids that word for decisions in the product
-("sign off", never "approved"). It is applied here as the review asked;
-the lead should confirm it for the website.
+Glossary ruling, 3 December 2026: the repo's Arabic glossary outranks
+the reviewer. sales.detail is back on the glossary term (توقيع). The
+other fixes of that round were checked against the glossary: none uses
+اعتماد، موافقة or مصادق عليه for a decision. One use remains and is a
+different sense: the privacy notice says "يمكن سحب الموافقة" for legal
+consent under the PDPL (`privacy`, lawful basis). The glossary rules on
+decisions, not on consent; the lead should confirm that word stays.
+"تعتمد على" in the questions means "depends on" and is not a decision.
 
 ## Header, footer, questions and legal pages (added 3 December 2026)
 
@@ -203,3 +207,16 @@ English under the same keys in `src/i18n/en.ts`. Labels follow the
 verbal-noun rule; a unit test covers `nav` and `footer`. The two legal
 pages are engineering drafts in both languages and need a legal check
 as well as a language review.
+
+## Added 3 December 2026: hosting question and real screens
+
+| Key | Arabic | English |
+|---|---|---|
+| faq, eighth question | أين تُستضاف بياناتنا؟ | Where is our data hosted? |
+| faq, eighth answer | حيث تختار. يمكن تشغيل MubinFlow على خوادمك، أو لدى مزوّد سحابي له مراكز بيانات في الإمارات، ونساعدك في الإعداد. | Where you choose. You can run MubinFlow on your own servers, or with a cloud provider that has data centres in the UAE; we help you set it up. |
+| screens.caption | شاشة حقيقية من MubinFlow. الشركة والأشخاص بيانات تجريبية خيالية. | A real screen of MubinFlow. The company and the people are fictional demo data. |
+| screens.alt | شاشة من MubinFlow: {n}، ببيانات تجريبية خيالية. | MubinFlow screen: {title}, with fictional demo data. |
+
+The Arabic inside the screens themselves is the product's own Arabic
+(apps/web), not website copy. It was not written or changed here and is
+not listed; it falls under the product's own review.

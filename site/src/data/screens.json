@@ -1,0 +1,87 @@
+{
+  "width": 1280,
+  "height": 800,
+  "widths": [
+    1280,
+    2000
+  ],
+  "screens": {
+    "home": {
+      "route": "#/home",
+      "title": {
+        "en": "Today",
+        "ar": "اليوم"
+      }
+    },
+    "people": {
+      "route": "#/people",
+      "title": {
+        "en": "People",
+        "ar": "الموظفون"
+      }
+    },
+    "documents": {
+      "route": "#/people/papers/expiring",
+      "title": {
+        "en": "Documents expiring",
+        "ar": "مستندات قاربت الانتهاء"
+      }
+    },
+    "leave": {
+      "route": "#/time-off",
+      "title": {
+        "en": "Time off",
+        "ar": "الإجازات"
+      }
+    },
+    "hiring": {
+      "route": "#/people/recruiting",
+      "title": {
+        "en": "Recruiting",
+        "ar": "التوظيف"
+      }
+    },
+    "performance": {
+      "route": "#/okr",
+      "title": {
+        "en": "Objectives and key results",
+        "ar": "الأهداف والنتائج الرئيسية"
+      }
+    },
+    "payroll": {
+      "route": "#/pay-run/review",
+      "title": {
+        "en": "Review October pay",
+        "ar": "مراجعة رواتب أكتوبر"
+      }
+    },
+    "books": {
+      "route": "#/ledger",
+      "title": {
+        "en": "Journals",
+        "ar": "القيود"
+      }
+    },
+    "sales": {
+      "route": "#/crm/opportunities",
+      "title": {
+        "en": "Pipeline",
+        "ar": "مسار المبيعات"
+      }
+    },
+    "requests": {
+      "route": "#/home/tasks",
+      "title": {
+        "en": "Tasks",
+        "ar": "المهام"
+      }
+    },
+    "access": {
+      "route": "#/reports/audit",
+      "title": {
+        "en": "Audit trail",
+        "ar": "سجل التدقيق"
+      }
+    }
+  }
+}

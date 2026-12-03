@@ -8,8 +8,10 @@
 import { fill, type Dict } from "../i18n";
 import { GROUPS, MODULES, type ModuleId } from "../lib/modules";
 import { sample, settlementRows, traceLine } from "../lib/sample";
+import { hasScreen } from "../lib/screens";
 import HeroSlip from "./HeroSlip.astro";
 import ModuleIcon from "./ModuleIcon.astro";
+import Screen from "./Screen.astro";
 
 interface Props {
   t: Dict;
@@ -63,7 +65,10 @@ type LinkKey = keyof Dict["modules"]["links"];
               <span class="tile__tag">{copy.tag}</span>
             </label>
             <div
-              class:list={["panel", { "panel--wide": WITH_OUTPUT.includes(m.id) }]}
+              class:list={[
+                "panel",
+                { "panel--wide": WITH_OUTPUT.includes(m.id), "panel--shot": hasScreen(m.id) },
+              ]}
               id={`module-${m.id}`}
               data-group={m.group}
             >
@@ -118,6 +123,9 @@ type LinkKey = keyof Dict["modules"]["links"];
                     </li>
                   ))}
                 </ul>
+              )}
+              {hasScreen(m.id) && (
+                <Screen t={t} id={m.id} sizes="(min-width: 1240px) 660px, (min-width: 900px) 52vw, 90vw" />
               )}
             </div>
           </>

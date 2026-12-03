@@ -37,8 +37,8 @@ None of this is in production. There are no customers.
 
 Owner's ruling, 3 December 2026: these states are an internal record
 and are NOT shown on the website. The page presents every module the
-same way (icon, name, what it does) under the single product status
-"In development". The states live in `src/lib/modules.ts` (`state`).
+same way (icon, name, what it does). Later ruling the same day: the
+page carries no product status wording at all. The states live in `src/lib/modules.ts` (`state`).
 All 23 modules have code in the tree; none is planned only.
 
 ## Modules
@@ -102,3 +102,41 @@ and US-style benefits enrolment.
   statuses "should be re-checked before any sales use". The website
   repeats those statuses in plain words; they have not been re-checked
   by running each module.
+
+## Real screens (3 December 2026)
+
+The owner allows real screens for modules that are built. They are
+captured by `scripts/capture-product.mjs` from the repository's own web
+demo (`apps/web`, production build, HR seat, the demo's fictional
+company "Zarqan Demo Bank"), in English and Arabic, at 1280 by 800 and
+twice the pixel density. Nothing is drawn or retouched; images are
+resized and encoded only. `tests/unit/modules.test.ts` fails if a screen
+is added for a module whose state does not start with "Built" or
+"<part> built".
+
+| Module | Screen | Demo route | Why not |
+|---|---|---|---|
+| (first screen) | yes | `#/home` | |
+| People and records | yes | `#/people` | |
+| Documents and letters | yes | `#/people/papers/expiring` | |
+| Leave and attendance | yes | `#/time-off` | |
+| Hiring | yes | `#/people/recruiting` | |
+| Leaving and end of service | no | | Built, but the demo's leaver list holds one row; the engine's settlement lines say more. |
+| Performance and learning | yes | `#/okr` | Objectives only, the built part. |
+| Payroll | yes | `#/pay-run/review` | Shown with the worked payslip. |
+| WPS salary file | no | | Built, but the real SIF lines say more than the file page. |
+| Expenses and benefits | no | | Expenses are built, but the demo opens on an empty policy ("No limits are set"). |
+| Books and ledger | yes | `#/ledger` | Journals only, the built part. |
+| Payables and banking | no | | Payables are built, but the bills page opens on an empty state. |
+| Tax | no | | Runs in the demo only. |
+| Sales and CRM | yes | `#/crm/opportunities` | The pipeline, the built part. |
+| Inventory | no | | Runs in the demo only. |
+| Procurement | no | | Runs in the demo only. |
+| Projects and services | no | | Runs in the demo only. |
+| Requests, tasks and messages | yes | `#/home/tasks` | |
+| Reports | no | | Runs in the demo only. |
+| Access, audit and privacy | yes | `#/reports/audit` | |
+| Integrations and import | no | | Built, but every connector page says outside providers are demo adapters. |
+| Assets, fleet and PRO | no | | Runs in the demo only. |
+| Phone app | no | | Partly built. |
+| Assistant | no | | Partly built. |

@@ -49,13 +49,17 @@ const rows = [...earningIds, ...totalIds].map((id, i) => {
     })),
   };
 });
-// The engine's Arabic names two allowances by their English code
-// ("البدل housing"). The sample data is left as the engine wrote it; the
+// The engine names two allowances by their code ("Allowance housing",
+// "البدل housing"). The sample data is left as the engine wrote it; the
 // labels are mapped here, for display only.
 function engineSentence(raw: string): string {
   const parts = Object.values(plainLine(raw)).filter((x) => x !== "");
   const text = parts.join(": ");
-  if (locale !== "ar") return text;
+  if (locale !== "ar") {
+    return text
+      .replace("Allowance housing", "Housing allowance")
+      .replace("Allowance transport", "Transport allowance");
+  }
   return isolate(
     text.replace("البدل housing", "بدل السكن").replace("البدل transport", "بدل المواصلات"),
   );

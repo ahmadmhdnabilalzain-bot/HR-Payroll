@@ -7221,3 +7221,31 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   notice. Verified by browser tests on all six pages: no cookie, no
   local or session storage, no request to another host.
 - Six pages now. About 6,600 px at 1440 for the home page.
+
+## 29k. Website: real screens, hosting question, glossary fix (3 Dec 2026)
+
+- Real screens, allowed by the owner for built modules only. Captured
+  from `apps/web` (production build, HR seat, the demo's own fictional
+  data) by `site/scripts/capture-product.mjs`, English and Arabic,
+  nothing drawn or retouched. One beside the hero text on screens of
+  1000 px and wider; one in the open panel of nine modules. The table
+  of which modules have one, the route captured and the reason where
+  not, is in `site/docs/MODULES.md`. A unit test refuses a screen for a
+  module that is not built.
+- On a phone the hero screen is not shown and not downloaded: it would
+  be unreadable at that width and would push the module grid below the
+  first view, which an earlier ruling forbids. Phones see the screens
+  inside the module panels.
+- Images: AVIF at 1280 and 2000 wide with a WebP fallback, width and
+  height set, all lazy; 2.9 MB in the repository for 66 files, 20 to
+  90 kB each on the wire.
+- The demo's accent is green and its type is IBM Plex Sans; the site is
+  ink, paper, yellow and Montserrat. The screens are shown as they are.
+- Questions: an eighth, on hosting, in the owner's words. No provider
+  names and no residency claim. Not added to "Made to fit": the four
+  items there are a two-by-two set and a fifth would break it.
+- Arabic: sales.detail back on the glossary's term (توقيع). The privacy
+  notice keeps الموافقة for legal consent; flagged for the lead.
+- English payslip sentences now read "Housing allowance" and
+  "Transport allowance" at the display layer, as the Arabic already did.
+
