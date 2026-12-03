@@ -358,3 +358,14 @@ Points for the reviewer:
 The English page title changed to "MubinFlow: one system for your
 company, built your way" (54 characters); the Arabic title was already
 within 60 and is unchanged.
+
+## Round of 3 December 2026 (seventh): review of rounds four to six applied
+
+| Key | Arabic now |
+|---|---|
+| terms, "مبني للإمارات" | ...أو مكافأة نهاية الخدمة أو الفوترة الإلكترونية... (the glossary's word) |
+| links mobile>requests | سيشمل القرار ومتابعة المهام والمراسلة |
+| links mobile>payroll | سيعرض قسائم الرواتب |
+| privacy, breach sentence | ...سنبلغك ونبلغ مكتب الإمارات للبيانات ونبيّن ما فعلناه (المادة 9). English: "...tell you and the UAE Data Office..." |
+| terms, contact | للتواصل معنا بشأن هذه الشروط، يكفي استخدام النموذج في هذا الموقع. |
+| privacy, who handles it | QuotesDone Technologies ومزوّد الاستضافة وتسليم البريد الإلكتروني لدينا Cloudflare، الذي يوصل رسالة النموذج... (no و joined to a Latin word) |

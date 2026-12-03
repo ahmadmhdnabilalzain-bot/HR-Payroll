@@ -714,7 +714,7 @@ export const en = {
       [
         "How we protect it",
         [
-          "The form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the regulator and say what we have done (Article 9).",
+          "The form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the UAE Data Office and say what we have done (Article 9).",
         ],
       ],
       [
