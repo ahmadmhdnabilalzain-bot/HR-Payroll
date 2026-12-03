@@ -1,6 +1,7 @@
 ---
 import { fill, type Dict } from "../i18n";
 import { GROUPS, MODULES, modulesIn } from "../lib/modules";
+import HeroSlip from "./HeroSlip.astro";
 import ModuleIcon from "./ModuleIcon.astro";
 
 interface Props {
@@ -10,16 +11,17 @@ const { t } = Astro.props;
 ---
 
 <section class="hero wrap">
-  <div class="hero__text">
-    <h1>{t.hero.title}</h1>
-    <div class="hero__side">
+  <div class="hero__top">
+    <div class="hero__text">
+      <h1>{t.hero.title}</h1>
       <p class="lede">{fill(t.hero.lede, MODULES.length)}</p>
       <div class="actions">
         <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
-        <a class="link" href="#payslip">{t.hero.link}</a>
+        <a class="link" href="#modules">{t.hero.link}</a>
       </div>
       <p class="hero__status">{t.hero.status}</p>
     </div>
+    <HeroSlip t={t} />
   </div>
 
   <nav class="index" aria-label={t.modules.indexLabel}>

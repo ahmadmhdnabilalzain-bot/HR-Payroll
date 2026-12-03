@@ -39,7 +39,6 @@ for (const p of pages) {
       await page.locator("label[for=line-5]").click();
       await page.locator("label[for=field-4]").click();
       await page.locator(".switch").click();
-      await page.locator("details.nc-all summary").click();
       await page.locator("form[data-contact] button").click();
       expect(await scan()).toEqual([]);
       await page.setViewportSize({ width: 375, height: 800 });

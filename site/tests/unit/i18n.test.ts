@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dictionaries, NOT_COMPUTED_PICKS } from "../../src/i18n";
+import { dictionaries } from "../../src/i18n";
 import { sample } from "../../src/lib/sample";
 
 const { en, ar } = dictionaries;
@@ -26,11 +26,7 @@ describe("dictionaries", () => {
   it("Arabic has the same keys and list lengths as English", () => {
     const a = shape(ar) as Record<string, Record<string, unknown>>;
     const e = shape(en) as Record<string, Record<string, unknown>>;
-    // The quoted engine lines are English in `en` and translated in `ar`.
-    delete a.honesty?.ncItems;
-    delete e.honesty?.ncItems;
     expect(a).toEqual(e);
-    expect(ar.honesty.ncItems).toHaveLength(NOT_COMPUTED_PICKS.length);
   });
 
   it("every rule, status and source in the sample has a label", () => {
@@ -44,15 +40,6 @@ describe("dictionaries", () => {
           expect(Object.keys(d.sources)).toContain(rule.source);
         }
       }
-    }
-  });
-
-  it("the quoted not-computed lines are still printed by the engine", () => {
-    for (const prefix of NOT_COMPUTED_PICKS) {
-      expect(
-        sample.payslip.notComputed.some((l) => l.startsWith(prefix)),
-        prefix,
-      ).toBe(true);
     }
   });
 

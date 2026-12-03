@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
 import type { Dict } from "../i18n";
 
 interface Props {
@@ -33,7 +34,10 @@ const canonical = new URL(t.home, origin).href;
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     {
       t.lang === "ar" && (
-        <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
+        <>
+          <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={arabicBold} as="font" type="font/woff2" crossorigin />
+        </>
       )
     }
     <meta property="og:type" content="website" />

@@ -27,7 +27,8 @@ export const en = {
       "small and medium businesses in the UAE. Its {n} modules share one " +
       "set of records, and every figure it computes shows its working.",
     cta: "Get in touch",
-    link: "See a payslip worked out",
+    link: "See the modules",
+    peek: "See every line worked out",
     status: "In development. No launch date has been set.",
   },
   modules: {
@@ -94,8 +95,8 @@ export const en = {
           "Resignation requests with a decision chain, clearance tasks, " +
           "exit letters and the final settlement.",
         detail:
-          "Gratuity and unused leave pay come with a line-by-line trace, " +
-          "and anything not computed is listed on the settlement.",
+          "Gratuity and unused leave pay each come with a line-by-line " +
+          "trace.",
       },
       performance: {
         name: "Performance and learning",
@@ -361,11 +362,12 @@ export const en = {
       "real payment the same finding is an error.",
   },
   honesty: {
-    title: "It says what it has not worked out",
+    title: "Every figure names its source",
     body:
       "Each statutory value sits in a dated rule pack with its source and " +
-      "one of five statuses. A value with no source has no default: the " +
-      "engine stops and asks for one.",
+      "one of five statuses, and the status travels with every figure " +
+      "that uses it. A value with no source has no default: the engine " +
+      "stops and asks for one.",
     statusesTitle: "The five statuses",
     statuses: {
       official: "Read from the law or an official publication.",
@@ -382,13 +384,6 @@ export const en = {
         "No source found. The engine refuses to run until someone " +
         "supplies a value.",
     },
-    ncTitle: "Not computed on this payslip",
-    ncBody:
-      "The engine prints this list on every payslip. The sample above " +
-      "carries {n} items. Five of them:",
-    ncItems: [] as string[],
-    ncAll: "All {n} items, as the engine prints them",
-    ncAllNote: "",
   },
   contact: {
     title: "Get in touch",

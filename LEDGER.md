@@ -7031,3 +7031,19 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   the page closes on ink with the contact form and footer; the contact
   wording no longer says "payroll".
 - Still two pages. Not deployed. Pages stay noindex.
+
+### 29c. Website: lead's follow-up review (3 Dec 2026)
+- The hero now shows the product at work: a compact, static cut of the
+  worked payslip (real rows, the overtime line marked, its working and
+  rule) beside the headline on tablet and desktop, under it on phones.
+- The "not computed" list is off the page in both languages, in the
+  spirit of the owner's ruling on build states. The sources section now
+  says only what sells: each statutory value has a source and one of
+  five statuses, and a value with no source stops the engine.
+- One caveat kept on purpose: the salary-file layout follows two bank
+  guides and is not confirmed by MOHRE or a bank test. The checker's
+  report is shown as the checker prints it, so its last line repeats
+  that sentence; the engine was not altered and its output not trimmed.
+- Arabic module text is balanced; no single word on a last line at
+  1280 or 1440 px. CLS is 0.0000 in both languages after preloading
+  the Arabic heading weight.

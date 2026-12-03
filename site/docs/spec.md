@@ -47,8 +47,10 @@ Two pages exist today, one per language.
 
 1. Header: wordmark, three in-page links, language link, one button.
 2. Hero: headline for the whole product, one paragraph, one button and
-   one text link, the status line. Below it an index of all 23 modules
-   in their five groups, each with its icon, linking down the page.
+   one text link, the status line. Beside it (under it on phones) a
+   compact cut of the worked payslip: the real rows, the overtime line
+   marked, and that line's working, linking to the full example. Below,
+   an index of all 23 modules in their five groups, each with its icon.
 3. Modules: one section per module, grouped. Each has its icon, its
    name, a description, and one concrete detail from the repository.
    Build states are not shown (owner's ruling); the inventory, evidence
@@ -58,8 +60,10 @@ Two pages exist today, one per language.
 5. The salary file: the same payslip as SIF lines. Choose a field to
    read what it holds. A switch mistypes one digit of the account and
    shows the validator's real finding.
-6. What it will not guess: the five source statuses and the "not
-   computed" list the engine prints on every payslip.
+6. Sources: every statutory value carries its source and one of five
+   statuses; a value with no source stops the engine. The list of what
+   the engine does not compute is not shown (lead's review after the
+   owner's ruling on build states).
 7. Contact form on ink: name, e-mail, message.
 8. Footer: company facts, sister products, language.
 

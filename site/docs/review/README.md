@@ -11,11 +11,11 @@ site in headless Chromium at device scale 1.
 | Build | 2 pages, no warnings |
 | Typecheck (`astro check`, `tsc`) | 0 errors, 0 warnings, 0 hints |
 | Lint (ESLint strict) | clean |
-| Unit tests | 30 passed |
+| Unit tests | 29 passed |
 | Browser checks | 35 passed |
 | axe, WCAG 2.0 to 2.2 A and AA, English and Arabic, default and changed states, 1280 and 375 px | 0 violations |
 | Horizontal scroll at 320, 375, 768, 1280, 1440 px | none; no element crosses the viewport edge |
-| CLS | English 0.0000 (375 and 1440 px); Arabic 0.0011 (375), 0.0010 (1440) |
+| CLS | 0.0000 in English and Arabic at 375 and 1440 px |
 | Filled buttons in any view | at most 2 |
 | Reduced motion | no animation, no transition, no smooth scroll |
 | Third-party requests, cookies, storage | none |
@@ -33,7 +33,16 @@ shown (no per-module label, no build table); the accent and the Arabic
 typeface are approved; icons are larger; sections are separated by
 surface, with the salary file and the closing contact section on ink.
 
-The captures here are of the third version. Two pages exist, one per
+Fourth round (lead's review): the hero carries a compact cut of the
+worked payslip; the "not computed" list is off the page and the sources
+section is recast around the five statuses; Arabic module text is
+balanced so no word sits alone on a last line at 1440 px. One caveat is
+kept on purpose: the salary-file layout follows two bank guides and is
+not confirmed by MOHRE or a bank test. It appears in the section text
+and in the checker's own report, which is shown as the checker prints
+it.
+
+The captures here are of the fourth version. Two pages exist, one per
 language.
 
 ## Not verified
