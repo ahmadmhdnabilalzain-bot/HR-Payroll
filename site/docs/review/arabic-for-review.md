@@ -126,3 +126,22 @@ Heading: Works with / يعمل مع
 | meta.description (ending removed) | ...the WPS salary file, Arabic and English. | ...والعربية والإنجليزية. |
 | hero.status | removed | removed |
 | contact.body | Tell us about your company and what you want MubinFlow to run. | أخبرنا عن شركتك وما تريد أن يديره MubinFlow لها. |
+
+## Customisation round (owner: the product is sold now, fitted per client)
+
+| Key | English | Arabic |
+|---|---|---|
+| hero.title | One system for your whole company, built around how you work | نظام واحد لشركتك كلها، مبني على طريقة عملك |
+| hero.lede | HR, payroll, finance, sales and supply, fitted to your company and to UAE rules. | الموارد البشرية والرواتب والمالية والمبيعات والتوريد، مهيأة لشركتك ولقواعد الإمارات. |
+| action (header, hero, closing) | Book a demo | احجز عرضًا توضيحيًا |
+| contact.body | Tell us about your company and what you want it to run. We will show you the system fitted to it. | أخبرنا عن شركتك وما تريد أن يديره النظام لها. سنعرض عليك النظام مهيأً لها. |
+| fit.label | Made to fit | على مقاسك |
+| fit.title | The system is fitted to your company | النظام يُهيَّأ لشركتك |
+| fit.body | Every client gets their own MubinFlow: the modules they take, set up for the way they already work. | لكل عميل نسخته من MubinFlow: الوحدات التي يختارها، مهيأة للطريقة التي يعمل بها أصلًا. |
+| fit item 1 | Who signs what / Your approval chains, by request and by amount. | من يوقّع ماذا / سلاسل التوقيع عندك، حسب نوع الطلب وحسب المبلغ. |
+| fit item 2 | Your pay rules / Your allowances, overtime and day policy, leave policies and expense limits. | قواعد الأجور عندك / بدلاتك، سياسة العمل الإضافي ويوم العمل، سياسات الإجازات وحدود المصروفات. |
+| fit item 3 | Your words and papers / Your letterhead, your letter templates and the terms your people use. | مصطلحاتك وأوراقك / ترويسة شركتك، قوالب خطاباتك، والمصطلحات التي يستخدمها موظفوك. |
+| fit item 4 | Your scope / No fixed package and no feature tiers. What goes in is agreed with you. | نطاقك / لا باقة ثابتة ولا مستويات للمزايا. ما يدخل في النظام يُتفق عليه معك. |
+| fit.promise | If your process needs something MubinFlow does not have, we build it. | إذا احتاج عملك شيئًا ليس في MubinFlow، نبنيه. |
+| fit.start | It starts with a conversation about how your company works. | يبدأ الأمر بحديث عن طريقة عمل شركتك. |
+| meta.title | MubinFlow: one system for your whole company, built around how you work | MubinFlow: نظام واحد لشركتك كلها، مبني على طريقة عملك |

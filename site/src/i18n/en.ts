@@ -4,11 +4,11 @@ export const en = {
   home: "/",
   meta: {
     title:
-      "MubinFlow: the whole company on one system, built for the UAE",
+      "MubinFlow: one system for your whole company, built around how you work",
     description:
-      "HR, payroll, finance, sales and supply on one system for small " +
-      "and medium businesses in the UAE: labour-law pay rules with the " +
-      "article cited, the WPS salary file, Arabic and English.",
+      "HR, payroll, finance, sales and supply on one system, set up for " +
+      "your company and for UAE rules: pay rules with the article cited, " +
+      "the WPS salary file, Arabic and English.",
   },
   skip: "Skip to content",
   nav: {
@@ -16,18 +16,19 @@ export const en = {
     modules: "Modules",
     payslip: "Worked example",
     uae: "Built for the UAE",
-    cta: "Request early access",
+    cta: "Book a demo",
     other: "العربية",
     otherHref: "/ar/",
     otherLang: "ar",
   },
   hero: {
     title:
-      "Your whole company on one system, built for UAE rules",
+      "One system for your whole company, built around how you work",
     lede:
-      "HR, payroll, finance, sales and supply for businesses in the UAE.",
+      "HR, payroll, finance, sales and supply, fitted to your company and " +
+      "to UAE rules.",
     cta:
-      "Request early access",
+      "Book a demo",
     peek: "See every line worked out",
   },
   modules: {
@@ -425,15 +426,33 @@ export const en = {
       "because bank sample files carry dummy accounts. In a file for a " +
       "real payment the same finding is an error.",
   },
-  settle: {
-    label: "End of service",
-    title: "End of service, line by line",
+  fit: {
+    label: "Made to fit",
+    title: "The system is fitted to your company",
     body:
-      "Gratuity and unused leave pay, worked out by the engine, one " +
-      "line each.",
-    note:
-      "Sample: joined 1 January 2019, left 31 December 2023, basic " +
-      "salary AED 10,000.00, 10 days of unused leave.",
+      "Every client gets their own MubinFlow: the modules they take, set " +
+      "up for the way they already work.",
+    items: [
+      ["Who signs what", "Your approval chains, by request and by amount."],
+      [
+        "Your pay rules",
+        "Your allowances, overtime and day policy, leave policies and " +
+          "expense limits.",
+      ],
+      [
+        "Your words and papers",
+        "Your letterhead, your letter templates and the terms your " +
+          "people use.",
+      ],
+      [
+        "Your scope",
+        "No fixed package and no feature tiers. What goes in is agreed " +
+          "with you.",
+      ],
+    ],
+    promise:
+      "If your process needs something MubinFlow does not have, we build it.",
+    start: "It starts with a conversation about how your company works.",
   },
   uae: {
     title: "Built for the UAE",
@@ -478,9 +497,10 @@ export const en = {
   },
   contact: {
     title:
-      "Request early access",
+      "Book a demo",
     body:
-      "Tell us about your company and what you want MubinFlow to run.",
+      "Tell us about your company and what you want it to run. We will " +
+      "show you the system fitted to it.",
     name: "Name",
     email: "E-mail",
     message: "Message",

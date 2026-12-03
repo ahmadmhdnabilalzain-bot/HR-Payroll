@@ -7137,3 +7137,35 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   about the sister product and stays.
 - This reverses the first brief's instruction to print "In development";
   `site/docs/spec.md` text that says so is superseded by this entry.
+
+### 29h. Website: sold now, fitted per client (3 Dec 2026, owner)
+- Owner: MubinFlow is not under development; he is meeting clients to
+  sell it. It is not an off-the-shelf sign-up because it is customised
+  per client: "We customize as per the client needs and we have no
+  limits. This is the strongest point that we have against anyone in
+  the market." This replaces 29g where they differ.
+- Headline shipped: "One system for your whole company, built around
+  how you work". The other option offered: "Your company's system for
+  people, pay and the books, set up the way you work".
+- New section on ink directly after the module grid, "The system is
+  fitted to your company": who signs what; your pay rules; your words
+  and papers; your scope; the commitment "If your process needs
+  something MubinFlow does not have, we build it"; and how it starts.
+  Each fitted item rests on the repository: request templates and
+  approval chains by amount, per-client day and overtime policy, leave
+  policies and expense limits, the tenant pack's letterhead and words
+  map, letter templates, and a client copy that holds only the groups
+  the client takes (`docs/ops/new-client-fork.md`).
+- "No limits" is not printed as a slogan. The page says no fixed
+  package and no feature tiers, scope agreed with each client.
+- Not printed, because the repository contradicts it: "no module you
+  must buy to get another". The removal kit's own table says Payroll
+  needs HR, and Sales and Procurement need Finance.
+- Action is "Book a demo" everywhere; "early access" is gone and a unit
+  test keeps stage, launch, "unlimited" and "no limits" wording out.
+- The end-of-service section was removed to make room; its figures stay
+  in the Leaving module's panel. About 5,800 px at 1440.
+- Needs the owner's confirmation: the Arabic for "Book a demo"; the
+  fuller process line (map how you work, fit, go live), not printed;
+  and "we will show you the system fitted to it" in the closing, which
+  promises a fitted demonstration.

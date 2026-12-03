@@ -54,7 +54,7 @@ describe("dictionaries", () => {
     // footer.soon describes the sister product Sonobolt, not MubinFlow.
     const own = (d: typeof en) => strings({ ...d, footer: { ...d.footer, soon: "" } });
     for (const text of [...own(en), ...own(ar)]) {
-      expect(text).not.toMatch(/in development|launch|coming soon|beta|now live/i);
+      expect(text).not.toMatch(/in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }
   });

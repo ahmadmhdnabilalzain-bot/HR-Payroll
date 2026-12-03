@@ -50,17 +50,18 @@ print of his competitor's). The structure and confidence are taken from
 it; no artwork, wording or name is.
 
 1. Header: wordmark, three in-page links, language link, the action.
-2. First screen: a centred statement, one short line, the single action
-   ("Request early access"), no status line (owner, 29g). No picture.
-3. The module grid, which is also the module section: 23 tiles (icon
-   and name) with group chips above. Choosing a tile opens that module's
-   description in a panel under its row; one is open at a time and the
-   first is open by default. Payroll, the salary file and end of service
-   show real engine output in their panel. It works without script
-   (radio inputs); a small script adds links such as `#module-tax`.
-4. Three product moments, each a heading, one live piece and one or two
-   sentences: the operable payslip; the salary file on ink; the
-   end-of-service settlement as the engine prints it.
+2. First screen: a centred statement ("One system for your whole
+   company, built around how you work"), one line, the single action
+   ("Book a demo"). No status line, no picture.
+3. The module grid, which is also the module section: 23 tiles (icon,
+   name, a descriptor of at most seven words) with group chips above.
+   Choosing a tile opens that module's panel under its row.
+4. Made to fit, on ink: the page's lead argument. The system is set up
+   per client: who signs what, pay rules, words and papers, scope; the
+   company's commitment to build what a client's process needs; how it
+   starts. Then two product moments: the operable payslip and the
+   salary file. (The end-of-service section gave way to this one; its
+   figures remain in the Leaving module's panel.)
 5. Built for the UAE: six plain cards, one argument each, with sources.
 6. Closing on ink: the action, the form, two reassurances. Footer.
 
