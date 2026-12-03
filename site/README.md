@@ -81,7 +81,7 @@ it.
 ### Build
 
 ```bash
-pnpm build:functions   # build/functions/: Functions artefacts (see below)
+pnpm build:functions   # artefacts/functions/: Functions artefacts (see below)
 pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no upload)
 ```
 
@@ -111,9 +111,9 @@ by running both builds; nothing is deployed.
    | Field | File |
    | --- | --- |
    | `manifest` | JSON map of static paths to hashes (the static upload) |
-   | `_worker.bundle` | `build/functions/_worker.bundle` (multipart Worker body) |
-   | `_routes.json` | `build/functions/_routes.json` |
-   | `functions-filepath-routing-config.json` | `build/functions/functions-filepath-routing-config.json` |
+   | `_worker.bundle` | `artefacts/functions/_worker.bundle` (multipart Worker body) |
+   | `_routes.json` | `artefacts/functions/_routes.json` |
+   | `functions-filepath-routing-config.json` | `artefacts/functions/functions-filepath-routing-config.json` |
    | `_headers`, `_redirects` | the site build output, as before |
 
 ### Not in place: rate limit
