@@ -81,12 +81,12 @@ it.
 ### Build
 
 ```bash
-pnpm build:functions   # dist/functions/: Functions artefacts (see below)
+pnpm build:functions   # build/functions/: Functions artefacts (see below)
 pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no upload)
 ```
 
 `build:functions` runs `wrangler pages functions build` (Wrangler 4.165.0,
-pinned) with `--outfile` for the bundle and `--output-config-path` for the
+pinned) with `--minify`, `--outfile` for the bundle and `--output-config-path` for the
 routing file, then writes `_routes.json` itself with `/api/*`. Wrangler
 resolves `--outdir` relative to the config file, which is why the sender
 writes into its own folder. Verified in the installed Wrangler source and
@@ -111,9 +111,9 @@ by running both builds; nothing is deployed.
    | Field | File |
    | --- | --- |
    | `manifest` | JSON map of static paths to hashes (the static upload) |
-   | `_worker.bundle` | `dist/functions/_worker.bundle` (multipart Worker body) |
-   | `_routes.json` | `dist/functions/_routes.json` |
-   | `functions-filepath-routing-config.json` | `dist/functions/functions-filepath-routing-config.json` |
+   | `_worker.bundle` | `build/functions/_worker.bundle` (multipart Worker body) |
+   | `_routes.json` | `build/functions/_routes.json` |
+   | `functions-filepath-routing-config.json` | `build/functions/functions-filepath-routing-config.json` |
    | `_headers`, `_redirects` | the site build output, as before |
 
 ### Not in place: rate limit

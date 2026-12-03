@@ -54,10 +54,14 @@ describe("dictionaries", () => {
 
   it("no statement about the product's stage, launch or customers", () => {
     // The one allowed statement, by the owner's ruling of 3 December
-    // 2026: the phone app, and only in its own answer.
-    const phone = [en, ar].map((d) => d.faq.groups[3]?.items[3]?.[1] ?? "");
-    expect(phone[0]).toMatch(/^The phone app is under development and coming soon\./);
-    expect(phone[1]).toMatch(/^تطبيق الهاتف قيد التطوير/);
+    // 2026: the phone app, in its own answer and its own module panel.
+    const phone = [en, ar].flatMap((d) => [
+      d.faq.groups[3]?.items[3]?.[1] ?? "",
+      d.modules.items.mobile.detail,
+    ]);
+    for (const text of phone) {
+      expect(text).toMatch(/^(The phone app is under development and coming soon\.|تطبيق الهاتف قيد التطوير)/);
+    }
     for (const text of [...strings(en), ...strings(ar)]) {
       if (phone.includes(text)) continue;
       expect(text).not.toMatch(/under development|in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);

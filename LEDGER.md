@@ -7280,3 +7280,22 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   الراتب). The repository's forbidden-wording lists now run over the
   site's Arabic, with scoped exceptions for the two legal pages only.
 
+## 29m. Website: contact sender merged, second Arabic review (3 Dec 2026)
+
+- `claude/mubinflow-contact-sender` merged into the website branch (the
+  lead's work: the Pages Function hands a demo request to a sender
+  Worker; the receiving address is a secret, never in the repository).
+  The lockfile conflict was resolved by a fresh install.
+- `scripts/build-functions.mjs` now minifies and writes to
+  `build/functions/`, outside `dist/`, so the Functions bundle is never
+  uploaded as a static asset. `build/` is ignored by git and lint.
+- Second Arabic review applied (six fixes, listed in
+  `site/docs/review/arabic-for-review.md`).
+- Support answer no longer promises a named contact: the owner did not
+  commit to one.
+- The phone app's module panel now says it is under development and
+  coming soon, as its answer does. No other module carries a state; the
+  test pins the exception to those two strings.
+- Privacy notice names Cloudflare as the hosting and mail delivery
+  provider, in both languages. No other provider is named.
+

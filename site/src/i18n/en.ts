@@ -306,7 +306,9 @@ export const en = {
         text:
           "Today, leave, payslips, papers and expiries, approvals, tasks " +
           "and messages on the phone.",
-        detail: "Anything the app does not cover opens on the web.",
+        detail:
+          "The phone app is under development and coming soon. Anything " +
+          "the app does not cover opens on the web.",
       },
       assistant: {
         name: "Assistant",
@@ -607,7 +609,7 @@ export const en = {
           ],
           [
             "What support do you provide?",
-            "Support is available on business days during working hours, UAE time. Response terms are agreed in each client's contract, and after signing you have a named contact.",
+            "Support is available on business days during working hours, UAE time. Response terms are agreed in each client's contract.",
           ],
           [
             "Is there a phone app?",
@@ -691,7 +693,7 @@ export const en = {
       [
         "Who handles it",
         [
-          "QuotesDone Technologies, and the hosting and e-mail providers that process the data on our behalf. We do not sell your details or pass them to anyone else.",
+          "QuotesDone Technologies, and Cloudflare, our hosting and mail delivery provider, which sends the form's message to us by e-mail and processes the data on our behalf. We do not sell your details or pass them to anyone else.",
         ],
       ],
       [

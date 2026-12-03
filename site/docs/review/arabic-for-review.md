@@ -269,3 +269,17 @@ The 22 questions and answers are new or rewritten and long: read them
 in `src/i18n/ar.ts` under `faq.groups`, with the English under the same
 key. The phone-app answer is the one place that says "قيد التطوير", by
 the owner's ruling; a test pins that exception to that one string.
+
+## Round of 3 December 2026 (third): second review applied
+
+| Key | Arabic now | English |
+|---|---|---|
+| faq, support answer | الدعم متاح في أيام العمل وخلال ساعات الدوام بتوقيت الإمارات. شروط الاستجابة تُحدَّد في عقد كل عميل. | Support is available on business days during working hours, UAE time. Response terms are agreed in each client's contract. |
+| faq, audit answer | ...تطلب رمز تحقق ثانٍ، ... | (unchanged) |
+| faq, bank answer | الربط البنكي عبر API يُهيَّأ لكل عميل. | (unchanged) |
+| faq, signing-chain question | هل يتّبع سلسلة التوقيع وقواعد الأجور عندنا؟ | (unchanged) |
+| faq, signing-chain answer | ...ويمكن أن تتوقف السلسلة على المبلغ. ... | (unchanged) |
+| terms, "البرنامج", last sentence | ويحدد اتفاق العميل نفسه الشروط كاملة. | The client's own agreement sets the full terms. |
+| VAT 201, tax module text and faq answer | يُعدّ خانات إقرار ضريبة القيمة المضافة 201 ... | (unchanged) |
+| mobile.detail (new first sentence) | تطبيق الهاتف قيد التطوير وسيصدر قريبًا. ما لا يغطيه التطبيق يُفتح على الويب. | The phone app is under development and coming soon. Anything the app does not cover opens on the web. |
+| privacy, who receives the data | QuotesDone Technologies، وCloudflare، مزوّد الاستضافة وتسليم البريد لدينا، الذي يرسل إلينا رسالة النموذج بالبريد الإلكتروني ويعالج البيانات نيابة عنا. لا نبيع بياناتك ولا نسلّمها لأي جهة أخرى. | QuotesDone Technologies, and Cloudflare, our hosting and mail delivery provider, which sends the form's message to us by e-mail and processes the data on our behalf. We do not sell your details or pass them to anyone else. |
