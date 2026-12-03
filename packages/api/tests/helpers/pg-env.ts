@@ -56,21 +56,22 @@ function urlFor(user: string | null, schema: string): string {
   return u.toString();
 }
 
+/**
+ * Test workers run in parallel and all call this. Two of them changing the
+ * same catalog row (a role, the database's ACL) at once fail with "tuple
+ * concurrently updated", so the whole setup holds one advisory lock, in one
+ * statement (the lock is released when the statement's transaction ends).
+ */
 async function ensureRoles(admin: Db): Promise<void> {
   await admin.exec(`DO $$ BEGIN
+    PERFORM pg_advisory_xact_lock(7240017);
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${OWNER}')
     THEN CREATE ROLE ${OWNER} LOGIN CREATEROLE NOSUPERUSER; END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${RUNTIME}')
     THEN CREATE ROLE ${RUNTIME} LOGIN NOSUPERUSER NOBYPASSRLS; END IF;
+    EXECUTE format('GRANT CREATE ON DATABASE %I TO ${OWNER}',
+      current_database());
   END $$`);
-  await admin.exec(`GRANT CREATE ON DATABASE ${await dbName(admin)}
-    TO ${OWNER}`);
-}
-
-async function dbName(admin: Db): Promise<string> {
-  const [r] = await admin.query<{ d: string }>(
-    "SELECT current_database() AS d");
-  return r!.d;
 }
 
 /** A new empty schema: the owner handle (not migrated) and an admin. */
