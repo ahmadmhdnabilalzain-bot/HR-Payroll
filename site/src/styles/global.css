@@ -1815,6 +1815,82 @@ html[lang="ar"] .lede {
   font-weight: 600;
 }
 
+/* Subject choice and the consent box */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.choice legend {
+  inline-size: 100%;
+  padding: 0;
+  margin-block-end: 8px;
+  font-size: var(--fs-15);
+  font-weight: 500;
+}
+
+.choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.choice .field__error,
+.agree .field__error {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+}
+
+.agree {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: start;
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+.agree label {
+  cursor: pointer;
+}
+
+.agree a {
+  grid-column: 2;
+  justify-self: start;
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.choice input,
+.agree input {
+  inline-size: 22px;
+  block-size: 22px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--mark);
+  cursor: pointer;
+}
+
+.choice input:focus-visible,
+.agree input:focus-visible {
+  outline: 2px solid var(--on-ink);
+  outline-offset: 3px;
+}
+
+.agree input[aria-invalid="true"] {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
 .hp {
   position: absolute;
   inset-inline-start: -200vw;
@@ -2067,15 +2143,6 @@ html[lang="ar"] .lede {
 .legal section p {
   margin-block-start: 12px;
   color: var(--text-2);
-}
-
-.form__consent {
-  font-size: var(--fs-13);
-  color: var(--on-ink-2);
-}
-
-.form__consent a {
-  color: var(--on-ink);
 }
 
 /* ---------- Reduced motion ---------- */

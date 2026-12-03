@@ -33,6 +33,18 @@ const messages = JSON.stringify({
       <input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required maxlength={LIMITS.email} aria-describedby="c-email-error" />
       <p class="field__error" id="c-email-error" hidden></p>
     </div>
+    <fieldset class="choice" aria-describedby="c-subject-error">
+      <legend>{t.contact.subject}</legend>
+      <label>
+        <input id="c-subject" type="radio" name="subject" value="demo" checked />
+        <span>{t.contact.subjects.demo}</span>
+      </label>
+      <label>
+        <input type="radio" name="subject" value="privacy" />
+        <span>{t.contact.subjects.privacy}</span>
+      </label>
+      <p class="field__error" id="c-subject-error" hidden></p>
+    </fieldset>
     <div class="field">
       <label for="c-message">{t.contact.message}</label>
       <textarea id="c-message" name="message" rows="6" required maxlength={LIMITS.message} aria-describedby="c-message-error"></textarea>
@@ -43,14 +55,16 @@ const messages = JSON.stringify({
       <label for="c-company">Company website</label>
       <input id="c-company" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
+    <div class="agree">
+      <input id="c-consent" name="consent" type="checkbox" required aria-describedby="c-consent-error" />
+      <label for="c-consent">{t.contact.consentBox}</label>
+      <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>
+      <p class="field__error" id="c-consent-error" hidden></p>
+    </div>
     <div class="form__end">
       <button class="btn btn--solid" type="submit">{t.contact.send}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
     </div>
-    <p class="form__consent">
-      {t.contact.consent}{" "}
-      <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>.
-    </p>
     <ul class="assure">
       {t.contact.assurances.map((line) => <li>{line}</li>)}
     </ul>

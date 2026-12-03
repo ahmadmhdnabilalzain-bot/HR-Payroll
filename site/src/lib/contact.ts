@@ -1,13 +1,25 @@
 /** Contact form rules, shared by the page script and the server function. */
 export const LIMITS = { name: 120, email: 254, message: 4000 } as const;
 
-export type ContactField = "name" | "email" | "message";
-export type ContactError = "required" | "too-long" | "email";
+/** What the visitor writes about. It goes into the e-mail's subject. */
+export const SUBJECTS = ["demo", "privacy"] as const;
+export type ContactSubject = (typeof SUBJECTS)[number];
+
+/** The date of the privacy notice a consent refers to. It must match the
+ * "Last updated" line of the privacy page (a unit test checks it). */
+export const NOTICE_DATE = "3 December 2026";
+
+export type ContactField = "name" | "email" | "message" | "subject" | "consent";
+export type ContactError = "required" | "too-long" | "email" | "choice" | "consent";
 
 export interface ContactInput {
   name: string;
   email: string;
   message: string;
+  /** Empty when the value sent is not one of SUBJECTS. */
+  subject: ContactSubject | "";
+  /** True only when the box was ticked. */
+  consent: boolean;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -18,6 +30,9 @@ export function normalise(raw: Record<string, unknown>): ContactInput {
     name: text(raw.name),
     email: text(raw.email),
     message: text(raw.message),
+    subject: SUBJECTS.find((s) => s === raw.subject) ?? "",
+    // The page script sends true; a plain form post sends "on".
+    consent: raw.consent === true || raw.consent === "on",
   };
 }
 
@@ -33,5 +48,7 @@ export function validate(
   if (errors.email === undefined && !EMAIL.test(input.email)) {
     errors.email = "email";
   }
+  if (input.subject === "") errors.subject = "choice";
+  if (!input.consent) errors.consent = "consent";
   return errors;
 }

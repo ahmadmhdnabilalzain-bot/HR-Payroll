@@ -8,6 +8,8 @@ const payload = {
   name: "Sara",
   email: "sara@example.ae",
   message: "Hello",
+  subject: "demo",
+  consent: true,
   lang: "en",
 };
 

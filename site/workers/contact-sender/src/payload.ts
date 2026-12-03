@@ -11,12 +11,15 @@ export function parsePayload(raw: unknown): Result<SenderPayload> {
   }
   const record = raw as Record<string, unknown>;
   const input = normalise(record);
-  if (Object.keys(validate(input)).length > 0) {
+  // validate() also refuses a message without consent or with a subject
+  // that is not one of the two the form offers.
+  if (Object.keys(validate(input)).length > 0 || input.subject === "") {
     return fail("invalid-message");
   }
   const lang = languageOf(record.lang);
   if (lang === undefined) return fail("invalid-message");
-  return ok({ ...input, lang });
+  const { name, email, message, subject } = input;
+  return ok({ name, email, message, subject, lang });
 }
 
 function languageOf(value: unknown): PageLanguage | undefined {

@@ -10,7 +10,13 @@ export function recipientFrom(env: Env): Result<string> {
   const to = env.CONTACT_TO?.trim() ?? "";
   if (to === "") return fail("not-configured");
   // Reuse the page's address rule; the other fields only satisfy the shape.
-  const errors = validate({ name: "-", email: to, message: "-" });
+  const errors = validate({
+    name: "-",
+    email: to,
+    message: "-",
+    subject: "demo",
+    consent: true,
+  });
   if (errors.email !== undefined) return fail("not-configured");
   return ok(to);
 }

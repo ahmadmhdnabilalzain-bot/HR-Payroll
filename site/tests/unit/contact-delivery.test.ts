@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { onRequest, onRequestPost } from "../../functions/api/contact";
 import type { Env, ServiceBinding } from "../../functions/_shared/types";
 
-const good = { name: "Sara", email: "sara@example.ae", message: "Hello" };
+const good = {
+  name: "Sara",
+  email: "sara@example.ae",
+  message: "Hello",
+  subject: "demo" as const,
+  consent: true,
+};
 
 interface Fake {
   binding: ServiceBinding;
@@ -156,7 +162,7 @@ describe("POST /api/contact delivery", () => {
     const req = new Request("https://mubinflow.com/api/contact", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(good).toString(),
+      body: new URLSearchParams({ ...good, consent: "on" }).toString(),
     });
     const res = await send(req, { CONTACT_SENDER: sender.binding });
     expect(res.status).toBe(200);

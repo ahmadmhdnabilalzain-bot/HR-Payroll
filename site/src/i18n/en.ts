@@ -635,14 +635,21 @@ export const en = {
     message: "Message",
     send: "Send request",
     assurances: ["We reply by e-mail", "No cookies, no trackers"],
-    consent: "By sending you agree to the",
-    consentLink: "privacy notice",
+    subject: "Subject",
+    subjects: { demo: "Book a demo", privacy: "Privacy request" },
+    consentBox:
+      "I agree to QuotesDone Technologies using these details to answer my " +
+      "request, including processing by its hosting and e-mail provider " +
+      "outside the UAE.",
+    consentLink: "Privacy notice",
     errors: {
       name: "Enter your name",
       email: "Enter your e-mail address",
       emailInvalid: "Enter an e-mail address such as name@company.ae",
       message: "Write a message",
       tooLong: "This is too long",
+      subject: "Choose a subject",
+      consent: "Tick the box to continue",
     },
     sending: "Sending",
     sent: "Request sent. We will reply by e-mail.",
@@ -675,40 +682,55 @@ export const en = {
       [
         "Who we are",
         [
-          "This website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used.",
+          "This website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used: we are the controller of this data.",
         ],
       ],
       [
         "What we collect",
         [
-          "Only what you send through the demo form: your name, your e-mail address and your message.",
+          "Only what you send through the form: your name, your e-mail address, your message and the subject you choose. We also note the language of the page you used.",
+          "When you send the form we use your IP address for a short time, only to limit how many requests one connection can send. It is not kept with your message.",
           "This website sets no cookies, stores nothing in your browser and loads nothing from other companies. Our hosting provider handles the technical data needed to deliver a page to you, such as your IP address.",
         ],
       ],
       [
         "Why, and on what basis",
         [
-          "We use your details to answer your request and to arrange a demonstration. We do so with your consent, which you give by sending the form, as required by Article 4 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.",
-          "You can withdraw your consent at any time (Article 6). We do not use your details for anything else and we make no automated decisions about you.",
+          "We use your details to answer your request and to arrange a demonstration, which is what you ask us for when you send the form. We do so with your consent, which you give by ticking the box on the form (Articles 4 and 6 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data).",
+          "You can withdraw your consent at any time; it does not affect what was done before. We do not use your details for marketing or for anything else, and we make no automated decisions about you.",
         ],
       ],
       [
         "Who handles it",
         [
-          "QuotesDone Technologies, and Cloudflare, our hosting and mail delivery provider, which sends the form's message to us by e-mail and processes the data on our behalf. We do not sell your details or pass them to anyone else.",
+          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing can take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
         ],
       ],
       [
         "How long we keep it",
         [
-          "For 12 months after our last message with you, then we delete it. If you become a client, your contract sets out what happens from then on.",
+          "Your message stays in our company mailbox for 12 months after our last message with you, then we delete it. If you become a client, your agreement sets out what happens from then on.",
+        ],
+      ],
+      [
+        "How we protect it",
+        [
+          "The form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the regulator and say what we have done (Article 9).",
         ],
       ],
       [
         "Your rights",
         [
-          "Under the same law you can ask us for a copy of your data (Article 13), to receive it in a form you can move elsewhere (Article 14), to correct or erase it (Article 15), to restrict its use (Article 16) and to stop its use (Article 17).",
-          "To make a request, write to us through the form on this site and say what you want. We do not charge for it.",
+          "Under the same law you can ask us what data of yours we process, why, who receives it and how long we keep it (Article 13); to receive it in a form you can move elsewhere (Article 14); to correct or erase it (Article 15); to restrict its use (Article 16); and to object to its use for direct marketing or statistics, or where it does not comply with the law (Article 17).",
+          "To make a request or withdraw your consent, choose 'Privacy request' in the form on this site and say what you want. We do not charge for it.",
+          "If you believe we have not handled your data as the law requires, you can complain to the UAE Data Office (Article 24).",
+        ],
+      ],
+      [
+        "Other points",
+        [
+          "This website is for businesses and is not directed at children.",
+          "We update this notice when what we do changes; the date at the top shows the current version.",
         ],
       ],
     ],
@@ -721,14 +743,20 @@ export const en = {
       [
         "This website",
         [
-          "This website describes MubinFlow, a product of QuotesDone Technologies, Dubai, United Arab Emirates. By using it you accept these terms.",
+          "This website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). It is written for businesses. By using it you accept these terms.",
         ],
       ],
       [
         "Information, not an offer",
         [
-          "The site gives general information about the product. It is not an offer and does not form a contract. What MubinFlow does for a client, and on what terms, is set out in that client's own agreement.",
-          "The payslip, salary file and other figures shown are sample data.",
+          "The site gives general information about the product. It is not an offer and does not form a contract. MubinFlow is delivered fitted to each client, so the modules, features, integrations, dates and price a client receives are those written in that client's signed agreement, and nothing on this site promises them.",
+          "The screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.",
+        ],
+      ],
+      [
+        "Built for the UAE",
+        [
+          "Where the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do. It is not legal, tax or payroll advice and not a certification by any authority. Each company remains responsible for its own compliance.",
         ],
       ],
       [
@@ -740,19 +768,37 @@ export const en = {
       [
         "The software",
         [
-          "A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client and can be exported. The client's own agreement sets the full terms.",
+          "A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client; how it is returned or exported is set in the client's agreement, which holds the full terms.",
+        ],
+      ],
+      [
+        "Using this site",
+        [
+          "Do not misuse the site: no attempts to break or overload it, no automated submissions of the form, no unlawful or misleading content in a message.",
         ],
       ],
       [
         "Liability",
         [
-          "We take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available. Nothing on it is legal, tax or payroll advice.",
+          "We take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available, and you should not rely on it alone when making a decision. Links to other websites are for convenience; we do not control them. Nothing in these terms limits a liability that the law does not allow to be limited.",
         ],
       ],
       [
-        "Law",
+        "Changes",
         [
-          "These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of Dubai have jurisdiction.",
+          "We may update these terms; the date at the top shows the current version.",
+        ],
+      ],
+      [
+        "Law and language",
+        [
+          "These terms are governed by the federal laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of the Emirate of Dubai have jurisdiction. These terms exist in Arabic and English; if they differ, the Arabic version prevails.",
+        ],
+      ],
+      [
+        "Contact",
+        [
+          "To reach us about these terms, use the form on this site.",
         ],
       ],
     ],

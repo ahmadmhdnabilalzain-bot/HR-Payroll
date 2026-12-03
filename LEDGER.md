@@ -7334,3 +7334,26 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   og:url, og:image), the sitemap, the robots line, the build config and
   the tests. The mail sender stays on mubinflow.com and was not touched.
 
+## 29p. Website: consent, subject, privacy and terms (3 Dec 2026)
+
+- Lead's review of the two legal pages against Federal Decree-Law 45
+  of 2021 (ledger #181, #184) applied in both languages.
+- Form: a required, unticked consent box with the privacy link above
+  the send button, replacing the "by sending you agree" line; a subject
+  choice, "Book a demo" (default) or "Privacy request". The page
+  script, the Pages Function and the sender Worker all use the same
+  rule (`src/lib/contact.ts`): no consent or an unknown subject is
+  refused with 422 and a field error. The e-mail's subject line starts
+  "Demo request: " or "Privacy request: ", and its body gains the
+  subject and "Consent: given, notice of 3 December 2026"; a test ties
+  that date to the privacy page's own date.
+- The visitor's IP: read once in the Function from the host's header,
+  passed to the sender in one request header, used there only as the
+  rate-limit key. It is not in the e-mail and none of the three log
+  lines in this code carries it. Not checked: whether the host's own
+  invocation logs for the sender Worker record request headers.
+- Deploy order matters: the new Pages build works with the old sender,
+  but the new sender refuses messages from the old Pages build (no
+  consent field). Pages first, then the sender.
+- Privacy notice: eight sections; terms: ten, with no article numbers.
+

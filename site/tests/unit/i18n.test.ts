@@ -143,6 +143,8 @@ describe("dictionaries", () => {
         // (الموافقة, PDPL sense, not a decision), lawful basis, legal
         // advice, and "we do not promise" in the liability clause.
         privacy: [/موافق/, /قانوني/],
+        // The consent box on the form: "I agree", the consent sense.
+        contact: [/^اوافق$/],
         terms: [/قانوني/, /نضمن/],
       };
       const groups = FORBIDDEN_AR.filter((g) => g.wpsRouteOnly !== true);

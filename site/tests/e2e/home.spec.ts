@@ -217,14 +217,33 @@ for (const p of pages) {
       await form.locator("button").click();
       await expect(form.locator("#c-name")).toBeFocused();
       await expect(form.locator("#c-name")).toHaveAttribute("aria-invalid", "true");
-      await expect(form.locator(".field__error:visible")).toHaveCount(3);
-      await page.route("**/api/contact", (route) =>
-        route.fulfill({ status: 503, body: "{}" }),
-      );
+      // Name, e-mail, message and the consent box; the subject has a default.
+      await expect(form.locator(".field__error:visible")).toHaveCount(4);
+      await expect(form.locator("#c-consent")).not.toBeChecked();
+      await expect(form.locator('input[name="subject"][value="demo"]')).toBeChecked();
+      const sent: Record<string, unknown>[] = [];
+      await page.route("**/api/contact", (route) => {
+        sent.push(route.request().postDataJSON() as Record<string, unknown>);
+        return route.fulfill({ status: 503, body: "{}" });
+      });
       await form.locator("#c-name").fill("Test");
       await form.locator("#c-email").fill("test@example.ae");
       await form.locator("#c-message").fill("Hello");
+      // Everything is filled but the box: nothing is sent.
       await form.locator("button").click();
+      await expect(form.locator("#c-consent")).toBeFocused();
+      await expect(form.locator("#c-consent")).toHaveAttribute("aria-invalid", "true");
+      await expect(form.locator("#c-consent-error")).toBeVisible();
+      expect(sent).toHaveLength(0);
+      await form.locator("#c-consent").check();
+      await form.locator('input[name="subject"][value="privacy"]').check();
+      await form.locator("button").click();
+      await expect.poll(() => sent.length).toBe(1);
+      expect(sent[0]).toMatchObject({ consent: true, subject: "privacy", name: "Test" });
+      await expect(form.locator(".agree a")).toHaveAttribute(
+        "href",
+        p.lang === "ar" ? "/ar/privacy/" : "/privacy/",
+      );
       await expect(form.locator("[data-status]")).toHaveAttribute(
         "data-state",
         "error",
@@ -322,12 +341,15 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
   ] as const) {
     await open(page, home);
     await expect(page.locator(".site-footer nav")).toHaveCount(3);
-    await expect(page.locator(".form__consent a")).toHaveAttribute("href", privacy);
+    await expect(page.locator(".agree a")).toHaveAttribute("href", privacy);
     await page.locator(`.site-footer a[href="${privacy}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${privacy}$`));
-    await expect(page.locator("main section")).toHaveCount(6);
+    await expect(page.locator("main section")).toHaveCount(8);
     await page.locator(`.site-footer a[href="${terms}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${terms}$`));
+    await expect(page.locator("main section")).toHaveCount(10);
+    // The terms carry no article numbers; the privacy notice does.
+    await expect(page.locator("main")).not.toContainText(/Article \d|المادة \d/);
     // header links on an inner page lead back to the home page
     await page.locator(".site-footer a").filter({ hasText: /Modules|الوحدات/ }).click();
     await expect(page).toHaveURL(new RegExp(`${home}#modules$`));

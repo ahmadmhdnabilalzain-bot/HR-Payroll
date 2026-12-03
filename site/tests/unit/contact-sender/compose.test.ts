@@ -8,6 +8,7 @@ const payload: SenderPayload = {
   name: "Sara Khan",
   email: "sara@example.ae",
   message: "We run payroll for 40 staff.\nCan we talk?",
+  subject: "demo",
   lang: "en",
 };
 
@@ -28,6 +29,21 @@ describe("composeEmail", () => {
     );
   });
 
+  it("names the subject the visitor chose, in the subject line and the body", () => {
+    const demo = composeEmail(payload, TO, NOW);
+    expect(demo.subject).toBe("Demo request: Sara Khan");
+    expect(demo.text).toContain("Subject: Book a demo");
+    const privacy = composeEmail({ ...payload, subject: "privacy" }, TO, NOW);
+    expect(privacy.subject).toBe("Privacy request: Sara Khan");
+    expect(privacy.text).toContain("Subject: Privacy request");
+    expect(privacy.html).toContain("<strong>Subject:</strong> Privacy request");
+  });
+  it("records the consent and the notice it refers to, and no IP address", () => {
+    const mail = composeEmail(payload, TO, NOW);
+    expect(mail.text).toContain("Consent: given, notice of 3 December 2026");
+    expect(mail.html).toContain("<strong>Consent:</strong> given, notice of 3 December 2026");
+    expect(`${mail.text}${mail.html}${mail.subject}`).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b|\bIP\b/);
+  });
   it("keeps a header-injection attempt in the name on one line", () => {
     const hostile = {
       ...payload,

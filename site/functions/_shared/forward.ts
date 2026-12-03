@@ -4,6 +4,8 @@ export interface ForwardPayload {
   name: string;
   email: string;
   message: string;
+  subject: string;
+  consent: boolean;
   lang: PageLanguage;
 }
 

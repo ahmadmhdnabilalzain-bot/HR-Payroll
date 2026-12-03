@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { LIMITS, normalise, validate } from "../../src/lib/contact";
+import { dictionaries } from "../../src/i18n";
+import { LIMITS, NOTICE_DATE, normalise, validate } from "../../src/lib/contact";
 import { onRequestPost } from "../../functions/api/contact";
 import type { Env } from "../../functions/_shared/types";
 
-const good = { name: "Sara", email: "sara@example.ae", message: "Hello" };
+const good = {
+  name: "Sara",
+  email: "sara@example.ae",
+  message: "Hello",
+  subject: "demo" as const,
+  consent: true,
+};
 
 describe("contact validation", () => {
   it("accepts a complete message and trims it", () => {
@@ -16,7 +23,25 @@ describe("contact validation", () => {
       name: "required",
       email: "required",
       message: "required",
+      subject: "choice",
+      consent: "consent",
     });
+  });
+  it("needs the consent box ticked: true or a form's \"on\", nothing else", () => {
+    expect(validate(normalise({ ...good })).consent).toBeUndefined();
+    expect(validate(normalise({ ...good, consent: "on" })).consent).toBeUndefined();
+    for (const consent of [false, undefined, "", "true", "yes", 1]) {
+      expect(validate(normalise({ ...good, consent })).consent, String(consent)).toBe("consent");
+    }
+  });
+  it("takes only the two subjects the form offers", () => {
+    expect(normalise({ ...good, subject: "privacy" }).subject).toBe("privacy");
+    for (const subject of ["", "sales", "Demo", undefined, 3]) {
+      expect(validate(normalise({ ...good, subject })).subject, String(subject)).toBe("choice");
+    }
+  });
+  it("the consent date in the e-mail is the privacy notice's date", () => {
+    expect(dictionaries.en.privacy.updated).toBe(`Last updated ${NOTICE_DATE}`);
   });
   it("rejects a malformed address and over-long text", () => {
     expect(validate({ ...good, email: "sara@" }).email).toBe("email");
@@ -42,6 +67,14 @@ describe("POST /api/contact", () => {
   it("answers 422 with field errors for bad input", async () => {
     const res = await post({ name: "", email: "x", message: "" });
     expect(res.status).toBe(422);
+  });
+  it("answers 422 without consent, and for a subject it does not offer", async () => {
+    const noConsent = await post({ ...good, consent: false });
+    expect(noConsent.status).toBe(422);
+    expect(await noConsent.json()).toEqual({ ok: false, errors: { consent: "consent" } });
+    const badSubject = await post({ ...good, subject: "other" });
+    expect(badSubject.status).toBe(422);
+    expect(await badSubject.json()).toEqual({ ok: false, errors: { subject: "choice" } });
   });
   it("answers 400 for a body that is not JSON", async () => {
     expect((await post("{")).status).toBe(400);

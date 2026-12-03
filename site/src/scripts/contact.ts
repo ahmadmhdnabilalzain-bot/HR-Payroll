@@ -1,7 +1,10 @@
 import { normalise, validate, type ContactField } from "../lib/contact";
 
 interface Messages {
-  errors: Record<"name" | "email" | "emailInvalid" | "message" | "tooLong", string>;
+  errors: Record<
+    "name" | "email" | "emailInvalid" | "message" | "tooLong" | "subject" | "consent",
+    string
+  >;
   sending: string;
   sent: string;
   failed: string;
@@ -13,14 +16,18 @@ if (form !== null) {
   const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
   const status = form.querySelector<HTMLElement>("[data-status]");
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
-  const fields: ContactField[] = ["name", "email", "message"];
+  const fields: ContactField[] = ["name", "email", "message", "subject", "consent"];
 
-  const control = (field: ContactField) =>
-    form.elements.namedItem(field) as HTMLInputElement | HTMLTextAreaElement;
+  // A radio group answers with a list: its first button stands for it.
+  const control = (field: ContactField) => {
+    const item = form.elements.namedItem(field);
+    const one = item instanceof RadioNodeList ? item[0] : item;
+    return one as HTMLInputElement | HTMLTextAreaElement;
+  };
 
   const show = (field: ContactField, text: string) => {
     const el = control(field);
-    const error = document.getElementById(`${el.id}-error`);
+    const error = document.getElementById(`c-${field}-error`);
     if (error === null) return;
     error.textContent = text;
     error.hidden = text === "";
@@ -37,13 +44,16 @@ if (form !== null) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
-    const input = normalise(data);
+    const input = normalise({ ...data, consent: data.consent === "on" });
     const errors = validate(input);
     let first: ContactField | undefined;
     for (const field of fields) {
       const code = errors[field];
       let text = "";
-      if (code === "required") text = messages.errors[field];
+      if (code === "required" && field !== "subject" && field !== "consent") {
+        text = messages.errors[field];
+      } else if (code === "choice") text = messages.errors.subject;
+      else if (code === "consent") text = messages.errors.consent;
       else if (code === "email") text = messages.errors.emailInvalid;
       else if (code === "too-long") text = messages.errors.tooLong;
       show(field, text);

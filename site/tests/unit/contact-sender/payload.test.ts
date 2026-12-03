@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { parsePayload } from "../../../workers/contact-sender/src/payload";
 
-const base = { name: "Sara", email: "sara@example.ae", message: "Hi" };
+const base = {
+  name: "Sara",
+  email: "sara@example.ae",
+  message: "Hi",
+  subject: "demo",
+  consent: true,
+};
 
 describe("parsePayload", () => {
   it("accepts a valid message with each page language", () => {
@@ -27,6 +33,19 @@ describe("parsePayload", () => {
     });
   });
 
+  it("rejects a message without consent or with an unknown subject", () => {
+    expect(parsePayload({ ...base, consent: false }).ok).toBe(false);
+    expect(parsePayload({ ...base, consent: undefined }).ok).toBe(false);
+    expect(parsePayload({ ...base, subject: "other" }).ok).toBe(false);
+    const privacy = parsePayload({ ...base, subject: "privacy" });
+    expect(privacy.ok && privacy.value.subject).toBe("privacy");
+  });
+  it("does not carry the consent flag or anything else into the e-mail payload", () => {
+    const parsed = parsePayload({ ...base, lang: "en", extra: "x" });
+    expect(parsed.ok && Object.keys(parsed.value).sort()).toEqual(
+      ["email", "lang", "message", "name", "subject"],
+    );
+  });
   it("rejects a message with missing fields", () => {
     expect(parsePayload({})).toEqual({ ok: false, error: "invalid-message" });
   });

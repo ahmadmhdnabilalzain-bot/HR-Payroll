@@ -307,3 +307,39 @@ Later the same round (lead's notes):
 
 Removed in both languages (no connecting code found): documents>requests,
 requests>documents, leave>integrations, integrations>leave.
+
+## Round of 3 December 2026 (fifth): consent, subject, privacy and terms
+
+Form (`contact` in `src/i18n/ar.ts`):
+
+| Key | Arabic | English |
+|---|---|---|
+| subject (legend) | الموضوع | Subject |
+| subjects.demo | طلب عرض توضيحي | Book a demo |
+| subjects.privacy | طلب متعلق بالخصوصية | Privacy request |
+| consentBox | أوافق على أن تستخدم QuotesDone Technologies هذه البيانات للرد على طلبي، بما يشمل معالجتها لدى مزوّد الاستضافة والبريد الإلكتروني خارج الإمارات. | I agree to QuotesDone Technologies using these details to answer my request, including processing by its hosting and e-mail provider outside the UAE. |
+| consentLink | إشعار الخصوصية | Privacy notice |
+| errors.subject | يلزم اختيار موضوع | Choose a subject |
+| errors.consent | يلزم تحديد المربع للمتابعة | Tick the box to continue |
+
+Removed: the line "إرسال الطلب يعني قبول" under the form.
+
+The privacy notice and the terms of use were rewritten whole from the
+lead's English (ledger #181, #184). They are long: read `privacy` and
+`terms` in `src/i18n/ar.ts` beside the same keys in `src/i18n/en.ts`.
+Points for the reviewer:
+
+- "أوافق" on the consent box and "موافقتك" in the privacy notice are
+  the consent sense. The wording check allows them by a scoped
+  exception for the box (`contact`) and the notice (`privacy`) only.
+- Terms: "في الرواتب" is gone. The sentence now reads "وليس ذلك
+  استشارة قانونية أو ضريبية أو استشارة رواتب، ولا شهادة من أي جهة."
+- Terms: "compliance" is rendered "التزامها بالأنظمة", not "امتثال",
+  which the repository's wording lists refuse.
+- Terms, law and language: "محاكم إمارة دبي"; "إذا اختلف النصان يُعمل
+  بالنص العربي" (not "المعتمد", which the lists refuse).
+- Terms, this website: "مؤسسة فردية مرخّصة في دبي" for "a sole
+  establishment licensed in Dubai".
+- Privacy: "مكتب الإمارات للبيانات" for the UAE Data Office; "الجهة
+  المنظِّمة" for the regulator; "المتحكم" for the controller.
+- The terms carry no article numbers; a browser test checks that.

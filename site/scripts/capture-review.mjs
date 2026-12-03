@@ -66,6 +66,12 @@ for (const width of widths) {
       await panel.screenshot({ path: `${out}${name}-${width}-panel-payroll.png` });
       await page.locator("#faq").screenshot({ path: `${out}${name}-${width}-faq.png` });
       await page.locator("#fit").screenshot({ path: `${out}${name}-${width}-fit.png` });
+      const form = page.locator("#contact");
+      await form.scrollIntoViewIfNeeded();
+      await form.screenshot({ path: `${out}${name}-${width}-form.png` });
+      await page.locator("form[data-contact] button[type=submit]").click();
+      await page.waitForTimeout(200);
+      await form.screenshot({ path: `${out}${name}-${width}-form-errors.png` });
     }
     console.log(`${name}-${width}`);
   }

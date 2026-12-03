@@ -9,7 +9,13 @@ import type {
 const TO = "inbox@example.test";
 const IP = "203.0.113.7";
 const NOW = new Date("2026-12-03T10:15:00.000Z");
-const payload = { name: "Sara", email: "sara@example.ae", message: "Hi" };
+const payload = {
+  name: "Sara",
+  email: "sara@example.ae",
+  message: "Hi",
+  subject: "demo",
+  consent: true,
+};
 
 function limiter(success: boolean) {
   const limit = vi.fn<(options: { key: string }) => Promise<{ success: boolean }>>(
