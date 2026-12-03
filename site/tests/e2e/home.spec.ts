@@ -195,7 +195,11 @@ for (const p of pages) {
     test("no inline script or style, so the strict CSP holds", async ({ page }) => {
       await open(page, p.path);
       const inline = await page.evaluate(() => ({
-        scripts: [...document.scripts].filter((s) => !s.src).length,
+        // The FAQ data block (application/ld+json) is data, not a script
+        // the browser runs; the questions test checks it under the CSP.
+        scripts: [...document.scripts].filter(
+          (s) => !s.src && s.type !== "application/ld+json",
+        ).length,
         styles: document.querySelectorAll("style").length,
         attrs: document.querySelectorAll("[style]").length,
       }));
@@ -327,13 +331,37 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
   }
 });
 
-test("questions open and close with native details", async ({ page }) => {
-  await open(page, "/");
-  const items = page.locator(".faq details");
-  await expect(items).toHaveCount(8);
-  await expect(items.first().locator("p")).toBeHidden();
-  await items.first().locator("summary").click();
-  await expect(items.first().locator("p")).toBeVisible();
+test("questions: grouped, one open at a time, and the FAQ data equals the page", async ({ page }) => {
+  for (const path of ["/", "/ar/"]) {
+    const blocked: string[] = [];
+    page.on("console", (m) => {
+      if (/Content Security Policy/i.test(m.text())) blocked.push(m.text());
+    });
+    await open(page, path);
+    const items = page.locator(".faq details");
+    const count = await items.count();
+    expect(count).toBeGreaterThanOrEqual(18);
+    expect(await page.locator(".faq__group > h3").count()).toBeGreaterThanOrEqual(4);
+    await expect(items.first().locator("p")).toBeHidden();
+    await items.first().locator("summary").click();
+    await expect(items.first().locator("p")).toBeVisible();
+    await items.nth(1).locator("summary").click();
+    await expect(items.nth(1).locator("p")).toBeVisible();
+    await expect(items.first().locator("p")).toBeHidden();
+
+    const shown = await items.evaluateAll((all) =>
+      all.map((d) => [
+        d.querySelector("summary")?.textContent?.trim() ?? "",
+        d.querySelector("p")?.textContent?.trim() ?? "",
+      ]),
+    );
+    const data = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
+    ) as { "@type": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(data["@type"]).toBe("FAQPage");
+    expect(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(shown);
+    expect(blocked).toEqual([]);
+  }
 });
 
 test("launch files exist and stay inert before launch", async ({ request }) => {

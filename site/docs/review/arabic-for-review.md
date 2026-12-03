@@ -220,3 +220,52 @@ as well as a language review.
 The Arabic inside the screens themselves is the product's own Arabic
 (apps/web), not website copy. It was not written or changed here and is
 not listed; it falls under the product's own review.
+
+## Round of 3 December 2026 (later): review applied, questions, fit
+
+Applied from the independent review of the new sections:
+
+| Item | Now |
+|---|---|
+| "Book a demo" everywhere (nav, hero, contact title, privacy description) | طلب عرض توضيحي (حجز is kept for leave by the glossary) |
+| contact.failed | ...بعد بضع دقائق. |
+| privacy, what we collect, paragraph 2 | مزوّد الاستضافة الخاص بنا يعالج البيانات التقنية اللازمة لإيصال الصفحة إليك، مثل عنوان IP. |
+| faq title | أسئلة شائعة |
+
+Decided from the repository:
+
+- Pay run and payslip. `docs/arabic/glossary-2026-11-30.md` fixes
+  Payslip = قسيمة الراتب and Pay run = دورة الرواتب (the "Pay" table),
+  and the product's own strings in `apps/web/src` use دورة الرواتب 77
+  times against مسيّر 15, and قسيمة 47 times against كشف راتب 24. The
+  site now uses the glossary's words everywhere: مسيّر الرواتب and
+  كشف الراتب are gone (كشف الحساب, the bank statement, stays). Every
+  sentence whose gender changed was rewritten by hand.
+- The repository's forbidden-wording lists
+  (`packages/glossary/src/forbidden.ts`) now run over the site's Arabic
+  in `tests/unit/i18n.test.ts`. They flagged, and these were reworded:
+  "تعتمد على" (now تستند إلى / تستندان إلى), "المادة القانونية" (now
+  مادة القانون), "كيان قانوني" (now شركة), "وليس نصًا قانونيًا" (now وليس
+  نصًا من القانون), the consent line under the form "بإرسال الطلب توافق
+  على" (now إرسال الطلب يعني قبول), and the footer column "قانوني" (now
+  الشروط والخصوصية).
+- Scoped exceptions, in the test with the reason, for the two legal
+  pages only: `privacy` may use الموافقة (consent) and قانوني; `terms`
+  may use قانوني (legal advice) and "لا نضمن" (we do not promise).
+  Nothing is loosened for the rest of the site.
+
+New Arabic, with the English under the same keys in `src/i18n/en.ts`:
+
+| Key | Arabic | English |
+|---|---|---|
+| fit.items, fifth | أنظمتك الحالية: أجهزة الحضور، بنكك، نظام المحاسبة عندك أو أي نظام له واجهة API: نربط MubinFlow بما تشغّله أصلًا. | Your existing systems: Attendance devices, your bank, your accounting or any system with an API: we connect MubinFlow to what you already run. |
+| fit.items, sixth | استضافتك: على خوادمك، أو لدى مزوّد سحابي له مراكز بيانات في الإمارات. | Your hosting: On your own servers, or with a cloud provider that has data centres in the UAE. |
+| leave.detail, last sentence | ويمكن ربط نظام الحضور الموجود لديك. | An attendance system you already run can be connected. |
+| salaryfile.detail, last sentence | تُصرف الرواتب عبر ملف الرواتب لنظام حماية الأجور أو عبر الربط المباشر مع البنك. | Salaries go out by WPS salary file or direct bank integration. |
+| uae, e-invoicing card | يفحص جاهزية فواتيرك للفوترة الإلكترونية ويستوردها، ونهيّئه حسب إعداد شركتك. | Checks your invoices for e-invoicing readiness and imports them. We fit it to your setup. |
+| terms, new clause "البرنامج" | يحصل العميل على ترخيص لاستخدام النظام المهيَّأ له. يبقى البرنامج وتخصيصاته ملكًا لـQuotesDone Technologies. بيانات العميل ملك له ويمكن تصديرها. وتُحدَّد الشروط كاملة في اتفاق العميل. | A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client and can be exported. The client's own agreement sets the full terms. |
+
+The 22 questions and answers are new or rewritten and long: read them
+in `src/i18n/ar.ts` under `faq.groups`, with the English under the same
+key. The phone-app answer is the one place that says "قيد التطوير", by
+the owner's ruling; a test pins that exception to that one string.

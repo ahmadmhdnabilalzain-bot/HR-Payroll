@@ -1,24 +1,52 @@
 ---
+/**
+ * Questions, grouped. Native details elements sharing one name, so one
+ * answer is open at a time and it works without script. The FAQPage
+ * data below is built from the same strings the page shows.
+ */
 import type { Dict } from "../i18n";
 
 interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const structured = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: t.lang,
+  mainEntity: t.faq.groups.flatMap((group) =>
+    group.items.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  ),
+};
+// A data block, not a script the browser runs: the page's
+// Content-Security-Policy (script-src 'self') does not apply to it.
+const json = JSON.stringify(structured).replace(/</g, "\\u003c");
 ---
 
 <section class="wrap faq" id="faq">
   <h2>{t.faq.title}</h2>
-  <div class="faq__list">
+  <div class="faq__groups">
     {
-      t.faq.items.map(([question, answer]) => (
-        <details>
-          <summary>
-            <h3>{question}</h3>
-          </summary>
-          <p>{answer}</p>
-        </details>
+      t.faq.groups.map((group) => (
+        <div class="faq__group">
+          <h3>{group.title}</h3>
+          <div class="faq__list">
+            {group.items.map(([question, answer]) => (
+              <details name="faq">
+                <summary>
+                  <h4>{question}</h4>
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       ))
     }
   </div>
+  <script type="application/ld+json" is:inline set:html={json} />
 </section>

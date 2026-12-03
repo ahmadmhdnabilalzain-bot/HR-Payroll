@@ -1928,9 +1928,36 @@ html[lang="ar"] .lede {
   scroll-margin-top: 0;
 }
 
-.faq__list {
+.faq__groups {
   margin-block-start: clamp(20px, 3vw, 32px);
-  max-inline-size: 52rem;
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+@media (min-width: 900px) {
+  .faq__group {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+.faq__group > h3 {
+  font-size: var(--fs-22);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+  margin-block-end: 12px;
+}
+
+@media (min-width: 900px) {
+  .faq__group > h3 {
+    padding-block-start: 16px;
+    margin: 0;
+  }
+}
+
+.faq__list {
   border-block-start: 1px solid var(--rule-strong);
 }
 
@@ -1953,7 +1980,7 @@ html[lang="ar"] .lede {
   display: none;
 }
 
-.faq summary h3 {
+.faq summary h4 {
   font-size: var(--fs-17);
   font-weight: 600;
   line-height: 1.4;

@@ -7,12 +7,23 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const port = Number(process.argv[2] ?? 4398);
+// The same Content-Security-Policy the host will send (dist/_headers),
+// so the browser checks run under it.
+let csp = "";
+try {
+  const headers = await readFile(join(root, "_headers"), "utf8");
+  csp = /Content-Security-Policy:\s*(.+)/.exec(headers)?.[1]?.trim() ?? "";
+} catch {
+  // No build yet: the first request will 404 anyway.
+}
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".avif": "image/avif",
+  ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".txt": "text/plain; charset=utf-8",
@@ -29,9 +40,9 @@ createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     const body = await readFile(file);
-    res.writeHead(200, {
-      "content-type": types[extname(file)] ?? "application/octet-stream",
-    });
+    const head = { "content-type": types[extname(file)] ?? "application/octet-stream" };
+    if (csp !== "" && extname(file) === ".html") head["content-security-policy"] = csp;
+    res.writeHead(200, head);
     res.end(body);
   } catch {
     res.writeHead(404, { "content-type": "text/plain" }).end("Not found");

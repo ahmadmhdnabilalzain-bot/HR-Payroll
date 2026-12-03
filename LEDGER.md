@@ -7249,3 +7249,33 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - English payslip sentences now read "Housing allowance" and
   "Transport allowance" at the display layer, as the Arabic already did.
 
+## 29l. Website: questions, integration, Arabic review (3 Dec 2026)
+
+- Questions grew from 8 to 22 in four groups (fit and customisation;
+  payroll, banks and UAE rules; data, hosting and security; getting
+  started and support), one open at a time, heading "Common questions".
+  Facts are from the repository or the owner's list of 3 December: bank
+  integration by API per client, backups on the client's side on two
+  servers, migration, standard support hours with terms in the contract,
+  licence and data ownership, hosting, and the phone app "under
+  development and coming soon" (the one allowed stage statement, pinned
+  by a test to that answer).
+- Left out because nothing in the repository or the owner's list
+  answers them: company size, training, and how long onboarding takes.
+- FAQPage structured data, built from the same strings the page shows.
+  It is a data block, not a script the browser runs, so the strict
+  Content-Security-Policy is unchanged. The test server now sends the
+  site's real policy, and the browser checks run under it.
+- "Made to fit" has six items: "Your existing systems" (any system with
+  an API) and "Your hosting" join the four. The attendance panel says an
+  existing attendance system can be connected; the salary file panel
+  names direct bank integration beside the file; the e-invoicing card
+  adds "We fit it to your setup". The hero line already said "fitted to
+  your company" and is unchanged.
+- Terms of use: one new clause, "The software", on licence, ownership
+  and the client's data. An engineering draft like the rest of the page.
+- Arabic: the independent review applied; "Book a demo" is now طلب عرض
+  توضيحي; pay run and payslip follow the glossary (دورة الرواتب, قسيمة
+  الراتب). The repository's forbidden-wording lists now run over the
+  site's Arabic, with scoped exceptions for the two legal pages only.
+

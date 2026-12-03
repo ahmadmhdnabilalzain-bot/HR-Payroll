@@ -64,6 +64,8 @@ for (const width of widths) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await panel.screenshot({ path: `${out}${name}-${width}-panel-payroll.png` });
+      await page.locator("#faq").screenshot({ path: `${out}${name}-${width}-faq.png` });
+      await page.locator("#fit").screenshot({ path: `${out}${name}-${width}-fit.png` });
     }
     console.log(`${name}-${width}`);
   }

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { dictionaries, isolate } from "../../src/i18n";
 import { sample } from "../../src/lib/sample";
 
@@ -51,8 +53,14 @@ describe("dictionaries", () => {
   });
 
   it("no statement about the product's stage, launch or customers", () => {
+    // The one allowed statement, by the owner's ruling of 3 December
+    // 2026: the phone app, and only in its own answer.
+    const phone = [en, ar].map((d) => d.faq.groups[3]?.items[3]?.[1] ?? "");
+    expect(phone[0]).toMatch(/^The phone app is under development and coming soon\./);
+    expect(phone[1]).toMatch(/^تطبيق الهاتف قيد التطوير/);
     for (const text of [...strings(en), ...strings(ar)]) {
-      expect(text).not.toMatch(/in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
+      if (phone.includes(text)) continue;
+      expect(text).not.toMatch(/under development|in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }
   });
@@ -91,4 +99,59 @@ describe("dictionaries", () => {
       expect(cleaned).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
     }
   });
+
+  it("questions: 18 to 24 in 4 or 5 groups, each answer one to three sentences", () => {
+    for (const d of [en, ar]) {
+      expect(d.faq.groups.length).toBeGreaterThanOrEqual(4);
+      expect(d.faq.groups.length).toBeLessThanOrEqual(5);
+      const items = d.faq.groups.flatMap((g) => g.items);
+      expect(items.length).toBeGreaterThanOrEqual(18);
+      expect(items.length).toBeLessThanOrEqual(24);
+      expect(new Set(items.map(([q]) => q)).size).toBe(items.length);
+      for (const [q = "", a = ""] of items) {
+        expect(q, q).toMatch(/[?؟]$/);
+        const sentences = a.split(/(?<=[.؟?])\s+/).length;
+        expect(sentences, a).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+
+  it("integration is promised only for systems with an API, and no vendor is named", () => {
+    for (const text of [...strings(en), ...strings(ar)]) {
+      expect(text).not.toMatch(/\bany system\b(?! (with|that offers) an API)/i);
+      expect(text).not.toMatch(/seamless|24\/7|SLA\b/i);
+    }
+  });
+
+  // The product's own forbidden-wording lists (packages/glossary). Run
+  // over the site's Arabic when the site sits inside the repository.
+  const forbidden = join(import.meta.dirname, "..", "..", "..", "packages", "glossary", "src", "forbidden.ts");
+  it.skipIf(!existsSync(forbidden))(
+    "Arabic passes the repository's forbidden-wording lists",
+    async () => {
+      const { FORBIDDEN_AR, foldArabic, matchesOf } = (await import(
+        /* @vite-ignore */ forbidden
+      )) as typeof import("../../../packages/glossary/src/forbidden");
+      // Scoped exceptions, one by one, with the reason. Never a list
+      // loosened for the whole site.
+      const allowed: Record<string, RegExp[]> = {
+        // The privacy notice and the terms are legal texts: consent
+        // (الموافقة, PDPL sense, not a decision), lawful basis, legal
+        // advice, and "we do not promise" in the liability clause.
+        privacy: [/موافق/, /قانوني/],
+        terms: [/قانوني/, /نضمن/],
+      };
+      const groups = FORBIDDEN_AR.filter((g) => g.wpsRouteOnly !== true);
+      for (const [key, value] of Object.entries(ar)) {
+        for (const text of strings(value)) {
+          for (const group of groups) {
+            const hits = matchesOf(group, foldArabic(text)).filter(
+              (hit) => !(allowed[key] ?? []).some((ok) => ok.test(hit)),
+            );
+            expect(hits, `${key} (${group.id}): ${text}`).toEqual([]);
+          }
+        }
+      }
+    },
+  );
 });

@@ -128,7 +128,8 @@ export const en = {
           "from extra days worked.",
         detail:
           "Work-from-home tracking takes no screenshots and logs no " +
-          "keystrokes. The employee sees their own data and can pause it.",
+          "keystrokes. The employee sees their own data and can pause it. " +
+          "An attendance system you already run can be connected.",
       },
       hiring: {
         name: "Hiring",
@@ -178,7 +179,8 @@ export const en = {
           "and checks any SIF before it is uploaded to the bank.",
         detail:
           "The checker tests every IBAN's check digits and names the " +
-          "layout it followed.",
+          "layout it followed. Salaries go out by WPS salary file or " +
+          "direct bank integration.",
       },
       expenses: {
         name: "Expenses and benefits",
@@ -451,6 +453,16 @@ export const en = {
         "No fixed package and no feature tiers. What goes in is agreed " +
           "with you.",
       ],
+      [
+        "Your existing systems",
+        "Attendance devices, your bank, your accounting or any system " +
+          "with an API: we connect MubinFlow to what you already run.",
+      ],
+      [
+        "Your hosting",
+        "On your own servers, or with a cloud provider that has data " +
+          "centres in the UAE.",
+      ],
     ],
     promise:
       "If your process needs something MubinFlow does not have, we build it.",
@@ -492,7 +504,7 @@ export const en = {
       [
         "E-invoicing readiness",
         "Checks your invoices for e-invoicing readiness and imports " +
-          "them.",
+          "them. We fit it to your setup.",
         "The Tax module",
       ],
     ],
@@ -502,40 +514,116 @@ export const en = {
     caption: "A real screen of MubinFlow. The company and the people are fictional demo data.",
   },
   faq: {
-    title: "Questions buyers ask",
-    items: [
-      [
-        "Does MubinFlow produce the WPS salary file?",
-        "Yes. It writes the salary information file (SIF) from the pay run and checks any file before upload. The layout follows two UAE bank guides.",
-      ],
-      [
-        "Is it in Arabic and English?",
-        "Every screen exists in both languages, right to left in Arabic. The engine also explains each payslip line in Arabic.",
-      ],
-      [
-        "Can we take only some modules?",
-        "Yes. What goes in is agreed with you. Payroll builds on the People modules, and Sales and Procurement build on Finance.",
-      ],
-      [
-        "Can it follow our approval chain?",
-        "Yes. Request templates say who signs what, and chains can depend on the amount.",
-      ],
-      [
-        "How does payroll show its working?",
-        "Each payslip line carries its arithmetic and the rule behind it, with the law article where there is one.",
-      ],
-      [
-        "Does it work out end-of-service gratuity?",
-        "Yes, with unused leave pay, each on its own line and each explained.",
-      ],
-      [
-        "Can we bring our existing records?",
-        "Employees and opening balances come in from a file, and an import can be rolled back.",
-      ],
-      [
-        "Where is our data hosted?",
-        "Where you choose. You can run MubinFlow on your own servers, or with a cloud provider that has data centres in the UAE; we help you set it up.",
-      ],
+    title: "Common questions",
+    groups: [
+      {
+        title: "Fit and customisation",
+        items: [
+          [
+            "Who is MubinFlow for?",
+            "Companies in the UAE that want HR, payroll, finance, sales and supply in one system, in Arabic and English. Each client gets a system fitted to how they work.",
+          ],
+          [
+            "Can it be customised to how we work?",
+            "Yes. MubinFlow is fitted per client: the scope is agreed with you, and your approval chains, pay rules, letters and terms are set up your way. If your process needs something it does not have, we build it.",
+          ],
+          [
+            "Can it connect to the systems we already use?",
+            "Yes. We connect MubinFlow to any system that offers an API, for example attendance devices and bank systems. We build the connection as part of your setup.",
+          ],
+          [
+            "Which modules can we start with?",
+            "The ones you need. What goes in is agreed with you. Payroll builds on the People modules, and Sales and Procurement build on Finance.",
+          ],
+          [
+            "Can it follow our approval chain and pay rules?",
+            "Yes. Request templates say who signs what, and chains can depend on the amount. Allowances, overtime, leave policies and expense limits are set to your rules.",
+          ],
+          [
+            "Is it in Arabic and English?",
+            "Every screen exists in both languages, right to left in Arabic. The engine also explains each payslip line in Arabic.",
+          ],
+        ],
+      },
+      {
+        title: "Payroll, banks and UAE rules",
+        items: [
+          [
+            "Does MubinFlow produce the WPS salary file?",
+            "Yes. It writes the salary information file (SIF) from the pay run and checks any file before upload. The layout follows two UAE bank guides.",
+          ],
+          [
+            "Can salaries go through our bank directly?",
+            "Yes. Salaries go out by WPS salary file or by direct bank integration. Bank integration by API is set up for each client.",
+          ],
+          [
+            "How does payroll show its working?",
+            "Each payslip line carries its arithmetic and the rule behind it, with the law article where there is one.",
+          ],
+          [
+            "Does it work out end-of-service gratuity and leave pay?",
+            "Yes, with pay for unused leave, each on its own line and each explained. The rules come from Federal Decree-Law 33 of 2021, with the article cited.",
+          ],
+          [
+            "Does it handle VAT and corporate tax?",
+            "It prepares the VAT 201 figures and a corporate tax worksheet from the books.",
+          ],
+          [
+            "What about e-invoicing?",
+            "MubinFlow checks your invoices for e-invoicing readiness and imports them. We fit the e-invoicing setup to how your company issues invoices.",
+          ],
+          [
+            "Can it run more than one company?",
+            "Yes. The books cover more than one legal entity, and each employee's record shows the company they belonged to on any date.",
+          ],
+        ],
+      },
+      {
+        title: "Data, hosting and security",
+        items: [
+          [
+            "Where is our data hosted?",
+            "Where you choose. You can run MubinFlow on your own servers, or with a cloud provider that has data centres in the UAE; we help you set it up.",
+          ],
+          [
+            "How are backups handled?",
+            "Backups are kept on your side. The usual setup is two servers, one running the application and one for backup, and we set this up with you at installation.",
+          ],
+          [
+            "Who can see what, and is there an audit trail?",
+            "Each seat has a role that sets what it can open. Sensitive actions ask for a second-step code, and an audit trail records who did what.",
+          ],
+          [
+            "Who owns the software and the data?",
+            "Your data is yours and can be exported. You receive a licence to use your fitted system; the software and its customisations remain the property of QuotesDone Technologies.",
+          ],
+        ],
+      },
+      {
+        title: "Getting started and support",
+        items: [
+          [
+            "Do you migrate our existing data?",
+            "Yes, we migrate your existing data. Employees and opening balances come in from a file, and an import can be rolled back.",
+          ],
+          [
+            "How do we get started?",
+            "It starts with a conversation about how your company works. We agree the scope with you, set up your system and bring in your data.",
+          ],
+          [
+            "What support do you provide?",
+            "Support is available on business days during working hours, UAE time. Response terms are agreed in each client's contract, and after signing you have a named contact.",
+          ],
+          [
+            "Is there a phone app?",
+            "The phone app is under development and coming soon. It will bring leave, payslips, tasks and messages to the phone.",
+          ],
+          [
+            "How is it priced?",
+            "Each system is scoped per client, so there is no price list. Pricing follows from a demo, where we work out the scope with you.",
+          ],
+        ],
+      },
     ],
   },
   contact: {
@@ -648,6 +736,12 @@ export const en = {
         "Ownership",
         [
           "The MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.",
+        ],
+      ],
+      [
+        "The software",
+        [
+          "A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client and can be exported. The client's own agreement sets the full terms.",
         ],
       ],
       [
