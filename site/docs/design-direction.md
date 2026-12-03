@@ -25,13 +25,15 @@ MubinFlow has none of these to show and the page says "In development".
 
 ## The five lines
 
-- Product: payroll for UAE small and medium businesses that shows the
-  calculation and the source behind every figure.
+- Product: HR, payroll, finance and operations for UAE small and medium
+  businesses, in one system that shows the calculation and the source
+  behind every figure.
 - Character: exact, candid, unhurried.
 - World: the paper payslip and the bank's salary file; an accountant's
   desk with a highlighter on it.
 - Moments: the payslip with its working, and the salary file with its
-  validator report. Nothing else on the page carries colour.
+  validator report. Nothing else on the page carries colour. The module
+  sections are deliberately quiet: icon, name, state, description.
 - Signature: the highlighter mark. The one accent colour appears only as
   the mark over the line or field being explained.
 
@@ -69,12 +71,28 @@ Two authored transitions, both transform and opacity only:
 No scroll-driven animation, no parallax, no looping motion, no script
 running per frame. `prefers-reduced-motion` removes both.
 
-## Why the hero shows a payslip
+## Modules and icons
+
+The owner's ruling (3 December): one section per module, an icon and
+beside it a description; no page per module. The hero carries an index
+of all 23 modules in five columns, so the first view shows the whole
+system and each entry links to its section. Each group is one ruled
+block with its name held at the side, which makes the sections read as
+parts of one list instead of separate cards.
+
+The icons are drawn for this site in `src/components/ModuleIcon.astro`:
+a 24 px grid, a 1.5 px round stroke, ink, no fills. One picture per
+module (a ledger book for the books, a bank front for the salary file,
+a door with an arrow for leaving). No icon pack is used.
+
+## Why the worked example is a payslip
 
 The repository's own statement of the product's edge is "payroll that is
 correct, explainable and source-cited". A payslip that explains itself is
 that sentence made operable, and it is real: the figures and sentences
-are the engine's output. The rejected alternatives were a dashboard mock
+are the engine's output. It first stood in the hero; after the owner's
+ruling that payroll is one module among many it moved below the modules
+as the worked example. The rejected alternatives were a dashboard mock
 (the web app is paused, so it would be invented) and a screenshot of the
 demo (a screenshot standing in for product).
 

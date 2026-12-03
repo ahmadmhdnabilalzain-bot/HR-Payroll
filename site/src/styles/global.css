@@ -95,6 +95,7 @@ h1,
 h2,
 h3,
 h4,
+h5,
 p,
 ul,
 ol,
@@ -330,7 +331,7 @@ bdi,
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: clamp(28px, 4.5vw, 64px) var(--section);
+  padding-block: clamp(28px, 4.5vw, 64px) 0;
 }
 
 .hero__text {
@@ -342,11 +343,11 @@ bdi,
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
   letter-spacing: var(--track-display);
-  max-inline-size: 11ch;
+  max-inline-size: 13ch;
 }
 
 html[lang="ar"] .hero h1 {
-  max-inline-size: 13ch;
+  max-inline-size: 15ch;
 }
 
 .lede {
@@ -380,6 +381,217 @@ html[lang="ar"] .lede {
     gap: 48px;
     align-items: end;
   }
+}
+
+/* ---------- Hero index: the modules as one system ---------- */
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-block-start: clamp(40px, 5vw, 72px);
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule-strong);
+}
+
+@media (min-width: 720px) {
+  .index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .index {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+.index__title {
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--text-3);
+  margin-block-end: 8px;
+}
+
+.index a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 7px;
+  font-size: var(--fs-15);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.index a .micon {
+  flex: none;
+  color: var(--text-2);
+  transition: color 140ms var(--ease);
+}
+
+.index a:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.index a:hover .micon {
+  color: var(--ink);
+}
+
+/* ---------- Modules ---------- */
+.modules,
+.proof {
+  padding-block-start: var(--section);
+  scroll-margin-top: 0;
+}
+
+.modules__intro,
+.proof__intro {
+  display: grid;
+  gap: 20px;
+  max-inline-size: 46rem;
+}
+
+.modules__intro p,
+.proof__intro p {
+  color: var(--text-2);
+}
+
+.mgroup {
+  display: grid;
+  gap: 8px 48px;
+  margin-block-start: clamp(48px, 6vw, 80px);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule-strong);
+}
+
+@media (min-width: 960px) {
+  .mgroup {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+
+  .mgroup__head {
+    position: sticky;
+    inset-block-start: 24px;
+    align-self: start;
+  }
+}
+
+.mgroup__head h3 {
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--track-head);
+}
+
+.mgroup__head p {
+  margin-block-start: 6px;
+  font-size: var(--fs-15);
+  color: var(--text-3);
+  max-inline-size: 18em;
+}
+
+.module {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding-block: 24px;
+  border-block-end: 1px solid var(--rule);
+  scroll-margin-top: 16px;
+}
+
+.mgroup__list > .module:first-child {
+  padding-block-start: 4px;
+}
+
+.mgroup__list > .module:last-child {
+  border-block-end: 0;
+}
+
+.module__icon {
+  grid-row: 1 / span 2;
+  padding-block-start: 2px;
+}
+
+.module__name h4 {
+  font-size: var(--fs-22);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--track-head);
+}
+
+.module__state {
+  margin-block-start: 2px;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.module__text {
+  grid-column: 2;
+  margin-block-start: 8px;
+  font-size: var(--fs-15);
+  line-height: 1.6;
+}
+
+.module__text p {
+  color: var(--text-2);
+  max-inline-size: 36em;
+}
+
+.module__text .module__detail {
+  margin-block-start: 8px;
+  color: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .module {
+    grid-template-columns: 44px minmax(0, 4fr) minmax(0, 7fr);
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  .module__icon {
+    grid-row: auto;
+  }
+
+  .module__text {
+    grid-column: auto;
+    margin-block-start: 4px;
+  }
+}
+
+.module:target .module__name h4 {
+  background: var(--mark);
+  box-shadow: 0 0 0 4px var(--mark);
+  border-radius: 2px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.modules__planned {
+  margin-block-start: 32px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule-strong);
+  font-size: var(--fs-15);
+  color: var(--text-2);
+  max-inline-size: 52rem;
+}
+
+.modules__planned strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.proof .desk {
+  margin-block-start: clamp(32px, 4vw, 56px);
+}
+
+.proof {
+  padding-block-end: var(--section);
 }
 
 /* ---------- The payslip and its working ---------- */
@@ -588,7 +800,7 @@ html[lang="ar"] .lede {
   border-block-end: 1px solid var(--rule-strong);
 }
 
-.work__head h3 {
+.work__head h4 {
   font-size: var(--fs-28);
   font-weight: 600;
   line-height: 1.2;
@@ -610,7 +822,8 @@ html[lang="ar"] .lede {
   border-block-end: 0;
 }
 
-.work__block h4 {
+.work__block h5 {
+  margin-block-start: 0;
   font-size: var(--fs-13);
   font-weight: 500;
   color: var(--text-3);
@@ -1378,5 +1591,11 @@ html[lang="ar"] .lede {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 959px) {
+  .mgroup__list {
+    margin-block-start: 16px;
   }
 }

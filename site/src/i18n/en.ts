@@ -3,17 +3,17 @@ export const en = {
   dir: "ltr",
   home: "/",
   meta: {
-    title: "MubinFlow: payroll that shows its working",
+    title: "MubinFlow: HR, payroll and finance for UAE businesses",
     description:
-      "HR and payroll for small and medium businesses in the UAE. Every " +
-      "line on a payslip carries its calculation and the rule it rests " +
-      "on. In development.",
+      "HR, payroll, finance and operations software for small and medium " +
+      "businesses in the UAE. Every figure it computes shows its " +
+      "working. In development.",
   },
   skip: "Skip to content",
   nav: {
     label: "Main",
-    payslip: "Payslip",
-    file: "Salary file",
+    modules: "Modules",
+    payslip: "Worked example",
     status: "Status",
     cta: "Get in touch",
     other: "العربية",
@@ -21,14 +21,264 @@ export const en = {
     otherLang: "ar",
   },
   hero: {
-    title: "Payroll that shows its working",
+    title: "People, pay and the books in one system",
     lede:
-      "MubinFlow is HR and payroll for small and medium businesses in " +
-      "the UAE. Every line on a payslip carries its calculation and the " +
-      "rule it rests on.",
+      "MubinFlow is HR, payroll, finance and operations software for " +
+      "small and medium businesses in the UAE. Its {n} modules share one " +
+      "set of records, and every figure it computes shows its working.",
     cta: "Get in touch",
-    link: "See a line worked out",
+    link: "See a payslip worked out",
     status: "In development. No launch date has been set.",
+  },
+  modules: {
+    title: "What MubinFlow does",
+    body:
+      "{n} modules in five groups. They share one set of records, so a " +
+      "leave day reaches the payslip and a payslip reaches the ledger " +
+      "without being typed twice. Each state below is the state of the " +
+      "build today.",
+    indexLabel: "Modules",
+    groups: {
+      people: "People",
+      pay: "Pay",
+      finance: "Finance",
+      commercial: "Sales and supply",
+      platform: "Platform",
+    },
+    groupNotes: {
+      people: "From the first interview to the last working day.",
+      pay: "What people are paid, and how it reaches the bank.",
+      finance: "The company's books, bills and tax worksheets.",
+      commercial: "Customers, stock, suppliers and billable work.",
+      platform: "What every module leans on.",
+    },
+    items: {
+      people: {
+        name: "People and records",
+        state: "Built",
+        text:
+          "One record per employee: profile, employment and pay terms, " +
+          "history, and the company they belonged to on any date. Emirati " +
+          "records and Emiratisation headcount sit beside it.",
+        detail:
+          "Emirates ID numbers are masked on screen, and a red flag marks " +
+          "anyone with no payment account.",
+      },
+      documents: {
+        name: "Documents and letters",
+        state: "Built",
+        text:
+          "Employee documents with expiry dates, a company library, and " +
+          "letters from templates with mail merge and signing.",
+        detail: "A list per employee shows which required documents are missing.",
+      },
+      leave: {
+        name: "Leave and attendance",
+        state: "Built; live device readers not yet connected",
+        text:
+          "Leave balances, requests and decisions. Clock-in from web, phone " +
+          "or kiosk. Shifts, rotations, part-day leave and time off earned " +
+          "from extra days worked.",
+        detail:
+          "Work-from-home tracking takes no screenshots and logs no " +
+          "keystrokes. The employee sees their own data and can pause it.",
+      },
+      hiring: {
+        name: "Hiring",
+        state: "Built",
+        text:
+          "Requisitions, a pipeline board, interviews with scorecards, " +
+          "offers, job postings and a public careers page.",
+        detail:
+          "An accepted offer becomes an employee record with onboarding " +
+          "tasks and probation dates already worked out.",
+      },
+      exits: {
+        name: "Leaving and end of service",
+        state: "Built",
+        text:
+          "Resignation requests with a decision chain, clearance tasks, " +
+          "exit letters and the final settlement.",
+        detail:
+          "Gratuity and unused leave pay come with a line-by-line trace, " +
+          "and anything not computed is listed on the settlement.",
+      },
+      performance: {
+        name: "Performance and learning",
+        state: "Objectives built; the rest runs in the demo only",
+        text:
+          "Objectives and key results with check-ins, 360 feedback, " +
+          "anonymous engagement surveys, and a course catalogue with " +
+          "certificates.",
+        detail: "Objectives link into one alignment tree.",
+      },
+      payroll: {
+        name: "Payroll",
+        state: "Built",
+        text:
+          "A pay run in four steps with a sign-off chain. Part months, " +
+          "overtime, loans, bonuses, one-off payments, corrections and " +
+          "extra runs.",
+        detail:
+          "Every payslip line carries its calculation and the rule behind " +
+          "it. There is a worked example further down this page.",
+      },
+      salaryfile: {
+        name: "Salary file and payment",
+        state: "Salary file built; direct bank payment planned",
+        text:
+          "Writes the WPS salary information file (SIF) from the pay run " +
+          "and checks any SIF before it is uploaded to the bank.",
+        detail:
+          "The checker tests every IBAN's check digits and names the " +
+          "layout it followed.",
+      },
+      expenses: {
+        name: "Expenses and benefits",
+        state: "Expenses built; air tickets run in the demo only",
+        text:
+          "Expense claims with receipts, limits per role, and approval " +
+          "chains by amount. Air ticket entitlements and claims.",
+        detail:
+          "An approved claim is repaid with the next pay run, outside " +
+          "gross pay and outside the salary file.",
+      },
+      books: {
+        name: "Books and ledger",
+        state: "Ledger built; the rest runs in the demo only",
+        text:
+          "Chart of accounts, journals, financial statements and month-end " +
+          "for a small company, across more than one legal entity.",
+        detail:
+          "Budgets with over-budget alerts, fixed assets with depreciation, " +
+          "and a time-limited seat for an outside accountant.",
+      },
+      payables: {
+        name: "Payables and banking",
+        state: "Payables built; reconciliation in the demo; bank feeds partly",
+        text:
+          "Supplier bills, credit notes and a payment file. Bank " +
+          "reconciliation against statement lines.",
+        detail: "A pay run posts its own journal to the ledger.",
+      },
+      tax: {
+        name: "Tax",
+        state: "Runs in the demo only; e-invoicing partly built",
+        text:
+          "Prepares the VAT 201 figures and a corporate tax worksheet from " +
+          "the books, and checks invoices for e-invoicing readiness.",
+        detail: "It prepares worksheets. Filing stays with you or your accountant.",
+      },
+      sales: {
+        name: "Sales and CRM",
+        state: "CRM built; invoicing runs in the demo only",
+        text:
+          "Leads, companies, contacts, opportunities and a pipeline. " +
+          "Quotations, sales invoices and receivables.",
+        detail:
+          "A credit note waits for a second person, and a receipt is " +
+          "reversed, never deleted.",
+      },
+      inventory: {
+        name: "Inventory",
+        state: "Runs in the demo only",
+        text: "Items, stock levels, valuation and every movement in or out.",
+        detail:
+          "Stock by location, transfers between places, counts with " +
+          "variances, and a low-stock list.",
+      },
+      procurement: {
+        name: "Procurement",
+        state: "Runs in the demo only",
+        text:
+          "Purchase requisitions, supplier quotes, purchase orders and " +
+          "goods receipts.",
+        detail:
+          "Order, receipt and bill are matched three ways before the bill " +
+          "passes to payables.",
+      },
+      projects: {
+        name: "Projects and services",
+        state: "Runs in the demo only",
+        text:
+          "Project and timesheet billing at client rates. Site crews with " +
+          "their papers. Temp-worker schedules, timesheets and invoices.",
+        detail: "Logged hours become draft invoices at each client's rate.",
+      },
+      requests: {
+        name: "Requests, tasks and messages",
+        state: "Built; intranet runs in the demo only",
+        text:
+          "Request templates that say who signs what, tasks and notes, " +
+          "direct messages, company news and an intranet.",
+        detail: "A decision is recorded as sign off, book or decline.",
+      },
+      reports: {
+        name: "Reports",
+        state: "Runs in the demo only",
+        text:
+          "A report library and a report builder, reports sent to named " +
+          "people on a schedule, and what-if views of pay and workforce cost.",
+        detail: "Pay amounts can be hidden everywhere with one switch.",
+      },
+      access: {
+        name: "Access, audit and privacy",
+        state: "Built",
+        text:
+          "Roles per seat, a second-step code before sensitive actions, " +
+          "and an audit trail of who did what.",
+        detail:
+          "Salary and bank fields are sealed in the database, and the " +
+          "audit log is hash-chained so a later edit shows.",
+      },
+      integrations: {
+        name: "Integrations and import",
+        state: "Built; outside providers not yet connected",
+        text:
+          "Two-way Google and Outlook calendar sync, single sign-on, " +
+          "webhooks, API keys and an open API.",
+        detail:
+          "People and opening balances come in from a file, and an import " +
+          "can be rolled back.",
+      },
+      operations: {
+        name: "Assets, fleet and PRO",
+        state: "Runs in the demo only",
+        text:
+          "Company cars with traffic fines and reminders, IT requests and " +
+          "equipment, and PRO cases with government letters.",
+        detail:
+          "A PRO case is followed step by step, with its government " +
+          "letters attached.",
+      },
+      mobile: {
+        name: "Phone app",
+        state: "Partly built; store release later",
+        text:
+          "Today, leave, payslips, papers and expiries, approvals, tasks " +
+          "and messages on the phone.",
+        detail: "Anything the app cannot do yet opens on the web.",
+      },
+      assistant: {
+        name: "Assistant",
+        state: "Partly built; runs on a demo model",
+        text:
+          "Answers questions from the company's own records and rules, " +
+          "and reads receipts.",
+        detail: "Personal data is masked before a question leaves, and each use is audited.",
+      },
+    },
+    plannedTitle: "Planned, not built: ",
+    planned:
+      "shipping, logistics, manufacturing and service modules; direct " +
+      "bank payment; live attendance readers; iOS and Android store apps.",
+  },
+  proof: {
+    title: "It shows its working",
+    body:
+      "Take one payslip. Every line carries its calculation and the rule " +
+      "it rests on, and the same engine works out gratuity, leave and " +
+      "the salary file. Choose a line.",
   },
   slip: {
     title: "Payslip, June 2026",
@@ -205,8 +455,14 @@ export const en = {
       ],
       [
         "Web app",
-        "In development",
-        "The screens staff and managers will use.",
+        "Built as a demo on sample data",
+        "The screens for every module above. Not yet running for a " +
+          "customer.",
+      ],
+      [
+        "Phone app",
+        "Partly built",
+        "Leave, payslips, approvals and tasks. Store release comes later.",
       ],
     ],
   },

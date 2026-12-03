@@ -7,7 +7,9 @@ import Footer from "./Footer.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
 import Honesty from "./Honesty.astro";
+import Modules from "./Modules.astro";
 import SalaryFile from "./SalaryFile.astro";
+import Working from "./Working.astro";
 
 interface Props {
   locale: Locale;
@@ -19,6 +21,8 @@ const t = dict(Astro.props.locale);
   <Header t={t} />
   <main id="main">
     <Hero t={t} />
+    <Modules t={t} />
+    <Working t={t} />
     <SalaryFile t={t} />
     <Honesty t={t} />
     <Build t={t} />

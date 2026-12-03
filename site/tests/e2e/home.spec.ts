@@ -249,6 +249,28 @@ test("Arabic mirrors the layout and keeps file contents left to right", async ({
   expect(["0px", "normal"]).toContain(tracking);
 });
 
+test("every module has a section with an icon, and the index reaches it", async ({
+  page,
+}) => {
+  for (const path of ["/", "/ar/"]) {
+    await open(page, path);
+    const sections = page.locator("section.module");
+    await expect(sections).toHaveCount(23);
+    await expect(page.locator("section.module svg.micon")).toHaveCount(23);
+    const links = await page
+      .locator(".index a")
+      .evaluateAll((els) => els.map((a) => a.getAttribute("href") ?? ""));
+    expect(links).toHaveLength(23);
+    for (const href of links) await expect(page.locator(href)).toHaveCount(1);
+    const empty = await sections.evaluateAll(
+      (els) =>
+        els.filter((el) => (el.querySelector(".module__text")?.textContent ?? "").trim().length < 40)
+          .length,
+    );
+    expect(empty).toBe(0);
+  }
+});
+
 test("the language link switches between the two pages", async ({ page }) => {
   await open(page, "/");
   await page.locator(".site-header .lang").click();

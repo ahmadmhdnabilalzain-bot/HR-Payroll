@@ -1,6 +1,7 @@
 ---
-import type { Dict } from "../i18n";
-import Payslip from "./Payslip.astro";
+import { fill, type Dict } from "../i18n";
+import { GROUPS, MODULES, modulesIn } from "../lib/modules";
+import ModuleIcon from "./ModuleIcon.astro";
 
 interface Props {
   t: Dict;
@@ -12,7 +13,7 @@ const { t } = Astro.props;
   <div class="hero__text">
     <h1>{t.hero.title}</h1>
     <div class="hero__side">
-      <p class="lede">{t.hero.lede}</p>
+      <p class="lede">{fill(t.hero.lede, MODULES.length)}</p>
       <div class="actions">
         <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
         <a class="link" href="#payslip">{t.hero.link}</a>
@@ -20,5 +21,24 @@ const { t } = Astro.props;
       <p class="hero__status">{t.hero.status}</p>
     </div>
   </div>
-  <Payslip t={t} />
+
+  <nav class="index" aria-label={t.modules.indexLabel}>
+    {
+      GROUPS.map((group) => (
+        <div class="index__group">
+          <p class="index__title">{t.modules.groups[group]}</p>
+          <ul>
+            {modulesIn(group).map((m) => (
+              <li>
+                <a href={`#module-${m.id}`}>
+                  <ModuleIcon id={m.id} size={20} />
+                  <span>{t.modules.items[m.id].name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
 </section>

@@ -52,11 +52,11 @@ const rows = [...earningIds, ...totalIds].map((id, i) => {
 const DEFAULT_ID: LineId = "earn.overtime.normal";
 ---
 
-<div class="desk" id="payslip">
+<div class="desk">
   <fieldset class="slip">
     <legend class="sr-only">{t.slip.legend}</legend>
     <div class="slip__head">
-      <h2 class="slip__title">{t.slip.title}</h2>
+      <h3 class="slip__title">{t.slip.title}</h3>
       <p class="slip__sample">{t.slip.sample}</p>
     </div>
     <dl class="slip__meta">
@@ -93,13 +93,13 @@ const DEFAULT_ID: LineId = "earn.overtime.normal";
       rows.map((r) => (
         <article class={`work__panel work__panel--${r.n}`}>
           <header class="work__head">
-            <h3>{r.label}</h3>
+            <h4>{r.label}</h4>
             <p class="work__amount">
               <bdi dir="ltr">AED {r.amount}</bdi>
             </p>
           </header>
           <div class="work__block">
-            <h4>{t.working.working}</h4>
+            <h5>{t.working.working}</h5>
             <p class="work__words">{r.words}</p>
             <p class="work__expr">
               <bdi dir="ltr">
@@ -108,11 +108,11 @@ const DEFAULT_ID: LineId = "earn.overtime.normal";
             </p>
           </div>
           <div class="work__block">
-            <h4>{t.working.engine}</h4>
+            <h5>{t.working.engine}</h5>
             <p class="work__sentence">{r.sentence}</p>
           </div>
           <div class="work__block">
-            <h4>{t.working.rulesTitle}</h4>
+            <h5>{t.working.rulesTitle}</h5>
             {r.rules.length === 0 ? (
               <p class="work__none">{t.working.noRules}</p>
             ) : (

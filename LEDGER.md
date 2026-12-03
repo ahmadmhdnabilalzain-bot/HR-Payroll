@@ -6986,3 +6986,28 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   0.0025, at most two filled buttons per view, reduced motion). Results
   and what was not verified: `site/docs/review/README.md`.
 - Not done on purpose: inner pages, privacy notice, deployment.
+
+### 29a. Website reworked around all modules (3 Dec 2026, owner ruling)
+- Owner, relayed by the lead: the site must show everything the product
+  does, not only payroll. Then a correction: no page per module ("we will
+  end up with hundreds of pages"); every module gets a section with an
+  icon and a description beside it.
+- Done: `site/docs/MODULES.md` lists 23 modules in five groups with the
+  folders behind each and its state. Source: the 30 Nov baseline
+  (`docs/catalogue/mubinflow-baseline.md`, 106 web modules) and the
+  folders it names; every evidence path is checked by a unit test.
+- States printed on the page: 8 built throughout, 7 built in part with
+  the rest demo only, 6 demo only, 2 partly built. Planned items are
+  named as planned. Nothing is called live or in production.
+- The hero now names the whole product and indexes the 23 modules; the
+  payslip is the worked example lower down. One hand-drawn icon per
+  module, one grid and stroke, in `ModuleIcon.astro`.
+- The site has two pages (home in English and in Arabic). A privacy
+  notice is the only other page planned.
+- Contradiction recorded: the brief described "HR and payroll" with the
+  web UI paused; the repository holds finance, sales, inventory,
+  procurement, projects and platform modules and a web app that runs as
+  a demo. The "paused" paragraph in HANDOVER.md is old text.
+- Unrelated to this branch: CI "lint (line length)" is red on the base
+  too, from `docs/ops/new-client-fork.md` line 58. Left alone, noted on
+  the pull request.

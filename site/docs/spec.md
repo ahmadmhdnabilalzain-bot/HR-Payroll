@@ -5,12 +5,12 @@ and Arabic. Inner pages wait for the owner's view of the home page.
 
 ## What the site is for
 
-MubinFlow is HR and payroll for UAE small and medium businesses, made by
-QuotesDone Technologies in Dubai. It is in development: no customers, no
+MubinFlow is HR, payroll, finance and operations software for UAE small
+and medium businesses, made by QuotesDone Technologies in Dubai. It is in development: no customers, no
 pricing and no launch date are stated anywhere, because the repository
 states none. A visitor should leave knowing what the product does that
-others do not (it shows the working behind every figure), what state it is
-in, and how to write to the company.
+others do not (it shows the working behind every figure), what each of
+its modules does, what state it is in, and how to write to the company.
 
 ## Sources of fact
 
@@ -23,6 +23,7 @@ Every product statement on the page comes from the repository:
 | Source statuses and the no-default rule | `HANDOVER.md`, "WPS layout" section, last paragraph |
 | "Layout matches two bank guides. Not confirmed by MOHRE or a bank test." | printed by `renderReport`; `docs/research/2026-11-25-wps-primary-sources.md` |
 | Build state of each part | `HANDOVER.md`, "Program status (plans)" |
+| Modules, their descriptions and states | `docs/MODULES.md` (from `docs/catalogue/mubinflow-baseline.md` and the folders it names) |
 | Company name, licence, sister products | the owner's brief |
 
 `scripts/generate-sample.ts` writes `src/data/sample.json` from the product
@@ -34,28 +35,34 @@ the page says "Sample data" beside them.
 
 ## Pages
 
+The site stays small: no page per module (owner's ruling, 3 December).
+
 | Page | State |
 |---|---|
-| Home, `/` and `/ar/` | built in this round |
-| Payroll (how the engine works, end-of-service settlement) | later |
-| WPS salary file | later |
+| Home, `/` and `/ar/`: every module, the worked example, status, contact | built |
 | Privacy notice (PDPL) | later; needed before launch |
-| Contact | section of the home page for now |
+
+Two pages exist today, one per language.
 
 ## Home page, top to bottom
 
 1. Header: wordmark, three in-page links, language link, one button.
-2. Hero: headline, one paragraph, one button and one text link, the status
-   line. Below it the payslip: choose a line and its working, the engine's
-   own sentence and the rules it used appear beside it.
-3. The salary file: the same payslip as SIF lines. Choose a field to read
-   what it holds. A switch mistypes one digit of the account and shows the
-   validator's real finding.
-4. What it will not guess: the five source statuses and the "not computed"
-   list the engine prints on every payslip.
-5. Where the build stands: a plain table of parts and states.
-6. Contact form: name, e-mail, message.
-7. Footer: company facts, sister products, language.
+2. Hero: headline for the whole product, one paragraph, one button and
+   one text link, the status line. Below it an index of all 23 modules
+   in their five groups, each with its icon, linking down the page.
+3. Modules: one section per module, grouped. Each has its icon, its
+   name and build state, a description, and one concrete detail from the
+   repository. The inventory and evidence are in `docs/MODULES.md`.
+4. Worked example: a payslip. Choose a line and its working, the
+   engine's own sentence and the rules it used appear beside it.
+5. The salary file: the same payslip as SIF lines. Choose a field to
+   read what it holds. A switch mistypes one digit of the account and
+   shows the validator's real finding.
+6. What it will not guess: the five source statuses and the "not
+   computed" list the engine prints on every payslip.
+7. Where the build stands: a plain table of parts and states.
+8. Contact form: name, e-mail, message.
+9. Footer: company facts, sister products, language.
 
 ## Engineering decisions
 

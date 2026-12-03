@@ -1,0 +1,53 @@
+---
+import { fill, type Dict } from "../i18n";
+import { GROUPS, MODULES, modulesIn } from "../lib/modules";
+import ModuleIcon from "./ModuleIcon.astro";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="wrap modules" id="modules">
+  <div class="modules__intro">
+    <h2>{t.modules.title}</h2>
+    <p>{fill(t.modules.body, MODULES.length)}</p>
+  </div>
+
+  {
+    GROUPS.map((group) => (
+      <div class="mgroup" id={`group-${group}`}>
+        <div class="mgroup__head">
+          <h3>{t.modules.groups[group]}</h3>
+          <p>{t.modules.groupNotes[group]}</p>
+        </div>
+        <div class="mgroup__list">
+          {modulesIn(group).map((m) => {
+            const copy = t.modules.items[m.id];
+            return (
+              <section class="module" id={`module-${m.id}`}>
+                <div class="module__icon">
+                  <ModuleIcon id={m.id} />
+                </div>
+                <div class="module__name">
+                  <h4>{copy.name}</h4>
+                  <p class="module__state">{copy.state}</p>
+                </div>
+                <div class="module__text">
+                  <p>{copy.text}</p>
+                  <p class="module__detail">{copy.detail}</p>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    ))
+  }
+
+  <p class="modules__planned">
+    <strong>{t.modules.plannedTitle}</strong>
+    {t.modules.planned}
+  </p>
+</section>
