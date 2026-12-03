@@ -1,5 +1,5 @@
 ---
-import type { Dict } from "../i18n";
+import { isolate, type Dict } from "../i18n";
 import { formatFils } from "../lib/money";
 import { plainLine, sample, traceLine } from "../lib/sample";
 import { workingFor } from "../lib/working";
@@ -39,7 +39,7 @@ const rows = [...earningIds, ...totalIds].map((id, i) => {
     isTotal: totalIds.includes(id),
     words,
     expression: working.expression,
-    sentence: Object.values(plainLine(line.explain[locale])).filter((x) => x !== "").join(": "),
+    sentence: engineSentence(line.explain[locale]),
     rules: line.rules.map((r) => ({
       label: t.rules[r.key as keyof Dict["rules"]],
       status: t.statusNames[r.status as keyof Dict["statusNames"]],
@@ -49,6 +49,17 @@ const rows = [...earningIds, ...totalIds].map((id, i) => {
     })),
   };
 });
+// The engine's Arabic names two allowances by their English code
+// ("البدل housing"). The sample data is left as the engine wrote it; the
+// labels are mapped here, for display only.
+function engineSentence(raw: string): string {
+  const parts = Object.values(plainLine(raw)).filter((x) => x !== "");
+  const text = parts.join(": ");
+  if (locale !== "ar") return text;
+  return isolate(
+    text.replace("البدل housing", "بدل السكن").replace("البدل transport", "بدل المواصلات"),
+  );
+}
 const DEFAULT_ID: LineId = "earn.overtime.normal";
 ---
 

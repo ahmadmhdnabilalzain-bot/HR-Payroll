@@ -7169,3 +7169,26 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   fuller process line (map how you work, fit, go live), not printed;
   and "we will show you the system fitted to it" in the closing, which
   promises a fitted demonstration.
+
+### 29i. Website: Arabic review applied (3 Dec 2026)
+- Standing rule from the owner, relayed by the lead: he does not review
+  Arabic; an independent agent and the lead do. The review read 326
+  Arabic strings and returned 18 items; all are applied. The list is in
+  `site/docs/review/arabic-for-review.md`.
+- Buttons, links and labels in Arabic use the verbal noun and address
+  nobody by gender ("حجز عرض توضيحي"). A unit test checks the labels.
+- Every Latin-script or numeric run in an Arabic string is wrapped in
+  Unicode isolates when the dictionary is loaded (`isolate` in
+  `site/src/i18n/index.ts`), so names, amounts and addresses cannot
+  reorder a sentence. A unit test checks that none is left bare.
+- The engine's Arabic names two allowances by their English code. The
+  sample data is unchanged; the two labels are mapped for display only
+  in `Payslip.astro`.
+- "Book" in "sign off, book or decline" is the product's word for
+  booking leave (glossary of 30 Nov). The website sentence now reads
+  "Each decision is recorded as signed off or declined" in both
+  languages.
+- Contact form: the "not connected" message is gone in both languages.
+  Any failure now shows an ordinary could-not-send message. The form is
+  still not wired to a mail provider; the plan is in the report to the
+  lead and in `site/README.md`.

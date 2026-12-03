@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dictionaries } from "../../src/i18n";
+import { dictionaries, isolate } from "../../src/i18n";
 import { sample } from "../../src/lib/sample";
 
 const { en, ar } = dictionaries;
@@ -56,6 +56,28 @@ describe("dictionaries", () => {
     for (const text of [...own(en), ...own(ar)]) {
       expect(text).not.toMatch(/in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
+    }
+  });
+
+  it("Latin and numeric runs in Arabic are isolated", () => {
+    expect(isolate("نظام MubinFlow بسعر AED 10,000.00.")).toBe(
+      "نظام \u2068MubinFlow\u2069 بسعر \u2068AED 10,000.00\u2069.",
+    );
+    expect(isolate("الوحدات الـ{n} كلها")).toBe("الوحدات الـ{n} كلها");
+    for (const text of strings({ ...ar, lang: "", dir: "", home: "", nav: {} })) {
+      const bare = text.replace(/\u2068[^\u2069]*\u2069/g, "").replace("{n}", "");
+      expect(bare, text).not.toMatch(/[A-Za-z0-9]/);
+    }
+  });
+
+  it("Arabic buttons and labels use no masculine imperative", () => {
+    const labels = [
+      ar.skip, ar.nav.cta, ar.hero.cta, ar.hero.peek, ar.modules.title,
+      ar.slip.legend, ar.file.legend, ar.file.toggle, ar.contact.title,
+      ar.contact.send, ...Object.values(ar.modules.links),
+    ];
+    for (const label of labels) {
+      expect(label, label).not.toMatch(/^(احجز|شاهد|اكتب|اختر|انتقل|سجّل|اطلب|اقرأ|قرّر|استورد|اسأل)/);
     }
   });
 

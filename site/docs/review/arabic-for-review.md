@@ -145,3 +145,51 @@ Heading: Works with / يعمل مع
 | fit.promise | If your process needs something MubinFlow does not have, we build it. | إذا احتاج عملك شيئًا ليس في MubinFlow، نبنيه. |
 | fit.start | It starts with a conversation about how your company works. | يبدأ الأمر بحديث عن طريقة عمل شركتك. |
 | meta.title | MubinFlow: one system for your whole company, built around how you work | MubinFlow: نظام واحد لشركتك كلها، مبني على طريقة عملك |
+
+## Independent Arabic review applied (3 December 2026)
+
+The tables above show the strings as first written. This section is the
+current state after the review; `src/i18n/ar.ts` is the source of truth.
+
+| Item | Now reads |
+|---|---|
+| Action (header, hero, closing title) | حجز عرض توضيحي |
+| Link in the Payroll panel | عرض طريقة حساب كل بند |
+| Skip link | الانتقال إلى المحتوى |
+| Grid legend | اختيار وحدة |
+| Payslip legend | اختيار بند لعرض طريقة حسابه |
+| File legend | اختيار حقل من سطر الموظف |
+| File switch | إدخال رقم خاطئ في الحساب |
+| Participle, four places | مهيَّأ / مهيَّأة / مهيَّأً |
+| links hiring>requests | مهام الالتحاق تظهر في قائمة المهام |
+| links reports>people | سيناريوهات القوى العاملة من سجلات الموظفين |
+| links integrations>leave | تُرسل الإجازات إلى التقويم |
+| links leave>mobile | تسجيل الحضور وطلب الإجازة من الهاتف |
+| links requests>mobile | القرار والقراءة والرد من الهاتف |
+| links integrations>people | استيراد الموظفين من ملف |
+| links integrations>books | استيراد الأرصدة الافتتاحية من ملف |
+| links mobile>leave | طلب الإجازة وعرض اليوم |
+| links mobile>payroll | قراءة كشوف الراتب |
+| links mobile>requests | القرار ومتابعة المهام والمراسلة |
+| links assistant>reports | طرح سؤال على التقارير |
+| reports.text | ...وسيناريوهات لقياس أثر التغييرات... |
+| leave.text | ...وطلباتها وقراراتها... جهاز تسجيل الحضور... |
+| performance.text | استبيانات مجهولة الهوية |
+| IBAN check digits (two places) | رقمي التحقق |
+| file.typoNote | يسجّل فشل التحقق من IBAN تحذيرًا |
+| sales.detail | الإشعار الدائن ينتظر موافقة شخص ثانٍ |
+| integrations.text | تقويم Google وتقويم Outlook |
+| assistant.detail | قبل إرسال السؤال |
+| rules.roundingMode | يُقرَّب المبلغ مرة واحدة، إلى أقرب فلس |
+| file field, days | 30 يومًا (يونيو). |
+| fit.promise | إذا احتاج عملك إلى شيء ليس في MubinFlow، نبنيه. |
+| requests.detail (English changed too) | يُسجَّل كل قرار توقيعًا أو رفضًا. / Each decision is recorded as signed off or declined. |
+| operations.text | ...والمعاملات الحكومية مع خطاباتها. |
+| Form errors | الاسم مطلوب / البريد الإلكتروني مطلوب / عنوان البريد الإلكتروني غير صحيح. مثال: name@company.ae / الرسالة مطلوبة |
+| Form failure | تعذّر إرسال الطلب. يُرجى المحاولة مرة أخرى بعد دقائق. |
+| Engine sentence labels, display only | "البدل housing" shown as بدل السكن; "البدل transport" shown as بدل المواصلات |
+
+Note on one accepted fix: sales.detail now uses "موافقة". The repo's
+glossary of 30 November forbids that word for decisions in the product
+("sign off", never "approved"). It is applied here as the review asked;
+the lead should confirm it for the website.

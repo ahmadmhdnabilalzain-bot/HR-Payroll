@@ -5,7 +5,6 @@ interface Messages {
   sending: string;
   sent: string;
   failed: string;
-  notConnected: string;
 }
 
 const form = document.querySelector<HTMLFormElement>("form[data-contact]");
@@ -67,8 +66,6 @@ if (form !== null) {
         if (response.ok) {
           form.reset();
           say(messages.sent, "ok");
-        } else if (response.status === 503 || response.status === 404) {
-          say(messages.notConnected, "error");
         } else {
           say(messages.failed, "error");
         }

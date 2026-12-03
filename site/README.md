@@ -36,9 +36,23 @@ the page stops matching the engine's result.
 - Root directory `site`, build command `pnpm build`, output `dist`.
 - Set `ASTRO_TELEMETRY_DISABLED=1` in the build environment.
 - `public/_headers` carries `noindex` and the Content-Security-Policy.
-- `functions/api/contact.ts` is the contact endpoint. It answers 503
-  until a mail provider is wired inside `deliver` and `CONTACT_TO` is set
-  in the Pages project. The receiving address must stay out of git.
+- `functions/api/contact.ts` is the contact endpoint ("Book a demo").
+  It is NOT wired to a mail provider. Today a submission fails: with the
+  function deployed it answers 503; on a static deploy without it the
+  host answers 404 or 405. Either way the visitor sees "Could not send
+  your request. Please try again in a few minutes." and nothing is
+  delivered. To connect it:
+  1. Choose a provider and write its call inside `deliver`. Two options
+     that need no server of ours: Cloudflare Email Routing's send
+     binding (the destination must be a verified address on the
+     account), or a transactional mail API such as Resend over HTTPS.
+  2. Set these in the Pages project (Settings, Variables and Secrets,
+     encrypted), never in the repository or in client code:
+     `CONTACT_TO` (the receiving address), `CONTACT_FROM` (a sender on a
+     verified domain) and, for an API provider, its key.
+  3. Deploy with `site` as the root directory so Pages picks up
+     `functions/`. Add rate limiting or Turnstile before launch; the
+     honeypot field is the only spam guard today.
 - At launch: remove the `robots` meta in `src/layouts/Base.astro` and
   the `X-Robots-Tag` line in `public/_headers`.
 

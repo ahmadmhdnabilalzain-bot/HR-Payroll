@@ -256,7 +256,7 @@ export const en = {
         text:
           "Request templates that say who signs what, tasks and notes, " +
           "direct messages, company news and an intranet.",
-        detail: "A decision is recorded as sign off, book or decline.",
+        detail: "Each decision is recorded as signed off or declined.",
       },
       reports: {
         name: "Reports",
@@ -518,9 +518,7 @@ export const en = {
     sent:
       "Request sent. We will reply by e-mail.",
     failed:
-      "The request was not sent. Try again in a few minutes.",
-    notConnected:
-      "This form is not connected yet, so the request was not sent.",
+      "Could not send your request. Please try again in a few minutes.",
   },
   footer: {
     made:
