@@ -7,6 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "node scripts/install-hook.mjs",
+    "hooks:install": "node scripts/install-hook.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "build:functions": "node scripts/build-functions.mjs",

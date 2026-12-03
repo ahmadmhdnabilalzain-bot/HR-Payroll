@@ -212,6 +212,38 @@ not to be indexed and `robots.txt` hides the sitemap. The lead sets it to
 
 See also `docs/SECRETS.md`, `docs/INCIDENT.md` and `docs/LAUNCH.md`.
 
+## Pre-commit hook (site/ only)
+
+`pnpm install` in `site/` installs a git pre-commit hook (`prepare` runs
+`scripts/install-hook.mjs`; `pnpm hooks:install` does it by hand). It
+touches nothing outside `site/` and the repository's own hooks folder, and
+it never overwrites a pre-commit hook it did not write (it tells you
+instead). It is skipped in CI, where the same checks run anyway.
+
+On each commit that stages files under `site/` it runs, in this order:
+
+1. `pnpm typecheck`;
+2. `eslint --max-warnings=0` on the changed files only;
+3. `vitest related` on the changed files (only the tests that import them).
+
+A commit with no `site/` files (docs elsewhere, other packages) is not
+slowed down. A failing step prints its own output and stops the commit.
+There is no switch, flag or environment variable to skip it. Git itself
+lets `git commit --no-verify` past any hook; the same checks run again on
+every pull request in `.github/workflows/site.yml`, so a skipped hook cannot
+reach the main branch unnoticed.
+
+## Uptime monitor and scans
+
+- `workers/monitor/` is a separate Worker that checks the live site every 5
+  minutes and e-mails only when the state changes. See its README; it runs
+  on Cloudflare itself, so it cannot report a Cloudflare-wide outage.
+- `.github/workflows/site-scan.yml` (manual, plus weekly) runs gitleaks over
+  the whole history, an OWASP ZAP baseline of the live site, and
+  `playwright.live.config.ts` (WebKit and Firefox, no submission) against
+  the live address. ZAP findings judged false positives, with the reason,
+  go in `.zap/rules.tsv`.
+
 ## Tooling note
 
 The site pins TypeScript 6.0.3, not the repo's 7.0.2: `astro check` and
