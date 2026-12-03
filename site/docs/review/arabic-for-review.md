@@ -259,7 +259,7 @@ New Arabic, with the English under the same keys in `src/i18n/en.ts`:
 | Key | Arabic | English |
 |---|---|---|
 | fit.items, fifth | أنظمتك الحالية: أجهزة الحضور، بنكك، نظام المحاسبة عندك أو أي نظام له واجهة API: نربط MubinFlow بما تشغّله أصلًا. | Your existing systems: Attendance devices, your bank, your accounting or any system with an API: we connect MubinFlow to what you already run. |
-| fit.items, sixth | استضافتك: على خوادمك، أو لدى مزوّد سحابي له مراكز بيانات في الإمارات. | Your hosting: On your own servers, or with a cloud provider that has data centres in the UAE. |
+| fit.items, fourth (scope), new clause | ...يُتفق عليه معك، ويعمل على خوادمك أو على سحابة في الإمارات. | ...agreed with you, and it runs on your own servers or in a UAE cloud. |
 | leave.detail, last sentence | ويمكن ربط نظام الحضور الموجود لديك. | An attendance system you already run can be connected. |
 | salaryfile.detail, last sentence | تُصرف الرواتب عبر ملف الرواتب لنظام حماية الأجور أو عبر الربط المباشر مع البنك. | Salaries go out by WPS salary file or direct bank integration. |
 | uae, e-invoicing card | يفحص جاهزية فواتيرك للفوترة الإلكترونية ويستوردها، ونهيّئه حسب إعداد شركتك. | Checks your invoices for e-invoicing readiness and imports them. We fit it to your setup. |

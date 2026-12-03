@@ -7266,8 +7266,9 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   It is a data block, not a script the browser runs, so the strict
   Content-Security-Policy is unchanged. The test server now sends the
   site's real policy, and the browser checks run under it.
-- "Made to fit" has six items: "Your existing systems" (any system with
-  an API) and "Your hosting" join the four. The attendance panel says an
+- "Made to fit" has five items: "Your existing systems" (any system
+  with an API) joins the four, set across both columns as the last row;
+  the hosting choice is one clause in the scope item. The attendance panel says an
   existing attendance system can be connected; the salary file panel
   names direct bank integration beside the file; the e-invoicing card
   adds "We fit it to your setup". The hero line already said "fitted to

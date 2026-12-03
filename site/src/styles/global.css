@@ -2202,6 +2202,12 @@ html[lang="ar"] .fit .moment .moment__lead {
   .fit__items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Five items: two rows of two, then the fifth across both columns. */
+  .fit__items > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--rule-ink);
+  }
 }
 
 .fit__items dt {

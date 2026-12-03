@@ -451,17 +451,12 @@ export const en = {
       [
         "Your scope",
         "No fixed package and no feature tiers. What goes in is agreed " +
-          "with you.",
+          "with you, and it runs on your own servers or in a UAE cloud.",
       ],
       [
         "Your existing systems",
         "Attendance devices, your bank, your accounting or any system " +
           "with an API: we connect MubinFlow to what you already run.",
-      ],
-      [
-        "Your hosting",
-        "On your own servers, or with a cloud provider that has data " +
-          "centres in the UAE.",
       ],
     ],
     promise:
