@@ -5,6 +5,7 @@ const STATUS: Record<SenderError, number> = {
   "unsupported-media-type": 415,
   "too-large": 413,
   "invalid-message": 400,
+  "rate-limited": 429,
   "not-configured": 503,
   "send-failed": 502,
 };

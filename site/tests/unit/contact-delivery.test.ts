@@ -188,4 +188,33 @@ describe("POST /api/contact delivery", () => {
       expect(res.headers.get("cache-control")).toBe("no-store");
     }
   });
+
+  it("forwards the visitor IP to the sender in a header", async () => {
+    const seen: Array<string | null> = [];
+    const binding: ServiceBinding = {
+      fetch: vi.fn(async (request: Request) => {
+        seen.push(request.headers.get("x-visitor-ip"));
+        return Response.json({ ok: true });
+      }),
+    };
+    await send(jsonPost(good, { "cf-connecting-ip": "203.0.113.7" }), {
+      CONTACT_SENDER: binding,
+    });
+    expect(seen).toEqual(["203.0.113.7"]);
+  });
+
+  it("sends no IP header when the request has none", async () => {
+    const sender = fakeSender();
+    await send(jsonPost(good), { CONTACT_SENDER: sender.binding });
+    expect(sender.binding.fetch).toHaveBeenCalledTimes(1);
+    const request = vi.mocked(sender.binding.fetch).mock.calls[0]?.[0];
+    expect(request?.headers.get("x-visitor-ip")).toBeNull();
+  });
+
+  it("answers 429 rate-limited when the sender says the visitor is limited", async () => {
+    const sender = fakeSender({ ok: false, error: "rate-limited" }, 429);
+    const res = await send(jsonPost(good), { CONTACT_SENDER: sender.binding });
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ ok: false, error: "rate-limited" });
+  });
 });

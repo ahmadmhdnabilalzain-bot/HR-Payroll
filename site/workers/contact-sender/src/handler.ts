@@ -1,6 +1,7 @@
 import { composeEmail } from "./compose";
 import { recipientFrom } from "./config";
 import { parsePayload } from "./payload";
+import { admit } from "./ratelimit";
 import { json, failure } from "./response";
 import { readJson } from "./read";
 import { deliver } from "./send";
@@ -16,6 +17,7 @@ export async function handleRequest(
   now: () => Date = () => new Date(),
 ): Promise<Response> {
   if (request.method !== "POST") return failure("method-not-allowed");
+  if (!(await admit(request, env))) return failure("rate-limited");
   const error = await attempt(request, env, now);
   return error === null ? json(200, { ok: true }) : failure(error);
 }
