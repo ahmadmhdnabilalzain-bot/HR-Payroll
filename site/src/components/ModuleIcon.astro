@@ -1,0 +1,103 @@
+---
+/**
+ * The site's own icon family: one per module, drawn on a 48 px grid as
+ * bold filled shapes in the brand's two tones (ink and the accent) with
+ * paper cut-outs and one grey step. Decorative; the module name beside
+ * it carries the meaning. Colours come from CSS classes so no inline
+ * style is needed.
+ */
+import type { ModuleId } from "../lib/modules";
+
+interface Props {
+  id: ModuleId;
+  size?: number;
+}
+const { id, size = 48 } = Astro.props;
+
+const I = (d: string) => `<path class="mi-ink" d="${d}"/>`;
+const A = (d: string) => `<path class="mi-accent" d="${d}"/>`;
+const P = (d: string) => `<path class="mi-paper" d="${d}"/>`;
+const G = (d: string) => `<path class="mi-grey" d="${d}"/>`;
+const S = (cls: string, d: string, w = 4) =>
+  `<path class="mi-stroke ${cls}" stroke-width="${w}" d="${d}"/>`;
+const circle = (x: number, y: number, r: number) =>
+  `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const rect = (x: number, y: number, w: number, h: number, r = 0) =>
+  r === 0
+    ? `M${x} ${y}h${w}v${h}h${-w}Z`
+    : `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+const person = (x: number) =>
+  I(circle(x, 15, 7)) + I(`M${x - 13} 42v-4a13 13 0 0 1 26 0v4Z`);
+
+const art: Record<ModuleId, string> = {
+  people:
+    person(17) + A(rect(34, 12, 10, 5, 2.5)) + G(rect(34, 21, 10, 5, 2.5)) + G(rect(34, 30, 7, 5, 2.5)),
+  documents:
+    I("M14 5h14l10 10v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z") +
+    A("M28 5l10 10H31a3 3 0 0 1-3-3Z") +
+    P(rect(16, 23, 16, 3.5, 1.75)) +
+    P(rect(16, 30.5, 10, 3.5, 1.75)),
+  leave:
+    I(rect(6, 9, 36, 34, 6)) +
+    A("M12 9h24a6 6 0 0 1 6 6v5H6v-5a6 6 0 0 1 6-6Z") +
+    I(rect(13, 4, 4.5, 10, 2.25)) +
+    I(rect(30.5, 4, 4.5, 10, 2.25)) +
+    S("mi-s-paper", "M16.5 31l5 5 10-10.5"),
+  hiring:
+    person(18) + A(circle(36, 33, 10)) + I(rect(34.25, 27, 3.5, 12, 1.75)) + I(rect(30, 31.25, 12, 3.5, 1.75)),
+  exits:
+    I(rect(6, 5, 24, 38, 4)) + P(circle(23, 24, 2.2)) + A("M26 20.5h8V14l11 10-11 10v-6.5h-8Z"),
+  performance:
+    I(rect(5, 30, 9, 13, 2.5)) +
+    I(rect(19.5, 23, 9, 20, 2.5)) +
+    I(rect(34, 16, 9, 27, 2.5)) +
+    S("mi-s-accent", "M6 20l11-9 8 5 14-11", 4.5),
+  payroll:
+    I(rect(3, 11, 42, 26, 6)) + A(circle(24, 24, 7.5)) + P(circle(10.5, 24, 2.2)) + P(circle(37.5, 24, 2.2)),
+  salaryfile:
+    I("M24 3l21 12v3H3v-3Z") +
+    I(rect(8, 21, 7, 15, 1.5)) +
+    A(rect(20.5, 21, 7, 15, 1.5)) +
+    I(rect(33, 21, 7, 15, 1.5)) +
+    I(rect(3, 38.5, 42, 6, 2)),
+  expenses:
+    I("M9 4h30v40l-7.5-5-7.5 5-7.5-5L9 44Z") +
+    P(rect(15.5, 12, 17, 3.5, 1.75)) +
+    P(rect(15.5, 19.5, 17, 3.5, 1.75)) +
+    A(rect(15.5, 27, 10, 5, 2.5)),
+  books:
+    I("M3 8h14a5 5 0 0 1 5 5v29a5 5 0 0 0-5-4H3Z") + A("M45 8H31a5 5 0 0 0-5 5v29a5 5 0 0 1 5-4h14Z"),
+  payables: I("M5 11.5h21V5l14 11.5L26 28v-6.5H5Z") + A("M43 27.5H22V21L8 32.5 22 44v-6.5h21Z"),
+  tax:
+    I(rect(5, 5, 38, 38, 9)) + S("mi-s-paper", "M15.5 32.5l17-17") + A(circle(16.5, 16.5, 4.5)) + A(circle(31.5, 31.5, 4.5)),
+  sales: I("M4 7h40L29.5 25v13.5L18.5 44V25Z") + A("M4 7h40l-5.6 7H9.6Z"),
+  inventory: A("M24 4l19 10-19 10L5 14Z") + I("M5 18l17 9v18L5 36Z") + G("M43 18l-17 9v18l17-9Z"),
+  procurement:
+    I("M12.5 13H44l-4.5 17.5H16.5Z") +
+    S("mi-s-ink", "M4 7h6.5l6 23.5") +
+    A(circle(20, 38.5, 4.5)) +
+    A(circle(35.5, 38.5, 4.5)),
+  projects: I(rect(5, 7, 24, 9, 4.5)) + A(rect(15, 19.5, 28, 9, 4.5)) + I(rect(9, 32, 20, 9, 4.5)),
+  requests:
+    I("M9 6h30a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H24l-11 9v-9H9a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z") +
+    S("mi-s-accent", "M15 20.5l6 6 12-12", 4.5),
+  reports: I(rect(5, 25, 10, 18, 2.5)) + A(rect(19, 7, 10, 36, 2.5)) + I(rect(33, 16, 10, 27, 2.5)),
+  access:
+    I("M24 3l18 6.5V22c0 11-7.5 18.5-18 23C13.500 40.500 6 33 6 22V9.500Z") +
+    A(circle(24, 19.5, 5.5)) +
+    A(rect(21.75, 21, 4.5, 12, 2.25)),
+  integrations:
+    S("mi-s-ink", "M13 24l22-12M13 24l22 12") + I(circle(13, 24, 9)) + A(circle(36, 11.5, 7)) + I(circle(36, 36.5, 7)),
+  operations:
+    I("M10.500 9h27l6.500 13v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V22Z") +
+    P("M13.500 13.500h21l3.500 8H10Z") +
+    A(circle(13.5, 35.5, 5.5)) +
+    A(circle(34.5, 35.5, 5.5)),
+  mobile: I(rect(12, 3, 24, 42, 6)) + A(rect(16.5, 9, 15, 24, 2.5)) + P(circle(24, 39, 2.2)),
+  assistant: S("mi-s-ink", "M31 31l11.500 11.500", 7) + I(circle(20, 20, 15)) + A(circle(20, 20, 7.5)),
+};
+---
+
+<svg class="micon" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <Fragment set:html={art[id]} />
+</svg>

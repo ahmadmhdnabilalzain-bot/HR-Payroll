@@ -1,0 +1,22 @@
+{
+  "threshold": 2,
+  "minLines": 5,
+  "minTokens": 50,
+  "reporters": [
+    "console"
+  ],
+  "gitignore": true,
+  "path": [
+    "src",
+    "functions",
+    "workers",
+    "scripts",
+    "tests"
+  ],
+  "ignore": [
+    "**/data/**",
+    "**/i18n/en.ts",
+    "**/i18n/ar.ts",
+    "**/node_modules/**"
+  ]
+}

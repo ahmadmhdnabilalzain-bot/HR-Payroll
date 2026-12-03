@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
+import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+import { bare, type Dict } from "../i18n";
+import { LAUNCHED, ORIGIN, PATHS, type PageId } from "../lib/site";
+
+interface Props {
+  t: Dict;
+  page?: PageId;
+  title?: string;
+  description?: string;
+  /** A page that is never indexed and has no address of its own to
+   * declare: the not-found page and the form's result pages. */
+  unlisted?: boolean;
+}
+const { t, page = "home", unlisted = false } = Astro.props;
+// Meta text carries no bidi isolates: they help in the page body, but a
+// search or social card may show them as stray marks.
+const title = bare(Astro.props.title ?? t.meta.title);
+const description = bare(Astro.props.description ?? t.meta.description);
+const lang = t.lang === "ar" ? "ar" : "en";
+const canonical = ORIGIN + PATHS[page][lang];
+const image = `${ORIGIN}/og.png`;
+---
+
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Until launch.json says launched, every page asks not to be indexed. */}
+    {(!LAUNCHED || unlisted) && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !unlisted && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="en" href={ORIGIN + PATHS[page].en} />
+          <link rel="alternate" hreflang="ar" href={ORIGIN + PATHS[page].ar} />
+          <link rel="alternate" hreflang="x-default" href={ORIGIN + PATHS[page].en} />
+        </>
+      )
+    }
+    <meta name="theme-color" content="#f4f6f8" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/app-icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    {
+      t.lang === "ar" && (
+        <>
+          <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={arabicBold} as="font" type="font/woff2" crossorigin />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MubinFlow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!unlisted && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MubinFlow" />
+    <meta property="og:locale" content={t.lang === "ar" ? "ar_AE" : "en_GB"} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>

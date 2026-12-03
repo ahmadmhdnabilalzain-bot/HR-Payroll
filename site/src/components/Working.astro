@@ -1,0 +1,20 @@
+---
+import type { Dict } from "../i18n";
+import Payslip from "./Payslip.astro";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="proof" id="payslip">
+  <div class="wrap">
+  <div class="proof__intro moment">
+    <p class="moment__label">{t.proof.label}</p>
+    <h2>{t.proof.title}</h2>
+    <p class="moment__lead">{t.proof.body}</p>
+  </div>
+  <Payslip t={t} />
+  </div>
+</section>

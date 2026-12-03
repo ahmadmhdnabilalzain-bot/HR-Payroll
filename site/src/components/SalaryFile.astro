@@ -1,0 +1,121 @@
+---
+import type { Dict } from "../i18n";
+import { sample } from "../lib/sample";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const { clean, typo } = sample.sif;
+const [edr = "", evp = "", scr = ""] = clean.lines;
+const values = edr.split(",");
+const typoAccount = typo.lines[0]?.split(",")[3] ?? "";
+if (values.length !== t.file.fields.length) {
+  throw new Error("EDR field count does not match the field notes");
+}
+const ACCOUNT = 3;
+const DEFAULT_FIELD = 7;
+const fields = values.map((value, i) => {
+  const [name = "", note = ""] = t.file.fields[i] ?? [];
+  return { n: i + 1, value, name, note, isAccount: i === ACCOUNT };
+});
+---
+
+<section class="band" id="salary-file">
+  <div class="wrap file">
+    <div class="file__text moment">
+      <p class="moment__label">{t.file.label}</p>
+      <h2>{t.file.title}</h2>
+      <p class="moment__lead">{t.file.body1}</p>
+    </div>
+
+    <div class="file__demo">
+      <div class="file__bar">
+        <p class="file__name">
+          <span class="sr-only">{t.file.fileLabel}: </span>
+          <bdi dir="ltr">{clean.fileName}</bdi>
+        </p>
+        <label class="switch">
+          <input type="checkbox" id="sif-typo" />
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span>{t.file.toggle}</span>
+        </label>
+      </div>
+
+      <fieldset class="sif" dir="ltr">
+        <legend class="sr-only" dir={t.dir}>{t.file.legend}</legend>
+        <p class="sif__line sif__line--edr">
+          {
+            fields.map((f) => (
+              <span class="sif__cell">
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sif-field"
+                  id={`field-${f.n}`}
+                  checked={f.n - 1 === DEFAULT_FIELD}
+                  aria-label={`${t.file.field} ${f.n}: ${f.name}`}
+                />
+                <label for={`field-${f.n}`} class:list={{ "sif__account": f.isAccount }}>
+                  {f.isAccount ? (
+                    <>
+                      <span class="when-clean">{f.value}</span>
+                      <span class="when-typo">
+                        {typoAccount.slice(0, -1)}
+                        <span class="sif__wrong">{typoAccount.slice(-1)}</span>
+                      </span>
+                    </>
+                  ) : (
+                    f.value
+                  )}
+                </label>
+                {f.n < fields.length && <span class="sif__comma">,</span>}
+              </span>
+            ))
+          }
+        </p>
+        <p class="sif__line sif__line--rest">{evp}</p>
+        <p class="sif__line sif__line--rest">{scr}</p>
+      </fieldset>
+
+      <div class="file__below">
+        <div class="field-notes">
+          {
+            fields.map((f) => (
+              <div class={`field-note field-note--${f.n}`}>
+                <p class="field-note__n">
+                  {t.file.field} {f.n}
+                </p>
+                <h3>{f.name}</h3>
+                <p>{f.note}</p>
+              </div>
+            ))
+          }
+          <ul class="file__lines">
+            <li>{t.file.evp}</li>
+            <li>{t.file.scr}</li>
+          </ul>
+        </div>
+
+        <div class="report">
+          <h3>{t.file.reportTitle}</h3>
+          <div class="report__text when-clean" dir="ltr" lang="en">
+            {clean.report.filter((l) => l !== "").map((l) => <p>{l.trim()}</p>)}
+          </div>
+          <div class="report__text when-typo" dir="ltr" lang="en">
+            {
+              typo.report
+                .filter((l) => l !== "")
+                .map((l) => (
+                  <p class:list={{ "report__finding": l.includes("IBAN_CHECKSUM") }}>{l.trim()}</p>
+                ))
+            }
+          </div>
+          {t.file.reportNote !== "" && <p class="report__note">{t.file.reportNote}</p>}
+          <p class="report__note when-typo">{t.file.typoNote}</p>
+        </div>
+      </div>
+      <p class="file__sample">{t.file.sample}</p>
+    </div>
+  </div>
+</section>

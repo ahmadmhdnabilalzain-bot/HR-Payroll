@@ -1,0 +1,232 @@
+# MubinFlow public website
+
+Static site for `mubinflow.ae` (Astro, hand-written CSS). It lives apart
+from the product: its own pnpm workspace and lockfile, nothing imported
+from `packages/` at build time.
+
+Read `docs/spec.md` and `docs/design-direction.md` first.
+
+## Run
+
+```bash
+cd site
+pnpm install
+pnpm dev          # local preview with reload
+pnpm check        # typecheck, lint, unit tests, build, browser checks
+pnpm review       # after a build: captures into docs/review/
+```
+
+The browser checks use Playwright 1.63 with the Chromium already on the
+machine (`/opt/pw-browsers/chromium` in cloud sessions).
+
+## The sample data
+
+`src/data/sample.json` is generated from the product code. Regenerate it
+from the repository root after `pnpm install` there:
+
+```bash
+npx tsx site/scripts/generate-sample.ts
+```
+
+Never edit the JSON by hand. The unit tests fail if the working shown on
+the page stops matching the engine's result.
+
+## Deploy (Cloudflare Pages, done by the lead)
+
+- Root directory `site`, build command `pnpm build`, output `dist`.
+- Set `ASTRO_TELEMETRY_DISABLED=1` in the build environment.
+- `dist/_headers` is written at build time by `astro.config.mjs` and
+  carries `noindex` (until launch) and the Content-Security-Policy.
+- The contact endpoint ("Book a demo") is `functions/api/contact.ts`. It
+  hands each message to the `mubinflow-contact` Worker. Until the steps in
+  "Contact form delivery" below are done, the visitor sees "Could not send
+  your request" and nothing is delivered.
+- Spam guards: the honeypot field and a per-IP rate limit in the sender.
+- At launch: set `"launched": true` in `launch.json` and rebuild. That
+  one switch removes the `noindex` meta from every page, drops the
+  `X-Robots-Tag` line from the generated `dist/_headers`, and adds the
+  sitemap line to `robots.txt`. Nothing else needs editing.
+- `public/og.png` is the share image; `node scripts/make-og.mjs`
+  rebuilds it from the brand wordmark.
+
+## Contact form delivery
+
+The form posts to `functions/api/contact.ts`, a Cloudflare Pages Function.
+Pages Functions cannot declare a `send_email` binding, so a separate Worker,
+`workers/contact-sender`, owns that binding. The Function reaches it through
+the `CONTACT_SENDER` service binding. The sender sends one e-mail:
+
+- from `demo@mubinflow.com` ("MubinFlow website") to the secret `CONTACT_TO`;
+- `replyTo` the visitor's address; subject "Demo request: <name>", "Privacy request:
+  <name>" or "Website message: <name>" by the subject chosen (book a demo,
+  privacy request, something else), with line
+  breaks and control characters removed and the length capped;
+- plain text and HTML bodies, every visitor value HTML-escaped; the page
+  language and a UTC timestamp.
+
+Answers from the Function to the page's script (JSON): 200 `{ok:true}`;
+422 invalid fields, a missing consent or an unknown subject; 400
+`bad-request`; 403 `cross-site`; 413 `too-large`; 415
+`unsupported-media-type`; 405 for any method but POST; 429 `rate-limited`
+(more than 5 requests in 60 seconds from one IP); 503 `not-configured` (no
+`CONTACT_SENDER` binding, or no valid `CONTACT_TO` on the sender); 502
+`send-failed`; 504 `send-timeout` (the wait ran out, so the mail may or may
+not have gone; the page says so and asks the visitor to send once more only
+if no reply comes within two working days). The sender validates again.
+
+With scripts off the browser posts the form itself (form-encoded). The same
+checks run, and the answer is a 303 redirect to a result page in the form's
+language: `/sent/`, `/check-form/`, `/not-sent/` or `/maybe-sent/` (under
+`/ar/` for Arabic). A visitor never sees raw JSON.
+
+The rule for the form path: every outcome is a 303 to one of those fixed
+pages (too large, rate-limited, not configured and a broken upload all go
+to `/not-sent/`; a timeout goes to `/maybe-sent/`), with one exception. A
+form post that cannot show it came from this site gets 403 and one line of
+plain text, because a redirect would land a visitor of another site on our
+pages. To pass, a form post needs an `Origin` this site allows, or
+`Sec-Fetch-Site: same-origin`; with neither header it is refused. The
+script's JSON path keeps its own check (a JSON post cannot be sent
+cross-site without a preflight). The Referer only chooses the language of
+the result page, never the address.
+
+Body cap: about 40 kB (`src/lib/body.ts`), sized so the longest valid
+message always fits. The body is read in pieces and reading stops at the
+cap; a missing Content-Length does not get round it.
+
+Timeouts and retries: a healthy send was measured at 7 to 8
+seconds on Cloudflare. The sender waits 2 seconds for the rate limiter
+(then goes ahead without it) and 20 seconds for the mail service; the
+Function waits 25 seconds for the sender, answer body included, and must
+stay strictly longer than everything the sender does. The page script sets
+no time limit of its own and shows "Sending" for the whole wait; either timeout answers
+`send-timeout` (504), never `send-failed`. Both waits are a timer raced
+against the call (`src/lib/within.ts`), not an abort signal alone:
+Cloudflare's service-binding page says a cancellation passes through a
+binding, but does not say the binding's `fetch` rejects when the signal on
+the Request fires, so the code does not depend on it. Nothing retries a send, ever: a send that timed out may
+still have gone through, and a retry would deliver the mail twice.
+
+Duplicate submissions: the protections are the send button, disabled while
+a request is in flight, and the per-visitor limit. A request key that the
+server remembers would need storage, and none is added for this.
+
+Logs: every line is JSON with `level`, `event` and `requestId`. The id is
+the host's `cf-ray`, read in the Function and passed to the sender in
+`x-request-id`, so one request reads alike in both places. No name,
+address, message text, recipient or IP is ever logged.
+
+The page language comes from the Referer path (`/ar` is Arabic, anything
+else English); with no Referer it is `unknown`.
+
+Send only to the company inbox. On the live Worker the mail binding is
+restricted to one verified recipient and the host's invocation logs are
+off. Both are set at upload by the lead, because the recipient address must
+never be in this repository. In the code `to` is set from `CONTACT_TO` only,
+and the unit tests check that the visitor's address appears only as
+`replyTo`.
+
+### Build
+
+```bash
+pnpm build:functions   # artefacts/functions/: Functions artefacts (see below)
+pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no upload)
+```
+
+`build:functions` runs `wrangler pages functions build` (Wrangler 4.165.0,
+pinned) with `--minify`, `--outfile` for the bundle and `--output-config-path` for the
+routing file, then writes `_routes.json` itself with `/api/*`. Wrangler
+resolves `--outdir` relative to the config file, which is why the sender
+writes into its own folder. Verified in the installed Wrangler source and
+by running both builds; nothing is deployed.
+
+### Set-up for the lead (not done by the code)
+
+1. Sender Worker `mubinflow-contact`: upload `workers/contact-sender/dist/
+   index.js` as module `index.js` with `compatibility_date` 2026-10-15 and
+   bindings `{"type":"send_email","name":"EMAIL"}` and
+   `{"type":"secret_text","name":"CONTACT_TO","text":"<owner inbox>"}`.
+   Keep the workers.dev subdomain off. Not verified: the exact API call for
+   the subdomain setting.
+2. Pages project: add the service binding in Settings, Bindings, Add,
+   Service binding, variable name `CONTACT_SENDER`, service
+   `mubinflow-contact`. Redeploy afterwards; the Pages docs say the binding
+   takes effect only after a redeploy. Not verified: the exact
+   `deployment_configs` JSON for a Direct Upload project.
+3. Pages deployment, "create deployment" multipart form (field names
+   verified in Wrangler 4.165.0's deploy code):
+
+   | Field | File |
+   | --- | --- |
+   | `manifest` | JSON map of static paths to hashes (the static upload) |
+   | `_worker.bundle` | `artefacts/functions/_worker.bundle` (multipart Worker body) |
+   | `_routes.json` | `artefacts/functions/_routes.json` |
+   | `functions-filepath-routing-config.json` | `artefacts/functions/functions-filepath-routing-config.json` |
+   | `_headers`, `_redirects` | the site build output, as before |
+
+### Rate limit
+
+The sender enforces 5 demo requests per 60 seconds per visitor IP, with the
+Workers Rate Limiting binding `RATE_LIMIT`. The Function passes the IP from
+`CF-Connecting-IP` in the `x-visitor-ip` header; with no IP, all such
+requests share one key. The IP is never logged and never put in the e-mail.
+Counts are approximate and per Cloudflare location. Only 10 or 60 second
+windows exist, so the limit is 5 per 60 seconds.
+
+The limit fails open, on purpose: if the binding is absent, or the limiter
+itself errors, delivery still works and the request logs a warning
+(`contact.rate-limit-unbound` or `contact.rate-limit-error`, no IP). Binding block for the API upload
+(`namespace_id` must be unused on the account; `wrangler.jsonc` has 1001):
+
+```json
+{"type":"ratelimit","name":"RATE_LIMIT","namespace_id":"1001",
+ "simple":{"limit":5,"period":60}}
+```
+
+Not verified: whether this account's plan accepts the binding. The deploy
+decides it; if refused, remove the block and the limit is off.
+
+## Deploy and roll back
+
+Deploying is the lead's job, on the owner's word; nothing in this
+repository deploys by itself.
+
+1. Deploy the Pages project first (static output in `dist/`, Functions
+   artefacts in `artefacts/functions/`).
+2. Then upload the sender Worker (`pnpm build:sender`, then the upload with
+   its bindings). This order matters: a new Pages build works with the old
+   sender, but a new sender can refuse messages from an old Pages build.
+3. Check the form once on the live address.
+
+Roll back:
+
+- Pages: redeploy the previous deployment, from the dashboard (Deployments,
+  the earlier one, "Rollback") or with the API.
+- Sender Worker: re-upload the previous version (Workers, the Worker,
+  Deployments, the earlier version).
+- Roll the sender back before Pages when both go back.
+
+The launch switch is `launch.json`. While it says `false` every page asks
+not to be indexed and `robots.txt` hides the sitemap. The lead sets it to
+`true`, on the owner's word, as the first step of `docs/LAUNCH.md`.
+
+See also `docs/SECRETS.md`, `docs/INCIDENT.md` and `docs/LAUNCH.md`.
+
+## Tooling note
+
+The site pins TypeScript 6.0.3, not the repo's 7.0.2: `astro check` and
+`typescript-eslint` do not support TypeScript 7 yet.
+
+## Real product screens
+
+`public/product/` holds real screens of the product, captured from the
+repository's own web demo with its fictional sample data. To refresh
+them, from the repository root:
+
+    pnpm --filter @payroll/web build
+    (cd apps/web && npx vite preview --port 4173 --strictPort)
+    (cd site && node scripts/capture-product.mjs)
+
+The script writes AVIF (1280 and 2000 wide) and WebP (1280) per screen
+and language, and `src/data/screens.json`. Which modules get a screen,
+and why the others do not, is in `docs/MODULES.md`.

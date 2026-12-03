@@ -1,0 +1,22 @@
+---
+import type { Dict } from "../i18n";
+import Screen from "./Screen.astro";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="hero wrap">
+  <div class="hero__text">
+    <h1>{t.hero.title}</h1>
+    <p class="lede">{t.hero.lede}</p>
+    <div class="actions">
+      <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
+    </div>
+  </div>
+  {/* Wide screens only: on a phone the screen would be unreadable and
+      would push the modules down; the module panels carry the screens. */}
+  <Screen t={t} id="home" lead sizes="(min-width: 1240px) 660px, 55vw" />
+</section>

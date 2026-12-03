@@ -1,0 +1,30 @@
+---
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="fit" id="fit">
+  <div class="wrap fit__grid">
+    <div class="moment">
+      <p class="moment__label">{t.fit.label}</p>
+      <h2>{t.fit.title}</h2>
+      <p class="moment__lead">{t.fit.body}</p>
+    </div>
+    <dl class="fit__items">
+      {
+        t.fit.items.map(([title, text]) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="fit__promise">{t.fit.promise}</p>
+    <p class="fit__start">{t.fit.start}</p>
+  </div>
+</section>

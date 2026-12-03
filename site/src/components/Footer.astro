@@ -1,0 +1,78 @@
+---
+import wordmark from "../assets/mubinflow-wordmark-paper.svg?url";
+import type { Dict } from "../i18n";
+import { PATHS, type PageId } from "../lib/site";
+
+interface Props {
+  t: Dict;
+  page?: PageId;
+}
+const { t, page = "home" } = Astro.props;
+const lang = t.lang === "ar" ? "ar" : "en";
+const other = lang === "ar" ? "en" : "ar";
+const base = page === "home" ? "" : t.home;
+import { SOCIAL as social } from "../data/social";
+import { isolate } from "../i18n";
+
+// "{n}" is filled after the dictionary was isolated, so the Latin name is
+// isolated here for the Arabic page.
+const followLabel = (name: string) => {
+  const text = t.footer.follow.replace("{n}", name);
+  return t.lang === "ar" ? isolate(text.replace(/[\u2066-\u2069]/g, "")) : text;
+};
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <img src={wordmark} alt="MubinFlow" width="145" height="20" />
+        <p>{t.footer.tagline}</p>
+      </div>
+      <nav aria-labelledby="f-product">
+        <h2 id="f-product">{t.footer.product}</h2>
+        <ul>
+          <li><a href={`${base}#modules`}>{t.nav.modules}</a></li>
+          <li><a href={`${base}#fit`}>{t.nav.fit}</a></li>
+          <li><a href={`${base}#uae`}>{t.nav.uae}</a></li>
+          <li><a href={`${base}#contact`}>{t.nav.cta}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">{t.footer.company}</h2>
+        <ul>
+          <li><a href="https://quotesdone-technologies.com" rel="noopener">{t.footer.about}</a></li>
+          <li><a href={`${base}#contact`}>{t.footer.contact}</a></li>
+          {/* The company's own accounts: plain text links, nothing loaded
+              from those sites. One line per account in data/social.ts. */}
+          {
+            social.map((account) => (
+              <li>
+                <a
+                  href={account.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={followLabel(account.name)}
+                >
+                  <bdi lang="en">{account.name}</bdi>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-legal">
+        <h2 id="f-legal">{t.footer.legal}</h2>
+        <ul>
+          <li><a href={PATHS.privacy[lang]}>{t.footer.privacy}</a></li>
+          <li><a href={PATHS.terms[lang]}>{t.footer.terms}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <p>{t.footer.made} {t.footer.licence}.</p>
+      <p>{t.footer.copyright}</p>
+      <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+    </div>
+  </div>
+</footer>

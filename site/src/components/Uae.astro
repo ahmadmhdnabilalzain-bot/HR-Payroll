@@ -1,0 +1,25 @@
+---
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="uae-band" id="uae">
+  <div class="wrap uae">
+  <h2>{t.uae.title}</h2>
+  <ul class="cards">
+    {
+      t.uae.facts.map(([title, text, source]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p class="cards__source">{source}</p>
+        </li>
+      ))
+    }
+  </ul>
+  </div>
+</section>

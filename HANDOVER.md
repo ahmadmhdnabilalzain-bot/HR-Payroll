@@ -675,3 +675,29 @@ Node 22, pnpm 10, TypeScript 7.0.2, Vitest 5.1.2, fast-check 4.11.0,
 zod 4.6.7, tsx 4.23.15, `@types/node` 22.x. Versions are pinned exactly.
 Plan 3 adds Hono 4.13.17, @hono/node-server 2.1.6, pg 8.23.1,
 @types/pg 8.23.1 and @electric-sql/pglite 0.5.16 (tests).
+
+---
+
+## Public website (added 3 Dec 2026)
+
+`site/` holds the public website for mubinflow.com: Astro static, English
+at `/` and Arabic at `/ar/`. Only the home page is built; it waits for the
+owner's view before any inner page. Branch `claude/mubinflow-website`,
+draft pull request, not merged, not deployed.
+
+- Start with `site/README.md`, `site/docs/spec.md` and
+  `site/docs/design-direction.md`.
+- Review captures and check results: `site/docs/review/`.
+- `cd site && pnpm install && pnpm check` runs everything. The site has
+  its own lockfile and does not touch the root workspace.
+- The sample payslip and salary file on the page come from the engine:
+  `npx tsx site/scripts/generate-sample.ts` (run from the root).
+- Open: the owner's ruling on the accent colour and the Arabic typeface,
+  a native review of the Arabic copy, the mail sender for the contact
+  form, real Safari, Edge and device checks, a privacy notice before
+  launch. Decisions are in LEDGER.md section 29.
+
+Website, 3 December 2026 (later): real product screens are in
+`site/public/product/`, captured from `apps/web` by
+`site/scripts/capture-product.mjs`; see `site/README.md` and LEDGER 29k.
+

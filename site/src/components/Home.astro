@@ -1,0 +1,34 @@
+---
+import { dict, type Locale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import Contact from "./Contact.astro";
+import Faq from "./Faq.astro";
+import Fit from "./Fit.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import SalaryFile from "./SalaryFile.astro";
+import Suite from "./Suite.astro";
+import Uae from "./Uae.astro";
+import Working from "./Working.astro";
+
+interface Props {
+  locale: Locale;
+}
+const t = dict(Astro.props.locale);
+---
+
+<Base t={t}>
+  <Header t={t} />
+  <main id="main">
+    <Hero t={t} />
+    <Suite t={t} />
+    <Fit t={t} />
+    <Working t={t} />
+    <SalaryFile t={t} />
+    <Uae t={t} />
+    <Faq t={t} />
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

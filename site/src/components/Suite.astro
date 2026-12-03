@@ -1,0 +1,145 @@
+---
+/**
+ * The module grid is the module section. Each tile is a radio label;
+ * nothing is open at first, and the chosen module's panel opens under its row (the grid packs densely
+ * so the full-width panel lands after the row that holds its tile).
+ * It works without script; src/scripts/suite.ts adds deep links.
+ */
+import { fill, type Dict } from "../i18n";
+import { GROUPS, MODULES, type ModuleId } from "../lib/modules";
+import { sample, settlementRows, traceLine } from "../lib/sample";
+import { hasScreen } from "../lib/screens";
+import HeroSlip from "./HeroSlip.astro";
+import ModuleIcon from "./ModuleIcon.astro";
+import Screen from "./Screen.astro";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const lang = t.lang === "ar" ? "ar" : "en";
+const settlement = settlementRows(lang);
+
+// Working-time rules the engine really carries, with their source.
+const timeRules = traceLine("earn.overtime.night").rules.filter((r) =>
+  ["maxNormalHoursPerDay", "overtimeMaxMinutesPerDay", "nightWindow"].includes(r.key),
+);
+const WITH_OUTPUT: ModuleId[] = ["payroll", "salaryfile", "exits", "leave"];
+type LinkKey = keyof Dict["modules"]["links"];
+---
+
+<section class="suite wrap" id="modules" aria-label={fill(t.modules.indexLabel, MODULES.length)}>
+  <fieldset class="chips">
+    <legend class="sr-only">{t.modules.indexLabel.replace("{n} ", "")}</legend>
+    <input class="sr-only" type="radio" name="group" id="g-all" value="all" checked />
+    <label for="g-all">{t.modules.all}</label>
+    {
+      GROUPS.map((group) => (
+        <>
+          <input class="sr-only" type="radio" name="group" id={`g-${group}`} value={group} />
+          <label for={`g-${group}`}>{t.modules.groups[group]}</label>
+        </>
+      ))
+    }
+  </fieldset>
+
+  <p class="suite__hint" id="modules-hint">{t.modules.hint}</p>
+
+  <fieldset class="tiles" aria-describedby="modules-hint">
+    <legend class="sr-only">{t.modules.title}</legend>
+    {/* Nothing is open at load: on a phone an open panel would push most
+        of the tiles out of sight. This choice is also what "Close" picks. */}
+    <input class="sr-only" type="radio" name="module" id="m-none" value="" checked aria-label={t.modules.none} />
+    {
+      MODULES.map((m) => {
+        const copy = t.modules.items[m.id];
+        return (
+          <>
+            <input
+              class="sr-only"
+              type="radio"
+              name="module"
+              id={`m-${m.id}`}
+              value={m.id}
+              data-group={m.group}
+            />
+            <label class="tile" for={`m-${m.id}`} data-group={m.group}>
+              <ModuleIcon id={m.id} size={52} />
+              <span class="tile__name">{copy.name}</span>
+              <span class="tile__tag">{copy.tag}</span>
+            </label>
+            <div
+              class:list={[
+                "panel",
+                { "panel--wide": WITH_OUTPUT.includes(m.id), "panel--shot": hasScreen(m.id) },
+              ]}
+              id={`module-${m.id}`}
+              data-group={m.group}
+            >
+              <label class="panel__close" for="m-none">{t.modules.close}</label>
+              <div class="panel__text">
+                <p class="panel__label">{t.modules.groups[m.group]}</p>
+                <h2>{copy.name}</h2>
+                <p class="panel__lead">{copy.text}</p>
+                <p>{copy.detail}</p>
+                {m.worksWith.length > 0 && (
+                  <div class="with">
+                    <h3>{t.modules.worksWith}</h3>
+                    <ul>
+                      {m.worksWith.map((other) => (
+                        <li>
+                          <a href={`#module-${other}`}>
+                            <ModuleIcon id={other as ModuleId} size={24} />
+                            <span>
+                              <strong>{t.modules.items[other as ModuleId].name}</strong>
+                              {t.modules.links[`${m.id}>${other}` as LinkKey]}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+              {m.id === "payroll" && <HeroSlip t={t} />}
+              {m.id === "salaryfile" && (
+                <div class="panel__out panel__out--mono" dir="ltr" lang="en">
+                  {sample.sif.clean.lines.map((line) => <p>{line}</p>)}
+                </div>
+              )}
+              {m.id === "exits" && (
+                <dl class="panel__out rows">
+                  {settlement.map((row) => (
+                    <div>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        <bdi>{row.value}</bdi>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {m.id === "leave" && (
+                <ul class="panel__out rules rules--one">
+                  {timeRules.map((r) => (
+                    <li>
+                      <span class="rules__label">{t.rules[r.key as keyof Dict["rules"]]}</span>
+                      <span class="rules__meta">{t.sources[r.source as keyof Dict["sources"]]}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {hasScreen(m.id) && (
+                <Screen t={t} id={m.id} sizes="(min-width: 1240px) 660px, (min-width: 900px) 52vw, 90vw" />
+              )}
+            </div>
+          </>
+        );
+      })
+    }
+  </fieldset>
+</section>
+
+<script>
+  import "../scripts/suite";
+</script>

@@ -1,0 +1,158 @@
+---
+import { isolate, type Dict } from "../i18n";
+import { formatFils } from "../lib/money";
+import { plainLine, sample, traceLine } from "../lib/sample";
+import { workingFor } from "../lib/working";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const locale = t.lang === "ar" ? "ar" : "en";
+
+type LineId = keyof Dict["slip"]["lines"];
+const earningIds = sample.payslip.earnings.map((e) => e.traceId as LineId);
+const totalIds: LineId[] = ["earn.gross", "ded.total", "pay.net"];
+const earningAmounts = sample.payslip.earnings.map((e) => BigInt(e.amount));
+
+const amountsFor = (id: LineId): bigint[] => {
+  if (id === "earn.gross") return earningAmounts;
+  if (id === "pay.net") {
+    return [BigInt(sample.payslip.gross), BigInt(sample.payslip.totalDeductions)];
+  }
+  return [];
+};
+
+const rows = [...earningIds, ...totalIds].map((id, i) => {
+  const line = traceLine(id);
+  const working = workingFor(line, amountsFor(id));
+  if (working.computed !== BigInt(line.result)) {
+    throw new Error(`working for ${id} does not match the engine`);
+  }
+  const words =
+    id === "ded.total" ? t.working.words.sumNone : t.working.words[working.kind];
+  return {
+    id,
+    n: i + 1,
+    label: t.slip.lines[id],
+    amount: formatFils(line.result),
+    isTotal: totalIds.includes(id),
+    words,
+    expression: working.expression,
+    sentence: engineSentence(line.explain[locale]),
+    rules: line.rules.map((r) => ({
+      label: t.rules[r.key as keyof Dict["rules"]],
+      status: t.statusNames[r.status as keyof Dict["statusNames"]],
+      statusKey: r.status,
+      source: t.sources[r.source as keyof Dict["sources"]],
+      url: r.url,
+    })),
+  };
+});
+// The engine names two allowances by their code ("Allowance housing",
+// "البدل housing"). The sample data is left as the engine wrote it; the
+// labels are mapped here, for display only.
+function engineSentence(raw: string): string {
+  const parts = Object.values(plainLine(raw)).filter((x) => x !== "");
+  const text = parts.join(": ");
+  if (locale !== "ar") {
+    return text
+      .replace("Allowance housing", "Housing allowance")
+      .replace("Allowance transport", "Transport allowance");
+  }
+  return isolate(
+    text.replace("البدل housing", "بدل السكن").replace("البدل transport", "بدل المواصلات"),
+  );
+}
+const DEFAULT_ID: LineId = "earn.overtime.normal";
+---
+
+<div class="desk">
+  <fieldset class="slip">
+    <legend class="sr-only">{t.slip.legend}</legend>
+    <div class="slip__head">
+      <h3 class="slip__title">{t.slip.title}</h3>
+      <p class="slip__sample">{t.slip.sample}</p>
+    </div>
+    <dl class="slip__meta">
+      <div><dt>{t.slip.employee}</dt><dd>{t.slip.employeeValue}</dd></div>
+      <div><dt>{t.slip.period}</dt><dd>{t.slip.periodValue}</dd></div>
+      <div><dt>{t.slip.days}</dt><dd>{t.slip.daysValue}</dd></div>
+    </dl>
+    <p class="slip__group" aria-hidden="true">{t.slip.earnings}</p>
+    <div class="slip__rows">
+      {
+        rows.map((r) => (
+          <div class:list={["slip__row", { "slip__row--total": r.isTotal, "slip__row--net": r.id === "pay.net" }]}>
+            <input
+              class="sr-only"
+              type="radio"
+              name="slip-line"
+              id={`line-${r.n}`}
+              checked={r.id === DEFAULT_ID}
+            />
+            <label for={`line-${r.n}`}>
+              <span class="slip__label">{r.label}</span>
+              <bdi class="slip__amount" dir="ltr">{r.amount}</bdi>
+            </label>
+          </div>
+        ))
+      }
+    </div>
+    <p class="slip__foot">{t.slip.currency}</p>
+    <p class="slip__hint" aria-hidden="true">{t.slip.legend}</p>
+  </fieldset>
+
+  <div class="work" role="region" aria-label={t.working.region}>
+    {
+      rows.map((r) => (
+        <article class={`work__panel work__panel--${r.n}`}>
+          <header class="work__head">
+            <h4>{r.label}</h4>
+            <p class="work__amount">
+              <bdi dir="ltr">AED {r.amount}</bdi>
+            </p>
+          </header>
+          <div class="work__block">
+            <h5>{t.working.working}</h5>
+            <p class="work__words">{r.words}</p>
+            <p class="work__expr expr" dir="ltr">
+              <span>{r.expression}</span>{" "}
+              <span class="expr__result">
+                = <strong>{r.amount}</strong>
+              </span>
+            </p>
+          </div>
+          <div class="work__block">
+            <h5>{t.working.engine}</h5>
+            <p class="work__sentence">{r.sentence}</p>
+          </div>
+          <div class="work__block">
+            <h5>{t.working.rulesTitle}</h5>
+            {r.rules.length === 0 ? (
+              <p class="work__none">{t.working.noRules}</p>
+            ) : (
+              <ul class="rules">
+                {r.rules.map((rule) => (
+                  <li>
+                    <span class="rules__label">{rule.label}</span>
+                    <span class="rules__meta">
+                      <span class={`status status--${rule.statusKey}`}>{rule.status}</span>
+                      {rule.url === "" ? (
+                        <span>{rule.source}</span>
+                      ) : (
+                        <a href={rule.url} rel="noopener external">
+                          {rule.source}
+                        </a>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>

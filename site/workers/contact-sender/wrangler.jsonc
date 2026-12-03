@@ -1,0 +1,27 @@
+{
+  // Sends the demo-request e-mail for the MubinFlow website. It is reached
+  // only through the CONTACT_SENDER service binding of the Pages project:
+  // no route and no workers.dev address. The receiving address is the
+  // CONTACT_TO secret, set on this Worker and never written in this file.
+  "name": "mubinflow-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_email": [{ "name": "EMAIL" }],
+  // Per-visitor limit: 5 demo requests per 60 seconds per IP. Approximate and
+  // per Cloudflare location. namespace_id must be unused on the account.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMIT",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
+  // Logs written by the code are kept; the host's own invocation logs
+  // (which record request headers) stay OFF, as on the live Worker.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+  },
+}

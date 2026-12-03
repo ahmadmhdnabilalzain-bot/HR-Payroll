@@ -6948,3 +6948,583 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   stronger one. Live smoke with the headers enforced: zero CSP violations on
   17 routes for hr and gm, zero console and HTTP errors, headline figures
   present. The blueprint itself stays unsynced with auto-sync off.
+
+## 29. Public website: home page built for review (3 Dec 2026)
+- Brief from the lead session: build the public site for mubinflow.com in a
+  new folder, home page first, on branch claude/mubinflow-website, as a
+  draft pull request, and stop for the owner's view. The older rule "never
+  open a pull request unless the owner says so" is overridden for this
+  branch by that brief; nothing is merged.
+- Where: `site/`, its own pnpm workspace and lockfile. No file under
+  `packages/`, `apps/` or the root manifests was changed.
+- Stack ruling: Astro 7 static output, hand-written CSS, no UI kit, no
+  animation library (GSAP was considered and left out: the page has two
+  short CSS transitions and nothing that needs a timeline). TypeScript
+  6.0.3 in `site/` only, because astro check and typescript-eslint do not
+  support 7.0 yet.
+- Content ruling: every product figure on the page is produced by
+  `packages/engine` and `packages/wps` through
+  `site/scripts/generate-sample.ts` (payslip case overtime-day-night, its
+  trace and explanations, the SIF lines, the validator report). The
+  person, employer id and account are fictional and labelled as sample
+  data. Status printed: "In development"; no customers, price or date.
+- Design ruling: benchmark Rippling, Deel, Gusto, craft reference Stripe.
+  The hero is a payslip that explains each line. Ink and paper from the
+  brand files; the logo files are used unchanged.
+- PROPOSED, for the owner: accent #f7c948 (the brand files define none),
+  used only as a highlighter mark; IBM Plex Sans Arabic for Arabic; IBM
+  Plex Mono for file contents.
+- Arabic: full right-to-left structure at /ar/. The copy was written for
+  the page and has NOT had a native review.
+- Privacy: no cookies, no storage, no third-party request, fonts
+  self-hosted. Contact form posts to a Cloudflare Pages Function that
+  answers 503 until a mail provider and CONTACT_TO are set; the receiving
+  address is in no file.
+- Pages carry noindex (meta and `_headers`) until the owner says launch.
+- Checks on the built site: typecheck, lint, 27 unit tests, 34 browser
+  checks (axe WCAG 2.2 AA, no horizontal scroll from 320 px, CLS at most
+  0.0025, at most two filled buttons per view, reduced motion). Results
+  and what was not verified: `site/docs/review/README.md`.
+- Not done on purpose: inner pages, privacy notice, deployment.
+
+### 29a. Website reworked around all modules (3 Dec 2026, owner ruling)
+- Owner, relayed by the lead: the site must show everything the product
+  does, not only payroll. Then a correction: no page per module ("we will
+  end up with hundreds of pages"); every module gets a section with an
+  icon and a description beside it.
+- Done: `site/docs/MODULES.md` lists 23 modules in five groups with the
+  folders behind each and its state. Source: the 30 Nov baseline
+  (`docs/catalogue/mubinflow-baseline.md`, 106 web modules) and the
+  folders it names; every evidence path is checked by a unit test.
+- States printed on the page: 8 built throughout, 7 built in part with
+  the rest demo only, 6 demo only, 2 partly built. Planned items are
+  named as planned. Nothing is called live or in production.
+- The hero now names the whole product and indexes the 23 modules; the
+  payslip is the worked example lower down. One hand-drawn icon per
+  module, one grid and stroke, in `ModuleIcon.astro`.
+- The site has two pages (home in English and in Arabic). A privacy
+  notice is the only other page planned.
+- Contradiction recorded: the brief described "HR and payroll" with the
+  web UI paused; the repository holds finance, sales, inventory,
+  procurement, projects and platform modules and a web app that runs as
+  a demo. The "paused" paragraph in HANDOVER.md is old text.
+- Unrelated to this branch: CI "lint (line length)" is red on the base
+  too, from `docs/ops/new-client-fork.md` line 58. Left alone, noted on
+  the pull request.
+
+### 29b. Website after the owner's look (3 Dec 2026, owner rulings)
+- Accent #f7c948: approved. IBM Plex Sans Arabic for Arabic: approved.
+- Build states are NOT shown to visitors ("no of course dont mention
+  that"). Removed from the page in both languages: the label under each
+  module, the "where the build stands" table and the "planned, not
+  built" line. Every module is shown the same way: icon, name, what it
+  does. The one product status "In development" stays. The states stay
+  as an internal record in `site/docs/MODULES.md` and in the `state`
+  field of `site/src/lib/modules.ts`, which no page renders.
+- All 23 modules have code in the tree; none is planned only, so none
+  needed the lead's ruling. The planned items (shipping, logistics,
+  manufacturing, service, direct bank payment, store apps) are simply
+  not on the page. The module once named "Salary file and payment" is
+  now "WPS salary file": direct bank payment has no code.
+- Lead's review applied: module icons at 72 px (48 on phones); sections
+  told apart by surface (paper, a deeper paper, ink) instead of rules;
+  the page closes on ink with the contact form and footer; the contact
+  wording no longer says "payroll".
+- Still two pages. Not deployed. Pages stay noindex.
+
+### 29c. Website: lead's follow-up review (3 Dec 2026)
+- The hero now shows the product at work: a compact, static cut of the
+  worked payslip (real rows, the overtime line marked, its working and
+  rule) beside the headline on tablet and desktop, under it on phones.
+- The "not computed" list is off the page in both languages, in the
+  spirit of the owner's ruling on build states. The sources section now
+  says only what sells: each statutory value has a source and one of
+  five statuses, and a value with no source stops the engine.
+- One caveat kept on purpose: the salary-file layout follows two bank
+  guides and is not confirmed by MOHRE or a bank test. The checker's
+  report is shown as the checker prints it, so its last line repeats
+  that sentence; the engine was not altered and its output not trimmed.
+- Arabic module text is balanced; no single word on a last line at
+  1280 or 1440 px. CLS is 0.0000 in both languages after preloading
+  the Arabic heading weight.
+
+### 29d. Website measured against a business suite (3 Dec 2026)
+- Owner, on the preview: "It's fine, but you know who is my actual
+  competitor? It's Odoo." The lead set a suite site as the benchmark.
+  Its site was not fetched; nothing was copied; the page names no
+  competitor and makes no claim about one.
+- Changes: headline "Your whole company on one system, built for UAE
+  rules"; all 23 modules as icon tiles in five groups directly under
+  the hero; module sections in two or three columns; page height at
+  1440 px down from about 10,200 to about 7,100 with no module removed.
+- New section "Built for the UAE": pay rules with the article cited,
+  the WPS salary file, end-of-service gratuity, Arabic and English, VAT
+  and corporate tax worksheets, checkable sources. Each fact names its
+  source in the repository's rule packs or documents.
+- Product moments are engine output only: the payslip, the SIF file and
+  checker report, and now four lines of the end-of-service settlement
+  as `pnpm demo` prints them. No screen was invented. Finance, Sales
+  and supply, and Platform have no engine output on the page.
+- Action: "Request early access" everywhere (same form and fields),
+  proposed by the lead; the owner still has to confirm the wording.
+- Not done, by instruction: pricing and customer proof.
+
+### 29e. Website rebuilt on the suite home-page pattern (3 Dec 2026)
+- Owner sent a print of the competitor's home page: take inspiration
+  from how they show the modules, "we can do even better"; no pricing
+  ("case to case"). Structure and confidence taken; no icon, colour,
+  font, wording or name of theirs is used, and they are named nowhere.
+- First screen: centred statement, one line, one action. The payslip
+  left the hero.
+- Icons redrawn a third time as a bold filled two-tone family (ink and
+  the accent, 48 px grid), in white tiles. The accent is therefore no
+  longer confined to the highlighter mark.
+- The grid is the module section: choosing a tile opens its description
+  under that row; one open at a time; group chips filter; links such as
+  #module-tax open a module; it works without script through radio
+  inputs. Payroll, the salary file and end of service show engine
+  output in their panels.
+- Product moments after the grid: the payslip, the salary file, the
+  end-of-service settlement. The Assistant has no real output in the
+  repository, so it has none.
+- "Built for the UAE" is six cards, now including e-invoicing readiness
+  ("checks your invoices for e-invoicing readiness and imports them",
+  the baseline's own description of that module).
+- Page height at 1440 px: about 4,900 (was about 7,100, before that
+  about 10,200). Real screens of the web demo are not used; that is
+  still open with the owner.
+- Addendum the same day (lead, from the competitor's "all apps" page):
+  every tile now carries its name and one descriptor of at most seven
+  words, written from the repository's facts in English and Arabic; a
+  unit test enforces the word limit. Group chips were kept and group
+  headings not added (one of the two). The grid is six tiles per row on
+  desktop; the page is about 5,200 px at 1440.
+
+### 29f. Website: open panel, product moments, fallbacks (3 Dec 2026)
+- Open module panel: group label, name, one lead sentence, one detail
+  and a "Works with" list of two or three sibling modules, each opening
+  that module in place. The links and their one-line reasons were
+  written from the repository (module descriptions, the handover, the
+  ledger and stock ports, the billing hand-over file); 51 links.
+- Real output in a panel where the repository has one: Payroll (the
+  payslip cut), WPS salary file (the three file lines), Leaving (the
+  settlement figures), Leave and attendance (three working-time rules
+  with their law article). Every other panel is only as wide as its
+  text; nothing was invented to fill it.
+- Jargon removed: the engine's "(official, convention)" suffix is no
+  longer shown on the settlement or on the payslip's sentence. The
+  figures and wording before it are unchanged. Rules in the worked
+  example still show their status beside the law article.
+- Product moments carry a one-word label, a heading and one lead
+  sentence beside the live piece.
+- CSS `:has()` is needed for the group chips, the typo switch, and the
+  choice of payslip line and file field: Safari 15.4, Chrome and Edge
+  105, Firefox 121. Without it the grid still opens and closes modules,
+  the default line and field show, and the chips and switch are hidden.
+- New Arabic strings are listed for native review in
+  `site/docs/review/arabic-for-review.md`.
+- About 5,500 px at 1440.
+
+### 29g. Website: no "in development" statement (3 Dec 2026, owner)
+- Owner, on the preview: he does not see why the site says the product
+  is under development. Removed from both languages: the status line
+  under the hero, the ending of the page description, and the opening
+  of the closing sentence. Nothing replaces it: the page does not say
+  the product is live, launched or in use, and gives no date or number.
+- The action stays "Request early access" until the owner rules on it.
+  A unit test now fails if a stage, launch or beta statement about
+  MubinFlow returns. The footer's "launching soon" beside Sonobolt is
+  about the sister product and stays.
+- This reverses the first brief's instruction to print "In development";
+  `site/docs/spec.md` text that says so is superseded by this entry.
+
+### 29h. Website: sold now, fitted per client (3 Dec 2026, owner)
+- Owner: MubinFlow is not under development; he is meeting clients to
+  sell it. It is not an off-the-shelf sign-up because it is customised
+  per client: "We customize as per the client needs and we have no
+  limits. This is the strongest point that we have against anyone in
+  the market." This replaces 29g where they differ.
+- Headline shipped: "One system for your whole company, built around
+  how you work". The other option offered: "Your company's system for
+  people, pay and the books, set up the way you work".
+- New section on ink directly after the module grid, "The system is
+  fitted to your company": who signs what; your pay rules; your words
+  and papers; your scope; the commitment "If your process needs
+  something MubinFlow does not have, we build it"; and how it starts.
+  Each fitted item rests on the repository: request templates and
+  approval chains by amount, per-client day and overtime policy, leave
+  policies and expense limits, the tenant pack's letterhead and words
+  map, letter templates, and a client copy that holds only the groups
+  the client takes (`docs/ops/new-client-fork.md`).
+- "No limits" is not printed as a slogan. The page says no fixed
+  package and no feature tiers, scope agreed with each client.
+- Not printed, because the repository contradicts it: "no module you
+  must buy to get another". The removal kit's own table says Payroll
+  needs HR, and Sales and Procurement need Finance.
+- Action is "Book a demo" everywhere; "early access" is gone and a unit
+  test keeps stage, launch, "unlimited" and "no limits" wording out.
+- The end-of-service section was removed to make room; its figures stay
+  in the Leaving module's panel. About 5,800 px at 1440.
+- Needs the owner's confirmation: the Arabic for "Book a demo"; the
+  fuller process line (map how you work, fit, go live), not printed;
+  and "we will show you the system fitted to it" in the closing, which
+  promises a fitted demonstration.
+
+### 29i. Website: Arabic review applied (3 Dec 2026)
+- Standing rule from the owner, relayed by the lead: he does not review
+  Arabic; an independent agent and the lead do. The review read 326
+  Arabic strings and returned 18 items; all are applied. The list is in
+  `site/docs/review/arabic-for-review.md`.
+- Buttons, links and labels in Arabic use the verbal noun and address
+  nobody by gender ("حجز عرض توضيحي"). A unit test checks the labels.
+- Every Latin-script or numeric run in an Arabic string is wrapped in
+  Unicode isolates when the dictionary is loaded (`isolate` in
+  `site/src/i18n/index.ts`), so names, amounts and addresses cannot
+  reorder a sentence. A unit test checks that none is left bare.
+- The engine's Arabic names two allowances by their English code. The
+  sample data is unchanged; the two labels are mapped for display only
+  in `Payslip.astro`.
+- "Book" in "sign off, book or decline" is the product's word for
+  booking leave (glossary of 30 Nov). The website sentence now reads
+  "Each decision is recorded as signed off or declined" in both
+  languages.
+- Contact form: the "not connected" message is gone in both languages.
+  Any failure now shows an ordinary could-not-send message. The form is
+  still not wired to a mail provider; the plan is in the report to the
+  lead and in `site/README.md`.
+
+### 29j. Website: header, footer, legal pages, questions, launch files (3 Dec 2026)
+- Header: Modules, Made to fit, Built for the UAE, Questions, then the
+  language link and the button. "Worked example" is no longer a header
+  label; no "How it works" link because no such section exists. One row
+  at 1280. On phones a menu button holds the same items and the button
+  stays outside it. The link of the section in view is marked without
+  moving anything.
+- Footer on ink: wordmark and one line; Product, Company and Legal
+  columns; a bottom row with the maker, the licence line, copyright and
+  the language link. The sister-products line is removed. No social
+  icons.
+- Privacy notice and terms of use, English and Arabic, linked from the
+  footer and from the form. Both are engineering drafts and need the
+  owner's legal check. Lawful basis is consent, because the repo's own
+  reading of the PDPL found no "steps before a contract" basis. The
+  retention period, 12 months after the last message, is a proposal.
+  Providers are described generically; their names are not on the page.
+- Questions: seven, each answered from the repository in two sentences
+  at most, as native details elements.
+- Launch files: `launch.json` is the one switch. While it says false,
+  every page carries noindex, `dist/_headers` carries X-Robots-Tag and
+  `robots.txt` does not announce the sitemap. `sitemap.xml` lists all
+  six pages with their English and Arabic alternates. `public/og.png`
+  is the wordmark on ink, 1200 by 630, made locally.
+- "No cookies, no trackers" is stated on the page and in the privacy
+  notice. Verified by browser tests on all six pages: no cookie, no
+  local or session storage, no request to another host.
+- Six pages now. About 6,600 px at 1440 for the home page.
+
+## 29k. Website: real screens, hosting question, glossary fix (3 Dec 2026)
+
+- Real screens, allowed by the owner for built modules only. Captured
+  from `apps/web` (production build, HR seat, the demo's own fictional
+  data) by `site/scripts/capture-product.mjs`, English and Arabic,
+  nothing drawn or retouched. One beside the hero text on screens of
+  1000 px and wider; one in the open panel of nine modules. The table
+  of which modules have one, the route captured and the reason where
+  not, is in `site/docs/MODULES.md`. A unit test refuses a screen for a
+  module that is not built.
+- On a phone the hero screen is not shown and not downloaded: it would
+  be unreadable at that width and would push the module grid below the
+  first view, which an earlier ruling forbids. Phones see the screens
+  inside the module panels.
+- Images: AVIF at 1280 and 2000 wide with a WebP fallback, width and
+  height set, all lazy; 2.9 MB in the repository for 66 files, 20 to
+  90 kB each on the wire.
+- The demo's accent is green and its type is IBM Plex Sans; the site is
+  ink, paper, yellow and Montserrat. The screens are shown as they are.
+- Questions: an eighth, on hosting, in the owner's words. No provider
+  names and no residency claim. Not added to "Made to fit": the four
+  items there are a two-by-two set and a fifth would break it.
+- Arabic: sales.detail back on the glossary's term (توقيع). The privacy
+  notice keeps الموافقة for legal consent; flagged for the lead.
+- English payslip sentences now read "Housing allowance" and
+  "Transport allowance" at the display layer, as the Arabic already did.
+
+## 29l. Website: questions, integration, Arabic review (3 Dec 2026)
+
+- Questions grew from 8 to 22 in four groups (fit and customisation;
+  payroll, banks and UAE rules; data, hosting and security; getting
+  started and support), one open at a time, heading "Common questions".
+  Facts are from the repository or the owner's list of 3 December: bank
+  integration by API per client, backups on the client's side on two
+  servers, migration, standard support hours with terms in the contract,
+  licence and data ownership, hosting, and the phone app "under
+  development and coming soon" (the one allowed stage statement, pinned
+  by a test to that answer).
+- Left out because nothing in the repository or the owner's list
+  answers them: company size, training, and how long onboarding takes.
+- FAQPage structured data, built from the same strings the page shows.
+  It is a data block, not a script the browser runs, so the strict
+  Content-Security-Policy is unchanged. The test server now sends the
+  site's real policy, and the browser checks run under it.
+- "Made to fit" has five items: "Your existing systems" (any system
+  with an API) joins the four, set across both columns as the last row;
+  the hosting choice is one clause in the scope item. The attendance panel says an
+  existing attendance system can be connected; the salary file panel
+  names direct bank integration beside the file; the e-invoicing card
+  adds "We fit it to your setup". The hero line already said "fitted to
+  your company" and is unchanged.
+- Terms of use: one new clause, "The software", on licence, ownership
+  and the client's data. An engineering draft like the rest of the page.
+- Arabic: the independent review applied; "Book a demo" is now طلب عرض
+  توضيحي; pay run and payslip follow the glossary (دورة الرواتب, قسيمة
+  الراتب). The repository's forbidden-wording lists now run over the
+  site's Arabic, with scoped exceptions for the two legal pages only.
+
+## 29m. Website: contact sender merged, second Arabic review (3 Dec 2026)
+
+- `claude/mubinflow-contact-sender` merged into the website branch (the
+  lead's work: the Pages Function hands a demo request to a sender
+  Worker; the receiving address is a secret, never in the repository).
+  The lockfile conflict was resolved by a fresh install.
+- The Functions artefacts are minified and written to
+  `artefacts/functions/`, outside `dist/`, by the sender branch's own
+  commit (merged a second time); the site's parallel change to
+  `build/functions/` was dropped in its favour.
+- The phone app panel is in the future tense throughout; the hosting
+  clause in "Made to fit" reads "with a cloud provider in the UAE".
+- Second Arabic review applied (six fixes, listed in
+  `site/docs/review/arabic-for-review.md`).
+- Support answer no longer promises a named contact: the owner did not
+  commit to one.
+- The phone app's module panel now says it is under development and
+  coming soon, as its answer does. No other module carries a state; the
+  test pins the exception to those two strings.
+- Privacy notice names Cloudflare as the hosting and mail delivery
+  provider, in both languages. No other provider is named.
+
+## 29n. Website: pre-launch pass and its fixes (3 Dec 2026)
+
+- Pre-launch pass on the preview and the branch head, reported to the
+  lead: links, anchors, form, weight and paint times, axe, five widths,
+  headers, the launch switch's effects, personal data, and the list of
+  claims the inventory marks as demo only. Verdict then: not ready.
+- Fixed after it, on the lead's word:
+  - A not-found page in English and Arabic. The host serves the nearest
+    `404.html` with HTTP 404 (`/404.html`, `/ar/404.html`); the build
+    moves the Arabic one into that form. Never indexed, no canonical.
+    The local test server answers the same way, and a browser test
+    asserts the status.
+  - Titles, meta and social tags and the FAQ data carry no bidi
+    isolates; the page body keeps them.
+  - `Strict-Transport-Security: max-age=31536000` in `_headers`, with
+    no includeSubDomains and no preload (the lead's decision).
+  - "Works with": four lines removed for want of connecting code
+    (letters and signing chains, both ways; leave and calendars, both
+    ways). The eight not searched before were searched and all have
+    code, so they stay. The five phone lines are in the future tense.
+- Still open for launch: the owner's decision on demo-only claims, the
+  legal check of the two legal pages, Safari, Firefox and real devices.
+
+## 29o. Website: main address is mubinflow.ae (3 Dec 2026)
+
+- Lead's ruling (ledger #183): the site's main address is
+  `https://mubinflow.ae`; `.com` and the `www` names redirect to it, set
+  up by the lead on the host. The address is written once, in
+  `site/origin.json`, and read by the pages (canonical, hreflang,
+  og:url, og:image), the sitemap, the robots line, the build config and
+  the tests. The mail sender stays on mubinflow.com and was not touched.
+
+## 29p. Website: consent, subject, privacy and terms (3 Dec 2026)
+
+- Lead's review of the two legal pages against Federal Decree-Law 45
+  of 2021 (ledger #181, #184) applied in both languages.
+- Form: a required, unticked consent box with the privacy link above
+  the send button, replacing the "by sending you agree" line; a subject
+  choice, "Book a demo" (default) or "Privacy request". The page
+  script, the Pages Function and the sender Worker all use the same
+  rule (`src/lib/contact.ts`): no consent or an unknown subject is
+  refused with 422 and a field error. The e-mail's subject line starts
+  "Demo request: " or "Privacy request: ", and its body gains the
+  subject and "Consent: given, notice of 3 December 2026"; a test ties
+  that date to the privacy page's own date.
+- The visitor's IP: read once in the Function from the host's header,
+  passed to the sender in one request header, used there only as the
+  rate-limit key. It is not in the e-mail and none of the three log
+  lines in this code carries it. Not checked: whether the host's own
+  invocation logs for the sender Worker record request headers.
+- Deploy order matters: the new Pages build works with the old sender,
+  but the new sender refuses messages from the old Pages build (no
+  consent field). Pages first, then the sender.
+- Privacy notice: eight sections; terms: ten, with no article numbers.
+
+## 29q. Website: launch checklist batch (3 Dec 2026)
+
+- From the independent run of the owner's launch checklist (ledger
+  #186):
+  - `/api/contact` refuses a cross-site post with 403: the Origin
+    header, when present, must be the request's own origin or one of
+    the site's names (`functions/_shared/same-site.ts`), and
+    Sec-Fetch-Site, when present, must be same-origin or none. Only
+    JSON bodies are read (415 otherwise). The page's script always
+    sends JSON; with scripts off the form cannot send, and a line in
+    the form says so.
+  - `/.well-known/security.txt` (RFC 9116): contact is the form, no
+    address. A unit test fails when under 60 days remain to its expiry.
+  - The Assistant is named as an AI assistant. Its two claims stay:
+    the code is in `packages/ai/src` (`mask.ts`, `redact.ts`,
+    `guard.ts`, `audit.ts`).
+  - Titles at most 60 characters, descriptions at most 155, by test.
+  - Terms of use gain an "Accessibility" section.
+  - `wrangler` 4.170.0, and `ws` held at 8.23.1 by an override in
+    `site/pnpm-workspace.yaml`, because miniflare still pins 8.21.0
+    (GHSA-37g9-w4hg-h9qr). `pnpm audit` is clean, dev included.
+  - `.github/workflows/site.yml`: checks for `site/` only, actions
+    pinned to the commit SHAs the repository's own CI already uses,
+    read-only permissions. `ci.yml` is not touched.
+- Not done, by the lead's decision: no bot challenge.
+
+## 29r. Website: icons, cross-origin headers, quality gate (3 Dec 2026)
+
+- `favicon.ico` (16, 32, 48 px, made from the mark by
+  `site/scripts/make-icons.mjs`) and `site.webmanifest` (name, the 180
+  and 512 icons, paper for theme and background, `display: browser`),
+  linked from every page. No service worker. The policy gained
+  `manifest-src 'self'` so the manifest can load.
+- `Cross-Origin-Opener-Policy: same-origin` and
+  `Cross-Origin-Resource-Policy: same-origin` in `_headers`. The local
+  test server now sends every header of the site, and a browser test
+  loads the icons, the manifest and the social image under them.
+- Quality gate for `site/`: `pnpm check:dead` (knip) and
+  `pnpm check:dupes` (jscpd, fails above 2%), and an ESLint complexity
+  limit of 12. All three run in `pnpm check` and in the site workflow.
+  knip found eight unused exports, now private. One function was over
+  the limit (the form's submit handler, 14); it was split, the limit
+  was not raised.
+- No pre-commit hook: a hook manager writes to the repository's one
+  `.git/hooks` and needs an install step at the root, which is the
+  payroll code's tooling. Left out on that ground.
+- Confirmed by browser tests, nothing changed: no sideways scroll at
+  320 and 375 px on all six pages; six distinct titles and
+  descriptions; the form's error and success states; the phone menu
+  opens, closes on Escape and returns focus. It does NOT trap focus:
+  Tab leaves the open menu after its five links.
+
+## 29s. Website: module grid no longer opens a panel at load (3 Dec 2026)
+
+- Defect reported by the owner on his iPhone: at first load the first
+  module's panel was open, and in the two-column phone grid it pushed
+  21 of the 23 tiles below it. Cause: the first module's radio was
+  checked in the HTML.
+- A failing browser test was written first (375 px, English and
+  Arabic), then the fix: a hidden "nothing open" choice is the default
+  at every width, so the whole grid shows at load. A tile opens its
+  panel under its own row; the same tile closes it (script), and each
+  panel has a "Close" label that works without script. A group chip no
+  longer opens that group's first module; it closes a panel that is
+  not in the group, so returning to "All" looks like first load.
+- Desktop is closed by default too: with a panel open under the first
+  row at 1280 and 1440 the later rows leave the first view of the
+  section, the same fault in a milder form.
+- Checked for the same pattern elsewhere at 375 px: the payslip line
+  picker and the salary file field picker each show one detail, placed
+  after all their choices, so nothing is hidden; questions and the
+  phone menu start closed.
+
+## 29t. Website: phone menu and rate-limit wording (3 Dec 2026)
+
+- The phone menu stays a disclosure with no focus trap (lead's
+  decision). It now closes when focus moves outside it and on a tap
+  outside it, as well as on Escape and after a choice.
+- The form gives the rate limit (429) its own sentence in both
+  languages; every other failure keeps the general sentence.
+- A quiet line above the module grid, "Choose a module to see what it
+  does.", in both languages, since nothing is open at load. Phone
+  visitors see no product screen before a tap; left so by the lead.
+
+## 29u. Website: pre-launch fix batch (3 Dec 2026)
+
+- From the 207-item launch checklist run on 07977a1 by six auditors.
+- Mail path: a 10 s timeout on the Function's call to the sender and
+  8 s on the sender's call to the mail service, both answering
+  send-failed; nothing retries a send. Every log line carries level,
+  event and one request id (the host's cf-ray) across both hops. An
+  unreadable answer from the sender and a failing limiter are logged,
+  not swallowed. The limit fails open with a warning, on purpose. The
+  body is read in pieces up to a cap of about 40 kB that always holds
+  the longest valid message.
+- Without scripts the form now posts as a form: same checks, then a
+  redirect to a result page in the form's language. No raw JSON.
+- Duplicate submissions: no request key; it could not be enforced
+  without storage. The README says what protects instead.
+- Layout: no sideways scroll at 320 px with text at 200% on any route,
+  panels and answers open included; phone touch targets 44 px; the
+  hero image is fetched at once; first load on a phone must stay under
+  500 kB (`site/budget.json`, checked by a browser test).
+- Copy: age sentence and an accessibility statement in the terms (an
+  aim, not a conformance claim); one wording for the transfer outside
+  the UAE; the Assistant described as what the code is: a table of
+  documented rules that calls no AI model.
+- Documents: README "Deploy and roll back", `docs/SECRETS.md`,
+  `docs/INCIDENT.md`, `docs/LAUNCH.md`. The sender's config keeps the
+  host's invocation logs off.
+- The owner is not named in `INCIDENT.md`: the standing rule for this
+  work is no personal details in the repository.
+- Footer: the company's Instagram account, a plain text link in the
+  Company column, new tab, rel "noopener noreferrer", named for screen
+  readers in each language. Accounts live in `site/src/data/social.json`,
+  one entry each. No other account is listed: the owner said the other
+  addresses had changed. The site emits no Organization object, so no
+  `sameAs` was added.
+
+
+## 29v. Website: review fixes on the contact path, third subject, six social links (3 Dec 2026)
+
+Decided by the build session; lead's review batch S1 to S7, C1 to C4 and item 23.
+
+- A form post must show where it came from: an allowed Origin, or
+  Sec-Fetch-Site same-origin. With neither header it is refused. A refused
+  form post gets 403 and one line of plain text; every other form outcome
+  is a 303 to a fixed result page. The Referer only picks the language.
+- A timeout is its own outcome, `send-timeout` (504), on both hops: the mail
+  may have gone. The page and a new result page (`/maybe-sent/`, both
+  languages) say so. Both waits are a timer raced against the call
+  (`src/lib/within.ts`); the earlier test relied on the binding honouring an
+  abort signal, which Cloudflare's documentation does not promise, and it
+  failed on CI.
+- A body that breaks mid-read answers 400, not a crash. A request with no
+  visitor IP is limited under one shared key and logs
+  `contact.rate-limit-shared-key`.
+- Third subject, "Something else" (mail subject "Website message: <name>"),
+  so an accessibility report has a place to go.
+- Wording: processing "may take place outside the UAE"; the assistant line
+  now says what the product does (figures masked when amounts are hidden).
+- Footer: six company accounts, in the order Instagram, LinkedIn, TikTok,
+  YouTube, Facebook, X. Plain links, new tab, `noopener noreferrer`,
+  nothing loaded from those sites. The Facebook address is a share link and
+  should be replaced by the page's own address when the owner has it.
+- New Arabic for review: tenth round in `site/docs/review/arabic-for-review.md`.
+
+## 29w. Website: five social links, not six (3 Dec 2026)
+
+Owner's correction to 29v: the X address given was wrong. X is removed
+everywhere. The footer has five company accounts, in the order Instagram,
+LinkedIn, TikTok, YouTube, Facebook.
+
+## 29x. Website: send waits sized to the measured send time; address hardening (3 Dec 2026)
+
+Found by the lead on the deployed preview and by the security review of
+82b3731..0c2b9a1 (verdict: safe to deploy).
+
+- A real send takes 7 to 8 seconds on Cloudflare. The sender's 8 s wait sat
+  on top of that and reported healthy sends as "may have been sent". Now:
+  limiter 2 s (then open), mail service 20 s, Function 25 s, with the
+  Function strictly longer than the sender's total. The Function's wait
+  covers reading the answer body.
+- The form says "Sending. This can take several seconds." for the whole
+  wait (visible, aria-live), the button is disabled and the form is marked
+  busy. The script has no time limit of its own.
+- A connection error while online shows "may have been sent"; offline, the
+  plain failure sentence.
+- An address with control characters or format marks (direction overrides,
+  zero-width characters) is refused on both hops; it is the reply-to.
+- One new Arabic line (contact.sending), in the tenth round of the list.

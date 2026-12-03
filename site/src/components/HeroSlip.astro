@@ -1,0 +1,77 @@
+---
+/**
+ * A compact, static cut of the worked payslip for the hero: the real
+ * rows, the overtime line marked, and that line's working. The full,
+ * operable version is the worked example further down the page.
+ */
+import type { Dict } from "../i18n";
+import { formatFils } from "../lib/money";
+import { sample, traceLine } from "../lib/sample";
+import { workingFor } from "../lib/working";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+type LineId = keyof Dict["slip"]["lines"];
+const MARKED: LineId = "earn.overtime.normal";
+
+const rows = sample.payslip.earnings.map((e) => ({
+  id: e.traceId as LineId,
+  label: t.slip.lines[e.traceId as LineId],
+  amount: formatFils(e.amount),
+}));
+const line = traceLine(MARKED);
+const working = workingFor(line);
+if (working.computed !== BigInt(line.result)) {
+  throw new Error("hero working does not match the engine");
+}
+const rule = line.rules.find((r) => r.key === "overtimeUpliftBps");
+if (rule === undefined) throw new Error("overtime rule missing from sample");
+---
+
+<div class="peek">
+  <div class="peek__sheet">
+    <div class="peek__head">
+      <p class="peek__title">{t.slip.title}</p>
+      <p class="peek__sample">{t.slip.sample}</p>
+    </div>
+    <dl class="peek__rows">
+      {
+        rows.map((r) => (
+          <div class:list={["peek__row", { "peek__row--marked": r.id === MARKED }]}>
+            <dt>{r.label}</dt>
+            <dd>
+              <bdi dir="ltr">{r.amount}</bdi>
+            </dd>
+          </div>
+        ))
+      }
+      <div class="peek__row peek__row--net">
+        <dt>{t.slip.lines["pay.net"]}</dt>
+        <dd>
+          <bdi dir="ltr">{formatFils(sample.payslip.net)}</bdi>
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <div class="peek__work">
+    <p class="peek__label">{t.slip.lines[MARKED]}</p>
+    <p class="peek__expr expr" dir="ltr">
+      <span>{working.expression}</span>{" "}
+      <span class="expr__result">
+        = <strong>{formatFils(line.result)}</strong>
+      </span>
+    </p>
+    <p class="peek__rule">
+      <span>{t.rules.overtimeUpliftBps}</span>
+      <span class="peek__source">
+        <span class={`status status--${rule.status}`}>
+          {t.statusNames[rule.status as keyof Dict["statusNames"]]}
+        </span>
+        {t.sources[rule.source as keyof Dict["sources"]]}
+      </span>
+    </p>
+    <a class="link peek__link" href="#payslip">{t.hero.peek}</a>
+  </div>
+</div>

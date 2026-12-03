@@ -1,0 +1,35 @@
+---
+/**
+ * One real screen of the product, framed plainly. The image is the demo
+ * as it renders; the caption says the data is fictional.
+ */
+import { type Dict } from "../i18n";
+import { SCREEN_SIZE, screen, type ScreenId } from "../lib/screens";
+
+interface Props {
+  t: Dict;
+  id: ScreenId;
+  /** The first screen of the page: in view on load, so fetched at once
+   * and at high priority. */
+  lead?: boolean;
+  sizes: string;
+}
+const { t, id, lead = false, sizes } = Astro.props;
+const s = screen(id, t.lang === "ar" ? "ar" : "en");
+---
+
+<figure class="shot">
+  <picture>
+    <source type="image/avif" srcset={s.avif} sizes={sizes} />
+    <img
+      src={s.fallback}
+      width={SCREEN_SIZE.width}
+      height={SCREEN_SIZE.height}
+      alt={t.screens.alt.replace("{n}", s.title)}
+      loading={lead ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={lead ? "high" : undefined}
+    />
+  </picture>
+  <figcaption>{t.screens.caption}</figcaption>
+</figure>
