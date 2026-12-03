@@ -1,0 +1,20 @@
+{
+  // Uptime monitor for mubinflow.ae. It has no route and no workers.dev
+  // address; it only runs on its cron. The receiving address is the
+  // MONITOR_TO secret, set on this Worker and never written in this file.
+  "name": "mubinflow-monitor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  // The destination is restricted to the one verified recipient when the
+  // Worker is uploaded (not in this file: the address stays out of git).
+  "send_email": [{ "name": "EMAIL" }],
+  "kv_namespaces": [{ "binding": "STATE", "id": "c42a397e7e9d444aa9399754e777d973" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Logs written by the code are kept; invocation logs stay OFF.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+  },
+}
