@@ -7409,3 +7409,24 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   opens, closes on Escape and returns focus. It does NOT trap focus:
   Tab leaves the open menu after its five links.
 
+## 29s. Website: module grid no longer opens a panel at load (3 Dec 2026)
+
+- Defect reported by the owner on his iPhone: at first load the first
+  module's panel was open, and in the two-column phone grid it pushed
+  21 of the 23 tiles below it. Cause: the first module's radio was
+  checked in the HTML.
+- A failing browser test was written first (375 px, English and
+  Arabic), then the fix: a hidden "nothing open" choice is the default
+  at every width, so the whole grid shows at load. A tile opens its
+  panel under its own row; the same tile closes it (script), and each
+  panel has a "Close" label that works without script. A group chip no
+  longer opens that group's first module; it closes a panel that is
+  not in the group, so returning to "All" looks like first load.
+- Desktop is closed by default too: with a panel open under the first
+  row at 1280 and 1440 the later rows leave the first view of the
+  section, the same fault in a milder form.
+- Checked for the same pattern elsewhere at 375 px: the payslip line
+  picker and the salary file field picker each show one detail, placed
+  after all their choices, so nothing is hidden; questions and the
+  phone menu start closed.
+

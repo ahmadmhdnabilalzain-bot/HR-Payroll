@@ -369,3 +369,10 @@ within 60 and is unchanged.
 | privacy, breach sentence | ...سنبلغك ونبلغ مكتب الإمارات للبيانات ونبيّن ما فعلناه (المادة 9). English: "...tell you and the UAE Data Office..." |
 | terms, contact | للتواصل معنا بشأن هذه الشروط، يكفي استخدام النموذج في هذا الموقع. |
 | privacy, who handles it | QuotesDone Technologies ومزوّد الاستضافة وتسليم البريد الإلكتروني لدينا Cloudflare، الذي يوصل رسالة النموذج... (no و joined to a Latin word) |
+
+## Round of 3 December 2026 (eighth): module grid
+
+| Key | Arabic | English |
+|---|---|---|
+| modules.close (label in each open panel) | إغلاق | Close |
+| modules.none (name of the hidden "nothing open" choice, read by screen readers) | لا وحدة مفتوحة | No module open |

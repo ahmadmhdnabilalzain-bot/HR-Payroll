@@ -720,6 +720,31 @@ html[lang="ar"] .lede {
   display: none;
 }
 
+.panel {
+  position: relative;
+  padding-block-start: 52px;
+}
+
+.panel__close {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border-radius: var(--radius);
+  font-size: var(--fs-15);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.panel__close:hover {
+  background: var(--wash);
+}
+
 /* Without an output to show, the panel is only as wide as its text. */
 .panel:not(.panel--wide) {
   justify-self: start;

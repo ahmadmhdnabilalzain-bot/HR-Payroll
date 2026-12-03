@@ -1,10 +1,23 @@
-// Deep links for the module grid. The grid itself works without this.
+// Deep links for the module grid, and closing a panel from its own tile.
+// The grid itself works without this: "Close" in each panel is a label.
 const tiles = document.querySelector<HTMLElement>(".suite .tiles");
 
 if (tiles !== null) {
   tiles.closest(".suite")?.classList.add("is-scripted");
+  const none = tiles.querySelector<HTMLInputElement>("#m-none");
   const radio = (id: string) =>
     document.querySelector<HTMLInputElement>(`#m-${CSS.escape(id)}`);
+  const current = () =>
+    tiles.querySelector<HTMLInputElement>('input[name="module"]:checked');
+  const remember = (input: HTMLInputElement | null) => {
+    const hash = input === null || input.value === "" ? "" : `#module-${input.value}`;
+    history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
+  };
+  const close = () => {
+    if (none === null) return;
+    none.checked = true;
+    remember(none);
+  };
 
   const openFromHash = (scroll: boolean) => {
     const match = /^#module-([a-z]+)$/.exec(window.location.hash);
@@ -26,18 +39,24 @@ if (tiles !== null) {
 
   tiles.addEventListener("change", (event) => {
     const input = event.target as HTMLInputElement;
-    if (input.name !== "module") return;
-    history.replaceState(null, "", `#module-${input.value}`);
+    if (input.name === "module") remember(input);
   });
 
-  // Choosing a group opens its first module, so a panel is always shown.
+  // A second tap on the open module's tile closes its panel.
+  tiles.addEventListener("click", (event) => {
+    const tile = (event.target as HTMLElement).closest<HTMLLabelElement>("label.tile");
+    if (tile === null || current()?.id !== tile.htmlFor) return;
+    event.preventDefault();
+    close();
+  });
+
+  // A group that does not hold the open module closes it, so the grid
+  // looks the same as at first load when the visitor returns to "All".
   document.querySelector(".suite .chips")?.addEventListener("change", (event) => {
     const group = (event.target as HTMLInputElement).value;
-    const current = tiles.querySelector<HTMLInputElement>("input:checked");
-    if (group === "all" || current?.dataset.group === group) return;
-    const first = tiles.querySelector<HTMLInputElement>(
-      `input[data-group="${group}"]`,
-    );
-    if (first !== null) first.checked = true;
+    const open = current();
+    if (group !== "all" && open !== null && open !== none && open.dataset.group !== group) {
+      close();
+    }
   });
 }

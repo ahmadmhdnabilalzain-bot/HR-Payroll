@@ -412,8 +412,8 @@ test("the grid holds every module and opens one description at a time", async ({
     await expect(page.locator(".tiles .tile svg.micon")).toHaveCount(23);
     await expect(page.locator(".tiles .panel")).toHaveCount(23);
     const open1 = page.locator(".tiles .panel:visible");
-    await expect(open1).toHaveCount(1);
-    await expect(open1).toHaveAttribute("id", "module-people");
+    // Nothing is open until the visitor picks a module.
+    await expect(open1).toHaveCount(0);
     await page.locator("label[for=m-tax]").click();
     await expect(open1).toHaveCount(1);
     await expect(open1).toHaveAttribute("id", "module-tax");
@@ -422,6 +422,10 @@ test("the grid holds every module and opens one description at a time", async ({
     await page.locator("#m-tax").focus();
     await page.keyboard.press("ArrowDown");
     await expect(open1).toHaveAttribute("id", "module-sales");
+    // "Close" in the panel works on its own, and the address forgets the module.
+    await open1.locator(".panel__close").click();
+    await expect(open1).toHaveCount(0);
+    await expect(page).not.toHaveURL(/#module-/);
     const thin = await page
       .locator(".tiles .panel")
       .evaluateAll(
@@ -440,7 +444,8 @@ test("a module link opens that module, and a group chip filters the grid", async
   await expect(shown).toContainText("104.17");
   await page.locator("label[for=g-finance]").click();
   await expect(page.locator(".tiles .tile:visible")).toHaveCount(3);
-  await expect(shown).toHaveAttribute("id", "module-books");
+  // The open module is not in this group, so its panel closes.
+  await expect(shown).toHaveCount(0);
   await page.locator("label[for=g-all]").click();
   await expect(page.locator(".tiles .tile:visible")).toHaveCount(23);
   // "works with" opens the sibling module in place
@@ -684,5 +689,55 @@ test("the phone menu opens, closes on Escape and returns focus to its button", a
     await menu.locator("summary").click();
     await menu.locator("a").first().click();
     await expect(menu).not.toHaveAttribute("open", "");
+  }
+});
+
+// Owner's defect, 3 December 2026: on a phone the first module's panel was
+// open at load and pushed 21 of the 23 tiles out of sight.
+test("module grid on a phone: nothing open at load, a tile opens and closes its own panel", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const path of ["/", "/ar/"]) {
+    await open(page, path);
+    const open_ = page.locator(".tiles .panel:visible");
+    const layout = () =>
+      page.evaluate(() => {
+        const top = document.querySelector(".suite")?.getBoundingClientRect().top ?? 0;
+        return [...document.querySelectorAll<HTMLElement>(".tiles .tile")]
+          .filter((tile) => tile.offsetParent !== null)
+          .map((tile) => Math.round(tile.getBoundingClientRect().top - top));
+      });
+    await expect(open_).toHaveCount(0);
+    const first = await layout();
+    expect(first).toHaveLength(23);
+    expect(first.filter((y) => y < 1.5 * 812).length).toBeGreaterThanOrEqual(8);
+
+    // A tile opens its panel directly under its own row.
+    const tile = page.locator('label[for="m-leave"]');
+    await tile.click();
+    await expect(open_).toHaveCount(1);
+    const panel = page.locator("#module-leave");
+    await expect(panel).toBeVisible();
+    const [t, p] = await Promise.all([tile.boundingBox(), panel.boundingBox()]);
+    const gap = (p?.y ?? 0) - ((t?.y ?? 0) + (t?.height ?? 0));
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThan(48);
+    // The same tile closes it again.
+    await tile.click();
+    await expect(open_).toHaveCount(0);
+    await page.mouse.move(0, 0); // a tile under the pointer lifts by 2 px
+    await page.waitForTimeout(300);
+    expect(await layout()).toEqual(first);
+
+    // A group and back to "All": the same state as at load.
+    await tile.click();
+    await page.locator('label[for="g-pay"]').click();
+    await expect(open_).toHaveCount(0);
+    await page.locator('label[for="g-all"]').click();
+    await expect(open_).toHaveCount(0);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    expect(await layout()).toEqual(first);
   }
 });

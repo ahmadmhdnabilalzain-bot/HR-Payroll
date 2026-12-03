@@ -35,6 +35,8 @@ export const en = {
     title:
       "Choose a module",
     all: "All",
+    none: "No module open",
+    close: "Close",
     indexLabel: "All {n} modules",
     groups: {
       people: "People",

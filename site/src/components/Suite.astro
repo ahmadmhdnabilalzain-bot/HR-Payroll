@@ -1,7 +1,7 @@
 ---
 /**
  * The module grid is the module section. Each tile is a radio label;
- * the chosen module's panel opens under its row (the grid packs densely
+ * nothing is open at first, and the chosen module's panel opens under its row (the grid packs densely
  * so the full-width panel lands after the row that holds its tile).
  * It works without script; src/scripts/suite.ts adds deep links.
  */
@@ -45,8 +45,11 @@ type LinkKey = keyof Dict["modules"]["links"];
 
   <fieldset class="tiles">
     <legend class="sr-only">{t.modules.title}</legend>
+    {/* Nothing is open at load: on a phone an open panel would push most
+        of the tiles out of sight. This choice is also what "Close" picks. */}
+    <input class="sr-only" type="radio" name="module" id="m-none" value="" checked aria-label={t.modules.none} />
     {
-      MODULES.map((m, i) => {
+      MODULES.map((m) => {
         const copy = t.modules.items[m.id];
         return (
           <>
@@ -57,7 +60,6 @@ type LinkKey = keyof Dict["modules"]["links"];
               id={`m-${m.id}`}
               value={m.id}
               data-group={m.group}
-              checked={i === 0}
             />
             <label class="tile" for={`m-${m.id}`} data-group={m.group}>
               <ModuleIcon id={m.id} size={52} />
@@ -72,6 +74,7 @@ type LinkKey = keyof Dict["modules"]["links"];
               id={`module-${m.id}`}
               data-group={m.group}
             >
+              <label class="panel__close" for="m-none">{t.modules.close}</label>
               <div class="panel__text">
                 <p class="panel__label">{t.modules.groups[m.group]}</p>
                 <h2>{copy.name}</h2>
