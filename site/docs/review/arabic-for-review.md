@@ -409,4 +409,20 @@ within 60 and is unchanged.
 Removed in both languages: the no-script note under the form, and the
 "works with" line assistant>expenses (the server's receipt reader is a
 stub: "no OCR is built").
+
+Tenth round (3 December 2026): third subject, the "may have been sent"
+outcome, and wording corrections.
+
+| Key | Arabic | English |
+|---|---|---|
+| contact.subjects.other (radio label) | أمر آخر | Something else |
+| contact.unsure (message under the form) | ربما أُرسل طلبك. إذا لم يصلك رد خلال يومَي عمل، يُرجى إرساله مرة أخرى. | Your request may have been sent. If you have no reply within two working days, please send it once more. |
+| result.unsure.title | ربما أُرسل طلبك | Your request may have been sent |
+| result.unsure.body | لم تؤكّد خدمة البريد الإرسال في الوقت المحدد. إذا لم يصلك رد خلال يومَي عمل، يُرجى إرساله مرة أخرى. | The mail service did not confirm in time. If you have no reply within two working days, please send it once more. |
+| contact.consentBox (ending, replaces the line above) | ...وهي معالجة قد تجري خارج الإمارات. | ...which may take place outside the UAE. |
+| privacy, who handles it (replaces the line above) | ...لذلك قد تجري هذه المعالجة خارج الإمارات... | ...so this processing may take place outside the UAE... |
+| assistant.detail (replaces the line above) | عند إخفاء المبالغ تُحجب الأرقام في الإجابة أيضًا، ويُسجَّل كل استخدام. | When amounts are set to hidden, figures in an answer are masked too, and each use is recorded. |
+| terms, this website (age; ending changed) | ...ويتصرف باسم شركة أو مؤسسة. | ...acting for one. |
+| terms, accessibility 5 (now names the subject; replaces the line above) | للإبلاغ عن عائق، يكفي استخدام النموذج في هذا الموقع واختيار «أمر آخر» موضوعًا وذكر ما لم يعمل، وسنصلحه. | To report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it. |
+
 | footer.follow (accessible name of a social link; "{n}" is the account's Latin name, isolated) | QuotesDone Technologies على {n} | QuotesDone Technologies on {n} |

@@ -12,7 +12,7 @@ const MAX_BODY_BYTES = FIELD_CHARS * 9 + 1024;
 
 export type CappedBody =
   | { ok: true; bytes: Uint8Array }
-  | { ok: false; error: "too-large" };
+  | { ok: false; error: "too-large" | "bad-request" };
 
 /**
  * Reads a body without ever holding more than the cap. A declared length
@@ -26,15 +26,20 @@ export async function readCapped(request: Request, max = MAX_BODY_BYTES): Promis
   if (reader === undefined) return { ok: true, bytes: new Uint8Array() };
   const chunks: Uint8Array[] = [];
   let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > max) {
-      await reader.cancel();
-      return { ok: false, error: "too-large" };
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > max) {
+        await reader.cancel();
+        return { ok: false, error: "too-large" };
+      }
+      chunks.push(value);
     }
-    chunks.push(value);
+  } catch {
+    // The client dropped the connection part-way through the body.
+    return { ok: false, error: "bad-request" };
   }
   const bytes = new Uint8Array(size);
   let at = 0;

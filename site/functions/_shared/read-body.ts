@@ -21,7 +21,10 @@ export async function readBody(request: Request): Promise<BodyResult> {
     return { ok: false, status: 415, error: "unsupported-media-type", form };
   }
   const body = await readCapped(request);
-  if (!body.ok) return { ok: false, status: 413, error: "too-large", form };
+  if (!body.ok) {
+    const status = body.error === "too-large" ? 413 : 400;
+    return { ok: false, status, error: body.error, form };
+  }
   const text = new TextDecoder().decode(body.bytes);
   if (form) return { ok: true, raw: Object.fromEntries(new URLSearchParams(text)), form };
   try {

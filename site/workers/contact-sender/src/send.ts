@@ -1,4 +1,5 @@
 import { log } from "../../../src/lib/log";
+import { LATE, within } from "../../../src/lib/within";
 import type { OutgoingEmail, SendEmailBinding } from "./types";
 
 const CLOUDFLARE_CODE = /^E_[A-Z_]+$/;
@@ -7,9 +8,10 @@ const CLOUDFLARE_CODE = /^E_[A-Z_]+$/;
 const SEND_TIMEOUT_MS = 8_000;
 
 /**
- * Sends one e-mail, once. Returns false on failure or when the mail
- * service has not answered in time, after logging only the Cloudflare
- * error code: the error text can name the recipient.
+ * Sends one e-mail, once. "failed" means the mail service refused it;
+ * "timeout" means it had not answered in time, so the mail may still have
+ * gone. Only the Cloudflare error code is logged: the error text can name
+ * the recipient.
  *
  * Never retried, here or by the caller: a send that timed out may still
  * have gone through, and a second attempt would deliver the mail twice.
@@ -19,23 +21,17 @@ export async function deliver(
   mail: OutgoingEmail,
   requestId: string,
   timeoutMs = SEND_TIMEOUT_MS,
-): Promise<boolean> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<"late">((resolve) => {
-    timer = setTimeout(() => resolve("late"), timeoutMs);
-  });
+): Promise<"sent" | "failed" | "timeout"> {
   try {
-    const first = await Promise.race([binding.send(mail), late]);
-    if (first === "late") {
+    const first = await within(binding.send(mail), timeoutMs);
+    if (first === LATE) {
       log("error", "contact.send-timeout", requestId, { afterMs: timeoutMs });
-      return false;
+      return "timeout";
     }
-    return true;
+    return "sent";
   } catch (err) {
     log("error", "contact.send-failed", requestId, { code: codeOf(err) });
-    return false;
-  } finally {
-    clearTimeout(timer);
+    return "failed";
   }
 }
 

@@ -6,10 +6,12 @@ import type { OutgoingEmail, SenderPayload } from "./types";
 const SUBJECT_PREFIX: Record<ContactSubject, string> = {
   demo: "Demo request: ",
   privacy: "Privacy request: ",
+  other: "Website message: ",
 };
 const SUBJECT_LABEL: Record<ContactSubject, string> = {
   demo: "Book a demo",
   privacy: "Privacy request",
+  other: "Something else",
 };
 /** The sender only composes a message that carried consent (payload.ts). */
 const CONSENT_LINE = `given, notice of ${NOTICE_DATE}`;

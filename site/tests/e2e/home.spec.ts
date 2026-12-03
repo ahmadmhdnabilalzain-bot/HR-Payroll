@@ -648,7 +648,8 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
     await form.locator("#c-message").fill("Hello");
     await form.locator("#c-consent").check();
   };
-  for (const code of [429, 500, 502, 503, 422, 403]) {
+  await expect(form.locator('input[name="subject"]')).toHaveCount(3);
+  for (const code of [429, 504, 500, 502, 503, 422, 403]) {
     await page.unroute("**/api/contact");
     await page.route("**/api/contact", (route) => route.fulfill({ status: code, body: "{}" }));
     await fill();
@@ -658,7 +659,9 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
     await expect(status).toHaveText(
       code === 429
         ? "Too many requests from this connection. Please wait a minute and try again."
-        : "Could not send your request. Please try again in a few minutes.",
+        : code === 504
+          ? "Your request may have been sent. If you have no reply within two working days, please send it once more."
+          : "Could not send your request. Please try again in a few minutes.",
     );
     // What the visitor wrote is kept after a failure.
     await expect(form.locator("#c-message")).toHaveValue("Hello");
@@ -795,6 +798,8 @@ const allRoutes = [
   "/ar/check-form/",
   "/not-sent/",
   "/ar/not-sent/",
+  "/maybe-sent/",
+  "/ar/maybe-sent/",
 ];
 
 test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({ page }) => {
@@ -863,6 +868,8 @@ test("a form post without scripts lands on a result page, in the form's language
     ["/ar/sent/", "ar"],
     ["/ar/check-form/", "ar"],
     ["/ar/not-sent/", "ar"],
+    ["/maybe-sent/", "en"],
+    ["/ar/maybe-sent/", "ar"],
   ] as const) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
@@ -916,28 +923,35 @@ test("page weight: the first load on a phone stays inside the budget", async ({ 
   }
 });
 
-test("footer: the company's social link is a plain link with a name, opened safely", async ({
+test("footer: the company's social links are plain links with names, opened safely", async ({
   page,
 }) => {
-  for (const [path, name] of [
-    ["/", "QuotesDone Technologies on Instagram"],
-    ["/ar/", /QuotesDone Technologies.*على.*Instagram/],
-    ["/privacy/", "QuotesDone Technologies on Instagram"],
-  ] as const) {
-    const requests: string[] = [];
-    page.on("request", (r) => requests.push(new URL(r.url()).host));
+  const expected = [
+    ["Instagram", "https://www.instagram.com/quotesdone.technologies"],
+    ["LinkedIn", "https://www.linkedin.com/company/quotesdone/"],
+    ["TikTok", "https://www.tiktok.com/@quotesdone.technologies"],
+    ["YouTube", "https://youtube.com/@quotesdone.technologies"],
+    ["Facebook", "https://www.facebook.com/share/1Bm84ttJGy/"],
+    ["X", "https://x.com/QuotesdoneUAE"],
+  ] as const;
+  for (const path of ["/", "/ar/", "/privacy/"]) {
+    const hosts: string[] = [];
+    page.on("request", (r) => hosts.push(new URL(r.url()).host));
     await page.goto(path);
     const links = page.locator('.site-footer a[target="_blank"]');
-    await expect(links).toHaveCount(1);
-    const link = links.first();
-    await expect(link).toHaveAttribute("href", "https://www.instagram.com/quotesdone.technologies");
-    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    await expect(link).toHaveAccessibleName(name);
-    await expect(link).toHaveText("Instagram");
-    // Nothing is loaded from that site, and no other social address is on the page.
-    expect(requests.filter((host) => /instagram|facebook|linkedin|x\.com|twitter/.test(host))).toEqual([]);
-    const html = await page.content();
-    expect(html).not.toMatch(/linkedin\.com|facebook\.com|x\.com\/|twitter\.com/);
+    await expect(links).toHaveCount(expected.length);
+    for (const [i, [name, href]] of expected.entries()) {
+      const link = links.nth(i);
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(link).toHaveText(name);
+      await expect(link).toHaveAccessibleName(
+        path.startsWith("/ar") ? new RegExp(`QuotesDone Technologies.*على.*${name}`) : `QuotesDone Technologies on ${name}`,
+      );
+      expect(new URL(href).search).toBe("");
+    }
+    // Nothing is loaded from any of those sites.
+    expect(hosts.filter((host) => !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))).toEqual([]);
     const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
     expect(results.violations, path).toEqual([]);
   }

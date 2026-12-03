@@ -312,7 +312,7 @@ export const en = {
         text:
           "Answers set questions from the company's own records by " +
           "documented rules. It calls no AI model.",
-        detail: "Amounts and identifiers are masked while hidden, and each use is recorded.",
+        detail: "When amounts are set to hidden, figures in an answer are masked too, and each use is recorded.",
       },
     },
   },
@@ -516,6 +516,10 @@ export const en = {
       title: "Your request was not sent",
       body: "Something went wrong, or too many requests came from your connection. Please wait a few minutes and try again.",
     },
+    unsure: {
+      title: "Your request may have been sent",
+      body: "The mail service did not confirm in time. If you have no reply within two working days, please send it once more.",
+    },
     back: "Back to the form",
   },
   notFound: {
@@ -651,11 +655,11 @@ export const en = {
     send: "Send request",
     assurances: ["We reply by e-mail", "No cookies, no trackers"],
     subject: "Subject",
-    subjects: { demo: "Book a demo", privacy: "Privacy request" },
+    subjects: { demo: "Book a demo", privacy: "Privacy request", other: "Something else" },
     consentBox:
       "I agree to QuotesDone Technologies using these details to answer my " +
       "request, including processing by its hosting and e-mail provider, " +
-      "which takes place outside the UAE.",
+      "which may take place outside the UAE.",
     consentLink: "Privacy notice",
     errors: {
       name: "Enter your name",
@@ -670,6 +674,7 @@ export const en = {
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
     limited: "Too many requests from this connection. Please wait a minute and try again.",
+    unsure: "Your request may have been sent. If you have no reply within two working days, please send it once more.",
   },
   footer: {
     tagline:
@@ -722,7 +727,7 @@ export const en = {
       [
         "Who handles it",
         [
-          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing takes place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
+          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing may take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
         ],
       ],
       [
@@ -819,7 +824,7 @@ export const en = {
           "How it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.",
           "Known limits: the site has not yet been audited with a screen reader.",
           "Last reviewed on 3 December 2026.",
-          "To report a barrier, use the form on this site and say what did not work; we will fix it.",
+          "To report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.",
         ],
       ],
       [

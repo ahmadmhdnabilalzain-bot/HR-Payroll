@@ -11,7 +11,7 @@ const { t, page = "home" } = Astro.props;
 const lang = t.lang === "ar" ? "ar" : "en";
 const other = lang === "ar" ? "en" : "ar";
 const base = page === "home" ? "" : t.home;
-import social from "../data/social.json";
+import { SOCIAL as social } from "../data/social";
 import { isolate } from "../i18n";
 
 // "{n}" is filled after the dictionary was isolated, so the Latin name is

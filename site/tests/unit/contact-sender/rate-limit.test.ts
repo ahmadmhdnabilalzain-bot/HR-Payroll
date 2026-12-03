@@ -68,8 +68,19 @@ describe("contact sender rate limit", () => {
   it("uses one shared key when the IP header is missing", async () => {
     const { binding, limit } = limiter(true);
     const { env } = makeEnv(binding);
-    await handleRequest(post(), env, () => NOW);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await handleRequest(post({ "x-request-id": "ray-5" }), env, () => NOW);
     expect(limit).toHaveBeenCalledWith({ key: "ip:shared" });
+    // Everyone shares one allowance then, so it is worth a line in the log.
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(warn.mock.calls[0]?.[0]))).toEqual({
+      level: "warn",
+      event: "contact.rate-limit-shared-key",
+      requestId: "ray-5",
+    });
+    warn.mockClear();
+    await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("still sends, with one structured warning, when the binding is absent", async () => {

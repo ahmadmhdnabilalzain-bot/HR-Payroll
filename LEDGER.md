@@ -7476,3 +7476,30 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   addresses had changed. The site emits no Organization object, so no
   `sameAs` was added.
 
+
+## 29v. Website: review fixes on the contact path, third subject, six social links (3 Dec 2026)
+
+Decided by the build session; lead's review batch S1 to S7, C1 to C4 and item 23.
+
+- A form post must show where it came from: an allowed Origin, or
+  Sec-Fetch-Site same-origin. With neither header it is refused. A refused
+  form post gets 403 and one line of plain text; every other form outcome
+  is a 303 to a fixed result page. The Referer only picks the language.
+- A timeout is its own outcome, `send-timeout` (504), on both hops: the mail
+  may have gone. The page and a new result page (`/maybe-sent/`, both
+  languages) say so. Both waits are a timer raced against the call
+  (`src/lib/within.ts`); the earlier test relied on the binding honouring an
+  abort signal, which Cloudflare's documentation does not promise, and it
+  failed on CI.
+- A body that breaks mid-read answers 400, not a crash. A request with no
+  visitor IP is limited under one shared key and logs
+  `contact.rate-limit-shared-key`.
+- Third subject, "Something else" (mail subject "Website message: <name>"),
+  so an accessibility report has a place to go.
+- Wording: processing "may take place outside the UAE"; the assistant line
+  now says what the product does (figures masked when amounts are hidden).
+- Footer: six company accounts, in the order Instagram, LinkedIn, TikTok,
+  YouTube, Facebook, X. Plain links, new tab, `noopener noreferrer`,
+  nothing loaded from those sites. The Facebook address is a share link and
+  should be replaced by the page's own address when the owner has it.
+- New Arabic for review: tenth round in `site/docs/review/arabic-for-review.md`.

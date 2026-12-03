@@ -37,6 +37,9 @@ describe("composeEmail", () => {
     expect(privacy.subject).toBe("Privacy request: Sara Khan");
     expect(privacy.text).toContain("Subject: Privacy request");
     expect(privacy.html).toContain("<strong>Subject:</strong> Privacy request");
+    const other = composeEmail({ ...payload, subject: "other" }, TO, NOW);
+    expect(other.subject).toBe("Website message: Sara Khan");
+    expect(other.text).toContain("Subject: Something else");
   });
   it("records the consent and the notice it refers to, and no IP address", () => {
     const mail = composeEmail(payload, TO, NOW);

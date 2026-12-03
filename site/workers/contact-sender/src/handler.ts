@@ -26,8 +26,8 @@ export async function handleRequest(
     log("info", "contact.sent", requestId);
     return json(200, { ok: true });
   }
-  // send-failed is logged where it happens, with its code.
-  if (error !== "send-failed") log("warn", "contact.refused", requestId, { error });
+  // A failed or timed-out send is logged where it happens, with its code.
+  if (error !== "send-failed" && error !== "send-timeout") log("warn", "contact.refused", requestId, { error });
   return failure(error);
 }
 
@@ -45,5 +45,7 @@ async function attempt(
   const to = recipientFrom(env);
   if (!to.ok) return to.error;
   const mail = composeEmail(payload.value, to.value, now());
-  return (await deliver(env.EMAIL, mail, requestId)) ? null : "send-failed";
+  const result = await deliver(env.EMAIL, mail, requestId);
+  if (result === "sent") return null;
+  return result === "timeout" ? "send-timeout" : "send-failed";
 }

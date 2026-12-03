@@ -20,8 +20,11 @@ export async function admit(request: Request, env: Env, requestId: string): Prom
     log("warn", "contact.rate-limit-unbound", requestId);
     return true;
   }
+  const key = keyFor(request);
+  // No visitor address reached us: all such requests share one bucket.
+  if (key === SHARED_KEY) log("warn", "contact.rate-limit-shared-key", requestId);
   try {
-    const { success } = await env.RATE_LIMIT.limit({ key: keyFor(request) });
+    const { success } = await env.RATE_LIMIT.limit({ key });
     if (!success) log("warn", "contact.rate-limited", requestId);
     return success;
   } catch (err) {

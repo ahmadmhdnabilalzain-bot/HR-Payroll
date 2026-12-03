@@ -12,7 +12,7 @@ import Header from "./Header.astro";
 
 interface Props {
   locale: Locale;
-  kind: "missing" | "sent" | "check" | "failed";
+  kind: "missing" | "sent" | "check" | "failed" | "unsure";
 }
 const { locale, kind } = Astro.props;
 const t = dict(locale);

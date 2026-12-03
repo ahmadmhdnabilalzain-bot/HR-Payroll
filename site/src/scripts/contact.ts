@@ -14,6 +14,7 @@ interface Messages {
   sent: string;
   failed: string;
   limited: string;
+  unsure: string;
 }
 
 /** The message for one field's error code; empty when there is none. */
@@ -36,6 +37,14 @@ function textFor(
     default:
       return "";
   }
+}
+
+/** 429: too many requests for now. 504: no confirmation in time, so the
+ * request may have been sent. Anything else: the general sentence. */
+function failureText(status: number, messages: Messages): string {
+  if (status === 429) return messages.limited;
+  if (status === 504) return messages.unsure;
+  return messages.failed;
 }
 
 const form = document.querySelector<HTMLFormElement>("form[data-contact]");
@@ -101,8 +110,7 @@ if (form !== null) {
           form.reset();
           say(messages.sent, "ok");
         } else {
-          // 429: this connection has sent too many requests for now.
-          say(response.status === 429 ? messages.limited : messages.failed, "error");
+          say(failureText(response.status, messages), "error");
         }
       })
       .catch(() => say(messages.failed, "error"))

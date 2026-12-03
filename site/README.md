@@ -57,7 +57,9 @@ Pages Functions cannot declare a `send_email` binding, so a separate Worker,
 the `CONTACT_SENDER` service binding. The sender sends one e-mail:
 
 - from `demo@mubinflow.com` ("MubinFlow website") to the secret `CONTACT_TO`;
-- `replyTo` the visitor's address; subject "Demo request: <name>", with line
+- `replyTo` the visitor's address; subject "Demo request: <name>", "Privacy request:
+  <name>" or "Website message: <name>" by the subject chosen (book a demo,
+  privacy request, something else), with line
   breaks and control characters removed and the length capped;
 - plain text and HTML bodies, every visitor value HTML-escaped; the page
   language and a UTC timestamp.
@@ -68,20 +70,37 @@ Answers from the Function to the page's script (JSON): 200 `{ok:true}`;
 `unsupported-media-type`; 405 for any method but POST; 429 `rate-limited`
 (more than 5 requests in 60 seconds from one IP); 503 `not-configured` (no
 `CONTACT_SENDER` binding, or no valid `CONTACT_TO` on the sender); 502
-`send-failed`. The sender validates again.
+`send-failed`; 504 `send-timeout` (the wait ran out, so the mail may or may
+not have gone; the page says so and asks the visitor to send once more only
+if no reply comes within two working days). The sender validates again.
 
 With scripts off the browser posts the form itself (form-encoded). The same
 checks run, and the answer is a 303 redirect to a result page in the form's
-language: `/sent/`, `/check-form/` or `/not-sent/` (under `/ar/` for
-Arabic). A visitor never sees raw JSON.
+language: `/sent/`, `/check-form/`, `/not-sent/` or `/maybe-sent/` (under
+`/ar/` for Arabic). A visitor never sees raw JSON.
+
+The rule for the form path: every outcome is a 303 to one of those fixed
+pages (too large, rate-limited, not configured and a broken upload all go
+to `/not-sent/`; a timeout goes to `/maybe-sent/`), with one exception. A
+form post that cannot show it came from this site gets 403 and one line of
+plain text, because a redirect would land a visitor of another site on our
+pages. To pass, a form post needs an `Origin` this site allows, or
+`Sec-Fetch-Site: same-origin`; with neither header it is refused. The
+script's JSON path keeps its own check (a JSON post cannot be sent
+cross-site without a preflight). The Referer only chooses the language of
+the result page, never the address.
 
 Body cap: about 40 kB (`src/lib/body.ts`), sized so the longest valid
 message always fits. The body is read in pieces and reading stops at the
 cap; a missing Content-Length does not get round it.
 
-Timeouts and retries: the Function waits 10 seconds for the sender, the
+Timeouts and retries: the Function waits 12 seconds for the sender, the
 sender 8 seconds for the mail service; either timeout answers
-`send-failed`. Nothing retries a send, ever: a send that timed out may
+`send-timeout` (504), never `send-failed`. Both waits are a timer raced
+against the call (`src/lib/within.ts`), not an abort signal alone:
+Cloudflare's service-binding page says a cancellation passes through a
+binding, but does not say the binding's `fetch` rejects when the signal on
+the Request fires, so the code does not depend on it. Nothing retries a send, ever: a send that timed out may
 still have gone through, and a retry would deliver the mail twice.
 
 Duplicate submissions: the protections are the send button, disabled while

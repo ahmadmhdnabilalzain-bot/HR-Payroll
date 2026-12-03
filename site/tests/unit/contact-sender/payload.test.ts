@@ -36,7 +36,7 @@ describe("parsePayload", () => {
   it("rejects a message without consent or with an unknown subject", () => {
     expect(parsePayload({ ...base, consent: false }).ok).toBe(false);
     expect(parsePayload({ ...base, consent: undefined }).ok).toBe(false);
-    expect(parsePayload({ ...base, subject: "other" }).ok).toBe(false);
+    expect(parsePayload({ ...base, subject: "sales" }).ok).toBe(false);
     const privacy = parsePayload({ ...base, subject: "privacy" });
     expect(privacy.ok && privacy.value.subject).toBe("privacy");
   });

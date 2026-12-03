@@ -1,4 +1,5 @@
 import { log, REQUEST_ID_HEADER } from "../../src/lib/log";
+import { LATE, within } from "../../src/lib/within";
 import type { PageLanguage, ServiceBinding } from "./types";
 
 export interface ForwardPayload {
@@ -10,24 +11,32 @@ export interface ForwardPayload {
   lang: PageLanguage;
 }
 
-export type ForwardOutcome =
-  | { ok: true }
-  | { ok: false; error: "rate-limited" | "not-configured" | "send-failed" };
+type ForwardError = "rate-limited" | "not-configured" | "send-failed" | "send-timeout";
+export type ForwardOutcome = { ok: true } | { ok: false; error: ForwardError };
 
 /** Stable codes the sender may answer with that the Function passes on. */
-const PASSED_ON = ["rate-limited", "not-configured"] as const;
+const PASSED_ON = ["rate-limited", "not-configured", "send-timeout"] as const;
 
 /** The host is ignored by a service binding; the path is informational. */
 const SENDER_URL = "https://contact-sender.internal/";
 
-/** How long the Function waits for the sender before giving up. */
-const SENDER_TIMEOUT_MS = 10_000;
+/**
+ * How long the Function waits for the sender. Longer than everything the
+ * sender does (its own 8 s wait for the mail service included), so the
+ * sender normally answers first, with the true outcome.
+ */
+const SENDER_TIMEOUT_MS = 12_000;
 
 /**
  * Hands the validated message to the sender Worker and reads its answer.
  * One attempt only: a retry could send the same e-mail twice. Only event
  * names, statuses and the request id are logged: the message is personal
  * data.
+ *
+ * The wait is a race against a timer, not only an abort signal: Cloudflare
+ * documents that cancellation passes through a service binding, but not
+ * that the binding's fetch rejects when a signal on the Request aborts.
+ * A timeout is its own outcome, because the mail may still have gone.
  */
 export async function forwardToSender(
   binding: ServiceBinding,
@@ -43,23 +52,25 @@ export async function forwardToSender(
   if (visitorIp !== null && visitorIp !== "") {
     headers["x-visitor-ip"] = visitorIp;
   }
+  const abort = new AbortController();
   const request = new Request(SENDER_URL, {
     method: "POST",
     headers,
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: abort.signal,
   });
-  let response: Response;
   try {
-    response = await binding.fetch(request);
+    const first = await within(binding.fetch(request), timeoutMs);
+    if (first === LATE) {
+      abort.abort();
+      log("error", "contact.sender-timeout", requestId, { afterMs: timeoutMs });
+      return { ok: false, error: "send-timeout" };
+    }
+    return await readAnswer(first, requestId);
   } catch (err) {
-    const timedOut = nameOf(err) === "TimeoutError" || nameOf(err) === "AbortError";
-    log("error", timedOut ? "contact.sender-timeout" : "contact.sender-unreachable", requestId, {
-      error: nameOf(err),
-    });
+    log("error", "contact.sender-unreachable", requestId, { error: nameOf(err) });
     return { ok: false, error: "send-failed" };
   }
-  return readAnswer(response, requestId);
 }
 
 async function readAnswer(response: Response, requestId: string): Promise<ForwardOutcome> {
@@ -79,9 +90,7 @@ async function readAnswer(response: Response, requestId: string): Promise<Forwar
   return { ok: false, error };
 }
 
-type Passed = "rate-limited" | "not-configured" | "send-failed";
-
-function passedOn(answer: unknown): Passed {
+function passedOn(answer: unknown): ForwardError {
   if (!isFailure(answer)) return "send-failed";
   const match = PASSED_ON.find((code) => code === answer.error);
   return match ?? "send-failed";

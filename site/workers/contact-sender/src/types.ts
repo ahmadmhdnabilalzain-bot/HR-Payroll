@@ -54,7 +54,8 @@ export type SenderError =
   | "invalid-message"
   | "rate-limited"
   | "not-configured"
-  | "send-failed";
+  | "send-failed"
+  | "send-timeout";
 
 export type Result<T> =
   | { ok: true; value: T }

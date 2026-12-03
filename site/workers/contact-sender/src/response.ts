@@ -8,6 +8,7 @@ const STATUS: Record<SenderError, number> = {
   "rate-limited": 429,
   "not-configured": 503,
   "send-failed": 502,
+  "send-timeout": 504,
 };
 
 export function json(status: number, body: Record<string, unknown>): Response {

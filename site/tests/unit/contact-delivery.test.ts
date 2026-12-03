@@ -174,10 +174,136 @@ describe("POST /api/contact delivery", () => {
   const formPost = (fields: Record<string, string>, headers: Record<string, string> = {}) =>
     new Request("https://mubinflow.ae/api/contact", {
       method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded", ...headers },
+      // A browser sends Origin with its own form post.
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        origin: "https://mubinflow.ae",
+        ...headers,
+      },
       body: new URLSearchParams(fields).toString(),
     });
   const formGood = { ...good, consent: "on" };
+  const bareForm = (headers: Record<string, string>) =>
+    new Request("https://mubinflow.ae/api/contact", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", ...headers },
+      body: new URLSearchParams(formGood).toString(),
+    });
+
+  it("a form post must prove where it came from; without Origin or Sec-Fetch-Site it is refused", async () => {
+    const refused = [
+      {},
+      { "sec-fetch-site": "cross-site" },
+      { "sec-fetch-site": "none" },
+      { origin: "https://evil.example" },
+      { origin: "https://evil.example", "sec-fetch-site": "same-origin" },
+    ];
+    for (const headers of refused) {
+      const sender = fakeSender();
+      const res = await send(bareForm(headers), { CONTACT_SENDER: sender.binding });
+      expect(res.status, JSON.stringify(headers)).toBe(403);
+      // One plain line, never JSON and never a redirect to our pages.
+      expect(res.headers.get("content-type")).toMatch(/^text\/plain/);
+      expect(res.headers.get("location")).toBeNull();
+      expect(await res.text()).not.toContain("{");
+      expect(sender.calls).toHaveLength(0);
+    }
+    for (const headers of [{ origin: "https://mubinflow.ae" }, { "sec-fetch-site": "same-origin" }]) {
+      const res = await send(bareForm(headers), { CONTACT_SENDER: fakeSender().binding });
+      expect(res.status, JSON.stringify(headers)).toBe(303);
+    }
+    // The script's JSON path is unchanged: no headers is still accepted.
+    expect((await send(jsonPost(good), { CONTACT_SENDER: fakeSender().binding })).status).toBe(200);
+  });
+
+  it("every other form-path outcome is a redirect to one of the fixed pages, never JSON", async () => {
+    const env = { CONTACT_SENDER: fakeSender().binding };
+    const pages = /^https:\/\/mubinflow\.ae\/(ar\/)?(sent|check-form|not-sent|maybe-sent)\/$/;
+    const big = "x".repeat(60 * 1024);
+    const cases: Request[] = [
+      formPost({ ...formGood, message: big }),
+      // A short declared length does not get a long body through.
+      formPost({ ...formGood, message: big }, { "content-length": "20" }),
+      formPost(formGood, { referer: "https://evil.example/ar/" }),
+      formPost(formGood, { referer: "not a url" }),
+      formPost({ ...formGood, subject: "nonsense" }),
+    ];
+    for (const request of cases) {
+      const res = await send(request, env);
+      expect(res.status).toBe(303);
+      expect(res.headers.get("location")).toMatch(pages);
+      expect(await res.text()).toBe("");
+    }
+    const oversize = await send(formPost({ ...formGood, message: big }), env);
+    expect(oversize.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
+    // A hostile Referer can only choose the language of a fixed path.
+    const hostile = await send(formPost(formGood, { referer: "https://evil.example/ar/x?next=//evil" }), env);
+    expect(hostile.headers.get("location")).toBe("https://mubinflow.ae/ar/sent/");
+  });
+
+  it("gives the same verdict to the same input as JSON and as a form", async () => {
+    const table: [string, Record<string, string>, number, string][] = [
+      ["valid", {}, 200, "sent"],
+      ["no name", { name: "" }, 422, "check-form"],
+      ["bad address", { email: "sara@" }, 422, "check-form"],
+      ["no message", { message: "  " }, 422, "check-form"],
+      ["name too long", { name: "x".repeat(121) }, 422, "check-form"],
+      ["unknown subject", { subject: "sales" }, 422, "check-form"],
+      ["privacy subject", { subject: "privacy" }, 200, "sent"],
+      ["other subject", { subject: "other" }, 200, "sent"],
+      ["honeypot", { website: "http://spam" }, 200, "sent"],
+    ];
+    for (const [label, change, status, page] of table) {
+      const env = { CONTACT_SENDER: fakeSender().binding };
+      const asJson = await send(jsonPost({ ...good, ...change }), env);
+      expect(asJson.status, `json: ${label}`).toBe(status);
+      const asForm = await send(formPost({ ...formGood, ...change }), env);
+      expect(asForm.headers.get("location"), `form: ${label}`).toBe(`https://mubinflow.ae/${page}/`);
+    }
+    // Consent: false in JSON, an unticked box (absent field) in a form.
+    const env = { CONTACT_SENDER: fakeSender().binding };
+    expect((await send(jsonPost({ ...good, consent: false }), env)).status).toBe(422);
+    const { consent: _box, ...unticked } = formGood;
+    void _box;
+    expect((await send(formPost(unticked), env)).headers.get("location")).toBe(
+      "https://mubinflow.ae/check-form/",
+    );
+  });
+
+  it("a client that drops mid-body gets bad-request, not a crash", async () => {
+    const broken = () =>
+      new ReadableStream<Uint8Array>({
+        pull(controller) {
+          controller.error(new Error("connection reset"));
+        },
+      });
+    const request = (type: string) =>
+      new Request("https://mubinflow.ae/api/contact", {
+        method: "POST",
+        headers: { "content-type": type, origin: "https://mubinflow.ae" },
+        body: broken(),
+        // @ts-expect-error duplex is required by Node for a streamed body
+        duplex: "half",
+      });
+    const env = { CONTACT_SENDER: fakeSender().binding };
+    const asJson = await send(request("application/json"), env);
+    expect(asJson.status).toBe(400);
+    expect(await asJson.json()).toEqual({ ok: false, error: "bad-request" });
+    const asForm = await send(request("application/x-www-form-urlencoded"), env);
+    expect(asForm.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
+  });
+
+  it("a timeout is its own outcome: the mail may have gone", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    // The sender reports that the mail service did not confirm in time.
+    const late = fakeSender({ ok: false, error: "send-timeout" }, 504);
+    const asJson = await send(jsonPost(good), { CONTACT_SENDER: late.binding });
+    expect(asJson.status).toBe(504);
+    expect(await asJson.json()).toEqual({ ok: false, error: "send-timeout" });
+    const asForm = await send(formPost(formGood), { CONTACT_SENDER: late.binding });
+    expect(asForm.headers.get("location")).toBe("https://mubinflow.ae/maybe-sent/");
+    vi.restoreAllMocks();
+  });
 
   it("with scripts off: a form post is checked the same way and answered with a page", async () => {
     const sender = fakeSender();
@@ -203,9 +329,6 @@ describe("POST /api/contact delivery", () => {
       const res = await send(formPost(formGood), { CONTACT_SENDER: fakeSender(reply, status).binding });
       expect(res.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
     }
-    // Another website's form is refused before anything else.
-    const cross = await send(formPost(formGood, { origin: "https://evil.example" }), env);
-    expect(cross.status).toBe(403);
     // The honeypot still swallows a bot's form post.
     const bot = await send(formPost({ ...formGood, website: "http://spam" }), { CONTACT_SENDER: fakeSender().binding });
     expect(bot.headers.get("location")).toBe("https://mubinflow.ae/sent/");
@@ -254,18 +377,20 @@ describe("POST /api/contact delivery", () => {
 
   it("gives up on a sender that does not answer, logs it, and does not retry", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    const fetch = vi.fn(
-      (request: Request) =>
-        new Promise<Response>((_, reject) => {
-          request.signal.addEventListener("abort", () => reject(request.signal.reason));
-        }),
-    );
+    // A sender that never answers and ignores the abort signal entirely.
+    const aborted: boolean[] = [];
+    const fetch = vi.fn((request: Request) => {
+      request.signal.addEventListener("abort", () => aborted.push(true));
+      return new Promise<Response>(() => {});
+    });
     const { forwardToSender } = await import("../../functions/_shared/forward");
     const outcome = await forwardToSender({ fetch }, { ...good, lang: "en" }, null, "ray-1", 20);
-    expect(outcome).toEqual({ ok: false, error: "send-failed" });
+    // Not "send-failed": the sender may still have sent the mail.
+    expect(outcome).toEqual({ ok: false, error: "send-timeout" });
     expect(fetch).toHaveBeenCalledTimes(1);
+    expect(aborted).toEqual([true]);
     const line = JSON.parse(String(error.mock.calls[0]?.[0])) as Record<string, unknown>;
-    expect(line).toMatchObject({ level: "error", event: "contact.sender-timeout", requestId: "ray-1" });
+    expect(line).toEqual({ level: "error", event: "contact.sender-timeout", requestId: "ray-1", afterMs: 20 });
     error.mockRestore();
   });
 

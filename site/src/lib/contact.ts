@@ -2,7 +2,7 @@
 export const LIMITS = { name: 120, email: 254, message: 4000 } as const;
 
 /** What the visitor writes about. It goes into the e-mail's subject. */
-const SUBJECTS = ["demo", "privacy"] as const;
+const SUBJECTS = ["demo", "privacy", "other"] as const;
 export type ContactSubject = (typeof SUBJECTS)[number];
 
 /** The date of the privacy notice a consent refers to. It must match the

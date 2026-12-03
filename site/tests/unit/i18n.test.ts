@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { bare, dictionaries, isolate } from "../../src/i18n";
-import social from "../../src/data/social.json";
+import { SOCIAL as social } from "../../src/data/social";
 import { securityText } from "../../src/pages/.well-known/security.txt";
 import { sample } from "../../src/lib/sample";
 
@@ -165,7 +165,7 @@ describe("dictionaries", () => {
 
   it("titles are at most 60 characters and descriptions at most 155", () => {
     for (const d of [en, ar]) {
-      const notices = [d.notFound, d.result.sent, d.result.check, d.result.failed];
+      const notices = [d.notFound, d.result.sent, d.result.check, d.result.failed, d.result.unsure];
       const titles = [
         d.meta.title,
         d.privacy.metaTitle,
@@ -205,7 +205,14 @@ describe("dictionaries", () => {
   });
 
   it("social links: https, no query or fragment, no tracking, one entry per account", () => {
-    expect(social.length).toBeGreaterThan(0);
+    expect(social.map((a) => `${a.name} ${new URL(a.url).host}`)).toEqual([
+      "Instagram www.instagram.com",
+      "LinkedIn www.linkedin.com",
+      "TikTok www.tiktok.com",
+      "YouTube youtube.com",
+      "Facebook www.facebook.com",
+      "X x.com",
+    ]);
     expect(new Set(social.map((a) => a.id)).size).toBe(social.length);
     for (const account of social) {
       const url = new URL(account.url);

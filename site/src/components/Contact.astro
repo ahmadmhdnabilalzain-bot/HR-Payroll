@@ -13,6 +13,7 @@ const messages = JSON.stringify({
   sent: t.contact.sent,
   failed: t.contact.failed,
   limited: t.contact.limited,
+  unsure: t.contact.unsure,
 });
 ---
 
@@ -43,6 +44,10 @@ const messages = JSON.stringify({
       <label>
         <input type="radio" name="subject" value="privacy" />
         <span>{t.contact.subjects.privacy}</span>
+      </label>
+      <label>
+        <input type="radio" name="subject" value="other" />
+        <span>{t.contact.subjects.other}</span>
       </label>
       <p class="field__error" id="c-subject-error" hidden></p>
     </fieldset>

@@ -72,7 +72,7 @@ describe("POST /api/contact", () => {
     const noConsent = await post({ ...good, consent: false });
     expect(noConsent.status).toBe(422);
     expect(await noConsent.json()).toEqual({ ok: false, errors: { consent: "consent" } });
-    const badSubject = await post({ ...good, subject: "other" });
+    const badSubject = await post({ ...good, subject: "sales" });
     expect(badSubject.status).toBe(422);
     expect(await badSubject.json()).toEqual({ ok: false, errors: { subject: "choice" } });
   });

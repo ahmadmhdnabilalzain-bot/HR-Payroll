@@ -74,7 +74,7 @@ describe("contact sender", () => {
     const never = vi.fn<Send>(() => new Promise(() => {}));
     const { deliver } = await import("../../../workers/contact-sender/src/send");
     const mail = { to: TO, from: { email: "a@b.cd", name: "x" }, replyTo: "c@d.ef", subject: "s", text: "t", html: "h" };
-    expect(await deliver({ send: never }, mail, "ray-9", 20)).toBe(false);
+    expect(await deliver({ send: never }, mail, "ray-9", 20)).toBe("timeout");
     expect(never).toHaveBeenCalledTimes(1);
     expect(JSON.parse(String(error.mock.calls[0]?.[0]))).toEqual({
       level: "error",
@@ -82,6 +82,18 @@ describe("contact sender", () => {
       requestId: "ray-9",
       afterMs: 20,
     });
+  });
+
+  it("answers 504 send-timeout, not send-failed, when the mail service is late", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.useFakeTimers();
+    const { env } = makeEnv(vi.fn<Send>(() => new Promise(() => {})));
+    const pending = run(post(payload), env);
+    await vi.advanceTimersByTimeAsync(9_000);
+    const res = await pending;
+    vi.useRealTimers();
+    expect(res.status).toBe(504);
+    expect(await res.json()).toEqual({ ok: false, error: "send-timeout" });
   });
 
   it("logs every outcome with a level, an event and the forwarded request id", async () => {

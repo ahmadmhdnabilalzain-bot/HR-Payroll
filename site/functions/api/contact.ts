@@ -6,8 +6,9 @@
  * receiving address lives on that Worker, never here.
  *
  * The page's script posts JSON and reads a JSON answer. With scripts off
- * the browser posts the form itself: the same checks run, and the answer
- * is a redirect to a result page in the form's language.
+ * the browser posts the form itself: the same checks run, and every
+ * answer is a redirect to a result page in the form's language (a
+ * cross-site post alone gets one plain line of text).
  */
 import { normalise, validate } from "../../src/lib/contact";
 import { log, requestIdOf } from "../../src/lib/log";
@@ -27,30 +28,38 @@ interface Context {
 interface Outcome {
   status: number;
   body: Record<string, unknown>;
-  page: "sent" | "check-form" | "not-sent";
+  page: "sent" | "check-form" | "not-sent" | "maybe-sent";
 }
 
 const SENDER_STATUS = {
   "rate-limited": 429,
   "not-configured": 503,
   "send-failed": 502,
+  "send-timeout": 504,
 } as const;
 
 const SENT: Outcome = { status: 200, body: { ok: true }, page: "sent" };
 const failed = (status: number, error: string): Outcome => ({
   status,
   body: { ok: false, error },
-  page: "not-sent",
+  // A timeout is not "not sent": the mail may have gone.
+  page: error === "send-timeout" ? "maybe-sent" : "not-sent",
 });
 
 export async function onRequestPost({ request, env }: Context): Promise<Response> {
   const requestId = requestIdOf(request);
-  // Another website must not be able to post in a visitor's name.
-  if (!fromThisSite(request)) {
-    log("warn", "contact.cross-site", requestId);
-    return json(403, { ok: false, error: "cross-site" });
-  }
   const form = isFormPost(request);
+  // Another website must not be able to post in a visitor's name. This is
+  // the one form-path refusal that is not a redirect: sending another
+  // site's visitor to our pages would be wrong, so it gets one plain line.
+  if (!fromThisSite(request, form)) {
+    log("warn", "contact.cross-site", requestId);
+    if (!form) return json(403, { ok: false, error: "cross-site" });
+    return new Response("This form can only be sent from the MubinFlow website.\n", {
+      status: 403,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   const outcome = await handle(request, env, requestId);
   if (!form) return json(outcome.status, outcome.body);
   // A form post gets a page, never raw JSON. 303: the browser follows with GET.

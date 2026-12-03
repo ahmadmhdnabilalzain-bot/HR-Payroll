@@ -19,12 +19,17 @@ const ALLOWED_ORIGINS: readonly string[] = [
  * cross-site POST and Sec-Fetch-Site on every request; a client that sends
  * neither is not a browser being used against a visitor.
  */
-export function fromThisSite(request: Request): boolean {
+export function fromThisSite(request: Request, formPost = false): boolean {
   const origin = request.headers.get("origin");
-  if (origin !== null) {
-    const own = new URL(request.url).origin;
-    if (origin !== own && !ALLOWED_ORIGINS.includes(origin)) return false;
-  }
   const site = request.headers.get("sec-fetch-site");
-  return site === null || site === "same-origin" || site === "none";
+  const originOk =
+    origin !== null &&
+    (origin === new URL(request.url).origin || ALLOWED_ORIGINS.includes(origin));
+  if (origin !== null && !originOk) return false;
+  if (site !== null && site !== "same-origin" && site !== "none") return false;
+  // A form-encoded post needs no preflight, so another website can make a
+  // browser send one. It must therefore PROVE where it came from: an
+  // allowed Origin, or Sec-Fetch-Site: same-origin. Neither means refused.
+  if (formPost) return originOk || site === "same-origin";
+  return true;
 }
