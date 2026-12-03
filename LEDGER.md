@@ -7383,3 +7383,29 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
     read-only permissions. `ci.yml` is not touched.
 - Not done, by the lead's decision: no bot challenge.
 
+## 29r. Website: icons, cross-origin headers, quality gate (3 Dec 2026)
+
+- `favicon.ico` (16, 32, 48 px, made from the mark by
+  `site/scripts/make-icons.mjs`) and `site.webmanifest` (name, the 180
+  and 512 icons, paper for theme and background, `display: browser`),
+  linked from every page. No service worker. The policy gained
+  `manifest-src 'self'` so the manifest can load.
+- `Cross-Origin-Opener-Policy: same-origin` and
+  `Cross-Origin-Resource-Policy: same-origin` in `_headers`. The local
+  test server now sends every header of the site, and a browser test
+  loads the icons, the manifest and the social image under them.
+- Quality gate for `site/`: `pnpm check:dead` (knip) and
+  `pnpm check:dupes` (jscpd, fails above 2%), and an ESLint complexity
+  limit of 12. All three run in `pnpm check` and in the site workflow.
+  knip found eight unused exports, now private. One function was over
+  the limit (the form's submit handler, 14); it was split, the limit
+  was not raised.
+- No pre-commit hook: a hook manager writes to the repository's one
+  `.git/hooks` and needs an install step at the root, which is the
+  payroll code's tooling. Left out on that ground.
+- Confirmed by browser tests, nothing changed: no sideways scroll at
+  320 and 375 px on all six pages; six distinct titles and
+  descriptions; the form's error and success states; the phone menu
+  opens, closes on Escape and returns focus. It does NOT trap focus:
+  Tab leaves the open menu after its five links.
+

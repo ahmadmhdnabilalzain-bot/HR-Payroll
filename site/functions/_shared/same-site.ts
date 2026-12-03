@@ -6,7 +6,7 @@ import address from "../../origin.json";
  * A request's own origin is always allowed, which covers local runs and
  * per-deployment preview addresses.
  */
-export const ALLOWED_ORIGINS: readonly string[] = [
+const ALLOWED_ORIGINS: readonly string[] = [
   address.origin,
   "https://www.mubinflow.ae",
   "https://mubinflow.com",

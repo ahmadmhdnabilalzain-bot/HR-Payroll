@@ -1,7 +1,7 @@
 import raw from "../data/sample.json";
 import type { TraceLine } from "./working";
 
-export interface SifFinding {
+interface SifFinding {
   severity: string;
   code: string;
   message: string;

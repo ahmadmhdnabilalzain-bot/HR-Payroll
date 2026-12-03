@@ -1,5 +1,5 @@
 /** Largest JSON body accepted, in bytes. */
-export const MAX_BODY_BYTES = 16 * 1024;
+const MAX_BODY_BYTES = 16 * 1024;
 
 /** The page's script always sends JSON. Form encodings are refused: they
  * are the kinds of body another website could post without asking. */

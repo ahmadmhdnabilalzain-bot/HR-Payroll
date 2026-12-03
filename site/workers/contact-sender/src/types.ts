@@ -13,7 +13,7 @@ export interface SenderPayload {
   lang: PageLanguage;
 }
 
-export interface EmailAddress {
+interface EmailAddress {
   email: string;
   name: string;
 }

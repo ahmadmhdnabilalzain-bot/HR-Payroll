@@ -1,7 +1,7 @@
 import type { Env } from "./types";
 
 /** Set by the Pages Function from the visitor's CF-Connecting-IP. */
-export const VISITOR_IP_HEADER = "x-visitor-ip";
+const VISITOR_IP_HEADER = "x-visitor-ip";
 
 const SHARED_KEY = "ip:shared";
 

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/*.{mjs,ts}",
+    "functions/api/*.ts",
+    "src/pages/**/*.{astro,ts}",
+    "tests/**/*.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,astro}",
+    "functions/**/*.ts",
+    "workers/**/*.ts",
+    "scripts/**/*.{mjs,ts}",
+    "tests/**/*.ts"
+  ],
+  "ignoreDependencies": [
+    "@fontsource/ibm-plex-mono",
+    "astro-eslint-parser"
+  ]
+}

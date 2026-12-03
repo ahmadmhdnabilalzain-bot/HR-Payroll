@@ -9,6 +9,9 @@ export default tseslint.config(
     rules: {
       "no-console": ["error", { allow: ["warn", "error"] }],
       eqeqeq: "error",
+      // Cyclomatic complexity per function. Do not raise this to pass:
+      // split the function, or list it as a named exception below.
+      complexity: ["error", 12],
     },
   },
   { files: ["scripts/**", "tests/e2e/**"], rules: { "no-console": "off" } },

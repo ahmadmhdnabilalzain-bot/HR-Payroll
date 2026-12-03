@@ -547,3 +547,142 @@ test("titles and social tags carry no invisible direction marks; HSTS is in the 
   expect(headers).toContain("Strict-Transport-Security: max-age=31536000\n");
   expect(headers).not.toMatch(/includeSubDomains|preload/);
 });
+
+test("icons, manifest and the social image load under the cross-origin headers", async ({
+  page,
+  request,
+}) => {
+  const problems: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") problems.push(m.text());
+  });
+  page.on("requestfailed", (r) => problems.push(`${r.url()} ${r.failure()?.errorText ?? ""}`));
+  for (const path of ["/", "/ar/"]) {
+    const response = await page.goto(path);
+    const headers = response?.headers() ?? {};
+    expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
+    expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
+    const hrefs = await page.evaluate(() => ({
+      ico: document.querySelector('link[rel="icon"][href$=".ico"]')?.getAttribute("href"),
+      svg: document.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute("href"),
+      touch: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"),
+      manifest: document.querySelector('link[rel="manifest"]')?.getAttribute("href"),
+    }));
+    expect(hrefs).toEqual({
+      ico: "/favicon.ico",
+      svg: "/favicon.svg",
+      touch: "/app-icon-180.png",
+      manifest: "/site.webmanifest",
+    });
+    // Fetched by the page itself, as a browser would, under its own policy.
+    const loaded = await page.evaluate(async (urls) => {
+      const out: Record<string, number> = {};
+      for (const url of urls) out[url] = (await fetch(url)).status;
+      return out;
+    }, ["/favicon.ico", "/favicon.svg", "/app-icon-180.png", "/app-icon-512.png", "/site.webmanifest", "/og.png"]);
+    for (const [url, status] of Object.entries(loaded)) expect(status, url).toBe(200);
+    const shown = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img.naturalWidth);
+          img.onerror = () => resolve(0);
+          img.src = "/og.png";
+        }),
+    );
+    expect(shown).toBe(1200);
+  }
+  const manifest = (await (await request.get("/site.webmanifest")).json()) as {
+    name: string;
+    display: string;
+    icons: { src: string; sizes: string }[];
+  };
+  expect(manifest.name).toBe("MubinFlow");
+  expect(manifest.display).toBe("browser");
+  expect(manifest.icons.map((i) => i.sizes)).toEqual(["180x180", "512x512"]);
+  for (const icon of manifest.icons) expect((await request.get(icon.src)).status()).toBe(200);
+  const ico = await (await request.get("/favicon.ico")).body();
+  expect([ico.readUInt16LE(2), ico.readUInt16LE(4)]).toEqual([1, 3]);
+  expect(problems).toEqual([]);
+});
+
+test("every page: its own title and description, and no sideways scroll on a phone", async ({
+  page,
+}) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const path of everyPage) {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(path);
+      const over = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+    }
+    titles.add(await page.title());
+    descriptions.add(
+      (await page.locator('meta[name="description"]').getAttribute("content")) ?? "",
+    );
+  }
+  expect(titles.size).toBe(everyPage.length);
+  expect(descriptions.size).toBe(everyPage.length);
+  expect([...titles, ...descriptions].every((text) => text.length > 10)).toBe(true);
+});
+
+test("the form shows a state for each outcome: limit, server failure, refusal, success", async ({
+  page,
+}) => {
+  await open(page, "/");
+  const form = page.locator("form[data-contact]");
+  const status = form.locator("[data-status]");
+  const fill = async () => {
+    await form.locator("#c-name").fill("Test");
+    await form.locator("#c-email").fill("test@example.ae");
+    await form.locator("#c-message").fill("Hello");
+    await form.locator("#c-consent").check();
+  };
+  for (const code of [429, 500, 502, 503, 422, 403]) {
+    await page.unroute("**/api/contact");
+    await page.route("**/api/contact", (route) => route.fulfill({ status: code, body: "{}" }));
+    await fill();
+    await form.locator("button").click();
+    await expect(status, String(code)).toHaveAttribute("data-state", "error");
+    await expect(status).toHaveText("Could not send your request. Please try again in a few minutes.");
+    // What the visitor wrote is kept after a failure.
+    await expect(form.locator("#c-message")).toHaveValue("Hello");
+    await expect(form.locator("button")).toBeEnabled();
+  }
+  await page.unroute("**/api/contact");
+  await page.route("**/api/contact", (route) => route.abort());
+  await form.locator("button").click();
+  await expect(status).toHaveAttribute("data-state", "error");
+  await page.unroute("**/api/contact");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, body: '{"ok":true}' }));
+  await form.locator("button").click();
+  await expect(status).toHaveAttribute("data-state", "ok");
+  await expect(status).toHaveText("Request sent. We will reply by e-mail.");
+  await expect(form.locator("#c-message")).toHaveValue("");
+  await expect(form.locator("#c-consent")).not.toBeChecked();
+});
+
+test("the phone menu opens, closes on Escape and returns focus to its button", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const path of ["/", "/ar/"]) {
+    await open(page, path);
+    const menu = page.locator("details.menu");
+    await expect(menu).toBeVisible();
+    await menu.locator("summary").click();
+    await expect(menu).toHaveAttribute("open", "");
+    await expect(menu.locator("a").first()).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(menu.locator("a").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).not.toHaveAttribute("open", "");
+    await expect(menu.locator("summary")).toBeFocused();
+    // A choice closes it too.
+    await menu.locator("summary").click();
+    await menu.locator("a").first().click();
+    await expect(menu).not.toHaveAttribute("open", "");
+  }
+});

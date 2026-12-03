@@ -1,6 +1,6 @@
 import { divHalfUp, formatFils } from "./money";
 
-export interface TraceRule {
+interface TraceRule {
   key: string;
   value: string;
   status: string;
@@ -19,7 +19,7 @@ export interface TraceLine {
   rules: TraceRule[];
 }
 
-export type WorkingKind = "proration" | "overtime" | "sum" | "difference";
+type WorkingKind = "proration" | "overtime" | "sum" | "difference";
 
 export interface Working {
   kind: WorkingKind;

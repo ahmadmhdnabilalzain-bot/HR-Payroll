@@ -1,4 +1,9 @@
-import { normalise, validate, type ContactField } from "../lib/contact";
+import {
+  normalise,
+  validate,
+  type ContactError,
+  type ContactField,
+} from "../lib/contact";
 
 interface Messages {
   errors: Record<
@@ -8,6 +13,28 @@ interface Messages {
   sending: string;
   sent: string;
   failed: string;
+}
+
+/** The message for one field's error code; empty when there is none. */
+function textFor(
+  field: ContactField,
+  code: ContactError | undefined,
+  messages: Messages,
+): string {
+  switch (code) {
+    case "required":
+      return field === "subject" || field === "consent" ? "" : messages.errors[field];
+    case "choice":
+      return messages.errors.subject;
+    case "consent":
+      return messages.errors.consent;
+    case "email":
+      return messages.errors.emailInvalid;
+    case "too-long":
+      return messages.errors.tooLong;
+    default:
+      return "";
+  }
 }
 
 const form = document.querySelector<HTMLFormElement>("form[data-contact]");
@@ -48,14 +75,7 @@ if (form !== null) {
     const errors = validate(input);
     let first: ContactField | undefined;
     for (const field of fields) {
-      const code = errors[field];
-      let text = "";
-      if (code === "required" && field !== "subject" && field !== "consent") {
-        text = messages.errors[field];
-      } else if (code === "choice") text = messages.errors.subject;
-      else if (code === "consent") text = messages.errors.consent;
-      else if (code === "email") text = messages.errors.emailInvalid;
-      else if (code === "too-long") text = messages.errors.tooLong;
+      const text = textFor(field, errors[field], messages);
       show(field, text);
       if (text !== "" && first === undefined) first = field;
     }

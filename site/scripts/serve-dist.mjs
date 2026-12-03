@@ -7,12 +7,16 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const port = Number(process.argv[2] ?? 4398);
-// The same Content-Security-Policy the host will send (dist/_headers),
-// so the browser checks run under it.
-let csp = "";
+// The same headers the host will send for every path (the "/*" block of
+// dist/_headers), so the browser checks run under them.
+const siteHeaders = {};
 try {
-  const headers = await readFile(join(root, "_headers"), "utf8");
-  csp = /Content-Security-Policy:\s*(.+)/.exec(headers)?.[1]?.trim() ?? "";
+  const text = await readFile(join(root, "_headers"), "utf8");
+  const block = text.split(/\n\s*\n/)[0] ?? "";
+  for (const line of block.split("\n").slice(1)) {
+    const at = line.indexOf(":");
+    if (at > 0) siteHeaders[line.slice(0, at).trim().toLowerCase()] = line.slice(at + 1).trim();
+  }
 } catch {
   // No build yet: the first request will 404 anyway.
 }
@@ -21,6 +25,8 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".webmanifest": "application/manifest+json",
   ".png": "image/png",
   ".avif": "image/avif",
   ".webp": "image/webp",
@@ -40,8 +46,7 @@ createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     const body = await readFile(file);
-    const head = { "content-type": types[extname(file)] ?? "application/octet-stream" };
-    if (csp !== "" && extname(file) === ".html") head["content-security-policy"] = csp;
+    const head = { ...siteHeaders, "content-type": types[extname(file)] ?? "application/octet-stream" };
     res.writeHead(200, head);
     res.end(body);
   } catch {
@@ -50,9 +55,7 @@ createServer(async (req, res) => {
     for (;;) {
       try {
         const body = await readFile(join(root, dir, "404.html"));
-        const head = { "content-type": types[".html"] };
-        if (csp !== "") head["content-security-policy"] = csp;
-        res.writeHead(404, head).end(body);
+        res.writeHead(404, { ...siteHeaders, "content-type": types[".html"] }).end(body);
         return;
       } catch {
         if (dir === "/" || dir === "") break;

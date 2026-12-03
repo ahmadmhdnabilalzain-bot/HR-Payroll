@@ -44,8 +44,12 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Types (astro check, Function and sender)
         run: pnpm typecheck
-      - name: Lint
+      - name: Lint (includes the complexity limit)
         run: pnpm lint
+      - name: Dead code (knip)
+        run: pnpm check:dead
+      - name: Duplicates (jscpd, fails above 2%)
+        run: pnpm check:dupes
       - name: Unit tests
         run: pnpm test
       - name: Build
