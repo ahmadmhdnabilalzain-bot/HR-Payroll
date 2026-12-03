@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { renameSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 
@@ -19,6 +19,7 @@ const headers = {
         "  Referrer-Policy: strict-origin-when-cross-origin",
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()",
         "  X-Frame-Options: DENY",
+        "  Strict-Transport-Security: max-age=31536000",
       ].filter(Boolean);
       const text = [
         "/*",
@@ -29,6 +30,12 @@ const headers = {
         "",
       ].join("\n");
       writeFileSync(fileURLToPath(new URL("_headers", dir)), text);
+      // Cloudflare Pages serves the nearest 404.html with HTTP 404. Astro
+      // writes only the root one in that form, so the Arabic page is
+      // moved from ar/404/index.html to ar/404.html.
+      const nested = fileURLToPath(new URL("ar/404/", dir));
+      renameSync(`${nested}index.html`, fileURLToPath(new URL("ar/404.html", dir)));
+      rmSync(nested, { recursive: true });
     },
   },
 };

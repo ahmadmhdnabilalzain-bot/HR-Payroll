@@ -2,9 +2,10 @@
 /**
  * Questions, grouped. Native details elements sharing one name, so one
  * answer is open at a time and it works without script. The FAQPage
- * data below is built from the same strings the page shows.
+ * data below is built from the same strings the page shows, without the
+ * invisible bidi isolates the page body carries.
  */
-import type { Dict } from "../i18n";
+import { bare, type Dict } from "../i18n";
 
 interface Props {
   t: Dict;
@@ -15,10 +16,10 @@ const structured = {
   "@type": "FAQPage",
   inLanguage: t.lang,
   mainEntity: t.faq.groups.flatMap((group) =>
-    group.items.map(([question, answer]) => ({
+    group.items.map(([question = "", answer = ""]) => ({
       "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
+      name: bare(question),
+      acceptedAnswer: { "@type": "Answer", text: bare(answer) },
     })),
   ),
 };

@@ -2008,6 +2008,32 @@ html[lang="ar"] .lede {
   color: var(--text-2);
 }
 
+/* ---------- Not found ---------- */
+.missing {
+  padding-block: clamp(56px, 10vw, 140px);
+}
+
+.missing h1 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-display);
+}
+
+.missing .lede {
+  margin-inline: 0;
+}
+
+.missing .actions {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.missing__demo {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* ---------- Legal pages ---------- */
 .legal {
   padding-block: clamp(32px, 5vw, 72px) var(--section);

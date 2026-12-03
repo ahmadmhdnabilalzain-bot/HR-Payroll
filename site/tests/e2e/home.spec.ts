@@ -359,7 +359,12 @@ test("questions: grouped, one open at a time, and the FAQ data equals the page",
       (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
     ) as { "@type": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
     expect(data["@type"]).toBe("FAQPage");
-    expect(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(shown);
+    // The data carries the same text without the invisible bidi isolates.
+    const plain = (x: string) => x.replace(/[\u2066-\u2069]/g, "");
+    expect(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(
+      shown.map(([q = "", a = ""]) => [plain(q), plain(a)]),
+    );
+    expect(JSON.stringify(data)).not.toMatch(/[\u2066-\u2069]/);
     expect(blocked).toEqual([]);
   }
 });
@@ -471,4 +476,49 @@ test("real screens: the first one loads on a laptop, none on a phone's first vie
   await open(page, "/");
   await expect(page.locator(".hero .shot")).toBeHidden();
   expect(requests.filter((u) => u.includes("/product/home-"))).toHaveLength(0);
+});
+
+test("unknown addresses get the not-found page with HTTP 404, in the right language", async ({
+  page,
+}) => {
+  for (const [path, lang, heading, home] of [
+    ["/no-such-page/", "en", "Page not found", "/"],
+    ["/deep/er/missing", "en", "Page not found", "/"],
+    ["/ar/no-such-page/", "ar", "الصفحة غير موجودة", "/ar/"],
+  ] as const) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator("h1")).toHaveText(heading);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator("main .btn--solid")).toHaveAttribute("href", home);
+    await expect(page.locator("main .missing__demo")).toHaveAttribute("href", `${home}#contact`);
+    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    expect(results.violations, path).toEqual([]);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const over = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test("titles and social tags carry no invisible direction marks; HSTS is in the headers file", async ({
+  page,
+  request,
+}) => {
+  for (const path of everyPage) {
+    await page.goto(path);
+    const texts = await page.evaluate(() => [
+      document.title,
+      ...[...document.querySelectorAll("meta[content]")].map((m) => m.getAttribute("content") ?? ""),
+    ]);
+    for (const text of texts) expect(text, `${path}: ${text}`).not.toMatch(/[\u2066-\u2069]/);
+  }
+  const headers = await (await request.get("/_headers")).text();
+  expect(headers).toContain("Strict-Transport-Security: max-age=31536000\n");
+  expect(headers).not.toMatch(/includeSubDomains|preload/);
 });

@@ -3,7 +3,7 @@ import "../styles/global.css";
 import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
 import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
-import type { Dict } from "../i18n";
+import { bare, type Dict } from "../i18n";
 import { LAUNCHED, ORIGIN, PATHS, type PageId } from "../lib/site";
 
 interface Props {
@@ -11,10 +11,14 @@ interface Props {
   page?: PageId;
   title?: string;
   description?: string;
+  /** The not-found page: never indexed, and it has no address of its own. */
+  notFound?: boolean;
 }
-const { t, page = "home" } = Astro.props;
-const title = Astro.props.title ?? t.meta.title;
-const description = Astro.props.description ?? t.meta.description;
+const { t, page = "home", notFound = false } = Astro.props;
+// Meta text carries no bidi isolates: they help in the page body, but a
+// search or social card may show them as stray marks.
+const title = bare(Astro.props.title ?? t.meta.title);
+const description = bare(Astro.props.description ?? t.meta.description);
 const lang = t.lang === "ar" ? "ar" : "en";
 const canonical = ORIGIN + PATHS[page][lang];
 const image = `${ORIGIN}/og.png`;
@@ -28,11 +32,17 @@ const image = `${ORIGIN}/og.png`;
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* Until launch.json says launched, every page asks not to be indexed. */}
-    {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={ORIGIN + PATHS[page].en} />
-    <link rel="alternate" hreflang="ar" href={ORIGIN + PATHS[page].ar} />
-    <link rel="alternate" hreflang="x-default" href={ORIGIN + PATHS[page].en} />
+    {(!LAUNCHED || notFound) && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !notFound && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="en" href={ORIGIN + PATHS[page].en} />
+          <link rel="alternate" hreflang="ar" href={ORIGIN + PATHS[page].ar} />
+          <link rel="alternate" hreflang="x-default" href={ORIGIN + PATHS[page].en} />
+        </>
+      )
+    }
     <meta name="theme-color" content="#f4f6f8" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -51,7 +61,7 @@ const image = `${ORIGIN}/og.png`;
     <meta property="og:site_name" content="MubinFlow" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!notFound && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

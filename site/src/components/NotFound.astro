@@ -1,0 +1,31 @@
+---
+/**
+ * The not-found page. Cloudflare Pages serves the nearest 404.html with
+ * HTTP 404: /404.html in English, /ar/404.html for paths under /ar/.
+ */
+import { dict, type Locale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { PATHS } from "../lib/site";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dict(locale);
+const home = PATHS.home[locale];
+---
+
+<Base t={t} notFound title={`${t.notFound.title} · MubinFlow`} description={t.notFound.body}>
+  <Header t={t} page="privacy" langPage="home" />
+  <main id="main" class="wrap missing">
+    <h1>{t.notFound.title}</h1>
+    <p class="lede">{t.notFound.body}</p>
+    <div class="actions">
+      <a class="btn btn--solid" href={home}>{t.notFound.home}</a>
+      <a class="missing__demo" href={`${home}#contact`}>{t.nav.cta}</a>
+    </div>
+  </main>
+  <Footer t={t} page="privacy" />
+</Base>

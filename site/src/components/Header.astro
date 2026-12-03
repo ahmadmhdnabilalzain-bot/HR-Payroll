@@ -6,8 +6,11 @@ import { PATHS, type PageId } from "../lib/site";
 interface Props {
   t: Dict;
   page?: PageId;
+  /** Where the language link goes, when not to this page's twin. */
+  langPage?: PageId;
 }
 const { t, page = "home" } = Astro.props;
+const langPage = Astro.props.langPage ?? page;
 const lang = t.lang === "ar" ? "ar" : "en";
 const other = lang === "ar" ? "en" : "ar";
 // On the home page the links are in-page; elsewhere they lead back to it.
@@ -28,7 +31,7 @@ const links = [
     {links.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
   </nav>
   <div class="site-header__end">
-    <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>
+    <a class="lang" href={PATHS[langPage][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>
       {t.nav.other}
     </a>
     <a class="btn btn--solid btn--sm" href={`${base}#contact`}>{t.nav.cta}</a>
@@ -40,7 +43,7 @@ const links = [
       </summary>
       <nav class="menu__list" aria-label={t.nav.menu}>
         {links.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
-        <a href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+        <a href={PATHS[langPage][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
       </nav>
     </details>
   </div>

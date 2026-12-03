@@ -291,3 +291,19 @@ Later the same round (lead's notes):
 | fit.items, scope, hosting clause | ...يُتفق عليه معك، ويعمل على خوادمك أو لدى مزوّد سحابي في الإمارات. | ...agreed with you, and it runs on your own servers or with a cloud provider in the UAE. |
 | mobile.text (future) | سيتيح عمل اليوم، الإجازات، قسائم الرواتب، الأوراق وتواريخ انتهائها، التوقيعات، المهام والرسائل على الهاتف. | It will bring today's work, leave, payslips, papers and expiries, approvals, tasks and messages to the phone. |
 | mobile.detail (future) | تطبيق الهاتف قيد التطوير وسيصدر قريبًا. ما لا يغطيه التطبيق سيُفتح على الويب. | The phone app is under development and coming soon. Anything the app does not cover will open on the web. |
+
+## Round of 3 December 2026 (fourth): not-found page, phone lines
+
+| Key | Arabic | English |
+|---|---|---|
+| notFound.title | الصفحة غير موجودة | Page not found |
+| notFound.body | قد يكون العنوان مكتوبًا بخطأ، أو أن الصفحة نُقلت. | The address may be mistyped, or the page may have moved. |
+| notFound.home (button) | الصفحة الرئيسية | Home page |
+| links leave>mobile | سيتاح تسجيل الحضور وطلب الإجازة من الهاتف | Clock-in and leave requests will come to the phone |
+| links requests>mobile | سيتاح القرار والقراءة والرد من الهاتف | Decisions, reading and replies will come to the phone |
+| links mobile>leave | سيتيح طلب الإجازة وعرض اليوم | Will take leave requests and show the day |
+| links mobile>payroll | سيعرض قسائم الراتب | Will show your payslips |
+| links mobile>requests | سيتيح القرار ومتابعة المهام والمراسلة | Will carry decisions, tasks and messages |
+
+Removed in both languages (no connecting code found): documents>requests,
+requests>documents, leave>integrations, integrations>leave.

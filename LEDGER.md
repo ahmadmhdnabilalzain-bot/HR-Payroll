@@ -7302,3 +7302,26 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Privacy notice names Cloudflare as the hosting and mail delivery
   provider, in both languages. No other provider is named.
 
+## 29n. Website: pre-launch pass and its fixes (3 Dec 2026)
+
+- Pre-launch pass on the preview and the branch head, reported to the
+  lead: links, anchors, form, weight and paint times, axe, five widths,
+  headers, the launch switch's effects, personal data, and the list of
+  claims the inventory marks as demo only. Verdict then: not ready.
+- Fixed after it, on the lead's word:
+  - A not-found page in English and Arabic. The host serves the nearest
+    `404.html` with HTTP 404 (`/404.html`, `/ar/404.html`); the build
+    moves the Arabic one into that form. Never indexed, no canonical.
+    The local test server answers the same way, and a browser test
+    asserts the status.
+  - Titles, meta and social tags and the FAQ data carry no bidi
+    isolates; the page body keeps them.
+  - `Strict-Transport-Security: max-age=31536000` in `_headers`, with
+    no includeSubDomains and no preload (the lead's decision).
+  - "Works with": four lines removed for want of connecting code
+    (letters and signing chains, both ways; leave and calendars, both
+    ways). The eight not searched before were searched and all have
+    code, so they stay. The five phone lines are in the future tense.
+- Still open for launch: the owner's decision on demo-only claims, the
+  legal check of the two legal pages, Safari, Firefox and real devices.
+

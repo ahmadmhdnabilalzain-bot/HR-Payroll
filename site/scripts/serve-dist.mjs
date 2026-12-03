@@ -45,6 +45,20 @@ createServer(async (req, res) => {
     res.writeHead(200, head);
     res.end(body);
   } catch {
+    // As Cloudflare Pages does: the nearest 404.html up the tree, with 404.
+    let dir = path.endsWith("/") ? path : path.slice(0, path.lastIndexOf("/") + 1);
+    for (;;) {
+      try {
+        const body = await readFile(join(root, dir, "404.html"));
+        const head = { "content-type": types[".html"] };
+        if (csp !== "") head["content-security-policy"] = csp;
+        res.writeHead(404, head).end(body);
+        return;
+      } catch {
+        if (dir === "/" || dir === "") break;
+        dir = dir.slice(0, dir.slice(0, -1).lastIndexOf("/") + 1);
+      }
+    }
     res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
   }
 }).listen(port, "127.0.0.1", () => {

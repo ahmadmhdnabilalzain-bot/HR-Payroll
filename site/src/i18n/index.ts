@@ -13,6 +13,11 @@ const LATIN_RUN =
  * MubinFlow, an amount or an e-mail address cannot reorder the sentence
  * around it.
  */
+/** The text without bidi isolates, for titles, meta tags and data. */
+export function bare(text: string): string {
+  return text.replace(/[\u2066-\u2069]/g, "");
+}
+
 export function isolate(text: string): string {
   return text
     .replace(LATIN_RUN, (run) => `${FSI}${run}${PDI}`)
