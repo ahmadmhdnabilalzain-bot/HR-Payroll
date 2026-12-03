@@ -55,7 +55,7 @@ node scripts/remove-module.mjs sales,inventory --check
 
 | Group | Contains | Needs |
 |---|---|---|
-| hr | people, leave, time, hiring, performance and the rest of HR | none (core) |
+| hr | people, leave, time, hiring, performance, the rest of HR | none (core) |
 | payroll | pay runs, payslips, salary files | hr |
 | finance | ledger, payables, reconciliation, ERP connect | none (core) |
 | sales | CRM and sales invoicing, one group | finance |

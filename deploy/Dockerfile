@@ -30,6 +30,7 @@ COPY packages/demo-data/package.json packages/demo-data/
 COPY packages/engine/package.json packages/engine/
 COPY packages/monitor/package.json packages/monitor/
 COPY packages/tenant/package.json packages/tenant/
+COPY packages/time-client/package.json packages/time-client/
 COPY packages/wps/package.json packages/wps/
 COPY apps/web/package.json apps/web/
 # The root (tsx) and the API with its workspace dependencies only; the
@@ -56,6 +57,7 @@ COPY packages/monitor/src packages/monitor/src
 COPY packages/tenant/src packages/tenant/src
 COPY packages/tenant/layers packages/tenant/layers
 COPY packages/tenant/packs packages/tenant/packs
+COPY packages/time-client/src packages/time-client/src
 COPY packages/wps/src packages/wps/src
 COPY deploy/check-env.mjs deploy/serve.ts deploy/verify-audit-chain.ts \
   deploy/

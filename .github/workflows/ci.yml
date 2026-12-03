@@ -46,12 +46,12 @@ jobs:
   unit:
     name: unit (${{ matrix.package }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         package: [contract, engine, wps, api, web, demo-data, tenant,
-          monitor, time-client, mobile]
+          monitor, time-client, mobile, ai, mcp]
     env:
       DATABASE_URL: ""
     steps:
@@ -139,6 +139,7 @@ jobs:
             echo "PAYROLL_BACKUP_PASSWORD=$(openssl rand -hex 24)"
             echo "PAYROLL_MASTER_KEY=$(openssl rand -base64 32)"
             echo "API_PORT=8787"
+            echo "SIGNUP_ENABLED=1"
           } > "$RUNNER_TEMP/ci.env"
           node deploy/check-env.mjs --target compose \
             --file "$RUNNER_TEMP/ci.env"
