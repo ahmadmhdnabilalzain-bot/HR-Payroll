@@ -211,7 +211,6 @@ describe("dictionaries", () => {
       "TikTok www.tiktok.com",
       "YouTube youtube.com",
       "Facebook www.facebook.com",
-      "X x.com",
     ]);
     expect(new Set(social.map((a) => a.id)).size).toBe(social.length);
     for (const account of social) {

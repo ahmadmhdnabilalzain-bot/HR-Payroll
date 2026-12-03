@@ -932,7 +932,6 @@ test("footer: the company's social links are plain links with names, opened safe
     ["TikTok", "https://www.tiktok.com/@quotesdone.technologies"],
     ["YouTube", "https://youtube.com/@quotesdone.technologies"],
     ["Facebook", "https://www.facebook.com/share/1Bm84ttJGy/"],
-    ["X", "https://x.com/QuotesdoneUAE"],
   ] as const;
   for (const path of ["/", "/ar/", "/privacy/"]) {
     const hosts: string[] = [];

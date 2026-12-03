@@ -7503,3 +7503,9 @@ Decided by the build session; lead's review batch S1 to S7, C1 to C4 and item 23
   nothing loaded from those sites. The Facebook address is a share link and
   should be replaced by the page's own address when the owner has it.
 - New Arabic for review: tenth round in `site/docs/review/arabic-for-review.md`.
+
+## 29w. Website: five social links, not six (3 Dec 2026)
+
+Owner's correction to 29v: the X address given was wrong. X is removed
+everywhere. The footer has five company accounts, in the order Instagram,
+LinkedIn, TikTok, YouTube, Facebook.

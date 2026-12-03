@@ -18,5 +18,4 @@ export const SOCIAL: readonly SocialAccount[] = [
   // A share address, as the owner sent it. Replace it with the page's own
   // address once the lead can open it.
   { id: "facebook", name: "Facebook", url: "https://www.facebook.com/share/1Bm84ttJGy/" },
-  { id: "x", name: "X", url: "https://x.com/QuotesdoneUAE" },
 ];
