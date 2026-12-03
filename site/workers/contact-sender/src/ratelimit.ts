@@ -1,4 +1,5 @@
 import { log } from "../../../src/lib/log";
+import { LATE, within } from "../../../src/lib/within";
 import type { Env } from "./types";
 
 /** Set by the Pages Function from the visitor's CF-Connecting-IP. */
@@ -6,12 +7,15 @@ const VISITOR_IP_HEADER = "x-visitor-ip";
 
 const SHARED_KEY = "ip:shared";
 
+/** How long the limiter may take before the request goes ahead without it. */
+const LIMITER_TIMEOUT_MS = 2_000;
+
 /**
  * True when the visitor may send. The IP is only ever used as a key: it is
  * never logged or written to the e-mail.
  *
  * The limit fails OPEN, on purpose: without the binding, or when the
- * binding itself errors, the request proceeds and a warning (no IP) is
+ * binding itself errors or does not answer in time, the request proceeds and a warning (no IP) is
  * logged. A missing limiter must not stop a real demo request; the
  * honeypot, the consent box and the origin check still stand.
  */
@@ -24,7 +28,12 @@ export async function admit(request: Request, env: Env, requestId: string): Prom
   // No visitor address reached us: all such requests share one bucket.
   if (key === SHARED_KEY) log("warn", "contact.rate-limit-shared-key", requestId);
   try {
-    const { success } = await env.RATE_LIMIT.limit({ key });
+    const answer = await within(env.RATE_LIMIT.limit({ key }), LIMITER_TIMEOUT_MS);
+    if (answer === LATE) {
+      log("warn", "contact.rate-limit-timeout", requestId, { afterMs: LIMITER_TIMEOUT_MS });
+      return true;
+    }
+    const { success } = answer;
     if (!success) log("warn", "contact.rate-limited", requestId);
     return success;
   } catch (err) {

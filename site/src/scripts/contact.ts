@@ -98,7 +98,10 @@ if (form !== null) {
       return;
     }
 
+    // Shown, and announced, for the whole wait: a real send takes several
+    // seconds. No time limit is set here; the server's own limits answer.
     say(messages.sending, "idle");
+    form.setAttribute("aria-busy", "true");
     if (button !== null) button.disabled = true;
     fetch(form.action, {
       method: "POST",
@@ -113,8 +116,11 @@ if (form !== null) {
           say(failureText(response.status, messages), "error");
         }
       })
-      .catch(() => say(messages.failed, "error"))
+      // The connection failed. Online, the request may already have left
+      // and arrived, so say that; offline, nothing was sent.
+      .catch(() => say(navigator.onLine ? messages.unsure : messages.failed, "error"))
       .finally(() => {
+        form.removeAttribute("aria-busy");
         if (button !== null) button.disabled = false;
       });
   });

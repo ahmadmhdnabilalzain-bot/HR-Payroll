@@ -415,6 +415,7 @@ outcome, and wording corrections.
 
 | Key | Arabic | English |
 |---|---|---|
+| contact.sending (shown and announced while the form is being sent) | جارٍ الإرسال. قد يستغرق ذلك عدة ثوانٍ. | Sending. This can take several seconds. |
 | contact.subjects.other (radio label) | أمر آخر | Something else |
 | contact.unsure (message under the form) | ربما أُرسل طلبك. إذا لم يصلك رد خلال يومَي عمل، يُرجى إرساله مرة أخرى. | Your request may have been sent. If you have no reply within two working days, please send it once more. |
 | result.unsure.title | ربما أُرسل طلبك | Your request may have been sent |

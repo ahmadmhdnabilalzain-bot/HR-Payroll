@@ -110,6 +110,27 @@ describe("contact sender rate limit", () => {
     expect(text).not.toContain("limiter down");
   });
 
+  it("waits 2 seconds for the limiter, then sends anyway with one warning", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.useFakeTimers();
+    const binding: RateLimitBinding = { limit: vi.fn(() => new Promise<{ success: boolean }>(() => {})) };
+    const { env, send } = makeEnv(binding);
+    let res: Response | undefined;
+    const pending = handleRequest(post({ "x-visitor-ip": IP, "x-request-id": "ray-6" }), env, () => NOW).then(
+      (r) => (res = r),
+    );
+    await vi.advanceTimersByTimeAsync(1_999);
+    expect(send).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    await pending;
+    vi.useRealTimers();
+    expect(res?.status).toBe(200);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls.map((c) => JSON.parse(String(c[0])) as unknown)).toEqual([
+      { level: "warn", event: "contact.rate-limit-timeout", requestId: "ray-6", afterMs: 2000 },
+    ]);
+  });
+
   it("never puts the IP in the e-mail, a response or a log", async () => {
     const { binding } = limiter(false);
     const { env } = makeEnv(binding);

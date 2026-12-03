@@ -7509,3 +7509,22 @@ Decided by the build session; lead's review batch S1 to S7, C1 to C4 and item 23
 Owner's correction to 29v: the X address given was wrong. X is removed
 everywhere. The footer has five company accounts, in the order Instagram,
 LinkedIn, TikTok, YouTube, Facebook.
+
+## 29x. Website: send waits sized to the measured send time; address hardening (3 Dec 2026)
+
+Found by the lead on the deployed preview and by the security review of
+82b3731..0c2b9a1 (verdict: safe to deploy).
+
+- A real send takes 7 to 8 seconds on Cloudflare. The sender's 8 s wait sat
+  on top of that and reported healthy sends as "may have been sent". Now:
+  limiter 2 s (then open), mail service 20 s, Function 25 s, with the
+  Function strictly longer than the sender's total. The Function's wait
+  covers reading the answer body.
+- The form says "Sending. This can take several seconds." for the whole
+  wait (visible, aria-live), the button is disabled and the form is marked
+  busy. The script has no time limit of its own.
+- A connection error while online shows "may have been sent"; offline, the
+  plain failure sentence.
+- An address with control characters or format marks (direction overrides,
+  zero-width characters) is refused on both hops; it is the reply-to.
+- One new Arabic line (contact.sending), in the tenth round of the list.

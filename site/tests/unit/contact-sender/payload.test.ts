@@ -46,6 +46,13 @@ describe("parsePayload", () => {
       ["email", "lang", "message", "name", "subject"],
     );
   });
+  it("rejects an address with control characters or direction marks", () => {
+    for (const email of ["sa\u0000ra@example.ae", "sara@exam\u202Eple.ae", "sara\u200E@example.ae", "sara@example\u009F.ae"]) {
+      expect(parsePayload({ ...base, email }).ok, JSON.stringify(email)).toBe(false);
+    }
+    expect(parsePayload({ ...base, email: "sara.khan+demo@example.ae" }).ok).toBe(true);
+  });
+
   it("rejects a message with missing fields", () => {
     expect(parsePayload({})).toEqual({ ok: false, error: "invalid-message" });
   });

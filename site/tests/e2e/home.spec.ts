@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import budget from "../../budget.json" with { type: "json" };
 import address from "../../origin.json" with { type: "json" };
 
@@ -643,10 +643,7 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
   const form = page.locator("form[data-contact]");
   const status = form.locator("[data-status]");
   const fill = async () => {
-    await form.locator("#c-name").fill("Test");
-    await form.locator("#c-email").fill("test@example.ae");
-    await form.locator("#c-message").fill("Hello");
-    await form.locator("#c-consent").check();
+    await fillContact(form);
   };
   await expect(form.locator('input[name="subject"]')).toHaveCount(3);
   for (const code of [429, 504, 500, 502, 503, 422, 403]) {
@@ -668,9 +665,18 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
     await expect(form.locator("button")).toBeEnabled();
   }
   await page.unroute("**/api/contact");
+  // The connection drops after the request left: it may have arrived.
   await page.route("**/api/contact", (route) => route.abort());
   await form.locator("button").click();
   await expect(status).toHaveAttribute("data-state", "error");
+  await expect(status).toHaveText(
+    "Your request may have been sent. If you have no reply within two working days, please send it once more.",
+  );
+  // Offline, nothing left the browser: the plain failure sentence.
+  await page.context().setOffline(true);
+  await form.locator("button").click();
+  await expect(status).toHaveText("Could not send your request. Please try again in a few minutes.");
+  await page.context().setOffline(false);
   await page.unroute("**/api/contact");
   await page.route("**/api/contact", (route) => route.fulfill({ status: 200, body: '{"ok":true}' }));
   await form.locator("button").click();
@@ -680,14 +686,53 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
   await expect(form.locator("#c-consent")).not.toBeChecked();
 });
 
-test("the rate limit has its own sentence in Arabic too", async ({ page }) => {
-  await open(page, "/ar/");
-  const form = page.locator("form[data-contact]");
-  await page.route("**/api/contact", (route) => route.fulfill({ status: 429, body: "{}" }));
+/** Fills the contact form with a valid message and ticks the box. */
+async function fillContact(form: Locator) {
   await form.locator("#c-name").fill("Test");
   await form.locator("#c-email").fill("test@example.ae");
   await form.locator("#c-message").fill("Hello");
   await form.locator("#c-consent").check();
+}
+
+test("a slow send says so for the whole wait, in both languages", async ({ page }) => {
+  for (const [path, sending] of [
+    ["/", "Sending. This can take several seconds."],
+    ["/ar/", "جارٍ الإرسال. قد يستغرق ذلك عدة ثوانٍ."],
+  ] as const) {
+    await open(page, path);
+    const form = page.locator("form[data-contact]");
+    const status = form.locator("[data-status]");
+    let release: () => void = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/api/contact", async (route) => {
+      await held;
+      await route.fulfill({ status: 200, body: '{"ok":true}' });
+    });
+    await fillContact(form);
+    await form.locator("button").click();
+    // Announced to a screen reader, visible, and the button cannot be pressed twice.
+    await expect(status).toHaveText(sending);
+    await expect(status).toHaveAttribute("aria-live", "polite");
+    await expect(status).toBeVisible();
+    await expect(form.locator("button")).toBeDisabled();
+    await expect(form).toHaveAttribute("aria-busy", "true");
+    // Still the same after longer than a real send takes to start looking broken.
+    await page.waitForTimeout(1500);
+    await expect(status).toHaveText(sending);
+    await expect(form.locator("button")).toBeDisabled();
+    release();
+    await expect(status).toHaveAttribute("data-state", "ok");
+    await expect(form.locator("button")).toBeEnabled();
+    await expect(form).not.toHaveAttribute("aria-busy", "true");
+    await page.unroute("**/api/contact");
+  }
+});
+
+test("the rate limit has its own sentence in Arabic too", async ({ page }) => {
+  await open(page, "/ar/");
+  const form = page.locator("form[data-contact]");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 429, body: "{}" }));
+  await fillContact(form);
   await form.locator("button").click();
   await expect(form.locator("[data-status]")).toHaveText(
     "طلبات كثيرة من هذا الاتصال. يُرجى الانتظار دقيقة ثم المحاولة مرة أخرى.",

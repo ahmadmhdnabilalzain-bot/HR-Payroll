@@ -24,6 +24,13 @@ export interface ContactInput {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Control characters (C0 and C1) and format marks (direction overrides and
+ * isolates, zero-width characters, the soft hyphen). None belongs in an
+ * address, and this one is used as the reply-to of an e-mail.
+ */
+const UNSAFE_IN_ADDRESS = /[\p{Cc}\p{Cf}]/u;
+
 export function normalise(raw: Record<string, unknown>): ContactInput {
   const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   return {
@@ -45,7 +52,10 @@ export function validate(
     if (value === "") errors[field] = "required";
     else if (value.length > LIMITS[field]) errors[field] = "too-long";
   }
-  if (errors.email === undefined && !EMAIL.test(input.email)) {
+  if (
+    errors.email === undefined &&
+    (!EMAIL.test(input.email) || UNSAFE_IN_ADDRESS.test(input.email))
+  ) {
     errors.email = "email";
   }
   if (input.subject === "") errors.subject = "choice";

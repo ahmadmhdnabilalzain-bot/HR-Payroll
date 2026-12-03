@@ -21,11 +21,13 @@ const PASSED_ON = ["rate-limited", "not-configured", "send-timeout"] as const;
 const SENDER_URL = "https://contact-sender.internal/";
 
 /**
- * How long the Function waits for the sender. Longer than everything the
- * sender does (its own 8 s wait for the mail service included), so the
- * sender normally answers first, with the true outcome.
+ * How long the Function waits for the sender, answer body included.
+ * Measured on Cloudflare, a healthy send takes 7 to 8 seconds. The sender
+ * may spend up to 2 s on the rate limiter and 20 s on the mail service;
+ * this wait is strictly longer than that sum, so the sender normally
+ * answers first, with the true outcome.
  */
-const SENDER_TIMEOUT_MS = 12_000;
+const SENDER_TIMEOUT_MS = 25_000;
 
 /**
  * Hands the validated message to the sender Worker and reads its answer.
@@ -60,13 +62,16 @@ export async function forwardToSender(
     signal: abort.signal,
   });
   try {
-    const first = await within(binding.fetch(request), timeoutMs);
+    // One wait for the whole exchange: a sender that answers its headers
+    // and then stalls on the body is late too.
+    const exchange = binding.fetch(request).then((response) => readAnswer(response, requestId));
+    const first = await within(exchange, timeoutMs);
     if (first === LATE) {
       abort.abort();
       log("error", "contact.sender-timeout", requestId, { afterMs: timeoutMs });
       return { ok: false, error: "send-timeout" };
     }
-    return await readAnswer(first, requestId);
+    return first;
   } catch (err) {
     log("error", "contact.sender-unreachable", requestId, { error: nameOf(err) });
     return { ok: false, error: "send-failed" };

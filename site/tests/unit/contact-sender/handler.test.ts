@@ -88,8 +88,12 @@ describe("contact sender", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.useFakeTimers();
     const { env } = makeEnv(vi.fn<Send>(() => new Promise(() => {})));
-    const pending = run(post(payload), env);
-    await vi.advanceTimersByTimeAsync(9_000);
+    let early: Response | undefined;
+    const pending = run(post(payload), env).then((r) => (early = r));
+    // A healthy send takes 7 to 8 seconds: 8 is far too soon to give up.
+    await vi.advanceTimersByTimeAsync(19_999);
+    expect(early).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
     const res = await pending;
     vi.useRealTimers();
     expect(res.status).toBe(504);

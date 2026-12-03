@@ -94,8 +94,12 @@ Body cap: about 40 kB (`src/lib/body.ts`), sized so the longest valid
 message always fits. The body is read in pieces and reading stops at the
 cap; a missing Content-Length does not get round it.
 
-Timeouts and retries: the Function waits 12 seconds for the sender, the
-sender 8 seconds for the mail service; either timeout answers
+Timeouts and retries: a healthy send was measured at 7 to 8
+seconds on Cloudflare. The sender waits 2 seconds for the rate limiter
+(then goes ahead without it) and 20 seconds for the mail service; the
+Function waits 25 seconds for the sender, answer body included, and must
+stay strictly longer than everything the sender does. The page script sets
+no time limit of its own and shows "Sending" for the whole wait; either timeout answers
 `send-timeout` (504), never `send-failed`. Both waits are a timer raced
 against the call (`src/lib/within.ts`), not an abort signal alone:
 Cloudflare's service-binding page says a cancellation passes through a

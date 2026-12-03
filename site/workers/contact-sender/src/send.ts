@@ -4,8 +4,13 @@ import type { OutgoingEmail, SendEmailBinding } from "./types";
 
 const CLOUDFLARE_CODE = /^E_[A-Z_]+$/;
 
-/** How long the sender waits for the mail service before giving up. */
-const SEND_TIMEOUT_MS = 8_000;
+/**
+ * How long the sender waits for the mail service before giving up.
+ * Measured on Cloudflare, a healthy send takes 7 to 8 seconds, so the wait
+ * sits well above that. The Pages Function waits longer still (see
+ * functions/_shared/forward.ts); keep it that way when changing this.
+ */
+const SEND_TIMEOUT_MS = 20_000;
 
 /**
  * Sends one e-mail, once. "failed" means the mail service refused it;

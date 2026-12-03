@@ -8,7 +8,7 @@ export interface SenderPayload {
   name: string;
   email: string;
   message: string;
-  /** "demo" or "privacy": chosen on the form, checked again here. */
+  /** "demo", "privacy" or "other": chosen on the form, checked again here. */
   subject: ContactSubject;
   lang: PageLanguage;
 }

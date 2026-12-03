@@ -670,7 +670,7 @@ export const en = {
       subject: "Choose a subject",
       consent: "Tick the box to continue",
     },
-    sending: "Sending",
+    sending: "Sending. This can take several seconds.",
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
     limited: "Too many requests from this connection. Please wait a minute and try again.",

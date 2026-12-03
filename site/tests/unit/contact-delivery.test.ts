@@ -236,6 +236,15 @@ describe("POST /api/contact delivery", () => {
     }
     const oversize = await send(formPost({ ...formGood, message: big }), env);
     expect(oversize.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
+    // The lying length is judged too large, not accepted and not "check the form".
+    const lying = await send(formPost({ ...formGood, message: big }, { "content-length": "20" }), env);
+    expect(lying.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
+    const lyingJson = await send(
+      jsonPost({ ...good, message: big }, { "content-length": "20" }),
+      env,
+    );
+    expect(lyingJson.status).toBe(413);
+    expect(await lyingJson.json()).toEqual({ ok: false, error: "too-large" });
     // A hostile Referer can only choose the language of a fixed path.
     const hostile = await send(formPost(formGood, { referer: "https://evil.example/ar/x?next=//evil" }), env);
     expect(hostile.headers.get("location")).toBe("https://mubinflow.ae/ar/sent/");
@@ -373,6 +382,62 @@ describe("POST /api/contact delivery", () => {
     expect(sender.calls).toHaveLength(0);
     // About 40 kB is the cap: it must not have read megabytes first.
     expect(pulled).toBeLessThan(12);
+  });
+
+  it("waits 25 seconds for the sender by default: longer than the sender's own 20", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.useFakeTimers();
+    const { forwardToSender } = await import("../../functions/_shared/forward");
+    let outcome: unknown;
+    const fetch = vi.fn(() => new Promise<Response>(() => {}));
+    void forwardToSender({ fetch }, { ...good, lang: "en" }, null, "ray-2").then((o) => {
+      outcome = o;
+    });
+    // A real send takes 7 to 8 seconds; the sender itself gives up at 20.
+    await vi.advanceTimersByTimeAsync(24_999);
+    expect(outcome).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(outcome).toEqual({ ok: false, error: "send-timeout" });
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("the wait covers reading the sender's answer, not only its headers", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const stalled = new Response(new ReadableStream<Uint8Array>({ pull() {} }), { status: 200 });
+    const { forwardToSender } = await import("../../functions/_shared/forward");
+    const outcome = await forwardToSender(
+      { fetch: vi.fn(async () => stalled) },
+      { ...good, lang: "en" },
+      null,
+      "ray-3",
+      20,
+    );
+    expect(outcome).toEqual({ ok: false, error: "send-timeout" });
+    expect(JSON.parse(String(error.mock.calls[0]?.[0]))).toMatchObject({ event: "contact.sender-timeout" });
+    vi.restoreAllMocks();
+  });
+
+  it("refuses an address with control characters or direction marks, as JSON and as a form", async () => {
+    const bad = [
+      "sa\u0000ra@example.ae",
+      "sara@exam\u202Eple.ae",
+      "sara\u200F@example.ae",
+      "sara@example\u0085.ae",
+      "sa\u00ADra@example.ae",
+      "sara\u2066@example.ae",
+      "sara@example.ae\u007F",
+    ];
+    for (const email of bad) {
+      const sender = fakeSender();
+      const env = { CONTACT_SENDER: sender.binding };
+      const asJson = await send(jsonPost({ ...good, email }), env);
+      expect(asJson.status, JSON.stringify(email)).toBe(422);
+      expect(await asJson.json()).toEqual({ ok: false, errors: { email: "email" } });
+      const asForm = await send(formPost({ ...formGood, email }), env);
+      expect(asForm.headers.get("location")).toBe("https://mubinflow.ae/check-form/");
+      expect(sender.calls).toHaveLength(0);
+    }
   });
 
   it("gives up on a sender that does not answer, logs it, and does not retry", async () => {
