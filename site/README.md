@@ -35,7 +35,8 @@ the page stops matching the engine's result.
 
 - Root directory `site`, build command `pnpm build`, output `dist`.
 - Set `ASTRO_TELEMETRY_DISABLED=1` in the build environment.
-- `public/_headers` carries `noindex` and the Content-Security-Policy.
+- `dist/_headers` is written at build time by `astro.config.mjs` and
+  carries `noindex` (until launch) and the Content-Security-Policy.
 - `functions/api/contact.ts` is the contact endpoint ("Book a demo").
   It is NOT wired to a mail provider. Today a submission fails: with the
   function deployed it answers 503; on a static deploy without it the
@@ -53,8 +54,12 @@ the page stops matching the engine's result.
   3. Deploy with `site` as the root directory so Pages picks up
      `functions/`. Add rate limiting or Turnstile before launch; the
      honeypot field is the only spam guard today.
-- At launch: remove the `robots` meta in `src/layouts/Base.astro` and
-  the `X-Robots-Tag` line in `public/_headers`.
+- At launch: set `"launched": true` in `launch.json` and rebuild. That
+  one switch removes the `noindex` meta from every page, drops the
+  `X-Robots-Tag` line from the generated `dist/_headers`, and adds the
+  sitemap line to `robots.txt`. Nothing else needs editing.
+- `public/og.png` is the share image; `node scripts/make-og.mjs`
+  rebuilds it from the brand wordmark.
 
 ## Tooling note
 

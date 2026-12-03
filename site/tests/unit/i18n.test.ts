@@ -51,9 +51,7 @@ describe("dictionaries", () => {
   });
 
   it("no statement about the product's stage, launch or customers", () => {
-    // footer.soon describes the sister product Sonobolt, not MubinFlow.
-    const own = (d: typeof en) => strings({ ...d, footer: { ...d.footer, soon: "" } });
-    for (const text of [...own(en), ...own(ar)]) {
+    for (const text of [...strings(en), ...strings(ar)]) {
       expect(text).not.toMatch(/in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }
@@ -75,6 +73,7 @@ describe("dictionaries", () => {
       ar.skip, ar.nav.cta, ar.hero.cta, ar.hero.peek, ar.modules.title,
       ar.slip.legend, ar.file.legend, ar.file.toggle, ar.contact.title,
       ar.contact.send, ...Object.values(ar.modules.links),
+      ...Object.values(ar.nav), ...Object.values(ar.footer),
     ];
     for (const label of labels) {
       expect(label, label).not.toMatch(/^(احجز|شاهد|اكتب|اختر|انتقل|سجّل|اطلب|اقرأ|قرّر|استورد|اسأل)/);

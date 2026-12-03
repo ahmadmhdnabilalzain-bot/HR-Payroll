@@ -291,11 +291,20 @@ bdi,
   text-decoration: none;
   color: var(--text-2);
   padding-block: 10px;
-  transition: color 140ms var(--ease);
+  /* The underline is a shadow, so marking a link never moves anything. */
+  box-shadow: inset 0 -2px 0 transparent;
+  transition:
+    color 140ms var(--ease),
+    box-shadow 140ms var(--ease);
 }
 
 .site-nav a:hover {
   color: var(--ink);
+}
+
+.site-nav a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
 }
 
 .site-header__end {
@@ -305,9 +314,73 @@ bdi,
   margin-inline-start: auto;
 }
 
-@media (min-width: 860px) {
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover {
+  background: var(--wash);
+}
+
+.menu__list {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 5;
+  display: grid;
+  min-inline-size: 220px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 16px 40px -12px rgb(16 21 28 / 0.28);
+}
+
+.menu__list a {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: var(--fs-17);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu__list a:hover {
+  background: var(--wash);
+}
+
+@media (min-width: 900px) {
   .site-nav {
     display: flex;
+  }
+
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .site-header .lang {
+    display: none;
+  }
+
+  .site-header__end {
+    gap: 8px;
   }
 }
 
@@ -318,15 +391,11 @@ bdi,
   }
 
   .site-header {
-    gap: 10px;
+    gap: 8px;
   }
 
   .site-header .btn--sm {
     padding-inline: 12px;
-  }
-
-  .site-header__end {
-    gap: 12px;
   }
 }
 
@@ -1700,69 +1769,185 @@ html[lang="ar"] .lede {
 .site-footer {
   background: var(--ink);
   color: var(--on-ink-2);
-  padding-block: 0 56px;
+  padding-block: 0 40px;
   font-size: var(--fs-15);
   line-height: 1.6;
 }
 
 .site-footer__grid {
-  padding-block-start: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  padding-block: 48px 40px;
   border-block-start: 1px solid var(--rule-ink);
+}
+
+.site-footer__brand {
+  grid-column: 1 / -1;
+}
+
+.site-footer__brand img {
+  inline-size: 145px;
+  block-size: 20px;
+}
+
+.site-footer__brand p {
+  margin-block-start: 14px;
+  max-inline-size: 24em;
+}
+
+@media (min-width: 860px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+    gap: 48px;
+  }
+
+  .site-footer__brand {
+    grid-column: auto;
+  }
+}
+
+.site-footer h2 {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--on-ink-2);
+  margin-block-end: 8px;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--on-ink);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 32px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule-ink);
+  font-size: var(--fs-13);
+}
+
+.site-footer__base .lang {
+  margin-inline-start: auto;
+  font-size: var(--fs-15);
 }
 
 .site-footer :focus-visible {
   outline-color: var(--on-ink);
 }
 
-.site-footer__grid {
-  display: grid;
-  gap: 36px;
+/* ---------- Questions ---------- */
+.faq {
+  padding-block: var(--section);
+  scroll-margin-top: 0;
 }
 
-@media (min-width: 860px) {
-  .site-footer__grid {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr);
-    gap: 48px;
-  }
-
-  .site-footer__end {
-    text-align: end;
-  }
+.faq__list {
+  margin-block-start: clamp(20px, 3vw, 32px);
+  max-inline-size: 52rem;
+  border-block-start: 1px solid var(--rule-strong);
 }
 
-.site-footer__name {
+.faq details {
+  border-block-end: 1px solid var(--rule);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-block-size: 64px;
+  padding-block: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary h3 {
   font-size: var(--fs-17);
   font-weight: 600;
-  color: var(--on-ink);
-  margin-block-end: 8px;
+  line-height: 1.4;
 }
 
-.site-footer h2 {
+.faq summary::after {
+  content: "";
+  flex: none;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: 6px;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 160ms var(--ease);
+}
+
+.faq details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.faq details p {
+  padding-block-end: 20px;
+  max-inline-size: 44em;
+  color: var(--text-2);
+}
+
+/* ---------- Legal pages ---------- */
+.legal {
+  padding-block: clamp(32px, 5vw, 72px) var(--section);
+}
+
+.legal > * {
+  max-inline-size: 44rem;
+}
+
+.legal h1 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+}
+
+.legal__updated {
+  margin-block-start: 8px;
   font-size: var(--fs-15);
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.6;
-  color: var(--on-ink);
-  margin-block-end: 8px;
+  color: var(--text-3);
 }
 
-.site-footer li + li {
-  margin-block-start: 6px;
+.legal section {
+  margin-block-start: 40px;
 }
 
-.site-footer a {
-  color: var(--on-ink);
-  display: inline-block;
-  padding-block: 4px;
+.legal h2 {
+  font-size: var(--fs-22);
+  line-height: 1.3;
 }
 
-.site-footer__soon {
-  margin-inline-start: 8px;
+.legal section p {
+  margin-block-start: 12px;
+  color: var(--text-2);
+}
+
+.form__consent {
+  font-size: var(--fs-13);
   color: var(--on-ink-2);
 }
 
-.site-footer__end p {
-  margin-block-start: 8px;
+.form__consent a {
+  color: var(--on-ink);
 }
 
 /* ---------- Reduced motion ---------- */
@@ -1794,13 +1979,6 @@ html[lang="ar"] .lede {
   text-align: right;
 }
 
-/* On narrow phones the header keeps the wordmark and language link;
-   the same action is the first button in the hero just below. */
-@media (max-width: 420px) {
-  .site-header .btn--sm {
-    display: none;
-  }
-}
 
 /* ---------- Module icon family ---------- */
 .mi-ink {
@@ -1957,4 +2135,24 @@ html[lang="ar"] .fit .moment .moment__lead {
 .fit ::selection {
   background: var(--mark);
   color: var(--ink);
+}
+
+@media (max-width: 360px) {
+  .site-header .btn--sm {
+    padding-inline: 10px;
+    font-size: var(--fs-13);
+  }
+
+  .site-header {
+    gap: 4px;
+  }
+
+  .site-header__end {
+    gap: 2px;
+  }
+
+  .brand img {
+    inline-size: 96px;
+    block-size: 13px;
+  }
 }

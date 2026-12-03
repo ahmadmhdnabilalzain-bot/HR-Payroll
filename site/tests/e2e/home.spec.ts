@@ -249,6 +249,102 @@ test("Arabic mirrors the layout and keeps file contents left to right", async ({
   expect(["0px", "normal"]).toContain(tracking);
 });
 
+const everyPage = [
+  "/", "/ar/", "/privacy/", "/ar/privacy/", "/terms/", "/ar/terms/",
+];
+
+test("every page: axe clean, one h1, noindex, hreflang pair, no cookies", async ({
+  page,
+  context,
+}) => {
+  for (const path of everyPage) {
+    for (const width of [1280, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, path);
+      const found = (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze())
+        .violations;
+      expect(found, `${path} at ${width}`).toEqual([]);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${path} at ${width}`).toBeLessThanOrEqual(0);
+    }
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://mubinflow.com${path}`,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      "https://mubinflow.com/og.png",
+    );
+    expect(await page.title()).not.toBe("");
+  }
+  expect(await context.cookies()).toEqual([]);
+});
+
+test("header: four anchors, current section marked, phone menu", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, "/");
+  const nav = page.locator(".site-nav a");
+  await expect(nav).toHaveCount(4);
+  const header = await page.locator(".site-header").boundingBox();
+  expect(header?.height ?? 999).toBeLessThan(90);
+  await page.locator("#uae").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelector("#uae")?.scrollIntoView({ block: "center" }));
+  await expect(page.locator('.site-nav a[aria-current="true"]')).toHaveAttribute("href", "#uae");
+
+  await page.setViewportSize({ width: 375, height: 800 });
+  await open(page, "/");
+  await expect(page.locator(".site-nav")).toBeHidden();
+  await expect(page.locator(".site-header .btn--solid")).toBeVisible();
+  await page.locator(".menu summary").click();
+  await expect(page.locator(".menu__list a")).toHaveCount(5);
+  await page.locator(".menu__list a").nth(1).click();
+  await expect(page).toHaveURL(/#fit$/);
+  await expect(page.locator(".menu__list")).toBeHidden();
+});
+
+test("footer and legal pages link up in both languages", async ({ page }) => {
+  for (const [home, privacy, terms] of [
+    ["/", "/privacy/", "/terms/"],
+    ["/ar/", "/ar/privacy/", "/ar/terms/"],
+  ] as const) {
+    await open(page, home);
+    await expect(page.locator(".site-footer nav")).toHaveCount(3);
+    await expect(page.locator(".form__consent a")).toHaveAttribute("href", privacy);
+    await page.locator(`.site-footer a[href="${privacy}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${privacy}$`));
+    await expect(page.locator("main section")).toHaveCount(6);
+    await page.locator(`.site-footer a[href="${terms}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${terms}$`));
+    // header links on an inner page lead back to the home page
+    await page.locator(".site-footer a").filter({ hasText: /Modules|الوحدات/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${home}#modules$`));
+  }
+});
+
+test("questions open and close with native details", async ({ page }) => {
+  await open(page, "/");
+  const items = page.locator(".faq details");
+  await expect(items).toHaveCount(7);
+  await expect(items.first().locator("p")).toBeHidden();
+  await items.first().locator("summary").click();
+  await expect(items.first().locator("p")).toBeVisible();
+});
+
+test("launch files exist and stay inert before launch", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /");
+  expect(robots).not.toContain("Sitemap:");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const path of everyPage) expect(sitemap).toContain(`<loc>https://mubinflow.com${path}</loc>`);
+  expect((await request.get("/og.png")).ok()).toBe(true);
+});
+
 test("the grid holds every module and opens one description at a time", async ({
   page,
 }) => {

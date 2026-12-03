@@ -1,0 +1,24 @@
+---
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="wrap faq" id="faq">
+  <h2>{t.faq.title}</h2>
+  <div class="faq__list">
+    {
+      t.faq.items.map(([question, answer]) => (
+        <details>
+          <summary>
+            <h3>{question}</h3>
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

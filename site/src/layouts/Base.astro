@@ -4,13 +4,20 @@ import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-n
 import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
 import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
 import type { Dict } from "../i18n";
+import { LAUNCHED, ORIGIN, PATHS, type PageId } from "../lib/site";
 
 interface Props {
   t: Dict;
+  page?: PageId;
+  title?: string;
+  description?: string;
 }
-const { t } = Astro.props;
-const origin = "https://mubinflow.com";
-const canonical = new URL(t.home, origin).href;
+const { t, page = "home" } = Astro.props;
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+const lang = t.lang === "ar" ? "ar" : "en";
+const canonical = ORIGIN + PATHS[page][lang];
+const image = `${ORIGIN}/og.png`;
 ---
 
 <!doctype html>
@@ -18,14 +25,14 @@ const canonical = new URL(t.home, origin).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
-    <!-- Pre-launch: remove here and in public/_headers when the owner says launch. -->
-    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Until launch.json says launched, every page asks not to be indexed. */}
+    {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={`${origin}/`} />
-    <link rel="alternate" hreflang="ar" href={`${origin}/ar/`} />
-    <link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+    <link rel="alternate" hreflang="en" href={ORIGIN + PATHS[page].en} />
+    <link rel="alternate" hreflang="ar" href={ORIGIN + PATHS[page].ar} />
+    <link rel="alternate" hreflang="x-default" href={ORIGIN + PATHS[page].en} />
     <meta name="theme-color" content="#f4f6f8" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -41,10 +48,16 @@ const canonical = new URL(t.home, origin).href;
       )
     }
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:site_name" content="MubinFlow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MubinFlow" />
     <meta property="og:locale" content={t.lang === "ar" ? "ar_AE" : "en_GB"} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>

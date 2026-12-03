@@ -193,3 +193,13 @@ Note on one accepted fix: sales.detail now uses "موافقة". The repo's
 glossary of 30 November forbids that word for decisions in the product
 ("sign off", never "approved"). It is applied here as the review asked;
 the lead should confirm it for the website.
+
+## Header, footer, questions and legal pages (added 3 December 2026)
+
+These are new and long, so they are not repeated here. Read them in
+`src/i18n/ar.ts` under the keys `nav`, `faq`, `footer`, `privacy` and
+`terms`, and in `contact.consent` / `contact.consentLink`, with the
+English under the same keys in `src/i18n/en.ts`. Labels follow the
+verbal-noun rule; a unit test covers `nav` and `footer`. The two legal
+pages are engineering drafts in both languages and need a legal check
+as well as a language review.

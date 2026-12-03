@@ -1,0 +1,31 @@
+---
+import { dict, type Locale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+
+interface Props {
+  locale: Locale;
+  page: "privacy" | "terms";
+}
+const { locale, page } = Astro.props;
+const t = dict(locale);
+const doc = t[page];
+---
+
+<Base t={t} page={page} title={`${doc.title} · MubinFlow`} description={doc.description}>
+  <Header t={t} page={page} />
+  <main id="main" class="wrap legal">
+    <h1>{doc.title}</h1>
+    <p class="legal__updated">{doc.updated}</p>
+    {
+      doc.sections.map(([heading, paragraphs]) => (
+        <section>
+          <h2>{heading}</h2>
+          {(paragraphs as string[]).map((text) => <p>{text}</p>)}
+        </section>
+      ))
+    }
+  </main>
+  <Footer t={t} page={page} />
+</Base>

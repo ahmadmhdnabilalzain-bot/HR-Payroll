@@ -2,6 +2,7 @@
 import { dict, type Locale } from "../i18n";
 import Base from "../layouts/Base.astro";
 import Contact from "./Contact.astro";
+import Faq from "./Faq.astro";
 import Fit from "./Fit.astro";
 import Footer from "./Footer.astro";
 import Header from "./Header.astro";
@@ -26,6 +27,7 @@ const t = dict(Astro.props.locale);
     <Working t={t} />
     <SalaryFile t={t} />
     <Uae t={t} />
+    <Faq t={t} />
     <Contact t={t} />
   </main>
   <Footer t={t} />

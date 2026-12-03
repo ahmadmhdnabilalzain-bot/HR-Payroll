@@ -36,12 +36,15 @@ the page says "Sample data" beside them.
 
 The site stays small: no page per module (owner's ruling, 3 December).
 
-| Page | State |
-|---|---|
-| Home, `/` and `/ar/`: every module, the worked example, status, contact | built |
-| Privacy notice (PDPL) | later; needed before launch |
+| Page | Paths | State |
+|---|---|---|
+| Home | `/`, `/ar/` | built |
+| Privacy notice | `/privacy/`, `/ar/privacy/` | built; an engineering draft that needs a legal check |
+| Terms of use | `/terms/`, `/ar/terms/` | built; an engineering draft that needs a legal check |
 
-Two pages exist today, one per language.
+Six pages in all. Launch files: `robots.txt` and `sitemap.xml` are
+generated, `public/og.png` is the share image, and `launch.json` is the
+one switch (see the README).
 
 ## Home page, top to bottom
 

@@ -13,9 +13,11 @@ export const en = {
   skip: "Skip to content",
   nav: {
     label: "Main",
+    menu: "Menu",
     modules: "Modules",
-    payslip: "Worked example",
+    fit: "Made to fit",
     uae: "Built for the UAE",
+    faq: "Questions",
     cta: "Book a demo",
     other: "العربية",
     otherHref: "/ar/",
@@ -495,18 +497,51 @@ export const en = {
       ],
     ],
   },
+  faq: {
+    title: "Questions buyers ask",
+    items: [
+      [
+        "Does MubinFlow produce the WPS salary file?",
+        "Yes. It writes the salary information file (SIF) from the pay run and checks any file before upload. The layout follows two UAE bank guides.",
+      ],
+      [
+        "Is it in Arabic and English?",
+        "Every screen exists in both languages, right to left in Arabic. The engine also explains each payslip line in Arabic.",
+      ],
+      [
+        "Can we take only some modules?",
+        "Yes. What goes in is agreed with you. Payroll builds on the People modules, and Sales and Procurement build on Finance.",
+      ],
+      [
+        "Can it follow our approval chain?",
+        "Yes. Request templates say who signs what, and chains can depend on the amount.",
+      ],
+      [
+        "How does payroll show its working?",
+        "Each payslip line carries its arithmetic and the rule behind it, with the law article where there is one.",
+      ],
+      [
+        "Does it work out end-of-service gratuity?",
+        "Yes, with unused leave pay, each on its own line and each explained.",
+      ],
+      [
+        "Can we bring our existing records?",
+        "Employees and opening balances come in from a file, and an import can be rolled back.",
+      ],
+    ],
+  },
   contact: {
-    title:
-      "Book a demo",
+    title: "Book a demo",
     body:
       "Tell us about your company and what you want it to run. We will " +
       "show you the system fitted to it.",
     name: "Name",
     email: "E-mail",
     message: "Message",
-    send:
-      "Send request",
+    send: "Send request",
     assurances: ["We reply by e-mail", "No cookies, no trackers"],
+    consent: "By sending you agree to the",
+    consentLink: "privacy notice",
     errors: {
       name: "Enter your name",
       email: "Enter your e-mail address",
@@ -515,20 +550,111 @@ export const en = {
       tooLong: "This is too long",
     },
     sending: "Sending",
-    sent:
-      "Request sent. We will reply by e-mail.",
-    failed:
-      "Could not send your request. Please try again in a few minutes.",
+    sent: "Request sent. We will reply by e-mail.",
+    failed: "Could not send your request. Please try again in a few minutes.",
   },
   footer: {
+    tagline:
+      "One system for your whole company, built around how you work and " +
+      "for UAE rules.",
+    product: "Product",
+    company: "Company",
+    legal: "Legal",
+    about: "About the company",
+    contact: "Contact",
+    privacy: "Privacy",
+    terms: "Terms of use",
     made:
       "MubinFlow is made by QuotesDone Technologies, Dubai, United Arab " +
       "Emirates.",
     licence: "DET Dubai Trader Licence No. 1633275",
-    sisters: "Also from QuotesDone Technologies",
-    soon: "launching soon",
-    company: "Company site",
     copyright: "© 2026 QuotesDone Technologies",
+  },
+  privacy: {
+    title: "Privacy notice",
+    description:
+      "What the MubinFlow website collects when you book a demo, why, and " +
+      "your rights under UAE law.",
+    updated: "Last updated 3 December 2026",
+    sections: [
+      [
+        "Who we are",
+        [
+          "This website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used.",
+        ],
+      ],
+      [
+        "What we collect",
+        [
+          "Only what you send through the demo form: your name, your e-mail address and your message.",
+          "This website sets no cookies, stores nothing in your browser and loads nothing from other companies. Our hosting provider handles the technical data needed to deliver a page to you, such as your IP address.",
+        ],
+      ],
+      [
+        "Why, and on what basis",
+        [
+          "We use your details to answer your request and to arrange a demonstration. We do so with your consent, which you give by sending the form, as required by Article 4 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.",
+          "You can withdraw your consent at any time (Article 6). We do not use your details for anything else and we make no automated decisions about you.",
+        ],
+      ],
+      [
+        "Who handles it",
+        [
+          "QuotesDone Technologies, and the hosting and e-mail providers that process the data on our behalf. We do not sell your details or pass them to anyone else.",
+        ],
+      ],
+      [
+        "How long we keep it",
+        [
+          "For 12 months after our last message with you, then we delete it. If you become a client, your contract sets out what happens from then on.",
+        ],
+      ],
+      [
+        "Your rights",
+        [
+          "Under the same law you can ask us for a copy of your data (Article 13), to receive it in a form you can move elsewhere (Article 14), to correct or erase it (Article 15), to restrict its use (Article 16) and to stop its use (Article 17).",
+          "To make a request, write to us through the form on this site and say what you want. We do not charge for it.",
+        ],
+      ],
+    ],
+  },
+  terms: {
+    title: "Terms of use",
+    description: "The terms for using the MubinFlow website.",
+    updated: "Last updated 3 December 2026",
+    sections: [
+      [
+        "This website",
+        [
+          "This website describes MubinFlow, a product of QuotesDone Technologies, Dubai, United Arab Emirates. By using it you accept these terms.",
+        ],
+      ],
+      [
+        "Information, not an offer",
+        [
+          "The site gives general information about the product. It is not an offer and does not form a contract. What MubinFlow does for a client, and on what terms, is set out in that client's own agreement.",
+          "The payslip, salary file and other figures shown are sample data.",
+        ],
+      ],
+      [
+        "Ownership",
+        [
+          "The MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.",
+        ],
+      ],
+      [
+        "Liability",
+        [
+          "We take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available. Nothing on it is legal, tax or payroll advice.",
+        ],
+      ],
+      [
+        "Law",
+        [
+          "These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of Dubai have jurisdiction.",
+        ],
+      ],
+    ],
   },
 };
 

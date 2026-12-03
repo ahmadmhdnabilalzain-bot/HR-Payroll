@@ -12,8 +12,12 @@ const quick = process.argv.includes("--quick");
 const widths = quick ? [375, 1440] : [375, 768, 1280, 1440];
 const heights = { 375: 812, 768: 1024, 1280: 720, 1440: 900 };
 const pages = [
-  ["en", "/"],
-  ["ar", "/ar/"],
+  ["home-en", "/"],
+  ["home-ar", "/ar/"],
+  ["privacy-en", "/privacy/"],
+  ["privacy-ar", "/ar/privacy/"],
+  ["terms-en", "/terms/"],
+  ["terms-ar", "/ar/terms/"],
 ];
 
 const server = spawn("node", ["scripts/serve-dist.mjs", String(PORT)], {
@@ -37,12 +41,13 @@ for (const width of widths) {
     deviceScaleFactor: 1,
   });
   const page = await context.newPage();
-  for (const [lang, path] of pages) {
+  for (const [name, path] of pages) {
+    if (!name.startsWith("home") && ![375, 1440].includes(width)) continue;
     await page.goto(base + path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `${out}home-${lang}-${width}.png`, fullPage: true });
-    await page.screenshot({ path: `${out}home-${lang}-${width}-fold.png` });
-    console.log(`home-${lang}-${width}`);
+    await page.screenshot({ path: `${out}${name}-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `${out}${name}-${width}-fold.png` });
+    console.log(`${name}-${width}`);
   }
   await context.close();
 }

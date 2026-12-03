@@ -1,35 +1,53 @@
 ---
+import wordmark from "../assets/mubinflow-wordmark-paper.svg?url";
 import type { Dict } from "../i18n";
+import { PATHS, type PageId } from "../lib/site";
 
 interface Props {
   t: Dict;
+  page?: PageId;
 }
-const { t } = Astro.props;
+const { t, page = "home" } = Astro.props;
+const lang = t.lang === "ar" ? "ar" : "en";
+const other = lang === "ar" ? "en" : "ar";
+const base = page === "home" ? "" : t.home;
 ---
 
 <footer class="site-footer">
-  <div class="wrap site-footer__grid">
-    <div>
-      <p class="site-footer__name">MubinFlow</p>
-      <p>{t.footer.made}</p>
-      <p>{t.footer.licence}</p>
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <img src={wordmark} alt="MubinFlow" width="145" height="20" />
+        <p>{t.footer.tagline}</p>
+      </div>
+      <nav aria-labelledby="f-product">
+        <h2 id="f-product">{t.footer.product}</h2>
+        <ul>
+          <li><a href={`${base}#modules`}>{t.nav.modules}</a></li>
+          <li><a href={`${base}#fit`}>{t.nav.fit}</a></li>
+          <li><a href={`${base}#uae`}>{t.nav.uae}</a></li>
+          <li><a href={`${base}#contact`}>{t.nav.cta}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">{t.footer.company}</h2>
+        <ul>
+          <li><a href="https://quotesdone-technologies.com" rel="noopener">{t.footer.about}</a></li>
+          <li><a href={`${base}#contact`}>{t.footer.contact}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-legal">
+        <h2 id="f-legal">{t.footer.legal}</h2>
+        <ul>
+          <li><a href={PATHS.privacy[lang]}>{t.footer.privacy}</a></li>
+          <li><a href={PATHS.terms[lang]}>{t.footer.terms}</a></li>
+        </ul>
+      </nav>
     </div>
-    <div>
-      <h2>{t.footer.sisters}</h2>
-      <ul>
-        <li><a href="https://quotesdone.com" rel="noopener"><bdi>QuotesDone</bdi></a></li>
-        <li>
-          <a href="https://sonobolt.com" rel="noopener"><bdi>Sonobolt</bdi></a>
-          <span class="site-footer__soon">{t.footer.soon}</span>
-        </li>
-        <li>
-          <a href="https://quotesdone-technologies.com" rel="noopener">{t.footer.company}</a>
-        </li>
-      </ul>
-    </div>
-    <div class="site-footer__end">
-      <a class="lang" href={t.nav.otherHref} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+    <div class="site-footer__base">
+      <p>{t.footer.made} {t.footer.licence}.</p>
       <p>{t.footer.copyright}</p>
+      <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
     </div>
   </div>
 </footer>

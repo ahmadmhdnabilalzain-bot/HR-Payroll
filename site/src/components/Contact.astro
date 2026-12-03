@@ -1,6 +1,7 @@
 ---
 import type { Dict } from "../i18n";
 import { LIMITS } from "../lib/contact";
+import { PATHS } from "../lib/site";
 
 interface Props {
   t: Dict;
@@ -46,6 +47,10 @@ const messages = JSON.stringify({
       <button class="btn btn--solid" type="submit">{t.contact.send}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
     </div>
+    <p class="form__consent">
+      {t.contact.consent}{" "}
+      <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>.
+    </p>
     <ul class="assure">
       {t.contact.assurances.map((line) => <li>{line}</li>)}
     </ul>

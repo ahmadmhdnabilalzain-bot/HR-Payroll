@@ -7192,3 +7192,32 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   Any failure now shows an ordinary could-not-send message. The form is
   still not wired to a mail provider; the plan is in the report to the
   lead and in `site/README.md`.
+
+### 29j. Website: header, footer, legal pages, questions, launch files (3 Dec 2026)
+- Header: Modules, Made to fit, Built for the UAE, Questions, then the
+  language link and the button. "Worked example" is no longer a header
+  label; no "How it works" link because no such section exists. One row
+  at 1280. On phones a menu button holds the same items and the button
+  stays outside it. The link of the section in view is marked without
+  moving anything.
+- Footer on ink: wordmark and one line; Product, Company and Legal
+  columns; a bottom row with the maker, the licence line, copyright and
+  the language link. The sister-products line is removed. No social
+  icons.
+- Privacy notice and terms of use, English and Arabic, linked from the
+  footer and from the form. Both are engineering drafts and need the
+  owner's legal check. Lawful basis is consent, because the repo's own
+  reading of the PDPL found no "steps before a contract" basis. The
+  retention period, 12 months after the last message, is a proposal.
+  Providers are described generically; their names are not on the page.
+- Questions: seven, each answered from the repository in two sentences
+  at most, as native details elements.
+- Launch files: `launch.json` is the one switch. While it says false,
+  every page carries noindex, `dist/_headers` carries X-Robots-Tag and
+  `robots.txt` does not announce the sitemap. `sitemap.xml` lists all
+  six pages with their English and Arabic alternates. `public/og.png`
+  is the wordmark on ink, 1200 by 630, made locally.
+- "No cookies, no trackers" is stated on the page and in the privacy
+  notice. Verified by browser tests on all six pages: no cookie, no
+  local or session storage, no request to another host.
+- Six pages now. About 6,600 px at 1440 for the home page.

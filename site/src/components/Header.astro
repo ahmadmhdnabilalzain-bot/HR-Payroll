@@ -1,26 +1,51 @@
 ---
 import wordmark from "../assets/mubinflow-wordmark-ink.svg?url";
 import type { Dict } from "../i18n";
+import { PATHS, type PageId } from "../lib/site";
 
 interface Props {
   t: Dict;
+  page?: PageId;
 }
-const { t } = Astro.props;
+const { t, page = "home" } = Astro.props;
+const lang = t.lang === "ar" ? "ar" : "en";
+const other = lang === "ar" ? "en" : "ar";
+// On the home page the links are in-page; elsewhere they lead back to it.
+const base = page === "home" ? "" : t.home;
+const links = [
+  ["modules", t.nav.modules],
+  ["fit", t.nav.fit],
+  ["uae", t.nav.uae],
+  ["faq", t.nav.faq],
+] as const;
 ---
 
 <header class="site-header wrap">
   <a class="brand" href={t.home} aria-label="MubinFlow">
     <img src={wordmark} alt="" width="159" height="22" />
   </a>
-  <nav class="site-nav" aria-label={t.nav.label}>
-    <a href="#modules">{t.nav.modules}</a>
-    <a href="#payslip">{t.nav.payslip}</a>
-    <a href="#uae">{t.nav.uae}</a>
+  <nav class="site-nav" aria-label={t.nav.label} data-spy>
+    {links.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
   </nav>
   <div class="site-header__end">
-    <a class="lang" href={t.nav.otherHref} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>
+    <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>
       {t.nav.other}
     </a>
-    <a class="btn btn--solid btn--sm" href="#contact">{t.nav.cta}</a>
+    <a class="btn btn--solid btn--sm" href={`${base}#contact`}>{t.nav.cta}</a>
+    <details class="menu">
+      <summary aria-label={t.nav.menu}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="mi-stroke mi-s-ink" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </summary>
+      <nav class="menu__list" aria-label={t.nav.menu}>
+        {links.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
+        <a href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<script>
+  import "../scripts/nav";
+</script>
