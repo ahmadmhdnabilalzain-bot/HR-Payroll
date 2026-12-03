@@ -9,8 +9,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:functions": "node scripts/build-functions.mjs",
+    "build:sender": "wrangler deploy --dry-run --outdir dist --config workers/contact-sender/wrangler.jsonc",
     "preview": "node scripts/serve-dist.mjs 4321",
-    "typecheck": "astro check && tsc --noEmit -p tsconfig.tools.json",
+    "typecheck": "astro check && tsc --noEmit -p tsconfig.tools.json && tsc --noEmit -p workers/contact-sender/tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "playwright test --trace off",
@@ -33,6 +35,7 @@
     "eslint-plugin-astro": "3.2.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.165.0"
   }
 }
