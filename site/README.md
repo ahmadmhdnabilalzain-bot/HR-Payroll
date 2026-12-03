@@ -62,22 +62,46 @@ the `CONTACT_SENDER` service binding. The sender sends one e-mail:
 - plain text and HTML bodies, every visitor value HTML-escaped; the page
   language and a UTC timestamp.
 
-Answers from the Function: 200 `{ok:true}`; 422 invalid fields; 400
-`bad-request`; 413 `too-large` (over 16 KiB); 415 `unsupported-media-type`;
-405 for any method but POST; 429 `rate-limited` (more than 5 requests in
-60 seconds from one IP); 503 `not-configured` (no `CONTACT_SENDER` binding,
-or no valid `CONTACT_TO` on the sender); 502 `send-failed`.
-The sender validates again and logs only Cloudflare's error code, never the
-message text or the recipient.
+Answers from the Function to the page's script (JSON): 200 `{ok:true}`;
+422 invalid fields, a missing consent or an unknown subject; 400
+`bad-request`; 403 `cross-site`; 413 `too-large`; 415
+`unsupported-media-type`; 405 for any method but POST; 429 `rate-limited`
+(more than 5 requests in 60 seconds from one IP); 503 `not-configured` (no
+`CONTACT_SENDER` binding, or no valid `CONTACT_TO` on the sender); 502
+`send-failed`. The sender validates again.
+
+With scripts off the browser posts the form itself (form-encoded). The same
+checks run, and the answer is a 303 redirect to a result page in the form's
+language: `/sent/`, `/check-form/` or `/not-sent/` (under `/ar/` for
+Arabic). A visitor never sees raw JSON.
+
+Body cap: about 40 kB (`src/lib/body.ts`), sized so the longest valid
+message always fits. The body is read in pieces and reading stops at the
+cap; a missing Content-Length does not get round it.
+
+Timeouts and retries: the Function waits 10 seconds for the sender, the
+sender 8 seconds for the mail service; either timeout answers
+`send-failed`. Nothing retries a send, ever: a send that timed out may
+still have gone through, and a retry would deliver the mail twice.
+
+Duplicate submissions: the protections are the send button, disabled while
+a request is in flight, and the per-visitor limit. A request key that the
+server remembers would need storage, and none is added for this.
+
+Logs: every line is JSON with `level`, `event` and `requestId`. The id is
+the host's `cf-ray`, read in the Function and passed to the sender in
+`x-request-id`, so one request reads alike in both places. No name,
+address, message text, recipient or IP is ever logged.
 
 The page language comes from the Referer path (`/ar` is Arabic, anything
 else English); with no Referer it is `unknown`.
 
-Send only to the owner's inbox. The binding has no recipient restriction in
-its configuration, and once the sending domain is onboarded it can send to
-any address. So `to` is set from `CONTACT_TO` only; the unit tests check that the
-visitor's address appears only as `replyTo`. Do not rely on the plan to stop
-it.
+Send only to the company inbox. On the live Worker the mail binding is
+restricted to one verified recipient and the host's invocation logs are
+off. Both are set at upload by the lead, because the recipient address must
+never be in this repository. In the code `to` is set from `CONTACT_TO` only,
+and the unit tests check that the visitor's address appears only as
+`replyTo`.
 
 ### Build
 
@@ -126,8 +150,9 @@ requests share one key. The IP is never logged and never put in the e-mail.
 Counts are approximate and per Cloudflare location. Only 10 or 60 second
 windows exist, so the limit is 5 per 60 seconds.
 
-If the binding is absent, delivery still works and each request logs
-`contact.rate-limit-unbound` (no IP). Binding block for the API upload
+The limit fails open, on purpose: if the binding is absent, or the limiter
+itself errors, delivery still works and the request logs a warning
+(`contact.rate-limit-unbound` or `contact.rate-limit-error`, no IP). Binding block for the API upload
 (`namespace_id` must be unused on the account; `wrangler.jsonc` has 1001):
 
 ```json
@@ -137,6 +162,32 @@ If the binding is absent, delivery still works and each request logs
 
 Not verified: whether this account's plan accepts the binding. The deploy
 decides it; if refused, remove the block and the limit is off.
+
+## Deploy and roll back
+
+Deploying is the lead's job, on the owner's word; nothing in this
+repository deploys by itself.
+
+1. Deploy the Pages project first (static output in `dist/`, Functions
+   artefacts in `artefacts/functions/`).
+2. Then upload the sender Worker (`pnpm build:sender`, then the upload with
+   its bindings). This order matters: a new Pages build works with the old
+   sender, but a new sender can refuse messages from an old Pages build.
+3. Check the form once on the live address.
+
+Roll back:
+
+- Pages: redeploy the previous deployment, from the dashboard (Deployments,
+  the earlier one, "Rollback") or with the API.
+- Sender Worker: re-upload the previous version (Workers, the Worker,
+  Deployments, the earlier version).
+- Roll the sender back before Pages when both go back.
+
+The launch switch is `launch.json`. While it says `false` every page asks
+not to be indexed and `robots.txt` hides the sitemap. The lead sets it to
+`true`, on the owner's word, as the first step of `docs/LAUNCH.md`.
+
+See also `docs/SECRETS.md`, `docs/INCIDENT.md` and `docs/LAUNCH.md`.
 
 ## Tooling note
 

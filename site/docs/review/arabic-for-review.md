@@ -378,3 +378,34 @@ within 60 and is unchanged.
 | modules.none (name of the hidden "nothing open" choice, read by screen readers) | لا وحدة مفتوحة | No module open |
 | contact.limited (shown when the server answers "too many requests") | طلبات كثيرة من هذا الاتصال. يُرجى الانتظار دقيقة ثم المحاولة مرة أخرى. | Too many requests from this connection. Please wait a minute and try again. |
 | modules.hint (quiet line above the module grid) | يكفي اختيار وحدة لمعرفة ما تفعله. | Choose a module to see what it does. |
+
+## Round of 3 December 2026 (ninth): pre-launch batch
+
+| Key | Arabic | English |
+|---|---|---|
+| result.sent.title | أُرسل الطلب | Request sent |
+| result.sent.body | وصلنا طلبك وسنرد بالبريد الإلكتروني. | We have your request and will reply by e-mail. |
+| result.check.title | يُرجى مراجعة النموذج | Please check the form |
+| result.check.body | هناك حقل ناقص أو أن المربع لم يُحدَّد. يُرجى العودة وإكمال النموذج ثم إرساله من جديد. | A field was missing or the box was not ticked. Go back, complete the form and send it again. |
+| result.failed.title | لم يُرسل طلبك | Your request was not sent |
+| result.failed.body | حدث خطأ، أو وردت طلبات كثيرة من اتصالك. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى. | Something went wrong, or too many requests came from your connection. Please wait a few minutes and try again. |
+| result.back (button) | العودة إلى النموذج | Back to the form |
+| contact.consentBox (ending aligned with the notice) | ...لدى مزوّد الاستضافة والبريد الإلكتروني، وهي معالجة تجري خارج الإمارات. | ...by its hosting and e-mail provider, which takes place outside the UAE. |
+| privacy, who handles it | ...لذلك تجري هذه المعالجة خارج الإمارات... | ...so this processing takes place outside the UAE... |
+| assistant.name / tag | المساعد / إجابات من سجلات شركتك | Assistant / Answers from your own records |
+| assistant.text | يجيب عن أسئلة محددة من سجلات الشركة وفق قواعد موثّقة. ولا يستدعي أي نموذج ذكاء اصطناعي. | Answers set questions from the company's own records by documented rules. It calls no AI model. |
+| assistant.detail | تُحجب المبالغ والمعرّفات ما دامت مخفية، ويُسجَّل كل استخدام. | Amounts and identifiers are masked while hidden, and each use is recorded. |
+| terms, this website (age) | الموقع ونموذجه موجَّهان للشركات ولمن بلغ 18 عامًا فأكثر ويتصرف باسم شركة. | The site and its form are for businesses and for people aged 18 or over acting for one. |
+| terms, accessibility 1 | نهدف إلى أن يستوفي هذا الموقع إرشادات الوصول إلى محتوى الويب (WCAG) 2.2 من المستوى AA. وهذا هدف، وليس إقرارًا بأن الموقع يستوفيها. | We aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms. |
+| terms, accessibility 2 | طريقة الاختبار اليوم: فحوص آلية لكل صفحة بالعربية والإنجليزية، وتصفّح كل صفحة بلوحة المفاتيح وحدها. | How it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone. |
+| terms, accessibility 3 | حدود معروفة: لم يُراجَع الموقع بعد باستخدام قارئ شاشة. | Known limits: the site has not yet been audited with a screen reader. |
+| terms, accessibility 4 | آخر مراجعة: 3 ديسمبر 2026. | Last reviewed on 3 December 2026. |
+| terms, accessibility 5 | للإبلاغ عن عائق، يكفي استخدام النموذج في هذا الموقع وذكر ما لم يعمل، وسنصلحه. | To report a barrier, use the form on this site and say what did not work; we will fix it. |
+| privacy.metaTitle | إشعار الخصوصية: كيف يستخدم موقع MubinFlow بياناتك الشخصية | Privacy notice: how the MubinFlow website uses your data |
+| privacy.description | ما يجمعه موقع MubinFlow عند إرسال النموذج، ولماذا، ومن يعالجه، ومدة الاحتفاظ به، وحقوقك بموجب قانون حماية البيانات الشخصية في الإمارات. | What the MubinFlow website collects when you send the form, why, who handles it, how long it is kept, and your rights under UAE data protection law. |
+| terms.metaTitle | شروط استخدام موقع MubinFlow ونموذج طلب العرض التوضيحي فيه | Terms of use for the MubinFlow website and its demo form |
+| terms.description | شروط استخدام موقع MubinFlow: طبيعة الموقع وحدوده، الملكية، الاستخدام المقبول، المسؤولية، إمكانية الوصول، والقانون الذي تخضع له الشروط. | The terms for using the MubinFlow website: what the site is and is not, ownership, acceptable use, liability, accessibility and the governing law. |
+
+Removed in both languages: the no-script note under the form, and the
+"works with" line assistant>expenses (the server's receipt reader is a
+stub: "no OCR is built").

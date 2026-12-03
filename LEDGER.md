@@ -7441,3 +7441,32 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   does.", in both languages, since nothing is open at load. Phone
   visitors see no product screen before a tap; left so by the lead.
 
+## 29u. Website: pre-launch fix batch (3 Dec 2026)
+
+- From the 207-item launch checklist run on 07977a1 by six auditors.
+- Mail path: a 10 s timeout on the Function's call to the sender and
+  8 s on the sender's call to the mail service, both answering
+  send-failed; nothing retries a send. Every log line carries level,
+  event and one request id (the host's cf-ray) across both hops. An
+  unreadable answer from the sender and a failing limiter are logged,
+  not swallowed. The limit fails open with a warning, on purpose. The
+  body is read in pieces up to a cap of about 40 kB that always holds
+  the longest valid message.
+- Without scripts the form now posts as a form: same checks, then a
+  redirect to a result page in the form's language. No raw JSON.
+- Duplicate submissions: no request key; it could not be enforced
+  without storage. The README says what protects instead.
+- Layout: no sideways scroll at 320 px with text at 200% on any route,
+  panels and answers open included; phone touch targets 44 px; the
+  hero image is fetched at once; first load on a phone must stay under
+  500 kB (`site/budget.json`, checked by a browser test).
+- Copy: age sentence and an accessibility statement in the terms (an
+  aim, not a conformance claim); one wording for the transfer outside
+  the UAE; the Assistant described as what the code is: a table of
+  documented rules that calls no AI model.
+- Documents: README "Deploy and roll back", `docs/SECRETS.md`,
+  `docs/INCIDENT.md`, `docs/LAUNCH.md`. The sender's config keeps the
+  host's invocation logs off.
+- The owner is not named in `INCIDENT.md`: the standing rule for this
+  work is no personal details in the repository.
+
