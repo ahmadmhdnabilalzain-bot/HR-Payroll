@@ -685,6 +685,7 @@ export const ar: Dict = {
     company: "الشركة",
     legal: "الشروط والخصوصية",
     about: "عن الشركة",
+    follow: "QuotesDone Technologies على {n}",
     contact: "التواصل",
     privacy: "الخصوصية",
     terms: "شروط الاستخدام",

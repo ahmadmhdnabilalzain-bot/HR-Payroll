@@ -7469,4 +7469,10 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   host's invocation logs off.
 - The owner is not named in `INCIDENT.md`: the standing rule for this
   work is no personal details in the repository.
+- Footer: the company's Instagram account, a plain text link in the
+  Company column, new tab, rel "noopener noreferrer", named for screen
+  readers in each language. Accounts live in `site/src/data/social.json`,
+  one entry each. No other account is listed: the owner said the other
+  addresses had changed. The site emits no Organization object, so no
+  `sameAs` was added.
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { bare, dictionaries, isolate } from "../../src/i18n";
+import social from "../../src/data/social.json";
 import { securityText } from "../../src/pages/.well-known/security.txt";
 import { sample } from "../../src/lib/sample";
 
@@ -201,5 +202,23 @@ describe("dictionaries", () => {
     const days = (new Date(expires).getTime() - Date.now()) / 86_400_000;
     expect(days, "move SECURITY_EXPIRES in src/lib/site.ts forward").toBeGreaterThan(60);
     expect(days).toBeLessThanOrEqual(366);
+  });
+
+  it("social links: https, no query or fragment, no tracking, one entry per account", () => {
+    expect(social.length).toBeGreaterThan(0);
+    expect(new Set(social.map((a) => a.id)).size).toBe(social.length);
+    for (const account of social) {
+      const url = new URL(account.url);
+      expect(url.protocol, account.url).toBe("https:");
+      expect(url.search, account.url).toBe("");
+      expect(url.hash, account.url).toBe("");
+      expect(url.username + url.password).toBe("");
+      expect(account.name).not.toBe("");
+      // The accessible name is built from this, in each language.
+      for (const d of [en, ar]) {
+        expect(d.footer.follow).toContain("{n}");
+        expect(bare(d.footer.follow)).toContain("QuotesDone Technologies");
+      }
+    }
   });
 });

@@ -2004,9 +2004,10 @@ html[lang="ar"] .lede {
   line-height: 1.6;
 }
 
+/* Columns have a minimum in rem: at very large text they stack. */
 .site-footer__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: 36px 24px;
   padding-block: 48px 40px;
   border-block-start: 1px solid var(--rule-ink);
@@ -2047,6 +2048,8 @@ html[lang="ar"] .lede {
 }
 
 .site-footer a {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;

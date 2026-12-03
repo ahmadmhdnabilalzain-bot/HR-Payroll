@@ -409,3 +409,4 @@ within 60 and is unchanged.
 Removed in both languages: the no-script note under the form, and the
 "works with" line assistant>expenses (the server's receipt reader is a
 stub: "no OCR is built").
+| footer.follow (accessible name of a social link; "{n}" is the account's Latin name, isolated) | QuotesDone Technologies على {n} | QuotesDone Technologies on {n} |

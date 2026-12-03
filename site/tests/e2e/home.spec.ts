@@ -915,3 +915,30 @@ test("page weight: the first load on a phone stays inside the budget", async ({ 
     await context.close();
   }
 });
+
+test("footer: the company's social link is a plain link with a name, opened safely", async ({
+  page,
+}) => {
+  for (const [path, name] of [
+    ["/", "QuotesDone Technologies on Instagram"],
+    ["/ar/", /QuotesDone Technologies.*على.*Instagram/],
+    ["/privacy/", "QuotesDone Technologies on Instagram"],
+  ] as const) {
+    const requests: string[] = [];
+    page.on("request", (r) => requests.push(new URL(r.url()).host));
+    await page.goto(path);
+    const links = page.locator('.site-footer a[target="_blank"]');
+    await expect(links).toHaveCount(1);
+    const link = links.first();
+    await expect(link).toHaveAttribute("href", "https://www.instagram.com/quotesdone.technologies");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveText("Instagram");
+    // Nothing is loaded from that site, and no other social address is on the page.
+    expect(requests.filter((host) => /instagram|facebook|linkedin|x\.com|twitter/.test(host))).toEqual([]);
+    const html = await page.content();
+    expect(html).not.toMatch(/linkedin\.com|facebook\.com|x\.com\/|twitter\.com/);
+    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    expect(results.violations, path).toEqual([]);
+  }
+});

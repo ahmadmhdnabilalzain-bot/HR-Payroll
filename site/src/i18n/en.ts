@@ -679,6 +679,7 @@ export const en = {
     company: "Company",
     legal: "Legal",
     about: "About the company",
+    follow: "QuotesDone Technologies on {n}",
     contact: "Contact",
     privacy: "Privacy",
     terms: "Terms of use",
