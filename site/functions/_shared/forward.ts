@@ -9,7 +9,10 @@ export interface ForwardPayload {
 
 export type ForwardOutcome =
   | { ok: true }
-  | { ok: false; error: "not-configured" | "send-failed" };
+  | { ok: false; error: "rate-limited" | "not-configured" | "send-failed" };
+
+/** Stable codes the sender may answer with that the Function passes on. */
+const PASSED_ON = ["rate-limited", "not-configured"] as const;
 
 /** The host is ignored by a service binding; the path is informational. */
 const SENDER_URL = "https://contact-sender.internal/";
@@ -21,10 +24,17 @@ const SENDER_URL = "https://contact-sender.internal/";
 export async function forwardToSender(
   binding: ServiceBinding,
   payload: ForwardPayload,
+  visitorIp: string | null,
 ): Promise<ForwardOutcome> {
+  const headers: Record<string, string> = {
+    "content-type": "application/json",
+  };
+  if (visitorIp !== null && visitorIp !== "") {
+    headers["x-visitor-ip"] = visitorIp;
+  }
   const request = new Request(SENDER_URL, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers,
     body: JSON.stringify(payload),
   });
   let response: Response;
@@ -41,8 +51,15 @@ export async function forwardToSender(
 async function readAnswer(response: Response): Promise<ForwardOutcome> {
   const answer = await response.json().catch(() => null);
   if (response.status === 200 && isOk(answer)) return { ok: true };
-  const error = isFailure(answer) && answer.error === "not-configured";
-  return { ok: false, error: error ? "not-configured" : "send-failed" };
+  return { ok: false, error: passedOn(answer) };
+}
+
+type Passed = "rate-limited" | "not-configured" | "send-failed";
+
+function passedOn(answer: unknown): Passed {
+  if (!isFailure(answer)) return "send-failed";
+  const match = PASSED_ON.find((code) => code === answer.error);
+  return match ?? "send-failed";
 }
 
 function isOk(value: unknown): boolean {

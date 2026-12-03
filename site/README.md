@@ -41,7 +41,7 @@ the page stops matching the engine's result.
   hands each message to the `mubinflow-contact` Worker. Until the steps in
   "Contact form delivery" below are done, the visitor sees "Could not send
   your request" and nothing is delivered.
-- Spam guard today: the honeypot field only. There is no rate limit yet.
+- Spam guards: the honeypot field and a per-IP rate limit in the sender.
 - At launch: set `"launched": true` in `launch.json` and rebuild. That
   one switch removes the `noindex` meta from every page, drops the
   `X-Robots-Tag` line from the generated `dist/_headers`, and adds the
@@ -64,8 +64,9 @@ the `CONTACT_SENDER` service binding. The sender sends one e-mail:
 
 Answers from the Function: 200 `{ok:true}`; 422 invalid fields; 400
 `bad-request`; 413 `too-large` (over 16 KiB); 415 `unsupported-media-type`;
-405 for any method but POST; 503 `not-configured` (no `CONTACT_SENDER`
-binding, or no valid `CONTACT_TO` on the sender); 502 `send-failed`.
+405 for any method but POST; 429 `rate-limited` (more than 5 requests in
+60 seconds from one IP); 503 `not-configured` (no `CONTACT_SENDER` binding,
+or no valid `CONTACT_TO` on the sender); 502 `send-failed`.
 The sender validates again and logs only Cloudflare's error code, never the
 message text or the recipient.
 
@@ -116,12 +117,26 @@ by running both builds; nothing is deployed.
    | `functions-filepath-routing-config.json` | `artefacts/functions/functions-filepath-routing-config.json` |
    | `_headers`, `_redirects` | the site build output, as before |
 
-### Not in place: rate limit
+### Rate limit
 
-The Workers Rate Limiting binding was not implemented. Its window is 10 or
-60 seconds only (so "5 per 10 minutes" needs another design), its counts
-are approximate and per Cloudflare location, and I could not confirm it for
-this plan. Turnstile is the lead's decision.
+The sender enforces 5 demo requests per 60 seconds per visitor IP, with the
+Workers Rate Limiting binding `RATE_LIMIT`. The Function passes the IP from
+`CF-Connecting-IP` in the `x-visitor-ip` header; with no IP, all such
+requests share one key. The IP is never logged and never put in the e-mail.
+Counts are approximate and per Cloudflare location. Only 10 or 60 second
+windows exist, so the limit is 5 per 60 seconds.
+
+If the binding is absent, delivery still works and each request logs
+`contact.rate-limit-unbound` (no IP). Binding block for the API upload
+(`namespace_id` must be unused on the account; `wrangler.jsonc` has 1001):
+
+```json
+{"type":"ratelimit","name":"RATE_LIMIT","namespace_id":"1001",
+ "simple":{"limit":5,"period":60}}
+```
+
+Not verified: whether this account's plan accepts the binding. The deploy
+decides it; if refused, remove the block and the limit is off.
 
 ## Tooling note
 

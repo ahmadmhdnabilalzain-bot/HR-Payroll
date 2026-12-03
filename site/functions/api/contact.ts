@@ -17,7 +17,11 @@ interface Context {
   env: Env;
 }
 
-const SENDER_STATUS = { "not-configured": 503, "send-failed": 502 } as const;
+const SENDER_STATUS = {
+  "rate-limited": 429,
+  "not-configured": 503,
+  "send-failed": 502,
+} as const;
 
 export async function onRequestPost({
   request,
@@ -34,7 +38,12 @@ export async function onRequestPost({
     return json(503, { ok: false, error: "not-configured" });
   }
   const lang = pageLanguage(request);
-  const outcome = await forwardToSender(env.CONTACT_SENDER, { ...input, lang });
+  const ip = request.headers.get("cf-connecting-ip");
+  const outcome = await forwardToSender(
+    env.CONTACT_SENDER,
+    { ...input, lang },
+    ip,
+  );
   if (outcome.ok) return json(200, { ok: true });
   const status = SENDER_STATUS[outcome.error];
   return json(status, { ok: false, error: outcome.error });
