@@ -304,11 +304,11 @@ export const en = {
         name: "Phone app",
         tag: "Leave, payslips and sign-offs on phone",
         text:
-          "Today, leave, payslips, papers and expiries, approvals, tasks " +
-          "and messages on the phone.",
+          "It will bring today's work, leave, payslips, papers and " +
+          "expiries, approvals, tasks and messages to the phone.",
         detail:
           "The phone app is under development and coming soon. Anything " +
-          "the app does not cover opens on the web.",
+          "the app does not cover will open on the web.",
       },
       assistant: {
         name: "Assistant",
@@ -453,7 +453,8 @@ export const en = {
       [
         "Your scope",
         "No fixed package and no feature tiers. What goes in is agreed " +
-          "with you, and it runs on your own servers or in a UAE cloud.",
+          "with you, and it runs on your own servers or with a cloud " +
+          "provider in the UAE.",
       ],
       [
         "Your existing systems",

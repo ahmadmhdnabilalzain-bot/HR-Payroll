@@ -283,3 +283,11 @@ the owner's ruling; a test pins that exception to that one string.
 | VAT 201, tax module text and faq answer | يُعدّ خانات إقرار ضريبة القيمة المضافة 201 ... | (unchanged) |
 | mobile.detail (new first sentence) | تطبيق الهاتف قيد التطوير وسيصدر قريبًا. ما لا يغطيه التطبيق يُفتح على الويب. | The phone app is under development and coming soon. Anything the app does not cover opens on the web. |
 | privacy, who receives the data | QuotesDone Technologies، وCloudflare، مزوّد الاستضافة وتسليم البريد لدينا، الذي يرسل إلينا رسالة النموذج بالبريد الإلكتروني ويعالج البيانات نيابة عنا. لا نبيع بياناتك ولا نسلّمها لأي جهة أخرى. | QuotesDone Technologies, and Cloudflare, our hosting and mail delivery provider, which sends the form's message to us by e-mail and processes the data on our behalf. We do not sell your details or pass them to anyone else. |
+
+Later the same round (lead's notes):
+
+| Key | Arabic now | English |
+|---|---|---|
+| fit.items, scope, hosting clause | ...يُتفق عليه معك، ويعمل على خوادمك أو لدى مزوّد سحابي في الإمارات. | ...agreed with you, and it runs on your own servers or with a cloud provider in the UAE. |
+| mobile.text (future) | سيتيح عمل اليوم، الإجازات، قسائم الرواتب، الأوراق وتواريخ انتهائها، التوقيعات، المهام والرسائل على الهاتف. | It will bring today's work, leave, payslips, papers and expiries, approvals, tasks and messages to the phone. |
+| mobile.detail (future) | تطبيق الهاتف قيد التطوير وسيصدر قريبًا. ما لا يغطيه التطبيق سيُفتح على الويب. | The phone app is under development and coming soon. Anything the app does not cover will open on the web. |

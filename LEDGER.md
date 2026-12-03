@@ -7286,9 +7286,12 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   lead's work: the Pages Function hands a demo request to a sender
   Worker; the receiving address is a secret, never in the repository).
   The lockfile conflict was resolved by a fresh install.
-- `scripts/build-functions.mjs` now minifies and writes to
-  `build/functions/`, outside `dist/`, so the Functions bundle is never
-  uploaded as a static asset. `build/` is ignored by git and lint.
+- The Functions artefacts are minified and written to
+  `artefacts/functions/`, outside `dist/`, by the sender branch's own
+  commit (merged a second time); the site's parallel change to
+  `build/functions/` was dropped in its favour.
+- The phone app panel is in the future tense throughout; the hosting
+  clause in "Made to fit" reads "with a cloud provider in the UAE".
 - Second Arabic review applied (six fixes, listed in
   `site/docs/review/arabic-for-review.md`).
 - Support answer no longer promises a named contact: the owner did not
