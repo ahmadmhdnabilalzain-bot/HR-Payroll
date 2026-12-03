@@ -1,12 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { runChecks } from "../../workers/monitor/src/checks";
 import { monitor } from "../../workers/monitor/src/run";
-import { DOWN_AFTER, decide, type State } from "../../workers/monitor/src/state";
+import { DOWN_AFTER, UP_AFTER, decide, type State } from "../../workers/monitor/src/state";
 import type { Env, OutgoingEmail } from "../../workers/monitor/src/types";
+import { MIN_AGE_MS, STALE_MS, enqueue } from "../../src/lib/outbox";
 
 const T = 1_800_000_000_000;
-const up = (since = T, failures = 0): State => ({ status: "up", since, failures });
-const down = (since = T, failures = DOWN_AFTER): State => ({ status: "down", since, failures });
+const up = (since = T, failures = 0): State => ({ status: "up", since, failures, successes: 0 });
+const down = (since = T, successes = 0): State => ({ status: "down", since, failures: DOWN_AFTER, successes });
 
 describe("decide (state logic)", () => {
   it("first run, healthy: up, no notice", () => {
@@ -40,16 +41,32 @@ describe("decide (state logic)", () => {
     expect(decide(failed, true, T + 1).next.failures).toBe(0);
   });
 
-  it("stays down and silent while still failing (never every run)", () => {
+  it("stays down and silent while still failing, and the state does not change", () => {
     const step = decide(down(), false, T + 5 * 60_000);
     expect(step.notice).toBeNull();
-    expect(step.next.status).toBe("down");
-    expect(step.next.since).toBe(T);
+    expect(step.next).toEqual(down(T)); // identical, so nothing is written
   });
 
-  it("comes back up with exactly one notice", () => {
-    const step = decide(down(), true, T + 9);
-    expect(step).toEqual({ next: up(T + 9), notice: "up" });
+  it("needs UP_AFTER healthy runs in a row before the back-up notice", () => {
+    expect(UP_AFTER).toBe(2);
+    const first = decide(down(), true, T + 9);
+    expect(first.notice).toBeNull();
+    expect(first.next).toEqual(down(T, 1));
+    const second = decide(first.next, true, T + 10);
+    expect(second).toEqual({ next: up(T + 10), notice: "up" });
+  });
+
+  it("one healthy run followed by a failure starts the count again", () => {
+    const first = decide(down(), true, T + 9).next;
+    const failed = decide(first, false, T + 10);
+    expect(failed.notice).toBeNull();
+    expect(failed.next).toEqual(down(T, 0));
+    expect(decide(failed.next, true, T + 11).notice).toBeNull();
+  });
+
+  it("an old saved state without a success count still works", () => {
+    const old = { status: "down", since: T, failures: DOWN_AFTER } as State;
+    expect(decide(old, true, T + 1).next.successes).toBe(1);
   });
 });
 
@@ -119,29 +136,41 @@ describe("runChecks", () => {
   });
 });
 
+/** An in-memory KV for both the state and the outbox, counting writes. */
 function memoryKv(initial?: State) {
   const store = new Map<string, string>();
+  const writes: string[] = [];
   if (initial) store.set("state", JSON.stringify(initial));
   return {
     store,
+    writes,
     get: async (k: string) => store.get(k) ?? null,
-    put: async (k: string, v: string) => void store.set(k, v),
+    put: async (k: string, v: string) => {
+      writes.push(k);
+      store.set(k, v);
+    },
+    delete: async (k: string) => void store.delete(k),
+    list: async ({ prefix, limit }: { prefix: string; limit: number }) => ({
+      keys: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit).map((name) => ({ name })),
+    }),
   };
 }
 
 function setup(state?: State, send?: (m: OutgoingEmail) => Promise<unknown>) {
   const sent = vi.fn(send ?? (async () => ({ messageId: "m" })));
   const kv = memoryKv(state);
-  const env = { EMAIL: { send: sent }, MONITOR_TO: "inbox@example.test", STATE: kv } as unknown as Env;
-  return { env, sent, kv };
+  const outbox = memoryKv();
+  const env = { EMAIL: { send: sent }, MONITOR_TO: "inbox@example.test", STATE: kv, OUTBOX: outbox } as unknown as Env;
+  return { env, sent, kv, outbox };
 }
 
 const bad = { home: new Response("x", { status: 500 }) };
+const fine = () => fakeFetch({}).fn;
 
 describe("monitor run", () => {
   it("first run, healthy: records up and sends no e-mail", async () => {
     const { env, sent, kv } = setup();
-    await monitor(env, fakeFetch({}).fn, T);
+    await monitor(env, fine(), T);
     expect(sent).not.toHaveBeenCalled();
     expect(JSON.parse(kv.store.get("state") ?? "{}").status).toBe("up");
   });
@@ -156,10 +185,12 @@ describe("monitor run", () => {
     expect(sent.mock.lastCall?.[0].subject).toMatch(/down/i);
   });
 
-  it("e-mails once when it is back up", async () => {
+  it("e-mails once when it is back up, after two healthy runs", async () => {
     const { env, sent } = setup(down());
-    await monitor(env, fakeFetch({}).fn, T + 1);
-    await monitor(env, fakeFetch({}).fn, T + 2);
+    await monitor(env, fine(), T + 1);
+    expect(sent).not.toHaveBeenCalled();
+    await monitor(env, fine(), T + 2);
+    await monitor(env, fine(), T + 3);
     expect(sent).toHaveBeenCalledTimes(1);
     expect(sent.mock.lastCall?.[0].subject).toMatch(/back up/i);
   });
@@ -180,5 +211,73 @@ describe("monitor run", () => {
     const { env, sent } = setup(up(T, DOWN_AFTER - 1));
     await monitor(env, fakeFetch({ home: new Response("SECRET-BODY", { status: 500 }) }).fn, T + 1);
     expect(JSON.stringify(sent.mock.lastCall?.[0])).not.toContain("SECRET-BODY");
+  });
+});
+
+describe("monitor: KV writes only when the state changes", () => {
+  it("a healthy day is one write in total, the first one", async () => {
+    const { env, kv } = setup();
+    for (let i = 0; i < 288; i++) await monitor(env, fine(), T + i * 300_000);
+    expect(kv.writes).toEqual(["state"]);
+  });
+
+  it("an unchanged healthy state is not written again", async () => {
+    const { env, kv } = setup(up(T));
+    await monitor(env, fine(), T + 1);
+    await monitor(env, fine(), T + 2);
+    expect(kv.writes).toEqual([]);
+  });
+
+  it("an outage costs a write per change and none while it just continues", async () => {
+    const { env, kv } = setup(up(T));
+    for (let i = 1; i <= 20; i++) await monitor(env, fakeFetch(bad).fn, T + i);
+    // failure 1, then down: two writes; the other 18 failing runs change nothing.
+    expect(kv.writes).toEqual(["state", "state"]);
+  });
+});
+
+describe("monitor: held messages not draining", () => {
+  const stuckFor = async (outbox: ReturnType<typeof memoryKv>, ms: number) => {
+    await enqueue(outbox, { name: "Sara", email: "sara@example.ae", message: "Hi" }, T);
+    return T + ms;
+  };
+
+  it("passes when nothing is held", async () => {
+    const { env, sent } = setup(up(T, DOWN_AFTER - 1));
+    await monitor(env, fine(), T + 1);
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it("passes while a message is younger than 15 minutes", async () => {
+    const { env, sent, outbox } = setup(up(T, DOWN_AFTER - 1));
+    const now = await stuckFor(outbox, MIN_AGE_MS);
+    await monitor(env, fine(), now);
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it("fails after 15 minutes, and says so without any visitor detail", async () => {
+    const { env, sent, outbox } = setup(up(T, DOWN_AFTER - 1));
+    const now = await stuckFor(outbox, STALE_MS + 60_000);
+    await monitor(env, fine(), now);
+    expect(sent).toHaveBeenCalledTimes(1);
+    const mail = sent.mock.lastCall?.[0];
+    expect(mail?.subject).toMatch(/not draining/i);
+    expect(mail?.text).toMatch(/held messages not draining/i);
+    for (const secret of ["Sara", "sara@example.ae", "Hi\n"]) expect(JSON.stringify(mail)).not.toContain(secret);
+  });
+
+  it("an unreadable outbox counts as a failed check, not a crash", async () => {
+    const { env, outbox } = setup(up(T, DOWN_AFTER - 1));
+    outbox.list = async () => {
+      throw new Error("kv");
+    };
+    await expect(monitor(env, fine(), T + 1)).resolves.toBe("down");
+  });
+
+  it("does not need the outbox binding", async () => {
+    const { env, sent } = setup(up(T));
+    delete env.OUTBOX;
+    await monitor(env, fine(), T + 1);
+    expect(sent).not.toHaveBeenCalled();
   });
 });

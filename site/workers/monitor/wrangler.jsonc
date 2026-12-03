@@ -10,7 +10,12 @@
   // The destination is restricted to the one verified recipient when the
   // Worker is uploaded (not in this file: the address stays out of git).
   "send_email": [{ "name": "EMAIL" }],
-  "kv_namespaces": [{ "binding": "STATE", "id": "c42a397e7e9d444aa9399754e777d973" }],
+  // STATE holds this Worker's own state. OUTBOX is the contact outbox (the
+  // same namespace as the sender's): read only, to see held messages drain.
+  "kv_namespaces": [
+    { "binding": "STATE", "id": "c42a397e7e9d444aa9399754e777d973" },
+    { "binding": "OUTBOX", "id": "2f3d796a7edc450cb5c59abfc4b662dd" },
+  ],
   "triggers": { "crons": ["*/5 * * * *"] },
   // Logs written by the code are kept; invocation logs stay OFF.
   "observability": {

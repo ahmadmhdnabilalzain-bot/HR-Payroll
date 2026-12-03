@@ -1,3 +1,5 @@
+import type { KvLike } from "../../../src/lib/outbox";
+
 /** The structured message the Worker asks Email Service to send. */
 export interface OutgoingEmail {
   to: string;
@@ -16,4 +18,6 @@ export interface Env {
     get(key: string): Promise<string | null>;
     put(key: string, value: string): Promise<void>;
   };
+  /** The contact outbox, read only to see whether held messages drain. */
+  OUTBOX?: Pick<KvLike, "list">;
 }

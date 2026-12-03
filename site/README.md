@@ -104,8 +104,9 @@ no time limit of its own and shows "Sending" for the whole wait; either timeout 
 against the call (`src/lib/within.ts`), not an abort signal alone:
 Cloudflare's service-binding page says a cancellation passes through a
 binding, but does not say the binding's `fetch` rejects when the signal on
-the Request fires, so the code does not depend on it. Nothing retries a send, ever: a send that timed out may
-still have gone through, and a retry would deliver the mail twice.
+the Request fires, so the code does not depend on it. The Function never retries a send inside a request; only the
+cron retries a held message (see "Held messages"), because a send that timed
+out may still have gone through.
 
 Duplicate submissions: the protections are the send button, disabled while
 a request is in flight, and the per-visitor limit. A request key that the
@@ -125,6 +126,45 @@ off. Both are set at upload by the lead, because the recipient address must
 never be in this repository. In the code `to` is set from `CONTACT_TO` only,
 and the unit tests check that the visitor's address appears only as
 `replyTo`.
+
+### Held messages (the KV outbox)
+
+The Function writes each valid message to the KV namespace `OUTBOX` before
+it answers, sends the e-mail in the background, and deletes the entry after
+a good send. The sender's cron (every 5 minutes) delivers what is still
+there once it is 2 minutes old: at most 20 a run, the oldest first.
+
+- **Attempts.** Each entry counts its tries. After 10 failed tries it is no
+  longer sent and stays held until it expires 7 days after it was written;
+  the sender then e-mails ONE alert to the verified recipient (the count and
+  the time only, never a visitor's details).
+- **Slow drain.** When the oldest held message is older than 15 minutes the
+  sender e-mails one alert for it, and no more for the same message.
+- **Sent, delete failed.** If the send worked but the delete did not, the
+  entry is marked sent (or the delete is retried) and logged as
+  `contact.sent-delete-failed`; no run sends it again.
+- **Time.** A message sent by the cron carries the time the visitor wrote
+  (kept in the key), not the cron time.
+- **Health.** The sender writes the key `health` (time of the last good cron
+  send, messages held, the message already alerted), and only when that
+  changes. The monitor Worker also lists the outbox and reports "held
+  messages not draining" when the oldest entry is older than 15 minutes.
+- **KV write fails.** The Function sends inside the request instead, and
+  says 200 only if that send worked.
+
+Known limit: KV is not atomic, so a send that timed out but did go can be
+sent a second time by the cron. The design prefers a rare duplicate to a
+lost message.
+
+KV free plan, whole account, per day (Cloudflare's pricing page, checked
+4 Dec 2026): 1,000 writes, 1,000 deletes, 1,000 list requests, 100,000
+reads. A normal day uses: 1 write and 1 delete per contact message; the
+sender's cron 288 list calls (one more only while something is held) and 288
+reads of `health`; the monitor 288 reads and 288 list calls; `health` and
+the monitor's `state` are written only when they change (a handful a day).
+A message that keeps failing costs at most 10 claim writes, then 1 for the
+alert mark. If the daily write limit is reached, the Function sends inside
+the request instead.
 
 ### Build
 

@@ -2,17 +2,22 @@ import { describe, expect, it, vi } from "vitest";
 import { handleRequest } from "../../../workers/contact-sender/src/handler";
 import { runSweep } from "../../../workers/contact-sender/src/scheduled";
 import type { Env, OutgoingEmail } from "../../../workers/contact-sender/src/types";
-import { MIN_AGE_MS, enqueue, release, type KvLike } from "../../../src/lib/outbox";
+import { CLAIM_MS, MIN_AGE_MS, STALE_MS, enqueue, release, type KvLike } from "../../../src/lib/outbox";
 
 const T0 = 1_800_000_000_000;
 const held = { name: "Sara", email: "sara@example.ae", message: "Hello", subject: "demo", consent: true, lang: "en" };
 
-function memoryKv(): KvLike & { size(): number } {
+function memoryKv(): KvLike & { size(): number; puts: Map<string, number> } {
   const store = new Map<string, string>();
+  const puts = new Map<string, number>();
   return {
-    size: () => store.size,
+    puts,
+    size: () => [...store.keys()].filter((k) => k.startsWith("msg:")).length,
     get: async (k) => store.get(k) ?? null,
-    put: async (k, v) => void store.set(k, v),
+    put: async (k, v) => {
+      puts.set(k, (puts.get(k) ?? 0) + 1);
+      store.set(k, v);
+    },
     delete: async (k) => void store.delete(k),
     list: async ({ prefix, limit }) => ({
       keys: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit).map((name) => ({ name })),
@@ -72,7 +77,7 @@ describe("sender: cron sweep", () => {
     const { env, spy, kv } = setup();
     await enqueue(kv, held, T0);
     const result = await runSweep(env, T0 + MIN_AGE_MS + 1);
-    expect(result).toEqual({ tried: 1, sent: 1, failed: 0 });
+    expect(result).toMatchObject({ tried: 1, sent: 1, failed: 0 });
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy.mock.lastCall?.[0]).toMatchObject({ to: "inbox@example.test", replyTo: "sara@example.ae" });
     expect(kv.size()).toBe(0);
@@ -109,6 +114,131 @@ describe("sender: cron sweep", () => {
   it("does nothing without the KV binding", async () => {
     const { env } = setup();
     delete env.OUTBOX;
-    expect(await runSweep(env, T0)).toEqual({ tried: 0, sent: 0, failed: 0 });
+    expect(await runSweep(env, T0)).toMatchObject({ tried: 0, sent: 0, failed: 0 });
+  });
+
+  it("carries the time the visitor wrote (from the key), not the cron time", async () => {
+    const { env, spy, kv } = setup();
+    await enqueue(kv, held, T0);
+    const cronTime = T0 + 7 * MIN_AGE_MS + 123;
+    await runSweep(env, cronTime);
+    const mail = spy.mock.lastCall?.[0];
+    expect(mail?.text).toContain(`Received (UTC): ${new Date(T0).toISOString()}`);
+    expect(mail?.html).toContain(new Date(T0).toISOString());
+    expect(mail?.text).not.toContain(new Date(cronTime).toISOString());
+  });
+});
+
+const isAlert = (m: OutgoingEmail) => m.subject.startsWith("MubinFlow:");
+const refusesVisitorMail: Send = async (m) => {
+  if (!isAlert(m)) throw Object.assign(new Error("no"), { code: "E_SEND" });
+  return { messageId: "m" };
+};
+
+/** Runs the cron `times` times, each past the previous claim, from the first old moment. */
+async function cron(env: Env, times: number, from = T0 + MIN_AGE_MS + 1): Promise<number> {
+  let now = from;
+  for (let i = 0; i < times; i++) {
+    await runSweep(env, now);
+    now += CLAIM_MS + 1;
+  }
+  return now;
+}
+
+describe("sender: alert after 10 failed attempts", () => {
+  it("sends one alert with the count and the time, and no visitor details", async () => {
+    const { env, spy, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await cron(env, 13);
+    const alerts = spy.mock.calls.map((c) => c[0]).filter((m) => m.subject.includes("could not be delivered"));
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toMatchObject({ to: "inbox@example.test" });
+    expect(alerts[0]?.text).toMatch(/\b1\b/);
+    expect(alerts[0]?.text).toMatch(/\d{4}-\d{2}-\d{2}T/);
+    const everything = JSON.stringify(alerts[0]);
+    for (const secret of ["Sara", "sara@example.ae", "Hello"]) expect(everything).not.toContain(secret);
+  });
+
+  it("stops sending that message after the 10th attempt but keeps it held", async () => {
+    const { env, spy, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await cron(env, 14);
+    const tries = spy.mock.calls.map((c) => c[0]).filter((m) => !isAlert(m));
+    expect(tries).toHaveLength(10);
+    expect(kv.size()).toBe(1);
+  });
+
+  it("tries the alert again on the next run when it could not be sent", async () => {
+    let alertsWork = false;
+    let delivered = 0;
+    const { env, kv } = setup(async (m) => {
+      if (!isAlert(m)) throw new Error("no");
+      if (!alertsWork) throw new Error("mail down");
+      if (m.subject.includes("could not be delivered")) delivered++;
+      return { messageId: "m" };
+    });
+    await enqueue(kv, held, T0);
+    const now = await cron(env, 11);
+    expect(delivered).toBe(0);
+    alertsWork = true;
+    await runSweep(env, now);
+    await runSweep(env, now + CLAIM_MS + 1);
+    expect(delivered).toBe(1);
+  });
+});
+
+describe("sender: alert when the oldest held message is older than 15 minutes", () => {
+  const staleAlerts = (spy: ReturnType<typeof setup>["spy"]) =>
+    spy.mock.calls.map((c) => c[0]).filter((m) => m.subject.includes("waiting to be sent"));
+
+  it("alerts once, then stays quiet while the same message is still stuck", async () => {
+    const { env, spy, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await runSweep(env, T0 + MIN_AGE_MS + 1);
+    expect(staleAlerts(spy)).toHaveLength(0); // 2 minutes old: not stale yet
+    await runSweep(env, T0 + STALE_MS + 60_000);
+    expect(staleAlerts(spy)).toHaveLength(1);
+    await runSweep(env, T0 + STALE_MS + 6 * 60_000);
+    expect(staleAlerts(spy)).toHaveLength(1);
+    expect(JSON.stringify(staleAlerts(spy)[0])).not.toContain("sara@example.ae");
+  });
+
+  it("does not alert when messages drain", async () => {
+    const { env, spy, kv } = setup();
+    await enqueue(kv, held, T0);
+    await runSweep(env, T0 + STALE_MS + 60_000);
+    expect(staleAlerts(spy)).toHaveLength(0);
+  });
+});
+
+describe("sender: health record", () => {
+  const readHealth = async (kv: KvLike) => JSON.parse((await kv.get("health")) ?? "null");
+
+  it("records the time of the last successful cron send and the count held", async () => {
+    const { env, kv } = setup();
+    await enqueue(kv, held, T0);
+    const now = T0 + MIN_AGE_MS + 1;
+    await runSweep(env, now);
+    expect(await readHealth(kv)).toMatchObject({ lastSentAt: now, held: 0 });
+  });
+
+  it("records messages that stay held", async () => {
+    const { env, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await runSweep(env, T0 + MIN_AGE_MS + 1);
+    expect(await readHealth(kv)).toMatchObject({ held: 1 });
+  });
+
+  it("writes nothing on a quiet day: an empty outbox causes no KV write", async () => {
+    const { env, kv } = setup();
+    await cron(env, 5);
+    expect([...kv.puts.values()].reduce((a, b) => a + b, 0)).toBe(0);
+  });
+
+  it("writes the health record only when it changed", async () => {
+    const { env, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await cron(env, 4);
+    expect(kv.puts.get("health")).toBeLessThanOrEqual(2);
   });
 });

@@ -13,7 +13,7 @@
 import { normalise, validate } from "../../src/lib/contact";
 import { log, requestIdOf } from "../../src/lib/log";
 import { checkRate, forwardToSender, type ForwardPayload } from "../_shared/forward";
-import { enqueue, release } from "../../src/lib/outbox";
+import { enqueue, settle } from "../../src/lib/outbox";
 import { json } from "../_shared/json";
 import { pageLanguage } from "../_shared/page-language";
 import { isFormPost, readBody } from "../_shared/read-body";
@@ -142,7 +142,7 @@ async function deliverHeld(
 ): Promise<void> {
   try {
     const outcome = await forwardToSender(sender, payload, ip, requestId, undefined, true);
-    if (outcome.ok) await release(outbox, id);
+    if (outcome.ok) await settle(outbox, id, Date.now());
     else log("warn", "contact.held-for-cron", requestId, { error: outcome.error });
   } catch {
     log("warn", "contact.held-for-cron", requestId, { error: "unexpected" });

@@ -13,6 +13,7 @@ const SUBJECT_LABEL: Record<ContactSubject, string> = {
   privacy: "Privacy request",
   other: "Something else",
 };
+const FROM = { email: "demo@mubinflow.com", name: "MubinFlow website" };
 /** The sender only composes a message that carried consent (payload.ts). */
 const CONSENT_LINE = `given, notice of ${NOTICE_DATE}`;
 
@@ -24,12 +25,44 @@ export function composeEmail(
 ): OutgoingEmail {
   return {
     to,
-    from: { email: "demo@mubinflow.com", name: "MubinFlow website" },
+    from: FROM,
     replyTo: payload.email,
     subject: subjectFor(payload),
     text: textBody(payload, now),
     html: htmlBody(payload, now),
   };
+}
+
+/**
+ * An alert for the inbox owner. It carries counts and times only: never a
+ * name, an address or any of a visitor's words.
+ */
+export function composeAlert(
+  kind: "undelivered" | "waiting",
+  to: string,
+  count: number,
+  now: Date,
+  oldestAgeMinutes = 0,
+): OutgoingEmail {
+  const noun = count === 1 ? "message" : "messages";
+  const subject =
+    kind === "undelivered"
+      ? "MubinFlow: contact messages could not be delivered"
+      : "MubinFlow: contact messages waiting to be sent";
+  const lines =
+    kind === "undelivered"
+      ? [
+          `${count} contact ${noun} could not be delivered after repeated tries.`,
+          "They stay held, and are deleted 7 days after they were written.",
+        ]
+      : [
+          `${count} contact ${noun} held; the oldest has waited ${oldestAgeMinutes} minutes.`,
+          "The sender keeps trying every 5 minutes.",
+        ];
+  const time = `Time (UTC): ${now.toISOString()}`;
+  const text = [...lines, time, ""].join("\n");
+  const html = [...lines, time].map((l) => `<p>${escapeHtml(l)}</p>`).join("\n");
+  return { to, from: FROM, replyTo: to, subject, text, html };
 }
 
 function subjectFor(payload: SenderPayload): string {
