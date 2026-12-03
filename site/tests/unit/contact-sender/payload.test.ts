@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { parsePayload } from "../../../workers/contact-sender/src/payload";
+
+const base = { name: "Sara", email: "sara@example.ae", message: "Hi" };
+
+describe("parsePayload", () => {
+  it("accepts a valid message with each page language", () => {
+    for (const lang of ["en", "ar", "unknown"]) {
+      expect(parsePayload({ ...base, lang })).toMatchObject({
+        ok: true,
+        value: { lang },
+      });
+    }
+  });
+
+  it("treats a missing language as unknown", () => {
+    expect(parsePayload(base)).toMatchObject({
+      ok: true,
+      value: { lang: "unknown" },
+    });
+  });
+
+  it("rejects a language it does not know", () => {
+    expect(parsePayload({ ...base, lang: "de" })).toEqual({
+      ok: false,
+      error: "invalid-message",
+    });
+  });
+
+  it("rejects a message with missing fields", () => {
+    expect(parsePayload({})).toEqual({ ok: false, error: "invalid-message" });
+  });
+});

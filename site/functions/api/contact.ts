@@ -1,76 +1,52 @@
 /**
  * Cloudflare Pages Function: POST /api/contact
  *
- * Validates the contact form and hands the message to `deliver`.
- *
- * SERVER-SIDE STEP STILL TO DO (by whoever deploys):
- *   1. Choose a mail provider and write its call inside `deliver` below.
- *   2. In the Pages project settings add the environment variables
- *      CONTACT_TO (the receiving address) and the provider's secret.
- * The receiving address must never be written in this repository or in
- * any file served to browsers. Until CONTACT_TO is set this function
- * answers 503 and the page says the form is not connected.
+ * Validates the "Book a demo" form, then hands the message to the
+ * contact-sender Worker through the CONTACT_SENDER service binding. The
+ * receiving address lives on that Worker, never here.
  */
-import { normalise, validate, type ContactInput } from "../../src/lib/contact";
-
-interface Env {
-  CONTACT_TO?: string;
-}
+import { normalise, validate } from "../../src/lib/contact";
+import { forwardToSender } from "../_shared/forward";
+import { json } from "../_shared/json";
+import { pageLanguage } from "../_shared/page-language";
+import { readBody } from "../_shared/read-body";
+import type { Env } from "../_shared/types";
 
 interface Context {
   request: Request;
   env: Env;
 }
 
-const json = (status: number, body: Record<string, unknown>): Response =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
-    },
-  });
+const SENDER_STATUS = { "not-configured": 503, "send-failed": 502 } as const;
 
-/** TODO(deploy): send `input` to `to` through the chosen mail provider. */
-async function deliver(to: string, input: ContactInput): Promise<boolean> {
-  void to;
-  void input;
-  return Promise.resolve(false);
-}
-
-async function read(request: Request): Promise<Record<string, unknown>> {
-  const type = request.headers.get("content-type") ?? "";
-  if (type.includes("application/json")) {
-    const body: unknown = await request.json();
-    return typeof body === "object" && body !== null
-      ? (body as Record<string, unknown>)
-      : {};
-  }
-  return Object.fromEntries((await request.formData()).entries());
-}
-
-export async function onRequestPost({ request, env }: Context): Promise<Response> {
-  let raw: Record<string, unknown>;
-  try {
-    raw = await read(request);
-  } catch {
-    return json(400, { ok: false, error: "bad-request" });
-  }
+export async function onRequestPost({
+  request,
+  env,
+}: Context): Promise<Response> {
+  const body = await readBody(request);
+  if (!body.ok) return json(body.status, { ok: false, error: body.error });
   // Honeypot: real visitors never fill this field.
-  if (typeof raw.website === "string" && raw.website !== "") {
-    return json(200, { ok: true });
-  }
-  const input = normalise(raw);
+  if (isFilled(body.raw.website)) return json(200, { ok: true });
+  const input = normalise(body.raw);
   const errors = validate(input);
-  if (Object.keys(errors).length > 0) {
-    return json(422, { ok: false, errors });
-  }
-  const to = env.CONTACT_TO;
-  if (to === undefined || to === "") {
+  if (Object.keys(errors).length > 0) return json(422, { ok: false, errors });
+  if (env.CONTACT_SENDER === undefined) {
     return json(503, { ok: false, error: "not-configured" });
   }
-  const sent = await deliver(to, input);
-  return sent
-    ? json(200, { ok: true })
-    : json(503, { ok: false, error: "not-configured" });
+  const lang = pageLanguage(request);
+  const outcome = await forwardToSender(env.CONTACT_SENDER, { ...input, lang });
+  if (outcome.ok) return json(200, { ok: true });
+  const status = SENDER_STATUS[outcome.error];
+  return json(status, { ok: false, error: outcome.error });
+}
+
+/** Every method other than POST. */
+export function onRequest(context: Context): Promise<Response> | Response {
+  if (context.request.method === "POST") return onRequestPost(context);
+  const body = { ok: false, error: "method-not-allowed" };
+  return json(405, body, { allow: "POST" });
+}
+
+function isFilled(value: unknown): boolean {
+  return typeof value === "string" && value !== "";
 }

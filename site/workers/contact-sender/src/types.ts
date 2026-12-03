@@ -1,0 +1,49 @@
+/** Page language as the Pages Function reports it. */
+export type PageLanguage = "en" | "ar" | "unknown";
+
+/** The validated message the Pages Function forwards. */
+export interface SenderPayload {
+  name: string;
+  email: string;
+  message: string;
+  lang: PageLanguage;
+}
+
+export interface EmailAddress {
+  email: string;
+  name: string;
+}
+
+/** The structured message this Worker asks Email Service to send. */
+export interface OutgoingEmail {
+  to: string;
+  from: EmailAddress;
+  replyTo: string;
+  subject: string;
+  text: string;
+  html: string;
+}
+
+/** The subset of the `send_email` binding this Worker uses. */
+export interface SendEmailBinding {
+  send(message: OutgoingEmail): Promise<{ messageId: string }>;
+}
+
+export interface Env {
+  EMAIL: SendEmailBinding;
+  /** Receiving address, set as a secret. Never written in the repository. */
+  CONTACT_TO?: string;
+}
+
+/** Stable codes the Worker answers with. */
+export type SenderError =
+  | "method-not-allowed"
+  | "unsupported-media-type"
+  | "too-large"
+  | "invalid-message"
+  | "not-configured"
+  | "send-failed";
+
+export type Result<T> =
+  | { ok: true; value: T }
+  | { ok: false; error: SenderError };
