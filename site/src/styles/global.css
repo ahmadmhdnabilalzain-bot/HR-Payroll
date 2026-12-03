@@ -582,7 +582,7 @@ html[lang="ar"] .lede {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-block-end: 24px;
+  margin-block-end: 12px;
 }
 
 .chips label {
@@ -614,6 +614,13 @@ html[lang="ar"] .lede {
 .tiles input:focus-visible + .tile {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+.suite__hint {
+  margin-block: 0 16px;
+  text-align: center;
+  font-size: var(--fs-15);
+  color: var(--text-3);
 }
 
 .tiles {

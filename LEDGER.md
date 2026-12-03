@@ -7437,4 +7437,7 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   outside it, as well as on Escape and after a choice.
 - The form gives the rate limit (429) its own sentence in both
   languages; every other failure keeps the general sentence.
+- A quiet line above the module grid, "Choose a module to see what it
+  does.", in both languages, since nothing is open at load. Phone
+  visitors see no product screen before a tap; left so by the lead.
 

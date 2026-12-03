@@ -43,7 +43,9 @@ type LinkKey = keyof Dict["modules"]["links"];
     }
   </fieldset>
 
-  <fieldset class="tiles">
+  <p class="suite__hint" id="modules-hint">{t.modules.hint}</p>
+
+  <fieldset class="tiles" aria-describedby="modules-hint">
     <legend class="sr-only">{t.modules.title}</legend>
     {/* Nothing is open at load: on a phone an open panel would push most
         of the tiles out of sight. This choice is also what "Close" picks. */}

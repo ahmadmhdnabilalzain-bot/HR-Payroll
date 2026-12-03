@@ -747,6 +747,10 @@ test("module grid on a phone: nothing open at load, a tile opens and closes its 
           .map((tile) => Math.round(tile.getBoundingClientRect().top - top));
       });
     await expect(open_).toHaveCount(0);
+    // One quiet line says what the tiles do, since nothing is open yet.
+    await expect(page.locator(".suite__hint")).toHaveText(
+      path === "/" ? "Choose a module to see what it does." : /اختيار وحدة/,
+    );
     const first = await layout();
     expect(first).toHaveLength(23);
     expect(first.filter((y) => y < 1.5 * 812).length).toBeGreaterThanOrEqual(8);

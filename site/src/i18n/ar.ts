@@ -46,6 +46,7 @@ export const ar: Dict = {
     all: "الكل",
     none: "لا وحدة مفتوحة",
     close: "إغلاق",
+    hint: "يكفي اختيار وحدة لمعرفة ما تفعله.",
     indexLabel: "الوحدات الـ{n} كلها",
     groups: {
       people: "الموظفون",
