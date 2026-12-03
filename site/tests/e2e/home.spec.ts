@@ -36,6 +36,7 @@ for (const p of pages) {
       const scan = async () =>
         (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations;
       expect(await scan()).toEqual([]);
+      await page.locator("label[for=m-payroll]").click();
       await page.locator("label[for=line-5]").click();
       await page.locator("label[for=field-4]").click();
       await page.locator(".switch").click();
@@ -248,25 +249,57 @@ test("Arabic mirrors the layout and keeps file contents left to right", async ({
   expect(["0px", "normal"]).toContain(tracking);
 });
 
-test("every module has a section with an icon, and the index reaches it", async ({
+test("the grid holds every module and opens one description at a time", async ({
   page,
 }) => {
   for (const path of ["/", "/ar/"]) {
     await open(page, path);
-    const sections = page.locator("section.module");
-    await expect(sections).toHaveCount(23);
-    await expect(page.locator("section.module svg.micon")).toHaveCount(23);
-    const links = await page
-      .locator(".suite a")
-      .evaluateAll((els) => els.map((a) => a.getAttribute("href") ?? ""));
-    expect(links).toHaveLength(23);
-    for (const href of links) await expect(page.locator(href)).toHaveCount(1);
-    const empty = await sections.evaluateAll(
-      (els) =>
-        els.filter((el) => (el.querySelector(".module__body")?.textContent ?? "").trim().length < 40)
-          .length,
-    );
-    expect(empty).toBe(0);
+    await expect(page.locator(".tiles .tile")).toHaveCount(23);
+    await expect(page.locator(".tiles .tile svg.micon")).toHaveCount(23);
+    await expect(page.locator(".tiles .panel")).toHaveCount(23);
+    const open1 = page.locator(".tiles .panel:visible");
+    await expect(open1).toHaveCount(1);
+    await expect(open1).toHaveAttribute("id", "module-people");
+    await page.locator("label[for=m-tax]").click();
+    await expect(open1).toHaveCount(1);
+    await expect(open1).toHaveAttribute("id", "module-tax");
+    await expect(page).toHaveURL(/#module-tax$/);
+    // keyboard: arrow keys move between modules
+    await page.locator("#m-tax").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(open1).toHaveAttribute("id", "module-sales");
+    const thin = await page
+      .locator(".tiles .panel")
+      .evaluateAll(
+        (els) => els.filter((el) => (el.textContent ?? "").trim().length < 60).length,
+      );
+    expect(thin).toBe(0);
+  }
+});
+
+test("a module link opens that module, and a group chip filters the grid", async ({
+  page,
+}) => {
+  await open(page, "/#module-payroll");
+  const shown = page.locator(".tiles .panel:visible");
+  await expect(shown).toHaveAttribute("id", "module-payroll");
+  await expect(shown).toContainText("104.17");
+  await page.locator("label[for=g-finance]").click();
+  await expect(page.locator(".tiles .tile:visible")).toHaveCount(3);
+  await expect(shown).toHaveAttribute("id", "module-books");
+  await page.locator("label[for=g-all]").click();
+  await expect(page.locator(".tiles .tile:visible")).toHaveCount(23);
+});
+
+test("the module grid starts inside the first screen", async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [375, 812],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page, "/");
+    const box = await page.locator(".tiles .tile").first().boundingBox();
+    expect(box?.y ?? Infinity).toBeLessThan(height - 60);
   }
 });
 

@@ -5,8 +5,9 @@ import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
-import Modules from "./Modules.astro";
 import SalaryFile from "./SalaryFile.astro";
+import Settlement from "./Settlement.astro";
+import Suite from "./Suite.astro";
 import Uae from "./Uae.astro";
 import Working from "./Working.astro";
 
@@ -20,9 +21,10 @@ const t = dict(Astro.props.locale);
   <Header t={t} />
   <main id="main">
     <Hero t={t} />
-    <Modules t={t} />
+    <Suite t={t} />
     <Working t={t} />
     <SalaryFile t={t} />
+    <Settlement t={t} />
     <Uae t={t} />
     <Contact t={t} />
   </main>

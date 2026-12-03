@@ -86,11 +86,17 @@ Sections are told apart by surface, not by lines: module groups
 alternate paper and a slightly deeper paper, the salary file sits on
 ink, and the page closes on ink with the contact form and footer.
 
-The icons are drawn for this site in `src/components/ModuleIcon.astro`:
-a 24 px grid and a round stroke in ink, no fills, shown at 72 px beside
-each module (48 px on phones) and at 20 px in the hero index. One picture per
-module (a ledger book for the books, a bank front for the salary file,
-a door with an arrow for leaving). No icon pack is used.
+The icons (third version, 3 December) are a family drawn for this site
+in `src/components/ModuleIcon.astro`: a 48 px grid, bold filled
+geometric shapes in two tones, ink and the accent, with paper cut-outs
+and one grey step. They sit at 52 px in white rounded tiles with a soft
+shadow. This is the one place the page spends its boldness, so the
+accent now appears in the icons as well as in the highlighter mark. No
+icon pack is used and no other site's icons were referenced.
+
+The grid is the module section: choosing a tile opens its description
+under that row. The earlier wall of 23 descriptions is gone, which
+brings the page to about 4,900 px at 1440.
 
 ## Why the worked example is a payslip
 

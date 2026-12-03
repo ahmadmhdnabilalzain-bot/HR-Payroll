@@ -26,19 +26,16 @@ export const en = {
     title:
       "Your whole company on one system, built for UAE rules",
     lede:
-      "People, pay, finance, sales and supply in {n} modules that share " +
-      "one set of records. UAE pay rules with the article cited, the WPS " +
-      "salary file, VAT worksheets, and Arabic and English throughout.",
+      "HR, payroll, finance, sales and supply for businesses in the UAE.",
     cta:
       "Request early access",
-    link:
-      "See what is in it",
     peek: "See every line worked out",
     status: "In development. No launch date has been set.",
   },
   modules: {
     title:
-      "What each module does",
+      "Choose a module",
+    all: "All",
     indexLabel: "All {n} modules",
     groups: {
       people: "People",
@@ -245,8 +242,8 @@ export const en = {
     title:
       "Every figure shows its working",
     body:
-      "One payslip, computed by the engine. Choose a line to see its " +
-      "arithmetic and the rule it rests on.",
+      "Choose a line of this payslip to see its arithmetic and the rule " +
+      "it rests on.",
   },
   slip: {
     title: "Payslip, June 2026",
@@ -318,14 +315,9 @@ export const en = {
   file: {
     title: "The same payslip, as your bank reads it",
     body1:
-      "Salaries paid through the Wages Protection System (WPS) reach the " +
-      "bank as a salary information file, or SIF. MubinFlow writes that " +
-      "file from the payslips and checks any SIF before it is uploaded.",
-    body2:
-      "The file layout follows two UAE bank guides. It has not been " +
-      "confirmed by MOHRE or by a bank test upload, and the checker says " +
-      "so at the end of every report. MubinFlow prepares and checks the " +
-      "file. It does not move money.",
+      "MubinFlow writes the WPS salary information file from the pay run " +
+      "and checks any file before upload. The layout follows two UAE bank " +
+      "guides and has not been confirmed by MOHRE or a bank test.",
     fileLabel: "Salary file",
     sample: "Sample data. The employer, person and account are fictional.",
     legend: "Choose a field of the employee line",
@@ -356,36 +348,40 @@ export const en = {
       "because bank sample files carry dummy accounts. In a file for a " +
       "real payment the same finding is an error.",
   },
+  settle: {
+    title: "End of service, line by line",
+    body:
+      "Gratuity and unused leave pay, each line with its reason, as the " +
+      "engine prints it.",
+    note:
+      "Sample: joined 1 January 2019, left 31 December 2023, basic " +
+      "salary AED 10,000.00, 10 days of unused leave.",
+  },
   uae: {
     title: "Built for the UAE",
-    body:
-      "MubinFlow starts from UAE rules, and each rule names where it " +
-      "comes from.",
     facts: [
       [
         "Pay rules with the article cited",
-        "Overtime at basic pay plus 25%, and plus 50% between 22:00 and " +
-          "04:00. Deductions held to half the wage. Each figure names its " +
-          "rule.",
+        "Overtime at basic pay plus 25%, plus 50% at night, deductions " +
+          "held to half the wage. Each figure names its rule.",
         "Federal Decree-Law 33 of 2021, Articles 19 and 25",
       ],
       [
         "WPS salary file",
-        "Writes the salary information file from the pay run and checks " +
-          "any file before upload: record counts, totals, dates and every " +
-          "IBAN.",
+        "Written from the pay run and checked before upload: record " +
+          "counts, totals, dates and every IBAN.",
         "Layout from two UAE bank guides",
       ],
       [
         "End-of-service gratuity",
-        "Service counted by calendar anniversary, gratuity days by tier, " +
-          "and pay for unused leave, each line explained.",
+        "Service by calendar anniversary, gratuity days by tier, pay " +
+          "for unused leave.",
         "Federal Decree-Law 33 of 2021",
       ],
       [
         "Arabic and English",
-        "Every screen exists in both languages, right to left where it " +
-          "should be, and the engine explains each line in Arabic.",
+        "Every screen in both languages, right to left where it should " +
+          "be. The engine explains each line in Arabic.",
         "English and Arabic string catalogues",
       ],
       [
@@ -395,32 +391,25 @@ export const en = {
         "Rule packs for UAE VAT and corporate tax",
       ],
       [
-        "Sources you can check",
-        "Every statutory value is marked official, secondary or the " +
-          "engine's own convention. A value with no source stops the " +
-          "engine.",
-        "Dated rule packs",
+        "E-invoicing readiness",
+        "Checks your invoices for e-invoicing readiness and imports " +
+          "them.",
+        "The Tax module",
       ],
     ],
-    settlementTitle: "End-of-service settlement, from the engine",
-    settlementNote:
-      "Sample: joined 1 January 2019, left 31 December 2023, basic " +
-      "salary AED 10,000.00, 10 days of unused leave.",
   },
   contact: {
     title:
       "Request early access",
     body:
       "MubinFlow is in development. Tell us about your company and what " +
-      "you want it to run, and we will write back by e-mail.",
+      "you want it to run.",
     name: "Name",
     email: "E-mail",
     message: "Message",
     send:
       "Send request",
-    privacy:
-      "We use what you send only to reply to you. This site sets no " +
-      "cookies and runs no trackers.",
+    assurances: ["We reply by e-mail", "No cookies, no trackers"],
     errors: {
       name: "Enter your name",
       email: "Enter your e-mail address",

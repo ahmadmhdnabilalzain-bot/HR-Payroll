@@ -45,26 +45,28 @@ Two pages exist today, one per language.
 
 ## Home page, top to bottom
 
-Benchmark from 3 December: a business-suite site (the owner named his
-real competitor). The page says "the whole company on one system" first,
-shows the whole suite as tiles under the headline, stays short, repeats
-one action, and shows only real engine output as product.
+Benchmark from 3 December: a business-suite home page (the owner sent a
+print of his competitor's). The structure and confidence are taken from
+it; no artwork, wording or name is.
 
 1. Header: wordmark, three in-page links, language link, the action.
-2. Hero: "Your whole company on one system, built for UAE rules", one
-   paragraph, the action ("Request early access") and one text link, the
-   status line. Beside it a compact cut of the worked payslip.
-3. The suite: all 23 modules as tiles (icon and name) in five groups,
-   each jumping to its section.
-4. Modules: one compact section per module, in columns: icon, name,
-   description, one concrete detail. No build states.
-5. Worked example: the operable payslip.
-6. The salary file on ink: SIF lines, field notes, the checker report.
-7. Built for the UAE: six facts with their sources, and four lines of
-   the engine's end-of-service settlement output.
-8. Request early access, on ink: name, e-mail, message. Footer.
+2. First screen: a centred statement, one short line, the single action
+   ("Request early access"), the status line. No picture.
+3. The module grid, which is also the module section: 23 tiles (icon
+   and name) with group chips above. Choosing a tile opens that module's
+   description in a panel under its row; one is open at a time and the
+   first is open by default. Payroll, the salary file and end of service
+   show real engine output in their panel. It works without script
+   (radio inputs); a small script adds links such as `#module-tax`.
+4. Three product moments, each a heading, one live piece and one or two
+   sentences: the operable payslip; the salary file on ink; the
+   end-of-service settlement as the engine prints it.
+5. Built for the UAE: six plain cards, one argument each, with sources.
+6. Closing on ink: the action, the form, two reassurances. Footer.
 
-No pricing and no customer proof: neither exists.
+No pricing (the owner prices case by case), no customer proof and no
+comparison: none exists and none is invented. The Assistant has no real
+output in the repository to show, so it has no product moment.
 
 ## Engineering decisions
 

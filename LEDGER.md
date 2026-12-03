@@ -7068,3 +7068,28 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Action: "Request early access" everywhere (same form and fields),
   proposed by the lead; the owner still has to confirm the wording.
 - Not done, by instruction: pricing and customer proof.
+
+### 29e. Website rebuilt on the suite home-page pattern (3 Dec 2026)
+- Owner sent a print of the competitor's home page: take inspiration
+  from how they show the modules, "we can do even better"; no pricing
+  ("case to case"). Structure and confidence taken; no icon, colour,
+  font, wording or name of theirs is used, and they are named nowhere.
+- First screen: centred statement, one line, one action. The payslip
+  left the hero.
+- Icons redrawn a third time as a bold filled two-tone family (ink and
+  the accent, 48 px grid), in white tiles. The accent is therefore no
+  longer confined to the highlighter mark.
+- The grid is the module section: choosing a tile opens its description
+  under that row; one open at a time; group chips filter; links such as
+  #module-tax open a module; it works without script through radio
+  inputs. Payroll, the salary file and end of service show engine
+  output in their panels.
+- Product moments after the grid: the payslip, the salary file, the
+  end-of-service settlement. The Assistant has no real output in the
+  repository, so it has none.
+- "Built for the UAE" is six cards, now including e-invoicing readiness
+  ("checks your invoices for e-invoicing readiness and imports them",
+  the baseline's own description of that module).
+- Page height at 1440 px: about 4,900 (was about 7,100, before that
+  about 10,200). Real screens of the web demo are not used; that is
+  still open with the owner.

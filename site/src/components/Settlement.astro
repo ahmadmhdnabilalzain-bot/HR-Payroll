@@ -1,0 +1,31 @@
+---
+import type { Dict } from "../i18n";
+import { sample } from "../lib/sample";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const lines = sample.settlement[t.lang === "ar" ? "ar" : "en"];
+// Four lines of the engine's printed explanation, as printed.
+const shown = [2, 3, 6, 7].map((i) => {
+  const line = lines[i];
+  if (line === undefined) throw new Error("settlement output changed shape");
+  return line;
+});
+---
+
+<section class="settle-sec" id="settlement">
+  <div class="wrap settle-sec__grid">
+    <div class="settle-sec__text">
+      <h2>{t.settle.title}</h2>
+      <p>{t.settle.body}</p>
+    </div>
+    <div class="settle">
+      <ul>
+        {shown.map((line) => <li>{line}</li>)}
+      </ul>
+      <p class="settle__note">{t.settle.note}</p>
+    </div>
+  </div>
+</section>

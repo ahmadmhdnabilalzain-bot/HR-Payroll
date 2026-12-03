@@ -12,7 +12,7 @@ site in headless Chromium at device scale 1.
 | Typecheck (`astro check`, `tsc`) | 0 errors, 0 warnings, 0 hints |
 | Lint (ESLint strict) | clean |
 | Unit tests | 29 passed |
-| Browser checks | 35 passed |
+| Browser checks | 37 passed |
 | axe, WCAG 2.0 to 2.2 A and AA, English and Arabic, default and changed states, 1280 and 375 px | 0 violations |
 | Horizontal scroll at 320, 375, 768, 1280, 1440 px | none; no element crosses the viewport edge |
 | CLS | 0.0000 in English and Arabic at 375 and 1440 px |
@@ -49,7 +49,15 @@ all 23 modules as tiles under the hero, module sections in columns, a
 output, and one repeated action, "Request early access". The page is
 about 7,100 px tall at 1440 (it was about 10,200).
 
-The captures here are of the fifth version. Two pages exist, one per
+Sixth round (owner sent a print of the competitor's home page): the
+first screen is a centred statement and one action; the module grid is
+the module section, with bold two-tone icons, group chips and a
+description panel that opens under the chosen tile; three product
+moments follow; "Built for the UAE" is six cards; the closing carries
+two reassurances. About 4,900 px tall at 1440. Extra captures:
+`grid-open-payroll-{en,ar}-1440.png` and `grid-open-exits-en-375.png`.
+
+The captures here are of the sixth version. Two pages exist, one per
 language.
 
 ## Not verified

@@ -30,7 +30,7 @@ const rule = line.rules.find((r) => r.key === "overtimeUpliftBps");
 if (rule === undefined) throw new Error("overtime rule missing from sample");
 ---
 
-<aside class="peek" aria-label={t.slip.title}>
+<div class="peek">
   <div class="peek__sheet">
     <div class="peek__head">
       <p class="peek__title">{t.slip.title}</p>
@@ -74,4 +74,4 @@ if (rule === undefined) throw new Error("overtime rule missing from sample");
     </p>
     <a class="link peek__link" href="#payslip">{t.hero.peek}</a>
   </div>
-</aside>
+</div>

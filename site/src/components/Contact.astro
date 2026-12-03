@@ -20,7 +20,6 @@ const messages = JSON.stringify({
   <div class="contact__intro">
     <h2>{t.contact.title}</h2>
     <p>{t.contact.body}</p>
-    <p class="contact__privacy">{t.contact.privacy}</p>
   </div>
 
   <form class="form" action="/api/contact" method="post" novalidate data-contact data-messages={messages}>
@@ -48,6 +47,9 @@ const messages = JSON.stringify({
       <button class="btn btn--solid" type="submit">{t.contact.send}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
     </div>
+    <ul class="assure">
+      {t.contact.assurances.map((line) => <li>{line}</li>)}
+    </ul>
   </form>
   </div>
 </section>
