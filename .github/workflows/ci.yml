@@ -51,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         package: [contract, engine, wps, api, web, demo-data, tenant,
-          monitor, time-client, mobile, ai]
+          monitor, time-client, mobile, ai, mcp]
     env:
       DATABASE_URL: ""
     steps:
