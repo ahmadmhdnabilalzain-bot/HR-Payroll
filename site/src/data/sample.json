@@ -558,5 +558,40 @@
         "Layout matches two bank guides. Not confirmed by MOHRE or a bank test."
       ]
     }
+  },
+  "settlement": {
+    "sourceSample": "packages/engine/samples/settlement.json",
+    "input": {
+      "joiningDate": "2019-01-01",
+      "lastWorkingDate": "2023-12-31",
+      "unpaidLeaveDays": 0,
+      "basicMonthlyAed": "10000.00",
+      "workerClass": "expat-full-time",
+      "unusedLeaveDays": 10
+    },
+    "en": [
+      "Computed total (excludes notice pay, deductions and other dues): AED 38,333.33",
+      "Days of service counted: 1826 (convention, official).",
+      "Completed service: 5 years and 0 days (official, convention).",
+      "Gratuity days owed in tier 1: 105 (official, convention).",
+      "Gratuity days owed in tier 2: 0 (official).",
+      "Gratuity cap (limit on the total): AED 240,000.00 (convention, official, secondary).",
+      "End-of-service gratuity: AED 35,000.00 (convention).",
+      "Pay for unused leave: AED 3,333.33 (official, convention).",
+      "Computed total (excludes notice pay, deductions and other dues): AED 38,333.33 (no rules).",
+      "Not computed: notice pay, deductions, other dues"
+    ],
+    "ar": [
+      "المجموع المحسوب (لا يشمل بدل الإنذار والخصومات والمستحقات الأخرى): AED 38,333.33",
+      "أيام الخدمة المحتسبة: 1826 (اختيار النظام، رسمي).",
+      "مدة الخدمة المكتملة: 5 سنوات و0 أيام (رسمي، اختيار النظام).",
+      "أيام المكافأة المستحقة في الشريحة الأولى: 105 (رسمي، اختيار النظام).",
+      "أيام المكافأة المستحقة في الشريحة الثانية: 0 (رسمي).",
+      "الحد الأقصى للمكافأة: AED 240,000.00 (اختيار النظام، رسمي، ثانوي).",
+      "مكافأة نهاية الخدمة: AED 35,000.00 (اختيار النظام).",
+      "بدل الإجازة غير المستخدمة: AED 3,333.33 (رسمي، اختيار النظام).",
+      "المجموع المحسوب (لا يشمل بدل الإنذار والخصومات والمستحقات الأخرى): AED 38,333.33 (بلا قواعد).",
+      "غير محسوب: بدل الإنذار، الخصومات، المستحقات الأخرى"
+    ]
   }
 }

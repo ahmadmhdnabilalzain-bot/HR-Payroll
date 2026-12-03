@@ -257,7 +257,7 @@ test("every module has a section with an icon, and the index reaches it", async 
     await expect(sections).toHaveCount(23);
     await expect(page.locator("section.module svg.micon")).toHaveCount(23);
     const links = await page
-      .locator(".index a")
+      .locator(".suite a")
       .evaluateAll((els) => els.map((a) => a.getAttribute("href") ?? ""));
     expect(links).toHaveLength(23);
     for (const href of links) await expect(page.locator(href)).toHaveCount(1);

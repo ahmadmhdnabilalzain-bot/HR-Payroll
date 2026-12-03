@@ -42,7 +42,14 @@ not confirmed by MOHRE or a bank test. It appears in the section text
 and in the checker's own report, which is shown as the checker prints
 it.
 
-The captures here are of the fourth version. Two pages exist, one per
+Fifth round (owner: the real competitor is a business suite): new
+first line ("Your whole company on one system, built for UAE rules"),
+all 23 modules as tiles under the hero, module sections in columns, a
+"Built for the UAE" section with sources and the engine's end-of-service
+output, and one repeated action, "Request early access". The page is
+about 7,100 px tall at 1440 (it was about 10,200).
+
+The captures here are of the fifth version. Two pages exist, one per
 language.
 
 ## Not verified

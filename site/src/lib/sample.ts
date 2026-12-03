@@ -35,6 +35,7 @@ export const sample = raw as {
   };
   trace: TraceLine[];
   sif: { clean: SifFile; typo: SifFile };
+  settlement: { sourceSample: string; en: string[]; ar: string[] };
 };
 
 export function traceLine(id: string): TraceLine {

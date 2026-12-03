@@ -3,54 +3,49 @@ export const en = {
   dir: "ltr",
   home: "/",
   meta: {
-    title: "MubinFlow: HR, payroll and finance for UAE businesses",
+    title:
+      "MubinFlow: the whole company on one system, built for the UAE",
     description:
-      "HR, payroll, finance and operations software for small and medium " +
-      "businesses in the UAE. Every figure it computes shows its " +
-      "working. In development.",
+      "HR, payroll, finance, sales and supply on one system for small " +
+      "and medium businesses in the UAE: labour-law pay rules with the " +
+      "article cited, the WPS salary file, Arabic and English. In " +
+      "development.",
   },
   skip: "Skip to content",
   nav: {
     label: "Main",
     modules: "Modules",
     payslip: "Worked example",
-    sources: "Sources",
-    cta: "Get in touch",
+    uae: "Built for the UAE",
+    cta: "Request early access",
     other: "العربية",
     otherHref: "/ar/",
     otherLang: "ar",
   },
   hero: {
-    title: "People, pay and the books in one system",
+    title:
+      "Your whole company on one system, built for UAE rules",
     lede:
-      "MubinFlow is HR, payroll, finance and operations software for " +
-      "small and medium businesses in the UAE. Its {n} modules share one " +
-      "set of records, and every figure it computes shows its working.",
-    cta: "Get in touch",
-    link: "See the modules",
+      "People, pay, finance, sales and supply in {n} modules that share " +
+      "one set of records. UAE pay rules with the article cited, the WPS " +
+      "salary file, VAT worksheets, and Arabic and English throughout.",
+    cta:
+      "Request early access",
+    link:
+      "See what is in it",
     peek: "See every line worked out",
     status: "In development. No launch date has been set.",
   },
   modules: {
-    title: "What MubinFlow does",
-    body:
-      "{n} modules in five groups. They share one set of records, so a " +
-      "leave day reaches the payslip and a payslip reaches the ledger " +
-      "without being typed twice.",
-    indexLabel: "Modules",
+    title:
+      "What each module does",
+    indexLabel: "All {n} modules",
     groups: {
       people: "People",
       pay: "Pay",
       finance: "Finance",
       commercial: "Sales and supply",
       platform: "Platform",
-    },
-    groupNotes: {
-      people: "From the first interview to the last working day.",
-      pay: "What people are paid, and how it reaches the bank.",
-      finance: "The company's books, bills and tax worksheets.",
-      commercial: "Customers, stock, suppliers and billable work.",
-      platform: "What every module leans on.",
     },
     items: {
       people: {
@@ -247,11 +242,11 @@ export const en = {
     },
   },
   proof: {
-    title: "It shows its working",
+    title:
+      "Every figure shows its working",
     body:
-      "Take one payslip. Every line carries its calculation and the rule " +
-      "it rests on, and the same engine works out gratuity, leave and " +
-      "the salary file. Choose a line.",
+      "One payslip, computed by the engine. Choose a line to see its " +
+      "arithmetic and the rule it rests on.",
   },
   slip: {
     title: "Payslip, June 2026",
@@ -361,39 +356,68 @@ export const en = {
       "because bank sample files carry dummy accounts. In a file for a " +
       "real payment the same finding is an error.",
   },
-  honesty: {
-    title: "Every figure names its source",
+  uae: {
+    title: "Built for the UAE",
     body:
-      "Each statutory value sits in a dated rule pack with its source and " +
-      "one of five statuses, and the status travels with every figure " +
-      "that uses it. A value with no source has no default: the engine " +
-      "stops and asks for one.",
-    statusesTitle: "The five statuses",
-    statuses: {
-      official: "Read from the law or an official publication.",
-      secondary:
-        "Taken from a secondary source, such as a bank's guide, and not " +
-        "yet matched against the primary text.",
-      convention:
-        "Our own choice where the law gives no figure, such as dividing a " +
-        "month by 30. Marked as not law.",
-      hypothetical:
-        "A what-if value, used only to preview a rule change. Always " +
-        "labelled.",
-      unsourced:
-        "No source found. The engine refuses to run until someone " +
-        "supplies a value.",
-    },
+      "MubinFlow starts from UAE rules, and each rule names where it " +
+      "comes from.",
+    facts: [
+      [
+        "Pay rules with the article cited",
+        "Overtime at basic pay plus 25%, and plus 50% between 22:00 and " +
+          "04:00. Deductions held to half the wage. Each figure names its " +
+          "rule.",
+        "Federal Decree-Law 33 of 2021, Articles 19 and 25",
+      ],
+      [
+        "WPS salary file",
+        "Writes the salary information file from the pay run and checks " +
+          "any file before upload: record counts, totals, dates and every " +
+          "IBAN.",
+        "Layout from two UAE bank guides",
+      ],
+      [
+        "End-of-service gratuity",
+        "Service counted by calendar anniversary, gratuity days by tier, " +
+          "and pay for unused leave, each line explained.",
+        "Federal Decree-Law 33 of 2021",
+      ],
+      [
+        "Arabic and English",
+        "Every screen exists in both languages, right to left where it " +
+          "should be, and the engine explains each line in Arabic.",
+        "English and Arabic string catalogues",
+      ],
+      [
+        "VAT and corporate tax",
+        "The VAT 201 boxes and a corporate tax worksheet, prepared from " +
+          "the books.",
+        "Rule packs for UAE VAT and corporate tax",
+      ],
+      [
+        "Sources you can check",
+        "Every statutory value is marked official, secondary or the " +
+          "engine's own convention. A value with no source stops the " +
+          "engine.",
+        "Dated rule packs",
+      ],
+    ],
+    settlementTitle: "End-of-service settlement, from the engine",
+    settlementNote:
+      "Sample: joined 1 January 2019, left 31 December 2023, basic " +
+      "salary AED 10,000.00, 10 days of unused leave.",
   },
   contact: {
-    title: "Get in touch",
+    title:
+      "Request early access",
     body:
-      "Tell us about your company and what you want MubinFlow to do for " +
-      "it. We reply by e-mail.",
+      "MubinFlow is in development. Tell us about your company and what " +
+      "you want it to run, and we will write back by e-mail.",
     name: "Name",
     email: "E-mail",
     message: "Message",
-    send: "Send message",
+    send:
+      "Send request",
     privacy:
       "We use what you send only to reply to you. This site sets no " +
       "cookies and runs no trackers.",
@@ -405,9 +429,12 @@ export const en = {
       tooLong: "This is too long",
     },
     sending: "Sending",
-    sent: "Message sent. We will reply by e-mail.",
-    failed: "The message was not sent. Try again in a few minutes.",
-    notConnected: "This form is not connected yet, so the message was not sent.",
+    sent:
+      "Request sent. We will reply by e-mail.",
+    failed:
+      "The request was not sent. Try again in a few minutes.",
+    notConnected:
+      "This form is not connected yet, so the request was not sent.",
   },
   footer: {
     made:

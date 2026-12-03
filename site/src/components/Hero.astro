@@ -17,23 +17,23 @@ const { t } = Astro.props;
       <p class="lede">{fill(t.hero.lede, MODULES.length)}</p>
       <div class="actions">
         <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
-        <a class="link" href="#modules">{t.hero.link}</a>
+        <a class="link" href="#suite">{t.hero.link}</a>
       </div>
       <p class="hero__status">{t.hero.status}</p>
     </div>
     <HeroSlip t={t} />
   </div>
 
-  <nav class="index" aria-label={t.modules.indexLabel}>
+  <nav class="suite" id="suite" aria-label={fill(t.modules.indexLabel, MODULES.length)}>
     {
       GROUPS.map((group) => (
-        <div class="index__group">
-          <p class="index__title">{t.modules.groups[group]}</p>
+        <div class={`suite__group suite__group--${group}`}>
+          <p class="suite__title">{t.modules.groups[group]}</p>
           <ul>
             {modulesIn(group).map((m) => (
               <li>
-                <a href={`#module-${m.id}`}>
-                  <ModuleIcon id={m.id} size={20} />
+                <a class="tile" href={`#module-${m.id}`}>
+                  <ModuleIcon id={m.id} size={32} />
                   <span>{t.modules.items[m.id].name}</span>
                 </a>
               </li>

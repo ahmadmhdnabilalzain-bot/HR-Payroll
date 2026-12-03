@@ -1,6 +1,6 @@
 ---
-import { fill, type Dict } from "../i18n";
-import { GROUPS, MODULES, modulesIn } from "../lib/modules";
+import type { Dict } from "../i18n";
+import { GROUPS, modulesIn } from "../lib/modules";
 import ModuleIcon from "./ModuleIcon.astro";
 
 interface Props {
@@ -10,26 +10,21 @@ const { t } = Astro.props;
 ---
 
 <section class="modules" id="modules">
-  <div class="wrap modules__intro">
-    <h2>{t.modules.title}</h2>
-    <p>{fill(t.modules.body, MODULES.length)}</p>
+  <div class="wrap">
+    <h2 class="modules__title">{t.modules.title}</h2>
   </div>
-
   {
     GROUPS.map((group) => (
       <div class="mgroup" id={`group-${group}`}>
-        <div class="wrap mgroup__grid">
-          <div class="mgroup__head">
-            <h3>{t.modules.groups[group]}</h3>
-            <p>{t.modules.groupNotes[group]}</p>
-          </div>
+        <div class="wrap">
+          <h3>{t.modules.groups[group]}</h3>
           <div class="mgroup__list">
             {modulesIn(group).map((m) => {
               const copy = t.modules.items[m.id];
               return (
                 <section class="module" id={`module-${m.id}`}>
                   <div class="module__icon">
-                    <ModuleIcon id={m.id} size={56} />
+                    <ModuleIcon id={m.id} size={40} />
                   </div>
                   <div class="module__body">
                     <h4>{copy.name}</h4>

@@ -45,27 +45,26 @@ Two pages exist today, one per language.
 
 ## Home page, top to bottom
 
-1. Header: wordmark, three in-page links, language link, one button.
-2. Hero: headline for the whole product, one paragraph, one button and
-   one text link, the status line. Beside it (under it on phones) a
-   compact cut of the worked payslip: the real rows, the overtime line
-   marked, and that line's working, linking to the full example. Below,
-   an index of all 23 modules in their five groups, each with its icon.
-3. Modules: one section per module, grouped. Each has its icon, its
-   name, a description, and one concrete detail from the repository.
-   Build states are not shown (owner's ruling); the inventory, evidence
-   and states are in `docs/MODULES.md`.
-4. Worked example: a payslip. Choose a line and its working, the
-   engine's own sentence and the rules it used appear beside it.
-5. The salary file: the same payslip as SIF lines. Choose a field to
-   read what it holds. A switch mistypes one digit of the account and
-   shows the validator's real finding.
-6. Sources: every statutory value carries its source and one of five
-   statuses; a value with no source stops the engine. The list of what
-   the engine does not compute is not shown (lead's review after the
-   owner's ruling on build states).
-7. Contact form on ink: name, e-mail, message.
-8. Footer: company facts, sister products, language.
+Benchmark from 3 December: a business-suite site (the owner named his
+real competitor). The page says "the whole company on one system" first,
+shows the whole suite as tiles under the headline, stays short, repeats
+one action, and shows only real engine output as product.
+
+1. Header: wordmark, three in-page links, language link, the action.
+2. Hero: "Your whole company on one system, built for UAE rules", one
+   paragraph, the action ("Request early access") and one text link, the
+   status line. Beside it a compact cut of the worked payslip.
+3. The suite: all 23 modules as tiles (icon and name) in five groups,
+   each jumping to its section.
+4. Modules: one compact section per module, in columns: icon, name,
+   description, one concrete detail. No build states.
+5. Worked example: the operable payslip.
+6. The salary file on ink: SIF lines, field notes, the checker report.
+7. Built for the UAE: six facts with their sources, and four lines of
+   the engine's end-of-service settlement output.
+8. Request early access, on ink: name, e-mail, message. Footer.
+
+No pricing and no customer proof: neither exists.
 
 ## Engineering decisions
 

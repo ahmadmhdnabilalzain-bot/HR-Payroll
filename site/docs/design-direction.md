@@ -2,26 +2,27 @@
 
 ## Benchmark
 
-Product sites: Rippling, Deel and Gusto. Craft reference: Stripe.
+From 3 December the benchmark is a general business-suite site: the
+owner named a suite as his real competitor. Its site was not fetched
+(it refuses automated clients); the points come from the lead's
+description, and nothing was copied.
 
-What they do that this page matches:
+What a suite site does that this page now matches: it says the whole
+business runs on one platform in the first line; it shows every app as
+a grid directly under the headline; it is short; it repeats one action;
+it shows the product.
 
-- Rippling and Stripe show the product as working interface built in the
-  page, not as a screenshot in a browser frame. Here the hero is a payslip
-  the visitor can operate.
-- Stripe makes one technical object per section the subject (an API
-  response, a ledger line) and keeps everything around it quiet. Here:
-  one payslip, one salary file, one list.
-- Gusto writes like a person talking to a small-business owner. The copy
-  here uses short declarative sentences and no claims that cannot be
-  checked in the repository.
-- Deel shows compliance as specifics (named documents and rules) instead
-  of badges. Here every rule on screen names its law article or says
-  "engine convention, not law".
+Where this page deliberately differs: one line-icon set in ink and one
+accent instead of many colours; product moments are engine output, not
+screens, because no screen is shown unless it is real; and a section a
+general suite cannot have, "Built for the UAE".
 
-What they do that this page does not copy: logo walls, customer counts,
-awards, pricing tiers, stock photography, product tours behind a form.
-MubinFlow has none of these to show and the page says "In development".
+Where it still falls short of a suite site: no screenshots or video of
+the application, no customer names or numbers, no pricing, no free
+trial, and only the Pay and People groups have a real output to show.
+
+The first benchmark (Rippling, Deel, Gusto; Stripe for craft) still
+explains the product-as-interface approach of the worked example.
 
 ## The five lines
 

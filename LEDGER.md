@@ -7047,3 +7047,24 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Arabic module text is balanced; no single word on a last line at
   1280 or 1440 px. CLS is 0.0000 in both languages after preloading
   the Arabic heading weight.
+
+### 29d. Website measured against a business suite (3 Dec 2026)
+- Owner, on the preview: "It's fine, but you know who is my actual
+  competitor? It's Odoo." The lead set a suite site as the benchmark.
+  Its site was not fetched; nothing was copied; the page names no
+  competitor and makes no claim about one.
+- Changes: headline "Your whole company on one system, built for UAE
+  rules"; all 23 modules as icon tiles in five groups directly under
+  the hero; module sections in two or three columns; page height at
+  1440 px down from about 10,200 to about 7,100 with no module removed.
+- New section "Built for the UAE": pay rules with the article cited,
+  the WPS salary file, end-of-service gratuity, Arabic and English, VAT
+  and corporate tax worksheets, checkable sources. Each fact names its
+  source in the repository's rule packs or documents.
+- Product moments are engine output only: the payslip, the SIF file and
+  checker report, and now four lines of the end-of-service settlement
+  as `pnpm demo` prints them. No screen was invented. Finance, Sales
+  and supply, and Platform have no engine output on the page.
+- Action: "Request early access" everywhere (same form and fields),
+  proposed by the lead; the owner still has to confirm the wording.
+- Not done, by instruction: pricing and customer proof.
