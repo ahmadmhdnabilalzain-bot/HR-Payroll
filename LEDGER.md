@@ -7124,3 +7124,16 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - New Arabic strings are listed for native review in
   `site/docs/review/arabic-for-review.md`.
 - About 5,500 px at 1440.
+
+### 29g. Website: no "in development" statement (3 Dec 2026, owner)
+- Owner, on the preview: he does not see why the site says the product
+  is under development. Removed from both languages: the status line
+  under the hero, the ending of the page description, and the opening
+  of the closing sentence. Nothing replaces it: the page does not say
+  the product is live, launched or in use, and gives no date or number.
+- The action stays "Request early access" until the owner rules on it.
+  A unit test now fails if a stage, launch or beta statement about
+  MubinFlow returns. The footer's "launching soon" beside Sonobolt is
+  about the sister product and stays.
+- This reverses the first brief's instruction to print "In development";
+  `site/docs/spec.md` text that says so is superseded by this entry.

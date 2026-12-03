@@ -51,7 +51,7 @@ it; no artwork, wording or name is.
 
 1. Header: wordmark, three in-page links, language link, the action.
 2. First screen: a centred statement, one short line, the single action
-   ("Request early access"), the status line. No picture.
+   ("Request early access"), no status line (owner, 29g). No picture.
 3. The module grid, which is also the module section: 23 tiles (icon
    and name) with group chips above. Choosing a tile opens that module's
    description in a panel under its row; one is open at a time and the

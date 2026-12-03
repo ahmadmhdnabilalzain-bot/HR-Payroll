@@ -118,3 +118,11 @@ Heading: Works with / يعمل مع
 | Arabic and English / Every screen in both languages, right to left where it should be. The engine explains each line in Arabic. / English and Arabic string catalogues | العربية والإنجليزية / كل شاشة باللغتين، من اليمين إلى اليسار حيث يجب. والمحرك يشرح كل سطر بالعربية. / فهارس النصوص بالعربية والإنجليزية |
 | VAT and corporate tax / The VAT 201 boxes and a corporate tax worksheet, prepared from the books. / Rule packs for UAE VAT and corporate tax | ضريبة القيمة المضافة وضريبة الشركات / خانات إقرار ضريبة القيمة المضافة 201 وورقة عمل لضريبة الشركات، تُعدّ من الدفاتر. / حزم قواعد ضريبة القيمة المضافة وضريبة الشركات في الإمارات |
 | E-invoicing readiness / Checks your invoices for e-invoicing readiness and imports them. / The Tax module | الجاهزية للفوترة الإلكترونية / يفحص جاهزية فواتيرك للفوترة الإلكترونية ويستوردها. / وحدة الضريبة |
+
+## Changed after the owner's note: no "in development" statement
+
+| Key | English | Arabic |
+|---|---|---|
+| meta.description (ending removed) | ...the WPS salary file, Arabic and English. | ...والعربية والإنجليزية. |
+| hero.status | removed | removed |
+| contact.body | Tell us about your company and what you want MubinFlow to run. | أخبرنا عن شركتك وما تريد أن يديره MubinFlow لها. |

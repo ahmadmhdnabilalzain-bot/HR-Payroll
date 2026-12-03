@@ -8,8 +8,7 @@ export const en = {
     description:
       "HR, payroll, finance, sales and supply on one system for small " +
       "and medium businesses in the UAE: labour-law pay rules with the " +
-      "article cited, the WPS salary file, Arabic and English. In " +
-      "development.",
+      "article cited, the WPS salary file, Arabic and English.",
   },
   skip: "Skip to content",
   nav: {
@@ -30,7 +29,6 @@ export const en = {
     cta:
       "Request early access",
     peek: "See every line worked out",
-    status: "In development. No launch date has been set.",
   },
   modules: {
     title:
@@ -482,8 +480,7 @@ export const en = {
     title:
       "Request early access",
     body:
-      "MubinFlow is in development. Tell us about your company and what " +
-      "you want it to run.",
+      "Tell us about your company and what you want MubinFlow to run.",
     name: "Name",
     email: "E-mail",
     message: "Message",
