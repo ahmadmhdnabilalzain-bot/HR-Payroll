@@ -1,13 +1,13 @@
 /**
  * Builds the Pages Functions artefacts for a Direct Upload deployment:
- *   dist/functions/_worker.bundle  the compiled Functions (multipart body)
- *   dist/functions/_routes.json    sends only /api/* to the Functions
+   *   artefacts/functions/_worker.bundle  the compiled Functions (multipart body)
+   *   artefacts/functions/_routes.json    sends only /api/* to the Functions
  * The lead uploads both with the Pages "create deployment" API; see README.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 
-const OUT = "dist/functions";
+const OUT = "artefacts/functions";
 const COMPATIBILITY_DATE = "2026-10-15";
 
 const ROUTES = {
@@ -32,6 +32,7 @@ execFileSync(
     `${OUT}/_worker.bundle`,
     "--compatibility-date",
     COMPATIBILITY_DATE,
+    "--minify",
     "--output-config-path",
     `${OUT}/functions-filepath-routing-config.json`,
   ],
