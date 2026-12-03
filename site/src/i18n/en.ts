@@ -655,6 +655,7 @@ export const en = {
     sending: "Sending",
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
+    limited: "Too many requests from this connection. Please wait a minute and try again.",
   },
   footer: {
     tagline:

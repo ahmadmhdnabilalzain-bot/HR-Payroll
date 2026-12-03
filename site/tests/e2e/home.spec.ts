@@ -653,7 +653,12 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
     await fill();
     await form.locator("button").click();
     await expect(status, String(code)).toHaveAttribute("data-state", "error");
-    await expect(status).toHaveText("Could not send your request. Please try again in a few minutes.");
+    // The limit has its own sentence; every other failure the general one.
+    await expect(status).toHaveText(
+      code === 429
+        ? "Too many requests from this connection. Please wait a minute and try again."
+        : "Could not send your request. Please try again in a few minutes.",
+    );
     // What the visitor wrote is kept after a failure.
     await expect(form.locator("#c-message")).toHaveValue("Hello");
     await expect(form.locator("button")).toBeEnabled();
@@ -669,6 +674,20 @@ test("the form shows a state for each outcome: limit, server failure, refusal, s
   await expect(status).toHaveText("Request sent. We will reply by e-mail.");
   await expect(form.locator("#c-message")).toHaveValue("");
   await expect(form.locator("#c-consent")).not.toBeChecked();
+});
+
+test("the rate limit has its own sentence in Arabic too", async ({ page }) => {
+  await open(page, "/ar/");
+  const form = page.locator("form[data-contact]");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 429, body: "{}" }));
+  await form.locator("#c-name").fill("Test");
+  await form.locator("#c-email").fill("test@example.ae");
+  await form.locator("#c-message").fill("Hello");
+  await form.locator("#c-consent").check();
+  await form.locator("button").click();
+  await expect(form.locator("[data-status]")).toHaveText(
+    "طلبات كثيرة من هذا الاتصال. يُرجى الانتظار دقيقة ثم المحاولة مرة أخرى.",
+  );
 });
 
 test("the phone menu opens, closes on Escape and returns focus to its button", async ({ page }) => {
@@ -688,6 +707,25 @@ test("the phone menu opens, closes on Escape and returns focus to its button", a
     // A choice closes it too.
     await menu.locator("summary").click();
     await menu.locator("a").first().click();
+    await expect(menu).not.toHaveAttribute("open", "");
+    // It is a disclosure, not a trap: when focus moves past its last
+    // link it closes, and so does a tap anywhere outside it.
+    await page.goto(path);
+    await menu.locator("summary").click();
+    const links = await menu.locator("a").count();
+    for (let i = 0; i < links; i++) await page.keyboard.press("Tab");
+    await expect(menu.locator("a").last()).toBeFocused();
+    await expect(menu).toHaveAttribute("open", "");
+    await page.keyboard.press("Tab");
+    await expect(menu).not.toHaveAttribute("open", "");
+    await menu.locator("summary").click();
+    await expect(menu).toHaveAttribute("open", "");
+    await page.mouse.click(180, 760); // below the open menu
+    await expect(menu).not.toHaveAttribute("open", "");
+    // Tapping its own button still toggles it, without reopening.
+    await menu.locator("summary").click();
+    await expect(menu).toHaveAttribute("open", "");
+    await menu.locator("summary").click();
     await expect(menu).not.toHaveAttribute("open", "");
   }
 });

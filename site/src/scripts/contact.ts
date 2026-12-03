@@ -13,6 +13,7 @@ interface Messages {
   sending: string;
   sent: string;
   failed: string;
+  limited: string;
 }
 
 /** The message for one field's error code; empty when there is none. */
@@ -97,7 +98,8 @@ if (form !== null) {
           form.reset();
           say(messages.sent, "ok");
         } else {
-          say(messages.failed, "error");
+          // 429: this connection has sent too many requests for now.
+          say(response.status === 429 ? messages.limited : messages.failed, "error");
         }
       })
       .catch(() => say(messages.failed, "error"))

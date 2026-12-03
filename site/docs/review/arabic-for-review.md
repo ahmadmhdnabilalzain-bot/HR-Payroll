@@ -376,3 +376,4 @@ within 60 and is unchanged.
 |---|---|---|
 | modules.close (label in each open panel) | إغلاق | Close |
 | modules.none (name of the hidden "nothing open" choice, read by screen readers) | لا وحدة مفتوحة | No module open |
+| contact.limited (shown when the server answers "too many requests") | طلبات كثيرة من هذا الاتصال. يُرجى الانتظار دقيقة ثم المحاولة مرة أخرى. | Too many requests from this connection. Please wait a minute and try again. |

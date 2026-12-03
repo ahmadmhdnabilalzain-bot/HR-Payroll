@@ -7430,3 +7430,11 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   after all their choices, so nothing is hidden; questions and the
   phone menu start closed.
 
+## 29t. Website: phone menu and rate-limit wording (3 Dec 2026)
+
+- The phone menu stays a disclosure with no focus trap (lead's
+  decision). It now closes when focus moves outside it and on a tap
+  outside it, as well as on Escape and after a choice.
+- The form gives the rate limit (429) its own sentence in both
+  languages; every other failure keeps the general sentence.
+
