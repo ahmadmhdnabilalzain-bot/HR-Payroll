@@ -309,7 +309,9 @@ describe("the route list the leak scan walks", () => {
         expect([seat, ["hr", "gm"].includes(base)])
           .toEqual([seat, true]);
       }
-    });
+      // Walks every seat's routes: about 5 s on a loaded runner, so the
+      // default 5 s limit made this fail by chance.
+    }, 30_000);
 
   it("the files together hold exactly the routes of every seat", () => {
     const union: Record<string, string[]> = {};

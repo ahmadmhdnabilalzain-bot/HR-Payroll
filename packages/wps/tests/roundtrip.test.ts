@@ -88,5 +88,7 @@ describe("round trip", () => {
       }),
       { numRuns: 100 },
     );
-  });
+    // 100 generated batches take about 5 s on a loaded runner: the default
+    // 5 s limit made this fail by chance.
+  }, 30_000);
 });
