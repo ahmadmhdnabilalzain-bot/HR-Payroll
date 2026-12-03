@@ -1,6 +1,9 @@
 import launch from "../../launch.json";
+import address from "../../origin.json";
 
-export const ORIGIN = "https://mubinflow.com";
+/** The site's main address. origin.json is the one place it is written;
+ * astro.config.mjs and the tests read the same file. */
+export const ORIGIN: string = address.origin;
 
 /** One switch for launch: set "launched" to true in launch.json. */
 export const LAUNCHED: boolean = launch.launched;

@@ -1,5 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import address from "../../origin.json" with { type: "json" };
+
+const ORIGIN = address.origin;
 
 const pages = [
   { lang: "en", path: "/", dir: "ltr" },
@@ -25,7 +28,7 @@ for (const p of pages) {
       );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
-        `https://mubinflow.com${p.path}`,
+        `${ORIGIN}${p.path}`,
       );
       await expect(page.locator("h1")).toHaveCount(1);
     });
@@ -279,11 +282,11 @@ test("every page: axe clean, one h1, noindex, hreflang pair, no cookies", async 
     await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `https://mubinflow.com${path}`,
+      `${ORIGIN}${path}`,
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      "https://mubinflow.com/og.png",
+      `${ORIGIN}/og.png`,
     );
     expect(await page.title()).not.toBe("");
   }
@@ -374,7 +377,7 @@ test("launch files exist and stay inert before launch", async ({ request }) => {
   expect(robots).toContain("Allow: /");
   expect(robots).not.toContain("Sitemap:");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of everyPage) expect(sitemap).toContain(`<loc>https://mubinflow.com${path}</loc>`);
+  for (const path of everyPage) expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   expect((await request.get("/og.png")).ok()).toBe(true);
 });
 

@@ -7325,3 +7325,12 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Still open for launch: the owner's decision on demo-only claims, the
   legal check of the two legal pages, Safari, Firefox and real devices.
 
+## 29o. Website: main address is mubinflow.ae (3 Dec 2026)
+
+- Lead's ruling (ledger #183): the site's main address is
+  `https://mubinflow.ae`; `.com` and the `www` names redirect to it, set
+  up by the lead on the host. The address is written once, in
+  `site/origin.json`, and read by the pages (canonical, hreflang,
+  og:url, og:image), the sitemap, the robots line, the build config and
+  the tests. The mail sender stays on mubinflow.com and was not touched.
+

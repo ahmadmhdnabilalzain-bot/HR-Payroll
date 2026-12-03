@@ -2,9 +2,11 @@ import { renameSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 
-const launch = JSON.parse(
-  readFileSync(new URL("./launch.json", import.meta.url), "utf8"),
-);
+const read = (file) =>
+  JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
+const launch = read("./launch.json");
+// The site's main address, written once in origin.json.
+const { origin } = read("./origin.json");
 
 // Cloudflare Pages reads dist/_headers. It is written at build time so
 // that the noindex header follows the one switch in launch.json.
@@ -43,7 +45,7 @@ const headers = {
 // Static output for Cloudflare Pages. No inline script or style is
 // emitted, so the Content-Security-Policy above can be strict.
 export default defineConfig({
-  site: "https://mubinflow.com",
+  site: origin,
   output: "static",
   trailingSlash: "always",
   build: { inlineStylesheets: "never", assets: "assets" },

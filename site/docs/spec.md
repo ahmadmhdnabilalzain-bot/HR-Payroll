@@ -88,7 +88,8 @@ output in the repository to show, so it has no product moment.
   Plex Mono). No third-party request of any kind, no cookies, no storage,
   no analytics.
 - `noindex` in the page head and in `public/_headers` until launch.
-  Canonical origin `https://mubinflow.com`.
+  Canonical origin `https://mubinflow.ae` (lead's ruling of 3 December 2026;
+  written once, in `origin.json`).
 - A strict Content-Security-Policy in `public/_headers`: no inline script
   or style.
 

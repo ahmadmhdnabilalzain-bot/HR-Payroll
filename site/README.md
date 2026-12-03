@@ -1,6 +1,6 @@
 # MubinFlow public website
 
-Static site for `mubinflow.com` (Astro, hand-written CSS). It lives apart
+Static site for `mubinflow.ae` (Astro, hand-written CSS). It lives apart
 from the product: its own pnpm workspace and lockfile, nothing imported
 from `packages/` at build time.
 
