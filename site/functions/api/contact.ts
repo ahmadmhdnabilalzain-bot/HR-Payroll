@@ -12,7 +12,8 @@
  */
 import { normalise, validate } from "../../src/lib/contact";
 import { log, requestIdOf } from "../../src/lib/log";
-import { forwardToSender } from "../_shared/forward";
+import { checkRate, forwardToSender, type ForwardPayload } from "../_shared/forward";
+import { enqueue, release } from "../../src/lib/outbox";
 import { json } from "../_shared/json";
 import { pageLanguage } from "../_shared/page-language";
 import { isFormPost, readBody } from "../_shared/read-body";
@@ -22,6 +23,8 @@ import type { Env } from "../_shared/types";
 interface Context {
   request: Request;
   env: Env;
+  /** Keeps the background send alive after the answer. Pages provides it. */
+  waitUntil?: (work: Promise<unknown>) => void;
 }
 
 /** What happened, as a status with a JSON body and as a result page. */
@@ -46,7 +49,7 @@ const failed = (status: number, error: string): Outcome => ({
   page: error === "send-timeout" ? "maybe-sent" : "not-sent",
 });
 
-export async function onRequestPost({ request, env }: Context): Promise<Response> {
+export async function onRequestPost({ request, env, waitUntil }: Context): Promise<Response> {
   const requestId = requestIdOf(request);
   const form = isFormPost(request);
   // Another website must not be able to post in a visitor's name. This is
@@ -60,7 +63,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
     });
   }
-  const outcome = await handle(request, env, requestId);
+  const outcome = await handle(request, env, requestId, waitUntil);
   if (!form) return json(outcome.status, outcome.body);
   // A form post gets a page, never raw JSON. 303: the browser follows with GET.
   const prefix = pageLanguage(request) === "ar" ? "/ar" : "";
@@ -68,7 +71,12 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   return new Response(null, { status: 303, headers: { location: to.href, "cache-control": "no-store" } });
 }
 
-async function handle(request: Request, env: Env, requestId: string): Promise<Outcome> {
+async function handle(
+  request: Request,
+  env: Env,
+  requestId: string,
+  waitUntil: Context["waitUntil"],
+): Promise<Outcome> {
   const body = await readBody(request);
   if (!body.ok) return failed(body.status, body.error);
   // Honeypot: real visitors never fill this field.
@@ -82,14 +90,63 @@ async function handle(request: Request, env: Env, requestId: string): Promise<Ou
     log("error", "contact.sender-unbound", requestId);
     return failed(503, "not-configured");
   }
-  const outcome = await forwardToSender(
-    env.CONTACT_SENDER,
-    { ...input, lang: pageLanguage(request) },
-    request.headers.get("cf-connecting-ip"),
-    requestId,
-  );
+  const payload = { ...input, lang: pageLanguage(request) };
+  const ip = request.headers.get("cf-connecting-ip");
+  if (env.OUTBOX !== undefined) {
+    return holdAndSend(env.OUTBOX, env.CONTACT_SENDER, payload, ip, requestId, waitUntil);
+  }
+  const outcome = await forwardToSender(env.CONTACT_SENDER, payload, ip, requestId);
   if (outcome.ok) return SENT;
   return failed(SENDER_STATUS[outcome.error], outcome.error);
+}
+
+/**
+ * Instant and durable: the visitor's rate limit is counted first, the
+ * message is written to KV, the page gets its answer, and the e-mail is
+ * sent in the background. KV drops the message only after a successful
+ * send; otherwise the sender's cron delivers it later.
+ */
+async function holdAndSend(
+  outbox: NonNullable<Env["OUTBOX"]>,
+  sender: NonNullable<Env["CONTACT_SENDER"]>,
+  payload: ForwardPayload,
+  ip: string | null,
+  requestId: string,
+  waitUntil: Context["waitUntil"],
+): Promise<Outcome> {
+  if ((await checkRate(sender, ip, requestId)) === "rate-limited") {
+    return failed(SENDER_STATUS["rate-limited"], "rate-limited");
+  }
+  let id: string;
+  try {
+    id = await enqueue(outbox, { ...payload }, Date.now());
+  } catch {
+    // Nothing is held, so do not promise delivery: send inside the request.
+    log("error", "contact.outbox-write-failed", requestId);
+    const direct = await forwardToSender(sender, payload, ip, requestId, undefined, true);
+    return direct.ok ? SENT : failed(SENDER_STATUS[direct.error], direct.error);
+  }
+  const background = deliverHeld(outbox, sender, id, payload, ip, requestId);
+  if (waitUntil === undefined) await background;
+  else waitUntil(background);
+  return SENT;
+}
+
+async function deliverHeld(
+  outbox: NonNullable<Env["OUTBOX"]>,
+  sender: NonNullable<Env["CONTACT_SENDER"]>,
+  id: string,
+  payload: ForwardPayload,
+  ip: string | null,
+  requestId: string,
+): Promise<void> {
+  try {
+    const outcome = await forwardToSender(sender, payload, ip, requestId, undefined, true);
+    if (outcome.ok) await release(outbox, id);
+    else log("warn", "contact.held-for-cron", requestId, { error: outcome.error });
+  } catch {
+    log("warn", "contact.held-for-cron", requestId, { error: "unexpected" });
+  }
 }
 
 /** Every method other than POST. */

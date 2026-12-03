@@ -1,4 +1,5 @@
 import type { ContactSubject } from "../../../src/lib/contact";
+import type { KvLike } from "../../../src/lib/outbox";
 
 /** Page language as the Pages Function reports it. */
 export type PageLanguage = "en" | "ar" | "unknown";
@@ -44,6 +45,8 @@ export interface Env {
   CONTACT_TO?: string;
   /** Per-visitor limit. Optional: without it delivery still works. */
   RATE_LIMIT?: RateLimitBinding;
+  /** The KV outbox shared with the Pages Function. Without it the cron does nothing. */
+  OUTBOX?: KvLike;
 }
 
 /** Stable codes the Worker answers with. */

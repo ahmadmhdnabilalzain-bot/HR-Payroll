@@ -8,6 +8,9 @@ import { readJson } from "./read";
 import { deliver } from "./send";
 import type { Env, SenderError } from "./types";
 
+/** Set by the Function when it already counted this visitor at /admit. */
+const ADMITTED_HEADER = "x-admitted";
+
 /**
  * Answers one request from the Pages Function. `now` is passed in so the
  * timestamp in the e-mail is testable.
@@ -20,7 +23,12 @@ export async function handleRequest(
   // The id the Pages Function took from the host, so both hops log alike.
   const requestId = requestIdOf(request, REQUEST_ID_HEADER);
   if (request.method !== "POST") return failure("method-not-allowed");
-  if (!(await admit(request, env, requestId))) return failure("rate-limited");
+  // The Function counts the visitor first (/admit), answers, then sends in
+  // the background with "x-admitted": the limit is applied once either way.
+  const rateOnly = new URL(request.url).pathname === "/admit";
+  const counted = request.headers.get(ADMITTED_HEADER) === "1";
+  if (!counted && !(await admit(request, env, requestId))) return failure("rate-limited");
+  if (rateOnly) return json(200, { ok: true });
   const error = await attempt(request, env, now, requestId);
   if (error === null) {
     log("info", "contact.sent", requestId);
