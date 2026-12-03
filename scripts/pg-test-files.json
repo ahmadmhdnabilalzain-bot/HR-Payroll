@@ -2,6 +2,7 @@
   "tests/accrual-pg.integration.test.ts",
   "tests/accrual-pg2.integration.test.ts",
   "tests/c1-idle.integration.test.ts",
+  "tests/expense-claim-ledger-pg.integration.test.ts",
   "tests/files-sweep.integration.test.ts",
   "tests/journal-pg.integration.test.ts",
   "tests/ledger-control-pg.integration.test.ts",
@@ -9,6 +10,8 @@
   "tests/ledger-reports-pg.integration.test.ts",
   "tests/migrate-runner.integration.test.ts",
   "tests/migrate-upgrade.integration.test.ts",
+  "tests/month-end-race-pg.integration.test.ts",
+  "tests/other-pay-pg.integration.test.ts",
   "tests/payables-pg.integration.test.ts",
   "tests/pg-channels.integration.test.ts",
   "tests/pg-plan6.integration.test.ts",
@@ -16,9 +19,13 @@
   "tests/pg-pool-leak.integration.test.ts",
   "tests/pg.integration.test.ts",
   "tests/posting-pg.integration.test.ts",
+  "tests/pro-pg.integration.test.ts",
   "tests/purge-bounds.integration.test.ts",
   "tests/r-minor-guards.test.ts",
   "tests/r6-pg.integration.test.ts",
+  "tests/requisition-extras-pg.integration.test.ts",
+  "tests/sign-in-code-on-anywhere.integration.test.ts",
   "tests/throttle-pg.integration.test.ts",
-  "tests/throttle-purge-job-pg.integration.test.ts"
+  "tests/throttle-purge-job-pg.integration.test.ts",
+  "tests/warnings-pg.integration.test.ts"
 ]
