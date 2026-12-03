@@ -57,10 +57,11 @@ if (rule === undefined) throw new Error("overtime rule missing from sample");
   </div>
   <div class="peek__work">
     <p class="peek__label">{t.slip.lines[MARKED]}</p>
-    <p class="peek__expr">
-      <bdi dir="ltr">
-        {working.expression} = <strong>{formatFils(line.result)}</strong>
-      </bdi>
+    <p class="peek__expr expr" dir="ltr">
+      <span>{working.expression}</span>{" "}
+      <span class="expr__result">
+        = <strong>{formatFils(line.result)}</strong>
+      </span>
     </p>
     <p class="peek__rule">
       <span>{t.rules.overtimeUpliftBps}</span>

@@ -101,10 +101,11 @@ const DEFAULT_ID: LineId = "earn.overtime.normal";
           <div class="work__block">
             <h5>{t.working.working}</h5>
             <p class="work__words">{r.words}</p>
-            <p class="work__expr">
-              <bdi dir="ltr">
-                {r.expression} = <strong>{r.amount}</strong>
-              </bdi>
+            <p class="work__expr expr" dir="ltr">
+              <span>{r.expression}</span>{" "}
+              <span class="expr__result">
+                = <strong>{r.amount}</strong>
+              </span>
             </p>
           </div>
           <div class="work__block">

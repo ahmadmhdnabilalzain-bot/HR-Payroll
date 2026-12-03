@@ -481,7 +481,7 @@ html[lang="ar"] .lede {
 
 .peek__expr {
   margin-block-start: 2px;
-  font-size: var(--fs-17);
+  font-size: 1rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -1632,4 +1632,19 @@ html[lang="ar"] .lede {
 
 html[lang="ar"] .module__body p {
   max-inline-size: 44em;
+}
+
+/* Arithmetic: one left-to-right run in both languages. It breaks only
+   before the equals sign, and sits at the reading edge of the page. */
+.expr {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.expr__result {
+  white-space: nowrap;
+}
+
+[dir="rtl"] .expr {
+  text-align: right;
 }
