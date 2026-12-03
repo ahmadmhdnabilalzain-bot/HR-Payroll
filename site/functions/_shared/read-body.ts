@@ -1,18 +1,16 @@
-/** Largest form or JSON body accepted, in bytes. */
+/** Largest JSON body accepted, in bytes. */
 export const MAX_BODY_BYTES = 16 * 1024;
 
-const TYPES = [
-  "application/json",
-  "application/x-www-form-urlencoded",
-  "multipart/form-data",
-];
+/** The page's script always sends JSON. Form encodings are refused: they
+ * are the kinds of body another website could post without asking. */
+const TYPES = ["application/json"];
 
 export type BodyResult =
   | { ok: true; raw: Record<string, unknown> }
   | { ok: false; status: number; error: string };
 
 /**
- * Reads a JSON or form body within the size cap. The declared length is
+ * Reads a JSON body within the size cap. The declared length is
  * checked first, then the bytes actually received.
  */
 export async function readBody(request: Request): Promise<BodyResult> {
@@ -24,21 +22,13 @@ export async function readBody(request: Request): Promise<BodyResult> {
   if (declared > MAX_BODY_BYTES) return tooLarge();
   const bytes = await request.arrayBuffer();
   if (bytes.byteLength > MAX_BODY_BYTES) return tooLarge();
-  return parse(bytes, contentType);
+  return parse(bytes);
 }
 
-async function parse(
-  bytes: ArrayBuffer,
-  contentType: string,
-): Promise<BodyResult> {
-  const headers = { "content-type": contentType };
-  const copy = new Response(bytes, { headers });
+function parse(bytes: ArrayBuffer): BodyResult {
   try {
-    if (mediaType(contentType) === "application/json") {
-      return { ok: true, raw: asRecord(await copy.json()) };
-    }
-    const form = await copy.formData();
-    return { ok: true, raw: Object.fromEntries(form.entries()) };
+    const value: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    return { ok: true, raw: asRecord(value) };
   } catch {
     return { ok: false, status: 400, error: "bad-request" };
   }

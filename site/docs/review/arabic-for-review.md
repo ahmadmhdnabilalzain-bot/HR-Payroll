@@ -343,3 +343,18 @@ Points for the reviewer:
 - Privacy: "مكتب الإمارات للبيانات" for the UAE Data Office; "الجهة
   المنظِّمة" for the regulator; "المتحكم" for the controller.
 - The terms carry no article numbers; a browser test checks that.
+
+## Round of 3 December 2026 (sixth): checklist batch
+
+| Key | Arabic | English |
+|---|---|---|
+| meta.description (shortened) | الموارد البشرية والرواتب والمالية والمبيعات والتوريد في نظام واحد، مهيَّأ لشركتك ولقواعد الإمارات. ملف الرواتب لنظام حماية الأجور، بالعربية والإنجليزية. | HR, payroll, finance, sales and supply in one system, fitted to your company and to UAE rules. WPS salary file, Arabic and English. |
+| assistant.name | المساعد الذكي | AI assistant |
+| assistant.tag | إجابات بالذكاء الاصطناعي من سجلات شركتك | AI answers from your own records |
+| assistant.text | مساعد بالذكاء الاصطناعي يجيب عن الأسئلة من سجلات الشركة وقواعدها، ويقرأ الإيصالات. | An AI assistant that answers questions from the company's own records and rules, and reads receipts. |
+| terms, new section "إمكانية الوصول" | نبني هذا الموقع ليستوفي معايير WCAG 2.2 من المستوى AA ونختبره باللغتين. وإذا تعذّر عليك استخدام شيء فيه، يكفي إبلاغنا عبر النموذج وسنصلحه. | We build this site to meet WCAG 2.2 level AA and test it in both languages. If something does not work for you, tell us through the form and we will fix it. |
+| contact.noscript | يحتاج إرسال هذا النموذج إلى JavaScript. يُرجى تفعيله ثم المحاولة مرة أخرى. | This form needs JavaScript to send. Please turn it on and try again. |
+
+The English page title changed to "MubinFlow: one system for your
+company, built your way" (54 characters); the Arabic title was already
+within 60 and is unchanged.

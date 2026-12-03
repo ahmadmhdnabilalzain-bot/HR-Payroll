@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { dictionaries, isolate } from "../../src/i18n";
+import { bare, dictionaries, isolate } from "../../src/i18n";
+import { securityText } from "../../src/pages/.well-known/security.txt";
 import { sample } from "../../src/lib/sample";
 
 const { en, ar } = dictionaries;
@@ -160,4 +161,31 @@ describe("dictionaries", () => {
       }
     },
   );
+
+  it("titles are at most 60 characters and descriptions at most 155", () => {
+    for (const d of [en, ar]) {
+      const titles = [
+        d.meta.title,
+        `${d.privacy.title} · MubinFlow`,
+        `${d.terms.title} · MubinFlow`,
+        `${d.notFound.title} · MubinFlow`,
+      ];
+      const descriptions = [d.meta.description, d.privacy.description, d.terms.description, d.notFound.body];
+      for (const t of titles) expect(bare(t).length, t).toBeLessThanOrEqual(60);
+      for (const t of descriptions) expect(bare(t).length, t).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it("security.txt names the form, the languages and an expiry at least 60 days away", () => {
+    const text = securityText();
+    expect(text).toContain("Contact: https://mubinflow.ae/#contact\n");
+    expect(text).toContain("Preferred-Languages: en, ar\n");
+    expect(text).toContain("Canonical: https://mubinflow.ae/.well-known/security.txt\n");
+    expect(text).not.toMatch(/@|mailto:|tel:/);
+    const expires = /^Expires: (.+)$/m.exec(text)?.[1] ?? "";
+    expect(new Date(expires).toISOString()).toBe(expires);
+    const days = (new Date(expires).getTime() - Date.now()) / 86_400_000;
+    expect(days, "move SECURITY_EXPIRES in src/lib/site.ts forward").toBeGreaterThan(60);
+    expect(days).toBeLessThanOrEqual(366);
+  });
 });

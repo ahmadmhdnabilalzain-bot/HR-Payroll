@@ -7357,3 +7357,29 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   consent field). Pages first, then the sender.
 - Privacy notice: eight sections; terms: ten, with no article numbers.
 
+## 29q. Website: launch checklist batch (3 Dec 2026)
+
+- From the independent run of the owner's launch checklist (ledger
+  #186):
+  - `/api/contact` refuses a cross-site post with 403: the Origin
+    header, when present, must be the request's own origin or one of
+    the site's names (`functions/_shared/same-site.ts`), and
+    Sec-Fetch-Site, when present, must be same-origin or none. Only
+    JSON bodies are read (415 otherwise). The page's script always
+    sends JSON; with scripts off the form cannot send, and a line in
+    the form says so.
+  - `/.well-known/security.txt` (RFC 9116): contact is the form, no
+    address. A unit test fails when under 60 days remain to its expiry.
+  - The Assistant is named as an AI assistant. Its two claims stay:
+    the code is in `packages/ai/src` (`mask.ts`, `redact.ts`,
+    `guard.ts`, `audit.ts`).
+  - Titles at most 60 characters, descriptions at most 155, by test.
+  - Terms of use gain an "Accessibility" section.
+  - `wrangler` 4.170.0, and `ws` held at 8.23.1 by an override in
+    `site/pnpm-workspace.yaml`, because miniflare still pins 8.21.0
+    (GHSA-37g9-w4hg-h9qr). `pnpm audit` is clean, dev included.
+  - `.github/workflows/site.yml`: checks for `site/` only, actions
+    pinned to the commit SHAs the repository's own CI already uses,
+    read-only permissions. `ci.yml` is not touched.
+- Not done, by the lead's decision: no bot challenge.
+

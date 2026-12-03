@@ -157,16 +157,64 @@ describe("POST /api/contact delivery", () => {
     expect(sender.calls).toHaveLength(0);
   });
 
-  it("accepts a plain form post from a page without scripts", async () => {
-    const sender = fakeSender();
-    const req = new Request("https://mubinflow.com/api/contact", {
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ ...good, consent: "on" }).toString(),
-    });
-    const res = await send(req, { CONTACT_SENDER: sender.binding });
-    expect(res.status).toBe(200);
-    expect(sender.calls).toEqual([{ ...good, lang: "unknown" }]);
+  it("refuses a form-encoded body: only the page's JSON is accepted", async () => {
+    for (const type of [
+      "application/x-www-form-urlencoded",
+      "multipart/form-data; boundary=x",
+      "text/plain",
+    ]) {
+      const sender = fakeSender();
+      const req = new Request("https://mubinflow.com/api/contact", {
+        method: "POST",
+        headers: { "content-type": type },
+        body: new URLSearchParams({ ...good, consent: "on" }).toString(),
+      });
+      const res = await send(req, { CONTACT_SENDER: sender.binding });
+      expect(res.status, type).toBe(415);
+      expect(sender.calls).toHaveLength(0);
+    }
+  });
+
+  it("refuses a post from another website, and takes one from its own", async () => {
+    const post = (headers: Record<string, string>, url = "https://mubinflow.ae/api/contact") =>
+      new Request(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...headers },
+        body: JSON.stringify(good),
+      });
+    const refused = [
+      { origin: "https://evil.example" },
+      { origin: "https://mubinflow.ae.evil.example" },
+      { origin: "http://mubinflow.ae" },
+      { origin: "null" },
+      { "sec-fetch-site": "cross-site" },
+      { "sec-fetch-site": "same-site" },
+      { origin: "https://mubinflow.ae", "sec-fetch-site": "cross-site" },
+    ];
+    for (const headers of refused) {
+      const sender = fakeSender();
+      const res = await send(post(headers), { CONTACT_SENDER: sender.binding });
+      expect(res.status, JSON.stringify(headers)).toBe(403);
+      expect(await res.json()).toEqual({ ok: false, error: "cross-site" });
+      expect(sender.calls).toHaveLength(0);
+    }
+    const accepted = [
+      {},
+      { origin: "https://mubinflow.ae", "sec-fetch-site": "same-origin" },
+      { origin: "https://www.mubinflow.ae" },
+      { origin: "https://mubinflow.com" },
+      { origin: "https://www.mubinflow.com" },
+      { origin: "https://mubinflow.pages.dev" },
+      { "sec-fetch-site": "none" },
+    ];
+    for (const headers of accepted) {
+      const sender = fakeSender();
+      const res = await send(post(headers), { CONTACT_SENDER: sender.binding });
+      expect(res.status, JSON.stringify(headers)).toBe(200);
+    }
+    // A local run or a per-deployment preview posts to its own origin.
+    const local = post({ origin: "http://localhost:8788" }, "http://localhost:8788/api/contact");
+    expect((await send(local, { CONTACT_SENDER: fakeSender().binding })).status).toBe(200);
   });
 
   it("answers 405 with Allow: POST for other methods", async () => {

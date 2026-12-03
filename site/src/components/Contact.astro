@@ -61,6 +61,7 @@ const messages = JSON.stringify({
       <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>
       <p class="field__error" id="c-consent-error" hidden></p>
     </div>
+    <noscript><p class="form__noscript">{t.contact.noscript}</p></noscript>
     <div class="form__end">
       <button class="btn btn--solid" type="submit">{t.contact.send}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>

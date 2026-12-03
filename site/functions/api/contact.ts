@@ -10,6 +10,7 @@ import { forwardToSender } from "../_shared/forward";
 import { json } from "../_shared/json";
 import { pageLanguage } from "../_shared/page-language";
 import { readBody } from "../_shared/read-body";
+import { fromThisSite } from "../_shared/same-site";
 import type { Env } from "../_shared/types";
 
 interface Context {
@@ -27,6 +28,8 @@ export async function onRequestPost({
   request,
   env,
 }: Context): Promise<Response> {
+  // Another website must not be able to post in a visitor's name.
+  if (!fromThisSite(request)) return json(403, { ok: false, error: "cross-site" });
   const body = await readBody(request);
   if (!body.ok) return json(body.status, { ok: false, error: body.error });
   // Honeypot: real visitors never fill this field.

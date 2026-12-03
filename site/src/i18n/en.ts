@@ -3,12 +3,10 @@ export const en = {
   dir: "ltr",
   home: "/",
   meta: {
-    title:
-      "MubinFlow: one system for your whole company, built around how you work",
+    title: "MubinFlow: one system for your company, built your way",
     description:
-      "HR, payroll, finance, sales and supply on one system, set up for " +
-      "your company and for UAE rules: pay rules with the article cited, " +
-      "the WPS salary file, Arabic and English.",
+      "HR, payroll, finance, sales and supply in one system, fitted to " +
+      "your company and to UAE rules. WPS salary file, Arabic and English.",
   },
   skip: "Skip to content",
   nav: {
@@ -307,11 +305,11 @@ export const en = {
           "the app does not cover will open on the web.",
       },
       assistant: {
-        name: "Assistant",
-        tag: "Answers from your own records",
+        name: "AI assistant",
+        tag: "AI answers from your own records",
         text:
-          "Answers questions from the company's own records and rules, " +
-          "and reads receipts.",
+          "An AI assistant that answers questions from the company's own " +
+          "records and rules, and reads receipts.",
         detail: "Personal data is masked before a question leaves, and each use is audited.",
       },
     },
@@ -651,6 +649,7 @@ export const en = {
       subject: "Choose a subject",
       consent: "Tick the box to continue",
     },
+    noscript: "This form needs JavaScript to send. Please turn it on and try again.",
     sending: "Sending",
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
@@ -787,6 +786,12 @@ export const en = {
         "Changes",
         [
           "We may update these terms; the date at the top shows the current version.",
+        ],
+      ],
+      [
+        "Accessibility",
+        [
+          "We build this site to meet WCAG 2.2 level AA and test it in both languages. If something does not work for you, tell us through the form and we will fix it.",
         ],
       ],
       [

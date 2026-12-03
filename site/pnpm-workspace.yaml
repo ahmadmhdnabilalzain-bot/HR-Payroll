@@ -1,2 +1,7 @@
 packages:
   - "."
+
+# ws 8.21.0, pinned by miniflare (through wrangler), is affected by
+# GHSA-37g9-w4hg-h9qr. Remove this once wrangler ships a fixed miniflare.
+overrides:
+  ws: "8.23.1"

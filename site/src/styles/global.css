@@ -1815,6 +1815,12 @@ html[lang="ar"] .lede {
   font-weight: 600;
 }
 
+.form__noscript {
+  font-size: var(--fs-15);
+  font-weight: 600;
+  color: var(--mark);
+}
+
 /* Subject choice and the consent box */
 .choice {
   display: flex;

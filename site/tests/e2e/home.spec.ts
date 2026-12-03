@@ -347,7 +347,7 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
     await expect(page.locator("main section")).toHaveCount(8);
     await page.locator(`.site-footer a[href="${terms}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${terms}$`));
-    await expect(page.locator("main section")).toHaveCount(10);
+    await expect(page.locator("main section")).toHaveCount(11);
     // The terms carry no article numbers; the privacy notice does.
     await expect(page.locator("main")).not.toContainText(/Article \d|المادة \d/);
     // header links on an inner page lead back to the home page
