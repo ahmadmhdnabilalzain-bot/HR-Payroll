@@ -64,9 +64,44 @@ describe("contact sender", () => {
 
   it("answers 413 for a body over the cap", async () => {
     const { env, send } = makeEnv();
-    const res = await run(post({ ...payload, message: "x".repeat(20000) }), env);
+    const res = await run(post({ ...payload, message: "x".repeat(60000) }), env);
     expect(res.status).toBe(413);
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("gives up when the mail service does not answer, logs it with the request id, sends once", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const never = vi.fn<Send>(() => new Promise(() => {}));
+    const { deliver } = await import("../../../workers/contact-sender/src/send");
+    const mail = { to: TO, from: { email: "a@b.cd", name: "x" }, replyTo: "c@d.ef", subject: "s", text: "t", html: "h" };
+    expect(await deliver({ send: never }, mail, "ray-9", 20)).toBe(false);
+    expect(never).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(error.mock.calls[0]?.[0]))).toEqual({
+      level: "error",
+      event: "contact.send-timeout",
+      requestId: "ray-9",
+      afterMs: 20,
+    });
+  });
+
+  it("logs every outcome with a level, an event and the forwarded request id", async () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { env } = makeEnv();
+    await run(post(payload, { "x-request-id": "8abc123-DXB" }), env);
+    await run(post({ ...payload, email: "nope" }, { "x-request-id": "8abc123-DXB" }), env);
+    const lines = [...info.mock.calls, ...warn.mock.calls].map(
+      (call) => JSON.parse(String(call[0])) as Record<string, unknown>,
+    );
+    expect(lines).toContainEqual({ level: "info", event: "contact.sent", requestId: "8abc123-DXB" });
+    expect(lines).toContainEqual({
+      level: "warn",
+      event: "contact.refused",
+      requestId: "8abc123-DXB",
+      error: "invalid-message",
+    });
+    for (const line of lines) expect(Object.keys(line)).toEqual(expect.arrayContaining(["level", "event", "requestId"]));
+    expect(JSON.stringify(lines)).not.toMatch(/Sara|sara@|Hello|inbox@/);
   });
 
   it("validates again and answers 400 for a bad message", async () => {

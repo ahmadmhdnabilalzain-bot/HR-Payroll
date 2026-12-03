@@ -82,6 +82,23 @@ describe("contact sender rate limit", () => {
     expect(JSON.stringify(warn.mock.calls)).toContain("contact.rate-limit-unbound");
   });
 
+  it("fails open, with a warning, when the limiter itself throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const binding: RateLimitBinding = {
+      limit: vi.fn(async () => {
+        throw new Error("limiter down");
+      }),
+    };
+    const { env, send } = makeEnv(binding);
+    const res = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    expect(res.status).toBe(200);
+    expect(send).toHaveBeenCalledTimes(1);
+    const text = JSON.stringify(warn.mock.calls);
+    expect(text).toContain("contact.rate-limit-error");
+    expect(text).not.toContain(IP);
+    expect(text).not.toContain("limiter down");
+  });
+
   it("never puts the IP in the e-mail, a response or a log", async () => {
     const { binding } = limiter(false);
     const { env } = makeEnv(binding);

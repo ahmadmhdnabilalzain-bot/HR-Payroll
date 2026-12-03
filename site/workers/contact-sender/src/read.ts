@@ -1,4 +1,4 @@
-import { MAX_BODY_BYTES } from "./limits";
+import { readCapped } from "../../../src/lib/body";
 import { fail, ok } from "./result";
 import type { Result } from "./types";
 
@@ -6,16 +6,10 @@ import type { Result } from "./types";
 export async function readJson(request: Request): Promise<Result<unknown>> {
   const type = mediaType(request.headers.get("content-type"));
   if (type !== "application/json") return fail("unsupported-media-type");
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (declared > MAX_BODY_BYTES) return fail("too-large");
-  const bytes = await request.arrayBuffer();
-  if (bytes.byteLength > MAX_BODY_BYTES) return fail("too-large");
-  return parseJson(new TextDecoder().decode(bytes));
-}
-
-function parseJson(text: string): Result<unknown> {
+  const body = await readCapped(request);
+  if (!body.ok) return fail("too-large");
   try {
-    return ok(JSON.parse(text));
+    return ok(JSON.parse(new TextDecoder().decode(body.bytes)));
   } catch {
     return fail("invalid-message");
   }

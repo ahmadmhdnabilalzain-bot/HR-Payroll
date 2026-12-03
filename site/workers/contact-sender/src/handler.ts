@@ -1,3 +1,4 @@
+import { log, REQUEST_ID_HEADER, requestIdOf } from "../../../src/lib/log";
 import { composeEmail } from "./compose";
 import { recipientFrom } from "./config";
 import { parsePayload } from "./payload";
@@ -16,10 +17,18 @@ export async function handleRequest(
   env: Env,
   now: () => Date = () => new Date(),
 ): Promise<Response> {
+  // The id the Pages Function took from the host, so both hops log alike.
+  const requestId = requestIdOf(request, REQUEST_ID_HEADER);
   if (request.method !== "POST") return failure("method-not-allowed");
-  if (!(await admit(request, env))) return failure("rate-limited");
-  const error = await attempt(request, env, now);
-  return error === null ? json(200, { ok: true }) : failure(error);
+  if (!(await admit(request, env, requestId))) return failure("rate-limited");
+  const error = await attempt(request, env, now, requestId);
+  if (error === null) {
+    log("info", "contact.sent", requestId);
+    return json(200, { ok: true });
+  }
+  // send-failed is logged where it happens, with its code.
+  if (error !== "send-failed") log("warn", "contact.refused", requestId, { error });
+  return failure(error);
 }
 
 /** Returns null when the e-mail was sent, otherwise the stable error. */
@@ -27,6 +36,7 @@ async function attempt(
   request: Request,
   env: Env,
   now: () => Date,
+  requestId: string,
 ): Promise<SenderError | null> {
   const body = await readJson(request);
   if (!body.ok) return body.error;
@@ -35,5 +45,5 @@ async function attempt(
   const to = recipientFrom(env);
   if (!to.ok) return to.error;
   const mail = composeEmail(payload.value, to.value, now());
-  return (await deliver(env.EMAIL, mail)) ? null : "send-failed";
+  return (await deliver(env.EMAIL, mail, requestId)) ? null : "send-failed";
 }

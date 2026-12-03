@@ -7,7 +7,7 @@ export default tseslint.config(
   ...astro.configs.recommended,
   {
     rules: {
-      "no-console": ["error", { allow: ["warn", "error"] }],
+      "no-console": ["error", { allow: ["info", "warn", "error"] }],
       eqeqeq: "error",
       // Cyclomatic complexity per function. Do not raise this to pass:
       // split the function, or list it as a named exception below.

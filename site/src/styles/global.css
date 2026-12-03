@@ -74,6 +74,8 @@ html {
 }
 
 body {
+  /* A long word breaks instead of widening the page (large text, narrow screens). */
+  overflow-wrap: break-word;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -216,7 +218,7 @@ bdi,
 }
 
 .btn--sm {
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding-inline: 16px;
 }
 
@@ -250,9 +252,11 @@ bdi,
 }
 
 .lang {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   font-size: var(--fs-15);
   font-weight: 500;
-  padding-block: 10px;
   text-decoration: none;
 }
 
@@ -262,17 +266,21 @@ bdi,
 }
 
 /* ---------- Header ---------- */
+/* It wraps instead of widening the page: at 320 px with text at 200%
+   the brand takes the first line and the button and menu the second. */
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 32px;
+  gap: 8px 32px;
   min-block-size: 76px;
 }
 
 .brand {
   display: inline-flex;
+  align-items: center;
   flex: none;
-  padding-block: 8px;
+  min-block-size: 44px;
 }
 
 .brand img {
@@ -309,9 +317,12 @@ bdi,
 
 .site-header__end {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 20px;
+  gap: 8px 20px;
   margin-inline-start: auto;
+  max-inline-size: 100%;
 }
 
 .menu {
@@ -476,8 +487,9 @@ html[lang="ar"] .lede {
   position: relative;
   isolation: isolate;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
   padding: 7px 14px;
   font-size: var(--fs-15);
   line-height: 1.45;
@@ -588,9 +600,9 @@ html[lang="ar"] .lede {
 .chips label {
   display: inline-flex;
   align-items: center;
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding-inline: 16px;
-  border-radius: 20px;
+  border-radius: 22px;
   box-shadow: inset 0 0 0 1px var(--rule-strong);
   font-size: var(--fs-15);
   font-weight: 500;
@@ -623,9 +635,11 @@ html[lang="ar"] .lede {
   color: var(--text-3);
 }
 
+/* Two columns on a phone; one when the text is so large (200%) that two
+   would not hold a word. The minimum is in rem so it grows with the text. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
   grid-auto-flow: row dense;
   gap: 10px;
 }
@@ -681,6 +695,12 @@ html[lang="ar"] .lede {
   line-height: 1.4;
   color: var(--text-2);
   text-wrap: balance;
+}
+
+.tile__name,
+.tile__tag {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 .tile .micon {
@@ -903,9 +923,10 @@ html[lang="ar"] .lede {
 
 .rows > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
+  gap: 0 16px;
   padding-block: 12px;
 }
 
@@ -918,7 +939,8 @@ html[lang="ar"] .lede {
 }
 
 .rows dd {
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
   font-weight: 600;
   text-align: end;
 }
@@ -1056,8 +1078,15 @@ html[lang="ar"] .lede {
 
 .slip__meta div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
+}
+
+.slip__meta dt,
+.slip__meta dd {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .slip__meta dt {
@@ -1122,8 +1151,16 @@ html[lang="ar"] .lede {
   outline-offset: 1px;
 }
 
+/* At very large text a row breaks into two lines instead of widening. */
+.slip__row label,
+.slip__row > div {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
 .slip__amount {
   flex: none;
+  max-inline-size: 100%;
   font-weight: 500;
 }
 
@@ -1847,12 +1884,6 @@ html[lang="ar"] .lede {
   font-weight: 600;
 }
 
-.form__noscript {
-  font-size: var(--fs-15);
-  font-weight: 600;
-  color: var(--mark);
-}
-
 /* Subject choice and the consent box */
 .choice {
   display: flex;
@@ -1929,12 +1960,22 @@ html[lang="ar"] .lede {
   outline-offset: 2px;
 }
 
+/* The honeypot: out of the flow and clipped to nothing, so it can never
+   widen the page, at any text size or in either direction. */
+.form {
+  position: relative;
+}
+
 .hp {
   position: absolute;
-  inset-inline-start: -200vw;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   inline-size: 1px;
   block-size: 1px;
+  margin: -1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .form__end {
@@ -2006,8 +2047,9 @@ html[lang="ar"] .lede {
 }
 
 .site-footer a {
-  display: inline-block;
-  padding-block: 6px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: var(--on-ink);
   text-decoration: none;
 }
@@ -2055,6 +2097,11 @@ html[lang="ar"] .lede {
     gap: 32px;
     align-items: start;
   }
+}
+
+.faq__group,
+.faq__group > * {
+  min-inline-size: 0;
 }
 
 .faq__group > h3 {
@@ -2394,4 +2441,19 @@ html[lang="ar"] .fit .moment .moment__lead {
     inline-size: 96px;
     block-size: 13px;
   }
+}
+
+/* Arithmetic and file lines are left to right and have no spaces to
+   break at: they may break anywhere before they widen the page. */
+.expr,
+.panel__out--mono,
+.panel__out dd,
+.panel__out dt {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.panel > *,
+.panel__text > * {
+  min-inline-size: 0;
 }

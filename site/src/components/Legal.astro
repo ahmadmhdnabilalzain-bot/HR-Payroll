@@ -13,7 +13,7 @@ const t = dict(locale);
 const doc = t[page];
 ---
 
-<Base t={t} page={page} title={`${doc.title} · MubinFlow`} description={doc.description}>
+<Base t={t} page={page} title={doc.metaTitle} description={doc.description}>
   <Header t={t} page={page} />
   <main id="main" class="wrap legal">
     <h1>{doc.title}</h1>

@@ -41,6 +41,9 @@ function textFor(
 const form = document.querySelector<HTMLFormElement>("form[data-contact]");
 
 if (form !== null) {
+  // With scripts on, this file shows the errors; with scripts off the
+  // browser's own checks run and the form posts to a result page.
+  form.noValidate = true;
   const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
   const status = form.querySelector<HTMLElement>("[data-status]");
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]");

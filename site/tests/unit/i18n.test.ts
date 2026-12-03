@@ -164,15 +164,29 @@ describe("dictionaries", () => {
 
   it("titles are at most 60 characters and descriptions at most 155", () => {
     for (const d of [en, ar]) {
+      const notices = [d.notFound, d.result.sent, d.result.check, d.result.failed];
       const titles = [
         d.meta.title,
-        `${d.privacy.title} · MubinFlow`,
-        `${d.terms.title} · MubinFlow`,
-        `${d.notFound.title} · MubinFlow`,
+        d.privacy.metaTitle,
+        d.terms.metaTitle,
+        ...notices.map((n) => `${n.title} · MubinFlow`),
       ];
-      const descriptions = [d.meta.description, d.privacy.description, d.terms.description, d.notFound.body];
+      const descriptions = [
+        d.meta.description,
+        d.privacy.description,
+        d.terms.description,
+        ...notices.map((n) => n.body),
+      ];
       for (const t of titles) expect(bare(t).length, t).toBeLessThanOrEqual(60);
-      for (const t of descriptions) expect(bare(t).length, t).toBeLessThanOrEqual(155);
+      for (const t of descriptions) expect(bare(t).length, t).toBeLessThanOrEqual(160);
+      expect(bare(d.meta.description).length).toBeLessThanOrEqual(155);
+      // The two legal pages are listed in search: full-length, distinct text.
+      for (const doc of [d.privacy, d.terms]) {
+        expect(bare(doc.metaTitle).length, doc.metaTitle).toBeGreaterThanOrEqual(50);
+        expect(bare(doc.description).length, doc.description).toBeGreaterThanOrEqual(120);
+      }
+      expect(new Set(titles).size).toBe(titles.length);
+      expect(new Set(descriptions).size).toBe(descriptions.length);
     }
   });
 

@@ -9,8 +9,8 @@ import { SCREEN_SIZE, screen, type ScreenId } from "../lib/screens";
 interface Props {
   t: Dict;
   id: ScreenId;
-  /** The first screen of the page. Still lazy, so a phone, where it is
-   * not shown, never downloads it; high priority where it is shown. */
+  /** The first screen of the page: in view on load, so fetched at once
+   * and at high priority. */
   lead?: boolean;
   sizes: string;
 }
@@ -26,7 +26,7 @@ const s = screen(id, t.lang === "ar" ? "ar" : "en");
       width={SCREEN_SIZE.width}
       height={SCREEN_SIZE.height}
       alt={t.screens.alt.replace("{n}", s.title)}
-      loading="lazy"
+      loading={lead ? "eager" : "lazy"}
       decoding="async"
       fetchpriority={lead ? "high" : undefined}
     />

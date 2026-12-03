@@ -93,7 +93,6 @@ export const en = {
       "mobile>leave": "Will take leave requests and show the day",
       "mobile>payroll": "Will show your payslips",
       "mobile>requests": "Will carry decisions, tasks and messages",
-      "assistant>expenses": "Reads a receipt into a claim",
       "assistant>reports": "Ask a question of the reports",
     },
     items: {
@@ -308,12 +307,12 @@ export const en = {
           "the app does not cover will open on the web.",
       },
       assistant: {
-        name: "AI assistant",
-        tag: "AI answers from your own records",
+        name: "Assistant",
+        tag: "Answers from your own records",
         text:
-          "An AI assistant that answers questions from the company's own " +
-          "records and rules, and reads receipts.",
-        detail: "Personal data is masked before a question leaves, and each use is audited.",
+          "Answers set questions from the company's own records by " +
+          "documented rules. It calls no AI model.",
+        detail: "Amounts and identifiers are masked while hidden, and each use is recorded.",
       },
     },
   },
@@ -504,6 +503,21 @@ export const en = {
       ],
     ],
   },
+  result: {
+    sent: {
+      title: "Request sent",
+      body: "We have your request and will reply by e-mail.",
+    },
+    check: {
+      title: "Please check the form",
+      body: "A field was missing or the box was not ticked. Go back, complete the form and send it again.",
+    },
+    failed: {
+      title: "Your request was not sent",
+      body: "Something went wrong, or too many requests came from your connection. Please wait a few minutes and try again.",
+    },
+    back: "Back to the form",
+  },
   notFound: {
     title: "Page not found",
     body: "The address may be mistyped, or the page may have moved.",
@@ -640,8 +654,8 @@ export const en = {
     subjects: { demo: "Book a demo", privacy: "Privacy request" },
     consentBox:
       "I agree to QuotesDone Technologies using these details to answer my " +
-      "request, including processing by its hosting and e-mail provider " +
-      "outside the UAE.",
+      "request, including processing by its hosting and e-mail provider, " +
+      "which takes place outside the UAE.",
     consentLink: "Privacy notice",
     errors: {
       name: "Enter your name",
@@ -652,7 +666,6 @@ export const en = {
       subject: "Choose a subject",
       consent: "Tick the box to continue",
     },
-    noscript: "This form needs JavaScript to send. Please turn it on and try again.",
     sending: "Sending",
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
@@ -677,9 +690,11 @@ export const en = {
   },
   privacy: {
     title: "Privacy notice",
+    metaTitle: "Privacy notice: how the MubinFlow website uses your data",
     description:
-      "What the MubinFlow website collects when you book a demo, why, and " +
-      "your rights under UAE law.",
+      "What the MubinFlow website collects when you send the form, why, " +
+      "who handles it, how long it is kept, and your rights under UAE data " +
+      "protection law.",
     updated: "Last updated 3 December 2026",
     sections: [
       [
@@ -706,7 +721,7 @@ export const en = {
       [
         "Who handles it",
         [
-          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing can take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
+          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing takes place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
         ],
       ],
       [
@@ -740,13 +755,17 @@ export const en = {
   },
   terms: {
     title: "Terms of use",
-    description: "The terms for using the MubinFlow website.",
+    metaTitle: "Terms of use for the MubinFlow website and its demo form",
+    description:
+      "The terms for using the MubinFlow website: what the site is and is " +
+      "not, ownership, acceptable use, liability, accessibility and the " +
+      "governing law.",
     updated: "Last updated 3 December 2026",
     sections: [
       [
         "This website",
         [
-          "This website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). It is written for businesses. By using it you accept these terms.",
+          "This website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). The site and its form are for businesses and for people aged 18 or over acting for one. By using it you accept these terms.",
         ],
       ],
       [
@@ -795,7 +814,11 @@ export const en = {
       [
         "Accessibility",
         [
-          "We build this site to meet WCAG 2.2 level AA and test it in both languages. If something does not work for you, tell us through the form and we will fix it.",
+          "We aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms.",
+          "How it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.",
+          "Known limits: the site has not yet been audited with a screen reader.",
+          "Last reviewed on 3 December 2026.",
+          "To report a barrier, use the form on this site and say what did not work; we will fix it.",
         ],
       ],
       [

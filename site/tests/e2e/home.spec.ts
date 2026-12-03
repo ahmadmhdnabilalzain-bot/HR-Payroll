@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import budget from "../../budget.json" with { type: "json" };
 import address from "../../origin.json" with { type: "json" };
 
 const ORIGIN = address.origin;
@@ -500,12 +501,12 @@ test("real screens: the first one loads on a laptop, none on a phone's first vie
   // A module that is not built throughout shows no screen.
   await expect(page.locator("#module-inventory .shot")).toHaveCount(0);
 
+  // The first screen's image is in view on a laptop: fetched at once.
+  await expect(lead).toHaveAttribute("loading", "eager");
+  await expect(lead).toHaveAttribute("fetchpriority", "high");
   await page.setViewportSize({ width: 375, height: 812 });
-  const requests: string[] = [];
-  page.on("request", (r) => requests.push(r.url()));
   await open(page, "/");
   await expect(page.locator(".hero .shot")).toBeHidden();
-  expect(requests.filter((u) => u.includes("/product/home-"))).toHaveLength(0);
 });
 
 test("unknown addresses get the not-found page with HTTP 404, in the right language", async ({
@@ -781,5 +782,136 @@ test("module grid on a phone: nothing open at load, a tile opens and closes its 
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
     expect(await layout()).toEqual(first);
+  }
+});
+
+const allRoutes = [
+  ...everyPage,
+  "/no-such-page/",
+  "/ar/no-such-page/",
+  "/sent/",
+  "/ar/sent/",
+  "/check-form/",
+  "/ar/check-form/",
+  "/not-sent/",
+  "/ar/not-sent/",
+];
+
+test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const overflow = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+  for (const path of allRoutes) {
+    await page.goto(path);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(await overflow(), path).toBeLessThanOrEqual(0);
+    if (path !== "/" && path !== "/ar/") continue;
+    // The home pages also with every module panel and every answer open.
+    const modules = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLInputElement>('input[name="module"]')].map((i) => i.id),
+    );
+    for (const id of modules) {
+      await page.evaluate((x) => {
+        (document.getElementById(x) as HTMLInputElement).checked = true;
+      }, id);
+      expect(await overflow(), `${path} ${id}`).toBeLessThanOrEqual(0);
+    }
+    await page.evaluate(() => {
+      for (const d of document.querySelectorAll<HTMLDetailsElement>(".faq details")) {
+        d.removeAttribute("name");
+        d.open = true;
+      }
+    });
+    expect(await overflow(), `${path} questions open`).toBeLessThanOrEqual(0);
+  }
+});
+
+test("touch targets on a phone are at least 44 px high", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const path of ["/", "/ar/", "/privacy/", "/ar/terms/"]) {
+    await page.goto(path);
+    const short = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          ".site-header .btn, .site-header .brand, details.menu summary, .lang, .chips label, .site-footer a, form button, .panel__close",
+        ),
+      ]
+        .filter((el) => el.offsetParent !== null)
+        .map((el) => ({
+          what: el.className || el.tagName,
+          text: (el.textContent ?? "").trim().slice(0, 20),
+          height: Math.round(el.getBoundingClientRect().height),
+        }))
+        .filter((x) => x.height < 44),
+    );
+    expect(short, path).toEqual([]);
+  }
+});
+
+test("a form post without scripts lands on a result page, in the form's language", async ({
+  page,
+  browser,
+}) => {
+  for (const [path, lang] of [
+    ["/sent/", "en"],
+    ["/check-form/", "en"],
+    ["/not-sent/", "en"],
+    ["/ar/sent/", "ar"],
+    ["/ar/check-form/", "ar"],
+    ["/ar/not-sent/", "ar"],
+  ] as const) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const home = lang === "ar" ? "/ar/" : "/";
+    await expect(page.locator("main .btn--solid")).toHaveAttribute(
+      "href",
+      path.endsWith("/sent/") ? home : `${home}#contact`,
+    );
+    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    expect(results.violations, path).toEqual([]);
+  }
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  expect(sitemap).not.toMatch(/sent|check-form/);
+
+  // With scripts off the browser's own checks run (the form is not marked
+  // novalidate in the markup), and the form posts as a form.
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await context.newPage();
+  await plain.goto("/");
+  const form = plain.locator("form[data-contact]");
+  await expect(form).not.toHaveAttribute("novalidate", "");
+  await expect(form).toHaveAttribute("method", "post");
+  await expect(form).toHaveAttribute("action", "/api/contact");
+  expect(await form.locator("#c-name").evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
+  expect(await form.locator("#c-consent").evaluate((el: HTMLInputElement) => el.required)).toBe(true);
+  await expect(plain.locator("noscript")).toHaveCount(0);
+  await context.close();
+});
+
+test("page weight: the first load on a phone stays inside the budget", async ({ browser }) => {
+  for (const path of ["/", "/ar/"]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+    const page = await context.newPage();
+    let bytes = 0;
+    page.on("response", async (response) => {
+      const body = await response.body().catch(() => null);
+      if (body !== null) bytes += body.byteLength;
+    });
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300);
+    // The local server does not compress, so this counts more than a
+    // visitor downloads: the budget is met with room to spare.
+    expect(Math.round(bytes / 1024), `${path}: ${Math.round(bytes / 1024)} kB`).toBeLessThanOrEqual(
+      budget.phoneFirstLoadKB,
+    );
+    await context.close();
   }
 });

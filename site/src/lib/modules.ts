@@ -30,7 +30,7 @@ export const MODULES = [
   { id: "integrations", worksWith: ["people", "books"], group: "platform", state: "Built; outside providers not yet connected", evidence: ["apps/web/src/calsync", "apps/web/src/connectors", "apps/web/src/dataimport", "packages/api/src/sso", "packages/api/src/webhooks", "packages/api/src/apikeys"] },
   { id: "operations", worksWith: ["people"], group: "platform", state: "Runs in the demo only", evidence: ["apps/web/src/fleet", "apps/web/src/it", "apps/web/src/pro", "packages/api/src/pro"] },
   { id: "mobile", worksWith: ["leave", "payroll", "requests"], group: "platform", state: "Partly built; store release later", evidence: ["apps/mobile"] },
-  { id: "assistant", worksWith: ["expenses", "reports"], group: "platform", state: "Partly built; runs on a demo model", evidence: ["apps/web/src/assist", "packages/ai", "packages/mcp"] },
+  { id: "assistant", worksWith: ["reports"], group: "platform", state: "Partly built; runs on a demo model", evidence: ["apps/web/src/assist", "packages/ai", "packages/mcp"] },
 ] as const satisfies readonly { id: string; worksWith: readonly string[]; group: GroupId; state: string; evidence: readonly string[] }[];
 
 export type ModuleId = (typeof MODULES)[number]["id"];

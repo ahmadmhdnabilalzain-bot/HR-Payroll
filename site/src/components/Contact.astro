@@ -23,7 +23,7 @@ const messages = JSON.stringify({
     <p>{t.contact.body}</p>
   </div>
 
-  <form class="form" action="/api/contact" method="post" novalidate data-contact data-messages={messages}>
+  <form class="form" action="/api/contact" method="post" data-contact data-messages={messages}>
     <div class="field">
       <label for="c-name">{t.contact.name}</label>
       <input id="c-name" name="name" type="text" autocomplete="name" required maxlength={LIMITS.name} aria-describedby="c-name-error" />
@@ -62,7 +62,6 @@ const messages = JSON.stringify({
       <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>
       <p class="field__error" id="c-consent-error" hidden></p>
     </div>
-    <noscript><p class="form__noscript">{t.contact.noscript}</p></noscript>
     <div class="form__end">
       <button class="btn btn--solid" type="submit">{t.contact.send}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>

@@ -18,5 +18,10 @@
       "simple": { "limit": 5, "period": 60 },
     },
   ],
-  "observability": { "enabled": true },
+  // Logs written by the code are kept; the host's own invocation logs
+  // (which record request headers) stay OFF, as on the live Worker.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+  },
 }

@@ -1,36 +1,33 @@
-/** Largest JSON body accepted, in bytes. */
-const MAX_BODY_BYTES = 16 * 1024;
+import { readCapped } from "../../src/lib/body";
 
-/** The page's script always sends JSON. Form encodings are refused: they
- * are the kinds of body another website could post without asking. */
-const TYPES = ["application/json"];
+/** JSON from the page's script, or a plain form post when scripts are off. */
+const JSON_TYPE = "application/json";
+const FORM_TYPE = "application/x-www-form-urlencoded";
 
 export type BodyResult =
-  | { ok: true; raw: Record<string, unknown> }
-  | { ok: false; status: number; error: string };
+  | { ok: true; raw: Record<string, unknown>; form: boolean }
+  | { ok: false; status: number; error: string; form: boolean };
 
-/**
- * Reads a JSON body within the size cap. The declared length is
- * checked first, then the bytes actually received.
- */
-export async function readBody(request: Request): Promise<BodyResult> {
-  const contentType = request.headers.get("content-type") ?? "";
-  if (!TYPES.includes(mediaType(contentType))) {
-    return { ok: false, status: 415, error: "unsupported-media-type" };
-  }
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (declared > MAX_BODY_BYTES) return tooLarge();
-  const bytes = await request.arrayBuffer();
-  if (bytes.byteLength > MAX_BODY_BYTES) return tooLarge();
-  return parse(bytes);
+/** True when the request is the browser's own form post, not the script's. */
+export function isFormPost(request: Request): boolean {
+  return mediaType(request.headers.get("content-type") ?? "") === FORM_TYPE;
 }
 
-function parse(bytes: ArrayBuffer): BodyResult {
+/** Reads a JSON or form-encoded body within the size cap. */
+export async function readBody(request: Request): Promise<BodyResult> {
+  const type = mediaType(request.headers.get("content-type") ?? "");
+  const form = type === FORM_TYPE;
+  if (type !== JSON_TYPE && !form) {
+    return { ok: false, status: 415, error: "unsupported-media-type", form };
+  }
+  const body = await readCapped(request);
+  if (!body.ok) return { ok: false, status: 413, error: "too-large", form };
+  const text = new TextDecoder().decode(body.bytes);
+  if (form) return { ok: true, raw: Object.fromEntries(new URLSearchParams(text)), form };
   try {
-    const value: unknown = JSON.parse(new TextDecoder().decode(bytes));
-    return { ok: true, raw: asRecord(value) };
+    return { ok: true, raw: asRecord(JSON.parse(text) as unknown), form };
   } catch {
-    return { ok: false, status: 400, error: "bad-request" };
+    return { ok: false, status: 400, error: "bad-request", form };
   }
 }
 
@@ -38,10 +35,6 @@ function asRecord(value: unknown): Record<string, unknown> {
   return typeof value === "object" && value !== null
     ? (value as Record<string, unknown>)
     : {};
-}
-
-function tooLarge(): BodyResult {
-  return { ok: false, status: 413, error: "too-large" };
 }
 
 function mediaType(contentType: string): string {

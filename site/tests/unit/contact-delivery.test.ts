@@ -122,7 +122,7 @@ describe("POST /api/contact delivery", () => {
 
   it("rejects a body larger than the limit with 413 before sending", async () => {
     const sender = fakeSender();
-    const big = { ...good, message: "x".repeat(20 * 1024) };
+    const big = { ...good, message: "x".repeat(60 * 1024) };
     const res = await send(jsonPost(big), { CONTACT_SENDER: sender.binding });
     expect(res.status).toBe(413);
     expect(sender.calls).toHaveLength(0);
@@ -157,12 +157,8 @@ describe("POST /api/contact delivery", () => {
     expect(sender.calls).toHaveLength(0);
   });
 
-  it("refuses a form-encoded body: only the page's JSON is accepted", async () => {
-    for (const type of [
-      "application/x-www-form-urlencoded",
-      "multipart/form-data; boundary=x",
-      "text/plain",
-    ]) {
+  it("refuses bodies that are neither the script's JSON nor a plain form post", async () => {
+    for (const type of ["multipart/form-data; boundary=x", "text/plain"]) {
       const sender = fakeSender();
       const req = new Request("https://mubinflow.com/api/contact", {
         method: "POST",
@@ -173,6 +169,128 @@ describe("POST /api/contact delivery", () => {
       expect(res.status, type).toBe(415);
       expect(sender.calls).toHaveLength(0);
     }
+  });
+
+  const formPost = (fields: Record<string, string>, headers: Record<string, string> = {}) =>
+    new Request("https://mubinflow.ae/api/contact", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", ...headers },
+      body: new URLSearchParams(fields).toString(),
+    });
+  const formGood = { ...good, consent: "on" };
+
+  it("with scripts off: a form post is checked the same way and answered with a page", async () => {
+    const sender = fakeSender();
+    const env = { CONTACT_SENDER: sender.binding };
+    const sent = await send(formPost(formGood, { referer: "https://mubinflow.ae/" }), env);
+    expect(sent.status).toBe(303);
+    expect(sent.headers.get("location")).toBe("https://mubinflow.ae/sent/");
+    expect(await sent.text()).toBe("");
+    expect(sender.calls).toEqual([{ ...good, lang: "en" }]);
+    // Arabic page, Arabic result.
+    const arabic = await send(formPost(formGood, { referer: "https://mubinflow.ae/ar/" }), env);
+    expect(arabic.headers.get("location")).toBe("https://mubinflow.ae/ar/sent/");
+    // No consent, or a missing field: nothing is sent.
+    for (const fields of [{ ...formGood, consent: "" }, { ...formGood, name: "" }]) {
+      const before = sender.calls.length;
+      const res = await send(formPost(fields), env);
+      expect(res.status).toBe(303);
+      expect(res.headers.get("location")).toBe("https://mubinflow.ae/check-form/");
+      expect(sender.calls).toHaveLength(before);
+    }
+    // The sender refuses or the limit is hit: the "not sent" page.
+    for (const [reply, status] of [[{ ok: false, error: "rate-limited" }, 429], [{ ok: false, error: "send-failed" }, 502]] as const) {
+      const res = await send(formPost(formGood), { CONTACT_SENDER: fakeSender(reply, status).binding });
+      expect(res.headers.get("location")).toBe("https://mubinflow.ae/not-sent/");
+    }
+    // Another website's form is refused before anything else.
+    const cross = await send(formPost(formGood, { origin: "https://evil.example" }), env);
+    expect(cross.status).toBe(403);
+    // The honeypot still swallows a bot's form post.
+    const bot = await send(formPost({ ...formGood, website: "http://spam" }), { CONTACT_SENDER: fakeSender().binding });
+    expect(bot.headers.get("location")).toBe("https://mubinflow.ae/sent/");
+  });
+
+  it("never answers 413 to the longest valid message, in JSON or as a form", async () => {
+    // Worst cases: control characters (six bytes each in JSON) and
+    // three-byte characters (nine bytes each when percent-encoded).
+    for (const char of ["\u0001", "\u20ac", "ب", "x"]) {
+      const longest = {
+        ...good,
+        name: char.repeat(120),
+        message: `a${char.repeat(3998)}a`,
+      };
+      const sender = fakeSender();
+      const env = { CONTACT_SENDER: sender.binding };
+      expect((await send(jsonPost(longest), env)).status, `json ${char}`).toBe(200);
+      const form = await send(formPost({ ...longest, consent: "on" }), env);
+      expect(form.headers.get("location"), `form ${char}`).toBe("https://mubinflow.ae/sent/");
+    }
+  });
+
+  it("stops reading at the cap when no length is declared", async () => {
+    let pulled = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        controller.enqueue(new Uint8Array(8 * 1024).fill(120));
+      },
+    });
+    const req = new Request("https://mubinflow.ae/api/contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: stream,
+      // @ts-expect-error duplex is required by Node for a streamed body
+      duplex: "half",
+    });
+    expect(req.headers.get("content-length")).toBeNull();
+    const sender = fakeSender();
+    const res = await send(req, { CONTACT_SENDER: sender.binding });
+    expect(res.status).toBe(413);
+    expect(sender.calls).toHaveLength(0);
+    // About 40 kB is the cap: it must not have read megabytes first.
+    expect(pulled).toBeLessThan(12);
+  });
+
+  it("gives up on a sender that does not answer, logs it, and does not retry", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const fetch = vi.fn(
+      (request: Request) =>
+        new Promise<Response>((_, reject) => {
+          request.signal.addEventListener("abort", () => reject(request.signal.reason));
+        }),
+    );
+    const { forwardToSender } = await import("../../functions/_shared/forward");
+    const outcome = await forwardToSender({ fetch }, { ...good, lang: "en" }, null, "ray-1", 20);
+    expect(outcome).toEqual({ ok: false, error: "send-failed" });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const line = JSON.parse(String(error.mock.calls[0]?.[0])) as Record<string, unknown>;
+    expect(line).toMatchObject({ level: "error", event: "contact.sender-timeout", requestId: "ray-1" });
+    error.mockRestore();
+  });
+
+  it("carries one request id to the sender and logs an unreadable answer with it", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const seen: (string | null)[] = [];
+    const binding: ServiceBinding = {
+      fetch: vi.fn(async (request: Request) => {
+        seen.push(request.headers.get("x-request-id"));
+        return new Response("<html>bad gateway</html>", { status: 502 });
+      }),
+    };
+    const res = await send(jsonPost(good, { "cf-ray": "8abc123-DXB" }), { CONTACT_SENDER: binding });
+    expect(res.status).toBe(502);
+    expect(seen).toEqual(["8abc123-DXB"]);
+    const line = JSON.parse(String(error.mock.calls[0]?.[0])) as Record<string, unknown>;
+    expect(line).toEqual({
+      level: "error",
+      event: "contact.sender-answer-unreadable",
+      requestId: "8abc123-DXB",
+      status: 502,
+    });
+    // Nothing the visitor typed is in any log line.
+    expect(JSON.stringify(error.mock.calls)).not.toMatch(/Sara|sara@|Hello/);
+    error.mockRestore();
   });
 
   it("refuses a post from another website, and takes one from its own", async () => {
