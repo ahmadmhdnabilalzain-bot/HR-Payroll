@@ -7099,3 +7099,28 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   unit test enforces the word limit. Group chips were kept and group
   headings not added (one of the two). The grid is six tiles per row on
   desktop; the page is about 5,200 px at 1440.
+
+### 29f. Website: open panel, product moments, fallbacks (3 Dec 2026)
+- Open module panel: group label, name, one lead sentence, one detail
+  and a "Works with" list of two or three sibling modules, each opening
+  that module in place. The links and their one-line reasons were
+  written from the repository (module descriptions, the handover, the
+  ledger and stock ports, the billing hand-over file); 51 links.
+- Real output in a panel where the repository has one: Payroll (the
+  payslip cut), WPS salary file (the three file lines), Leaving (the
+  settlement figures), Leave and attendance (three working-time rules
+  with their law article). Every other panel is only as wide as its
+  text; nothing was invented to fill it.
+- Jargon removed: the engine's "(official, convention)" suffix is no
+  longer shown on the settlement or on the payslip's sentence. The
+  figures and wording before it are unchanged. Rules in the worked
+  example still show their status beside the law article.
+- Product moments carry a one-word label, a heading and one lead
+  sentence beside the live piece.
+- CSS `:has()` is needed for the group chips, the typo switch, and the
+  choice of payslip line and file field: Safari 15.4, Chrome and Edge
+  105, Firefox 121. Without it the grid still opens and closes modules,
+  the default line and field show, and the chips and switch are hidden.
+- New Arabic strings are listed for native review in
+  `site/docs/review/arabic-for-review.md`.
+- About 5,500 px at 1440.

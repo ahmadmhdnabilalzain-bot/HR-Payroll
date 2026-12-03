@@ -1,0 +1,120 @@
+# Arabic strings added on 3 December 2026 (for native review)
+
+None of these has had a native review. English beside each for reference.
+
+## Tile descriptors (at most seven words)
+
+| Module | English | Arabic |
+|---|---|---|
+| people | One record for every employee | سجل واحد لكل موظف |
+| documents | Employee papers, expiry dates and letters | أوراق الموظفين وتواريخ انتهائها والخطابات |
+| leave | Leave, clock-in, shifts and time off | الإجازات والحضور والمناوبات |
+| hiring | From requisition to signed offer | من طلب التوظيف إلى العرض الموقّع |
+| exits | Resignation, clearance and final settlement | الاستقالة وإخلاء الطرف والتسوية النهائية |
+| performance | Objectives, reviews, surveys and courses | الأهداف والتقييمات والاستبيانات والدورات |
+| payroll | Pay runs that show their working | مسيّرات رواتب تُظهر طريقة حسابها |
+| salaryfile | The salary file your bank takes | ملف الرواتب الذي يستلمه البنك |
+| expenses | Claims, receipts, limits and air tickets | المطالبات والإيصالات والحدود وتذاكر السفر |
+| books | Accounts, journals, statements and month-end | الحسابات والقيود والقوائم وإقفال الشهر |
+| payables | Supplier bills and bank reconciliation | فواتير الموردين والتسوية البنكية |
+| tax | VAT 201 and corporate tax worksheets | إقرار 201 وورقة ضريبة الشركات |
+| sales | Leads, quotations, invoices and receivables | العملاء المحتملون والعروض والفواتير والتحصيل |
+| inventory | Stock, locations, counts and valuation | المخزون والمواقع والجرد والتقييم |
+| procurement | Requisitions, orders and three-way match | طلبات الشراء والأوامر والمطابقة الثلاثية |
+| projects | Bill projects, crews and temp staff | فوترة المشاريع والفرق والعمالة المؤقتة |
+| requests | Who signs what, tasks and messages | من يوقّع ماذا، والمهام والرسائل |
+| reports | Library, builder and scheduled reports | مكتبة ومنشئ وتقارير مجدولة |
+| access | Roles, second-step codes and audit trail | الأدوار ورمز التحقق وسجل التدقيق |
+| integrations | Calendar sync, sign-on, API and import | مزامنة التقويم والدخول الموحّد والاستيراد |
+| operations | Company cars, IT equipment, PRO cases | سيارات الشركة والأجهزة والمعاملات الحكومية |
+| mobile | Leave, payslips and sign-offs on phone | الإجازات والرواتب والتوقيعات على الهاتف |
+| assistant | Answers from your own records | إجابات من سجلات شركتك |
+
+## "Works with" lines in the module panels
+
+Heading: Works with / يعمل مع
+
+| From > to | English | Arabic |
+|---|---|---|
+| people>documents | Each record holds that person's documents | كل سجل يحمل مستندات صاحبه |
+| people>hiring | An accepted offer becomes a record | العرض المقبول يصبح سجلًا |
+| people>payroll | Pay terms feed the pay run | شروط الأجر تغذّي مسيّر الرواتب |
+| documents>people | Documents sit on the employee record | المستندات محفوظة في سجل الموظف |
+| documents>exits | Exit letters come from the same templates | خطابات نهاية الخدمة من القوالب نفسها |
+| documents>requests | Letters follow the signing chains | الخطابات تتبع سلاسل التوقيع |
+| leave>payroll | Attendance and unpaid days reach the pay run | الحضور وأيام الغياب بدون أجر تصل إلى مسيّر الرواتب |
+| leave>mobile | Clock in and ask for leave on the phone | سجّل حضورك واطلب إجازتك من الهاتف |
+| leave>integrations | Leave appears in calendar feeds | الإجازات تظهر في التقويم |
+| hiring>people | An accepted offer becomes an employee record | العرض المقبول يصبح سجل موظف |
+| hiring>requests | Onboarding arrives as tasks | مهام الالتحاق تصل كمهام |
+| exits>payroll | The settlement shows on the last payslip | التسوية تظهر في آخر كشف راتب |
+| exits>documents | The exit letter is issued from a template | خطاب نهاية الخدمة يصدر من قالب |
+| exits>access | Closing an exit revokes the person's logins | إقفال نهاية الخدمة يلغي دخول الموظف |
+| payroll>leave | Attendance and unpaid days come in | الحضور وأيام الغياب بدون أجر تدخل هنا |
+| payroll>salaryfile | Payslips become salary file lines | كشوف الرواتب تصبح سطورًا في ملف الرواتب |
+| payroll>books | Each pay run posts its journal | كل مسيّر رواتب يرحّل قيده |
+| salaryfile>payroll | Built from the pay run's payslips | يُبنى من كشوف مسيّر الرواتب |
+| salaryfile>people | A person with no IBAN is held back | من ليس له IBAN يُحتجز راتبه عن الملف |
+| expenses>payroll | Approved claims are repaid with the pay run | المطالبات الموقّع عليها تُسدَّد مع مسيّر الرواتب |
+| expenses>requests | Claims follow approval chains by amount | المطالبات تتبع سلاسل التوقيع حسب المبلغ |
+| expenses>books | Claims post to the ledger | المطالبات تُرحَّل إلى دفتر الأستاذ |
+| books>payroll | Pay runs post their journals here | مسيّرات الرواتب ترحّل قيودها هنا |
+| books>payables | Supplier bills land in the ledger | فواتير الموردين تصل إلى دفتر الأستاذ |
+| books>tax | Tax worksheets are prepared from the books | أوراق الضريبة تُعدّ من الدفاتر |
+| payables>procurement | Matched bills arrive from purchasing | الفواتير المطابَقة تصل من المشتريات |
+| payables>books | Bills and payments post to the ledger | الفواتير والمدفوعات تُرحَّل إلى دفتر الأستاذ |
+| tax>books | Worksheets are prepared from the books | أوراق العمل تُعدّ من الدفاتر |
+| tax>sales | Sales invoices are checked for e-invoicing | فواتير المبيعات تُفحص للفوترة الإلكترونية |
+| sales>books | Invoices and receipts reach the ledger | الفواتير وسندات القبض تصل إلى دفتر الأستاذ |
+| sales>tax | Invoices are checked for e-invoicing readiness | الفواتير تُفحص لجاهزية الفوترة الإلكترونية |
+| inventory>procurement | Goods received against an order arrive as stock | البضائع المستلمة مقابل أمر تدخل المخزون |
+| procurement>inventory | Receipts move stock | الاستلام يحرّك المخزون |
+| procurement>payables | A matched bill passes to payables | الفاتورة المطابَقة تنتقل إلى الذمم الدائنة |
+| projects>books | Billing drafts are handed over to finance | مسودات الفوترة تُسلَّم إلى المالية |
+| requests>documents | Letters wait for their signers | الخطابات تنتظر موقّعيها |
+| requests>expenses | Expense claims wait for a decision | مطالبات المصروفات تنتظر القرار |
+| requests>mobile | Decide, read and reply on the phone | قرّر واقرأ وردّ من الهاتف |
+| reports>payroll | Pay cost by department and month | تكلفة الرواتب حسب القسم والشهر |
+| reports>people | Workforce what-ifs from the employee records | تجارب القوى العاملة من سجلات الموظفين |
+| access>people | Salary and bank fields are sealed | حقول الرواتب والحسابات البنكية مشفّرة |
+| access>exits | A leaver's logins are revoked | يُلغى دخول من انتهت خدمته |
+| integrations>people | Bring employees in from a file | استورد الموظفين من ملف |
+| integrations>books | Bring opening balances in from a file | استورد الأرصدة الافتتاحية من ملف |
+| integrations>leave | Leave goes out to calendars | الإجازات تخرج إلى التقويم |
+| operations>people | Each company car has a named driver | لكل سيارة شركة سائق مسمّى |
+| mobile>leave | Ask for leave and see the day | اطلب إجازة وشاهد يومك |
+| mobile>payroll | Read your payslips | اقرأ كشوف راتبك |
+| mobile>requests | Decide, task and message | قرّر وتابع المهام وراسل |
+| assistant>expenses | Reads a receipt into a claim | يقرأ الإيصال ويحوّله إلى مطالبة |
+| assistant>reports | Ask a question of the reports | اسأل التقارير سؤالًا |
+
+## Section labels and changed sentences
+
+| Key | English | Arabic |
+|---|---|---|
+| proof.label | Payroll | الرواتب |
+| file.label | Salary file | ملف الرواتب |
+| settle.label | End of service | نهاية الخدمة |
+| settle.title | End of service, line by line | نهاية الخدمة، سطرًا بسطر |
+| settle.body | Gratuity and unused leave pay, worked out by the engine, one line each. | مكافأة نهاية الخدمة وبدل الإجازة غير المستخدمة، يحسبهما المحرك، كل منهما في سطر. |
+| hero.title | Your whole company on one system, built for UAE rules | شركتك كلها على نظام واحد، مبني على قواعد الإمارات |
+| hero.lede | HR, payroll, finance, sales and supply for businesses in the UAE. | الموارد البشرية والرواتب والمالية والمبيعات والتوريد للشركات في الإمارات. |
+| hero.cta | Request early access | اطلب وصولًا مبكرًا |
+| modules.all | All | الكل |
+| proof.title | Every figure shows its working | كل رقم يُظهر طريقة حسابه |
+| proof.body | Choose a line of this payslip to see its arithmetic and the rule it rests on. | اختر بندًا من هذا الكشف لترى عمليته الحسابية والقاعدة التي يستند إليها. |
+| file.body1 | MubinFlow writes the WPS salary information file from the pay run and checks any file before upload. The layout follows two UAE bank guides and has not been confirmed by MOHRE or a bank test. | يكتب MubinFlow ملف معلومات الرواتب لنظام حماية الأجور من مسيّر الرواتب، ويفحص أي ملف قبل رفعه. يتبع التنسيق دليلين صادرين عن بنكين في الإمارات، ولم تؤكده وزارة الموارد البشرية والتوطين ولم يُختبر لدى بنك. |
+| contact.body | MubinFlow is in development. Tell us about your company and what you want it to run. | MubinFlow قيد التطوير. أخبرنا عن شركتك وما تريد أن يديره لها. |
+| contact.send | Send request | إرسال الطلب |
+| contact.assurances | We reply by e-mail; No cookies, no trackers | نرد بالبريد الإلكتروني؛ لا ملفات تعريف ارتباط ولا أدوات تتبّع |
+
+## "Built for the UAE" cards
+
+| English | Arabic |
+|---|---|
+| Pay rules with the article cited / Overtime at basic pay plus 25%, plus 50% at night, deductions held to half the wage. Each figure names its rule. / Federal Decree-Law 33 of 2021, Articles 19 and 25 | قواعد الأجور مع ذكر المادة / العمل الإضافي بالأجر الأساسي زائد 25%، وزائد 50% ليلًا، والخصومات لا تتجاوز نصف الأجر. كل رقم يذكر قاعدته. / المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادتان 19 و25 |
+| WPS salary file / Written from the pay run and checked before upload: record counts, totals, dates and every IBAN. / Layout from two UAE bank guides | ملف الرواتب لنظام حماية الأجور / يُكتب من مسيّر الرواتب ويُفحص قبل رفعه: عدد السجلات، الإجماليات، التواريخ وكل رقم IBAN. / التنسيق من دليلي بنكين في الإمارات |
+| End-of-service gratuity / Service by calendar anniversary, gratuity days by tier, pay for unused leave. / Federal Decree-Law 33 of 2021 | مكافأة نهاية الخدمة / الخدمة بتاريخ الذكرى السنوية، أيام المكافأة حسب الشريحة، وبدل الإجازة غير المستخدمة. / المرسوم بقانون اتحادي رقم 33 لسنة 2021 |
+| Arabic and English / Every screen in both languages, right to left where it should be. The engine explains each line in Arabic. / English and Arabic string catalogues | العربية والإنجليزية / كل شاشة باللغتين، من اليمين إلى اليسار حيث يجب. والمحرك يشرح كل سطر بالعربية. / فهارس النصوص بالعربية والإنجليزية |
+| VAT and corporate tax / The VAT 201 boxes and a corporate tax worksheet, prepared from the books. / Rule packs for UAE VAT and corporate tax | ضريبة القيمة المضافة وضريبة الشركات / خانات إقرار ضريبة القيمة المضافة 201 وورقة عمل لضريبة الشركات، تُعدّ من الدفاتر. / حزم قواعد ضريبة القيمة المضافة وضريبة الشركات في الإمارات |
+| E-invoicing readiness / Checks your invoices for e-invoicing readiness and imports them. / The Tax module | الجاهزية للفوترة الإلكترونية / يفحص جاهزية فواتيرك للفوترة الإلكترونية ويستوردها. / وحدة الضريبة |

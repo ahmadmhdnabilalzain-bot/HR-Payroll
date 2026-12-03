@@ -289,6 +289,11 @@ test("a module link opens that module, and a group chip filters the grid", async
   await expect(shown).toHaveAttribute("id", "module-books");
   await page.locator("label[for=g-all]").click();
   await expect(page.locator(".tiles .tile:visible")).toHaveCount(23);
+  // "works with" opens the sibling module in place
+  await page.locator("label[for=m-payroll]").click();
+  await page.locator("#module-payroll .with a").first().click();
+  await expect(shown).toHaveCount(1);
+  await expect(shown).toHaveAttribute("id", "module-leave");
 });
 
 test("the module grid starts inside the first screen", async ({ page }) => {

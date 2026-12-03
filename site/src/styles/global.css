@@ -635,16 +635,121 @@ html[lang="ar"] .lede {
   scroll-margin-top: 140px;
 }
 
-.tiles input:checked + .tile + .panel {
+.tiles input:checked + .tile + .panel,
+.suite:not(.is-scripted) .panel:target {
   display: grid;
   animation: work-in 220ms var(--ease) both;
 }
 
+/* Without script a linked module shows instead of the chosen one. With
+   script the link simply chooses that module (see scripts/suite.ts). */
+.suite:not(.is-scripted)
+  .tiles:has(.panel:target)
+  input:checked
+  + .tile
+  + .panel:not(:target) {
+  display: none;
+}
+
+/* Without an output to show, the panel is only as wide as its text. */
+.panel:not(.panel--wide) {
+  justify-self: start;
+  max-inline-size: 46rem;
+}
+
 @media (min-width: 900px) {
-  .panel:has(.peek, .panel__out) {
+  .panel--wide {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     align-items: start;
   }
+}
+
+.panel__label,
+.moment__label {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-3);
+  margin-block-end: 6px;
+}
+
+.band .moment__label {
+  color: var(--on-ink-2);
+}
+
+.panel__text .panel__lead,
+.moment .moment__lead {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.band .moment .moment__lead {
+  color: var(--on-ink);
+}
+
+.with {
+  margin-block-start: 20px;
+}
+
+.with h3 {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-3);
+  margin-block-end: 4px;
+}
+
+.with a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 7px;
+  font-size: var(--fs-15);
+  line-height: 1.4;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.with .micon {
+  flex: none;
+  margin-block-start: -1px;
+}
+
+.with strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.with a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.rows > div + div {
+  border-block-start: 1px solid var(--rule);
+}
+
+.rows dt {
+  color: var(--text-2);
+}
+
+.rows dd {
+  flex: none;
+  font-weight: 600;
+  text-align: end;
+}
+
+.rules--one {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 16px;
 }
 
 .panel__text h2 {
@@ -658,9 +763,7 @@ html[lang="ar"] .lede {
   color: var(--text-2);
 }
 
-.panel__text p:last-child {
-  color: var(--ink);
-}
+
 
 .panel__out {
   background: var(--sheet);
@@ -1378,11 +1481,13 @@ html[lang="ar"] .lede {
   padding: 12px 24px 20px;
 }
 
-.settle li {
-  padding-block: 14px;
-  border-block-end: 1px solid var(--rule);
+.settle .rows {
   font-size: var(--fs-17);
   line-height: 1.5;
+}
+
+.settle .rows > div:last-child {
+  border-block-end: 1px solid var(--rule);
 }
 
 .settle__note {
@@ -1754,4 +1859,15 @@ html[lang="ar"] .lede {
 /* The worked example sits on the deeper paper so the sheet stands out. */
 .proof {
   background: var(--surface-2);
+}
+
+/* Browsers without :has() (Safari before 15.4, Chrome and Edge before
+   105, Firefox before 121): the module grid still opens and closes, the
+   default payslip line and file field still show. The controls that
+   could do nothing are hidden. */
+@supports not selector(:has(*)) {
+  .chips,
+  .switch {
+    display: none;
+  }
 }

@@ -6,8 +6,8 @@
  * It works without script; src/scripts/suite.ts adds deep links.
  */
 import { fill, type Dict } from "../i18n";
-import { GROUPS, MODULES } from "../lib/modules";
-import { sample } from "../lib/sample";
+import { GROUPS, MODULES, type ModuleId } from "../lib/modules";
+import { sample, settlementRows, traceLine } from "../lib/sample";
 import HeroSlip from "./HeroSlip.astro";
 import ModuleIcon from "./ModuleIcon.astro";
 
@@ -15,8 +15,15 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
-const settlement = sample.settlement[t.lang === "ar" ? "ar" : "en"];
-const settlementLines = [2, 3, 6, 7].map((i) => settlement[i] ?? "");
+const lang = t.lang === "ar" ? "ar" : "en";
+const settlement = settlementRows(lang);
+
+// Working-time rules the engine really carries, with their source.
+const timeRules = traceLine("earn.overtime.night").rules.filter((r) =>
+  ["maxNormalHoursPerDay", "overtimeMaxMinutesPerDay", "nightWindow"].includes(r.key),
+);
+const WITH_OUTPUT: ModuleId[] = ["payroll", "salaryfile", "exits", "leave"];
+type LinkKey = keyof Dict["modules"]["links"];
 ---
 
 <section class="suite wrap" id="modules" aria-label={fill(t.modules.indexLabel, MODULES.length)}>
@@ -55,11 +62,34 @@ const settlementLines = [2, 3, 6, 7].map((i) => settlement[i] ?? "");
               <span class="tile__name">{copy.name}</span>
               <span class="tile__tag">{copy.tag}</span>
             </label>
-            <div class="panel" id={`module-${m.id}`} data-group={m.group}>
+            <div
+              class:list={["panel", { "panel--wide": WITH_OUTPUT.includes(m.id) }]}
+              id={`module-${m.id}`}
+              data-group={m.group}
+            >
               <div class="panel__text">
+                <p class="panel__label">{t.modules.groups[m.group]}</p>
                 <h2>{copy.name}</h2>
-                <p>{copy.text}</p>
+                <p class="panel__lead">{copy.text}</p>
                 <p>{copy.detail}</p>
+                {m.worksWith.length > 0 && (
+                  <div class="with">
+                    <h3>{t.modules.worksWith}</h3>
+                    <ul>
+                      {m.worksWith.map((other) => (
+                        <li>
+                          <a href={`#module-${other}`}>
+                            <ModuleIcon id={other as ModuleId} size={24} />
+                            <span>
+                              <strong>{t.modules.items[other as ModuleId].name}</strong>
+                              {t.modules.links[`${m.id}>${other}` as LinkKey]}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
               {m.id === "payroll" && <HeroSlip t={t} />}
               {m.id === "salaryfile" && (
@@ -68,8 +98,25 @@ const settlementLines = [2, 3, 6, 7].map((i) => settlement[i] ?? "");
                 </div>
               )}
               {m.id === "exits" && (
-                <ul class="panel__out">
-                  {settlementLines.map((line) => <li>{line}</li>)}
+                <dl class="panel__out rows">
+                  {settlement.map((row) => (
+                    <div>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        <bdi>{row.value}</bdi>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {m.id === "leave" && (
+                <ul class="panel__out rules rules--one">
+                  {timeRules.map((r) => (
+                    <li>
+                      <span class="rules__label">{t.rules[r.key as keyof Dict["rules"]]}</span>
+                      <span class="rules__meta">{t.sources[r.source as keyof Dict["sources"]]}</span>
+                    </li>
+                  ))}
                 </ul>
               )}
             </div>

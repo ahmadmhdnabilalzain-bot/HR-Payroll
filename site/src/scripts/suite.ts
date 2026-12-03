@@ -2,6 +2,7 @@
 const tiles = document.querySelector<HTMLElement>(".suite .tiles");
 
 if (tiles !== null) {
+  tiles.closest(".suite")?.classList.add("is-scripted");
   const radio = (id: string) =>
     document.querySelector<HTMLInputElement>(`#m-${CSS.escape(id)}`);
 

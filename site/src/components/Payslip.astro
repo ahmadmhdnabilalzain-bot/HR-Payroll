@@ -1,7 +1,7 @@
 ---
 import type { Dict } from "../i18n";
 import { formatFils } from "../lib/money";
-import { sample, traceLine } from "../lib/sample";
+import { plainLine, sample, traceLine } from "../lib/sample";
 import { workingFor } from "../lib/working";
 
 interface Props {
@@ -39,7 +39,7 @@ const rows = [...earningIds, ...totalIds].map((id, i) => {
     isTotal: totalIds.includes(id),
     words,
     expression: working.expression,
-    sentence: line.explain[locale],
+    sentence: Object.values(plainLine(line.explain[locale])).filter((x) => x !== "").join(": "),
     rules: line.rules.map((r) => ({
       label: t.rules[r.key as keyof Dict["rules"]],
       status: t.statusNames[r.status as keyof Dict["statusNames"]],

@@ -10,9 +10,10 @@ const { t } = Astro.props;
 
 <section class="proof" id="payslip">
   <div class="wrap">
-  <div class="proof__intro">
+  <div class="proof__intro moment">
+    <p class="moment__label">{t.proof.label}</p>
     <h2>{t.proof.title}</h2>
-    <p>{t.proof.body}</p>
+    <p class="moment__lead">{t.proof.body}</p>
   </div>
   <Payslip t={t} />
   </div>

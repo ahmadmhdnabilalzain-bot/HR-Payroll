@@ -44,6 +44,60 @@ export const en = {
       commercial: "Sales and supply",
       platform: "Platform",
     },
+    worksWith: "Works with",
+    links: {
+      "people>documents": "Each record holds that person's documents",
+      "people>hiring": "An accepted offer becomes a record",
+      "people>payroll": "Pay terms feed the pay run",
+      "documents>people": "Documents sit on the employee record",
+      "documents>exits": "Exit letters come from the same templates",
+      "documents>requests": "Letters follow the signing chains",
+      "leave>payroll": "Attendance and unpaid days reach the pay run",
+      "leave>mobile": "Clock in and ask for leave on the phone",
+      "leave>integrations": "Leave appears in calendar feeds",
+      "hiring>people": "An accepted offer becomes an employee record",
+      "hiring>requests": "Onboarding arrives as tasks",
+      "exits>payroll": "The settlement shows on the last payslip",
+      "exits>documents": "The exit letter is issued from a template",
+      "exits>access": "Closing an exit revokes the person's logins",
+      "payroll>leave": "Attendance and unpaid days come in",
+      "payroll>salaryfile": "Payslips become salary file lines",
+      "payroll>books": "Each pay run posts its journal",
+      "salaryfile>payroll": "Built from the pay run's payslips",
+      "salaryfile>people": "A person with no IBAN is held back",
+      "expenses>payroll": "Approved claims are repaid with the pay run",
+      "expenses>requests": "Claims follow approval chains by amount",
+      "expenses>books": "Claims post to the ledger",
+      "books>payroll": "Pay runs post their journals here",
+      "books>payables": "Supplier bills land in the ledger",
+      "books>tax": "Tax worksheets are prepared from the books",
+      "payables>procurement": "Matched bills arrive from purchasing",
+      "payables>books": "Bills and payments post to the ledger",
+      "tax>books": "Worksheets are prepared from the books",
+      "tax>sales": "Sales invoices are checked for e-invoicing",
+      "sales>books": "Invoices and receipts reach the ledger",
+      "sales>tax": "Invoices are checked for e-invoicing readiness",
+      "inventory>procurement": "Goods received against an order arrive as stock",
+      "procurement>inventory": "Receipts move stock",
+      "procurement>payables": "A matched bill passes to payables",
+      "projects>books": "Billing drafts are handed over to finance",
+      "requests>documents": "Letters wait for their signers",
+      "requests>expenses": "Expense claims wait for a decision",
+      "requests>mobile": "Decide, read and reply on the phone",
+      "reports>payroll": "Pay cost by department and month",
+      "reports>people": "Workforce what-ifs from the employee records",
+      "access>people": "Salary and bank fields are sealed",
+      "access>exits": "A leaver's logins are revoked",
+      "integrations>people": "Bring employees in from a file",
+      "integrations>books": "Bring opening balances in from a file",
+      "integrations>leave": "Leave goes out to calendars",
+      "operations>people": "Each company car has a named driver",
+      "mobile>leave": "Ask for leave and see the day",
+      "mobile>payroll": "Read your payslips",
+      "mobile>requests": "Decide, task and message",
+      "assistant>expenses": "Reads a receipt into a claim",
+      "assistant>reports": "Ask a question of the reports",
+    },
     items: {
       people: {
         name: "People and records",
@@ -262,6 +316,7 @@ export const en = {
     },
   },
   proof: {
+    label: "Payroll",
     title:
       "Every figure shows its working",
     body:
@@ -336,6 +391,7 @@ export const en = {
     "engine convention, not law": "Engine convention, not law",
   },
   file: {
+    label: "Salary file",
     title: "The same payslip, as your bank reads it",
     body1:
       "MubinFlow writes the WPS salary information file from the pay run " +
@@ -372,10 +428,11 @@ export const en = {
       "real payment the same finding is an error.",
   },
   settle: {
+    label: "End of service",
     title: "End of service, line by line",
     body:
-      "Gratuity and unused leave pay, each line with its reason, as the " +
-      "engine prints it.",
+      "Gratuity and unused leave pay, worked out by the engine, one " +
+      "line each.",
     note:
       "Sample: joined 1 January 2019, left 31 December 2023, basic " +
       "salary AED 10,000.00, 10 days of unused leave.",
