@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import budget from "../../budget.json" with { type: "json" };
 import address from "../../origin.json" with { type: "json" };
+import launch from "../../launch.json" with { type: "json" };
 
 const ORIGIN = address.origin;
 
@@ -10,6 +11,16 @@ const pages = [
   { lang: "ar", path: "/ar/", dir: "rtl" },
 ] as const;
 const widths = [320, 375, 768, 1280, 1440];
+/**
+ * The one launch switch decides whether search engines may list the site.
+ * These checks follow it, so the same suite holds before and after launch.
+ */
+async function expectListing(page: Page) {
+  const robots = page.locator('meta[name="robots"]');
+  if (launch.launched) await expect(robots).toHaveCount(0);
+  else await expect(robots).toHaveAttribute("content", /noindex/);
+}
+
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function open(page: Page, path: string) {
@@ -19,14 +30,11 @@ async function open(page: Page, path: string) {
 
 for (const p of pages) {
   test.describe(`home ${p.lang}`, () => {
-    test("document language, direction and pre-launch meta", async ({ page }) => {
+    test("document language, direction and listing meta", async ({ page }) => {
       await open(page, p.path);
       await expect(page.locator("html")).toHaveAttribute("lang", p.lang);
       await expect(page.locator("html")).toHaveAttribute("dir", p.dir);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-        "content",
-        /noindex/,
-      );
+      await expectListing(page);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         `${ORIGIN}${p.path}`,
@@ -280,7 +288,7 @@ const everyPage = [
   "/", "/ar/", "/privacy/", "/ar/privacy/", "/terms/", "/ar/terms/",
 ];
 
-test("every page: axe clean, one h1, noindex, hreflang pair, no cookies", async ({
+test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", async ({
   page,
   context,
 }) => {
@@ -297,7 +305,7 @@ test("every page: axe clean, one h1, noindex, hreflang pair, no cookies", async 
       expect(overflow, `${path} at ${width}`).toBeLessThanOrEqual(0);
     }
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expectListing(page);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -395,10 +403,17 @@ test("questions: grouped, one open at a time, and the FAQ data equals the page",
   }
 });
 
-test("launch files exist and stay inert before launch", async ({ request }) => {
+test("launch files exist and follow the launch switch", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Allow: /");
-  expect(robots).not.toContain("Sitemap:");
+  const home = await request.get("/");
+  if (launch.launched) {
+    expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
+    expect(home.headers()["x-robots-tag"]).toBeUndefined();
+  } else {
+    expect(robots).not.toContain("Sitemap:");
+    expect(home.headers()["x-robots-tag"]).toMatch(/noindex/);
+  }
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const path of everyPage) expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   expect((await request.get("/og.png")).ok()).toBe(true);
