@@ -1,0 +1,38 @@
+{
+  "name": "mubinflow-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/serve-dist.mjs 4321",
+    "typecheck": "astro check && tsc --noEmit -p tsconfig.tools.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "review": "node scripts/capture-review.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "astro-eslint-parser": "3.2.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

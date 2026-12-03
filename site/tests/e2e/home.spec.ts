@@ -1,0 +1,258 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const pages = [
+  { lang: "en", path: "/", dir: "ltr" },
+  { lang: "ar", path: "/ar/", dir: "rtl" },
+] as const;
+const widths = [320, 375, 768, 1280, 1440];
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function open(page: Page, path: string) {
+  await page.goto(path, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+for (const p of pages) {
+  test.describe(`home ${p.lang}`, () => {
+    test("document language, direction and pre-launch meta", async ({ page }) => {
+      await open(page, p.path);
+      await expect(page.locator("html")).toHaveAttribute("lang", p.lang);
+      await expect(page.locator("html")).toHaveAttribute("dir", p.dir);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex/,
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `https://mubinflow.com${p.path}`,
+      );
+      await expect(page.locator("h1")).toHaveCount(1);
+    });
+
+    test("axe finds no WCAG 2.2 AA violations in any state", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await open(page, p.path);
+      const scan = async () =>
+        (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations;
+      expect(await scan()).toEqual([]);
+      await page.locator("label[for=line-5]").click();
+      await page.locator("label[for=field-4]").click();
+      await page.locator(".switch").click();
+      await page.locator("details.nc-all summary").click();
+      await page.locator("form[data-contact] button").click();
+      expect(await scan()).toEqual([]);
+      await page.setViewportSize({ width: 375, height: 800 });
+      expect(await scan()).toEqual([]);
+    });
+
+    for (const width of widths) {
+      test(`no horizontal scroll at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await open(page, p.path);
+        await page.locator(".switch").click();
+        const overflow = await page.evaluate(() => {
+          const root = document.documentElement;
+          const wide = [...document.querySelectorAll("body *")]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return (
+                r.width > 0 &&
+                (r.right > root.clientWidth + 0.5 || r.left < -0.5) &&
+                !el.closest(".sr-only, .hp, .skip") &&
+                !el.classList.contains("sr-only")
+              );
+            })
+            .map((el) => el.className || el.tagName);
+          return { scroll: root.scrollWidth - root.clientWidth, wide };
+        });
+        expect(overflow.scroll).toBeLessThanOrEqual(0);
+        expect(overflow.wide).toEqual([]);
+      });
+    }
+
+    test("layout does not shift while loading (CLS)", async ({ page }) => {
+      for (const width of [375, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(p.path, { waitUntil: "load" });
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        const cls = await page.evaluate(
+          () =>
+            new Promise<number>((resolve) => {
+              let total = 0;
+              new PerformanceObserver((list) => {
+                for (const e of list.getEntries()) {
+                  const shift = e as PerformanceEntry & {
+                    value: number;
+                    hadRecentInput: boolean;
+                  };
+                  if (!shift.hadRecentInput) total += shift.value;
+                }
+              }).observe({ type: "layout-shift", buffered: true });
+              setTimeout(() => resolve(total), 300);
+            }),
+        );
+        test.info().annotations.push({
+          type: "cls",
+          description: `${p.lang} ${width}px: ${cls.toFixed(4)}`,
+        });
+        console.log(`CLS ${p.lang} ${width}px: ${cls.toFixed(4)}`);
+        expect(cls).toBeLessThan(0.05);
+      }
+    });
+
+    test("at most two filled buttons in any view", async ({ page }) => {
+      for (const [width, height] of [
+        [375, 812],
+        [1440, 900],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        await open(page, p.path);
+        const worst = await page.evaluate(async (step) => {
+          let max = 0;
+          const end = document.documentElement.scrollHeight;
+          for (let y = 0; y <= end; y += step) {
+            window.scrollTo(0, y);
+            await new Promise((r) => requestAnimationFrame(r));
+            const seen = [...document.querySelectorAll(".btn--solid")].filter(
+              (el) => {
+                const r = el.getBoundingClientRect();
+                return r.bottom > 0 && r.top < window.innerHeight;
+              },
+            ).length;
+            max = Math.max(max, seen);
+          }
+          return max;
+        }, 200);
+        expect(worst).toBeLessThanOrEqual(2);
+      }
+    });
+
+    test("choosing a payslip line shows that line's working", async ({ page }) => {
+      await open(page, p.path);
+      const shown = page.locator(".work__panel:visible");
+      await expect(shown).toHaveCount(1);
+      await expect(shown).toContainText("104.17");
+      await page.locator("#line-4").focus();
+      await page.keyboard.press("ArrowDown");
+      await expect(page.locator("#line-5")).toBeChecked();
+      await expect(shown).toHaveCount(1);
+      await expect(shown).toContainText("10,000.00 × 60 × 1.5 ÷ (30 × 8 × 60)");
+      await expect(shown).toContainText("62.50");
+    });
+
+    test("keyboard focus is visible on the payslip and the file", async ({ page }) => {
+      await open(page, p.path);
+      for (const id of ["#line-4", "#field-8"]) {
+        await page.locator(id).focus();
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("ArrowUp");
+        const outline = await page
+          .locator(`${id} + label`)
+          .evaluate((el) => getComputedStyle(el).outlineStyle);
+        expect(outline).toBe("solid");
+      }
+    });
+
+    test("the typo switch shows the validator's finding", async ({ page }) => {
+      await open(page, p.path);
+      const report = page.locator(".report__text:visible");
+      await expect(report).toContainText("No errors, 0 warnings");
+      await page.locator(".switch").click();
+      await expect(report).toContainText("IBAN_CHECKSUM");
+      await expect(report).toContainText("Not confirmed by MOHRE or a bank test");
+    });
+
+    test("reduced motion removes animation and transition", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, p.path);
+      const motion = await page.evaluate(() => {
+        const panel = document.querySelector(".work__panel--4");
+        const mark = document.querySelector("#line-4 + label");
+        if (panel === null || mark === null) return null;
+        return {
+          animation: getComputedStyle(panel).animationName,
+          transition: getComputedStyle(mark, "::before").transitionDuration,
+          scroll: getComputedStyle(document.documentElement).scrollBehavior,
+        };
+      });
+      expect(motion).toEqual({ animation: "none", transition: "0s", scroll: "auto" });
+    });
+
+    test("no third-party request, cookie or storage", async ({ page, context }) => {
+      const hosts = new Set<string>();
+      page.on("request", (r) => hosts.add(new URL(r.url()).hostname));
+      await open(page, p.path);
+      expect([...hosts]).toEqual(["127.0.0.1"]);
+      expect(await context.cookies()).toEqual([]);
+      const stored = await page.evaluate(
+        () => localStorage.length + sessionStorage.length,
+      );
+      expect(stored).toBe(0);
+    });
+
+    test("no inline script or style, so the strict CSP holds", async ({ page }) => {
+      await open(page, p.path);
+      const inline = await page.evaluate(() => ({
+        scripts: [...document.scripts].filter((s) => !s.src).length,
+        styles: document.querySelectorAll("style").length,
+        attrs: document.querySelectorAll("[style]").length,
+      }));
+      expect(inline).toEqual({ scripts: 0, styles: 0, attrs: 0 });
+    });
+
+    test("contact form: errors, then an honest answer when not connected", async ({
+      page,
+    }) => {
+      await open(page, p.path);
+      const form = page.locator("form[data-contact]");
+      await form.locator("button").click();
+      await expect(form.locator("#c-name")).toBeFocused();
+      await expect(form.locator("#c-name")).toHaveAttribute("aria-invalid", "true");
+      await expect(form.locator(".field__error:visible")).toHaveCount(3);
+      await page.route("**/api/contact", (route) =>
+        route.fulfill({ status: 503, body: "{}" }),
+      );
+      await form.locator("#c-name").fill("Test");
+      await form.locator("#c-email").fill("test@example.ae");
+      await form.locator("#c-message").fill("Hello");
+      await form.locator("button").click();
+      await expect(form.locator("[data-status]")).toHaveAttribute(
+        "data-state",
+        "error",
+      );
+      await expect(form.locator(".field__error:visible")).toHaveCount(0);
+    });
+  });
+}
+
+test("Arabic mirrors the layout and keeps file contents left to right", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, "/ar/");
+  const box = async (sel: string) => {
+    const b = await page.locator(sel).first().boundingBox();
+    if (b === null) throw new Error(`${sel} is not visible`);
+    return b;
+  };
+  expect((await box(".brand")).x).toBeGreaterThan((await box(".site-header .btn")).x);
+  expect((await box(".slip")).x).toBeGreaterThan((await box(".work")).x);
+  expect((await box(".slip__label")).x).toBeGreaterThan(
+    (await box(".slip__amount")).x,
+  );
+  await expect(page.locator(".sif")).toHaveAttribute("dir", "ltr");
+  const tracking = await page
+    .locator("h1")
+    .evaluate((el) => getComputedStyle(el).letterSpacing);
+  expect(["0px", "normal"]).toContain(tracking);
+});
+
+test("the language link switches between the two pages", async ({ page }) => {
+  await open(page, "/");
+  await page.locator(".site-header .lang").click();
+  await expect(page).toHaveURL(/\/ar\/$/);
+  await page.locator(".site-header .lang").click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+});

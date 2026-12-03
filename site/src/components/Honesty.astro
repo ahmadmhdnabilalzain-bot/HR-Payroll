@@ -1,0 +1,58 @@
+---
+import { fill, NOT_COMPUTED_PICKS, type Dict } from "../i18n";
+import { sample } from "../lib/sample";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const all = sample.payslip.notComputed;
+const picked = NOT_COMPUTED_PICKS.map((prefix) => {
+  const hit = all.find((line) => line.startsWith(prefix));
+  if (hit === undefined) throw new Error(`engine no longer prints: ${prefix}`);
+  return hit;
+});
+// English shows the engine's lines as printed; Arabic shows translations.
+const shown = t.honesty.ncItems.length > 0 ? t.honesty.ncItems : picked;
+const statuses = Object.entries(t.honesty.statuses) as [keyof Dict["statusNames"], string][];
+---
+
+<section class="wrap honesty" id="sources">
+  <div class="honesty__intro">
+    <h2>{t.honesty.title}</h2>
+    <p>{t.honesty.body}</p>
+  </div>
+
+  <div class="honesty__cols">
+    <div>
+      <h3>{t.honesty.statusesTitle}</h3>
+      <dl class="statuses">
+        {
+          statuses.map(([key, text]) => (
+            <div>
+              <dt>
+                <span class={`status status--${key}`}>{t.statusNames[key]}</span>
+              </dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div>
+      <h3>{t.honesty.ncTitle}</h3>
+      <p class="honesty__note">{fill(t.honesty.ncBody, all.length)}</p>
+      <ul class="nc">
+        {shown.map((line) => <li>{line}</li>)}
+      </ul>
+      <details class="nc-all">
+        <summary>{fill(t.honesty.ncAll, all.length)}</summary>
+        {t.honesty.ncAllNote !== "" && <p class="honesty__note">{t.honesty.ncAllNote}</p>}
+        <ol dir="ltr" lang="en">
+          {all.map((line) => <li>{line}</li>)}
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>

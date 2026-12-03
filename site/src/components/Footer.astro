@@ -1,0 +1,35 @@
+---
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <p class="site-footer__name">MubinFlow</p>
+      <p>{t.footer.made}</p>
+      <p>{t.footer.licence}</p>
+    </div>
+    <div>
+      <h2>{t.footer.sisters}</h2>
+      <ul>
+        <li><a href="https://quotesdone.com" rel="noopener"><bdi>QuotesDone</bdi></a></li>
+        <li>
+          <a href="https://sonobolt.com" rel="noopener"><bdi>Sonobolt</bdi></a>
+          <span class="site-footer__soon">{t.footer.soon}</span>
+        </li>
+        <li>
+          <a href="https://quotesdone-technologies.com" rel="noopener">{t.footer.company}</a>
+        </li>
+      </ul>
+    </div>
+    <div class="site-footer__end">
+      <a class="lang" href={t.nav.otherHref} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+      <p>{t.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

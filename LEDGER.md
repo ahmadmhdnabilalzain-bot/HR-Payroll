@@ -6948,3 +6948,41 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   stronger one. Live smoke with the headers enforced: zero CSP violations on
   17 routes for hr and gm, zero console and HTTP errors, headline figures
   present. The blueprint itself stays unsynced with auto-sync off.
+
+## 29. Public website: home page built for review (3 Dec 2026)
+- Brief from the lead session: build the public site for mubinflow.com in a
+  new folder, home page first, on branch claude/mubinflow-website, as a
+  draft pull request, and stop for the owner's view. The older rule "never
+  open a pull request unless the owner says so" is overridden for this
+  branch by that brief; nothing is merged.
+- Where: `site/`, its own pnpm workspace and lockfile. No file under
+  `packages/`, `apps/` or the root manifests was changed.
+- Stack ruling: Astro 7 static output, hand-written CSS, no UI kit, no
+  animation library (GSAP was considered and left out: the page has two
+  short CSS transitions and nothing that needs a timeline). TypeScript
+  6.0.3 in `site/` only, because astro check and typescript-eslint do not
+  support 7.0 yet.
+- Content ruling: every product figure on the page is produced by
+  `packages/engine` and `packages/wps` through
+  `site/scripts/generate-sample.ts` (payslip case overtime-day-night, its
+  trace and explanations, the SIF lines, the validator report). The
+  person, employer id and account are fictional and labelled as sample
+  data. Status printed: "In development"; no customers, price or date.
+- Design ruling: benchmark Rippling, Deel, Gusto, craft reference Stripe.
+  The hero is a payslip that explains each line. Ink and paper from the
+  brand files; the logo files are used unchanged.
+- PROPOSED, for the owner: accent #f7c948 (the brand files define none),
+  used only as a highlighter mark; IBM Plex Sans Arabic for Arabic; IBM
+  Plex Mono for file contents.
+- Arabic: full right-to-left structure at /ar/. The copy was written for
+  the page and has NOT had a native review.
+- Privacy: no cookies, no storage, no third-party request, fonts
+  self-hosted. Contact form posts to a Cloudflare Pages Function that
+  answers 503 until a mail provider and CONTACT_TO are set; the receiving
+  address is in no file.
+- Pages carry noindex (meta and `_headers`) until the owner says launch.
+- Checks on the built site: typecheck, lint, 27 unit tests, 34 browser
+  checks (axe WCAG 2.2 AA, no horizontal scroll from 320 px, CLS at most
+  0.0025, at most two filled buttons per view, reduced motion). Results
+  and what was not verified: `site/docs/review/README.md`.
+- Not done on purpose: inner pages, privacy notice, deployment.

@@ -1,0 +1,49 @@
+---
+import "../styles/global.css";
+import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
+import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const origin = "https://mubinflow.com";
+const canonical = new URL(t.home, origin).href;
+---
+
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <!-- Pre-launch: remove here and in public/_headers when the owner says launch. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={`${origin}/`} />
+    <link rel="alternate" hreflang="ar" href={`${origin}/ar/`} />
+    <link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+    <meta name="theme-color" content="#f4f6f8" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/app-icon-180.png" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    {
+      t.lang === "ar" && (
+        <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.lang === "ar" ? "ar_AE" : "en_GB"} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>

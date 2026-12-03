@@ -1,0 +1,55 @@
+---
+import type { Dict } from "../i18n";
+import { LIMITS } from "../lib/contact";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const messages = JSON.stringify({
+  errors: t.contact.errors,
+  sending: t.contact.sending,
+  sent: t.contact.sent,
+  failed: t.contact.failed,
+  notConnected: t.contact.notConnected,
+});
+---
+
+<section class="wrap contact" id="contact">
+  <div class="contact__intro">
+    <h2>{t.contact.title}</h2>
+    <p>{t.contact.body}</p>
+    <p class="contact__privacy">{t.contact.privacy}</p>
+  </div>
+
+  <form class="form" action="/api/contact" method="post" novalidate data-contact data-messages={messages}>
+    <div class="field">
+      <label for="c-name">{t.contact.name}</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required maxlength={LIMITS.name} aria-describedby="c-name-error" />
+      <p class="field__error" id="c-name-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="c-email">{t.contact.email}</label>
+      <input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required maxlength={LIMITS.email} aria-describedby="c-email-error" />
+      <p class="field__error" id="c-email-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="c-message">{t.contact.message}</label>
+      <textarea id="c-message" name="message" rows="6" required maxlength={LIMITS.message} aria-describedby="c-message-error"></textarea>
+      <p class="field__error" id="c-message-error" hidden></p>
+    </div>
+    <!-- Honeypot: hidden from people, filled by naive bots. -->
+    <div class="hp" aria-hidden="true">
+      <label for="c-company">Company website</label>
+      <input id="c-company" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="form__end">
+      <button class="btn btn--solid" type="submit">{t.contact.send}</button>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import "../scripts/contact";
+</script>
