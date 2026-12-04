@@ -701,7 +701,7 @@ export const en = {
       "What the MubinFlow website collects when you send the form, why, " +
       "who handles it, how long it is kept, and your rights under UAE data " +
       "protection law.",
-    updated: "Last updated 3 December 2026",
+    updated: "Last updated 4 December 2026",
     sections: [
       [
         "Who we are",

@@ -43,8 +43,8 @@ describe("composeEmail", () => {
   });
   it("records the consent and the notice it refers to, and no IP address", () => {
     const mail = composeEmail(payload, TO, NOW);
-    expect(mail.text).toContain("Consent: given, notice of 3 December 2026");
-    expect(mail.html).toContain("<strong>Consent:</strong> given, notice of 3 December 2026");
+    expect(mail.text).toContain("Consent: given, notice of 4 December 2026");
+    expect(mail.html).toContain("<strong>Consent:</strong> given, notice of 4 December 2026");
     expect(`${mail.text}${mail.html}${mail.subject}`).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b|\bIP\b/);
   });
   it("keeps a header-injection attempt in the name on one line", () => {

@@ -12,6 +12,9 @@ const good = {
   consent: true,
 };
 
+/** The dictionary wraps digits and Latin runs in bidi isolates; tests compare the words. */
+const plain = (text: string) => text.replace(/[⁦-⁩]/g, "");
+
 describe("contact validation", () => {
   it("accepts a complete message and trims it", () => {
     const input = normalise({ ...good, name: "  Sara " });
@@ -42,6 +45,15 @@ describe("contact validation", () => {
   });
   it("the consent date in the e-mail is the privacy notice's date", () => {
     expect(dictionaries.en.privacy.updated).toBe(`Last updated ${NOTICE_DATE}`);
+  });
+  it("the Arabic notice carries the same date", () => {
+    const [day, , year] = NOTICE_DATE.split(" ");
+    expect(plain(dictionaries.ar.privacy.updated)).toBe(`آخر تحديث: ${day} ديسمبر ${year}`);
+  });
+  it("the Arabic notice avoids the masculine 'client' and keeps one deletion rule", () => {
+    const retention = plain(JSON.stringify(dictionaries.ar.privacy.sections));
+    expect(retention).not.toContain("أصبحت عميلًا");
+    expect(retention).toContain("ويُحذف أي طلب يتعذّر تسليمه خلال 7 أيام");
   });
   it("rejects a malformed address and over-long text", () => {
     expect(validate({ ...good, email: "sara@" }).email).toBe("email");

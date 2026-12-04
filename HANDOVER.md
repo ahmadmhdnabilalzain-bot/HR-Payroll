@@ -709,6 +709,6 @@ background; the sender's 5-minute cron sweeps what is left; a monitor Worker
 watches the site and the outbox. The proof mail arrived once (owner
 confirmed). Open: the form's answer time is unmeasured; gitleaks reports 26
 findings in test files (untriaged); ZAP has 10 warnings; the Arabic privacy
-sentence needs a native review; NOTICE_DATE was not changed with the privacy
-text; the Search Console TXT record must stay. The Tasjeel registrant
+text had an automated review only (LEDGER 29z), NOTICE_DATE is 4 December
+2026; the Search Console TXT record must stay. The Tasjeel registrant
 organisation matter is closed by the owner (refused once, not pursued).

@@ -7575,3 +7575,25 @@ PR #4 (outbox, monitor, scan workflow, hook) merged as a merge commit after
   change was tried on mubinflow.ae; the registrar refused it ("contact
   support") and nothing was stored. The owner then said to ignore it: the
   matter is closed, not done on any domain, no follow-up planned.
+
+## 29z. Website: Arabic privacy review, notice date moved to 4 Dec (4 Dec 2026)
+
+Owner asked for the Arabic to be reviewed without a native speaker and the
+notice date to be explained and fixed.
+
+- NOTICE_DATE (site/src/lib/contact.ts) is the date of the privacy notice a
+  consent refers to. It is printed in the "Last updated" line of the privacy
+  page and in every contact e-mail ("Consent: given, notice of <date>"), so
+  the owner can show which text the visitor agreed to. A unit test keeps the
+  English line equal to it; a new test keeps the Arabic line equal too.
+- The privacy text changed on 4 Dec (held for up to 7 days; an undeliverable
+  request is deleted), so the date is now 4 December 2026 in the code, the
+  English page and the Arabic page. Terms and the accessibility statement
+  keep 3 December: they did not change. The sender embeds the date, so it
+  was redeployed with the site.
+- Arabic reviewed with the dualkit bilingual-copy rules (automated, not a
+  native speaker): the law terms and article numbers read correctly; two
+  edits: the deletion rule is one clause ("ويُحذف أي طلب يتعذّر تسليمه خلال
+  7 أيام") and "if you become a client" became a gender-neutral sentence
+  ("وإذا تعاقدنا معك، يحدد الاتفاق بيننا ما يحدث بعد ذلك"). New tests cover
+  both. A native read is still advisable before a paid launch.

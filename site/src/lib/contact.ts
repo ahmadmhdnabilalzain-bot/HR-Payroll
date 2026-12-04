@@ -7,7 +7,7 @@ export type ContactSubject = (typeof SUBJECTS)[number];
 
 /** The date of the privacy notice a consent refers to. It must match the
  * "Last updated" line of the privacy page (a unit test checks it). */
-export const NOTICE_DATE = "3 December 2026";
+export const NOTICE_DATE = "4 December 2026";
 
 export type ContactField = "name" | "email" | "message" | "subject" | "consent";
 export type ContactError = "required" | "too-long" | "email" | "choice" | "consent";
