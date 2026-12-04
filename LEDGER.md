@@ -7611,3 +7611,11 @@ Left as is, on purpose: HSTS "warning" (header is sent over HTTPS; it must not b
 cache and "storable" notes (public static pages), Base64 note (none in dist), Anti-CSRF token (no
 cookies; Origin/Sec-Fetch-Site check already answers 403), Sec-Fetch-Dest (scanner request).
 Not done: 26 gitleaks findings in test files are not triaged yet.
+
+## 29zb. gitleaks triage (4 Dec 2026)
+
+25 findings (the scan said 26; one more than a local run counts), none a real credential. Each was read
+as masked shape plus context: scrubber and scanner test samples (sk_live, ghp_, JWT, hrk_), tokens that
+exist only inside unit tests, a weak-password blocklist, documented EXAMPLE keys, and file paths in a
+removal list. No secret rotated; none printed. `.gitleaks.toml` now allowlists those 12 paths only, so a
+new finding anywhere else still fails. Local rerun: 0 findings. Not run: the history scan on CI.

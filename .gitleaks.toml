@@ -1,0 +1,23 @@
+# Reviewed 4 Dec 2026 (LEDGER 29zb): every path below holds invented sample
+# values, not credentials: scrubber/scanner test samples, tokens that exist
+# only inside unit tests, a blocklist of weak passwords, and documented
+# EXAMPLE keys. Real source files are not listed; a new finding there fails.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "invented samples reviewed one by one"
+paths = [
+  '''apps/web/tests/unit/b3-[a-z-]+\.test\.ts''',
+  '''apps/web/tests/unit/fixtures/today-set\.json''',
+  '''apps/web/tests/unit/intel-people-rules\.test\.ts''',
+  '''docs/superpowers/plans/2026-11-26-plan-13-channels\.md''',
+  '''packages/api/src/auth/password-policy\.ts''',
+  '''packages/contract/src/developer-guide\.ts''',
+  '''packages/contract/src/examples-inbound\.ts''',
+  '''packages/engine/tests/payslip-preview\.test\.ts''',
+  '''packages/monitor/tests/samples\.ts''',
+  '''packages/tenant/tests/tenant\.test\.ts''',
+  '''scripts/ops-scripts\.test\.mjs''',
+  '''scripts/removal/hr\.json''',
+]
