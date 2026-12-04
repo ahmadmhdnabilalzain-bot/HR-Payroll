@@ -7559,8 +7559,8 @@ PR #4 (outbox, monitor, scan workflow, hook) merged as a merge commit after
   contact.sweep with kvErrors 0; the monitor wrote state "up". KV today
   (partial): 1 write, 1 delete, 62 lists (many from our own checks).
 - Not measured: the time to the 200 answer (the form is script-driven and
-  the timing was not captured; a second submission was not made). Whether
-  the mail arrived once is the owner's check.
+  the timing was not captured; a second submission was not made). The owner
+  confirmed the mail arrived once.
 - site-scan on the default branch (run 47251600705): ZAP 0 fail, 10 warn,
   61 pass (Cache-control, Suspicious Comments, HSTS not set, Storable and
   Cacheable, Retrieved from Cache, Base64 Disclosure, Cross-Domain
@@ -7573,5 +7573,5 @@ PR #4 (outbox, monitor, scan workflow, hook) merged as a merge commit after
   the Cloudflare zone (keep it). Sitemap submitted: status Success, 6 pages.
 - Tasjeel: two-step login was already on. The registrant organisation
   change was tried on mubinflow.ae; the registrar refused it ("contact
-  support") and nothing was stored. The owner then said to ignore contact
-  info: not done on any domain.
+  support") and nothing was stored. The owner then said to ignore it: the
+  matter is closed, not done on any domain, no follow-up planned.
