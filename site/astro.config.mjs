@@ -24,6 +24,9 @@ const headers = {
         "  Strict-Transport-Security: max-age=31536000",
         "  Cross-Origin-Opener-Policy: same-origin",
         "  Cross-Origin-Resource-Policy: same-origin",
+        "  Cross-Origin-Embedder-Policy: require-corp",
+        // Pages adds "Access-Control-Allow-Origin: *" by default; nothing here is for other sites.
+        "  ! Access-Control-Allow-Origin",
       ].filter(Boolean);
       const text = [
         "/*",

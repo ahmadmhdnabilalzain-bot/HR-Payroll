@@ -563,10 +563,17 @@ test("titles and social tags carry no invisible direction marks; HSTS is in the 
       ...[...document.querySelectorAll("meta[content]")].map((m) => m.getAttribute("content") ?? ""),
     ]);
     for (const text of texts) expect(text, `${path}: ${text}`).not.toMatch(/[\u2066-\u2069]/);
+    // No developer comments ship in the HTML (a scanner reads them as hints).
+    expect(await (await request.get(path)).text(), `${path} has an HTML comment`).not.toContain("<!--");
   }
   const headers = await (await request.get("/_headers")).text();
   expect(headers).toContain("Strict-Transport-Security: max-age=31536000\n");
   expect(headers).not.toMatch(/includeSubDomains|preload/);
+  // Cross-origin isolation is complete (COOP, COEP, CORP), and the host's
+  // default "Access-Control-Allow-Origin: *" is removed: nothing here is
+  // meant to be read by other sites.
+  expect(headers).toContain("Cross-Origin-Embedder-Policy: require-corp\n");
+  expect(headers).toContain("! Access-Control-Allow-Origin\n");
 });
 
 test("icons, manifest and the social image load under the cross-origin headers", async ({
@@ -583,6 +590,7 @@ test("icons, manifest and the social image load under the cross-origin headers",
     const headers = response?.headers() ?? {};
     expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
     expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
+    expect(headers["cross-origin-embedder-policy"]).toBe("require-corp");
     const hrefs = await page.evaluate(() => ({
       ico: document.querySelector('link[rel="icon"][href$=".ico"]')?.getAttribute("href"),
       svg: document.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute("href"),

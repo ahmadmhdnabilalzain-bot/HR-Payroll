@@ -56,7 +56,6 @@ const messages = JSON.stringify({
       <textarea id="c-message" name="message" rows="6" required maxlength={LIMITS.message} aria-describedby="c-message-error"></textarea>
       <p class="field__error" id="c-message-error" hidden></p>
     </div>
-    <!-- Honeypot: hidden from people, filled by naive bots. -->
     <div class="hp" aria-hidden="true">
       <label for="c-company">Company website</label>
       <input id="c-company" name="website" type="text" tabindex="-1" autocomplete="off" />
