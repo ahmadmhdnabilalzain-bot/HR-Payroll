@@ -134,15 +134,28 @@ it answers, sends the e-mail in the background, and deletes the entry after
 a good send. The sender's cron (every 5 minutes) delivers what is still
 there once it is 2 minutes old: at most 20 a run, the oldest first.
 
-- **Attempts.** Each entry counts its tries. After 10 failed tries it is no
-  longer sent and stays held until it expires 7 days after it was written;
-  the sender then e-mails ONE alert to the verified recipient (the count and
-  the time only, never a visitor's details).
-- **Slow drain.** When the oldest held message is older than 15 minutes the
+- **Two prefixes.** `msg:` holds only messages still being tried, so an old
+  `msg:` key always means the mail path is stuck. After 10 failed tries an
+  entry moves to `dead:<same id>` (same value, same absolute expiry: deleted
+  7 days after it was written), is never sent again, and the `msg:` key is
+  deleted. If that delete fails a marker stops it being sent or counted
+  again until the delete works.
+- **Back-off.** The wait after try n is 10 min x 2^(n-1), capped at 12
+  hours, so ten tries span about two days and an outage of a couple of hours
+  does not give up the messages in it. At most 10 claim writes per message.
+- **Alert for dead entries.** The sender e-mails ONE alert to the verified
+  recipient for `dead:` entries not yet alerted: the count, the time, and
+  the key ids (each a time and a random id) with their written times (20 at
+  most, then "and N more"), and where to read them: Cloudflare dashboard,
+  Workers & Pages, KV, the OUTBOX namespace, keys starting `dead:`. Never a
+  name, address or message text. The sender lists `dead:` only while an
+  alert is pending (`deadPending` in `health`).
+- **Slow drain.** When the oldest `msg:` entry is older than 15 minutes the
   sender e-mails one alert for it, and no more for the same message.
 - **Sent, delete failed.** If the send worked but the delete did not, the
-  entry is marked sent (or the delete is retried) and logged as
-  `contact.sent-delete-failed`; no run sends it again.
+  entry is marked sent and logged as `contact.sent-delete-failed`; if the
+  delete fails again it moves to `dead:` (already alerted: it was
+  delivered). No run sends it again.
 - **Time.** A message sent by the cron carries the time the visitor wrote
   (kept in the key), not the cron time.
 - **Health.** The sender writes the key `health` (time of the last good cron
@@ -162,8 +175,8 @@ reads. A normal day uses: 1 write and 1 delete per contact message; the
 sender's cron 288 list calls (one more only while something is held) and 288
 reads of `health`; the monitor 288 reads and 288 list calls; `health` and
 the monitor's `state` are written only when they change (a handful a day).
-A message that keeps failing costs at most 10 claim writes, then 1 for the
-alert mark. If the daily write limit is reached, the Function sends inside
+A message that keeps failing costs at most 10 claim writes, 1 write and 1
+delete to move it to `dead:`, and 1 for the alert mark. If the daily write limit is reached, the Function sends inside
 the request instead.
 
 ### Build

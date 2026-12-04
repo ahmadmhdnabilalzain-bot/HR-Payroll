@@ -13,9 +13,11 @@ export interface Health {
   lastSentAt: number | null;
   held: number;
   staleAlertedId: string | null;
+  /** Dead entries whose alert has not gone out (the sender lists `dead:` only when above 0). */
+  deadPending: number;
 }
 
-export const EMPTY_HEALTH: Health = { lastSentAt: null, held: 0, staleAlertedId: null };
+export const EMPTY_HEALTH: Health = { lastSentAt: null, held: 0, staleAlertedId: null, deadPending: 0 };
 
 export async function readHealth(kv: KvLike): Promise<Health> {
   const raw = await kv.get(HEALTH_KEY);
@@ -26,6 +28,7 @@ export async function readHealth(kv: KvLike): Promise<Health> {
       lastSentAt: typeof v.lastSentAt === "number" ? v.lastSentAt : null,
       held: typeof v.held === "number" ? v.held : 0,
       staleAlertedId: typeof v.staleAlertedId === "string" ? v.staleAlertedId : null,
+      deadPending: typeof v.deadPending === "number" ? v.deadPending : 0,
     };
   } catch {
     return EMPTY_HEALTH;

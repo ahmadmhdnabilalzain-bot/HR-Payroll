@@ -3,7 +3,7 @@ import { runChecks } from "../../workers/monitor/src/checks";
 import { monitor } from "../../workers/monitor/src/run";
 import { DOWN_AFTER, UP_AFTER, decide, type State } from "../../workers/monitor/src/state";
 import type { Env, OutgoingEmail } from "../../workers/monitor/src/types";
-import { MIN_AGE_MS, STALE_MS, enqueue } from "../../src/lib/outbox";
+import { MIN_AGE_MS, STALE_MS, deadKey, enqueue } from "../../src/lib/outbox";
 
 const T = 1_800_000_000_000;
 const up = (since = T, failures = 0): State => ({ status: "up", since, failures, successes: 0 });
@@ -264,6 +264,21 @@ describe("monitor: held messages not draining", () => {
     expect(mail?.subject).toMatch(/not draining/i);
     expect(mail?.text).toMatch(/held messages not draining/i);
     for (const secret of ["Sara", "sara@example.ae", "Hi\n"]) expect(JSON.stringify(mail)).not.toContain(secret);
+  });
+
+  it("a dead entry does not make the check fail, a live old one still does", async () => {
+    const { env, sent, outbox } = setup(up(T, DOWN_AFTER - 1));
+    const id = await enqueue(outbox, { name: "Sara" }, T);
+    const value = (await outbox.get(id)) ?? "";
+    await outbox.delete(id);
+    await outbox.put(deadKey(id), value); // given up: moved out of msg:
+    await monitor(env, fine(), T + STALE_MS + 60_000);
+    expect(sent).not.toHaveBeenCalled();
+    await enqueue(outbox, { name: "Omar" }, T + 1);
+    await monitor(env, fine(), T + STALE_MS + 60_000);
+    await monitor(env, fine(), T + STALE_MS + 120_000); // two failed runs in a row
+    expect(sent).toHaveBeenCalledTimes(1);
+    expect(sent.mock.lastCall?.[0].subject).toMatch(/not draining/i);
   });
 
   it("an unreadable outbox counts as a failed check, not a crash", async () => {

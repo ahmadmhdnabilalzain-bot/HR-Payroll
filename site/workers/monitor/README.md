@@ -12,9 +12,11 @@ sends nothing on a healthy run.
    The form refuses before it stores or sends anything, so this never
    delivers an e-mail.
 
-4. The held messages: one KV list of the contact outbox (binding `OUTBOX`,
-   read only, no visitor data read). The oldest entry must be younger than
-   15 minutes, else "held messages not draining". Skipped without the binding.
+4. The held messages: one KV list of the `msg:` prefix of the contact outbox
+   (binding `OUTBOX`, read only, no visitor data read). The oldest entry must
+   be younger than 15 minutes, else "held messages not draining". Entries the
+   sender has given up on live under `dead:` and are not looked at, so they
+   cannot hold the monitor in "down". Skipped without the binding.
 
 Every request has a 10 second timeout; one that does not answer counts as a
 failure. The page body is never put in an e-mail or a log.

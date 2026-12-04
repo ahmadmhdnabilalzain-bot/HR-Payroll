@@ -4,6 +4,7 @@ import {
   STALE_MS,
   createdAt,
   heldSummary,
+  listUndelivered,
   markAlerted,
   sweep,
   type KvLike,
@@ -17,7 +18,15 @@ import { parsePayload } from "./payload";
 import { deliver } from "./send";
 import type { Env } from "./types";
 
-const NOTHING: SweepResult = { tried: 0, sent: 0, failed: 0, listed: 0, abandoned: [], deleteFailed: 0, kvErrors: 0 };
+const NOTHING: SweepResult = {
+  tried: 0,
+  sent: 0,
+  failed: 0,
+  listed: 0,
+  buried: 0,
+  deleteFailed: 0,
+  kvErrors: 0,
+};
 const EMPTY_SUMMARY = { count: 0, oldestId: null, oldestAgeMs: 0 };
 
 /**
@@ -34,7 +43,7 @@ export async function runSweep(env: Env, now: number): Promise<SweepResult> {
   const result = await sweep(kv, (message, id) => sendHeld(env, message, id), now);
   const next = await alertAndSummarise(env, kv, result, health, now);
   await safely(() => writeHealthIfChanged(kv, health, next), false);
-  log("info", "contact.sweep", "cron", { ...result, abandoned: result.abandoned.length });
+  log("info", "contact.sweep", "cron", { ...result });
   return result;
 }
 
@@ -62,22 +71,38 @@ async function alertAndSummarise(
   const summary = empty ? EMPTY_SUMMARY : await safely(() => heldSummary(kv, now), null);
   if (summary === null) return health;
   let staleAlertedId = summary.oldestId === null ? null : health.staleAlertedId;
+  let deadPending = Math.max(health.deadPending, result.buried);
   if (to.ok) {
-    await alertUndelivered(env, kv, to.value, result.abandoned, now);
+    deadPending = await alertUndelivered(env, kv, to.value, deadPending, now);
     if (await alertWaiting(env, to.value, summary, health, now)) staleAlertedId = summary.oldestId;
   }
   return {
     lastSentAt: result.sent > 0 ? now : health.lastSentAt,
     held: summary.count,
     staleAlertedId,
+    deadPending,
   };
 }
 
-/** One alert for the messages given up on; they are marked only once it went. */
-async function alertUndelivered(env: Env, kv: KvLike, to: string, ids: string[], now: number): Promise<void> {
-  if (ids.length === 0) return;
-  const mail = composeAlert("undelivered", to, ids.length, new Date(now));
-  if ((await deliver(env.EMAIL, mail, "alert-undelivered")) === "sent") await markAlerted(kv, ids);
+/**
+ * One alert for the dead entries not yet alerted, with their ids. `dead:` is
+ * listed only when something is pending. Returns how many are still pending.
+ */
+async function alertUndelivered(
+  env: Env,
+  kv: KvLike,
+  to: string,
+  pending: number,
+  now: number,
+): Promise<number> {
+  if (pending === 0) return 0;
+  const ids = await safely(() => listUndelivered(kv), null);
+  if (ids === null) return pending;
+  if (ids.length === 0) return 0;
+  const mail = composeAlert("undelivered", to, ids.length, new Date(now), 0, ids);
+  if ((await deliver(env.EMAIL, mail, "alert-undelivered")) !== "sent") return ids.length;
+  await markAlerted(kv, ids);
+  return 0;
 }
 
 /** One alert per stuck message once it is older than 15 minutes. True when sent. */

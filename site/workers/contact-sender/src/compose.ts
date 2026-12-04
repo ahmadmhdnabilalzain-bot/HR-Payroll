@@ -1,4 +1,5 @@
 import { LIMITS, NOTICE_DATE, type ContactSubject } from "../../../src/lib/contact";
+import { createdAt } from "../../../src/lib/outbox";
 import { MAX_SUBJECT_CHARS } from "./limits";
 import { escapeHtml, multiLine, oneLine } from "./text";
 import type { OutgoingEmail, SenderPayload } from "./types";
@@ -43,6 +44,7 @@ export function composeAlert(
   count: number,
   now: Date,
   oldestAgeMinutes = 0,
+  deadIds: string[] = [],
 ): OutgoingEmail {
   const noun = count === 1 ? "message" : "messages";
   const subject =
@@ -54,6 +56,8 @@ export function composeAlert(
       ? [
           `${count} contact ${noun} could not be delivered after repeated tries.`,
           "They stay held, and are deleted 7 days after they were written.",
+          ...deadLines(deadIds),
+          DASHBOARD_LINE,
         ]
       : [
           `${count} contact ${noun} held; the oldest has waited ${oldestAgeMinutes} minutes.`,
@@ -63,6 +67,19 @@ export function composeAlert(
   const text = [...lines, time, ""].join("\n");
   const html = [...lines, time].map((l) => `<p>${escapeHtml(l)}</p>`).join("\n");
   return { to, from: FROM, replyTo: to, subject, text, html };
+}
+
+const MAX_LISTED_IDS = 20;
+const DASHBOARD_LINE =
+  "Read them in the Cloudflare dashboard: Workers & Pages, KV, the OUTBOX namespace, keys starting dead:";
+
+/** Key ids are a time and a random id: no personal data. */
+function deadLines(ids: string[]): string[] {
+  const lines = ids
+    .slice(0, MAX_LISTED_IDS)
+    .map((id) => `${id} (written ${new Date(createdAt(id)).toISOString()})`);
+  if (ids.length > MAX_LISTED_IDS) lines.push(`and ${ids.length - MAX_LISTED_IDS} more`);
+  return lines;
 }
 
 function subjectFor(payload: SenderPayload): string {

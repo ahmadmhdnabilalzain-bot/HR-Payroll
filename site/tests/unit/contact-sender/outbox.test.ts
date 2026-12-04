@@ -2,17 +2,19 @@ import { describe, expect, it, vi } from "vitest";
 import { handleRequest } from "../../../workers/contact-sender/src/handler";
 import { runSweep } from "../../../workers/contact-sender/src/scheduled";
 import type { Env, OutgoingEmail } from "../../../workers/contact-sender/src/types";
-import { CLAIM_MS, MIN_AGE_MS, STALE_MS, enqueue, release, type KvLike } from "../../../src/lib/outbox";
+import { composeAlert } from "../../../workers/contact-sender/src/compose";
+import { BACKOFF_MAX_MS, MIN_AGE_MS, STALE_MS, enqueue, release, type KvLike } from "../../../src/lib/outbox";
 
 const T0 = 1_800_000_000_000;
 const held = { name: "Sara", email: "sara@example.ae", message: "Hello", subject: "demo", consent: true, lang: "en" };
 
-function memoryKv(): KvLike & { size(): number; puts: Map<string, number> } {
+function memoryKv(): KvLike & { size(): number; dead(): string[]; puts: Map<string, number> } {
   const store = new Map<string, string>();
   const puts = new Map<string, number>();
   return {
     puts,
     size: () => [...store.keys()].filter((k) => k.startsWith("msg:")).length,
+    dead: () => [...store.keys()].filter((k) => k.startsWith("dead:")),
     get: async (k) => store.get(k) ?? null,
     put: async (k, v) => {
       puts.set(k, (puts.get(k) ?? 0) + 1);
@@ -129,6 +131,8 @@ describe("sender: cron sweep", () => {
   });
 });
 
+const DASHBOARD_LINE =
+  "Read them in the Cloudflare dashboard: Workers & Pages, KV, the OUTBOX namespace, keys starting dead:";
 const isAlert = (m: OutgoingEmail) => m.subject.startsWith("MubinFlow:");
 const refusesVisitorMail: Send = async (m) => {
   if (!isAlert(m)) throw Object.assign(new Error("no"), { code: "E_SEND" });
@@ -140,7 +144,7 @@ async function cron(env: Env, times: number, from = T0 + MIN_AGE_MS + 1): Promis
   let now = from;
   for (let i = 0; i < times; i++) {
     await runSweep(env, now);
-    now += CLAIM_MS + 1;
+    now += BACKOFF_MAX_MS + 1; // past any retry wait
   }
   return now;
 }
@@ -159,13 +163,26 @@ describe("sender: alert after 10 failed attempts", () => {
     for (const secret of ["Sara", "sara@example.ae", "Hello"]) expect(everything).not.toContain(secret);
   });
 
-  it("stops sending that message after the 10th attempt but keeps it held", async () => {
+  it("names the held entries and says where to read them", async () => {
+    const { env, spy, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await cron(env, 12);
+    const alert = spy.mock.calls.map((c) => c[0]).find((m) => m.subject.includes("could not be delivered"));
+    const [deadId] = kv.dead();
+    expect(alert?.text).toContain(deadId);
+    expect(alert?.text).toContain(new Date(T0).toISOString());
+    expect(alert?.text).toContain(DASHBOARD_LINE);
+    expect(alert?.html).toContain(deadId);
+  });
+
+  it("stops sending that message after the 10th attempt and moves it to dead:", async () => {
     const { env, spy, kv } = setup(refusesVisitorMail);
     await enqueue(kv, held, T0);
     await cron(env, 14);
     const tries = spy.mock.calls.map((c) => c[0]).filter((m) => !isAlert(m));
     expect(tries).toHaveLength(10);
-    expect(kv.size()).toBe(1);
+    expect(kv.size()).toBe(0); // msg: holds only what is still being tried
+    expect(kv.dead()).toHaveLength(1);
   });
 
   it("tries the alert again on the next run when it could not be sent", async () => {
@@ -182,7 +199,7 @@ describe("sender: alert after 10 failed attempts", () => {
     expect(delivered).toBe(0);
     alertsWork = true;
     await runSweep(env, now);
-    await runSweep(env, now + CLAIM_MS + 1);
+    await runSweep(env, now + BACKOFF_MAX_MS + 1);
     expect(delivered).toBe(1);
   });
 });
@@ -240,5 +257,29 @@ describe("sender: health record", () => {
     await enqueue(kv, held, T0);
     await cron(env, 4);
     expect(kv.puts.get("health")).toBeLessThanOrEqual(2);
+  });
+});
+
+describe("composeAlert: undelivered", () => {
+  const ids = Array.from({ length: 25 }, (_, i) => `dead:${String(T0 + i).padStart(15, "0")}-id${i}`);
+
+  it("lists at most 20 ids, each with its written time, and says how many more", () => {
+    const mail = composeAlert("undelivered", "inbox@example.test", ids.length, new Date(T0), 0, ids);
+    expect(mail.text).toContain(ids[0]);
+    expect(mail.text).toContain(ids[19]);
+    expect(mail.text).not.toContain(ids[20]);
+    expect(mail.text).toContain("and 5 more");
+    expect(mail.text).toContain(new Date(T0 + 19).toISOString());
+    expect(mail.text).toContain(DASHBOARD_LINE);
+  });
+
+  it("carries nothing from a visitor's message", () => {
+    const mail = composeAlert("undelivered", "inbox@example.test", 1, new Date(T0), 0, [ids[0] ?? ""]);
+    for (const secret of ["Sara", "sara@example.ae", "Hello"]) expect(JSON.stringify(mail)).not.toContain(secret);
+  });
+
+  it("the waiting alert does not carry ids or the dashboard line", () => {
+    const mail = composeAlert("waiting", "inbox@example.test", 2, new Date(T0), 20);
+    expect(mail.text).not.toContain("dead:");
   });
 });
