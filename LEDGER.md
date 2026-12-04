@@ -7597,3 +7597,17 @@ notice date to be explained and fixed.
   7 أيام") and "if you become a client" became a gender-neutral sentence
   ("وإذا تعاقدنا معك، يحدد الاتفاق بيننا ما يحدث بعد ذلك"). New tests cover
   both. A native read is still advisable before a paid launch.
+
+## 29za. Website: standards-required scanner items fixed (4 Dec 2026)
+
+ZAP triage after the first scan. Fixed because a standard asks for it: Cross-Origin-Embedder-Policy
+`require-corp` (completes COOP + CORP isolation); the host default `Access-Control-Allow-Origin: *` is
+detached with `! Access-Control-Allow-Origin` in the generated `_headers`; the one HTML comment (form
+honeypot) removed. Tests first: two e2e assertions failed, then passed. Gate green (244 unit, 57 e2e).
+Commit 3a0df3c5b; Pages redeployed (cdb10528). Live: COEP present, no `access-control-*` header, no
+`<!--` on `/` or `/ar/`; 200 on pages, icon and `/site.webmanifest`; 404 unknown; 403 foreign Origin;
+422 empty post.
+Left as is, on purpose: HSTS "warning" (header is sent over HTTPS; it must not be sent over HTTP),
+cache and "storable" notes (public static pages), Base64 note (none in dist), Anti-CSRF token (no
+cookies; Origin/Sec-Fetch-Site check already answers 403), Sec-Fetch-Dest (scanner request).
+Not done: 26 gitleaks findings in test files are not triaged yet.
