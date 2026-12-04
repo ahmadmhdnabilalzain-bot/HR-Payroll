@@ -251,12 +251,17 @@ decides it; if refused, remove the block and the limit is off.
 Deploying is the lead's job, on the owner's word; nothing in this
 repository deploys by itself.
 
-1. Deploy the Pages project first (static output in `dist/`, Functions
-   artefacts in `artefacts/functions/`).
-2. Then upload the sender Worker (`pnpm build:sender`, then the upload with
-   its bindings). This order matters: a new Pages build works with the old
-   sender, but a new sender can refuse messages from an old Pages build.
-3. Check the form once on the live address.
+1. Upload the sender Worker first (`pnpm build:sender`, then the upload
+   with its bindings and its cron).
+2. Then deploy the Pages project (static output in `dist/`, Functions
+   artefacts in `artefacts/functions/`), with its KV and service bindings.
+3. Then the monitor Worker (`pnpm build:monitor`), last.
+4. Check the form once on the live address.
+
+This order held for the outbox release (4 Dec 2026): the new sender accepts
+the old Function, and the new Function also works with the old sender (it
+only counts the visitor twice). Check that again for any later change to the
+payload or to the /admit path.
 
 Roll back:
 
@@ -264,7 +269,7 @@ Roll back:
   the earlier one, "Rollback") or with the API.
 - Sender Worker: re-upload the previous version (Workers, the Worker,
   Deployments, the earlier version).
-- Roll the sender back before Pages when both go back.
+- Roll back in the reverse order: monitor, then Pages, then the sender.
 
 The launch switch is `launch.json`. While it says `false` every page asks
 not to be indexed and `robots.txt` hides the sitemap. The lead sets it to

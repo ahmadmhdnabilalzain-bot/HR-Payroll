@@ -701,3 +701,14 @@ Website, 3 December 2026 (later): real product screens are in
 `site/public/product/`, captured from `apps/web` by
 `site/scripts/capture-product.mjs`; see `site/README.md` and LEDGER 29k.
 
+
+Website, 4 December 2026: PR #4 is merged and deployed to https://mubinflow.ae
+(LEDGER 29y has the ids, the order and the live proof). Contact form: the
+Function holds each message in KV, answers at once and sends in the
+background; the sender's 5-minute cron sweeps what is left; a monitor Worker
+watches the site and the outbox. Open: the owner confirms the proof mail
+arrived once; the form's answer time is unmeasured; gitleaks reports 26
+findings in test files (untriaged); ZAP has 10 warnings; the Arabic privacy
+sentence needs a native review; NOTICE_DATE was not changed with the privacy
+text; the Tasjeel registrant organisation is not set (refused once, then
+dropped by the owner); the Search Console TXT record must stay.

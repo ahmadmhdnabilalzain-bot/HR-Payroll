@@ -7528,3 +7528,50 @@ Found by the lead on the deployed preview and by the security review of
 - An address with control characters or format marks (direction overrides,
   zero-width characters) is refused on both hops; it is the reply-to.
 - One new Arabic line (contact.sending), in the tenth round of the list.
+
+## 29y. Website: outbox release merged, deployed and proved live (4 Dec 2026)
+
+PR #4 (outbox, monitor, scan workflow, hook) merged as a merge commit after
+43 of 43 checks passed: default branch `claude/quirky-wozniak-b7xkvr` is at
+7a85a5481531cc722e1232dad1e97a09247f7c9e. Deployed the same day.
+
+- Rollback targets recorded first: Pages deployment
+  3dd3acfd-9a61-4811-a87c-81b515fa3839, sender version
+  f7472605-7ddd-423f-af78-ae0640389130.
+- Order used: sender, then Pages, then monitor. A new Function with the old
+  sender works (the old sender treats /admit as a plain POST and counts the
+  visitor twice); an old Function with the new sender works too. Sender
+  first, because the cron and KV binding are harmless before Pages writes
+  anything, and a held message is never left without a sweeper.
+  `site/README.md` now says so (it said Pages first).
+- Sender mubinflow-contact: version dbfcc17c-1928-4cb4-94e6-c6d49c84dc2a,
+  bindings CONTACT_TO, EMAIL (restricted), OUTBOX, RATE_LIMIT, cron
+  `*/5 * * * *`, invocation logs off, own workers.dev off.
+- The account had no workers.dev subdomain and a cron needs one: the owner
+  approved creating it ("mubinflow"); each Worker's own address stays off.
+- Pages `mubinflow`: KV binding OUTBOX added, CONTACT_SENDER kept,
+  production deployment 1fe24f23-ed9d-4444-9a40-f89886bc392a.
+- Monitor mubinflow-monitor: STATE, OUTBOX, EMAIL (restricted), MONITOR_TO,
+  cron `*/5 * * * *`, invocation logs off, workers.dev off.
+- Live proof: / and /ar/ 200, unknown path 404, no consent 422, cross-site
+  403. One real submission: the page said "Request sent", the sender logged
+  contact.sent, OUTBOX held no msg: key afterwards. The sweep logged
+  contact.sweep with kvErrors 0; the monitor wrote state "up". KV today
+  (partial): 1 write, 1 delete, 62 lists (many from our own checks).
+- Not measured: the time to the 200 answer (the form is script-driven and
+  the timing was not captured; a second submission was not made). Whether
+  the mail arrived once is the owner's check.
+- site-scan on the default branch (run 47251600705): ZAP 0 fail, 10 warn,
+  61 pass (Cache-control, Suspicious Comments, HSTS not set, Storable and
+  Cacheable, Retrieved from Cache, Base64 Disclosure, Cross-Domain
+  Misconfiguration, Anti-CSRF Tokens, COEP, Sec-Fetch-Dest); smoke in
+  WebKit and Firefox passed; gitleaks failed with 26 findings over 4447
+  commits (22 generic-api-key, 2 stripe-access-token, 1 jwt, 1 github-pat),
+  all in test or fixture files, none under site/. Not triaged; nothing
+  fixed.
+- Search Console: domain property mubinflow.ae verified by a TXT record on
+  the Cloudflare zone (keep it). Sitemap submitted: status Success, 6 pages.
+- Tasjeel: two-step login was already on. The registrant organisation
+  change was tried on mubinflow.ae; the registrar refused it ("contact
+  support") and nothing was stored. The owner then said to ignore contact
+  info: not done on any domain.
