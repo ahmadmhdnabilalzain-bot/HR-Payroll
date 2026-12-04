@@ -3,7 +3,6 @@ import { log } from "../../../src/lib/log";
 import {
   STALE_MS,
   createdAt,
-  heldSummary,
   listUndelivered,
   markAlerted,
   sweep,
@@ -23,11 +22,12 @@ const NOTHING: SweepResult = {
   sent: 0,
   failed: 0,
   listed: 0,
+  held: 0,
+  oldestId: null,
   buried: 0,
   deleteFailed: 0,
   kvErrors: 0,
 };
-const EMPTY_SUMMARY = { count: 0, oldestId: null, oldestAgeMs: 0 };
 
 /**
  * The 5-minute cron: delivers messages the Function left in the outbox
@@ -43,7 +43,8 @@ export async function runSweep(env: Env, now: number): Promise<SweepResult> {
   const result = await sweep(kv, (message, id) => sendHeld(env, message, id), now);
   const next = await alertAndSummarise(env, kv, result, health, now);
   await safely(() => writeHealthIfChanged(kv, health, next), false);
-  log("info", "contact.sweep", "cron", { ...result });
+  const { tried, sent, failed, listed, held, buried, deleteFailed, kvErrors } = result;
+  log("info", "contact.sweep", "cron", { tried, sent, failed, listed, held, buried, deleteFailed, kvErrors });
   return result;
 }
 
@@ -66,19 +67,22 @@ async function alertAndSummarise(
   now: number,
 ): Promise<Health> {
   const to = recipientFrom(env);
-  // An empty listing needs no second list (KV free plan: 1,000 lists a day).
-  const empty = result.listed === 0 && result.kvErrors === 0;
-  const summary = empty ? EMPTY_SUMMARY : await safely(() => heldSummary(kv, now), null);
-  if (summary === null) return health;
-  let staleAlertedId = summary.oldestId === null ? null : health.staleAlertedId;
+  // The sweep's one list says what is held. If that list failed we know
+  // nothing new about the held messages and keep the old figures; what was
+  // buried this run is never dropped, whatever else failed.
+  const listFailed = result.listed === 0 && result.kvErrors > 0;
   let deadPending = Math.max(health.deadPending, result.buried);
+  let staleAlertedId = result.oldestId === null ? null : health.staleAlertedId;
+  if (listFailed) staleAlertedId = health.staleAlertedId;
   if (to.ok) {
     deadPending = await alertUndelivered(env, kv, to.value, deadPending, now);
-    if (await alertWaiting(env, to.value, summary, health, now)) staleAlertedId = summary.oldestId;
+    if (!listFailed && (await alertWaiting(env, to.value, result, health, now))) {
+      staleAlertedId = result.oldestId;
+    }
   }
   return {
     lastSentAt: result.sent > 0 ? now : health.lastSentAt,
-    held: summary.count,
+    held: listFailed ? health.held : result.held,
     staleAlertedId,
     deadPending,
   };
@@ -109,14 +113,15 @@ async function alertUndelivered(
 async function alertWaiting(
   env: Env,
   to: string,
-  summary: { count: number; oldestId: string | null; oldestAgeMs: number },
+  result: SweepResult,
   health: Health,
   now: number,
 ): Promise<boolean> {
-  if (summary.oldestId === null || summary.oldestAgeMs <= STALE_MS) return false;
-  if (summary.oldestId === health.staleAlertedId) return false;
-  const minutes = Math.floor(summary.oldestAgeMs / 60_000);
-  const mail = composeAlert("waiting", to, summary.count, new Date(now), minutes);
+  const { oldestId } = result;
+  if (oldestId === null || now - createdAt(oldestId) <= STALE_MS) return false;
+  if (oldestId === health.staleAlertedId) return false;
+  const minutes = Math.floor((now - createdAt(oldestId)) / 60_000);
+  const mail = composeAlert("waiting", to, result.held, new Date(now), minutes);
   return (await deliver(env.EMAIL, mail, "alert-waiting")) === "sent";
 }
 

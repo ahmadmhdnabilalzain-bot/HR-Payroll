@@ -18,12 +18,16 @@
  * Value: JSON `{ message, claimedAt, attempts, sentAt, alerted, buried }`.
  *
  * Retries back off: the wait after try n is 10 min x 2^(n-1), capped at 12
- * hours, so ten tries span about two days. The 10-minute claim is the first
- * step of that wait and the guard against two senders at once. KV is not
- * atomic, so the claim narrows the window rather than closing it; the
- * 2-minute minimum age (the Function finishes in seconds) keeps the two
- * senders apart in practice. After a good send whose delete fails the entry
- * is marked `sentAt`, and no run sends it again.
+ * hours, so ten tries span about two days. Each try first writes
+ * `claimedAt`; the first 10 minutes of the wait are the guard against two
+ * senders at once. KV is not atomic, so that narrows the window rather than
+ * closing it; the 2-minute minimum age (the Function finishes in seconds)
+ * keeps the two senders apart in practice. After a good send whose delete
+ * fails the entry is marked `sentAt`, and no run sends it again.
+ *
+ * Accepted trade-off: a send that timed out may still have gone through, so
+ * the cron tries that message again and the owner may, rarely, get one
+ * message twice. The design prefers that to losing a message.
  */
 import { log } from "./log";
 
@@ -77,6 +81,10 @@ export interface SweepResult {
   failed: number;
   /** Keys the listing returned: 0 means an empty outbox (no second list). */
   listed: number;
+  /** Messages still in `msg:` and still being tried after this run. */
+  held: number;
+  /** The oldest of those, or null. */
+  oldestId: string | null;
   /** Messages moved to `dead:` this run (they have not been alerted yet). */
   buried: number;
   /** Good sends whose entry could not be deleted. */
@@ -112,22 +120,6 @@ export async function enqueue(kv: KvLike, message: Message, now: number): Promis
 }
 
 /**
- * Takes the message for sending and counts the try. Null when it is gone
- * (sent or expired), unreadable, already sent, dead, or not yet due.
- */
-export async function claim(kv: KvLike, id: string, now: number): Promise<Message | null> {
-  const entry = await read(kv, id);
-  if (entry === null || !tryable(entry, now)) return null;
-  await write(kv, id, { ...entry, claimedAt: now, attempts: entry.attempts + 1 });
-  return entry.message;
-}
-
-/** Deletes a message after a successful send. */
-export function release(kv: KvLike, id: string): Promise<void> {
-  return kv.delete(id);
-}
-
-/**
  * After a good send: delete the entry; if that fails, mark it as sent so no
  * run sends it again; if that fails too, say so ("stuck": a later run may
  * send it a second time). Never throws.
@@ -152,11 +144,15 @@ export async function settle(kv: KvLike, id: string, now: number): Promise<Settl
   return result;
 }
 
-/** The dead entries whose "could not be delivered" alert has not gone out. */
+/**
+ * The dead entries whose "could not be delivered" alert has not gone out.
+ * Keys list oldest first, so the newest DEAD_READS are read: old, long
+ * alerted entries must not hide a new one.
+ */
 export async function listUndelivered(kv: KvLike): Promise<string[]> {
   const { keys } = await kv.list({ prefix: DEAD_PREFIX, limit: 1000 });
   const ids: string[] = [];
-  for (const { name } of keys.slice(0, DEAD_READS)) {
+  for (const { name } of keys.slice(-DEAD_READS)) {
     const entry = await read(kv, name);
     if (entry !== null && !entry.alerted && entry.sentAt === null) ids.push(name);
   }
@@ -176,27 +172,12 @@ export async function markAlerted(kv: KvLike, ids: string[]): Promise<void> {
 }
 
 /**
- * How many messages are still being tried and how old the oldest is. The
- * `msg:` prefix holds nothing else, so the keys alone say it: no reads.
- */
-export async function heldSummary(
-  kv: KvLike,
-  now: number,
-): Promise<{ count: number; oldestId: string | null; oldestAgeMs: number }> {
-  const { keys } = await kv.list({ prefix: PREFIX, limit: 1000 });
-  const oldestId = keys[0]?.name ?? null;
-  return {
-    count: keys.length,
-    oldestId,
-    oldestAgeMs: oldestId === null ? 0 : now - createdAt(oldestId),
-  };
-}
-
-/**
  * One cron run: at most MAX_PER_SWEEP old messages, one attempt each, the
  * oldest first. A message is deleted only after `send` says "sent"; a
  * failure (or a throw) leaves it for a later try. A KV error on one
- * message skips that message, never the run.
+ * message skips that message, never the run. It makes ONE list call and
+ * reports from it what is still held afterwards (`held`, `oldestId`): the
+ * caller needs no second list.
  */
 export async function sweep(kv: KvLike, send: Send, now: number): Promise<SweepResult> {
   const result: SweepResult = {
@@ -204,6 +185,8 @@ export async function sweep(kv: KvLike, send: Send, now: number): Promise<SweepR
     sent: 0,
     failed: 0,
     listed: 0,
+    held: 0,
+    oldestId: null,
     buried: 0,
     deleteFailed: 0,
     kvErrors: 0,
@@ -218,31 +201,47 @@ export async function sweep(kv: KvLike, send: Send, now: number): Promise<SweepR
     return result;
   }
   result.listed = keys.length;
+  const stillHeld: string[] = [];
   for (const { name } of keys) {
-    if (result.tried >= MAX_PER_SWEEP) break;
-    if (now - createdAt(name) < MIN_AGE_MS) break;
+    if (result.tried >= MAX_PER_SWEEP || now - createdAt(name) < MIN_AGE_MS) {
+      stillHeld.push(name); // not looked at this run
+      continue;
+    }
     try {
-      await visit(kv, name, send, now, result);
+      if ((await visit(kv, name, send, now, result)) === "held") stillHeld.push(name);
     } catch {
       result.kvErrors += 1;
+      stillHeld.push(name);
     }
   }
+  result.held = stillHeld.length;
+  result.oldestId = stillHeld[0] ?? null;
   return result;
 }
 
+/** "held": still in `msg:` and still being tried. "gone": sent, dead or expired. */
 async function visit(
   kv: KvLike,
   id: string,
   send: Send,
   now: number,
   result: SweepResult,
-): Promise<void> {
+): Promise<"held" | "gone"> {
   const entry = await read(kv, id);
-  if (entry === null) return;
-  if (entry.buried) return void (await kv.delete(id).catch(() => undefined));
-  if (entry.sentAt !== null) return clearSent(kv, id, entry, result);
-  if (entry.attempts >= MAX_ATTEMPTS) return bury(kv, id, entry, result);
-  if (!tryable(entry, now)) return;
+  if (entry === null) return "gone";
+  if (entry.buried) {
+    await kv.delete(id).catch(() => undefined);
+    return "gone";
+  }
+  if (entry.sentAt !== null) {
+    await clearSent(kv, id, entry, result);
+    return "gone";
+  }
+  if (entry.attempts >= MAX_ATTEMPTS) {
+    await bury(kv, id, entry, result);
+    return "gone";
+  }
+  if (!tryable(entry, now)) return "held";
   const attempts = entry.attempts + 1;
   const tried: Entry = { ...entry, claimedAt: now, attempts };
   await write(kv, id, tried);
@@ -250,10 +249,12 @@ async function visit(
   if ((await attempt(send, entry.message, id)) === "sent") {
     result.sent += 1;
     if ((await settle(kv, id, now)) !== "deleted") result.deleteFailed += 1;
-    return;
+    return "gone";
   }
   result.failed += 1;
-  if (attempts >= MAX_ATTEMPTS) await bury(kv, id, tried, result);
+  if (attempts < MAX_ATTEMPTS) return "held";
+  await bury(kv, id, tried, result);
+  return "gone";
 }
 
 /** A sent entry: delete it; if the delete fails again, move it out of `msg:`. */

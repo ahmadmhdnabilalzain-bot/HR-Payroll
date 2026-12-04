@@ -18,8 +18,11 @@ const SEND_TIMEOUT_MS = 20_000;
  * gone. Only the Cloudflare error code is logged: the error text can name
  * the recipient.
  *
- * Never retried, here or by the caller: a send that timed out may still
- * have gone through, and a second attempt would deliver the mail twice.
+ * Never retried inside this function or inside a visitor's request. After a
+ * send that timed out the message stays in the outbox and the cron tries it
+ * again later (see lib/outbox.ts). A timed-out send may still have gone
+ * through, so the owner may, rarely, receive one message twice. That is the
+ * accepted trade-off: a rare duplicate rather than a lost message.
  */
 export async function deliver(
   binding: SendEmailBinding,

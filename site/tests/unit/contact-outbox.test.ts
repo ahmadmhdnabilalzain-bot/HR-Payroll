@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "../../functions/api/contact";
 import type { Env, ServiceBinding } from "../../functions/_shared/types";
-import { claim, type KvLike } from "../../src/lib/outbox";
+import { sweep, type KvLike } from "../../src/lib/outbox";
 
 const good = { name: "Sara", email: "sara@example.ae", message: "Hello", subject: "demo" as const, consent: true };
 
@@ -178,6 +178,8 @@ describe("POST /api/contact with the outbox", () => {
     await settle();
     const [id] = kv.keys();
     expect(JSON.parse(kv.value(id ?? "") ?? "{}").sentAt).toEqual(expect.any(Number));
-    expect(await claim(kv, id ?? "", Date.now() + 60 * 60_000)).toBeNull();
+    let resent = 0;
+    await sweep(kv, async () => (resent++, "sent"), Date.now() + 60 * 60_000);
+    expect(resent).toBe(0); // marked as sent: no run sends it again
   });
 });

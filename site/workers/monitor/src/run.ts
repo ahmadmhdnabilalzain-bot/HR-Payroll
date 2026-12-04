@@ -1,3 +1,4 @@
+import { log } from "../../../src/lib/log";
 import { STALE_MS, createdAt } from "../../../src/lib/outbox";
 import { runChecks, type CheckResult } from "./checks";
 import { decide, type Notice, type State } from "./state";
@@ -15,21 +16,47 @@ const DRAIN_DETAIL = "held messages not draining";
 export async function monitor(env: Env, fetchFn: typeof fetch, now: number): Promise<Notice> {
   const results = [...(await runChecks(fetchFn)), ...(await drainCheck(env, now))];
   const healthy = results.every((r) => r.ok);
-  const prev = await load(env);
-  const { next, notice } = decide(prev, healthy, now);
-  if (notice !== null) {
-    const to = env.MONITOR_TO?.trim() ?? "";
-    if (to === "") return null;
-    try {
-      await env.EMAIL.send(compose(notice, to, results, now));
-    } catch {
-      return null;
-    }
+  const loaded = await load(env);
+  // A failed read is "no history": decide nothing and send nothing this run.
+  if (loaded === "unreadable") return null;
+  const { next, notice } = decide(loaded, healthy, now);
+  const changed = loaded === null || JSON.stringify(loaded) !== JSON.stringify(next);
+  if (changed && !(await save(env, next))) return null;
+  if (notice === null) return null;
+  // The state is saved BEFORE the notice goes out: if KV cannot be written
+  // the notice is not sent, so it can never repeat every 5 minutes; the next
+  // run decides it again. If the e-mail then fails, the old state is put
+  // back so the next run tries the notice again (a missed notice retries).
+  const to = env.MONITOR_TO?.trim() ?? "";
+  if (to !== "" && (await sendNotice(env, notice, to, results, now))) return notice;
+  if (loaded !== null) await save(env, loaded);
+  return null;
+}
+
+async function sendNotice(
+  env: Env,
+  notice: "down" | "up",
+  to: string,
+  results: CheckResult[],
+  now: number,
+): Promise<boolean> {
+  try {
+    await env.EMAIL.send(compose(notice, to, results, now));
+    return true;
+  } catch {
+    return false;
   }
-  if (prev === null || JSON.stringify(prev) !== JSON.stringify(next)) {
-    await env.STATE.put(KEY, JSON.stringify(next));
+}
+
+/** Writes the state; logs and says false when KV refuses. */
+async function save(env: Env, state: State): Promise<boolean> {
+  try {
+    await env.STATE.put(KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    log("error", "monitor.state-write-failed", "cron");
+    return false;
   }
-  return notice;
 }
 
 /**
@@ -49,8 +76,15 @@ async function drainCheck(env: Env, now: number): Promise<CheckResult[]> {
   }
 }
 
-async function load(env: Env): Promise<State | null> {
-  const raw = await env.STATE.get(KEY);
+/** The saved state; null for no history; "unreadable" when KV could not be read. */
+async function load(env: Env): Promise<State | null | "unreadable"> {
+  let raw: string | null;
+  try {
+    raw = await env.STATE.get(KEY);
+  } catch {
+    log("error", "monitor.state-read-failed", "cron");
+    return "unreadable";
+  }
   if (raw === null) return null;
   try {
     const v = JSON.parse(raw) as State;

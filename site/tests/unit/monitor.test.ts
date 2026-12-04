@@ -207,6 +207,38 @@ describe("monitor run", () => {
     expect(JSON.parse(kv.store.get("state") ?? "{}").status).toBe("down");
   });
 
+  it("a failed state read does not abort the run: no history, nothing sent", async () => {
+    const { env, sent } = setup(up(T, DOWN_AFTER - 1));
+    env.STATE.get = async () => {
+      throw new Error("kv get");
+    };
+    await expect(monitor(env, fakeFetch(bad).fn, T + 1)).resolves.toBeNull();
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it("a failed state write sends no notice, so it cannot repeat every run", async () => {
+    const { env, sent, kv } = setup(up(T, DOWN_AFTER - 1));
+    const put = env.STATE.put;
+    env.STATE.put = async () => {
+      throw new Error("kv put");
+    };
+    for (let i = 1; i <= 5; i++) await monitor(env, fakeFetch(bad).fn, T + i);
+    expect(sent).not.toHaveBeenCalled();
+    env.STATE.put = put; // the write works again: the notice goes out once
+    await monitor(env, fakeFetch(bad).fn, T + 6);
+    await monitor(env, fakeFetch(bad).fn, T + 7);
+    expect(sent).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(kv.store.get("state") ?? "{}").status).toBe("down");
+  });
+
+  it("a failed state write on a quiet run does not throw", async () => {
+    const { env } = setup();
+    env.STATE.put = async () => {
+      throw new Error("kv put");
+    };
+    await expect(monitor(env, fine(), T)).resolves.toBeNull();
+  });
+
   it("never puts page content or the visitor's data in the e-mail", async () => {
     const { env, sent } = setup(up(T, DOWN_AFTER - 1));
     await monitor(env, fakeFetch({ home: new Response("SECRET-BODY", { status: 500 }) }).fn, T + 1);

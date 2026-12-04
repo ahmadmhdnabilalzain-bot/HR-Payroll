@@ -3,16 +3,24 @@ import { handleRequest } from "../../../workers/contact-sender/src/handler";
 import { runSweep } from "../../../workers/contact-sender/src/scheduled";
 import type { Env, OutgoingEmail } from "../../../workers/contact-sender/src/types";
 import { composeAlert } from "../../../workers/contact-sender/src/compose";
-import { BACKOFF_MAX_MS, MIN_AGE_MS, STALE_MS, enqueue, release, type KvLike } from "../../../src/lib/outbox";
+import { BACKOFF_MAX_MS, MIN_AGE_MS, STALE_MS, enqueue, type KvLike } from "../../../src/lib/outbox";
 
 const T0 = 1_800_000_000_000;
 const held = { name: "Sara", email: "sara@example.ae", message: "Hello", subject: "demo", consent: true, lang: "en" };
 
-function memoryKv(): KvLike & { size(): number; dead(): string[]; puts: Map<string, number> } {
+interface Lists {
+  count: number;
+  /** A list with this prefix throws. */
+  failPrefix: string | null;
+}
+
+function memoryKv(): KvLike & { size(): number; dead(): string[]; puts: Map<string, number>; lists: Lists } {
   const store = new Map<string, string>();
   const puts = new Map<string, number>();
+  const lists: Lists = { count: 0, failPrefix: null };
   return {
     puts,
+    lists,
     size: () => [...store.keys()].filter((k) => k.startsWith("msg:")).length,
     dead: () => [...store.keys()].filter((k) => k.startsWith("dead:")),
     get: async (k) => store.get(k) ?? null,
@@ -21,9 +29,12 @@ function memoryKv(): KvLike & { size(): number; dead(): string[]; puts: Map<stri
       store.set(k, v);
     },
     delete: async (k) => void store.delete(k),
-    list: async ({ prefix, limit }) => ({
-      keys: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit).map((name) => ({ name })),
-    }),
+    list: async ({ prefix, limit }) => {
+      lists.count += 1;
+      if (lists.failPrefix === prefix) throw new Error("kv list");
+      const names = [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit);
+      return { keys: names.map((name) => ({ name })) };
+    },
   };
 }
 
@@ -90,7 +101,7 @@ describe("sender: cron sweep", () => {
   it("does not send what the Function already delivered and deleted", async () => {
     const { env, spy, kv } = setup();
     const id = await enqueue(kv, held, T0);
-    await release(kv, id);
+    await kv.delete(id);
     await runSweep(env, T0 + MIN_AGE_MS + 1);
     expect(spy).not.toHaveBeenCalled();
   });
@@ -280,6 +291,49 @@ describe("composeAlert: undelivered", () => {
 
   it("the waiting alert does not carry ids or the dashboard line", () => {
     const mail = composeAlert("waiting", "inbox@example.test", 2, new Date(T0), 20);
-    expect(mail.text).not.toContain("dead:");
+    expect(mail.text).not.toContain(DASHBOARD_LINE);
+    expect(mail.text).not.toMatch(/dead:\d/);
+  });
+});
+
+describe("sender: a message given up on is always alerted", () => {
+  const undelivered = (spy: ReturnType<typeof setup>["spy"]) =>
+    spy.mock.calls.map((c) => c[0]).filter((m) => m.subject.includes("could not be delivered"));
+
+  it("keeps the alert pending when the dead listing fails, and sends it later", async () => {
+    const { env, spy, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    const tenthRun = await cron(env, 9);
+    kv.lists.failPrefix = "dead:";
+    await runSweep(env, tenthRun); // the 10th try: buried, but the alert cannot be listed
+    expect(undelivered(spy)).toHaveLength(0);
+    const health = JSON.parse((await kv.get("health")) ?? "null");
+    expect(health.deadPending).toBe(1);
+    kv.lists.failPrefix = "msg:"; // now the sweep's own list fails: still alerted
+    await runSweep(env, tenthRun + BACKOFF_MAX_MS + 1);
+    expect(undelivered(spy)).toHaveLength(1);
+    expect(JSON.parse((await kv.get("health")) ?? "null").deadPending).toBe(0);
+  });
+
+  it("a run with no messages makes one list call, not two", async () => {
+    const { env, kv } = setup();
+    await runSweep(env, T0);
+    expect(kv.lists.count).toBe(1);
+  });
+
+  it("with a message held, a run still makes one list call", async () => {
+    const { env, kv } = setup(refusesVisitorMail);
+    await enqueue(kv, held, T0);
+    await runSweep(env, T0 + MIN_AGE_MS + 1);
+    expect(kv.lists.count).toBe(1);
+  });
+});
+
+describe("sender: alert wording under back-off", () => {
+  it("the waiting alert does not promise a retry every 5 minutes", () => {
+    const mail = composeAlert("waiting", "inbox@example.test", 1, new Date(T0), 20);
+    expect(mail.text).not.toMatch(/every 5 minutes/);
+    expect(mail.text).toContain("Tries continue with growing gaps for about two days");
+    expect(mail.text).toContain("moved to dead: and you are told");
   });
 });

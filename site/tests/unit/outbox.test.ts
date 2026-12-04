@@ -7,14 +7,11 @@ import {
   MIN_AGE_MS,
   TTL_SECONDS,
   backoffMs,
-  claim,
   createdAt,
   deadKey,
   enqueue,
-  heldSummary,
   listUndelivered,
   markAlerted,
-  release,
   settle,
   sweep,
   type KvLike,
@@ -87,27 +84,21 @@ describe("outbox", () => {
     expect(createdAt(id)).toBe(T0);
   });
 
-  it("claim returns the message once, then refuses while the claim is fresh", async () => {
+  it("a message already sent and deleted is not sent again", async () => {
     const kv = fakeKv();
     const id = await enqueue(kv, message, T0);
-    expect((await claim(kv, id, T0 + 1000))?.email).toBe("sara@example.ae");
-    expect(await claim(kv, id, T0 + 2000)).toBeNull();
-    expect((await claim(kv, id, T0 + 1000 + CLAIM_MS + 1))?.name).toBe("Sara");
+    await kv.delete(id);
+    let calls = 0;
+    await sweep(kv, async () => (calls++, "sent"), T0 + MIN_AGE_MS * 5);
+    expect(calls).toBe(0);
   });
 
-  it("claim returns null for a message that was already sent (deleted)", async () => {
-    const kv = fakeKv();
-    const id = await enqueue(kv, message, T0);
-    await release(kv, id);
-    expect(await claim(kv, id, T0 + MIN_AGE_MS * 5)).toBeNull();
-  });
-
-  it("claim keeps the original expiry", async () => {
+  it("a try keeps the original expiry", async () => {
     const kv = fakeKv();
     const id = await enqueue(kv, message, T0);
     const before = kv.store.get(id)?.expiration;
     expect(before).toBeDefined();
-    await claim(kv, id, T0 + 1000);
+    await sweep(kv, fails, OLD);
     expect(kv.store.get(id)?.expiration).toBe(before);
   });
 });
@@ -151,7 +142,8 @@ describe("sweep", () => {
   it("does not send a message the Function is still sending (fresh claim)", async () => {
     const kv = fakeKv();
     const id = await enqueue(kv, message, T0);
-    await claim(kv, id, T0 + MIN_AGE_MS);
+    const raw = JSON.parse(kv.store.get(id)?.value ?? "{}");
+    await kv.put(id, JSON.stringify({ ...raw, claimedAt: T0 + MIN_AGE_MS, attempts: 1 }));
     const sent: string[] = [];
     await sweep(kv, async (m) => (sent.push(m.name), "sent"), T0 + MIN_AGE_MS + 10_000);
     expect(sent).toEqual([]);
@@ -227,8 +219,11 @@ describe("attempt cap: the entry moves to the dead: prefix", () => {
     const kv = fakeKv();
     const id = await enqueue(kv, message, T0);
     await runs(kv, fails, MAX_ATTEMPTS);
-    expect(await claim(kv, id, OLD + 100 * BACKOFF_MAX_MS)).toBeNull();
-    expect(await claim(kv, deadKey(id), OLD + 100 * BACKOFF_MAX_MS)).toBeNull();
+    const sentAgain: string[] = [];
+    const late = OLD + 100 * BACKOFF_MAX_MS;
+    await sweep(kv, async (m) => (sentAgain.push(m.name), "sent"), late);
+    expect(sentAgain).toEqual([]);
+    expect(kv.store.has(deadKey(id))).toBe(true);
   });
 
   it("lists the dead entries not yet alerted, and none after they are marked", async () => {
@@ -436,7 +431,9 @@ describe("a failed delete after a successful send", () => {
     const b = await enqueue(kv, message, T0 + 1);
     kv.faults.delete = true;
     expect(await settle(kv, b, OLD)).toBe("marked");
-    expect(await claim(kv, b, OLD + 10 * CLAIM_MS)).toBeNull();
+    let resent = 0;
+    await sweep(kv, async () => (resent++, "sent"), OLD + 10 * CLAIM_MS);
+    expect(resent).toBe(0); // marked as sent: never sent again
     const c = await enqueue(kv, message, T0 + 2);
     kv.faults.putFor.add(c);
     expect(await settle(kv, c, OLD)).toBe("stuck");
@@ -464,16 +461,67 @@ describe("a failed delete after a successful send", () => {
   });
 });
 
-describe("heldSummary", () => {
-  it("counts the held messages and reports the age of the oldest", async () => {
+describe("what the sweep reports as still held (one list per run)", () => {
+  it("an empty outbox holds nothing", async () => {
+    expect(await sweep(fakeKv(), sentOk, OLD)).toMatchObject({ held: 0, oldestId: null });
+  });
+
+  it("counts what remains after the run, not what was listed", async () => {
     const kv = fakeKv();
-    expect(await heldSummary(kv, T0)).toEqual({ count: 0, oldestId: null, oldestAgeMs: 0 });
-    const oldest = await enqueue(kv, message, T0);
-    await enqueue(kv, message, T0 + 60_000);
-    expect(await heldSummary(kv, T0 + 5 * 60_000)).toEqual({
-      count: 2,
-      oldestId: oldest,
-      oldestAgeMs: 5 * 60_000,
-    });
+    await enqueue(kv, message, T0);
+    const young = await enqueue(kv, message, T0 + 60_000); // too young to try
+    const result = await sweep(kv, sentOk, OLD);
+    expect(result.listed).toBe(2);
+    expect(result).toMatchObject({ held: 1, oldestId: young });
+  });
+
+  it("a message that failed is still held, the oldest first", async () => {
+    const kv = fakeKv();
+    const first = await enqueue(kv, message, T0);
+    await enqueue(kv, message, T0 + 1);
+    expect(await sweep(kv, fails, OLD)).toMatchObject({ held: 2, oldestId: first });
+  });
+
+  it("a message moved to dead:, or sent with a failed delete, is not held", async () => {
+    const kv = fakeKv();
+    await enqueue(kv, message, T0);
+    const nine = await runs(kv, fails, MAX_ATTEMPTS - 1);
+    const tenth = await runs(kv, fails, 1, nine.now + BACKOFF_MAX_MS + 1);
+    expect(tenth.last).toMatchObject({ held: 0, oldestId: null, buried: 1 });
+    const sentKv = fakeKv();
+    await enqueue(sentKv, message, T0);
+    const result = await sweep(
+      sentKv,
+      async () => {
+        sentKv.faults.delete = true;
+        return "sent";
+      },
+      OLD,
+    );
+    expect(result).toMatchObject({ held: 0, oldestId: null, deleteFailed: 1 });
+  });
+
+  it("makes exactly one list call", async () => {
+    const kv = fakeKv();
+    await enqueue(kv, message, T0);
+    let lists = 0;
+    const list = kv.list.bind(kv);
+    kv.list = async (options) => (lists++, list(options));
+    await sweep(kv, fails, OLD);
+    expect(lists).toBe(1);
+  });
+});
+
+describe("listUndelivered reads from the newest end", () => {
+  it("still finds a new unalerted entry after more than 100 alerted ones", async () => {
+    const kv = fakeKv();
+    const entry = (alerted: boolean) =>
+      JSON.stringify({ message, claimedAt: null, attempts: 10, sentAt: null, alerted, buried: false });
+    for (let i = 0; i < 105; i++) {
+      await kv.put(`dead:${String(T0 + i).padStart(15, "0")}-old${i}`, entry(true));
+    }
+    const newest = `dead:${String(T0 + 500).padStart(15, "0")}-new`;
+    await kv.put(newest, entry(false));
+    expect(await listUndelivered(kv)).toEqual([newest]);
   });
 });

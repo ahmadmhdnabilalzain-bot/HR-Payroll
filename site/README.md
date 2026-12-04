@@ -171,10 +171,17 @@ lost message.
 
 KV free plan, whole account, per day (Cloudflare's pricing page, checked
 4 Dec 2026): 1,000 writes, 1,000 deletes, 1,000 list requests, 100,000
-reads. A normal day uses: 1 write and 1 delete per contact message; the
-sender's cron 288 list calls (one more only while something is held) and 288
-reads of `health`; the monitor 288 reads and 288 list calls; `health` and
-the monitor's `state` are written only when they change (a handful a day).
+reads. Lists are the tight one (a cron every 5 minutes is 288 runs a day):
+
+| Day | Sender lists | Monitor lists | Total (limit 1,000) |
+| --- | --- | --- | --- |
+| Normal | 288 (one per run: the sweep) | 288 | 576 |
+| Mail down all day, messages held | 288 (the sweep still lists once; what is held comes from it) + at most 288 for `dead:` while an alert is pending | 288 | at most 864 |
+
+The sender never makes a second list for the held count, and lists `dead:`
+only while an alert is pending. Other daily use: 1 write and 1 delete per
+contact message; 288 reads of `health` and 288 of the monitor's `state`;
+`health` and `state` are written only when they change (a handful a day).
 A message that keeps failing costs at most 10 claim writes, 1 write and 1
 delete to move it to `dead:`, and 1 for the alert mark. If the daily write limit is reached, the Function sends inside
 the request instead.

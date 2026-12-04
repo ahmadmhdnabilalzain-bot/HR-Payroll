@@ -61,7 +61,7 @@ export function composeAlert(
         ]
       : [
           `${count} contact ${noun} held; the oldest has waited ${oldestAgeMinutes} minutes.`,
-          "The sender keeps trying every 5 minutes.",
+          "Tries continue with growing gaps for about two days, then the message is moved to dead: and you are told.",
         ];
   const time = `Time (UTC): ${now.toISOString()}`;
   const text = [...lines, time, ""].join("\n");
