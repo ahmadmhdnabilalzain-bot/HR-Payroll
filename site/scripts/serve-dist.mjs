@@ -37,7 +37,9 @@ const types = {
 };
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
+  // On Windows normalize() returns backslashes; the 404 lookup below walks
+  // up the URL by "/", so keep the path in URL form.
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replaceAll("\\", "/");
   let file = join(root, path);
   if (!file.startsWith(root)) {
     res.writeHead(403).end();

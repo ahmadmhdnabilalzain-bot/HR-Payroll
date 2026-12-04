@@ -733,6 +733,7 @@ export const en = {
       [
         "How long we keep it",
         [
+          "Your request is held on our hosting provider's servers for up to 7 days, until it is delivered to our company mailbox; the held copy is deleted once it is delivered. A request that cannot be delivered within 7 days is deleted.",
           "Your message stays in our company mailbox for 12 months after our last message with you, then we delete it. If you become a client, your agreement sets out what happens from then on.",
         ],
       ],

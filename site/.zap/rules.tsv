@@ -1,0 +1,4 @@
+# OWASP ZAP baseline rules for https://mubinflow.ae.
+# Format: rule id, tab, IGNORE or WARN or FAIL, tab, the rule's name.
+# Empty on purpose: every alert is a finding until it is judged a false
+# positive. Add a line here only with the reason in a comment above it.

@@ -46,14 +46,11 @@ export async function forwardToSender(
   visitorIp: string | null,
   requestId: string,
   timeoutMs = SENDER_TIMEOUT_MS,
+  admitted = false,
 ): Promise<ForwardOutcome> {
-  const headers: Record<string, string> = {
-    "content-type": "application/json",
-    [REQUEST_ID_HEADER]: requestId,
-  };
-  if (visitorIp !== null && visitorIp !== "") {
-    headers["x-visitor-ip"] = visitorIp;
-  }
+  const headers = senderHeaders(visitorIp, requestId);
+  // The rate limit was already counted by checkRate: do not count twice.
+  if (admitted) headers["x-admitted"] = "1";
   const abort = new AbortController();
   const request = new Request(SENDER_URL, {
     method: "POST",
@@ -76,6 +73,48 @@ export async function forwardToSender(
     log("error", "contact.sender-unreachable", requestId, { error: nameOf(err) });
     return { ok: false, error: "send-failed" };
   }
+}
+
+/** How long the quick rate check may take before the request goes ahead. */
+const RATE_CHECK_TIMEOUT_MS = 3_000;
+
+/**
+ * Asks the sender whether this visitor is within the limit, without
+ * sending anything. Fails open, like the limiter itself: a check that
+ * errors or is slow lets the request through.
+ */
+export async function checkRate(
+  binding: ServiceBinding,
+  visitorIp: string | null,
+  requestId: string,
+  timeoutMs = RATE_CHECK_TIMEOUT_MS,
+): Promise<"ok" | "rate-limited"> {
+  const request = new Request(`${SENDER_URL}admit`, {
+    method: "POST",
+    headers: senderHeaders(visitorIp, requestId),
+  });
+  try {
+    const answer = await within(binding.fetch(request), timeoutMs);
+    if (answer === LATE) {
+      log("warn", "contact.rate-check-timeout", requestId);
+      return "ok";
+    }
+    return answer.status === 429 ? "rate-limited" : "ok";
+  } catch (err) {
+    log("warn", "contact.rate-check-error", requestId, { error: nameOf(err) });
+    return "ok";
+  }
+}
+
+function senderHeaders(visitorIp: string | null, requestId: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    "content-type": "application/json",
+    [REQUEST_ID_HEADER]: requestId,
+  };
+  if (visitorIp !== null && visitorIp !== "") {
+    headers["x-visitor-ip"] = visitorIp;
+  }
+  return headers;
 }
 
 async function readAnswer(response: Response, requestId: string): Promise<ForwardOutcome> {

@@ -104,8 +104,9 @@ no time limit of its own and shows "Sending" for the whole wait; either timeout 
 against the call (`src/lib/within.ts`), not an abort signal alone:
 Cloudflare's service-binding page says a cancellation passes through a
 binding, but does not say the binding's `fetch` rejects when the signal on
-the Request fires, so the code does not depend on it. Nothing retries a send, ever: a send that timed out may
-still have gone through, and a retry would deliver the mail twice.
+the Request fires, so the code does not depend on it. The Function never retries a send inside a request; only the
+cron retries a held message (see "Held messages"), because a send that timed
+out may still have gone through.
 
 Duplicate submissions: the protections are the send button, disabled while
 a request is in flight, and the per-visitor limit. A request key that the
@@ -125,6 +126,65 @@ off. Both are set at upload by the lead, because the recipient address must
 never be in this repository. In the code `to` is set from `CONTACT_TO` only,
 and the unit tests check that the visitor's address appears only as
 `replyTo`.
+
+### Held messages (the KV outbox)
+
+The Function writes each valid message to the KV namespace `OUTBOX` before
+it answers, sends the e-mail in the background, and deletes the entry after
+a good send. The sender's cron (every 5 minutes) delivers what is still
+there once it is 2 minutes old: at most 20 a run, the oldest first.
+
+- **Two prefixes.** `msg:` holds only messages still being tried, so an old
+  `msg:` key always means the mail path is stuck. After 10 failed tries an
+  entry moves to `dead:<same id>` (same value, same absolute expiry: deleted
+  7 days after it was written), is never sent again, and the `msg:` key is
+  deleted. If that delete fails a marker stops it being sent or counted
+  again until the delete works.
+- **Back-off.** The wait after try n is 10 min x 2^(n-1), capped at 12
+  hours, so ten tries span about two days and an outage of a couple of hours
+  does not give up the messages in it. At most 10 claim writes per message.
+- **Alert for dead entries.** The sender e-mails ONE alert to the verified
+  recipient for `dead:` entries not yet alerted: the count, the time, and
+  the key ids (each a time and a random id) with their written times (20 at
+  most, then "and N more"), and where to read them: Cloudflare dashboard,
+  Workers & Pages, KV, the OUTBOX namespace, keys starting `dead:`. Never a
+  name, address or message text. The sender lists `dead:` only while an
+  alert is pending (`deadPending` in `health`).
+- **Slow drain.** When the oldest `msg:` entry is older than 15 minutes the
+  sender e-mails one alert for it, and no more for the same message.
+- **Sent, delete failed.** If the send worked but the delete did not, the
+  entry is marked sent and logged as `contact.sent-delete-failed`; if the
+  delete fails again it moves to `dead:` (already alerted: it was
+  delivered). No run sends it again.
+- **Time.** A message sent by the cron carries the time the visitor wrote
+  (kept in the key), not the cron time.
+- **Health.** The sender writes the key `health` (time of the last good cron
+  send, messages held, the message already alerted), and only when that
+  changes. The monitor Worker also lists the outbox and reports "held
+  messages not draining" when the oldest entry is older than 15 minutes.
+- **KV write fails.** The Function sends inside the request instead, and
+  says 200 only if that send worked.
+
+Known limit: KV is not atomic, so a send that timed out but did go can be
+sent a second time by the cron. The design prefers a rare duplicate to a
+lost message.
+
+KV free plan, whole account, per day (Cloudflare's pricing page, checked
+4 Dec 2026): 1,000 writes, 1,000 deletes, 1,000 list requests, 100,000
+reads. Lists are the tight one (a cron every 5 minutes is 288 runs a day):
+
+| Day | Sender lists | Monitor lists | Total (limit 1,000) |
+| --- | --- | --- | --- |
+| Normal | 288 (one per run: the sweep) | 288 | 576 |
+| Mail down all day, messages held | 288 (the sweep still lists once; what is held comes from it) + at most 288 for `dead:` while an alert is pending | 288 | at most 864 |
+
+The sender never makes a second list for the held count, and lists `dead:`
+only while an alert is pending. Other daily use: 1 write and 1 delete per
+contact message; 288 reads of `health` and 288 of the monitor's `state`;
+`health` and `state` are written only when they change (a handful a day).
+A message that keeps failing costs at most 10 claim writes, 1 write and 1
+delete to move it to `dead:`, and 1 for the alert mark. If the daily write limit is reached, the Function sends inside
+the request instead.
 
 ### Build
 
@@ -211,6 +271,38 @@ not to be indexed and `robots.txt` hides the sitemap. The lead sets it to
 `true`, on the owner's word, as the first step of `docs/LAUNCH.md`.
 
 See also `docs/SECRETS.md`, `docs/INCIDENT.md` and `docs/LAUNCH.md`.
+
+## Pre-commit hook (site/ only)
+
+`pnpm install` in `site/` installs a git pre-commit hook (`prepare` runs
+`scripts/install-hook.mjs`; `pnpm hooks:install` does it by hand). It
+touches nothing outside `site/` and the repository's own hooks folder, and
+it never overwrites a pre-commit hook it did not write (it tells you
+instead). It is skipped in CI, where the same checks run anyway.
+
+On each commit that stages files under `site/` it runs, in this order:
+
+1. `pnpm typecheck`;
+2. `eslint --max-warnings=0` on the changed files only;
+3. `vitest related` on the changed files (only the tests that import them).
+
+A commit with no `site/` files (docs elsewhere, other packages) is not
+slowed down. A failing step prints its own output and stops the commit.
+There is no switch, flag or environment variable to skip it. Git itself
+lets `git commit --no-verify` past any hook; the same checks run again on
+every pull request in `.github/workflows/site.yml`, so a skipped hook cannot
+reach the main branch unnoticed.
+
+## Uptime monitor and scans
+
+- `workers/monitor/` is a separate Worker that checks the live site every 5
+  minutes and e-mails only when the state changes. See its README; it runs
+  on Cloudflare itself, so it cannot report a Cloudflare-wide outage.
+- `.github/workflows/site-scan.yml` (manual, plus weekly) runs gitleaks over
+  the whole history, an OWASP ZAP baseline of the live site, and
+  `playwright.live.config.ts` (WebKit and Firefox, no submission) against
+  the live address. ZAP findings judged false positives, with the reason,
+  go in `.zap/rules.tsv`.
 
 ## Tooling note
 
